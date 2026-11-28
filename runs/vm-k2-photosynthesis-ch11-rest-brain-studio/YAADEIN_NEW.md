@@ -419,3 +419,42 @@
 - Working note: one Edit put the new part in front of the old points behind a dummy part ("section": "OLD119"); four Edits removed the
   old points and the dummy part (copy each old block from a fresh Read: my earlier copy of one line had "molecule" for "molecules").
 - Skill and Navin's word did not differ for this heading.
+
+## 11.10 Factors affecting Photosynthesis (twelfth copy of this job)
+
+- Opening: recap of 11.9 as written there (RuBisCO ki ek jagah ke liye CO₂ aur O₂ ki khinchtaan; jiski matra zyada, wahi baithta;
+  C₃ ka pakda carbon nikalta; C₄ ka 2 ATP wala CO₂ dher), "Yaad rakhein: patti akeli kuch tay nahi karti. Bahar ki haalat badalte hi
+  uske andar ka kaam bhi badal jaata hai.", "Aage hum dekhenge ki roshni, CO₂, garmi aur paani ke beech patti ki chaal asal mein kaun
+  tay karta hai" (11.9's open question in other words). Door: the heading's own example (p019-i5) as a puzzle, without naming the
+  cold: a healthy green leaf with plenty of light and CO₂ that makes no sugar. Goal: "Jab roshni bhi poori hai aur CO₂ bhi, toh patti
+  ka kaam roka kisne, aur uski raftaar tay kaun karta hai?" (no term of the heading in it). Answered at k6's "ruko" and again in the
+  retell in other words; 11.10.1 left open: "Sirf roshni ko thoda-thoda badhate jaayein, toh patti ki raftaar uske saath kaise chalti
+  hai, yeh aage hum dekhenge." (bridge empty). Nothing of the light curve (linear rise, saturation, plateau) is said, so 11.10.1 keeps it.
+- Running picture: darzi ki silai (darzi = patti; ek ghante mein kitni kameez = raftaar; darzi ki machines, unka size, umar, khidki ki
+  taraf disha = internal factors; kapda = CO₂, dhaaga = paani, bijli = roshni, kamre ki garmi = temperature; ungliyan = enzymes; thoda
+  kapda ya kam bijli = sub-optimal; aur kapda dene se kuch nahi, bijli aate hi silai tez = Blackman's test). Now taken. I kept off the
+  old BIE toy-car factory (older script, not the way) and the 11.3 cheeni mill.
+- "Ruko, pehle khud socho" at the heading's real turn (p019-i5): after the clue that enzymes run sugar-making and go slow in hard cold
+  (darzi ki akdi ungliyan, set up in k3), "is patti ko aur tez roshni dein, toh kya woh sugar banane lagegi?" → nahi; temperature is
+  nearest its minimal value. Checkpoint: after warming, is temperature still the limit? (no; the next factor nearest its minimum; how
+  to find it: keep the rest fixed, change one at a time).
+- Exam points opened at their moment: internal CO₂ concentration is internal, the air's CO₂ external; rate is very important for yield
+  but not the only thing; several factors act simultaneously and interact (11.9's stomata in heat), but are not equally limiting
+  (galat 1); sub = neeche, optimum is not maximum (11.3); nearest its minimal value is not the smallest number, units differ (galat 2);
+  [bio] = biochemical processes too; Blackman 1905 and the law's own test (change its quantity, the rate changes directly); in the
+  example the limiting factor is temperature, not light or chlorophyll; optimal is not "more heat" (a seed for 11.10.3, left open).
+- Terms opened here: orientation, genetic predisposition, sub-optimal, limiting factor, Law of Limiting Factors, minimal value, optimal
+  temperature. Yield was opened in 11.9-k10, so it is only reminded (its fact made base); CO₂ fixation (11.7), optimum (11.3), stomatal
+  pores, enzyme (11.7.2) reminded only. Factor, internal, external, simultaneously and interact are opened in words, not as terms.
+- BIE's check, first run: 4 findings (16.9 words a sentence; 19 % spoken to the learner; yield opened in 11.9-k10; the retell's
+  sub-optimal line too like k4's). Fixed by splitting long lines at their natural stops inside the same line (no line added), turning
+  existing lines to the learner ("chalo", "dekho", "gaur karo", "batao", "aap", "hum"), yield as a reminder and new words for the retell
+  line. Second run: 9 questions in 190 (10 needed): k8's farmer line became a question at its real turn, answered by the next line with
+  its words. 136 → 191 sentences (splits only; 135 lines before and after), 12.3 words each, 26 % spoken to the learner, 43 % going on,
+  0 problems.
+- Learned again: write short sentences in the first draft (mine averaged 16.9, the slip 11.7.1 and 11.8 also noted); splitting
+  afterwards overshoots to about 12. The talk measure counts only its own words (aap, hum, socho, dekho, samjho, yaad karo, yaad rakho,
+  batao, chalo, ruko, todo, gaur karo, pakki kar lo, jaan lo): "dhyan do" and "yaad rakhein" do not count.
+- Working note: four Edits removed the old k2–k6 block by block (each ending at the next point's id), one replaced the old k7, bridge
+  and title with a marker key ("OLDTAIL": 1), and one replaced the old head, k1 and the marker with the new part.
+- Skill and Navin's word did not differ for this heading.

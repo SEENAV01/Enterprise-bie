@@ -10,9 +10,9 @@
  },
  "error": null,
  "base_session": true,
- "resume_at": 1795899382.731999,
+ "resume_at": 1795901398.720635,
  "waiting_for": "the next heading (other jobs on this machine go first)",
- "resume_at_utc": "2026-11-28 20:56 UTC",
+ "resume_at_utc": "2026-11-28 21:29 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -24,7 +24,8 @@
   "11.7",
   "11.7.1",
   "11.8",
-  "11.9"
+  "11.9",
+  "11.10"
  ],
  "kept": [
   "",
@@ -33,10 +34,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 416161028,
-  "output_tokens": 2018648
+  "input_tokens": 452361755,
+  "output_tokens": 2162952
  },
- "turns": 1229,
+ "turns": 1328,
  "progress": {
   "written": [
    "11.2",
@@ -49,10 +50,10 @@
    "11.7",
    "11.7.1",
    "11.8",
-   "11.9"
+   "11.9",
+   "11.10"
   ],
   "left": [
-   "11.10",
    "11.10.1",
    "11.10.2",
    "11.10.3",
@@ -200,46 +201,58 @@
    "writer_reply": "t count the table rows as items of any heading, so I taught the table under the book's prompt to fill it (p017-i12), with the filled rows as extra facts.\n- **Checks:** the first check found 88 problems. I fixed them by rewording, by re-linking the table facts and by splitting one long point; nothing new was added. 11.8 and the locked 11.7.2 still show 0 problems.\n- **For Navin to settle:** for line 11 (CO₂ fixation in high light) I wrote medium for C₃ and high for C₄; some answer keys write low for C₃. For line 9 (PEP Case) I wrote No for C₃, as the table means it; the fine point that C₃ cells keep a little PEPcase for other work is only in the record, never spoken.\n\nEverything this copy learned is at the bottom of YAADEIN_NEW.md. The skill and Navin's word did not differ for this heading.",
    "put_back": [],
    "tries": 1
+  },
+  "11.10": {
+   "problems": [],
+   "turns": 99,
+   "usage": {
+    "input_tokens": 36200727,
+    "output_tokens": 144304
+   },
+   "minutes": 25.5,
+   "writer_reply": "y rewording only: long lines split inside themselves, existing lines turned to the learner, \"yield\" now only reminded, and the farmer line made into a question. The line count is still 135. The heading now has 26 % spoken to the learner and 10 questions; sentences average 12.3 words, a bit under the gold standard's 15 because of the splits.\n\nThe heading teaches all four book items (p019-i2 to i5). The puzzle is the book's own example: a green leaf with full light and CO₂ that makes no sugar. The running picture is a darzi (tailor) and his silai. The one \"ruko, pehle khud socho\" sits on the cold leaf. The end leaves 11.10.1's question open: how the rate moves when only light is raised. Nothing of the light curve is said here.\n\nWhat this copy learned is added at the bottom of YAADEIN_NEW.md.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 230,
+  "points": 232,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 21,
-  "sentences": 2876,
-  "words": 51321,
-  "minutes": 395,
+  "sentences": 2971,
+  "words": 52948,
+  "minutes": 407,
   "covered": 156,
   "coverable": 156,
   "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 184,
-  "questions": 269,
-  "question_share": 0.076,
+  "outside_book": 189,
+  "questions": 271,
+  "question_share": 0.074,
   "fragments": 0,
-  "retells": 17,
-  "facts": 1007,
-  "english_heavy": 49,
-  "english_share": 0.048,
+  "retells": 18,
+  "facts": 1048,
+  "english_heavy": 43,
+  "english_share": 0.045,
   "goals": 21,
   "baatein": {
-   "book": 275,
-   "word": 271,
-   "base": 181,
+   "book": 289,
+   "word": 278,
+   "base": 192,
    "label": 95,
-   "extra": 185
+   "extra": 194
   },
   "names_unsaid": 3,
-  "galat": 30,
-  "misaal": 15,
-  "bolchaal": 39,
+  "galat": 32,
+  "misaal": 16,
+  "bolchaal": 37,
   "unopened": 0
  },
  "forks_deleted": 1,
- "minutes": 32.3
+ "minutes": 25.6
 }
