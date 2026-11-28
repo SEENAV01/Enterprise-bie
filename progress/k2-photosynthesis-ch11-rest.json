@@ -2,10 +2,10 @@
  "cost_inr": 0.0,
  "error": null,
  "exit_code": 0,
- "finished_at": 1795884636.0412598,
+ "finished_at": 1795894600.6977072,
  "job": "k2-photosynthesis-ch11-rest",
  "map_status": null,
- "minutes": 5.5,
+ "minutes": 34.5,
  "plan_usage_after": null,
  "progress": {
   "kept": [
@@ -15,7 +15,6 @@
    "11.7.2"
   ],
   "left": [
-   "11.7.1",
    "11.8",
    "11.9",
    "11.10",
@@ -35,15 +34,16 @@
    "11.6",
    "11.6.1",
    "11.6.3",
-   "11.7"
+   "11.7",
+   "11.7.1"
   ]
  },
  "quality": null,
  "results": "blindtest-results:runs/vm-k2-photosynthesis-ch11-rest-brain-studio",
- "resume_at": 1795892428.2000954,
- "resume_at_utc": "2026-11-28 19:00 UTC",
- "started_at": 1795884307.0475996,
+ "resume_at": 1795894220.6007385,
+ "resume_at_utc": "2026-11-28 19:30 UTC",
+ "started_at": 1795892528.1157074,
  "status": "paused",
  "stop_reason": null,
- "waiting_for": "4 headings written in this window of the plan"
+ "waiting_for": "the next heading (other jobs on this machine go first)"
 }
