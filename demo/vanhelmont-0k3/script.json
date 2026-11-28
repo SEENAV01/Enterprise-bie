@@ -1,0 +1,708 @@
+{
+ "chapter_title": "11. Photosynthesis in Higher Plants",
+ "parts": [
+  {
+   "section": "",
+   "goal": "Ek chhota sa beej badhkar bada ped ban jaata hai; uski lakdi, pattiyan aur phal, yeh saara wazan aakhir aata kahan se hai?",
+   "misaal": "rasoi: patti paudhe ki rasoi, carbon dioxide-paani-minerals kachcha saamaan, sooraj ki roshni aag, sugar pakwaan; autotroph apni rasoi wala, heterotroph doosron ki rasoi ka khana khaane wala; Calvin ka C¹⁴ kachche saamaan par lagi haldi",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p001-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Unit ki pehli tasveer: do mude hue, rajma jaise cells beech ke ek chhote, lens jaise khule raaste ko gherte hain; un par aar-paar dhaariyan hain; chaaron taraf bade, tedhe-medhe cells hain; tasveer par koi label ya teer nahi."
+    },
+    {
+     "id": "f2",
+     "item": "p001-i1",
+     "kind": "word",
+     "term": "guard cells",
+     "fact": "Guard cells: stomatal pore ke dono taraf ke do rajma jaise cells, jo paani se phool kar pore kholte aur pichak kar band karte hain; guard yaani pehredaar."
+    },
+    {
+     "id": "f3",
+     "item": "p001-i1",
+     "kind": "word",
+     "term": "stomatal pore",
+     "fact": "Stomatal pore: patti ki sateh par do guard cells ke beech ka chhota chhed, jisse gases aati-jaati hain."
+    },
+    {
+     "id": "f4",
+     "item": "p001-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Plant cells ke chaaron taraf cell wall hoti hai; patti apne aas-paas ki hawa se gases ka len-den (exchange) karti hai: carbon dioxide andar, oxygen bahar."
+    },
+    {
+     "id": "f5",
+     "item": "p001-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Guard cells ki dhaariyan cellulose ke patle reshon ki hain; yeh reshe phoolte guard cell ko bahar ki taraf modte hain aur pore khulta hai; chaaron taraf ke cells patti ki upari parat (epidermis) ke hain."
+    },
+    {
+     "id": "f6",
+     "item": "p001-i6",
+     "kind": "book",
+     "term": "perspectives",
+     "fact": "Jeevon ki banawat aur vividhta ka varnan karte-karte biology mein do nazariye bane, jo upar se aapas mein mel khaate nahi lagte (apparently irreconcilable)."
+    },
+    {
+     "id": "f7",
+     "item": "p001-i6",
+     "kind": "book",
+     "term": "levels of organisation",
+     "fact": "Dono nazariye jeevan ke do levels of organisation par tike: ek organismic aur usse upar ke star par, doosra cellular and molecular star par."
+    },
+    {
+     "id": "f8",
+     "item": "p001-i6",
+     "kind": "book",
+     "term": "ecology",
+     "fact": "Pehle nazariye se ecology aur usse judi shaakhaayein bani; doosre se physiology aur biochemistry."
+    },
+    {
+     "id": "f9",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "perspectives",
+     "fact": "Perspectives: ek hi cheez ko dekhne ke alag-alag nazariye."
+    },
+    {
+     "id": "f10",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "levels of organisation",
+     "fact": "Levels of organisation: jeevan ko molecule, cell, poore jeev aur jeevon ke samooh jaise chhote se bade staron par dekhna."
+    },
+    {
+     "id": "f11",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "organismic",
+     "fact": "Organismic: poore jeev ke star par; organism yaani ek poora jeevit praani ya paudha."
+    },
+    {
+     "id": "f12",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "cellular and molecular",
+     "fact": "Cellular and molecular: cell aur uske andar ke molecules ke star par."
+    },
+    {
+     "id": "f13",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "ecology",
+     "fact": "Ecology: jeevon ke aapas mein aur apne aas-paas se rishton ki padhai; eco yaani ghar."
+    },
+    {
+     "id": "f14",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "physiology",
+     "fact": "Physiology: jeev ke andar kaam kaise chalte hain, iski padhai."
+    },
+    {
+     "id": "f15",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "biochemistry",
+     "fact": "Biochemistry: jeevon ke molecules aur unki chemical reactions ki padhai; bio yaani jeevan."
+    },
+    {
+     "id": "f16",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "apparently irreconcilable",
+     "fact": "Apparently irreconcilable: apparently = upar se dekhne par; irreconcilable = jinka aapas mein mel na baith sake."
+    },
+    {
+     "id": "f17",
+     "item": "p001-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Organism ek akela jeevit praani ya paudha hai; cells jeevon ki banawat aur kaam ki ikai (structural and functional units) hain; molecules cells ke chemical hisse (components) hain."
+    },
+    {
+     "id": "f18",
+     "item": "p001-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Class 11 mein pehle jeevon ki vividhta aur unki banawat (poore jeev ke star par), phir cell aur biomolecules (cell aur molecule ke star par) padhe gaye."
+    },
+    {
+     "id": "f19",
+     "item": "p001-i7",
+     "kind": "book",
+     "term": "physiological processes",
+     "fact": "Is unit mein physiological processes ka varnan hai, flowering plants ko udaharan lekar."
+    },
+    {
+     "id": "f20",
+     "item": "p001-i7",
+     "kind": "book",
+     "term": "growth and development",
+     "fact": "Photosynthesis, respiration aur aakhir mein plant growth and development ko molecular terms mein, cellular activities ke sandarbh mein, aur organism ke star par bhi samjhaya gaya hai."
+    },
+    {
+     "id": "f21",
+     "item": "p001-i7",
+     "kind": "book",
+     "term": "environment",
+     "fact": "Jahan theek ho, physiological processes ka environment se rishta bhi bataya gaya hai."
+    },
+    {
+     "id": "f22",
+     "item": "p001-i7",
+     "kind": "word",
+     "term": "physiological processes",
+     "fact": "Physiological processes: jeev ko zinda rakhne aur badhane wale andar ke kaam."
+    },
+    {
+     "id": "f23",
+     "item": "p001-i7",
+     "kind": "word",
+     "term": "flowering plants",
+     "fact": "Flowering plants: jin paudhon mein phool aate hain, jaise aam, gulab, gehun."
+    },
+    {
+     "id": "f24",
+     "item": "p001-i7",
+     "kind": "word",
+     "term": "respiration",
+     "fact": "Respiration: khane ko tod kar kaam ki energy nikaalna."
+    },
+    {
+     "id": "f25",
+     "item": "p001-i7",
+     "kind": "word",
+     "term": "growth and development",
+     "fact": "Growth and development: paudhe ka badhna, aur zindagi bhar uske roop aur kaam ka badalna."
+    },
+    {
+     "id": "f26",
+     "item": "p001-i7",
+     "kind": "word",
+     "term": "environment",
+     "fact": "Environment: paudhe ke aas-paas ki haalatein, jaise roshni, paani, hawa aur garmi, jo uske kaam par asar daalti hain."
+    },
+    {
+     "id": "f27",
+     "item": "p001-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Cells mein chemical reactions chalti hain; poora paudha apni cells ke kaam (activities) par tika hai; roshni, paani aur hawa paudhe ke environment ke hisse hain."
+    },
+    {
+     "id": "f28",
+     "item": "p003-i5",
+     "kind": "word",
+     "term": "photosynthesis",
+     "fact": "Photosynthesis: photo = roshni, synthesis = jodkar banana; roshni ki energy se carbon dioxide aur paani se khana (organic compounds) banana."
+    },
+    {
+     "id": "f29",
+     "item": "p002-i1",
+     "kind": "book",
+     "term": "Melvin Calvin",
+     "fact": "Melvin Calvin ka janm April 1911 mein Minnesota (America) mein hua."
+    },
+    {
+     "id": "f30",
+     "item": "p002-i1",
+     "kind": "book",
+     "term": "University of Minnesota",
+     "fact": "Calvin ne University of Minnesota se Ph.D. in Chemistry ki."
+    },
+    {
+     "id": "f31",
+     "item": "p002-i1",
+     "kind": "book",
+     "term": "Professor of Chemistry, University of California, Berkeley",
+     "fact": "Woh University of California, Berkeley mein Professor of Chemistry rahe."
+    },
+    {
+     "id": "f32",
+     "item": "p002-i1",
+     "kind": "word",
+     "term": "Ph.D. in Chemistry",
+     "fact": "Ph.D. in Chemistry: Ph.D. yaani Doctor of Philosophy, kisi vishay mein naya sawaal lekar kai saal research karne ki sabse oonchi degree; yahan Chemistry mein."
+    },
+    {
+     "id": "f33",
+     "item": "p002-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Hare paudhe photosynthesis mein organic substances banate hain; chemical reactions ek substance ko doosre substance mein badalti hain; isliye paudhe ka khana banna chemistry ka bhi sawaal hai."
+    },
+    {
+     "id": "f34",
+     "item": "p002-i2",
+     "kind": "book",
+     "term": "World War II, Hiroshima-Nagasaki bombings",
+     "fact": "World War II ke theek baad, jab duniya Hiroshima-Nagasaki ki bombings ke sadme mein thi aur radio-activity ke bure asar dekh rahi thi, Calvin aur unke saathiyon ne radio-activity ko achhe kaam mein lagaya."
+    },
+    {
+     "id": "f35",
+     "item": "p002-i2",
+     "kind": "word",
+     "term": "radio-activity",
+     "fact": "Radio-activity: kuch asthir atomon ka apne-aap radiation chhodna."
+    },
+    {
+     "id": "f36",
+     "item": "p002-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "Atom ke nucleus mein proton aur neutron hote hain; ek hi element ke atom neutron ki ginti mein alag ho sakte hain (isotopes); kuch isotopes radioactive hote hain; Geiger counter jaise instruments radiation pakad (detect) lete hain."
+    },
+    {
+     "id": "f37",
+     "item": "p002-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "1945 mein Japan ke Hiroshima aur Nagasaki par atom bomb giraaye gaye; lakhon log maare gaye aur radiation se bimariyan failin; prayog mein radioactive atom itni kam maatra mein lagte hain ki nuksaan nahi hota."
+    },
+    {
+     "id": "f38",
+     "item": "p002-i3",
+     "kind": "book",
+     "term": "J.A. Bassham",
+     "fact": "Calvin ne J.A. Bassham ke saath hare paudhon mein woh reactions padhin jo carbon dioxide, paani aur minerals jaise raw materials se sugar aur doosre substances banati hain."
+    },
+    {
+     "id": "f39",
+     "item": "p002-i3",
+     "kind": "book",
+     "term": "labelling",
+     "fact": "Iske liye unhone carbon dioxide ko C¹⁴ se label kiya."
+    },
+    {
+     "id": "f40",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "raw materials",
+     "fact": "Raw materials: kachcha saamaan, jin shuruaati cheezon se nayi cheez banti hai."
+    },
+    {
+     "id": "f41",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "minerals",
+     "fact": "Minerals: mitti se jadon ke raaste aane wale tatva, jaise nitrogen, phosphorus, potassium, magnesium; thodi maatra mein chahiye."
+    },
+    {
+     "id": "f42",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "labelling",
+     "fact": "Labelling: kisi cheez par pehchaan ka nishaan lagana, taaki aage uska raasta pata chale."
+    },
+    {
+     "id": "f43",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "C¹⁴",
+     "fact": "C¹⁴: carbon ka radioactive isotope; aam carbon mein 6 proton aur 6 neutron (wazan 12), C¹⁴ mein 6 proton aur 8 neutron (wazan 14); ise ¹⁴C bhi likhte hain."
+    },
+    {
+     "id": "f44",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "CO₂",
+     "fact": "CO₂: carbon dioxide, hawa ki gas jiske ek molecule mein ek carbon aur do oxygen atom hote hain."
+    },
+    {
+     "id": "f45",
+     "item": "p002-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Carbon dioxide mein carbon atom hote hain; sugar carbon wale organic compounds hain; isotopes ek element ke woh roop hain jinme neutron ki ginti alag hoti hai."
+    },
+    {
+     "id": "f46",
+     "item": "p002-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Calvin ke prayog ke teen kadam: carbon dioxide ke carbon ko C¹⁴ se label karna, yeh carbon dioxide paudhe ko roshni mein dena, phir paudhe mein bani cheezon ko alag karke unme C¹⁴ dhoondhna."
+    },
+    {
+     "id": "f47",
+     "item": "p002-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "C¹⁴ reactions mein aam carbon jaisa hi vyavhaar karta hai, kyunki atom ka rasayanik vyavhaar proton aur electron se tay hota hai, neutron se nahi; prayog mein C¹⁴ paudhe ki bani sugar mein mila."
+    },
+    {
+     "id": "f48",
+     "item": "p002-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ped ka zyadatar wazan hawa ki carbon dioxide (carbon) aur paani se banta hai; mitti se sirf thode minerals aate hain (van Helmont ki mitti ke 57 gram)."
+    },
+    {
+     "id": "f49",
+     "item": "p002-i4",
+     "kind": "book",
+     "term": "organised array",
+     "fact": "Calvin ne prastaav diya ki paudhe light energy ko chemical energy mein badalte hain, pigment molecules aur doosre substances ki organised array mein ek electron ko aage badhakar (transfer karke)."
+    },
+    {
+     "id": "f50",
+     "item": "p002-i4",
+     "kind": "word",
+     "term": "pigment molecules",
+     "fact": "Pigment molecules: rang wale molecules jo roshni ka kuch hissa sokh lete hain; patti ka hara rang inhi se."
+    },
+    {
+     "id": "f51",
+     "item": "p002-i4",
+     "kind": "word",
+     "term": "organised array",
+     "fact": "Organised array: kaam ke hisaab se sahi jagah aur sahi kram mein laga samooh; array yaani kataar."
+    },
+    {
+     "id": "f52",
+     "item": "p002-i4",
+     "kind": "word",
+     "term": "electron",
+     "fact": "Electron: atom ke andar ka bahut chhota, negative charge wala kan."
+    },
+    {
+     "id": "f53",
+     "item": "p002-i4",
+     "kind": "word",
+     "term": "chemical energy",
+     "fact": "Chemical energy: molecules ke andar band energy, jo reaction mein bahar aati hai."
+    },
+    {
+     "id": "f54",
+     "item": "p002-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Pigments roshni sokhte (absorb) hain; electrons atom aur molecule ke negative charge wale kan hain; energy ek roop se doosre roop mein badal sakti hai."
+    },
+    {
+     "id": "f55",
+     "item": "p002-i5",
+     "kind": "book",
+     "term": "carbon assimilation",
+     "fact": "Photosynthesis mein carbon assimilation ke pathway ki mapping ke liye Calvin ko 1961 mein Nobel Prize mila (Chemistry mein)."
+    },
+    {
+     "id": "f56",
+     "item": "p002-i5",
+     "kind": "word",
+     "term": "carbon assimilation",
+     "fact": "Carbon assimilation: carbon dioxide ke carbon ko apne organic molecules ka hissa bana lena; assimilation yaani apne mein mila lena."
+    },
+    {
+     "id": "f57",
+     "item": "p002-i5",
+     "kind": "word",
+     "term": "pathway",
+     "fact": "Pathway: ek substance se agle substance tak judi reactions ka raasta, beech ke padaavon samet; path yaani raasta."
+    },
+    {
+     "id": "f58",
+     "item": "p002-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Carbon dioxide photosynthesis ke liye carbon deti hai; ek reaction pathway shuruaati padarth, beech ke padaav (intermediates) aur products ko jodta hai; radioactive label carbon ka reactions mein raasta dikha sakta hai."
+    },
+    {
+     "id": "f59",
+     "item": "p002-i6",
+     "kind": "book",
+     "term": "renewable resource",
+     "fact": "Calvin ke sthapit photosynthesis ke siddhant aaj renewable resource se energy aur materials ki studies mein, aur solar energy research ki buniyaadi studies mein kaam aa rahe hain."
+    },
+    {
+     "id": "f60",
+     "item": "p002-i6",
+     "kind": "word",
+     "term": "renewable resource",
+     "fact": "Renewable resource: aisa saadhan jo prakriti mein phir se ban jaata hai, jaise fasal aur lakdi; re yaani phir se."
+    },
+    {
+     "id": "f61",
+     "item": "p002-i6",
+     "kind": "word",
+     "term": "solar energy research",
+     "fact": "Solar energy research: sooraj ki roshni ki energy ko pakad kar kaam mein laane ki khoj; sol yaani sooraj."
+    },
+    {
+     "id": "f62",
+     "item": "p002-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Photosynthesis light energy ko chemical energy mein badalta hai; paudhe organic matter banate hain; kuch saadhan phir bhar jaate hain (replenish), kuch khatam ho jaate hain (deplete), jaise petrol aur koyla."
+    },
+    {
+     "id": "f63",
+     "item": "p002-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ganne se bana ethanol petrol mein milaya jaata hai; vaigyanik banawati patti (artificial leaf) par kaam kar rahe hain jo sooraj ki roshni se paani aur carbon dioxide ko fuel mein badle."
+    },
+    {
+     "id": "f64",
+     "item": "p002-i7",
+     "kind": "book",
+     "term": "Melvin Calvin",
+     "fact": "Melvin Calvin ki black-and-white tasveer (portrait), jis par koi label ya teer nahi."
+    },
+    {
+     "id": "f65",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Insaan samet sabhi jaanwar apne khane ke liye paudhon par nirbhar hain."
+    },
+    {
+     "id": "f66",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "synthesise",
+     "fact": "Hare paudhon ko apna khana khud banana, yaani synthesise karna, padta hai, aur baaki sab jeev apni zarooraton ke liye unpar nirbhar hain."
+    },
+    {
+     "id": "f67",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "autotrophs",
+     "fact": "Hare paudhe apna khana photosynthesis se synthesise karte hain, isliye unhe autotrophs kehte hain."
+    },
+    {
+     "id": "f68",
+     "item": "p003-i3",
+     "kind": "word",
+     "term": "synthesise",
+     "fact": "Synthesise: chhoti cheezon ko jodkar nayi, badi cheez banana."
+    },
+    {
+     "id": "f69",
+     "item": "p003-i3",
+     "kind": "word",
+     "term": "autotrophs",
+     "fact": "Autotrophs: apna khana khud banane wale; auto yaani khud, troph yaani poshan."
+    },
+    {
+     "id": "f70",
+     "item": "p003-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Khana jeev ko material (shareer banane ka saamaan) aur energy deta hai; jaanwar doosre jeevon ko khaakar (eating other organisms) khana paate hain."
+    },
+    {
+     "id": "f71",
+     "item": "p003-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Pichhla chapter (cell cycle aur cell division): ek cell bant kar do cell banti hai; bantne se pehle cell badhti hai, DNA ki copy aur naye molecules banati hai; har nayi cell ko material aur energy chahiye."
+    },
+    {
+     "id": "f72",
+     "item": "p003-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Lagbhag 1640 mein van Helmont ne lagbhag 2 kilo ka willow paudha lagbhag 90 kilo sookhi mitti mein lagaya aur paanch saal sirf paani diya; ped lagbhag 77 kilo ka hua, mitti sirf lagbhag 57 gram kam hui; unhone socha wazan paani se aaya."
+    },
+    {
+     "id": "f73",
+     "item": "p003-i4",
+     "kind": "book",
+     "term": "heterotrophs",
+     "fact": "Aap pehle padh chuke hain ki autotrophic nutrition sirf paudhon mein milta hai, aur baaki sab jeev jo khane ke liye hare paudhon par nirbhar hain, heterotrophs hain."
+    },
+    {
+     "id": "f74",
+     "item": "p003-i4",
+     "kind": "word",
+     "term": "heterotrophs",
+     "fact": "Heterotrophs: jo apna khana doosron se lete hain; hetero yaani doosra."
+    },
+    {
+     "id": "f75",
+     "item": "p003-i4",
+     "kind": "word",
+     "term": "autotrophic nutrition",
+     "fact": "Autotrophic nutrition: apna khana khud banakar poshan paane ka tareeka; nutrition yaani poshan."
+    },
+    {
+     "id": "f76",
+     "item": "p003-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Hare paudhe khana banate (synthesise) hain; food chain mein khana ek jeev se doosre tak jaata hai: ghaas, hiran, sher."
+    },
+    {
+     "id": "f77",
+     "item": "p003-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hare paudhon ke alawa kuch bacteria, jaise cyanobacteria, bhi apna khana khud banate hain."
+    },
+    {
+     "id": "f78",
+     "item": "p003-i5",
+     "kind": "book",
+     "term": "physico-chemical",
+     "fact": "Hare paudhe photosynthesis karte hain: ek physico-chemical process jisme woh light energy se organic compounds ka synthesis chalate hain."
+    },
+    {
+     "id": "f79",
+     "item": "p003-i5",
+     "kind": "word",
+     "term": "physico-chemical",
+     "fact": "Physico-chemical: physical (roshni ka pakda jaana, koi naya padarth nahi) aur chemical (naye padarth banna) dono badlaav saath."
+    },
+    {
+     "id": "f80",
+     "item": "p003-i5",
+     "kind": "word",
+     "term": "organic compounds",
+     "fact": "Organic compounds: carbon wale compounds jo jeevon mein bante hain, jaise sugar, starch, protein, fat."
+    },
+    {
+     "id": "f81",
+     "item": "p003-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Roshni energy lekar chalti hai; chemical reactions naye substances banati hain; khane mein organic substances hote hain."
+    },
+    {
+     "id": "f82",
+     "item": "p003-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Carbon dioxide mein carbon hota hai, phir bhi use organic compound nahi gina jaata."
+    },
+    {
+     "id": "f83",
+     "item": "p003-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Aakhir mein dharti ke sabhi jeev energy ke liye sooraj ki roshni par nirbhar hain."
+    },
+    {
+     "id": "f84",
+     "item": "p003-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Photosynthesis karne wale paudhon dwara sooraj ki energy ka istemal dharti par jeevan ka aadhaar hai."
+    },
+    {
+     "id": "f85",
+     "item": "p003-i6",
+     "kind": "book",
+     "term": "primary source",
+     "fact": "Photosynthesis do kaaranon se zaroori hai: yeh dharti par saare khane ka primary source hai, aur hare paudhon dwara atmosphere mein oxygen chhodne ke liye zimmedaar hai."
+    },
+    {
+     "id": "f86",
+     "item": "p003-i6",
+     "kind": "word",
+     "term": "primary source",
+     "fact": "Primary source: sabse pehla, mool srot; primary yaani pehla."
+    },
+    {
+     "id": "f87",
+     "item": "p003-i6",
+     "kind": "word",
+     "term": "atmosphere",
+     "fact": "Atmosphere: dharti ko chaaron taraf se gherne wali hawa ki parat."
+    },
+    {
+     "id": "f88",
+     "item": "p003-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Paudhe khana banate hain; consumers (khaane wale jeev) doosre jeevon par nirbhar hain; hawa (atmosphere) mein oxygen hoti hai."
+    },
+    {
+     "id": "f89",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Kya aapne kabhi socha hai ki agar saans lene ke liye oxygen na ho toh kya hoga?"
+    },
+    {
+     "id": "f90",
+     "item": "p003-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Saans (breathing) mein hum oxygen andar lete hain; cells ko khane se kaam ki (usable) energy nikaalne ke liye oxygen chahiye."
+    },
+    {
+     "id": "f91",
+     "item": "p003-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Oxygen ke bina dimaag ki cells kuch hi minute mein kaam karna band kar deti hain; dharti ki shuruaati hawa mein oxygen na ke barabar thi, aaj ki oxygen arabon saalon ke photosynthesis se bhari."
+    },
+    {
+     "id": "f92",
+     "item": "p003-i8",
+     "kind": "book",
+     "term": "photosynthetic machinery",
+     "fact": "Yeh chapter photosynthetic machinery ki banawat aur un alag-alag reactions par dhyaan deta hai jo light energy ko chemical energy mein badalti hain."
+    },
+    {
+     "id": "f93",
+     "item": "p003-i8",
+     "kind": "word",
+     "term": "photosynthetic machinery",
+     "fact": "Photosynthetic machinery: photosynthesis chalane wale hisse aur unki banawat; machinery yaani mashinon ka set."
+    }
+   ],
+   "points": [
+    {
+     "id": "0-k3",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Aksar log sochte hain ki paudha apna khana mitti se kheenchta hai, jaise hum thaali se kha lete hain.",
+      "Lagbhag 1640 ke aas-paas Belgium ke ek vaigyanik, van Helmont, ne isi baat ko parakhne ka socha.",
+      "Unhone lagbhag 90 kilo sookhi mitti tauli. Usme unhone willow naam ke ped ka lagbhag 2 kilo ka paudha laga diya.",
+      "Paanch saal tak unhone use sirf paani diya, aur kuch nahi diya.",
+      "Paanch saal baad woh paudha lagbhag 77 kilo ka ped ban chuka tha.",
+      "Ab socho, is beech mitti kitni kam hui hogi?",
+      "Mitti kam hui sirf lagbhag 57 gram, yaani aapki ek mutthi se bhi kam.",
+      "Ped badha lagbhag 75 kilo, aur mitti ghati sirf 57 gram. Toh ped ka wazan mitti se nahi aaya, aur mitti wali baat galat nikli.",
+      "Van Helmont ne socha ki saara wazan paani se aaya, kyunki unhone paudhe ko sirf paani hi diya tha.",
+      "Par kya sirf paani se itna bada ped ban sakta hai?",
+      "Sirf paani se itna bada ped bana ya nahi, iska jawab thodi der mein milega. Woh jawab ek doosre vaigyanik ki khoj se aayega."
+     ],
+     "roles": [
+      "galat",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "plain",
+      "ask",
+      "link"
+     ],
+     "screen": "Galat soch: jad mitti se 'khana' kheenchti hui, us par sawaal ka nishaan; van Helmont, lagbhag 1640; tarazu par lagbhag 90 kilo sookhi mitti ka gamla aur 2 kilo ka willow paudha; paanch saal ka calendar, sirf paani ki baalti; ped 77 kilo; mitti ka tarazu: sirf 57 gram kam, ek mutthi se bhi kam; sawaal: sirf paani se itna bada ped?",
+     "terms": [],
+     "outside_book": "Van Helmont ka willow prayog (lagbhag 1640): 2 kilo ka paudha, 90 kilo sookhi mitti, paanch saal sirf paani; ped 77 kilo, mitti sirf 57 gram kam.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f72"
+     ]
+    }
+   ],
+   "bridge": "",
+   "title": "Opening"
+  }
+ ]
+}
