@@ -15386,52 +15386,695 @@
   },
   {
    "section": "11.8",
-   "goal": "Ab shared Calvin cycle tak C₄ plants ki carbon delivery follow karenge, aur samjhenge ki leaf ki special anatomy is delivery ko kaise support karti hai.",
+   "title": "THE C₄ PATHWAY",
+   "goal": "C₄ paudhe CO₂ ko aakhir Calvin cycle ko hi dete hain; toh woh use pehle ek baar alag se kyun pakadte hain, aur isse woh C₃ paudhon se alag kaise ho jaate hain?",
+   "misaal": "madhumakhi aur chhatta: bahar ke phool = mesophyll cells, jahan hawa ki CO₂ (phoolon ka ras) milti hai; khaali madhumakhi = PEP (teen carbon); ras se bhari madhumakhi = OAA, phir malic acid (chaar carbon); chhatte tak udna = plasmodesmata se bundle sheath tak transport; chhatte mein ras udelna = decarboxylation (CO₂ chhootna); chhatte ki band deewaar = bundle sheath ki gas na jaane dene wali moti deewaar; chhatte ke andar shahad banna = Calvin cycle se sugar; khaali madhumakhi ka phoolon tak lautna = teen carbon wale molecule se PEP ka dobara banna; bahut si madhumakhiyon ka ek chhatte mein ras laana = bundle sheath mein CO₂ ka jama hona",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p015-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "Jo paudhe garam aur sookhe tropical ilaakon (dry tropical regions) ke hisaab se dhal gaye hain, unme pehle bataya gaya C₄ pathway hota hai."
+    },
+    {
+     "id": "f2",
+     "item": "p015-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "In paudhon mein CO₂ fixation ka pehla product chaar carbon wala C₄ oxaloacetic acid (OAA) hai, phir bhi woh C₃ pathway, yaani Calvin cycle, ko hi apne main biosynthetic pathway ki tarah use karte hain."
+    },
+    {
+     "id": "f3",
+     "item": "p015-i10",
+     "kind": "word",
+     "term": "dry tropical regions",
+     "fact": "Dry tropical regions: garam aur sookhe ilaake; tropical = Karka rekha aur Makar rekha ke beech ki garam patti, dry = jahan paani kam ho."
+    },
+    {
+     "id": "f4",
+     "item": "p015-i10",
+     "kind": "word",
+     "term": "biosynthetic pathway",
+     "fact": "Biosynthetic pathway: jeev ke apne molecule banane ka raasta; bio = jeevan, synthetic = banana; C₄ paudhon mein bhi yeh Calvin cycle hai."
+    },
+    {
+     "id": "f5",
+     "item": "p015-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "CO₂ fixation: hawa ki CO₂ ke carbon ka kisi organic molecule mein pakka bandh jaana; pehla tikau molecule first stable product hai: C₃ mein PGA (teen carbon), C₄ mein OAA (chaar carbon); C₃ aur C₄ ka ank us product ke carbon atoms ginta hai, CO₂ ke molecule nahi."
+    },
+    {
+     "id": "f6",
+     "item": "p015-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Calvin cycle: chloroplast ke stroma mein RuBisCO RuBP par CO₂ jodta hai, ATP aur NADPH ke kharche se sugar banti hai aur RuBP phir banta hai; yeh har hare paudhe mein chalta hai, C₃ ho ya C₄."
+    },
+    {
+     "id": "f7",
+     "item": "p015-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Garmi mein paani bachane ke liye paudha apne stomatal pores kam khole rakhta hai, isliye patti ke andar CO₂ kam pahunchti hai."
+    },
+    {
+     "id": "f8",
+     "item": "p015-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Makka (maize), jowar (sorghum) aur ganna C₄ paudhe hain; gehun, chawal aur sem C₃ paudhe hain."
+    },
+    {
+     "id": "f9",
+     "item": "p015-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Jab C₄ paudhe bhi sugar Calvin cycle se hi banate hain, toh woh C₃ paudhon se kis tarah alag hain; yeh sawaal poochhna bilkul theek hai."
+    },
+    {
+     "id": "f10",
+     "item": "p015-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "C₄ paudhe khaas hain: unki leaf anatomy khaas hai, woh zyada garmi sah lete hain, tez roshni (high light intensities) par achha jawab dete hain, unme photorespiration nahi hota, aur unki productivity of biomass zyada hai; inhe ek-ek karke samajhna hai."
+    },
+    {
+     "id": "f11",
+     "item": "p015-i12",
+     "kind": "word",
+     "term": "leaf anatomy",
+     "fact": "Leaf anatomy: patti ko kaat kar dekhi gayi uski andar ki banawat; anatomy = kaat kar andar dekhna."
+    },
+    {
+     "id": "f12",
+     "item": "p015-i12",
+     "kind": "word",
+     "term": "photorespiration",
+     "fact": "Photorespiration: roshni mein chalne wala ek raasta jo RuBisCO ke RuBP par CO₂ ki jagah O₂ jodne se shuru hota hai, aur jisme bana hua carbon aur energy bekaar jaate hain; photo = roshni, respiration = saans (O₂ lena)."
+    },
+    {
+     "id": "f13",
+     "item": "p015-i12",
+     "kind": "word",
+     "term": "productivity of biomass",
+     "fact": "Productivity of biomass: ek tay samay mein paudha kitna naya jeevit maal (patti, tana, jad, daane) banata hai; biomass = paudhe ka jeevit maal."
+    },
+    {
+     "id": "f14",
+     "item": "p015-i12",
+     "kind": "base",
+     "term": "",
+     "fact": "RuBisCO mein carboxylation ke saath oxygenation activity bhi hai: woh RuBP par CO₂ ki jagah O₂ bhi jod sakta hai."
+    },
+    {
+     "id": "f15",
+     "item": "p015-i12",
+     "kind": "base",
+     "term": "",
+     "fact": "Photosynthesis CO₂ aur paani se organic maal banata hai, aur iski raftaar par roshni aur garmi dono ka asar padta hai."
+    },
+    {
+     "id": "f16",
+     "item": "p015-i13",
+     "kind": "book",
+     "term": "",
+     "fact": "Ek C₃ aur ek C₄ patti ke vertical sections dekh kar farq dhoondhna hai: kya dono mein ek hi tarah ka mesophyll hai, aur kya vascular bundle ke aas-paas ke cells ek jaise hain?"
+    },
+    {
+     "id": "f17",
+     "item": "p015-i13",
+     "kind": "word",
+     "term": "vertical sections",
+     "fact": "Vertical sections: patti ko upar se neeche, khada kaat kar banayi bahut patli phaankein, jinme uski moti ki andar ki banawat microscope mein dikhti hai; vertical = khada."
+    },
+    {
+     "id": "f18",
+     "item": "p015-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Patti ke upar aur neeche epidermis ki patli parat hoti hai, aur beech mein hara mesophyll; meso = beech, phyll = patti."
+    },
+    {
+     "id": "f19",
+     "item": "p015-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Patti ki nason mein vascular bundles hote hain; xylem jad se paani laata hai aur phloem bani sugar baaki paudhe tak le jaata hai."
+    },
+    {
+     "id": "f20",
+     "item": "p015-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Microscope mein dekhne ke liye bahut patli section kaati jaati hai, taaki roshni uske aar-paar ja sake."
+    },
+    {
+     "id": "f21",
+     "item": "p015-i13",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kai C₃ pattiyon (jaise sem) ke mesophyll mein do tarah ke cells hote hain: upar khade lambe cells ki kasi parat aur neeche dheele cells jinke beech khaali jagah; gehun aur chawal ki pattiyon mein mesophyll ek hi tarah ka hota hai; makke ki patti mein mesophyll ke cells nas ke chaaron taraf ghere mein lage hote hain."
+    },
+    {
+     "id": "f22",
+     "item": "p015-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "C₄ paudhon mein vascular bundles ke chaaron taraf ke khaas bade cells bundle sheath cells kehlaate hain, aur aisi banawat wali pattiyon mein 'Kranz' anatomy hoti hai."
+    },
+    {
+     "id": "f23",
+     "item": "p015-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "Kranz ka matlab wreath hai, aur yeh naam cells ke ghere mein lage hone ko dikhata hai."
+    },
+    {
+     "id": "f24",
+     "item": "p015-i14",
+     "kind": "word",
+     "term": "vascular bundles",
+     "fact": "Vascular bundles: nason mein naliyon (xylem aur phloem) ke gatthe; vascular = naliyon wala, bundle = gattha."
+    },
+    {
+     "id": "f25",
+     "item": "p015-i14",
+     "kind": "word",
+     "term": "bundle sheath cells",
+     "fact": "Bundle sheath cells: vascular bundle ko chaaron taraf se lapetne wale cells; sheath = khol ya myaan."
+    },
+    {
+     "id": "f26",
+     "item": "p015-i14",
+     "kind": "word",
+     "term": "Kranz anatomy",
+     "fact": "Kranz anatomy: nas ke chaaron taraf bade bundle sheath cells ka ghera aur uske bahar mesophyll ka ghera; Kranz German shabd hai, matlab wreath, yaani phoolon ka gol haar."
+    },
+    {
+     "id": "f27",
+     "item": "p015-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "Bundle sheath cells vascular bundles ke chaaron taraf kai (several) paraten bhi bana sakte hain."
+    },
+    {
+     "id": "f28",
+     "item": "p015-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "Bundle sheath cells mein bahut saare (large number) chloroplast hote hain, unki deewaarein moti hoti hain jo gaseous exchange ke liye impervious hain, aur unke beech intercellular spaces nahi hote."
+    },
+    {
+     "id": "f29",
+     "item": "p015-i15",
+     "kind": "word",
+     "term": "impervious to gaseous exchange",
+     "fact": "Impervious to gaseous exchange: jisme se gas aar-paar aa-ja na sake; im = nahi, pervious = paar jaane dene wala, gaseous exchange = gason ka aana-jaana."
+    },
+    {
+     "id": "f30",
+     "item": "p015-i15",
+     "kind": "word",
+     "term": "intercellular spaces",
+     "fact": "Intercellular spaces: cells ke beech ki khaali jagah; inter = beech, cellular = cells ki."
+    },
+    {
+     "id": "f31",
+     "item": "p015-i15",
+     "kind": "base",
+     "term": "",
+     "fact": "Gas zyada wali jagah se kam wali jagah ki taraf apne aap failti hai (diffusion); aam patti mein CO₂ cells ke beech ki khaali jagah aur deewaron ke aar-paar fail kar andar jaati hai."
+    },
+    {
+     "id": "f32",
+     "item": "p015-i15",
+     "kind": "base",
+     "term": "",
+     "fact": "Chloroplast mein photosynthesis ki machinery hoti hai: thylakoid mein ATP aur NADPH bante hain, stroma mein RuBisCO aur Calvin cycle hote hain."
+    },
+    {
+     "id": "f33",
+     "item": "p015-i15",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bundle sheath ki band, moti deewaar ki wajah se uske andar chhodi gayi CO₂ bahar nahi nikal paati aur wahin RuBisCO ke paas jama hoti jaati hai, jaise band pressure cooker mein bhaap."
+    },
+    {
+     "id": "f34",
+     "item": "p015-i16",
+     "kind": "book",
+     "term": "",
+     "fact": "C₄ paudhon, makka (maize) ya jowar (sorghum), ki patti ka section kaat kar Kranz anatomy aur mesophyll cells ka bantwaara dekha ja sakta hai."
+    },
+    {
+     "id": "f35",
+     "item": "p015-i17",
+     "kind": "book",
+     "term": "",
+     "fact": "Aas-paas ke alag-alag paudhon ki pattiyan ikattha karke unke vertical sections microscope mein dekho aur vascular bundles ke chaaron taraf bundle sheath dhoondho; bundle sheath ki maujoodgi C₄ paudhe pehchaanne mein madad karti hai."
+    },
+    {
+     "id": "f36",
+     "item": "p015-i17",
+     "kind": "extra",
+     "term": "",
+     "fact": "Patla bundle sheath kai C₃ pattiyon mein bhi hota hai, par uske cells chhote aur kam chloroplast wale hote hain; C₄ ki pehchaan bade, chloroplast se bhare bundle sheath ka Kranz ghera hai; bahar se dekh kar C₃ ya C₄ pakka nahi bata sakte."
+    },
+    {
+     "id": "f37",
+     "item": "p016-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure 11.9 ka raasta Hatch and Slack Pathway kehlata hai; yeh bhi ek cyclic process hai, aur ise kadam-dar-kadam samajhna hai."
+    },
+    {
+     "id": "f38",
+     "item": "p016-i1",
+     "kind": "word",
+     "term": "Hatch and Slack Pathway",
+     "fact": "Hatch and Slack Pathway: C₄ paudhon ka CO₂ pakad kar bundle sheath tak pahunchane aur pakadne wale molecule ko phir banane ka chakkar; khojne wale do vaigyanikon ke naam par."
+    },
+    {
+     "id": "f39",
+     "item": "p016-i1",
+     "kind": "word",
+     "term": "cyclic process",
+     "fact": "Cyclic process: aisa kram jo ghoom kar wahin lautta hai, jahan shuruaat wala molecule phir ban jaata hai."
+    },
+    {
+     "id": "f40",
+     "item": "p016-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Calvin cycle bhi cyclic hai: usme CO₂ pakadne wala RuBP chakkar ke aakhir mein phir banta hai (regeneration)."
+    },
+    {
+     "id": "f41",
+     "item": "p016-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Marshall Hatch aur Roger Slack ne Australia mein ganne ki pattiyon par kaam karke 1966 mein yeh raasta samjhaya."
+    },
+    {
+     "id": "f42",
+     "item": "p016-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Yahan primary CO₂ acceptor ek 3-carbon (teen carbon) molecule phosphoenol pyruvate (PEP) hai, jo mesophyll cells mein hota hai."
+    },
+    {
+     "id": "f43",
+     "item": "p016-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Is fixation ka enzyme PEP carboxylase ya PEPcase hai; mesophyll cells mein RuBisCO enzyme nahi hota; C₄ acid OAA mesophyll cells mein hi banta hai."
+    },
+    {
+     "id": "f44",
+     "item": "p016-i2",
+     "kind": "word",
+     "term": "phosphoenol pyruvate",
+     "fact": "Phosphoenol pyruvate (PEP): teen carbon wala molecule jis par phosphate laga hai; phospho = phosphate, pyruvate = teen carbon wale pyruvic acid ka roop."
+    },
+    {
+     "id": "f45",
+     "item": "p016-i2",
+     "kind": "word",
+     "term": "PEPcase",
+     "fact": "PEPcase: PEP carboxylase ka chhota naam; PEP par CO₂ jodne (carboxylation) wala enzyme; -ase = enzyme."
+    },
+    {
+     "id": "f46",
+     "item": "p016-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "Enzyme ek protein hai jo reaction tez karata hai aur khud nahi badalta; naam aksar -ase par khatam hota hai."
+    },
+    {
+     "id": "f47",
+     "item": "p016-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "C₃ paudhon mein CO₂ acceptor RuBP hai, paanch carbon wala; RuBP + CO₂ = 5 + 1 = 6 carbon, jo turant do 3-PGA ban jaate hain."
+    },
+    {
+     "id": "f48",
+     "item": "p016-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "PEP (3 carbon) + CO₂ (1 carbon) = OAA (4 carbon); PEP acceptor hai aur PEPcase enzyme, dono alag."
+    },
+    {
+     "id": "f49",
+     "item": "p016-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "OAA mesophyll cells mein hi doosre 4-carbon (chaar carbon) wale compounds, malic acid ya aspartic acid, bana deta hai, jo bundle sheath cells tak le jaaye jaate hain."
+    },
+    {
+     "id": "f50",
+     "item": "p016-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Bundle sheath cells mein yeh C₄ acids toot kar CO₂ aur ek 3-carbon (teen carbon) wala molecule chhodte hain."
+    },
+    {
+     "id": "f51",
+     "item": "p016-i3",
+     "kind": "word",
+     "term": "malic acid",
+     "fact": "Malic acid: chaar carbon wala acid, jo kachche seb ki khattaas mein bhi hota hai; naam Latin malum, yaani seb, se."
+    },
+    {
+     "id": "f52",
+     "item": "p016-i3",
+     "kind": "word",
+     "term": "aspartic acid",
+     "fact": "Aspartic acid: chaar carbon wala ek amino acid."
+    },
+    {
+     "id": "f53",
+     "item": "p016-i3",
+     "kind": "word",
+     "term": "decarboxylation",
+     "fact": "Decarboxylation: molecule se CO₂ hata dena; de = hatana; carboxylation ka ulta."
+    },
+    {
+     "id": "f54",
+     "item": "p016-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "OAA jaldi badal jaane wala molecule hai, isliye safar ke liye use malic acid jaise tikau molecule mein badal dete hain."
+    },
+    {
+     "id": "f55",
+     "item": "p016-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "3-carbon (teen carbon) wala molecule wapas mesophyll mein laaya jaata hai, jahan woh phir PEP ban jaata hai; isse chakkar poora hota hai."
+    },
+    {
+     "id": "f56",
+     "item": "p016-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Yeh teen carbon wala molecule pyruvic acid (pyruvate) hai; ise phir PEP banane mein ATP kharch hota hai, har CO₂ par 2 ATP ke barabar."
+    },
+    {
+     "id": "f57",
+     "item": "p016-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Bundle sheath cells mein chhodi gayi CO₂ C₃ pathway, yaani Calvin pathway, mein jaati hai, jo sab paudhon mein ek jaisa hai."
+    },
+    {
+     "id": "f58",
+     "item": "p017-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Bundle sheath cells Ribulose bisphosphate carboxylase-oxygenase (RuBisCO) se bharpoor hote hain par unme PEPcase nahi hota; isliye sugar banane wala buniyaadi raasta, Calvin pathway, C₃ aur C₄ dono mein common hai."
+    },
+    {
+     "id": "f59",
+     "item": "p016-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "C₄ paudhe mein CO₂ do baar pakdi jaati hai: pehle mesophyll mein PEPcase se, phir bundle sheath mein RuBisCO se."
+    },
+    {
+     "id": "f60",
+     "item": "p017-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "C₃ paudhon mein Calvin pathway saare mesophyll cells mein chalta hai; C₄ paudhon mein mesophyll cells mein nahi, sirf bundle sheath cells mein chalta hai."
+    },
+    {
+     "id": "f61",
+     "item": "p016-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure 11.9 (Diagrammatic representation of the Hatch and Slack Pathway): do jude cells; upar mesophyll cell mein hawa ki CO₂ HCO₃⁻ ban kar phosphoenol-pyruvate se Fixation mein judti hai; C₄ acid Transport se plasmodesmata ke raaste neeche bundle sheath cell mein jaata hai; wahan Decarboxylation se CO₂ Calvin cycle mein jaati hai aur C₃ acid Transport se upar laut kar Regeneration se phosphoenol-pyruvate banta hai."
+    },
+    {
+     "id": "f62",
+     "item": "p016-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Plant cell ke bahar mazboot cell wall hoti hai, aur uske andar patli plasma membrane, jo cell ke andar-bahar aane-jaane ko sambhalti hai."
+    },
+    {
+     "id": "f63",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Mesophyll cell",
+     "fact": "Upar wala cell, jisme Fixation aur Regeneration hote hain."
+    },
+    {
+     "id": "f64",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Cell wall",
+     "fact": "Mesophyll cell ki bahari, mazboot seema."
+    },
+    {
+     "id": "f65",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Plasma membrane",
+     "fact": "Cell wall ke theek andar ki patli seema; dono ko ulta nahi samajhna."
+    },
+    {
+     "id": "f66",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Atmospheric CO₂",
+     "fact": "Upar se aata teer: hawa ki CO₂ mesophyll cell mein aati hai."
+    },
+    {
+     "id": "f67",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "HCO₃⁻",
+     "fact": "CO₂ cell ke paani mein ghul kar bicarbonate ban jaati hai; minus ka nishaan = ek negative charge; PEPcase isi ko pakadta hai."
+    },
+    {
+     "id": "f68",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Phosphoenol-pyruvate",
+     "fact": "PEP; Fixation mein judta hai, aur Regeneration ka muda teer isi par aata hai."
+    },
+    {
+     "id": "f69",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Fixation",
+     "fact": "Upar ka dabba jahan PEP aur HCO₃⁻ judte hain; yahan se teer C₄ acid tak jaata hai."
+    },
+    {
+     "id": "f70",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "C₄ acid",
+     "fact": "Chaar carbon wala acid: OAA, phir malic ya aspartic acid."
+    },
+    {
+     "id": "f71",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Transport",
+     "fact": "Do dabbe: ek mein C₄ acid neeche jaata hai, doosre mein C₃ acid upar lautta hai."
+    },
+    {
+     "id": "f72",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Plasmodesmata",
+     "fact": "Dono cells ke beech ke chhote raaste; plasmo = cell ka andar ka ras, desmata = bandhan."
+    },
+    {
+     "id": "f73",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Bundle sheath cell",
+     "fact": "Neeche wala cell, jisme Decarboxylation aur Calvin cycle hote hain."
+    },
+    {
+     "id": "f74",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Decarboxylation",
+     "fact": "C₄ acid se CO₂ hatne ka dabba; yahan se do teer nikalte hain."
+    },
+    {
+     "id": "f75",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Fixation by Calvin cycle",
+     "fact": "Chhodi gayi CO₂ yahan RuBisCO ke saath Calvin cycle mein doosri baar pakdi jaati hai."
+    },
+    {
+     "id": "f76",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "C₃ acid",
+     "fact": "Teen carbon wala bacha hissa jo wapas jaata hai; yeh PGA ya C₃ pathway nahi."
+    },
+    {
+     "id": "f77",
+     "item": "p016-i6",
+     "kind": "label",
+     "term": "Regeneration",
+     "fact": "C₃ acid se phosphoenol-pyruvate phir banne ka dabba; muda teer chakkar band karta hai."
+    },
+    {
+     "id": "f78",
+     "item": "p016-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "C₄ paudhe mein har CO₂ par kul 5 ATP aur 2 NADPH lagte hain (Calvin cycle ke 3 ATP aur PEP ke 2 ATP); ek glucose par 30 ATP aur 12 NADPH, jabki C₃ mein 18 ATP aur 12 NADPH."
+    },
+    {
+     "id": "f79",
+     "item": "p016-i4",
+     "kind": "word",
+     "term": "regeneration",
+     "fact": "Regeneration: kaam mein lag chuke shuruaati molecule ko phir se banana; re = phir se; yahan PEP ka, jaise Calvin cycle mein RuBP ka."
+    }
+   ],
    "points": [
     {
      "id": "11.8-k1",
      "kind": "overview",
      "teaches": [
-      "p015-i10",
       "p015-i11"
      ],
      "recalls": [
-      "11.7-k8",
-      "11.7.2-k1"
+      "11.7.2-k13",
+      "11.7.2-k2",
+      "11.7-k8"
      ],
      "says": [
-      "Ab shared Calvin cycle tak C₄ plants ki carbon delivery follow karenge, aur samjhenge ki leaf ki special anatomy is delivery ko kaise support karti hai.",
-      "Anatomy pehchaanne ke baad process ke chaar steps follow karenge: initial carbon fixation, four-carbon compound ki delivery aur CO₂ release, three-carbon remainder ki return, aur acceptor regeneration.",
-      "C₄ oxaloacetic acid wahi pehle pehchaana four-carbon first stable product hai, aur dono groups ka shared Calvin cycle bhi hum jaan chuke hain.",
-      "C₄ plants dry tropical regions, yaani garam ilaakon ki paani-kam conditions, ke liye adapted ho sakte hain.",
-      "Inka main biosynthetic pathway, yaani organic substances banane wala connected reaction route, Calvin cycle hi hai.",
-      "Phir C₃ plants se inka farq kya hai?",
-      "Aksar log sochte hain ki C₄ plants Calvin cycle use nahi karte, par asal mein unki initial carbon capture aur delivery alag hai, sugar-making Calvin cycle shared hai."
+      "Pichhli baar humne Calvin cycle ka poora chakkar dekha. Usme RuBisCO RuBP par CO₂ jodta hai, aur ATP aur NADPH ke kharche se sugar banti hai.",
+      "Chakkar ke aakhir mein RuBP phir ban jaata hai, isliye patti din bhar CO₂ pakadti reh sakti hai.",
+      "Yaad rakhein: sugar banane wala yeh chakkar har hare paudhe mein ek hi hai, chahe paudha C₃ ho ya C₄.",
+      "Aage hum dekhenge ki makke jaisi patti is chakkar ko chalane ke liye kya alag intezaam karti hai.",
+      "Ab do baatein saath rakho. Pehle humne dekha tha ki C₄ paudhe CO₂ ko sabse pehle chaar carbon wale OAA mein pakadte hain.",
+      "Aur pichhli baar dekha ki aakhir mein woh bhi us CO₂ ko Calvin cycle ko hi saunp dete hain.",
+      "Socho, yeh thoda ajeeb hai: ek hi CO₂ ko do baar pakadna, pehle OAA mein aur phir Calvin cycle mein.",
+      "C₄ paudhe CO₂ ko aakhir Calvin cycle ko hi dete hain. Toh woh use pehle ek baar alag se kyun pakadte hain, aur isse woh C₃ paudhon se alag kaise ho jaate hain?",
+      "Iska doosra hissa aisa sawaal hai, jo aap bilkul theek poochh sakte ho. Jab sugar ek hi chakkar se banti hai, toh C₃ pathway wale paudhon se inka farq kis baat ka?",
+      "Iska jawab do hisson mein milega, aur aaj hum dono ko ek-ek karke kholenge.",
+      "Pehla hissa hai patti ki andar ki banawat: C₄ patti mein cells ka ek khaas ghera hota hai.",
+      "Doosra hissa hai CO₂ ka ek chhota chakkar, jo do alag tarah ke cells ko aapas mein jodta hai.",
+      "Shuru karte hain yeh jaankar ki C₄ paudhe rehte kahan hain."
      ],
-     "screen": "Realistic maize leaf se internal tissue tak zoom; four-carbon oxaloacetic acid entry route ke aage shared Calvin-cycle symbol. Side par chaar numbered steps: fixation, delivery/release, return, regeneration.",
-     "terms": [
-      {
-       "term": "C₄ oxaloacetic acid",
-       "meaning": "Pehle pehchaana four-carbon oxaloacetic acid; C₄ initial fixation ka first stable product."
-      },
-      {
-       "term": "dry tropical regions",
-       "meaning": "Garam tropical ilaake jahaan paani ki availability kam ho sakti hai."
-      },
-      {
-       "term": "biosynthetic pathway",
-       "meaning": "Organic substances banane wali connected reactions ka route."
-      }
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "known",
+      "known",
+      "plain",
+      "ask",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "link"
      ],
+     "screen": "Pichhla chakkar: Calvin cycle ka gol teer, RuBisCO par RuBP + CO₂, ATP aur NADPH andar, sugar bahar, RuBP wapas; neeche 'Yaad rakhein: yeh chakkar har hare paudhe mein ek'. Phir makke ki ek patti par CO₂ ke do pakad-bindu: pehle chaar moti wala OAA, phir Calvin cycle ka chakkar, beech mein bada '?'. Sawaal ka dabba: 'pehle alag se kyun pakadna?'. Aakhir mein do khaane: 1 patti ki andar ki banawat (cells ka ghera), 2 CO₂ ka chhota chakkar (do tarah ke cells).",
+     "terms": [],
      "outside_book": "",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f9",
+      "f6"
+     ]
     },
     {
      "id": "11.8-k2",
+     "kind": "explain",
+     "teaches": [
+      "p015-i10"
+     ],
+     "recalls": [
+      "11.7-k8",
+      "0-k10"
+     ],
+     "says": [
+      "C₄ paudhe paaye kahan jaate hain?",
+      "C₄ paudhe zyadatar un garam ilaakon mein paaye jaate hain, jahan dhoop tez hai aur paani kam.",
+      "Dekho, dharti ke beech ki garam patti, yaani Karka rekha aur Makar rekha ke beech ka hissa, tropical kehlaata hai.",
+      "Hamare desh ka bada hissa bhi isi garam patti mein aata hai.",
+      "Jo hissa garam bhi ho aur sookha bhi, use dry tropical regions kehte hain. Dry yaani sookha, aur tropical yaani is garam patti ka.",
+      "Jo paudhe aise ilaakon ke hisaab se dhal gaye hain, unme wahi C₄ pathway hota hai. Iska naam hum pehle sun chuke hain.",
+      "Makka, yaani maize, jowar, yaani sorghum, aur ganna aise hi paudhe hain. Gehun, chawal aur sem C₃ paudhe hain.",
+      "Ab socho, garmi mein patti ke saath kya hota hai. Paani bachane ke liye paudha apne stomatal pores, yaani patti ke darwaze, kam khole rakhta hai.",
+      "Darwaze kam khule, toh hawa ki CO₂ bhi patti ke andar kam pahunchti hai. Isliye samjho, aise paudhe ko CO₂ pakadne ka koi mazboot tareeka chahiye.",
+      "Yaad karo, CO₂ ke carbon ka kisi molecule mein pakka bandh jaana CO₂ fixation hai. Aur pehla tikau molecule first stable product kehlaata hai.",
+      "C₄ paudhon mein CO₂ fixation ka pehla product chaar carbon wala oxaloacetic acid, yaani OAA, hai.",
+      "Aur yaad rakho, C₄ ka 4 isi OAA ke chaar carbon ginta hai, CO₂ ke chaar molecule nahi.",
+      "Par gaur karo, in paudhon mein sugar OAA se seedhe nahi banti. Sugar banane ka mukhya kaam C₃ pathway, yaani Calvin cycle, hi karta hai.",
+      "Jo raasta jeev ke apne molecule banata hai, use biosynthetic pathway kehte hain: bio yaani jeevan, synthetic yaani banana.",
+      "Toh samjho, C₄ paudhon ka main biosynthetic pathway bhi wahi Calvin cycle hai, jo C₃ paudhon ka hai.",
+      "Toh jab sugar dono mein ek hi chakkar se banti hai, toh C₄ paudhe khaas kyun kahe jaate hain?"
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "why",
+      "why",
+      "known",
+      "fact",
+      "known",
+      "fact",
+      "term",
+      "fact",
+      "link"
+     ],
+     "screen": "Duniya ka nakshaa: Karka aur Makar rekha ke beech ki garam patti roshan, usme Bharat; sookhi, tapti zameen par makka, jowar aur ganne ke khet; alag kone mein gehun, chawal aur sem. Ek patti ki sateh par stomatal pores aadhe band, bahar se CO₂ ke teer kam andar jaate. Phir chaar moti wala OAA, label 'C₄ = OAA ke 4 carbon, 4 CO₂ nahi'; OAA se sugar ki taraf teer par kaata nishaan, aur Calvin cycle ka gol chakkar 'main biosynthetic pathway'; bio = jeevan, synthetic = banana.",
+     "terms": [
+      {
+       "term": "dry tropical regions",
+       "meaning": "Garam aur sookhe ilaake; tropical = Karka aur Makar rekha ke beech ki garam patti, dry = jahan paani kam ho."
+      },
+      {
+       "term": "biosynthetic pathway",
+       "meaning": "Jeev ke apne molecule banane ka raasta; bio = jeevan, synthetic = banana; C₄ mein bhi yeh Calvin cycle hai."
+      }
+     ],
+     "outside_book": "Tropical ka matlab Karka aur Makar rekha ke beech ki garam patti, Bharat ka bada hissa isme; garmi mein stomatal pores kam khulne se patti mein CO₂ kam pahunchti hai; makka, jowar, ganna C₄ aur gehun, chawal, sem C₃; C₄ ka 4 OAA ke carbon ginta hai, CO₂ nahi.",
+     "prepares": [
+      "p022-i10"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8"
+     ]
+    },
+    {
+     "id": "11.8-k3",
      "kind": "explain",
      "teaches": [
       "p015-i12"
@@ -15440,39 +16083,67 @@
       "11.7.2-k3"
      ],
      "says": [
-      "C₄ plants ki paanch khas baatein jodo: special leaf anatomy, higher-temperature tolerance, high light intensities par achchha response, photorespiration ka practically absent hona, aur greater biomass productivity.",
-      "Leaf anatomy leaf ke andar tissues aur cells ka arrangement hai.",
-      "Photorespiration RuBisCO ki O₂ wali activity se shuru hone wala route hai, jisme fixed carbon aur energy ka loss hota hai; iska detail agle heading mein kholenge.",
-      "RuBisCO ki CO₂ aur O₂, dono wali activities hum pehle pehchaan chuke hain.",
-      "Productivity of biomass ka matlab fixed time mein naya plant material banne ki rate hai.",
-      "Photorespiration ko C₄ plants mein absent kyun maana jaata hai?",
-      "Dekho, inka carbon-delivery system RuBisCO ke paas CO₂ badhata hai, jisse photorespiration bahut strongly suppress hoti hai.",
-      "Pehle anatomy samjhenge, phir delivery route se in features ka connection jodenge."
+      "Chalo, C₄ paudhe paanch baaton mein khaas hain, aur paanchon ko ek-ek karke gin lete hain.",
+      "Pehli baat unki patti ke andar hai. Patti ko kaat kar dekho, toh C₄ ki andar ki banawat C₃ se alag dikhti hai.",
+      "Anatomy shabd ka matlab hi hai kaat kar andar dekhna. Isliye patti ki andar ki banawat ko leaf anatomy kehte hain.",
+      "Doosri baat: C₄ paudhe zyada garmi sah lete hain, jahan kai C₃ paudhon ka kaam dheema pad jaata hai.",
+      "Teesri baat: tez roshni, yaani high light intensities, milne par C₄ paudhe aur achha kaam karte hain.",
+      "Ab chauthi baat ke liye yaad karo: RuBisCO RuBP par CO₂ ki jagah kabhi-kabhi O₂ bhi jod deta hai.",
+      "Jab RuBisCO O₂ jodta hai, toh roshni mein ek naya raasta chal padta hai. Usme paudhe ka bana-banaya carbon aur energy bekaar jaate hain.",
+      "Isi raaste ko photorespiration kehte hain: photo yaani roshni, aur respiration yaani saans. Naam aisa isliye, kyunki yeh roshni mein chalta hai aur O₂ leta hai.",
+      "Chauthi baat yeh hai ki C₄ paudhon mein photorespiration nahi hota. Yeh kaise rukta hai, yeh hum agle hisse mein dekhenge.",
+      "Paanchvi baat ke liye ek shabd jaan lo: biomass. Biomass yaani paudhe ka bana hua saara jeevit maal: patti, tana, jad aur daane.",
+      "Ek tay samay mein paudha kitna naya biomass banata hai, ise productivity of biomass kehte hain.",
+      "Toh paanchvi baat: C₄ paudhon ki productivity of biomass zyada hoti hai, yaani woh kam samay mein zyada maal bana lete hain.",
+      "Isiliye ganne aur makke ke khet kuch hi mahinon mein itne oonche aur ghane ho jaate hain.",
+      "Inhe hum ek-ek karke samjhenge. Aaj patti ki banawat aur CO₂ ka naya chakkar, photorespiration agli baar, aur garmi aur roshni wali baatein aage."
      ],
-     "screen": "Maize leaf ke paas paanch features: internal tissue ring, warmth, strong light, suppressed photorespiration aur biomass gain.",
+     "roles": [
+      "fact",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "known",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "link"
+     ],
+     "screen": "Ek makke ke paudhe ke paas paanch khaane baari-baari khulte: 1 patti kaat kar andar ki banawat (leaf anatomy: kaat kar dekhna), 2 thermometer mein oonchi garmi, 3 tez dhoop (high light intensities), 4 RuBisCO par CO₂ ki jagah O₂ judta, label 'photorespiration = photo + respiration', aur C₄ ke saath us par kaata nishaan, 5 tarazu par patti, tana, jad aur daane: 'productivity of biomass'. Ganne ka ghana, ooncha khet. Aakhir mein teen teer: aaj, agli baar, aage.",
      "terms": [
       {
        "term": "leaf anatomy",
-       "meaning": "Leaf ke andar tissues aur cells ki banawat aur arrangement."
+       "meaning": "Patti ko kaat kar dekhi gayi uski andar ki banawat; anatomy = kaat kar andar dekhna."
       },
       {
        "term": "photorespiration",
-       "meaning": "RuBisCO ki O₂ wali activity se shuru carbon aur energy kharch karne wala route."
+       "meaning": "Roshni mein chalne wala raasta jo RuBisCO ke CO₂ ki jagah O₂ jodne se shuru hota hai, aur jisme bana carbon aur energy bekaar jaate hain; photo = roshni, respiration = saans."
       },
       {
        "term": "productivity of biomass",
-       "meaning": "Ek fixed time mein naye plant material ke production ki rate."
+       "meaning": "Ek tay samay mein paudha kitna naya jeevit maal (biomass) banata hai."
       }
      ],
-     "outside_book": "",
-     "prepares": [
-      "p021-i16"
-     ],
+     "outside_book": "Anatomy ka arth kaat kar andar dekhna; photorespiration ke naam ke hisse photo + respiration; ganne aur makke ki tez badhat.",
+     "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "NCERT ka shabd 'lack photorespiration' rakha gaya hai; C₄ mein yeh kyun nahi hota (RuBisCO ke paas zyada CO₂), yeh 11.9 mein aata hai, isliye yahan sirf beej.",
+     "uses": [
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15"
+     ]
     },
     {
-     "id": "11.8-k3",
+     "id": "11.8-k4",
      "kind": "activity",
      "teaches": [
       "p015-i13"
@@ -15481,180 +16152,267 @@
       "11.3-k3"
      ],
      "says": [
-      "Teacher-prepared vertical sections mein ek C₃ leaf aur ek C₄ maize leaf ko microscope se compare karo.",
-      "Vertical section leaf ki upper se lower surface tak thickness ko expose karne wala thin cut hai.",
-      "Mesophyll wahi internal photosynthetic tissue hai, jise hum pehle locate kar chuke hain.",
-      "Kya dono leaves mein mesophyll ka arrangement aur veins ke aas-paas ke cells ek jaise hain?",
-      "Dekho, maize mein vein ke around prominent large-cell ring dikhti hai, aur uske baahar mesophyll arranged hota hai.",
-      "C₃ reference section mein yahi characteristic C₄ ring organisation nahi milti.",
-      "Mesophyll ke layers bhi compare karo, lekin har C₃ leaf mein ek jaisi layer differentiation maan lena sahi nahi hai."
+      "Chalo, ab pehli baat, patti ki banawat, khud dekh kar samajhte hain.",
+      "Ek C₃ patti lo, jaise sem ki, aur ek C₄ patti, jaise makke ki.",
+      "Dono ko upar se neeche khada kaat kar, kheere ki phaank jaisi bahut patli phaank banao.",
+      "Aisi khadi kaati gayi patli phaankon ko vertical sections kehte hain; vertical yaani khada.",
+      "Phaank patli isliye chahiye, kyunki microscope ki roshni uske aar-paar jaa sake, tabhi andar ke cells dikhte hain.",
+      "Yaad karo, patti ke upar aur neeche epidermis ki patli parat hoti hai, aur beech mein hara mesophyll.",
+      "Patti mein nasein bhi hoti hain, aur har nas mein naliyon ke gatthe hote hain.",
+      "Inhe vascular bundles kehte hain: vascular yaani naliyon wala, aur bundle yaani gattha.",
+      "In naliyon mein xylem jad se paani laata hai, aur phloem patti mein bani sugar ko baaki paudhe tak le jaata hai.",
+      "Ab dono phaankon ko microscope mein saath rakho, aur dhyan se dekho.",
+      "Kya dono mein ek hi tarah ka mesophyll hai? Kya vascular bundle ke chaaron taraf ke cells bhi ek jaise hain?",
+      "Vascular bundle ke paas ke cells dono mein alag hain, aur mesophyll ki banawat bhi alag hai.",
+      "Dekho, sem ki patti mein mesophyll do tarah ka hai. Upar khade, lambe cells ki ek kasi parat hai, aur neeche dheele cells, jinke beech khaali jagah hai.",
+      "Wahan nas ke aas-paas ke cells chhote aur halke hain, aur unme chloroplast kam hain.",
+      "Makke ki patti mein mesophyll ke cells nas ke chaaron taraf ek ghere mein lage hain.",
+      "Aur nas se bilkul sat kar bade, gaadhe hare cells ka ek aur ghera hai.",
+      "Yaad rakho, har C₃ patti sem jaisi nahi hoti. Gehun aur chawal ki pattiyon mein mesophyll ek hi tarah ka hota hai.",
+      "Par nas ke paas ka woh bada, hara ghera hi C₄ patti ki asli pehchaan hai."
      ],
-     "screen": "Side-by-side realistic microscopic C₃ reference aur maize vertical sections; vein-surrounding cells aur outer mesophyll highlighted.",
+     "roles": [
+      "plain",
+      "plain",
+      "plain",
+      "term",
+      "why",
+      "known",
+      "known",
+      "term",
+      "known",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "link"
+     ],
+     "screen": "Do pattiyan: sem (C₃) aur makka (C₄); dono ko khada kaat kar kheere jaisi patli phaank, label 'vertical sections'; microscope ki roshni phaank ke aar-paar. Phir dono phaank saath-saath: upar-neeche epidermis, beech mein mesophyll, beech-beech mein nas ke gol gatthe (vascular bundles: xylem neela, phloem narangi). Sem mein upar khade lambe cells ki parat, neeche dheele cells aur khaali jagah, nas ke paas chhote halke cells; makke mein nas ke chaaron taraf bade, gaadhe hare cells ka ghera aur uske bahar ghere mein lage mesophyll cells. Kone mein gehun ki patti ka ek-saar mesophyll.",
      "terms": [
       {
        "term": "vertical sections",
-       "meaning": "Leaf ki upper se lower surface tak thickness dikhane wale thin cuts."
-      }
-     ],
-     "outside_book": "C₃ leaves mein mesophyll differentiation ki variation ko clarify kiya.",
-     "prepares": [
-      "p022-i12"
-     ],
-     "answer": "Maize section mein characteristic prominent sheath ring aur surrounding mesophyll organisation milti hai; har C₃ leaf ka mesophyll identical nahi hota.",
-     "watch_out": "Ek reference C₃ section ki layering ko sabhi C₃ species ka compulsory pattern na maano."
-    },
-    {
-     "id": "11.8-k4",
-     "kind": "analogy",
-     "teaches": [
-      "p015-i14"
-     ],
-     "recalls": [],
-     "says": [
-      "Socho, ek central stand ke chaaron taraf flowers ki wreath, yaani gol maala, lagi hai.",
-      "Har flower central stand ko gherne wale ring ka hissa hai; isi surrounding arrangement ko leaf mein pehchaano.",
-      "Vascular bundles leaf ki veins ke andar water aur food transport karne wale xylem–phloem groups hain.",
-      "In bundles ko gherne wale cells bundle sheath cells kehlaate hain.",
-      "Typical C₄ leaf mein particularly large sheath cells ka wreath-like arrangement Kranz anatomy kehlaata hai; Kranz ka meaning wreath hai.",
-      "Yahaan central stand vascular bundle hai, aur flower-ring large bundle sheath cells hain.",
-      "Kranz naam leaf ke baahari shape ko kyun nahi batata?",
-      "Dekho, naam internal cells ki bundle ko gherne wali arrangement se aaya hai, poori leaf ki outline se nahi."
-     ],
-     "screen": "Circular flower wreath ke saath realistic maize vein cross-section; centre vascular bundle aur surrounding large bundle sheath cells matched.",
-     "terms": [
+       "meaning": "Patti ko upar se neeche, khada kaat kar banayi patli phaankein, jinme andar ki banawat microscope mein dikhe; vertical = khada."
+      },
       {
        "term": "vascular bundles",
-       "meaning": "Xylem aur phloem ke transport groups jo leaf veins ke andar hote hain."
-      },
-      {
-       "term": "bundle sheath cells",
-       "meaning": "Vascular bundle ko chaaron taraf gherne wale cells."
-      },
-      {
-       "term": "Kranz anatomy",
-       "meaning": "Typical C₄ leaf mein vascular bundle ke around large sheath cells ki wreath-like organisation."
+       "meaning": "Patti ki nason mein naliyon (xylem aur phloem) ke gatthe; vascular = naliyon wala, bundle = gattha."
       }
      ],
-     "outside_book": "Xylem–phloem ka basic transport role prerequisite ke roop mein khola.",
+     "outside_book": "Sem (C₃) ki patti mein upar khade lambe cells ki kasi parat aur neeche dheele cells; gehun aur chawal ki C₃ pattiyon mein mesophyll ek hi tarah ka; xylem aur phloem ka kaam; phaank patli kyun.",
      "prepares": [
-      "p021-i15",
       "p022-i12"
      ],
-     "answer": "Central stand vascular bundle hai; flower wreath surrounding large bundle sheath cells ka spatial arrangement hai.",
-     "watch_out": "Wreath sirf arrangement samjhati hai; bundle sheath cells flowers nahi hain aur unke biochemical functions analogy se explain nahi hote."
+     "answer": "C₃ (sem) mein mesophyll do tarah ka aur nas ke paas chhote, halke cells; C₄ (makka) mein mesophyll nas ke chaaron taraf ghere mein, aur nas se sate bade, gaadhe hare cells ka ek aur ghera.",
+     "watch_out": "Har C₃ patti sem jaisi do tarah ke mesophyll wali nahi hoti (gehun, chawal mein ek hi tarah ka); asli pehchaan nas ke paas ka bada hara ghera hai.",
+     "uses": [
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f24"
+     ]
     },
     {
      "id": "11.8-k5",
      "kind": "explain",
      "teaches": [
-      "p015-i15"
+      "p015-i14"
      ],
-     "recalls": [
-      "11.3-k6"
-     ],
+     "recalls": [],
      "says": [
-      "Bundle sheath ki ring mein several layers ho sakti hain, lekin multiple layers compulsory nahi hain.",
-      "In cells mein numerous chloroplasts, thick walls aur cells ke beech intercellular spaces ki absence khas features hain.",
-      "Intercellular spaces neighbouring cells ke beech ki khaali jagahen hain.",
-      "Walls ko impervious to gaseous exchange kehte hain, yaani gases ka freely aar-paar jaana strongly restricted hota hai.",
-      "Gas escape restrict karna useful kyun hoga?",
-      "Dekho, sheath ke andar delivered CO₂ retain hogi, aur numerous chloroplasts ke stromal reactions us carbon ko use kar sakenge.",
-      "Chloroplast stroma ka sugar-making role hum pehle samajh chuke hain."
+      "Toh C₄ patti mein vascular bundles ke chaaron taraf khaas taur par bade cells hote hain.",
+      "Socho, yeh cells nas ke gatthe ko aise lapete rehte hain, jaise talwar ko uski myaan lapete rehti hai.",
+      "Angrezi mein aisi myaan ya khol ko sheath kehte hain. Isliye bundle ko lapetne wale in cells ko bundle sheath cells kehte hain.",
+      "C₄ paudhon mein yahi bundle sheath cells khaas taur par bade aur hare hote hain.",
+      "Ab is phaank ko dhyan se dekho. Beech mein nas hai, uske chaaron taraf bade cells ka ek gol ghera, aur uske bahar mesophyll ka doosra ghera.",
+      "Yeh bilkul phoolon ke gol haar jaisa lagta hai, jo beech ki kisi cheez ke chaaron taraf lipta ho.",
+      "German bhasha mein aise gol haar ko Kranz kehte hain. Isliye aisi patti ki banawat ko Kranz anatomy kehte hain.",
+      "Kranz ka matlab hai wreath, yaani phoolon ka gol haar; yeh naam cells ke ghere mein lage hone ko dikhata hai.",
+      "Toh agar kisi patti ki phaank mein aisa haar dikhe, toh aap kya samjhoge?",
+      "Aisa haar dikhe, toh samjho ki patti C₄ paudhe ki hai, kyunki C₃ pattiyon mein aisa haar nahi hota.",
+      "Ab dekhte hain ki in bundle sheath cells mein aisa khaas kya hai."
      ],
-     "screen": "Wahi realistic maize section enlarged: tightly packed sheath cells, many chloroplasts, thick walls aur restricted outward CO₂ arrows.",
+     "roles": [
+      "plain",
+      "picture",
+      "term",
+      "fact",
+      "picture",
+      "picture",
+      "term",
+      "fact",
+      "ask",
+      "answer",
+      "link"
+     ],
+     "screen": "Makke ki patti ki phaank paas se: beech mein nas (vascular bundles), uske chaaron taraf bade, gaadhe hare cells; kone mein talwar aur uski myaan, label 'sheath = khol'. Phir upar se dekha gol nazaara: beech mein nas, uske chaaron taraf bundle sheath cells ka ghera, bahar mesophyll ka doosra ghera; saath mein phoolon ka gol haar (wreath), label 'Kranz = wreath'. Ek sem ki phaank jisme aisa haar nahi.",
      "terms": [
       {
-       "term": "intercellular spaces",
-       "meaning": "Paas ke cells ke beech ki khaali jagahen."
+       "term": "bundle sheath cells",
+       "meaning": "Vascular bundle ko chaaron taraf se lapetne wale cells; sheath = khol ya myaan; C₄ mein yeh bade aur hare hote hain."
       },
       {
-       "term": "impervious to gaseous exchange",
-       "meaning": "Gases ke freely cross karne ko strongly restrict karne wala."
+       "term": "Kranz anatomy",
+       "meaning": "Nas ke chaaron taraf bade bundle sheath cells ka ghera aur uske bahar mesophyll ka ghera; Kranz = wreath, phoolon ka gol haar."
       }
      ],
-     "outside_book": "",
+     "outside_book": "Sheath ka arth myaan ya khol (talwar ki myaan); Kranz German shabd.",
      "prepares": [
       "p021-i15",
       "p022-i12"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26"
+     ]
     },
     {
      "id": "11.8-k6",
-     "kind": "example",
+     "kind": "explain",
      "teaches": [
-      "p015-i16"
+      "p015-i15"
      ],
      "recalls": [
       "11.3-k3"
      ],
      "says": [
-      "Ab maize aur sorghum ke teacher-prepared thin leaf sections mein Kranz anatomy identify karo.",
-      "Pehle vascular bundle locate karo, phir uske around large chloroplast-rich sheath aur baahar mesophyll cells trace karo.",
-      "Mesophyll cells wahi leaf ke internal photosynthetic tissue ke cells hain, jinhe hum pehle pehchaan chuke hain.",
-      "Sorghum ke section mein bhi kya isi organisation ko dhoondhoge?",
-      "Dekho, dono named C₄ examples mein bundle, surrounding specialised sheath aur outer mesophyll ka relationship match karna hai.",
-      "Result sirf green cells dekhna nahi, balki unki organised positions pehchaanana hai."
+      "Bundle sheath cells nas ke chaaron taraf ek parat mein bhi ho sakte hain, aur kai, yaani several, paraton mein bhi.",
+      "Par paraten kitni bhi hon, inki teen baatein hamesha dekhne layak hain.",
+      "Pehli baat: inme bahut saare chloroplast hote hain, isliye yeh gaadhe hare dikhte hain.",
+      "Doosri baat: inki deewaarein moti hoti hain.",
+      "Yaad karo, gas hamesha wahan se failti hai jahan woh zyada ho, wahan ki taraf jahan woh kam ho.",
+      "Aam patti mein CO₂ isi tarah cells ki deewaar ke aar-paar andar chali jaati hai.",
+      "Par bundle sheath ki moti deewaar gas ko aar-paar jaane hi nahi deti.",
+      "Gason ka aana-jaana gaseous exchange hai. Jo deewaar ise rok de, use impervious to gaseous exchange kehte hain: im yaani nahi, pervious yaani paar jaane dene wali.",
+      "Teesri baat: in cells ke beech koi khaali jagah nahi hoti.",
+      "Aapne abhi sem ki patti mein dekha tha ki neeche ke dheele cells ke beech khaali jagah thi, jisme hawa rehti hai.",
+      "Cells ke beech ki aisi khaali jagah ko intercellular spaces kehte hain: inter yaani beech, cellular yaani cells ka.",
+      "Bundle sheath mein intercellular spaces hote hi nahi; yahan cells ek-doosre se kaske sate rehte hain.",
+      "Ab teeno baatein jod kar dekho: bahut chloroplast, band deewaar, aur beech mein koi hawa nahi.",
+      "Bahut chloroplast ka matlab hai ki yahan sugar banane ka bada kaam hona hai, aur iske liye CO₂ chahiye.",
+      "Ek clue yaad rakho: hawa ki CO₂ pehle bahar ke mesophyll cells tak hi pahunchti hai.",
+      "Ruko, pehle khud socho: jis cell ki deewaar gas ko aar-paar jaane hi nahi deti, uske andar CO₂ pahunchegi kaise?",
+      "Aapne socha hoga ki bahar ke cells hi CO₂ ko kisi aur roop mein andar bhejte honge; bilkul yahi hota hai.",
+      "Mesophyll CO₂ ko ek ghule hue acid mein baandh kar andar bhejta hai. Andar pahunch kar woh CO₂ phir alag ho jaati hai.",
+      "Ab band deewaar ka fayda dekho: andar aayi CO₂ bahar nikal hi nahi paati, isliye wahin jama hoti jaati hai.",
+      "Jaise band pressure cooker mein bhaap bahar nahi nikalti, aur andar badhti jaati hai.",
+      "Yeh acid kaun sa hai aur poora chakkar kaise ghoomta hai, yeh hum thodi der mein kholenge."
      ],
-     "screen": "Maize aur sorghum prepared sections; har sample mein vascular bundle → bundle sheath → mesophyll ke nested highlights.",
-     "terms": [],
-     "outside_book": "",
+     "roles": [
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "known",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "known",
+      "term",
+      "fact",
+      "plain",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "picture",
+      "link"
+     ],
+     "screen": "Bundle sheath cells paas se: kahin ek parat, kahin do-teen paraten (several); har cell mein bhare hare chloroplast; moti deewaar par CO₂ ke teer takra kar laut jaate, label 'impervious to gaseous exchange: im = nahi, pervious = paar jaane dene wala'. Sem ke dheele cells ke beech khaali jagah mein hawa (intercellular spaces), aur bundle sheath ke kaske sate cells jinke beech koi jagah nahi. Phir sawaal ka dabba 'band deewaar ke andar CO₂ kaise?' ke saath '?' aur chhoti ghadi (teen second ruk); clue: hawa ki CO₂ pehle mesophyll tak. Mesophyll se ek band 'acid' ka dabba andar jaata, andar khulta, CO₂ nikal kar wahin ghoomti aur jama hoti; kone mein band pressure cooker.",
+     "terms": [
+      {
+       "term": "impervious to gaseous exchange",
+       "meaning": "Jisme se gas aar-paar aa-ja na sake; im = nahi, pervious = paar jaane dene wala, gaseous exchange = gason ka aana-jaana."
+      },
+      {
+       "term": "intercellular spaces",
+       "meaning": "Cells ke beech ki khaali jagah; inter = beech, cellular = cells ki."
+      }
+     ],
+     "outside_book": "Diffusion pichhle hisson se yaad; band deewaar aur beech mein khaali jagah na hone se andar chhodi gayi CO₂ bahar nahi nikalti aur jama hoti hai (pressure cooker ki misaal).",
      "prepares": [
       "p021-i15",
       "p022-i12"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f27",
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33"
+     ]
     },
     {
      "id": "11.8-k7",
      "kind": "activity",
      "teaches": [
+      "p015-i16",
       "p015-i17"
      ],
      "recalls": [],
      "says": [
-      "Ab aas-paas ki diverse plant species ki leaves collect karke labels lagao, aur teacher se unke thin vertical sections prepare karwao.",
-      "Microscope mein har section ka vascular bundle, sheath ke cells aur mesophyll distribution record karo.",
-      "Observation sheet mein maize aur sorghum ko characteristic Kranz organisation wale samples ke roop mein rakho.",
-      "Kya kisi bhi bundle sheath ka milna C₄ hone ka proof hai?",
-      "Dekho, C₃ leaves mein bhi bundle sheath ho sakti hai; characteristic large, chloroplast-rich Kranz organisation ko pehchaanana zaroori hai.",
-      "Sirf external leaf shape ya plant ka garam jagah ugna pathway establish nahi karta; internal organisation zyada informative evidence deti hai."
+      "Yeh sab aap khud bhi dekh sakte ho.",
+      "Kisi C₄ paudhe, makka, yaani maize, ya jowar, yaani sorghum, ki patti ka section kaato aur microscope mein dekho.",
+      "Usme Kranz anatomy ka haar saaf dikhega, aur yeh bhi ki mesophyll cells kahan-kahan bikhre hain.",
+      "Phir apne aas-paas ke alag-alag paudhon ki pattiyan ikattha karo: ghaas, gehun, sem, makka, jo bhi mile.",
+      "Har patti ke vertical sections kaat kar microscope mein vascular bundles ke chaaron taraf bundle sheath dhoondho.",
+      "Jis patti mein yeh bundle sheath bada aur hara ghera banaye, woh C₄ paudha hai; isse C₄ paudhe pehchaane ja sakte hain.",
+      "Ek baareek baat yaad rakho: patla-sa bundle sheath kai C₃ pattiyon mein bhi hota hai. Par uske cells chhote aur kam hare hote hain.",
+      "Isliye C₄ ki pehchaan sirf bundle sheath hone se nahi, uske bade, chloroplast se bhare Kranz ghere se hoti hai.",
+      "Ab socho, kya kisi paudhe ko bahar se dekh kar bata sakte ho ki woh C₃ hai ya C₄?",
+      "Bahar se dekh kar pakka nahi bata sakte, kyunki asli farq patti ke andar ki banawat aur andar ke kaam mein hai.",
+      "Haan, andar ki banawat, yaani Kranz anatomy, dekh kar zaroor bataya ja sakta hai."
      ],
-     "screen": "Filled observation sheet: maize—Kranz; sorghum—Kranz; reference C₃ section—characteristic Kranz absent; saath corresponding tissue micrographs.",
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "fact"
+     ],
+     "screen": "Microscope ke neeche makke (maize) aur jowar (sorghum) ki phaank: nas, uske chaaron taraf bade hare cells ka haar, bahar bikhre mesophyll cells. Phir mez par ghaas, gehun, sem aur makke ki pattiyan, har ek ki phaank; jinme bada hara ghera, un par 'C₄', baaki par 'C₃'. Ek C₃ phaank mein patla, halka bundle sheath. Aakhir mein do paudhe bahar se ek jaise, beech mein '?', aur andar ki phaank dikhte hi jawab.",
      "terms": [],
-     "outside_book": "C₃ plants mein bhi bundle sheath ho sakne ki clarification di.",
+     "outside_book": "C₃ pattiyon mein bhi patla bundle sheath hota hai; asli pehchaan bade, chloroplast se bhare Kranz ghere se; bahar se dekh kar C₃ ya C₄ nahi bata sakte (exercise 1 aur 2).",
      "prepares": [
       "p021-i14",
       "p021-i15",
       "p022-i12"
      ],
-     "answer": "Sections mein specialised Kranz arrangement compare karna hai; sheath ki simple presence ya external morphology decisive nahi hai.",
-     "watch_out": "Har vein-surrounding sheath ko Kranz kehne se C₃ leaves ko bhi galti se C₄ classify kar doge."
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f34",
+      "f35",
+      "f36"
+     ]
     },
     {
      "id": "11.8-k8",
-     "kind": "real_world",
-     "teaches": [],
-     "recalls": [],
-     "says": [
-      "Bazaar ka bhutta maize crop se aata hai, aur jowar ki roti sorghum ke grain se banti hai.",
-      "In dono food crops ki leaves mein yahi microscopic organisation carbon delivery support karti hai.",
-      "Higher-temperature tolerance aur strong-light performance inki farming se jude physiological features hain.",
-      "Kya in crops ko har environment mein sabse zyada yield milegi?",
-      "Dekho, actual harvest paani, light aur doosri growing conditions par bhi depend karta hai, isliye C₄ adaptation universal yield guarantee nahi hai."
-     ],
-     "screen": "Bhutta aur jowar ki roti ke saath maize aur sorghum fields; crop leaves se Kranz tissue ka connection.",
-     "terms": [],
-     "outside_book": "Food connections aur C₄ advantage ko universal yield guarantee se alag kiya.",
-     "prepares": [],
-     "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "11.8-k9",
-     "kind": "overview",
+     "kind": "explain",
      "teaches": [
       "p016-i1"
      ],
@@ -15662,116 +16420,222 @@
       "11.7.2-k5"
      ],
      "says": [
-      "Ab Figure 11.9 ka Hatch and Slack Pathway chaar steps mein follow karenge: initial fixation, four-carbon compound ki delivery aur CO₂ release, three-carbon return, aur acceptor renewal.",
-      "Hatch and Slack Pathway C₄ carbon-capture aur delivery route ka doosra naam hai.",
-      "Yeh cyclic process hai, kyunki starting acceptor dobara available hota hai; acceptor renewal ka logic Calvin cycle mein bhi dekha tha.",
-      "Dono cycles ka acceptor kya same hoga?",
-      "Dekho, Calvin cycle ka acceptor RuBP tha, lekin is initial delivery cycle ka acceptor ab alag pehchaanenge."
+      "Ab doosra hissa: woh chhota chakkar, jo CO₂ ko bahar ke cells se andar ke cells tak le jaata hai.",
+      "Is raaste ko do vaigyanikon, Marshall Hatch aur Roger Slack, ne 1966 mein Australia mein ganne ki pattiyon par kaam karke samjhaya.",
+      "Isliye ise Hatch and Slack Pathway kehte hain, yaani Hatch aur Slack ka raasta.",
+      "Yaad karo, Calvin cycle mein CO₂ pakadne wala RuBP chakkar ke aakhir mein phir ban jaata tha.",
+      "Is naye raaste mein bhi CO₂ pakadne wala molecule aakhir mein wapas ban jaata hai.",
+      "Jo kram aise ghoom kar wahin lautta hai, use cyclic process kehte hain. Toh Hatch and Slack Pathway bhi ek cyclic process hai.",
+      "Isliye yeh chakkar din bhar chal sakta hai: jo molecule kaam mein laga, wahi phir taiyaar ho jaata hai.",
+      "Chalo, ise kadam-dar-kadam ginte hain. Kadam chaar hain: CO₂ ko pakadna, use andar pahunchana, andar chhodna, aur pakadne wale ko wapas taiyaar karna.",
+      "Is chakkar ko ek madhumakhi ki tarah socho.",
+      "Madhumakhi phoolon par jaati hai, unka ras pet mein bhar leti hai, aur use chhatte tak le jaati hai.",
+      "Phoolon par shahad nahi banta; shahad chhatte ke andar banta hai.",
+      "Ras udel kar khaali madhumakhi phir phoolon ki taraf ud jaati hai, aur yeh chakkar din bhar chalta hai.",
+      "Bahut si madhumakhiyan ek hi chhatte mein ras laati hain, isliye chhatte mein ras jama hota jaata hai.",
+      "Toh samjho: bahar ke mesophyll cells phool hain, andar ke bundle sheath cells chhatta, hawa ki CO₂ ras, aur sugar shahad.",
+      "Ab dekho ki is chakkar ki madhumakhi asal mein kaun hai."
      ],
-     "screen": "Realistic adjacent mesophyll aur bundle sheath cell cutaways; chaar numbered steps: fixation, delivery/release, return, renewal.",
+     "roles": [
+      "plain",
+      "fact",
+      "term",
+      "known",
+      "plain",
+      "term",
+      "why",
+      "plain",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "link"
+     ],
+     "screen": "Do cells ka saada chitra: upar mesophyll, neeche bundle sheath; CO₂ upar se neeche jaati, aur ek teer wapas upar. Naam 'Hatch and Slack Pathway' aur '1966, Australia, ganna'. Calvin cycle ka chhota gol chakkar jisme RuBP wapas, aur naye chakkar mein bhi wapas aata molecule, label 'cyclic process'. Chaar khaane: 1 pakadna, 2 andar pahunchana, 3 andar chhodna, 4 wapas taiyaar. Phir madhumakhi: phoolon se ras pet mein, chhatte tak udna, ras udelna, khaali lautna; bahut si madhumakhiyan, chhatte mein ras jama; jod: phool = mesophyll, chhatta = bundle sheath, ras = CO₂, shahad = sugar.",
      "terms": [
       {
        "term": "Hatch and Slack Pathway",
-       "meaning": "C₄ plants ka initial carbon-capture, delivery aur acceptor-renewal route."
+       "meaning": "C₄ paudhon ka CO₂ pakad kar bundle sheath tak pahunchane aur pakadne wale molecule ko phir banane ka chakkar; khojne wale Hatch aur Slack ke naam par."
       },
       {
        "term": "cyclic process",
-       "meaning": "Aisa connected reaction route jisme starting working component dobara milta hai."
+       "meaning": "Aisa kram jo ghoom kar wahin lautta hai, jahan shuruaat wala molecule phir ban jaata hai."
       }
      ],
-     "outside_book": "",
+     "outside_book": "Marshall Hatch aur Roger Slack, 1966, Australia, ganne ki pattiyon par kaam; chaar kadam ki ginti; madhumakhi aur chhatte ki misaal.",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "Madhumakhi sirf picture hai: yahan koi udta nahi; malic acid jaise ghule molecule plasmodesmata se khisakte hain, aur 'madhumakhi' khud badalti rehti hai (PEP, phir OAA, phir malic acid, phir teen carbon wala molecule, phir PEP). Chhatte mein ras se hi shahad banta hai, par bundle sheath mein chhodi gayi CO₂ ko RuBisCO dobara pakadta hai.",
+     "uses": [
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41"
+     ]
     },
     {
-     "id": "11.8-k10",
+     "id": "11.8-k9",
      "kind": "explain",
      "teaches": [
       "p016-i2"
      ],
      "recalls": [
-      "11.7-k8",
-      "11.7.2-k3"
+      "11.7.2-k3",
+      "11.7.1-k2"
      ],
      "says": [
-      "Mesophyll mein primary acceptor phosphoenol pyruvate, ya PEP, three-carbon molecule hai.",
-      "PEP carboxylase, ya PEPcase, initial carbon fixation catalyse karta hai, aur four-carbon OAA banta hai.",
-      "OAA wahi pehle khola oxaloacetic acid hai; carbon ledger three plus one equals four hai.",
-      "Figure mein incoming inorganic carbon HCO₃⁻, bicarbonate, ke roop mein dikhta hai; PEPcase isi form ko use karta hai.",
-      "Is typical C₄ arrangement ke mesophyll cells mein PEPcase hai, lekin RuBisCO nahi hai.",
-      "Aksar log sochte hain ki C₄ ka primary acceptor four-carbon hoga, par asal mein PEP three-carbon acceptor aur OAA four-carbon product hai.",
-      "Acceptor aur enzyme ko alag kyun rakhna hai?",
-      "Dekho, PEP carbon skeleton receive karta hai, jabki PEPcase reaction catalyse karta hai; enzyme ko three-carbon acceptor kehna galat hoga."
+      "Yaad karo, C₃ paudhon mein CO₂ ko pakadne wala RuBP hai, paanch carbon wala, aur use pakadne ka enzyme RuBisCO.",
+      "Enzyme woh protein hai jo reaction ko tez karata hai aur khud nahi badalta.",
+      "Ab dekho, C₄ patti mein CO₂ sabse pehle bahar ke mesophyll cells mein pakdi jaati hai.",
+      "Wahan use pakadne wala molecule RuBP nahi, balki ek doosra, chhota molecule hai.",
+      "Iska naam hai phosphoenol pyruvate, aur chhote mein PEP. Isme sirf teen carbon hote hain.",
+      "Naam ke hisse dekho: phospho yaani us par ek phosphate laga hai. Aur pyruvate yaani teen carbon wale pyruvic acid ka roop.",
+      "Yahi PEP is raaste ka primary CO₂ acceptor hai, yaani CO₂ ko sabse pehle lene wala.",
+      "Is pakad ko bhi ek enzyme tez karta hai, aur uska naam bhi kaam batata hai: PEP par carboxylation karne wala.",
+      "Isliye ise PEP carboxylase kehte hain, aur chhote mein PEPcase.",
+      "Aksar bachche PEP aur PEPcase mein uljh jaate hain. Asal mein PEP woh molecule hai jo CO₂ pakadta hai, aur PEPcase woh enzyme jo yeh pakad tez karta hai.",
+      "Ab ginti dekho: teen carbon ke PEP mein CO₂ ka ek carbon judta hai, toh chaar carbon ka molecule banta hai. Yeh wahi chaar carbon wala OAA hai.",
+      "Matlab C₄ acid, yaani OAA, mesophyll cells mein hi banta hai.",
+      "Ab ek baat khaas dhyan se yaad rakho, kyunki exam mein yeh baar-baar poochhi jaati hai.",
+      "Samjho, C₄ ke mesophyll cells mein RuBisCO enzyme hota hi nahi.",
+      "Toh mesophyll mein pakdi gayi CO₂ se wahin sugar kyun nahi ban sakti?",
+      "Mesophyll mein sugar isliye nahi ban sakti, kyunki Calvin cycle ka pehla kadam RuBisCO ke bina chal hi nahi sakta.",
+      "Bilkul madhumakhi ki tarah, jo phool par ras to bhar leti hai, par shahad wahan nahi bana sakti.",
+      "Isliye pakdi hui CO₂ ko aage bhejna hi padta hai."
      ],
-     "screen": "Wahi mesophyll cutaway: atmospheric CO₂ se HCO₃⁻, phir PEP ke three carbon beads mein one carbon add hokar OAA four beads; PEPcase label.",
+     "roles": [
+      "known",
+      "known",
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "plain",
+      "term",
+      "galat",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "ask",
+      "answer",
+      "picture",
+      "why"
+     ],
+     "screen": "Mesophyll cell ke andar paas se: pehle kone mein C₃ ka RuBP (paanch moti) aur RuBisCO; phir C₄ ka PEP (teen moti, ek sire par phosphate), label 'phosphoenol pyruvate = PEP: phospho + pyruvate'. CO₂ ka ek moti PEP se judta, beech mein enzyme 'PEP carboxylase = PEPcase'; ban gaya chaar moti ka OAA. Do alag dabbe: 'PEP = molecule', 'PEPcase = enzyme'. Mesophyll mein RuBisCO ki jagah khaali, us par kaata nishaan; sugar ki taraf teer ruka hua. Kone mein madhumakhi phool par ras bharti, par shahad nahi.",
      "terms": [
       {
-       "term": "phosphoenol pyruvate (PEP)",
-       "meaning": "C₄ initial fixation ka three-carbon acceptor molecule."
+       "term": "phosphoenol pyruvate",
+       "meaning": "Teen carbon wala molecule jis par phosphate laga hai; C₄ mein CO₂ ka primary acceptor; phospho = phosphate, pyruvate = pyruvic acid ka roop."
       },
       {
-       "term": "PEP carboxylase or PEPcase",
-       "meaning": "PEP aur bicarbonate se initial four-carbon product banane wali reaction ka enzyme."
+       "term": "PEP",
+       "meaning": "Phosphoenol pyruvate ka chhota naam."
       },
       {
-       "term": "OAA",
-       "meaning": "Pehle pehchaane oxaloacetic acid ka short name; four-carbon first stable product."
+       "term": "PEP carboxylase",
+       "meaning": "PEP par CO₂ jodne (carboxylation) wala enzyme."
       },
       {
-       "term": "HCO₃⁻",
-       "meaning": "Bicarbonate ion; PEPcase ko milne wala inorganic carbon ka form."
+       "term": "PEPcase",
+       "meaning": "PEP carboxylase ka chhota naam; enzyme hai, CO₂ pakadne wala molecule nahi."
       }
      ],
-     "outside_book": "PEPcase ke actual bicarbonate substrate ko figure ke HCO₃⁻ label se clarify kiya.",
+     "outside_book": "PEP ke naam ke hisse (phospho, pyruvate); 3 + 1 = 4 ki ginti; PEP aur PEPcase ka farq (exam ki baareek baat); mesophyll mein RuBisCO na hone se wahan sugar nahi banti.",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f42",
+      "f43",
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48"
+     ]
     },
     {
-     "id": "11.8-k11",
+     "id": "11.8-k10",
      "kind": "explain",
      "teaches": [
       "p016-i3"
      ],
-     "recalls": [],
-     "says": [
-      "Mesophyll mein OAA se malic acid ya aspartic acid jaise other four-carbon compounds bante hain.",
-      "In four-carbon organic acids ko yahaan C₄ acids keh rahe hain; yeh captured carbon neighbouring bundle sheath cells tak transport karte hain.",
-      "Sheath mein inka breakdown CO₂ release karta hai aur three-carbon remainder deta hai; CO₂ nikalne ko decarboxylation kehte hain.",
-      "Four carbons ka balance kahaan gaya?",
-      "Dekho, four-carbon carrier se one-carbon CO₂ aur three-carbon remainder milta hai, isliye four equals one plus three rehta hai."
+     "recalls": [
+      "11.7.2-k3"
      ],
-     "screen": "Same cells par OAA se malic/aspartic acid; four-carbon cargo sheath mein enters, phir one-carbon CO₂ aur three-carbon remainder mein splits.",
+     "says": [
+      "Dekho, OAA ko seedhe aage nahi bheja jaata. Mesophyll mein hi use ek doosre chaar carbon wale molecule mein badal diya jaata hai.",
+      "Yeh molecule malic acid ya aspartic acid hota hai, aur dono mein chaar carbon hote hain.",
+      "Malic acid wahi khatta acid hai jo kachche seb mein hota hai; iska naam malum, yaani seb, se bana hai. Aspartic acid ek amino acid hai.",
+      "Yeh badlaav isliye, kyunki OAA jaldi badal jaane wala molecule hai, jabki malic acid aaram se safar kar leta hai.",
+      "Phir yeh C₄ acids mesophyll se bundle sheath cells tak le jaaye jaate hain.",
+      "Dono cells ki deewaaron mein chhote-chhote raaste hote hain, jinse ghule hue molecule ek cell se doosre mein ja sakte hain.",
+      "Socho, yahi madhumakhi ka ras se bhar kar chhatte ki taraf udna hai.",
+      "Bundle sheath cells mein pahunch kar C₄ acid toot jaata hai. Usme se CO₂ alag hoti hai, aur ek teen carbon wala molecule bachta hai.",
+      "Yaad karo, molecule par CO₂ jodna carboxylation tha.",
+      "Toh molecule se CO₂ hata dena decarboxylation hai: de yaani hatana.",
+      "Ab ginti karke dekho: chaar carbon ka acid, ek carbon CO₂ mein gaya, aur teen carbon ka molecule bacha.",
+      "Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke andar chhoot rahi hai. Isliye woh bahar nahi ja paati, aur wahin jama hoti hai.",
+      "Madhumakhi ne chhatte mein ras udel diya, aur chhatte mein ras jama hota ja raha hai.",
+      "Ab do sawaal bache: bacha hua teen carbon wala molecule kahan jaata hai, aur chhodi gayi CO₂ ka kya hota hai?"
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "term",
+      "why",
+      "fact",
+      "plain",
+      "picture",
+      "fact",
+      "known",
+      "term",
+      "fact",
+      "why",
+      "picture",
+      "link"
+     ],
+     "screen": "Mesophyll mein chaar moti ka OAA badal kar chaar moti ka malic acid (kone mein kachcha seb) ya aspartic acid. Do cells ki deewaar mein chhote raaste, unse C₄ acid neeche bundle sheath mein khisakta; kone mein ras bhari madhumakhi chhatte ki taraf. Bundle sheath mein chaar moti toot kar ek moti CO₂ aur teen moti ka molecule; label 'decarboxylation: de = hatana', paas mein 'carboxylation: CO₂ jodna'. Ginti 4 = 1 + 3. CO₂ band deewaar se takra kar andar hi ghoomti, uske moti badhte jaate; madhumakhi chhatte mein ras udelti.",
      "terms": [
       {
-       "term": "malic acid or aspartic acid",
-       "meaning": "Four-carbon compounds jo captured carbon mesophyll se bundle sheath tak pahunchate hain."
+       "term": "malic acid",
+       "meaning": "Chaar carbon wala acid, kachche seb ki khattaas wala; malum = seb."
       },
       {
-       "term": "C₄ acid",
-       "meaning": "Yahaan four-carbon organic acid jo carbon delivery mein kaam aata hai."
+       "term": "aspartic acid",
+       "meaning": "Chaar carbon wala ek amino acid; malic acid ki tarah CO₂ ko bundle sheath tak le jaata hai."
       },
       {
        "term": "decarboxylation",
-       "meaning": "Kisi compound se CO₂ release hona."
+       "meaning": "Molecule se CO₂ hata dena; de = hatana; carboxylation ka ulta."
       }
      ],
-     "outside_book": "",
+     "outside_book": "Malic acid kachche seb mein (malum = seb); aspartic acid ek amino acid; OAA jaldi badalne wala, isliye malic acid mein badalta hai; 4 = 1 + 3 ki ginti; decarboxylation carboxylation ka ulta.",
      "prepares": [
-      "p022-i1",
-      "p021-i16",
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f49",
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54"
+     ]
     },
     {
-     "id": "11.8-k12",
+     "id": "11.8-k11",
      "kind": "explain",
      "teaches": [
       "p016-i4"
@@ -15780,50 +16644,140 @@
       "11.7.2-k5"
      ],
      "says": [
-      "Ab three-carbon remainder bundle sheath se mesophyll mein return hota hai, jahaan usse PEP dobara banta hai.",
-      "Regeneration ka meaning wahi starting working molecule ka renewal hai; yahaan renew hone wala acceptor PEP hai, RuBP nahi.",
-      "Kya return route ko free carbon recycling samajh sakte hain?",
-      "Dekho, PEP renewal energy maangta hai, isliye carbon-concentrating system ka extra energy bill bhi hota hai.",
-      "Typical C₄ accounting mein har delivered CO₂ ke liye two additional ATP equivalents lagte hain."
+      "Chalo, pehle bacha hua hissa lete hain. Yeh teen carbon wala molecule jaata kahan hai?",
+      "Yeh teen carbon wala molecule wapas mesophyll cells mein laaya jaata hai.",
+      "Wahan woh phir se PEP ban jaata hai, aur isse chakkar poora hota hai.",
+      "Is teen carbon wale molecule ka naam pyruvic acid, yaani pyruvate, hai. Yaad karo, PEP ke naam mein bhi pyruvate tha.",
+      "PEP dobara banane mein energy lagti hai, isliye is kadam par ATP kharch hota hai.",
+      "Aapne Calvin cycle mein bhi yahi dekha tha: pakadne wala RuBP dobara bana, tabhi chakkar ruka nahi.",
+      "Yahan bhi PEP dobara na bane, toh mesophyll ka CO₂ pakadna kuch hi der mein band ho jaayega.",
+      "Yahi khaali madhumakhi ka phoolon ki taraf laut kar phir ras bharne ke liye taiyaar hona hai.",
+      "Yaad rakho, shuruaati molecule ka aise phir banna regeneration hai; yahan PEP ka regeneration hota hai."
      ],
-     "screen": "Same cell cutaways par three-carbon return arrow aur mesophyll mein PEP regeneration; energy badge: +2 ATP equivalents per CO₂.",
-     "terms": [],
-     "outside_book": "PEP regeneration ka extra cost: two ATP equivalents per CO₂; commonly ATP-to-AMP conversion ki energy accounting.",
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "why",
+      "known",
+      "why",
+      "picture",
+      "known"
+     ],
+     "screen": "Bundle sheath se teen moti ka molecule (pyruvate) deewaar ke raaste wapas upar mesophyll mein; wahan ATP ka ek moti lagta aur woh phir PEP (teen moti, phosphate ke saath) ban jaata; gol teer band, label 'regeneration'. Kone mein Calvin cycle ka chhota chakkar jisme RuBP wapas. Khaali madhumakhi phoolon ki taraf lautti.",
+     "terms": [
+      {
+       "term": "regeneration",
+       "meaning": "Kaam mein lag chuke shuruaati molecule ko phir se banana; yahan PEP ka, Calvin cycle mein RuBP ka."
+      }
+     ],
+     "outside_book": "Teen carbon wala molecule pyruvic acid (pyruvate); PEP dobara banane mein ATP kharch hota hai.",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f55",
+      "f56",
+      "f79"
+     ]
+    },
+    {
+     "id": "11.8-k12",
+     "kind": "explain",
+     "teaches": [
+      "p016-i5",
+      "p017-i1"
+     ],
+     "recalls": [
+      "11.7.2-k2",
+      "11.7.2-k3"
+     ],
+     "says": [
+      "Ab doosra sawaal: bundle sheath mein chhodi gayi CO₂ ka kya hota hai?",
+      "Chhodi gayi yeh CO₂ C₃ pathway, yaani Calvin pathway, mein chali jaati hai.",
+      "Yaad karo, yeh wahi raasta hai jo har paudhe mein chalta hai, chahe woh C₃ ho ya C₄.",
+      "Isliye bundle sheath cells mein Ribulose bisphosphate carboxylase-oxygenase, yaani RuBisCO, bharpoor hota hai.",
+      "Par in cells mein PEPcase nahi hota.",
+      "Socho, aisa bantwaara kyun? Ek cell mein PEPcase aur doosre mein RuBisCO kyun?",
+      "Ek cell mein PEPcase isliye hai, kyunki uska kaam sirf pakadna hai. Doosre mein RuBisCO isliye, kyunki uska kaam sugar banana hai.",
+      "Agar bundle sheath mein bhi PEPcase hota, toh chhodi gayi CO₂ phir se acid mein pakdi jaati, aur Calvin cycle tak kam pahunchti.",
+      "Toh samjho, sugar banane wala buniyaadi raasta, Calvin pathway, C₃ aur C₄ dono paudhon mein common hai.",
+      "Ek baareek baat pakki kar lo: C₄ paudhe mein CO₂ do baar pakdi jaati hai.",
+      "Pehli baar mesophyll mein PEPcase se, aur doosri baar bundle sheath mein RuBisCO se.",
+      "Madhumakhi ras laati hai, par shahad chhatte ke andar hi banta hai; waise hi sugar bundle sheath ke andar hi banti hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "fact",
+      "plain",
+      "fact",
+      "picture"
+     ],
+     "screen": "Bundle sheath cell ke andar: chhodi gayi CO₂ ka moti chloroplast mein Calvin cycle ke gol chakkar tak; RuBisCO ke bade protein bharpoor, label 'Ribulose bisphosphate carboxylase-oxygenase = RuBisCO'; PEPcase par kaata nishaan. Do cells ki tulna: mesophyll = PEPcase (pakadna), bundle sheath = RuBisCO (sugar banana). Do pakad-bindu: 1 mesophyll mein PEPcase, 2 bundle sheath mein RuBisCO. Kone mein chhatte ke andar shahad banta.",
+     "terms": [],
+     "outside_book": "CO₂ ki do baar pakad (exam ki baareek baat); dono cells mein kaam ke bantwaare ka kaaran.",
+     "prepares": [
+      "p022-i10"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f57",
+      "f58",
+      "f59"
+     ]
     },
     {
      "id": "11.8-k13",
      "kind": "explain",
      "teaches": [
-      "p016-i5"
+      "p017-i2"
      ],
      "recalls": [
-      "11.7.2-k3",
-      "11.7.2-k4"
+      "11.3-k3"
      ],
      "says": [
-      "Bundle sheath mein released CO₂ ab C₃ ya Calvin pathway ko feed karti hai.",
-      "RuBisCO ke through RuBP carboxylation ka reaction hum pehle follow kar chuke hain.",
-      "Yahaan CO₂ preliminary four-carbon compound ki decarboxylation se milti hai; Calvin cycle CO₂ release nahi karti.",
-      "Calvin cycle mein fixed carbon ka net output triose phosphate sugar ke roop mein nikalta hai.",
-      "Aksar log sochte hain ki initial C₄ fixation hi sugar-making Calvin cycle ko replace karti hai, par asal mein yeh usse concentrated CO₂ supply karti hai.",
-      "Do fixation events ko kyun alag pehchaanenge?",
-      "Dekho, pehla event carbon delivery ke liye capture karta hai, aur doosra shared Calvin pathway mein carbohydrate formation ko feed karta hai."
+      "Ab ek sawaal: C₃ paudhe ki patti mein Calvin cycle kaun-se cells mein chalta hai?",
+      "C₃ paudhe ki patti mein Calvin cycle saare mesophyll cells mein chalta hai, kyunki har mesophyll cell mein RuBisCO hota hai.",
+      "Par dekho, C₄ paudhe mein Calvin cycle mesophyll cells mein nahi chalta; woh sirf bundle sheath cells mein chalta hai.",
+      "Aksar log maan lete hain ki Calvin cycle har hare cell mein chalta hai; par C₄ patti mein aisa nahi hai.",
+      "Kyunki C₄ ke mesophyll mein RuBisCO hi nahi hai; wahan sirf CO₂ pakdi jaati hai.",
+      "Matlab C₄ patti mein sugar banane wale cells gine-chune hain: sirf nas ke chaaron taraf ka ghera.",
+      "Toh aap poochhoge, itne kam cells se itna zyada maal kaise ban jaata hai?",
+      "Itne kam cells se itna maal kaise banta hai, yeh hum aage photorespiration ke saath dekhenge."
      ],
-     "screen": "Same bundle sheath cutaway par four-carbon compound se released CO₂ ka arrow chloroplast stroma ke Calvin-cycle inset tak; net triose-phosphate output alag highlighted.",
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "galat",
+      "why",
+      "plain",
+      "ask",
+      "link"
+     ],
+     "screen": "Do pattiyon ki phaank saath: C₃ mein har mesophyll cell ke andar Calvin cycle ka chhota gol chakkar chamakta; C₄ mein mesophyll ke cells mein sirf CO₂ ki pakad (PEPcase), aur chakkar sirf nas ke paas ke bundle sheath cells mein. 'Har hare cell mein?' par kaata nishaan. Aakhir mein gine-chune chamakte cells aur bada '?', jo khula rehta hai.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Kam cells se zyada maal ka sawaal (exercise 3) agle hisse ke liye khula chhoda.",
      "prepares": [
       "p022-i10",
-      "p022-i1",
-      "p021-i16"
+      "p022-i12"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f60"
+     ]
     },
     {
      "id": "11.8-k14",
@@ -15833,139 +16787,235 @@
      ],
      "recalls": [],
      "says": [
-      "Figure 11.9 mein upper Mesophyll cell ki outer Cell wall aur uske andar Plasma membrane, cell ki selective boundary, identify karo.",
-      "Atmospheric CO₂ ka arrow HCO₃⁻ tak, phir Phosphoenol-pyruvate ke saath Fixation box tak follow karo.",
-      "Fixation se C₄ acid aur downward Transport arrow bundle sheath ki taraf jaate hain; Plasmodesmata neighbouring cells ko jodne wale channels hain.",
-      "Lower Bundle sheath cell mein incoming C₄ acid Decarboxylation box tak pahunchta hai.",
-      "Ek branch CO₂ se Fixation by Calvin cycle tak, aur doosri C₃ acid se upward Transport tak jaati hai.",
-      "Returned C₃ acid mesophyll mein Regeneration se Phosphoenol-pyruvate ko renew karta hai.",
-      "Dono Transport labels opposite directions kyun dikhate hain?",
-      "Dekho, downward route four-carbon delivery hai, jabki upward route three-carbon skeleton ki return hai."
+      "Ab Figure 11.9 dekho: yeh Hatch and Slack Pathway ka diagrammatic representation, yaani saaf, saada chitra hai.",
+      "Dekho, upar wale cell par likha hai Mesophyll cell.",
+      "Uski bahar wali mazboot parat par likha hai Cell wall.",
+      "Uske theek andar ki patli seema par likha hai Plasma membrane; in dono ko kabhi ulta mat samajhna.",
+      "Ab upar se aata teer dekho: us par likha hai Atmospheric CO₂, yaani hawa ki CO₂.",
+      "Teer ke neeche likha hai HCO₃⁻. CO₂ cell ke paani mein ghul kar bicarbonate ban jaati hai, jise HCO₃⁻ likhte hain.",
+      "Upar ka chhota minus batata hai ki is par ek negative charge hai. PEPcase asal mein isi HCO₃⁻ ko pakadta hai.",
+      "Uske saath likha hai Phosphoenol-pyruvate; yeh wahi PEP hai.",
+      "Dono jis dabbe mein milte hain, us par aap padhoge Fixation, yaani pakad.",
+      "Fixation se teer neeche C₄ acid tak jaata hai; yeh OAA hai, jo phir malic ya aspartic acid banta hai.",
+      "Phir aata hai Transport ka dabba, jahan se C₄ acid neeche ke cell ki taraf chalta hai.",
+      "Ab dono cells ke beech ka raasta dekho; us par likha hai Plasmodesmata.",
+      "Plasmo yaani cell ka andar ka ras, aur desmata yaani bandhan. Yeh deewaar ke aar-paar bane chhote raaste hain, jo do cells ke andar ke ras ko jodte hain.",
+      "Ab ungli neeche le chalo: neeche ke cell par likha hai Bundle sheath cell.",
+      "Yahan aaya C₄ acid jis dabbe mein jaata hai, us par likha hai Decarboxylation.",
+      "Decarboxylation se do teer nikalte hain. Ek par likha hai CO₂, jo upar ki taraf jaata hai.",
+      "Woh teer pahunchta hai jahan likha hai Fixation by Calvin cycle; yahan RuBisCO is CO₂ ko doosri baar pakadta hai.",
+      "Ab doosra teer dekho: us par likha hai C₃ acid, yaani woh teen carbon wala bacha hissa.",
+      "C₃ acid ek aur Transport dabbe se upar mesophyll mein lautta hai.",
+      "Upar woh Regeneration ke dabbe mein jaata hai, aur ek muda hua teer phir Phosphoenol-pyruvate par aakar chakkar band karta hai.",
+      "Ab is figure ki chaar baareek baatein dekho. Fixation do baar likha hai: upar PEP wali pakad, aur neeche Calvin cycle wali.",
+      "Yaad rakho, Transport bhi do hain. Neeche jaata hai chaar carbon wala C₄ acid, aur upar lautta hai teen carbon wala C₃ acid.",
+      "Aur yeh C₃ acid na PGA hai, na C₃ pathway; yeh bas lautne wala teen carbon ka molecule hai.",
+      "Upar ki CO₂ hawa se aati hai, jabki neeche ki CO₂ cell ke andar C₄ acid se chhootti hai."
      ],
-     "screen": "Ab tak built realistic two-cell pathway par Figure 11.9 ke teaching labels sequentially highlighted; active branch bright, earlier arrows subdued.",
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "plain",
+      "plain"
+     ],
+     "screen": "Figure 11.9 ka saaf, bada chitra; ungli ka nishaan har label par baari-baari: upar Mesophyll cell, uski Cell wall (bahar) aur Plasma membrane (andar) → Atmospheric CO₂ ka teer → HCO₃⁻ (minus charge chamakta) → Phosphoenol-pyruvate ke saath Fixation → C₄ acid → Transport → beech mein Plasmodesmata (deewaar ke aar-paar chhote raaste) → neeche Bundle sheath cell → C₄ acid → Decarboxylation → ek teer CO₂ upar Fixation by Calvin cycle tak, doosra C₃ acid → Transport upar → Regeneration → muda teer Phosphoenol-pyruvate par. Aakhir mein do Fixation, do Transport aur do CO₂ alag rangon mein; C₃ acid ke paas 'PGA nahi'.",
      "terms": [
       {
-       "term": "plasma membrane",
-       "meaning": "Cell ki selective boundary jo substances ke passage ko regulate karti hai."
+       "term": "HCO₃⁻",
+       "meaning": "Bicarbonate: CO₂ ke cell ke paani mein ghulne se bana, ek negative charge wala roop; PEPcase isi ko pakadta hai."
       },
       {
-       "term": "plasmodesmata",
-       "meaning": "Neighbouring plant cells ke interiors ko jodne wale fine channels."
+       "term": "Plasmodesmata",
+       "meaning": "Do plant cells ki deewaar ke aar-paar bane chhote raaste jo unke andar ke ras ko jodte hain; plasmo = cell ka andar ka ras, desmata = bandhan."
       }
      ],
-     "outside_book": "Plasma membrane aur plasmodesmata ke basic meanings prerequisite ke roop mein khole.",
+     "outside_book": "HCO₃⁻ bicarbonate hai aur PEPcase isi ko pakadta hai; plasmo + desmata ka arth; figure ki baareek baatein: do Fixation, do Transport, C₃ acid PGA nahi, do tarah ki CO₂.",
      "prepares": [
-      "p022-i10",
-      "p022-i12"
+      "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f61",
+      "f62",
+      "f63",
+      "f64",
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71",
+      "f72",
+      "f73",
+      "f74",
+      "f75",
+      "f76",
+      "f77"
+     ]
     },
     {
      "id": "11.8-k15",
-     "kind": "explain",
-     "teaches": [
-      "p017-i1",
-      "p017-i2"
-     ],
-     "recalls": [
-      "11.7.2-k1"
-     ],
-     "says": [
-      "Ab enzyme-location map complete karo: C₄ mesophyll mein PEPcase aur bundle sheath mein abundant RuBisCO hota hai.",
-      "Is arrangement ke bundle sheath cells mein PEPcase nahi hota; initial capture aur Calvin fixation ki jobs spatially separated hain.",
-      "C₃ leaves mein Calvin pathway mesophyll cells mein chalta hai, jabki typical C₄ leaf mein woh bundle sheath cells tak restricted hai.",
-      "Same Calvin pathway hone par location ka difference important kyun hai?",
-      "Dekho, four-carbon compounds CO₂ sheath mein release karte hain, isliye RuBisCO aur Calvin cycle wahin rakhne se delivered CO₂ seedhe use ho sakti hai.",
-      "Dono groups sugars ke precursors shared Calvin pathway se banate hain; difference uski identity mein nahi, carbon supply aur cellular location mein hai."
-     ],
-     "screen": "Two-column enzyme-location matrix: C₃ mesophyll—RuBisCO/Calvin; C₄ mesophyll—PEPcase, bundle sheath—RuBisCO/Calvin; corresponding tissue cells highlighted.",
-     "terms": [],
-     "outside_book": "",
-     "prepares": [
-      "p022-i10",
-      "p022-i12",
-      "p021-i16",
-      "p022-i1"
-     ],
-     "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "11.8-k16",
      "kind": "example",
      "teaches": [],
      "recalls": [
       "11.7.2-k10",
-      "11.7.2-k12"
+      "11.7.2-k11"
      ],
      "says": [
-      "Ab maize ke ek incoming carbon ko follow karo: bicarbonate ka carbon three-carbon PEP ke saath four-carbon OAA ke account mein judta hai.",
-      "Malic-acid delivery ke baad sheath mein one-carbon CO₂ release hoti hai aur three-carbon skeleton mesophyll lautkar PEP renew karta hai.",
-      "Starting three-carbon acceptor pool wapas mila; net delivered carbon kitna raha?",
-      "Dekho, ek incoming carbon Calvin cycle ko mila, jabki delivery skeleton regenerate hua; delivery loop khud extra carbon create nahi karta.",
-      "Six delivered CO₂ ke liye Calvin cycle ka pehle joda bill eighteen ATP aur twelve NADPH hai.",
-      "Typical C₄ delivery ke twelve extra ATP equivalents jodne par glucose-equivalent ka total thirty ATP equivalents aur twelve NADPH hota hai.",
-      "Yeh energy investment CO₂ concentration ke liye hai; C₄ naam ka matlab four CO₂ molecules ek saath fix hona nahi."
+      "Chalo, makke ki ek patti mein ek CO₂ molecule ka poora safar gin kar dekhte hain.",
+      "Yeh CO₂ stomatal pore se patti mein ghusti hai, aur bahar ke mesophyll cell tak pahunchti hai.",
+      "Wahan woh HCO₃⁻ banti hai, aur PEPcase use teen carbon wale PEP se jod deta hai.",
+      "Teen aur ek milkar chaar carbon: OAA ban gaya, jo jaldi hi malic acid ban jaata hai.",
+      "Malic acid plasmodesmata se hokar andar ke bundle sheath cell mein pahunchta hai.",
+      "Wahan decarboxylation hota hai: chaar mein se ek carbon phir CO₂ ban jaata hai, aur teen carbon ka pyruvate bachta hai.",
+      "Yeh CO₂ RuBP ke paanch carbon se judti hai: paanch aur ek, chhe carbon, jo do 3-PGA ban jaate hain.",
+      "Aage Calvin cycle isse sugar banata hai, aur pyruvate mesophyll laut kar phir PEP ban jaata hai.",
+      "Ab batao, is ek CO₂ ko kitni baar pakda gaya, aur raaste mein kitna carbon kho gaya?",
+      "Is ek CO₂ ko do baar pakda gaya, pehle PEP ne aur phir RuBP ne, aur raaste mein ek bhi carbon nahi khoya.",
+      "Kyunki jo carbon mesophyll ne pakda, wahi bundle sheath mein chhoota; bas uski jagah badli.",
+      "Ab kharcha jod kar dekho. Yaad karo, Calvin cycle mein har CO₂ par 3 ATP aur 2 NADPH lagte hain.",
+      "C₄ paudhe mein PEP dobara banane ke liye har CO₂ par 2 ATP aur lagte hain. Toh kul 5 ATP aur 2 NADPH.",
+      "Ek glucose ke chhe CO₂ par yeh 30 ATP aur 12 NADPH hue, jabki C₃ mein 18 ATP aur 12 NADPH.",
+      "Matlab samjho, C₄ ka tareeka zyada mehenga hai, phir bhi garam ilaakon mein yahi paudhe aage nikalte hain."
      ],
-     "screen": "Same maize two-cell picture par one marked carbon ka route; side ledger: 3C pool restored, 1C delivered; six-CO₂ energy ledger 18 + 12 = 30 ATP equivalents, 12 NADPH.",
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "known",
+      "fact",
+      "fact",
+      "plain"
+     ],
+     "screen": "Makke ki patti par ek chamakta CO₂ moti: stomatal pore se andar, mesophyll mein HCO₃⁻, PEP (3 moti) se judkar OAA (4 moti), phir malic acid; plasmodesmata se bundle sheath mein; wahan 4 = 1 + 3: CO₂ aur pyruvate; CO₂ RuBP (5 moti) se judkar 6 moti, phir do 3-PGA; pyruvate upar laut kar PEP. Ginti ki parchi: 'pakad: 2 baar, carbon khoya: 0'. Phir bill: C₃ har CO₂ par 3 ATP + 2 NADPH, C₄ har CO₂ par 5 ATP + 2 NADPH; ek glucose par 18 ATP banam 30 ATP, dono mein 12 NADPH.",
      "terms": [],
-     "outside_book": "Typical C₄ extra ATP cost ko Calvin budget se jodkar glucose-equivalent energy ledger derive kiya.",
+     "outside_book": "Ek CO₂ ka poora safar makke ki patti mein; do baar pakad, carbon nahi khota; PEP dobara banane ke 2 ATP: har CO₂ par 5 ATP + 2 NADPH, ek glucose par 30 ATP + 12 NADPH (C₃ mein 18 ATP + 12 NADPH).",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f78",
+      "f48",
+      "f59"
+     ]
     },
     {
-     "id": "11.8-k17",
+     "id": "11.8-k16",
      "kind": "checkpoint",
      "teaches": [],
      "recalls": [],
      "says": [
-      "Socho, phir aage badhenge: four-carbon compound sheath mein CO₂ chhod de, lekin three-carbon remainder mesophyll lautna band ho jaaye, toh continuous delivery ka kya hoga?",
-      "Kya sheath mein Calvin cycle hone se missing return route apne-aap theek ho jaayega?",
-      "Dekho, return rukne par PEP acceptor pool renew nahi hoga, isliye initial capture aur sustained CO₂ delivery ghatengi, chahe sheath ki Calvin machinery present ho.",
-      "Delivery loop aur Calvin cycle alag acceptors renew karte hain; ek ki renewal doosre ki missing regeneration ko replace nahi karti."
+      "Ab ek paheli: kisi makka ki patti ke mesophyll mein PEPcase kaam karna band kar de, toh kya bundle sheath ka Calvin cycle chalta rahega?",
+      "Clue ke liye bundle sheath ki deewaar yaad karo, jiske baare mein abhi seekha.",
+      "Bundle sheath ka Calvin cycle lagbhag ruk jaayega, kyunki use CO₂ milni band ho jaayegi.",
+      "Uski band deewaar hawa ki CO₂ ko seedhe andar aane hi nahi deti. CO₂ wahan sirf C₄ acid ke andar band hokar pahunchti hai.",
+      "Kuch bachche sochenge ki RuBisCO to bundle sheath mein hai hi, woh hawa se CO₂ le lega. Par aisa nahi hota.",
+      "Aur yaad rakho, mesophyll khud sugar nahi bana sakta, kyunki usme RuBisCO hai hi nahi.",
+      "Isliye C₄ patti mein dono cells ek-doosre ke bina adhoore hain: ek pakadta hai, aur doosra banata hai."
      ],
-     "screen": "Same two-cell pathway mein return arrow blocked; mesophyll PEP pool dwindles, sheath Calvin-cycle inset still present.",
+     "roles": [
+      "ask",
+      "plain",
+      "answer",
+      "why",
+      "plain",
+      "plain",
+      "fact"
+     ],
+     "screen": "Paheli ka dabba: makke ki patti ke mesophyll mein PEPcase par laal 'band' ka nishaan, saath '?' aur chhoti ghadi. Phir bundle sheath ki moti deewaar se hawa ki CO₂ ke teer takra kar laut-te; C₄ acid ka koi dabba neeche nahi jaata; Calvin cycle ka chakkar dheema hokar rukta. Ek soch-bubble 'RuBisCO hawa se le lega' par kaata nishaan. Aakhir mein do cells haath milaate: mesophyll 'pakadna', bundle sheath 'banana'.",
      "terms": [],
      "outside_book": "",
      "prepares": [
-      "p022-i10"
+      "p022-i10",
+      "p022-i12"
      ],
-     "answer": "Three-carbon return ke bina PEP renewal fail hogi; finite initial acceptor pool use hone ke baad sustained capture aur delivery nahi chal sakegi.",
-     "watch_out": "Calvin cycle RuBP renew karta hai, PEP nahi; dono acceptor pools ko ek samajhna galat hai."
+     "answer": "Calvin cycle lagbhag ruk jaayega. Bundle sheath ki moti, gas na jaane dene wali deewaar hawa ki CO₂ ko andar nahi aane deti, aur cells ke beech khaali jagah bhi nahi; CO₂ wahan sirf mesophyll se aaye C₄ acid ke zariye pahunchti hai. Mesophyll mein RuBisCO nahi, isliye sugar wahan bhi nahi banegi.",
+     "watch_out": "Galat soch: bundle sheath mein RuBisCO hai, toh woh hawa se seedhe CO₂ le lega. Aisa nahi: uski deewaar gaseous exchange ke liye impervious hai aur beech mein intercellular spaces nahi; C₄ patti mein CO₂ bundle sheath tak sirf C₄ acid ban kar hi pahunchti hai.",
+     "uses": [
+      "f33",
+      "f43"
+     ]
     },
     {
-     "id": "11.8-k18",
+     "id": "11.8-k17",
      "kind": "retell",
      "teaches": [],
      "recalls": [],
      "says": [
-      "Poora route phir jodo: Kranz leaf mein mesophyll large chloroplast-rich bundle sheath ko surround karta hai, aur sheath vascular bundle ko gherati hai.",
-      "Mesophyll ka PEPcase three-carbon PEP ke saath incoming inorganic carbon fix karke four-carbon OAA banata hai.",
-      "Malic ya aspartic acid carbon sheath tak laata hai; decarboxylation one CO₂ aur three-carbon remainder deti hai.",
-      "CO₂ sheath ke RuBisCO aur Calvin cycle ko feed karti hai, jabki remainder mesophyll lautkar energy-dependent PEP renewal karta hai.",
-      "Is arrangement se growth ko fayda kyun mil sakta hai?",
-      "Dekho, CO₂ RuBisCO ke paas concentrate hoti hai aur photorespiratory loss suppress hota hai, isliye comparatively few Calvin-performing sheath cells bhi productive carbon assimilation support kar sakte hain.",
-      "Ab O₂ wali competing RuBisCO activity ka poora carbon aur energy consequence samjhenge."
+      "Chalo, ab C₄ patti ki poori kahani shuru se aakhir tak ek saath jod lo.",
+      "C₄ patti mein har nas ke chaaron taraf bade, hare bundle sheath cells ka ghera hai, aur uske bahar mesophyll. Yahi Kranz anatomy hai.",
+      "Bahar ke mesophyll mein PEPcase hawa ki CO₂ ko teen carbon wale PEP se jodta hai, aur chaar carbon wala OAA banta hai.",
+      "OAA se bana malic ya aspartic acid andar bundle sheath mein jaata hai, aur wahan toot kar CO₂ chhodta hai.",
+      "Woh CO₂ RuBisCO ke saath Calvin cycle mein jaati hai, aur teen carbon wala bacha hissa laut kar phir PEP banta hai.",
+      "Toh ab shuru ka sawaal: Calvin cycle tak pahunchne se pehle CO₂ ki yeh pehli pakad kis kaam ki hai, aur C₄ paudha C₃ se alag kis baat mein hai?",
+      "Pehli pakad isliye zaroori hai, kyunki C₄ patti mein Calvin cycle sirf andar ke band bundle sheath cells mein chalta hai. Wahan hawa ki CO₂ seedhe nahi pahunch sakti.",
+      "Mesophyll CO₂ ko pakad kar acid ke roop mein andar pahunchata hai, aur band deewaar ke andar woh CO₂ jama hoti jaati hai.",
+      "Aur C₃ se farq do baaton ka hai: patti ki Kranz banawat, aur do cells mein bata hua kaam. Ek cell pakadne wala hai, aur doosra sugar banane wala.",
+      "Bilkul madhumakhi ki tarah, jo phoolon se ras chhatte tak laati hai, aur shahad chhatte ke andar hi banta hai.",
+      "Par yaad karo, is pehli pakad ka ek daam bhi hai: har CO₂ par 2 ATP zyada.",
+      "Toh itna kharcha karke RuBisCO ke paas CO₂ bharne se paudhe ka aakhir bachta kya hai?",
+      "RuBisCO ke paas CO₂ bharne se paudhe ka kya bachta hai, yeh aage hum dekhenge."
      ],
-     "screen": "Same completed realistic tissue-to-two-cell picture, ek waqt mein capture, delivery, Calvin use aur return branches highlighted; final net carbon-gain badge.",
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "answer",
+      "answer",
+      "picture",
+      "plain",
+      "ask",
+      "link"
+     ],
+     "screen": "Poori C₄ patti ek nazar mein: nas, uske chaaron taraf bundle sheath ka hara ghera, bahar mesophyll (Kranz). Chakkar baari-baari roshan: mesophyll mein PEPcase se PEP + CO₂, phir OAA, phir malic ya aspartic acid; bundle sheath mein CO₂ aur teen carbon wala hissa; CO₂ RuBisCO ke saath Calvin cycle mein, teen carbon wala hissa wapas PEP. Shuru ka sawaal laut kar aata hai: 'pehli pakad kis kaam ki?'; jawab: Calvin cycle sirf band bundle sheath mein, CO₂ acid ban kar andar aur wahin jama. Do khaane: Kranz banawat, bata hua kaam. Kone mein madhumakhi chhatte tak ras laati. Aakhir mein '+2 ATP har CO₂' ki parchi aur RuBisCO par '?', jo khula rehta hai.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Shuru ka sawaal phir se, jawab ke saath; agli heading (11.9) ka sawaal khula chhoda: RuBisCO ke paas CO₂ bharne se paudhe ko kya bachta hai.",
      "prepares": [
-      "p021-i16",
-      "p022-i1",
       "p022-i10",
       "p022-i12"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": []
     }
    ],
-   "bridge": "C₄ delivery RuBisCO ke paas CO₂ badhati hai; ab photorespiration mein dekhenge ki O₂ wali reaction ka loss kya hai aur concentrated CO₂ usse kaise rokti hai.",
-   "title": "THE C₄ PATHWAY"
+   "bridge": ""
   },
   {
    "section": "11.9",

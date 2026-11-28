@@ -332,3 +332,46 @@
 - Working note: five Edits removed the old points k1–k5 block by block (each ending at the next point's id), one Edit put a
   marker key in place of the old head, k6 and tail, and one Edit put the new part.
 - Skill and Navin's word did not differ for this heading.
+
+## 11.8 The C₄ Pathway (tenth copy of this job)
+
+- Opening: recap of 11.7.2 as written there (Calvin ka chakkar, RuBP phir banta), "Yaad rakhein: sugar banane wala yeh chakkar har
+  hare paudhe mein ek hi hai, chahe paudha C₃ ho ya C₄", "Aage hum dekhenge ki makke jaisi patti is chakkar ko chalane ke liye kya
+  alag intezaam karti hai", then 11.7.2's open question joined to a puzzle the child can feel from 11.7 (OAA pehle) and 11.7.2
+  (Calvin aakhir): "C₄ paudhe CO₂ ko aakhir Calvin cycle ko hi dete hain; toh woh use pehle ek baar alag se kyun pakadte hain, aur
+  isse woh C₃ paudhon se alag kaise ho jaate hain?" (no term of the heading in it; its second half is the book's own question,
+  p015-i11). The end asks it again in other words, answers it (Calvin sirf band bundle sheath mein; mesophyll CO₂ ko acid bana kar
+  andar pahunchata, wahin jama; farq: Kranz banawat aur bata hua kaam), names the price (+2 ATP har CO₂) and leaves 11.9 open:
+  "RuBisCO ke paas CO₂ bharne se paudhe ka kya bachta hai, yeh aage hum dekhenge." (bridge empty). The 11.9 writer can take up
+  exactly that (p017-i10); the "why" of "lack photorespiration" and of exercise 3 (few cells, high productivity) are left to it.
+- Running picture: madhumakhi aur chhatta (phool = mesophyll, ras = CO₂, khaali madhumakhi = PEP, bhari = OAA/malic acid, chhatta =
+  bundle sheath, ras udelna = decarboxylation, shahad = sugar, khaali lautna = PEP ka regeneration, bahut si madhumakhiyon ka ras =
+  CO₂ jama). Now taken. Small pictures, also taken: talwar ki myaan (sheath), phoolon ka gol haar (Kranz = wreath), kheere ki phaank
+  (vertical section), band pressure cooker (band deewaar mein CO₂ jama), kachcha seb (malic acid).
+- "Ruko, pehle khud socho" at the real turn (p015-i15): after the clue that air's CO₂ reaches the mesophyll first, "jis cell ki
+  deewaar gas ko aar-paar jaane hi nahi deti, uske andar CO₂ pahunchegi kaise?" → the mesophyll sends it in as a dissolved acid. This
+  joins the anatomy to the pathway and carries the puzzle's "kyun". Checkpoint: PEPcase band ho jaaye toh bundle sheath ka Calvin
+  cycle? (lagbhag ruk jaayega; RuBisCO hawa se seedhe CO₂ nahi le sakta).
+- Exam points opened at their moment: C₄ ka 4 = OAA ke carbon; the book's "lack photorespiration" kept; not every C₃ leaf has two
+  kinds of mesophyll (sem haan, gehun aur chawal nahi); bundle sheath "may" form several layers; a thin bundle sheath is in C₃ leaves
+  too, the Kranz ring identifies C₄; bahar se pehchaan nahi (exercise 1), andar se haan (exercise 2); PEP (3C acceptor) against
+  PEPcase (enzyme) (galat 1); mesophyll lacks RuBisCO, bundle sheath lacks PEPcase; CO₂ do baar pakdi jaati; Calvin in C₃ all
+  mesophyll, in C₄ only bundle sheath (galat 2); Figure 11.9: Cell wall bahar, Plasma membrane andar, HCO₃⁻ (bicarbonate) is what
+  PEPcase takes, two Fixation, two Transport, C₃ acid is not PGA or the C₃ pathway, two kinds of CO₂; 5 ATP + 2 NADPH per CO₂ and
+  30 ATP per glucose against 18 (teacher's extra, outside_book).
+- Terms opened here: dry tropical regions, biosynthetic pathway, leaf anatomy, photorespiration (the name and a seed only), productivity
+  of biomass, vertical sections, vascular bundles, bundle sheath cells, Kranz anatomy, impervious to gaseous exchange, intercellular
+  spaces, Hatch and Slack Pathway, cyclic process, phosphoenol pyruvate, PEP, PEP carboxylase, PEPcase, malic acid, aspartic acid,
+  decarboxylation, regeneration, HCO₃⁻, Plasmodesmata. Later headings remind them, never open them again. RuBisCO, OAA, C₄ acid,
+  Calvin pathway, mesophyll, first stable product were reminded only.
+- BIE's check: "regeneration" is first marked in p016-i4 (the earlier "Regeneration" is a folded figure label, not a row term), and
+  11.7.2's "regenerated" is not the same term, so it needs its own word fact. A chapter term written "X (Y)" or "X or Y" is met by a
+  word fact naming one whole part that the long form contains ("phosphoenol pyruvate"; "PEPcase" covers "PEP carboxylase or PEPcase"
+  and p017-i1's "PEPcase"; "malic acid"). First run: 2 findings (that word fact; one answer too like its own question) and 16.0
+  words a sentence. Fixed by one word fact, one reworded answer and 22 long lines split at their natural stops (nothing new said).
+  271 → 293 sentences (splits only), 14.8 words each, 30 % spoken to the learner, 40 % going on, 0 problems. 11.7.2 checked after
+  it: 0 problems.
+- Learned: plan the sentences short from the start; my first draft had about 16 words a sentence, the same slip 11.7.1's copy noted.
+- Working note: the old 11.8 went in four Edits: the first put a marker key ("OLD118": [) in place of its head and k1–k3, two removed
+  k4–k12 block by block, and the last replaced the rest (k13–k18, bridge, title) with the new part.
+- Skill and Navin's word did not differ for this heading.
