@@ -292,3 +292,43 @@
 - Working note: one Edit put the new head, facts and k1–k9 in front of the old points behind a marker key; three Edits
   removed the old points (k1–k3, k4–k6, k7–k9 with the old bridge and the old title at the end).
 - Skill and Navin's word did not differ for this heading.
+
+## 11.7.1 The Primary Acceptor of CO₂ (ninth copy of this job)
+
+- Opening: recap of 11.7 as written there (Calvin, kuch second ki ¹⁴C wali CO₂, PGA), "Yaad rakhein: PGA teen carbon wala acid
+  hai. Aur ¹⁴C ka nishaan uske sirf ek carbon par mila", "Aage hum dekhenge ki CO₂ ko pakadne wala woh molecule kaun hai, aur
+  kitna bada hai" (11.7's open question in other words). Goal: "PGA ke teen carbon mein CO₂ ne sirf ek diya; toh jis molecule ne
+  CO₂ ko pakda, usme pehle kitne carbon the, aur woh molecule hai kaun?" (11.7's question joined to the book's own, p013-i3; no
+  term of the heading in it). The end asks it again in other words, answers it (paanch carbon, RuBP, 5 + 1 = 3 + 3), and leaves
+  11.7.2's opening question open in other words: "Toh din bhar CO₂ pakadti patti mein RuBP ki kami kyun nahi padti, yeh aage hum
+  dekhenge." (bridge empty). Taught what 11.7.2's recap recalls: RuBP paanch carbon wala sugar jo CO₂ pakadta hai; chhe carbon
+  teen-teen ke do PGA mein; CO₂ pakadne ke baad RuBP, RuBP nahi rehta.
+- Point numbers kept on purpose: the locked 11.7.2 recalls 11.7.1-k2 (RuBP's identity) and 11.7.1-k4 (the 5 + 1 = 3 + 3 count),
+  so k2 is RuBP and k4 the count.
+- Running picture: rail gaadi ke dibbe (paanch dibbon ki gaadi = RuBP; junction par juda laal dibba = CO₂ ka ¹⁴C wala carbon;
+  beech se katkar teen-teen dibbon ki do gaadiyan = do PGA; platform ek par laal dibbe wali = nishaan wala PGA, platform do par
+  bina laal wali = bina nishaan wala; sirf platform ek dekhne wala aadmi = vaigyanikon ka do carbon wala andaaza). It frames the
+  book's question itself ("teen dibbe, ek naya: gaadi kitne dibbon ki chali thi?"). Now taken. I kept off BIE's old parcel and
+  toy blocks (older script, not the way) and 11.7.2's dukaan.
+- "Ruko, pehle khud socho" at the book's own question (p013-i3), after the clue that CO₂ brings one carbon; "Aapne socha hoga ki
+  do", which the book's "Did any of you think of this possibility? Do not worry" then carries (k3).
+- Teacher's extra that makes the wrong guess understandable (outside_book): with ¹⁴CO₂ the new carbon goes into only one of the
+  two PGA, at its acid end; the other PGA is all RuBP's carbon; so the labelled PGA looked like "ek naya, do purane".
+- Exam points opened at their moment: very unexpectedly; ketose (C=O inside the chain) against aldose (at the end, glucose),
+  fructose a ketose; bis against di (ADP's two phosphates in a row, RuBP's on the two ends); RuDP the old name; Ru = ribulose, not
+  ribose (RNA), the 'ul' marks a ketose; phosphates add no carbon; C₃'s 3 counts the product's carbons; acceptor (RuBP) against
+  first stable product (PGA); light reaction's primary acceptor takes an electron; C₄ plants catch CO₂ first with another molecule
+  (a seed, 11.8). The checkpoint prepares exercise 9a (p022-i10).
+- Left to 11.7.2 (locked, its terms): "CO₂ acceptor" (technical, so never said as that phrase here), 3-PGA, RuBisCO, carboxylation,
+  the six-carbon molecule that breaks at once (only in k5's watch_out), the 1,5 positions (said here only as "dono siron par").
+  Terms opened here: ketose sugar, ribulose bisphosphate (RuBP), 2-carbon compound. Primary acceptor (11.5), C₃ acid (11.7), dark
+  reaction and misnomer (11.3, 11.7), fixing (11.6.3), PGA and ¹⁴C (11.7), ADP (11.6.2) reminded only.
+- BIE's check, first run: 2 findings (18.5 words a sentence; the retell's opener "Chalo, ab aaj ki poori baat ek saath dohra lo" is
+  11.4-k15's). Fixed by splitting long lines at their natural stops (nothing new said) and a new retell opener. Second run: 7
+  questions in 146 sentences (8 needed): eight over-split sentences joined back, and the reveal made a question at its real turn
+  ("Toh ab dekho, prayogon ne aakhir kya jawab diya?", answered with its words). 91 → 138 sentences (splits only), 12.3 words
+  each, 28 % spoken to the learner, 45 % going on, 0 problems. 11.7.2 checked after it: 0 problems.
+- Learned: write short from the first draft; my lines of 16–20 words averaged 18.5, and splitting afterwards overshot to 11.6.
+- Working note: five Edits removed the old points k1–k5 block by block (each ending at the next point's id), one Edit put a
+  marker key in place of the old head, k6 and tail, and one Edit put the new part.
+- Skill and Navin's word did not differ for this heading.

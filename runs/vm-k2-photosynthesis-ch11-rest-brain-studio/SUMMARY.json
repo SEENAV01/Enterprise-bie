@@ -9,9 +9,10 @@
   "total_inr": 0.0
  },
  "error": null,
- "resume_at": 1795892428.2000954,
- "waiting_for": "4 headings written in this window of the plan",
- "resume_at_utc": "2026-11-28 19:00 UTC",
+ "base_session": true,
+ "resume_at": 1795894220.6007385,
+ "waiting_for": "the next heading (other jobs on this machine go first)",
+ "resume_at_utc": "2026-11-28 19:30 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -20,7 +21,8 @@
   "11.6",
   "11.6.1",
   "11.6.3",
-  "11.7"
+  "11.7",
+  "11.7.1"
  ],
  "kept": [
   "",
@@ -29,10 +31,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 289535659,
-  "output_tokens": 1420364
+  "input_tokens": 333210787,
+  "output_tokens": 1586333
  },
- "turns": 869,
+ "turns": 977,
  "progress": {
   "written": [
    "11.2",
@@ -42,10 +44,10 @@
    "11.6",
    "11.6.1",
    "11.6.3",
-   "11.7"
+   "11.7",
+   "11.7.1"
   ],
   "left": [
-   "11.7.1",
    "11.8",
    "11.9",
    "11.10",
@@ -160,46 +162,58 @@
    "writer_reply": "11.7 — 189 sentences, 0 problems left.",
    "put_back": [],
    "tries": 1
+  },
+  "11.7.1": {
+   "problems": [],
+   "turns": 108,
+   "usage": {
+    "input_tokens": 43675128,
+    "output_tokens": 165969
+   },
+   "minutes": 28.2,
+   "writer_reply": "11.7.1: 138 sentences, 0 problems left. The locked 11.7.2 also still shows 0 problems when checked after it.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 228,
+  "points": 229,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 21,
-  "sentences": 2562,
-  "words": 45786,
-  "minutes": 352,
+  "sentences": 2617,
+  "words": 46879,
+  "minutes": 361,
   "covered": 156,
   "coverable": 156,
   "analogies": 14,
   "examples": 24,
   "real_world": 12,
-  "outside_book": 165,
-  "questions": 267,
-  "question_share": 0.086,
+  "outside_book": 169,
+  "questions": 268,
+  "question_share": 0.083,
   "fragments": 0,
-  "retells": 16,
-  "facts": 813,
-  "english_heavy": 106,
-  "english_share": 0.071,
+  "retells": 17,
+  "facts": 839,
+  "english_heavy": 95,
+  "english_share": 0.067,
   "goals": 21,
   "baatein": {
-   "book": 225,
-   "word": 228,
-   "base": 150,
+   "book": 230,
+   "word": 232,
+   "base": 158,
    "label": 80,
-   "extra": 130
+   "extra": 139
   },
-  "names_unsaid": 4,
-  "galat": 24,
-  "misaal": 12,
-  "bolchaal": 62,
+  "names_unsaid": 3,
+  "galat": 26,
+  "misaal": 13,
+  "bolchaal": 60,
   "unopened": 0
  },
- "forks_deleted": 0,
- "minutes": 0.0
+ "forks_deleted": 1,
+ "minutes": 28.2
 }

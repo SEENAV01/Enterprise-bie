@@ -13653,31 +13653,260 @@
   },
   {
    "section": "11.7.1",
-   "goal": "Ab PGA ki pehchaan se aage badhkar CO₂ lene wala starting molecule khojenge, aur uske carbon count ko product ke carbon count se jodenge.",
+   "title": "The Primary Acceptor of CO₂",
+   "goal": "PGA ke teen carbon mein CO₂ ne sirf ek diya; toh jis molecule ne CO₂ ko pakda, usme pehle kitne carbon the, aur woh molecule hai kaun?",
+   "misaal": "gaadi ke dibbe: paanch dibbon wali rail gaadi = RuBP (har dibba ek carbon); junction par juda ek laal dibba = CO₂ ka ¹⁴C wala carbon; chhe dibbe = RuBP + CO₂; gaadi ka beech se katkar teen-teen dibbon ki do gaadiyan banna = do PGA; platform ek par laal dibbe wali gaadi = nishaan wala PGA; platform do ki bina laal dibbe wali gaadi = bina nishaan wala PGA; sirf platform ek dekhne wala aadmi = sirf nishaan wala PGA gin kar do carbon ka andaaza",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p013-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Pichhli film (11.7): Calvin ke kuch second wale ¹⁴C prayog mein CO₂ fix hone ka pehla product PGA nikla; PGA teen carbon wala organic acid hai, aur ¹⁴C uske sirf ek carbon par mila."
+    },
+    {
+     "id": "f2",
+     "item": "p013-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "CO₂ ke ek molecule mein ek hi carbon atom hota hai (aur do oxygen); isliye ek CO₂ kisi molecule mein ek hi carbon jodti hai."
+    },
+    {
+     "id": "f3",
+     "item": "p013-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Ab woh sawaal poochhna hai jo 'dark reaction' ko samajhne mein jooj rahe vaigyanikon ne poochha tha."
+    },
+    {
+     "id": "f4",
+     "item": "p013-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "'Dark reaction' (11.3, 11.7): stroma ki sugar banane wali reactions ka purana naam; yeh naam misnomer hai, kyunki yeh kaam roshni ke banaye ATP aur NADPH par chalta hai."
+    },
+    {
+     "id": "f5",
+     "item": "p013-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: jo molecule CO₂ ko accept, yaani fix, karke 3 carbon wala PGA ban jaaye, usme kitne carbon atom rahe honge?"
+    },
+    {
+     "id": "f6",
+     "item": "p013-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Fixing CO₂ (11.6.3, 11.7): CO₂ ke carbon ko kisi molecule ka pakka hissa bana dena; yahan CO₂ ko accept karna isi ka doosra naam hai."
+    },
+    {
+     "id": "f7",
+     "item": "p013-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Seedha hisaab 3 − 1 = 2 kehta hai, yaani do carbon wala molecule; yeh andaaza tabhi sahi hota jab ek molecule aur ek CO₂ se ek hi PGA banta."
+    },
+    {
+     "id": "f8",
+     "item": "p013-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Prayogon ne bilkul ummeed ke ulte (very unexpectedly) dikhaya ki acceptor molecule 5 carbon wala ketose sugar hai: ribulose bisphosphate (RuBP)."
+    },
+    {
+     "id": "f9",
+     "item": "p013-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Sugar: carbon atomon ki ek reedh (skeleton), jis par hydrogen aur oxygen lage hote hain; sugar ke naam aksar -ose par khatam hote hain (glucose, fructose)."
+    },
+    {
+     "id": "f10",
+     "item": "p013-i4",
+     "kind": "word",
+     "term": "ketose sugar",
+     "fact": "Ketose sugar: aisa sugar jiski carbon ki reedh ke beech ke ek carbon par oxygen double bond se juda ho (ketone group); jaise fructose; yeh carbon reedh ke sire par ho toh sugar aldose kehlaata hai, jaise glucose."
+    },
+    {
+     "id": "f11",
+     "item": "p013-i4",
+     "kind": "word",
+     "term": "ribulose bisphosphate",
+     "fact": "Ribulose bisphosphate: ribulose naam ka paanch carbon wala ketose sugar, jis par do phosphate group lage hain; bis = do."
+    },
+    {
+     "id": "f12",
+     "item": "p013-i4",
+     "kind": "word",
+     "term": "RuBP",
+     "fact": "RuBP: ribulose bisphosphate ka chhota naam; Ru = ribulose, B = bis (do), P = phosphate."
+    },
+    {
+     "id": "f13",
+     "item": "p013-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Acceptor aur uska product alag cheezein hain: acceptor pehle se maujood molecule hai jo CO₂ ko leta hai, product use lene ke baad banta hai; primary acceptor (11.5) = sabse pehle lene wala, light reaction mein electron ka."
+    },
+    {
+     "id": "f14",
+     "item": "p013-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bis aur di dono ka matlab do: ADP ke diphosphate mein do phosphate ek ke peeche ek jude hain; bisphosphate mein do phosphate alag-alag carbon par, RuBP mein reedh ke dono siron par. Purane prashnon mein iska naam RuDP (ribulose diphosphate) bhi milta hai."
+    },
+    {
+     "id": "f15",
+     "item": "p013-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ribulose aur ribose alag sugar hain: ribose RNA wala sugar hai, ribulose uska ketose roop; naam ka 'ul' ketose ki nishaani hai, isliye short form mein Ru likhte hain."
+    },
+    {
+     "id": "f16",
+     "item": "p013-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Phosphate group mein carbon nahi hota, isliye do phosphate lagne par bhi RuBP paanch carbon ka hi rehta hai."
+    },
+    {
+     "id": "f17",
+     "item": "p013-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Kya kisi ne yeh sambhavna sochi thi? Ghabraane ki baat nahi: vaigyanikon ko bhi is nateeje tak pahunchne mein lamba samay aur bahut se prayog lage."
+    },
+    {
+     "id": "f18",
+     "item": "p013-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Woh bhi maante the ki pehla product C₃ acid hai, isliye primary acceptor 2 carbon wala compound hoga; 5 carbon wale RuBP ki khoj se pehle unhone kai saal 2 carbon wala compound dhoondhne mein lagaaye."
+    },
+    {
+     "id": "f19",
+     "item": "p013-i5",
+     "kind": "word",
+     "term": "2-carbon compound",
+     "fact": "2-carbon compound: aisa compound jiske ek molecule ki reedh mein sirf do carbon atom hon."
+    },
+    {
+     "id": "f20",
+     "item": "p013-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "C₃ acid: teen carbon wala acid, yahan PGA (11.7: C₃ aur C₄ pehle stable product ke carbon ginte hain)."
+    },
+    {
+     "id": "f21",
+     "item": "p013-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Reaction mein atom na naye bante hain na gaayab hote hain; jitne carbon atom shuru mein, utne hi aakhir mein (11.6.1 mein paani todne ka hisaab bhi aise hi barabar kiya tha)."
+    },
+    {
+     "id": "f22",
+     "item": "p013-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "RuBP ke 5 carbon aur CO₂ ka 1 carbon milkar 6 hote hain, aur yeh teen-teen carbon ke do PGA mein bant jaate hain: 5 + 1 = 3 + 3."
+    },
+    {
+     "id": "f23",
+     "item": "p013-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "¹⁴C wali CO₂ ka carbon do PGA mein se sirf ek mein, uske acid wale sire par, jaata hai; doosra PGA poora RuBP ke carbon se banta hai; isliye nishaan wala PGA 'ek naya, do purane' jaisa dikha."
+    },
+    {
+     "id": "f24",
+     "item": "p013-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Galti ki jad: ek product ke carbon gin kar acceptor ka size nahi nikalta; product ke kitne molecule bane, yeh bhi ginna padta hai."
+    },
+    {
+     "id": "f25",
+     "item": "p013-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "CO₂ pakadne ke baad RuBP, RuBP nahi rehta: uske paanch carbon do PGA mein bant jaate hain, yaani har pakdi gayi CO₂ ke saath ek RuBP lag jaata hai."
+    },
+    {
+     "id": "f26",
+     "item": "p013-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Exam: C₃ paudhon mein CO₂ ka primary acceptor RuBP (5 carbon) hai, pehla stable product PGA (3 carbon); C₃ ka 3 product ke carbon ginta hai; light reaction ka primary acceptor electron leta hai; C₄ paudhon mein CO₂ ko sabse pehle koi aur molecule pakadta hai (11.8)."
+    }
+   ],
    "points": [
     {
      "id": "11.7.1-k1",
-     "kind": "question",
+     "kind": "overview",
      "teaches": [
       "p013-i3"
      ],
      "recalls": [
-      "11.7-k7"
+      "11.7-k6",
+      "11.7-k7",
+      "11.7-k9",
+      "11.7-k4",
+      "11.7-k5"
      ],
      "says": [
-      "Ab PGA ki pehchaan se aage badhkar CO₂ lene wala starting molecule khojenge, aur uske carbon count ko product ke carbon count se jodenge.",
-      "Yahaan incoming CO₂ jis starting molecule se judta hai, use khojna hai; electron receive karne wala primary acceptor isse alag hai.",
-      "PGA mein teen carbon atoms hain, jaisa hum abhi pehchaan chuke hain.",
-      "Scientists ka sawaal bhi yahi tha: ek-carbon CO₂ judne ke baad three-carbon PGA mile, toh starting molecule mein kitne carbons honge?",
-      "Teen mein se ek ghataakar two-carbon starting molecule sochna natural hai, lekin kya product ke sirf ek molecule ko ginana kaafi hai?",
-      "Dekho, starting molecule ka carbon count nikaalne ke liye product molecules ki total count bhi chahiye, isliye sirf subtraction se identity decide nahi hogi."
+      "Pichhli film mein humne Calvin ke saath hawa ki CO₂ ke carbon ka peechha kiya tha.",
+      "Sirf kuch second ki ¹⁴C wali CO₂ se pata chal gaya. Yeh carbon sabse pehle PGA mein pakda jaata hai.",
+      "Yaad rakhein: PGA teen carbon wala acid hai. Aur ¹⁴C ka nishaan uske sirf ek carbon par mila.",
+      "Aage hum dekhenge ki CO₂ ko pakadne wala woh molecule kaun hai, aur kitna bada hai.",
+      "Toh aaj ka sawaal suno. PGA ke teen carbon mein CO₂ ne sirf ek diya. Toh jis molecule ne CO₂ ko pakda, usme pehle kitne carbon the, aur woh molecule hai kaun?",
+      "Pakadne wale molecule mein pehle kitne carbon the, yahi sawaal vaigyanikon ne bhi poochha tha. Woh 'dark reaction' ko samajhne mein jooj rahe the.",
+      "Yaad karo, 'dark reaction' stroma mein sugar banane wali reactions ka purana naam hai, jise humne misnomer kaha tha.",
+      "Unka sawaal kuch aisa tha: ek molecule CO₂ ko accept karta hai. Yaani use pakad kar apne andar fix kar leta hai.",
+      "Fix karne ka matlab aap jaante ho: CO₂ ke carbon ko molecule ka pakka hissa bana lena.",
+      "Phir woh badla hua molecule 3 carbon wala PGA ban jaata hai.",
+      "Ise ek rail gaadi se samjho: platform par teen dibbon wali ek gaadi aakar rukti hai.",
+      "Aapko pata hai ki inme se ek laal dibba raaste mein joda gaya tha.",
+      "Ab clue suno: CO₂ ke ek molecule mein ek hi carbon atom hota hai. Toh woh ek hi carbon jodti hai.",
+      "Ruko, pehle khud socho: CO₂ ko pakadne se pehle us molecule mein kitne carbon atom rahe honge?",
+      "Aapne socha hoga ki do carbon, kyunki teen mein se ek ghatao toh do bachte hain.",
+      "Gaadi mein bhi aapne yahi socha hoga: teen dibbe, ek naya. Toh gaadi do dibbon ke saath chali thi.",
+      "Yeh seedha-sa hisaab bilkul theek lagta hai. Par ise sach maanne se pehle prayog ka jawab dekhna hoga."
      ],
-     "screen": "Chloroplast ke stromal region par CO₂ ka one-carbon model aur ek three-carbon PGA model; starting molecule ki jagah question mark, saath product molecules ki count ke liye khaali boxes.",
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "ask",
+      "answer",
+      "known",
+      "plain",
+      "known",
+      "plain",
+      "picture",
+      "picture",
+      "known",
+      "ask",
+      "answer",
+      "picture",
+      "plain"
+     ],
+     "screen": "Pichhli film ka aakhri drishya: hare algae, ¹⁴C wali CO₂ ke chamakte carbon, PGA ka molecule teen moti ki reedh, laal nishaan sirf acid wale sire ki ek moti par; dabba 'Yaad rakhein: PGA = teen carbon, ¹⁴C sirf ek par'; phir stroma mein CO₂ ka ek moti aur ek dhundhla molecule jis par '?' aur 'kitne carbon?'; label 'dark reaction = purana naam (misnomer)'; CO₂ ka moti molecule se chipakta (fix) aur molecule badal kar PGA banta; phir rail ka platform: teen dibbon ki gaadi aakar rukti, ek dibba laal; clue 'CO₂ = ek carbon'; sawaal 'Ruko, pehle khud socho', bada '?' aur chhoti ghadi (teen second ruk); phir '3 − 1 = 2?' aur gaadi ke peeche do dhundhle dibbe.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Opening recap of 11.7 (Calvin, ¹⁴C, PGA teen carbon, nishaan ek carbon par) aur uska khula sawaal; dark reaction aur misnomer 11.3 aur 11.7 se; fix 11.6.3 aur 11.7 se; rail gaadi ki misaal, jo poori heading mein saath chalti hai; ruko, pehle khud socho kitaab ke apne sawaal par.",
      "prepares": [],
-     "answer": "Ek PGA ke three carbons se starting molecule ka size decide nahi hota; total product molecules bhi ginne honge.",
-     "watch_out": "3 − 1 = 2 tabhi valid inference hota jab ek starting molecule aur ek CO₂ se sirf ek PGA banta."
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7"
+     ]
     },
     {
      "id": "11.7.1-k2",
@@ -13685,33 +13914,76 @@
      "teaches": [
       "p013-i4"
      ],
-     "recalls": [],
-     "says": [
-      "Experiments ka unexpected answer five-carbon ketose sugar ribulose bisphosphate, ya RuBP, tha.",
-      "Incoming CO₂ isi starting sugar molecule se judta hai.",
-      "RuBP mein five-carbon skeleton aur do alag positions par phosphate groups hote hain; bisphosphate naam in do phosphate groups ko batata hai.",
-      "Ketose sugar ka matlab aisa sugar hai jiski open-chain form mein ketone group hota hai.",
-      "Ketone group mein ek carbon oxygen se double bond banata hai aur dono taraf carbon se juda hota hai.",
-      "Five-carbon starting molecule se three-carbon product kaise milega?",
-      "Dekho, carbon conservation sahi rehti hai; humein reaction ke saare product molecules ka hisaab jodna hoga."
+     "recalls": [
+      "11.6.2-k2"
      ],
-     "screen": "Usi stromal picture mein RuBP ka five-carbon molecular model; terminal positions par do phosphate tags aur open-chain structure mein internal C=O highlight.",
+     "says": [
+      "Toh ab dekho, prayogon ne aakhir kya jawab diya?",
+      "Prayogon ka jawab sabko chaunka gaya: CO₂ ko pakadne wala molecule do carbon ka nahi, paanch carbon ka nikla.",
+      "Yeh baat itni anokhi thi ki ise 'very unexpectedly' kaha gaya, yaani bilkul ummeed ke ulte.",
+      "Aur yeh paanch carbon wala molecule ek sugar hai.",
+      "Glucose aapne suna hai: har sugar mein carbon atomon ki ek reedh hoti hai. Us reedh par hydrogen aur oxygen lage hote hain.",
+      "Aur sugar ke naam aksar -ose par khatam hote hain, jaise glucose aur fructose.",
+      "Ab dekho, har sugar ki reedh mein ek carbon khaas hota hai. Us par oxygen double bond se, yaani do bandhanon se, juda hota hai.",
+      "Yeh carbon reedh ke sire par ho, toh sugar aldose kehlaata hai, jaise glucose.",
+      "Aur yeh carbon reedh ke beech mein ho, toh is jod ko ketone group kehte hain. Phalon aur shahad ka fructose aisa hi hai.",
+      "Jis sugar ki reedh ke beech mein yeh ketone group ho, use ketose sugar kehte hain.",
+      "Hum jis molecule ko dhoondh rahe the, woh bhi ek ketose sugar hai. Iska naam hai ribulose bisphosphate, chhote mein RuBP.",
+      "Naam todo: ribulose us sugar ka naam hai. Aur bisphosphate batata hai ki us par kya laga hai.",
+      "Bis yaani do; dekho, is sugar par do phosphate group lage hain.",
+      "ADP yaad karo: wahan di yaani do phosphate the, par ek ke peeche ek jude hue.",
+      "Bis bhi do hi kehta hai, par saath mein yeh batata hai ki dono phosphate alag-alag jagah baithe hain. Reedh ke ek sire par ek phosphate hai, aur doosre sire par doosra.",
+      "Purane prashnon mein kahin RuDP likha mile, toh ghabraana mat. Yeh isi molecule ka purana naam hai, ribulose diphosphate.",
+      "Aur gaur karo, RuBP mein R ke saath u bhi likhte hain, kyunki yeh ribulose hai, ribose nahi.",
+      "Ribose woh sugar hai jo RNA mein milta hai. Ribulose uska ketose wala roop hai, aur naam ka 'ul' isi ki nishaani hai.",
+      "Ab ek baareek baat yaad rakho: phosphate mein koi carbon nahi hota. Isliye do phosphate lagne par bhi RuBP paanch carbon ka hi rehta hai."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "plain",
+      "plain",
+      "known",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "plain",
+      "known",
+      "why",
+      "plain",
+      "plain",
+      "plain",
+      "why"
+     ],
+     "screen": "Prayog ka nateeja: '2 carbon?' par kaata nishaan, aur paanch moti ki reedh chamakti, label 'very unexpectedly = ummeed ke ulte'; glucose ki reedh, har carbon par H aur O, '-ose = sugar' (glucose, fructose); reedh mein C=O wala carbon do jagah: sire par (aldose, glucose) aur beech mein (ketone group, ketose sugar, phal aur shahad ka fructose); hamara molecule: paanch carbon ki reedh, beech mein C=O, dono siron par ek-ek phosphate tag; naam ke tukde Ru = ribulose, B = bis (do), P = phosphate; ADP ke do phosphate ek line mein judte aur RuBP ke do phosphate do siron par; kone mein 'RuDP = purana naam'; 'ribose ≠ ribulose' (RNA ka ribose alag); phosphate tag par 'carbon: 0', reedh par 'carbon: 5'.",
      "terms": [
       {
-       "term": "ribulose bisphosphate (RuBP)",
-       "meaning": "Five-carbon sugar jiske do alag positions par phosphate groups lage hote hain; incoming CO₂ isse judta hai."
+       "term": "ketose sugar",
+       "meaning": "Aisa sugar jiski carbon ki reedh ke beech ke ek carbon par oxygen double bond se juda ho (ketone group); jaise fructose aur ribulose."
       },
       {
-       "term": "ketose sugar",
-       "meaning": "Sugar jiski open-chain form mein ketone group hota hai."
+       "term": "ribulose bisphosphate (RuBP)",
+       "meaning": "Paanch carbon wala ketose sugar ribulose, jis par do phosphate group alag-alag jagah lage hain; Ru = ribulose, B = bis (do), P = phosphate. CO₂ ko sabse pehle yahi pakadta hai."
       }
      ],
-     "outside_book": "Ketone group ki basic bonding aur bisphosphate naam ke parts ki explanation clarity ke liye jodi gayi hai.",
-     "prepares": [
-      "p022-i10"
-     ],
+     "outside_book": "Sugar ki reedh aur -ose; aldose aur ketose ka farq (glucose, fructose); bis aur di ka farq (ADP 11.6.2 se); RuDP purana naam (exam); ribulose aur ribose ka farq, 'ul' ketose ki nishaani (exam); phosphate se carbon nahi badhte (exam).",
+     "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f14",
+      "f15",
+      "f16"
+     ]
     },
     {
      "id": "11.7.1-k3",
@@ -13719,50 +13991,114 @@
      "teaches": [
       "p013-i5"
      ],
-     "recalls": [],
-     "says": [
-      "Agar tumne two-carbon acceptor guess kiya, toh ghabraao mat; scientists ne bhi pehle yahi possibility sochi thi.",
-      "Unhone many years ek 2-carbon compound, yaani do carbon atoms wale compound, ko acceptor ke roop mein dhoondhne mein lagaaye.",
-      "Bahut experiments ke baad five-carbon RuBP ki identity mili.",
-      "Galat guess itna convincing kyun laga?",
-      "Aksar log sochte hain ki three-carbon PGA milne par starting acceptor two-carbon hi hoga, par asal mein ek product molecule ka size poore reaction ka carbon total nahi hota.",
-      "Dekho, saare product molecules ginne par five-carbon RuBP ka hisaab milta hai."
+     "recalls": [
+      "11.7-k8"
      ],
-     "screen": "Research timeline: three-carbon PGA se two-carbon acceptor ka initial hypothesis; multiple experimental observations ke baad five-carbon RuBP ki confirmed identity.",
+     "says": [
+      "Kya aapne bhi paanch carbon ki yeh sambhavna sochi thi?",
+      "Agar aapne paanch carbon ki sambhavna nahi sochi, toh ghabraiye mat.",
+      "Vaigyanikon ko bhi is nateeje tak pahunchne mein bahut lamba samay laga, aur bahut se prayog karne pade.",
+      "Yaad karo, C₃ acid ka matlab hai teen carbon wala acid, yaani hamara PGA.",
+      "Vaigyanik bhi wahi maante the jo abhi aapne socha. Pehla product C₃ acid hai, toh primary acceptor 2 carbon wala hi hoga.",
+      "Unhone yeh isliye maana, kyunki CO₂ ek hi carbon laati hai. Teen mein se ek gaya, toh do bache.",
+      "Matlab unke man mein ek aisa molecule tha jiski reedh mein bas do carbon hon.",
+      "Do carbon wale aise molecule ko 2-carbon compound kehte hain.",
+      "Socho, isi bharose par unhone kai saal ek 2-carbon compound ko dhoondhne mein laga diye.",
+      "Par aisa koi molecule mila hi nahi, aur aakhir mein unhe 5 carbon wala RuBP mila.",
+      "Aksar log bhi yahi maan lete hain ki teen carbon ke product ka acceptor do carbon ka hoga. Par asal mein yeh hisaab adhoora hai.",
+      "Bilkul platform ke us aadmi ki tarah, jisne teen dibbon ki gaadi dekhi. Usne socha ki gaadi do dibbon ki chali thi.",
+      "Ab ek nayi uljhan dekho: paanch carbon mein CO₂ ka ek carbon juda, toh chhe hue. Par PGA mein sirf teen carbon hain.",
+      "Toh baaki teen carbon gaye kahan?"
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "known",
+      "fact",
+      "why",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "galat",
+      "picture",
+      "plain",
+      "ask"
+     ],
+     "screen": "Ek bachche ki copy par jawab '2', saath mein 'ghabraiye mat'; phir prayogshala ki timeline: vaigyanik 'C₃ acid → 2 carbon acceptor?' soch kar do moti ki reedh dhoondhte, saal badalte calendar, bahut se prayog, har baar khaali haath; label '2-carbon compound = do carbon ki reedh'; aakhir mein paanch moti ka RuBP milta; '3 − 1 = 2' par 'adhoora' ka nishaan; kone mein platform par khada aadmi jo sirf teen dibbon wali gaadi dekh raha; phir 5 + 1 = 6 aur PGA ke 3, beech mein bada '?' 'baaki teen kahan?'.",
      "terms": [
       {
        "term": "2-carbon compound",
-       "meaning": "Aisa compound jiske ek molecule mein do carbon atoms hon."
+       "meaning": "Aisa compound jiske ek molecule ki reedh mein sirf do carbon atom hon; vaigyanik kai saal ise CO₂ ka pehla pakadne wala samajh kar dhoondhte rahe."
       }
      ],
-     "outside_book": "",
+     "outside_book": "C₃ acid 11.7 se; vaigyanikon ke andaaze ki wajah (3 − 1 = 2); galat soch: product ke carbon se acceptor ke carbon nikalna; gaadi wale aadmi ki misaal; agli uljhan: chhe carbon par PGA mein teen.",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f17",
+      "f18",
+      "f19",
+      "f20"
+     ]
     },
     {
      "id": "11.7.1-k4",
      "kind": "example",
      "teaches": [],
      "recalls": [
-      "11.2-k19"
+      "11.6.1-k5",
+      "11.7-k7"
      ],
      "says": [
-      "Ab ek RuBP molecule ke five carbon counters lo, aur incoming CO₂ ka ek carbon counter unke saath jodo.",
-      "Balanced equations mein atoms conserve hote hain, jaisa hum overall photosynthesis equation mein dekh chuke hain.",
-      "Total six carbons ko do three-carbon groups mein baanto; har group ek PGA molecule ka carbon skeleton dikhata hai.",
-      "Carbon ledger hua: 5 + 1 = 3 + 3.",
-      "Kya six-carbon total ka matlab ek stable six-carbon product hi milega?",
-      "Dekho, total carbon count six hai, lekin stable products do PGA molecules hain; ek molecule ka size aur saare products ka total alag quantities hain."
+      "Baaki teen carbon kahan gaye, yeh jaanne ke liye chalo, ek-ek carbon gin kar dekhte hain.",
+      "Yaad karo, paani todne ka hisaab lagate waqt humne ek baat dekhi thi. Reaction mein atom na naye bante hain, na gaayab hote hain.",
+      "Toh jitne carbon shuru mein the, aakhir mein bhi utne hi milne chahiye.",
+      "Ab ek RuBP lo; dekho, uski reedh mein paanch carbon hain.",
+      "Usme CO₂ ka ek carbon juda, toh kul chhe carbon ho gaye.",
+      "Yeh chhe carbon ek PGA mein nahi, balki teen-teen carbon ke do PGA mein bant jaate hain.",
+      "Dono taraf gin lo: paanch aur ek milkar chhe, aur teen aur teen milkar bhi chhe. Yaani 5 + 1 = 3 + 3.",
+      "Ab batao, ¹⁴C wala naya carbon in do PGA mein se kis mein gaya?",
+      "¹⁴C wala naya carbon do PGA mein se sirf ek mein gaya, uske acid wale sire par.",
+      "Doosra PGA poora ka poora RuBP ke apne teen carbon se bana. Isliye us par ¹⁴C ka koi nishaan nahi tha.",
+      "Ab samjho ki galti kahan hui. Vaigyanikon ki nazar nishaan wale PGA par thi, jo 'ek naya, do purane' jaisa dikhta tha.",
+      "Bina nishaan wala doosra PGA bhi usi milan se bana tha, par woh hisaab mein juda hi nahi.",
+      "Isliye yaad rakho: sirf ek product ke carbon gin kar acceptor ka size mat nikaalo. Pehle yeh bhi gino ki product ke kitne molecule bane.",
+      "Aur dhyan do, CO₂ pakadne ke baad woh RuBP, RuBP nahi rehta. Uske paanch carbon ab do PGA mein bant chuke hain.",
+      "Gaadi ki zubaan mein: paanch dibbon ki gaadi mein ek laal dibba juda. Phir woh teen-teen dibbon ki do gaadiyon mein kat gayi."
      ],
-     "screen": "Pehle wale RuBP model ke five carbon counters mein ek labelled CO₂ carbon judta hai; wahi six counters do PGA groups mein bantte hain, neeche 5 + 1 = 3 + 3.",
+     "roles": [
+      "link",
+      "known",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "fact",
+      "why",
+      "why",
+      "plain",
+      "fact",
+      "picture"
+     ],
+     "screen": "Moti gin kar: paani todne wala barabar hisaab ek chhote dabbe mein (atom na bante, na mitte); ek RuBP ki paanch safed moti ki maala (dono siron par phosphate tag), ek laal moti CO₂ ka (¹⁴C); judkar chhe moti; phir teen-teen moti ki do PGA maala; neeche '5 + 1 = 3 + 3'; laal moti sirf ek PGA ke acid wale sire par, doosri PGA ki teeno moti safed (RuBP ki); pehle spotlight sirf laal moti wale PGA par ('1 naya + 2 purane?'), phir doosra PGA bhi roshan; RuBP ki maala ab kahin nahi; kone mein gaadi: paanch dibbe + laal dibba, phir teen-teen dibbon ki do gaadiyan.",
      "terms": [],
-     "outside_book": "Do PGA molecules ka carbon ledger agle heading ki reaction ko samajhne ke liye yahaan briefly khola gaya hai.",
-     "prepares": [
-      "p022-i10"
-     ],
+     "outside_book": "Atom na bante na mitte (11.6.1 ka barabar hisaab); 5 + 1 = 3 + 3; ¹⁴C sirf ek PGA ke acid wale sire par, doosra PGA RuBP ke carbon se (teacher ki taraf se, galti ki jad samjhane ke liye); RuBP ka kharch hona, jo 11.7.2 ka sawaal hai.",
+     "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25"
+     ]
     },
     {
      "id": "11.7.1-k5",
@@ -13770,43 +14106,123 @@
      "teaches": [],
      "recalls": [],
      "says": [
-      "Socho, packing table par five toy blocks pehle se rakhe hain aur courier ek aur block laata hai.",
-      "Worker six blocks ko do parcels mein pack karta hai, har parcel mein three blocks.",
-      "Tum sirf ek parcel kholkar bolo ki three blocks mein se one naya tha, isliye table par pehle sirf two blocks honge.",
-      "Yeh conclusion kyun galat hoga?",
-      "Dekho, doosre parcel ke three blocks bhi same starting collection se aaye hain, isliye poori shipment ginne par starting five blocks ka hisaab milta hai.",
-      "Yahaan starting five blocks RuBP ke carbons hain, naya block CO₂ ka carbon hai, aur two parcels do PGA molecules hain."
+      "Ab is gaadi ki poori kahani samjho, taaki yeh hisaab aap kabhi na bhoolo.",
+      "Ek station se paanch dibbon wali gaadi chalti hai. Yeh hamare RuBP ki tarah hai, aur har dibba uska ek carbon.",
+      "Junction par usme ek laal dibba joda jaata hai; yeh CO₂ ka ¹⁴C wala carbon hai. Ab gaadi chhe dibbon ki ho gayi.",
+      "Thodi door par gaadi beech se kaat di jaati hai. Ab teen-teen dibbon ki do gaadiyan ban gayin; yeh do PGA hain.",
+      "Laal dibbe wali gaadi platform ek par pahunchti hai, aur bina laal dibbe wali platform do par.",
+      "Ab socho, platform ek par khada aadmi teen dibbe dekhta hai, jinme ek laal hai. Woh maan leta hai ki gaadi do dibbon ki chali thi.",
+      "Uski galti yeh hai ki usne platform do ki gaadi gini hi nahi.",
+      "Dono platform ke dibbe jodo, toh chhe hote hain. Laal dibba hatao, toh paanch bachte hain, yaani wahi paanch dibbon wali gaadi.",
+      "Bas ek farq yaad rakho: dibbe jaise ke taise rehte hain. Par molecule mein carbon ke beech ke bandhan toot kar naye bante hain."
      ],
-     "screen": "Packing table ke five toy blocks, ek arriving block, phir do three-block parcels; unke neeche corresponding RuBP, CO₂ aur two PGA carbon groups.",
+     "roles": [
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "why",
+      "plain",
+      "plain"
+     ],
+     "screen": "Rail ka chitra: station se paanch dibbon ki gaadi (har dibbe par 'C'), junction par laal dibba judta (¹⁴C), chhe dibbe; aage gaadi beech se katkar teen-teen dibbon ki do gaadiyan; platform 1 par laal dibbe wali, platform 2 par bina laal wali; platform 1 par khada aadmi '2 + 1 = 3' sochta; camera upar uthkar dono platform dikhata: 3 + 3 = 6, laal hatao = 5; har hisse ke neeche jod: gaadi = RuBP, laal dibba = CO₂ ka carbon, do gaadiyan = do PGA; aakhir mein dibbon ke jod ki jagah carbon ke bandhan tootte aur naye bante.",
      "terms": [],
-     "outside_book": "Parcel analogy carbon conservation aur product count ka distinction samjhaati hai.",
+     "outside_book": "Rail gaadi ki poori misaal aur woh jagah jahan misaal molecule se alag hai.",
      "prepares": [],
-     "answer": "Five starting blocks = RuBP ke five carbons; incoming block = CO₂ ka carbon; two three-block parcels = do PGA molecules.",
-     "watch_out": "Toy blocks unchanged objects hain; actual reaction mein atoms ke chemical bonds rearrange hote hain."
+     "answer": "Paanch dibbon wali gaadi = RuBP (paanch carbon); laal dibba = CO₂ ka ¹⁴C wala ek carbon; chhe dibbe = RuBP + CO₂; teen-teen dibbon ki do gaadiyan = do PGA; laal dibbe wali gaadi = nishaan wala PGA; platform do ki gaadi = bina nishaan wala PGA; sirf platform ek dekhne wala = sirf nishaan wale PGA se acceptor ka andaaza (do carbon).",
+     "watch_out": "Dibbe bina badle jud aur kat jaate hain, par molecule mein carbon ke bandhan toot kar naye bante hain; RuBP aur CO₂ se bana chhe carbon wala beech ka roop pal bhar bhi nahi tikta (yeh 11.7.2 mein). Gaadiyan do platform par pahunchti hain, par dono PGA stroma mein ek hi jagah bante hain.",
+     "uses": [
+      "f22",
+      "f23",
+      "f24"
+     ]
     },
     {
      "id": "11.7.1-k6",
      "kind": "checkpoint",
      "teaches": [],
-     "recalls": [],
-     "says": [
-      "Socho, phir aage badhenge: two RuBP molecules two CO₂ molecules accept karein, toh kitne PGA molecules ke liye carbon available hoga?",
-      "Pehle starting aur incoming carbons ka total nikaalo, phir three-carbon groups gino.",
-      "Dekho, two RuBP ke ten carbons aur two CO₂ ke two carbons milkar twelve hote hain, isliye four three-carbon PGA molecules ka carbon account banta hai.",
-      "Isse acceptor aur first stable product ka farq clear rakho: acceptor RuBP five-carbon hai, jabki product PGA three-carbon hai."
+     "recalls": [
+      "11.5-k5",
+      "11.7-k8"
      ],
-     "screen": "Do RuBP carbon groups, do incoming CO₂ carbons, aur learner ke liye khaali PGA boxes; phir twelve counters four three-carbon groups mein.",
+     "says": [
+      "Ab ek exam wala sawaal khud socho. C₃ paudhon mein CO₂ ka primary acceptor kaun hai, PGA ya RuBP?",
+      "Primary acceptor aur product ko pehle alag kar lo. Acceptor pehle se maujood hota hai aur CO₂ ko pakadta hai, product pakadne ke baad banta hai.",
+      "C₃ paudhon mein CO₂ ka primary acceptor RuBP hai, paanch carbon wala. PGA to pehla stable product hai, teen carbon wala.",
+      "Aksar bachche C₃ ka 3 dekh kar acceptor ko teen carbon ka samajh lete hain. Par asal mein yeh 3 pehle product ke carbon ginta hai.",
+      "Ek aur mel-jol se bacho. Light reaction ka primary acceptor roshni se uchhle electron ko thaamta tha, kisi gas ko nahi.",
+      "Aur yeh baat C₃ raaste ki hai. C₄ paudhon mein CO₂ ko sabse pehle koi aur molecule pakadta hai; use hum aage C₄ wale hisse mein milenge."
+     ],
+     "roles": [
+      "ask",
+      "plain",
+      "answer",
+      "galat",
+      "known",
+      "fact"
+     ],
+     "screen": "Sawaal ka dabba 'C₃ mein primary acceptor: PGA ya RuBP?' aur chhoti ghadi; do khaane: acceptor (pehle se maujood, CO₂ pakadta) | product (pakadne ke baad banta); jawab: acceptor = RuBP (paanch moti), pehla stable product = PGA (teen moti); 'C₃ ka 3 = acceptor ke carbon?' par kaata nishaan, teer PGA ki teen moti par; kone mein light reaction ka chhota chitra: primary acceptor uchhle electron ko pakadta; aakhir mein ek C₄ paudha (makka) aur uske paas '?', aage.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Exam ki baareek baatein: acceptor aur product alag; C₃ ka 3 product ke carbon ginta hai; light reaction ka primary acceptor electron leta hai; C₄ mein pehla pakadne wala alag molecule, aage 11.8 mein. Exercise 9a (C₃ aur C₄ pathways) ke liye.",
      "prepares": [
       "p022-i10"
      ],
-     "answer": "2 × 5 + 2 × 1 = 12 carbons; 12 ÷ 3 = 4 PGA molecules.",
-     "watch_out": "Two CO₂ se sirf two PGA ginne par six carbons missing ho jaate hain; har RuBP acceptance se do PGA ka account banta hai."
+     "answer": "C₃ paudhon mein primary acceptor RuBP (paanch carbon) hai, aur pehla stable product PGA (teen carbon); C₃ ka 3 product ke carbon ginta hai, acceptor ke nahi.",
+     "watch_out": "PGA ko acceptor kehna; C₃ ke 3 ko acceptor ke carbon samajhna; light reaction ke electron wale primary acceptor se mila dena; yeh maan lena ki C₄ paudhon mein bhi CO₂ ko sabse pehle RuBP hi pakadta hai.",
+     "uses": [
+      "f13",
+      "f26"
+     ]
+    },
+    {
+     "id": "11.7.1-k7",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab gaadi aur RuBP ki is kahani ko ek baar shuru se jod lo.",
+      "Vaigyanik jaanna chahte the ki CO₂ pakadne wale molecule mein kitne carbon the. Woh molecule pakadne ke baad 3 carbon wala PGA ban jaata hai.",
+      "Seedha hisaab do carbon kehta tha, isliye vaigyanik saalon tak do carbon wala molecule dhoondhte rahe.",
+      "Par prayogon ne ummeed ke ulte dikhaya ki yeh paanch carbon wala ketose sugar hai. Iska naam ribulose bisphosphate, yaani RuBP, hai.",
+      "RuBP ke paanch carbon mein CO₂ ka ek carbon judta hai. Phir yeh chhe carbon do PGA ki shakal le lete hain.",
+      "Toh ab shuru ka sawaal phir socho. CO₂ ko thaamne wale us molecule mein kitne carbon the, aur uska naam kya hai?",
+      "Us molecule mein paanch carbon the, aur uska naam RuBP hai. Ek CO₂ pakad kar woh do PGA ban jaata hai.",
+      "Bilkul gaadi ki tarah: humne dono platform ki gaadiyan gini. Tabhi chali hui gaadi ka sach pata chala.",
+      "Par dhyan do, har CO₂ ke saath ek RuBP badal kar PGA ban jaata hai, aur woh RuBP phir nahi bachta.",
+      "Toh din bhar CO₂ pakadti patti mein RuBP ki kami kyun nahi padti, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "picture",
+      "plain",
+      "link"
+     ],
+     "screen": "Aaj ki kahani ek patti par: vaigyanikon ka sawaal 'kitne carbon?'; '2 carbon' ki saalon ki khoj par kaata nishaan; paanch moti ka RuBP (ketose sugar, ribulose bisphosphate); 5 + 1 = 6, phir teen-teen moti ke do PGA; shuru ka sawaal laut kar aata, jawab 'paanch carbon, RuBP'; dono platform ki gaadiyan ek saath; phir har aate CO₂ ke saath ek RuBP maala PGA mein badalti; aakhir mein din bhar CO₂ pakadti patti aur RuBP ke ghatte dher par '?', jo khula rehta hai.",
+     "terms": [],
+     "outside_book": "Shuru ka sawaal phir se, jawab ke saath; agli film (11.7.2) ka sawaal khula chhoda: har CO₂ par ek RuBP kharch hota hai, toh patti mein RuBP ki kami kyun nahi padti.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f5",
+      "f8",
+      "f11",
+      "f12",
+      "f18",
+      "f22",
+      "f25"
+     ]
     }
    ],
-   "bridge": "Ab acceptor aur products ka carbon hisaab mil gaya; Calvin cycle mein dekhenge ki reaction kaise chalti hai aur RuBP dobara kaise taiyaar hota hai.",
-   "title": "The Primary Acceptor of CO₂"
+   "bridge": ""
   },
   {
    "section": "11.7.2",
