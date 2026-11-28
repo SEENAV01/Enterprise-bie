@@ -375,3 +375,47 @@
 - Working note: the old 11.8 went in four Edits: the first put a marker key ("OLD118": [) in place of its head and k1–k3, two removed
   k4–k12 block by block, and the last replaced the rest (k13–k18, bridge, title) with the new part.
 - Skill and Navin's word did not differ for this heading.
+
+## 11.9 Photorespiration (eleventh copy of this job)
+
+- Opening: recap of 11.8 as written there (mesophyll CO₂ pakad kar C₄ acid ke roop mein bundle sheath bhejta, band deewaar ke andar
+  RuBisCO ke paas jama), "Yaad rakhein: is intezaam ka ek daam hai, har CO₂ par 2 ATP zyada", "Aage hum dekhenge ki yeh daam chuka kar
+  paudha kis nuksaan se bachta hai", then 11.8's open question taken up: "Toh RuBisCO ke paas CO₂ kam pade, toh aisa kya bigadta hai, jo
+  in 2 ATP se bhi mehenga hai?" (no term of the heading in it). The end asks it again in other words ("CO₂ ki kami se paudhe ka kya jaata
+  hai, aur C₄ ka 2 ATP ka kharcha kya bachata hai?"), answers it (naya carbon ruka, pakda carbon gaya, ATP kharch; C₄ ka CO₂ dher), and
+  leaves 11.10 open: "Yeh cheezein, aur paani bhi, photosynthesis ki poori raftaar ko kaise tay karti hain, yeh aage hum dekhenge."
+  (bridge empty). Its line before: "roshni, CO₂ aur garmi badalte hi RuBisCO ka kaam badal jaata hai". The 11.10 writer can take up
+  the limiting-factor question from there. I did not use the greenhouse tomato example (11.10's book line); the checkpoint only puts a
+  C₃ plant in a CO₂-rich band ghar.
+- 11.8 also left exercise 3 open ("itne kam cells se itna maal kaise"): answered in k10 in new words (11.8-k13's line is not said again).
+- Running picture: chidiya aur daana (chonch = active site, baajra = CO₂, kankad = O₂, baajre ki pasand = affinity, dheron kankad = O₂ ki
+  relative concentration, chonch mein kankad = oxygenation, baajre ka dher = C₄ bundle sheath ki intracellular CO₂, aangan ka darwaza
+  band = garmi mein band stomatal pores). Now taken. Small pictures, also taken: taala-chaabi (active site). The carbon loss is told
+  with 11.7.2's dukaan recalled, not a new picture: poonji khote sikke se judi, toot gayi, jodne mein bijli-mazdoori, ek purana rupaya
+  gaya (the count 4 carbon → 3 back + 1 CO₂ fits it).
+- "Ruko, pehle khud socho" at the heading's real turn: after the clue that air holds about 500 O₂ per CO₂, "RuBisCO CO₂ ko zyada pasand
+  karta hai, phir bhi itni O₂ ke beech woh kya karega?" → relative concentration decides. The book's "Imagine what would happen if this
+  were not so!" answered after it (lagbhag har baar O₂, koi sugar nahi). Checkpoint: CO₂ badhaya band ghar → C₃ ka photorespiration
+  ghatta; exercise 4 (p022-i1) answered with it.
+- Exam points opened at their moment: 3PGA = 3-PGA; '2 ×' is a count; RuBisCO slow (3–4 CO₂ a second) and about half the leaf's soluble
+  protein (why "most abundant", outside_book); CO₂ and O₂ alike in size (why one site holds both); phosphoglycerate (3C, glyceric acid)
+  against phosphoglycolate (2C, glycolic acid); 5 + 1 = 3 + 3 against 5 = 3 + 2; photorespiration ≠ respiration (galat 1); chloroplast,
+  peroxisome, mitochondria (NEET, outside_book); the book's "biological function is not known yet" kept as it is (the old BIE line
+  that contradicted it is gone); C₄ has RuBisCO and O₂, only the CO₂ is raised (galat 2); intra = andar against 11.8's inter = beech;
+  heat: stomata close, leaf O₂ rises, RuBisCO's CO₂ preference falls (why C₄ tolerate heat, outside_book); Table 11.1 traps (C₄ initial
+  carboxylation is mesophyll; palisade and spongy are both mesophyll; PGA is a product, not an acceptor; C₄'s 4 counts the product;
+  RuBisCO Yes in both; 'none' and 'above 40 °C' are no one's answer); gehun sardi ki fasal.
+- BIE's check: the table's rows (p018-i1 to i19) are not items of any heading in BIE's chapter map, so they cannot be in "teaches" or a
+  fact's "item"; the table is taught under p017-i12 (the book's own prompt to fill it), with the filled rows as facts of kind extra.
+  A spoken line may not name the book ("kitaab", "NCERT"): say it as your own teaching. Each item is taught by one point only; a point
+  holds at most 24 lines. A term line must have a known, picture, plain or why line before it in the same point (ask and answer do not
+  count). A "?" line is answered by the very next line, so a clue goes before the question. A word fact for "X (Y)" is met by naming X.
+- First run: 88 findings (27 lines naming the book, 31 for the table's items, items taught twice, a 27-line point, two fragments, a
+  degree/Celsius line, no worked example, one line like 11.8-k13). Fixed by rewording, re-itemising the table facts, splitting the table
+  point in two (k11, k12; the retell is k14) and k6 made the worked example; nothing new said. 224 → 223 sentences, 15.7 words each,
+  25 % spoken to the learner, 34 % going on, 0 problems. 11.8 and 11.7.2 checked after it: 0 problems.
+- Unsure (for Navin): Table 11.1 line 11 (CO₂ fixation in high light) is written medium | high; some answer keys write low for C₃. Line 9
+  (PEP Case) is written No for C₃ in the table's sense, though C₃ cells keep a little PEPcase for other work (outside_book only).
+- Working note: one Edit put the new part in front of the old points behind a dummy part ("section": "OLD119"); four Edits removed the
+  old points and the dummy part (copy each old block from a fresh Read: my earlier copy of one line had "molecule" for "molecules").
+- Skill and Navin's word did not differ for this heading.

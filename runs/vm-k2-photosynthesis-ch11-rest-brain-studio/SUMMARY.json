@@ -10,9 +10,9 @@
  },
  "error": null,
  "base_session": true,
- "resume_at": 1795897003.8754327,
+ "resume_at": 1795899382.731999,
  "waiting_for": "the next heading (other jobs on this machine go first)",
- "resume_at_utc": "2026-11-28 20:16 UTC",
+ "resume_at_utc": "2026-11-28 20:56 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -23,7 +23,8 @@
   "11.6.3",
   "11.7",
   "11.7.1",
-  "11.8"
+  "11.8",
+  "11.9"
  ],
  "kept": [
   "",
@@ -32,10 +33,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 378911593,
-  "output_tokens": 1816763
+  "input_tokens": 416161028,
+  "output_tokens": 2018648
  },
- "turns": 1095,
+ "turns": 1229,
  "progress": {
   "written": [
    "11.2",
@@ -47,10 +48,10 @@
    "11.6.3",
    "11.7",
    "11.7.1",
-   "11.8"
+   "11.8",
+   "11.9"
   ],
   "left": [
-   "11.9",
    "11.10",
    "11.10.1",
    "11.10.2",
@@ -187,46 +188,58 @@
    "writer_reply": "ur PEPcase ka farq.\n  - C₄ patti mein Calvin cycle sirf bundle sheath mein chalta hai, C₃ mein saare mesophyll mein.\n  - Figure 11.9 ki chaar baareek baatein.\n  - Har CO₂ par 5 ATP, aur ek glucose par 30 ATP, jabki C₃ mein 18.\n- **Jaanch mein kya theek kiya:** pehli jaanch mein 2 kamiyan aayi thi.\n  - \"regeneration\" ka matlab batane wala fact nahi tha, woh joda.\n  - Ek jawab apne hi sawaal jaisa tha, use naye shabdon mein likha.\n  - Vakya lambe the, ausat 16 shabd. 22 lambe vakyon ko unke viraam par toda, kuch naya nahi joda. Ab ausat 14.8 shabd hai, aur 30% vakya bache se seedhe baat karte hain.\n- **Locked heading:** 11.7.2 ki jaanch dobara chalayi, woh abhi bhi 0 kamiyon par hai.\n\nIs heading ki seekh `YAADEIN_NEW.md` mein jod di hai. Skill aur Navin ki baat mein yahan koi farq nahi mila.",
    "put_back": [],
    "tries": 1
+  },
+  "11.9": {
+   "problems": [],
+   "turns": 134,
+   "usage": {
+    "input_tokens": 37249435,
+    "output_tokens": 201885
+   },
+   "minutes": 32.2,
+   "writer_reply": "t count the table rows as items of any heading, so I taught the table under the book's prompt to fill it (p017-i12), with the filled rows as extra facts.\n- **Checks:** the first check found 88 problems. I fixed them by rewording, by re-linking the table facts and by splitting one long point; nothing new was added. 11.8 and the locked 11.7.2 still show 0 problems.\n- **For Navin to settle:** for line 11 (CO₂ fixation in high light) I wrote medium for C₃ and high for C₄; some answer keys write low for C₃. For line 9 (PEP Case) I wrote No for C₃, as the table means it; the fine point that C₃ cells keep a little PEPcase for other work is only in the record, never spoken.\n\nEverything this copy learned is at the bottom of YAADEIN_NEW.md. The skill and Navin's word did not differ for this heading.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 228,
+  "points": 230,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 21,
-  "sentences": 2740,
-  "words": 49269,
-  "minutes": 379,
+  "sentences": 2876,
+  "words": 51321,
+  "minutes": 395,
   "covered": 156,
   "coverable": 156,
-  "analogies": 13,
+  "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 176,
-  "questions": 270,
-  "question_share": 0.08,
+  "outside_book": 184,
+  "questions": 269,
+  "question_share": 0.076,
   "fragments": 0,
   "retells": 17,
-  "facts": 918,
-  "english_heavy": 65,
-  "english_share": 0.055,
+  "facts": 1007,
+  "english_heavy": 49,
+  "english_share": 0.048,
   "goals": 21,
   "baatein": {
-   "book": 251,
-   "word": 251,
-   "base": 171,
+   "book": 275,
+   "word": 271,
+   "base": 181,
    "label": 95,
-   "extra": 150
+   "extra": 185
   },
   "names_unsaid": 3,
-  "galat": 28,
-  "misaal": 14,
-  "bolchaal": 48,
+  "galat": 30,
+  "misaal": 15,
+  "bolchaal": 39,
   "unopened": 0
  },
  "forks_deleted": 1,
- "minutes": 37.6
+ "minutes": 32.3
 }
