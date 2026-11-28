@@ -1,0 +1,1036 @@
+{
+ "film": {
+  "title": "Ped ka wazan kahan se aata hai?",
+  "look": "Ek Belgian garden ka historical safar; willow ki pattiyan hari, tana aur jadein bhoori, mitti gahri bhoori, gamla terracotta, tarazu peetal, baalti slate-grey; van Helmont ka coat charcoal aur collar cream; asli aakar aur consistent proportions.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Mitti wali soch",
+    "key": "Mitti se khana milne wali soch ki jaanch",
+    "covers": [],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 Belgian garden around 1640. Van Helmont stands left in charcoal coat and cream collar. At right prominently show a complete large terracotta flowerpot occupying half the frame, its open mouth centred at 65,65. Dark-brown soil and branching brown roots are clearly visible through a broad front-wall cutaway. A small willow with green leaves and brown stem rises above it. A brass balance supports the flowerpot; slate-grey bucket lower right. The pot rim, walls and interior are unmistakably visible as the next inward camera destination, whether or not labelled. Leave clear space beside roots for a moving misconception marker and above for labels. No text, food or loose molecules.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Belgium ka garden",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Aksar log sochte hain ki paudha apna khana mitti se kheenchta hai, jaise hum thaali se kha lete hain.",
+      "voice": "अक्सर लोग सोचते हैं कि पौधा अपना खाना मिट्टी से खींचता है, जैसे हम थाली से खा लेते हैं।",
+      "pins": [
+       {
+        "label": "Mitti",
+        "x": 53.0,
+        "y": 57.0
+       },
+       {
+        "label": "Paudha",
+        "x": 65,
+        "y": 27
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 57,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "gold",
+        "label": "Khana?",
+        "points": [
+         [
+          75.0,
+          69.0
+         ],
+         [
+          69.0,
+          55.0
+         ],
+         [
+          65.5,
+          34.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "prerequisite"
+     },
+     {
+      "roman": "Lagbhag 1640 ke aas-paas Belgium ke ek vaigyanik, van Helmont, ne isi baat ko parakhne ka socha.",
+      "voice": "लगभग 1640 के आस-पास बेल्जियम के एक वैज्ञानिक, वैन हेलमॉन्ट, ने इसी बात को परखने का सोचा।",
+      "pins": [
+       {
+        "label": "Van Helmont",
+        "x": 24,
+        "y": 32
+       },
+       {
+        "label": "Belgium",
+        "x": 18,
+        "y": 14
+       },
+       {
+        "label": "Lagbhag 1640",
+        "x": 43,
+        "y": 14
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept"
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Gamle ke andar",
+    "key": "Lagbhag 90 kilo mitti aur 2 kilo willow",
+    "covers": [],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 inward view inside the same terracotta flowerpot clearly visible at right in the preceding garden picture. Enter its open mouth at 65,65. Curved terracotta walls enclose dark-brown dry soil; front wall is cut away. Part of the brass balance remains visible below. Soil surface at 63,59 has clear space above for animated settling crumbs. At centre-right a complete small willow with green leaves, brown stem and compact exposed brown roots is supported above the soil by a charcoal-sleeved hand entering left. Keep the sapling opaque, unobscured and fully visible with room to descend into the soil. No text or panels.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "willow",
+       "name": "Willow ka paudha",
+       "looks": "Centre-right poora chhota willow; hari pattiyan, bhoora tana aur compact bhoori jadein, mitti ke upar."
+      }
+     ]
+    },
+    "dive": {
+     "x": 65,
+     "y": 65
+    },
+    "place": "Gamla",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Unhone lagbhag 90 kilo sookhi mitti tauli.",
+      "voice": "उन्होंने लगभग 90 किलो सूखी मिट्टी तौली।",
+      "pins": [
+       {
+        "label": "90 kilo",
+        "x": 76.0,
+        "y": 78.0
+       },
+       {
+        "label": "Sookhi mitti",
+        "x": 54.0,
+        "y": 78.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 64.0,
+       "y": 83.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "gold",
+        "label": "Sookhi mitti",
+        "points": [
+         [
+          57.0,
+          73.0
+         ],
+         [
+          60.0,
+          78.0
+         ],
+         [
+          63.0,
+          83.0
+         ]
+        ],
+        "count": 5,
+        "ms": 1200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Usme unhone willow naam ke ped ka lagbhag 2 kilo ka paudha laga diya.",
+      "voice": "उसमें उन्होंने विलो नाम के पेड़ का लगभग 2 किलो का पौधा लगा दिया।",
+      "pins": [
+       {
+        "label": "2 kilo",
+        "x": 78,
+        "y": 29
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "willow",
+        "do": "stick",
+        "toward": [
+         64.0,
+         80.0
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept"
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Paanch saal baad",
+    "key": "Sirf paani diya; ped lagbhag 77 kilo hua",
+    "covers": [],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 same Belgian garden five years later. Mature willow with green hanging foliage and brown trunk centre-right in the same terracotta pot on a brass weighing apparatus. Show complete crown and pot. Slate-grey bucket lower right. Make the pot's front cutaway broad and prominent: dark-brown soil is an unmistakable continuous region spanning 48 to 80 horizontally and 67 to 88 vertically, with branching brown roots. The unobstructed soil interior at 57,77 is clearly visible as the next camera destination without needing a label. Leave foreground clear for water drops from bucket to soil and left space for elapsed time. No text or panels.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Bada willow",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Paanch saal tak unhone use sirf paani diya, aur kuch nahi diya.",
+      "voice": "पाँच साल तक उन्होंने उसे सिर्फ पानी दिया, और कुछ नहीं दिया।",
+      "pins": [
+       {
+        "label": "Paanch saal",
+        "x": 59.0,
+        "y": 24.0
+       },
+       {
+        "label": "Sirf paani",
+        "x": 83,
+        "y": 76
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 67,
+       "y": 66,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Paani",
+        "points": [
+         [
+          83.0,
+          79.0
+         ],
+         [
+          77.0,
+          52.0
+         ],
+         [
+          69.0,
+          55.0
+         ]
+        ],
+        "count": 5,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Paanch saal baad woh paudha lagbhag 77 kilo ka ped ban chuka tha.",
+      "voice": "पाँच साल बाद वह पौधा लगभग 77 किलो का पेड़ बन चुका था।",
+      "pins": [
+       {
+        "label": "77 kilo",
+        "x": 78,
+        "y": 35
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 49,
+        "x1": 79,
+        "y0": 13,
+        "y1": 65
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 63,
+       "y": 43,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "",
+      "part": "concept"
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Mitti kitni ghati?",
+    "key": "Ped 75 kilo badha, mitti sirf 57 gram ghati",
+    "covers": [],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 camera enters the clearly exposed dark-brown soil at 57,77 in the previous pot cutaway. Inside this same soil, magnified aggregates occupy the lower two-thirds. Branching brown willow roots lead toward the brown trunk base upper right; terracotta inner wall remains far right. Leave clear upper-left soil surface for a tiny animated removed sample, with a human palm beside it for scale. Do not draw a missing chunk or roots eating soil. Leave upper space beside trunk for weight labels. Lower right at 76,76 show a clear water-filled pore between soil aggregates as the next inward destination. No loose molecules, text or panels.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 57,
+     "y": 77
+    },
+    "place": "Mitti",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Ab socho, is beech mitti kitni kam hui hogi?",
+      "voice": "अब सोचो, इस बीच मिट्टी कितनी कम हुई होगी?",
+      "pins": [
+       {
+        "label": "Mitti kitni kam?",
+        "x": 34,
+        "y": 30
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38,
+       "y": 52,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       7
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Mitti kam hui sirf lagbhag 57 gram, yaani aapki ek mutthi se bhi kam.",
+      "voice": "मिट्टी कम हुई सिर्फ लगभग 57 ग्राम, यानी आपकी एक मुट्ठी से भी कम।",
+      "pins": [
+       {
+        "label": "57 gram",
+        "x": 25.8,
+        "y": 23.5
+       },
+       {
+        "label": "Mutthi se kam",
+        "x": 12.0,
+        "y": 16.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 25.8,
+       "y": 23.5,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "gold",
+        "label": "57 gram",
+        "points": [
+         [
+          24.0,
+          55.0
+         ],
+         [
+          23.0,
+          35.0
+         ],
+         [
+          25.8,
+          23.5
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Ped badha lagbhag 75 kilo, aur mitti ghati sirf 57 gram.",
+      "voice": "पेड़ बढ़ा लगभग 75 किलो, और मिट्टी घटी सिर्फ 57 ग्राम।",
+      "pins": [
+       {
+        "label": "75 kilo badha",
+        "x": 85.0,
+        "y": 15.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 74.5,
+        "x1": 93.5,
+        "y0": 5.5,
+        "y1": 32.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "gold",
+        "label": "57 gram",
+        "points": [
+         [
+          24.0,
+          55.0
+         ],
+         [
+          23.0,
+          35.0
+         ],
+         [
+          25.8,
+          23.5
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Toh ped ka wazan mitti se nahi aaya, aur mitti wali baat galat nikli.",
+      "voice": "तो पेड़ का वज़न मिट्टी से नहीं आया, और मिट्टी वाली बात गलत निकली।",
+      "pins": [
+       {
+        "label": "Mitti se nahi",
+        "x": 48,
+        "y": 70
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 54,
+       "y": 57,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "red",
+        "label": "Mitti se nahi",
+        "points": [
+         [
+          41,
+          66
+         ],
+         [
+          48,
+          70
+         ]
+        ],
+        "count": 1,
+        "ms": 1200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       10
+      ],
+      "beyond": "",
+      "part": "use"
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Kya sirf paani?",
+    "key": "Paani wala nateeja abhi ek sawaal hai",
+    "covers": [],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 inward close-up inside the clear water-filled pore at 76,76 in the preceding soil cutaway. Real irregular dark-brown soil grains surround connected clear water-filled spaces. Brown willow root surface upper right. Keep centre and lower right clear for animated water drops and question label. Preserve recognizable root and soil surroundings. No loose molecules, machinery, portraits, text or panels.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 76,
+     "y": 76
+    },
+    "place": "Mitti ka paani",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Van Helmont ne socha ki saara wazan paani se aaya, kyunki unhone paudhe ko sirf paani hi diya tha.",
+      "voice": "वैन हेलमॉन्ट ने सोचा कि सारा वज़न पानी से आया, क्योंकि उन्होंने पौधे को सिर्फ पानी ही दिया था।",
+      "pins": [
+       {
+        "label": "Paani",
+        "x": 43,
+        "y": 62
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Paani",
+        "points": [
+         [
+          32.0,
+          65.0
+         ],
+         [
+          48.0,
+          62.0
+         ],
+         [
+          63.0,
+          43.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       11
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Par kya sirf paani se itna bada ped ban sakta hai?",
+      "voice": "पर क्या सिर्फ पानी से इतना बड़ा पेड़ बन सकता है?",
+      "pins": [
+       {
+        "label": "Sirf paani?",
+        "x": 61,
+        "y": 65
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 52,
+       "y": 56,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Paani",
+        "points": [
+         [
+          32.0,
+          65.0
+         ],
+         [
+          45.0,
+          64.0
+         ],
+         [
+          54.0,
+          57.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       12
+      ],
+      "beyond": "",
+      "part": "concept"
+     },
+     {
+      "roman": "Sirf paani se itna bada ped bana ya nahi, iska jawab thodi der mein milega.",
+      "voice": "सिर्फ पानी से इतना बड़ा पेड़ बना या नहीं, इसका जवाब थोड़ी देर में मिलेगा।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 54,
+       "y": 53,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       13
+      ],
+      "beyond": "",
+      "part": "recap"
+     },
+     {
+      "roman": "Woh jawab ek doosre vaigyanik ki khoj se aayega.",
+      "voice": "वह जवाब एक दूसरे वैज्ञानिक की खोज से आएगा।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 54,
+       "y": 53,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       14
+      ],
+      "beyond": "",
+      "part": "recap"
+     }
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "s2: dives into 'Gamla', which the picture before does not show; a dive goes into a part that picture shows",
+  "s4: dives into 'Mitti', which the picture before does not show; a dive goes into a part that picture shows"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "only 5 of 14 sentences move; in a long film at least half move (a still picture with a voice over it is a slide)",
+    "s3 sentence 1: step 3 comes where step 1 is due; number a shot's steps 1, 2, 3 in order on its one picture",
+    "s2: dives into 'Gamla aur tarazu', which the picture before does not show; a dive goes into a part that picture shows",
+    "s4: dives into 'Gamle ki mitti', which the picture before does not show; a dive goes into a part that picture shows"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "s3 sentence 2: a growing line shows a route here, but nothing grows in this line; show the moving thing itself travelling on the route (moves), with no line (Navin, 23 November 2026: \"Cheez khud chale\")",
+    "s2: dives into 'Gamla aur tarazu', which the picture before does not show; a dive goes into a part that picture shows",
+    "s4: dives into 'Gamle ki mitti', which the picture before does not show; a dive goes into a part that picture shows"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": [
+    "s2: dives into 'Gamla', which the picture before does not show; a dive goes into a part that picture shows",
+    "s4: dives into 'Mitti', which the picture before does not show; a dive goes into a part that picture shows"
+   ]
+  },
+  {
+   "round": 4,
+   "problems": [
+    "s1 sentence 1: pin 'Gamla' is not spoken in this sentence (dikhaya = bola)",
+    "s3 sentence 1: pin 'Mitti' is not spoken in this sentence (dikhaya = bola)"
+   ]
+  },
+  {
+   "round": 5,
+   "problems": [
+    "s2: dives into 'Gamla', which the picture before does not show; a dive goes into a part that picture shows",
+    "s4: dives into 'Mitti', which the picture before does not show; a dive goes into a part that picture shows"
+   ]
+  }
+ ],
+ "images": {
+  "s1": "h0-s1.png",
+  "s2": "h0-s2.png",
+  "s3": "h0-s3.png",
+  "s4": "h0-s4.png",
+  "s5": "h0-s5.png"
+ },
+ "book_lines": [],
+ "placement": {
+  "s1": {
+   "items": 8,
+   "moved": 2,
+   "refused": 2,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5668,
+    "output_tokens": 214,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 45
+   }
+  },
+  "s2": {
+   "items": 6,
+   "moved": 5,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "willow": {
+     "inside": [
+      [
+       62.7,
+       17.0
+      ],
+      [
+       74.2,
+       23.0
+      ],
+      [
+       71.2,
+       43.0
+      ],
+      [
+       64.2,
+       43.0
+      ],
+      [
+       64.8,
+       67.0
+      ]
+     ],
+     "outside": [
+      [
+       62.0,
+       49.0
+      ],
+      [
+       64.8,
+       53.0
+      ]
+     ],
+     "box": [
+      47.5,
+      1.0,
+      83.5,
+      79.0
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 5483,
+    "output_tokens": 306,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 93
+   }
+  },
+  "s3": {
+   "items": 6,
+   "moved": 2,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5463,
+    "output_tokens": 269,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 129
+   }
+  },
+  "s4": {
+   "items": 12,
+   "moved": 7,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5862,
+    "output_tokens": 343,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 63
+   }
+  },
+  "s5": {
+   "items": 5,
+   "moved": 2,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5408,
+    "output_tokens": 177,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 47
+   }
+  }
+ },
+ "parts": {
+  "wanted": 1,
+  "cut": 1,
+  "problems": [],
+  "parts": {
+   "s2.willow": {
+    "area": 8.29,
+    "score": 0.857,
+    "box": [
+     47.069,
+     1.275,
+     83.852,
+     77.683
+    ],
+    "problems": []
+   }
+  }
+ }
+}
