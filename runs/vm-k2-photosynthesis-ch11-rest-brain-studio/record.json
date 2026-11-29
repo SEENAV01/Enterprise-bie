@@ -129,11 +129,27 @@
      "writer": "claude"
     }
    ]
+  },
+  {
+   "section": "11.10.2",
+   "rounds": [
+    {
+     "round": 1,
+     "problems": [
+      "the book writes these here and no line says them: lL⁻ (p020-i4); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+     ],
+     "writer": "claude"
+    }
+   ]
   }
  ],
- "problems": {},
+ "problems": {
+  "11.10.2": [
+   "the book writes these here and no line says them: lL⁻ (p020-i4); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+  ]
+ },
  "usage": {
-  "input_tokens": 502932273,
-  "output_tokens": 2296021
+  "input_tokens": 536677011,
+  "output_tokens": 2416006
  }
 }

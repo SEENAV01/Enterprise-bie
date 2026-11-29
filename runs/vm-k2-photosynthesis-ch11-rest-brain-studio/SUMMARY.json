@@ -10,9 +10,9 @@
  },
  "error": null,
  "base_session": true,
- "resume_at": 1795912199.5147085,
+ "resume_at": 1795914011.8984597,
  "waiting_for": "the next heading (other jobs on this machine go first)",
- "resume_at_utc": "2026-11-29 00:29 UTC",
+ "resume_at_utc": "2026-11-29 01:00 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -26,7 +26,8 @@
   "11.8",
   "11.9",
   "11.10",
-  "11.10.1"
+  "11.10.1",
+  "11.10.2"
  ],
  "kept": [
   "",
@@ -35,10 +36,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 502932273,
-  "output_tokens": 2296021
+  "input_tokens": 536677011,
+  "output_tokens": 2416006
  },
- "turns": 1435,
+ "turns": 1522,
  "progress": {
   "written": [
    "11.2",
@@ -53,10 +54,10 @@
    "11.8",
    "11.9",
    "11.10",
-   "11.10.1"
+   "11.10.1",
+   "11.10.2"
   ],
   "left": [
-   "11.10.2",
    "11.10.3",
    "11.10.4",
    "recap"
@@ -226,46 +227,60 @@
    "writer_reply": "11.10.1: 198 sentences (15.2 words each, 29 % spoken to the learner, 17 questions), 0 problems left.",
    "put_back": [],
    "tries": 1
+  },
+  "11.10.2": {
+   "problems": [
+    "the book writes these here and no line says them: lL⁻ (p020-i4); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+   ],
+   "turns": 87,
+   "usage": {
+    "input_tokens": 33744738,
+    "output_tokens": 119985
+   },
+   "minutes": 21.7,
+   "writer_reply": "11.10.2: 141 sentences, 1 problem left: \"lL⁻ (p020-i4)\" (jaanch \"µlL⁻¹\" ko \"lL⁻\" padhti hai, kyunki \"¹\" uske superscript ankon mein nahi aata; ikaai har jagah sahi bolkar kholi gayi hai, wajah YAADEIN_NEW.md mein likhi hai)",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 233,
+  "points": 235,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 21,
-  "sentences": 3089,
-  "words": 54928,
-  "minutes": 423,
+  "sentences": 3175,
+  "words": 56425,
+  "minutes": 434,
   "covered": 156,
   "coverable": 156,
   "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 195,
-  "questions": 278,
-  "question_share": 0.073,
+  "outside_book": 199,
+  "questions": 284,
+  "question_share": 0.072,
   "fragments": 0,
-  "retells": 18,
-  "facts": 1089,
-  "english_heavy": 34,
-  "english_share": 0.041,
+  "retells": 19,
+  "facts": 1131,
+  "english_heavy": 22,
+  "english_share": 0.037,
   "goals": 21,
   "baatein": {
-   "book": 296,
-   "word": 285,
-   "base": 201,
+   "book": 309,
+   "word": 290,
+   "base": 210,
    "label": 102,
-   "extra": 205
+   "extra": 220
   },
   "names_unsaid": 3,
-  "galat": 34,
-  "misaal": 17,
-  "bolchaal": 29,
+  "galat": 35,
+  "misaal": 18,
+  "bolchaal": 24,
   "unopened": 0
  },
  "forks_deleted": 1,
- "minutes": 24.7
+ "minutes": 21.8
 }

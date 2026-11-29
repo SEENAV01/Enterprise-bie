@@ -500,3 +500,51 @@
 - Working note: one Edit put the new part in front of the old one and turned the old head into a dummy part ("section":
   "OLD11101"); three Edits removed the old points (k1–k3, k4–k6, and k7–k10 with the old bridge, title and the dummy wrapper).
 - Skill and Navin's word did not differ for this heading.
+
+## 11.10.2 Carbon dioxide Concentration (fourteenth copy of this job)
+
+- Opening: recap of 11.10.1 as written there (roshni akeli badhayi: seedhi chadhaai, phir sapaat), "Yaad rakhein: patti poori
+  dhoop ke sirf 10 percent par hi roshni se bhar jaati hai ...", "Aage hum dekhenge ki tab khule mein patti ki raftaar asal mein
+  kaun rokta hai ...", then the puzzle the child can feel (ped ka saara carbon hawa ki CO₂ se, aur hawa mein CO₂ bas chutki bhar)
+  and 11.10.1's open question widened to two parts: "Toh hawa mein yeh CO₂ badha dein, toh kya har patti tez kaam karegi, aur kya
+  sab paudhe ek jaisa faayda uthayenge?" (no term of the heading in it). The end asks it again in other words, answers both (roshni
+  bharpoor ho tabhi, saturation tak hi; C₄ lagbhag bhara, C₃ ko zyada faayda), and leaves 11.10.3 open: "Garmi ya thand badalne
+  par patti ki raftaar kaise badalti hai, aur C₃ aur C₄ yahan bhi alag chalte hain ya nahi, yeh aage hum dekhenge." (bridge empty).
+  Nothing of temperature's own effect (enzymes, C₄ at higher heat, optimum) is said, so 11.10.3 keeps it.
+- Running picture: pyaase kauve ki kahani (matke mein paani kitna upar = hawa mein CO₂ ki concentration; kauve ka peena = CO₂
+  fixation; kahani wala chalaak kauva jo khud kankad daalta = C₄, kankad = apna CO₂ pump, 2 ATP; kankad na daalne wala = C₃;
+  paani chonch tak = saturation; aaj matke ka paani = aaj ki hawa ki CO₂; kisan ka matke mein paani daalna = carbon dioxide
+  enriched atmosphere). It carries why C₄ saturates first and why C₃ is limited by today's air. Now taken. Small pictures, also
+  taken: cheeni ka gilaas (concentration), khaane ka namak (useful only up to a point, harm over a long time). Recalled only:
+  11.10's darzi (bijli kam ho toh kapda bekaar = low light, no CO₂ response), 11.8's pressure cooker (C₄ bundle sheath), 11.9's
+  band ghar (CO₂ badhaya ghar mein C₃ ka photorespiration ghatta). I kept off the old BIE construction-site bricks (older script).
+- "Ruko, pehle khud socho" at the heading's real turn: after the clue that C₄'s bundle sheath already holds CO₂ near RuBisCO,
+  "bahar ki hawa mein CO₂ badhate jaayein, toh kiski raftaar pehle tikegi, C₃ ki ya C₄ ki?" → C₄ (about 360), C₃ only beyond 450,
+  with the why: C₃ has no pump and its RuBisCO also meets O₂ (11.9). Checkpoint: dhundh wali subah greenhouse mein CO₂ (no, roshni
+  rokti; graph ka hissa A, exercise 8b, p022-i7) and makka against gehun at 400–500 µlL⁻¹ (gehun, C₃; exercise 9a, p022-i10).
+- Worked example (k5): percent = sau mein, µlL⁻¹ = das lakh mein, so × das hazaar: 0.03 → 300, 0.04 → 400, 0.05 → 500 µlL⁻¹;
+  today's 300–400 sits near C₄'s 360 and below C₃'s 450 (the book's "current availability is limiting to C₃"), and 0.05 percent
+  = 500 is beyond 450 (why enrichment up to 0.05 percent helps). This makes the book's numbers one story, not three facts.
+- Exam points opened at their moment: per cent; the range 0.03–0.04 is there because air's CO₂ rose over about a hundred years (a
+  teacher's extra); major limiting factor in the open because light is mostly beyond saturation there (11.10.1); damage only over
+  longer periods, not at once; low light: neither group responds; at 450 C₃ is still rising ("beyond 450"); saturation is not
+  stopping; C₄'s early saturation is not weakness; tomatoes and bell pepper (shimla mirch) are C₃; enrichment needs light, water
+  and temperature too (Blackman); a C₄ crop like makka gains little from enrichment (teacher's extra). One wrong idea (galat):
+  "jitni zyada CO₂, utna zyada khaana".
+- Terms opened here: concentration, C₃ and C₄ plants, saturation, µlL⁻¹, carbon dioxide enriched atmosphere; per cent, major,
+  greenhouse, enriched opened in words. Limiting factor and Blackman (11.10), CO₂ fixation (11.7), productivity (11.8), yield
+  (11.9), photorespiration (11.9) reminded only. The check took "concentration" and "saturation" as new here (11.9's "relative
+  concentration" and 11.10.1's "light saturation" did not count as the same term), so both got word facts and terms entries.
+- BIE's check, first run: 4 findings. Three were "says again", and the measure is per line of "says", not per sentence: two answer
+  lines echoed their questions almost word for word (Jaccard of words of three letters or more ≥ 0.6), and k2's "das hazaar
+  hisson mein teen se chaar" repeated k1's. Fixed by shorter answers that keep two question words in their first twelve, and
+  k1's hook said as "chutki bhar" (the count stays in k2). Then five long lines split at their natural stops (nothing new said).
+  136 → 141 sentences (splits only), 15.3 words each, 26 % spoken to the learner, 53 % going on, 13 questions.
+- 1 problem left, on purpose: "the book writes these here and no line says them: lL⁻ (p020-i4)". The check reads the book's
+  "µlL⁻¹" as the name "lL⁻", because "¹" (U+00B9) is outside its superscript range ⁰-⁹ (U+2070–U+2079) and "µ" is not a letter it
+  starts names with; any correct writing of the unit puts "1" after "lL⁻", so the check can never see it said. The unit is said
+  rightly ("µlL⁻¹") in k4, k5, k7 and k8 and opened in k4. Worth a small fix in BIE's NAME pattern (add "¹²³") rather than a
+  misspelt unit in the script.
+- Working note: one Edit put the new part in front of the old one and turned the old head into a dummy part ("section":
+  "OLD11102"); three Edits removed the old points (k1–k2, k3–k4, and k5–k6 with the old bridge, title and the dummy wrapper).
+- Skill and Navin's word did not differ for this heading.

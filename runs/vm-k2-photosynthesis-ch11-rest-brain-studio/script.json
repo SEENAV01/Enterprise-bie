@@ -20445,146 +20445,645 @@
   },
   {
    "section": "11.10.2",
-   "goal": "Ab light ki limitation se aage badhkar samjhenge ki extra CO₂ kab photosynthesis badhaati hai aur C₃–C₄ plants ka response kyun alag hota hai.",
+   "title": "Carbon dioxide Concentration",
+   "goal": "Toh hawa mein yeh CO₂ badha dein, toh kya har patti tez kaam karegi, aur kya sab paudhe ek jaisa faayda uthayenge?",
+   "misaal": "pyaase kauve ki kahani: matke mein paani kitna upar = hawa mein CO₂ ki concentration; kauve ka peena = CO₂ fixation (photosynthesis ki raftaar); kahani wala chalaak kauva jo khud kankad daalta = C₄ paudha (kankad = apna CO₂ pump, 2 ATP, bundle sheath mein RuBisCO ke paas CO₂ jama); kankad na daalne wala kauva = C₃ paudha (jitni CO₂ hawa mein, utni hi RuBisCO tak); paani chonch tak aa jaana = saturation; aaj matke ka paani = aaj ki hawa ki CO₂ (chalaak kauve ke liye lagbhag kaafi, doosre ke liye kam); kisan ka bahar se matke mein paani daalna = greenhouse ka carbon dioxide enriched atmosphere",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p020-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "CO₂ photosynthesis ka major limiting factor hai; major = sabse bada, sabse aam."
+    },
+    {
+     "id": "f2",
+     "item": "p020-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Hawa (atmosphere) mein CO₂ ki concentration bahut kam hai: 0.03 aur 0.04 per cent ke beech."
+    },
+    {
+     "id": "f3",
+     "item": "p020-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "CO₂ ki concentration 0.05 per cent tak badhane se CO₂ fixation ki raftaar badh sakti hai."
+    },
+    {
+     "id": "f4",
+     "item": "p020-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "0.05 per cent se aage ki matra lambe samay tak (over longer periods) rahe, toh nuksaan (damaging) kar sakti hai."
+    },
+    {
+     "id": "f5",
+     "item": "p020-i3",
+     "kind": "word",
+     "term": "concentration",
+     "fact": "Concentration: kisi mel mein ek cheez kitni matra mein hai; yahan poori hawa mein CO₂ ka kitna hissa hai."
+    },
+    {
+     "id": "f6",
+     "item": "p020-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Percentage concentration: per cent yaani sau hisson mein kitne hisse; 0.04 per cent = das hazaar hisson mein chaar hisse."
+    },
+    {
+     "id": "f7",
+     "item": "p020-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Carbon dioxide as a photosynthetic reactant: CO₂ photosynthesis ka kachcha maal hai; sugar ka har carbon isi se aata hai, roshni sirf energy deti hai."
+    },
+    {
+     "id": "f8",
+     "item": "p020-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Meaning of a limiting factor (11.10): jo factor apni zaroorat se sabse peeche ho, yaani minimal value ke sabse paas, wahi raftaar ki had baandhta hai."
+    },
+    {
+     "id": "f9",
+     "item": "p020-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "CO₂ fixation (11.7): CO₂ ke carbon ko molecule mein pakka baandhna; Calvin cycle mein RuBisCO yeh karta hai."
+    },
+    {
+     "id": "f10",
+     "item": "p020-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hawa zyadatar nitrogen aur oxygen ka mel hai; CO₂ usme bahut thodi hai."
+    },
+    {
+     "id": "f11",
+     "item": "p020-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pichhle lagbhag sau saal mein hawa ki CO₂ dheere-dheere badhi hai: pehle 0.03 per cent ke paas, aaj 0.04 per cent ke aas-paas; isliye do sankhyaon ke beech."
+    },
+    {
+     "id": "f12",
+     "item": "p020-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Khule mein roshni aksar saturation se zyada hoti hai (11.10.1), isliye wahan aksar CO₂ hi sabse pehle kam padti hai."
+    },
+    {
+     "id": "f13",
+     "item": "p020-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "CO₂ ka faayda ek had tak: jaise thoda namak swaad badhata hai, par roz zyada namak lambe samay mein nuksaan karta hai; nuksaan lambe samay mein, ek pal mein nahi (exam ki baareek baat)."
+    },
+    {
+     "id": "f14",
+     "item": "p020-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "C₃ and C₄ plants CO₂ ki concentration par alag-alag jawab dete hain."
+    },
+    {
+     "id": "f15",
+     "item": "p020-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Kam roshni (low light) mein na C₃ na C₄ paudhe zyada CO₂ par raftaar badhate hain."
+    },
+    {
+     "id": "f16",
+     "item": "p020-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Tez roshni (high light intensities) mein C₃ aur C₄ dono CO₂ badhne par photosynthesis ki raftaar badhate hain."
+    },
+    {
+     "id": "f17",
+     "item": "p020-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "C₄ paudhe lagbhag 360 µlL⁻¹ par saturation dikhate hain."
+    },
+    {
+     "id": "f18",
+     "item": "p020-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "C₃ paudhe CO₂ badhne par jawab dete rehte hain, aur unka saturation 450 µlL⁻¹ se aage jaakar hi dikhta hai."
+    },
+    {
+     "id": "f19",
+     "item": "p020-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Isliye aaj hawa mein jitni CO₂ milti hai (current availability), woh C₃ paudhon ke liye limiting hai."
+    },
+    {
+     "id": "f20",
+     "item": "p020-i4",
+     "kind": "word",
+     "term": "C₃ and C₄ plants",
+     "fact": "C₃ and C₄ plants: CO₂ ka pehla stable product teen carbon wala (PGA) ya chaar carbon wala (OAA) banane wale paudhe; naam usi product ke carbon ki ginti se."
+    },
+    {
+     "id": "f21",
+     "item": "p020-i4",
+     "kind": "word",
+     "term": "saturation",
+     "fact": "Saturation: CO₂ ki woh had jiske baad aur CO₂ dene se photosynthesis ki raftaar nahi badhti; saturation = bhar jaana."
+    },
+    {
+     "id": "f22",
+     "item": "p020-i4",
+     "kind": "word",
+     "term": "µlL⁻¹",
+     "fact": "µlL⁻¹: microlitre per litre, yaani har ek litre hawa mein kitne microlitre CO₂; micro = das lakhvaan hissa, isliye ek litre = das lakh microlitre."
+    },
+    {
+     "id": "f23",
+     "item": "p020-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "C₃ and C₄ carbon-fixation pathways (11.7, 11.8): C₃ mein RuBisCO hawa ki CO₂ seedhe pakadta hai; C₄ mein mesophyll CO₂ ko pehle pakad kar bundle sheath mein RuBisCO ke paas jama karta hai, har CO₂ par 2 ATP zyada lagakar."
+    },
+    {
+     "id": "f24",
+     "item": "p020-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Limiting-factor principle (Blackman, 11.10): raftaar wahi factor rokta hai jo apni zaroorat se sabse peeche ho; koi doosra factor badhane se raftaar nahi badhti (darzi: bijli kam ho toh kapda badhana bekaar)."
+    },
+    {
+     "id": "f25",
+     "item": "p020-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Light reactions supply energy for carbon fixation (11.7): roshni se bane ATP aur NADPH se hi Calvin cycle CO₂ ko sugar mein badalta hai."
+    },
+    {
+     "id": "f26",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kam roshni mein ATP aur NADPH kam bante hain, isliye Calvin cycle tez nahi ghoom sakta; tab CO₂ badhane se kuch nahi badalta."
+    },
+    {
+     "id": "f27",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "C₄ ka jaldi saturation: bundle sheath mein RuBisCO ke paas CO₂ pehle se jama rehti hai (11.8, 11.9), isliye bahar ki CO₂ ek had ke baad kaam nahi aati."
+    },
+    {
+     "id": "f28",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "C₃ ka der se saturation: RuBisCO ke paas koi CO₂ pump nahi, jitni CO₂ hawa mein utni hi uske paas, aur O₂ se muqaabla (photorespiration, 11.9); isliye zyada CO₂ se faayda badhta rehta hai."
+    },
+    {
+     "id": "f29",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Per cent se µlL⁻¹: per cent = sau mein, µlL⁻¹ = das lakh mein, isliye das hazaar se guna; 0.03 per cent = 300, 0.04 per cent = 400, 0.05 per cent = 500 µlL⁻¹."
+    },
+    {
+     "id": "f30",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Aaj ki hawa ki 300 se 400 µlL⁻¹ CO₂ C₄ ke 360 ke aas-paas hai par C₃ ke 450 se neeche; isliye C₄ lagbhag bhara hua, C₃ ko kam padti hai; aur 0.05 per cent (500 µlL⁻¹) C₃ ke 450 se bhi aage hai."
+    },
+    {
+     "id": "f31",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Saturation par photosynthesis band nahi hota, sirf aur CO₂ se raftaar nahi badhti; C₄ ka jaldi bharna uski kamzori nahi (exam ki baareek baat)."
+    },
+    {
+     "id": "f32",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Exercise 8(b) ka gyaan: Figure 11.10 ke region A mein roshni kam hai, wahan CO₂ badhane se raftaar nahi badhti, isliye A mein limiting factor roshni hai."
+    },
+    {
+     "id": "f33",
+     "item": "p020-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Exercise 9(a) ki ek tulna: CO₂ saturation C₄ mein lagbhag 360 µlL⁻¹, C₃ mein 450 µlL⁻¹ se aage; gehun C₃, makka C₄."
+    },
+    {
+     "id": "f34",
+     "item": "p020-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "C₃ paudhe zyada CO₂ par photosynthesis ki raftaar badhakar zyada productivity (higher productivity) dete hain."
+    },
+    {
+     "id": "f35",
+     "item": "p020-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Is baat ka upyog kuch greenhouse crops mein hota hai, jaise tomatoes (tamatar) aur bell pepper (shimla mirch)."
+    },
+    {
+     "id": "f36",
+     "item": "p020-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Unhe carbon dioxide enriched atmosphere mein ugaya jaata hai, jisse higher yields (zyada upaj) milti hai."
+    },
+    {
+     "id": "f37",
+     "item": "p020-i5",
+     "kind": "word",
+     "term": "carbon dioxide enriched atmosphere",
+     "fact": "Carbon dioxide enriched atmosphere: aisi hawa jisme CO₂ ki matra jaan-boojh kar badhayi gayi ho; enriched = badhaya hua, samriddh; atmosphere = hawa."
+    },
+    {
+     "id": "f38",
+     "item": "p020-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "C₃ response to increased CO₂: C₃ paudhe 450 µlL⁻¹ se aage tak CO₂ badhne par raftaar badhate rehte hain."
+    },
+    {
+     "id": "f39",
+     "item": "p020-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Photosynthesis supplies organic material for growth: bani hui sugar se paudha naye cells, patti, tana aur phal banata hai; productivity of biomass (11.8) aur yield (11.9) isi se."
+    },
+    {
+     "id": "f40",
+     "item": "p020-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Greenhouse: sheeshe ya plastic ka band ghar jisme fasal ugti hai; band hone se andar badhayi CO₂ bahar nahi udti (11.9 ka band ghar)."
+    },
+    {
+     "id": "f41",
+     "item": "p020-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "CO₂ ka faayda tabhi jab roshni, paani aur theek temperature bhi ho; warna Blackman ke niyam se koi aur factor raftaar rokta hai."
+    },
+    {
+     "id": "f42",
+     "item": "p020-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Makka jaisi C₄ fasal aaj ki hawa mein hi lagbhag saturation par hai, isliye use CO₂ enrichment se khaas faayda nahi."
+    }
+   ],
    "points": [
     {
      "id": "11.10.2-k1",
+     "kind": "overview",
+     "teaches": [],
+     "recalls": [
+      "11.10.1-k11",
+      "11.10.1-k6"
+     ],
+     "says": [
+      "Pichhli baar humne sirf roshni badha kar dekha: kam roshni mein raftaar seedhi badhi, phir graph sapaat ho gaya.",
+      "Yaad rakhein: patti poori dhoop ke sirf 10 percent par hi roshni se bhar jaati hai. Isliye khule mein roshni shayad hi kabhi raftaar rokti hai.",
+      "Aage hum dekhenge ki tab khule mein patti ki raftaar asal mein kaun rokta hai, aur use kaise badhaya ja sakta hai.",
+      "Yaad karo, ped ki lakdi aur pattiyon ka saara carbon hawa ki CO₂ se hi aata hai.",
+      "Ab gaur karo, hawa mein yeh CO₂ bahut hi thodi-si hai, bas chutki bhar.",
+      "Socho, itni thodi-si CO₂ se poore jungle ke ped apna wazan banate hain.",
+      "Toh hawa mein yeh CO₂ badha dein, toh kya har patti tez kaam karegi, aur kya sab paudhe ek jaisa faayda uthayenge?",
+      "Har patti aur sab paudhe ka jawab hum teen padaav mein dhoondhenge.",
+      "Pehle samjhenge ki hawa mein CO₂ kitni hai, aur use badhane par patti kya karti hai.",
+      "Phir dekhenge ki kam aur tez roshni mein do tarah ke paudhe CO₂ par kaise alag chalte hain.",
+      "Aur aakhir mein dekhenge ki kisan is baat se apni fasal ki upaj kaise badhate hain."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "link",
+      "known",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Pichhli baat ek nazar mein: roshni ka graph pehle seedha chadhta, phir sapaat; poori dhoop ka patta sau hisson mein, das hisse roshan, parchi 'Yaad rakhein: 10 percent par hi patti roshni se bhar jaati'. Khule khet ki patti par roshni ka meter hara, aur ek doosre meter par '?'. Phir ek bada ped, uski lakdi aur pattiyon mein hawa se aate CO₂ ke moti. Hawa ke dheron chhote moti, unme gine-chune laal CO₂ ke, ek chutki jaise. Sawaal ka dabba 'CO₂ badhayein toh kya har patti tez, aur kya sab paudhe ek jaisa faayda?'. Aakhir mein teen padaav ke nishaan: hawa ki CO₂, kam aur tez roshni mein do tarah ke paudhe, greenhouse ki fasal.",
+     "terms": [],
+     "outside_book": "Recap 11.10.1 se (roshni ka seedha chadhna aur sapaat hona; 10 percent par saturation; khule mein roshni shayad hi kabhi rokti); 11.10.1 ka khula sawaal (roshni bharpoor ho aur CO₂ zyada mile toh raftaar) yahan aaj ka sawaal bana, saath mein doosra hissa: kya sab paudhe ek jaisa faayda uthayenge; ped ka carbon hawa ki CO₂ se (chapter ki shuruaat se yaad); hawa mein CO₂ chutki bhar (ginti k2 mein).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f7",
+      "f6",
+      "f12"
+     ]
+    },
+    {
+     "id": "11.10.2-k2",
      "kind": "explain",
      "teaches": [
       "p020-i3"
      ],
      "recalls": [
-      "11.10.1-k7"
+      "11.10.1-k6",
+      "11.7-k8",
+      "11.10-k5"
      ],
      "says": [
-      "Ab light ki limitation se aage badhkar samjhenge ki extra CO₂ kab photosynthesis badhaati hai aur C₃–C₄ plants ka response kyun alag hota hai.",
-      "Pehle dekha tha ki light plateau par carbon supply bhi bottleneck ho sakti hai; CO₂ photosynthesis ka ek major limiting factor hai.",
-      "Concentration ka matlab total hawa mein CO₂ ka kitna hissa hai.",
-      "Reference atmospheric range 0.03–0.04 per cent lo; yeh historical range hai, aaj ki measured concentration ka claim nahi.",
-      "CO₂ concentration lagbhag 0.05 per cent tak badhaane se fixation ki rate badh sakti hai.",
-      "Kya isse zyada CO₂ hamesha aur fayda degi?",
-      "Dekho, higher concentrations ka prolonged exposure damaging ho sakta hai, isliye enrichment ko unlimited benefit ya har crop ke liye fixed prescription nahi samjhenge."
+      "Chalo, pehle hawa ko paas se dekhte hain.",
+      "Hawa kai cheezon ka mel hai: zyadatar nitrogen, phir oxygen, aur bahut thodi-si CO₂.",
+      "Socho, ek gilaas paani mein ek chammach cheeni gholi, toh paani halka meetha hua. Teen chammach gholi, toh kaafi meetha.",
+      "Matlab asal baat yeh hai ki gilaas ke paani mein cheeni kitni ghuli hai.",
+      "Kisi mel mein ek cheez kitni matra mein hai, ise uski concentration kehte hain.",
+      "Toh hawa mein CO₂ ki concentration yaani poori hawa mein CO₂ ka kitna hissa hai.",
+      "Ise aksar percent mein bolte hain; per cent yaani sau hisson mein kitne hisse.",
+      "Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 percent ke beech.",
+      "Matlab hawa ke das hazaar hisson mein CO₂ bas teen se chaar hisse hai.",
+      "Yeh do sankhyaon ke beech isliye hai, kyunki pichhle sau saal mein hawa ki CO₂ dheere-dheere badhi hai. Pehle yeh 0.03 ke paas thi, aur aaj 0.04 ke aas-paas hai.",
+      "Ab yaad karo, khule mein roshni to aksar zaroorat se zyada hi milti hai.",
+      "Toh khule mein patti ko sabse pehle kis cheez ki kami padti hogi?",
+      "Khule mein sabse pehle aksar CO₂ ki kami padti hai, kyunki hawa mein woh itni thodi hai.",
+      "Isliye CO₂ photosynthesis ka major limiting factor hai; major yaani sabse bada aur sabse aam.",
+      "Yeh samajhna aasaan hai, kyunki sugar ka har carbon isi CO₂ se aata hai.",
+      "Roshni patti ko energy deti hai, par carbon nahi de sakti; carbon ki kami roshni se poori nahi hoti.",
+      "Aap jaante ho, CO₂ ke carbon ko molecule mein pakka baandhna CO₂ fixation kehlata hai, aur RuBisCO yeh kaam karta hai.",
+      "Toh hawa mein CO₂ thodi badha dein, toh CO₂ fixation ka kya hoga?",
+      "Hawa mein CO₂ thodi badhane par CO₂ fixation ki raftaar badh jaati hai, lagbhag 0.05 percent tak.",
+      "Toh kya isse bhi zyada CO₂ aur bhi achhi rahegi?",
+      "Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se aage ki matra lambe samay tak rahe, toh paudhe ko nuksaan karne lagti hai.",
+      "Bilkul khaane ke namak ki tarah: thoda namak swaad badhata hai. Par roz zyada namak khaao, toh lambe samay mein sehat bigadti hai.",
+      "Aksar hum sochte hain ki jitni zyada CO₂, utna zyada khaana; par CO₂ ka faayda ek had tak hi hai.",
+      "Aur dhyan do, nuksaan lambe samay tak zyada CO₂ rehne par hota hai, ek pal mein nahi. Yeh baat exam ke liye pakki kar lo."
      ],
-     "screen": "Leaf tak pahunchti CO₂ aur carbon-fixation arrow; concentration cards: historical atmospheric reference 0.03–0.04%, stimulation up to 0.05%, prolonged higher exposure se possible damage.",
+     "roles": [
+      "plain",
+      "known",
+      "picture",
+      "plain",
+      "term",
+      "plain",
+      "plain",
+      "fact",
+      "plain",
+      "why",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "why",
+      "why",
+      "known",
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "picture",
+      "galat",
+      "plain"
+     ],
+     "screen": "Hawa ka ek gola: zyadatar nitrogen aur oxygen ke moti, beech mein gine-chune laal CO₂ ke moti. Ek gilaas paani mein ek chammach cheeni, phir teen chammach; paani ka rang halka se gaadha; label 'concentration = mel mein ek cheez ki matra'. Sau khaanon ki jaali, phir das hazaar khaanon mein sirf teen-chaar laal, label '0.03–0.04 percent'. Ek chhoti samay-rekha: sau saal pehle 0.03 ke paas, aaj 0.04 ke aas-paas. Khule khet mein roshni ka meter hara aur CO₂ ka meter laal, label 'major limiting factor'. Sugar ke molecule ke carbon ek-ek karke CO₂ se aate; roshni ki lehar sirf energy deti. RuBisCO CO₂ ka carbon pakad kar baandhta, label 'CO₂ fixation'. CO₂ ki suui 0.04 se 0.05 tak, raftaar ka teer upar. Phir 0.05 se aage laal patti, calendar ke panne palatte (lambe samay), patti par halka nuksaan. Kone mein namak: thoda swaad, roz zyada lambe samay mein nuksaan. 'Jitni zyada CO₂, utna khaana' par kaata nishaan.",
      "terms": [
       {
        "term": "concentration",
-       "meaning": "Total hawa mein CO₂ ka proportion ya hissa."
+       "meaning": "Kisi mel mein ek cheez kitni matra mein hai; yahan poori hawa mein CO₂ ka kitna hissa hai."
       }
      ],
-     "outside_book": "Atmospheric range ko historical reference aur enrichment values ko condition-dependent samajhne ki clarification.",
-     "prepares": [
-      "p022-i7"
-     ],
-     "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "11.10.2-k2",
-     "kind": "analogy",
-     "teaches": [],
-     "recalls": [
-      "11.10-k3"
-     ],
-     "says": [
-      "Socho, construction site par har ghante ten wall-panels jitni bricks aa rahi hain, lekin available powered equipment sirf four panels assemble kar sakta hai.",
-      "Bricks double karne se kya eight panels ban jaayenge?",
-      "Dekho, equipment ki current capacity four panels hi hai, isliye extra material akela production nahi badhaayega.",
-      "Ab equipment ten panels handle kare, lekin bricks sirf six panels ki hon, toh material supply badhaana useful hoga.",
-      "Yahaan bricks CO₂ ka carbon material hain, powered equipment ki capacity light-supported work hai, aur completed panels photosynthetic output hain.",
-      "Blackman ke rule ki tarah, extra supply tab useful hai jab wahi current restriction ko relieve kare."
-     ],
-     "screen": "Construction comparison: material for 10 panels plus powered capacity 4 gives 4; powered capacity 10 plus material for 6 gives 6.",
-     "terms": [],
-     "outside_book": "Numerical construction analogy se interacting light aur carbon limitations samjhaayi gayi hain.",
+     "outside_book": "Cheeni ke gilaas se concentration; das hazaar hisson mein teen-chaar; sau saal mein hawa ki CO₂ ka 0.03 ke paas se 0.04 ke aas-paas badhna (teacher ki taraf se, do sankhyaon ka kaaran); khule mein roshni zaroorat se zyada (11.10.1), isliye CO₂ hi peeche; carbon ki kami roshni se poori nahi hoti; namak ki chhoti misaal; nuksaan lambe samay mein, ek pal mein nahi (exam ki baareek baat).",
      "prepares": [],
-     "answer": "Bricks CO₂ supply hain, powered assembly light-supported capacity hai, aur panel production photosynthetic rate hai.",
-     "watch_out": "Photosynthesis mein literal panels ya fixed brick-like molecular production ratios nahi hote."
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13"
+     ]
     },
     {
      "id": "11.10.2-k3",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [
+      "11.8-k6",
+      "11.9-k8"
+     ],
+     "says": [
+      "Ab is poori baat ko ek purani kahani se samjho: pyaase kauve ki kahani.",
+      "Ek pyaasa kauva matke ke paas pahuncha, par paani bahut neeche tha, aur uski chonch wahan tak nahi pahunchi.",
+      "Toh usne kankad utha-utha kar matke mein daale, aur paani upar aata gaya.",
+      "Paani chonch tak aaya, aur kauva aaram se peene laga.",
+      "Ab socho, iske baad matke mein aur paani daalo, toh kya woh aur tez peeyega?",
+      "Iske baad aur paani daalne se woh aur tez nahi peeyega, kyunki paani pehle hi chonch tak hai.",
+      "Ab ek doosra kauva socho, jo kankad daalna jaanta hi nahi.",
+      "Woh bas utna hi pee paata hai, jitna paani matke mein apne aap upar ho.",
+      "Koi uske matke mein paani daale, toh uska peena badhta jaata hai. Yeh badhna tab rukta hai, jab paani uski chonch tak aa jaata hai.",
+      "Ab jodi dekho: matke mein paani kitna upar hai, yeh hai hawa mein CO₂ ki concentration. Aur kauve ka peena hai patti ka CO₂ fixation.",
+      "Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain uska apna CO₂ pump, jo 2 ATP lagakar RuBisCO ke paas CO₂ jama karta hai.",
+      "Kankad na daalne wala kauva C₃ paudha hai: jitni CO₂ hawa mein, utni hi uske RuBisCO tak pahunchti hai.",
+      "Aur paani ka chonch tak aa jaana woh had hai, jiske baad aur CO₂ se raftaar nahi badhti.",
+      "Is kahani ko yaad rakho; aage har baat isi par khulegi."
+     ],
+     "roles": [
+      "plain",
+      "picture",
+      "picture",
+      "picture",
+      "ask",
+      "answer",
+      "picture",
+      "picture",
+      "picture",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Garmi ki dopahar, ek pyaasa kauva matke ke paas; paani bahut neeche, chonch nahi pahunchti. Kauva ek-ek kankad daalta, paani upar aata, chonch tak pahunchta, aur kauva peene lagta. Koi aur paani daalta, par peene ki raftaar wahi. Phir doosra kauva, jo kankad nahi daalta; uske matke mein bahar se paani daala jaata, uska peena badhta jaata, aur chonch tak aakar rukta. Jodiyan ek-ek karke ubharti: matke mein paani kitna upar = hawa mein CO₂ ki concentration; kauve ka peena = CO₂ fixation; chalaak kauva = C₄ (kankad = apna CO₂ pump, 2 ATP); kankad na daalne wala = C₃; paani chonch tak = had.",
+     "terms": [],
+     "outside_book": "Pyaase kauve ki kahani poori heading ke liye (teacher ki taraf se); C₄ ka 2 ATP wala CO₂ pump 11.8 aur 11.9 se yaad.",
+     "prepares": [],
+     "answer": "Matke mein paani kitna upar = hawa mein CO₂ ki concentration; kauve ka peena = CO₂ fixation, yaani photosynthesis ki raftaar; chalaak kauva jo khud kankad daalta = C₄ paudha (apna CO₂ pump, 2 ATP, bundle sheath mein RuBisCO ke paas CO₂ jama); kankad na daalne wala kauva = C₃ paudha (jitni CO₂ hawa mein, utni hi RuBisCO tak); paani chonch tak aa jaana = saturation; aaj matke ka paani = aaj ki hawa ki CO₂ (chalaak kauve ke liye lagbhag kaafi, doosre ke liye kam); kisan ka bahar se matke mein paani daalna = greenhouse ka carbon dioxide enriched atmosphere.",
+     "watch_out": "CO₂ gas hai, paani nahi, aur patti use peeti nahi: RuBisCO uska carbon molecule mein baandhta hai. C₄ ke kankad asal mein ATP lagakar CO₂ ko bundle sheath mein jama karna hai. Kahani mein aur paani sirf bekaar hai, par had se zyada CO₂ lambe samay mein nuksaan bhi karti hai. Aur patti mein ek kauva nahi, laakhon chloroplast ek saath kaam karte hain.",
+     "uses": [
+      "f23",
+      "f27",
+      "f28"
+     ]
+    },
+    {
+     "id": "11.10.2-k4",
      "kind": "explain",
      "teaches": [
       "p020-i4"
      ],
      "recalls": [
-      "11.8-k15",
-      "11.9-k8"
+      "11.7-k8",
+      "11.10-k5",
+      "11.8-k6",
+      "11.9-k8",
+      "11.10.1-k4"
      ],
      "says": [
-      "C₃ and C₄ plants wahi pehle pehchaane groups hain, jinke initial first stable products respectively three-carbon PGA aur four-carbon OAA hain; C₄ ki local CO₂-concentrating supply bhi hum samajh chuke hain.",
-      "Low light mein neither group extra CO₂ se rate badhaata hai, kyunki light ki restriction abhi bani rehti hai.",
-      "High light mein dono groups CO₂ badhne par photosynthetic rate badha sakte hain, lekin unki saturation alag levels par aati hai.",
-      "CO₂ saturation ka matlab ab aur CO₂ dene par rate ka appreciably na badhna hai.",
-      "C₄ plants about 360 µlL⁻¹ par saturate karte hain, jabki C₃ plants ka saturation 450 µlL⁻¹ se beyond dikhta hai.",
-      "µlL⁻¹ ka matlab har litre hawa mein CO₂ ke microlitres hai.",
-      "C₄ ka extra external CO₂ response pehle flatten kyun hota hai?",
-      "Dekho, uska concentrating system RuBisCO ko pehle se effective CO₂ supply deta hai, jabki C₃ plants mein reference atmospheric levels par carbon supply zyada restrictive reh sakti hai."
+      "Chalo, ab dekhte hain ki CO₂ badhane par alag-alag paudhe kya karte hain.",
+      "Yaad karo, kuch paudhe CO₂ ko pehle teen carbon wale PGA mein pakadte hain, aur kuch chaar carbon wale OAA mein.",
+      "Pehle product ke carbon ki isi ginti se inke naam pade: C₃ and C₄ plants, yaani C₃ aur C₄ paudhe.",
+      "Aur CO₂ ki concentration badhne par yeh dono alag-alag tarah se chalte hain.",
+      "Pehle kam roshni ki baat karte hain.",
+      "Yaad karo darzi ko: bijli hi kam ho, toh kapde ka dher badhane se machine tez nahi chalti.",
+      "Kam roshni mein patti ke paas ATP aur NADPH hi kam bante hain, toh Calvin cycle tez ghoom hi nahi sakta.",
+      "Isliye kam roshni mein na C₃ paudhe zyada CO₂ par raftaar badhate hain, na C₄ paudhe.",
+      "Ab tez roshni lo: tab C₃ aur C₄ dono CO₂ badhne par photosynthesis ki raftaar badhate hain.",
+      "Par dono mein ek had ke baad aur CO₂ dene se raftaar nahi badhti; paani chonch tak aa chuka hota hai.",
+      "CO₂ ki is had ko saturation kehte hain; saturation yaani bhar jaana.",
+      "Ab dekho, sabse dilchasp baat yeh hai ki dono mein pehle kaun bharta hai.",
+      "Clue ke liye C₄ ki band bundle sheath yaad karo. Wahan RuBisCO ke paas CO₂ pehle se jama rehti hai, jaise pressure cooker mein bhaap.",
+      "Ruko, pehle khud socho: bahar ki hawa mein CO₂ badhate jaayein, toh kiski raftaar pehle tikegi, C₃ ki ya C₄ ki?",
+      "Aapne socha hoga ki C₄ ki raftaar pehle tikegi; bilkul sahi, bahar ki CO₂ badhate jaane par C₄ pehle bharta hai.",
+      "C₄ paudhe lagbhag 360 µlL⁻¹ par hi saturation dikhate hain.",
+      "Yeh µlL⁻¹ CO₂ naapne ki ek ikaai hai: microlitre per litre, yaani har ek litre hawa mein kitne microlitre CO₂.",
+      "Micro yaani das lakhvaan hissa; isliye ek litre mein das lakh microlitre hote hain.",
+      "Aur C₃ paudhe CO₂ badhne par raftaar badhate hi jaate hain. Unka saturation 450 µlL⁻¹ se aage jaakar hi dikhta hai.",
+      "Yaani 450 par bhi C₃ ki raftaar abhi badh rahi hoti hai; yeh baareek baat exam mein poochhi jaati hai.",
+      "Kyunki C₃ ke RuBisCO ke paas koi pump nahi; jitni CO₂ hawa mein, utni hi uske paas. Upar se O₂ bhi usi jagah ke liye muqaabla karti hai, jaisa photorespiration mein dekha tha.",
+      "Hawa ki 0.03 se 0.04 percent CO₂ is ikaai mein 300 se 400 µlL⁻¹ banti hai; iska hisaab abhi karenge.",
+      "Yeh C₄ ke 360 ke aas-paas hai, par C₃ ke 450 se neeche. Isliye aaj hawa mein jitni CO₂ milti hai, woh C₃ paudhon ke liye limiting hai."
      ],
-     "screen": "Pehle low-light C₃ aur C₄ responses extra CO₂ par nearly flat; phir separate high-light qualitative curves, C₄ plateau near 360 µL L⁻¹ aur C₃ plateau beyond 450 µL L⁻¹.",
+     "roles": [
+      "link",
+      "known",
+      "term",
+      "fact",
+      "plain",
+      "known",
+      "why",
+      "fact",
+      "fact",
+      "plain",
+      "term",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "plain",
+      "fact",
+      "plain",
+      "why",
+      "plain",
+      "fact"
+     ],
+     "screen": "Do pattiyan: ek par '3C: PGA', doosri par '4C: OAA', label 'C₃ and C₄ plants'. Phir kam roshni: dono pattiyon par madhdham roshni, CO₂ ke moti badhte par raftaar ki suui hilti nahi; kone mein darzi ki machine kam bijli mein, kapde ka dher bekaar. Thylakoid mein ATP aur NADPH ke gine-chune moti, Calvin cycle dheema. Phir tez roshni: dono ki suui CO₂ ke saath upar; ek had par dono graph sapaat, label 'saturation = bhar jaana'. C₄ ki band bundle sheath mein RuBisCO ke paas CO₂ ka dher, kone mein pressure cooker ki bhaap. Sawaal 'Ruko, pehle khud socho: pehle kiski raftaar tikegi?' ke saath bada '?' aur chhoti ghadi (teen second ruk). Jawab: CO₂ ki letti line par C₄ ki curve 360 µlL⁻¹ par sapaat, C₃ ki curve 450 ke baad bhi chadhti hui. Ek litre ki bottle das lakh chhote khaanon mein bati, label 'µlL⁻¹ = har litre mein kitne microlitre'. C₃ ki patti mein RuBisCO ke khaanche ke liye CO₂ aur O₂ ka muqaabla. Aakhir mein letti line par hawa ka 300 se 400 wala patta: C₄ ke 360 ke paas, C₃ ke 450 se neeche, label 'aaj ki CO₂ C₃ ke liye limiting'.",
      "terms": [
       {
        "term": "C₃ and C₄ plants",
-       "meaning": "Pehle pehchaane plant groups: initial first stable fixation product C₃ mein three-carbon PGA aur C₄ mein four-carbon OAA hota hai."
+       "meaning": "CO₂ ka pehla stable product teen carbon wala (PGA) ya chaar carbon wala (OAA) banane wale paudhe; naam usi ginti se."
       },
       {
        "term": "saturation",
-       "meaning": "Yahaan CO₂ ka woh level jiske baad extra CO₂ se photosynthetic rate appreciably nahi badhti."
+       "meaning": "CO₂ ki woh had jiske baad aur CO₂ dene se photosynthesis ki raftaar nahi badhti; saturation = bhar jaana."
       },
       {
        "term": "µlL⁻¹",
-       "meaning": "Har litre hawa mein CO₂ ke microlitres."
+       "meaning": "Microlitre per litre: har ek litre hawa mein kitne microlitre CO₂; micro = das lakhvaan hissa."
       }
      ],
-     "outside_book": "Saturation values ko universal sharp thresholds ke bajay stated comparison ke approximate response levels ke roop mein samjhaaya gaya hai.",
+     "outside_book": "Darzi aur Blackman ka niyam 11.10 se; kam roshni mein ATP aur NADPH kam, isliye Calvin cycle tez nahi; C₄ ki bundle sheath mein CO₂ jama (11.8 ka pressure cooker) se jaldi saturation ka kaaran; C₃ mein pump nahi aur O₂ ka muqaabla (11.9 ka photorespiration) se der se saturation ka kaaran (teacher ki taraf se); 450 par bhi C₃ badh raha hota hai (exam ki baareek baat); 0.03–0.04 percent = 300–400 µlL⁻¹.",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28"
+     ]
     },
     {
-     "id": "11.10.2-k4",
+     "id": "11.10.2-k5",
      "kind": "example",
      "teaches": [],
      "recalls": [],
      "says": [
-      "Ab 0.04 per cent CO₂ ko µlL⁻¹ mein convert karke dekho.",
-      "Ek litre mein one million microlitres hote hain, aur 0.04 per cent ka fraction 0.0004 hai.",
-      "One million ko 0.0004 se multiply karne par 400 µlL⁻¹ milta hai.",
-      "High-light comparison mein 400 ko dono saturation levels se kaise jodoge?",
-      "Dekho, 400 C₄ ke about 360 se upar hai, lekin C₃ ke beyond-450 saturation level se neeche hai, isliye C₃ mein further CO₂ response ki gunjaaish samajh aati hai.",
-      "Yeh approximate response comparison hai; plant aur growing conditions ke saath exact saturation badal sakti hai."
+      "Chalo, ab yeh hisaab khud karke dekho.",
+      "Percent ka matlab hai sau mein, aur µlL⁻¹ ka matlab hai das lakh mein.",
+      "Sau ko das lakh banane ke liye use das hazaar se guna karna padta hai.",
+      "Toh percent wali sankhya ko das hazaar se guna karo, aur µlL⁻¹ mil jaayega.",
+      "0.04 percent ko das hazaar se guna karo, toh 400 µlL⁻¹ milta hai.",
+      "Isi tarah 0.03 percent yaani 300 µlL⁻¹, aur 0.05 percent yaani 500 µlL⁻¹.",
+      "Ab batao, aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhein, toh kya dikhta hai?",
+      "Aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhne par C₄ lagbhag bhara dikhta hai, par C₃ abhi kaafi khaali.",
+      "Yaani chalaak kauve ki chonch tak paani lagbhag aa chuka hai, par doosre kauve ki chonch abhi door hai.",
+      "Ab 0.05 percent wali baat bhi khul gayi: yeh 500 µlL⁻¹ hai, jo C₃ ke 450 se bhi aage hai.",
+      "Isliye CO₂ ko 0.05 percent tak badhane se C₃ jaise paudhon ki raftaar saaf badhti hai.",
+      "Yaad rakho, saturation par bhi patti kaam karti rehti hai; bas aur CO₂ se raftaar nahi badhti.",
+      "Isliye C₄ ka jaldi bharna uski kamzori nahi; woh aaj ki hawa mein hi lagbhag apni poori raftaar par hai."
      ],
-     "screen": "0.04/100 × 1,000,000 µL per litre = 400 µL L⁻¹; number line par 360, 400, 450 aur C₃ saturation ka beyond-450 region.",
+     "roles": [
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "picture",
+      "why",
+      "why",
+      "plain",
+      "plain"
+     ],
+     "screen": "Kaagaz par hisaab: 'percent = sau mein', 'µlL⁻¹ = das lakh mein', beech mein '× das hazaar'. 0.04 × 10,000 = 400; phir 0.03 → 300, 0.05 → 500. Ek number line: 300, 360 (C₄ saturation), 400, 450 (C₃ saturation), 500; hawa ka 300–400 wala patta roshan. C₄ ki lagbhag bhari baalti, C₃ ki aadhi khaali baalti. Kone mein do kauve: chalaak ki chonch tak paani, doosre ki chonch se door. 500 par teer 'C₃ ke 450 se aage'. Aakhir mein label 'saturation par bhi kaam chalu'.",
      "terms": [],
-     "outside_book": "Percentage se volume concentration ka worked conversion aur saturation ki condition-dependence.",
+     "outside_book": "Percent se µlL⁻¹ ka hisaab (× das hazaar); 300, 400, 500 µlL⁻¹ ko 360 aur 450 ke saath rakhna; 0.05 percent (500) C₃ ke 450 se aage, isliye us had tak C₃ ki raftaar saaf badhti hai; saturation par kaam chalu aur C₄ ka jaldi bharna kamzori nahi (exam ki baareek baat).",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "11.10.2-k5",
-     "kind": "checkpoint",
-     "teaches": [],
-     "recalls": [
-      "11.10-k3"
-     ],
-     "says": [
-      "Socho, phir aage badhenge: low-light tomato greenhouse mein sirf CO₂ badha di, toh photosynthetic rate zaroor badhegi?",
-      "Apne answer mein extra carbon ki quantity ke saath current limiting factor bhi pehchaano.",
-      "Dekho, low light abhi energy-side restriction hai, isliye extra CO₂ akeli rate nahi badhaayegi; pehle light limitation relieve honi chahiye.",
-      "Light adequate hone par bhi kya CO₂ enrichment har baar useful hogi?",
-      "Dekho, enrichment tab useful hogi jab CO₂ restrictive ho aur temperature jaise doosre factors us benefit ko block na kar rahe hon."
-     ],
-     "screen": "Tomato greenhouse: low-light control fixed, CO₂ dial badhta hai, rate indicator unchanged; adequate-light case mein carbon-limited rate badhti hai.",
-     "terms": [],
-     "outside_book": "",
-     "prepares": [
-      "p022-i7"
-     ],
-     "answer": "Low light limiting ho toh extra CO₂ rate nahi badhaati; adequate light aur doosri suitable conditions mein carbon limitation relieve hone se rate badh sakti hai.",
-     "watch_out": "CO₂ raw material hai, lekin zyada raw material light se milne wali energy ki kami replace nahi karta."
+     "watch_out": "",
+     "uses": [
+      "f29",
+      "f30",
+      "f31",
+      "f3",
+      "f17",
+      "f18"
+     ]
     },
     {
      "id": "11.10.2-k6",
@@ -20593,31 +21092,172 @@
       "p020-i5"
      ],
      "recalls": [
-      "11.9-k9"
+      "11.9-k9",
+      "11.9-k10"
      ],
      "says": [
-      "Isi response ka use tomatoes aur bell pepper jaise C₃ greenhouse crops mein hota hai.",
-      "Carbon dioxide enriched atmosphere woh hawa hai jisme CO₂ ka proportion badhaaya gaya ho.",
-      "Suitable light aur doosri growing conditions mein enrichment photosynthesis badhaakar greater productivity aur higher yields support kar sakti hai.",
-      "Harvest ka carbon extra CO₂ se kaise judta hai?",
-      "Dekho, increased carbon fixation plant ko zyada organic material banaane deti hai, aur suitable crop management mein iska benefit useful harvested upaj tak pahunch sakta hai.",
-      "Yield wahi useful crop harvest hai, jise hum productivity ki rate se alag pehchaan chuke hain."
+      "Ab yeh baat khet tak le chalte hain.",
+      "Tamatar, yaani tomatoes, aur shimla mirch, yaani bell pepper, dono C₃ fasalein hain.",
+      "Aisi fasalein kai jagah greenhouse mein ugaayi jaati hain; greenhouse yaani sheeshe ya plastic ka band ghar.",
+      "Yaad karo, CO₂ badhaye band ghar mein C₃ paudhe ka photorespiration bhi ghat jaata hai.",
+      "Toh in fasalon ke greenhouse ki hawa mein CO₂ jaan-boojh kar badhayi jaati hai.",
+      "Aisi hawa, jisme CO₂ ki matra badhayi gayi ho, carbon dioxide enriched atmosphere kehlati hai; enriched yaani badhaya hua.",
+      "Matlab kisan khud doosre kauve ke matke mein paani daal raha hai.",
+      "C₃ fasal ki raftaar CO₂ badhne par badhti hai, toh woh zyada sugar aur zyada naya maal banati hai.",
+      "Yaad karo, ek tay samay mein paudha kitna naya maal banata hai, yahi uski productivity hai.",
+      "Isliye C₃ paudhe zyada CO₂ par tez photosynthesis karke zyada productivity dete hain.",
+      "Aur zyada maal ka matlab hai zyada tamatar aur shimla mirch, yaani zyada upaj; ise higher yields kehte hain.",
+      "Toh carbon dioxide enriched atmosphere mein ugi greenhouse ki fasal zyada upaj deti hai.",
+      "Par kya greenhouse mein sirf CO₂ badhane se kaam ban jaata hai?",
+      "Greenhouse mein sirf CO₂ badhane se kaam nahi banta; roshni, paani aur theek temperature bhi chahiye.",
+      "Warna Blackman ke niyam se koi aur factor raftaar rok lega, aur CO₂ ka kharcha bekaar jaayega.",
+      "Socho, makka jaisi C₄ fasal ke greenhouse mein CO₂ badhane ka kharcha kitna kaam aayega?",
+      "Makka jaisi C₄ fasal ke greenhouse mein CO₂ badhane ka kharcha zyada kaam nahi aayega. Woh aaj ki hawa mein hi lagbhag saturation par hai."
      ],
-     "screen": "Tomato aur bell-pepper greenhouse mein regulated CO₂ supply; leaf fixation se growing crop aur harvested fruits tak connected carbon-flow arrows.",
+     "roles": [
+      "plain",
+      "known",
+      "plain",
+      "known",
+      "plain",
+      "term",
+      "picture",
+      "why",
+      "known",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "ask",
+      "answer"
+     ],
+     "screen": "Sheeshe ka bada greenhouse, andar laal tamatar aur shimla mirch ke paudhe, label 'C₃ fasal'. Ek pipe se andar CO₂ ke laal moti aate, darwaze band; label 'carbon dioxide enriched atmosphere: enriched = badhaya hua'. Kone mein kisan doosre kauve ke matke mein paani daalta. Patti mein CO₂ fixation tez, paudha naye patte aur phal banata; tokri mein tamatar badhte, label 'productivity' aur 'higher yields'. Phir teen meter: roshni, paani, temperature; ek bhi laal ho toh CO₂ ka meter bekaar. Aakhir mein makke ka greenhouse: CO₂ ki pipe khuli, par raftaar ki suui lagbhag wahi, label 'pehle hi saturation'.",
      "terms": [
       {
        "term": "carbon dioxide enriched atmosphere",
-       "meaning": "Aisi hawa jisme CO₂ ki concentration badhaayi gayi ho."
+       "meaning": "Aisi hawa jisme CO₂ ki matra jaan-boojh kar badhayi gayi ho; enriched = badhaya hua."
       }
      ],
-     "outside_book": "",
+     "outside_book": "Tamatar aur shimla mirch C₃ fasal; greenhouse ka matlab; CO₂ badhaye band ghar mein photorespiration ghatna 11.9 se; productivity of biomass 11.8 se, yield 11.9 se; CO₂ ka faayda tabhi jab roshni, paani, temperature theek (Blackman); makka jaisi C₄ fasal ko enrichment se khaas faayda nahi (teacher ki taraf se).",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41",
+      "f42"
+     ]
+    },
+    {
+     "id": "11.10.2-k7",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [
+      "11.10.1-k8"
+     ],
+     "says": [
+      "Chalo, ab ek chhoti paheli se apni samajh parakh lo.",
+      "Sardi ki dhundh wali subah hai, aur greenhouse ke andar roshni bahut kam hai.",
+      "Batao, aise mein kisan CO₂ badha de, toh tamatar ki raftaar badhegi?",
+      "Aise mein kisan CO₂ badha de, tab bhi tamatar ki raftaar nahi badhegi, kyunki tab roshni hi rok rahi hai.",
+      "Pehle roshni badhani hogi, tabhi CO₂ ka faayda milega.",
+      "Yahi baat roshni wale graph ke shuru ke hisse A par lagti hai: wahan roshni kam hai, isliye CO₂ badhane se kuch nahi badalta.",
+      "Ab tez dhoop mein makka aur gehun, dono ko 400 se 500 µlL⁻¹ CO₂ di gayi. Batao, kise zyada faayda hoga?",
+      "Gehun ko zyada faayda hoga, kyunki woh C₃ hai, aur uska saturation 450 µlL⁻¹ se aage hai.",
+      "Makka C₄ hai; woh 360 ke aas-paas hi bhar chuka hai, toh use thoda hi faayda milega.",
+      "C₃ aur C₄ ki tulna ke sawaal mein yeh line zaroor likho. CO₂ saturation C₄ mein lagbhag 360 µlL⁻¹ par, aur C₃ mein 450 µlL⁻¹ se aage."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "plain"
+     ],
+     "screen": "Paheli ka dabba: sardi ki dhundh bhari subah, greenhouse mein madhdham roshni, CO₂ ki pipe khuli par tamatar ki raftaar ki suui wahi; '?' aur chhoti ghadi. Jawab mein roshni ka meter laal. Kone mein roshni ke graph ka hissa A roshan, uspar CO₂ ka teer bekaar. Phir tez dhoop mein makka aur gehun, dono par 400 se 500 CO₂; gehun ki suui upar, makke ki thodi-si. Aakhir mein tulna ki do kataar: 'C₄: lagbhag 360 µlL⁻¹', 'C₃: 450 µlL⁻¹ se aage'.",
+     "terms": [],
+     "outside_book": "Exercise 8(b) ka gyaan: roshni ke graph ke region A mein CO₂ badhane se kuch nahi, isliye wahan roshni limiting; exercise 9(a) ki tulna ki ek kataar: CO₂ saturation C₄ lagbhag 360 µlL⁻¹, C₃ 450 µlL⁻¹ se aage; gehun C₃ aur makka C₄.",
+     "prepares": [
+      "p022-i7",
+      "p022-i10"
+     ],
+     "answer": "Dhundh wali subah roshni kam hai, isliye CO₂ badhane se tamatar ki raftaar nahi badhegi; pehle roshni chahiye (roshni ke graph ke hisse A mein bhi roshni hi rokti hai). Tez dhoop mein 400 se 500 µlL⁻¹ par gehun (C₃) ko zyada faayda, kyunki uska saturation 450 µlL⁻¹ se aage hai; makka (C₄) lagbhag 360 par hi bhar chuka hai. Tulna mein: CO₂ saturation C₄ lagbhag 360 µlL⁻¹, C₃ 450 µlL⁻¹ se aage.",
+     "watch_out": "CO₂ badhana kam roshni ki kami poori nahi karta. Aur C₄ ka jaldi saturation matlab yeh nahi ki C₄ CO₂ badhne par bilkul nahi badhta: tez roshni mein 360 tak woh bhi badhta hai.",
+     "uses": [
+      "f32",
+      "f33",
+      "f15",
+      "f24"
+     ]
+    },
+    {
+     "id": "11.10.2-k8",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab CO₂ wale is safar ke saare padaav ek nazar mein dekh lo.",
+      "Hawa mein CO₂ bahut kam hai, 0.03 se 0.04 percent, isliye woh photosynthesis ka major limiting factor hai.",
+      "Ise 0.05 percent tak badhane se CO₂ fixation tez hota hai, par isse aage ki CO₂ lambe samay mein nuksaan karti hai.",
+      "Kam roshni mein na C₃ paudhe zyada CO₂ par tez hote hain, na C₄ paudhe.",
+      "Tez roshni mein dono tez hote hain, par C₄ lagbhag 360 µlL⁻¹ par bhar jaata hai, aur C₃ 450 µlL⁻¹ ke baad.",
+      "Isliye aaj ki hawa C₃ ke liye kam padti hai. Aur greenhouse mein tamatar aur shimla mirch ko zyada CO₂ dekar zyada upaj li jaati hai.",
+      "Toh shuru wala sawaal ab naye shabdon mein: zyada CO₂ milte hi kya har patti hamesha tez chalegi, aur kya C₃ aur C₄ ko barabar faayda hoga?",
+      "Zyada CO₂ milte hi har patti hamesha tez nahi chalegi; roshni bharpoor ho tabhi, aur saturation tak hi.",
+      "Aur C₃ aur C₄ ko barabar faayda nahi hoga: C₄ pehle hi lagbhag bhara hai, isliye zyada faayda C₃ ko milta hai.",
+      "Bilkul pyaase kauve ki tarah: chalaak kauve ki chonch tak paani pehle se hai, aur doosre ko matke mein aur paani chahiye.",
+      "Par ab ek nayi baat socho: garmi ya thand badalne par patti ki raftaar ka kya hota hai?",
+      "Garmi ya thand badalne par patti ki raftaar kaise badalti hai, aur C₃ aur C₄ yahan bhi alag chalte hain ya nahi, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "picture",
+      "ask",
+      "link"
+     ],
+     "screen": "Poori kahani ek nazar mein: hawa ke das hazaar moti mein teen-chaar laal CO₂ ('0.03–0.04 percent, major limiting factor'); suui 0.05 tak upar, aage lambe samay ka nuksaan. Kam roshni mein C₃ aur C₄ dono ki suui ruki; tez roshni mein dono chadhti, C₄ 360 par sapaat, C₃ 450 ke baad. Greenhouse mein tamatar aur shimla mirch ki tokriyan. Shuru ka sawaal laut kar aata, jawab ke saath: roshni bharpoor ho tabhi, saturation tak hi; C₃ ko zyada faayda. Kone mein do kauve. Aakhir mein ek thermometer, uske paas C₃ aur C₄ ki pattiyan, aur raftaar ki suui par bada '?' jo khula rehta hai.",
+     "terms": [],
+     "outside_book": "Shuru ka sawaal phir se, naye shabdon mein, jawab ke saath; agli heading (11.10.3) ka sawaal khula chhoda: garmi ya thand se raftaar kaise badalti hai, aur kya C₃ aur C₄ yahan bhi alag chalte hain.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f35",
+      "f36"
+     ]
     }
    ],
-   "bridge": "CO₂ supply badhne ka fayda functioning reactions par depend karta hai; ab temperature mein dekhenge ki garmi ya thand un reactions ki capacity kaise badalti hai.",
-   "title": "Carbon dioxide Concentration"
+   "bridge": ""
   },
   {
    "section": "11.10.3",
