@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 28 November 2026 (film rules: D8, A7, E2 decided on Claude's demos; job k2 running) · earlier: 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 29 November 2026 (film rules A5, A6, E5, E6, D6 decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -875,8 +875,32 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    hole, the stalk tilted instead of turning. Navin's verdicts on the demo clips (28 November, card): f3, c1, b6, a7,
    r3 (the real NADPH), g7 (the ball rolling), c2 (the lake rising) and e3 (the gradient breaking down) pass; the five
    step pictures "kuchh to fark pada"; the pixel turn of the stalk "sahi laga". Next: the remaining rules (dher 2, dher 3, N3–N8); then E2 into the
-   film engine with tests and a real film. **Job k2:** 7 headings written (11.2–11.6.3), 10 left, a window at a
-   time.
+   film engine with tests and a real film. **Job k2 done (29 November):** all 17 headings written; one check left
+   open: 11.10.2 names a unit of the book that no line says ("lL⁻", item p020-i4), to be fixed before the chapter's
+   films. Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
+   tools) are settled next, so that the Chapter 11 film job comes out top class.
+   **Claude's demos of 29 November (learning track, scratch folder only, never in `tests/fixtures/passed_outputs/`):**
+   the van Helmont film v3 with tight masks (GrabCut cut-outs, only the uncovered place filled; no edge moving behind
+   the hand, no flicker on the balance, the jug's spout moving with it): "haan yeh sahi bani hai"; a ₹0 3D balance
+   built in code (three.js, LaMa fill for the backdrop): "paas". Neither is a BIE capability until BIE makes it itself.
+   **Film rules decided (Navin, 29 November, on Claude's demos on BIE's own shot 11.6.3 b-s3 "Figure 11.7 ka safar",
+   its picture and voice):** **A5:** no count of lines per picture. The picture stays while the script talks about the
+   same place or mechanism ("agar script ki baat ek tasveer se ho rahi hai puri to mai jabardasti beech mein kyu
+   tasveer badlun"); it changes only when the talk moves to a new place. The director keeps the learner with the
+   picture: every line brings something new on it (a label, a move, the camera, light), only what the line says.
+   Demo A (at most 6 lines, then a nearby picture) changed pictures three times in 10 lines and lost the labels built
+   so far; B kept one picture. BIE's film already kept the 10 lines on one picture; 3 of them had nothing new.
+   **A6:** a process is built on one picture, a step per line with its number; an ordinary step gets the camera close
+   on the same picture (up to the 1.3x limit); a very small or fine step (b6f taking the electron to PC) goes into a
+   close-up picture and comes back to the whole picture with every label made so far kept (the player does not yet
+   bring labels back on return; to be built). **E5:** one event per line with all its molecules, two separate events
+   never at once, no limit on the number of molecules (from the c1 demo passed on 28 November). **E6:** when a line
+   says a count, the event is seen happening and the beads before and after match. **D6:** the image model never
+   paints an inset, a small picture or empty boxes into a picture; BIE lays an inset over it when a line needs one
+   (with D8). Found while making the demos: in b-s3 line 8 a move without `at` starts with the line (the electron
+   goes PC → PS I before the voice names PC); every move is to be timed to its word. Next: G2 (labels), the camera
+   and timing rules (C4, F1, F2, G4) with clips, E1, E3, E4, E8, I2, N3–N8; then everything decided into the film
+   engine with tests and a real film.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
