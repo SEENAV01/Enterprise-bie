@@ -607,6 +607,21 @@ class ChapterJob(WriterBase):
         self.assertFalse((home / "paused" / "k1-chapter-test").exists())
         self.assertEqual(list(rep.commit_files.call_args[0][1]), ["jobs/k1-chapter-test.result.json"])
 
+    def test_a_resumed_chapter_job_lets_waiting_jobs_go_first(self):
+        import os
+        import time as clock
+        from unittest import mock
+        import codex_vm
+        rep = mock.Mock()
+        rep.files.return_value = ["jobs/k2-chapter.json", "jobs/kk2-picture.json", "jobs/a1-film.json"]
+        home = Path(self.folder.name) / "home"
+        (home / "paused").mkdir(parents=True)
+        (home / "paused" / "k2-chapter").write_text(json.dumps({"resume_at": clock.time() - 1}))
+        with mock.patch.dict(os.environ, {"BIE_HOME": str(home)}):
+            self.assertEqual(codex_vm.queued(rep), ["jobs/kk2-picture.json", "jobs/a1-film.json", "jobs/k2-chapter.json"])
+            (home / "paused" / "k2-chapter").write_text(json.dumps({"resume_at": clock.time() + 3600}))
+            self.assertEqual(codex_vm.queued(rep), ["jobs/kk2-picture.json", "jobs/a1-film.json"])
+
 
 def locked_copy(folder: Path, key: Path, sid: str = "aaaaaaaa-1111-2222-3333-444444444444", lines: int = 3):
     """A locked copy as Claude makes it: the chat's lines, gzip, then openssl AES-256-CBC with PBKDF2."""
