@@ -10,9 +10,9 @@
  },
  "error": null,
  "base_session": true,
- "resume_at": 1795914011.8984597,
+ "resume_at": 1795915775.3669083,
  "waiting_for": "the next heading (other jobs on this machine go first)",
- "resume_at_utc": "2026-11-29 01:00 UTC",
+ "resume_at_utc": "2026-11-29 01:29 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -27,7 +27,8 @@
   "11.9",
   "11.10",
   "11.10.1",
-  "11.10.2"
+  "11.10.2",
+  "11.10.3"
  ],
  "kept": [
   "",
@@ -36,10 +37,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 536677011,
-  "output_tokens": 2416006
+  "input_tokens": 568312008,
+  "output_tokens": 2537001
  },
- "turns": 1522,
+ "turns": 1603,
  "progress": {
   "written": [
    "11.2",
@@ -55,10 +56,10 @@
    "11.9",
    "11.10",
    "11.10.1",
-   "11.10.2"
+   "11.10.2",
+   "11.10.3"
   ],
   "left": [
-   "11.10.3",
    "11.10.4",
    "recap"
   ],
@@ -241,46 +242,58 @@
    "writer_reply": "11.10.2: 141 sentences, 1 problem left: \"lL⁻ (p020-i4)\" (jaanch \"µlL⁻¹\" ko \"lL⁻\" padhti hai, kyunki \"¹\" uske superscript ankon mein nahi aata; ikaai har jagah sahi bolkar kholi gayi hai, wajah YAADEIN_NEW.md mein likhi hai)",
    "put_back": [],
    "tries": 1
+  },
+  "11.10.3": {
+   "problems": [],
+   "turns": 81,
+   "usage": {
+    "input_tokens": 31634997,
+    "output_tokens": 120995
+   },
+   "minutes": 21.6,
+   "writer_reply": " enzyme's shape spoils, like a boiled egg white.\n- **Ending:** the opening question comes back with its answer, and 11.10.4's water question is left open.\n\nBIE's check flagged two things on the first run:\n- **\"Exam\" in the real-world point:** the check read it as a study task. I reworded that line.\n- **Talk share at the 20 % edge:** I turned ten existing lines to the learner. That brought it to 26 %.\n\nNeither fix added a line; it stayed at 168 sentences, 14.7 words each.\n\nNavin should check two teacher's extras, both noted in `outside_book`:\n- **The March 2022 wheat story:** a real event used as the puzzle.\n- **\"Rice's optimum is higher than wheat's\":** used to break the wrong idea that every heat-loving plant is C₄ (rice is C₃).\n\nThe skill and Navin's word did not differ for this heading.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 235,
+  "points": 240,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 21,
-  "sentences": 3175,
-  "words": 56425,
-  "minutes": 434,
+  "sentences": 3289,
+  "words": 58347,
+  "minutes": 449,
   "covered": 156,
   "coverable": 156,
   "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 199,
-  "questions": 284,
-  "question_share": 0.072,
+  "outside_book": 206,
+  "questions": 289,
+  "question_share": 0.071,
   "fragments": 0,
-  "retells": 19,
-  "facts": 1131,
-  "english_heavy": 22,
-  "english_share": 0.037,
+  "retells": 20,
+  "facts": 1164,
+  "english_heavy": 19,
+  "english_share": 0.035,
   "goals": 21,
   "baatein": {
-   "book": 309,
-   "word": 290,
-   "base": 210,
+   "book": 318,
+   "word": 292,
+   "base": 217,
    "label": 102,
-   "extra": 220
+   "extra": 235
   },
   "names_unsaid": 3,
-  "galat": 35,
-  "misaal": 18,
-  "bolchaal": 24,
+  "galat": 36,
+  "misaal": 19,
+  "bolchaal": 22,
   "unopened": 0
  },
  "forks_deleted": 1,
- "minutes": 21.8
+ "minutes": 21.7
 }

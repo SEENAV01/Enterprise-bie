@@ -548,3 +548,44 @@
 - Working note: one Edit put the new part in front of the old one and turned the old head into a dummy part ("section":
   "OLD11102"); three Edits removed the old points (k1–k2, k3–k4, and k5–k6 with the old bridge, title and the dummy wrapper).
 - Skill and Navin's word did not differ for this heading.
+
+## 11.10.3 Temperature (fifteenth copy of this job)
+
+- Opening: recap of 11.10.2 as written there (tez roshni mein C₄ jaldi bhara, C₃ der tak badha), "Yaad rakhein: ek hi badlaav par
+  C₃ aur C₄ paudhe ek jaisa jawab nahi dete ...", "Aage hum dekhenge ki garmi aur thand mein yeh do tarah ke paudhe kaisi alag chaal
+  chalte hain" (11.10.2's open question taken up), then 11.10's thandi patti recalled and a door from life: the early heat of March
+  2022 (Punjab-Haryana mein gehun ke patle daane, upaj ghati) beside makka green in such heat (teacher's extra, outside_book). Goal:
+  "Toh garmi patti ke kaam ko asal mein kaise chalati hai, aur har paudhe ko alag garmi kyun bhaati hai?" (no term of the heading in
+  it). Answered in parts (k2–k4 enzymes, k5–k6 C₃/C₄ with the 2022 hisaab, k7–k8 habitat), asked again in other words in the retell
+  and answered; 11.10.4 left open: "Paani ki kami patti ke kaam ko kaise rokti hai, yeh aage hum dekhenge." (bridge empty). Nothing
+  of water's own effect (stomata, murjhaana) is said; only that in heat "paani bhi kam padne lagta hai".
+- 11.10's seed delivered ("garmi ko bina had badhate jaana koi hal kyun nahi"): molecules ki hal-chal makes enzymes faster up to a
+  point, then the enzyme's banawat bigadti (ubalta anda); the curve as a pahaadi whose choti is the temperature optimum (opened in
+  11.9's table line, reminded only).
+- Running picture: daud ka khiladi (khiladi = patti; daud ki raftaar = raftaar; sharir ke andar kaam karne wale = enzymes; kadaake ki
+  subah ki akdan = thand; warm-up ke baad sabse tez daud = temperature optimum; tapti dopahar ki haanf = optimum se aage; Kerala aur
+  Kashmir mein pale khiladi = tropical aur temperate habitat). Now taken. Small pictures, also taken: garam chai mein cheeni
+  (molecules ki hal-chal), ubalte ande ki safedi (banawat bigadna), board par do pahaadiyan (C₃ baayein, C₄ daayein aur oonchi),
+  pahaadi ki talhati, Ladakh ka yak aur Thar ka oont (habitat). Recalled only: 11.10's darzi ki akdi ungliyan, 11.9's chidiya ka
+  band aangan, 11.8's Kranz ka gol haar.
+- "Ruko, pehle khud socho" at the heading's real turn (p020-i7's two halves): after the clue that catching light runs on light's own
+  energy and every sugar step on an enzyme, "das degree thand mein kiska kaam zyada dheema padega?" → sugar banana; light reactions
+  are temperature sensitive too, much less (the first step is photon → electron; PQ's walk and CF₁ feel some heat). Checkpoint:
+  10 °C par gehun ya makka (gehun; makka talhati mein), and 35 °C par sabse tez paudha pakka C₄? (nahi; exercise 1, p021-i14).
+- Exam points opened at their moment: bahut kam asar is not zero; dark is not andhera; patti apni garmi tay nahi karti (hum 37
+  degree par tike); 20–25 against 30–40 °C (Table 11.1, 11.9); a higher optimum is not bina had garmi, 'above 40 °C' kisi ka nahi;
+  habitat and C₃/C₄ are two separate reasons, tropical is not C₄ (chawal C₃ but kharif, its optimum above gehun's; the one galat:
+  "garmi pasand karne wala har paudha C₄"); adapted = peedhi dar peedhi dhalna, not in one life.
+- Terms opened here: habitat, temperate climates (word facts and terms entries). Enzymatic (11.3's enzymatic reactions), dark
+  reactions (11.3), temperature optimum (11.9), optimum (11.3), Tropical (11.8's dry tropical regions), photorespiration (11.9)
+  reminded only; temperature controlled, temperature sensitive and adapted opened in words. The book facts carry their key words in
+  "term" (enzymatic, temperature controlled, light reactions ...), so the English measure keeps them as the book's words.
+- BIE's check, first run: 1 finding (the real-world point said "Exam", read as a study task) and 20 % spoken to the learner. Fixed by
+  rewording that line and turning ten existing lines to the learner ("aap", "dekho", "samjho", "socho", "humne", "hamari"); no line
+  added. 168 → 168 sentences, 14.7 words each, 26 % spoken to the learner, 46 % going on, 11 questions, 0 problems.
+- Learned: the trap list flags any line holding "light reactions … temperature … asar nahi", even one that breaks that slip, so the
+  exam point is said as "bahut kam asar ka matlab zero asar nahi" in a line without "light reactions". In a real_world point, "exam"
+  reads as a study task. Short sentences from the first draft worked again (14.6 on the first run).
+- Working note: three Edits: the old k3–k4; the old head with k1–k2 (leaving a dummy "section": "OLD11103"); then the dummy with
+  the old k5, bridge and title replaced by the new part.
+- Skill and Navin's word did not differ for this heading.

@@ -21261,145 +21261,802 @@
   },
   {
    "section": "11.10.3",
-   "goal": "Ab CO₂ supply se aage badhkar samjhenge ki temperature reactions ki capacity kaise badalta hai, aur alag plants ka best-working temperature kyun alag hota hai.",
+   "title": "Temperature",
+   "goal": "Toh garmi patti ke kaam ko asal mein kaise chalati hai, aur har paudhe ko alag garmi kyun bhaati hai?",
+   "misaal": "daud ka khiladi: khiladi = patti; daud ki raftaar = photosynthesis ki raftaar; khiladi ke sharir mein kaam karne wale = patti ke enzymes; kadaake ki subah akda sharir aur dheemi daud = kam temperature par dheeme enzymes; warm-up ke baad sabse tez daud = temperature optimum; tapti dopahar mein haanf kar dheemi daud = optimum se aage ki garmi; Kerala mein pala khiladi aur Kashmir mein pala khiladi, har ek apne ghar jaise mausam mein sabse tez = habitat ke hisaab se optimum (Tropical aur temperate climates)",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p020-i7",
+     "kind": "book",
+     "term": "enzymatic",
+     "fact": "Dark reactions enzymatic hain, yaani enzymes ki madad se chalti hain."
+    },
+    {
+     "id": "f2",
+     "item": "p020-i7",
+     "kind": "book",
+     "term": "temperature controlled",
+     "fact": "Isliye dark reactions temperature controlled hain: temperature badalte hi unki raftaar badalti hai."
+    },
+    {
+     "id": "f3",
+     "item": "p020-i7",
+     "kind": "book",
+     "term": "temperature sensitive",
+     "fact": "Light reactions bhi temperature sensitive hain: temperature ka asar unpar bhi padta hai."
+    },
+    {
+     "id": "f4",
+     "item": "p020-i7",
+     "kind": "book",
+     "term": "light reactions",
+     "fact": "Par light reactions par yeh asar bahut kam (a much lesser extent) padta hai."
+    },
+    {
+     "id": "f5",
+     "item": "p020-i7",
+     "kind": "base",
+     "term": "enzymes",
+     "fact": "Enzymes catalyse biochemical reactions (11.3, 11.7.2): enzyme ek protein hai jo reaction ko tez karta hai; Calvin cycle ka har kadam ek enzyme chalata hai, jaise RuBisCO; enzymatic = enzymes ki madad se (11.3 ka enzymatic reactions)."
+    },
+    {
+     "id": "f6",
+     "item": "p020-i7",
+     "kind": "base",
+     "term": "dark reactions",
+     "fact": "Light reactions and carbon-fixation reactions (11.3, 11.7): thylakoid membranes par roshni se ATP aur NADPH banti hain (light reactions); stroma mein dark reactions inse CO₂ ko sugar banati hain; dark ka matlab andhera nahi."
+    },
+    {
+     "id": "f7",
+     "item": "p020-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Garmi badhne par molecules tez hilte hain aur enzyme se jaldi-jaldi takraate hain, isliye ek had tak reaction tez hoti hai; garam chai mein cheeni jaldi ghulti hai, thande paani mein der se."
+    },
+    {
+     "id": "f8",
+     "item": "p020-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bahut garmi mein enzyme (ek protein) ki banawat bigad jaati hai, jaise ubalte ande ki safedi jo wapas kachchi nahi banti; tab molecule baithne wali khaas jagah bigadti hai aur reaction dheemi padti hai."
+    },
+    {
+     "id": "f9",
+     "item": "p020-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hum apne sharir ki garmi lagbhag 37 degree par tikaaye rakhte hain; patti apni garmi khud tay nahi kar sakti, bahar jitni garmi utni hi lagbhag patti mein, isliye mausam badalte hi uske enzymes ka kaam badalta hai."
+    },
+    {
+     "id": "f10",
+     "item": "p020-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Temperature badhane par raftaar pehle badhti hai, ek garmi par sabse oonchi (temperature optimum), phir girti hai: graph par pahaadi jaisi chaal; isliye garmi bina had badhana koi hal nahi (11.10 ka khula sawaal)."
+    },
+    {
+     "id": "f11",
+     "item": "p020-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Light reactions ka pehla kadam (photon ka pigment se takraana, electron ka uchhalna) roshni ki energy se hota hai, garmi se nahi; baad ke kaam (PQ ka membrane mein chalna, CF₁ ka ATP banana) thodi garmi maante hain."
+    },
+    {
+     "id": "f12",
+     "item": "p020-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bahut kam asar ka matlab zero asar nahi (exam ki baareek baat); dark reactions ka naam andhere se nahi pada, yeh din mein roshni se bane ATP aur NADPH se chalti hain (11.3)."
+    },
+    {
+     "id": "f13",
+     "item": "p020-i8",
+     "kind": "book",
+     "term": "C₄ plants",
+     "fact": "C₄ plants zyada temperature par achha jawab dete hain (respond to higher temperatures)."
+    },
+    {
+     "id": "f14",
+     "item": "p020-i8",
+     "kind": "book",
+     "term": "photosynthesis",
+     "fact": "Zyada temperature par C₄ plants photosynthesis ki zyada raftaar (higher rate) dikhate hain."
+    },
+    {
+     "id": "f15",
+     "item": "p020-i8",
+     "kind": "book",
+     "term": "temperature optimum",
+     "fact": "C₃ plants ka temperature optimum bahut kam (much lower) hota hai."
+    },
+    {
+     "id": "f16",
+     "item": "p020-i8",
+     "kind": "base",
+     "term": "optimum",
+     "fact": "Meaning of optimum temperature (11.3, 11.10, 11.9): optimum = kaam ke liye sabse theek, sabse zyada nahi; temperature optimum = woh temperature jis par photosynthesis sabse achha chalta hai."
+    },
+    {
+     "id": "f17",
+     "item": "p020-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "C₃ and C₄ pathways (11.7, 11.8): C₄ mein mesophyll CO₂ pakad kar bundle sheath mein RuBisCO ke paas jama karta hai; C₃ mein RuBisCO patti ke andar ki CO₂ seedhe leta hai."
+    },
+    {
+     "id": "f18",
+     "item": "p020-i8",
+     "kind": "base",
+     "term": "photorespiration",
+     "fact": "Photorespiration (11.9): RuBisCO CO₂ ki jagah O₂ pakad le toh pehle se pakda carbon nikal jaata hai; garmi mein C₃ mein yeh badhta hai (stomatal pores kam khulte, andar O₂ zyada, RuBisCO ki CO₂ wali pasand kamzor)."
+    },
+    {
+     "id": "f19",
+     "item": "p020-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Tulna wali Table 11.1 ki kataar (11.9): temperature optimum C₃ ke liye 20–25 °C, C₄ ke liye 30–40 °C."
+    },
+    {
+     "id": "f20",
+     "item": "p020-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "C₄ ka bundle sheath ka CO₂ dher garmi mein bhi RuBisCO ko CO₂ hi pakdaata hai, isliye C₄ ki raftaar garmi ke saath chadhti rehti hai, jabki C₃ ki jaldi girti hai."
+    },
+    {
+     "id": "f21",
+     "item": "p020-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Do pahaadiyan: temperature letti line par, raftaar khadi line par; C₃ ki choti thandi taraf (baayein), C₄ ki garam taraf (daayein) aur zyada oonchi."
+    },
+    {
+     "id": "f22",
+     "item": "p020-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Zyada optimum ka matlab bina had garmi sehna nahi; C₄ ka bhi optimum hai aur uske aage uski raftaar girti hai; 'above 40 °C' kisi ka optimum nahi (exam ki baareek baat)."
+    },
+    {
+     "id": "f23",
+     "item": "p020-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "March 2022 mein Punjab-Haryana mein kai din dopahar ki garmi 35 degree se upar gayi; gehun (C₃, optimum 20–25) ke daane patle reh gaye aur upaj ghati; makka (C₄, optimum 30–40) ke liye 35 degree theek; isliye gehun sardi mein boya jaata hai, taaki daane bharne ke din thande rahein."
+    },
+    {
+     "id": "f24",
+     "item": "p020-i9",
+     "kind": "book",
+     "term": "adapted",
+     "fact": "Alag-alag paudhon ka photosynthesis ka temperature optimum is par bhi nirbhar hai ki woh kis habitat ke liye adapted hain."
+    },
+    {
+     "id": "f25",
+     "item": "p020-i9",
+     "kind": "book",
+     "term": "Tropical plants",
+     "fact": "Tropical plants ka temperature optimum temperate climates ke liye adapted paudhon se zyada (higher) hota hai."
+    },
+    {
+     "id": "f26",
+     "item": "p020-i9",
+     "kind": "word",
+     "term": "habitat",
+     "fact": "Habitat: woh jagah aur wahan ka mausam (garmi, thand, paani) jahan paudha rehta hai; paudhe ka ghar aur ghar ka mausam."
+    },
+    {
+     "id": "f27",
+     "item": "p020-i9",
+     "kind": "word",
+     "term": "temperate climates",
+     "fact": "Temperate climates: Karka aur Makar rekha se door, uttar aur dakshin ke ilaakon ka mausam; tropical se thanda, sardi aur garmi ka farq saaf; jaise Europe ke kai desh aur Kashmir."
+    },
+    {
+     "id": "f28",
+     "item": "p020-i9",
+     "kind": "base",
+     "term": "adaptation",
+     "fact": "Adaptation to habitat: peedhi dar peedhi wahin ugte-ugte paudha apne ghar ke mausam ke hisaab se dhal jaata hai (adapted); uske enzymes wahan ki aam garmi mein sabse achha kaam karte hain."
+    },
+    {
+     "id": "f29",
+     "item": "p020-i9",
+     "kind": "base",
+     "term": "",
+     "fact": "Tropical and temperate climates (11.8): tropical = Karka aur Makar rekha ke beech ki garam patti, Bharat ka bada hissa; temperate = in rekhaon se door ke thande ilaake."
+    },
+    {
+     "id": "f30",
+     "item": "p020-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Habitat aur C₃/C₄ do alag wajah hain; tropical hona C₄ hona nahi: chawal C₃ hai par garam, barsaati ilaakon ki kharif fasal, aur uska optimum gehun (thande mausam ki rabi fasal) se zyada (exam ki baareek baat)."
+    },
+    {
+     "id": "f31",
+     "item": "p020-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ladakh ka yak garmi mein haanfta hai, Thar ka oont thand mein sikudta hai: jahan ka ghar, wahi ka mausam sabse achha (misaal)."
+    },
+    {
+     "id": "f32",
+     "item": "p020-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "C₃ ya C₄ sirf pasand ki garmi se nahi pehchaana jaata; patti ki andar ki banawat (Kranz) ya pehla stable product dekhna padta hai (exercise 1 ka gyaan)."
+    },
+    {
+     "id": "f33",
+     "item": "p020-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Das degree ki subah gehun makke se tez sugar banata hai: gehun ka optimum 20–25, makke ka 30–40; das degree par makka apni pahaadi ki talhati mein hai (exam ki baareek baat)."
+    }
+   ],
    "points": [
     {
      "id": "11.10.3-k1",
+     "kind": "overview",
+     "teaches": [],
+     "recalls": [
+      "11.10.2-k8",
+      "11.10-k6"
+     ],
+     "says": [
+      "Pichhli baar humne hawa ki CO₂ badha kar dekha. Tez roshni mein C₄ paudha jaldi bhar gaya, aur C₃ paudha der tak badhta raha.",
+      "Yaad rakhein: ek hi badlaav par C₃ aur C₄ paudhe ek jaisa jawab nahi dete. C₄ ke paas apna intezaam hai, jo RuBisCO ke paas CO₂ jama rakhta hai.",
+      "Aage hum dekhenge ki garmi aur thand mein yeh do tarah ke paudhe kaisi alag chaal chalte hain.",
+      "Yaad karo, kadaake ki thand wali us subah patti ke paas roshni bhi poori thi aur CO₂ bhi. Phir bhi woh sugar nahi bana paayi.",
+      "Isse aapko lag sakta hai ki garmi jitni badhegi, patti utni hi tez chalegi.",
+      "Par ab ek sachchi ghatna suno.",
+      "Saal 2022 mein March ke mahine mein hi achanak bahut tez garmi pad gayi. Tab gehun ke daane bhar rahe the.",
+      "Punjab aur Haryana ke kai kheton mein gehun ke daane patle reh gaye, aur upaj ghat gayi.",
+      "Aur dekho, makka jaisi fasal aisi tapti garmi mein bhi hari-bhari khadi rehti hai.",
+      "Toh garmi patti ke kaam ko asal mein kaise chalati hai, aur har paudhe ko alag garmi kyun bhaati hai?",
+      "Garmi aur patti ke is rishte ka, aur har paudhe ki alag pasand ka jawab hum teen padaav mein dhoondhenge.",
+      "Pehle dekhenge ki patti ke andar garmi kis kaam ko sabse zyada chhooti hai, aur kyun.",
+      "Phir dekhenge ki C₃ aur C₄ paudhon ki pasand ki garmi alag kyun hai.",
+      "Aur aakhir mein dekhenge ki paudha kis ilaake mein dhala hai, aur isse uski pasand kaise badalti hai."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "link",
+      "known",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Pichhli baat ek nazar mein: tez roshni mein CO₂ ki letti line par C₄ ki curve jaldi sapaat, C₃ ki der tak chadhti; parchi 'Yaad rakhein: ek hi badlaav, do alag jawab'; C₄ ki bundle sheath mein RuBisCO ke paas CO₂ ka dher. Phir pahaad par kadaake ki thand wali subah: hari patti, roshni aur CO₂ poore, par sugar ki suui ruki. Ek teer 'garmi badhao toh tez?'. Phir calendar par March 2022, Punjab-Haryana ka gehun ka khet, thermometer laal, baaliyon mein patle daane, upaj ki tokri chhoti. Bagal mein tapti dhoop mein hara-bhara makke ka khet. Sawaal ka dabba 'garmi patti ke kaam ko kaise chalati hai, aur har paudhe ko alag garmi kyun?'. Aakhir mein teen padaav ke nishaan: patti ke andar garmi, C₃ aur C₄ ki pasand, paudhe ka ilaaka.",
+     "terms": [],
+     "outside_book": "Recap 11.10.2 se (tez roshni mein C₄ jaldi bhara, C₃ der tak badha; C₄ ka apna CO₂ intezaam); 11.10.2 ka khula sawaal (garmi ya thand mein raftaar, aur kya C₃ aur C₄ alag chalte) yahan aaj ka sawaal bana; 11.10 ki thandi patti yaad; March 2022 ki garmi mein Punjab-Haryana ke gehun ke patle daane aur ghati upaj, aur garmi mein makka (teacher ki taraf se, sachchi ghatna).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f23"
+     ]
+    },
+    {
+     "id": "11.10.3-k2",
      "kind": "explain",
      "teaches": [
       "p020-i7"
      ],
      "recalls": [
-      "11.3-k6",
-      "11.10-k5"
+      "11.3-k7",
+      "11.10-k6"
      ],
      "says": [
-      "Ab CO₂ supply se aage badhkar samjhenge ki temperature reactions ki capacity kaise badalta hai, aur alag plants ka best-working temperature kyun alag hota hai.",
-      "Enzymatic ka meaning enzyme-assisted hai, jise hum stromal sugar-making reactions mein pehle samajh chuke hain.",
-      "Temperature badalne se enzymes ki reaction karane ki activity badalti hai, isliye dark reactions strongly temperature-controlled hoti hain.",
-      "Kya adequate light aur CO₂ is temperature effect ko hata denge?",
-      "Dekho, supplies available hone par bhi enzymes ki working capacity restrictive ho sakti hai, isliye unfavourable temperature carbon assimilation ko limit kar sakta hai.",
-      "Aksar log sochte hain ki light reactions temperature-independent hain, par asal mein woh bhi temperature-sensitive hain; unka response carbon reactions ke mukaable much lesser extent ka hota hai."
+      "Chalo, pehle dekhte hain ki stroma mein sugar banane ka kaam kaun karta hai.",
+      "Yeh kaam dark reactions karti hain, jo roshni se bane ATP aur NADPH se CO₂ ko sugar mein badalti hain.",
+      "Aap jaante ho, in reactions ka har kadam ek enzyme chalata hai, jaise CO₂ pakadne wala RuBisCO.",
+      "Yaad karo, enzyme woh protein hai jiske bina yeh reactions bahut-bahut dheemi chalti.",
+      "Toh dark reactions enzymes ki madad se chalti hain; isiliye unhe enzymatic kehte hain.",
+      "Ab socho, garmi kisi reaction ko chhooti kaise hai?",
+      "Garmi reaction ko aise chhooti hai: garmi badhte hi molecules tez-tez hilne lagte hain.",
+      "Dekho, garam chai mein cheeni jaldi ghul jaati hai, aur thande paani mein der se. Wahan bhi yahi tez hal-chal kaam karti hai.",
+      "Patti mein bhi garmi badhne par CO₂ aur doosre molecules enzyme se jaldi-jaldi takraate hain. Isliye reaction tez hoti hai.",
+      "Aur thand mein yeh hal-chal dheemi pad jaati hai, toh enzymes ka kaam bhi dheema. Us thandi subah yahi hua tha.",
+      "Toh kya garmi badhate jaayein, toh enzyme tez hi hota jaayega?",
+      "Garmi badhate jaane par enzyme tez nahi hota jaata. Ek had ke baad uski apni banawat hi bigadne lagti hai.",
+      "Ande ki safedi yaad karo: kachchi safedi saaf aur patli hoti hai. Ubalte hi woh safed aur sakht ho jaati hai.",
+      "Woh bhi ek protein hai, aur garmi ne uski banawat badal di. Thanda karne par bhi woh wapas kachchi nahi banti.",
+      "Samjho, enzyme ki banawat bigadte hi uski woh khaas jagah bhi bigad jaati hai, jahan molecule aakar baithta hai.",
+      "Tab molecule wahan theek se baith nahi paata, aur reaction dheemi padne lagti hai.",
+      "Isliye temperature badalte hi dark reactions ki raftaar badal jaati hai. Isi ko kehte hain ki dark reactions temperature controlled hain.",
+      "Ek baat aur samjho: hum apne sharir ki garmi lagbhag 37 degree par tikaaye rakhte hain, chahe bahar sardi ho ya garmi.",
+      "Par patti apni garmi khud tay nahi kar sakti; bahar jitni garmi, patti ke andar bhi lagbhag utni.",
+      "Isiliye mausam badalte hi patti ke enzymes ka kaam bhi turant badal jaata hai."
      ],
-     "screen": "Chloroplast cutaway mein stromal carbon reactions aur thylakoid light reactions ke saath ek thermometer; temperature change par stromal reaction-speed indicator mein bada aur light-reaction indicator mein chhota badlav.",
+     "roles": [
+      "link",
+      "known",
+      "known",
+      "known",
+      "fact",
+      "ask",
+      "answer",
+      "picture",
+      "why",
+      "why",
+      "ask",
+      "answer",
+      "picture",
+      "plain",
+      "why",
+      "why",
+      "fact",
+      "plain",
+      "why",
+      "plain"
+     ],
+     "screen": "Chloroplast ka stroma: ATP aur NADPH ke moti, CO₂ ke moti, aur unhe sugar banate chhote enzymes; ek par label 'RuBisCO'; label 'dark reactions = enzymatic'. Phir garam chai ka cup jismein cheeni turant ghulti, aur thande paani ka gilaas jismein der se. Stroma ke molecules garmi mein tez hilte, enzyme se baar-baar takraate; thand mein dheeme. Phir ek ubalta anda: kachchi saaf safedi safed aur sakht. Bagal mein enzyme ki banawat bigadti, uski khaas jagah tedhi, molecule baith nahi paata. Label 'dark reactions = temperature controlled'. Aakhir mein do thermometer: insaan ka 37 degree par tika, patti ka bahar ki garmi ke saath upar-neeche.",
      "terms": [],
-     "outside_book": "",
-     "prepares": [
-      "p022-i7"
-     ],
+     "outside_book": "Dark reactions aur enzymatic reactions 11.3 se yaad, RuBisCO 11.7.2 se; garmi se molecules ki tez hal-chal (garam chai mein cheeni); bahut garmi mein enzyme ki banawat bigadna (ubalta anda, khaas jagah 11.9 ki active site); hum 37 degree par tike, patti bahar ki garmi par (teacher ki taraf se).",
+     "prepares": [],
      "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "11.10.3-k2",
-     "kind": "example",
-     "teaches": [
-      "p020-i8"
-     ],
-     "recalls": [
-      "11.9-k8",
-      "11.9-k11",
-      "11.10-k5"
-     ],
-     "says": [
-      "Ab comparable light aur CO₂ conditions mein ek C₃ aur ek C₄ leaf ka temperature response compare karo.",
-      "Temperature optimum wahi best-working temperature hai, jise hum optimal temperature ke naam se pehle pehchaan chuke hain.",
-      "Temperature ko horizontal aur photosynthetic rate ko vertical axis par rakho; C₃ ka peak cooler side aur C₄ ka peak warmer side par aata hai.",
-      "C₄ plants comparatively higher temperatures par higher photosynthetic rates maintain kar sakte hain, jabki C₃ plants ka optimum lower hota hai.",
-      "C₄ ki warmer performance mein carbon delivery ka kya contribution hai?",
-      "Dekho, RuBisCO ke paas concentrated CO₂ photorespiratory loss suppress karti hai, isliye warmer conditions mein productive carbon assimilation ko support milta hai.",
-      "Pehle bhari comparison table ke typical ranges C₃ ke liye 20–25°C aur C₄ ke liye 30–40°C the; har individual plant ka exact optimum identical nahi hota."
-     ],
-     "screen": "Same light aur CO₂ controls ke neeche qualitative C₃–C₄ temperature-response curves; C₃ peak cooler aur C₄ peak warmer position par, numerical axis ke bina.",
-     "terms": [],
-     "outside_book": "",
-     "prepares": [
-      "p022-i10"
-     ],
-     "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9"
+     ]
     },
     {
      "id": "11.10.3-k3",
      "kind": "analogy",
      "teaches": [],
-     "recalls": [],
-     "says": [
-      "Socho, do musical instruments alag performance conditions ke liye tune kiye gaye hain.",
-      "Dono same room mein rakhe hon, phir bhi jis condition mein pehla sabse achchha perform kare, doosre ka best performance wahin milna zaroori nahi.",
-      "Kya ek instrument ka best setting sab par laga denge?",
-      "Dekho, har instrument ki tuning alag hai, isliye uska best-working range bhi alag ho sakta hai.",
-      "Yahaan instruments alag plants hain, tuning unki physiological adaptation hai, aur best performance photosynthesis ka temperature optimum hai."
+     "recalls": [
+      "11.10-k3",
+      "11.3-k3",
+      "11.9-k13"
      ],
-     "screen": "Do instruments ke alag best-setting markers se linked do plants ke temperature-response peaks.",
+     "says": [
+      "Ab is poori baat ko ek daud se samjho.",
+      "Socho, school ke sports day par ek khiladi ko teen baar daud lagaani hai: subah, din chadhe, aur tapti dopahar mein.",
+      "Kadaake ki thand wali subah uska sharir akda hai, aur daud dheemi rehti hai, bilkul darzi ki akdi ungliyon jaisi.",
+      "Warm-up ke baad, halki garmi mein, wahi khiladi sabse tez daudta hai.",
+      "Aur May ki tapti dopahar mein woh haanfne lagta hai, aur uski raftaar phir gir jaati hai.",
+      "Toh uski sabse tez daud kab aayi?",
+      "Uski sabse tez daud beech ki ek garmi par aayi; na sabse thande mausam mein, na sabse garam mein.",
+      "Patti ke enzymes ka bhi yahi haal hai: thand mein dheeme, ek khaas garmi par sabse tez, aur usse aage phir dheeme.",
+      "Thermometer ki garmi ko ek letti line par rakho, aur raftaar ko khadi line par. Toh yeh chaal ek pahaadi jaisi dikhti hai.",
+      "Yaad karo, kaam jis garmi par sabse achha chale, use temperature optimum kehte hain.",
+      "Yahi is pahaadi ki choti hai.",
+      "Ab saaf ho gaya ki garmi ko bina had badhate jaana koi hal kyun nahi: choti ke aage har degree raftaar ko neeche hi laata hai.",
+      "Toh daud ka khiladi patti hai, aur uski raftaar photosynthesis ki raftaar.",
+      "Uske sharir ke andar kaam karne wale enzymes patti ke enzymes hain.",
+      "Subah ki akdan kam temperature hai, sabse tez daud temperature optimum, aur dopahar ki haanf optimum se aage ki garmi."
+     ],
+     "roles": [
+      "plain",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "known",
+      "plain",
+      "why",
+      "plain",
+      "plain",
+      "plain"
+     ],
+     "screen": "School ka sports day: ek hi khiladi teen baar daud lagaata hai. Kadaake ki subah, dhundh, akda sharir, dheemi daud; kone mein darzi ki akdi ungliyan. Din chadhe, halki dhoop, warm-up ke baad sabse tez daud. May ki tapti dopahar, thermometer laal, khiladi haanfta, raftaar giri. Phir board par letti line 'garmi' aur khadi line 'raftaar'; teeno daudon ke bindu jud kar ek pahaadi, choti par label 'temperature optimum'. Choti ke aage neeche jaati dhalaan par label 'bina had garmi = hal nahi'. Aakhir mein jodiyan: khiladi = patti, daud ki raftaar = photosynthesis ki raftaar, sharir ke andar kaam karne wale = enzymes.",
      "terms": [],
-     "outside_book": "Alag tuning wale instruments ka everyday comparison temperature optima ka difference samjhane ke liye.",
+     "outside_book": "Daud ke khiladi ki misaal poori heading ke liye (teacher ki taraf se); darzi ki akdi ungliyan 11.10 se; optimum 11.3 se aur temperature optimum 11.9 ki tulna se yaad; 11.10 ka khula sawaal (garmi bina had badhana hal kyun nahi) yahan pahaadi ki choti aur uske aage ki dhalaan se khula.",
      "prepares": [],
-     "answer": "Instruments plants hain, tuning physiological adaptation hai, aur best-performance setting temperature optimum hai.",
-     "watch_out": "Plants manually tune nahi hote; unki temperature response biological adaptation aur functioning se banti hai."
+     "answer": "Daud ka khiladi = patti; daud ki raftaar = photosynthesis ki raftaar; sharir ke andar kaam karne wale = enzymes; kadaake ki subah ki akdan = kam temperature, dheeme enzymes; warm-up ke baad sabse tez daud = temperature optimum (pahaadi ki choti); tapti dopahar ki haanf = optimum se aage ki garmi, jab enzymes ki banawat bigadne lagti hai.",
+     "watch_out": "Khiladi apne sharir ko lagbhag 37 degree par rakhta hai, aur dopahar ki thakaan paseene aur paani ki kami se bhi aati hai; patti apni garmi tay nahi karti, aur uski asli rok enzymes ki raftaar aur unki bigadti banawat hai. Patti daudti nahi: uske laakhon cells ke enzymes ek saath kaam karte hain.",
+     "uses": [
+      "f10",
+      "f16"
+     ]
     },
     {
      "id": "11.10.3-k4",
-     "kind": "real_world",
-     "teaches": [
-      "p020-i9"
+     "kind": "explain",
+     "teaches": [],
+     "recalls": [
+      "11.3-k10"
      ],
-     "recalls": [],
      "says": [
-      "Pathway ke alawa plant ka habitat bhi matter karta hai; habitat woh jagah aur environmental conditions hain jahaan plant rehta hai.",
-      "Tropical plants garam tropical regions se adapted plants hain.",
-      "Temperate climates tropical regions ke mukaable generally cooler aur seasonal climates hain.",
-      "In habitats ke adapted plants ka photosynthetic optimum same kyun nahi hota?",
-      "Dekho, alag thermal conditions ke liye adaptation ke kaaran tropical plants ka temperature optimum temperate-adapted plants se generally higher hota hai.",
-      "Isliye warm tropical habitat aur cooler temperate habitat ke plants ko ek hi universal photosynthetic temperature optimum nahi de sakte.",
-      "Tropical hona aur C₄ hona same classification nahi hai; habitat aur carbon-fixation pathway ko separate comparisons rakho."
+      "Ab ek aur baat dekho: patti ke do bade kaam hain.",
+      "Ek hai thylakoid ki membranes par roshni pakad kar ATP aur NADPH banana. Doosra hai stroma mein unse sugar banana.",
+      "Pehle kaam ko light reactions kehte hain, aur doosre ko dark reactions; yeh hum pehle padh chuke hain.",
+      "Clue yeh hai: roshni pakadne ki energy khud roshni se aati hai, garmi se nahi. Aur sugar banane ka har kadam enzyme chalata hai.",
+      "Ruko, pehle khud socho: kisi din subah se hi thermometer das degree neeche rahe, toh in do kaamon mein se kiska kaam zyada dheema padega?",
+      "Aapne socha hoga ki sugar banane wala kaam zyada dheema padega; bilkul sahi socha.",
+      "Sugar banana enzymes ka kaam hai, aur enzymes garmi-thand ke saath tez ya dheeme padte hain.",
+      "Par roshni pakadne ka pehla kadam roshni ki apni energy se hota hai: photon pigment se takraaya, aur electron uchhal gaya.",
+      "Is pehle kadam ka garmi se khaas lena-dena nahi hai.",
+      "Haan, iske baad ke kuch kaam thodi garmi maante hain, jaise PQ ka membrane ke andar chalna, aur CF₁ ka ATP banana.",
+      "Isliye light reactions bhi temperature sensitive hain, yaani temperature ka asar unpar bhi padta hai.",
+      "Par unpar yeh asar dark reactions ke mukaable bahut kam padta hai.",
+      "Exam ke liye yeh baareek baat pakki kar lo: bahut kam asar ka matlab zero asar nahi hai.",
+      "Aur ek purani baat bhi yaad rakho: dark reactions ka naam andhere se nahi pada.",
+      "Yeh din mein roshni ke saath hi chalti hain, kyunki inhe roshni se bane ATP aur NADPH chahiye.",
+      "Toh garmi-thand ka bada asar sugar banane par padta hai, aur roshni pakadne par chhota."
      ],
-     "screen": "Warm tropical habitat aur cooler temperate habitat ke plants ke saath separate qualitative optimum markers; habitat comparison pathway comparison se alag panel mein.",
-     "terms": [
-      {
-       "term": "habitat",
-       "meaning": "Plant ke rehne ki jagah aur wahaan ki environmental conditions."
-      },
-      {
-       "term": "Tropical",
-       "meaning": "Earth ke garam tropical regions se sambandhit."
-      },
-      {
-       "term": "temperate climates",
-       "meaning": "Tropical regions se generally cooler, seasonal climates."
-      }
+     "roles": [
+      "link",
+      "known",
+      "known",
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "plain",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "known",
+      "why",
+      "plain"
      ],
-     "outside_book": "Habitat category ko C₃–C₄ pathway category ke barabar na maanne ki clarification.",
+     "screen": "Chloroplast ke do hisse ek saath: hari thylakoid membranes par roshni pakadte pigments, ATP aur NADPH ke moti; stroma mein enzymes sugar banate. Clue ki parchi: 'roshni ki energy roshni se', 'sugar ka har kadam = enzyme'. Sawaal 'Ruko, pehle khud socho: das degree thand mein kiska kaam zyada dheema?' ke saath bada '?' aur chhoti ghadi (teen second ruk). Jawab: thermometer neeche jaata; stroma ke enzymes ki suui bahut neeche, membrane par photon se electron uchhalne ki suui lagbhag wahi, PQ ki chaal aur CF₁ ki ghoomti mutthi thodi dheemi. Do meter: 'dark reactions: bada asar', 'light reactions: chhota asar, zero nahi'. Kone mein suraj ke saath din mein chalti dark reactions, label 'dark = andhera nahi'.",
+     "terms": [],
+     "outside_book": "Light aur dark reactions 11.3 se yaad; roshni pakadne ka pehla kadam roshni ki energy se, isliye us par garmi ka asar bahut kam; PQ (11.6.3) ki chaal aur CF₁ ka ATP banana thodi garmi maante (teacher ki taraf se); bahut kam asar ka matlab zero nahi (exam ki baareek baat); dark ka matlab andhera nahi (11.3).",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f3",
+      "f4",
+      "f6",
+      "f11",
+      "f12"
+     ]
     },
     {
      "id": "11.10.3-k5",
-     "kind": "checkpoint",
-     "teaches": [],
+     "kind": "explain",
+     "teaches": [
+      "p020-i8"
+     ],
      "recalls": [
-      "11.10-k3"
+      "11.9-k13",
+      "11.9-k10",
+      "11.10.2-k4"
      ],
      "says": [
-      "Socho, phir aage badhenge: light aur CO₂ adequate hain, toh kya temperature badhaate rehne se har plant ki photosynthesis badhti rahegi?",
-      "Apne answer mein optimum aur plants ke beech ka difference dono jodo.",
-      "Dekho, warming tab favourable ho sakti hai jab plant apne optimum ki taraf jaa raha ho, lekin optimum se aage jaana further improvement ki guarantee nahi deta.",
-      "Kya tropical plant ka optimum dekhkar use C₄ declare kar sakte hain?",
-      "Dekho, habitat adaptation bhi optimum influence karti hai, isliye temperature response akela carbon-fixation pathway identify nahi karta."
+      "Ab doosre padaav par chalte hain: C₃ aur C₄ ki pasand.",
+      "Yaad karo, C₃ aur C₄ ki tulna wali table mein temperature optimum ki bhi ek kataar thi.",
+      "Usme C₃ ke liye 20 se 25 degree likha tha, aur C₄ ke liye 30 se 40 degree.",
+      "Matlab hamari pahaadi ki choti C₃ ke liye thandi taraf hai, aur C₄ ke liye garam taraf.",
+      "Isi ko aise kehte hain: C₄ paudhe zyada temperature par achha jawab dete hain. Aur tab unki photosynthesis ki raftaar bhi zyada hoti hai.",
+      "Aur C₃ paudhon ka temperature optimum bahut kam hota hai.",
+      "Socho, board par ek hi letti line par do pahaadiyan bani hain.",
+      "Dekho, baayein thandi taraf C₃ ki pahaadi jaldi oonchi hoti hai aur jaldi girti hai.",
+      "Daayein, garam taraf, C₄ ki pahaadi der tak chadhti hai, aur uski choti zyada oonchi hoti hai.",
+      "Par garmi badhne par C₃ ki raftaar itni jaldi kyun girne lagti hai?",
+      "C₃ ki raftaar garmi mein jaldi isliye girti hai, kyunki enzymes ke saath ek aur nuksaan judta hai: photorespiration.",
+      "Yaad karo, garmi mein patti paani bachane ke liye stomatal pores kam kholti hai. Tab andar CO₂ ghatti hai, aur O₂ badhti hai.",
+      "Upar se garmi mein RuBisCO ki CO₂ wali pasand kamzor padti hai, aur woh baar-baar O₂ pakad leta hai.",
+      "Chidiya ke band aangan ki tarah, kankad badhte hain, aur pakda hua carbon nikalta jaata hai.",
+      "Par C₄ patti mein bundle sheath ka CO₂ dher garmi mein bhi RuBisCO ko CO₂ hi pakdaata rehta hai.",
+      "Isliye C₄ ki raftaar garmi ke saath chadhti rehti hai, jab C₃ ki raftaar girne lagti hai.",
+      "Ek baareek baat pakki kar lo: zyada optimum ka matlab bina had garmi sehna nahi hai.",
+      "C₄ ki pahaadi ki bhi choti hai. Usse aage C₄ ke enzymes bhi bigadne lagte hain, aur uski raftaar bhi girti hai.",
+      "Isliye tulna mein 'above 40 degree' kisi ka bhi optimum nahi hai."
      ],
-     "screen": "Temperature-response curve par cooler position se optimum tak marker aage badhe, phir peak ke beyond lower-rate position; separate habitat aur pathway labels.",
+     "roles": [
+      "link",
+      "known",
+      "known",
+      "plain",
+      "fact",
+      "fact",
+      "picture",
+      "picture",
+      "picture",
+      "ask",
+      "answer",
+      "known",
+      "known",
+      "picture",
+      "why",
+      "why",
+      "plain",
+      "why",
+      "plain"
+     ],
+     "screen": "Tulna wali table ki kataar roshan: 'Temperature optimum: C₃ 20–25 °C, C₄ 30–40 °C'. Board par letti line 'temperature' aur khadi line 'raftaar'; baayein thandi taraf C₃ ki chhoti pahaadi jaldi chadhti aur girti, daayein garam taraf C₄ ki oonchi pahaadi der tak chadhti; labels 'C₄: zyada temperature par zyada raftaar', 'C₃: optimum bahut kam'. Sawaal 'C₃ ki raftaar itni jaldi kyun girti?'. Garam dopahar ki C₃ patti: stomatal pores aadhe band, andar CO₂ kam aur O₂ zyada, RuBisCO baar-baar O₂ pakadta, carbon ka risaav; kone mein chidiya ka band aangan, kankad ka dher. C₄ patti ki bundle sheath mein CO₂ ka dher, RuBisCO CO₂ hi pakadta. Aakhir mein C₄ ki pahaadi ki choti ke aage dhalaan, label 'C₄ ka bhi optimum hai'; 'above 40 °C' par kaata nishaan.",
      "terms": [],
-     "outside_book": "Optimum ke beyond temperature increase ko unlimited benefit na maanne ki response-curve clarification.",
+     "outside_book": "Table 11.1 ki temperature optimum wali kataar 11.9 se (C₃ 20–25 °C, C₄ 30–40 °C); do pahaadiyon ka graph (teacher ki taraf se); garmi mein C₃ ka photorespiration badhna aur C₄ ka CO₂ dher 11.9 se yaad, chidiya ka band aangan 11.9 ki misaal; zyada optimum ka matlab bina had garmi nahi, 'above 40 °C' kisi ka optimum nahi (exam ki baareek baat); exercise 9(a) ki tulna ki ek kataar.",
      "prepares": [
       "p022-i10"
      ],
-     "answer": "Temperature increase optimum ki taraf favourable ho sakta hai, lekin beyond-optimum warming unlimited rate increase nahi deti; optimum pathway aur habitat adaptation dono se influenced hai.",
-     "watch_out": "Higher C₄ optimum ka matlab unlimited heat tolerance nahi; tropical origin akela C₄ identity establish nahi karta."
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22"
+     ]
+    },
+    {
+     "id": "11.10.3-k6",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [
+      "11.9-k13"
+     ],
+     "says": [
+      "Chalo, ab shuru wali 2022 ki garmi ka hisaab khud lagao.",
+      "March 2022 mein Punjab aur Haryana mein kai din dopahar ki garmi 35 degree se upar chali gayi.",
+      "Gehun C₃ paudha hai, aur uska temperature optimum lagbhag 20 se 25 degree hai.",
+      "Toh aap dekh sakte ho ki gehun ki patti apni pahaadi ki choti se das degree se bhi zyada aage thi.",
+      "Wahan uske enzymes dheeme pad rahe the, aur photorespiration bhi badh raha tha.",
+      "Batao, aisi patti din bhar mein kitni sugar bana paayegi?",
+      "Aisi patti din bhar mein kam sugar bana paayegi, aur daane bharne ke liye kam maal pahunchega.",
+      "Daane patle reh jaane ki yeh ek badi wajah thi.",
+      "Ab makke ko dekho: woh C₄ paudha hai, aur uska optimum 30 se 40 degree hai.",
+      "35 degree uski pahaadi ki choti ke paas hi hai, toh uski patti lagbhag poori raftaar se sugar banati hai.",
+      "Yaani ek hi garmi gehun ke liye bhaari thi, aur makke ke liye theek.",
+      "Isliye kisaan gehun sardi mein bote hain, taaki daane bharne ke din thande rahein."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "known",
+      "plain",
+      "why",
+      "ask",
+      "answer",
+      "plain",
+      "known",
+      "plain",
+      "plain",
+      "plain"
+     ],
+     "screen": "Calendar par March 2022, Punjab-Haryana ke gehun ke khet; dopahar ka thermometer 35 degree se upar. Board ki pahaadiyon par gehun (C₃) ka bindu choti 20–25 se das degree se zyada aage, dhalaan par neeche; patti ke andar dheeme enzymes aur RuBisCO par O₂. Sawaal 'aisi patti din bhar mein kitni sugar?'. Jawab: sugar ki chhoti dheri, baali mein patle daane. Phir makka (C₄): 35 degree ka bindu uski choti 30–40 ke paas, sugar ki badi dheri. Aakhir mein kisaan sardi mein gehun bota, label 'daane bharne ke din thande'.",
+     "terms": [],
+     "outside_book": "March 2022 ki garmi ka hisaab (teacher ki taraf se, sachchi ghatna): 35 degree se upar ki dopahar, gehun ka optimum 20–25 aur makke ka 30–40 (11.9 ki tulna); gehun ke patle daane ki ek badi wajah; gehun sardi mein boya jaata hai taaki daane bharne ke din thande rahein.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f23",
+      "f19"
+     ]
+    },
+    {
+     "id": "11.10.3-k7",
+     "kind": "explain",
+     "teaches": [
+      "p020-i9"
+     ],
+     "recalls": [
+      "11.8-k2"
+     ],
+     "says": [
+      "Ab teesra padaav: paudha kahan ka rehne wala hai.",
+      "Har paudha kisi ek jagah rehta hai, aur us jagah ka apna mausam hota hai: kitni garmi, kitni thand, kitna paani.",
+      "Paudhe ki is jagah ko, wahan ke mausam ke saath, uska habitat kehte hain; seedhe shabdon mein, paudhe ka ghar aur ghar ka mausam.",
+      "Peedhi dar peedhi wahin ugte-ugte paudha us mausam ke hisaab se dhal jaata hai. Isi dhalne ko adapted hona kehte hain.",
+      "Ab yaad karo, Karka rekha aur Makar rekha ke beech ki garam patti tropical kehlaati hai. Bharat ka bada hissa isi mein hai.",
+      "Wahan saal ke zyadatar mahine garam rehte hain, aur wahan dhale paudhon ko Tropical plants kehte hain.",
+      "Ab socho, in rekhaon se door, uttar aur dakshin mein thande ilaake hain, jahan sardi aur garmi ka farq saaf dikhta hai.",
+      "Aise mausam ko temperate climates kehte hain. Europe ke kai desh aur hamara Kashmir aise hi mausam wale ilaake hain.",
+      "Toh garam ghar mein dhale aur thande ghar mein dhale paudhon ki pasand ki garmi kya ek jaisi hogi?",
+      "Pasand ki garmi ek jaisi nahi hoti; garam ghar wala paudha zyada garmi mein, aur thande ghar wala kam garmi mein sabse achha chalta hai.",
+      "Har paudhe ke enzymes apne ghar ke aam mausam mein sabse achha kaam karne ke liye dhale hote hain.",
+      "Isliye alag-alag paudhon ka temperature optimum is par bhi nirbhar hai ki woh kis habitat ke liye adapted hain.",
+      "Aur Tropical plants ka temperature optimum, temperate climates mein dhale paudhon se zyada hota hai.",
+      "Wahi daud yaad karo: Kerala mein pala-badha khiladi chilchilati garmi mein bhi achhi daud laga leta hai.",
+      "Aur Kashmir mein pala khiladi thandi subah mein sabse tez daud lagaata hai, par garmi mein jaldi thak jaata hai.",
+      "Ladakh ka yak garmi mein haanfta hai, aur Thar ka oont thand mein sikudta hai. Jahan ka ghar, wahi ka mausam sabse achha.",
+      "Paudhon mein bhi yahi hota hai, bas yeh dhalna ek zindagi mein nahi, hazaaron peedhiyon mein hota hai."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "term",
+      "plain",
+      "known",
+      "fact",
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "why",
+      "fact",
+      "fact",
+      "picture",
+      "picture",
+      "picture",
+      "plain"
+     ],
+     "screen": "Duniya ka nakshaa: Karka aur Makar rekha ke beech ki garam patti roshan, usme Bharat; label 'tropical'. Ek paudha apne ghar mein: aas-paas sooraj, baarish, thermometer; label 'habitat = paudhe ka ghar aur ghar ka mausam'. Peedhiyon ki kataar mein paudhe dheere-dheere us mausam ke hisaab se badalte; label 'adapted = dhal jaana'. Phir naksha upar-neeche failta: Europe aur Kashmir ke barfile, mausam badalte ilaake roshan, label 'temperate climates'. Do pahaadiyan: tropical paudhe ki choti garam taraf, temperate climates ke paudhe ki thandi taraf. Kone mein Kerala ka khiladi garmi mein daudta, Kashmir ka khiladi thandi subah mein. Aakhir mein Ladakh ka yak garmi mein haanfta aur Thar ka oont thand mein sikudta.",
+     "terms": [
+      {
+       "term": "habitat",
+       "meaning": "Woh jagah aur wahan ka mausam jahan paudha rehta hai; paudhe ka ghar aur ghar ka mausam."
+      },
+      {
+       "term": "temperate climates",
+       "meaning": "Karka aur Makar rekha se door ke thande ilaakon ka mausam, jahan sardi aur garmi ka farq saaf ho."
+      }
+     ],
+     "outside_book": "Tropical ka matlab 11.8 se yaad (Karka aur Makar rekha ke beech ki garam patti, Bharat ka bada hissa); adapted = peedhi dar peedhi dhal jaana, enzymes ghar ki aam garmi ke hisaab se (teacher ki taraf se); temperate climates ke udaharan Europe aur Kashmir; Kerala aur Kashmir ke khiladi, Ladakh ka yak aur Thar ka oont (misaal).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f31"
+     ]
+    },
+    {
+     "id": "11.10.3-k8",
+     "kind": "real_world",
+     "teaches": [],
+     "recalls": [
+      "11.9-k13"
+     ],
+     "says": [
+      "Dekho, kisaan yeh baat sadiyon se apne kheton mein jaante hain.",
+      "Gehun thande mausam mein dhali fasal hai, isliye use sardi mein bote hain. Ise rabi ki fasal kehte hain.",
+      "Aur chawal garam, barsaati ilaakon mein dhala hai, isliye use garmi aur barsaat mein bote hain. Yeh kharif ki fasal hai.",
+      "Ab ek mazedaar baat: gehun aur chawal, dono hi C₃ paudhe hain.",
+      "Aksar hum sochte hain ki garmi pasand karne wala har paudha C₄ hi hoga, par aisa nahi hai.",
+      "Chawal C₃ hai, phir bhi uska temperature optimum gehun se zyada hai, kyunki woh garam ghar mein dhala hai.",
+      "Toh kisi paudhe ki pasand ki garmi do cheezein milkar tay karti hain.",
+      "Ek, woh C₃ hai ya C₄; aur doosri, woh kis habitat mein dhala hai.",
+      "Isliye yaad rakho, garam tropical ilaake ka hona aur C₄ hona ek hi baat nahi hai."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "plain",
+      "known",
+      "galat",
+      "why",
+      "plain",
+      "plain",
+      "plain"
+     ],
+     "screen": "Do khet: sardi mein hara gehun (label 'rabi'), garmi-barsaat mein paani bhare khet mein chawal (label 'kharif'). Dono par label 'C₃'. 'Garmi pasand = C₄' par kaata nishaan. Do pahaadiyan: chawal ki choti gehun ki choti se garam taraf. Do khaane: 'C₃ ya C₄?' aur 'kis habitat mein dhala?'. Aakhir mein label 'tropical hona ≠ C₄ hona'.",
+     "terms": [],
+     "outside_book": "Gehun rabi (sardi) aur chawal kharif (garmi-barsaat) ki fasal; dono C₃ (11.9 ki tulna ke udaharan); chawal ka optimum gehun se zyada kyunki garam habitat mein dhala (teacher ki taraf se); galat soch: garmi pasand = C₄; tropical hona aur C₄ hona ek baat nahi (exam ki baareek baat).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f30"
+     ]
+    },
+    {
+     "id": "11.10.3-k9",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [
+      "11.7-k8"
+     ],
+     "says": [
+      "Ab zara apni samajh ko do sawaalon par aazmao.",
+      "Pehla: sardi ki ek subah garmi sirf das degree hai, aur khet mein gehun aur makka dono khade hain.",
+      "Batao, us subah kiski patti zyada tezi se sugar banayegi?",
+      "Us subah gehun ki patti zyada tezi se sugar banayegi, kyunki das degree uske optimum se kam door hai.",
+      "Makke ki pahaadi to 30 degree ke aas-paas chadhti hai; das degree par woh pahaadi ki talhati mein hi khada hai.",
+      "Doosra: ek naye paudhe ki photosynthesis 35 degree par sabse tez chalti hai.",
+      "Toh kya hum pakka keh sakte hain ki yeh C₄ paudha hai?",
+      "Pakka nahi keh sakte ki yeh C₄ paudha hai; yeh garam ilaake mein dhala koi C₃ paudha bhi ho sakta hai.",
+      "Sirf pasand ki garmi se C₃ ya C₄ nahi pehchaana jaata. Uske liye patti ki andar ki banawat ya pehla stable product dekhna padta hai."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "plain",
+      "ask",
+      "answer",
+      "why"
+     ],
+     "screen": "Paheli ka dabba 1: sardi ki subah, thermometer 10 degree, khet mein gehun aur makka; '?' aur chhoti ghadi. Jawab: board ki pahaadiyon par 10 degree ka bindu gehun ki pahaadi ki dhalaan par, makke ki pahaadi ki talhati mein; gehun ki sugar ki suui oonchi. Paheli ka dabba 2: ek anjaan paudha, thermometer 35 degree par sabse tez. Jawab mein do raaste: C₄, ya garam ghar ka C₃; phir patti ka kata hua hissa (Kranz ka gol haar) aur pehla stable product, label 'pehchaan yahan se'.",
+     "terms": [],
+     "outside_book": "Das degree par gehun makke se tez (makka pahaadi ki talhati mein); 35 degree par sabse tez paudha C₄ bhi ho sakta hai aur garam habitat ka C₃ bhi; C₃ ya C₄ ki pehchaan Kranz banawat (11.8) ya pehle stable product (11.7) se, bahar se nahi (exercise 1 ka gyaan).",
+     "prepares": [
+      "p021-i14"
+     ],
+     "answer": "Das degree ki subah gehun (C₃, optimum 20–25) makke (C₄, optimum 30–40) se tez sugar banata hai, kyunki makka apni pahaadi ki talhati mein hai. 35 degree par sabse tez paudha C₄ bhi ho sakta hai aur garam habitat mein dhala C₃ bhi; C₃ ya C₄ ki pehchaan patti ki andar ki banawat (Kranz) ya pehle stable product se hoti hai.",
+     "watch_out": "Garmi pasand karna C₄ ki pehchaan nahi, aur thand mein C₃ ka aage rehna yeh nahi batata ki har C₃ thand ka paudha hai: chawal C₃ hai par garam ilaakon ka. Optimum se door hone ka matlab kaam band nahi, sirf dheema.",
+     "uses": [
+      "f32",
+      "f33"
+     ]
+    },
+    {
+     "id": "11.10.3-k10",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab aaj ka poora safar ek saath dekh lo.",
+      "Sugar banane wali dark reactions enzymes se chalti hain, isliye woh temperature controlled hain.",
+      "Garmi badhne par enzymes pehle tez hote hain, phir choti ke baad unki banawat bigadti hai aur kaam girta hai.",
+      "Light reactions par bhi garmi-thand ka asar padta hai, par woh bahut chhota hai.",
+      "Humne dekha ki C₄ paudhe zyada garmi par zyada raftaar dikhate hain, aur C₃ paudhon ka temperature optimum kaafi neeche hai.",
+      "Aur paudha kis habitat mein dhala hai, isse bhi pasand badalti hai: garam tropical ilaakon ke paudhe zyada garmi pasand karte hain.",
+      "Ab shuru ka sawaal phir se poochhte hain: garmi patti ke kaam ko kaise tez ya dheema karti hai, aur har paudhe ki pasand alag kyun hai?",
+      "Garmi patti ke kaam ko enzymes ke zariye tez ya dheema karti hai: ek had tak garmi badhne se kaam tez, uske aage dheema.",
+      "Aur har paudhe ki pasand isliye alag hai, kyunki woh C₃ ya C₄ hai, aur kis habitat mein dhala hai.",
+      "Bilkul daud ki tarah: har khiladi ki sabse tez daud uske apne mausam mein aati hai.",
+      "Isliye 2022 ki garmi gehun ke liye bhaari padi, par makke ke liye nahi.",
+      "Par garmi ke saath patti ki ek aur zaroorat bhi kam padne lagti hai: paani.",
+      "Paani ki kami patti ke kaam ko kaise rokti hai, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "answer",
+      "picture",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Poori kahani ek nazar mein: stroma ke enzymes aur thermometer, label 'dark reactions = temperature controlled'; board par pahaadi: thand mein neeche, choti par sabse oonchi, aage dhalaan. Thylakoid ka chhota meter 'light reactions: chhota asar'. Do pahaadiyan: C₃ thandi taraf, C₄ garam taraf aur oonchi. Duniya ka naksha: tropical ilaakon ke paudhon ki choti garam taraf, temperate climates ke paudhon ki thandi taraf. Shuru ka sawaal laut kar aata, jawab ke saath. Kone mein daud ka khiladi apne mausam mein sabse tez. Phir March 2022 ka gehun ka khet aur hara makka. Aakhir mein tapti dhoop mein murjhaati patti ke paas paani ki khaali baalti, aur bada '?' jo khula rehta hai.",
+     "terms": [],
+     "outside_book": "Shuru ka sawaal phir se, naye shabdon mein, jawab ke saath; agli heading (11.10.4) ka sawaal khula chhoda: paani ki kami patti ke kaam ko kaise rokti hai.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f13",
+      "f14",
+      "f15",
+      "f24",
+      "f25"
+     ]
     }
    ],
-   "bridge": "Temperature reactions ki capacity badalta hai; ab water mein dekhenge ki paani ki kami leaf ki condition aur CO₂ entry badalkar photosynthesis ko kaise restrict karti hai.",
-   "title": "Temperature"
+   "bridge": ""
   },
   {
    "section": "11.10.4",
