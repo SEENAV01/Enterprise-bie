@@ -1,0 +1,130 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "dub",
+ "status": "needs_fix",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796506745,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796506745,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "source_sha256": "e2dbdb1ec7793daa87101e8264dfe039f7d277ad6153b904ec078d65ed1adbc8",
+ "page_count": 22,
+ "pages_read": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22
+ ],
+ "voice": {
+  "en": "kokoro bf_emma"
+ },
+ "dubs": [
+  {
+   "qid": "h11-6-3a",
+   "language": "en",
+   "lines": 44,
+   "rounds": 3,
+   "problems": [
+    "s9.2: keep \"ATP nahi\" in English on the screen line"
+   ],
+   "voice": "kokoro bf_emma",
+   "voiced_lines": 44
+  },
+  {
+   "qid": "h11-6-3b",
+   "language": "en",
+   "lines": 28,
+   "rounds": 3,
+   "problems": [
+    "s3.8: Hinglish words left in the English line: se",
+    "s4.2: Hinglish words left in the English line: se",
+    "s5.5: Hinglish words left in the English line: ka"
+   ],
+   "voice": "kokoro bf_emma",
+   "voiced_lines": 28
+  },
+  {
+   "qid": "h11-6-3c",
+   "language": "en",
+   "lines": 34,
+   "rounds": 2,
+   "problems": [],
+   "voice": "kokoro bf_emma",
+   "voiced_lines": 34
+  },
+  {
+   "qid": "h11-6-3d",
+   "language": "en",
+   "lines": 31,
+   "rounds": 2,
+   "problems": [],
+   "voice": "kokoro bf_emma",
+   "voiced_lines": 31
+  },
+  {
+   "qid": "h11-6-3e",
+   "language": "en",
+   "lines": 35,
+   "rounds": 2,
+   "problems": [],
+   "voice": "kokoro bf_emma",
+   "voiced_lines": 35
+  },
+  {
+   "qid": "h11-6-3f",
+   "language": "en",
+   "lines": 37,
+   "rounds": 2,
+   "problems": [],
+   "voice": "kokoro bf_emma",
+   "voiced_lines": 37
+  }
+ ],
+ "usage": {
+  "input_tokens": 103750,
+  "output_tokens": 34837
+ },
+ "model": "gpt-6.1-sol",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796506744,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796506744,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "minutes": 17.9
+}

@@ -1,0 +1,3698 @@
+{
+ "language": "en",
+ "film": {
+  "title": "The electron never touched ADP, so how was ATP made?",
+  "look": "Continuous biological world: thylakoid membrane deep teal, lumen gold, stroma ivory; PS II forest green, PS I sage green, carriers copper; ATP synthase amber channel, copper stalk, violet six-lobed head; mitochondrial outer membrane slate blue, inner membrane plum, intermembrane space pale peach; electrons blue, H⁺ gold.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "The two earlier pathways",
+    "key": "ATP was made in both electron pathways.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cross-section of a closed deep-teal thylakoid sac, enclosed gold lumen below, ivory stroma above. Forest-green PS II left, copper carriers centre, sage-green PS I at 70,50 right. ATP synthase at 80,35 has amber membrane channel, copper stalk and violet six-lobed head facing stroma. Leave space for electron routes and product overlays. One isolated opaque blue electron marker at 70,50 is fully visible with space around it for rotation; no other loose particles or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "electron",
+       "name": "electron",
+       "looks": "Isolated blue spherical electron marker at 70,50 beside PS I."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid membrane",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "In the previous film, we saw two pathways for the electron.",
+      "voice": "In the previous film we saw two pathways for the electron",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          21.0,
+          49.0
+         ],
+         [
+          40.0,
+          49.0
+         ],
+         [
+          66.0,
+          49.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Pichhle electron raaston ka recall.",
+      "part": "prerequisite",
+      "hinglish": "Pichhli film mein humne electron ke do raaste dekhe the."
+     },
+     {
+      "roman": "In the straight pathway, the electron travelled from water to NADP⁺, and both ATP and NADPH were made.",
+      "voice": "In the straight pathway the electron travelled from water to NADP plus and both ATP and NADPH were made",
+      "pins": [
+       {
+        "label": "water",
+        "x": 12,
+        "y": 65
+       },
+       {
+        "label": "NADP⁺",
+        "x": 89,
+        "y": 35
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          19.0,
+          60.0
+         ],
+         [
+          21.0,
+          49.0
+         ],
+         [
+          40.0,
+          49.0
+         ],
+         [
+          51.0,
+          50.0
+         ],
+         [
+          66.0,
+          49.0
+         ]
+        ],
+        "count": 1,
+        "ms": 5000,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          80,
+          35
+         ],
+         [
+          72,
+          18
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "NADPH",
+        "colour": "green",
+        "label": "NADPH",
+        "points": [
+         [
+          89,
+          35
+         ],
+         [
+          94,
+          18
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Non-cyclic flow ka prerequisite recall.",
+      "part": "prerequisite",
+      "hinglish": "Seedhe raaste mein electron paani se chalkar NADP⁺ tak pahuncha, aur ATP aur NADPH dono bane."
+     },
+     {
+      "roman": "In the circular pathway, the electron went around and returned to PS I itself, and only ATP was made.",
+      "voice": "In the circular pathway the electron went around and returned to PS I itself and only ATP was made",
+      "pins": [
+       {
+        "label": "PS I",
+        "x": 66.0,
+        "y": 49.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 66.0,
+       "y": 49.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          66.0,
+          49.0
+         ],
+         [
+          66.0,
+          35.0
+         ],
+         [
+          43.0,
+          40.0
+         ],
+         [
+          40.0,
+          49.0
+         ],
+         [
+          66.0,
+          49.0
+         ]
+        ],
+        "count": 1,
+        "ms": 5000,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          80,
+          35
+         ],
+         [
+          72,
+          18
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "electron",
+        "do": "turn",
+        "toward": [],
+        "turns": 360,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Cyclic electron flow ka recall.",
+      "part": "prerequisite",
+      "hinglish": "Gol raaste mein electron ghoom kar PS I par hi laut aaya, aur sirf ATP bana."
+     },
+     {
+      "roman": "ATP was made in both pathways, but we have not yet seen how it was made.",
+      "voice": "ATP was made in both pathways but we have not yet seen how it was made",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 77.0,
+        "x1": 89.0,
+        "y0": 18.0,
+        "y1": 30.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 83.0,
+       "y": 35.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "ATP formation ka sawaal kholta hai.",
+      "part": "hook",
+      "hinglish": "Dono raaston mein ATP bana, par kaise bana, yeh humne abhi tak nahi dekha."
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Electron and ADP are separate",
+    "key": "The electron does not touch ADP directly.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 close view inside preceding copper carrier region. Deep-teal membrane, enclosed gold lumen below, ivory stroma above. Copper carriers left and centre, sage-green PS I right. Violet ATP synthase head far right on copper stalk and amber channel, separate from carrier chain. Leave clear stroma at 85,25 for ADP and clear carrier route for electrons; no loose particles or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 51.0,
+     "y": 50.0
+    },
+    "place": "Electron carriers",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now notice one thing: in both pathways, no electron even touched ADP.",
+      "voice": "Now notice one thing in both pathways no electron even touched ADP",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          13.0,
+          52.0
+         ],
+         [
+          35.0,
+          64.0
+         ],
+         [
+          60.0,
+          52.0
+         ]
+        ],
+        "count": 2,
+        "ms": 3500,
+        "loop": false
+       },
+       {
+        "what": "ADP",
+        "colour": "purple",
+        "label": "ADP",
+        "points": [
+         [
+          90,
+          20
+         ],
+         [
+          85,
+          25
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Direct electron-ADP contact ki galat soch ko alag karta hai.",
+      "part": "concept",
+      "hinglish": "Ab ek baat par gaur karo: dono raaston mein kisi bhi electron ne ADP ko chhua tak nahi."
+     },
+     {
+      "roman": "So how was ATP made?",
+      "voice": "So how was ATP made?",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 83.0,
+        "x1": 100.0,
+        "y0": 20.5,
+        "y1": 37.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 91.5,
+       "y": 29.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "hook",
+      "hinglish": "Toh ATP bana kaise?"
+     },
+     {
+      "roman": "How ATP was made is today's question: how ATP is actually made in the chloroplast.",
+      "voice": "How ATP was made is today's question how ATP is actually made in the chloroplast",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "ATP bana kaise, yahi aaj ka sawaal hai: chloroplast mein ATP asal mein banta kaise hai."
+     },
+     {
+      "roman": "We often think that the electron itself makes ATP as it moves along.",
+      "voice": "We often think that the electron itself makes ATP as it moves along",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          13.0,
+          52.0
+         ],
+         [
+          35.0,
+          64.0
+         ],
+         [
+          60.0,
+          52.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Aam misconception saamne laata hai.",
+      "part": "concept",
+      "hinglish": "Aksar hum sochte hain ki electron daudte-daudte khud ATP bana deta hai."
+     },
+     {
+      "roman": "For many years, scientists also believed something like this: that there was a direct chemical link between the movement of electrons and ATP.",
+      "voice": "For many years scientists also believed something like this that there was a direct chemical link between the movement of electrons and ATP",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 61,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          13.0,
+          52.0
+         ],
+         [
+          35.0,
+          64.0
+         ],
+         [
+          60.0,
+          52.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Direct chemical coupling ki purani soch ka itihaas.",
+      "part": "concept",
+      "hinglish": "Bahut saalon tak vaigyanik bhi kuch aisa hi maante the: ki electron ki daud aur ATP ke beech koi seedha rasayanik jod hai."
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Mitchell's idea",
+    "key": "The flow of H⁺ is linked to ATP formation.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular close-up of ATP-forming region at right of previous membrane. Deep-teal bilayer across lower middle, enclosed gold lumen below, ivory stroma above. At right realistic ATP synthase has amber channel with exposed aqueous route, copper stalk, violet six-lobed head facing stroma. Leave broad clear space left for historical annotations and clear space around head for ATP overlays. No loose molecules or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 91.5,
+     "y": 29.0
+    },
+    "place": "ATP banne ki jagah",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "In 1961, a scientist named Peter Mitchell proposed a new idea.",
+      "voice": "In 1961 a scientist named Peter Mitchell proposed a new idea",
+      "pins": [
+       {
+        "label": "Peter Mitchell",
+        "x": 24,
+        "y": 24
+       },
+       {
+        "label": "1961",
+        "x": 24,
+        "y": 36
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Peter Mitchell aur 1961 ka itihaas.",
+      "part": "concept",
+      "hinglish": "1961 mein Peter Mitchell naam ke vaigyanik ne ek naya vichaar diya."
+     },
+     {
+      "roman": "Later, experiments proved it right, and he received the Nobel Prize for it in 1978.",
+      "voice": "Later experiments proved it right and he received the Nobel Prize for it in 1978",
+      "pins": [
+       {
+        "label": "Nobel 1978",
+        "x": 24,
+        "y": 48
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Prayog aur Nobel ka historical context.",
+      "part": "concept",
+      "hinglish": "Baad mein prayogon ne use sahi saabit kiya, aur iske liye unhe 1978 mein Nobel puraskaar mila."
+     },
+     {
+      "roman": "An idea proposed to explain something, which is tested through experiments, is called a hypothesis.",
+      "voice": "An idea proposed to explain something which is tested through experiments is called a hypothesis",
+      "pins": [
+       {
+        "label": "hypothesis",
+        "x": 24,
+        "y": 60
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Hypothesis ka scientific meaning.",
+      "part": "prerequisite",
+      "hinglish": "Kisi baat ko samjhane ke liye diya gaya aisa vichaar, jise prayogon se parkha jaata hai, hypothesis kehlata hai."
+     },
+     {
+      "roman": "Mitchell's idea is called the chemiosmotic hypothesis.",
+      "voice": "Mitchell's idea is called the chemiosmotic hypothesis",
+      "pins": [
+       {
+        "label": "chemiosmotic hypothesis",
+        "x": 45,
+        "y": 12
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Mitchell ke vichaar ka naam hai chemiosmotic hypothesis."
+     },
+     {
+      "roman": "Break down the name, and you can understand the whole idea.",
+      "voice": "Break down the name and you can understand the whole idea",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 30,
+        "x1": 62,
+        "y0": 7,
+        "y1": 17
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 58,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Naam se concept kholne ka tareeka.",
+      "part": "concept",
+      "hinglish": "Naam ko todo toh poora vichaar samajh aa jaata hai."
+     },
+     {
+      "roman": "Chemi means chemical work, which here means making ATP.",
+      "voice": "Chemi means chemical work which here means making ATP",
+      "pins": [
+       {
+        "label": "Chemi",
+        "x": 79.0,
+        "y": 27.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 27.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          84.0,
+          28.0
+         ],
+         [
+          93.0,
+          17.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Chemi ko ATP formation se jodta hai.",
+      "part": "concept",
+      "hinglish": "Chemi yaani rasayanik kaam, yahan ATP banana."
+     },
+     {
+      "roman": "Osmotic, like osmosis from class 9, means something flowing across a membrane; here, it is H⁺.",
+      "voice": "Osmotic like osmosis from class 9 means something flowing across a membrane here it is H plus",
+      "pins": [
+       {
+        "label": "Osmotic",
+        "x": 74.0,
+        "y": 75.0
+       },
+       {
+        "label": "membrane",
+        "x": 43.0,
+        "y": 75.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 77.0,
+       "y": 74.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          72.0,
+          94.0
+         ],
+         [
+          71.0,
+          74.0
+         ],
+         [
+          72.0,
+          56.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Class 9 ka membrane transport recall.",
+      "part": "prerequisite",
+      "hinglish": "Osmotic, jaise class 9 ka osmosis, yaani membrane ke aar-paar kisi cheez ka bahna; yahan H⁺ ka."
+     },
+     {
+      "roman": "So the name itself tells us: H⁺ will flow across the membrane, and that flow will make ATP.",
+      "voice": "So the name itself tells us H plus will flow across the membrane and that flow will make ATP",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 49.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          72.0,
+          94.0
+         ],
+         [
+          71.0,
+          74.0
+         ],
+         [
+          72.0,
+          56.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2200,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          84.0,
+          28.0
+         ],
+         [
+          93.0,
+          17.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Naam ko H⁺ flow aur ATP output se jodta hai.",
+      "part": "concept",
+      "hinglish": "Toh naam hi keh raha hai: membrane ke aar-paar H⁺ bahenge, aur us bahav se ATP banega."
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Let's get the locations clear",
+    "key": "Inside the thylakoid is the lumen; outside is the stroma.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 anatomical chloroplast cutaway. Oval envelope surrounds ivory stroma and grana of closed flattened deep-teal thylakoid sacs. Main granum left-centre at 40,50, connected sac extends right to 72,53. Local section reveals enclosed gold lumen without a leakage route. No molecular proteins at this scale. Leave clear space for labels and fluid overlays.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Chloroplast",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "First, let's get the locations clear.",
+      "voice": "First let's get the locations clear",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "prerequisite",
+      "hinglish": "Pehle jagah pakki kar lo."
+     },
+     {
+      "roman": "Inside the chloroplast, there are flat sacs called thylakoid; stacks of these are called grana.",
+      "voice": "Inside the chloroplast there are flat sacs called thylakoid stacks of these are called grana",
+      "pins": [
+       {
+        "label": "Chloroplast",
+        "x": 10.0,
+        "y": 32.0
+       },
+       {
+        "label": "thylakoid",
+        "x": 72,
+        "y": 53
+       },
+       {
+        "label": "grana",
+        "x": 40,
+        "y": 39
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 24.0,
+        "x1": 48.0,
+        "y0": 28.0,
+        "y1": 58.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 51,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Thylakoid aur grana ki anatomy.",
+      "part": "prerequisite",
+      "hinglish": "Chloroplast ke andar chapti-chapti thailiyan hoti hain, jinhe thylakoid kehte hain; inke dher ko grana kehte hain."
+     },
+     {
+      "roman": "The wall of each sac is the thylakoid membrane.",
+      "voice": "The wall of each sac is the thylakoid membrane",
+      "pins": [
+       {
+        "label": "thylakoid membrane",
+        "x": 70,
+        "y": 45
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 17.0,
+        "x1": 40.0,
+        "y0": 45.5,
+        "y1": 60.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 29.0,
+       "y": 53.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Har thaili ki deewar thylakoid membrane hai."
+     },
+     {
+      "roman": "The enclosed space inside the sac is the lumen, and the thick fluid in the chloroplast outside the sac is the stroma.",
+      "voice": "The enclosed space inside the sac is the lumen and the thick fluid in the chloroplast outside the sac is the stroma",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 39.0,
+        "y": 53.0
+       },
+       {
+        "label": "stroma",
+        "x": 73.0,
+        "y": 39.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 52.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "white",
+        "label": "",
+        "points": [
+         [
+          54.0,
+          40.0
+         ],
+         [
+          65.0,
+          41.0
+         ],
+         [
+          74.0,
+          42.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Lumen aur stroma ki anatomical pehchaan.",
+      "part": "prerequisite",
+      "hinglish": "Thaili ke andar ki band jagah lumen hai, aur thaili ke bahar, chloroplast ka gaadha dravya, stroma hai."
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Balloon and bucket",
+    "key": "Inside is the lumen; outside is the stroma.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real household bucket of clear water containing a water-filled translucent teal rubber balloon floating partly submerged at 46,49. Rubber edge and water inside clearly visible, surrounding bucket water right and below. Normal-size actual household objects. Leave space for mapping labels.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Balloon aur baalti",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Imagine a balloon filled with water, floating in a bucket of water: the balloon's rubber is the membrane, the water inside the balloon is the lumen, and the water in the bucket is the stroma.",
+      "voice": "Imagine a balloon filled with water floating in a bucket of water the balloon's rubber is the membrane the water inside the balloon is the lumen and the water in the bucket is the stroma",
+      "pins": [
+       {
+        "label": "rubber = membrane",
+        "x": 16.2,
+        "y": 46.0
+       },
+       {
+        "label": "water = lumen",
+        "x": 48,
+        "y": 52
+       },
+       {
+        "label": "water = stroma",
+        "x": 72,
+        "y": 66
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          65,
+          64
+         ],
+         [
+          73,
+          68
+         ],
+         [
+          85,
+          60
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Balloon aur baalti se compartment analogy.",
+      "part": "prerequisite",
+      "hinglish": "Socho paani se bhara ek balloon, jo paani ki baalti mein tair raha hai: balloon ki rubber membrane hai, balloon ke andar ka paani lumen hai, aur baalti ka paani stroma."
+     },
+     {
+      "roman": "Throughout this film, inside means the lumen, and outside means the stroma.",
+      "voice": "Throughout this film inside means the lumen and outside means the stroma",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 35,
+        "x1": 60,
+        "y0": 40,
+        "y1": 60
+       },
+       {
+        "type": "glow",
+        "x0": 66,
+        "x1": 85,
+        "y0": 60,
+        "y1": 75
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "prerequisite",
+      "hinglish": "Is poori film mein andar ka matlab lumen, aur bahar ka matlab stroma."
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "Understanding H⁺",
+    "key": "H⁺, hydrogen ion and proton are the same thing.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 cross-section of right-extending thylakoid from chloroplast scene. Closed deep-teal membrane encloses gold lumen below, ivory stroma above. Forest-green PS II left at 20,50, copper carriers centre 47,50, sage-green PS I right 77,50. Real membrane architecture. Upper-right stroma clear for sequential atomic overlays; no pre-drawn atoms, ions or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "PS II, PS I and electron carriers are located in this membrane, or right next to it.",
+      "voice": "PS II PS I and electron carriers are located in this membrane or right next to it",
+      "pins": [
+       {
+        "label": "PS II",
+        "x": 20,
+        "y": 50
+       },
+       {
+        "label": "PS I",
+        "x": 77,
+        "y": 50
+       },
+       {
+        "label": "electron carriers",
+        "x": 47,
+        "y": 50
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 49,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Photosystems aur carriers ko locate karta hai.",
+      "part": "prerequisite",
+      "hinglish": "PS II, PS I aur electron carriers isi membrane mein, ya uske theek paas, baithe hain."
+     },
+     {
+      "roman": "Now let's understand H⁺.",
+      "voice": "Now let's understand H plus",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74,
+       "y": 24,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          90,
+          18
+         ],
+         [
+          70,
+          26
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Proton ki pehchaan ki taiyaari.",
+      "part": "prerequisite",
+      "hinglish": "Ab H⁺ ko pehchano."
+     },
+     {
+      "roman": "An atom of Hydrogen has one proton and one electron.",
+      "voice": "An atom of Hydrogen has one proton and one electron",
+      "pins": [
+       {
+        "label": "Hydrogen atom",
+        "x": 75,
+        "y": 10
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74,
+       "y": 24,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "proton",
+        "points": [
+         [
+          64,
+          26
+         ],
+         [
+          70,
+          26
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          90,
+          26
+         ],
+         [
+          82,
+          26
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 49,
+       "y": 87,
+       "groups": [
+        {
+         "n": 1,
+         "label": "proton",
+         "colour": "gold"
+        },
+        {
+         "n": 1,
+         "label": "electron",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Hydrogen atom ki basic structure.",
+      "part": "prerequisite",
+      "hinglish": "Hydrogen ke atom mein ek proton aur ek electron hota hai."
+     },
+     {
+      "roman": "If the electron is removed, only one proton remains, carrying a positive charge.",
+      "voice": "If the electron is removed only one proton remains carrying a positive charge",
+      "pins": [
+       {
+        "label": "positive charge",
+        "x": 70,
+        "y": 38
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74,
+       "y": 24,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          82,
+          26
+         ],
+         [
+          90,
+          21
+         ],
+         [
+          96,
+          14
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 1,
+         "label": "proton",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electron nikalne par positive proton bachta hai.",
+      "part": "prerequisite",
+      "hinglish": "Electron nikal jaaye, toh bachta hai sirf ek proton, jis par positive charge hai."
+     },
+     {
+      "roman": "That is why H⁺ is called both a hydrogen ion and a proton; all three names refer to the same thing.",
+      "voice": "That is why H plus is called both a hydrogen ion and a proton all three names refer to the same thing",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 66,
+        "x1": 75,
+        "y0": 21,
+        "y1": 31
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 26,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "hydrogen ion",
+        "points": [
+         [
+          70,
+          26
+         ],
+         [
+          70,
+          29
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "H⁺ ke teen naam jodta hai.",
+      "part": "prerequisite",
+      "hinglish": "Isliye H⁺ ko hydrogen ion bhi kehte hain aur proton bhi; teeno naam ek hi cheez ke hain."
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "Spreading and slopes",
+    "key": "From more to less; down a slope.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real ground-floor Indian room opening directly onto an outdoor concrete slope descending left to right. Incense holder inside room at 20,55; clear air above for fragrance overlays. Outdoor slope visible through wide doorway on right; one normal-size red rubber ball fully visible at 62,45, with clear downhill path to 88,78. Actual contiguous everyday location. Leave label space; no lettering or pre-drawn particles.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "ball",
+       "name": "gend",
+       "looks": "Fully visible red rubber ball at 62,45 on outdoor slope through doorway."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Kamra aur dhalaan",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "In class 9, you learnt that something spreads on its own from a place where there is more of it to a place where there is less, like the fragrance of an incense stick spreading in a room.",
+      "voice": "In class 9 you learnt that something spreads on its own from a place where there is more of it to a place where there is less like the fragrance of an incense stick spreading in a room",
+      "pins": [
+       {
+        "label": "more",
+        "x": 20,
+        "y": 49
+       },
+       {
+        "label": "less",
+        "x": 48,
+        "y": 54
+       },
+       {
+        "label": "fragrance = substance",
+        "x": 18.6,
+        "y": 57.5
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 35,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "molecule",
+        "colour": "white",
+        "label": "fragrance",
+        "points": [
+         [
+          20,
+          50
+         ],
+         [
+          30,
+          38
+         ],
+         [
+          42,
+          42
+         ],
+         [
+          50,
+          32
+         ]
+        ],
+        "count": 5,
+        "ms": 4500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Diffusion ko khushboo se samjhata hai.",
+      "part": "prerequisite",
+      "hinglish": "Class 9 mein aapne padha tha: koi cheez jahan zyada hoti hai, wahan se apne-aap kam wali jagah ki taraf failti hai, jaise kamre mein agarbatti ki khushboo."
+     },
+     {
+      "roman": "This is like a slope: a ball rolls down a slope on its own, but pushing it up takes effort.",
+      "voice": "This is like a slope a ball rolls down a slope on its own but pushing it up takes effort",
+      "pins": [
+       {
+        "label": "slope = this",
+        "x": 73,
+        "y": 64
+       },
+       {
+        "label": "effort",
+        "x": 61.0,
+        "y": 39.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 72,
+       "y": 56,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "ball",
+        "do": "turn",
+        "toward": [],
+        "turns": 360,
+        "rider": ""
+       },
+       {
+        "part": "ball",
+        "do": "leave",
+        "toward": [
+         88.0,
+         66.0
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Dhalaan se spontaneous movement aur energy ka farq.",
+      "part": "prerequisite",
+      "hinglish": "Yeh dhalaan jaisa hai: gend dhalaan par apne-aap neeche ludhakti hai, par upar chadhaane mein zor lagta hai."
+     }
+    ]
+   },
+   {
+    "id": "s9",
+    "title": "Proton gradient",
+    "key": "First the gradient, then the flow, then ATP.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 closed thylakoid cross-section, deep-teal membrane enclosing gold lumen below and ivory stroma above. Right-side ATP synthase has amber channel with exposed aqueous route, copper stalk, violet six-lobed head facing stroma. Clear lumen left and clear stroma above for H+ and ATP overlays; no loose molecules or pre-drawn gradient.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid membrane",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "When there is more H⁺ on one side of the membrane and less on the other, this slope of H⁺ is called a proton gradient; gradient itself means slope.",
+      "voice": "When there is more H plus on one side of the membrane and less on the other this slope of H plus is called a proton gradient gradient itself means slope",
+      "pins": [
+       {
+        "label": "membrane",
+        "x": 35.0,
+        "y": 45.0
+       },
+       {
+        "label": "proton gradient",
+        "x": 42,
+        "y": 37
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 51,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "more H⁺",
+        "points": [
+         [
+          16,
+          73
+         ],
+         [
+          28,
+          75
+         ],
+         [
+          42,
+          70
+         ]
+        ],
+        "count": 7,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "less H⁺",
+        "points": [
+         [
+          20,
+          27
+         ],
+         [
+          29,
+          25
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Gradient ko concentration ki dhalaan se samjhata hai.",
+      "part": "concept",
+      "hinglish": "Membrane ke ek taraf H⁺ zyada aur doosri taraf kam hon, toh H⁺ ki is dhalaan ko proton gradient kehte hain; gradient ka matlab hi dhalaan hai."
+     },
+     {
+      "roman": "ATP formation is linked to the formation of this slope: first the slope forms, then H⁺ flows down the slope, and that flow makes ATP.",
+      "voice": "ATP formation is linked to the formation of this slope first the slope forms then H plus flows down the slope and that flow makes ATP",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 82.5,
+       "y": 34.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          70.0,
+          70.0
+         ],
+         [
+          78.0,
+          65.0
+         ],
+         [
+          81.5,
+          56.0
+         ],
+         [
+          82.0,
+          46.0
+         ],
+         [
+          87.0,
+          36.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2800,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          85.0,
+          17.0
+         ],
+         [
+          92.0,
+          12.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Gradient, flow aur ATP output ka sambandh.",
+      "part": "concept",
+      "hinglish": "ATP banna isi dhalaan ke banne se juda hai: pehle dhalaan banti hai, phir H⁺ dhalaan se neeche bahte hain, aur us bahav se ATP banta hai."
+     },
+     {
+      "roman": "No slope, no ATP.",
+      "voice": "No slope no ATP",
+      "pins": [
+       {
+        "label": "no slope",
+        "x": 42,
+        "y": 24
+       },
+       {
+        "label": "ATP nahi",
+        "x": 86,
+        "y": 31
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 82.5,
+       "y": 34.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Chemiosmotic ATP production ki gradient par nirbharta.",
+      "part": "concept",
+      "hinglish": "Dhalaan nahi, toh ATP nahi."
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "title": "The dam and the lumen",
+    "key": "Water held back; H⁺ collected in the lumen.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 photorealistic hydroelectric dam, high reservoir left, concrete barrier centre, realistic engineering cutaway turbine right 65,62, low tailwater right. Separate visible leaking joint 46,46 drains to tailwater bypassing turbine. Warm ivory sunlight and moss-green landscape. Clear mapping-label space. Small paired biological inset: deep-teal membrane, enclosed gold lumen, ivory stroma, amber CF0, copper stalk, violet CF1.",
+     "svg": "",
+     "library": "c3b-dam-turbine",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Just like a dam: first, water is held back on one side, and when released, that same water generates electricity.",
+      "voice": "Just like a dam first water is held back on one side and when released that same water generates electricity",
+      "pins": [
+       {
+        "label": "dam = slope",
+        "x": 43,
+        "y": 30
+       },
+       {
+        "label": "water",
+        "x": 22,
+        "y": 29
+       },
+       {
+        "label": "electricity",
+        "x": 79.0,
+        "y": 29.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          22.0,
+          29.0
+         ],
+         [
+          47.5,
+          29.0
+         ],
+         [
+          67.0,
+          53.0
+         ],
+         [
+          84.0,
+          77.0
+         ]
+        ],
+        "count": 4,
+        "ms": 4000,
+        "loop": false
+       },
+       {
+        "what": "spark",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          79.0,
+          51.0
+         ],
+         [
+          78.7,
+          29.0
+         ],
+         [
+          74.0,
+          21.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Baandh se stored gradient aur useful energy ki analogy.",
+      "part": "concept",
+      "hinglish": "Bilkul baandh ki tarah: pehle paani ek taraf roka jaata hai, aur chhodne par usi se bijli banti hai."
+     },
+     {
+      "roman": "In the chloroplast, this H⁺ collects inside the sac, in the lumen: more inside, less outside in the stroma.",
+      "voice": "In the chloroplast this H plus collects inside the sac in the lumen more inside less outside in the stroma",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 16.0,
+        "y": 74.0
+       },
+       {
+        "label": "stroma",
+        "x": 26.0,
+        "y": 46.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 16.5,
+       "y": 56.0,
+       "scale": 1.3
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          10.0,
+          72.0
+         ],
+         [
+          13.0,
+          74.0
+         ],
+         [
+          19.0,
+          75.0
+         ]
+        ],
+        "count": 7,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          25.0,
+          44.0
+         ],
+         [
+          27.0,
+          48.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Chloroplast mein yeh H⁺ thaili ke andar, yaani lumen mein, jama hote hain: andar zyada, bahar stroma mein kam."
+     }
+    ]
+   },
+   {
+    "id": "s11",
+    "title": "In respiration too",
+    "key": "ATP is made in organisms using this same principle.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cutaway of neighbouring chloroplast and mitochondrion in mesophyll cytoplasm. Chloroplast left, ivory stroma and closed deep-teal thylakoids with enclosed gold lumen. Mitochondrion right at 78,50, slate-blue outer membrane, plum inner membrane, pale-peach intermembrane space. No resolved molecular proteins. Leave clear space for ATP overlays and compartment motion.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Chloroplast aur mitochondria",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "You will study this same method in mitochondria too, later in the chapter on respiration.",
+      "voice": "You will study this same method in mitochondria too later in the chapter on respiration",
+      "pins": [
+       {
+        "label": "mitochondria",
+        "x": 78,
+        "y": 30
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 69.69999999999999,
+        "x1": 97.69999999999999,
+        "y0": 31.0,
+        "y1": 64.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          83.7,
+          54.0
+         ],
+         [
+          83.7,
+          44.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Respiration mein principle ka application.",
+      "part": "use",
+      "hinglish": "Yahi tareeka aap aage respiration wale chapter mein mitochondria mein bhi padhoge."
+     },
+     {
+      "roman": "This is the most common method of making ATP in organisms.",
+      "voice": "This is the most common method of making ATP in organisms",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          27.0,
+          42.0
+         ],
+         [
+          33.0,
+          33.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "",
+        "points": [
+         [
+          80.0,
+          61.0
+         ],
+         [
+          88.0,
+          63.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Chemiosmotic ATP formation ki vyaapakta.",
+      "part": "use",
+      "hinglish": "Jeevon mein ATP banane ka yeh sabse aam tareeka hai."
+     }
+    ]
+   },
+   {
+    "id": "s12",
+    "title": "Same method, different locations",
+    "key": "Chloroplast: lumen; mitochondria: intermembrane space.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "diagram",
+     "image_prompt": "",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1600 900\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f7f2e7\"/><stop offset=\"1\" stop-color=\"#dedfd4\"/></linearGradient><linearGradient id=\"gold\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f4d679\"/><stop offset=\"1\" stop-color=\"#b99a41\"/></linearGradient><linearGradient id=\"peach\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f4d7c4\"/><stop offset=\"1\" stop-color=\"#ddb49d\"/></linearGradient></defs><rect width=\"1600\" height=\"900\" fill=\"url(#bg)\"/><ellipse id=\"chloroplast\" cx=\"410\" cy=\"460\" rx=\"345\" ry=\"240\" fill=\"#a1b28d\" stroke=\"#52694b\" stroke-width=\"13\"/><ellipse id=\"stroma\" cx=\"410\" cy=\"460\" rx=\"320\" ry=\"215\" fill=\"#eee8d9\"/><rect x=\"160\" y=\"390\" width=\"490\" height=\"55\" rx=\"27\" fill=\"#16575c\"/><rect x=\"175\" y=\"402\" width=\"460\" height=\"30\" rx=\"15\" fill=\"url(#gold)\"/><rect x=\"160\" y=\"468\" width=\"490\" height=\"55\" rx=\"27\" fill=\"#16575c\"/><rect id=\"lumen\" x=\"175\" y=\"480\" width=\"460\" height=\"30\" rx=\"15\" fill=\"url(#gold)\"/><rect x=\"160\" y=\"546\" width=\"490\" height=\"55\" rx=\"27\" fill=\"#16575c\"/><rect x=\"175\" y=\"558\" width=\"460\" height=\"30\" rx=\"15\" fill=\"url(#gold)\"/><ellipse id=\"outer_membrane\" cx=\"1180\" cy=\"460\" rx=\"345\" ry=\"240\" fill=\"#72899a\"/><ellipse id=\"intermembrane_space\" cx=\"1180\" cy=\"460\" rx=\"329\" ry=\"224\" fill=\"url(#peach)\"/><path id=\"inner_membrane\" d=\"M910 350 Q950 255 1050 285 L1050 440 Q1070 475 1090 440 L1090 280 Q1140 265 1185 285 L1185 460 Q1205 495 1225 460 L1225 285 Q1290 275 1335 320 L1335 450 Q1355 480 1375 450 L1375 355 Q1450 470 1360 585 Q1230 690 1040 620 Q890 560 910 350Z\" fill=\"#e5ddd2\" stroke=\"#73556f\" stroke-width=\"16\"/><ellipse id=\"carrier_a\" cx=\"1048\" cy=\"367\" rx=\"16\" ry=\"25\" fill=\"#b47f55\"/><ellipse id=\"carrier_b\" cx=\"1090\" cy=\"380\" rx=\"16\" ry=\"25\" fill=\"#b47f55\"/><ellipse id=\"carrier_c\" cx=\"1184\" cy=\"399\" rx=\"16\" ry=\"25\" fill=\"#b47f55\"/><ellipse id=\"carrier_d\" cx=\"1225\" cy=\"411\" rx=\"16\" ry=\"25\" fill=\"#b47f55\"/><path d=\"M1450 260 L1500 210\" stroke=\"#72899a\" stroke-width=\"3\"/><path d=\"M1300 285 L1360 190\" stroke=\"#73556f\" stroke-width=\"3\"/><path d=\"M1380 575 L1480 650\" stroke=\"#b68c76\" stroke-width=\"3\"/><path d=\"M510 495 L570 745\" stroke=\"#9d843e\" stroke-width=\"3\"/></svg>",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 88.0,
+     "y": 50.0
+    },
+    "place": "Mitochondria ki membranes",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Mitochondria have two membranes, an outer one and an inner one.",
+      "voice": "Mitochondria have two membranes an outer one and an inner one",
+      "pins": [
+       {
+        "label": "Mitochondria",
+        "x": 73,
+        "y": 12
+       },
+       {
+        "label": "outer",
+        "x": 94,
+        "y": 24
+       },
+       {
+        "label": "inner",
+        "x": 84,
+        "y": 19
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "outer_membrane",
+       "inner_membrane"
+      ],
+      "zoom": {
+       "x": 73,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 74,
+       "y": 85,
+       "groups": [
+        {
+         "n": 2,
+         "label": "membranes",
+         "colour": "purple"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Mitochondrial double membrane ki anatomy.",
+      "part": "prerequisite",
+      "hinglish": "Mitochondria ki do membranes hoti hain, ek bahar wali aur ek andar wali."
+     },
+     {
+      "roman": "The inner membrane also has a chain of electron carriers, called the electron transport system, or ETS.",
+      "voice": "The inner membrane also has a chain of electron carriers called the electron transport system or ETS",
+      "pins": [
+       {
+        "label": "ETS",
+        "x": 70,
+        "y": 40
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "inner_membrane",
+       "carrier_a",
+       "carrier_b",
+       "carrier_c",
+       "carrier_d"
+      ],
+      "zoom": {
+       "x": 72,
+       "y": 46,
+       "scale": 1.15
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "ETS ka full form aur inner membrane location.",
+      "part": "concept",
+      "hinglish": "Andar wali membrane mein bhi electron carriers ki ek kadi hoti hai, jise electron transport system, yaani ETS, kehte hain."
+     },
+     {
+      "roman": "There, when electrons move through ETS, H⁺ collects in the narrow space between the two membranes.",
+      "voice": "There when electrons move through ETS H plus collects in the narrow space between the two membranes",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "intermembrane_space",
+       "carrier_a",
+       "carrier_b",
+       "carrier_c",
+       "carrier_d"
+      ],
+      "zoom": {
+       "x": 74,
+       "y": 47,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          65.5,
+          40.8
+         ],
+         [
+          68.1,
+          42.2
+         ],
+         [
+          74,
+          44.3
+         ],
+         [
+          76.6,
+          45.7
+         ]
+        ],
+        "count": 2,
+        "ms": 3000,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          85,
+          67
+         ],
+         [
+          89,
+          62
+         ],
+         [
+          92,
+          54
+         ]
+        ],
+        "count": 6,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Wahan jab electron ETS mein daudte hain, toh H⁺ dono membranes ke beech ki patli jagah mein jama hote hain."
+     },
+     {
+      "roman": "This space is called the intermembrane space.",
+      "voice": "This space is called the intermembrane space",
+      "pins": [
+       {
+        "label": "intermembrane space",
+        "x": 91,
+        "y": 74
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "intermembrane_space"
+      ],
+      "zoom": {
+       "x": 77,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          91,
+          55
+         ],
+         [
+          90,
+          60
+         ]
+        ],
+        "count": 2,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Is jagah ko intermembrane space kehte hain."
+     },
+     {
+      "roman": "So tell me, where does H⁺ collect in the chloroplast, and where in mitochondria?",
+      "voice": "So tell me where does H plus collect in the chloroplast and where in mitochondria?",
+      "pins": [
+       {
+        "label": "chloroplast",
+        "x": 25,
+        "y": 16
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "chloroplast",
+       "outer_membrane"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Compartment comparison ka active recall.",
+      "part": "concept",
+      "hinglish": "Toh batao, chloroplast mein H⁺ kahan jama hote hain, aur mitochondria mein kahan?"
+     },
+     {
+      "roman": "In the chloroplast, H⁺ collects inside the thylakoid, in the lumen; in mitochondria, it collects between the two membranes, in the intermembrane space.",
+      "voice": "In the chloroplast H plus collects inside the thylakoid in the lumen in mitochondria it collects between the two membranes in the intermembrane space",
+      "pins": [
+       {
+        "label": "thylakoid",
+        "x": 18,
+        "y": 44
+       },
+       {
+        "label": "lumen",
+        "x": 36,
+        "y": 83
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "lumen",
+       "intermembrane_space"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          16,
+          55
+         ],
+         [
+          26,
+          55
+         ],
+         [
+          36,
+          55
+         ]
+        ],
+        "count": 5,
+        "ms": 2200,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          85,
+          67
+         ],
+         [
+          89,
+          62
+         ],
+         [
+          92,
+          54
+         ]
+        ],
+        "count": 5,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Chloroplast mein H⁺ thylakoid ke andar, lumen mein, jama hote hain; mitochondria mein do membranes ke beech, intermembrane space mein."
+     },
+     {
+      "roman": "Same method, different locations; remember this difference well for the exam.",
+      "voice": "Same method different locations remember this difference well for the exam",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "lumen",
+       "intermembrane_space"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Exam ke liye compartment difference ka cue.",
+      "part": "recap",
+      "hinglish": "Tareeka ek, jagah alag; yeh farq exam ke liye pakka yaad rakho."
+     }
+    ]
+   }
+  ]
+ },
+ "question": {
+  "id": "h11-6-3a",
+  "pillar": "11.6.3",
+  "question": "In both pathways, no electron even touched ADP, so how was ATP made?",
+  "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+  "points": [
+   {
+    "block_ids": [
+     "p0010-b0032",
+     "p0010-b0033",
+     "p0010-b0034",
+     "p0010-b0035",
+     "p0010-b0036",
+     "p0010-b0037",
+     "p0010-b0038",
+     "p0010-b0039"
+    ],
+    "point": "Let us now try and understand how actually ATP is synthesised in the chloroplast. The chemiosmotic hypothesis has been put forward to explain the mechanism. Like in respiration, in photosynthesis too,",
+    "kind": "comparison",
+    "item_id": "p010-i14"
+   }
+  ],
+  "film": {
+   "length": "long",
+   "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+  },
+  "game_stage": {
+   "mechanic": "choose_and_see",
+   "idea": ""
+  },
+  "naksha": true,
+  "script_lines": true,
+  "teacher_lines": [
+   {
+    "roman": "Pichhli film mein humne electron ke do raaste dekhe the.",
+    "note": "recap · screen: Pichhle do raaste chhote mein: seedha (paani se NADP⁺; ATP aur NADPH) aur gol (PS I par wapas; sirf ATP); dono ke ATP ke paas sawaal.",
+    "kind": "recap",
+    "point": "11.6.3-k1"
+   },
+   {
+    "roman": "Seedhe raaste mein electron paani se chalkar NADP⁺ tak pahuncha, aur ATP aur NADPH dono bane.",
+    "note": "recap",
+    "kind": "recap",
+    "point": "11.6.3-k1"
+   },
+   {
+    "roman": "Gol raaste mein electron ghoom kar PS I par hi laut aaya, aur sirf ATP bana.",
+    "note": "recap",
+    "kind": "recap",
+    "point": "11.6.3-k1"
+   },
+   {
+    "roman": "Dono raaston mein ATP bana, par kaise bana, yeh humne abhi tak nahi dekha.",
+    "note": "recap",
+    "kind": "recap",
+    "point": "11.6.3-k1"
+   },
+   {
+    "roman": "Ab ek baat par gaur karo: dono raaston mein kisi bhi electron ne ADP ko chhua tak nahi.",
+    "note": "explain · screen: Electron kadi mein daudta hai, ADP alag padha hai, use chhua nahi; Peter Mitchell ka naam, 1961 aur Nobel 1978; chemi aur osmotic shabd ke hisse; chloroplast ke andar thylakoid ki thailiyan aur grana; membrane, andar lumen, bahar stroma; baalti mein tairta paani ka balloon (apni tasveer); hydrogen atom: proton aur electron, electron nikla toh H⁺; kamre mein failti agarbatti ki khushboo (apni tasveer); dhalaan par ludhakti gend (apni tasveer); membrane ke ek taraf zyada H⁺, doosri taraf kam; baandh (apni tasveer); lumen mein H⁺ jama; mitochondria ki do membranes, ETS, intermembrane space mein H⁺; chloroplast aur mitochondria saath-saath.",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Toh ATP bana kaise?",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "ATP bana kaise, yahi aaj ka sawaal hai: chloroplast mein ATP asal mein banta kaise hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Aksar hum sochte hain ki electron daudte-daudte khud ATP bana deta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Bahut saalon tak vaigyanik bhi kuch aisa hi maante the: ki electron ki daud aur ATP ke beech koi seedha rasayanik jod hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "1961 mein Peter Mitchell naam ke vaigyanik ne ek naya vichaar diya.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Baad mein prayogon ne use sahi saabit kiya, aur iske liye unhe 1978 mein Nobel puraskaar mila.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Kisi baat ko samjhane ke liye diya gaya aisa vichaar, jise prayogon se parkha jaata hai, hypothesis kehlata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Mitchell ke vichaar ka naam hai chemiosmotic hypothesis.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Naam ko todo toh poora vichaar samajh aa jaata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Chemi yaani rasayanik kaam, yahan ATP banana.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Osmotic, jaise class 9 ka osmosis, yaani membrane ke aar-paar kisi cheez ka bahna; yahan H⁺ ka.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Toh naam hi keh raha hai: membrane ke aar-paar H⁺ bahenge, aur us bahav se ATP banega.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Pehle jagah pakki kar lo.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Chloroplast ke andar chapti-chapti thailiyan hoti hain, jinhe thylakoid kehte hain; inke dher ko grana kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Har thaili ki deewar thylakoid membrane hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Thaili ke andar ki band jagah lumen hai, aur thaili ke bahar, chloroplast ka gaadha dravya, stroma hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Socho paani se bhara ek balloon, jo paani ki baalti mein tair raha hai: balloon ki rubber membrane hai, balloon ke andar ka paani lumen hai, aur baalti ka paani stroma.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Is poori film mein andar ka matlab lumen, aur bahar ka matlab stroma.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "PS II, PS I aur electron carriers isi membrane mein, ya uske theek paas, baithe hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Ab H⁺ ko pehchano.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Hydrogen ke atom mein ek proton aur ek electron hota hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Electron nikal jaaye, toh bachta hai sirf ek proton, jis par positive charge hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Isliye H⁺ ko hydrogen ion bhi kehte hain aur proton bhi; teeno naam ek hi cheez ke hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Class 9 mein aapne padha tha: koi cheez jahan zyada hoti hai, wahan se apne-aap kam wali jagah ki taraf failti hai, jaise kamre mein agarbatti ki khushboo.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Yeh dhalaan jaisa hai: gend dhalaan par apne-aap neeche ludhakti hai, par upar chadhaane mein zor lagta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Membrane ke ek taraf H⁺ zyada aur doosri taraf kam hon, toh H⁺ ki is dhalaan ko proton gradient kehte hain; gradient ka matlab hi dhalaan hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "ATP banna isi dhalaan ke banne se juda hai: pehle dhalaan banti hai, phir H⁺ dhalaan se neeche bahte hain, aur us bahav se ATP banta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Dhalaan nahi, toh ATP nahi.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Bilkul baandh ki tarah: pehle paani ek taraf roka jaata hai, aur chhodne par usi se bijli banti hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Chloroplast mein yeh H⁺ thaili ke andar, yaani lumen mein, jama hote hain: andar zyada, bahar stroma mein kam.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Yahi tareeka aap aage respiration wale chapter mein mitochondria mein bhi padhoge.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Jeevon mein ATP banane ka yeh sabse aam tareeka hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Mitochondria ki do membranes hoti hain, ek bahar wali aur ek andar wali.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Andar wali membrane mein bhi electron carriers ki ek kadi hoti hai, jise electron transport system, yaani ETS, kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Wahan jab electron ETS mein daudte hain, toh H⁺ dono membranes ke beech ki patli jagah mein jama hote hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Is jagah ko intermembrane space kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Toh batao, chloroplast mein H⁺ kahan jama hote hain, aur mitochondria mein kahan?",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Chloroplast mein H⁺ thylakoid ke andar, lumen mein, jama hote hain; mitochondria mein do membranes ke beech, intermembrane space mein.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   },
+   {
+    "roman": "Tareeka ek, jagah alag; yeh farq exam ke liye pakka yaad rakho.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k2"
+   }
+  ],
+  "heading": {
+   "section": "11.6.3",
+   "title": "Chemiosmotic Hypothesis",
+   "film": 1,
+   "films": 6
+  }
+ },
+ "answer": {
+  "title": "The electron never touched ADP, so how was ATP made?",
+  "question": "In both pathways, no electron even touched ADP, so how was ATP made?",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "The two earlier pathways",
+    "key": "ATP was made in both electron pathways."
+   },
+   {
+    "id": "s2",
+    "title": "Electron and ADP are separate",
+    "key": "The electron does not touch ADP directly."
+   },
+   {
+    "id": "s3",
+    "title": "Mitchell's idea",
+    "key": "The flow of H⁺ is linked to ATP formation."
+   },
+   {
+    "id": "s4",
+    "title": "Let's get the locations clear",
+    "key": "Inside the thylakoid is the lumen; outside is the stroma."
+   },
+   {
+    "id": "s5",
+    "title": "Balloon and bucket",
+    "key": "Inside is the lumen; outside is the stroma."
+   },
+   {
+    "id": "s6",
+    "title": "Understanding H⁺",
+    "key": "H⁺, hydrogen ion and proton are the same thing."
+   },
+   {
+    "id": "s7",
+    "title": "Spreading and slopes",
+    "key": "From more to less; down a slope."
+   },
+   {
+    "id": "s9",
+    "title": "Proton gradient",
+    "key": "First the gradient, then the flow, then ATP."
+   },
+   {
+    "id": "s10",
+    "title": "The dam and the lumen",
+    "key": "Water held back; H⁺ collected in the lumen."
+   },
+   {
+    "id": "s11",
+    "title": "In respiration too",
+    "key": "ATP is made in organisms using this same principle."
+   },
+   {
+    "id": "s12",
+    "title": "Same method, different locations",
+    "key": "Chloroplast: lumen; mitochondria: intermembrane space."
+   }
+  ],
+  "lines": [
+   {
+    "id": "s1.0",
+    "screen": "In the previous film, we saw two pathways for the electron.",
+    "voice": "In the previous film we saw two pathways for the electron"
+   },
+   {
+    "id": "s1.1",
+    "screen": "In the straight pathway, the electron travelled from water to NADP⁺, and both ATP and NADPH were made.",
+    "voice": "In the straight pathway the electron travelled from water to NADP plus and both ATP and NADPH were made"
+   },
+   {
+    "id": "s1.2",
+    "screen": "In the circular pathway, the electron went around and returned to PS I itself, and only ATP was made.",
+    "voice": "In the circular pathway the electron went around and returned to PS I itself and only ATP was made"
+   },
+   {
+    "id": "s1.3",
+    "screen": "ATP was made in both pathways, but we have not yet seen how it was made.",
+    "voice": "ATP was made in both pathways but we have not yet seen how it was made"
+   },
+   {
+    "id": "s2.0",
+    "screen": "Now notice one thing: in both pathways, no electron even touched ADP.",
+    "voice": "Now notice one thing in both pathways no electron even touched ADP"
+   },
+   {
+    "id": "s2.1",
+    "screen": "So how was ATP made?",
+    "voice": "So how was ATP made?"
+   },
+   {
+    "id": "s2.2",
+    "screen": "How ATP was made is today's question: how ATP is actually made in the chloroplast.",
+    "voice": "How ATP was made is today's question how ATP is actually made in the chloroplast"
+   },
+   {
+    "id": "s2.3",
+    "screen": "We often think that the electron itself makes ATP as it moves along.",
+    "voice": "We often think that the electron itself makes ATP as it moves along"
+   },
+   {
+    "id": "s2.4",
+    "screen": "For many years, scientists also believed something like this: that there was a direct chemical link between the movement of electrons and ATP.",
+    "voice": "For many years scientists also believed something like this that there was a direct chemical link between the movement of electrons and ATP"
+   },
+   {
+    "id": "s3.0",
+    "screen": "In 1961, a scientist named Peter Mitchell proposed a new idea.",
+    "voice": "In 1961 a scientist named Peter Mitchell proposed a new idea"
+   },
+   {
+    "id": "s3.1",
+    "screen": "Later, experiments proved it right, and he received the Nobel Prize for it in 1978.",
+    "voice": "Later experiments proved it right and he received the Nobel Prize for it in 1978"
+   },
+   {
+    "id": "s3.2",
+    "screen": "An idea proposed to explain something, which is tested through experiments, is called a hypothesis.",
+    "voice": "An idea proposed to explain something which is tested through experiments is called a hypothesis"
+   },
+   {
+    "id": "s3.3",
+    "screen": "Mitchell's idea is called the chemiosmotic hypothesis.",
+    "voice": "Mitchell's idea is called the chemiosmotic hypothesis"
+   },
+   {
+    "id": "s3.4",
+    "screen": "Break down the name, and you can understand the whole idea.",
+    "voice": "Break down the name and you can understand the whole idea"
+   },
+   {
+    "id": "s3.5",
+    "screen": "Chemi means chemical work, which here means making ATP.",
+    "voice": "Chemi means chemical work which here means making ATP"
+   },
+   {
+    "id": "s3.6",
+    "screen": "Osmotic, like osmosis from class 9, means something flowing across a membrane; here, it is H⁺.",
+    "voice": "Osmotic like osmosis from class 9 means something flowing across a membrane here it is H plus"
+   },
+   {
+    "id": "s3.7",
+    "screen": "So the name itself tells us: H⁺ will flow across the membrane, and that flow will make ATP.",
+    "voice": "So the name itself tells us H plus will flow across the membrane and that flow will make ATP"
+   },
+   {
+    "id": "s4.0",
+    "screen": "First, let's get the locations clear.",
+    "voice": "First let's get the locations clear"
+   },
+   {
+    "id": "s4.1",
+    "screen": "Inside the chloroplast, there are flat sacs called thylakoid; stacks of these are called grana.",
+    "voice": "Inside the chloroplast there are flat sacs called thylakoid stacks of these are called grana"
+   },
+   {
+    "id": "s4.2",
+    "screen": "The wall of each sac is the thylakoid membrane.",
+    "voice": "The wall of each sac is the thylakoid membrane"
+   },
+   {
+    "id": "s4.3",
+    "screen": "The enclosed space inside the sac is the lumen, and the thick fluid in the chloroplast outside the sac is the stroma.",
+    "voice": "The enclosed space inside the sac is the lumen and the thick fluid in the chloroplast outside the sac is the stroma"
+   },
+   {
+    "id": "s5.0",
+    "screen": "Imagine a balloon filled with water, floating in a bucket of water: the balloon's rubber is the membrane, the water inside the balloon is the lumen, and the water in the bucket is the stroma.",
+    "voice": "Imagine a balloon filled with water floating in a bucket of water the balloon's rubber is the membrane the water inside the balloon is the lumen and the water in the bucket is the stroma"
+   },
+   {
+    "id": "s5.1",
+    "screen": "Throughout this film, inside means the lumen, and outside means the stroma.",
+    "voice": "Throughout this film inside means the lumen and outside means the stroma"
+   },
+   {
+    "id": "s6.0",
+    "screen": "PS II, PS I and electron carriers are located in this membrane, or right next to it.",
+    "voice": "PS II PS I and electron carriers are located in this membrane or right next to it"
+   },
+   {
+    "id": "s6.1",
+    "screen": "Now let's understand H⁺.",
+    "voice": "Now let's understand H plus"
+   },
+   {
+    "id": "s6.2",
+    "screen": "An atom of Hydrogen has one proton and one electron.",
+    "voice": "An atom of Hydrogen has one proton and one electron"
+   },
+   {
+    "id": "s6.3",
+    "screen": "If the electron is removed, only one proton remains, carrying a positive charge.",
+    "voice": "If the electron is removed only one proton remains carrying a positive charge"
+   },
+   {
+    "id": "s6.4",
+    "screen": "That is why H⁺ is called both a hydrogen ion and a proton; all three names refer to the same thing.",
+    "voice": "That is why H plus is called both a hydrogen ion and a proton all three names refer to the same thing"
+   },
+   {
+    "id": "s7.0",
+    "screen": "In class 9, you learnt that something spreads on its own from a place where there is more of it to a place where there is less, like the fragrance of an incense stick spreading in a room.",
+    "voice": "In class 9 you learnt that something spreads on its own from a place where there is more of it to a place where there is less like the fragrance of an incense stick spreading in a room"
+   },
+   {
+    "id": "s7.1",
+    "screen": "This is like a slope: a ball rolls down a slope on its own, but pushing it up takes effort.",
+    "voice": "This is like a slope a ball rolls down a slope on its own but pushing it up takes effort"
+   },
+   {
+    "id": "s9.0",
+    "screen": "When there is more H⁺ on one side of the membrane and less on the other, this slope of H⁺ is called a proton gradient; gradient itself means slope.",
+    "voice": "When there is more H plus on one side of the membrane and less on the other this slope of H plus is called a proton gradient gradient itself means slope"
+   },
+   {
+    "id": "s9.1",
+    "screen": "ATP formation is linked to the formation of this slope: first the slope forms, then H⁺ flows down the slope, and that flow makes ATP.",
+    "voice": "ATP formation is linked to the formation of this slope first the slope forms then H plus flows down the slope and that flow makes ATP"
+   },
+   {
+    "id": "s9.2",
+    "screen": "No slope, no ATP.",
+    "voice": "No slope no ATP"
+   },
+   {
+    "id": "s10.0",
+    "screen": "Just like a dam: first, water is held back on one side, and when released, that same water generates electricity.",
+    "voice": "Just like a dam first water is held back on one side and when released that same water generates electricity"
+   },
+   {
+    "id": "s10.1",
+    "screen": "In the chloroplast, this H⁺ collects inside the sac, in the lumen: more inside, less outside in the stroma.",
+    "voice": "In the chloroplast this H plus collects inside the sac in the lumen more inside less outside in the stroma"
+   },
+   {
+    "id": "s11.0",
+    "screen": "You will study this same method in mitochondria too, later in the chapter on respiration.",
+    "voice": "You will study this same method in mitochondria too later in the chapter on respiration"
+   },
+   {
+    "id": "s11.1",
+    "screen": "This is the most common method of making ATP in organisms.",
+    "voice": "This is the most common method of making ATP in organisms"
+   },
+   {
+    "id": "s12.0",
+    "screen": "Mitochondria have two membranes, an outer one and an inner one.",
+    "voice": "Mitochondria have two membranes an outer one and an inner one"
+   },
+   {
+    "id": "s12.1",
+    "screen": "The inner membrane also has a chain of electron carriers, called the electron transport system, or ETS.",
+    "voice": "The inner membrane also has a chain of electron carriers called the electron transport system or ETS"
+   },
+   {
+    "id": "s12.2",
+    "screen": "There, when electrons move through ETS, H⁺ collects in the narrow space between the two membranes.",
+    "voice": "There when electrons move through ETS H plus collects in the narrow space between the two membranes"
+   },
+   {
+    "id": "s12.3",
+    "screen": "This space is called the intermembrane space.",
+    "voice": "This space is called the intermembrane space"
+   },
+   {
+    "id": "s12.4",
+    "screen": "So tell me, where does H⁺ collect in the chloroplast, and where in mitochondria?",
+    "voice": "So tell me where does H plus collect in the chloroplast and where in mitochondria?"
+   },
+   {
+    "id": "s12.5",
+    "screen": "In the chloroplast, H⁺ collects inside the thylakoid, in the lumen; in mitochondria, it collects between the two membranes, in the intermembrane space.",
+    "voice": "In the chloroplast H plus collects inside the thylakoid in the lumen in mitochondria it collects between the two membranes in the intermembrane space"
+   },
+   {
+    "id": "s12.6",
+    "screen": "Same method, different locations; remember this difference well for the exam.",
+    "voice": "Same method different locations remember this difference well for the exam"
+   }
+  ],
+  "labels": [
+   {
+    "from": "electron",
+    "to": "electron"
+   },
+   {
+    "from": "paani",
+    "to": "water"
+   },
+   {
+    "from": "NADP⁺",
+    "to": "NADP⁺"
+   },
+   {
+    "from": "ATP",
+    "to": "ATP"
+   },
+   {
+    "from": "NADPH",
+    "to": "NADPH"
+   },
+   {
+    "from": "PS I",
+    "to": "PS I"
+   },
+   {
+    "from": "ADP",
+    "to": "ADP"
+   },
+   {
+    "from": "Peter Mitchell",
+    "to": "Peter Mitchell"
+   },
+   {
+    "from": "१९६१",
+    "to": "1961"
+   },
+   {
+    "from": "Nobel 1978",
+    "to": "Nobel 1978"
+   },
+   {
+    "from": "hypothesis",
+    "to": "hypothesis"
+   },
+   {
+    "from": "chemiosmotic hypothesis",
+    "to": "chemiosmotic hypothesis"
+   },
+   {
+    "from": "Chemi",
+    "to": "Chemi"
+   },
+   {
+    "from": "Osmotic",
+    "to": "Osmotic"
+   },
+   {
+    "from": "membrane",
+    "to": "membrane"
+   },
+   {
+    "from": "H⁺",
+    "to": "H⁺"
+   },
+   {
+    "from": "Chloroplast",
+    "to": "Chloroplast"
+   },
+   {
+    "from": "thylakoid",
+    "to": "thylakoid"
+   },
+   {
+    "from": "grana",
+    "to": "grana"
+   },
+   {
+    "from": "thylakoid membrane",
+    "to": "thylakoid membrane"
+   },
+   {
+    "from": "lumen",
+    "to": "lumen"
+   },
+   {
+    "from": "stroma",
+    "to": "stroma"
+   },
+   {
+    "from": "rubber = membrane",
+    "to": "rubber = membrane"
+   },
+   {
+    "from": "paani = lumen",
+    "to": "water = lumen"
+   },
+   {
+    "from": "paani = stroma",
+    "to": "water = stroma"
+   },
+   {
+    "from": "PS II",
+    "to": "PS II"
+   },
+   {
+    "from": "electron carriers",
+    "to": "electron carriers"
+   },
+   {
+    "from": "Hydrogen atom",
+    "to": "Hydrogen atom"
+   },
+   {
+    "from": "proton",
+    "to": "proton"
+   },
+   {
+    "from": "positive charge",
+    "to": "positive charge"
+   },
+   {
+    "from": "hydrogen ion",
+    "to": "hydrogen ion"
+   },
+   {
+    "from": "zyada",
+    "to": "more"
+   },
+   {
+    "from": "kam",
+    "to": "less"
+   },
+   {
+    "from": "khushboo = cheez",
+    "to": "fragrance = substance"
+   },
+   {
+    "from": "khushboo",
+    "to": "fragrance"
+   },
+   {
+    "from": "dhalaan = yeh",
+    "to": "slope = this"
+   },
+   {
+    "from": "zor",
+    "to": "effort"
+   },
+   {
+    "from": "proton gradient",
+    "to": "proton gradient"
+   },
+   {
+    "from": "H⁺ zyada",
+    "to": "more H⁺"
+   },
+   {
+    "from": "H⁺ kam",
+    "to": "less H⁺"
+   },
+   {
+    "from": "dhalaan nahi",
+    "to": "no slope"
+   },
+   {
+    "from": "ATP nahi",
+    "to": "ATP nahi"
+   },
+   {
+    "from": "baandh = dhalaan",
+    "to": "dam = slope"
+   },
+   {
+    "from": "bijli",
+    "to": "electricity"
+   },
+   {
+    "from": "mitochondria",
+    "to": "mitochondria"
+   },
+   {
+    "from": "Mitochondria",
+    "to": "Mitochondria"
+   },
+   {
+    "from": "bahar wali",
+    "to": "outer"
+   },
+   {
+    "from": "andar wali",
+    "to": "inner"
+   },
+   {
+    "from": "ETS",
+    "to": "ETS"
+   },
+   {
+    "from": "intermembrane space",
+    "to": "intermembrane space"
+   },
+   {
+    "from": "chloroplast",
+    "to": "chloroplast"
+   }
+  ]
+ },
+ "problems": [
+  "s9.2: keep \"ATP nahi\" in English on the screen line"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s1.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s2.1: the Hinglish line has 1 question(s); keep each as a question with \"?\" (screen has 1, voice has 0)",
+    "s2.2: the Hinglish line has 0 question(s); keep each as a question with \"?\" (screen has 2, voice has 0)",
+    "s6.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s6.3: the numbers must stay the same as in the Hinglish line (none)",
+    "s6.4: the numbers must stay the same as in the Hinglish line (none)",
+    "s9.2: keep \"ATP nahi\" in English on the screen line",
+    "s12.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s12.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s12.4: the Hinglish line has 1 question(s); keep each as a question with \"?\" (screen has 1, voice has 0)",
+    "s12.5: the numbers must stay the same as in the Hinglish line (none)"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "s9.2: Hinglish words left in the English line: nahi"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": [
+    "s9.2: keep \"ATP nahi\" in English on the screen line"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3423 @@
+{
+ "language": "en",
+ "film": {
+  "title": "The Hidden Link from Gradient to ATP",
+  "look": "Structural-biology anatomy with consistent spatial orientation; membrane deep teal, lumen gold below, stroma ivory above, CF₀ amber, central stalk copper, six-lobed CF₁ violet, PQ olive and electron-transfer complexes slate blue.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Energy and CF₁",
+    "key": "The breakdown of the gradient drives CF₁",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 detailed local ATP synthase section. Deep-teal membrane at y69, gold lumen below and ivory stroma above. Amber CF0 ring at 50,69, exposed copper central stalk at 50,49, violet six-lobed CF1 head at 50,31 facing stroma. Fully exposed violet catalytic beta lobe at 60,32 with real folded surface and substrate cleft. Leave room around stalk and lobe for movement and clear aqueous spaces for arriving substrates and released ATP. No loose molecules or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "stalk",
+       "name": "CF₁",
+       "looks": "Exposed copper central stalk at 50,49."
+      },
+      {
+       "id": "site",
+       "name": "CF₁",
+       "looks": "Violet catalytic beta lobe at 60,32 with exposed cleft."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "You know, to make ATP, ADP and Pi must join, and joining them needs energy.",
+      "voice": "You know, to make ATP, ADP and P i must join, and joining them needs energy.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60,
+       "y": 32,
+       "scale": 1.15
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "ADP",
+          "from": [
+           78,
+           20
+          ]
+         },
+         {
+          "what": "Pi",
+          "from": [
+           80,
+           43
+          ]
+         }
+        ],
+        "at": [
+         60,
+         32
+        ],
+        "outputs": [
+         {
+          "what": "ATP",
+          "to": [
+           78,
+           32
+          ]
+         }
+        ],
+        "label": "ADP + Pi → ATP",
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "ADP aur Pi jodne ke liye energy ki prerequisite.",
+      "part": "prerequisite",
+      "hinglish": "Aap jaante ho, ATP banane ke liye ADP aur Pi ko jodna padta hai, aur jodne mein energy lagti hai."
+     },
+     {
+      "roman": "This energy comes from the breakdown of the gradient.",
+      "voice": "This energy comes from the breakdown of the gradient.",
+      "pins": [
+       {
+        "label": "Gradient",
+        "x": 28,
+        "y": 73
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 61,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          38.0,
+          92.0
+         ],
+         [
+          45.0,
+          85.0
+         ],
+         [
+          45.0,
+          69.0
+         ],
+         [
+          39.0,
+          60.0
+         ]
+        ],
+        "count": 5,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yeh energy gradient ke tootne se aati hai."
+     },
+     {
+      "roman": "The flowing H⁺ change the shape of CF₁.",
+      "voice": "The flowing H plus change the shape of C F 1.",
+      "pins": [
+       {
+        "label": "CF₁",
+        "x": 64,
+        "y": 25
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 56.0,
+       "y": 30.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          39.0,
+          92.0
+         ],
+         [
+          45.0,
+          85.0
+         ],
+         [
+          45.0,
+          69.0
+         ],
+         [
+          35.0,
+          60.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "stalk",
+        "do": "spin",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       },
+       {
+        "part": "site",
+        "do": "squeeze",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Stalk rotation aur catalytic lobe ka mechanical sambandh.",
+      "part": "concept",
+      "hinglish": "Bahte H⁺ CF₁ ki shakal badal dete hain."
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "The Fist Example",
+    "key": "Opening, joining and releasing ATP",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real human right hand against an uncluttered neutral background. Palm faces camera at 50,56; fingers and thumb loosely open at 50,35, completely visible with generous room to close and reopen. Real skin, joints and tendons. Wrist enters lower centre. Palm clear for overlays. No objects or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "fist",
+       "name": "Mutthi",
+       "looks": "Articulated fingers and thumb around exposed palm at 50,45."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Mutthi",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Imagine CF₁ is a fist.",
+      "voice": "Imagine C F 1 is a fist.",
+      "pins": [
+       {
+        "label": "CF₁ = mutthi",
+        "x": 49.0,
+        "y": 58.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist",
+        "do": "open",
+        "toward": [
+         50,
+         54
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "CF1 ko asli mutthi se map karta hai.",
+      "part": "concept",
+      "hinglish": "Socho CF₁ ek mutthi hai."
+     },
+     {
+      "roman": "The fist opens, and ADP and Pi come inside.",
+      "voice": "The fist opens, and ADP and P i come inside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ADP",
+        "colour": "blue",
+        "label": "ADP",
+        "points": [
+         [
+          23,
+          47
+         ],
+         [
+          44,
+          53
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "Pi",
+        "colour": "gold",
+        "label": "Pi",
+        "points": [
+         [
+          77,
+          47
+         ],
+         [
+          56,
+          53
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist",
+        "do": "open",
+        "toward": [
+         50,
+         53
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Substrates ki entry ka mutthi example.",
+      "part": "concept",
+      "hinglish": "Mutthi khuli, toh ADP aur Pi andar aaye."
+     },
+     {
+      "roman": "The fist closes tightly, pressing both together, and ATP is formed.",
+      "voice": "The fist closes tightly, pressing both together, and ATP is formed.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [
+       {
+        "x": 50,
+        "y": 53,
+        "label": "ATP"
+       }
+      ],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist",
+        "do": "tight",
+        "toward": [
+         50,
+         53
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Pehle aaye dono substrates ko mutthi mein judte dikhata hai.",
+      "part": "concept",
+      "hinglish": "Mutthi bheench gayi, toh dono dabkar jud gaye, aur ATP ban gaya."
+     },
+     {
+      "roman": "The fist opens again, and ATP comes out.",
+      "voice": "The fist opens again, and ATP comes out.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          50,
+          53
+         ],
+         [
+          79,
+          33
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist",
+        "do": "open",
+        "toward": [
+         50,
+         53
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "ATP release ka everyday example.",
+      "part": "concept",
+      "hinglish": "Mutthi phir khuli, aur ATP bahar."
+     },
+     {
+      "roman": "The power to close the fist comes from the flow of H⁺.",
+      "voice": "The power to close the fist comes from the flow of H plus.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          18,
+          75
+         ],
+         [
+          29,
+          75
+         ],
+         [
+          39,
+          75
+         ]
+        ],
+        "count": 4,
+        "ms": 1600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist",
+        "do": "tight",
+        "toward": [
+         50,
+         53
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Mutthi ki taakat ko proton flow se map karta hai.",
+      "part": "concept",
+      "hinglish": "Mutthi bheenchne ki taakat H⁺ ke bahav se aati hai."
+     },
+     {
+      "roman": "So, when the flow stops, ATP formation also stops.",
+      "voice": "So, when the flow stops, ATP formation also stops.",
+      "pins": [
+       {
+        "label": "ATP banna ruka",
+        "x": 50.0,
+        "y": 53.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist",
+        "do": "stop",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Flow rukne ka ATP synthesis par asar.",
+      "part": "concept",
+      "hinglish": "Isliye bahav ruka, toh ATP banna bhi ruka."
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Conformational Change and the Hidden Link",
+    "key": "Electron → H⁺ difference → ATP",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to identical local ATP synthase section. Deep-teal membrane at y69, enclosed gold lumen below, ivory stroma above, amber CF0 at 50,69, copper stalk at 50,49, violet six-lobed CF1 at 50,31. Exposed violet catalytic beta lobe at 60,32 has real folded surface, open cleft and space to deform. Slate-blue electron-transfer complex at 20,68. Clear aqueous spaces for overlays; no loose molecules or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "protein",
+       "name": "Protein",
+       "looks": "Violet catalytic beta-lobe body at 60,32."
+      },
+      {
+       "id": "fist_site",
+       "name": "Mutthi",
+       "looks": "Exposed violet substrate-cleft lips on the beta lobe at 60,32."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "This change in the shape of a protein is called conformational change.",
+      "voice": "This change in the shape of a protein is called conformational change.",
+      "pins": [
+       {
+        "label": "Conformational change",
+        "x": 59.0,
+        "y": 30.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 59.0,
+       "y": 28.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "protein",
+        "do": "squeeze",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Protein ki shakal ke is badlaav ko conformational change kehte hain."
+     },
+     {
+      "roman": "Conformation itself means shape.",
+      "voice": "Conformation itself means shape.",
+      "pins": [
+       {
+        "label": "Conformation = shape",
+        "x": 57.0,
+        "y": 22.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 59.0,
+       "y": 28.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Conformation ka shabdik matlab.",
+      "part": "concept",
+      "hinglish": "Conformation ka matlab hi shakal hai."
+     },
+     {
+      "roman": "And this fist opens and closes not just once, but again and again.",
+      "voice": "And this fist opens and closes not just once, but again and again.",
+      "pins": [
+       {
+        "label": "Fist",
+        "x": 61.0,
+        "y": 30.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 61.0,
+       "y": 27.0,
+       "scale": 1.15
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fist_site",
+        "do": "open",
+        "toward": [
+         61.0,
+         27.0
+        ],
+        "turns": 0,
+        "rider": ""
+       },
+       {
+        "part": "fist_site",
+        "do": "tight",
+        "toward": [
+         61.0,
+         27.0
+        ],
+        "turns": 0,
+        "rider": ""
+       },
+       {
+        "part": "fist_site",
+        "do": "open",
+        "toward": [
+         61.0,
+         27.0
+        ],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Repeated catalytic action ka mutthi mapping.",
+      "part": "concept",
+      "hinglish": "Aur yeh mutthi ek baar nahi, baar-baar khulti aur band hoti hai."
+     },
+     {
+      "roman": "So, one enzyme can make a lot of ATP.",
+      "voice": "So, one enzyme can make a lot of ATP.",
+      "pins": [
+       {
+        "label": "Enzyme",
+        "x": 45,
+        "y": 25
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60,
+       "y": 32,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          61.0,
+          27.0
+         ],
+         [
+          78.0,
+          21.0
+         ],
+         [
+          89.0,
+          22.0
+         ]
+        ],
+        "count": 6,
+        "ms": 1500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Isliye ek enzyme bahut saare ATP bana deta hai."
+     },
+     {
+      "roman": "Now tell me, what turned out to be the hidden link between the movement of an electron and ATP?",
+      "voice": "Now tell me, what turned out to be the hidden link between the movement of an electron and ATP?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 39,
+       "y": 59,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "Electron",
+        "points": [
+         [
+          9.0,
+          66.0
+         ],
+         [
+          16.0,
+          69.0
+         ],
+         [
+          24.0,
+          67.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2000,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          61.0,
+          27.0
+         ],
+         [
+          82.0,
+          20.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electron transport aur ATP ka causal link poochhta hai.",
+      "part": "concept",
+      "hinglish": "Toh ab batao, electron ki daud aur ATP ke beech ki chhupi kadi kya nikli?"
+     },
+     {
+      "roman": "The difference in H⁺ turned out to be the hidden link between the movement of an electron and ATP.",
+      "voice": "The difference in H plus turned out to be the hidden link between the movement of an electron and ATP.",
+      "pins": [
+       {
+        "label": "Difference in H⁺",
+        "x": 31,
+        "y": 82
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43,
+       "y": 65,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "Electron",
+        "points": [
+         [
+          9.0,
+          66.0
+         ],
+         [
+          16.0,
+          69.0
+         ],
+         [
+          24.0,
+          67.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2000,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          35.0,
+          90.0
+         ],
+         [
+          44.0,
+          80.0
+         ],
+         [
+          44.0,
+          65.0
+         ],
+         [
+          37.0,
+          52.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       4
+      ],
+      "beyond": "Proton difference se electron transport aur ATP judte hain.",
+      "part": "concept",
+      "hinglish": "Electron ki daud aur ATP ke beech ki chhupi kadi H⁺ ka farq nikli."
+     },
+     {
+      "roman": "The movement of an electron creates the difference, and the breakdown of that difference produces ATP.",
+      "voice": "The movement of an electron creates the difference, and the breakdown of that difference produces ATP.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 47,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "Electron",
+        "points": [
+         [
+          9.0,
+          66.0
+         ],
+         [
+          16.0,
+          69.0
+         ],
+         [
+          24.0,
+          67.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          35.0,
+          90.0
+         ],
+         [
+          44.0,
+          80.0
+         ],
+         [
+          44.0,
+          65.0
+         ],
+         [
+          37.0,
+          52.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2200,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          61.0,
+          27.0
+         ],
+         [
+          83.0,
+          22.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       3,
+       4
+      ],
+      "beyond": "Energy ki causal chain saath dikhata hai.",
+      "part": "concept",
+      "hinglish": "Electron ki daud farq banati hai, aur farq ke tootne se ATP banta hai."
+     },
+     {
+      "roman": "Now, let us put the whole story together and see how the energy moved from one place to another.",
+      "voice": "Now, let us put the whole story together and see how the energy moved from one place to another.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 47,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Ab poori kahani ek saath chalate hain, aur dekhte hain ki energy kahan se kahan gayi."
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "The Journey of Energy",
+    "key": "From light to gradient, from gradient to ATP",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific local cutaway of a closed flattened thylakoid sac. Gold enclosed lumen lower middle, ivory stroma outside, continuous deep-teal membrane upper boundary near y52. Slate-blue photosystem left x15 with lumen-facing water-splitting site. Olive PQ compact carrier at 33,52, slate-blue cytochrome b6f proton-transfer complex at 45,52 with exposed stromal opening and lumen exit. Right x76 amber CF0 ring, copper stalk at 76,37 and violet six-lobed CF1 head at 76,25. Exposed violet catalytic lobe at 82,25. All movable parts opaque, anatomically detailed and unobstructed with room for movement. Clear aqueous spaces for molecular overlays; no loose molecules or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Olive compact PQ carrier at 33,52."
+      },
+      {
+       "id": "pump",
+       "name": "Proton pump",
+       "looks": "Slate-blue membrane-spanning b6f proton-transfer machinery at 45,52, stromal entrance above and lumen exit below."
+      },
+      {
+       "id": "stalk",
+       "name": "CF₁",
+       "looks": "Copper stalk exposed at 76,37."
+      },
+      {
+       "id": "site",
+       "name": "CF₁",
+       "looks": "Exposed violet catalytic beta lobe at 82,25."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Light energy excited the electron.",
+      "voice": "Light energy excited the electron.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 15,
+       "y": 47,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "Light",
+        "points": [
+         [
+          7,
+          12
+         ],
+         [
+          15,
+          49
+         ]
+        ],
+        "count": 2,
+        "ms": 1500,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "Electron",
+        "points": [
+         [
+          15.0,
+          49.0
+         ],
+         [
+          19.0,
+          32.0
+         ],
+         [
+          32.0,
+          61.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Gradient ki energy ko light excitation tak trace karta hai.",
+      "part": "concept",
+      "hinglish": "Roshni ki energy ne electron ko uchhala."
+     },
+     {
+      "roman": "Using the energy of the moving electron, PQ moved H⁺ from outside to inside.",
+      "voice": "Using the energy of the moving electron, PQ moved H plus from outside to inside.",
+      "pins": [
+       {
+        "label": "PQ",
+        "x": 32.0,
+        "y": 61.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 32.0,
+       "y": 63.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "Electron",
+        "points": [
+         [
+          22.0,
+          49.0
+         ],
+         [
+          32.0,
+          63.0
+         ],
+         [
+          45.0,
+          52.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         32.0,
+         77.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "PQ ke saath electron-driven proton transfer.",
+      "part": "concept",
+      "hinglish": "Daudte electron ki energy se PQ ne H⁺ ko bahar se andar bhara."
+     },
+     {
+      "roman": "The splitting of water also released H⁺ inside.",
+      "voice": "The splitting of water also released H plus inside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 14.0,
+       "y": 81.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          8.0,
+          75.0
+         ],
+         [
+          14.0,
+          81.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          14.0,
+          81.0
+         ],
+         [
+          27.0,
+          88.0
+         ],
+         [
+          36.0,
+          88.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2100,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Water splitting lumen mein protons deta hai.",
+      "part": "concept",
+      "hinglish": "Paani ke tootne ne bhi andar H⁺ chhode."
+     },
+     {
+      "roman": "This created a steep H⁺ slope in the lumen, and the energy is now stored in this slope.",
+      "voice": "This created a steep H plus slope in the lumen, and the energy is now stored in this slope.",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 54,
+        "y": 80
+       },
+       {
+        "label": "H⁺ slope",
+        "x": 61.0,
+        "y": 86.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 52,
+       "y": 65,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          36.0,
+          80.0
+         ],
+         [
+          48.0,
+          89.0
+         ],
+         [
+          65.0,
+          83.0
+         ]
+        ],
+        "count": 7,
+        "ms": 2300,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Isse lumen mein H⁺ ki oonchi dhalaan bani, aur energy ab is dhalaan mein band hai."
+     },
+     {
+      "roman": "Then H⁺ flowed back outside through CF₀, and CF₁ used the energy of that flow to make ATP.",
+      "voice": "Then H plus flowed back outside through C F 0, and C F 1 used the energy of that flow to make ATP.",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 83.0,
+        "y": 66.0
+       },
+       {
+        "label": "CF₁",
+        "x": 80,
+        "y": 19
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 42.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          65.0,
+          86.0
+         ],
+         [
+          78.5,
+          79.0
+         ],
+         [
+          78.5,
+          60.0
+         ],
+         [
+          87.0,
+          48.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2400,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          85.0,
+          25.0
+         ],
+         [
+          94.0,
+          10.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "stalk",
+        "do": "spin",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       },
+       {
+        "part": "site",
+        "do": "squeeze",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Phir H⁺ CF₀ se wapas bahar bahe, aur us bahav ki energy se CF₁ ne ATP banaya."
+     },
+     {
+      "roman": "Something that uses energy to move H⁺ across a membrane is called a proton pump.",
+      "voice": "Something that uses energy to move H plus across a membrane is called a proton pump.",
+      "pins": [
+       {
+        "label": "Membrane",
+        "x": 58.0,
+        "y": 65.0
+       },
+       {
+        "label": "Proton pump",
+        "x": 43.0,
+        "y": 57.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45.0,
+       "y": 64.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pump",
+        "do": "carry",
+        "toward": [
+         45.5,
+         88.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 6,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Energy lagakar H⁺ ko membrane ke paar bharne wale ko proton pump kehte hain."
+     },
+     {
+      "roman": "Here, the electron chain does this work along with PQ.",
+      "voice": "Here, the electron chain does this work along with PQ.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 32.0,
+       "y": 63.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "Electron",
+        "points": [
+         [
+          15.0,
+          49.0
+         ],
+         [
+          32.0,
+          63.0
+         ],
+         [
+          45.0,
+          52.0
+         ],
+         [
+          51.0,
+          47.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         32.0,
+         77.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 7,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Electron chain aur PQ ka sambandh.",
+      "part": "concept",
+      "hinglish": "Yahan yeh kaam electron ki kadi PQ ke saath karti hai."
+     },
+     {
+      "roman": "This whole process of making ATP through the flow of H⁺ across the membrane is called chemiosmosis.",
+      "voice": "This whole process of making ATP through the flow of H plus across the membrane is called chemiosmosis.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          62.0,
+          86.0
+         ],
+         [
+          78.5,
+          79.0
+         ],
+         [
+          78.5,
+          60.0
+         ],
+         [
+          87.0,
+          48.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2500,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          85.0,
+          25.0
+         ],
+         [
+          94.0,
+          10.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 8,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Membrane ke aar-paar H⁺ ke is bahav se ATP banne ke poore tareeke ko chemiosmosis kehte hain."
+     },
+     {
+      "roman": "So tell me, what things are needed for chemiosmosis?",
+      "voice": "So tell me, what things are needed for chemiosmosis?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 52,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Toh aap batao, chemiosmosis ke liye kaun-kaun si cheezein chahiye?"
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "The Four Parts of a Dam",
+    "key": "Wall, pump, stored water and turbine",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 photorealistic separate view of same dam powerhouse. High reservoir upper-left, concrete dam centre-left, motor-driven pump left, steel turbine right 69,58, low tailwater bottom-right. Distinct uphill pump pipe and downhill turbine penstock. Warm ivory sunlight, realistic concrete and metal, clear mapping-label space.",
+     "svg": "",
+     "library": "c3b-dam-supply",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Chemiosmosis needs four things: membrane, proton pump, proton gradient and ATP synthase.",
+      "voice": "Chemiosmosis needs four things, membrane, proton pump, proton gradient and ATP synthase.",
+      "pins": [
+       {
+        "label": "Membrane",
+        "x": 43.0,
+        "y": 34.0
+       },
+       {
+        "label": "Proton pump",
+        "x": 41.5,
+        "y": 68.0
+       },
+       {
+        "label": "Proton gradient",
+        "x": 28.0,
+        "y": 13.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "ATP synthase",
+        "points": [
+         [
+          53.0,
+          28.0
+         ],
+         [
+          60.0,
+          43.0
+         ],
+         [
+          69.0,
+          66.0
+         ],
+         [
+          76.0,
+          81.0
+         ]
+        ],
+        "count": 5,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 1,
+         "label": "membrane",
+         "colour": "green"
+        },
+        {
+         "n": 1,
+         "label": "pump",
+         "colour": "blue"
+        },
+        {
+         "n": 1,
+         "label": "gradient",
+         "colour": "gold"
+        },
+        {
+         "n": 1,
+         "label": "ATP synthase",
+         "colour": "purple"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Chemiosmosis ke liye chaar cheezein chahiye: membrane, proton pump, proton gradient aur ATP synthase."
+     },
+     {
+      "roman": "A dam also has these same four things: a wall, a pump, stored water and a turbine.",
+      "voice": "A dam also has these same four things, a wall, a pump, stored water and a turbine.",
+      "pins": [
+       {
+        "label": "Wall = membrane",
+        "x": 43.0,
+        "y": 34.0
+       },
+       {
+        "label": "Pump = pump",
+        "x": 41.5,
+        "y": 68.0
+       },
+       {
+        "label": "Stored water = gradient",
+        "x": 28.0,
+        "y": 13.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Turbine",
+        "points": [
+         [
+          53.0,
+          28.0
+         ],
+         [
+          60.0,
+          43.0
+         ],
+         [
+          69.0,
+          66.0
+         ],
+         [
+          76.0,
+          81.0
+         ]
+        ],
+        "count": 5,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 1,
+         "label": "deewar",
+         "colour": "green"
+        },
+        {
+         "n": 1,
+         "label": "pump",
+         "colour": "blue"
+        },
+        {
+         "n": 1,
+         "label": "paani",
+         "colour": "gold"
+        },
+        {
+         "n": 1,
+         "label": "turbine",
+         "colour": "purple"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Baandh ke hisse chemiosmosis ki chaar zarooraton se map hote hain.",
+      "part": "concept",
+      "hinglish": "Baandh mein bhi yahi chaar hain: deewar, pump, ruka hua paani aur turbine."
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "Ready on the Stroma Side",
+    "key": "H⁺ in the lumen, ATP and NADPH in the stroma",
+    "covers": [
+     0,
+     1,
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to same closed flattened thylakoid local section. Continuous deep-teal membrane at y52 encloses gold lumen below; ivory stroma above. Slate-blue photosystem x15, olive PQ x33, slate-blue b6f x45, amber CF0 ring x76, copper stalk at 76,37, violet six-lobed CF1 head at 76,25. Clear ivory stroma above and right, with a detailed muted violet stromal enzyme at 92,20 as next dive destination. Preserve previous anatomy and positions. No loose molecules; clear spaces for overlays and labels.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "For the exam, remember three things clearly: H⁺ collect in the lumen, the pH of the lumen falls, and ATP is formed at CF₁ on the stroma side.",
+      "voice": "For the exam, remember three things clearly, H plus collect in the lumen, the pH of the lumen falls, and ATP is formed at C F 1 on the stroma side.",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 53,
+        "y": 80
+       },
+       {
+        "label": "CF₁",
+        "x": 76,
+        "y": 25
+       },
+       {
+        "label": "Stroma",
+        "x": 57,
+        "y": 15
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 46.0,
+        "x1": 63.0,
+        "y0": 84.0,
+        "y1": 100.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 66,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          35.0,
+          85.0
+         ],
+         [
+          48.0,
+          89.0
+         ],
+         [
+          64.0,
+          87.0
+         ]
+        ],
+        "count": 6,
+        "ms": 2200,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          70.0,
+          25.0
+         ],
+         [
+          81.0,
+          12.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       3,
+       4
+      ],
+      "beyond": "Proton accumulation se lumen ka pH ghatta hai; synthesis ki stromal orientation.",
+      "part": "concept",
+      "hinglish": "Exam ke liye teen baatein pakki rakho: H⁺ lumen mein jama hote hain, lumen ka pH ghatta hai, aur ATP CF₁ par stroma ki taraf banta hai."
+     },
+     {
+      "roman": "Now the stroma has two things ready: ATP, meaning energy, and NADPH, meaning the power to donate an electron.",
+      "voice": "Now the stroma has two things ready, ATP, meaning energy, and NADPH, meaning the power to donate an electron.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 78.0,
+       "y": 8.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          70.0,
+          25.0
+         ],
+         [
+          85.0,
+          15.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "NADPH",
+        "colour": "green",
+        "label": "NADPH",
+        "points": [
+         [
+          49.0,
+          49.0
+         ],
+         [
+          72.0,
+          9.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 1,
+         "label": "ATP",
+         "colour": "purple"
+        },
+        {
+         "n": 1,
+         "label": "NADPH",
+         "colour": "green"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "ATP energy aur NADPH electron-donating power deta hai.",
+      "part": "use",
+      "hinglish": "Ab stroma ke paas do cheezein taiyaar hain: ATP, yaani energy, aur NADPH, yaani electron dene ki taakat."
+     },
+     {
+      "roman": "Both were formed on the stroma side, so they can be used there immediately.",
+      "voice": "Both were formed on the stroma side, so they can be used there immediately.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 82.0,
+       "y": 22.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "",
+        "points": [
+         [
+          85,
+          15
+         ],
+         [
+          92,
+          20
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       },
+       {
+        "what": "NADPH",
+        "colour": "green",
+        "label": "",
+        "points": [
+         [
+          72.0,
+          9.0
+         ],
+         [
+          92.0,
+          20.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "use",
+      "hinglish": "Dono stroma ki taraf hi bane, isliye wahin turant kaam aate hain."
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "The Use of ATP and NADPH",
+    "key": "CO₂ fixation and sugar synthesis in the stroma",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular-scale closer view inside ivory stroma at the preceding upper-right enzyme destination. Detailed muted violet stromal protein surface with exposed cleft at 53,48 and surrounding aqueous space clear. Distant deep-teal membrane edge lower left for orientation, no enlarged membrane proteins. Real folded protein structure, not a symbolic blob. Clear left space for carbon dioxide, upper right for ATP and NADPH, right for sugar and lower space for word labels. No loose molecules, pathways, boxes or lettering.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 92,
+     "y": 20
+    },
+    "place": "Stroma",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "In the stroma, these are used in a reaction that captures CO₂ from the air and makes sugar.",
+      "voice": "In the stroma, these are used in a reaction that captures C O 2 from the air and makes sugar.",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 18,
+        "y": 20
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "CO2",
+        "colour": "blue",
+        "label": "CO₂",
+        "points": [
+         [
+          8,
+          42
+         ],
+         [
+          31,
+          46
+         ],
+         [
+          53,
+          48
+         ]
+        ],
+        "count": 3,
+        "ms": 2500,
+        "loop": false
+       },
+       {
+        "what": "glucose",
+        "colour": "green",
+        "label": "Sugar",
+        "points": [
+         [
+          61,
+          48
+         ],
+         [
+          86,
+          42
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "use",
+      "hinglish": "Stroma mein inse ek reaction chalti hai, jo hawa ki CO₂ pakadti hai aur sugar banati hai."
+     },
+     {
+      "roman": "Such a reaction is called a biosynthetic reaction.",
+      "voice": "Such a reaction is called a biosynthetic reaction.",
+      "pins": [
+       {
+        "label": "Biosynthetic reaction",
+        "x": 53,
+        "y": 65
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "glucose",
+        "colour": "green",
+        "label": "",
+        "points": [
+         [
+          61,
+          48
+         ],
+         [
+          86,
+          42
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Aisi reaction ko biosynthetic reaction kehte hain."
+     },
+     {
+      "roman": "Bio means life, and synthetic means making by joining: joining small molecules to make large molecules inside a living organism.",
+      "voice": "Bio means life, and synthetic means making by joining, joining small molecules to make large molecules inside a living organism.",
+      "pins": [
+       {
+        "label": "Bio = life",
+        "x": 28,
+        "y": 79
+       },
+       {
+        "label": "Synthetic = joining",
+        "x": 69,
+        "y": 79
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "molecule",
+          "from": [
+           31,
+           40
+          ]
+         },
+         {
+          "what": "molecule",
+          "from": [
+           32,
+           58
+          ]
+         }
+        ],
+        "at": [
+         49.0,
+         46.0
+        ],
+        "outputs": [
+         {
+          "what": "molecule",
+          "to": [
+           79,
+           48
+          ]
+         }
+        ],
+        "label": "",
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Biosynthetic shabd ke dono hisson ka matlab.",
+      "part": "concept",
+      "hinglish": "Bio yaani jeevan, synthetic yaani jodkar banana: jeev ke andar chhote molecule jodkar bade molecule banana."
+     },
+     {
+      "roman": "Capturing the carbon of CO₂ and joining it into a molecule means fixing CO₂.",
+      "voice": "Capturing the carbon of C O 2 and joining it into a molecule means fixing C O 2.",
+      "pins": [
+       {
+        "label": "Fixing CO₂",
+        "x": 49.0,
+        "y": 46.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 49.0,
+       "y": 46.0,
+       "scale": 1.15
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "CO2",
+          "from": [
+           19,
+           43
+          ]
+         },
+         {
+          "what": "molecule",
+          "from": [
+           37,
+           62
+          ]
+         }
+        ],
+        "at": [
+         49.0,
+         46.0
+        ],
+        "outputs": [
+         {
+          "what": "molecule",
+          "to": [
+           79,
+           48
+          ]
+         }
+        ],
+        "label": "Fixing CO₂",
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Fixation mein CO2 ka carbon molecule mein judta hai.",
+      "part": "concept",
+      "hinglish": "CO₂ ke carbon ko pakadkar ek molecule mein jod lena CO₂ ko fix karna kehlata hai, yaani fixing CO₂."
+     },
+     {
+      "roman": "We will see how this sugar is made in the next film.",
+      "voice": "We will see how this sugar is made in the next film.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 79,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "glucose",
+        "colour": "green",
+        "label": "Sugar",
+        "points": [
+         [
+          72,
+          48
+         ],
+         [
+          88,
+          38
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Detailed sugar pathway agli film se jodta hai.",
+      "part": "use",
+      "hinglish": "Yeh sugar kaise banti hai, yeh hum agli film mein dekhenge."
+     },
+     {
+      "roman": "For now, just know that this is where the ATP and NADPH from the light reaction are used.",
+      "voice": "For now, just know that this is where the ATP and NADPH from the light reaction are used.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          79,
+          17
+         ],
+         [
+          63,
+          34
+         ],
+         [
+          48,
+          43
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       },
+       {
+        "what": "NADPH",
+        "colour": "green",
+        "label": "NADPH",
+        "points": [
+         [
+          88,
+          28
+         ],
+         [
+          69,
+          43
+         ],
+         [
+          59,
+          54
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "recap",
+      "hinglish": "Abhi ke liye bas itna jaan lo ki light reaction ke ATP aur NADPH yahin kaam aate hain."
+     }
+    ]
+   }
+  ]
+ },
+ "question": {
+  "id": "h11-6-3f",
+  "pillar": "11.6.3",
+  "question": "What is the actual connection between gradient and ATP synthase?",
+  "hook": "In-text challenge: proton gradient mein itni interest kyun—sirf H⁺ jama karne se ATP ban jayega?",
+  "points": [
+   {
+    "block_ids": [
+     "p0012-b0010",
+     "p0012-b0011",
+     "p0012-b0013",
+     "p0012-b0014"
+    ],
+    "point": "The break down of the gradient provides enough energy to cause a conformational change in the CF₁ particle of the ATP synthase, which makes the enzyme synthesise several molecules of energy-packed ATP",
+    "kind": "cause_effect",
+    "item_id": "p012-i2"
+   },
+   {
+    "block_ids": [
+     "p0012-b0015",
+     "p0012-b0016",
+     "p0012-b0017",
+     "p0012-b0018",
+     "p0012-b0019",
+     "p0012-b0020"
+    ],
+    "point": "Chemiosmosis requires a membrane, a proton pump, a proton gradient and ATP synthase. Energy is used to pump protons across a membrane, to create a gradient or a high concentration of protons within th",
+    "kind": "process",
+    "item_id": "p012-i3"
+   },
+   {
+    "block_ids": [
+     "p0012-b0021",
+     "p0012-b0022",
+     "p0012-b0023"
+    ],
+    "point": "Along with the NADPH produced by the movement of electrons, the ATP will be used immediately in the biosynthetic reaction taking place in the stroma, responsible for fixing CO₂, and synthesis of sugar",
+    "kind": "process",
+    "item_id": "p012-i4"
+   }
+  ],
+  "film": {
+   "length": "long",
+   "showing_moment": "ATP synthase ka enlarged local section, CF₀ channel, CF₁ head aur lumen-to-stroma H⁺ path."
+  },
+  "game_stage": {
+   "mechanic": "choose_and_see",
+   "idea": ""
+  },
+  "naksha": true,
+  "script_lines": true,
+  "teacher_lines": [
+   {
+    "roman": "Aap jaante ho, ATP banane ke liye ADP aur Pᵢ ko jodna padta hai, aur jodne mein energy lagti hai.",
+    "note": "explain · screen: ADP + Pᵢ → ATP; H⁺ ke bahav se CF₁ ki shakal badalti; mutthi (apni tasveer): khuli, ADP aur Pᵢ andar, bheenchi, ATP, phir khuli; baar-baar bante ATP; aakhir mein kadi: electron, H⁺ ka farq, ATP.",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Yeh energy gradient ke tootne se aati hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Bahte H⁺ CF₁ ki shakal badal dete hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Socho CF₁ ek mutthi hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Mutthi khuli, toh ADP aur Pᵢ andar aaye.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Mutthi bheench gayi, toh dono dabkar jud gaye, aur ATP ban gaya.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Mutthi phir khuli, aur ATP bahar.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Mutthi bheenchne ki taakat H⁺ ke bahav se aati hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Isliye bahav ruka, toh ATP banna bhi ruka.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Protein ki shakal ke is badlaav ko conformational change kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Conformation ka matlab hi shakal hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Aur yeh mutthi ek baar nahi, baar-baar khulti aur band hoti hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Isliye ek enzyme bahut saare ATP bana deta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Toh ab batao, electron ki daud aur ATP ke beech ki chhupi kadi kya nikli?",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Electron ki daud aur ATP ke beech ki chhupi kadi H⁺ ka farq nikli.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Electron ki daud farq banati hai, aur farq ke tootne se ATP banta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k10"
+   },
+   {
+    "roman": "Ab poori kahani ek saath chalate hain, aur dekhte hain ki energy kahan se kahan gayi.",
+    "note": "retell · screen: Energy ka safar ek tasveer par, kadam-kadam: roshni, electron uchhla, PQ ne H⁺ andar bhare, paani ke H⁺, lumen ki dhalaan, H⁺ CF₀ se bahar, CF₁ par ATP; chaar cheezein: membrane, proton pump, proton gradient, ATP synthase; baandh ke chaar hisse (apni tasveer): deewar, pump, ruka paani, turbine; teen exam baatein.",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Roshni ki energy ne electron ko uchhala.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Daudte electron ki energy se PQ ne H⁺ ko bahar se andar bhara.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Paani ke tootne ne bhi andar H⁺ chhode.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Isse lumen mein H⁺ ki oonchi dhalaan bani, aur energy ab is dhalaan mein band hai.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Phir H⁺ CF₀ se wapas bahar bahe, aur us bahav ki energy se CF₁ ne ATP banaya.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Energy lagakar H⁺ ko membrane ke paar bharne wale ko proton pump kehte hain.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Yahan yeh kaam electron ki kadi PQ ke saath karti hai.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Membrane ke aar-paar H⁺ ke is bahav se ATP banne ke poore tareeke ko chemiosmosis kehte hain.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Toh aap batao, chemiosmosis ke liye kaun-kaun si cheezein chahiye?",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Chemiosmosis ke liye chaar cheezein chahiye: membrane, proton pump, proton gradient aur ATP synthase.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Baandh mein bhi yahi chaar hain: deewar, pump, ruka hua paani aur turbine.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Exam ke liye teen baatein pakki rakho: H⁺ lumen mein jama hote hain, lumen ka pH ghatta hai, aur ATP CF₁ par stroma ki taraf banta hai.",
+    "note": "retell",
+    "kind": "retell",
+    "point": "11.6.3-k11"
+   },
+   {
+    "roman": "Ab stroma ke paas do cheezein taiyaar hain: ATP, yaani energy, aur NADPH, yaani electron dene ki taakat.",
+    "note": "explain · screen: Stroma mein ATP aur NADPH; hawa ki CO₂ pakadti reaction aur bani sugar; bio aur synthetic shabd ke hisse; CO₂ ka carbon ek molecule mein judta.",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "Dono stroma ki taraf hi bane, isliye wahin turant kaam aate hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "Stroma mein inse ek reaction chalti hai, jo hawa ki CO₂ pakadti hai aur sugar banati hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "Aisi reaction ko biosynthetic reaction kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "Bio yaani jeevan, synthetic yaani jodkar banana: jeev ke andar chhote molecule jodkar bade molecule banana.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "CO₂ ke carbon ko pakadkar ek molecule mein jod lena CO₂ ko fix karna kehlata hai, yaani fixing CO₂.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "Yeh sugar kaise banti hai, yeh hum agli film mein dekhenge.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   },
+   {
+    "roman": "Abhi ke liye bas itna jaan lo ki light reaction ke ATP aur NADPH yahin kaam aate hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k12"
+   }
+  ],
+  "heading": {
+   "section": "11.6.3",
+   "title": "Chemiosmotic Hypothesis",
+   "film": 6,
+   "films": 6
+  }
+ },
+ "answer": {
+  "title": "The Hidden Link from Gradient to ATP",
+  "question": "What is the actual connection between gradient and ATP synthase?",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Energy and CF₁",
+    "key": "The breakdown of the gradient drives CF₁"
+   },
+   {
+    "id": "s2",
+    "title": "The Fist Example",
+    "key": "Opening, joining and releasing ATP"
+   },
+   {
+    "id": "s3",
+    "title": "Conformational Change and the Hidden Link",
+    "key": "Electron → H⁺ difference → ATP"
+   },
+   {
+    "id": "s4",
+    "title": "The Journey of Energy",
+    "key": "From light to gradient, from gradient to ATP"
+   },
+   {
+    "id": "s5",
+    "title": "The Four Parts of a Dam",
+    "key": "Wall, pump, stored water and turbine"
+   },
+   {
+    "id": "s6",
+    "title": "Ready on the Stroma Side",
+    "key": "H⁺ in the lumen, ATP and NADPH in the stroma"
+   },
+   {
+    "id": "s7",
+    "title": "The Use of ATP and NADPH",
+    "key": "CO₂ fixation and sugar synthesis in the stroma"
+   }
+  ],
+  "lines": [
+   {
+    "id": "s1.0",
+    "screen": "You know, to make ATP, ADP and Pi must join, and joining them needs energy.",
+    "voice": "You know, to make ATP, ADP and P i must join, and joining them needs energy."
+   },
+   {
+    "id": "s1.1",
+    "screen": "This energy comes from the breakdown of the gradient.",
+    "voice": "This energy comes from the breakdown of the gradient."
+   },
+   {
+    "id": "s1.2",
+    "screen": "The flowing H⁺ change the shape of CF₁.",
+    "voice": "The flowing H plus change the shape of C F 1."
+   },
+   {
+    "id": "s2.0",
+    "screen": "Imagine CF₁ is a fist.",
+    "voice": "Imagine C F 1 is a fist."
+   },
+   {
+    "id": "s2.1",
+    "screen": "The fist opens, and ADP and Pi come inside.",
+    "voice": "The fist opens, and ADP and P i come inside."
+   },
+   {
+    "id": "s2.2",
+    "screen": "The fist closes tightly, pressing both together, and ATP is formed.",
+    "voice": "The fist closes tightly, pressing both together, and ATP is formed."
+   },
+   {
+    "id": "s2.3",
+    "screen": "The fist opens again, and ATP comes out.",
+    "voice": "The fist opens again, and ATP comes out."
+   },
+   {
+    "id": "s2.4",
+    "screen": "The power to close the fist comes from the flow of H⁺.",
+    "voice": "The power to close the fist comes from the flow of H plus."
+   },
+   {
+    "id": "s2.5",
+    "screen": "So, when the flow stops, ATP formation also stops.",
+    "voice": "So, when the flow stops, ATP formation also stops."
+   },
+   {
+    "id": "s3.0",
+    "screen": "This change in the shape of a protein is called conformational change.",
+    "voice": "This change in the shape of a protein is called conformational change."
+   },
+   {
+    "id": "s3.1",
+    "screen": "Conformation itself means shape.",
+    "voice": "Conformation itself means shape."
+   },
+   {
+    "id": "s3.2",
+    "screen": "And this fist opens and closes not just once, but again and again.",
+    "voice": "And this fist opens and closes not just once, but again and again."
+   },
+   {
+    "id": "s3.3",
+    "screen": "So, one enzyme can make a lot of ATP.",
+    "voice": "So, one enzyme can make a lot of ATP."
+   },
+   {
+    "id": "s3.4",
+    "screen": "Now tell me, what turned out to be the hidden link between the movement of an electron and ATP?",
+    "voice": "Now tell me, what turned out to be the hidden link between the movement of an electron and ATP?"
+   },
+   {
+    "id": "s3.5",
+    "screen": "The difference in H⁺ turned out to be the hidden link between the movement of an electron and ATP.",
+    "voice": "The difference in H plus turned out to be the hidden link between the movement of an electron and ATP."
+   },
+   {
+    "id": "s3.6",
+    "screen": "The movement of an electron creates the difference, and the breakdown of that difference produces ATP.",
+    "voice": "The movement of an electron creates the difference, and the breakdown of that difference produces ATP."
+   },
+   {
+    "id": "s3.7",
+    "screen": "Now, let us put the whole story together and see how the energy moved from one place to another.",
+    "voice": "Now, let us put the whole story together and see how the energy moved from one place to another."
+   },
+   {
+    "id": "s4.0",
+    "screen": "Light energy excited the electron.",
+    "voice": "Light energy excited the electron."
+   },
+   {
+    "id": "s4.1",
+    "screen": "Using the energy of the moving electron, PQ moved H⁺ from outside to inside.",
+    "voice": "Using the energy of the moving electron, PQ moved H plus from outside to inside."
+   },
+   {
+    "id": "s4.2",
+    "screen": "The splitting of water also released H⁺ inside.",
+    "voice": "The splitting of water also released H plus inside."
+   },
+   {
+    "id": "s4.3",
+    "screen": "This created a steep H⁺ slope in the lumen, and the energy is now stored in this slope.",
+    "voice": "This created a steep H plus slope in the lumen, and the energy is now stored in this slope."
+   },
+   {
+    "id": "s4.4",
+    "screen": "Then H⁺ flowed back outside through CF₀, and CF₁ used the energy of that flow to make ATP.",
+    "voice": "Then H plus flowed back outside through C F 0, and C F 1 used the energy of that flow to make ATP."
+   },
+   {
+    "id": "s4.5",
+    "screen": "Something that uses energy to move H⁺ across a membrane is called a proton pump.",
+    "voice": "Something that uses energy to move H plus across a membrane is called a proton pump."
+   },
+   {
+    "id": "s4.6",
+    "screen": "Here, the electron chain does this work along with PQ.",
+    "voice": "Here, the electron chain does this work along with PQ."
+   },
+   {
+    "id": "s4.7",
+    "screen": "This whole process of making ATP through the flow of H⁺ across the membrane is called chemiosmosis.",
+    "voice": "This whole process of making ATP through the flow of H plus across the membrane is called chemiosmosis."
+   },
+   {
+    "id": "s4.8",
+    "screen": "So tell me, what things are needed for chemiosmosis?",
+    "voice": "So tell me, what things are needed for chemiosmosis?"
+   },
+   {
+    "id": "s5.0",
+    "screen": "Chemiosmosis needs four things: membrane, proton pump, proton gradient and ATP synthase.",
+    "voice": "Chemiosmosis needs four things, membrane, proton pump, proton gradient and ATP synthase."
+   },
+   {
+    "id": "s5.1",
+    "screen": "A dam also has these same four things: a wall, a pump, stored water and a turbine.",
+    "voice": "A dam also has these same four things, a wall, a pump, stored water and a turbine."
+   },
+   {
+    "id": "s6.0",
+    "screen": "For the exam, remember three things clearly: H⁺ collect in the lumen, the pH of the lumen falls, and ATP is formed at CF₁ on the stroma side.",
+    "voice": "For the exam, remember three things clearly, H plus collect in the lumen, the pH of the lumen falls, and ATP is formed at C F 1 on the stroma side."
+   },
+   {
+    "id": "s6.1",
+    "screen": "Now the stroma has two things ready: ATP, meaning energy, and NADPH, meaning the power to donate an electron.",
+    "voice": "Now the stroma has two things ready, ATP, meaning energy, and NADPH, meaning the power to donate an electron."
+   },
+   {
+    "id": "s6.2",
+    "screen": "Both were formed on the stroma side, so they can be used there immediately.",
+    "voice": "Both were formed on the stroma side, so they can be used there immediately."
+   },
+   {
+    "id": "s7.0",
+    "screen": "In the stroma, these are used in a reaction that captures CO₂ from the air and makes sugar.",
+    "voice": "In the stroma, these are used in a reaction that captures C O 2 from the air and makes sugar."
+   },
+   {
+    "id": "s7.1",
+    "screen": "Such a reaction is called a biosynthetic reaction.",
+    "voice": "Such a reaction is called a biosynthetic reaction."
+   },
+   {
+    "id": "s7.2",
+    "screen": "Bio means life, and synthetic means making by joining: joining small molecules to make large molecules inside a living organism.",
+    "voice": "Bio means life, and synthetic means making by joining, joining small molecules to make large molecules inside a living organism."
+   },
+   {
+    "id": "s7.3",
+    "screen": "Capturing the carbon of CO₂ and joining it into a molecule means fixing CO₂.",
+    "voice": "Capturing the carbon of C O 2 and joining it into a molecule means fixing C O 2."
+   },
+   {
+    "id": "s7.4",
+    "screen": "We will see how this sugar is made in the next film.",
+    "voice": "We will see how this sugar is made in the next film."
+   },
+   {
+    "id": "s7.5",
+    "screen": "For now, just know that this is where the ATP and NADPH from the light reaction are used.",
+    "voice": "For now, just know that this is where the ATP and NADPH from the light reaction are used."
+   }
+  ],
+  "labels": [
+   {
+    "from": "ADP + Pi → ATP",
+    "to": "ADP + Pi → ATP"
+   },
+   {
+    "from": "Gradient",
+    "to": "Gradient"
+   },
+   {
+    "from": "CF₁",
+    "to": "CF₁"
+   },
+   {
+    "from": "H⁺",
+    "to": "H⁺"
+   },
+   {
+    "from": "CF₁ = mutthi",
+    "to": "CF₁ = mutthi"
+   },
+   {
+    "from": "ADP",
+    "to": "ADP"
+   },
+   {
+    "from": "Pi",
+    "to": "Pi"
+   },
+   {
+    "from": "ATP",
+    "to": "ATP"
+   },
+   {
+    "from": "ATP banna ruka",
+    "to": "ATP banna ruka"
+   },
+   {
+    "from": "Conformational change",
+    "to": "Conformational change"
+   },
+   {
+    "from": "Conformation = shakal",
+    "to": "Conformation = shape"
+   },
+   {
+    "from": "Mutthi",
+    "to": "Fist"
+   },
+   {
+    "from": "Enzyme",
+    "to": "Enzyme"
+   },
+   {
+    "from": "Electron",
+    "to": "Electron"
+   },
+   {
+    "from": "H⁺ ka farq",
+    "to": "Difference in H⁺"
+   },
+   {
+    "from": "Roshni",
+    "to": "Light"
+   },
+   {
+    "from": "PQ",
+    "to": "PQ"
+   },
+   {
+    "from": "Paani",
+    "to": "Water"
+   },
+   {
+    "from": "Lumen",
+    "to": "Lumen"
+   },
+   {
+    "from": "H⁺ dhalaan",
+    "to": "H⁺ slope"
+   },
+   {
+    "from": "CF₀",
+    "to": "CF₀"
+   },
+   {
+    "from": "Membrane",
+    "to": "Membrane"
+   },
+   {
+    "from": "Proton pump",
+    "to": "Proton pump"
+   },
+   {
+    "from": "Proton gradient",
+    "to": "Proton gradient"
+   },
+   {
+    "from": "ATP synthase",
+    "to": "ATP synthase"
+   },
+   {
+    "from": "Deewar = membrane",
+    "to": "Wall = membrane"
+   },
+   {
+    "from": "Pump = pump",
+    "to": "Pump = pump"
+   },
+   {
+    "from": "Ruka paani = gradient",
+    "to": "Stored water = gradient"
+   },
+   {
+    "from": "Turbine",
+    "to": "Turbine"
+   },
+   {
+    "from": "Stroma",
+    "to": "Stroma"
+   },
+   {
+    "from": "NADPH",
+    "to": "NADPH"
+   },
+   {
+    "from": "CO₂",
+    "to": "CO₂"
+   },
+   {
+    "from": "Sugar",
+    "to": "Sugar"
+   },
+   {
+    "from": "Biosynthetic reaction",
+    "to": "Biosynthetic reaction"
+   },
+   {
+    "from": "Bio = jeevan",
+    "to": "Bio = life"
+   },
+   {
+    "from": "Synthetic = jodna",
+    "to": "Synthetic = joining"
+   },
+   {
+    "from": "Fixing CO₂",
+    "to": "Fixing CO₂"
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s2.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s3.3: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.1: the numbers must stay the same as in the Hinglish line (none)",
+    "s6.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s6.1: the numbers must stay the same as in the Hinglish line (none)"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": []
+  }
+ ]
+}

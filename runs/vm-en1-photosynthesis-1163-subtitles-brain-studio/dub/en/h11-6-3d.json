@@ -1,0 +1,2547 @@
+{
+ "language": "en",
+ "film": {
+  "title": "How does electron transport create a proton gradient?",
+  "look": "Ek thylakoid ki anatomical journey: membrane deep teal, lumen gold, stroma ivory, PS I forest green, acceptor ochre, Fd rust red, FNR violet, PQ amber aur PS II olive; electrons purple aur H⁺ blue; asli protein architecture aur compartment continuity.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "The third process",
+    "key": "NADP reductase is on the stroma side",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cross-section of a closed flattened thylakoid sac. Deep-teal membrane encloses gold lumen below; ivory stroma above. Forest-green PSI at 35,55, ochre electron acceptor at 38,35, rust-red ferredoxin at 56,30 and violet FNR at 76,36 on the stromal face. Authentic protein folds and membrane depth. Leave solvent clear for animated molecules and the lower band clear for captions.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid membrane",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "The third process happens at the end of the pathway, where NADP⁺ becomes NADPH.",
+      "voice": "The third process happens at the end of the pathway where NADP plus becomes NADPH",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 77.0,
+       "y": 24.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "NADP+",
+          "from": [
+           89,
+           20
+          ]
+         }
+        ],
+        "at": [
+         78.5,
+         24.5
+        ],
+        "outputs": [
+         {
+          "what": "NADPH",
+          "to": [
+           89.0,
+           25.0
+          ]
+         }
+        ],
+        "label": "",
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Teesre cause ka product preview deta hai.",
+      "part": "concept",
+      "hinglish": "Teesra kaam raaste ke aakhir mein hai, jahan NADP⁺ se NADPH banta hai."
+     },
+     {
+      "roman": "The electron excited from PS I goes from its acceptor to Fd, that is, ferredoxin.",
+      "voice": "The electron excited from PS I goes from its acceptor to Fd that is ferredoxin",
+      "pins": [
+       {
+        "label": "PS I",
+        "x": 48.0,
+        "y": 36.0
+       },
+       {
+        "label": "Acceptor",
+        "x": 56.5,
+        "y": 22.5
+       },
+       {
+        "label": "Fd: ferredoxin",
+        "x": 65.5,
+        "y": 20.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 56.0,
+       "y": 27.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "purple",
+        "label": "electron",
+        "points": [
+         [
+          48.0,
+          36.0
+         ],
+         [
+          56.5,
+          22.5
+         ],
+         [
+          65.5,
+          20.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Fd tak electron ka raasta kholta hai.",
+      "part": "concept",
+      "hinglish": "PS I se uchhla electron uske acceptor se Fd, yaani ferredoxin, ke paas jaata hai."
+     },
+     {
+      "roman": "Fd passes it on to an enzyme.",
+      "voice": "Fd passes it on to an enzyme",
+      "pins": [
+       {
+        "label": "Enzyme",
+        "x": 77.0,
+        "y": 24.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 71.0,
+       "y": 22.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "purple",
+        "label": "",
+        "points": [
+         [
+          65.5,
+          20.0
+         ],
+         [
+          77.0,
+          24.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Fd electron aage deta hai.",
+      "part": "concept",
+      "hinglish": "Fd use aage ek enzyme tak pahunchata hai."
+     },
+     {
+      "roman": "This enzyme is NADP reductase, and it sits outside the membrane, on the stroma side.",
+      "voice": "This enzyme is NADP reductase and it sits outside the membrane on the stroma side",
+      "pins": [
+       {
+        "label": "NADP reductase",
+        "x": 77.0,
+        "y": 24.0
+       },
+       {
+        "label": "Stroma",
+        "x": 88,
+        "y": 16
+       },
+       {
+        "label": "Membrane",
+        "x": 64.0,
+        "y": 37.5
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 69.5,
+        "x1": 84.5,
+        "y0": 14.5,
+        "y1": 33.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 77.0,
+       "y": 24.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yeh enzyme NADP reductase hai, aur yeh membrane ke bahar, stroma wale chehre par baitha hai."
+     },
+     {
+      "roman": "In the figure, it is labelled FNR.",
+      "voice": "In the figure it is labelled FNR",
+      "pins": [
+       {
+        "label": "FNR",
+        "x": 77.0,
+        "y": 24.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 77.0,
+       "y": 24.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "FNR abbreviation pehchaanata hai.",
+      "part": "concept",
+      "hinglish": "Figure mein ise FNR likha hai."
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Reduction",
+    "key": "Stromal H⁺ is needed along with the electron",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular view inside the violet FNR region. Authentic folded violet protein occupies right half with exposed catalytic pocket at 65,45. Ivory stroma surrounds it; deep-teal membrane below at y72 and gold lumen beneath establish orientation. Leave left solvent and upper-right product departure space clear. Protein surface is static, with the pocket fully visible.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 78.5,
+     "y": 24.5
+    },
+    "place": "FNR",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Remember, gaining an electron is called reduction.",
+      "voice": "Remember gaining an electron is called reduction",
+      "pins": [
+       {
+        "label": "Reduction",
+        "x": 65,
+        "y": 32
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "purple",
+        "label": "electron",
+        "points": [
+         [
+          30,
+          30
+         ],
+         [
+          65,
+          45
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Reduction ka matlab electron gain yaad dilata hai.",
+      "part": "prerequisite",
+      "hinglish": "Yaad karo, electron lena reduction kehlata hai."
+     },
+     {
+      "roman": "NADP⁺ gains an electron and becomes NADPH, so this is the reduction of NADP⁺.",
+      "voice": "NADP plus gains an electron and becomes NADPH so this is the reduction of NADP plus",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "NADP+",
+          "from": [
+           28,
+           45
+          ]
+         },
+         {
+          "what": "e-",
+          "from": [
+           36,
+           23
+          ]
+         }
+        ],
+        "at": [
+         65,
+         45
+        ],
+        "outputs": [
+         {
+          "what": "NADPH",
+          "to": [
+           85,
+           25
+          ]
+         }
+        ],
+        "label": "",
+        "ms": 4000,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Reduction ko NADP⁺ par apply karta hai; H⁺ ki requirement agle lines mein khulti hai.",
+      "part": "concept",
+      "hinglish": "NADP⁺ electron lekar NADPH banta hai, isliye yeh NADP⁺ ka reduction hai."
+     },
+     {
+      "roman": "An electron alone is not enough for this reduction.",
+      "voice": "An electron alone is not enough for this reduction",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "purple",
+        "label": "electron",
+        "points": [
+         [
+          36,
+          23
+         ],
+         [
+          57,
+          40
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Is reduction ke liye sirf electron kaafi nahi."
+     },
+     {
+      "roman": "H⁺ is also needed, and this H⁺ is taken from the nearby stroma itself.",
+      "voice": "H plus is also needed and this H plus is taken from the nearby stroma itself",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 25,
+        "y": 55
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40.0,
+       "y": 43.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          25,
+          55
+         ],
+         [
+          47,
+          50
+         ],
+         [
+          65,
+          45
+         ]
+        ],
+        "count": 2,
+        "ms": 2800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Saath mein H⁺ bhi chahiye, aur yeh H⁺ paas ke stroma se hi liye jaate hain."
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Used up outside",
+    "key": "H⁺ does not enter the lumen",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 close-up inside violet FNR catalytic pocket. Authentic violet protein surface borders the pocket at 65,42 on the right; continuous ivory stromal solvent fills left and upper areas. Deep-teal membrane below at y70, gold lumen below it. Leave solvent clear for proton trajectories and a product departure, with the pocket entirely on the stromal side.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 65,
+     "y": 45
+    },
+    "place": "FNR catalytic pocket",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "So think, did this H⁺ reach the lumen inside?",
+      "voice": "So think did this H plus reach the lumen inside?",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 30.0,
+        "y": 94.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 61,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          28,
+          35
+         ],
+         [
+          42,
+          40
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Consumption aur transport ka farq poochhta hai.",
+      "part": "concept",
+      "hinglish": "Toh socho, kya yeh H⁺ andar lumen mein pahunche?"
+     },
+     {
+      "roman": "This H⁺ did not reach the lumen inside.",
+      "voice": "This H plus did not reach the lumen inside",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 53,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          42.0,
+          40.0
+         ],
+         [
+          56.0,
+          40.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "H⁺ membrane cross nahi karte.",
+      "part": "concept",
+      "hinglish": "Yeh H⁺ andar lumen mein nahi pahunche."
+     },
+     {
+      "roman": "It became part of NADPH and was used up right there outside.",
+      "voice": "It became part of NADPH and was used up right there outside",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 52.0,
+        "x1": 60.0,
+        "y0": 36.0,
+        "y1": 44.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 56.0,
+       "y": 40.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "NADPH",
+        "colour": "green",
+        "label": "NADPH",
+        "points": [
+         [
+          65,
+          42
+         ],
+         [
+          85,
+          25
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yeh NADPH mein judkar wahin bahar kharch ho gaye."
+     },
+     {
+      "roman": "Even then, the difference increased because H⁺ decreased outside.",
+      "voice": "Even then the difference increased because H plus decreased outside",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 53,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          24.0,
+          46.0
+         ],
+         [
+          56.0,
+          40.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Phir bhi farq badha, kyunki bahar se H⁺ kam hue."
+     },
+     {
+      "roman": "The amount inside stayed the same, while the amount outside decreased, so the slope became steeper.",
+      "voice": "The amount inside stayed the same while the amount outside decreased so the slope became steeper",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 20.0,
+        "x1": 53.0,
+        "y0": 86.5,
+        "y1": 101.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 60,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Bahar ki kami bhi gradient badhaati hai.",
+      "part": "concept",
+      "hinglish": "Andar utne hi rahe aur bahar kam ho gaye, toh dhalaan aur oonchi hui."
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Taking water out of the river",
+    "key": "A decrease outside also increases the difference",
+    "covers": [],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real hydroelectric dam landscape. High reservoir left, concrete barrier centre, low tailwater river right. An irrigation withdrawal pipe drains the right-hand river through a channel exiting frame right. Fixed reservoir waterline and exposed shallow river banks. Clear upper caption space. One continuous landscape.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Think of a dam, with someone taking water out of the river ahead.",
+      "voice": "Think of a dam with someone taking water out of the river ahead",
+      "pins": [
+       {
+        "label": "Dam = membrane",
+        "x": 49,
+        "y": 41
+       },
+       {
+        "label": "River = stroma",
+        "x": 67.0,
+        "y": 84.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 66.0,
+       "y": 80.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          62.0,
+          76.0
+         ],
+         [
+          68.0,
+          87.0
+         ],
+         [
+          76.0,
+          97.0
+         ]
+        ],
+        "count": 6,
+        "ms": 2600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Nadi ki nikaasi stromal H⁺ consumption se map hoti hai.",
+      "part": "concept",
+      "hinglish": "Baandh mein socho, aage ki nadi se koi paani nikal le."
+     },
+     {
+      "roman": "The lake is just as full, but the water level ahead has fallen further.",
+      "voice": "The lake is just as full but the water level ahead has fallen further",
+      "pins": [
+       {
+        "label": "Lake = lumen",
+        "x": 25.0,
+        "y": 45.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          73.0,
+          60.0
+         ],
+         [
+          62.0,
+          77.0
+         ],
+         [
+          69.0,
+          89.0
+         ]
+        ],
+        "count": 5,
+        "ms": 2300,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Unchanged jheel aur lower nadi ka farq dikhata hai.",
+      "part": "concept",
+      "hinglish": "Jheel utni hi bhari hai, par aage ka paani aur neeche chala gaya."
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "The three processes",
+    "key": "H⁺ builds up in the lumen and decreases in the stroma",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 complete cross-section of closed flattened thylakoid. Deep-teal membrane encloses gold lumen below, ivory stroma above. Olive PSII left 18,52 with lumen-facing water-splitting complex 18,63; compact amber ball-and-stick PQ at 39,49, fully visible with space for carrier movement; cytochrome b6f at 49,52; plastocyanin at 58,64; forest-green PSI right 67,52; ochre acceptor 68,34; rust-red Fd 77,29; violet FNR 86,35. Authentic protein architecture. The continuous deep-teal membrane region linking all three work locations is fully visible. Clear compartment spaces for animation and labels.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "work_region",
+       "name": "Teeno kaam",
+       "looks": "Continuous deep-teal membrane region spanning the three work locations from left PSII to right FNR."
+      },
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Amber compact ball-and-stick quinone carrier at 39,49, unobstructed in the membrane."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now let us put all three processes together.",
+      "voice": "Now let us put all three processes together",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "work_region",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Teen causes ko ek membrane par jodta hai.",
+      "part": "use",
+      "hinglish": "Ab hum teeno kaam ek saath jodte hain."
+     },
+     {
+      "roman": "H⁺ entered the lumen in two ways: through the splitting of water, and through PQ bringing it in.",
+      "voice": "H plus entered the lumen in two ways through the splitting of water and through PQ bringing it in",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 54,
+        "y": 73
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 11.0,
+        "x1": 19.0,
+        "y0": 68.0,
+        "y1": 76.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 34.0,
+       "y": 68.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          8.0,
+          72.0
+         ],
+         [
+          15.0,
+          72.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1600,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          15.0,
+          72.0
+         ],
+         [
+          28.0,
+          73.0
+         ]
+        ],
+        "count": 2,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         32.0,
+         66.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Paani splitting aur PQ lumen ke do sources hain.",
+      "part": "use",
+      "hinglish": "Lumen mein H⁺ do raaston se aaye: paani ke tootne se, aur PQ ke laane se."
+     },
+     {
+      "roman": "H⁺ left the stroma in two ways: PQ picked it up, and NADPH used it up.",
+      "voice": "H plus left the stroma in two ways PQ picked it up and NADPH used it up",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 51,
+        "y": 18
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 63,
+       "y": 35,
+       "scale": 1.05
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          69.0,
+          18.0
+         ],
+         [
+          90.0,
+          30.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2800,
+        "loop": false
+       },
+       {
+        "what": "NADPH",
+        "colour": "green",
+        "label": "NADPH",
+        "points": [
+         [
+          94.0,
+          27.0
+         ],
+         [
+          95.0,
+          20.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "grab",
+        "toward": [
+         30.0,
+         49.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "Stromal depletion ke dono causes jodta hai.",
+      "part": "use",
+      "hinglish": "Stroma se H⁺ do raaston se gaye: PQ ne uthaaye, aur NADPH ne kharch kiye."
+     },
+     {
+      "roman": "So, in the chloroplast, H⁺ keeps decreasing in the stroma and keeps accumulating in the lumen.",
+      "voice": "So in the chloroplast H plus keeps decreasing in the stroma and keeps accumulating in the lumen",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          15.0,
+          72.0
+         ],
+         [
+          30.0,
+          73.0
+         ],
+         [
+          52.0,
+          73.0
+         ]
+        ],
+        "count": 6,
+        "ms": 2800,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          70.0,
+          18.0
+         ],
+         [
+          90.0,
+          30.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Isliye chloroplast mein stroma ke H⁺ ghatte jaate hain, aur lumen mein H⁺ jama hote jaate hain."
+     },
+     {
+      "roman": "This difference in H⁺ across the Thylakoid membrane is the proton gradient.",
+      "voice": "This difference in H plus across the Thylakoid membrane is the proton gradient",
+      "pins": [
+       {
+        "label": "Thylakoid membrane",
+        "x": 55.0,
+        "y": 51.0
+       },
+       {
+        "label": "Proton gradient",
+        "x": 32,
+        "y": 31
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 16.5,
+        "x1": 53.5,
+        "y0": 36.0,
+        "y1": 70.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 35.0,
+       "y": 51.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Thylakoid membrane ke dono taraf H⁺ ka yahi farq proton gradient hai."
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "The filling lake",
+    "key": "The difference between the two sides increases",
+    "covers": [],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real dam in the same landscape. Reservoir left receives a natural feeder stream from upper left, concrete barrier centre, shallow tailwater right drains through an irrigation channel. Unobstructed water surfaces and clear upper caption space. One continuous landscape.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "The lake behind the dam keeps filling, while the river level ahead keeps falling.",
+      "voice": "The lake behind the dam keeps filling while the river level ahead keeps falling",
+      "pins": [
+       {
+        "label": "Dam = membrane",
+        "x": 56.0,
+        "y": 55.0
+       },
+       {
+        "label": "Lake = lumen",
+        "x": 25.0,
+        "y": 53.0
+       },
+       {
+        "label": "River = stroma",
+        "x": 76,
+        "y": 82
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          14.0,
+          45.0
+         ],
+         [
+          24.0,
+          53.0
+         ]
+        ],
+        "count": 7,
+        "ms": 2800,
+        "loop": false
+       },
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          75,
+          64
+         ],
+         [
+          83,
+          73
+         ],
+         [
+          96,
+          76
+         ]
+        ],
+        "count": 6,
+        "ms": 2800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Accumulation aur depletion ko jheel aur nadi se map karta hai.",
+      "part": "use",
+      "hinglish": "Baandh ke peeche jheel bharti ja rahi hai, aur aage ki nadi utarti ja rahi hai."
+     },
+     {
+      "roman": "Now recall pH.",
+      "voice": "Now recall pH",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Analogy se pH recall ki taraf transition hai.",
+      "part": "prerequisite",
+      "hinglish": "Ab pH yaad karo."
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "The pH of the lumen",
+    "key": "More H⁺ lowers the pH",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 closed thylakoid cross-section concentrating on aqueous compartments. Deep-teal enclosing membrane across middle with sealed curved edge left, gold lumen below, ivory stroma above. Leave both compartments clear for animated H+ and the right side clear for pH readings. Preserve compartment orientation and membrane depth.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Lumen",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "The more H⁺ a solution has, the more acidic it is, and the lower its pH.",
+      "voice": "The more H plus a solution has the more acidic it is and the lower its pH",
+      "pins": [
+       {
+        "label": "Acidic",
+        "x": 65,
+        "y": 70
+       },
+       {
+        "label": "pH",
+        "x": 83.0,
+        "y": 70.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 66,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          27,
+          60
+         ],
+         [
+          39,
+          68
+         ],
+         [
+          53,
+          71
+         ]
+        ],
+        "count": 6,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "H⁺ aur pH ka ulta sambandh yaad dilata hai.",
+      "part": "prerequisite",
+      "hinglish": "Kisi ghol mein H⁺ jitne zyada, woh utna acidic, aur uska pH utna kam."
+     },
+     {
+      "roman": "So tell me, as H⁺ builds up in the lumen, will its pH increase or decrease?",
+      "voice": "So tell me as H plus builds up in the lumen will its pH increase or decrease?",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 35,
+        "y": 73
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 66,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "pH relationship apply karne ka sawaal hai.",
+      "part": "concept",
+      "hinglish": "Toh batao, H⁺ bharne par lumen ka pH badhega ya ghatega?"
+     },
+     {
+      "roman": "As H⁺ builds up in the lumen, its pH decreases.",
+      "voice": "As H plus builds up in the lumen its pH decreases",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 66,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          25,
+          61
+         ],
+         [
+          44,
+          69
+         ],
+         [
+          63,
+          68
+         ]
+        ],
+        "count": 6,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "H⁺ bharne par lumen ka pH ghatega."
+     },
+     {
+      "roman": "And it decreases enough for us to measure it.",
+      "voice": "And it decreases enough for us to measure it",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 75.0,
+        "x1": 91.0,
+        "y0": 61.5,
+        "y1": 78.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 72.0,
+       "y": 66.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Aur yeh itna ghatta hai ki ise naapa ja sakta hai."
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "The pH difference",
+    "key": "The lumen is acidic, and the stroma has less H⁺",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "diagram",
+     "image_prompt": "",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 562\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f5f0df\"/><stop offset=\"1\" stop-color=\"#e8d59c\"/></linearGradient><linearGradient id=\"mem\" x2=\"0\" y2=\"1\"><stop stop-color=\"#24767a\"/><stop offset=\"1\" stop-color=\"#103d46\"/></linearGradient></defs><rect width=\"1000\" height=\"562\" fill=\"url(#bg)\"/><path id=\"lumen\" d=\"M80 300 Q50 390 105 490 H895 Q950 390 920 300Z\" fill=\"#d7b64e\"/><rect id=\"membrane\" x=\"65\" y=\"270\" width=\"870\" height=\"35\" rx=\"17\" fill=\"url(#mem)\"/><rect id=\"stroma\" x=\"80\" y=\"65\" width=\"840\" height=\"185\" rx=\"30\" fill=\"#f8f3e6\"/><rect x=\"747\" y=\"91\" width=\"30\" height=\"351\" rx=\"15\" fill=\"#ddd4bf\"/><rect x=\"753\" y=\"96\" width=\"18\" height=\"341\" rx=\"9\" fill=\"#8fa78c\"/><path d=\"M780 120h25M780 220h25M780 320h25M780 420h25\" stroke=\"#355a58\" stroke-width=\"3\"/><circle cx=\"180\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"225\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"270\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"315\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"360\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"405\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"450\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"495\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"540\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><circle cx=\"585\" cy=\"288\" r=\"12\" fill=\"#3c8588\"/><path d=\"M130 169H650M130 392H650\" stroke=\"#b4aa85\" stroke-width=\"2\"/></svg>",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "pH comparison",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "In light, the pH of the lumen drops to about 5, while the stroma stays at about 8.",
+      "voice": "In light the pH of the lumen drops to about 5 while the stroma stays at about 8",
+      "pins": [
+       {
+        "label": "Lumen pH ≈5",
+        "x": 44,
+        "y": 70
+       },
+       {
+        "label": "Stroma pH ≈8",
+        "x": 44,
+        "y": 30
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "lumen",
+       "stroma"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "Light",
+        "points": [
+         [
+          15,
+          5
+         ],
+         [
+          20,
+          44
+         ]
+        ],
+        "count": 3,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Roshni mein pH 5 aur 8 ka quantitative example deta hai.",
+      "part": "use",
+      "hinglish": "Roshni mein lumen ka pH lagbhag 5 tak aa jaata hai, jabki stroma lagbhag 8 par rehta hai."
+     },
+     {
+      "roman": "Each unit of pH means a ten times difference in H⁺.",
+      "voice": "Each unit of pH means a ten times difference in H plus",
+      "pins": [
+       {
+        "label": "1 unit: 10×",
+        "x": 84,
+        "y": 39
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 75,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          20,
+          65
+         ],
+         [
+          35,
+          69
+         ]
+        ],
+        "count": 10,
+        "ms": 1000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 36,
+       "y": 88,
+       "groups": [
+        {
+         "n": 10,
+         "label": "10 guna",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "pH ki logarithmic scale samjhata hai.",
+      "part": "prerequisite",
+      "hinglish": "pH ka har ek ank das guna H⁺ ka farq hai."
+     },
+     {
+      "roman": "So a difference of three units means there is about a thousand times as much H⁺ inside as outside.",
+      "voice": "So a difference of three units means there is about a thousand times as much H plus inside as outside",
+      "pins": [
+       {
+        "label": "H⁺ ≈1000×",
+        "x": 51,
+        "y": 80
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "lumen",
+       "stroma"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          22,
+          66
+         ],
+         [
+          35,
+          70
+         ],
+         [
+          49,
+          69
+         ]
+        ],
+        "count": 8,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 43,
+       "y": 90,
+       "groups": [
+        {
+         "n": 3,
+         "label": "3 ank",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Teen units ka concentration ratio 10 × 10 × 10 hota hai.",
+      "part": "use",
+      "hinglish": "Toh teen ank ka farq matlab andar H⁺ bahar se lagbhag hazaar guna."
+     },
+     {
+      "roman": "For the exam, remember: the lumen is acidic, and the stroma has less H⁺.",
+      "voice": "For the exam remember the lumen is acidic and the stroma has less H plus",
+      "pins": [
+       {
+        "label": "Acidic",
+        "x": 26,
+        "y": 70
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "lumen",
+       "stroma"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "",
+      "part": "recap",
+      "hinglish": "Exam ke liye yaad rakho: lumen acidic hota hai, aur stroma mein H⁺ kam hote hain."
+     }
+    ]
+   }
+  ]
+ },
+ "question": {
+  "id": "h11-6-3d",
+  "pillar": "11.6.3",
+  "question": "How does electron transport create a proton gradient?",
+  "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+  "points": [
+   {
+    "block_ids": [
+     "p0011-b0011",
+     "p0011-b0012",
+     "p0011-b0013",
+     "p0011-b0014"
+    ],
+    "point": "(c) The NADP reductase enzyme is located on the stroma side of the membrane. Along with electrons that come from the acceptor of electrons of PS I, protons are necessary for the reduction of NADP⁺ to ",
+    "kind": "cause_effect",
+    "item_id": "p011-i21"
+   },
+   {
+    "block_ids": [
+     "p0011-b0015",
+     "p0011-b0016",
+     "p0011-b0017",
+     "p0011-b0018"
+    ],
+    "point": "Hence, within the chloroplast, protons in the stroma decrease in number, while in the lumen there is accumulation of protons. This creates a proton gradient across the thylakoid membrane as well as a ",
+    "kind": "cause_effect",
+    "item_id": "p011-i22"
+   }
+  ],
+  "film": {
+   "length": "long",
+   "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+  },
+  "game_stage": {
+   "mechanic": "choose_and_see",
+   "idea": ""
+  },
+  "naksha": true,
+  "script_lines": true,
+  "teacher_lines": [
+   {
+    "roman": "Teesra kaam raaste ke aakhir mein hai, jahan NADP⁺ se NADPH banta hai.",
+    "note": "explain · screen: PS I ke baad Fd, phir stroma wale chehre par NADP reductase; NADP⁺ ko electron aur stroma ka H⁺ milkar NADPH; woh H⁺ lumen mein nahi jaate; stroma mein H⁺ ki ginti ghatti; aage ki nadi se nikalta paani (apni tasveer).",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "PS I se uchhla electron uske acceptor se Fd, yaani ferredoxin, ke paas jaata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Fd use aage ek enzyme tak pahunchata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Yeh enzyme NADP reductase hai, aur yeh membrane ke bahar, stroma wale chehre par baitha hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Figure mein ise FNR likha hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Yaad karo, electron lena reduction kehlata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "NADP⁺ electron lekar NADPH banta hai, isliye yeh NADP⁺ ka reduction hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Is reduction ke liye sirf electron kaafi nahi.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Saath mein H⁺ bhi chahiye, aur yeh H⁺ paas ke stroma se hi liye jaate hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Toh socho, kya yeh H⁺ andar lumen mein pahunche?",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Yeh H⁺ andar lumen mein nahi pahunche.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Yeh NADPH mein judkar wahin bahar kharch ho gaye.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Phir bhi farq badha, kyunki bahar se H⁺ kam hue.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Andar utne hi rahe aur bahar kam ho gaye, toh dhalaan aur oonchi hui.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Baandh mein socho, aage ki nadi se koi paani nikal le.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Jheel utni hi bhari hai, par aage ka paani aur neeche chala gaya.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k6"
+   },
+   {
+    "roman": "Ab hum teeno kaam ek saath jodte hain.",
+    "note": "example · screen: Teeno kaam ek tasveer par: lumen mein H⁺ do raaston se aate (paani, PQ), stroma se do raaston se jaate (PQ, NADPH); thylakoid membrane ke aar-paar proton gradient; bharti jheel aur utarti nadi (apni tasveer); pH ka paimana: lumen lagbhag 5, stroma lagbhag 8, hazaar guna.",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Lumen mein H⁺ do raaston se aaye: paani ke tootne se, aur PQ ke laane se.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Stroma se H⁺ do raaston se gaye: PQ ne uthaaye, aur NADPH ne kharch kiye.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Isliye chloroplast mein stroma ke H⁺ ghatte jaate hain, aur lumen mein H⁺ jama hote jaate hain.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Thylakoid membrane ke dono taraf H⁺ ka yahi farq proton gradient hai.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Baandh ke peeche jheel bharti ja rahi hai, aur aage ki nadi utarti ja rahi hai.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Ab pH yaad karo.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Kisi ghol mein H⁺ jitne zyada, woh utna acidic, aur uska pH utna kam.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Toh batao, H⁺ bharne par lumen ka pH badhega ya ghatega?",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "H⁺ bharne par lumen ka pH ghatega.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Aur yeh itna ghatta hai ki ise naapa ja sakta hai.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Roshni mein lumen ka pH lagbhag 5 tak aa jaata hai, jabki stroma lagbhag 8 par rehta hai.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "pH ka har ek ank das guna H⁺ ka farq hai.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Toh teen ank ka farq matlab andar H⁺ bahar se lagbhag hazaar guna.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   },
+   {
+    "roman": "Exam ke liye yaad rakho: lumen acidic hota hai, aur stroma mein H⁺ kam hote hain.",
+    "note": "example",
+    "kind": "example",
+    "point": "11.6.3-k7"
+   }
+  ],
+  "heading": {
+   "section": "11.6.3",
+   "title": "Chemiosmotic Hypothesis",
+   "film": 4,
+   "films": 6
+  }
+ },
+ "answer": {
+  "title": "How does electron transport create a proton gradient?",
+  "question": "How does electron transport create a proton gradient?",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "The third process",
+    "key": "NADP reductase is on the stroma side"
+   },
+   {
+    "id": "s2",
+    "title": "Reduction",
+    "key": "Stromal H⁺ is needed along with the electron"
+   },
+   {
+    "id": "s3",
+    "title": "Used up outside",
+    "key": "H⁺ does not enter the lumen"
+   },
+   {
+    "id": "s4",
+    "title": "Taking water out of the river",
+    "key": "A decrease outside also increases the difference"
+   },
+   {
+    "id": "s5",
+    "title": "The three processes",
+    "key": "H⁺ builds up in the lumen and decreases in the stroma"
+   },
+   {
+    "id": "s6",
+    "title": "The filling lake",
+    "key": "The difference between the two sides increases"
+   },
+   {
+    "id": "s7",
+    "title": "The pH of the lumen",
+    "key": "More H⁺ lowers the pH"
+   },
+   {
+    "id": "s8",
+    "title": "The pH difference",
+    "key": "The lumen is acidic, and the stroma has less H⁺"
+   }
+  ],
+  "lines": [
+   {
+    "id": "s1.0",
+    "screen": "The third process happens at the end of the pathway, where NADP⁺ becomes NADPH.",
+    "voice": "The third process happens at the end of the pathway where NADP plus becomes NADPH"
+   },
+   {
+    "id": "s1.1",
+    "screen": "The electron excited from PS I goes from its acceptor to Fd, that is, ferredoxin.",
+    "voice": "The electron excited from PS I goes from its acceptor to Fd that is ferredoxin"
+   },
+   {
+    "id": "s1.2",
+    "screen": "Fd passes it on to an enzyme.",
+    "voice": "Fd passes it on to an enzyme"
+   },
+   {
+    "id": "s1.3",
+    "screen": "This enzyme is NADP reductase, and it sits outside the membrane, on the stroma side.",
+    "voice": "This enzyme is NADP reductase and it sits outside the membrane on the stroma side"
+   },
+   {
+    "id": "s1.4",
+    "screen": "In the figure, it is labelled FNR.",
+    "voice": "In the figure it is labelled FNR"
+   },
+   {
+    "id": "s2.0",
+    "screen": "Remember, gaining an electron is called reduction.",
+    "voice": "Remember gaining an electron is called reduction"
+   },
+   {
+    "id": "s2.1",
+    "screen": "NADP⁺ gains an electron and becomes NADPH, so this is the reduction of NADP⁺.",
+    "voice": "NADP plus gains an electron and becomes NADPH so this is the reduction of NADP plus"
+   },
+   {
+    "id": "s2.2",
+    "screen": "An electron alone is not enough for this reduction.",
+    "voice": "An electron alone is not enough for this reduction"
+   },
+   {
+    "id": "s2.3",
+    "screen": "H⁺ is also needed, and this H⁺ is taken from the nearby stroma itself.",
+    "voice": "H plus is also needed and this H plus is taken from the nearby stroma itself"
+   },
+   {
+    "id": "s3.0",
+    "screen": "So think, did this H⁺ reach the lumen inside?",
+    "voice": "So think did this H plus reach the lumen inside?"
+   },
+   {
+    "id": "s3.1",
+    "screen": "This H⁺ did not reach the lumen inside.",
+    "voice": "This H plus did not reach the lumen inside"
+   },
+   {
+    "id": "s3.2",
+    "screen": "It became part of NADPH and was used up right there outside.",
+    "voice": "It became part of NADPH and was used up right there outside"
+   },
+   {
+    "id": "s3.3",
+    "screen": "Even then, the difference increased because H⁺ decreased outside.",
+    "voice": "Even then the difference increased because H plus decreased outside"
+   },
+   {
+    "id": "s3.4",
+    "screen": "The amount inside stayed the same, while the amount outside decreased, so the slope became steeper.",
+    "voice": "The amount inside stayed the same while the amount outside decreased so the slope became steeper"
+   },
+   {
+    "id": "s4.0",
+    "screen": "Think of a dam, with someone taking water out of the river ahead.",
+    "voice": "Think of a dam with someone taking water out of the river ahead"
+   },
+   {
+    "id": "s4.1",
+    "screen": "The lake is just as full, but the water level ahead has fallen further.",
+    "voice": "The lake is just as full but the water level ahead has fallen further"
+   },
+   {
+    "id": "s5.0",
+    "screen": "Now let us put all three processes together.",
+    "voice": "Now let us put all three processes together"
+   },
+   {
+    "id": "s5.1",
+    "screen": "H⁺ entered the lumen in two ways: through the splitting of water, and through PQ bringing it in.",
+    "voice": "H plus entered the lumen in two ways through the splitting of water and through PQ bringing it in"
+   },
+   {
+    "id": "s5.2",
+    "screen": "H⁺ left the stroma in two ways: PQ picked it up, and NADPH used it up.",
+    "voice": "H plus left the stroma in two ways PQ picked it up and NADPH used it up"
+   },
+   {
+    "id": "s5.3",
+    "screen": "So, in the chloroplast, H⁺ keeps decreasing in the stroma and keeps accumulating in the lumen.",
+    "voice": "So in the chloroplast H plus keeps decreasing in the stroma and keeps accumulating in the lumen"
+   },
+   {
+    "id": "s5.4",
+    "screen": "This difference in H⁺ across the Thylakoid membrane is the proton gradient.",
+    "voice": "This difference in H plus across the Thylakoid membrane is the proton gradient"
+   },
+   {
+    "id": "s6.0",
+    "screen": "The lake behind the dam keeps filling, while the river level ahead keeps falling.",
+    "voice": "The lake behind the dam keeps filling while the river level ahead keeps falling"
+   },
+   {
+    "id": "s6.1",
+    "screen": "Now recall pH.",
+    "voice": "Now recall pH"
+   },
+   {
+    "id": "s7.0",
+    "screen": "The more H⁺ a solution has, the more acidic it is, and the lower its pH.",
+    "voice": "The more H plus a solution has the more acidic it is and the lower its pH"
+   },
+   {
+    "id": "s7.1",
+    "screen": "So tell me, as H⁺ builds up in the lumen, will its pH increase or decrease?",
+    "voice": "So tell me as H plus builds up in the lumen will its pH increase or decrease?"
+   },
+   {
+    "id": "s7.2",
+    "screen": "As H⁺ builds up in the lumen, its pH decreases.",
+    "voice": "As H plus builds up in the lumen its pH decreases"
+   },
+   {
+    "id": "s7.3",
+    "screen": "And it decreases enough for us to measure it.",
+    "voice": "And it decreases enough for us to measure it"
+   },
+   {
+    "id": "s8.0",
+    "screen": "In light, the pH of the lumen drops to about 5, while the stroma stays at about 8.",
+    "voice": "In light the pH of the lumen drops to about 5 while the stroma stays at about 8"
+   },
+   {
+    "id": "s8.1",
+    "screen": "Each unit of pH means a ten times difference in H⁺.",
+    "voice": "Each unit of pH means a ten times difference in H plus"
+   },
+   {
+    "id": "s8.2",
+    "screen": "So a difference of three units means there is about a thousand times as much H⁺ inside as outside.",
+    "voice": "So a difference of three units means there is about a thousand times as much H plus inside as outside"
+   },
+   {
+    "id": "s8.3",
+    "screen": "For the exam, remember: the lumen is acidic, and the stroma has less H⁺.",
+    "voice": "For the exam remember the lumen is acidic and the stroma has less H plus"
+   }
+  ],
+  "labels": [
+   {
+    "from": "PS I",
+    "to": "PS I"
+   },
+   {
+    "from": "Acceptor",
+    "to": "Acceptor"
+   },
+   {
+    "from": "Fd: ferredoxin",
+    "to": "Fd: ferredoxin"
+   },
+   {
+    "from": "electron",
+    "to": "electron"
+   },
+   {
+    "from": "Enzyme",
+    "to": "Enzyme"
+   },
+   {
+    "from": "NADP reductase",
+    "to": "NADP reductase"
+   },
+   {
+    "from": "Stroma",
+    "to": "Stroma"
+   },
+   {
+    "from": "Membrane",
+    "to": "Membrane"
+   },
+   {
+    "from": "FNR",
+    "to": "FNR"
+   },
+   {
+    "from": "Reduction",
+    "to": "Reduction"
+   },
+   {
+    "from": "H⁺",
+    "to": "H⁺"
+   },
+   {
+    "from": "Lumen",
+    "to": "Lumen"
+   },
+   {
+    "from": "NADPH",
+    "to": "NADPH"
+   },
+   {
+    "from": "Baandh = membrane",
+    "to": "Dam = membrane"
+   },
+   {
+    "from": "Nadi = stroma",
+    "to": "River = stroma"
+   },
+   {
+    "from": "paani",
+    "to": "Water"
+   },
+   {
+    "from": "Jheel = lumen",
+    "to": "Lake = lumen"
+   },
+   {
+    "from": "Thylakoid membrane",
+    "to": "Thylakoid membrane"
+   },
+   {
+    "from": "Proton gradient",
+    "to": "Proton gradient"
+   },
+   {
+    "from": "Acidic",
+    "to": "Acidic"
+   },
+   {
+    "from": "pH",
+    "to": "pH"
+   },
+   {
+    "from": "Lumen pH ≈5",
+    "to": "Lumen pH ≈5"
+   },
+   {
+    "from": "Stroma pH ≈8",
+    "to": "Stroma pH ≈8"
+   },
+   {
+    "from": "roshni",
+    "to": "Light"
+   },
+   {
+    "from": "1 ank: 10×",
+    "to": "1 unit: 10×"
+   },
+   {
+    "from": "H⁺ ≈1000×",
+    "to": "H⁺ ≈1000×"
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s5.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.1: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s8.1: the numbers must stay the same as in the Hinglish line (none)",
+    "s8.2: the numbers must stay the same as in the Hinglish line (none)"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": []
+  }
+ ]
+}

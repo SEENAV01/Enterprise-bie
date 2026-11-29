@@ -1,0 +1,2685 @@
+{
+ "language": "en",
+ "film": {
+  "title": "How does electron transport create a proton gradient?",
+  "look": "Membrane deep teal, lumen gold-ochre neeche, stroma ivory upar, PS II forest green baayein, primary acceptor indigo upar-baayein, PQ amber, cytochrome b6f copper daayein; electron blue aur H⁺ red; molecular structures asli structural-biology architecture mein.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Water splitting inside",
+    "key": "Water splitting increases H⁺ in the lumen.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cross-section of a closed flattened thylakoid sac. Deep-teal membrane encloses gold-ochre lumen below, ivory stroma above. Forest-green PS II left at 30,48, authentic multi-subunit architecture, oxygen-evolving complex on lumen-facing surface at 30,62. Closed sac boundary visible at both ends. Leave lumen at 50,73 and upper-right space clear for animated molecules and counts. No loose molecules or printed labels.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid ka andar",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "You already know the first process: water splitting.",
+      "voice": "You already know the first process water splitting.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 19.0,
+       "y": 63.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "water",
+        "points": [
+         [
+          52.0,
+          76.0
+         ],
+         [
+          19.0,
+          63.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 70,
+       "y": 85,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Water splitting ka recall.",
+      "part": "prerequisite",
+      "hinglish": "Pehla kaam aap jaante ho: paani ka tootna."
+     },
+     {
+      "roman": "Water splits near PS II, on the inner face of the membrane, towards the lumen.",
+      "voice": "Water splits near PS 2, on the inner face of the membrane, towards the lumen.",
+      "pins": [
+       {
+        "label": "PS II",
+        "x": 24,
+        "y": 44
+       },
+       {
+        "label": "membrane",
+        "x": 60.0,
+        "y": 50.0
+       },
+       {
+        "label": "lumen",
+        "x": 62,
+        "y": 72
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 13.5,
+        "x1": 24.5,
+        "y0": 57.0,
+        "y1": 69.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 19.0,
+       "y": 63.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Paani PS II ke paas toot-ta hai, aur yeh jagah membrane ke andar wale chehre par hai, yaani lumen ki taraf."
+     },
+     {
+      "roman": "In the previous film, we saw that two water molecules split to give four electrons, four H⁺ and one O₂.",
+      "voice": "In the previous film, we saw that two water molecules split to give four electrons, four H plus and one O 2.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 14.5,
+        "x1": 23.5,
+        "y0": 58.5,
+        "y1": 67.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 19.0,
+       "y": 63.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "water",
+        "points": [
+         [
+          45.0,
+          78.0
+         ],
+         [
+          19.0,
+          63.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1600,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          19.0,
+          63.0
+         ],
+         [
+          21.0,
+          40.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2600,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "red",
+        "label": "H⁺",
+        "points": [
+         [
+          19.0,
+          63.0
+         ],
+         [
+          49.0,
+          75.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2600,
+        "loop": false
+       },
+       {
+        "what": "O2",
+        "colour": "white",
+        "label": "O₂",
+        "points": [
+         [
+          19.0,
+          63.0
+         ],
+         [
+          76.0,
+          73.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 68,
+       "y": 86,
+       "groups": [
+        {
+         "n": 2,
+         "label": "paani",
+         "colour": "blue"
+        },
+        {
+         "n": 4,
+         "label": "electron",
+         "colour": "blue"
+        },
+        {
+         "n": 4,
+         "label": "H⁺",
+         "colour": "red"
+        },
+        {
+         "n": 1,
+         "label": "O₂",
+         "colour": "white"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Water splitting ki poori stoichiometry ka recall.",
+      "part": "prerequisite",
+      "hinglish": "Pichhli film mein humne dekha tha: paani ke do molecule toot kar chaar electron, chaar H⁺ aur ek O₂ dete hain."
+     },
+     {
+      "roman": "The splitting happens on the inner side, so these four H⁺, or protons or hydrogen ions, do not go outside.",
+      "voice": "The splitting happens on the inner side, so these four H plus, or protons or hydrogen ions, do not go outside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 49,
+       "y": 70,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "red",
+        "label": "hydrogen ions",
+        "points": [
+         [
+          43,
+          70
+         ],
+         [
+          51,
+          73
+         ]
+        ],
+        "count": 4,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 72,
+       "y": 84,
+       "groups": [
+        {
+         "n": 4,
+         "label": "H⁺",
+         "colour": "red"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Tootna andar ki taraf hota hai, isliye yeh chaar H⁺, yaani protons ya hydrogen ions, bahar nahi jaate."
+     },
+     {
+      "roman": "They are released directly into the lumen.",
+      "voice": "They are released directly into the lumen.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 70,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "red",
+        "label": "",
+        "points": [
+         [
+          43,
+          70
+         ],
+         [
+          51,
+          76
+         ]
+        ],
+        "count": 4,
+        "ms": 1600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Woh seedhe lumen mein hi chhoot jaate hain."
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "A spring in the lake",
+    "key": "A source inside increases the accumulation.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real reservoir behind a concrete dam, lake left, dam centre-right, moss-green slopes. Visible hillside spring at 28,42 within reservoir catchment pours directly into lake at 40,61 without crossing dam. Actual rock, water and concrete at landscape scale. Leave sky and foreground water clear for labels. One continuous landscape without biological objects or printed text.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Jheel ka sota",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Imagine a lake behind a dam, with a spring opening up right inside it.",
+      "voice": "Imagine a lake behind a dam, with a spring opening up right inside it.",
+      "pins": [
+       {
+        "label": "dam = membrane",
+        "x": 74.0,
+        "y": 60.0
+       },
+       {
+        "label": "lake = lumen",
+        "x": 50,
+        "y": 68
+       },
+       {
+        "label": "spring",
+        "x": 10.5,
+        "y": 39.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 24.0,
+       "y": 59.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          10.5,
+          39.0
+         ],
+         [
+          16.7,
+          50.5
+         ],
+         [
+          24.0,
+          63.5
+         ]
+        ],
+        "count": 8,
+        "ms": 1800,
+        "loop": true
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Andar water splitting ko jheel ke andar sote se map karta hai.",
+      "part": "concept",
+      "hinglish": "Baandh ki jheel socho, jiske andar hi ek sota phoot pada ho."
+     },
+     {
+      "roman": "There is no need to bring water from outside. The lake is filling on its own.",
+      "voice": "There is no need to bring water from outside. The lake is filling on its own.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 47,
+       "y": 62,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "water",
+        "points": [
+         [
+          10.5,
+          39.0
+         ],
+         [
+          24.0,
+          63.5
+         ],
+         [
+          62.0,
+          68.0
+         ]
+        ],
+        "count": 10,
+        "ms": 2000,
+        "loop": true
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Local source se accumulation ka everyday example.",
+      "part": "concept",
+      "hinglish": "Paani bahar se laana hi nahi pada, jheel apne-aap bhar rahi hai."
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "The electron's path",
+    "key": "The second process happens through a carrier.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 same closed flattened thylakoid cross-section: deep-teal membrane, gold-ochre lumen below, ivory stroma above. Forest-green PS II left 25,48, indigo primary acceptor at 35,35, amber PQ within membrane at 48,47, copper cytochrome b6f right 72,48. Authentic membrane protein architectures; compact molecular PQ. Closed sac ends visible. Leave compartment interiors clear for moving molecules. No loose molecules or printed text.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid membrane",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "So this was the first process: water splitting increased H⁺ in the lumen.",
+      "voice": "So this was the first process water splitting increased H plus in the lumen.",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 62.0,
+        "y": 68.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 35,
+       "y": 62,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "water",
+        "points": [
+         [
+          36.0,
+          69.0
+         ],
+         [
+          25.0,
+          60.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1400,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "red",
+        "label": "H⁺",
+        "points": [
+         [
+          25.0,
+          60.0
+         ],
+         [
+          47.0,
+          68.0
+         ]
+        ],
+        "count": 4,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 75,
+       "y": 84,
+       "groups": [
+        {
+         "n": 4,
+         "label": "H⁺",
+         "colour": "red"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Toh pehla kaam yeh hua: paani ke tootne se lumen mein H⁺ badhe."
+     },
+     {
+      "roman": "The second process is hidden in the electron's path.",
+      "voice": "The second process is hidden in the electron's path.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 44,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          25.0,
+          47.0
+         ],
+         [
+          50.0,
+          44.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Doosra kaam electron ke raaste mein chhupa hai."
+     },
+     {
+      "roman": "To see this, you need to understand the difference between two types of carriers.",
+      "voice": "To see this, you need to understand the difference between two types of carriers.",
+      "pins": [
+       {
+        "label": "carriers",
+        "x": 50.0,
+        "y": 44.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 55.0,
+        "x1": 91.0,
+        "y0": 35.0,
+        "y1": 58.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 73.0,
+       "y": 46.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Carrier comparison ki prerequisite.",
+      "part": "prerequisite",
+      "hinglish": "Ise dekhne ke liye aapko do tarah ke carriers ka farq samajhna hoga."
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "The difference between two carriers",
+    "key": "An H carrier picks up H⁺ along with the electron.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular close-up inside preceding carrier membrane patch. Deep-teal bilayer middle, ivory stroma above, gold-ochre lumen below. Copper electron carrier cofactor region of authentic cytochrome b6f right 74,51. Amber hydrogen carrier PQ left-centre 43,47, chemically accurate compact ball-and-stick quinone with folded isoprenoid tail fully visible. Indigo primary acceptor upper-left 23,29 beside forest-green PS II edge. Clear space around carriers and lower centre for animated hydrogen atom assembly. No loose molecules or labels.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "ec",
+       "name": "electron carrier",
+       "looks": "Copper resolved electron-transfer cofactor region at 74,51, fully visible."
+      },
+      {
+       "id": "hc",
+       "name": "H carrier",
+       "looks": "Amber compact quinone molecule at 43,47 with folded isoprenoid tail, fully visible."
+      }
+     ]
+    },
+    "dive": {
+     "x": 74.0,
+     "y": 51.0
+    },
+    "place": "Carrier wala hissa",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Some carriers pick up only an electron and pass it on.",
+      "voice": "Some carriers pick up only an electron and pass it on.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 80.5,
+       "y": 44.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "ec",
+        "do": "carry",
+        "toward": [
+         85.0,
+         44.0
+        ],
+        "turns": 0,
+        "rider": "e-"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electron-only cargo ka comparison.",
+      "part": "prerequisite",
+      "hinglish": "Kuch carriers sirf electron uthate hain, aur use aage de dete hain."
+     },
+     {
+      "roman": "These are called electron carriers.",
+      "voice": "These are called electron carriers.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74,
+       "y": 51,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "ec",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Cargo se carrier ka naam jodta hai.",
+      "part": "prerequisite",
+      "hinglish": "Inhe electron carrier kehte hain."
+     },
+     {
+      "roman": "Some carriers also pick up one H⁺ along with the electron.",
+      "voice": "Some carriers also pick up one H plus along with the electron.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40.5,
+       "y": 43.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          15.5,
+          24.0
+         ],
+         [
+          32.4,
+          40.8
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "hc",
+        "do": "grab",
+        "toward": [
+         32.4,
+         40.8
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Hydrogen-carrying cargo ka comparison.",
+      "part": "prerequisite",
+      "hinglish": "Kuch carriers electron ke saath ek H⁺ bhi utha lete hain."
+     },
+     {
+      "roman": "These are called H carriers, meaning hydrogen carriers.",
+      "voice": "These are called H carriers, meaning hydrogen carriers.",
+      "pins": [
+       {
+        "label": "hydrogen carrier",
+        "x": 32.4,
+        "y": 40.8
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "hc",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Inhe H carrier kehte hain, yaani hydrogen carrier."
+     },
+     {
+      "roman": "You may remember that one proton and one electron together form a hydrogen atom.",
+      "voice": "You may remember that one proton and one electron together form a hydrogen atom.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 74,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "H+",
+          "from": [
+           35,
+           74
+          ]
+         },
+         {
+          "what": "e-",
+          "from": [
+           65,
+           74
+          ]
+         }
+        ],
+        "at": [
+         50,
+         74
+        ],
+        "outputs": [
+         {
+          "what": "molecule",
+          "to": [
+           50,
+           80
+          ]
+         }
+        ],
+        "label": "proton + electron → hydrogen",
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 89,
+       "groups": [
+        {
+         "n": 1,
+         "label": "proton",
+         "colour": "red"
+        },
+        {
+         "n": 1,
+         "label": "electron",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Hydrogen atom ki composition ka recall.",
+      "part": "prerequisite",
+      "hinglish": "Aapko yaad hoga ki ek proton aur ek electron milkar hydrogen ka atom banate hain."
+     },
+     {
+      "roman": "So an H carrier actually carries the whole hydrogen.",
+      "voice": "So an H carrier actually carries the whole hydrogen.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "hc",
+        "do": "carry",
+        "toward": [
+         51.5,
+         43.0
+        ],
+        "turns": 0,
+        "rider": "molecule"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "H carrier ke naam ki conceptual wajah.",
+      "part": "prerequisite",
+      "hinglish": "Isliye H carrier asal mein poora hydrogen dhota hai."
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "From primary acceptor to H carrier",
+    "key": "The H carrier takes H⁺ from the stroma.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 closer view into preceding indigo primary acceptor region. Authentic forest-green PS II left 24,56; indigo primary acceptor at stromal face 37,35; amber PQ at 57,41 within deep-teal bilayer. Ivory stroma above, gold-ochre lumen below. PQ chemically accurate compact ball-and-stick quinone with folded tail fully exposed. Copper cytochrome b6f at far right 83,52. Clear space at stromal surface for proton arrival and around PQ for grip. No free cargo molecules or printed labels.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "hc",
+       "name": "H carrier",
+       "looks": "Amber compact quinone molecule with folded tail fully visible at 57,41."
+      }
+     ]
+    },
+    "dive": {
+     "x": 14.5,
+     "y": 23.5
+    },
+    "place": "Primary acceptor",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now look carefully at the electron's path.",
+      "voice": "Now look carefully at the electron's path.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 31,
+       "y": 46,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          24.0,
+          56.0
+         ],
+         [
+          29.0,
+          30.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Ab electron ka raasta dhyan se dekho."
+     },
+     {
+      "roman": "The primary acceptor first catches the electron that jumps out of PS II.",
+      "voice": "The primary acceptor first catches the electron that jumps out of PS 2.",
+      "pins": [
+       {
+        "label": "PS II",
+        "x": 23,
+        "y": 58
+       },
+       {
+        "label": "primary acceptor",
+        "x": 31.0,
+        "y": 25.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 30.0,
+       "y": 35.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          24.0,
+          50.0
+         ],
+         [
+          27.0,
+          38.0
+         ],
+         [
+          31.0,
+          28.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "PS II se uchhla electron sabse pehle primary acceptor pakadta hai."
+     },
+     {
+      "roman": "This acceptor sits towards the outer face of the membrane, towards the stroma.",
+      "voice": "This acceptor sits towards the outer face of the membrane, towards the stroma.",
+      "pins": [
+       {
+        "label": "membrane",
+        "x": 74,
+        "y": 51
+       },
+       {
+        "label": "stroma",
+        "x": 64,
+        "y": 19
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 25.0,
+        "x1": 37.0,
+        "y0": 20.0,
+        "y1": 32.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 31.0,
+       "y": 26.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yeh acceptor membrane ke bahar wale chehre ki taraf, yaani stroma ki taraf, baitha hai."
+     },
+     {
+      "roman": "This acceptor does not give the electron to an electron carrier.",
+      "voice": "This acceptor does not give the electron to an electron carrier.",
+      "pins": [
+       {
+        "label": "electron carrier",
+        "x": 88.0,
+        "y": 52.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 82.0,
+        "x1": 94.0,
+        "y0": 43.5,
+        "y1": 54.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 40,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yeh acceptor electron kisi electron carrier ko nahi deta."
+     },
+     {
+      "roman": "It gives it to an H carrier.",
+      "voice": "It gives it to an H carrier.",
+      "pins": [
+       {
+        "label": "H carrier",
+        "x": 57,
+        "y": 53
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60.0,
+       "y": 52.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "hc",
+        "do": "grab",
+        "toward": [
+         52.8,
+         50.8
+        ],
+        "turns": 0,
+        "rider": "e-"
+       }
+      ],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Woh use ek H carrier ko deta hai."
+     },
+     {
+      "roman": "The H carrier needs H⁺ along with the electron, and it is on the outer face.",
+      "voice": "The H carrier needs H plus along with the electron, and it is on the outer face.",
+      "pins": [
+       {
+        "label": "H⁺",
+        "x": 76,
+        "y": 25
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60.0,
+       "y": 52.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "hc",
+        "do": "grab",
+        "toward": [
+         52.8,
+         50.8
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 6,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "H carrier ko electron ke saath H⁺ bhi chahiye, aur woh bahar wale chehre par hai."
+     },
+     {
+      "roman": "So while taking the electron, it also picks up one H⁺ from the stroma outside.",
+      "voice": "So while taking the electron, it also picks up one H plus from the stroma outside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 47.3,
+        "x1": 58.3,
+        "y0": 44.8,
+        "y1": 56.8
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 60.0,
+       "y": 52.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 7,
+      "count": {
+       "x": 75,
+       "y": 23,
+       "groups": [
+        {
+         "n": 1,
+         "label": "H⁺",
+         "colour": "red"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Isliye electron lete waqt woh bahar stroma se ek H⁺ bhi utha leta hai."
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "The journey of PQ",
+    "key": "PQ releases H⁺ towards the lumen.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 dive into preceding amber PQ membrane neighbourhood. Deep-teal bilayer middle, ivory stroma above y25, gold-ochre lumen below y75. Amber PQ at 44,36, fully exposed chemically accurate compact quinone ball-and-stick group with folded isoprenoid tail. Unobstructed membrane space to 59,63 for travel. Authentic copper cytochrome b6f right 74,54 with lumen-facing electron receiving cofactor 69,64. Indigo primary acceptor far upper-left beside forest-green PS II edge. Leave compartment spaces clear. No free cargo molecules or text.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Amber compact chemically accurate quinone molecule with folded tail at 44,36, fully exposed with travel room to 59,63."
+      }
+     ]
+    },
+    "dive": {
+     "x": 60.0,
+     "y": 52.0
+    },
+    "place": "PQ ka safar",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "In Figure 11.7, this H carrier is PQ, meaning plastoquinone.",
+      "voice": "In Figure 11 point 7, this H carrier is PQ, meaning plastoquinone.",
+      "pins": [
+       {
+        "label": "PQ: plastoquinone",
+        "x": 37.4,
+        "y": 41.6
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 44.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "H carrier ki PQ pehchaan.",
+      "part": "concept",
+      "hinglish": "Figure 11.7 mein yeh H carrier PQ hai, yaani plastoquinone."
+     },
+     {
+      "roman": "After it picks up H⁺, we write it as PQH₂.",
+      "voice": "After it picks up H plus, we write it as P Q H 2.",
+      "pins": [
+       {
+        "label": "PQH₂",
+        "x": 37.4,
+        "y": 41.6
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 32.400000000000006,
+        "x1": 42.400000000000006,
+        "y0": 35.599999999999994,
+        "y1": 47.599999999999994
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 44.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Reduced plastoquinone ka naam PQH2.",
+      "part": "concept",
+      "hinglish": "H⁺ uthane ke baad ise PQH₂ likhte hain."
+     },
+     {
+      "roman": "PQ is a small molecule.",
+      "voice": "PQ is a small molecule.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 52,
+       "y": 46,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "PQ ki molecular size ki pehchaan.",
+      "part": "concept",
+      "hinglish": "PQ ek chhota molecule hai."
+     },
+     {
+      "roman": "It floats within the membrane, moving from the outer face to the inner face.",
+      "voice": "It floats within the membrane, moving from the outer face to the inner face.",
+      "pins": [
+       {
+        "label": "membrane",
+        "x": 24,
+        "y": 52
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 56,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "molecule",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          37.4,
+          41.6
+         ],
+         [
+          51.0,
+          48.0
+         ],
+         [
+          59.0,
+          63.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       4
+      ],
+      "beyond": "Membrane mein PQ ki mobility.",
+      "part": "concept",
+      "hinglish": "Woh membrane ke andar hi tairta hua bahar wale chehre se andar wale chehre tak chala jaata hai."
+     },
+     {
+      "roman": "At the inner face, it gives its electron to an electron carrier. In the figure, this is cytochrome b6f.",
+      "voice": "At the inner face, it gives its electron to an electron carrier. In the figure, this is cytochrome b 6 f.",
+      "pins": [
+       {
+        "label": "cytochrome b6f",
+        "x": 82,
+        "y": 54
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 78.0,
+       "y": 63.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "blue",
+        "label": "electron",
+        "points": [
+         [
+          59.0,
+          63.0
+         ],
+         [
+          74.0,
+          70.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Inner electron carrier ko cytochrome b6f se pehchaanta hai.",
+      "part": "concept",
+      "hinglish": "Andar wale chehre par woh apna electron ek electron carrier ko de deta hai; figure mein yeh cytochrome b6f hai."
+     },
+     {
+      "roman": "As soon as PQ gives away the electron, it releases the H⁺ it brought along into the lumen.",
+      "voice": "As soon as PQ gives away the electron, it releases the H plus it brought along into the lumen.",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 38,
+        "y": 79
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60,
+       "y": 66,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         59.0,
+         73.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Aur electron dete hi PQ saath laaya H⁺ lumen mein chhod deta hai."
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "From river to lake",
+    "key": "The transfer by PQ is like a pump.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 photorealistic separate view of same dam powerhouse. High reservoir upper-left, concrete dam centre-left, motor-driven pump left, steel turbine right 69,58, low tailwater bottom-right. Distinct uphill pump pipe and downhill turbine penstock. Warm ivory sunlight, realistic concrete and metal, clear mapping-label space.",
+     "svg": "",
+     "library": "c3b-dam-supply",
+     "parts": [
+      {
+       "id": "pump",
+       "name": "pump",
+       "looks": "Motor-driven pump left at 14,39, attached to distinct uphill supply pipe."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh ka pump",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Imagine a pump at the dam, lifting water from the river below and putting it into the lake.",
+      "voice": "Imagine a pump at the dam, lifting water from the river below and putting it into the lake.",
+      "pins": [
+       {
+        "label": "dam = membrane",
+        "x": 44,
+        "y": 35
+       },
+       {
+        "label": "river = stroma",
+        "x": 94.0,
+        "y": 79.0
+       },
+       {
+        "label": "lake = lumen",
+        "x": 30.0,
+        "y": 13.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 37,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pump",
+        "do": "carry",
+        "toward": [
+         10.0,
+         12.0
+        ],
+        "turns": 0,
+        "rider": "drop"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Transfer ko nadi se reservoir pump supply se map karta hai.",
+      "part": "concept",
+      "hinglish": "Baandh mein socho, ek pump neeche ki nadi se paani uthakar jheel mein daal raha hai."
+     },
+     {
+      "roman": "PQ does the same thing with H⁺.",
+      "voice": "PQ does the same thing with H plus.",
+      "pins": [
+       {
+        "label": "PQ = pump",
+        "x": 41.0,
+        "y": 67.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38.0,
+       "y": 68.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "red",
+        "label": "H⁺",
+        "points": [
+         [
+          41.0,
+          68.0
+         ],
+         [
+          14.0,
+          41.0
+         ],
+         [
+          7.0,
+          16.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2200,
+        "loop": true
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "PQ aur H+ ko pump aur paani se map karta hai.",
+      "part": "concept",
+      "hinglish": "PQ yahi kaam H⁺ ke saath karta hai."
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "The difference between the two sides",
+    "key": "Less H⁺ in the stroma, more H⁺ in the lumen.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to same molecular PQ view. Deep-teal membrane middle, ivory stroma above, gold-ochre lumen below. Forest-green PS II far left, indigo primary acceptor upper-left, amber chemically accurate compact quinone with folded tail at 44,36, fully exposed with travel room to 59,63. Copper cytochrome b6f right 74,54. Leave stroma at 50,20 and lumen at 50,78 clear for proton transfer and counts. No loose molecules or text.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "hc",
+       "name": "H carrier",
+       "looks": "Amber compact quinone molecule with folded tail at 44,36, fully exposed."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Stroma aur lumen",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now you tell me, how did this single process change the difference between the two sides?",
+      "voice": "Now you tell me, how did this single process change the difference between the two sides?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Double-sided effect par prediction.",
+      "part": "use",
+      "hinglish": "Ab aap batao, is ek kaam se dono taraf ka farq kaise badla?"
+     },
+     {
+      "roman": "This single process changed the difference from both sides: the stroma outside lost one H⁺, and the lumen inside gained that same H⁺.",
+      "voice": "This single process changed the difference from both sides the stroma outside lost one H plus, and the lumen inside gained that same H plus.",
+      "pins": [
+       {
+        "label": "stroma",
+        "x": 65,
+        "y": 20
+       },
+       {
+        "label": "lumen",
+        "x": 40,
+        "y": 78
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 43,
+        "x1": 55,
+        "y0": 14,
+        "y1": 27
+       },
+       {
+        "type": "glow",
+        "x0": 53,
+        "x1": 65,
+        "y0": 71,
+        "y1": 84
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 76,
+       "y": 82,
+       "groups": [
+        {
+         "n": 1,
+         "label": "H⁺",
+         "colour": "red"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "Ek transfer ka double-sided gradient effect.",
+      "part": "use",
+      "hinglish": "Is ek kaam se farq do taraf se badla: bahar stroma mein ek H⁺ kam hua, aur andar lumen mein wahi H⁺ badh gaya."
+     },
+     {
+      "roman": "So this was the second process: the H carrier picks up H⁺ from outside and releases it inside.",
+      "voice": "So this was the second process the H carrier picks up H plus from outside and releases it inside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "hc",
+        "do": "grab",
+        "toward": [
+         41.7,
+         41.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       },
+       {
+        "part": "hc",
+        "do": "carry",
+        "toward": [
+         44.0,
+         66.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       4,
+       5
+      ],
+      "beyond": "",
+      "part": "recap",
+      "hinglish": "Toh doosra kaam yeh hua: H carrier H⁺ ko bahar se uthakar andar chhodta hai."
+     }
+    ]
+   }
+  ]
+ },
+ "question": {
+  "id": "h11-6-3c",
+  "pillar": "11.6.3",
+  "question": "How does electron transport create a proton gradient?",
+  "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+  "points": [
+   {
+    "block_ids": [
+     "p0010-b0044",
+     "p0010-b0045",
+     "p0010-b0046"
+    ],
+    "point": "(a) Since splitting of the water molecule takes place on the inner side of the membrane, the protons or hydrogen ions that are produced by the splitting of water accumulate within the lumen of the thy",
+    "kind": "cause_effect",
+    "item_id": "p010-i16"
+   },
+   {
+    "block_ids": [
+     "p0011-b0003",
+     "p0011-b0004",
+     "p0011-b0005",
+     "p0011-b0006",
+     "p0011-b0007",
+     "p0011-b0008",
+     "p0011-b0009",
+     "p0011-b0010"
+    ],
+    "point": "(b) As electrons move through the photosystems, protons are transported across the membrane. This happens because the primary acceptor of electron which is located towards the outer side of the membra",
+    "kind": "cause_effect",
+    "item_id": "p011-i20"
+   }
+  ],
+  "film": {
+   "length": "long",
+   "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+  },
+  "game_stage": {
+   "mechanic": "choose_and_see",
+   "idea": ""
+  },
+  "naksha": true,
+  "script_lines": true,
+  "teacher_lines": [
+   {
+    "roman": "Pehla kaam aap jaante ho: paani ka tootna.",
+    "note": "explain · screen: Thylakoid ke kaat mein PS II paas se: andar wale chehre par paani toot-ta hai, chaar H⁺ lumen mein chhoot-te hain, O₂ nikalti hai; jheel ke andar phoota sota (apni tasveer); lumen mein H⁺ ki ginti badhti.",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Paani PS II ke paas toot-ta hai, aur yeh jagah membrane ke andar wale chehre par hai, yaani lumen ki taraf.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Pichhli film mein humne dekha tha: paani ke do molecule toot kar chaar electron, chaar H⁺ aur ek O₂ dete hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Tootna andar ki taraf hota hai, isliye yeh chaar H⁺, yaani protons ya hydrogen ions, bahar nahi jaate.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Woh seedhe lumen mein hi chhoot jaate hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Baandh ki jheel socho, jiske andar hi ek sota phoot pada ho.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Paani bahar se laana hi nahi pada, jheel apne-aap bhar rahi hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Toh pehla kaam yeh hua: paani ke tootne se lumen mein H⁺ badhe.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k4"
+   },
+   {
+    "roman": "Doosra kaam electron ke raaste mein chhupa hai.",
+    "note": "explain · screen: Do carriers saath-saath: electron carrier sirf e⁻ uthata, H carrier e⁻ aur H⁺; hydrogen atom = proton + electron; PS II ka primary acceptor bahar wale chehre par; PQ stroma se H⁺ uthata (PQH₂), membrane ke andar tairta hua andar wale chehre tak, cytochrome b6f ko electron, H⁺ lumen mein; nadi se jheel mein paani daalta pump (apni tasveer); stroma mein ek H⁺ kam, lumen mein ek zyada.",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Ise dekhne ke liye aapko do tarah ke carriers ka farq samajhna hoga.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Kuch carriers sirf electron uthate hain, aur use aage de dete hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Inhe electron carrier kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Kuch carriers electron ke saath ek H⁺ bhi utha lete hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Inhe H carrier kehte hain, yaani hydrogen carrier.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Aapko yaad hoga ki ek proton aur ek electron milkar hydrogen ka atom banate hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Isliye H carrier asal mein poora hydrogen dhota hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Ab electron ka raasta dhyan se dekho.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "PS II se uchhla electron sabse pehle primary acceptor pakadta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Yeh acceptor membrane ke bahar wale chehre ki taraf, yaani stroma ki taraf, baitha hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Yeh acceptor electron kisi electron carrier ko nahi deta.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Woh use ek H carrier ko deta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "H carrier ko electron ke saath H⁺ bhi chahiye, aur woh bahar wale chehre par hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Isliye electron lete waqt woh bahar stroma se ek H⁺ bhi utha leta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Figure 11.7 mein yeh H carrier PQ hai, yaani plastoquinone.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "H⁺ uthane ke baad ise PQH₂ likhte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "PQ ek chhota molecule hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Woh membrane ke andar hi tairta hua bahar wale chehre se andar wale chehre tak chala jaata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Andar wale chehre par woh apna electron ek electron carrier ko de deta hai; figure mein yeh cytochrome b6f hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Aur electron dete hi PQ saath laaya H⁺ lumen mein chhod deta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Baandh mein socho, ek pump neeche ki nadi se paani uthakar jheel mein daal raha hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "PQ yahi kaam H⁺ ke saath karta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Ab aap batao, is ek kaam se dono taraf ka farq kaise badla?",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Is ek kaam se farq do taraf se badla: bahar stroma mein ek H⁺ kam hua, aur andar lumen mein wahi H⁺ badh gaya.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   },
+   {
+    "roman": "Toh doosra kaam yeh hua: H carrier H⁺ ko bahar se uthakar andar chhodta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k5"
+   }
+  ],
+  "heading": {
+   "section": "11.6.3",
+   "title": "Chemiosmotic Hypothesis",
+   "film": 3,
+   "films": 6
+  }
+ },
+ "answer": {
+  "title": "How does electron transport create a proton gradient?",
+  "question": "How does electron transport create a proton gradient?",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Water splitting inside",
+    "key": "Water splitting increases H⁺ in the lumen."
+   },
+   {
+    "id": "s2",
+    "title": "A spring in the lake",
+    "key": "A source inside increases the accumulation."
+   },
+   {
+    "id": "s3",
+    "title": "The electron's path",
+    "key": "The second process happens through a carrier."
+   },
+   {
+    "id": "s4",
+    "title": "The difference between two carriers",
+    "key": "An H carrier picks up H⁺ along with the electron."
+   },
+   {
+    "id": "s5",
+    "title": "From primary acceptor to H carrier",
+    "key": "The H carrier takes H⁺ from the stroma."
+   },
+   {
+    "id": "s6",
+    "title": "The journey of PQ",
+    "key": "PQ releases H⁺ towards the lumen."
+   },
+   {
+    "id": "s7",
+    "title": "From river to lake",
+    "key": "The transfer by PQ is like a pump."
+   },
+   {
+    "id": "s8",
+    "title": "The difference between the two sides",
+    "key": "Less H⁺ in the stroma, more H⁺ in the lumen."
+   }
+  ],
+  "lines": [
+   {
+    "id": "s1.0",
+    "screen": "You already know the first process: water splitting.",
+    "voice": "You already know the first process water splitting."
+   },
+   {
+    "id": "s1.1",
+    "screen": "Water splits near PS II, on the inner face of the membrane, towards the lumen.",
+    "voice": "Water splits near PS 2, on the inner face of the membrane, towards the lumen."
+   },
+   {
+    "id": "s1.2",
+    "screen": "In the previous film, we saw that two water molecules split to give four electrons, four H⁺ and one O₂.",
+    "voice": "In the previous film, we saw that two water molecules split to give four electrons, four H plus and one O 2."
+   },
+   {
+    "id": "s1.3",
+    "screen": "The splitting happens on the inner side, so these four H⁺, or protons or hydrogen ions, do not go outside.",
+    "voice": "The splitting happens on the inner side, so these four H plus, or protons or hydrogen ions, do not go outside."
+   },
+   {
+    "id": "s1.4",
+    "screen": "They are released directly into the lumen.",
+    "voice": "They are released directly into the lumen."
+   },
+   {
+    "id": "s2.0",
+    "screen": "Imagine a lake behind a dam, with a spring opening up right inside it.",
+    "voice": "Imagine a lake behind a dam, with a spring opening up right inside it."
+   },
+   {
+    "id": "s2.1",
+    "screen": "There is no need to bring water from outside. The lake is filling on its own.",
+    "voice": "There is no need to bring water from outside. The lake is filling on its own."
+   },
+   {
+    "id": "s3.0",
+    "screen": "So this was the first process: water splitting increased H⁺ in the lumen.",
+    "voice": "So this was the first process water splitting increased H plus in the lumen."
+   },
+   {
+    "id": "s3.1",
+    "screen": "The second process is hidden in the electron's path.",
+    "voice": "The second process is hidden in the electron's path."
+   },
+   {
+    "id": "s3.2",
+    "screen": "To see this, you need to understand the difference between two types of carriers.",
+    "voice": "To see this, you need to understand the difference between two types of carriers."
+   },
+   {
+    "id": "s4.0",
+    "screen": "Some carriers pick up only an electron and pass it on.",
+    "voice": "Some carriers pick up only an electron and pass it on."
+   },
+   {
+    "id": "s4.1",
+    "screen": "These are called electron carriers.",
+    "voice": "These are called electron carriers."
+   },
+   {
+    "id": "s4.2",
+    "screen": "Some carriers also pick up one H⁺ along with the electron.",
+    "voice": "Some carriers also pick up one H plus along with the electron."
+   },
+   {
+    "id": "s4.3",
+    "screen": "These are called H carriers, meaning hydrogen carriers.",
+    "voice": "These are called H carriers, meaning hydrogen carriers."
+   },
+   {
+    "id": "s4.4",
+    "screen": "You may remember that one proton and one electron together form a hydrogen atom.",
+    "voice": "You may remember that one proton and one electron together form a hydrogen atom."
+   },
+   {
+    "id": "s4.5",
+    "screen": "So an H carrier actually carries the whole hydrogen.",
+    "voice": "So an H carrier actually carries the whole hydrogen."
+   },
+   {
+    "id": "s5.0",
+    "screen": "Now look carefully at the electron's path.",
+    "voice": "Now look carefully at the electron's path."
+   },
+   {
+    "id": "s5.1",
+    "screen": "The primary acceptor first catches the electron that jumps out of PS II.",
+    "voice": "The primary acceptor first catches the electron that jumps out of PS 2."
+   },
+   {
+    "id": "s5.2",
+    "screen": "This acceptor sits towards the outer face of the membrane, towards the stroma.",
+    "voice": "This acceptor sits towards the outer face of the membrane, towards the stroma."
+   },
+   {
+    "id": "s5.3",
+    "screen": "This acceptor does not give the electron to an electron carrier.",
+    "voice": "This acceptor does not give the electron to an electron carrier."
+   },
+   {
+    "id": "s5.4",
+    "screen": "It gives it to an H carrier.",
+    "voice": "It gives it to an H carrier."
+   },
+   {
+    "id": "s5.5",
+    "screen": "The H carrier needs H⁺ along with the electron, and it is on the outer face.",
+    "voice": "The H carrier needs H plus along with the electron, and it is on the outer face."
+   },
+   {
+    "id": "s5.6",
+    "screen": "So while taking the electron, it also picks up one H⁺ from the stroma outside.",
+    "voice": "So while taking the electron, it also picks up one H plus from the stroma outside."
+   },
+   {
+    "id": "s6.0",
+    "screen": "In Figure 11.7, this H carrier is PQ, meaning plastoquinone.",
+    "voice": "In Figure 11 point 7, this H carrier is PQ, meaning plastoquinone."
+   },
+   {
+    "id": "s6.1",
+    "screen": "After it picks up H⁺, we write it as PQH₂.",
+    "voice": "After it picks up H plus, we write it as P Q H 2."
+   },
+   {
+    "id": "s6.2",
+    "screen": "PQ is a small molecule.",
+    "voice": "PQ is a small molecule."
+   },
+   {
+    "id": "s6.3",
+    "screen": "It floats within the membrane, moving from the outer face to the inner face.",
+    "voice": "It floats within the membrane, moving from the outer face to the inner face."
+   },
+   {
+    "id": "s6.4",
+    "screen": "At the inner face, it gives its electron to an electron carrier. In the figure, this is cytochrome b6f.",
+    "voice": "At the inner face, it gives its electron to an electron carrier. In the figure, this is cytochrome b 6 f."
+   },
+   {
+    "id": "s6.5",
+    "screen": "As soon as PQ gives away the electron, it releases the H⁺ it brought along into the lumen.",
+    "voice": "As soon as PQ gives away the electron, it releases the H plus it brought along into the lumen."
+   },
+   {
+    "id": "s7.0",
+    "screen": "Imagine a pump at the dam, lifting water from the river below and putting it into the lake.",
+    "voice": "Imagine a pump at the dam, lifting water from the river below and putting it into the lake."
+   },
+   {
+    "id": "s7.1",
+    "screen": "PQ does the same thing with H⁺.",
+    "voice": "PQ does the same thing with H plus."
+   },
+   {
+    "id": "s8.0",
+    "screen": "Now you tell me, how did this single process change the difference between the two sides?",
+    "voice": "Now you tell me, how did this single process change the difference between the two sides?"
+   },
+   {
+    "id": "s8.1",
+    "screen": "This single process changed the difference from both sides: the stroma outside lost one H⁺, and the lumen inside gained that same H⁺.",
+    "voice": "This single process changed the difference from both sides the stroma outside lost one H plus, and the lumen inside gained that same H plus."
+   },
+   {
+    "id": "s8.2",
+    "screen": "So this was the second process: the H carrier picks up H⁺ from outside and releases it inside.",
+    "voice": "So this was the second process the H carrier picks up H plus from outside and releases it inside."
+   }
+  ],
+  "labels": [
+   {
+    "from": "paani",
+    "to": "water"
+   },
+   {
+    "from": "PS II",
+    "to": "PS II"
+   },
+   {
+    "from": "membrane",
+    "to": "membrane"
+   },
+   {
+    "from": "lumen",
+    "to": "lumen"
+   },
+   {
+    "from": "electron",
+    "to": "electron"
+   },
+   {
+    "from": "H⁺",
+    "to": "H⁺"
+   },
+   {
+    "from": "O₂",
+    "to": "O₂"
+   },
+   {
+    "from": "hydrogen ions",
+    "to": "hydrogen ions"
+   },
+   {
+    "from": "baandh = membrane",
+    "to": "dam = membrane"
+   },
+   {
+    "from": "jheel = lumen",
+    "to": "lake = lumen"
+   },
+   {
+    "from": "sota",
+    "to": "spring"
+   },
+   {
+    "from": "carriers",
+    "to": "carriers"
+   },
+   {
+    "from": "hydrogen carrier",
+    "to": "hydrogen carrier"
+   },
+   {
+    "from": "proton + electron → hydrogen",
+    "to": "proton + electron → hydrogen"
+   },
+   {
+    "from": "primary acceptor",
+    "to": "primary acceptor"
+   },
+   {
+    "from": "stroma",
+    "to": "stroma"
+   },
+   {
+    "from": "electron carrier",
+    "to": "electron carrier"
+   },
+   {
+    "from": "H carrier",
+    "to": "H carrier"
+   },
+   {
+    "from": "PQ: plastoquinone",
+    "to": "PQ: plastoquinone"
+   },
+   {
+    "from": "PQH₂",
+    "to": "PQH₂"
+   },
+   {
+    "from": "cytochrome b6f",
+    "to": "cytochrome b6f"
+   },
+   {
+    "from": "nadi = stroma",
+    "to": "river = stroma"
+   },
+   {
+    "from": "PQ = pump",
+    "to": "PQ = pump"
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s1.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s1.3: the numbers must stay the same as in the Hinglish line (none)",
+    "s3.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s4.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s4.4: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.6: the numbers must stay the same as in the Hinglish line (none)",
+    "s8.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s8.1: the numbers must stay the same as in the Hinglish line (none)"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": []
+  }
+ ]
+}

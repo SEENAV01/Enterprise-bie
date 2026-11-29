@@ -1,0 +1,2787 @@
+{
+ "language": "en",
+ "film": {
+  "title": "The connection between gradient and ATP synthase",
+  "look": "Deep-teal thylakoid membrane, gold lumen, ivory stroma, amber CF₀, copper stalk aur violet six-lobed CF₁; molecular machinery ki structural-biology anatomy aur bade structures ki electron-micrograph anatomy ek hi biological duniya mein.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Interest in the gradient",
+    "key": "ATP is formed when the gradient breaks down",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cross-section of a closed flattened thylakoid sac. Deep-teal membrane encloses gold lumen below, ivory stroma above. At right x70 y50, an amber membrane sector, copper stalk and violet six-lobed stromal head form anatomically accurate ATP synthase. Keep the complete enclosing sac boundary visible. Leave compartment interiors clear for animated ions and ATP, and upper-left space clear for the question.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now stop and think: why are we so interested in this proton gradient?",
+      "voice": "Now stop and think why are we so interested in this proton gradient?",
+      "pins": [
+       {
+        "label": "Proton gradient",
+        "x": 32.0,
+        "y": 56.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          30,
+          70
+         ],
+         [
+          44,
+          70
+         ]
+        ],
+        "count": 6,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "hook",
+      "hinglish": "Ab ruko aur socho: hum is proton gradient mein itni dilchaspi kyun le rahe hain?"
+     },
+     {
+      "roman": "We are interested in this gradient because ATP is formed when it breaks down.",
+      "voice": "We are interested in this gradient because ATP is formed when it breaks down.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 80.0,
+       "y": 41.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          65.0,
+          70.0
+         ],
+         [
+          78.0,
+          59.0
+         ],
+         [
+          75.0,
+          46.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2800,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          84.0,
+          29.0
+         ],
+         [
+          91.0,
+          19.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Hum is gradient mein dilchaspi isliye le rahe hain, kyunki isi ke tootne se ATP banta hai."
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Stored and flowing water",
+    "key": "Collecting and flowing are different",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 photorealistic hydroelectric dam, high reservoir left, concrete barrier centre, realistic engineering cutaway turbine right 65,62, low tailwater right. Separate visible leaking joint 46,46 drains to tailwater bypassing turbine. Warm ivory sunlight and moss-green landscape. Clear mapping-label space. Small paired biological inset: deep-teal membrane, enclosed gold lumen, ivory stroma, amber CF0, copper stalk, violet CF1.",
+     "svg": "",
+     "library": "c3b-dam-turbine",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Water stored in a dam does not produce electricity on its own.",
+      "voice": "Water stored in a dam does not produce electricity on its own.",
+      "pins": [
+       {
+        "label": "Dam = membrane",
+        "x": 43,
+        "y": 30
+       },
+       {
+        "label": "Water = H⁺",
+        "x": 22,
+        "y": 29
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 32,
+       "y": 38,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Ruke paani se stored gradient aur uske istemaal ka farq samjhata hai.",
+      "part": "prerequisite",
+      "hinglish": "Baandh mein ruka paani apne-aap bijli nahi banata."
+     },
+     {
+      "roman": "Electricity is produced when the water flows down.",
+      "voice": "Electricity is produced when the water flows down.",
+      "pins": [
+       {
+        "label": "Bijli = ATP",
+        "x": 79.0,
+        "y": 29.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 74.0,
+        "x1": 84.0,
+        "y0": 24.0,
+        "y1": 34.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 78.5,
+       "y": 51.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          47.2,
+          28.0
+         ],
+         [
+          53.0,
+          39.0
+         ],
+         [
+          73.0,
+          54.0
+         ],
+         [
+          82.0,
+          69.0
+         ]
+        ],
+        "count": 6,
+        "ms": 3500,
+        "loop": true
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Downhill flow ko energy conversion se jodta hai.",
+      "part": "prerequisite",
+      "hinglish": "Bijli tab banti hai, jab paani neeche bahta hai."
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "H⁺ remain, the difference decreases",
+    "key": "Breakdown means redistribution",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cross-section of the same closed flattened thylakoid sac. Deep-teal enclosing membrane, gold lumen below and ivory stroma above. ATP synthase remains right x70 y50 with amber membrane sector, copper stalk and violet six-lobed head facing stroma. Keep the closed boundary visible and broad clear spaces in both compartments for a conserved set of animated protons. No free molecules drawn.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Similarly, H⁺ collecting in the lumen does not produce ATP.",
+      "voice": "Similarly, H plus collecting in the lumen does not produce ATP.",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 24.0,
+        "y": 70.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 55,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          40,
+          72
+         ],
+         [
+          48,
+          72
+         ]
+        ],
+        "count": 6,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Accumulation ko ATP synthesis se alag karta hai.",
+      "part": "concept",
+      "hinglish": "Waise hi lumen mein H⁺ ka jama rehna ATP nahi banata."
+     },
+     {
+      "roman": "ATP is formed when H⁺ flow back out into the stroma.",
+      "voice": "ATP is formed when H plus flow back out into the stroma.",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 30,
+        "y": 24
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 75.5,
+       "y": 43.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          75.0,
+          71.0
+         ],
+         [
+          75.5,
+          57.0
+         ],
+         [
+          79.0,
+          46.0
+         ]
+        ],
+        "count": 2,
+        "ms": 3000,
+        "loop": false
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          78.0,
+          28.0
+         ],
+         [
+          86.0,
+          25.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "ATP tab banta hai jab H⁺ wapas bahar stroma mein bahte hain."
+     },
+     {
+      "roman": "As H⁺ flow back, the difference between both sides decreases.",
+      "voice": "As H plus flow back, the difference between both sides decreases.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          75.0,
+          71.0
+         ],
+         [
+          75.5,
+          57.0
+         ],
+         [
+          79.0,
+          46.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "H⁺ ke wapas bahne se dono taraf ka farq ghatta hai."
+     },
+     {
+      "roman": "This is what we call the gradient breaking down, or breakdown of this gradient.",
+      "voice": "This is what we call the gradient breaking down, or breakdown of this gradient.",
+      "pins": [
+       {
+        "label": "Breakdown of the gradient",
+        "x": 75.5,
+        "y": 57.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Isi ko gradient ka tootna kehte hain, yaani breakdown of this gradient."
+     },
+     {
+      "roman": "We often think that the gradient breaking down means the H⁺ are gone.",
+      "voice": "We often think that the gradient breaking down means the H plus are gone.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "H⁺ ke khatam hone wali galat soch saamne laata hai.",
+      "part": "concept",
+      "hinglish": "Aksar hum sochte hain ki gradient tootne ka matlab H⁺ ka khatam hona hai."
+     },
+     {
+      "roman": "But that is not the case: the H⁺ are still there, only the difference between inside and outside decreases.",
+      "voice": "But that is not the case, the H plus are still there, only the difference between inside and outside decreases.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          75.0,
+          71.0
+         ],
+         [
+          75.5,
+          57.0
+         ],
+         [
+          79.0,
+          46.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "H⁺ conserve hote hain aur distribution badalti hai.",
+      "part": "concept",
+      "hinglish": "Par aisa nahi hai: H⁺ wahi rehte hain, bas andar aur bahar ka farq kam hota hai."
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "A path across the membrane",
+    "key": "H⁺ need a transmembrane channel",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 enlarged local section inside the previous thylakoid membrane patch at right. Deep-teal lipid bilayer y55, gold lumen below, ivory stroma above. At x70 retain anatomically detailed amber ATP synthase membrane ring and adjacent subunit with exposed lumen-side and stroma-side proton half-channels, copper stalk and violet six-lobed stromal head. Intact lipid region x30 is a clear barrier. Leave empty approaches and exits for animated ions. Do not depict a hollow proton tube through the central stalk.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": 75.5,
+     "y": 55.0
+    },
+    "place": "Thylakoid membrane",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "But H⁺ cannot just pass through the membrane.",
+      "voice": "But H plus cannot just pass through the membrane.",
+      "pins": [
+       {
+        "label": "Membrane",
+        "x": 29,
+        "y": 54
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 30,
+       "y": 56,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          30.0,
+          88.0
+         ],
+         [
+          30.0,
+          83.0
+         ],
+         [
+          35.0,
+          89.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2400,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Membrane ki proton barrier property samjhata hai.",
+      "part": "prerequisite",
+      "hinglish": "Par H⁺ membrane mein se aise hi nahi nikal sakte."
+     },
+     {
+      "roman": "The membrane is a closed wall for them.",
+      "voice": "The membrane is a closed wall for them.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 17,
+        "x1": 43,
+        "y0": 48,
+        "y1": 61
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 30,
+       "y": 55,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Band deewar se barrier ka arth saaf karta hai.",
+      "part": "prerequisite",
+      "hinglish": "Membrane unke liye ek band deewar hai."
+     },
+     {
+      "roman": "They need a special path that goes across the membrane.",
+      "voice": "They need a special path that goes across the membrane.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48.0,
+       "y": 65.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          47.0,
+          93.0
+         ],
+         [
+          50.0,
+          79.0
+         ],
+         [
+          47.0,
+          48.0
+         ],
+         [
+          49.0,
+          32.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Unhe ek khaas raasta chahiye, jo membrane ke aar-paar jaata ho."
+     },
+     {
+      "roman": "Such a path is called a transmembrane channel; trans means across.",
+      "voice": "Such a path is called a transmembrane channel, trans means across.",
+      "pins": [
+       {
+        "label": "Transmembrane channel",
+        "x": 47.0,
+        "y": 49.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48.0,
+       "y": 65.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          47.0,
+          93.0
+         ],
+         [
+          50.0,
+          79.0
+         ],
+         [
+          47.0,
+          48.0
+         ],
+         [
+          49.0,
+          32.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "Trans ka arth aar-paar kholta hai.",
+      "part": "concept",
+      "hinglish": "Aise raaste ko transmembrane channel kehte hain; trans yaani aar-paar."
+     },
+     {
+      "roman": "This path is part of a large enzyme.",
+      "voice": "This path is part of a large enzyme.",
+      "pins": [
+       {
+        "label": "Enzyme",
+        "x": 78,
+        "y": 27
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 49.5,
+        "x1": 76.5,
+        "y0": 21.0,
+        "y1": 71.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 43,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yeh raasta ek bade enzyme ka hissa hai."
+     },
+     {
+      "roman": "Come, let us now open up this enzyme.",
+      "voice": "Come, let us now open up this enzyme.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 63.0,
+       "y": 46.0,
+       "scale": 1.3
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Chalo, ab is enzyme ko kholte hain."
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "From pipe to machine",
+    "key": "A machine is fitted in the membrane too",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 photorealistic hydroelectric dam, high reservoir left, concrete barrier centre, realistic engineering cutaway turbine right 65,62, low tailwater right. Separate visible leaking joint 46,46 drains to tailwater bypassing turbine. Warm ivory sunlight and moss-green landscape. Clear mapping-label space. Small paired biological inset: deep-teal membrane, enclosed gold lumen, ivory stroma, amber CF0, copper stalk, violet CF1.",
+     "svg": "",
+     "library": "c3b-dam-turbine",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh aur machine",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "In a dam, water comes out through a pipe, and a turbine is fitted at the mouth of the pipe.",
+      "voice": "In a dam, water comes out through a pipe, and a turbine is fitted at the mouth of the pipe.",
+      "pins": [
+       {
+        "label": "Dam = membrane",
+        "x": 43,
+        "y": 30
+       },
+       {
+        "label": "Pipe = CF₀",
+        "x": 58.0,
+        "y": 41.0
+       },
+       {
+        "label": "Turbine = CF₁",
+        "x": 79.0,
+        "y": 53.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 72.0,
+       "y": 45.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          35.0,
+          22.0
+         ],
+         [
+          49.0,
+          33.0
+         ],
+         [
+          77.0,
+          53.0
+         ],
+         [
+          86.0,
+          76.0
+         ]
+        ],
+        "count": 6,
+        "ms": 3500,
+        "loop": true
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Pipe aur turbine se enzyme ke do functional hisson ka aadhaar deta hai.",
+      "part": "prerequisite",
+      "hinglish": "Baandh mein paani ek pipe se nikalta hai, aur pipe ke muh par turbine lagi hoti hai."
+     },
+     {
+      "roman": "A similar machine is fitted in the Thylakoid membrane too.",
+      "voice": "A similar machine is fitted in the Thylakoid membrane too.",
+      "pins": [
+       {
+        "label": "Thylakoid membrane",
+        "x": 26.0,
+        "y": 61.0
+       },
+       {
+        "label": "Machine",
+        "x": 17.0,
+        "y": 44.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 9.700000000000003,
+        "x1": 24.700000000000003,
+        "y0": 38.0,
+        "y1": 66.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 17.2,
+       "y": 52.0,
+       "scale": 1.3
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Thylakoid membrane mein bhi aisi ek machine lagi hai."
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "ATP synthase and CF₀",
+    "key": "CF₀ is a channel embedded in the membrane",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 enlarged local ATP synthase section. Deep-teal thylakoid bilayer y62, gold lumen below and ivory stroma above. Machine right x70: amber membrane-embedded ring and adjacent proton-channel subunit, copper central stalk and violet six-lobed catalytic head at 70,30 facing stroma. Expose anatomically accurate proton half-channels in the membrane sector. Keep all machine boundaries visible, clear space around head for ATP animation, and clear label space left. No free molecules drawn.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "It is called ATP synthase.",
+      "voice": "It is called ATP synthase.",
+      "pins": [
+       {
+        "label": "ATP synthase",
+        "x": 79,
+        "y": 40
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 60.0,
+        "x1": 86.0,
+        "y0": 19.5,
+        "y1": 72.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Iska naam ATP synthase hai."
+     },
+     {
+      "roman": "Synthase means an enzyme that makes something.",
+      "voice": "Synthase means an enzyme that makes something.",
+      "pins": [
+       {
+        "label": "Enzyme",
+        "x": 65.0,
+        "y": 25.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 32,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Synthase naam ka arth samjhata hai.",
+      "part": "prerequisite",
+      "hinglish": "Synthase yaani banane wala enzyme."
+     },
+     {
+      "roman": "So ATP synthase means an enzyme that makes ATP.",
+      "voice": "So ATP synthase means an enzyme that makes ATP.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 30,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          74,
+          30
+         ],
+         [
+          87,
+          20
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Toh ATP synthase, yaani ATP banane wala enzyme."
+     },
+     {
+      "roman": "It has two parts.",
+      "voice": "It has two parts.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 60.0,
+        "x1": 82.0,
+        "y0": 64.0,
+        "y1": 82.0
+       },
+       {
+        "type": "glow",
+        "x0": 58,
+        "x1": 83,
+        "y0": 18,
+        "y1": 40
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 35,
+       "y": 82,
+       "groups": [
+        {
+         "n": 2,
+         "label": "Hisse",
+         "colour": "purple"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Iske do hisse hain."
+     },
+     {
+      "roman": "The first part is embedded in the membrane and forms a channel across it.",
+      "voice": "The first part is embedded in the membrane and forms a channel across it.",
+      "pins": [
+       {
+        "label": "Membrane",
+        "x": 30,
+        "y": 62
+       },
+       {
+        "label": "Channel",
+        "x": 81.7,
+        "y": 65.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 71.19999999999999,
+        "x1": 92.19999999999999,
+        "y0": 62.0,
+        "y1": 80.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 77.0,
+       "y": 72.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Pehla hissa membrane ke andar dhansa hua hai, aur aar-paar ek channel banata hai."
+     },
+     {
+      "roman": "This is called CF₀.",
+      "voice": "This is called C F zero.",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 71.0,
+        "y": 75.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74.0,
+       "y": 72.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Ise CF₀ kehte hain."
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "Mapping CF₁ to the turbine",
+    "key": "CF₁ projects towards the stroma",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 photorealistic hydroelectric dam, high reservoir left, concrete barrier centre, realistic engineering cutaway turbine right 65,62, low tailwater right. Separate visible leaking joint 46,46 drains to tailwater bypassing turbine. Warm ivory sunlight and moss-green landscape. Clear mapping-label space. Small paired biological inset: deep-teal membrane, enclosed gold lumen, ivory stroma, amber CF0, copper stalk, violet CF1.",
+     "svg": "",
+     "library": "c3b-dam-turbine",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Pipe aur turbine",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "The second part projects out of the membrane, towards the stroma.",
+      "voice": "The second part projects out of the membrane, towards the stroma.",
+      "pins": [
+       {
+        "label": "Membrane",
+        "x": 26.0,
+        "y": 60.0
+       },
+       {
+        "label": "Stroma",
+        "x": 25.0,
+        "y": 45.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 12.5,
+        "x1": 21.5,
+        "y0": 37.5,
+        "y1": 47.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 17.0,
+       "y": 42.5,
+       "scale": 1.3
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Doosra hissa membrane se bahar, stroma ki taraf, nikla hua hai."
+     },
+     {
+      "roman": "This is called CF₁.",
+      "voice": "This is called C F one.",
+      "pins": [
+       {
+        "label": "CF₁",
+        "x": 17.0,
+        "y": 42.5
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 17.0,
+       "y": 42.5,
+       "scale": 1.3
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Ise CF₁ kehte hain."
+     },
+     {
+      "roman": "Think of it this way: CF₀ is the pipe, and CF₁ is the turbine fitted at its mouth.",
+      "voice": "Think of it this way, C F zero is the pipe, and C F one is the turbine fitted at its mouth.",
+      "pins": [
+       {
+        "label": "CF₀ = pipe",
+        "x": 56.0,
+        "y": 43.0
+       },
+       {
+        "label": "CF₁ = turbine",
+        "x": 79.0,
+        "y": 53.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 60,
+       "y": 56,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          47.5,
+          27.0
+         ],
+         [
+          56.0,
+          43.0
+         ],
+         [
+          79.0,
+          53.0
+         ],
+         [
+          85.0,
+          77.0
+         ]
+        ],
+        "count": 4,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "CF₀ aur CF₁ ko pipe aur turbine se map karta hai.",
+      "part": "concept",
+      "hinglish": "Aap aise samjho: CF₀ pipe hai, aur CF₁ uske muh par lagi turbine."
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "H⁺ flowing on their own",
+    "key": "CF₀ provides a path, it does not pump",
+    "covers": [
+     1,
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific local section of the same ATP synthase at right x70. Deep-teal membrane y62, gold lumen below, ivory stroma above. Amber CF0 membrane ring and adjacent channel subunit expose the true lumen-side and stroma-side proton half-channel route. Copper stalk rises to violet six-lobed CF1 head at 70,30. Clear approaches and exits for moving H+, no free ions drawn. Maintain the same anatomy and layout as the previous biological machine view.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "H⁺ flow through CF₀ on their own because there are more inside and fewer outside.",
+      "voice": "H plus flow through C F zero on their own because there are more inside and fewer outside.",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 70,
+        "y": 62
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 60,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          61.0,
+          92.0
+         ],
+         [
+          62.0,
+          79.0
+         ],
+         [
+          77.0,
+          73.0
+         ],
+         [
+          77.5,
+          57.0
+         ]
+        ],
+        "count": 6,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "H⁺ CF₀ se apne-aap bahte hain, kyunki andar zyada hain aur bahar kam."
+     },
+     {
+      "roman": "The protein does not push them, it only provides a path.",
+      "voice": "The protein does not push them, it only provides a path.",
+      "pins": [
+       {
+        "label": "Protein",
+        "x": 58,
+        "y": 55
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 60,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          61.0,
+          92.0
+         ],
+         [
+          62.0,
+          79.0
+         ],
+         [
+          77.0,
+          73.0
+         ],
+         [
+          77.5,
+          57.0
+         ]
+        ],
+        "count": 2,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Passive flow aur active pumping ka farq saaf karta hai.",
+      "part": "concept",
+      "hinglish": "Protein unhe dhakelta nahi, bas raasta deta hai."
+     }
+    ]
+   },
+   {
+    "id": "s9",
+    "title": "Diffusion with help",
+    "key": "Diffusion with the help of a protein is facilitated",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real room with a burning incense stick on a ceramic holder at left x25 y60. A real open doorway at centre x55 connects this room to the adjoining open air space on the right. Keep broad clear air space across the doorway for animated scent markers. Ordinary household surroundings at real size. No molecular drawings or secondary pictures.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Agarbatti ki khushboo",
+    "aside": true,
+    "sentences": [
+     {
+      "roman": "Spreading on its own from more to less is called diffusion, as we saw with the fragrance of an incense stick.",
+      "voice": "Spreading on its own from more to less is called diffusion, as we saw with the fragrance of an incense stick.",
+      "pins": [
+       {
+        "label": "Incense stick",
+        "x": 16.0,
+        "y": 64.0
+       },
+       {
+        "label": "Diffusion",
+        "x": 23.0,
+        "y": 33.0
+       },
+       {
+        "label": "Fragrance = H⁺",
+        "x": 25.0,
+        "y": 19.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "molecule",
+        "colour": "white",
+        "label": "Fragrance",
+        "points": [
+         [
+          20.0,
+          57.0
+         ],
+         [
+          22.0,
+          44.0
+         ],
+         [
+          26.0,
+          33.0
+         ],
+         [
+          24.0,
+          16.0
+         ]
+        ],
+        "count": 6,
+        "ms": 5000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Diffusion ko agarbatti ki khushboo se samjhata hai.",
+      "part": "prerequisite",
+      "hinglish": "Zyada se kam ki taraf apne-aap failne ko diffusion kehte hain, jaise humne agarbatti ki khushboo mein dekha tha."
+     },
+     {
+      "roman": "When this spreading happens through a protein, with its help, it is called facilitated diffusion.",
+      "voice": "When this spreading happens through a protein, with its help, it is called facilitated diffusion.",
+      "pins": [
+       {
+        "label": "Path through a protein",
+        "x": 55,
+        "y": 57
+       },
+       {
+        "label": "Facilitated diffusion",
+        "x": 78,
+        "y": 65
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "molecule",
+        "colour": "white",
+        "label": "",
+        "points": [
+         [
+          35,
+          46
+         ],
+         [
+          54,
+          45
+         ],
+         [
+          80,
+          44
+         ]
+        ],
+        "count": 3,
+        "ms": 4000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Jab yeh failna kisi protein ke raaste, uski madad se ho, toh use facilitated diffusion kehte hain."
+     },
+     {
+      "roman": "Facilitated means with help.",
+      "voice": "Facilitated means with help.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "molecule",
+        "colour": "white",
+        "label": "",
+        "points": [
+         [
+          40,
+          46
+         ],
+         [
+          55,
+          45
+         ],
+         [
+          78,
+          44
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Facilitated shabd ka arth deta hai.",
+      "part": "concept",
+      "hinglish": "Facilitated yaani madad se."
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "title": "ATP from CF₁ into the stroma",
+    "key": "ATP is formed in CF₁ on the outside",
+    "covers": [
+     1,
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific local section of the same ATP synthase right x70. Deep-teal thylakoid bilayer y62, gold lumen below, ivory stroma above. Amber CF0 ring and adjacent proton-channel subunit embedded in the membrane, copper central stalk, violet six-lobed CF1 head at 70,30. Real protein anatomy and identifiable catalytic cleft at 76,31. Clear space at that cleft and to its upper right for ATP appearing and travelling into stroma. No free molecules drawn.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "So think, in which part will ATP be formed, in the embedded CF₀ or in CF₁ projecting outside?",
+      "voice": "So think, in which part will ATP be formed, in the embedded C F zero or in C F one projecting outside?",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 39.5,
+        "y": 75.0
+       },
+       {
+        "label": "CF₁",
+        "x": 47.0,
+        "y": 27.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "Position se synthesis ki jagah ka prediction karwata hai.",
+      "part": "concept",
+      "hinglish": "Toh socho, ATP kis hisse mein banega, andar dhanse CF₀ mein ya bahar nikle CF₁ mein?"
+     },
+     {
+      "roman": "ATP will be formed in CF₁ on the outside.",
+      "voice": "ATP will be formed in C F one on the outside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 44.0,
+        "x1": 50.0,
+        "y0": 24.0,
+        "y1": 30.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 26.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "ATP",
+        "points": [
+         [
+          53.0,
+          27.0
+         ],
+         [
+          65.0,
+          22.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       5
+      ],
+      "beyond": "CF₁ ko ATP banne ki catalytic jagah se jodta hai.",
+      "part": "concept",
+      "hinglish": "ATP bahar wale CF₁ mein banega."
+     },
+     {
+      "roman": "That is why the ATP formed is available directly in the stroma.",
+      "voice": "That is why the ATP formed is available directly in the stroma.",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 78.0,
+        "y": 22.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 73,
+       "y": 29,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "",
+        "points": [
+         [
+          65.0,
+          22.0
+         ],
+         [
+          77.0,
+          18.0
+         ],
+         [
+          90.0,
+          16.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Stroma-facing head ka functional nateeja ATP ka stroma mein milna hai.",
+      "part": "use",
+      "hinglish": "Isliye bana hua ATP seedhe stroma mein milta hai."
+     }
+    ]
+   }
+  ]
+ },
+ "question": {
+  "id": "h11-6-3e",
+  "pillar": "11.6.3",
+  "question": "What is the actual connection between gradient and ATP synthase?",
+  "hook": "In-text challenge: proton gradient mein itni interest kyun—sirf H⁺ jama karne se ATP ban jayega?",
+  "points": [
+   {
+    "block_ids": [
+     "p0011-b0019"
+    ],
+    "point": "Why are we so interested in the proton gradient?",
+    "kind": "none",
+    "item_id": "p011-i23"
+   },
+   {
+    "block_ids": [
+     "p0011-b0019",
+     "p0011-b0020",
+     "p0011-b0021",
+     "p0011-b0022"
+    ],
+    "point": "This gradient is important because it is the breakdown of this gradient that leads to the synthesis of ATP. The gradient is broken down due to the movement of protons across the membrane to the stroma",
+    "kind": "cause_effect",
+    "item_id": "p011-i24"
+   },
+   {
+    "block_ids": [
+     "p0012-b0002",
+     "p0012-b0004",
+     "p0012-b0006",
+     "p0012-b0007",
+     "p0012-b0009",
+     "p0012-b0010"
+    ],
+    "point": "channel of the CF₀ of the ATP synthase. The ATP synthase enzyme consists of two parts: one called the CF₀ is embedded in the thylakoid membrane and forms a transmembrane channel that carries out facil",
+    "kind": "structure",
+    "item_id": "p012-i1"
+   }
+  ],
+  "film": {
+   "length": "long",
+   "showing_moment": "ATP synthase ka enlarged local section, CF₀ channel, CF₁ head aur lumen-to-stroma H⁺ path."
+  },
+  "game_stage": {
+   "mechanic": "choose_and_see",
+   "idea": ""
+  },
+  "naksha": true,
+  "script_lines": true,
+  "teacher_lines": [
+   {
+    "roman": "Ab ruko aur socho: hum is proton gradient mein itni dilchaspi kyun le rahe hain?",
+    "note": "checkpoint · screen: Sawaal screen par; ruka aur bahta baandh ka paani (apni tasveer); H⁺ lumen se stroma ki taraf bahte, farq ghatta; H⁺ ki ginti wahi, farq kam; membrane se takra kar rukte H⁺; membrane ke aar-paar channel.",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Hum is gradient mein dilchaspi isliye le rahe hain, kyunki isi ke tootne se ATP banta hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Baandh mein ruka paani apne-aap bijli nahi banata.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Bijli tab banti hai, jab paani neeche bahta hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Waise hi lumen mein H⁺ ka jama rehna ATP nahi banata.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "ATP tab banta hai jab H⁺ wapas bahar stroma mein bahte hain.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "H⁺ ke wapas bahne se dono taraf ka farq ghatta hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Isi ko gradient ka tootna kehte hain, yaani breakdown of this gradient.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Aksar hum sochte hain ki gradient tootne ka matlab H⁺ ka khatam hona hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Par aisa nahi hai: H⁺ wahi rehte hain, bas andar aur bahar ka farq kam hota hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Par H⁺ membrane mein se aise hi nahi nikal sakte.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Membrane unke liye ek band deewar hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Unhe ek khaas raasta chahiye, jo membrane ke aar-paar jaata ho.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Aise raaste ko transmembrane channel kehte hain; trans yaani aar-paar.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Yeh raasta ek bade enzyme ka hissa hai.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Chalo, ab is enzyme ko kholte hain.",
+    "note": "checkpoint",
+    "kind": "checkpoint",
+    "point": "11.6.3-k8"
+   },
+   {
+    "roman": "Baandh mein paani ek pipe se nikalta hai, aur pipe ke muh par turbine lagi hoti hai.",
+    "note": "explain · screen: Baandh ka pipe aur uske muh par turbine (apni tasveer); thylakoid membrane mein ATP synthase: CF₀ membrane mein dhansa channel, CF₁ stroma ki taraf nikla sir; H⁺ CF₀ se apne-aap bahte; sawaal ke saath CF₀ aur CF₁; CF₁ par bana ATP stroma mein.",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Thylakoid membrane mein bhi aisi ek machine lagi hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Iska naam ATP synthase hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Synthase yaani banane wala enzyme.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Toh ATP synthase, yaani ATP banane wala enzyme.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Iske do hisse hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Pehla hissa membrane ke andar dhansa hua hai, aur aar-paar ek channel banata hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Ise CF₀ kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Doosra hissa membrane se bahar, stroma ki taraf, nikla hua hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Ise CF₁ kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Aap aise samjho: CF₀ pipe hai, aur CF₁ uske muh par lagi turbine.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "H⁺ CF₀ se apne-aap bahte hain, kyunki andar zyada hain aur bahar kam.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Protein unhe dhakelta nahi, bas raasta deta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Zyada se kam ki taraf apne-aap failne ko diffusion kehte hain, jaise humne agarbatti ki khushboo mein dekha tha.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Jab yeh failna kisi protein ke raaste, uski madad se ho, toh use facilitated diffusion kehte hain.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Facilitated yaani madad se.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Toh socho, ATP kis hisse mein banega, andar dhanse CF₀ mein ya bahar nikle CF₁ mein?",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "ATP bahar wale CF₁ mein banega.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   },
+   {
+    "roman": "Isliye bana hua ATP seedhe stroma mein milta hai.",
+    "note": "explain",
+    "kind": "explain",
+    "point": "11.6.3-k9"
+   }
+  ],
+  "heading": {
+   "section": "11.6.3",
+   "title": "Chemiosmotic Hypothesis",
+   "film": 5,
+   "films": 6
+  }
+ },
+ "answer": {
+  "title": "The connection between gradient and ATP synthase",
+  "question": "What is the actual connection between gradient and ATP synthase?",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Interest in the gradient",
+    "key": "ATP is formed when the gradient breaks down"
+   },
+   {
+    "id": "s2",
+    "title": "Stored and flowing water",
+    "key": "Collecting and flowing are different"
+   },
+   {
+    "id": "s3",
+    "title": "H⁺ remain, the difference decreases",
+    "key": "Breakdown means redistribution"
+   },
+   {
+    "id": "s4",
+    "title": "A path across the membrane",
+    "key": "H⁺ need a transmembrane channel"
+   },
+   {
+    "id": "s5",
+    "title": "From pipe to machine",
+    "key": "A machine is fitted in the membrane too"
+   },
+   {
+    "id": "s6",
+    "title": "ATP synthase and CF₀",
+    "key": "CF₀ is a channel embedded in the membrane"
+   },
+   {
+    "id": "s7",
+    "title": "Mapping CF₁ to the turbine",
+    "key": "CF₁ projects towards the stroma"
+   },
+   {
+    "id": "s8",
+    "title": "H⁺ flowing on their own",
+    "key": "CF₀ provides a path, it does not pump"
+   },
+   {
+    "id": "s9",
+    "title": "Diffusion with help",
+    "key": "Diffusion with the help of a protein is facilitated"
+   },
+   {
+    "id": "s10",
+    "title": "ATP from CF₁ into the stroma",
+    "key": "ATP is formed in CF₁ on the outside"
+   }
+  ],
+  "lines": [
+   {
+    "id": "s1.0",
+    "screen": "Now stop and think: why are we so interested in this proton gradient?",
+    "voice": "Now stop and think why are we so interested in this proton gradient?"
+   },
+   {
+    "id": "s1.1",
+    "screen": "We are interested in this gradient because ATP is formed when it breaks down.",
+    "voice": "We are interested in this gradient because ATP is formed when it breaks down."
+   },
+   {
+    "id": "s2.0",
+    "screen": "Water stored in a dam does not produce electricity on its own.",
+    "voice": "Water stored in a dam does not produce electricity on its own."
+   },
+   {
+    "id": "s2.1",
+    "screen": "Electricity is produced when the water flows down.",
+    "voice": "Electricity is produced when the water flows down."
+   },
+   {
+    "id": "s3.0",
+    "screen": "Similarly, H⁺ collecting in the lumen does not produce ATP.",
+    "voice": "Similarly, H plus collecting in the lumen does not produce ATP."
+   },
+   {
+    "id": "s3.1",
+    "screen": "ATP is formed when H⁺ flow back out into the stroma.",
+    "voice": "ATP is formed when H plus flow back out into the stroma."
+   },
+   {
+    "id": "s3.2",
+    "screen": "As H⁺ flow back, the difference between both sides decreases.",
+    "voice": "As H plus flow back, the difference between both sides decreases."
+   },
+   {
+    "id": "s3.3",
+    "screen": "This is what we call the gradient breaking down, or breakdown of this gradient.",
+    "voice": "This is what we call the gradient breaking down, or breakdown of this gradient."
+   },
+   {
+    "id": "s3.4",
+    "screen": "We often think that the gradient breaking down means the H⁺ are gone.",
+    "voice": "We often think that the gradient breaking down means the H plus are gone."
+   },
+   {
+    "id": "s3.5",
+    "screen": "But that is not the case: the H⁺ are still there, only the difference between inside and outside decreases.",
+    "voice": "But that is not the case, the H plus are still there, only the difference between inside and outside decreases."
+   },
+   {
+    "id": "s4.0",
+    "screen": "But H⁺ cannot just pass through the membrane.",
+    "voice": "But H plus cannot just pass through the membrane."
+   },
+   {
+    "id": "s4.1",
+    "screen": "The membrane is a closed wall for them.",
+    "voice": "The membrane is a closed wall for them."
+   },
+   {
+    "id": "s4.2",
+    "screen": "They need a special path that goes across the membrane.",
+    "voice": "They need a special path that goes across the membrane."
+   },
+   {
+    "id": "s4.3",
+    "screen": "Such a path is called a transmembrane channel; trans means across.",
+    "voice": "Such a path is called a transmembrane channel, trans means across."
+   },
+   {
+    "id": "s4.4",
+    "screen": "This path is part of a large enzyme.",
+    "voice": "This path is part of a large enzyme."
+   },
+   {
+    "id": "s4.5",
+    "screen": "Come, let us now open up this enzyme.",
+    "voice": "Come, let us now open up this enzyme."
+   },
+   {
+    "id": "s5.0",
+    "screen": "In a dam, water comes out through a pipe, and a turbine is fitted at the mouth of the pipe.",
+    "voice": "In a dam, water comes out through a pipe, and a turbine is fitted at the mouth of the pipe."
+   },
+   {
+    "id": "s5.1",
+    "screen": "A similar machine is fitted in the Thylakoid membrane too.",
+    "voice": "A similar machine is fitted in the Thylakoid membrane too."
+   },
+   {
+    "id": "s6.0",
+    "screen": "It is called ATP synthase.",
+    "voice": "It is called ATP synthase."
+   },
+   {
+    "id": "s6.1",
+    "screen": "Synthase means an enzyme that makes something.",
+    "voice": "Synthase means an enzyme that makes something."
+   },
+   {
+    "id": "s6.2",
+    "screen": "So ATP synthase means an enzyme that makes ATP.",
+    "voice": "So ATP synthase means an enzyme that makes ATP."
+   },
+   {
+    "id": "s6.3",
+    "screen": "It has two parts.",
+    "voice": "It has two parts."
+   },
+   {
+    "id": "s6.4",
+    "screen": "The first part is embedded in the membrane and forms a channel across it.",
+    "voice": "The first part is embedded in the membrane and forms a channel across it."
+   },
+   {
+    "id": "s6.5",
+    "screen": "This is called CF₀.",
+    "voice": "This is called C F zero."
+   },
+   {
+    "id": "s7.0",
+    "screen": "The second part projects out of the membrane, towards the stroma.",
+    "voice": "The second part projects out of the membrane, towards the stroma."
+   },
+   {
+    "id": "s7.1",
+    "screen": "This is called CF₁.",
+    "voice": "This is called C F one."
+   },
+   {
+    "id": "s7.2",
+    "screen": "Think of it this way: CF₀ is the pipe, and CF₁ is the turbine fitted at its mouth.",
+    "voice": "Think of it this way, C F zero is the pipe, and C F one is the turbine fitted at its mouth."
+   },
+   {
+    "id": "s8.0",
+    "screen": "H⁺ flow through CF₀ on their own because there are more inside and fewer outside.",
+    "voice": "H plus flow through C F zero on their own because there are more inside and fewer outside."
+   },
+   {
+    "id": "s8.1",
+    "screen": "The protein does not push them, it only provides a path.",
+    "voice": "The protein does not push them, it only provides a path."
+   },
+   {
+    "id": "s9.0",
+    "screen": "Spreading on its own from more to less is called diffusion, as we saw with the fragrance of an incense stick.",
+    "voice": "Spreading on its own from more to less is called diffusion, as we saw with the fragrance of an incense stick."
+   },
+   {
+    "id": "s9.1",
+    "screen": "When this spreading happens through a protein, with its help, it is called facilitated diffusion.",
+    "voice": "When this spreading happens through a protein, with its help, it is called facilitated diffusion."
+   },
+   {
+    "id": "s9.2",
+    "screen": "Facilitated means with help.",
+    "voice": "Facilitated means with help."
+   },
+   {
+    "id": "s10.0",
+    "screen": "So think, in which part will ATP be formed, in the embedded CF₀ or in CF₁ projecting outside?",
+    "voice": "So think, in which part will ATP be formed, in the embedded C F zero or in C F one projecting outside?"
+   },
+   {
+    "id": "s10.1",
+    "screen": "ATP will be formed in CF₁ on the outside.",
+    "voice": "ATP will be formed in C F one on the outside."
+   },
+   {
+    "id": "s10.2",
+    "screen": "That is why the ATP formed is available directly in the stroma.",
+    "voice": "That is why the ATP formed is available directly in the stroma."
+   }
+  ],
+  "labels": [
+   {
+    "from": "Proton gradient",
+    "to": "Proton gradient"
+   },
+   {
+    "from": "ATP",
+    "to": "ATP"
+   },
+   {
+    "from": "Baandh = membrane",
+    "to": "Dam = membrane"
+   },
+   {
+    "from": "Paani = H⁺",
+    "to": "Water = H⁺"
+   },
+   {
+    "from": "Bijli = ATP",
+    "to": "Bijli = ATP"
+   },
+   {
+    "from": "Paani",
+    "to": "Water"
+   },
+   {
+    "from": "Lumen",
+    "to": "Lumen"
+   },
+   {
+    "from": "H⁺",
+    "to": "H⁺"
+   },
+   {
+    "from": "Stroma",
+    "to": "Stroma"
+   },
+   {
+    "from": "Gradient ka tootna",
+    "to": "Breakdown of the gradient"
+   },
+   {
+    "from": "Membrane",
+    "to": "Membrane"
+   },
+   {
+    "from": "Transmembrane channel",
+    "to": "Transmembrane channel"
+   },
+   {
+    "from": "Enzyme",
+    "to": "Enzyme"
+   },
+   {
+    "from": "Pipe = CF₀",
+    "to": "Pipe = CF₀"
+   },
+   {
+    "from": "Turbine = CF₁",
+    "to": "Turbine = CF₁"
+   },
+   {
+    "from": "Thylakoid membrane",
+    "to": "Thylakoid membrane"
+   },
+   {
+    "from": "Machine",
+    "to": "Machine"
+   },
+   {
+    "from": "ATP synthase",
+    "to": "ATP synthase"
+   },
+   {
+    "from": "Channel",
+    "to": "Channel"
+   },
+   {
+    "from": "CF₀",
+    "to": "CF₀"
+   },
+   {
+    "from": "CF₁",
+    "to": "CF₁"
+   },
+   {
+    "from": "CF₀ = pipe",
+    "to": "CF₀ = pipe"
+   },
+   {
+    "from": "CF₁ = turbine",
+    "to": "CF₁ = turbine"
+   },
+   {
+    "from": "Protein",
+    "to": "Protein"
+   },
+   {
+    "from": "Agarbatti",
+    "to": "Incense stick"
+   },
+   {
+    "from": "Diffusion",
+    "to": "Diffusion"
+   },
+   {
+    "from": "Khushboo = H⁺",
+    "to": "Fragrance = H⁺"
+   },
+   {
+    "from": "Khushboo",
+    "to": "Fragrance"
+   },
+   {
+    "from": "Protein ka raasta",
+    "to": "Path through a protein"
+   },
+   {
+    "from": "Facilitated diffusion",
+    "to": "Facilitated diffusion"
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s3.2: the numbers must stay the same as in the Hinglish line (none)",
+    "s6.3: the numbers must stay the same as in the Hinglish line (none)"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": []
+  }
+ ]
+}
