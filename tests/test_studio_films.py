@@ -323,17 +323,27 @@ class LivingFilm(unittest.TestCase):
         """Navin on 11.6.2a (23 November 2026, "steps clear na dikhe ... to kya khichdi pakti hai"): thirteen names stood on
         one line's picture, ATP, NADPH and O2 twice each (the molecule's own tag and a pin at the end of its move). A
         molecule that carries its name gets no second label. Navin on r2 of 11.6.3b (24 November 2026, "labelling bahut
-        jyada kam ho gayi hai"): an earlier line's labels stay on the shot, quieter; eight at most, the oldest leave first."""
+        jyada kam ho gayi hai"): an earlier line's labels stay on the shot, quieter. Rule G2 (Navin, 29 November 2026,
+        demos on 11.6.3 b-s3: "khali gola rakhne ka bhi koi fayda nahi", "ps1 agar structure ke upar chhote akshro mein bana
+        rahe"; "haan yahi matlb tha", "theek laga"): after its line a structure's name stays as small white letters right
+        on the structure, in its short form, with no box, line or ring; a moving thing's name leaves after its line; no
+        limit of eight."""
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         move = page[page.index("function addMove("):page.index("function addGrow(")]
         self.assertIn("m.label&&!tagSays(m.what,m.label)", move)
+        self.assertIn("moving:moverName(m.what,m.label),short:m.ls||''", move)
         self.assertIn("function tagSays(what,label)", page)
-        self.assertIn("const MAX_LABELS=8;", page)
+        self.assertIn("const MAX_LABELS=40;", page)
         add = page[page.index("function addLabel("):page.index("function placeLabels(")]
         self.assertIn("labels.length<=MAX_LABELS", add)
-        self.assertIn("if(!l.math&&l.k<labelRound){l.box.classList.remove('new');l.box.classList.add('old');}", add)
-        self.assertIn("same.box.classList.remove('old')", add)            # a name said again is bright again
-        self.assertIn(".pin.old{", page)
+        self.assertIn("if(l.moving){dropLabel(l);l.gone=true;return;}", add)          # a moving thing's name leaves
+        self.assertIn("l.box.classList.add('old');l.box.textContent=l.short||l.text;", add)
+        self.assertIn("l.lead.classList.add('oldl');l.dot.classList.add('oldd')", add)    # no line, no ring
+        self.assertIn("same.box.classList.remove('old');same.box.textContent=same.text", add)   # said again: whole, bright
+        self.assertIn(".pin.old{background:transparent", page)
+        self.assertIn(".lead.oldl,.dot.oldd{opacity:0!important}", page)
+        place = page[page.index("function placeLabels("):page.index("// --- arrows and effects")]
+        self.assertIn("else if(l.box.classList.contains('old')){l.box.style.left=sx+'%'", place)   # right on its place
         sentence = page[page.index("function sentence(k)"):page.index("function speak(")]
         self.assertLess(sentence.index("labelRound++;retireLabels();"), sentence.index("addLabel(p.t"))
 
@@ -1045,7 +1055,7 @@ class TwoFilmsOf1163b(unittest.TestCase):
         self.assertNotIn("at", said["pins"][1])                  # never said: the player starts it with the line
         self.assertIn("at", said["moves"][0])
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0))", page)
+        self.assertIn("addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||''})", page)
         self.assertIn("born=now+(m.at!=null?m.at*1000:300)", page[page.index("function handOff("):])
 
     def test_the_camera_stays_unless_the_line_brings_something_new(self):
@@ -1056,8 +1066,9 @@ class TwoFilmsOf1163b(unittest.TestCase):
                  {"roman": "Ab H+ chalta hai.", "zoom": z(62, 61, 1.65), "moves": [{"what": "H+"}]},  # a tiny shift: still
                  {"roman": "Ab stroma.", "zoom": z(40, 20, 1.2), "pins": [{"label": "stroma"}]}]
         got = [(c["x"], c["y"], c["scale"]) for c in studio_film.steady_camera(lines)]
-        # (1.6 asked, played at CAM_MAX since Navin's 19:21 note of 24 November 2026)
-        self.assertEqual(got, [(60, 60, studio_film.CAM_MAX)] * 4 + [(40, 20, 1.2)])
+        # (1.6 asked, played at SOFT since rule F1, Navin, 29 November 2026: "halka sa zoom just like adjusting camera
+        # angle", demo f1d passed; at CAM_MAX from 24 November)
+        self.assertEqual(got, [(60, 60, studio_film.SOFT)] * 4 + [(40, 20, studio_film.SOFT)])
         data = studio_film.player_data(film(), images={}, audio={}, chapter="", question=QUESTION)
         self.assertTrue(all(set(s["zoom"]) == {"x", "y", "scale"} for s in data["shots"][0]["sentences"]))
 
@@ -1087,15 +1098,20 @@ class TwoFilmsOf1163b(unittest.TestCase):
 
     def test_the_rest_dims_when_the_camera_closes_in(self):
         """Navin, 23 November 2026: "zoom sahi jagah, roshni sahi jagah"; the ATP synthase demo he passed dimmed all but
-        the part in its close-up. The light is centred on the zoom point and grows with the zoom."""
+        the part in its close-up. Rule F1 (29 November 2026, "3 tez roshni", then "paas hai halka zoom aur roshni wali"):
+        a strong light sits on the place the voice names (the line's light track) and glides to the next one; it no longer
+        follows the zoom point (the old light, centred there and gentle on light pictures, was hardly seen and once lit
+        empty stroma)."""
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         self.assertIn('<div class="spot" id="spot"></div>', page)
         cam = page[page.index("function camStep("):page.index("function toScreen(")]
         self.assertIn("spotlight();", cam)
+        self.assertIn("if(cam.litAt){const c=toScreen(cam.litAt.x,cam.litAt.y);", cam)      # glides to the named place
         spot = page[page.index("function spotlight("):]
-        self.assertIn("Math.min(1,cam.lit)", spot)                               # no dimming on a wide view
-        self.assertIn("lit:s>1.04?1:0", cam_to := page[page.index("function camTo("):page.index("function camStep(")])
-        self.assertIn("'+cam.ox.toFixed(1)+'% '+cam.oy.toFixed(1)+'%", spot)    # centred on the zoom point
+        self.assertIn("Math.min(1,cam.litK||0)", spot)                           # no light on a line naming nothing
+        self.assertIn("'radial-gradient(ellipse 21% 30% at '+cam.lx.toFixed(1)+'% '+cam.ly.toFixed(1)+'%", spot)
+        sentence = page[page.index("function sentence(k)"):page.index("function speak(")]
+        self.assertIn("cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800)", sentence)   # the slight turn goes with it
 
     def test_a_picture_leaves_room_for_the_checklist_and_never_draws_it(self):
         made = film()
@@ -1137,7 +1153,8 @@ class LookWordsAndLabelGaps(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         place = page[page.index("function placeLabels("):page.index("// --- arrows and effects")]
         self.assertIn("fixed=labels.filter(l=>l.box.style.opacity==='1'&&l.math)", place)
-        self.assertIn("[...fixed,...shown.slice(0,i)]", place)
+        self.assertIn("...fixed.map(l=>l.box.getBoundingClientRect())", place)
+        self.assertIn("querySelectorAll('.step')", place)              # G2: small names keep clear of the step numbers
         self.assertIn("for(let pass=0;pass<4;pass++)", place)
 
     def test_a_label_whose_place_left_the_screen_waits(self):
@@ -1145,7 +1162,10 @@ class LookWordsAndLabelGaps(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         place = page[page.index("function placeLabels("):page.index("// --- arrows and effects")]
         self.assertIn("inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5", place)
-        self.assertIn("cam.s>=.98&&inView", place)
+        # rule G4 (Navin, 29 November 2026): a name hides only when its place is off the screen; while the camera turns
+        # slightly the names stay (before, every name hid on any lean)
+        self.assertIn("cam.fade>=.98&&inView", place)
+        self.assertNotIn("cam.s>=.98&&inView", place)
 
     def test_a_move_label_ending_on_a_pin_is_sent_back(self):
         bad = film()
@@ -1629,7 +1649,7 @@ class HybridRemakeOf1163b(unittest.TestCase):
         self.assertLess(studio_film.lightness(uri((10, 40, 50))), 0.2)          # the glossy films' dark teal
         self.assertIsNone(studio_film.lightness(""))
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("dark=sh.light!=null&&sh.light>.55?.24:.62", page)
+        self.assertIn("const dark=.5;", page)       # rule F1's strong light on every picture (29 November 2026)
 
     def test_the_camera_goes_where_the_voice_is(self):
         layers = [{"id": "head", "box": [50, 20, 70, 50]}]
@@ -1647,7 +1667,8 @@ class HybridRemakeOf1163b(unittest.TestCase):
         self.assertLessEqual(len(studio_film.camera_track(line, layers, last=True)), 3)
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         sentence = page[page.index("function sentence(k)"):page.index("function speak(")]
-        self.assertIn("tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k)camTo(c.x,c.y,", sentence)
+        self.assertIn("tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){", sentence)
+        self.assertIn("camTo(c.x,c.y,Math.min(SOFT,Math.max(1,c.scale||1)),c.ms||1200)", sentence)
 
     def test_parts_press_pull_and_grip(self):
         import sys as _sys
@@ -1805,15 +1826,15 @@ class QuestionPauseAndGentleCamera(unittest.TestCase):
         scales = [s["zoom"]["scale"] for shot in data["shots"] for s in shot["sentences"]]
         scales += [c["scale"] for shot in data["shots"] for s in shot["sentences"] for c in s.get("track") or []]
         self.assertTrue(scales)
-        self.assertLessEqual(max(scales), studio_film.CAM_MAX)
+        self.assertLessEqual(max(scales), studio_film.SOFT)
         layers = [{"id": "head", "box": [55, 25, 60, 30]}]                   # a small part: once a 2.0 push-in
         track = studio_film.camera_track({"dur": 5.0, "acts": [{"part": "head", "do": "squeeze", "at": 1.0}],
                                           "moves": [{"what": "H+", "points": [[10, 80], [70, 20]], "at": 2, "ms": 2000}],
                                           "reacts": [{"at": [40, 40], "delay": 3}]}, layers)
         self.assertLessEqual(max(c["scale"] for c in track), studio_film.CAM_MAX)
-        self.assertIn("scale 1.0 to 1.3", studio_film.INSTRUCTIONS)
+        self.assertIn("scale 1.0 to 1.1", studio_film.INSTRUCTIONS)          # rule F1 (29 November 2026)
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("const CAM_MAX=1.3;", page)
+        self.assertIn("const CAM_MAX=1.3,SOFT=1.1;", page)
         self.assertNotIn("Math.min(2.2,", page)
         self.assertIn("camTo(s.dive.x,s.dive.y,2,750)", page)                 # a dive still goes inside
 
@@ -1823,8 +1844,11 @@ class QuestionPauseAndGentleCamera(unittest.TestCase):
         found = studio_voice.gaps([line("Ab sawaal uthta hai ki CF₀ kya karta hai?"), line("Woh H⁺ ko lautata hai."),
                                    line("Ruko, pehle khud socho: kyun?"), line("Isliye."), line("Aakhri.")])
         self.assertEqual(round(found[0] + studio_voice.QUESTION_PAUSE, 2), studio_voice.ASK_PAUSE)
-        self.assertEqual(round(found[2] + studio_voice.THINK_PAUSE, 2), studio_voice.ASK_PAUSE)
-        self.assertEqual(studio_voice.ASK_PAUSE, 1.0)
+        self.assertEqual(round(found[2] + studio_voice.THINK_PAUSE, 2), studio_voice.THINK_ASK_PAUSE)
+        # rule C4 (Navin, 29 November 2026, demos of 1 s and 2 s on 11.6.3 d-s7: "2 second"); rule H3, a think question
+        # ("Ruko, pehle khud socho"), waits three seconds with a "?" and a small clock
+        self.assertEqual(studio_voice.ASK_PAUSE, 2.0)
+        self.assertEqual(studio_voice.THINK_ASK_PAUSE, 3.0)
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         step = page[page.index("function askStep("):page.index("function sentence(")]
         self.assertIn("if(ask&&(ask.si!==si||k!==ask.k))askGone();", step)   # gone as the next line starts
@@ -2109,3 +2133,115 @@ class FilmSaysTheScript(unittest.TestCase):
         self.assertTrue(min(sizes) >= 28 and max(sizes) <= studio_script.FILM_LINES, sizes)
         self.assertEqual([len(f) for f in studio_script._cut(points(60, 5))], [1, 1])  # a long point is a film by itself
         self.assertEqual(studio_script._cut([]), [])
+
+
+class FilmRulesOf29November(unittest.TestCase):
+    """Navin's film rules of 29 November 2026 (docs/roadmap/NIYAM.md), decided on Claude's demos on BIE's own shot 11.6.3
+    b-s3: F1 (a strong light on the part the voice names, the camera only turning slightly; "paas hai halka zoom aur
+    roshni wali") and the director's table ("table theek lagi"), F2, G2 (names stay small on their structures), G4, C4
+    and H3 (question pauses), A6 (a picture seen again keeps its names), English subtitles and full screen."""
+
+    def test_the_light_goes_to_each_place_the_voice_names(self):
+        line = {"dur": 8.0, "pins": [{"t": "PS II", "x": 14, "y": 47, "at": 1.0}, {"t": "PQ", "x": 27, "y": 46, "at": 2.5}],
+                "acts": [{"part": "b6f", "do": "carry", "at": 4.0}], "moves": [], "reacts": []}
+        lights, wide = studio_film.light_track(line, [{"id": "b6f", "box": [35, 30, 45, 60]}])
+        self.assertFalse(wide)
+        self.assertEqual([(l["at"], l["x"], l["y"]) for l in lights], [(1.0, 14.0, 47.0), (2.5, 27.0, 46.0), (4.0, 40.0, 45.0)])
+        asked = studio_film.light_track({"dur": 3.0, "ask": {"q": "?", "x": 60, "y": 40}}, [])[0]
+        self.assertEqual((asked[0]["at"], asked[0]["x"]), (0.15, 60.0))           # a question: on what it asks about
+
+    def test_two_far_places_named_at_once_keep_the_whole_picture(self):
+        """The director's table: two parts far apart or a comparison keep the whole picture and no light (the demo's
+        line 5, "Membrane mein PS II aur PS I baithe hain")."""
+        line = {"dur": 6.0, "pins": [{"t": "PS II P680", "x": 14, "y": 45, "at": 1.0},
+                                     {"t": "PS I P700", "x": 65, "y": 48, "at": 1.0}], "moves": [], "acts": [], "reacts": []}
+        self.assertEqual(studio_film.light_track(line, []), ([], True))
+        data = {"shots": [{"id": "s1", "parts": [], "dive": None, "sentences": [dict(line, text="Dono baithe hain.",
+                 zoom={"x": 14, "y": 45, "scale": 1.3}, track=[{"at": 0.5, "x": 14, "y": 45, "scale": 1.3, "ms": 900}])]}]}
+        done = studio_film.finish_for_player(data)["shots"][0]["sentences"][0]
+        self.assertEqual(done["zoom"], {"x": 50.0, "y": 50.0, "scale": 1.0})
+        self.assertEqual(done["track"], [])
+        self.assertEqual(done["lights"], [])
+
+    def test_a_moving_things_own_name_does_not_take_the_light(self):
+        line = {"dur": 6.0, "pins": [{"t": "PS II", "x": 14, "y": 61, "at": 3.2}], "acts": [], "reacts": [],
+                "moves": [{"what": "H2O", "label": "paani", "points": [[9, 67], [14, 61]], "at": 2.1, "ms": 2200},
+                          {"what": "light", "label": "roshni", "points": [[12, 19], [14, 43]]}]}
+        self.assertEqual([(l["x"], l["y"]) for l in studio_film.light_track(line, [])[0]], [(14.0, 61.0)])
+        named = {"dur": 6.0, "pins": [], "acts": [], "reacts": [],
+                 "moves": [{"what": "e-", "label": "PQ plastoquinone", "points": [[14, 48], [27, 48]], "at": 3.9, "ms": 1300}]}
+        self.assertEqual([(l["x"], l["y"]) for l in studio_film.light_track(named, [])[0]], [(27.0, 48.0)])   # F2: its stop
+        self.assertTrue(studio_film.mover_name("light", "roshni"))
+        self.assertFalse(studio_film.mover_name("e-", "PQ plastoquinone"))
+
+    def test_a_name_keeps_its_short_form(self):
+        self.assertEqual(studio_film.short_name("PQ plastoquinone"), "PQ")
+        self.assertEqual(studio_film.short_name("Fd: ferredoxin"), "Fd")
+        self.assertEqual(studio_film.short_name("PC plastocyanin"), "PC")
+        for whole in ("NADP reductase", "cytochrome b6f", "PS II P680", "Thylakoid membrane", "Lumen high H⁺"):
+            self.assertEqual(studio_film.short_name(whole), whole)
+
+    def test_the_finishing_pass(self):
+        made = film()
+        audio = {(shot["id"], k): {"uri": "data:audio/mpeg;base64,AA", "dur": 3.0}
+                 for shot in made["shots"] for k, _ in enumerate(shot["sentences"])}
+        made["shots"][0]["sentences"][0]["pins"] = [{"label": "PQ plastoquinone", "x": 30, "y": 40}]
+        data = studio_film.player_data(made, images={}, audio=audio, chapter="", question=QUESTION,
+                                       english={("s1", 1): "Here the air rises, cools and rains."})
+        lines = [t for s in data["shots"] for t in s["sentences"]]
+        scales = [t["zoom"]["scale"] for t in lines] + [c["scale"] for t in lines for c in t["track"]]
+        self.assertLessEqual(max(scales), studio_film.SOFT)                     # F1: a slight turn at most
+        self.assertTrue(all("lights" in t for t in lines))
+        self.assertEqual(lines[0]["pins"][0]["s"], "PQ")                        # G2's short form
+        self.assertEqual(lines[1]["en"], "Here the air rises, cools and rains.")  # the English under the film
+        self.assertNotIn("en", lines[0])
+        from bie.brain import studio_voice
+        ask = studio_voice.gaps([{"text": "Kyun?", "dur": 2}, {"text": "Isliye.", "dur": 2}])[0]
+        think = studio_voice.gaps([{"text": "Ruko, pehle khud socho: kyun?", "dur": 2}, {"text": "Isliye.", "dur": 2}])[0]
+        self.assertEqual(round(ask + studio_voice.QUESTION_PAUSE, 2), 2.0)       # C4
+        self.assertEqual(round(think + studio_voice.THINK_PAUSE, 2), 3.0)        # H3
+        self.assertTrue(studio_voice.think_question("Ruko, pehle khud socho: van Helmont ka wazan kahan se aaya?"))
+        self.assertFalse(studio_voice.think_question("Toh ATP bana kaise?"))
+        data2 = studio_film.finish_for_player({"shots": [{"id": "s", "parts": [], "dive": None, "sentences": [
+            {"text": "Ruko, pehle khud socho: kyun?", "dur": 3, "audio": "x"}, {"text": "Isliye.", "dur": 2, "audio": "x"}]}]})
+        self.assertTrue(data2["shots"][0]["sentences"][0]["think"])
+
+    def test_the_player_carries_the_rules(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("const CAM_MAX=1.3,SOFT=1.1;", "cam.tx=cl((50-cam.ox)*.6*f", "'translate('+cam.tx.toFixed(3)+'%,'",
+                       "$('sub').textContent=t.en||t.text", "if(t.think){const clock=el('i','qclock')", ".qclock{",
+                       'id="full"', "requestFullscreen", ".film:fullscreen", "@media (orientation:landscape) and (max-height:540px)",
+                       "screen.orientation.lock('landscape')", "function remember()", "function recall(i)", "recall(i);lastBuilt=i;",
+                       "function moverName(what,label)"):
+            self.assertIn(needed, page)
+        # the think clock runs the whole wait: the silence at the end of the question's own voice and the gap after it
+        from bie.brain import studio_voice
+        self.assertIn(f"const THINK_TAIL={studio_voice.THINK_PAUSE:g};".replace("0.", "."), page)
+        # full screen and a phone held sideways: the controls fade while the film plays, the place tag leaves the subtitle
+        for needed in (".film.calm:fullscreen .ctl{opacity:0;pointer-events:none}", ".film:fullscreen .path{bottom:auto;top:9%}",
+                       "function wake()", "if(playing)r.classList.add('calm')"):
+            self.assertIn(needed, page)
+        camera = page[page.index("function camStep("):page.index("function toScreen(")]
+        self.assertIn("cam.s>1.0001&&cam.s<=CAM_MAX+1e-6", camera)              # a dive goes through its point as before
+        self.assertIn("camTo(s.dive.x,s.dive.y,2,750)", page)
+
+    def test_an_old_film_is_wrapped_again_with_the_rules(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import studio_rewrap
+        made = film()
+        audio = {(shot["id"], k): {"uri": "data:audio/mpeg;base64,AA", "dur": 3.0}
+                 for shot in made["shots"] for k, _ in enumerate(shot["sentences"])}
+        template = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        old = studio_film.html(studio_film.player_data(made, images={}, audio=audio, chapter="", question=QUESTION), template)
+        for shot in studio_rewrap.film_data(old)["shots"]:            # an old page: no light track, a close zoom
+            for t in shot["sentences"]:
+                t.pop("lights", None)
+        record = {"language": "en", "question": {"id": "q01"},
+                  "film": {"shots": [{"id": "s2", "sentences": [{"roman": "Now look at the cut."}, {"roman": "Dry air."}]}]}}
+        page, given = studio_rewrap.rewrap(old, template, english=studio_rewrap.english_lines([record]))
+        data = studio_rewrap.film_data(page)
+        self.assertEqual(given, 2)
+        self.assertEqual(data["shots"][1]["sentences"][0]["en"], "Now look at the cut.")
+        self.assertTrue(all("lights" in t for s in data["shots"] for t in s["sentences"]))
+        with self.assertRaises(ValueError):
+            studio_rewrap.film_data("<html>no film</html>")

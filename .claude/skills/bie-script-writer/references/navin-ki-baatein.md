@@ -96,7 +96,7 @@ each entry says what it replaced. Sources: this repository's `docs/roadmap/STATU
   or two at that moment: c5's "the 3 of 3-PGA is the phosphate's place, the 3 of C₃ counts carbons", why the figure
   writes "glycerate", the book's NADP is NADP⁺ once it has given its electrons, "dark reaction" is not darkness. "C3 ko
   hi aur behtar kar rahe hai yeh exam ki bareek baatein … jodi ja sakti hai maujuda style mein." (N4, tying a film to
-  the chapter's NEET questions, is still to talk through.)
+  the chapter's NEET questions, is decided by the gold standard: see the end of this file.)
 - **C1:** before every machine or meeting of molecules, a short question (as in his film A).
 - **C2:** a question's opening words stay; the answer starts with the question's words, e.g. "Lautne ke liye energy
   isliye nahi lagti kyunki ...".
@@ -119,7 +119,12 @@ each entry says what it replaced. Sources: this repository's `docs/roadmap/STATU
 - **D1-06 (30 Oct):** caution and fact-check lines ("maan lijiye", "illustrative", "the source does not say") never
   reach the learner's screen or voice.
 
-## Still to talk through (not settled yet)
+## Decided last (29 November 2026)
 
-N3 shabdon ka niyam, N4 exam se jod (needs the chapter's NEET questions), N7 prayog ki kahani. Until they are settled,
-write as the gold standard does.
+- **N3 shabdon ka niyam (card, "Haan, pakka"):** everyday words in Hindi; the book's terms stay as they are and are
+  opened, as the gold standard does.
+- **N4 exam se jod and N7 prayog ki kahani:** as the gold standard and the benchmarks do (S-8; k2's 11.2 tells the
+  experiments as a detective's file). Navin: "yeh to script ke niyamo mein taya ho chuke the".
+
+Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
+read it before asking Navin about any rule.

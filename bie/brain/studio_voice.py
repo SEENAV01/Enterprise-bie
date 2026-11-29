@@ -68,10 +68,13 @@ CONVERT_TAU = 0.3         # OpenVoice's strength of the tone change (its default
 REVEAL_PAUSE = 1.0        # before a new idea inside a shot ("Ab dekhte hain ...") and, with the picture's own move, a new shot
 REVEAL_EVERY = 30.0       # seconds of film between two long pauses at most once (teachers: one or two a minute)
 SHOT_WAIT = {"dive": 1.6, "fade": 0.2}   # how long the player itself waits before a new shot's first line (studio_player)
-# a film's question stays on the screen about a second after it is asked, then goes, and the answer starts (Navin, 24
-# November 2026, 19:21: "sawal puchha jaaye, screen par dikhe, ek second ke liye pause ho sawal bolne ke baad, phir gayab
-# ho jaaye"); the question's own pause in its voice counts towards it
-ASK_PAUSE = 1.0
+# a film's question stays on the screen after it is asked, then goes, and the answer starts (Navin, 24 November 2026,
+# 19:21: "sawal puchha jaaye, screen par dikhe, ek second ke liye pause ho sawal bolne ke baad, phir gayab ho jaaye");
+# two seconds since 29 November 2026 (rule C4: demos of one and two seconds on 11.6.3 d-s7, "2 second"). A question the
+# learner is asked to think about first ("Ruko, pehle khud socho: ...?", rule H3) waits three seconds, with a "?" and a
+# small clock on the screen. The question's own pause in its voice counts towards it.
+ASK_PAUSE = 2.0
+THINK_ASK_PAUSE = 3.0
 NEW_IDEA = re.compile(r"^(?:ab\s+(?:dekh|jaan|samajh|samjh|baat|chal|aage|agl|is\b|yeh\b|ye\b)|aaiye|aayiye|chaliye|"
                       r"to\s+ab\b|next\b|now\s+(?:let|we)|let'?s\b)"
                       r"|^(?:अब\s+(?:देख|जान|समझ|बात|चल|आगे|अगल|इस|यह|ये)|आइए|आइये|आईए|चलिए|चलिये|तो\s+अब)", re.I)
@@ -284,6 +287,13 @@ def speed(part: str, base: float | None = None) -> float:
     return round(base * QUESTION_SPEED / SPEED, 3) if part.endswith("?") else base
 
 
+def think_question(text: str) -> bool:
+    """A question the learner is asked to think about first (rule H3): its last question names thinking ("Ruko, pehle
+    khud socho: ...?")."""
+    text = (text or "").strip()
+    return text.endswith("?") and bool(THINK.search(text.rsplit("?", 1)[0].split("?")[-1] + "?"))
+
+
 def gaps(lines: list) -> list:
     """The silence after each line of a film before the next line starts (the player's ``after``), from the lines in
     order: [{"text": the voice line, "dur": seconds, "shot_start": the first line of a shot, "dive": that shot opens by a
@@ -299,8 +309,10 @@ def gaps(lines: list) -> list:
             out.append(0.0)
             continue
         if text.endswith("?"):
-            gap = round(max(0.0, ASK_PAUSE - (THINK_PAUSE if THINK.search(text.rsplit("?", 1)[0].split("?")[-1] + "?")
-                                              else QUESTION_PAUSE)), 2)
+            if think_question(text):
+                gap = round(max(0.0, THINK_ASK_PAUSE - THINK_PAUSE), 2)
+            else:
+                gap = round(max(0.0, ASK_PAUSE - QUESTION_PAUSE), 2)
             if THINK.search(text):                       # a think question's pause is a long one too
                 since = 0.0
         elif nxt.get("shot_start"):

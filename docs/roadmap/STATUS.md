@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 29 November 2026 (film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -938,6 +938,26 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    mark of the real time when it is known and the gap could mislead, and history and economics a thin timeline band.
    Every film rule is now decided (`docs/roadmap/NIYAM.md`). Next: the task card for building them into the film
    engine with tests and a real film.
+   **The film build, in four parts (Navin, 29 November, card "Option 1": start with part 1).** 1 the player
+   (`studio_player.html`, `studio_film.finish_for_player`, `studio_voice`); 2 the director and maker rules and checks
+   (A5 and A7 counts out, E1 path end, E5, E6, E8, D6, F-4 move timing, N5 the book's figure, N6 split screen, N8 time
+   mark, E4 inset, short names from the maker); 3 pixel moves (E2, E3, I2; OpenCV, LaMa, RDKit, licence-checked);
+   4 a real 11.6.3 film on the VM, then k2's 11.10.2 fix, then Chapter 11's films.
+   **Part 1 built (29 November, branch `film-player-niyam`; IMPLEMENTED, offline tests and the old 11.6.3 film wrapped
+   again; INTEGRATED when BIE's next film is made with it):** C4 (2 s after a question) and H3 on screen (3 s, a "?" and a
+   clock that runs the whole wait) in `studio_voice.gaps`; F1 and F2 (a strong light glides to the part the voice names,
+   from the line's pins, parts, reactions and moves timed to their words, and the camera turns only 1.1x toward it,
+   moving the part toward the middle without showing past the picture's edge); F1-T's code part (a line naming two far
+   places at once keeps the whole picture with no light; the director's instructions carry the table); G2 (a name said
+   earlier stays as small white letters on its structure, in its short form; a moving thing's name leaves after its
+   line; no ring, no cap of 8); G4 (names hide only off the screen); A6's memory (a picture's names come back with it
+   after a close-up); F-1 (the line under the film is the English of the same line when BIE's English autodub is given;
+   the voice stays Hinglish); F-2 (a full-screen button, full screen when a phone turns sideways, the subtitle in a dark
+   band, the controls fading while the film plays). `tools/studio_rewrap.py` plays a film BIE made earlier with today's
+   player and rules (no AI call, nothing new drawn or said). On the 11.6.3 film (49 shots, 209 lines): 166 lines get a
+   light, the 51 lines that went past 1.1x now stay at most 1.1x, 11 questions wait 2 s and 3 think questions 3 s with
+   the clock; no page errors in a phone held sideways or a tablet in full screen. Not in part 1: the English lines need
+   the English dub of the 11.6.3 films (VM job, ₹0); N5, N6 and N8 need the maker's data and come with part 2.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

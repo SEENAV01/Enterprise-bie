@@ -3514,3 +3514,24 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Changed in BIE (branch `vm-queue-order`):** `codex_vm.queued` puts a resumed (paused, now due) job after the jobs
   waiting for their first turn.
 - **Measured:** test: with k2 due, the order is kk2, a1, k2; with k2 not due, kk2, a1.
+
+## Entry · the film player to the rules of 29 November 2026 (film build, part 1)
+
+- **Taught by:** Claude's demos on BIE's shot 11.6.3 b-s3 and Navin's verdicts on them. BIE's light was set by the
+  picture's brightness, so on a light picture it was almost invisible; the camera scaled about its point, so a part near
+  the edge stayed at the edge and half its light fell off the frame; the light sat on the camera's point, which once was
+  empty stroma; a line naming two far parts still leaned to one; zoom up to 1.3x lost the whole picture on a road or
+  system ("yha to ek poore system ki baat ho rahi hai ek poora raasta"); names kept in empty rings confused more than
+  they helped; the camera's lean hid every name; the question card went at once.
+- **Changed in BIE (branch `film-player-niyam`):** `studio_film.light_track` and `finish_for_player` (the light's track
+  from pins, parts, reactions and timed moves; the whole picture for two far places; zoom and track at most 1.1x; short
+  names; think questions; `SCALE_STEP`, the least change of zoom that counts as the camera moving, half the 1.1x turn,
+  used by `steady_camera` and `aatma.measures`, which counted from 0.15 when the camera went to 1.3x); `studio_voice` (2 s after a question, 3 s after a think question); `studio_player.html` (the
+  light glides on its own; the camera's pan and edge clamp; old names as small letters on their structures, moving
+  names leave; names hide only off the screen; a picture's names come back after a close-up; the think clock; English
+  line under the film; full screen and sideways layout, controls fading while playing); `tools/studio_rewrap.py`
+  (an earlier film in today's player, nothing new drawn or said).
+- **Measured:** 642 tests pass in every suite that touches the studio (7 new), the passed outputs included. On the 11.6.3 film (49 shots, 209 lines):
+  before, no line had a light of its own and 51 lines went past 1.1x; after, 166 lines have a light that follows the
+  voice and none passes 1.1x; 11 questions wait 2 s, 3 think questions 3 s with the clock. No AI call, ₹0. Quality and
+  first-try pass rate are measured on the next real film (part 4), against 11.6.3's earlier film.
