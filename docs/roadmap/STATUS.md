@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 29 November 2026 (film rules A5, A6, E5, E6, D6 decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 29 November 2026 (film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -898,9 +898,31 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    says a count, the event is seen happening and the beads before and after match. **D6:** the image model never
    paints an inset, a small picture or empty boxes into a picture; BIE lays an inset over it when a line needs one
    (with D8). Found while making the demos: in b-s3 line 8 a move without `at` starts with the line (the electron
-   goes PC → PS I before the voice names PC); every move is to be timed to its word. Next: G2 (labels), the camera
-   and timing rules (C4, F1, F2, G4) with clips, E1, E3, E4, E8, I2, N3–N8; then everything decided into the film
-   engine with tests and a real film.
+   goes PC → PS I before the voice names PC); every move is to be timed to its word. 
+   **More film rules decided (Navin, 29 November, evening, on Claude's demos on the same shot):** **G2:** the names the
+   line says now stand in gold boxes with a line to the place; after its line a structure's name stays for the whole
+   picture as small white letters right on the structure, in its short form (PS II P680 → PS II, given by the maker
+   with each name), with no box, line or ring ("khali gola rakhne ka bhi koi fayda nahi"); a moving thing's name
+   (roshni, paani, H⁺, electron) leaves after its line; a name said again turns gold; code places the small names
+   so that they keep clear of each other and of the step numbers; no limit of 8. **C4:** after a question the card
+   stays two seconds, then goes as the answer starts (tried 1 s and 2 s; "2 second"). **F1:** a strong light on the
+   part the line names, gliding to the next part as the voice names it; on a road or process told step by step the
+   camera only turns slightly toward the named part (1.1x, demo f1d: "paas hai halka zoom aur roshni wali");
+   zooming far is for one part's own working, through the close-up picture of A6 (so A6's ordinary step is the light
+   and the slight turn, not a lean to 1.3x). Found: BIE's light was hardly visible on light pictures (dims only the
+   corners); the camera grew the picture around its point, so a part at the edge stayed at the edge and half its
+   light fell off the frame; the light sat on the camera's point (once on empty stroma); a line naming two far parts
+   still leaned to one. **The director's table (Navin: "table theek lagi"):** a road or process step by step: 1.1x
+   and light; meeting a whole system or the closing recap: the whole picture, light step by step on a recap; two far
+   parts or a comparison: the whole picture, no light; one part's inner working: the close-up picture with the light
+   on that part; a question: camera still, light on the part asked about, two seconds. The choice is made by code from
+   each line's role (the writer's fact, ask, picture ...) and the parts it names, not left to the AI. **Subtitles:**
+   the voice stays Hinglish; the line under the film is the English of the same line (technical words as they are),
+   only English, made by BIE's autodub (`studio_dub.py`) on the plan, ₹0. **Full screen:** the player gets a
+   full-screen button and goes full screen when a phone or tablet turns sideways, the subtitle in a dark band under
+   the picture (iPhone Safari does not allow a page full screen; there the film fills the page). Next: F2 and G4
+   (largely answered by F1 and G2), E1, E3, E4, E8, I2, N3–N8; then everything decided into the film engine with
+   tests and a real film.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
