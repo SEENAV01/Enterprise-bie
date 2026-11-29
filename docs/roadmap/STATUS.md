@@ -932,7 +932,12 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    layout and labels) and fits it into the film where it suits, for a while in a side panel or in the recap, with no
    line spoken about it; the notes carry it too, explained and joined to the photoreal picture (Claude had shown BIE's
    glossy b-s3 beside the book's Figure 11.7: the same thing, wholly different in shape, colour, places and labels).
-   Open film rules: N6, N8. Next: everything decided into the film engine with tests and a real film.
+   **N6 and N8 decided (Navin, 29 November, 23:26 and 23:34):** a comparison splits the screen into two like frames,
+   each named difference lighting on both sides, a small table at the end (the same split screen carries N5: the photoreal
+   picture beside BIE's drawing of the book's figure); a process shown far slower or faster than real gets a small corner
+   mark of the real time when it is known and the gap could mislead, and history and economics a thin timeline band.
+   Every film rule is now decided (`docs/roadmap/NIYAM.md`). Next: the task card for building them into the film
+   engine with tests and a real film.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
