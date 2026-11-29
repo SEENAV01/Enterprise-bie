@@ -86,8 +86,8 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | F-3 | Black shots: a missing picture is asked for up to three times; still missing, the film names it first among its problems | TAY (in code: `vm_studio.draw`, `studio_film.missing_pictures`) | 28 Nov |
 | F-4 | Every move timed to its word (found: a move without `at` started with its line) | TAY (fix with the film build) | found 29 Nov |
 | N5 | Exam wala diagram: the book's figure (a simple 2D diagram) is drawn by BIE itself in the book's layout and labels, and fitted into the film where it suits, for a while in a side panel or in the recap; no line is spoken about it (no "kitab mein aise bana hai"); the notes carry it too, drawn by BIE, explained, and joined to the photoreal picture | TAY | Navin, 29 Nov: "kitab ke figure two d simple diagram hai inhe khud bnake film mein sahuliyat ke hisab se fit kar sakte hai kuchh der ke liye side pan par ya recap mein" |
-| N6 | Tulna ka scene (side by side comparison) | BAAKI | |
-| N8 | Samay ka paimana (time scale) | BAAKI | |
+| N6 | Tulna ka scene: when the script compares two things (cyclic and non-cyclic, C₃ and C₄), the screen splits in two with the same frame on both sides; as the script names each difference, that part lights on both sides together; at the end a small table of the differences, for the recap and the notes. The same split screen serves N5: the photoreal picture on one side, BIE's drawing of the book's figure on the other, a named part lighting on both | TAY | Navin, 29 Nov: "N6 pakka karo aur yeh to hum pichhle diagram wale niyam ke liye bhi use kar sakte hain" |
+| N8 | Samay ka paimana: when a process is shown far slower or faster than it really is, a small corner mark gives the real time ("asli mein: 1 second ka hazaarvan hissa", "asli mein: kai hafte"), only when the real time is known and the gap could mislead, never on every shot; history and economics get a thin timeline band of years; the script is unchanged (B8), and a line that says a time brings its mark | TAY | Navin, 29 Nov: "haan tumhare sujhav ke according shi matlb" |
 
 ## 3. Demo verdicts (learning track, not BIE output)
 
