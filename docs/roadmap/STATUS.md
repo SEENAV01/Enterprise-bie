@@ -928,8 +928,11 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    (Navin: "yeh to script ke niyamo mein taya ho chuke the"). Claude had asked N3, N4 and N7 again as film rules, from
    the 28 November film page, without checking the writer's rules; so every rule now stands in one list,
    `docs/roadmap/NIYAM.md` (state, how decided, Navin's words), read before asking Navin about any rule (CLAUDE.md).
-   Open film rules: N5, N6, N8 (Navin: "is par to baad mein baat karunga"). Next: everything decided into the film
-   engine with tests and a real film.
+   **N5 decided (Navin, 29 November, 23:19):** BIE draws the book's figure itself (a simple 2D diagram in the book's
+   layout and labels) and fits it into the film where it suits, for a while in a side panel or in the recap, with no
+   line spoken about it; the notes carry it too, explained and joined to the photoreal picture (Claude had shown BIE's
+   glossy b-s3 beside the book's Figure 11.7: the same thing, wholly different in shape, colour, places and labels).
+   Open film rules: N6, N8. Next: everything decided into the film engine with tests and a real film.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

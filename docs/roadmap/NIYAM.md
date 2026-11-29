@@ -85,7 +85,7 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | F-2 | Full screen: a full-screen button, full screen when a phone or tablet turns sideways, the subtitle in a dark band under the picture (iPhone Safari fills the page instead) | TAY | 29 Nov |
 | F-3 | Black shots: a missing picture is asked for up to three times; still missing, the film names it first among its problems | TAY (in code: `vm_studio.draw`, `studio_film.missing_pictures`) | 28 Nov |
 | F-4 | Every move timed to its word (found: a move without `at` started with its line) | TAY (fix with the film build) | found 29 Nov |
-| N5 | Exam wala diagram | BAAKI | Navin, 29 Nov: "is par to baad mein baat karunga" |
+| N5 | Exam wala diagram: the book's figure (a simple 2D diagram) is drawn by BIE itself in the book's layout and labels, and fitted into the film where it suits, for a while in a side panel or in the recap; no line is spoken about it (no "kitab mein aise bana hai"); the notes carry it too, drawn by BIE, explained, and joined to the photoreal picture | TAY | Navin, 29 Nov: "kitab ke figure two d simple diagram hai inhe khud bnake film mein sahuliyat ke hisab se fit kar sakte hai kuchh der ke liye side pan par ya recap mein" |
 | N6 | Tulna ka scene (side by side comparison) | BAAKI | |
 | N8 | Samay ka paimana (time scale) | BAAKI | |
 
