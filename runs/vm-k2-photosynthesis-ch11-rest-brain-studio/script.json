@@ -22731,60 +22731,432 @@
   },
   {
    "section": "recap",
-   "goal": "Ab poore photosynthetic system mein light ki energy, water ke electrons aur CO₂ ke carbon ko jodkar dekhenge ki plant food kaise banata hai.",
+   "title": "Poore chapter ki tasveer (summary)",
+   "goal": "Roshni membranes par pakdi jaati hai, aur CO₂ ka carbon stroma mein sugar banta hai; toh roshni ki taakat us carbon tak pahunchti kaise hai?",
+   "misaal": "rasoi ke do kamre: patti paudhe ki rasoi (chapter ki shuruaat wali tasveer); aag wala kamra = thylakoid ki membranes, jahan roshni pakdi jaati hai; handi wala kamra = stroma, jahan CO₂ ka carbon sugar banta hai; angaaron ka tasla = ATP (taakat); bhara thaila = NADPH (paani se nikle electron); khaali tasla aur khaali thaila laut kar = ADP + Pi aur NADP⁺, jo aag wale kamre mein phir bharte hain; kachcha saamaan = CO₂ aur paani; pakwaan = sugar; dhuan ki jagah = oxygen",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p021-i2",
+     "kind": "book",
+     "term": "photosynthesis",
+     "fact": "Hare paudhe photosynthesis se apna khana khud banate hain."
+    },
+    {
+     "id": "f2",
+     "item": "p021-i2",
+     "kind": "book",
+     "term": "stomata",
+     "fact": "Is kaam mein hawa ki CO₂ pattiyon mein stomata ke raaste andar aati hai."
+    },
+    {
+     "id": "f3",
+     "item": "p021-i2",
+     "kind": "book",
+     "term": "carbohydrates",
+     "fact": "Yahi CO₂ carbohydrates banane mein lagti hai, khaas kar glucose aur starch."
+    },
+    {
+     "id": "f4",
+     "item": "p021-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Photosynthesis sirf paudhe ke hare hisson mein hota hai, aur unme bhi zyadatar pattiyon mein."
+    },
+    {
+     "id": "f5",
+     "item": "p021-i3",
+     "kind": "book",
+     "term": "mesophyll",
+     "fact": "Patti ke mesophyll cells mein bahut saare chloroplasts hote hain, jo CO₂ fixation ke zimmedar hain."
+    },
+    {
+     "id": "f6",
+     "item": "p021-i3",
+     "kind": "book",
+     "term": "stroma",
+     "fact": "Chloroplast ki membranes par light reaction hoti hai, aur biosynthetic, carbon jodne wala raasta stroma mein chalta hai."
+    },
+    {
+     "id": "f7",
+     "item": "p021-i4",
+     "kind": "book",
+     "term": "carbon fixing reactions",
+     "fact": "Photosynthesis ke do stages hain: light reaction aur carbon fixing reactions."
+    },
+    {
+     "id": "f8",
+     "item": "p021-i5",
+     "kind": "book",
+     "term": "antenna",
+     "fact": "Light reaction mein light energy antenna ke pigments sokhte hain."
+    },
+    {
+     "id": "f9",
+     "item": "p021-i5",
+     "kind": "book",
+     "term": "reaction centre chlorophylls",
+     "fact": "Antenna yeh energy khaas chlorophyll a molecules tak simat kar bhejti hai, jinhe reaction centre chlorophylls kehte hain."
+    },
+    {
+     "id": "f10",
+     "item": "p021-i6",
+     "kind": "book",
+     "term": "photosystems",
+     "fact": "Photosystems do hain: PS I aur PS II."
+    },
+    {
+     "id": "f11",
+     "item": "p021-i6",
+     "kind": "book",
+     "term": "P700",
+     "fact": "PS I ke reaction centre par 700 nm sokhne wala chlorophyll a, P700, hai."
+    },
+    {
+     "id": "f12",
+     "item": "p021-i6",
+     "kind": "book",
+     "term": "P680",
+     "fact": "PS II ke reaction centre par P680 hai, jo 680 nm ki laal roshni sokhta hai."
+    },
+    {
+     "id": "f13",
+     "item": "p021-i7",
+     "kind": "book",
+     "term": "excited",
+     "fact": "Roshni sokhne ke baad electron excite hote hain, PS II aur PS I se hokar aakhir mein NADP⁺ tak jaate hain, aur NADPH banta hai."
+    },
+    {
+     "id": "f14",
+     "item": "p021-i8",
+     "kind": "book",
+     "term": "proton gradient",
+     "fact": "Is dauraan thylakoid ki membrane ke aar-paar proton gradient banta hai."
+    },
+    {
+     "id": "f15",
+     "item": "p021-i8",
+     "kind": "book",
+     "term": "F₀",
+     "fact": "ATPase enzyme ke F₀ hisse se H⁺ ke behne par gradient tootta hai, aur isse ATP banane bhar ki energy nikalti hai."
+    },
+    {
+     "id": "f16",
+     "item": "p021-i9",
+     "kind": "book",
+     "term": "Splitting of water",
+     "fact": "Paani ke molecules ka tootna PS II ke saath juda hai; isse O₂ aur protons nikalte hain, aur electron PS II ko milte hain."
+    },
+    {
+     "id": "f17",
+     "item": "p021-i10",
+     "kind": "book",
+     "term": "RuBisCO",
+     "fact": "Carbon fixation ke chakkar mein RuBisCO enzyme CO₂ ko paanch carbon wale RuBP se jodta hai, aur teen carbon wale 2 PGA bante hain."
+    },
+    {
+     "id": "f18",
+     "item": "p021-i10",
+     "kind": "book",
+     "term": "regenerated",
+     "fact": "Calvin cycle PGA ko sugar banata hai aur RuBP phir se ban jaata hai; isme light reaction ke bane ATP aur NADPH kharch hote hain."
+    },
+    {
+     "id": "f19",
+     "item": "p021-i11",
+     "kind": "book",
+     "term": "photorespiration",
+     "fact": "RuBisCO C₃ paudhon mein ek bekaar oxygenation reaction bhi karata hai: photorespiration."
+    },
+    {
+     "id": "f20",
+     "item": "p021-i12",
+     "kind": "book",
+     "term": "C₄ pathway",
+     "fact": "Kuch tropical paudhon mein C₄ pathway hota hai: mesophyll mein CO₂ fixation ka pehla product 4 carbon wala hota hai."
+    },
+    {
+     "id": "f21",
+     "item": "p021-i12",
+     "kind": "book",
+     "term": "bundle sheath cells",
+     "fact": "In paudhon ke bundle sheath cells mein carbohydrates banane ke liye Calvin pathway chalta hai."
+    },
+    {
+     "id": "f22",
+     "item": "p021-i8",
+     "kind": "word",
+     "term": "F₀",
+     "fact": "F₀: ATPase, yaani ATP synthase, ka membrane mein dhansa hissa, jo H⁺ ki nali hai; chloroplast mein ise CF₀ kehte hain (C = chloroplast)."
+    },
+    {
+     "id": "f23",
+     "item": "p021-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "Stomata (shuruaat): patti ke chhote darwaze; do guard cells inhe kholte aur band karte hain."
+    },
+    {
+     "id": "f24",
+     "item": "p021-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Dono stages ka rishta (11.3, 11.7): carbon fixing reactions ko dark reaction bhi kehte hain, par unhe andhera nahi chahiye; woh light reaction ke ATP aur NADPH par chalti hain."
+    },
+    {
+     "id": "f25",
+     "item": "p021-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Sahayak pigments (11.4): chlorophyll b aur carotenoids doosre rangon ki roshni pakad kar energy chlorophyll a tak pahunchate hain."
+    },
+    {
+     "id": "f26",
+     "item": "p021-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "PS I aur PS II (11.5): number khoj ke kram se; kaam mein PS II pehle; P700 aur P680 dono chlorophyll a; P = pigment, number = sokhne ki choti nm mein."
+    },
+    {
+     "id": "f27",
+     "item": "p021-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Electron ka raasta (11.6, 11.6.2): PS II, carriers ki kadi, PS I, NADP⁺; non-cyclic mein ATP, NADPH aur O₂; cyclic mein sirf PS I aur sirf ATP; electron kharch nahi hota."
+    },
+    {
+     "id": "f28",
+     "item": "p021-i9",
+     "kind": "base",
+     "term": "",
+     "fact": "O₂ ka srot (11.2): 1941 ke oxygen-18 wale prayog ne dikhaya ki nikalne wali O₂ paani se aati hai, CO₂ se nahi."
+    },
+    {
+     "id": "f29",
+     "item": "p021-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "H⁺ ke teen kaam (11.6.3): paani ke tootne se lumen mein H⁺; PQ stroma ke H⁺ lumen mein bharta; NADPH banne mein stroma ke H⁺ kharch; CF₀ se lautna, CF₁ par ATP."
+    },
+    {
+     "id": "f30",
+     "item": "p021-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Calvin cycle ki ginti (11.7.2): har CO₂ par 3 ATP aur 2 NADPH; ek glucose par 6 chakkar, 18 ATP aur 12 NADPH; ATP ki zyada maang shayad cyclic raasta poori karta hai."
+    },
+    {
+     "id": "f31",
+     "item": "p021-i11",
+     "kind": "base",
+     "term": "",
+     "fact": "Photorespiration (11.9): RuBP + O₂ se ek PGA aur do carbon wala phosphoglycolate; use bachane mein ATP kharch, pakda carbon CO₂ ban kar nikalta; na sugar, na ATP, na NADPH."
+    },
+    {
+     "id": "f32",
+     "item": "p021-i12",
+     "kind": "base",
+     "term": "",
+     "fact": "C₄ raasta (11.8, 11.9): mesophyll mein PEP (3 carbon) + CO₂ se OAA (4 carbon); C₄ acid bundle sheath mein CO₂ chhodta; RuBisCO ke paas CO₂ ka dher, photorespiration na ke barabar; har CO₂ par 2 ATP zyada."
+    },
+    {
+     "id": "f33",
+     "item": "p021-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Ginti ke niyam (11.2, 11.6, 11.6.1): 6CO₂ + 12H₂O se C₆H₁₂O₆ + 6H₂O + 6O₂; 2H₂O se 4H⁺, O₂ aur 4 electron; har NADPH do electron leta; har electron ko do photon (PS II aur PS I)."
+    },
+    {
+     "id": "f34",
+     "item": "p021-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kai chhapon mein is line mein biosynthetic ki jagah chemosynthetic chhapa hai; chemosynthesis mein kuch bacteria roshni ke bina chemical reactions ki energy se khana banate hain."
+    },
+    {
+     "id": "f35",
+     "item": "p021-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kai chhapon mein NADP⁺ aur NADPH ki jagah NAD aur NADH chhapa hai; NADPH ke naam ka P ek phosphate hai, aur NADH respiration mein kaam aata hai."
+    },
+    {
+     "id": "f36",
+     "item": "p021-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "ATPase yahan ATP synthase hi hai; chloroplast mein yeh ATP banata hai."
+    },
+    {
+     "id": "f37",
+     "item": "p021-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Calvin cycle ruke toh khaali NADP⁺ aur ADP membrane par nahi lautte, aur light reaction ki kadi bhi jam ho jaati hai; dono stages ek hi chakkar hain."
+    },
+    {
+     "id": "f38",
+     "item": "p021-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek glucose ka poora hisaab: 6 CO₂, 6 chakkar, 18 ATP, 12 NADPH, 24 electron, 12 paani, 6 O₂, aur kam se kam 48 photon."
+    },
+    {
+     "id": "f39",
+     "item": "p021-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Tracer ki paheli: oxygen-18 wale paani ka nishaan bahar nikalti O₂ mein milta hai; carbon-14 wali CO₂ ka nishaan pehle PGA mein, phir sugar aur starch mein; O₂ mein carbon hota hi nahi."
+    },
+    {
+     "id": "f40",
+     "item": "p021-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Rasoi ke do kamre ki misaal: aag wala kamra membranes, handi wala kamra stroma; angaaron ka tasla ATP, bhara thaila NADPH; khaali tasla aur thaila laut kar phir bharte hain."
+    },
+    {
+     "id": "f41",
+     "item": "p021-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Makka aur ganna C₄ paudhe hain; gine-chune bundle sheath cells ke saath bhi bahut maal banate hain."
+    },
+    {
+     "id": "f42",
+     "item": "p021-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ped ka wazan zyadatar hawa ki CO₂ se aata hai: sugar ka carbon aur uski oxygen CO₂ se, hydrogen paani se; nikalti O₂ paani se aati hai."
+    }
+   ],
    "points": [
     {
      "id": "recap-k1",
      "kind": "overview",
-     "teaches": [
-      "p021-i2"
-     ],
+     "teaches": [],
      "recalls": [
-      "0-k17",
-      "11.2-k14",
-      "11.10.4-k2"
+      "11.10.4-k3",
+      "11.10.4-k8",
+      "0-k20"
      ],
      "says": [
-      "Ab poore photosynthetic system mein light ki energy, water ke electrons aur CO₂ ke carbon ko jodkar dekhenge ki plant food kaise banata hai.",
-      "Is connected picture mein chaar dhaage follow karenge: energy, electrons, protons aur carbon.",
-      "Atmospheric CO₂ stomata se leaf mein aati hai, aur uska carbon photosynthesis se carbohydrates, jaise glucose aur starch, ke account mein pahunchta hai.",
-      "Carbon aur energy ke sources alag kyun rakhenge?",
-      "Dekho, CO₂ carbon material deti hai aur sunlight energy deti hai; light khud food ke carbon atoms nahi banati."
+      "Pichhli baar humne dekha ki paani ki kami patti ka kaam do raaston se rokti hai.",
+      "Ek raasta band stomata ka hai, jisse CO₂ andar nahi aa paati. Doosra raasta murjhaayi patti ka hai, jiski sateh aur andar ka kaam ghat jaata hai.",
+      "Yaad rakhein: paani ka asar zyada paudhe ke haal ke zariye aata hai, seedhe reaction par kam.",
+      "Ab tak humne roshni, CO₂, garmi aur paani ko ek-ek karke parkha. Usse pehle photosynthesis ka har kadam bhi alag-alag dekha.",
+      "Aage hum dekhenge ki chapter ki saari baatein ek patti ke andar ek hi kahani ki kadiyan kaise banti hain.",
+      "Iske liye chapter ki shuruaat wali tasveer yaad karo: humne patti ko paudhe ki rasoi kaha tha.",
+      "Usme kachcha saamaan tha CO₂ aur paani, aag thi sooraj ki roshni, aur pakwaan tha sugar.",
+      "Ghar ki rasoi mein aag seedhe handi ke neeche jalti hai, aur garmi turant khane tak pahunch jaati hai.",
+      "Par dekho, patti ki rasoi mein aag aur handi ek jagah nahi hain.",
+      "Roshni membranes par pakdi jaati hai, aur CO₂ ka carbon stroma mein sugar banta hai; toh roshni ki taakat us carbon tak pahunchti kaise hai?",
+      "Roshni ki taakat carbon tak kaise pahunchti hai, iska jawab hum chaar musafiron ke safar mein dhoondhenge.",
+      "Pehla musafir roshni ki energy hai, doosra paani ka electron, teesra H⁺, aur chautha hawa ka carbon.",
+      "Har musafir ke saath hum chalenge: woh kahan se aata hai, kahan rukta hai, aur kahan kaam aata hai.",
+      "Aur aakhir mein chapter ka sabse pehla sawaal bhi laut kar aayega, is baar poore jawab ke saath."
      ],
-     "screen": "Sunlit leaf ka realistic close-up; stomatal pore se ek marked CO₂ carbon andar aata hai, aur sunlight ka separate energy arrow leaf par padta hai.",
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "known",
+      "picture",
+      "picture",
+      "plain",
+      "ask",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Pichhli baat ek nazar mein: band stomata par ruka CO₂ ka teer, aur murjhaayi patti; parchi 'Yaad rakhein: paani ka asar paudhe ke haal ke zariye'. Phir roshni, CO₂, thermometer aur paani ki boond ke chaar chhote nishaan, unke peeche photosynthesis ke kadam ek kadi mein. Shuruaat wali rasoi laut kar aati: kachcha saamaan CO₂ aur paani, choolhe ki aag sooraj, pakwaan sugar. Ghar ki rasoi mein aag seedhe handi ke neeche; phir patti ki rasoi mein aag aur handi do alag kamron mein. Sawaal ka dabba: roshni membranes par, carbon stroma mein, taakat kaise pahunchi? Aakhir mein chaar musafir ek line mein: roshni ki energy (peela), electron (neela), H⁺ (laal), carbon (kaala).",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Recap 11.10.4 se (paani ki kami ke do raaste; aakhir ka khula sawaal: saare tukde ek patti mein kaise judte hain) yahan aaj ka sawaal bana; rasoi ki tasveer chapter ki shuruaat (0-k20) se; chaar musafiron ka dhaancha (energy, electron, H⁺, carbon) teacher ki taraf se.",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f40"
+     ]
     },
     {
      "id": "recap-k2",
      "kind": "summary",
      "teaches": [
+      "p021-i2",
       "p021-i3",
       "p021-i4"
      ],
      "recalls": [
-      "11.3-k2",
+      "0-k2",
       "11.3-k5",
-      "11.3-k6",
-      "11.7-k4"
+      "11.3-k7",
+      "11.3-k10"
      ],
      "says": [
-      "Ab isi leaf se mesophyll cell aur uske numerous chloroplasts tak zoom karke dono working regions jodo.",
-      "Photosynthesis mainly leaves mein, aur doosre chlorophyll-containing green parts mein bhi hoti hai.",
-      "Chloroplast ki thylakoid membranes light reactions sambhaalti hain, jabki stroma biosynthetic carbon-fixing reactions ka working region hai.",
-      "Carbon fixing reactions wahi reactions hain jo CO₂ ke carbon ko organic compounds mein incorporate karti hain.",
-      "Dono stages alag hote hue independent kyun nahi hain?",
-      "Dekho, membrane reactions ATP aur NADPH supply karti hain, aur stromal reactions in supplies ko carbon assimilation mein use karti hain; dark naam darkness ki requirement nahi batata."
+      "Chalo, pehle is rasoi ka naksha pakka kar lete hain, bahar se andar ki taraf.",
+      "Hare paudhe apna khana khud banate hain, aur is kaam ko hum photosynthesis kehte hain.",
+      "Toh paudhe ke khane ka carbon aakhir aata kahan se hai?",
+      "Paudhe ke khane ka carbon hawa ki CO₂ se aata hai, jo pattiyon mein stomata ke raaste andar aati hai.",
+      "Yaad karo, stomata patti ke chhote darwaze hain, jinhe do guard cells kholte aur band karte hain.",
+      "Andar aakar yahi CO₂ carbohydrates banane mein lagti hai, khaas kar glucose aur starch.",
+      "Glucose woh sugar hai jo turant kaam aati hai. Starch uska jama kiya hua roop hai, jaise aalu mein bhara starch.",
+      "Yaad rakho, photosynthesis sirf paudhe ke hare hisson mein hota hai, aur unme bhi zyadatar pattiyon mein.",
+      "Patti ke andar mesophyll cells mein bahut saare chloroplast hote hain.",
+      "Hawa ka carbon pakad kar jodna, yaani CO₂ fixation, inhi chloroplasts ki zimmedari hai.",
+      "Ab ek chloroplast ke andar chalo. Uski membranes par light reaction hoti hai.",
+      "Membranes ke chaaron taraf bhare tarl hisse, yaani stroma, mein biosynthetic raasta chalta hai, jo carbon jodta hai.",
+      "Gaur karo, kahin-kahin yahan biosynthetic ki jagah chemosynthetic chhapa milta hai, par yeh chook hai.",
+      "Chemosynthesis mein kuch bacteria roshni ke bina, chemical reactions ki energy se khana banate hain. Chloroplast ka stroma aisa nahi karta.",
+      "Isliye photosynthesis ke do stages hain: light reaction aur carbon fixing reactions.",
+      "Carbon fixing reactions ko dark reaction bhi kehte hain, par unhe andhera nahi chahiye. Woh roshni wale kaam ke bharose chalti hain.",
+      "Yaad karo, isi jodi ko humne cheeni mill ka bijlighar aur uska kaam wala floor kaha tha.",
+      "Rasoi ki zubaan mein, membranes aag wala kamra hain, aur stroma handi wala kamra.",
+      "Dono kamre ek hi chloroplast mein hain, par alag-alag. Isi doori ko paar karna aaj ka sawaal hai."
      ],
-     "screen": "Ussi leaf se mesophyll aur realistic chloroplast cutaway tak zoom; internal membranes aur surrounding stroma ke do clear working regions, unke beech ATP–NADPH supply arrows.",
+     "roles": [
+      "link",
+      "fact",
+      "ask",
+      "answer",
+      "known",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "fact",
+      "known",
+      "picture",
+      "picture",
+      "plain"
+     ],
+     "screen": "Hara paudha, dhoop mein; label 'photosynthesis: apna khana khud'. Sawaal 'khane ka carbon kahan se?'; hawa se CO₂ ke moti patti ki sateh par stomata (do guard cells) se andar. Patti mein CO₂ se glucose ke moti aur starch ke daane; bagal mein aalu ka kata hissa, starch bhara. Paudhe ke hare hisse roshan, pattiyan sabse zyada. Patti ka kata hissa: mesophyll cells mein bahut saare chloroplast; label 'CO₂ fixation'. Ek chloroplast ke andar zoom: membranes par 'light reaction', aas-paas ke tarl stroma mein 'biosynthetic, carbon jodne wala raasta'. Chhota exam card: 'chemosynthetic chook hai, biosynthetic sahi'; bagal mein bina roshni chemical energy se kaam karte bacteria. Do khaane: light reaction | carbon fixing reactions; parchi 'dark reaction = andhera nahi'. Kone mein cheeni mill ka bijlighar aur floor, phir wahi chloroplast rasoi ke do kamron jaisa: aag wala kamra membranes, handi wala kamra stroma; beech ki doori par '?'.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Stomata aur guard cells shuruaat (0-k2) se; jagahein 11.3 se; dark reaction ka naam aur andhera 11.3 se; exam ki baareek baat: is summary line mein chhapa 'chemosynthetic' chook hai, sahi 'biosynthetic' (chemosynthesis kuch bacteria ka roshni ke bina chemical energy se khana banana hai, teacher ki taraf se); cheeni mill 11.3 ki misaal.",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f23",
+      "f24",
+      "f34",
+      "f40"
+     ]
     },
     {
      "id": "recap-k3",
@@ -22794,51 +23166,141 @@
       "p021-i6"
      ],
      "recalls": [
+      "11.4-k10",
       "11.5-k3",
-      "11.5-k5",
-      "11.5-k7"
+      "11.5-k4",
+      "11.5-k5"
      ],
      "says": [
-      "Ab membrane ke photosystem mein antenna pigments se absorbed light ki excitation energy reaction-centre chlorophyll a tak pahunchti hai.",
-      "Reaction centre chlorophylls wahi special chlorophyll a sites hain jo excitation ko electron donation se jodti hain.",
-      "PS I ka centre P700, 700 nm par, aur PS II ka centre P680, 680 nm red light par characteristic absorption dikhata hai.",
-      "Kya antenna se centre tak energy transfer aur centre se acceptor tak electron transfer same event hain?",
-      "Dekho, antenna excitation energy funnel karti hai, jabki reaction centre electron donate karta hai; collection aur photochemical conversion complementary jobs hain.",
-      "I aur II discovery ke names hain, electron flow ka order nahi."
+      "Ab pehle musafir ke saath chalo, roshni ki energy ke saath.",
+      "Yaad karo, roshni sabse pehle membranes mein baithe pigments par padti hai.",
+      "Light reaction mein yeh light energy antenna ke pigments sokhte hain.",
+      "Antenna sokhi hui energy ko ek khaas chlorophyll a molecule ki taraf simat kar bhej deti hai.",
+      "Aise khaas chlorophyll a molecules ko reaction centre chlorophylls kehte hain.",
+      "Bilkul aatishi sheeshe ki tarah: poore chehre par padi dhoop ek chamakte bindu par jama ho jaati hai.",
+      "Gaur karo, antenna mein bhi chlorophyll a hota hai. Bas sainkdon mein se ek hi molecule reaction centre banta hai.",
+      "Aur Ganga ki sahayak nadiyaan yaad karo: chlorophyll b aur carotenoids apni pakdi energy Ganga, yaani chlorophyll a, tak pahunchate hain.",
+      "Toh socho, agar kisi patti mein chlorophyll b bahut ho, par chlorophyll a bilkul na ho, toh kya woh khana bana paayegi?",
+      "Aisi patti khana nahi bana paayegi, kyunki reaction centre ka kaam sirf chlorophyll a karta hai. Sahayak pigments ko apni energy dene ki jagah hi nahi milegi.",
+      "Phir patti mein chlorophyll b aur doosre sahayak pigment kyun hain?",
+      "Sahayak pigment isliye hain, kyunki woh un rangon ki roshni pakadte hain, jinhe chlorophyll a kam pakadta hai.",
+      "Ab dono photosystems ko pehchano: PS I aur PS II.",
+      "PS I ke reaction centre par P700 molecule hai, jo 700 nm ki roshni sabse achhi sokhta hai.",
+      "PS II ke reaction centre par P680 hai, jo 680 nm ki laal roshni sokhta hai.",
+      "P ka matlab pigment hai, aur number batata hai ki uski sokhne ki choti kis lehar par hai.",
+      "Exam ki ek baareek baat: P700 aur P680 dono chlorophyll a hi hain. Aas-paas ke protein unki choti thoda khiska dete hain.",
+      "Aur number khoj ke kram se hain. PS I pehle khoja gaya, par kaam mein PS II pehle aata hai.",
+      "Toh pehle musafir ka pehla padaav aa gaya: roshni ki energy reaction centre tak pahunch gayi."
      ],
-     "screen": "Ussi chloroplast ki thylakoid membrane par photosystem enlarge ho; antenna se energy flashes centre tak converge hon, phir P680–PS II aur P700–PS I ki wavelength pairings dikhein.",
+     "roles": [
+      "link",
+      "known",
+      "fact",
+      "fact",
+      "fact",
+      "picture",
+      "plain",
+      "picture",
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Peela musafir 'roshni ki energy' membrane ke pigments par padta. Photosystem ka ghera: antenna ke sainkdon pigment roshni sokhte, energy ki chamak simat kar beech ke ek chlorophyll a tak; label 'reaction centre chlorophylls'. Kone mein aatishi sheesha dhoop ko ek bindu par laata. Antenna mein bhi chlorophyll a ke hare moti, par beech wala ek hi chamakta. Ganga ki sahayak nadiyaan: chlorophyll b aur carotenoids ki dhaarein Ganga (chlorophyll a) mein milti. Paheli ka dabba: chlorophyll b bahut, chlorophyll a nahi, khana banega?; jawab: reaction centre khaali, energy ruki. Phir sahayak pigments alag rangon ki roshni pakadte. Do photosystem ke card: PS I, P700, 700 nm; PS II, P680, 680 nm laal roshni. Label 'P = pigment, number = sokhne ki choti'. Exam card: dono chlorophyll a, protein se choti khiski; number khoj ka kram, kaam mein PS II pehle. Aakhir mein reaction centre par peela musafir pahuncha.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Antenna, reaction centre, P700 aur P680 11.5 se; aatishi sheesha 11.5 ki misaal; Ganga ki sahayak nadiyaan 11.4 ki misaal; exam ki baareek baatein: dono reaction centre chlorophyll a, protein se choti khiski; PS I aur II khoj ke kram se. Exercise 5 (chlorophyll a ke bina patti; sahayak pigment kyun) ki taiyaari.",
      "prepares": [
       "p022-i2"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f25",
+      "f26"
+     ]
     },
     {
      "id": "recap-k4",
      "kind": "summary",
      "teaches": [
+      "p021-i9",
       "p021-i7"
      ],
      "recalls": [
-      "11.6-k5",
-      "11.6-k10"
+      "11.6.1-k4",
+      "11.6.1-k8",
+      "11.6-k3",
+      "11.6.2-k3",
+      "11.6.2-k4",
+      "11.2-k12"
      ],
      "says": [
-      "Non-cyclic route mein light PS II ka electron excite karti hai; acceptor aur transport chain use PS I tak pahunchate hain.",
-      "PS I par doosra light boost milta hai, phir acceptor pathway electrons NADP⁺ reduction tak laata hai.",
-      "Aksar log sochte hain ki yahaan NAD se NADH banta hai, par asal mein photosynthetic route NADP⁺ ko reduce karke NADPH banata hai.",
-      "Ek NADPH ke liye two electrons aur one stromal H⁺ chahiye.",
-      "Electron chain mein kharch kyun nahi ho jaata?",
-      "Dekho, carriers electrons aage transfer karte hain, destroy nahi karte; unki energy ka conversion aur electrons ka matter ledger alag sambhalte hain."
+      "Ab doosre musafir ki baari, electron ki. Iska safar paani se shuru hota hai.",
+      "Paani ke molecules ka tootna PS II ke saath juda hai.",
+      "Paani toot kar teen cheezein deta hai: O₂, protons yaani H⁺, aur electron.",
+      "Yeh electron PS II ko milte hain, aur uski khaali jagah bhar dete hain.",
+      "Yaad karo dahi ka bilona: har kheench par makhan alag hota tha. Waise hi har roshni ke baad P680 paani se ek electron alag kar leta hai.",
+      "Aur O₂ stomata ke raaste bahar hawa mein chali jaati hai. Yahi hamari saans ki oxygen hai.",
+      "Yaad rakho, yeh oxygen paani se aati hai, CO₂ se nahi. 1941 ke oxygen-18 wale prayog ne yahi saabit kiya tha.",
+      "Ab roshni padti hai. Roshni sokhne ke baad electron excite hote hain, yaani zyada energy lekar uchhal jaate hain.",
+      "Dekho, phir yeh electron PS II se PS I tak jaate hain, aur aakhir mein NADP⁺ tak pahunchte hain.",
+      "NADP⁺ electron lekar NADPH ban jaata hai.",
+      "Bilkul relay daud ki tarah: electron baton hai, carriers khiladi hain, aur baton aakhir mein NADP⁺ ke haath mein pahunchta hai.",
+      "Aur roller coaster yaad karo: gaadi do baar upar kheenchi gayi, ek baar PS II par aur ek baar PS I par.",
+      "Toh kya yeh electron safar mein kahin kharch ho jaata hai?",
+      "Electron safar mein kharch nahi hota; woh paani se chal kar NADPH mein jaakar baith jaata hai.",
+      "Exam ke liye gaur karo: kahin-kahin yahan NAD aur NADH chhapa milta hai. Par photosynthesis mein sahi naam NADP⁺ aur NADPH hai.",
+      "NADPH ke naam ka P ek phosphate ka nishaan hai. NADH bina is phosphate ke hai, aur woh respiration mein kaam aata hai.",
+      "Yaad karo, kabhi sirf PS I chalta hai. Tab electron ghoom kar wapas P700 par aata hai, aur sirf ATP banta hai, NADPH nahi.",
+      "Toh doosre musafir ka thikaana mila: paani ka electron NADPH mein band hokar stroma ki taraf taiyaar hai."
      ],
-     "screen": "Ussi membrane par sirf electron route highlight ho: PS II → carriers → PS I → NADP⁺; two light boosts aur NADP⁺ + 2e⁻ + H⁺ → NADPH ka small ledger.",
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "picture",
+      "known",
+      "known",
+      "fact",
+      "fact",
+      "fact",
+      "picture",
+      "picture",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "known",
+      "link"
+     ],
+     "screen": "Neela musafir 'electron' paani ke molecule se shuru. PS II ke paas paani toot-ta: O₂, H⁺ aur electron alag; electron PS II ki khaali jagah mein. Kone mein dahi ka bilona, har kheench par makhan. O₂ ka bulbula stomata se bahar hawa mein, ek saans leta bachcha; parchi 'O₂ paani se, CO₂ se nahi: oxygen-18, 1941'. Roshni padti, electron excite hokar uchhalta; PS II se kadi, PS I, aur NADP⁺ tak; NADP⁺ + electron = NADPH. Kone mein relay daud ka baton NADP⁺ ke haath mein, aur roller coaster ki do chadhai. Sawaal 'electron kharch?'; jawab: wahi electron NADPH mein baitha. Exam card: 'NAD/NADH galat chhapa; sahi NADP⁺/NADPH'; NADPH ke P par phosphate ka chhota nishaan, NADH respiration ki taraf. Chhota gol raasta: PS I se wapas P700, sirf ATP. Aakhir mein NADPH stroma ki taraf taiyaar.",
      "terms": [],
-     "outside_book": "",
-     "prepares": [],
+     "outside_book": "Splitting of water 11.6.1 se, dahi ka bilona uski misaal; O₂ paani se, oxygen-18 ka prayog 11.2 se; electron ka raasta 11.6 aur 11.6.2 se (relay daud, roller coaster); exam ki baareek baat: is summary line mein chhapa 'NAD aur NADH' sahi mein NADP⁺ aur NADPH hai, NADH respiration ka carrier hai (teacher ki taraf se). Exercise 9(b) (cyclic aur non-cyclic) ki taiyaari.",
+     "prepares": [
+      "p022-i11"
+     ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f13",
+      "f16",
+      "f27",
+      "f28",
+      "f35"
+     ]
     },
     {
      "id": "recap-k5",
@@ -22847,86 +23309,178 @@
       "p021-i8"
      ],
      "recalls": [
-      "11.6.3-k2",
-      "11.6.3-k9",
-      "11.6.3-k10"
+      "11.6.3-k8",
+      "11.6.3-k10",
+      "11.6.3-k12",
+      "11.6.3-k13",
+      "11.6.3-k14"
      ],
      "says": [
-      "Electron transport ke saath lumen mein high H⁺ aur stroma mein relatively low H⁺ ka gradient banta hai.",
-      "Water splitting lumen mein H⁺ add karti hai, carrier transport stromal H⁺ andar laata hai, aur NADP⁺ reduction stromal H⁺ use karti hai.",
-      "Ab ATP ke liye energy kahaan se milegi?",
-      "Dekho, pehle samjha controlled proton return yaad karo: gradient ki energy ATP-making machinery ko chalati hai.",
-      "F₀ isi membrane-embedded proton-channel part ka short label hai, jise chloroplast mein CF₀ ke naam se pehchaana tha.",
-      "Gradient breakdown mein difference kam hota hai, protons destroy nahi hote."
+      "Ab teesra musafir, H⁺, yaani proton. Iska safar electron ke saath-saath chalta hai.",
+      "Electron ke is safar mein thylakoid ki membrane ke aar-paar ek proton gradient ban jaata hai.",
+      "Yaad karo, isme teen kaam milte hain. Paani ke tootne se H⁺ lumen ke andar hi bante hain.",
+      "PQ electron ke saath H⁺ bhi uthata hai. Woh stroma se H⁺ utha kar lumen mein chhod aata hai.",
+      "Aur NADPH banne mein stroma ke H⁺ kharch hote hain.",
+      "Natija yeh ki lumen mein H⁺ bahut ho jaate hain, aur stroma mein kam. Yahi dhalaan proton gradient hai.",
+      "Baandh yaad karo: deewaar ke peeche ooncha ruka paani lumen ke H⁺ hain, aur neeche ki taraf stroma hai.",
+      "Toh lumen ke yeh H⁺ wapas stroma mein kaise aate hain?",
+      "Lumen ke H⁺ wapas stroma mein ATPase enzyme ke F₀ hisse se aate hain, jo membrane mein dhansi ek nali hai.",
+      "Ise humne pehle CF₀ kaha tha. C ka matlab chloroplast hai, isliye chloroplast mein F₀ ko hi CF₀ kehte hain.",
+      "Aur ATPase wahi machine hai jise humne ATP synthase kaha tha. Chloroplast mein yeh ATP banane ka kaam karti hai.",
+      "Socho, H⁺ ke is behne se dhalaan ghatti hai. Gradient ke is tootne se itni energy nikalti hai ki ATP ban sake.",
+      "Yahi energy CF₁ ki shakal badalti hai, aur CF₁ ADP aur Pi ko jod kar ATP banata hai.",
+      "Baandh mein bhi girta paani turbine ghumata hai, aur turbine se bijli banti hai.",
+      "Gaur karo, dhalaan tootne mein H⁺ nasht nahi hote. Bas dono taraf ka fark ghat jaata hai.",
+      "Aur yaad rakho, ATP banane ki taakat electron se seedhe nahi aayi. Woh H⁺ ki dhalaan se aayi.",
+      "Toh teesre musafir ne apna kaam kar diya: roshni ki taakat ab ATP mein band hai, aur woh ATP stroma mein taiyaar hai."
      ],
-     "screen": "Ussi thylakoid cutaway par electron route quiet rahe; lumen H⁺ pool, stromal H⁺ depletion aur CF₀ se outward return highlight ho, stromal CF₁ ke paas ADP + Pi → ATP.",
+     "roles": [
+      "link",
+      "fact",
+      "known",
+      "known",
+      "known",
+      "known",
+      "picture",
+      "ask",
+      "answer",
+      "term",
+      "plain",
+      "fact",
+      "known",
+      "picture",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Laal musafir 'H⁺' thylakoid membrane par. Teen teer baari-baari: paani toot-ta to H⁺ lumen mein; PQ stroma se H⁺ utha kar lumen mein; NADPH banne mein stroma ke H⁺ kharch. Lumen mein H⁺ ka dher, stroma mein thode; label 'proton gradient'. Kone mein baandh: deewaar ke peeche ooncha paani. Sawaal 'H⁺ wapas kaise?'; membrane mein dhansi nali, label 'F₀ = CF₀ (C = chloroplast)', poori machine par 'ATPase = ATP synthase'. H⁺ nali se stroma mein bahte, dhalaan ghat-ti; CF₁ ki shakal badalti aur ADP + Pi se ATP. Kone mein girta paani turbine ghumata. Exam card: 'H⁺ nasht nahi, fark ghata'; 'ATP ki taakat H⁺ ki dhalaan se, electron se seedhe nahi'. Aakhir mein ATP stroma mein taiyaar.",
      "terms": [
       {
        "term": "F₀",
-       "meaning": "Pehle pehchaane CF₀ proton-channel part ka short label; ATP synthase ka membrane-embedded hissa."
+       "meaning": "ATPase, yaani ATP synthase, ka membrane mein dhansa hissa, jo H⁺ ki nali hai; chloroplast mein ise CF₀ kehte hain."
       }
      ],
-     "outside_book": "",
-     "prepares": [
-      "p022-i11"
-     ],
+     "outside_book": "H⁺ ke teen kaam, PQ, CF₀ aur CF₁, baandh ki misaal 11.6.3 se; exam ki baareek baatein: summary ka F₀ hi chloroplast ka CF₀ hai, ATPase yahan ATP synthase hai; gradient tootne mein H⁺ nasht nahi hote; ATP ki taakat H⁺ ki dhalaan se aati hai.",
+     "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f14",
+      "f15",
+      "f22",
+      "f29",
+      "f36"
+     ]
     },
     {
      "id": "recap-k6",
-     "kind": "example",
-     "teaches": [
-      "p021-i9"
-     ],
-     "recalls": [
-      "11.6.1-k4",
-      "11.6.1-k6",
-      "11.6-k5"
-     ],
-     "says": [
-      "Ab do water molecules ka batch lekar electron supply aur oxygen output ko isi picture mein fit karo: 2H₂O → 4H⁺ + O₂ + 4e⁻.",
-      "PS II-associated lumen-facing water splitting four replacement electrons, four lumen H⁺ aur one oxygen molecule deti hai.",
-      "Yeh four electrons aage two NADP⁺ ko two NADPH banane ki supply de sakte hain.",
-      "Released O₂ ka source CO₂ kyun nahi hai?",
-      "Dekho, water oxidation se oxygen milti hai, aur isotope evidence bhi uska water-source establish karta hai; CO₂ ka main tracked contribution carbon assimilation hai.",
-      "O₂ baahar diffuse ho sakti hai, jabki water ke electrons reducing-power pathway aur H⁺ gradient-building se judte hain."
-     ],
-     "screen": "Ussi membrane ke PS II par two water models; four electrons electron route mein, four H⁺ lumen mein aur one O₂ outward diffusion ki taraf; NADPH endpoint par two-carrier tally.",
-     "terms": [],
-     "outside_book": "",
-     "prepares": [],
-     "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "recap-k7",
      "kind": "summary",
      "teaches": [
       "p021-i10"
      ],
      "recalls": [
-      "11.7.2-k3",
+      "11.7.1-k5",
+      "11.7.2-k1",
       "11.7.2-k6",
-      "11.7.2-k12"
+      "11.7.2-k10",
+      "11.7.2-k11"
      ],
      "says": [
-      "Ab stromal carbon ledger kholo: RuBisCO five-carbon RuBP ke saath one-carbon CO₂ fix karke two three-carbon PGA molecules banata hai.",
-      "Reduction ATP aur NADPH use karke triose-phosphate pool banati hai; uska kuch carbon output mein aur baaki regeneration mein jaata hai.",
-      "Three CO₂ aur three RuBP ka total eighteen-carbon pool six three-carbon intermediates deta hai.",
-      "Inmein three carbons net output hain, jabki fifteen carbons three RuBP regenerate karte hain; iska bill nine ATP aur six NADPH hai.",
-      "RuBP regenerate karna zaroori kyun hai?",
-      "Dekho, next CO₂ ko acceptor chahiye, isliye carbon output ke saath starting pool ki renewal bhi essential hai.",
-      "Glucose-equivalent ka pehle joda eighteen ATP–twelve NADPH budget yaad rakho; spent ADP aur NADP⁺ supplies renew hone ke liye membrane reactions se dobara judte hain."
+      "Ab chautha musafir, hawa ka carbon. Stomata se aayi CO₂ mesophyll ke chloroplast ke stroma tak pahunchti hai.",
+      "Wahan RuBisCO enzyme CO₂ ko paanch carbon wale RuBP se jod deta hai.",
+      "Judne se jo chhe carbon ka molecule banta hai, woh tik nahi paata, aur teen carbon wale do PGA ban jaate hain.",
+      "Yaad karo woh rail gaadi, jo ek naya dibba judte hi beech se do barabar gaadiyon mein bant gayi thi.",
+      "Phir Calvin cycle in PGA ko sugar mein badal deta hai.",
+      "Aur isi chakkar mein RuBP phir se ban jaata hai, taaki agli CO₂ ko pakadne wala taiyaar rahe.",
+      "Dukaan ki poonji yaad karo: poonji har subah lagti hai, aur har shaam thaili mein laut aati hai; bahar sirf kamaai jaati hai.",
+      "Is poore kaam mein woh ATP aur NADPH kharch hote hain, jo light reaction mein bane the.",
+      "Ab ginti par aao: ek CO₂ ko sugar tak le jaane mein kitna kharcha lagta hai?",
+      "Ek CO₂ ko sugar tak le jaane mein 3 ATP aur 2 NADPH lagte hain.",
+      "Toh ek glucose ke chhe carbon ke liye chhe chakkar chahiye, yaani 18 ATP aur 12 NADPH.",
+      "Gaur karo, yahan ATP ki maang NADPH se zyada hai. Yeh farq poora karne ke liye hi shayad cyclic raasta chalta hai, jo sirf ATP deta hai.",
+      "Toh chautha musafir bhi apni manzil par pahuncha: hawa ka carbon ab sugar mein hai."
      ],
-     "screen": "Ussi chloroplast ke stroma mein carbon route stepwise: 3 RuBP + 3 CO₂ → 6 PGA → triose pool; three-carbon output alag ho, fifteen-carbon return RuBP tak close ho; spent carriers membranes ki taraf.",
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "picture",
+      "fact",
+      "fact",
+      "picture",
+      "fact",
+      "ask",
+      "answer",
+      "known",
+      "known",
+      "link"
+     ],
+     "screen": "Kaala musafir 'carbon': CO₂ ka moti stomata se mesophyll ke chloroplast ke stroma tak. RuBisCO par RuBP (5 moti) + CO₂ (1 moti) = 6, phir do PGA (3-3 moti). Kone mein paanch dibbon ki gaadi, ek dibba juda, phir teen-teen ki do gaadiyan. Calvin cycle ka gol chakkar: PGA se sugar, aur RuBP wapas. Kone mein dukaan ki thaili: poonji subah jaati, shaam ko lautti, kamaai bahar. ATP aur NADPH ke moti chakkar mein kharch. Sawaal 'ek CO₂ ka kharcha?'; parchi: 1 CO₂ = 3 ATP + 2 NADPH; 1 glucose = 6 chakkar = 18 ATP + 12 NADPH; tarazu mein ATP bhaari, aur cyclic raaste se aata ATP. Aakhir mein kaala musafir sugar mein.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "RuBisCO, RuBP aur PGA 11.7 aur 11.7.1 se (dibbon wali gaadi uski misaal); Calvin cycle, regeneration, ginti aur dukaan ki poonji 11.7.2 se; ATP ki zyada maang aur cyclic raasta 11.7.2 se. Exercise 9(a) (C₃ ki taraf) ki taiyaari.",
      "prepares": [
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f17",
+      "f18",
+      "f30"
+     ]
+    },
+    {
+     "id": "recap-k7",
+     "kind": "explain",
+     "teaches": [],
+     "recalls": [
+      "11.6.3-k19",
+      "11.7-k3",
+      "11.7.2-k12"
+     ],
+     "says": [
+      "Ab chaaron safar ek saath rakho, aur aaj ke sawaal par lauto.",
+      "Roshni ki taakat membrane par do cheezon mein band hui. H⁺ ki dhalaan ke zariye ATP mein, aur paani ke electron ke zariye NADPH mein.",
+      "Dono ka munh stroma ki taraf hai. CF₁ ATP ko stroma mein chhodta hai, aur NADPH bhi stroma wali taraf banta hai.",
+      "Stroma mein Calvin cycle in dono ko kharch karke CO₂ ke carbon ko sugar banata hai.",
+      "Rasoi ki zubaan mein: aag wale kamre se do bhare bartan handi wale kamre tak jaate hain, ek angaaron ka tasla aur ek bhara thaila.",
+      "Angaaron ka tasla ATP hai, jo taakat deta hai. Bhara thaila NADPH hai, jo paani se nikle electron deta hai.",
+      "Ab ek baat par gaur karo. Calvin cycle ATP ko kharch karke ADP aur Pi chhod deta hai, aur NADPH ko khaali NADP⁺ bana deta hai.",
+      "Ruko, pehle khud socho: agar stroma mein Calvin cycle kisi wajah se ruk jaaye, toh kya membrane par light reaction chalti rahegi?",
+      "Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, aur bilkul yahi hota hai.",
+      "Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono Calvin cycle hi lautata hai.",
+      "Khaali NADP⁺ na mile, toh electron ko aage dene ki jagah nahi bachti, aur poori kadi jam ho jaati hai.",
+      "Aksar hum sochte hain ki yeh do stages apne-apne alag kaam hain, par aisa nahi hai. Ek bhare bartan bhejta hai, aur doosra khaali bartan lautata hai.",
+      "Rasoi mein bhi khaali tasla aur khaali thaila aag wale kamre mein lautte hain, aur wahan phir bhare jaate hain.",
+      "Toh roshni ki taakat carbon tak isliye pahunchti hai, kyunki ATP aur NADPH use membrane se stroma tak le jaate hain."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "why",
+      "plain",
+      "picture",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "galat",
+      "picture",
+      "why"
+     ],
+     "screen": "Chaaron musafir ek chloroplast mein ek saath. Membrane par do cheezein bantein: dhalaan se ATP, electron se NADPH; dono ke teer stroma ki taraf. Stroma mein Calvin cycle dono ko kharch karke CO₂ se sugar banata. Rasoi ke do kamre: aag wale kamre se angaaron ka tasla (ATP) aur bhara thaila (NADPH) handi wale kamre tak. Clue: Calvin cycle ATP ko ADP + Pi aur NADPH ko khaali NADP⁺ banata. Sawaal ka dabba 'Ruko, pehle khud socho: Calvin cycle ruke to light reaction?', '?' aur chhoti ghadi. Jawab: khaali NADP⁺ aur ADP nahi lautte, electron ki kadi jam, membrane par laal batti. Galat soch kaati gayi: 'do alag kaam'; sahi: ek chakkar, bhare bartan jaate, khaali lautte. Rasoi mein khaali tasla aur thaila aag wale kamre mein laut kar phir bharte. Aakhir mein poora gol chakkar: membrane se stroma ATP aur NADPH, stroma se membrane ADP, Pi aur NADP⁺.",
+     "terms": [],
+     "outside_book": "Aaj ke sawaal ka jawab; CF₁ ka munh stroma ki taraf 11.6.3 se; ADP aur NADP⁺ ka laut kar membrane par phir bharna 11.7.2 se; Calvin cycle ruke toh light reaction ki kadi jam hona (teacher ki taraf se). Galat soch: dono stages ek-doosre se alag, apne-apne kaam.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f24",
+      "f37",
+      "f40"
+     ]
     },
     {
      "id": "recap-k8",
@@ -22935,22 +23489,50 @@
       "p021-i11"
      ],
      "recalls": [
+      "11.9-k4",
       "11.9-k5",
       "11.9-k6"
      ],
      "says": [
-      "Ab isi productive route ki competing branch yaad karo: RuBisCO RuBP ki oxygenation bhi catalyse kar sakta hai.",
-      "Oxygenation wahi O₂ wali alternative reaction hai, jisme five-carbon RuBP one three-carbon PGA aur one two-carbon phosphoglycolate deta hai.",
-      "Is branch mein naya carbon gain kyun nahi hua?",
-      "Dekho, O₂ carbon nahi laayi, aur baad ka photorespiratory processing ATP kharch karke CO₂ release karta hai; net sugar, ATP ya NADPH synthesis nahi milti.",
-      "Photorespiration ordinary ATP-producing respiration nahi hai; productive carbon assimilation ke comparison mein iska carbon aur energy cost hai."
+      "Ab carbon ke raaste ka ek galat mod bhi yaad kar lo.",
+      "RuBisCO kabhi-kabhi CO₂ ki jagah O₂ ko RuBP se jod deta hai. Yaad karo, ise oxygenation kehte hain.",
+      "C₃ paudhon mein yeh bekaar oxygenation reaction photorespiration kehlati hai.",
+      "Chidiya ka aangan yaad karo: chonch mein baajre ki jagah kankad aa gaya, jo dikhne mein milta-julta hai par pet nahi bharta.",
+      "Toh ise bekaar kyun kehte hain?",
+      "Ise bekaar isliye kehte hain, kyunki isme na sugar banti hai, na ATP, na NADPH.",
+      "Ulta, RuBP se ek PGA ke saath do carbon wala phosphoglycolate banta hai.",
+      "Use bachane mein ATP kharch hota hai, aur pakda hua carbon CO₂ ban kar nikal jaata hai.",
+      "Matlab roshni se bana kuch ATP aur pakda hua kuch carbon, dono haath se nikal jaate hain.",
+      "Naam mein respiration hai, par yeh hamari saans wali respiration nahi. Usme ATP banta hai, aur isme ATP kharch hota hai.",
+      "Yeh tab badhta hai jab RuBisCO ke paas O₂ zyada aur CO₂ kam ho, jaise garmi mein stomata band hone par.",
+      "Isi galat mod se bachne ke liye kuch paudhon ne ek alag tareeka apnaya."
      ],
-     "screen": "Stromal RuBP site par small competing O₂ branch; 5C → 3C + 2C tally, phir downstream ATP expenditure aur CO₂-release arrows.",
+     "roles": [
+      "link",
+      "known",
+      "fact",
+      "picture",
+      "ask",
+      "answer",
+      "known",
+      "known",
+      "plain",
+      "plain",
+      "known",
+      "link"
+     ],
+     "screen": "Carbon ke raaste par ek galat mod: RuBisCO ki jagah par CO₂ ki jagah O₂ baithti, label 'oxygenation'. C₃ patti par label 'photorespiration: bekaar'. Kone mein chidiya ki chonch mein baajre ki jagah kankad. Sawaal 'bekaar kyun?'; parchi 'sugar 0, ATP 0, NADPH 0'. RuBP (5 moti) + O₂ se PGA (3) aur phosphoglycolate (2); use bachane mein ATP kharch aur CO₂ bahar. Do card: hamari saans wali respiration (ATP banta) | photorespiration (ATP kharch). Garmi mein band stomata aur patti mein O₂ badhti. Aakhir mein raaste par 'bachne ka tareeka?' ka nishaan.",
      "terms": [],
-     "outside_book": "",
-     "prepares": [],
+     "outside_book": "Oxygenation, photorespiration aur phosphoglycolate 11.9 se, chidiya ka aangan uski misaal; exam ki baareek baat: photorespiration saans wali respiration nahi (usme ATP banta, isme kharch). Exercise 4 (C₄ mein RuBisCO zyada carboxylation kyun) ki taiyaari.",
+     "prepares": [
+      "p022-i1"
+     ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f19",
+      "f31"
+     ]
     },
     {
      "id": "recap-k9",
@@ -22959,85 +23541,214 @@
       "p021-i12"
      ],
      "recalls": [
+      "11.8-k2",
+      "11.8-k8",
       "11.8-k10",
-      "11.8-k11",
-      "11.8-k12",
       "11.8-k15",
       "11.9-k8"
      ],
      "says": [
-      "Kuch tropical plants ka C₄ pathway isi competition ke against carbon-concentrating delivery system deta hai.",
-      "Mesophyll mein three-carbon PEP initial carbon capture se four-carbon OAA banata hai; C₄ acids bundle sheath tak carbon le jaati hain.",
-      "Sheath mein four-carbon cargo one CO₂ aur three-carbon remainder deta hai; remainder mesophyll lautkar energy-dependent PEP renewal karta hai.",
-      "Delivered CO₂ bundle sheath ke Calvin cycle mein carbohydrates ke formation ko feed karti hai.",
-      "Is delivery ko carbon ka final destination kyun nahi kahenge?",
-      "Dekho, sheath tak pahunchna sirf supply step hai; delivered carbon ko carbohydrate account mein laane ka kaam Calvin cycle karta hai.",
-      "Aksar log sochte hain ki C₄ plants Calvin cycle nahi chalaate, par asal mein initial C₄ capture usi cycle ko concentrated CO₂ supply karta hai.",
-      "High local CO₂ RuBisCO ki oxygenation suppress karke pehle samjha photorespiratory loss ghataati hai."
+      "Kuch garam, yaani tropical, ilaakon ke paudhe photosynthesis ka ek khaas tareeka dikhate hain. Ise C₄ pathway kehte hain.",
+      "In paudhon mein CO₂ ki pehli pakad mesophyll mein hoti hai, aur uska pehla product chaar carbon wala hota hai.",
+      "Yaad karo, yeh OAA hai. Teen carbon wala PEP CO₂ se jud kar chaar carbon ka OAA ban jaata hai.",
+      "Isi chaar carbon ki wajah se naam C₄ pada. C₃ paudhon ka pehla product teen carbon wala PGA hai.",
+      "Phir chaar carbon wala acid bundle sheath cells mein jaata hai, aur wahan toot kar CO₂ chhod deta hai.",
+      "Aur dekho, bundle sheath cells mein Calvin pathway chalta hai, aur carbohydrates wahin bante hain.",
+      "Madhumakhi yaad karo: ras bahar ke phoolon se aata hai, par shahad andar chhatte mein hi banta hai.",
+      "Aksar log sochte hain ki C₄ paudhe Calvin cycle nahi chalate, par aisa nahi hai. Calvin cycle unme bhi hai, bas bundle sheath mein.",
+      "Toh CO₂ ko do baar pakadne ki is mehnat ka faayda kya hai?",
+      "Is mehnat ka faayda yeh hai ki bundle sheath mein RuBisCO ke paas CO₂ ka dher lag jaata hai.",
+      "Tab RuBisCO lagbhag sirf CO₂ hi pakadta hai, aur photorespiration na ke barabar rehta hai.",
+      "Iska daam har CO₂ par 2 ATP zyada hai. Par garmi aur tez roshni mein yeh daam faayde ka sauda hai.",
+      "Isiliye makka aur ganna jaise C₄ paudhe gine-chune bundle sheath cells ke saath bhi bahut zyada maal banate hain."
      ],
-     "screen": "Leaf ke neighbouring mesophyll aur bundle sheath cells ka realistic cutaway; 3C PEP → 4C cargo → 1C CO₂ + 3C return; sheath chloroplast mein Calvin route aur local CO₂ supply highlight ho.",
+     "roles": [
+      "fact",
+      "fact",
+      "known",
+      "plain",
+      "known",
+      "fact",
+      "picture",
+      "galat",
+      "ask",
+      "answer",
+      "why",
+      "known",
+      "plain"
+     ],
+     "screen": "Garam tropical ilaake ka makke ka khet; label 'C₄ pathway'. Patti ka kata hissa: mesophyll mein PEP (3 moti) + CO₂ = OAA (4 moti); label 'pehla product: 4 carbon'. Bagal mein C₃ ka PGA (3 moti) se tulna. C₄ acid bundle sheath cells mein jaata, CO₂ chhodta; bundle sheath mein Calvin cycle aur carbohydrates. Kone mein madhumakhi phoolon se ras laati, shahad chhatte mein. Galat soch kaati gayi: 'C₄ mein Calvin cycle nahi'. Sawaal 'do baar pakad ka faayda?'; jawab: bundle sheath mein RuBisCO ke paas CO₂ ka dher, O₂ door, photorespiration lagbhag nahi. Parchi '+2 ATP har CO₂'. Aakhir mein makka aur ganne ke bhare khet.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "C₄ pathway, PEP, OAA, bundle sheath aur madhumakhi ki misaal 11.8 se; CO₂ ka dher aur photorespiration na ke barabar 11.9 se; har CO₂ par 2 ATP zyada 11.8 se; makka aur ganna C₄ paudhe (teacher ki taraf se). Galat soch: C₄ paudhe Calvin cycle nahi chalate. Exercise 3, 4 aur 9(a) ki taiyaari.",
      "prepares": [
       "p021-i16",
       "p022-i1",
       "p022-i10"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f20",
+      "f21",
+      "f32",
+      "f41"
+     ]
     },
     {
      "id": "recap-k10",
-     "kind": "checkpoint",
+     "kind": "example",
      "teaches": [],
      "recalls": [
-      "11.7-k2",
-      "11.7.2-k5",
-      "11.10-k3"
+      "11.2-k12",
+      "11.6.1-k5",
+      "11.6-k9",
+      "11.7.2-k11"
      ],
      "says": [
-      "Socho, phir poori picture close karenge: chloroplast mein light aur CO₂ available hain, lekin RuBP regeneration ruk gayi, toh kya sugar production continuously chalti rahegi?",
-      "Kya ATP aur NADPH ki supply missing acceptor ko replace kar degi?",
-      "Dekho, available RuBP pool use hone ke baad next fixation restrict hogi, kyunki energy aur reducing power carbon acceptor ki renewal ka replacement nahi hain.",
-      "Isi tarah poore plant mein adequate light akeli insufficient CO₂, unfavourable temperature ya water-stressed leaf ki restriction nahi hataati."
+      "Chalo, ab ek glucose banne ka poora hisaab lagao, chaaron musafiron ka ek saath.",
+      "Ek glucose mein chhe carbon hain, toh hawa se chhe CO₂ chahiye, aur Calvin cycle ke chhe chakkar.",
+      "Chhe chakkar mein 18 ATP aur 12 NADPH lagenge, yeh hum abhi dekh chuke hain.",
+      "Ab socho, 12 NADPH ke liye kitne electron chahiye, aur woh kitne paani se aayenge?",
+      "12 NADPH ke liye 24 electron chahiye, kyunki har NADPH do electron leta hai.",
+      "Har paani ka molecule do electron deta hai, isliye 24 electron ke liye 12 paani tootenge.",
+      "Aur har do paani se ek O₂ nikalti hai, toh 12 paani se chhe O₂ bahar jaayengi.",
+      "Ab woh equation yaad karo jo humne shuru ke prayogon ke saath likhi thi: 6CO₂ aur 12H₂O se ek C₆H₁₂O₆, 6H₂O aur 6O₂.",
+      "Dekho, hisaab bilkul baith gaya: 12 paani, 24 electron, 12 NADPH, aur chhe O₂.",
+      "Ab roshni ki ginti karo. Har electron ko do dhakke chahiye, ek PS II par aur ek PS I par.",
+      "Toh ek glucose ke 24 electron ke liye kam se kam 48 photon lagte hain.",
+      "Socho, chai ki ek chammach cheeni mein sugar ke anginat molecules hain, aur har ek ke peeche itna lamba safar hai."
      ],
-     "screen": "Pehle bana stromal loop; regeneration arrow rukne par RuBP pool ghatta dikhe, jabki ATP, NADPH aur CO₂ supply arrows present rahen.",
+     "roles": [
+      "link",
+      "fact",
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "fact",
+      "known",
+      "plain",
+      "known",
+      "fact",
+      "plain"
+     ],
+     "screen": "Ek glucose (6 moti) ka hisaab-board. Chhe CO₂ aur chhe Calvin chakkar; 18 ATP aur 12 NADPH. Sawaal '12 NADPH = kitne electron, kitna paani?'; 12 NADPH × 2 = 24 electron; har paani 2 electron, to 12 paani; har do paani se ek O₂, to 6 O₂. Poori equation: 6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂, sab sankhyaon par tick. Har electron ke do dhakke (PS II, PS I): 24 × 2 = 48 photon. Aakhir mein chai ki chammach cheeni par zoom, anginat molecules.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Ek glucose ka poora hisaab chaaron dhaagon ko jodta hai (teacher ki taraf se): 6 CO₂, 6 chakkar, 18 ATP, 12 NADPH (11.7.2); har NADPH 2 electron, 2H₂O se 4 electron aur ek O₂ (11.6.1); equation 11.2 se; har electron ko do photon (11.6), isliye kam se kam 48 photon.",
      "prepares": [],
-     "answer": "Dekho, regeneration rukne se RuBP acceptor pool replenish nahi hota, isliye remaining RuBP use hone ke baad sustained CO₂ fixation restrict hoti hai; adequate energy supplies acceptor ko replace nahi karti.",
-     "watch_out": "ATP aur NADPH available hone ko sufficient na maanein; continuous fixation ke liye RuBP regeneration bhi essential hai."
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f30",
+      "f33",
+      "f38"
+     ]
     },
     {
      "id": "recap-k11",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [
+      "11.2-k12",
+      "11.7-k6"
+     ],
+     "says": [
+      "Ab ek paheli suljhao, jo chaaron safar ko ek saath parakhti hai.",
+      "Ek vaigyanik ek paudhe ko aisa paani deta hai, jisme oxygen-18 hai. Saath mein hawa mein aisi CO₂ deta hai, jiske carbon par carbon-14 ka nishaan hai.",
+      "Batao, kuch der baad oxygen-18 kahan milega, aur carbon-14 kahan?",
+      "Oxygen-18 bahar nikalti O₂ mein milega, kyunki O₂ paani ke tootne se banti hai.",
+      "Aur carbon-14 pehle PGA mein, phir sugar aur starch mein milega. Carbon CO₂ se RuBisCO ke raaste sugar tak jaata hai.",
+      "Ab ek aur sawaal: kya carbon-14 kabhi bahar nikalti O₂ mein mil sakta hai?",
+      "Carbon-14 bahar nikalti O₂ mein kabhi nahi milega, kyunki O₂ mein carbon hota hi nahi.",
+      "Photorespiration mein zaroor kuch pakda carbon CO₂ bankar nikal sakta hai, par woh CO₂ hai, O₂ nahi."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "ask",
+      "answer",
+      "plain"
+     ],
+     "screen": "Paheli ka dabba: ek paudha, jad mein oxygen-18 wala paani (neela nishaan), hawa mein carbon-14 wali CO₂ (laal nishaan); '?' aur chhoti ghadi. Jawab: neela nishaan bahar nikalte O₂ ke bulbulon mein; laal nishaan pehle PGA mein, phir sugar aur starch mein. Doosra sawaal: laal nishaan O₂ mein?; O₂ ke molecule mein carbon ki jagah hi nahi. Photorespiration se nikalta laal CO₂ ka moti, label 'CO₂, O₂ nahi'.",
+     "terms": [],
+     "outside_book": "Oxygen-18 ka prayog 11.2 se aur Calvin ka carbon-14 11.7 se; dono nishaan ek hi paudhe mein milaakar chaaron dhaagon ki jaanch (teacher ki taraf se).",
+     "prepares": [],
+     "answer": "Oxygen-18 bahar nikalti O₂ mein milega, kyunki O₂ paani ke tootne se banti hai; carbon-14 pehle PGA mein, phir sugar aur starch mein, kyunki CO₂ ka carbon RuBisCO ke zariye Calvin cycle mein judta hai. O₂ mein carbon hota hi nahi, isliye carbon-14 usme kabhi nahi milta.",
+     "watch_out": "Nikalti O₂ ko CO₂ se aaya maanna galat hai; aur photorespiration se nikalne wala carbon CO₂ mein hota hai, O₂ mein nahi.",
+     "uses": [
+      "f28",
+      "f39"
+     ]
+    },
+    {
+     "id": "recap-k12",
      "kind": "retell",
      "teaches": [],
      "recalls": [
-      "11.6-k10",
-      "11.6.3-k12",
-      "11.7.2-k13",
-      "11.8-k18",
-      "11.10.4-k6"
+      "0-k20"
      ],
      "says": [
-      "Ab end-to-end tasveer jodo: antenna light energy collect karti hai, reaction centres electron transfer shuru karte hain, aur water replacement electrons ke saath O₂ deta hai.",
-      "Electron flow NADPH supply aur proton-gradient formation se judta hai; H⁺ ka controlled return ATP synthase ko ATP banane ki energy deta hai.",
-      "Stroma mein CO₂ carbon RuBP se PGA aur carbohydrate intermediates tak jaata hai, jabki carbon ka returning hissa acceptor regenerate karta hai.",
-      "ATP energy deta hai aur NADPH reducing electrons deta hai; unke spent carrier forms dobara light-reaction supply se jud sakte hain.",
-      "C₄ delivery RuBisCO ke paas CO₂ badhaakar photorespiratory loss dabaati hai, lekin actual rate plant ki capacity aur current environmental bottleneck par bhi depend karti hai.",
-      "Poore chapter ka central sambandh kya raha?",
-      "Dekho, sunlight ki energy water ke electron flow aur proton gradient ke through usable chemical supplies banti hai, aur woh supplies atmospheric carbon ko plant ke organic food mein badalne ka kaam support karti hain."
+      "Chalo, ab poore chapter ki kahani ek saath jod lo.",
+      "Humne dekha ki roshni ki energy antenna se reaction centre tak pahunchti hai, aur wahan electron ko uchhaal deti hai.",
+      "Paani PS II ke paas toot kar electron, H⁺ aur O₂ deta hai. O₂ bahar chali jaati hai.",
+      "Electron PS II se PS I hokar NADP⁺ tak jaata hai, aur NADPH banta hai.",
+      "Raaste mein H⁺ lumen mein bharte hain, aur F₀ ki nali se lautte hue ATP banwate hain.",
+      "Stroma mein RuBisCO CO₂ ko RuBP se jodta hai, aur ATP aur NADPH ke kharche se sugar banti hai.",
+      "Khaali ADP aur NADP⁺ membrane par laut kar phir bharte hain, isliye dono stages ek hi chakkar hain.",
+      "Toh aaj ka sawaal phir se: aag ek kamre mein aur handi doosre mein, toh aag ki garmi handi tak jaati kaise hai?",
+      "Aag ki garmi handi tak ATP aur NADPH ke bhare bartanon mein jaati hai, aur khaali bartan laut kar phir bharte hain.",
+      "Ab chapter ki sabse pehli paheli par lauto: beej se bane ped ki lakdi, patte aur phal, inka wazan kahan se aaya?",
+      "Ped ki lakdi, patton aur phal ka wazan zyadatar hawa ki CO₂ se aaya, aur thoda paani ke hydrogen se.",
+      "Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBisCO ne pakda. Hydrogen paani se electron bankar NADPH ke raaste aaya.",
+      "Aur unhe jodne ki taakat sooraj ki thi, jo ab sugar ke bandhanon mein chhupi baithi hai.",
+      "Wahi rasoi: kachcha saamaan hawa aur paani, aag sooraj ki, aur dhuan ki jagah oxygen.",
+      "Patti ne roshni ko khane mein band kar diya. Par paudha khud bhi har pal kaam karta hai, badhta hai, aur saans leta hai.",
+      "Patti ka banaya yeh khana paudhe ke apne kaam ki energy kaise banta hai, yeh aage hum respiration mein dekhenge."
      ],
-     "screen": "Sunlit whole plant ke saath four uncluttered linked tracks: sunlight → ATP support, water → electrons → NADPH, lumen H⁺ → ATP synthase, atmosphere CO₂ → carbohydrate; returning carriers aur acceptor loops apne respective regions mein.",
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "picture",
+      "plain",
+      "link"
+     ],
+     "screen": "Poore chapter ki kahani ek nazar mein, chaar rangon ki dhaarein: peeli roshni antenna se reaction centre, electron uchhla; paani PS II par toot-ta, O₂ bahar; neela electron PS II se PS I hokar NADPH; laal H⁺ lumen mein, F₀ ki nali se laut kar ATP; kaala carbon RuBisCO aur RuBP se sugar; khaali ADP aur NADP⁺ membrane par laut-te. Aaj ka sawaal rasoi mein laut kar aata: bhare aur khaali bartanon ka chakkar. Phir chapter ka pehla sawaal: bada ped, lakdi, patte aur phal; unme hawa ki CO₂ ki moti dhaar (carbon aur oxygen) aur paani ke hydrogen ki patli dhaar, aur sooraj ki taakat sugar ke bandhanon mein. Kone mein shuruaat wali rasoi, dhuan ki jagah oxygen. Aakhir mein paudha badhta aur saans leta, aur patti ke khane se energy ke raaste par '?', jo khula rehta hai.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Aaj ka sawaal phir se, rasoi ki zubaan mein, jawab ke saath; chapter ki pehli paheli (0-k1, 0-k20: beej se ped ka wazan) ab poore jawab ke saath; exam ki baareek baat: sugar ka carbon aur uski oxygen CO₂ se, hydrogen paani se, aur nikalti O₂ paani se (11.2 ki equation ke 6 naye paani CO₂ ki baaki oxygen lete hain); agla chapter (respiration) khula chhoda: patti ka khana paudhe ke kaam ki energy kaise banta hai.",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f8",
+      "f9",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f37",
+      "f40",
+      "f42"
+     ]
     }
    ],
-   "bridge": "",
-   "title": "Poore chapter ki tasveer (summary)"
+   "bridge": ""
   }
  ]
 }

@@ -161,6 +161,16 @@
      "writer": "claude"
     }
    ]
+  },
+  {
+   "section": "recap",
+   "rounds": [
+    {
+     "round": 1,
+     "problems": [],
+     "writer": "claude"
+    }
+   ]
   }
  ],
  "problems": {
@@ -169,7 +179,7 @@
   ]
  },
  "usage": {
-  "input_tokens": 593355618,
-  "output_tokens": 2646536
+  "input_tokens": 628301947,
+  "output_tokens": 2768059
  }
 }

@@ -2,16 +2,19 @@
  "schema": "bie.studio-run/1",
  "section": "studio",
  "stage": "chapter",
- "status": "paused",
+ "status": "needs_fix",
  "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
  "model": "opus, effort xhigh",
  "cost": {
   "total_inr": 0.0
  },
  "error": null,
- "resume_at": 1795928837.7275515,
- "waiting_for": "4 headings written in this window of the plan",
- "resume_at_utc": "2026-11-29 05:07 UTC",
+ "base_session": true,
+ "problems": {
+  "11.10.2": [
+   "the book writes these here and no line says them: lL⁻ (p020-i4); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+  ]
+ },
  "rewritten": [
   "11.2",
   "11.3",
@@ -28,7 +31,8 @@
   "11.10.1",
   "11.10.2",
   "11.10.3",
-  "11.10.4"
+  "11.10.4",
+  "recap"
  ],
  "kept": [
   "",
@@ -37,10 +41,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 593355618,
-  "output_tokens": 2646536
+  "input_tokens": 628301947,
+  "output_tokens": 2768059
  },
- "turns": 1687,
+ "turns": 1782,
  "progress": {
   "written": [
    "11.2",
@@ -58,11 +62,10 @@
    "11.10.1",
    "11.10.2",
    "11.10.3",
-   "11.10.4"
-  ],
-  "left": [
+   "11.10.4",
    "recap"
   ],
+  "left": [],
   "kept": [
    "",
    "11.1",
@@ -266,46 +269,58 @@
    "writer_reply": "e 24-line point (k3), with its \"Ruko, pehle khud socho\" at the turn where the leaf closes its stomata. The running picture is an AC room: shutting the door keeps the cool in but also keeps fresh air out.\n- **Close:** the retell asks the opening question again in other words and answers it. It then leaves the chapter summary's question open: how all these pieces fit together in one leaf.\n\n**One thing for Navin to check:** two of my added facts come from the old \"Transport in plants\" chapter, which I believe the current Class 11 book no longer has. These are the three litres of water a maize plant takes up in a day, and the under-one-in-a-hundred share used for sugar. The script says them as a teacher's facts and names no chapter.\n\nWhat I learned is written at the bottom of `YAADEIN_NEW.md`.",
    "put_back": [],
    "tries": 1
+  },
+  "recap": {
+   "problems": [],
+   "turns": 95,
+   "usage": {
+    "input_tokens": 34946329,
+    "output_tokens": 121523
+   },
+   "minutes": 22.3,
+   "writer_reply": "hapter ki equation se bilkul milta hai.\n- **Aakhri hissa:** chapter ka sabse pehla sawaal (beej se ped ka wazan kahan se aaya) poore jawab ke saath laut aata hai. Phir agla chapter khula chhoda gaya hai: \"aage hum respiration mein dekhenge\".\n- **Exam ki baareek baatein:** summary mein do jagah galat chhapa hai, \"chemosynthetic\" aur \"NAD/NADH\". Script batati hai ki sahi kya hai: biosynthetic, aur NADP⁺/NADPH. Saath mein F₀ ka matlab CF₀ hai.\n\nEk galti BIE ki jaanch ne nahi, maine khud padhte hue pakdi. Pehle maine likha tha ki ped ka wazan \"CO₂ ke carbon aur paani ke hydrogen\" se aata hai. Ab sahi likha hai: sugar ka carbon aur uski oxygen, dono CO₂ se aate hain, aur sirf hydrogen paani se.\n\nScript `script.json` mein hai aur seekh `YAADEIN_NEW.md` mein. Teaching quality ka faisla aapka hai.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 242,
+  "points": 243,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 22,
-  "sentences": 3361,
-  "words": 59853,
-  "minutes": 460,
+  "sentences": 3470,
+  "words": 61742,
+  "minutes": 475,
   "covered": 156,
   "coverable": 156,
   "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 210,
-  "questions": 293,
-  "question_share": 0.07,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
   "fragments": 0,
   "retells": 20,
-  "facts": 1194,
-  "english_heavy": 8,
-  "english_share": 0.033,
+  "facts": 1236,
+  "english_heavy": 4,
+  "english_share": 0.029,
   "goals": 21,
   "baatein": {
-   "book": 325,
-   "word": 299,
-   "base": 223,
+   "book": 346,
+   "word": 300,
+   "base": 234,
    "label": 102,
-   "extra": 245
+   "extra": 254
   },
-  "names_unsaid": 3,
-  "galat": 38,
-  "misaal": 20,
-  "bolchaal": 17,
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
   "unopened": 0
  },
- "forks_deleted": 0,
- "minutes": 0.0
+ "forks_deleted": 1,
+ "minutes": 22.3
 }

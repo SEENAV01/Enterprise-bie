@@ -636,3 +636,44 @@
 - Working note: three Edits removed the old points (head with k1–k2 behind "section": "OLD11104", then k3–k4, then k5–k6 with the
   bridge and title left as a dummy), and one Edit replaced the dummy with the new part.
 - Skill and Navin's word did not differ for this heading.
+
+## recap Poore chapter ki tasveer (seventeenth copy of this job, the chapter's last heading)
+
+- Opening: recap of 11.10.4 as written there (paani ki kami ke do raaste: band stomata se CO₂ kam; murjhaayi patti se sateh aur andar
+  ka kaam kam), "Yaad rakhein: paani ka asar zyada paudhe ke haal ke zariye aata hai, seedhe reaction par kam.", "Aage hum dekhenge ki
+  chapter ki saari baatein ek patti ke andar ek hi kahani ki kadiyan kaise banti hain" (11.10.4's open question in new words), then
+  the opening's rasoi recalled and turned into the puzzle: ghar ki rasoi mein aag handi ke neeche, patti ki rasoi mein nahi. Goal:
+  "Roshni membranes par pakdi jaati hai, aur CO₂ ka carbon stroma mein sugar banta hai; toh roshni ki taakat us carbon tak pahunchti
+  kaise hai?". Answered at k7 and again in the retell in rasoi words. The chapter's very first question (beej se ped ka wazan, 0-k1)
+  comes back in the retell with its full answer, and the next chapter is left open: "Patti ka banaya yeh khana paudhe ke apne kaam ki
+  energy kaise banta hai, yeh aage hum respiration mein dekhenge." (bridge empty: last heading).
+- Shape: the summary's eleven items taught as four travellers, each traced end to end (studio_script's recap rule): roshni ki energy
+  (k3: antenna → reaction centre, PS I/P700, PS II/P680), paani ka electron (k4: water splitting → PS II → PS I → NADP⁺ → NADPH), H⁺
+  (k5: proton gradient, F₀ = CF₀, ATPase = ATP synthase), hawa ka carbon (k6: RuBisCO + RuBP → 2 PGA → sugar, RuBP regenerated); then
+  the side turn (k8 photorespiration) and the way round it (k9 C₄). Each earlier picture recalled in one line only (aatishi sheesha,
+  Ganga, dahi ka bilona, relay daud, roller coaster, baandh, rail gaadi, dukaan ki poonji, chidiya, madhumakhi, cheeni mill).
+- Running picture: rasoi ke do kamre, grown from the opening's rasoi (aag wala kamra = membranes, handi wala kamra = stroma; angaaron
+  ka tasla = ATP, bhara thaila = NADPH; khaali tasla aur thaila laut kar = ADP + Pi aur NADP⁺). Recalling the chapter's first picture
+  at its last heading closes the circle; no new picture was needed.
+- "Ruko, pehle khud socho" at the heading's real turn (k7), after the clue that Calvin cycle leaves ADP, Pi and empty NADP⁺: "agar
+  stroma mein Calvin cycle ruk jaaye, toh kya light reaction chalti rahegi?" → nahi; khaali NADP⁺ aur ADP na lautein toh kadi jam.
+  The two stages are one loop (galat 1: "do alag kaam"). Galat 2 (k9): C₄ paudhe Calvin cycle nahi chalate.
+- Worked example (k10): one glucose joins every thread's count: 6 CO₂, 6 chakkar, 18 ATP, 12 NADPH, 24 electron, 12 paani, 6 O₂ (the
+  11.2 equation fits exactly), at least 48 photon. Checkpoint (k11): oxygen-18 wala paani and carbon-14 wali CO₂ in one plant (O₂ mein
+  oxygen-18; PGA, phir sugar aur starch mein carbon-14; O₂ mein carbon nahi).
+- Exam points opened at their moment: the summary's printed slips, said as what a learner will meet: "chemosynthetic" for
+  biosynthetic (chemosynthesis = bacteria using chemical energy, not light), "NAD/NADH" for NADP⁺/NADPH (the P is a phosphate; NADH
+  belongs to respiration); F₀ is the chloroplast's CF₀ and ATPase here is ATP synthase; P700 and P680 both chlorophyll a; PS I/II by
+  discovery; photorespiration is not saans wali respiration; C₄'s name counts OAA's carbons; the ATP : NADPH need (3 : 2) and cyclic.
+  One I caught on my own read: the tree's weight is mostly CO₂, its carbon and its oxygen; only the hydrogen comes from water, and the
+  O₂ given off comes from water (said in k12 and kept in outside_book).
+- Exercises: all were prepared by earlier headings; this heading prepares 5 (p022-i2), 9b (p022-i11), 9a (p022-i10), 4 (p022-i1) and 3
+  (p021-i16) again where its threads reach them.
+- BIE's check, first run: 2 findings (k2's cheeni mill line and k6's rail gaadi line said again the earlier headings' lines). Fixed by
+  turning both into one-line reminders in new words; 8 existing lines turned to the learner (22 % → 25 % spoken to the learner), no
+  line added. 223 → 223 sentences, 13.8 words each, 25 % spoken to the learner, 35 % going on, 15 questions, 0 problems.
+- Learned: for the recap, padhai's term and needs checks are skipped, so the self-check finds less; my own read caught the one real
+  slip (wazan only from carbon and hydrogen). Read the recap's lines for accuracy as a whole, not only for the check.
+- Working note: three Edits: the old head with k1 behind "section": "OLDRECAP"; the old k2–k6; then the dummy with k7–k11, bridge and
+  title replaced by the new part (now with facts, misaal and roles, which the old recap lacked).
+- Skill and Navin's word did not differ for this heading.
