@@ -10,9 +10,9 @@
  },
  "error": null,
  "base_session": true,
- "resume_at": 1795915775.3669083,
+ "resume_at": 1795917818.1355255,
  "waiting_for": "the next heading (other jobs on this machine go first)",
- "resume_at_utc": "2026-11-29 01:29 UTC",
+ "resume_at_utc": "2026-11-29 02:03 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -28,7 +28,8 @@
   "11.10",
   "11.10.1",
   "11.10.2",
-  "11.10.3"
+  "11.10.3",
+  "11.10.4"
  ],
  "kept": [
   "",
@@ -37,10 +38,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 568312008,
-  "output_tokens": 2537001
+  "input_tokens": 593355618,
+  "output_tokens": 2646536
  },
- "turns": 1603,
+ "turns": 1687,
  "progress": {
   "written": [
    "11.2",
@@ -57,10 +58,10 @@
    "11.10",
    "11.10.1",
    "11.10.2",
-   "11.10.3"
+   "11.10.3",
+   "11.10.4"
   ],
   "left": [
-   "11.10.4",
    "recap"
   ],
   "kept": [
@@ -254,46 +255,58 @@
    "writer_reply": " enzyme's shape spoils, like a boiled egg white.\n- **Ending:** the opening question comes back with its answer, and 11.10.4's water question is left open.\n\nBIE's check flagged two things on the first run:\n- **\"Exam\" in the real-world point:** the check read it as a study task. I reworded that line.\n- **Talk share at the 20 % edge:** I turned ten existing lines to the learner. That brought it to 26 %.\n\nNeither fix added a line; it stayed at 168 sentences, 14.7 words each.\n\nNavin should check two teacher's extras, both noted in `outside_book`:\n- **The March 2022 wheat story:** a real event used as the puzzle.\n- **\"Rice's optimum is higher than wheat's\":** used to break the wrong idea that every heat-loving plant is C₄ (rice is C₃).\n\nThe skill and Navin's word did not differ for this heading.",
    "put_back": [],
    "tries": 1
+  },
+  "11.10.4": {
+   "problems": [],
+   "turns": 84,
+   "usage": {
+    "input_tokens": 25043610,
+    "output_tokens": 109535
+   },
+   "minutes": 19.3,
+   "writer_reply": "e 24-line point (k3), with its \"Ruko, pehle khud socho\" at the turn where the leaf closes its stomata. The running picture is an AC room: shutting the door keeps the cool in but also keeps fresh air out.\n- **Close:** the retell asks the opening question again in other words and answers it. It then leaves the chapter summary's question open: how all these pieces fit together in one leaf.\n\n**One thing for Navin to check:** two of my added facts come from the old \"Transport in plants\" chapter, which I believe the current Class 11 book no longer has. These are the three litres of water a maize plant takes up in a day, and the under-one-in-a-hundred share used for sugar. The script says them as a teacher's facts and names no chapter.\n\nWhat I learned is written at the bottom of `YAADEIN_NEW.md`.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 240,
+  "points": 242,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
-  "checkpoints": 21,
-  "sentences": 3289,
-  "words": 58347,
-  "minutes": 449,
+  "checkpoints": 22,
+  "sentences": 3361,
+  "words": 59853,
+  "minutes": 460,
   "covered": 156,
   "coverable": 156,
   "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 206,
-  "questions": 289,
-  "question_share": 0.071,
+  "outside_book": 210,
+  "questions": 293,
+  "question_share": 0.07,
   "fragments": 0,
   "retells": 20,
-  "facts": 1164,
-  "english_heavy": 19,
-  "english_share": 0.035,
+  "facts": 1194,
+  "english_heavy": 8,
+  "english_share": 0.033,
   "goals": 21,
   "baatein": {
-   "book": 318,
-   "word": 292,
-   "base": 217,
+   "book": 325,
+   "word": 299,
+   "base": 223,
    "label": 102,
-   "extra": 235
+   "extra": 245
   },
   "names_unsaid": 3,
-  "galat": 36,
-  "misaal": 19,
-  "bolchaal": 22,
+  "galat": 38,
+  "misaal": 20,
+  "bolchaal": 17,
   "unopened": 0
  },
  "forks_deleted": 1,
- "minutes": 21.7
+ "minutes": 19.4
 }

@@ -589,3 +589,50 @@
 - Working note: three Edits: the old k3–k4; the old head with k1–k2 (leaving a dummy "section": "OLD11103"); then the dummy with
   the old k5, bridge and title replaced by the new part.
 - Skill and Navin's word did not differ for this heading.
+
+## 11.10.4 Water (sixteenth copy of this job)
+
+- Opening: recap of 11.10.3 as written there (garmi enzymes ke zariye; choti ke baad girna), "Yaad rakhein: har paudhe ki pasand
+  ki garmi alag hai ...", 11.10.3's last line reminded in new words ("pichhli baar ki aakhri baat ... tapti garmi mein paani bhi kam"),
+  "Aage hum dekhenge ki paudhe ko paani kam mile, toh sugar banane ki raftaar kis raaste se dheemi padti hai" (11.10.3's open
+  question taken up). Door: the chapter's wrong idea (paani kachcha maal hai, toh paani kam = kaam kam; the map's level_extra) set
+  against a true fact (patti tak pahunche paani ka sau mein ek hissa bhi sugar aur badhne mein nahi lagta; teacher's extra). Goal:
+  "Toh jab sugar banane bhar ka paani patti mein bacha hi rehta hai, phir paani ki kami uska kaam rokti kaise hai?" (no term of the
+  heading in it). Answered at k3's "ruko" and again in the retell in other words; the next part (the chapter's recap) left open:
+  "Yeh saare tukde ek hari patti mein ek saath kaise judte hain, yeh aage hum dekhenge." (bridge empty).
+- The heading has one item (p020-i11), so one explain point (k3, exactly 24 lines) teaches it whole; a recall point before it (k2,
+  paani ka safar: jad → patti → transpiration, lagbhag saara udta; CO₂ aur bhaap ka ek hi darwaza, the opening's "patti ka darwaza",
+  0-k2) lays the clue for the ruko.
+- Running picture: AC wala kamra (kamra = patti; keemti thandak = paani; darwaza = stomata; taazi hawa = CO₂; "darwaza band karo,
+  thandak ja rahi hai" = water stress mein stomata band; ghutan = andar CO₂ ki kami; ek aur bulb = roshni badhana, Blackman). Now
+  taken. Small pictures, also taken: hawa bhari cycle ki tyre (turgor), gamle ka murjhaaya paudha, sabziwale ka palak par paani
+  chhidakna (wilt aur dobara tanna), do bade chammach (30 ml). I kept off the old BIE workshop gate (older script) and 11.9's aangan
+  ka darwaza.
+- "Ruko, pehle khud socho" at the heading's real turn: after the clue that CO₂ in and vapour out share one door (and the opening's
+  guard cells pichak kar band karte), "paani bachaane ke liye patti kya karegi, aur us kadam ka sugar banane par kya asar padega?" →
+  stomata band, CO₂ ki availability ghati. Worked example (k5): makka din mein lagbhag teen litre; sau mein ek hissa tees ml; dedh
+  litre bhi pachaas guna, so the shortage never runs the reaction dry, yet photosynthesis falls (stomata first, then wilting).
+  Checkpoint (k7): greenhouse ki CO₂ badhayi par paani bhool gaye (no gain; andar ki CO₂ limiting, 11.10's internal factor); patti
+  seedhi, toh asar nahi? (asar hai; stomata pehle sikudte = galat 2).
+- Exam points opened at their moment: water is a reactant, but its effect as a factor is mostly through the plant (galat 1); stoma
+  ek, stomata anek, stoma = muh; stress = paani ki kami ka dabaav, not mann ka tanaav; availability = kitni CO₂ milne ko taiyaar; two
+  branches (stomata → CO₂; wilt → surface area aur metabolic activity); andar ki CO₂ ghatti hai chahe bahar poori ho; stomata wilting
+  se pehle; why C₄ suit dry tropical regions (11.8's line answered: apna CO₂ pump, thode khule stomata, har sugar par kam paani;
+  jowar, bajra, makka); C₃ in drought: band stomata → O₂ up → photorespiration (11.9).
+- BIE's trap list flags any "1 %" or "1 percent" (the light-saturation slip), so the water share is said "sau mein ek hissa".
+- Terms opened here: reactants, water stress, stomata, wilt, surface area, metabolic activity (k3), transpiration (k2, and said in k3
+  too, because a word fact of the item is said in the point that teaches it). Stomatal pore and guard cells (the opening), limiting
+  factor and internal CO₂ (11.10), greenhouse and enriched air (11.10.2), dry tropical regions (11.8), photorespiration (11.9),
+  enzymes (11.10.3) reminded only.
+- BIE's check, first run: 2 findings (17.7 words a sentence; k1's "Aage hum dekhenge ..." line had the same words as 11.10.3's
+  closing line). Fixed by new words for that line and the one before it, and by splitting 34 long lines at their natural stops
+  inside the same line (no line added). 116 → 150 sentences (splits only; words about +1 %), 13.8 words each, 26 % spoken to the
+  learner, 39 % going on, 9 questions, 0 problems.
+- Learned: the opening's "aage hum dekhenge" line must not reuse the last heading's closing words, even turned around (the check
+  compares the words of whole lines); say today's question fresh. My first draft averaged 17.7 words again, the slip every earlier
+  copy noted: write short from the first line.
+- Unsure (for Navin): the three litres a day and the under-one-in-a-hundred share come from the old "Transport in plants" chapter,
+  which the rationalised Class 11 book no longer has, so the script says them as a teacher's facts and points to no chapter.
+- Working note: three Edits removed the old points (head with k1–k2 behind "section": "OLD11104", then k3–k4, then k5–k6 with the
+  bridge and title left as a dummy), and one Edit replaced the dummy with the new part.
+- Skill and Navin's word did not differ for this heading.
