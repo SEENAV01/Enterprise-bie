@@ -3505,3 +3505,12 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   changes; the speck and naming-line checks; tootna and failna as events; real molecules from RDKit). The build into
   `studio_film.py` and `studio_player.html` follows after the remaining rules.
 - **Measured:** not yet; the first film made with these will be compared with 11.6.3's and 11.6.2's on the same lines.
+
+## Entry · the VM queue order, 29 November 2026
+
+- **Taught by:** job kk2 (one picture for Claude's van Helmont director demo) waited behind job k2's headings: `queued()`
+  kept the branch's file order, so a paused chapter job whose time had come ("k2-...") always went before a new job
+  ("kk2-..."), though k2's own progress says "other jobs on this machine go first".
+- **Changed in BIE (branch `vm-queue-order`):** `codex_vm.queued` puts a resumed (paused, now due) job after the jobs
+  waiting for their first turn.
+- **Measured:** test: with k2 due, the order is kk2, a1, k2; with k2 not due, kk2, a1.

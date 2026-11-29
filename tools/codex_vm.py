@@ -346,8 +346,12 @@ def queued(rep: Repo) -> list:
     finished = {n[:-len(".result.json")] for n in names if n.endswith(".result.json")}
     done_dir = home() / "done"
     local = {p.name for p in done_dir.iterdir()} if done_dir.exists() else set()
-    return [n for n in names if n.endswith(".json") and not n.endswith(".result.json")
-            and n[:-len(".json")] not in finished and Path(n).stem not in local and not waiting(Path(n).stem)]
+    ready = [n for n in names if n.endswith(".json") and not n.endswith(".result.json")
+             and n[:-len(".json")] not in finished and Path(n).stem not in local and not waiting(Path(n).stem)]
+    # a paused chapter job whose time has come goes after the jobs waiting for their first turn (29 November 2026: job
+    # kk2's one picture waited behind k2's headings because "k2-..." sorts before "kk2-..."; k2 itself says "other jobs
+    # on this machine go first")
+    return sorted(ready, key=lambda n: (home() / "paused" / Path(n).stem).exists())
 
 
 def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
