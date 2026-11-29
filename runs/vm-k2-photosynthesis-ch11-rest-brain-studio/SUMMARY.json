@@ -9,9 +9,10 @@
   "total_inr": 0.0
  },
  "error": null,
- "resume_at": 1795910648.5176466,
- "waiting_for": "4 headings written in this window of the plan",
- "resume_at_utc": "2026-11-29 00:04 UTC",
+ "base_session": true,
+ "resume_at": 1795912199.5147085,
+ "waiting_for": "the next heading (other jobs on this machine go first)",
+ "resume_at_utc": "2026-11-29 00:29 UTC",
  "rewritten": [
   "11.2",
   "11.3",
@@ -24,7 +25,8 @@
   "11.7.1",
   "11.8",
   "11.9",
-  "11.10"
+  "11.10",
+  "11.10.1"
  ],
  "kept": [
   "",
@@ -33,10 +35,10 @@
   "11.7.2"
  ],
  "usage": {
-  "input_tokens": 452361755,
-  "output_tokens": 2162952
+  "input_tokens": 502932273,
+  "output_tokens": 2296021
  },
- "turns": 1328,
+ "turns": 1435,
  "progress": {
   "written": [
    "11.2",
@@ -50,10 +52,10 @@
    "11.7.1",
    "11.8",
    "11.9",
-   "11.10"
+   "11.10",
+   "11.10.1"
   ],
   "left": [
-   "11.10.1",
    "11.10.2",
    "11.10.3",
    "11.10.4",
@@ -212,46 +214,58 @@
    "writer_reply": "y rewording only: long lines split inside themselves, existing lines turned to the learner, \"yield\" now only reminded, and the farmer line made into a question. The line count is still 135. The heading now has 26 % spoken to the learner and 10 questions; sentences average 12.3 words, a bit under the gold standard's 15 because of the splits.\n\nThe heading teaches all four book items (p019-i2 to i5). The puzzle is the book's own example: a green leaf with full light and CO₂ that makes no sugar. The running picture is a darzi (tailor) and his silai. The one \"ruko, pehle khud socho\" sits on the cold leaf. The end leaves 11.10.1's question open: how the rate moves when only light is raised. Nothing of the light curve is said here.\n\nWhat this copy learned is added at the bottom of YAADEIN_NEW.md.",
    "put_back": [],
    "tries": 1
+  },
+  "11.10.1": {
+   "problems": [],
+   "turns": 107,
+   "usage": {
+    "input_tokens": 50570518,
+    "output_tokens": 133069
+   },
+   "minutes": 24.7,
+   "writer_reply": "11.10.1: 198 sentences (15.2 words each, 29 % spoken to the learner, 17 questions), 0 problems left.",
+   "put_back": [],
+   "tries": 1
   }
  },
  "script": {
   "headings": 21,
-  "points": 232,
+  "points": 233,
   "summary_taught": 11,
   "summary": 11,
   "exercises_prepared": 13,
   "exercises": 13,
   "checkpoints": 21,
-  "sentences": 2971,
-  "words": 52948,
-  "minutes": 407,
+  "sentences": 3089,
+  "words": 54928,
+  "minutes": 423,
   "covered": 156,
   "coverable": 156,
   "analogies": 12,
   "examples": 23,
   "real_world": 11,
-  "outside_book": 189,
-  "questions": 271,
-  "question_share": 0.074,
+  "outside_book": 195,
+  "questions": 278,
+  "question_share": 0.073,
   "fragments": 0,
   "retells": 18,
-  "facts": 1048,
-  "english_heavy": 43,
-  "english_share": 0.045,
+  "facts": 1089,
+  "english_heavy": 34,
+  "english_share": 0.041,
   "goals": 21,
   "baatein": {
-   "book": 289,
-   "word": 278,
-   "base": 192,
-   "label": 95,
-   "extra": 194
+   "book": 296,
+   "word": 285,
+   "base": 201,
+   "label": 102,
+   "extra": 205
   },
   "names_unsaid": 3,
-  "galat": 32,
-  "misaal": 16,
-  "bolchaal": 37,
+  "galat": 34,
+  "misaal": 17,
+  "bolchaal": 29,
   "unopened": 0
  },
- "forks_deleted": 0,
- "minutes": 0.0
+ "forks_deleted": 1,
+ "minutes": 24.7
 }

@@ -458,3 +458,45 @@
 - Working note: four Edits removed the old k2–k6 block by block (each ending at the next point's id), one replaced the old k7, bridge
   and title with a marker key ("OLDTAIL": 1), and one replaced the old head, k1 and the marker with the new part.
 - Skill and Navin's word did not differ for this heading.
+
+## 11.10.1 Light (thirteenth copy of this job)
+
+- Opening: recap of 11.10 as written there (sab factors ek saath; har pal ek factor had baandhe, jo minimal value ke sabse paas;
+  thandi patti), "Yaad rakhein: raftaar tabhi badhti hai, jab usi rokne wale factor ko badhaya jaaye ...", "Aage hum dekhenge ki
+  ek-ek factor ko akele badhane par patti kya karti hai, aur shuruaat roshni se hogi" (11.10's open question taken up). Puzzle the
+  child feels: dopahar ki dhoop subah se kai guna tez. Goal: "Roshni hi patti ke kaam ki energy hai; toh dhoop jitni tez karte
+  jaayein, kya patti utni hi tezi se sugar banati jaayegi?" (no term of the heading in it). Answered in parts (k4, k6, k9), asked
+  again in other words in the retell and answered; 11.10.2 left open: "Hawa ki CO₂ zyada milne par patti ki raftaar kaise badalti
+  hai, yeh aage hum dekhenge." (bridge empty). Nothing of CO₂'s own curve is said; k8 only says "doosre factor" limit at C and are
+  seen "agle hisson mein ek-ek karke".
+- Running picture: golgappe ka thela (grahak = roshni / light intensity; plate per minute = raftaar; do haath aur puriyon ka dher =
+  doosre factors, CO₂ aur Calvin cycle ke enzymes; haath bhar jaana = light saturation; das plate par tikna = plateau C aur E;
+  sunsaan gali ka thela = chhaaya aur ghane jungle ka paudha; behisaab bheed se thela ulatna = breakdown of chlorophyll). Now
+  taken. Small pictures, also taken: kamre ka bulb (rang, regulator, kitni der jala = quality, intensity, duration), seedhi ke
+  paaydan (linear), labaalab gilaas (saturation), pahaad ki samtal zameen (plateau), ghar ka money plant (real world). I kept off
+  solar charger and battery (11.6.2), the darzi (11.10; recalled once only) and the old BIE hall seats.
+- Example: Hydrilla ke bulbule ginna under a lamp (5, 10, 15, 18, 20, 20, 20 a minute), tied to 11.2's Ingenhousz and 11.4's "rate
+  measured by O₂ release"; the graph is built from it before the figure is walked. The numbers are for counting only (outside_book),
+  never spoken as a caution.
+- "Ruko, pehle khud socho" at the heading's real turn (k4): after the clue (Blackman: the factor furthest behind its need limits;
+  roshni ab bharpoor), "jab aur roshni dene se raftaar nahi badhti, toh ab raftaar ko rok kaun raha hai?" → koi doosra factor:
+  Calvin cycle's own pace (CO₂, RuBisCO jaise enzymes); light's ATP and NADPH cannot be spent faster. The "kyun" of the straight
+  rise: kam roshni = kam ATP aur NADPH = dheema chakkar. Checkpoint k8 = exercise 8 (p022-i6, i7, i8).
+- Exam points opened at their moment: quality = rang/wavelength, intensity = tezi (har second zyada photon), duration = kitni der;
+  Figure 11.10 changes intensity only; linear = line jaisa; saturation at 10 % of full sunlight; rarely is not never (galat 1);
+  shade and dense forests (canopy lets through often under 10 %); no numbers or units on the graph; D a light reading, E a rate
+  reading; plateau is not photosynthesis stopping (galat 2); plateau is not damage, the figure has no downturn; excess light breaks
+  chlorophyll (11.4's rang udna, carotenoids, 11.3's chloroplasts turning sideways: protection only up to a point).
+- Unsure (for Navin): exercise 8(b) asks the limiting factor in region A. In this figure A is the rising part, so it is written as
+  light (low intensity); some answer keys, drawn on figures with A on the plateau, say CO₂ or temperature.
+- Terms opened here: light quality, light intensity, duration of exposure, linear relationship, light saturation, plateau, breakdown
+  of chlorophyll; full sunlight, rarely, shade, dense forests opened in words. Incident light (11.3), Rate of photosynthesis and
+  graph (11.4), photon (11.5), CO₂ fixation (11.7), limiting factor, minimal value and Blackman (11.10) reminded only.
+- BIE's check, first run: 1 finding (a line on blue short and red long wavelength said again 11.4-k4's): replaced by "Toh bulb ka
+  rang badalna asal mein roshni ki lehar ki lambai badalna hai." 198 → 198 sentences, 15.2 words each, 29 % spoken to the learner,
+  44 % going on, 17 questions, 0 problems.
+- Learned: short sentences in the first draft worked (15.2 on the first run, no splitting round). An answer must repeat the
+  question's own word form ("dikhate", not "dikhata"); one-letter labels (A–E) never count as question words.
+- Working note: one Edit put the new part in front of the old one and turned the old head into a dummy part ("section":
+  "OLD11101"); three Edits removed the old points (k1–k3, k4–k6, and k7–k10 with the old bridge, title and the dummy wrapper).
+- Skill and Navin's word did not differ for this heading.

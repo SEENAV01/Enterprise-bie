@@ -19454,224 +19454,833 @@
   },
   {
    "section": "11.10.1",
-   "goal": "Ab limiting-factor rule ko light par lagaakar samjhenge ki roshni badhne se photosynthesis kab badhti hai, kab rukti nahi balki constant rehti hai, aur kab ghat sakti hai.",
+   "title": "Light",
+   "goal": "Roshni hi patti ke kaam ki energy hai; toh dhoop jitni tez karte jaayein, kya patti utni hi tezi se sugar banati jaayegi?",
+   "misaal": "golgappe ka thela: ek minute mein aane wale grahak = roshni (light intensity); ek minute mein bani plate = photosynthesis ki raftaar; golgappe wale ke do haath aur puriyon ka dher = doosre factors (CO₂, Calvin cycle ke enzymes); grahak badhne par plate badhna = graph ka chadhta hissa (A); haath poore bhar jaana = light saturation; das plate par tikna = plateau (C) aur sabse oonchi raftaar (E); khaali haath wala sunsaan gali ka thela = chhaaya aur ghane jungle ka paudha; thela aur matka = chlorophyll; behisaab dhakka-mukki se thela ulatna = had se zyada roshni se breakdown of chlorophyll",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p019-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Roshni ko photosynthesis par asar daalne wala factor kehte waqt light quality, light intensity aur duration of exposure ko alag-alag pehchaanna zaroori hai."
+    },
+    {
+     "id": "f2",
+     "item": "p019-i7",
+     "kind": "word",
+     "term": "light quality",
+     "fact": "Light quality: roshni kis rang ki, yaani kis wavelength ki hai; quality = kism."
+    },
+    {
+     "id": "f3",
+     "item": "p019-i7",
+     "kind": "word",
+     "term": "light intensity",
+     "fact": "Light intensity: ek jagah par ek samay mein kitni roshni pahunchti hai, yaani roshni kitni tez hai; intensity = tezi; tez roshni = har second zyada photon."
+    },
+    {
+     "id": "f4",
+     "item": "p019-i7",
+     "kind": "word",
+     "term": "duration of exposure",
+     "fact": "Duration of exposure: patti ko kitni der roshni mili; duration = kitni der, exposure = roshni ke saamne rehna."
+    },
+    {
+     "id": "f5",
+     "item": "p019-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Light supplies energy for photosynthesis: roshni photon ke packeton mein aati hai; pigments unhe pakadte hain, aur light reaction us energy se ATP aur NADPH banati hai, jinse Calvin cycle chalta hai (11.5, 11.7)."
+    },
+    {
+     "id": "f6",
+     "item": "p019-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Colour aur brightness alag baatein hain: roshni ka rang uski wavelength se tay hota hai (neeli chhoti, laal lambi; 11.4), aur ek hi rang ki roshni tez ya madhdham ho sakti hai."
+    },
+    {
+     "id": "f7",
+     "item": "p019-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Light quality ka asar (11.4): neeli aur laal roshni mein photosynthesis sabse zyada, hari mein sabse kam."
+    },
+    {
+     "id": "f8",
+     "item": "p019-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Figure 11.10 mein sirf light intensity badli gayi hai; rang aur samay wahi rakhe gaye."
+    },
+    {
+     "id": "f9",
+     "item": "p019-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Kam light intensity par incident light aur CO₂ fixation ki rate ke beech linear relationship hota hai."
+    },
+    {
+     "id": "f10",
+     "item": "p019-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Zyada light intensity par rate dheere-dheere aur nahi badhti, kyunki doosre factors limiting ho jaate hain (Figure 11.10)."
+    },
+    {
+     "id": "f11",
+     "item": "p019-i8",
+     "kind": "word",
+     "term": "linear relationship",
+     "fact": "Linear relationship: ek cheez barabar kadmon mein badhe toh doosri bhi barabar kadmon mein badhe; graph par seedhi line; linear = line jaisa."
+    },
+    {
+     "id": "f12",
+     "item": "p019-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "Incident light (11.3): bahar se aakar patti par girne wali roshni; incident = aakar padne wala."
+    },
+    {
+     "id": "f13",
+     "item": "p019-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "CO₂ fixation (11.7): hawa ki CO₂ ke carbon ko molecule mein pakka baandhna; Calvin cycle mein RuBisCO yeh karta hai."
+    },
+    {
+     "id": "f14",
+     "item": "p019-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "Blackman's law aur limiting factor (11.10): kai factors mein jo apni minimal value ke sabse paas ho, wahi limiting factor hai aur raftaar tay karta hai; usi ko badalne par raftaar seedhe badalti hai."
+    },
+    {
+     "id": "f15",
+     "item": "p019-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "Graph ki do axes: horizontal (letti) axis par badli jaane wali cheez, vertical (khadi) axis par uska nateeja; reading a two-axis graph: curve ke kisi bindu se seedhe neeche aur seedhe baayein jaakar dono maan padhte hain."
+    },
+    {
+     "id": "f16",
+     "item": "p019-i8",
+     "kind": "base",
+     "term": "",
+     "fact": "Rate means amount per time (11.10): ek tay samay mein kitna kaam; photosynthesis ki rate ko O₂ ke nikalne se naapa jaata hai (11.4), aur paani ke paudhe Hydrilla mein yeh O₂ bulbule bankar dikhti hai (11.2)."
+    },
+    {
+     "id": "f17",
+     "item": "p019-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kam roshni mein light reaction kam ATP aur NADPH banati hai, isliye Calvin cycle dheema chalta hai; roshni badhne par dono zyada bante hain aur chakkar tez hota hai."
+    },
+    {
+     "id": "f18",
+     "item": "p019-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Zyada roshni par Calvin cycle ki apni raftaar had banti hai: patti ko kitni CO₂ milti hai, aur RuBisCO jaise enzymes kitni tezi se kaam karte hain."
+    },
+    {
+     "id": "f19",
+     "item": "p019-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hydrilla wala prayog: lamp ki tezi badhane par ek minute ke bulbule pehle barabar badhte hain, phir mudkar ek ginti par tik jaate hain; yahi light intensity aur raftaar ka graph hai."
+    },
+    {
+     "id": "f20",
+     "item": "p019-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Light saturation full sunlight ke 10 per cent par hi ho jaata hai."
+    },
+    {
+     "id": "f21",
+     "item": "p019-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Isliye shade ya dense forests ke paudhon ko chhodkar, prakriti mein roshni rarely (shayad hi kabhi) limiting factor hoti hai."
+    },
+    {
+     "id": "f22",
+     "item": "p019-i9",
+     "kind": "word",
+     "term": "light saturation",
+     "fact": "Light saturation: roshni ki woh had jiske baad aur roshni dene se photosynthesis ki raftaar nahi badhti; saturation = bhar jaana."
+    },
+    {
+     "id": "f23",
+     "item": "p019-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ghane jungle mein oonche pedon ki pattiyon ki chhatri zyadatar dhoop rok leti hai; neeche ke paudhon tak dhoop ka chhota hissa, aksar 10 per cent se bhi kam, pahunchta hai."
+    },
+    {
+     "id": "f24",
+     "item": "p019-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Rarely ka matlab never nahi: shade aur ghane jungle mein roshni sach mein limiting hoti hai (exam ki baareek baat)."
+    },
+    {
+     "id": "f25",
+     "item": "p019-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kamre ke andar ki roshni khule ki dhoop ka bahut chhota hissa hoti hai, isliye ghar ke andar ke paudhon ke liye roshni limiting hoti hai; khidki ke paas woh tez badhte hain."
+    },
+    {
+     "id": "f26",
+     "item": "p019-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure 11.10 light intensity ke saath photosynthesis ki rate ka graph hai: rate pehle lagbhag seedhi line mein chadhti hai, B ke paas mudti hai aur C ki taraf sapaat ho jaati hai; dono axes ke teer badhne ki disha dikhate hain, koi number nahi."
+    },
+    {
+     "id": "f27",
+     "item": "p019-i11",
+     "kind": "word",
+     "term": "plateau",
+     "fact": "Plateau: graph ka sapaat hissa jahan aage badhne par bhi oonchai nahi badhti; pahaad ke upar ki samtal zameen jaisa."
+    },
+    {
+     "id": "f28",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "Rate of photosynthesis",
+     "fact": "Khadi axis par Rate of photosynthesis; teer upar ki taraf, upar jaane par raftaar zyada."
+    },
+    {
+     "id": "f29",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "Light intensity",
+     "fact": "Letti axis par Light intensity; teer daayein ki taraf, daayein jaane par roshni tez."
+    },
+    {
+     "id": "f30",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "A",
+     "fact": "A: shuru ka lagbhag seedha chadhta hissa; yahan roshni badhane se raftaar badhti hai, isliye roshni limiting factor hai."
+    },
+    {
+     "id": "f31",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "B",
+     "fact": "B: mod, jahan chadhti curve jhukkar sapaat hone lagti hai; roshni ke saath doosre factor bhi rokne lagte hain."
+    },
+    {
+     "id": "f32",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "C",
+     "fact": "C: daayein ka sapaat hissa, plateau; light saturation ho chuka, roshni limiting nahi, doosre factor rokte hain."
+    },
+    {
+     "id": "f33",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "D",
+     "fact": "D: letti axis par woh light intensity jahan se plateau shuru hota hai; curve se seedhi dashed line neeche D tak aati hai."
+    },
+    {
+     "id": "f34",
+     "item": "p019-i11",
+     "kind": "label",
+     "term": "E",
+     "fact": "E: khadi axis par plateau wali raftaar, yaani sabse oonchi raftaar; plateau se letti dashed line baayein E tak aati hai."
+    },
+    {
+     "id": "f35",
+     "item": "p019-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Plateau par photosynthesis band nahi hota: raftaar E par sthir rehti hai, sirf roshni se badhna ruk jaata hai (exam ki baareek baat)."
+    },
+    {
+     "id": "f36",
+     "item": "p019-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Figure 11.10 par koi number ya unit nahi, isliye isse light intensity ya raftaar ka exact maan nahi nikalta; D roshni ki reading hai, E raftaar ki."
+    },
+    {
+     "id": "f37",
+     "item": "p019-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Exercise 8 ka gyaan: (a) A par roshni limiting factor hai (B par thodi, C par nahi); (b) region A mein limiting factor roshni ki kam light intensity hai; (c) C plateau yaani light saturation, D woh light intensity jahan se saturation shuru hota hai."
+    },
+    {
+     "id": "f38",
+     "item": "p020-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Ek had se zyada incident light chlorophyll ka breakdown karti hai, aur photosynthesis ghat jaata hai."
+    },
+    {
+     "id": "f39",
+     "item": "p020-i1",
+     "kind": "word",
+     "term": "breakdown of chlorophyll",
+     "fact": "Breakdown of chlorophyll: chlorophyll ka toot jaana; breakdown = tootna."
+    },
+    {
+     "id": "f40",
+     "item": "p020-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Chlorophyll captures light energy in the light reactions: chlorophyll hi roshni ki energy pakadta hai; photo-oxidation (11.4): tez roshni ki faltu energy rang ke molecule ko tod sakti hai; carotenoids bachate hain aur tez dhoop mein chloroplast side ho jaate hain (11.3), par ek had tak."
+    },
+    {
+     "id": "f41",
+     "item": "p020-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Light saturation aur nuksaan alag haalat hain: saturation (plateau) par raftaar sthir, had se zyada roshni mein chlorophyll tootne se raftaar sach mein ghatati hai; Figure 11.10 ka graph sirf plateau tak hai."
+    }
+   ],
    "points": [
     {
      "id": "11.10.1-k1",
      "kind": "overview",
-     "teaches": [
-      "p019-i7"
-     ],
+     "teaches": [],
      "recalls": [
-      "11.10-k3"
+      "11.10-k9",
+      "11.10-k5",
+      "11.5-k5"
      ],
      "says": [
-      "Ab limiting-factor rule ko light par lagaakar samjhenge ki roshni badhne se photosynthesis kab badhti hai, kab rukti nahi balki constant rehti hai, aur kab ghat sakti hai.",
-      "Blackman ka rule yaad rakho: current bottleneck badalne par hi rate directly respond karti hai.",
-      "Light ke teen controls alag hain: light quality uska colour ya wavelength, light intensity unit area par per unit time pahunchne wali light, aur duration of exposure light milne ka total samay hai.",
-      "Lamp ka colour, brightness aur timer badalne mein kya same condition badalti hai?",
-      "Dekho, colour quality badalta hai, brightness intensity badalti hai, aur timer exposure duration badalta hai; inhe ek-doosre ka naam nahi denge.",
-      "Ab intensity response ke teen regions follow karenge: low-light rise, transition, aur saturation ka constant-rate region."
+      "Pichhli baar humne dekha ki patti ki raftaar par roshni, CO₂, temperature aur paani, sab ek saath asar daalte hain.",
+      "Par har pal inme se ek hi factor raftaar ki had baandhta hai: jo apni minimal value ke sabse paas ho.",
+      "Yaad rakhein: raftaar tabhi badhti hai, jab usi rokne wale factor ko badhaya jaaye. Thandi patti mein sirf temperature badha, aur kaam chal pada.",
+      "Aage hum dekhenge ki ek-ek factor ko akele badhane par patti kya karti hai, aur shuruaat roshni se hogi.",
+      "Roshni hi is kaam ki energy hai. Yaad karo, roshni chhote packeton mein aati hai, jinhe photon kehte hain, aur pigments unhe pakadte hain.",
+      "Ab socho, subah ki halki dhoop se dopahar ki dhoop kai guna tez hoti hai.",
+      "Toh lagta hai ki dhoop jitni tez, patti ka kaam bhi utna hi tez.",
+      "Roshni hi patti ke kaam ki energy hai; toh dhoop jitni tez karte jaayein, kya patti utni hi tezi se sugar banati jaayegi?",
+      "Patti utni hi tezi se sugar banati jaayegi ya nahi, iska jawab hum ek prayog aur ek graph se nikaalenge.",
+      "Is safar mein teen padaav hain.",
+      "Pehle hum pakka karenge ki roshni mein asal mein badalta kya hai.",
+      "Phir lamp ki roshni kadam-kadam tez karke ek prayog karenge, aur patti ki chaal ka graph padhenge.",
+      "Aur aakhir mein dekhenge ki had se zyada roshni patti ke saath kya karti hai."
      ],
-     "screen": "Ek leaf ke saamne lamp; alag colour selector, brightness slider aur timer. Saath mein khaali graph axes: Light intensity aur Rate of photosynthesis.",
-     "terms": [
-      {
-       "term": "light quality",
-       "meaning": "Light ka wavelength ya colour composition."
-      },
-      {
-       "term": "light intensity",
-       "meaning": "Unit area par per unit time pahunchne wali light ki quantity."
-      },
-      {
-       "term": "duration of exposure",
-       "meaning": "Plant ko light milne ka total samay."
-      }
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "known",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "plain",
+      "link"
      ],
-     "outside_book": "",
+     "screen": "Pichhli baat ek nazar mein: patti ki raftaar ki suui ke chaaron taraf suraj, CO₂ ke moti, thermometer aur paani ki boond; inme se ek meter laal, label 'jo minimal value ke sabse paas, wahi had baandhe'. Neeche parchi 'Yaad rakhein: rokne wala factor badhao, tabhi raftaar badhe', kone mein thandi patti garam hote hi chal padti. Phir roshni ke photon ke chhote packet patti ke pigments par girte. Subah ki halki dhoop aur dopahar ki tez dhoop mein do pattiyan, aur sawaal ka dabba 'Dhoop jitni tez, kya sugar utni hi tez?'. Aakhir mein teen padaav ke nishaan: roshni mein kya badalta, lamp wala prayog aur graph, had se zyada roshni.",
+     "terms": [],
+     "outside_book": "Recap 11.10 ke aakhri hisse se (sab factors ek saath, ek factor had baandhe, thandi patti); 11.10 ka khula sawaal (sirf roshni badhane par raftaar kaise chalti hai) yahan aaj ka sawaal bana; photon 11.5 se yaad.",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f5",
+      "f14"
+     ]
     },
     {
      "id": "11.10.1-k2",
      "kind": "explain",
      "teaches": [
+      "p019-i7"
+     ],
+     "recalls": [
+      "11.4-k4",
+      "11.5-k5",
+      "11.4-k13"
+     ],
+     "says": [
+      "Pehle ek baat pakki kar lo: roshni mein ek nahi, teen alag cheezein badal sakti hain.",
+      "Apne kamre ke bulb ko socho.",
+      "Pehli cheez hai uska rang: aap laal bulb laga sakte ho, ya neela.",
+      "Doosri cheez hai uski tezi: regulator ghuma kar use madhdham karo, ya tez.",
+      "Teesri cheez hai ki woh kitni der jala: paanch minute, ya poori raat.",
+      "Yaad karo, roshni lehron mein chalti hai, aur uska rang uski wavelength se tay hota hai.",
+      "Toh bulb ka rang badalna asal mein roshni ki lehar ki lambai badalna hai.",
+      "Roshni kis rang ki hai, yaani kis wavelength ki, isi ko light quality kehte hain; quality yaani kism.",
+      "Ab tezi ko photon se samjho.",
+      "Tez roshni ka matlab hai ki har second patti ke har hisse par zyada photon gir rahe hain.",
+      "Ek jagah par ek samay mein kitni roshni pahunchti hai, isi ko light intensity kehte hain; intensity yaani tezi.",
+      "Aur teesri baat hai ki patti ko roshni kitni der tak mili.",
+      "Ise duration of exposure kehte hain: duration yaani kitni der, aur exposure yaani roshni ke saamne rehna.",
+      "Par in teeno ko alag-alag rakhna zaroori kyun hai?",
+      "Teeno ko alag rakhna isliye zaroori hai, kyunki teeno patti ko alag-alag cheez dete hain.",
+      "Socho, ek patti ko madhdham roshni poore din mili, aur doosri ko tez roshni bas aadha ghanta.",
+      "Dono mein patti ke saath alag hua, isliye ek ka asar doosre ke naam nahi likh sakte.",
+      "Isliye roshni ko photosynthesis ka factor kehte waqt light quality, light intensity aur duration of exposure ko alag-alag dekhna padta hai.",
+      "Light quality ka asar aap pehle dekh chuke ho. Neeli aur laal roshni mein photosynthesis sabse zyada hota hai, aur hari mein sabse kam.",
+      "Aaj ke prayog aur graph mein hum sirf light intensity badlenge; rang aur samay wahi rahenge."
+     ],
+     "roles": [
+      "plain",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "known",
+      "plain",
+      "term",
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "plain",
+      "why",
+      "fact",
+      "known",
+      "link"
+     ],
+     "screen": "Ek kamre ka bulb: pehle uska rang laal se neela badalta, phir regulator ghoomta aur roshni madhdham se tez hoti, phir deewar ki ghadi par paanch minute se poori raat tak samay. Roshni ki lehar par chot se chot ki doori, neeli roshni ki chhoti aur laal ki lambi; label 'light quality = kism (rang, wavelength)'. Phir patti ke ek hisse par photon ke packet: madhdham mein kam, tez mein zyada girte; label 'light intensity = tezi'. Ghadi ke saath label 'duration of exposure = kitni der'. Do pattiyan: ek par madhdham roshni din bhar, doosri par tez roshni aadha ghanta. Kone mein action spectrum, neele aur laal par chotiyan. Aakhir mein teen daile: rang aur samay tike hue, sirf tezi wala daila khula.",
+     "terms": [
+      {
+       "term": "light quality",
+       "meaning": "Roshni kis rang, yaani kis wavelength, ki hai; quality = kism."
+      },
+      {
+       "term": "light intensity",
+       "meaning": "Ek jagah par ek samay mein kitni roshni pahunchti hai, yaani roshni kitni tez hai; intensity = tezi."
+      },
+      {
+       "term": "duration of exposure",
+       "meaning": "Patti ko roshni kitni der tak mili; duration = kitni der, exposure = roshni ke saamne rehna."
+      }
+     ],
+     "outside_book": "Kamre ke bulb ki misaal (rang, tezi, samay); tez roshni = har second zyada photon (11.5 ke photon se); neeli chhoti aur laal lambi wavelength; light quality ka asar 11.4 ke action spectrum se; Figure 11.10 sirf intensity badalta hai.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f6",
+      "f7",
+      "f8"
+     ]
+    },
+    {
+     "id": "11.10.1-k3",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [
+      "11.2-k6",
+      "11.4-k8"
+     ],
+     "says": [
+      "Chalo, ab ek prayog karte hain, jo kisi bhi school ki lab mein ho sakta hai.",
+      "Yaad karo, Hydrilla jaise paani ke paudhe se roshni mein O₂ ke chhote bulbule uthte hain.",
+      "Ek minute mein jitne zyada bulbule, utni tez photosynthesis. O₂ ka nikalna hi yahan raftaar ka naap hai.",
+      "Hydrilla ki ek tehni paani bhare gilaas mein rakho, aur uske paas ek lamp lagao.",
+      "Lamp ka rang aur gilaas ka paani wahi rakho; badlegi sirf lamp ki tezi.",
+      "Socho, sabse madhdham roshni mein ek minute mein 5 bulbule nikle.",
+      "Roshni dugni ki, toh 10 bulbule nikle. Teen guni ki, toh 15 bulbule.",
+      "Batao, ab tak bulbulon ki ginti mein kya dikha?",
+      "Ab tak bulbulon ki ginti roshni ke saath barabar badhi: roshni ka har kadam, aur paanch bulbule zyada.",
+      "Ab roshni chaar guni karo: bulbule 18 hue, yaani is baar sirf teen zyada.",
+      "Paanch guni par 20 bulbule nikle, aur chhe guni par bhi 20 hi.",
+      "Phir lamp aath guna tez kar diya, tab bhi ek minute mein 20 hi bulbule.",
+      "Toh kya ab Hydrilla ne photosynthesis band kar diya?",
+      "Nahi, Hydrilla ne photosynthesis band nahi kiya; har minute 20 bulbule ab bhi nikal rahe hain.",
+      "Bas roshni badhane se raftaar ka badhna ruk gaya hai, aur raftaar ek oonchai par tik gayi hai.",
+      "Ab in ginti ko graph par utaaro: neeche ki letti line par roshni, aur khadi line par bulbule.",
+      "Dekho, pehle bindu ek seedhi chadhti line mein lagte hain. Phir line mudti hai, aur aakhir mein sapaat ho jaati hai.",
+      "Is graph ke har hisse ka matlab ab ek-ek karke kholte hain."
+     ],
+     "roles": [
+      "plain",
+      "known",
+      "known",
+      "plain",
+      "plain",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Paani bhare gilaas mein Hydrilla ki hari tehni, paas mein ek lamp jiska regulator ghoomta; roshni padte hi pattiyon se O₂ ke chhote bulbule upar uthte, kone mein ginti 'ek minute mein kitne bulbule = raftaar'. Lamp ka rang aur paani wahi, sirf tezi badhti: madhdham par 5, dugni par 10, teen guni par 15, chaar guni par 18, paanch guni par 20, chhe aur aath guni par bhi 20; har ginti ek chhoti table mein judti. Phir yahi ginti graph par bindu bante: neeche roshni, khadi line par bulbule; bindu pehle seedhi line mein chadhte, phir mudte, phir sapaat.",
+     "terms": [],
+     "outside_book": "Hydrilla ke bulbule ginne wala prayog, 11.2 ke Ingenhousz ke prayog se jod (teacher ki taraf se); bulbulon ki ginti (5, 10, 15, 18, 20, 20) sirf chaal samjhane ke liye gin kar banayi gayi hai, kisi khaas prayog ka naapa hua maan nahi.",
+     "prepares": [
+      "p022-i6"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f16",
+      "f19",
+      "f15"
+     ]
+    },
+    {
+     "id": "11.10.1-k4",
+     "kind": "explain",
+     "teaches": [
       "p019-i8"
      ],
      "recalls": [
-      "11.10-k2"
+      "11.3-k3",
+      "11.7-k8",
+      "11.7-k2",
+      "11.10-k5",
+      "11.10-k3",
+      "11.7.2-k3"
      ],
      "says": [
-      "Low light intensity par incident light badhaane se CO₂ fixation ki rate approximately seedhi line ke pattern mein badhti hai.",
-      "Isse linear relationship kehte hain; graph mein intensity ke equal increments par rate ke approximately equal increments milte hain.",
-      "Shuru mein light badhaana effective kyun hai?",
-      "Dekho, light current limiting supply hai, isliye uski availability badhne se photosynthetic work badh sakta hai.",
-      "Higher intensity par curve dheere-dheere bend karti hai, kyunki CO₂ supply ya biochemical reactions ki capacity jaise doosre factors limiting hone lagte hain.",
-      "Aksar log sochte hain ki light badhaate rehne se photosynthesis hamesha badhegi, par asal mein doosre factors limiting hone par extra light rate ko aur nahi badhaati.",
-      "Limiting factor conditions ke saath badal sakta hai, jaisa hum pehle samjhe the."
+      "Pehle hisse ko gaur se dekho: roshni dugni toh bulbule dugne, roshni teen guni toh bulbule teen gune.",
+      "Yeh seedhi ke paaydan jaisa hai: har barabar kadam aage, aur utni hi oonchai upar.",
+      "Isliye graph par yeh hissa ek seedhi line ban jaata hai.",
+      "Ek cheez barabar kadmon mein badhe, aur doosri bhi barabar kadmon mein badhe. Is rishte ko linear relationship kehte hain; linear yaani line jaisa.",
+      "Yaad karo, bahar se aakar patti par girne wali roshni ko incident light kehte hain.",
+      "Aur CO₂ fixation yaani hawa ki CO₂ ke carbon ko molecule mein pakka baandh dena.",
+      "Toh kam light intensity par incident light aur CO₂ fixation ki raftaar ke beech linear relationship hota hai.",
+      "Par kam roshni mein raftaar roshni ke saath itni seedhi kyun badhti hai?",
+      "Kam roshni mein raftaar isliye seedhi badhti hai, kyunki tab roshni hi sabse kam padne wali cheez hai.",
+      "Yaad karo, roshni se hi light reaction ATP aur NADPH banati hai, aur Calvin cycle unhi se chalta hai.",
+      "Kam roshni mein yeh dono kam bante hain, isliye chakkar dheema ghoomta hai.",
+      "Roshni badhao, toh ATP aur NADPH zyada bante hain, aur chakkar bhi tez ho jaata hai.",
+      "Blackman ke niyam se dekho, toh is hisse mein roshni hi apni minimal value ke sabse paas hai. Isliye yahan roshni limiting factor hai.",
+      "Ab doosra hissa dekho: roshni aur badhai, par bulbule dheere-dheere badhna chhod dete hain.",
+      "Zyada light intensity par raftaar dheere-dheere aur nahi badhti, kyunki tab doosre factors limiting ho jaate hain.",
+      "Clue ke liye niyam phir yaad karo: raftaar wahi factor rokta hai, jo apni zaroorat se sabse peeche ho. Aur roshni ab bharpoor hai.",
+      "Ruko, pehle khud socho: jab aur roshni dene se raftaar nahi badhti, toh ab raftaar ko rok kaun raha hai?",
+      "Aapne socha hoga ki ab koi doosra factor raftaar rok raha hai; bilkul sahi socha.",
+      "Ab Calvin cycle ki apni raftaar had ban jaati hai. Patti ko CO₂ kitni mil rahi hai, aur RuBisCO jaise enzymes kitni tezi se kaam kar paate hain.",
+      "Roshni ATP aur NADPH zyada bana bhi de, chakkar unhe utna hi kharch karta hai jitni CO₂ aur enzymes ki taaqat ho.",
+      "Yaad karo darzi ko: bijli poori aate hi silai tez hui, aur phir kapde ki kami ne use rok diya.",
+      "Toh kam roshni par rok roshni ki thi, aur zyada roshni par rok kisi aur ki hai. Limiting factor badal gaya."
      ],
-     "screen": "Wahi leaf aur graph; brightness badhne ke saath pehle rising straight segment, phir sirf bend add ho. Colour aur timer fixed dikhte rahein.",
+     "roles": [
+      "known",
+      "picture",
+      "plain",
+      "term",
+      "known",
+      "known",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "why",
+      "known",
+      "plain",
+      "fact",
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "picture",
+      "plain"
+     ],
+     "screen": "Graph ka pehla hissa paas se: roshni dugni par bulbule dugne, teen guni par teen gune; bindu seedhi ke barabar paaydanon jaise chadhte, label 'linear relationship: linear = line jaisa'. Patti par lamp ki roshni girti, label 'incident light'; hawa ki CO₂ ka carbon ek molecule mein bandhta, label 'CO₂ fixation'. Thylakoid mein roshni se ATP aur NADPH ke moti bante aur stroma ke Calvin cycle ko ghumate: kam roshni mein chakkar dheema, zyada mein tez. Roshni ke meter par label 'limiting factor'. Phir graph ka mod aur sapaat hissa; sawaal 'Ruko, pehle khud socho: ab raftaar ko kaun rok raha hai?' ke saath bada '?' aur chhoti ghadi (teen second ruk). Jawab mein roshni ka meter hara, aur CO₂ ke moti aur RuBisCO ke kaarigar wale meter laal; ATP aur NADPH ke moti chakkar ke paas intezaar mein. Kone mein darzi: bijli aate hi tez silai, phir kapde ka khaali thaan.",
      "terms": [
       {
        "term": "linear relationship",
-       "meaning": "Aisa sambandh jiska graph approximately seedhi line ho."
+       "meaning": "Ek cheez barabar kadmon mein badhe toh doosri bhi barabar kadmon mein badhe; graph par seedhi line; linear = line jaisa."
       }
      ],
-     "outside_book": "Biochemical capacity ko finite reaction capacity ke roop mein briefly clarify kiya.",
+     "outside_book": "Kam roshni mein ATP aur NADPH kam, isliye Calvin cycle dheema (seedhi chadhaai ka kyun); zyada roshni par Calvin cycle ki apni raftaar (CO₂ aur RuBisCO jaise enzymes) had banti hai; Blackman ka niyam aur darzi 11.10 se yaad; incident light 11.3 se yaad; seedhi ke paaydan ki chhoti misaal.",
      "prepares": [
       "p022-i6",
       "p022-i7"
      ],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f17",
+      "f18",
+      "f5"
+     ]
     },
     {
-     "id": "11.10.1-k3",
+     "id": "11.10.1-k5",
      "kind": "analogy",
      "teaches": [],
      "recalls": [],
      "says": [
-      "Socho, hall mein hundred seats hain, aur pehle sirf twenty interested guests tak invitation pahunchi hai.",
-      "Invitations forty aur phir sixty guests tak pahunchao, toh occupied seats badh sakti hain.",
-      "Ab hundred seats bhar gayi hain; two hundred guests ko invite karne se kya occupied seats two hundred ho jaayengi?",
-      "Dekho, seats ki capacity hundred hai, isliye extra invitations ab occupied seats nahi badhaati.",
-      "Yahaan invitations ki supply light intensity hai, occupied seats photosynthetic rate hain, aur hall ki seating capacity doosre factors ki imposed limit hai.",
-      "Pehle invitation shortage bottleneck thi, lekin baad mein seat capacity bottleneck ban gayi."
+      "Is poore graph ko ek golgappe ke thele se samjho.",
+      "Shaam ko ek golgappe wala apna thela lagata hai. Uske do haath ek minute mein zyada se zyada das plate bhar sakte hain.",
+      "Shuru mein ek minute mein do grahak aate hain, toh do plate banti hain.",
+      "Chaar grahak aaye toh chaar plate, chhe aaye toh chhe plate: grahak jitne badhe, plate utni badhi.",
+      "Kyunki abhi golgappe wala khaali khada hai, aur kami sirf grahakon ki hai.",
+      "Phir ek minute mein das grahak aane lage, aur uske haath poore bhar gaye.",
+      "Ab socho, bees grahak aa jaayein, toh kya plate bhi bees banengi?",
+      "Bees grahak aane par bhi plate das hi banengi, kyunki uske haath das se tez nahi chal sakte.",
+      "Baaki grahak line mein khade rehte hain. Golgappe ka thela chal raha hai, par aur tez nahi.",
+      "Matlab ab rok grahakon ki nahi, uske haathon ki raftaar ya puriyon ke dher ki hai.",
+      "Ab jodi dekho: grahak hain roshni, aur ek minute mein kitne grahak aaye, yahi light intensity hai.",
+      "Ek minute mein kitni plate bani, yeh photosynthesis ki raftaar hai.",
+      "Golgappe wale ke haath aur puriyon ka dher hain doosre factors, jaise CO₂ aur Calvin cycle ke enzymes.",
+      "Grahak badhne par plate badhna graph ka chadhta hissa hai, aur das par tik jaana uska sapaat hissa.",
+      "Is thele ko yaad rakho; aage har hisse par yahi kaam aayega."
      ],
-     "screen": "Hall mein 20, 40, 60 aur 100 occupied seats ke successive views; invitations badhti rahein, full hall ki occupied-seat count 100 par rahe.",
+     "roles": [
+      "plain",
+      "picture",
+      "picture",
+      "picture",
+      "why",
+      "picture",
+      "ask",
+      "answer",
+      "picture",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "screen": "Shaam ka bazaar, ek golgappe ka thela: golgappe wala do haathon se plate bharta, kone mein ghadi aur ginti 'ek minute mein kitni plate'. Pehle do grahak, do plate; phir chaar aur chaar, chhe aur chhe: grahakon aur plate ki ginti saath-saath chadhti. Das grahak aate hi uske dono haath poore vyast; bees grahak aane par bhi plate das hi, baaki grahak line mein khade. Phir jodiyan ek-ek karke ubharti: grahak = roshni (light intensity), plate = photosynthesis ki raftaar, haath aur puriyon ka dher = doosre factors (CO₂, enzymes). Kone mein chhota graph: chadhta hissa aur das par sapaat hissa.",
      "terms": [],
-     "outside_book": "Numerical audience analogy for changing limitation.",
-     "prepares": [
-      "p022-i6"
-     ],
-     "answer": "Invitations light supply, occupied seats photosynthetic rate, aur seating capacity non-light constraints ko represent karti hai.",
-     "watch_out": "Leaf ki biochemical capacity permanently fixed nahi hoti; CO₂, temperature aur plant condition badalne par saturation rate badal sakti hai."
+     "outside_book": "Golgappe ke thele ki misaal poori heading ke liye (teacher ki taraf se): chadhta hissa, light saturation, plateau, chhaaya ka paudha aur had se zyada roshni ka nuksaan.",
+     "prepares": [],
+     "answer": "Golgappe wala = patti; ek minute mein aane wale grahak = roshni (light intensity); ek minute mein bani plate = photosynthesis ki raftaar; golgappe wale ke do haath aur puriyon ka dher = doosre factors (CO₂, Calvin cycle ke enzymes); grahak badhne par plate badhna = graph ka chadhta hissa (A); haath poore bhar jaana = light saturation; das plate par tikna = plateau (C), sabse oonchi raftaar (E).",
+     "watch_out": "Grahak line mein khade hokar intezaar kar lete hain, par roshni jama nahi hoti: jo roshni us pal kaam nahi aati, woh garmi bankar nikal jaati hai. Haathon ki tarah enzymes ki taaqat bhi pakki nahi: CO₂ ya temperature badalne par plateau ki oonchai badal jaati hai. Aur patti mein koi ek golgappe wala nahi, laakhon chloroplast ek saath kaam karte hain.",
+     "uses": [
+      "f18",
+      "f10"
+     ]
     },
     {
-     "id": "11.10.1-k4",
+     "id": "11.10.1-k6",
      "kind": "explain",
      "teaches": [
       "p019-i9"
      ],
      "recalls": [],
      "says": [
-      "Light saturation woh intensity hai jiske baad aur light dene se photosynthetic rate aur nahi badhti.",
-      "Is general response ke liye saturation ko full sunlight ke lagbhag 10 per cent par yaad rakho; har species aur condition ka exact threshold identical nahi hota.",
-      "Full sunlight ko 100 relative units lo, toh 10 per cent ka matlab 10 units hoga, one unit nahi.",
-      "Nature mein light rarely limiting kyun hoti hai?",
-      "Dekho, available light aksar saturation requirement se kaafi hoti hai, isliye extra light ke bajay doosri conditions rate restrict kar sakti hain.",
-      "Shade aur dense forests ke plants important exceptions hain, jahaan light ki supply hi kam pad sakti hai."
+      "Chalo, ab graph ke us mod ko naam dete hain, jahan se raftaar ka badhna ruk jaata hai.",
+      "Golgappe wale ke haath jis pal poore bhar gaye, uske baad naye grahak aane se plate nahi badhi.",
+      "Dekho, patti ke saath bhi yahi hota hai: ek had ke baad aur roshni dene se raftaar nahi badhti.",
+      "Roshni ki is had ko light saturation kehte hain, kyunki patti roshni se bhar chuki hai; saturation yaani bhar jaana.",
+      "Jaise labaalab bhare gilaas mein aur paani daalo, toh gilaas ka paani nahi badhta, bas bahar girta hai.",
+      "Toh yeh had kitni roshni par aati hai: poori dhoop par, ya usse bahut pehle?",
+      "Yeh had bahut pehle aa jaati hai: poori dhoop, yaani full sunlight, ke sirf 10 percent par.",
+      "Matlab poori dhoop ko sau hisse samjho, toh patti das hisse par hi bhar jaati hai.",
+      "Light saturation full sunlight ke 10 percent par hi ho jaata hai; yeh ginti pakki yaad rakho.",
+      "Ab yeh jodo: khule khet mein din ki dhoop aksar is had se kai guna zyada hoti hai.",
+      "Toh batao, khule mein khadi patti ki raftaar ko aksar roshni rokti hogi, ya kuch aur?",
+      "Khule mein khadi patti ki raftaar ko aksar roshni nahi, kuch aur rokta hai, kyunki roshni to had se zyada mil rahi hai.",
+      "Isliye prakriti mein roshni ka limiting factor banna kam hi hota hai; ise rarely kehte hain, yaani shayad hi kabhi.",
+      "Aksar bachche rarely ko never samajh lete hain, par aisa nahi hai. Rarely yaani kabhi-kabhi, aur never yaani kabhi nahi.",
+      "Par yaad rakho, do jagah roshni sach mein kam padti hai: shade, yaani chhaaya, aur dense forests, yaani ghane jungle.",
+      "Ghane jungle mein oonche pedon ki pattiyan upar ek chhatri bana deti hain, aur dhoop ka bada hissa wahin rok leti hain.",
+      "Isliye neeche ke chhote paudhon tak dhoop ka chhota-sa hissa pahunchta hai, jo aksar 10 percent se bhi kam hota hai.",
+      "Wahan unki raftaar ko roshni hi rokti hai, aur thodi zyada roshni milte hi raftaar badh jaati hai.",
+      "Bilkul sunsaan gali ke golgappe wale ki tarah: uske haath khaali hain, aur har naya grahak ek plate badhata hai.",
+      "Toh shade aur dense forests ko chhodkar, khuli prakriti mein roshni rarely limiting hoti hai."
      ],
-     "screen": "Full sunlight ka 100-unit bar aur uska 10-unit portion highlighted; side mein exposed leaf aur canopy ke neeche shaded leaf.",
+     "roles": [
+      "plain",
+      "picture",
+      "plain",
+      "term",
+      "picture",
+      "ask",
+      "answer",
+      "plain",
+      "fact",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "galat",
+      "plain",
+      "why",
+      "why",
+      "plain",
+      "picture",
+      "fact"
+     ],
+     "screen": "Graph ka mod roshan; kone mein golgappe wale ke bhare haath. Labaalab gilaas mein aur paani daalte hi bahar girta; label 'light saturation: saturation = bhar jaana'. Phir poori dhoop ka ek lamba patta sau hisson mein bata, uske sirf das hisse roshan aur wahan likha '10 percent: yahin patti bhar jaati'. Khule khet par dopahar ki dhoop, jo is had se kai guna aage; patti ke meter par roshni hara, koi aur meter laal. 'rarely ≠ never' ka chhota label. Phir ghana jungle: oonche pedon ki chhatri dhoop rokti, neeche zameen ke chhote paudhon par roshni ke gine-chune dhabbe; unke meter par roshni laal. Kone mein sunsaan gali ka golgappe wala, khaali haath. Aakhir mein do nishaan: chhaaya aur ghane jungle mein roshni rokti, khuli jagah mein shayad hi kabhi.",
      "terms": [
       {
        "term": "light saturation",
-       "meaning": "Light ka woh level jiske baad extra light photosynthetic rate ko aur nahi badhaati."
+       "meaning": "Roshni ki woh had jiske baad aur roshni dene se photosynthesis ki raftaar nahi badhti; saturation = bhar jaana."
       }
      ],
-     "outside_book": "Saturation threshold ki species aur conditions par dependence clarify ki.",
+     "outside_book": "Labaalab gilaas ki chhoti misaal; sau mein das hisse; khule khet mein dhoop is had se kai guna zyada; rarely ka matlab never nahi (exam ki baareek baat); ghane jungle ki chhatri dhoop rokti, neeche aksar 10 percent se bhi kam roshni (teacher ki taraf se).",
      "prepares": [
       "p022-i6"
      ],
      "answer": "",
-     "watch_out": "10 per cent ko 1 per cent na samjhein; rarely limiting ka matlab never limiting nahi."
+     "watch_out": "",
+     "uses": [
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24"
+     ]
     },
     {
-     "id": "11.10.1-k5",
+     "id": "11.10.1-k7",
      "kind": "figure",
      "teaches": [
       "p019-i11"
      ],
-     "recalls": [],
-     "says": [
-      "Figure 11.10 mein horizontal axis Light intensity aur vertical axis Rate of photosynthesis hai; arrowheads increasing directions dikhate hain, aur numerical scale nahi hai.",
-      "A rising low-light region ko mark karta hai; B woh transition hai jahaan curve bend hokar flatten hone lagti hai.",
-      "C horizontal plateau region hai; plateau ka matlab intensity badhne par bhi rate constant rehna hai.",
-      "D tak vertical dashed projection saturation-region ki light intensity ko horizontal axis par locate karti hai.",
-      "E tak horizontal dashed projection plateau ki photosynthetic rate ko vertical axis par locate karti hai.",
-      "D aur E mein kya farq hai?",
-      "Dekho, D light intensity ki reading hai aur E photosynthetic rate ki reading hai, isliye dono alag axes ki quantities hain.",
-      "D saturation ki intensity dikhata hai, zero gas-exchange balance nahi; is unscaled graph se exact intensity ya rate calculate nahi kar sakte."
+     "recalls": [
+      "11.4-k8"
      ],
-     "screen": "Wahi graph ab complete: rising region A, bend B, horizontal C; curve se x-axis par dashed projection D aur y-axis par dashed projection E. Dono axis arrowheads aur koi numerical ticks nahi.",
+     "says": [
+      "Ab Figure 11.10 dekho; isme yahi graph saaf-saaf bana hai.",
+      "Neeche ki letti line par likha hai Light intensity, aur uska teer daayein ki taraf hai. Daayein chalo, toh roshni tez hoti jaati hai.",
+      "Baayein ki khadi line par likha hai Rate of photosynthesis, aur uska teer upar ki taraf hai. Upar chalo, toh raftaar zyada.",
+      "Dhyan do, kisi line par koi number ya unit nahi likhi. Yeh graph sirf chaal dikhata hai, exact maan nahi.",
+      "Ab ungli curve par rakho aur shuru se chalo: chadhte hisse ke paas likha hai A.",
+      "A par roshni badhao toh raftaar seedhi badhti hai, isliye A par roshni hi limiting factor hai.",
+      "Thoda aage curve mudne lagti hai; is mod ke paas likha hai B.",
+      "B par roshni ab akeli nahi rokti; doosre factor bhi rokne lagte hain, isliye chadhaai dheemi pad jaati hai.",
+      "Aur daayein, jahan curve bilkul sapaat ho gayi, wahan likha hai C.",
+      "C par roshni kitni bhi badhao, raftaar wahi rehti hai.",
+      "Graph ke aise sapaat hisse ko plateau kehte hain; plateau yaani pahaad ke upar ki samtal zameen, jahan chalte raho par oonchai nahi badhti.",
+      "C par light saturation ho chuka hai, aur ab raftaar ko doosre factor rok rahe hain.",
+      "Ab us bindu ko dekho jahan plateau shuru hota hai; wahan se ek dashed line seedhi neeche jaati hai, aur neeche likha hai D.",
+      "D letti line par woh light intensity hai, jis par patti roshni se bhar gayi. Isse aage ki roshni raftaar nahi badhati.",
+      "Aur plateau se ek dashed line seedhi baayein jaakar khadi line ko chhooti hai; wahan likha hai E.",
+      "E khadi line par plateau wali raftaar hai, yaani is patti ki sabse oonchi raftaar.",
+      "Toh yaad rakho: D roshni ki reading hai, aur E raftaar ki, isliye dono alag lines par hain.",
+      "Aksar bachche plateau dekhkar sochte hain ki photosynthesis band ho gaya, par aisa nahi hai. Raftaar E par tiki hai; sirf aage badhna ruka hai.",
+      "Golgappe wala bhi das plate ek minute par tika hai; uska thela band nahi hua."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "why",
+      "fact",
+      "why",
+      "fact",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "why",
+      "fact",
+      "why",
+      "plain",
+      "galat",
+      "picture"
+     ],
+     "screen": "Figure 11.10 ka saaf, bada graph; ungli ka nishaan baari-baari: neeche letti line 'Light intensity' aur daayein ka teer, phir baayein khadi line 'Rate of photosynthesis' aur upar ka teer; koi number ya unit nahi. Curve par ungli: chadhte hisse ke paas A (roshni ka meter laal), mod par B (roshni aur ek doosra meter dono peele), daayein sapaat hissa C, label 'plateau = samtal oonchai' aur ek chhota pahaad jiske upar samtal zameen. Plateau ke shuru wale bindu se dashed line neeche D tak, label 'saturation wali light intensity'; plateau se dashed line baayein E tak, label 'sabse oonchi raftaar'. 'Photosynthesis band' par kaata nishaan, raftaar E par tiki. Kone mein golgappe wala das plate par tika, thela chalu.",
      "terms": [
       {
        "term": "plateau",
-       "meaning": "Graph ka horizontal region jahaan x badhne par y constant rehta hai."
+       "meaning": "Graph ka sapaat hissa jahan aage badhne par bhi oonchai nahi badhti; pahaad ke upar ki samtal zameen jaisa."
       }
      ],
-     "outside_book": "",
+     "outside_book": "Graph par koi number ya unit nahi, isliye exact maan nahi nikalta; D roshni ki reading aur E raftaar ki (exam ki baareek baat); plateau par photosynthesis band nahi hota (galat soch); pahaad ki samtal zameen se plateau ka matlab.",
      "prepares": [
       "p022-i6",
       "p022-i7",
       "p022-i8"
      ],
      "answer": "",
-     "watch_out": "Actual figure mein A rising region hai, plateau nahi; C plateau hai aur D saturation-region intensity, compensation point nahi."
-    },
-    {
-     "id": "11.10.1-k6",
-     "kind": "example",
-     "teaches": [],
-     "recalls": [],
-     "says": [
-      "Ab ek leaf ke intensity-response ka numerical case lo: relative light 10 se 20 karne par rate 2 se 4 units hoti hai.",
-      "Yeh rising response batata hai ki is range mein extra light effective thi.",
-      "Higher range mein relative light 40 se 50 karo, lekin rate 6 se 6 units hi rahe.",
-      "Kya doosri reading mein photosynthesis band ho gayi?",
-      "Dekho, rate ab bhi 6 units hai, isliye photosynthesis chal rahi hai; bas extra light uski rate aur nahi badha rahi.",
-      "Yeh difference rising A aur plateau C ke patterns ko samjhata hai, unke exact numerical values ko nahi."
-     ],
-     "screen": "Leaf ke paas alag numerical table: Light 10→20, rate 2→4; Light 40→50, rate 6→6. Printed unscaled graph alag rahe.",
-     "terms": [],
-     "outside_book": "Arbitrary relative-unit worked example; numbers figure ki readings nahi hain.",
-     "prepares": [
-      "p022-i6"
-     ],
-     "answer": "",
-     "watch_out": ""
-    },
-    {
-     "id": "11.10.1-k7",
-     "kind": "checkpoint",
-     "teaches": [],
-     "recalls": [
-      "11.10-k3"
-     ],
-     "says": [
-      "Socho, phir aage badhenge: plateau par extra light se rate nahi badhti; kya isse prove hota hai ki leaf ko CO₂ ki hi kami hai?",
-      "Blackman ka rule lagao, lekin missing factor ka naam bina test ke mat chuno.",
-      "Dekho, plateau light ke alawa restriction ki taraf ishara karta hai, lekin CO₂ supply, temperature ya doosri capacity mein kaunsa factor limiting hai, yeh additional comparison se jaanenge.",
-      "Aksar constant rate ko zero photosynthesis samajh lete hain, par plateau par positive rate continue rehti hai."
-     ],
-     "screen": "C plateau par fixed light beam; CO₂ aur temperature ke separate controls ke paas question marks, photosynthetic-rate indicator positive aur steady.",
-     "terms": [],
-     "outside_book": "",
-     "prepares": [
-      "p022-i6",
-      "p022-i7"
-     ],
-     "answer": "Plateau extra light ke prati non-response dikhata hai; specific non-light limiting factor identify karne ke liye controlled changes chahiye.",
-     "watch_out": "Plateau na zero photosynthesis prove karta hai, na akela CO₂ limitation establish karta hai."
+     "watch_out": "",
+     "uses": [
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f15"
+     ]
     },
     {
      "id": "11.10.1-k8",
-     "kind": "real_world",
+     "kind": "checkpoint",
      "teaches": [],
      "recalls": [],
      "says": [
-      "Dense forest mein upper canopy bahut si incoming light intercept kar leti hai, isliye neeche ki leaves tak kam light pahunchti hai.",
-      "Yahaan healthy leaf mein pigments hone ke bawajood light limiting ho sakti hai.",
-      "Canopy mein gap se zyada light aaye, toh kya rate badh sakti hai?",
-      "Dekho, agar light current bottleneck thi aur baaki conditions adequate hain, toh increased illumination photosynthesis badha sakti hai."
+      "Chalo, ab graph par apni pakad parakh lo; yeh sawaal exam mein seedha poochha jaata hai.",
+      "Batao, curve ke kis hisse par roshni limiting factor hai: A, B ya C?",
+      "Curve ke A hisse par roshni limiting factor hai, kyunki wahan roshni badhate hi raftaar badhti hai.",
+      "B par roshni thodi-si hi rok rahi hai, aur C par bilkul nahi.",
+      "Toh A hisse mein raftaar ki had kaun baandh raha hai?",
+      "A hisse mein raftaar ki had roshni ki kam light intensity baandh rahi hai; baaki cheezein wahan zaroorat se zyada hain.",
+      "Aur graph par C aur D kya dikhate hain?",
+      "C aur D graph par yeh dikhate hain: C plateau hai, jahan light saturation ho chuka hai aur raftaar sthir hai.",
+      "D woh light intensity hai jahan se saturation shuru hua; usse zyada roshni dene se raftaar nahi badhti.",
+      "Aur C par raftaar ko roshni nahi, balki doosre factor rokte hain, jinhe hum agle hisson mein ek-ek karke dekhenge.",
+      "Toh pehchaan ka niyam achhi tarah jaan lo: jahan curve chadh rahi hai, wahan roshni rokti hai; jahan sapaat hai, wahan kuch aur."
      ],
-     "screen": "Dense forest canopy se attenuated light forest-floor leaf tak; canopy gap se usi leaf par zyada light pahunchti dikhe.",
+     "roles": [
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "plain",
+      "why",
+      "plain"
+     ],
+     "screen": "Figure 11.10 par sawaal ka dabba 'Kis hisse par roshni limiting factor hai: A, B ya C?' aur chhoti ghadi. A par roshni ka meter laal aur teer 'roshni badhao, raftaar badhe'; B par aadha laal; C par roshni ka meter hara aur doosre meter laal. Phir 'Region A mein kaun rokta?' par jawab 'kam light intensity'. Phir C aur D par ungli: C par 'plateau: light saturation, raftaar sthir', D par 'saturation yahan se shuru'. Aakhir mein do chhote nishaan: chadhti curve = roshni rokti, sapaat curve = kuch aur.",
      "terms": [],
-     "outside_book": "Forest canopy interception ko shade limitation ke real mechanism se joda.",
-     "prepares": [],
-     "answer": "",
-     "watch_out": ""
+     "outside_book": "Exercise 8 ke teeno hisson ka gyaan: is figure mein A chadhta hissa (roshni limiting), C plateau, D saturation wali light intensity.",
+     "prepares": [
+      "p022-i6",
+      "p022-i7",
+      "p022-i8"
+     ],
+     "answer": "Roshni A par limiting factor hai, kyunki chadhte hisse mein roshni badhate hi raftaar badhti hai; B par thodi, C par nahi. Region A mein limiting factor roshni ki kam light intensity hai. C plateau hai, jahan light saturation ho chuka hai aur raftaar sthir hai; D letti line par woh light intensity hai jahan se saturation shuru hota hai.",
+     "watch_out": "Plateau ko photosynthesis ka band hona samajhna galat hai, raftaar E par tiki rehti hai. Aur is figure mein A chadhta hissa hai, plateau nahi, isliye A par roshni hi rokti hai; letter ki jagah dekh kar hi jawab dena chahiye.",
+     "uses": [
+      "f37",
+      "f30",
+      "f32",
+      "f33"
+     ]
     },
     {
      "id": "11.10.1-k9",
@@ -19680,44 +20289,159 @@
       "p020-i1"
      ],
      "recalls": [
-      "11.4-k12"
+      "11.4-k13",
+      "11.3-k3"
      ],
      "says": [
-      "Ab saturation se alag excessive-light damage samjho: incident light bahut zyada hone par chlorophyll breakdown aur photosynthesis mein decrease ho sakta hai.",
-      "Accessory pigments ki photo-oxidation se protection wali role hum pehle samajh chuke hain, lekin protection unlimited nahi hoti.",
-      "Saturation aur damage ko alag kyun rakhenge?",
-      "Dekho, saturation mein rate constant rehti hai, jabki damaging excess mein light-capturing machinery ko nuksaan pahunchne se rate ghat sakti hai.",
-      "Figure 11.10 ka printed curve plateau tak hai; excessive-light decline ko uske explanation se alag response ke roop mein samjho."
+      "Ab teesra padaav: plateau ke baad bhi roshni badhate hi jaayein, toh kya hoga?",
+      "Plateau ke baad roshni badhate jaane par pehle kuch nahi badalta, par ek had ke baad raftaar ghatne lagti hai.",
+      "Yaad karo, dhoop mein kai din sookhte rangeen kapde ka rang ud jaata hai. Tez roshni rang ke molecule ko hi tod deti hai.",
+      "Chlorophyll bhi ek rang wala molecule hai, aur wahi roshni ki energy pakadta hai.",
+      "Had se zyada roshni ki faltu energy is chlorophyll ko hi todne lagti hai.",
+      "Chlorophyll ke is tootne ko breakdown of chlorophyll kehte hain; breakdown yaani toot jaana.",
+      "Jab roshni pakadne wala chlorophyll hi toot jaaye, toh pakad ghat jaati hai, aur photosynthesis bhi ghat jaata hai.",
+      "Toh ek had se zyada incident light breakdown of chlorophyll karti hai, aur photosynthesis ghat jaata hai.",
+      "Yaad karo, carotenoids aisi faltu energy ko garmi bana kar nikaal dete hain. Aur tez dhoop mein chloroplast bhi roshni se bachkar side ho jaate hain.",
+      "Par yeh bachaav ek had tak hi kaam karta hai; usse aage nuksaan hone lagta hai.",
+      "Socho, golgappe ke thele par behisaab bheed toot padi; dhakka-mukki mein matka toota aur thela ulat gaya.",
+      "Ab das to door, ek minute mein do plate bhi mushkil se banti hain; yahan thela hi chlorophyll hai.",
+      "Toh kya plateau aur yeh ghatna, dono ek hi baat hain?",
+      "Plateau aur ghatna ek baat nahi hain: plateau par raftaar tiki rehti hai, aur nuksaan mein raftaar sach mein neeche girti hai.",
+      "Dhyan do, Figure 11.10 ka graph plateau tak hi bana hai, usme neeche girta hissa nahi dikhaya.",
+      "Isliye exam mein plateau ko nuksaan mat samjho; nuksaan alag haalat hai, jo roshni ki had paar hone par aati hai."
      ],
-     "screen": "Printed plateau graph unchanged rahe; alag leaf close-up mein excessive illumination, chlorophyll loss aur photosynthetic-rate indicator ka decline.",
-     "terms": [],
-     "outside_book": "",
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "plain",
+      "why",
+      "term",
+      "why",
+      "fact",
+      "known",
+      "plain",
+      "picture",
+      "picture",
+      "ask",
+      "answer",
+      "plain",
+      "plain"
+     ],
+     "screen": "Graph ke plateau ke aage roshni ka teer aur lamba hota; sawaal 'aur roshni badhayein toh?'. Dhoop mein sookhte rangeen kapde ka udta rang; phir patti ke chloroplast mein hare chlorophyll ke molecule, had se zyada roshni ki chamak mein ek-ek karke tootte, label 'breakdown of chlorophyll: breakdown = toot jaana'; raftaar ki suui neeche girti. Carotenoids faltu energy ko garmi ki lehron mein nikaalte, aur cell mein chloroplast roshni se bachkar side mudte; par roshni aur badhte hi bachaav kam padta. Kone mein golgappe ke thele par behisaab bheed, matka toota, thela ulta. Aakhir mein do chhote graph: ek plateau par tika (Figure 11.10 jaisa), doosra had ke baad neeche girta; dono ke beech 'alag haalat'.",
+     "terms": [
+      {
+       "term": "breakdown of chlorophyll",
+       "meaning": "Chlorophyll ka toot jaana; breakdown = tootna."
+      }
+     ],
+     "outside_book": "Rangeen kapde ka rang udna aur photo-oxidation 11.4 se; carotenoids aur chloroplast ka side hona 11.3 aur 11.4 se, bachaav ek had tak; plateau aur nuksaan alag haalat, Figure 11.10 mein girta hissa nahi (exam ki baareek baat); golgappe ke thele ka ulatna.",
      "prepares": [],
      "answer": "",
-     "watch_out": "Plateau ko chlorophyll damage ka evidence na maanein; printed graph mein downturn nahi hai."
+     "watch_out": "",
+     "uses": [
+      "f38",
+      "f39",
+      "f40",
+      "f41"
+     ]
     },
     {
      "id": "11.10.1-k10",
+     "kind": "real_world",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Yeh baat aapke ghar mein bhi dikhti hai.",
+      "Ghar ke andar kone mein rakha money plant dheere badhta hai, aur khidki ke paas wala tez.",
+      "Kyunki kamre ke andar ki roshni bahar ki dhoop ka bahut chhota hissa hoti hai, saturation ki had se bhi kam.",
+      "Isliye wahan roshni hi limiting factor hai; aap paudhe ko khidki ki taraf khiskao, toh woh tez badhega.",
+      "Par khule bagiche ke paudhe par din mein ek bada bulb jala dein, toh kya woh aur tez badhega?",
+      "Khule bagiche ka paudha bulb se aur tez nahi badhega, kyunki din ki dhoop mein woh pehle hi saturation par hai.",
+      "Isliye ghane jungle ke neeche ugne wale paudhe aksar chaudi aur gehri hari pattiyan rakhte hain. Aise paudhe thodi roshni ko bhi zyada se zyada pakad lete hain."
+     ],
+     "roles": [
+      "plain",
+      "picture",
+      "why",
+      "plain",
+      "ask",
+      "answer",
+      "plain"
+     ],
+     "screen": "Ek ghar: kamre ke andhere kone mein patla, dheere badhta money plant, aur khidki ke paas ghana, tez badhta; dono par roshni ke meter, kone wale par roshni laal. Phir khule bagiche mein dopahar ki dhoop mein ek paudha, paas mein bada bulb jalta, par raftaar ki suui wahin; label 'pehle hi saturation'. Aakhir mein ghane jungle ki zameen par chaudi, gehri hari pattiyon wale chhote paudhe roshni ke gine-chune dhabbon ko pakadte.",
+     "terms": [],
+     "outside_book": "Ghar ke andar ka money plant aur khidki; din ki dhoop mein bulb bekaar; chhaaya ke paudhon ki chaudi, gehri hari pattiyan (teacher ki taraf se).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f25",
+      "f21"
+     ]
+    },
+    {
+     "id": "11.10.1-k11",
      "kind": "retell",
      "teaches": [],
      "recalls": [],
      "says": [
-      "Poora response jodo: quality aur duration se intensity alag rakhi, phir low light par rising fixation, bend aur saturation plateau follow kiya.",
-      "A rise, B transition aur C plateau hain; D intensity projection aur E plateau-rate projection hai.",
-      "Light saturate hone par photosynthesis kyun continue rehti hai?",
-      "Dekho, available light ongoing work support karti hai, lekin doosri restriction extra light se rate badhne nahi deti.",
-      "Shade mein light kam pad sakti hai, jabki excessive illumination chlorophyll ko damage karke rate ghata sakti hai."
+      "Ab roshni ki poori kahani shuru se aakhir tak ek baar dohra lete hain.",
+      "Roshni ki teen baatein alag hain: light quality yaani rang, light intensity yaani tezi, aur duration of exposure yaani kitni der.",
+      "Kam light intensity par raftaar roshni ke saath seedhi badhti hai; yahi linear relationship hai, aur yahan roshni rokti hai.",
+      "Phir doosre factors had baandhne lagte hain, aur patti roshni se bhar jaati hai: yahi light saturation hai.",
+      "Yeh bharaav poori dhoop ke das hisson mein se ek par hi aa jaata hai, yaani 10 percent par.",
+      "Isi wajah se khuli jagah mein roshni rarely rokti hai; chhaaya aur ghane jungle mein woh sach mein kam padti hai.",
+      "Figure 11.10 mein A chadhta hissa hai, B mod, aur C plateau; D saturation wali light intensity hai, aur E sabse oonchi raftaar.",
+      "Aur had se bahut zyada roshni chlorophyll ko tod deti hai, toh raftaar ulta ghat jaati hai.",
+      "Ab shuru wala sawaal doosre shabdon mein socho: dhoop dugni karne par kya patti hamesha dugni sugar banati rahegi?",
+      "Patti hamesha dugni sugar nahi banati rahegi: kam roshni mein haan, par saturation ke baad roshni badhane se raftaar nahi badhti.",
+      "Aur bahut tez roshni mein to raftaar ghatne bhi lagti hai.",
+      "Bilkul golgappe ke thele ki tarah: pehle har naya grahak ek plate badhata hai, phir haath bhar jaate hain. Aur behisaab bheed thela hi ulat deti hai.",
+      "Toh aap poochhoge: roshni bharpoor ho, aur patti ko hawa ki CO₂ zyada mile, toh uski raftaar kaise badalti hai?",
+      "Hawa ki CO₂ zyada milne par patti ki raftaar kaise badalti hai, yeh aage hum dekhenge."
      ],
-     "screen": "Teen quiet panels: rising response, positive plateau, aur separate excessive-light damage; central graph par A–E apni correct positions par.",
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "picture",
+      "ask",
+      "link"
+     ],
+     "screen": "Poori kahani ek nazar mein: pehle bulb ke teen daile (rang = light quality, tezi = light intensity, samay = duration of exposure). Phir Figure 11.10 par ungli: A ka seedha chadhta hissa (roshni rokti), B ka mod, C ka plateau (light saturation), D par dashed line se saturation wali light intensity, E par sabse oonchi raftaar. Poori dhoop ka patta das hisson mein, ek hissa roshan: '10 percent'. Khula khet aur ghana jungle, jungle ke neeche roshni laal. Had ke baad girti curve aur tootta chlorophyll. Shuru ka sawaal laut kar aata: 'dhoop dugni, sugar dugni?'; jawab: chadhte hisse mein haan, plateau par nahi, had ke baad ghatati. Kone mein golgappe ka thela: grahak badhe toh plate badhi, haath bhare toh tiki, bheed se thela ulta. Aakhir mein roshni bharpoor ek patti par hawa ki CO₂ ke zyada moti aate, aur raftaar ki suui par bada '?' jo khula rehta hai.",
      "terms": [],
-     "outside_book": "",
+     "outside_book": "Shuru ka sawaal phir se, nayi bhasha mein, jawab ke saath; agli heading (11.10.2) ka sawaal khula chhoda: roshni bharpoor ho aur CO₂ zyada mile, toh raftaar kaise badalti hai.",
      "prepares": [],
      "answer": "",
-     "watch_out": ""
+     "watch_out": "",
+     "uses": [
+      "f2",
+      "f3",
+      "f4",
+      "f11",
+      "f20",
+      "f21",
+      "f22",
+      "f27",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f38"
+     ]
     }
    ],
-   "bridge": "Ab light adequate hone par carbon supply bottleneck ban sakti hai; CO₂ concentration mein dekhenge ki extra carbon dioxide kab photosynthesis badhaati hai.",
-   "title": "Light"
+   "bridge": ""
   },
   {
    "section": "11.10.2",
