@@ -923,6 +923,13 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    the picture (iPhone Safari does not allow a page full screen; there the film fills the page). Next: F2 and G4
    (largely answered by F1 and G2), E1, E3, E4, E8, I2, N3–N8; then everything decided into the film engine with
    tests and a real film.
+   **Later the same evening (cards):** F2, G4, E1, E3, E4 (with Navin's addition: the inset shows the very short
+   mechanism or road the thing came from), E8 and I2 decided; N3 decided; N4 and N7 are decided by the gold standard
+   (Navin: "yeh to script ke niyamo mein taya ho chuke the"). Claude had asked N3, N4 and N7 again as film rules, from
+   the 28 November film page, without checking the writer's rules; so every rule now stands in one list,
+   `docs/roadmap/NIYAM.md` (state, how decided, Navin's words), read before asking Navin about any rule (CLAUDE.md).
+   Open film rules: N5, N6, N8 (Navin: "is par to baad mein baat karunga"). Next: everything decided into the film
+   engine with tests and a real film.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

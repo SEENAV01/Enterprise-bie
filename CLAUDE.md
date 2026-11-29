@@ -7,6 +7,7 @@ Read this file first, then:
 3. `docs/roadmap/ROADMAP.md` — phases, gates and the task list from Task 037 onward.
 4. `docs/bie/BIE_MASTER_SPEC.md` and `docs/bie/ARCHITECTURE.md` — the original engineering constitution.
 5. `docs/vision/AGREEMENT_2026-11-03.md` — the agreed understanding of 3 November 2026 (after Claude's Money v2 demo): parametric saanche, the three-layer showing system, the teaching book per subject, the plan to 22 November. Newer than the files above where they differ.
+6. `docs/roadmap/NIYAM.md` — every rule of the script and the film in one place, with its state (decided or still open), how it was decided and Navin's words. Read it before asking Navin anything about a rule; a decided rule is not asked again.
 
 ## The owner
 
@@ -73,6 +74,7 @@ Book → LLM → Remotion shortcut.
   (`bie/brain/namuna/script_11.6.3.json`) is the gold standard for the teaching script: every script rule is set by it,
   a rule that would send it back is changed (never the namuna), and `tests/test_studio_script.py` (KahaniPehle) fails
   if any script check rejects it.
+- **One list of rules (29 Nov 2026).** Every decision on a script or film rule goes into `docs/roadmap/NIYAM.md` in the same PR that records it in `docs/roadmap/STATUS.md`, with the date and Navin's words. Before asking him about a rule, check that file.
 - **Caution lines stay off the screen (Navin, 30 Oct 2026).** Caution and fact-check lines ("मान लीजिए", "illustrative",
   "the source does not say") are background checks: they live in the records and the review pages, never on the learner's
   screen (rule D1-06 in `bie/brain/rulebook/visual_verbs.json`).
