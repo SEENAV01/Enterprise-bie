@@ -343,9 +343,11 @@ with a process written inside a box instead of happening on screen):
 - Every sentence says what appears WHILE it is spoken ("dikhaya = bola"): pins (a short label at x,y in percent of the
   picture, 3 to 97; the label's words must be spoken in that sentence), arrows (2 to 4 points in percent, a short label or
   ""), effects (rise for rising air or heat, rain, glow; a box x0,x1,y0,y1 in percent), focus (ids of SVG parts to light up;
-  [] for photos) and zoom (x, y in percent and scale 1.0 to 1.3: where the camera moves for this sentence; 1.0 shows the
-  whole picture, 1.2 to 1.3 leans towards one part while the rest stays in view, and BIE lights that part and dims the
-  rest; BIE never goes closer than 1.3, so nothing the learner needs is cut off the screen).
+  [] for photos) and zoom (x, y in percent and scale 1.0 to 1.1: where the camera turns for this sentence; 1.0 shows the
+  whole picture, 1.1 turns slightly towards one part while the whole picture stays in view; BIE puts a strong light on
+  the part the line names, so the light points, not a zoom. A road or a process told step by step: 1.1 towards each
+  named part; two parts far apart or a comparison: 1.0; one part's own inner working is a close-up picture of its own
+  (a shot that dives in), never a closer zoom).
 - Motion, as in the approved Pollen-to-seed film: whatever travels in the story is SHOWN travelling while it is spoken.
   moves: things sent along a path over the picture: what (pollen, cell, dot, drop, molecule, light, spark, or a molecule
   from BIE's kit: {molecules}), colour (gold,
@@ -1919,11 +1921,13 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 
 
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
-                parts: dict | None = None) -> dict:
+                parts: dict | None = None, english: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
-    them, and an act on a part that was not cut is left out."""
+    them, and an act on a part that was not cut is left out. ``english`` ({(shot id, k): line}) is the English of each
+    line from BIE's autodub, shown under the film while the voice stays Hinglish (Navin, 29 November 2026: "neeche jo
+    subtitles likhe aa rahe hai wo english mein ho")."""
     from .studio_voice import gaps
     shots, lines = [], []
     for shot in film.get("shots") or []:
@@ -1976,6 +1980,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             gap = next(after, 0.0)
             if clip.get("uri"):
                 sentences[-1]["after"] = gap
+            english_line = (english or {}).get((shot.get("id"), k))
+            if english_line:
+                sentences[-1]["en"] = english_line
         dive = shot.get("dive") or {}
         shots.append({"id": shot.get("id"), "title": shot.get("title"), "key": shot.get("key"),
                       "light": lightness(images.get(shot.get("id"), "")),
@@ -1987,8 +1994,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "alive": visual.get("type") == "cutaway",
                       "svg": visual.get("svg", "") if visual.get("type") == "diagram" else "", "sentences": sentences,
                       "parts": layers})
-    return {"title": film.get("title") or question.get("question"), "question": question.get("question"),
-            "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots, "kit": kit_for(shots)}
+    return finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
+                              "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
+                              "kit": kit_for(shots)})
 
 
 def joined(parts: list, *, qid: str, question: str, title: str = "") -> dict:
@@ -2047,36 +2055,44 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
 # ke chakkar mein bahut kuchh screen ka hissa chhup jata hai, isme sudhar karo"; the camera leans in, the light points (a
 # dive into the next place is apart from this: it goes inside)
 CAM_MAX = 1.3
+# the camera's turn on a road or a process told step by step (Navin, 29 November 2026, rule F1 and the director's table:
+# "halka sa zoom just like adjusting camera angle"; demo f1d "paas hai halka zoom aur roshni wali"); going closer is for one
+# part's inner working, through a close-up picture (a dive), never a closer zoom of the same picture
+SOFT = 1.1
 
 
 def _zoom(z: dict) -> tuple:
     z = z or {}
     return (50.0 if z.get("x") is None else float(z["x"]), 50.0 if z.get("y") is None else float(z["y"]),
-            max(1.0, min(CAM_MAX, float(z.get("scale") or 1))))
+            max(1.0, min(SOFT, float(z.get("scale") or 1))))
+
+
+SCALE_STEP = round((SOFT - 1) / 2, 4)   # the least change of zoom that counts as the camera moving
 
 
 def steady_camera(sentences: list) -> list:
     """Each sentence's camera (zoom), held still unless the line brings something new to look at. Navin, 23 November
     2026, on the two 11.6.3b films: the first, whose camera moved on 22 of 39 lines and stayed on a step while it was
     told, explained the mechanism better than the second (28 of 39). A question keeps the camera still; a line with nothing new (no pin, move, meeting, act, step or lit part) keeps the camera of the line before; a
-    change smaller than 5% of the frame or 0.15 of zoom is no change."""
+    change smaller than 5% of the frame or SCALE_STEP of zoom is no change (0.15 when the camera went to 1.3x; half the
+    1.1x turn since rule F1 of 29 November 2026)."""
     out, last = [], (50.0, 50.0, 1.0)
     for sentence in sentences:
         want = _zoom(sentence.get("zoom"))
         new = any(sentence.get(k) for k in ("pins", "moves", "reacts", "acts", "focus", "cycles", "fuses")) or sentence.get("step")
         question = (sentence.get("roman") or "").rstrip().endswith("?")
-        small = abs(want[2] - last[2]) < 0.15 and (want[2] <= 1.0 or math.hypot(want[0] - last[0], want[1] - last[1]) < 5)
+        small = abs(want[2] - last[2]) < SCALE_STEP - 1e-9 and (want[2] <= 1.0 or math.hypot(want[0] - last[0], want[1] - last[1]) < 5)
         keep = last if (question or not new or small) else want
         out.append({"x": keep[0], "y": keep[1], "scale": keep[2]})
         last = keep
     return out
 
 
-TRACK_MIN = 1.12       # how close the camera goes to what the voice names now (at most CAM_MAX; the light does the rest)
-TRACK_MAX = CAM_MAX
-FOLLOW_SCALE = 1.2     # the camera on a thing that travels
-REACT_SCALE = 1.25     # the camera on a meeting
-ASK_SCALE = 1.2        # how close the camera goes to what a question asks about
+TRACK_MIN = 1.05       # a part this big already: no turn towards it (the light points)
+TRACK_MAX = SOFT       # how far the camera turns to what the voice names now (rule F1: the light does the rest)
+FOLLOW_SCALE = SOFT    # the camera on a thing that travels
+REACT_SCALE = SOFT     # the camera on a meeting
+ASK_SCALE = SOFT       # the camera on what a question asks about
 
 
 def ask_card(roman: str) -> str:
@@ -2113,7 +2129,7 @@ def question_subject(roman: str, shot: dict, layers: list) -> dict | None:
         at = _named_at(layer.get("name") or "", low)
         if box and at is not None:
             size = max(box[2] - box[0], (box[3] - box[1]) * 0.5625, 1.0)
-            found.append((0, at, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, max(1.1, min(ASK_SCALE, 40 / size))))
+            found.append((0, at, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, max(1.0, min(ASK_SCALE, 40 / size))))
     for sentence in shot.get("sentences") or []:
         for pin in sentence.get("pins") or []:
             at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) else None
@@ -2145,7 +2161,7 @@ def camera_track(sentence: dict, layers: list, *, last: bool = False, question: 
         if ask.get("x") is None:
             return []
         return [{"at": 0.15, "x": round(float(ask["x"]), 1), "y": round(float(ask["y"]), 1),
-                 "scale": round(min(CAM_MAX, float(ask.get("scale") or ASK_SCALE)), 2), "ms": 1300}]
+                 "scale": round(min(SOFT, float(ask.get("scale") or ASK_SCALE)), 2), "ms": 1300}]
     dur = float(sentence.get("dur") or 0) or 3.0
     boxes = {p.get("id"): p.get("box") for p in layers if p.get("box")}
     events = []
@@ -2180,6 +2196,119 @@ def camera_track(sentence: dict, layers: list, *, last: bool = False, question: 
         track.append({"at": round(max((track[-1]["at"] + 1.4) if track else 0.0, dur - 1.6), 2), "x": 50.0, "y": 50.0,
                       "scale": 1.0, "ms": 1400})
     return track[:3]
+
+
+FAR = 25.0             # two named places this far apart (percent of the frame width) are not lit one by one
+TOGETHER = 0.8         # ... when the voice names them within this many seconds of each other
+
+
+def short_name(label: str) -> str:
+    """A name's short form, for the small letters it keeps on its structure after its line (rule G2, Navin, 29 November
+    2026): a short form beside its own spelling-out ("PQ plastoquinone" -> "PQ", "Fd ferredoxin" -> "Fd", "cytochrome
+    b6f" stays as it is); anything else stays whole. The maker may give its own (``short``)."""
+    words = str(label or "").split()
+    if len(words) == 2:
+        a, b = words[0].rstrip(":,;"), words[1].strip(":,;()")
+        def abbr(w):
+            return 1 < len(w) <= 5 and any(c.isupper() or c.isdigit() for c in w)
+        if abbr(a) and b.isalpha() and b.islower() and len(b) >= 4 and b[0].lower() == a[0].lower():
+            return a
+    return str(label or "").strip()
+
+
+MOVERS = {"light": {"roshni", "light", "prakash", "photon"}, "e-": {"electron", "electrons", "e-", "e⁻"},
+          "H+": {"h⁺", "h+", "proton", "protons"}, "H2O": {"paani", "pani", "h₂o", "h2o", "water"}, "O2": {"o₂", "o2", "oxygen"},
+          "CO2": {"co₂", "co2"}}
+
+
+def mover_name(what, label) -> bool:
+    """A label that is only the travelling thing's own name (or no name): it leaves after its line (rule G2)."""
+    low = str(label or "").strip().lower()
+    return not low or low == str(what or "").lower() or low in MOVERS.get(str(what or ""), set())
+
+
+def light_track(sentence: dict, layers: list) -> tuple:
+    """Where the strong light goes inside a sentence, timed to the words (rule F1, Navin, 29 November 2026: the light on
+    the part the line names, gliding to the next part as the voice names it; the camera only turns slightly towards
+    it). The places a line names: its pins (at their word), its acting parts (the part's middle), where a travelling
+    thing goes (rule F2: to its next stop) and a meeting's point; a question's light is on what it asks about. Returns
+    (lights, wide): wide is True when the line names two places far apart at once (a comparison or two far parts:
+    the director's table keeps the whole picture and no light)."""
+    dur = float(sentence.get("dur") or 0) or 3.0
+    named = []
+    ask = sentence.get("ask") or {}
+    if ask.get("x") is not None:
+        named.append((0.15, float(ask["x"]), float(ask["y"])))
+    for pin in sentence.get("pins") or []:
+        if _point([pin.get("x"), pin.get("y")]):
+            named.append((float(pin.get("at") or 0.0), float(pin["x"]), float(pin["y"])))
+    boxes = {p.get("id"): p.get("box") for p in layers or [] if p.get("box")}
+    for act in sentence.get("acts") or []:
+        box = boxes.get(act.get("part"))
+        if box and act.get("do") not in ("stop", "loose"):
+            named.append((float(act.get("at") or 0.4), (box[0] + box[2]) / 2, (box[1] + box[3]) / 2))
+    places = bool(named)
+    for move in sentence.get("moves") or []:
+        # a travelling thing lights where it goes when its time is known and it is the line's only news, or when its
+        # label names that place ("PQ plastoquinone" at the end of an electron's way); a thing's own name (roshni,
+        # paani, H+) does not take the light from the places the line names
+        points = [p for p in move.get("points") or [] if _point(p)]
+        if len(points) < 2 or move.get("at") is None or (places and mover_name(move.get("what"), move.get("label"))):
+            continue
+        at = float(move["at"])
+        named.append((at + 0.5 * max(0.8, float(move.get("ms") or 2000) / 1000), float(points[-1][0]), float(points[-1][1])))
+    for react in sentence.get("reacts") or []:
+        if _point(react.get("at")):
+            named.append((float(react.get("delay") or 0.3), float(react["at"][0]), float(react["at"][1])))
+    named.sort()
+    for a, b in zip(named, named[1:]):
+        if b[0] - a[0] <= TOGETHER and math.hypot(b[1] - a[1], (b[2] - a[2]) * 0.5625) > FAR:
+            return [], True
+    lights = []
+    for at, x, y in named:
+        at = max(0.0, min(at, dur - 0.4))
+        if lights and math.hypot(x - lights[-1]["x"], (y - lights[-1]["y"]) * 0.5625) < 4:
+            continue
+        lights.append({"at": round(at, 2), "x": round(x, 1), "y": round(y, 1)})
+    return lights[:8], False
+
+
+def finish_for_player(data: dict) -> dict:
+    """The decided rules of 29 November 2026 laid on a film's player data (a new film's, or an old film's re-wrapped):
+    the camera turns at most SOFT outside a dive (F1); each line's light track, or the whole picture and no light for two
+    far places named at once (the director's table); each pin's short form (G2); a think question flagged for the
+    player's "?" and small clock (H3); and the silences after each line with the question pauses of C4 and H3."""
+    from .studio_voice import gaps, think_question
+    lines = []
+    for shot in data.get("shots") or []:
+        layers = shot.get("parts") or []
+        for k, t in enumerate(shot.get("sentences") or []):
+            zm = dict(t.get("zoom") or {})
+            if zm:
+                zm["scale"] = round(max(1.0, min(SOFT, float(zm.get("scale") or 1))), 2)
+                t["zoom"] = zm
+            t["track"] = [dict(c, scale=round(max(1.0, min(SOFT, float(c.get("scale") or 1))), 2)) for c in t.get("track") or []]
+            lights, wide = light_track(t, layers)
+            t["lights"] = lights
+            if wide:
+                t["zoom"] = {"x": 50.0, "y": 50.0, "scale": 1.0}
+                t["track"] = [c for c in t["track"] if float(c.get("scale") or 1) <= 1.0]
+            for pin in t.get("pins") or []:
+                short = pin.get("s") or short_name(pin.get("t") or "")
+                if short and short != pin.get("t"):
+                    pin["s"] = short
+            for move in t.get("moves") or []:
+                short = move.get("ls") or short_name(move.get("label") or "")
+                if move.get("label") and short != move.get("label"):
+                    move["ls"] = short
+            if think_question(t.get("text") or ""):
+                t["think"] = True
+            lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
+                              "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))
+    for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
+        if t.get("audio"):
+            t["after"] = gap
+    return data
 
 
 def said_at(names: list, roman: str, seconds: float) -> float | None:

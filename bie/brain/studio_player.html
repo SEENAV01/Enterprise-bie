@@ -25,7 +25,11 @@
 .spot{position:absolute;inset:0;pointer-events:none;opacity:0}
 .pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.62rem,1.3vw,.9rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
 .pin.new{background:var(--gold);color:#17140a;border-color:var(--gold)}
-.pin.old{background:rgba(8,26,33,.72);color:#dfe6e8;border-color:rgba(255,255,255,.22);font-size:clamp(.56rem,1.1vw,.8rem)}
+/* G2 (Navin, 29 November 2026): after its line a structure's name stays as small white letters right on the structure, in
+   its short form, with no box, line or ring ("khali gola rakhne ka bhi koi fayda nahi") */
+.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.6rem,1.15vw,.86rem);
+  text-shadow:0 0 3px rgba(5,14,18,.95),0 0 7px rgba(5,14,18,.85),0 0 12px rgba(5,14,18,.6);animation:none}
+.lead.oldl,.dot.oldd{opacity:0!important}
 .pin.math{font-size:clamp(.8rem,2.2vw,1.35rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
 .dot{fill:none;stroke:var(--gold);stroke-width:.35}.lead{stroke:rgba(255,248,225,.9);stroke-width:.18}
 .ar{fill:none;stroke:var(--gold);stroke-width:.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s ease-out forwards}
@@ -78,6 +82,9 @@
 .qcard{position:absolute;left:50%;top:3.5%;transform:translateX(-50%);max-width:84%;width:max-content;display:flex;gap:.6em;align-items:center;background:rgba(8,26,33,.92);color:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:.45em .9em;font-weight:650;font-size:clamp(.7rem,1.55vw,1.05rem);line-height:1.3;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:qin .5s both;pointer-events:none;transition:opacity .6s,transform .6s}
 .qcard b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#17140a;display:grid;place-items:center;font-weight:800}
 .qcard.gone{animation:qout .55s both}
+/* H3: a question the learner thinks about first waits three seconds; a small clock runs out beside it */
+.qclock{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:conic-gradient(var(--gold) var(--a,0deg),rgba(255,255,255,.18) 0);
+  -webkit-mask:radial-gradient(circle,transparent 45%,#000 47%);mask:radial-gradient(circle,transparent 45%,#000 47%)}
 @keyframes qout{to{opacity:0;transform:translate(-50%,-14px)}}
 @keyframes qin{from{opacity:0;transform:translate(-50%,-12px)}}
 .qmark{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3.4vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(232,185,72,.95);color:#17140a;font-weight:900;font-size:clamp(.8rem,1.9vw,1.3rem);animation:qpulse 1.3s ease-out infinite,inn .4s both;pointer-events:none}
@@ -95,13 +102,34 @@
 .ctl .play{background:var(--gold);color:#17140a;border-color:var(--gold);font-weight:700}
 .bar{flex:1;min-width:120px;height:8px;border-radius:4px;background:#1d3238;cursor:pointer;position:relative;overflow:hidden}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:4px}
+/* full screen (Navin, 29 November 2026: "phone par landscape mode mein ya tab par full screen honi chahiye"): the picture
+   as large as the screen allows, the subtitle in a dark band over its foot, the controls small at the top */
+.film:fullscreen{max-width:none;width:100vw;height:100vh;padding:0;margin:0;background:#000;display:flex;align-items:center;justify-content:center}
+.film:fullscreen .top,.film:fullscreen .vnote{display:none}
+.film:fullscreen .stage{width:min(100vw,calc(100vh*16/9));border-radius:0}
+.film:fullscreen .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:3vh 4vw 2.2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
+.film:fullscreen .key{display:none}.film:fullscreen .sub{min-height:0;margin:0;text-align:center;font-size:clamp(.9rem,2.6vh,1.35rem)}
+.film:fullscreen .ctl{position:absolute;top:1.2vh;left:1.2vw;right:1.2vw;margin:0;opacity:.55;transition:opacity .3s}
+.film:fullscreen .ctl:hover,.film:fullscreen .ctl:focus-within{opacity:1}
+/* while the film plays the controls go after a moment and a touch brings them back; the place tag moves to the top so
+   the subtitle band never covers it */
+.film.calm:fullscreen .ctl{opacity:0;pointer-events:none}
+.film:fullscreen .path{bottom:auto;top:9%}
+.full{margin-left:auto}
+@media (orientation:landscape) and (max-height:540px){
+  .film{max-width:none;padding:0;min-height:100dvh;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
+  .top,.vnote{display:none}.stage{width:min(100vw,calc(100dvh*16/9));border-radius:0}
+  .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:2.5vh 4vw 2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
+  .key{display:none}.sub{min-height:0;margin:0;text-align:center}
+  .ctl{position:absolute;top:1vh;left:1vw;right:1vw;margin:0;opacity:.6;transition:opacity .3s}
+  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="film">
 <div class="top"><span class="mark" id="mark">BIE</span><span class="sc" id="sc"></span></div>
 <div class="stage" id="stage"><div class="world" id="world"></div><div class="spot" id="spot"></div><svg class="ssvg" id="ssvg" viewBox="0 0 100 56.25" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div></div>
 <div class="band"><div class="key" id="key"></div><div class="sub" id="sub"></div></div>
-<div class="ctl"><button class="play" id="play">&#9654; Film chalaiye</button><button id="again">&#8634; Shuru se</button><div class="bar" id="bar" role="progressbar" aria-label="Film kitni chal chuki hai"><i id="barfill"></i></div></div>
+<div class="ctl"><button class="play" id="play">&#9654; Film chalaiye</button><button id="again">&#8634; Shuru se</button><div class="bar" id="bar" role="progressbar" aria-label="Film kitni chal chuki hai"><i id="barfill"></i></div><button class="full" id="full" aria-label="Poori screen">&#x26F6; Poori screen</button></div>
 <div class="vnote" id="vnote" hidden>Awaaz band hai: tablet ki awaaz/volume dekhiye, ya file ko Chrome mein kholiye. Film captions ke saath chal rahi hai.</div>
 </div>
 <script>/*__VOICE__*/</script>
@@ -137,23 +165,34 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 // the camera leans in, at most CAM_MAX, and the light points: Navin, 24 November 2026, 19:21, on r4: "jiski baat ho rahi
 // sirf use dikhane ke chakkar mein bahut kuchh screen ka hissa chhup jata hai, isme sudhar karo" (a dive is apart: it goes
 // inside). ``lit`` is the light on the part the camera leans to, full on any lean
-const CAM_MAX=1.3;
-const cam={ox:50,oy:50,s:1,lit:0,from:null,to:null,t0:0,ms:1600,fade:1};
+const CAM_MAX=1.3,SOFT=1.1;   // SOFT: the camera's turn on a road or a process (rule F1, Navin, 29 November 2026)
+const cam={ox:50,oy:50,s:1,lit:0,from:null,to:null,t0:0,ms:1600,fade:1,tx:0,ty:0,litAt:null,litK:0,lx:null,ly:null};
 function camTo(x,y,s,ms){cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
 function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
     cam.s=cam.from.s+(cam.to.s-cam.from.s)*t;cam.lit=cam.from.lit+(cam.to.lit-cam.from.lit)*t;if(t>=1)cam.to=null;}
-  const w=$('world');w.style.transformOrigin=cam.ox+'% '+cam.oy+'%';w.style.transform='scale('+cam.s.toFixed(4)+')';w.style.opacity=cam.fade;
+  // as the camera turns it brings the part towards the middle (60% of the way at a full turn), never so far that the
+  // picture's edge shows (29 November 2026: a part at the edge stayed at the edge and half its light fell off); a dive
+  // (a scale past CAM_MAX, or under 1) goes through its point as before
+  const f=cam.s>1.0001&&cam.s<=CAM_MAX+1e-6?Math.min(1,(cam.s-1)/(SOFT-1)):0,cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v));
+  cam.tx=cl((50-cam.ox)*.6*f,cam.ox*(cam.s-1),(100-cam.ox)*(1-cam.s));cam.ty=cl((50-cam.oy)*.6*f,cam.oy*(cam.s-1),(100-cam.oy)*(1-cam.s));
+  if(f===0){cam.tx=0;cam.ty=0;}
+  const w=$('world');w.style.transformOrigin=cam.ox+'% '+cam.oy+'%';
+  w.style.transform=(cam.tx||cam.ty?'translate('+cam.tx.toFixed(3)+'%,'+cam.ty.toFixed(3)+'%) ':'')+'scale('+cam.s.toFixed(4)+')';w.style.opacity=cam.fade;
+  // the light glides to the place the voice names now and fades in and out by itself, apart from the camera (F1)
+  if(cam.litAt){const c=toScreen(cam.litAt.x,cam.litAt.y);if(cam.lx==null||!(cam.litK>.02)){cam.lx=c[0];cam.ly=c[1];}
+    cam.lx+=(c[0]-cam.lx)*.09;cam.ly+=(c[1]-cam.ly)*.09;cam.litK+=(1-cam.litK)*.07;}else cam.litK*=.93;
   spotlight();}
 // light in the right place: as the camera leans to a part, the rest of the picture dims around it (Navin, 23 November
 // 2026: "zoom sahi jagah, roshni sahi jagah"; the ATP synthase demo he passed dimmed all but the beta in its close-up).
 // The zoom point stays where it is on screen, so the light is centred there; the light, not a close zoom, points.
 let spotKey='';
-function spotlight(){const k=Math.max(0,Math.min(1,cam.lit))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+cam.ox.toFixed(1)+' '+cam.oy.toFixed(1);
+// a strong light on the part the line names (rule F1, Navin, 29 November 2026, "3 tez roshni"): small and clear on any
+// picture (the old light, centred on the zoom point and gentle on light pictures, was hardly seen)
+function spotlight(){const k=Math.max(0,Math.min(1,cam.litK||0))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+(cam.lx||0).toFixed(1)+' '+(cam.ly||0).toFixed(1);
   if(key===spotKey)return;spotKey=key;const e=$('spot');e.style.opacity=(k*.85).toFixed(3);
-  // a light picture (r3's cream, matte look) is dimmed gently, so its background does not turn a muddy grey
-  const sh=F.shots[si]||{},dark=sh.light!=null&&sh.light>.55?.24:.62;
-  if(k>0)e.style.background='radial-gradient(ellipse 40% 52% at '+cam.ox.toFixed(1)+'% '+cam.oy.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
-function toScreen(x,y){return[cam.ox+(x-cam.ox)*cam.s,cam.oy+(y-cam.oy)*cam.s];}   // percent of the frame
+  const dark=.5;
+  if(k>0)e.style.background='radial-gradient(ellipse 21% 30% at '+cam.lx.toFixed(1)+'% '+cam.ly.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
+function toScreen(x,y){return[cam.ox+(x-cam.ox)*cam.s+(cam.tx||0),cam.oy+(y-cam.oy)*cam.s+(cam.ty||0)];}   // percent of the frame
 
 // --- world layers -------------------------------------------------------------------------------------------------------
 let wsvg=null,fxBox=null,texts=[],lastCut=0;
@@ -229,7 +268,7 @@ function addMove(m,born,until){const path=spline(m.points||[]);const n=Math.max(
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);g.style.opacity=0;items.push(g);}
   actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what]});
-  if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600);}}
+  if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
 // a molecule that carries its own name tag needs no second label of the same name (11.6.2a in Navin's voice, 23 November
 // 2026: ATP, NADPH and O₂ each on screen twice, a tag under the molecule and a pin at the end of its move)
 const SUBS={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
@@ -440,27 +479,35 @@ requestAnimationFrame(tick);
 let labels=[],labelRound=0;
 // one name, one label: the same name close by is the same label (a pin and a wheel's station both saying 'Carboxylation'),
 // and the same name said again in a later sentence moves the label there (the first Calvin heading film, 23 November 2026)
-function addLabel(text,x,y,cls,showAt){const same=labels.find(l=>l.text===text&&Math.hypot(l.x-x,l.y-y)<12);if(same){labels.forEach(l=>l.box.classList.remove('new'));same.box.classList.remove('old');same.box.classList.add('new');same.k=labelRound;return;}
+function addLabel(text,x,y,cls,showAt,o){o=o||{};const same=labels.find(l=>l.text===text&&Math.hypot(l.x-x,l.y-y)<12);if(same){labels.forEach(l=>l.box.classList.remove('new'));same.box.classList.remove('old');same.box.textContent=same.text;same.box.style.transform='';same.lead.classList.remove('oldl');same.dot.classList.remove('oldd');same.box.classList.add('new');same.k=labelRound;return same;}
   labels.filter(l=>l.text===text&&l.k!==labelRound).forEach(l=>{l.box.remove();l.dot.remove();l.lead.remove();});labels=labels.filter(l=>l.box.isConnected);
   const b=el('div',cls,text);b.style.opacity=0;$('labels').appendChild(b);
   const dot=sv('ellipse',{class:'dot',rx:1.6,ry:1.6},$('ssvg')),lead=sv('line',{class:'lead'},$('ssvg'));dot.style.opacity=lead.style.opacity=0;
-  labels.forEach(l=>l.box.classList.remove('new'));labels.push({box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),k:labelRound});
+  labels.forEach(l=>l.box.classList.remove('new'));const made={box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),k:labelRound,short:o.short||'',moving:!!o.moving};labels.push(made);
   for(const l of labels.filter(l=>!l.math&&l.k<labelRound)){if(labels.length<=MAX_LABELS)break;dropLabel(l);}
-  labels=labels.filter(l=>l.box.isConnected);}
+  labels=labels.filter(l=>l.box.isConnected);return made;}
 // the picture names what the voice says now, as it says it; an earlier line's labels stay on the shot, quieter, so the
 // picture builds up like a diagram, at most MAX_LABELS at once (the oldest leave first). Navin, 23 November 2026, on 11.6.2a:
 // thirteen labels stood on one line ("khichdi"), so labels left after the next line, five at most; Navin, 24 November 2026,
 // on r2 of 11.6.3b: "labelling bahut jyada kam ho gayi hai ... itni use karo ki baat clear ho jaaye script ke bolne ke sath"
-const MAX_LABELS=8;
+const MAX_LABELS=40;   // no limit of 8 since 29 November 2026 (G2): the earlier names keep small letters on their structures
+// a name of a thing that moves (light, water, an ion, an electron) leaves after its line; places and structures stay
+const MOVER={light:['roshni','light','prakash','photon'],'e-':['electron','e-','e⁻','electrons'],'H+':['h⁺','h+','proton','protons','h ion'],
+  H2O:['paani','pani','h₂o','h2o','water'],O2:['o₂','o2','oxygen'],CO2:['co₂','co2']};
+function moverName(what,label){const l=plain(label).toLowerCase();return l===plain(what).toLowerCase()||(MOVER[what]||[]).includes(l);}
 function dropLabel(l){l.box.remove();l.dot.remove();l.lead.remove();}
-function retireLabels(){labels.forEach(l=>{if(!l.math&&l.k<labelRound){l.box.classList.remove('new');l.box.classList.add('old');}});}
+function retireLabels(){labels.forEach(l=>{if(!l.math&&l.k<labelRound){if(l.moving){dropLabel(l);l.gone=true;return;}
+    l.box.classList.remove('new');l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});
+  labels=labels.filter(l=>!l.gone);}
 // a label whose place the camera has left (a question's push-in, a closer look) waits off the screen and comes back with
 // the place; r4m of 11.6.3b (24 November 2026) showed three labels squeezed on the bottom edge, their lines pointing out
 function placeLabels(){const now=performance.now();for(const l of labels){const [sx,sy]=toScreen(l.x,l.y);const y=sy*.5625;
-    const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&cam.s>=.98&&inView;
+    const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&inView;
     const right=sx<62,lx=right?sx+5:sx-5,ly=Math.max(3,Math.min(53,y-4));
     if(l.math){l.box.style.left=sx+'%';l.box.style.top=(sy/1)+'%';l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
-    else{l.dot.setAttribute('cx',sx);l.dot.setAttribute('cy',y);l.lead.setAttribute('x1',sx);l.lead.setAttribute('y1',y);l.lead.setAttribute('x2',lx);l.lead.setAttribute('y2',ly);
+    else if(l.box.classList.contains('old')){l.box.style.left=sx+'%';l.box.style.right='';l.box.style.top=sy+'%';
+      l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
+    else{l.box.style.transform='';l.dot.setAttribute('cx',sx);l.dot.setAttribute('cy',y);l.lead.setAttribute('x1',sx);l.lead.setAttribute('y1',y);l.lead.setAttribute('x2',lx);l.lead.setAttribute('y2',ly);
       l.box.style.top=(ly/56.25*100)+'%';if(right){l.box.style.left=lx+'%';l.box.style.right='';}else{l.box.style.right=(100-lx)+'%';l.box.style.left='';}
       l.dot.style.opacity=l.lead.style.opacity=on?1:0;}
     l.box.style.opacity=on?1:0;l.dy=0;}
@@ -470,9 +517,10 @@ function placeLabels(){const now=performance.now();for(const l of labels){const 
   const H=$('stage').getBoundingClientRect().height||1,shown=labels.filter(l=>l.box.style.opacity==='1'&&!l.math),
     fixed=labels.filter(l=>l.box.style.opacity==='1'&&l.math);
   for(let i=0;i<shown.length;i++){for(let pass=0;pass<4;pass++){const a=shown[i].box.getBoundingClientRect();
-      const b=[...fixed,...shown.slice(0,i)].map(l=>l.box.getBoundingClientRect())
+      const b=[...fixed.map(l=>l.box.getBoundingClientRect()),...[...$('stage').querySelectorAll('.step')].map(e=>e.getBoundingClientRect()),
+               ...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
         .find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
-      if(!b)break;const push=(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
+      if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
       shown[i].box.style.top=top+'%';shown[i].lead.setAttribute('y2',top*.5625);}}}
 
 // --- arrows and effects (world space: they zoom with the picture) ----------------------------------------------------------
@@ -503,11 +551,18 @@ function fxAdd(arrows,effects){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],
     if(f.type==='rise')for(let i=0;i<12;i++){const ii=el('i');ii.style.left=(4+i*8)+'%';ii.style.animationDelay=(i*.37%2.6)+'s';e.appendChild(ii);}fxBox.appendChild(e);});}
 
 // --- shots and sentences -------------------------------------------------------------------------------------------------
+// the names made on a picture, remembered when the film leaves it, so a return to the same picture (after a close-up,
+// rule A6, Navin, 29 November 2026) brings them back as small names on their structures
+const seen={};let lastBuilt=-1;function pictureKey(s){return s&&s.img?s.img.length+':'+s.img.slice(-48):(s&&s.svg?'svg:'+s.svg.length:'');}
+function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!labels.length)return;
+  seen[key]=labels.filter(l=>!l.math&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y}));}
+function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
+  if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
 function clearShot(){actors=[];labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
-function build(i){const s=F.shots[i];clearShot();
+function build(i){const s=F.shots[i];remember();clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});
-  aliveLayer(s);worldLayers();if(s.type==='diagram')textLayer();$('key').textContent=s.key||'';$('sc').textContent=s.title||'';}
+  aliveLayer(s);worldLayers();if(s.type==='diagram')textLayer();$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
 // where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
 function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
@@ -542,20 +597,31 @@ function show(i,k,viaDive){const s=F.shots[i];
 // ``after``) and goes as the answer starts (19:21: "ek second ke liye pause ho sawal bolne ke baad, phir gayab ho jaaye")
 let ask=null;
 function askGone(){if(!ask)return;const c=ask.card;ask=null;c.classList.add('gone');setTimeout(()=>c.remove(),reduced?0:600);}
+// the think question's own voice ends with THINK_TAIL s of silence (studio_voice.THINK_PAUSE); its clock runs the whole 3 s wait
+const THINK_TAIL=.9;
 function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
   if(fxBox)fxBox.querySelectorAll('.qmark').forEach(m=>m.remove());if(!t.ask||!t.ask.q)return;askGone();
   const c=el('div','qcard');c.appendChild(el('b','','?'));c.appendChild(el('span','',t.ask.q));$('stage').appendChild(c);ask={card:c,si,k};
+  if(t.think){const clock=el('i','qclock');c.appendChild(clock);const t0=performance.now()+Math.max(0,(t.dur||3)-THINK_TAIL)*1000,span=Math.max(1,(t.after||2.1)+THINK_TAIL)*1000,my=token;
+    const run=now=>{if(my!==token||!clock.isConnected)return;const u=Math.max(0,Math.min(1,(now-t0)/span));clock.style.setProperty('--a',(u*360).toFixed(1)+'deg');if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
   if(t.ask.x!=null&&fxBox){const m=el('div','qmark','?');m.style.left=t.ask.x+'%';m.style.top=Math.max(5,t.ask.y-8)+'%';fxBox.appendChild(m);}}
-function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();$('sub').textContent=t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
-  const zm=t.zoom||{},tr=t.track||[];if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(CAM_MAX,Math.max(1,zm.scale||1)),1700);
+function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
+  // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
+  $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
+  // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
+  // keeps of its own track only the turn back to the whole picture
+  const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
+    if(!(p.at>0))go();else setTimeout(go,p.at*1000);});}
+  const zm=t.zoom||{},tr=L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
+  if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(SOFT,Math.max(1,zm.scale||1)),1700);
   // the camera goes close to what the voice names now and follows a thing that travels (Navin, 24 November 2026: "zoom
   // effects camera angles ka behtreen use krke taaki user ka dhyan script ke sath bandh jaaye"); BIE times it to the words
-  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k)camTo(c.x,c.y,Math.min(CAM_MAX,Math.max(1,c.scale||1)),c.ms||1200);},Math.max(0,(c.at||0)*1000)));}
+  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001)cam.litAt=null;camTo(c.x,c.y,Math.min(SOFT,Math.max(1,c.scale||1)),c.ms||1200);}},Math.max(0,(c.at||0)*1000)));}
   // a new step: what earlier steps sent moving goes quiet too, so the new step's flow is the one that glows (F1)
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
-  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0)));fxAdd(t.arrows||[],t.effects||[]);
+  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||''}));fxAdd(t.arrows||[],t.effects||[]);
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   (t.acts||[]).forEach((a,i)=>actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:400+i*1400),done:false}));
@@ -567,9 +633,22 @@ function speak(t){clearTimeout(timer);const my=token;const later=ms=>{timer=setT
   const s=F.shots[si],n=s.sentences[ki+1]||((F.shots[si+1]||{}).sentences||[])[0];if(n)BIEVoice.prefetch(n.audio);}
 function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}stop();}
 BIEVoice.onState=v=>{$('vnote').hidden=v!=='blocked';};
-function stop(){playing=false;clearTimeout(timer);BIEVoice.stop();freezeBar();$('play').innerHTML='&#9654; Film chalaiye';}
-$('play').onclick=()=>{BIEVoice.unlock();if(playing){stop();return;}playing=true;$('play').innerHTML='&#10074;&#10074; Rokiye';bar(si,ki,true);speak(F.shots[si].sentences[ki]);};
+// full screen and a phone held sideways: the controls fade 2.5 s after the last touch while the film plays
+let calmT=null;
+function wake(){const r=document.querySelector('.film');if(!r)return;r.classList.remove('calm');clearTimeout(calmT);
+  if(playing)calmT=setTimeout(()=>{if(playing)r.classList.add('calm');},2500);}
+['pointerdown','pointermove','keydown'].forEach(e=>document.addEventListener(e,wake,{passive:true}));
+function stop(){playing=false;clearTimeout(timer);BIEVoice.stop();freezeBar();$('play').innerHTML='&#9654; Film chalaiye';wake();}
+$('play').onclick=()=>{BIEVoice.unlock();if(playing){stop();return;}playing=true;$('play').innerHTML='&#10074;&#10074; Rokiye';bar(si,ki,true);wake();speak(F.shots[si].sentences[ki]);};
 $('again').onclick=()=>{stop();show(0,0);};
+// full screen (29 November 2026): the button; a phone or tablet turned sideways goes full screen with the next touch (a
+// browser opens full screen only on a tap) and holds landscape where it can; iPhone Safari has no page full screen, so
+// there the sideways layout fills the page
+function fullOn(){const r=document.querySelector('.film'),go=r.requestFullscreen||r.webkitRequestFullscreen;if(!go||document.fullscreenElement)return;
+  try{const p=go.call(r);if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}
+$('full').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();return;}fullOn();};
+const sideways=matchMedia('(orientation: landscape) and (max-height: 540px)');
+document.addEventListener('touchend',()=>{if(sideways.matches)fullOn();},{passive:true});
 window.BIEFilm={state:()=>({shot:si,sentence:ki,playing,camera:{ox:cam.ox,oy:cam.oy,s:cam.s},actors:actors.map(a=>a.kind),labels:labels.length,voice:BIEVoice.state,words:texts.length,cut:texts.filter(t=>t.classList.contains('cut')).length,
   ask:ask?ask.card.textContent:'',path:($('stage').querySelector('.path')||{}).textContent||'',alive:!!alive,parts:Object.values(parts).map(P=>Object.assign({id:P.id,spin:P.el.classList.contains('p-spin'),roll:P.el.classList.contains('p-roll'),riders:P.riders.length},P.now)),go:(i,k)=>{stop();show(i,k);}})};
 show(0,0);
