@@ -605,6 +605,8 @@ class WholeLineVoice(unittest.TestCase):
         self.assertEqual(bolna.hindi_number(9), "नौ")
         self.assertEqual(bolna.hindi_number(125000), "एक लाख पच्चीस हज़ार")
         self.assertEqual(bolna.line_text("3.5 guna aur 20% zyada")[1], "तीन दशमलव पाँच गुना और बीस प्रतिशत ज़्यादा")
+        # the films' voice field writes years in Devanagari digits (११.६.३: "१९६१ में पीटर मिचेल ..."); they are numbers too
+        self.assertEqual(bolna.line_text("१९६१ में पीटर मिचेल")[1], "उन्नीस सौ इकसठ में पीटर मिचेल")
 
     def test_a_line_becomes_one_run_of_devanagari_with_english_said_the_indian_way(self):
         from bie.brain import bolna
