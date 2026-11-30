@@ -70,8 +70,8 @@ VISUALS = ("photo", "cutaway", "diagram")
 # on a molecule and holds it); Navin, 24 November 2026, on r3: "proton pump jeeta jaagta ... aisa lage jaise proton ko
 # pakadke lumen mein chhod rha ho": carry (it grips a molecule on its near side and lets it go on the far side, at toward)
 DOES = ("turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "grab", "carry", "stick", "leave", "arrive",
-        "glow")
-TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive")   # acts that need a point: where it closes,
+        "glow", "stretch")
+TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", "stretch")   # acts that need a point: where it closes,
 #                                                                                   pulls, lets go or goes
 RIDES = ("spin", "suck", "grab", "carry")   # acts that take a molecule: riding on a spinning part, pulled in, held, carried
 UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive")   # acts that uncover what lay under the part (a plate)
@@ -151,13 +151,14 @@ SENTENCE = _obj({
     "count": _obj({"x": N, "y": N, "groups": BEADS, "then": BEADS}),
     "teaches": _arr(I), "beyond": S, "part": {"type": "string", "enum": list(PARTS)},
     "real_time": S,
+    "to_step": I,
 })
 SCHEMA = _obj({
     "title": S, "look": S,
     "shots": _arr(_obj({
         "id": S, "title": S, "key": S, "covers": _arr({"type": "integer"}),
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
-                        "parts": _arr(_obj({"id": S, "name": S, "looks": S}))}),
+                        "parts": _arr(_obj({"id": S, "name": S, "looks": S})), "steps": _arr(S)}),
         "dive": _obj({"x": N, "y": N}),
         "place": S,
         "aside": B,
@@ -241,8 +242,9 @@ with a process written inside a box instead of happening on screen):
   carry (the part grips the rider on its near side, squeezes it through and lets it go at toward on its far side: a
   proton pump taking H+ from the stroma into the lumen), stick (the part slides to toward and joins there, squashing a little on contact, with a glow at the joint: Pi joining
   ADP), leave (the part drifts to toward and is gone: ATP released), arrive (the part comes in from toward to its place),
-  glow (the part lights up while it is named). toward is [x, y] in percent for open, tight, suck, grab, carry, stick,
-  leave and arrive, else []; turns is 0 except for turn; rider (a molecule) is given for suck, grab and carry, may be
+  glow (the part lights up while it is named), stretch (the part stretches like a spring toward toward and springs back:
+  rule E2, Navin, 28 November 2026). toward is [x, y] in percent for open, tight, suck, grab, carry, stick,
+  leave, arrive and stretch, else []; turns is 0 except for turn; rider (a molecule) is given for suck, grab and carry, may be
   given for spin, and is "" otherwise. Use the act that shows what the line says the part does to the thing, so the
   learner sees the press, the pull or the grip (Navin, 24 November 2026: "compress hone, suction, pakadne, chipakne ka
   effect"). A pump or carrier that moves something across a membrane is a listed part of its picture and carries it
@@ -391,6 +393,11 @@ with a process written inside a box instead of happening on screen):
   breaking at PS II: 4 e- into PS II, 4 H+ into the lumen, O2 out, with a count when the line says the numbers);
   something that spreads out from a place (a scent, a dye, heat) is the effect spread, its box the area it fills; a
   level that rises (a lake, a filling vessel) is the effect level, its box the space it fills from the bottom up.
+  A BIG CHANGE OF SHAPE (rule E2: a hand closing into a fist, a bud opening, a cell pinching in two): bending a cut
+  part cannot show it, so visual.steps lists 3 to 5 short states of the picture's subject in order, the first being
+  the picture as drawn ("hand open", "fingers half closed", "a tight fist"), and each line that changes it sets to_step
+  to the state it reaches (-1 on every other line); BIE draws one picture per state and plays through them on the
+  line's word. [] and -1 when nothing changes shape.
   Use [] when nothing moves in that sentence. EVERY shot moves in at least one sentence, and in a long film at least half
   of all sentences move (moves, grows, fuses, reacts or cycles).
 - TWO THINGS COMPARED (Navin, 29 November 2026, rule N6): when the line compares two things (cyclic and non-cyclic,
@@ -968,6 +975,7 @@ def problems(film, question: dict) -> list:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
             + overlay_problems(film) + _aatma_problems(film) + time_problems(film) + compare_problems(film)
+            + step_problems(film)
             + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film)
                + joining_problems(film) + naming_act_problems(film) if scripted else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
@@ -1072,6 +1080,25 @@ def came_from(shots: list, *, fill: bool = True) -> list:
                         if name:
                             history.append((gave, f"{name} se", []))
     return missing
+
+
+def step_problems(film: dict) -> list:
+    """E2's big change of shape: steps are 3 to 5 short states, and a line's to_step names one of them (else -1)."""
+    out = []
+    for number, shot in enumerate(film.get("shots") or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        states = [str(x) for x in (shot.get("visual") or {}).get("steps") or []]
+        if states and (not 3 <= len(states) <= 5 or any(not x.strip() or len(x) > 80 for x in states)):
+            out.append(f"{sid}: steps are 3 to 5 short states of the picture's subject, the first as drawn (rule E2)")
+        if states and (shot.get("visual") or {}).get("type") not in ("photo", "cutaway"):
+            out.append(f"{sid}: steps are pictures drawn by the image model (photo or cutaway)")
+        for k, sentence in enumerate(shot.get("sentences") or [], 1):
+            to = sentence.get("to_step")
+            if to is None or to == -1:
+                continue
+            if not states or not isinstance(to, int) or not 0 <= to < len(states):
+                out.append(f"{sid} sentence {k}: to_step {to!r} is not one of this picture's steps (or -1)")
+    return out
 
 
 def joining_problems(film: dict) -> list:
@@ -2190,6 +2217,14 @@ def route_clause(shot: dict) -> str:
             "no tube, pipe or ribbon between the structures.")
 
 
+def step_prompt(shot: dict, look: str, style, k: int) -> str:
+    """The prompt of a big change of shape's state k (rule E2): the shot's own picture, only its subject in that state."""
+    states = (shot.get("visual") or {}).get("steps") or []
+    return (image_prompt(shot, look, style) + f" THE SAME PICTURE, same framing, light, colours and background, with only "
+            f"one change: the subject is now in this state: {states[k]} (state {k + 1} of {len(states)}, after "
+            f"{states[k - 1] if k else 'none'}).")
+
+
 def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
     """The shot's picture prompt; ``look`` (the film's shared art direction) keeps every picture in one world, with a
     structure's colours only on the pictures that show it (look_for); ``style`` is how a cutaway is rendered
@@ -2215,7 +2250,7 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 
 
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
-                parts: dict | None = None, english: dict | None = None) -> dict:
+                parts: dict | None = None, english: dict | None = None, steps: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
@@ -2224,6 +2259,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     subtitles likhe aa rahe hai wo english mein ho")."""
     from .studio_voice import gaps
     shots, lines = [], []
+    steps = steps or {}         # E2: {shot id: [picture data URI per state]}, the first the shot's own picture
     for shot in film.get("shots") or []:
         dive = shot.get("dive") or {}
         for k, sentence in enumerate(shot.get("sentences") or []):
@@ -2263,6 +2299,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "cycles": sentence.get("cycles") or [],
                               "step": _int(sentence.get("step")), "count": sentence.get("count") or {},
                               "real_time": str(sentence.get("real_time") or ""),
+                              "to_step": sentence["to_step"] if isinstance(sentence.get("to_step"), int)
+                              and steps.get(shot.get("id")) else -1,
                               "acts": act_times([{"part": a.get("part"), "do": a.get("do"), "toward": a.get("toward") or [],
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or ""}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
@@ -2289,6 +2327,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "alive": visual.get("type") == "cutaway",
                       "svg": visual.get("svg", "") if visual.get("type") == "diagram" else "", "sentences": sentences,
                       "parts": layers,
+                      "steps": list(steps.get(shot.get("id")) or []),
                       # N6 and N5 (29 November 2026): two things side by side, and the book's figure in a panel
                       "split": dict(shot.get("split") or {}) if (shot.get("split") or {}).get("left") else None,
                       "table": list(shot.get("table") or []),
@@ -3140,7 +3179,8 @@ ACT_WORDS = {"turn": "ghoomta hai", "spin": "ghoomta rehta hai", "stop": "rukta 
              "suck": "molecule ko andar kheenchta hai", "grab": "molecule ko pakad leta hai",
              "carry": "molecule ko pakadkar us paar chhodta hai",
              "stick": "khisak kar judta hai (jod par chamak)",
-             "leave": "bahar nikal jaata hai", "arrive": "andar aata hai", "glow": "chamakta hai"}
+             "leave": "bahar nikal jaata hai", "arrive": "andar aata hai", "glow": "chamakta hai",
+             "stretch": "spring jaisa khinchta hai, phir lautta hai"}
 
 
 def acts_page(film: dict, report: dict | None = None, *, question: dict | None = None, chapter: str = "") -> str:

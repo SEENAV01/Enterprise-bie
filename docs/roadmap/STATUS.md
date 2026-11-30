@@ -1055,9 +1055,15 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    with the same parts (the same bytes) is cut once and its cuts reused (`cut_parts`, report `reused`); and for a new
    picture with parts of the same name, the placement call is given where they sat and how they looked in the earlier
    picture, as a guide only (`earlier_parts`; no old pixels are pasted). Across a heading's films the record waits for
-   the heading store (D8). Still to build in part 3: stretch, and the step pictures of a big change of shape (the fist:
-   five pictures from the image service, which takes text only, so they are drawn as five prompts; the demo's verdict
-   was "kuchh to fark pada").
+   the heading store (D8).
+   **Part 3f (30 November; IMPLEMENTED):** the last of E2. A big change of shape (a hand into a fist, a bud opening):
+   `visual.steps` lists 3 to 5 states, the first the picture as drawn, and a line's `to_step` names the state it
+   reaches; the films section draws one picture per later state from the image service (`step_prompt`: the same
+   picture, framing, light and colours, only the subject in that state; the service takes text only, so the states
+   are as alike as its drawing allows, the demo's "kuchh to fark pada"), within the film's picture budget, and the
+   player crosses through them one by one on the line's word (a jump into the shot keeps the state reached).
+   `step_problems` keeps the states short and the indexes sound. A part can `stretch` toward a point like a spring and
+   spring back. Part 3 is built (IMPLEMENTED; INTEGRATED when part 4's real film uses it).
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

@@ -3675,3 +3675,14 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   same-named parts in a new picture (work moved from guessing again to what the film already found).
 - **Measured:** 35 parts tests pass (3 new) and the 10 other suites near the films section pass. The saving shows on
   the next VM film with a repeated picture (one SAM cutting fewer per repeat).
+## Entry · a big change of shape, and the spring (film build part 3f, rule E2)
+
+- **Taught by:** rule E2 (2) and (1) (Navin, 28 November 2026): a big change of shape like a hand into a fist uses
+  pictures of the same thing in steps from the image service, gone through on the line's word (the five step pictures:
+  "kuchh to fark pada"); a part stretches like a spring.
+- **Changed in BIE:** `visual.steps` and a sentence's `to_step` in the schema and the director's instructions;
+  `step_problems`; `step_prompt`; the films section draws the state pictures within `MAX_IMAGES_PER_FILM`; the player's
+  `stepTo` crosses through them; the act `stretch`.
+- **Measured:** 198 film and parts tests pass (3 new: the checks and data, the films stage drawing 3 pictures for a
+  3-state change, the stretch). Rendered with the earlier fist pictures: the crossing works, no page errors; pictures
+  of different framing cross with a ghost between them, so the prompt asks for the same framing.

@@ -511,7 +511,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
         for key in usage:
             usage[key] += record["usage"].get(key, 0)
         film = record.get("film") if isinstance(record.get("film"), dict) else {}
-        images, audio, made, files, placed, kept, paths, redrawn = {}, {}, 0, {}, {}, 0, {}, 0
+        images, audio, made, files, placed, kept, paths, redrawn, stepped = {}, {}, 0, {}, {}, 0, {}, 0, {}
         shots = film.get("shots") or []
         for number, shot in enumerate(shots):
             if (shot.get("visual") or {}).get("type") in ("photo", "cutaway") and made < MAX_IMAGES_PER_FILM \
@@ -553,6 +553,24 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                     images[shot.get("id")] = image_uri(saved)
                     files[shot.get("id")] = saved.name
                     paths[shot.get("id")] = saved
+                    # E2 (Navin, 28 November 2026): a big change of shape, one picture per state, played on the word
+                    states = (shot.get("visual") or {}).get("steps") or []
+                    if 3 <= len(states) <= 5 and made + len(states) - 1 <= MAX_IMAGES_PER_FILM:
+                        drawn_steps = [image_uri(saved)]
+                        for k in range(1, len(states)):
+                            step = target.with_name(f"{target.stem}-haal{k}.png")
+                            done = draw(client, studio_film.step_prompt(shot, film.get("look", ""),
+                                                                        getattr(args, "look", "") or None, k), step)
+                            step = step.with_name(done["file"]) if isinstance(done, dict) and done.get("file") else step
+                            made += 1
+                            if not step.exists():
+                                record["problems"] = record["problems"] + [f"{shot.get('id')}: state {k + 1} of its change "
+                                                                           "of shape not drawn; the picture stays as it is"]
+                                drawn_steps = []
+                                break
+                            drawn_steps.append(image_uri(step))
+                        if drawn_steps:
+                            stepped[shot.get("id")] = drawn_steps
                 except Exception as exc:             # one failed picture does not stop the film; the report names it
                     record["problems"] = record["problems"] + [f"{shot.get('id')}: image not made ({str(exc)[:120]})"]
             for k, sentence in enumerate(shot.get("sentences") or []):
@@ -571,7 +589,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
         record["problems"] = [f"{sid}: no picture, so this shot is a black screen with only its labels (the film is "
                               f"not ready)" for sid in dark] + record["problems"]
         data = studio_film.player_data(film, images=images, audio=audio, chapter=plan.get("chapter_title", ""), question=q,
-                                       tint=studio.subject_tint(args.course), parts=layers)
+                                       tint=studio.subject_tint(args.course), parts=layers, steps=stepped)
         (out / "films" / f"{q['id']}.html").write_text(studio_film.html(data, template), encoding="utf-8")
         played[q["id"]] = data
         covered = studio_film.coverage(film, q)

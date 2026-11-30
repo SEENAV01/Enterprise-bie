@@ -651,6 +651,25 @@ class FilmStage(unittest.TestCase):
             self.assertNotIn("/*__VOICE__*/", page)
             self.assertTrue((out / "FILMS.md").exists())
 
+    def test_films_stage_draws_a_picture_per_state_of_a_big_change(self):
+        # E2 (2): the state pictures come from the image service, one per state after the first
+        made = film()
+        made["shots"][0]["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+        made["shots"][0]["sentences"][1]["to_step"] = 2
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder) / "qrun"
+            run_dir.mkdir()
+            (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}), encoding="utf-8")
+            args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                                   pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+            client = FakeClient([made])
+            vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+            page = (Path(folder) / "out" / "films" / "q01.html").read_text(encoding="utf-8")
+        self.assertEqual(client.images, 3)                                       # the picture and its two later states
+        data = json.loads(page.split("const F=", 1)[1].split(";const NS=", 1)[0])
+        self.assertEqual(len(data["shots"][0]["steps"]), 3)
+        self.assertEqual(data["shots"][0]["sentences"][1]["to_step"], 2)
+
     def test_films_stage_writes_the_ncert_page(self):
         lines = [{"text": "The wind climbs the Ghats and cools.", "box": LINE(0.2)},
                  {"text": "Air coming down the other side stays dry.", "box": LINE(0.22)}]
@@ -2567,3 +2586,41 @@ class MovingPartsOf28November(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         self.assertIn("function carrierStep(ac,t,now)", page)
         self.assertIn("PAKDO, LE JAO, CHHODO", studio_film.INSTRUCTIONS)
+
+    def test_a_big_change_of_shape_goes_through_pictures_of_its_states(self):
+        # E2 (2): a hand into a fist uses pictures of the same thing in steps, gone through on the line's word
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+        shot["sentences"][1]["to_step"] = 2
+        shot["sentences"][0]["to_step"] = -1
+        self.assertEqual(studio_film.step_problems(made), [])
+        shot["sentences"][1]["to_step"] = 3
+        self.assertIn("to_step 3 is not one of this picture's steps", " ".join(studio_film.step_problems(made)))
+        shot["visual"]["steps"] = ["open", "fist"]
+        self.assertIn("3 to 5 short states", " ".join(studio_film.step_problems(made)))
+        shot["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+        prompt = studio_film.step_prompt(shot, "monsoon greens", None, 2)
+        self.assertIn("THE SAME PICTURE", prompt)
+        self.assertIn("a tight fist (state 3 of 3, after fingers half closed)", prompt)
+        shot["sentences"][1]["to_step"] = 2
+        data = studio_film.player_data(made, images={"s1": "data:a"}, audio={}, chapter="", question=QUESTION,
+                                       steps={"s1": ["data:a", "data:b", "data:c"]})
+        self.assertEqual(data["shots"][0]["steps"], ["data:a", "data:b", "data:c"])
+        self.assertEqual([t["to_step"] for t in data["shots"][0]["sentences"]], [-1, 2])
+        self.assertEqual([t["to_step"] for t in data["shots"][1]["sentences"]], [-1, -1])   # no steps, no state
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function stepTo(target,startMs)", "img.stepimg", "stepTo(t.to_step,400)"):
+            self.assertIn(needed, page)
+
+    def test_a_part_stretches_like_a_spring(self):
+        # E2 (1): stretch like a spring toward a point, then spring back
+        self.assertIn("stretch", studio_film.DOES)
+        self.assertIn("stretch", studio_film.TOWARD)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("if(a.do==='stretch')", page)
+        made = film()
+        line = made["shots"][0]["sentences"][1]
+        line["roman"] = "Yeh spring khinchta hai."
+        line["acts"] = [{"part": "spring", "do": "stretch", "toward": [60, 40], "turns": 0, "rider": ""}]
+        self.assertEqual(studio_film.naming_act_problems(made), [])
