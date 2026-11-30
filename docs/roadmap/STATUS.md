@@ -1042,8 +1042,13 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    breaks is a react with it as the one input and its pieces as outputs going where they really go (two waters at PS
    II: 4 e⁻, 4 H⁺, O₂); new effects `spread` (a scent, dye or heat going out from a place: a soft glow growing and dots
    drifting out over its box) and `level` (a lake or a filling vessel: a water level rising from the bottom of its box;
-   its edges are the box's, not yet the picture's own shape). Rendered on an 11.6.3 shot, no page errors. Still to build
-   in part 3: stretch, the step pictures of a big change of shape (the fist), E3, I2.
+   its edges are the box's, not yet the picture's own shape). Rendered on an 11.6.3 shot, no page errors.
+   **Part 3d (30 November; IMPLEMENTED):** E3, "pakdo, le jao, chhodo" as one move: a move's `by` names the part of the
+   picture that carries it (count 1, no loop; the part must be listed, and carrying counts as something happening to
+   it, so it is cut); the player makes the part grip the thing at the path's start (its bend frames close, else a
+   squeeze, with a pressure ring), travel with it along the path, let it go at the end and go back to its place.
+   Rendered on the 11.6.3d PQ shot: PQ grips H⁺, carries it and comes back. The same move in games comes with the game
+   work. Still to build in part 3: stretch, the step pictures of a big change of shape (the fist), I2.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

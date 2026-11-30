@@ -3656,3 +3656,12 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Also breaking and spreading (part 3c):** the director's instructions say how a break is a react; the effects `spread`
   and `level` join rise, rain, glow and spin. A first spread put its dots in a ring and its fog vanished on a light
   picture; the kept one scatters 26 dots by the golden angle with a darker rim. 1 more test.
+## Entry · pakdo, le jao, chhodo (film build part 3d, rule E3)
+
+- **Taught by:** rule E3 (Navin, 29 November 2026): one general move for every subject: a carrier, an enzyme, a bank,
+  a charge grips a thing, takes it along and lets it go.
+- **Changed in BIE:** a move has `by`; `parts_problems` counts a carrier as acted on and names an unlisted one;
+  `acted_parts` cuts carriers; the move check keeps a carried move to one trip; the player's `carrierStep` grips,
+  carries, releases and returns the part (bend frames when it has them).
+- **Measured:** 192 film and parts tests pass (1 new); an old test's hook on the move's hold stays as it was. Rendered
+  on the 11.6.3d PQ shot, no page errors.

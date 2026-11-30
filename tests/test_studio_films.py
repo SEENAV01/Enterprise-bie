@@ -2546,3 +2546,24 @@ class MovingPartsOf28November(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         for needed in (".spread i{", "@keyframes spreadout", ".level i{", "@keyframes levelup", "f.type==='spread'"):
             self.assertIn(needed, page)
+
+    def test_pakdo_le_jao_chhodo_is_one_move_for_every_carrier(self):
+        # E3 (Navin, 29 November 2026): a part grips a thing, takes it along its path and lets it go
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["type"] = "cutaway"
+        shot["visual"]["parts"] = [{"id": "bank", "name": "bank", "looks": "a small stone bank building on the green slope"}]
+        shot["visual"]["image_prompt"] += ", a small stone bank building on the green slope"
+        move = dict(CLOUDS, loop=False, count=1, by="bank")
+        shot["sentences"][1]["moves"] = [move]
+        found = " | ".join(studio_film.problems(made, QUESTION))
+        self.assertNotIn("'bank' is listed but nothing happens to it", found)        # carrying is something happening
+        self.assertNotIn("rule E3", found)
+        self.assertEqual([p["id"] for p in studio_film.acted_parts(shot)], ["bank"])  # so it is cut from the picture
+        move.update(loop=True)
+        self.assertIn("is one trip (count 1, no loop) (rule E3)", " | ".join(studio_film.problems(made, QUESTION)))
+        move.update(loop=False, by="vault")
+        self.assertIn("carried by 'vault', which this shot's visual.parts does not list", " | ".join(studio_film.problems(made, QUESTION)))
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("function carrierStep(ac,t,now)", page)
+        self.assertIn("PAKDO, LE JAO, CHHODO", studio_film.INSTRUCTIONS)

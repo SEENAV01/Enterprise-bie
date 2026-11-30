@@ -311,8 +311,17 @@ const TAIL=[.035,.07,.105];
 function addMove(m,born,until){const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);g.style.opacity=0;items.push(g);}
-  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what]});
+  const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
+  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what],by,phase:0});if(by)actors[actors.length-1].until=0;
   if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
+// E3 (Navin, 29 November 2026): "pakdo, le jao, chhodo", one move for a carrier, an enzyme, a bank or a charge: the part
+// grips the thing where its path starts, goes along with it, lets it go at the end and goes back to its place
+function carrierStep(ac,t,now){const P=ac.by;if(t<0)return;const u=Math.min(1,t/ac.ms),p0=ac.path.at(0),p=ac.path.at(ease(u)*.98+u*.02);
+  if(ac.phase===0){ac.phase=1;if(P.bend)bendTo(P.bend,0,now,500,false);else squash(P,now,null,.9,600);pressure([p0[0],p0[1]/.5625],now+200);}
+  if(ac.phase===1){P.to=null;P.now.tx=p[0]-p0[0];P.now.ty=(p[1]-p0[1])/.5625;
+    if(u>=1){ac.phase=2;if(P.bend)bendTo(P.bend,P.bend.n-1,now,500,false);else squash(P,now,null,1.06,500);
+      const my=token;setTimeout(()=>{if(my!==token||!parts[P.id])return;if(P.bend)bendTo(P.bend,P.bend.rest,performance.now(),600,false);
+        P.from=Object.assign({},P.now);P.to=Object.assign({},P.now,{tx:0,ty:0});P.t0=performance.now();P.ms=reduced?1:1400;},650);}}}
 // a molecule that carries its own name tag needs no second label of the same name (11.6.2a in Navin's voice, 23 November
 // 2026: ATP, NADPH and O₂ each on screen twice, a tag under the molecule and a pin at the end of its move)
 const SUBS={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
@@ -500,7 +509,7 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
 
 function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);ridersStep(now);
   for(const ac of actors){const t=now-ac.born;
-    if(ac.kind==='move'){ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
+    if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
         if(!rep&&ac.until){if(u<Math.max(1,Math.ceil((ac.until-ac.born-i*ac.gap)/ac.ms)))rep=true;else{hide();return;}}
         if(rep)u=u%1;else if(u>1){g.style.opacity=u>1.15?0:1-(u-1)/.15;u=1;}

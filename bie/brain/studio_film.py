@@ -137,7 +137,7 @@ SENTENCE = _obj({
     "zoom": _obj({"x": N, "y": N, "scale": N}),
     "moves": _arr(_obj({"what": {"type": "string", "enum": list(ACTORS)},
                         "colour": {"type": "string", "enum": list(COLOURS)}, "label": S,
-                        "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B, "to": S})),
+                        "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B, "to": S, "by": S})),
     "grows": _arr(_obj({"points": _arr(_arr(N)), "label": S, "ms": N})),
     "fuses": _arr(_obj({"x": N, "y": N, "label": S})),
     "reacts": _arr(_obj({"inputs": _arr(_obj({"what": WHAT, "from": _arr(N), "came": S, "road": _arr(S)})), "at": _arr(N),
@@ -360,7 +360,12 @@ with a process written inside a box instead of happening on screen):
   order), count (1 to 12 copies, one after another), ms (how long one trip takes, 800 to 8000), loop (keep moving
   until the shot ends) and to (where the path ends, in the words the line names that place, such as "lumen" or "PQ",
   "" when the line names no end; the path's last point sits on that place's pin: Navin, 29 November 2026, rule E1,
-  "the path ends where the line says"). A route or a flow (protons through a channel, electrons from carrier to carrier, water, sugar)
+  "the path ends where the line says"), and by ("" or the id of a part of this picture that carries it: rule E3 below).
+  PAKDO, LE JAO, CHHODO (Navin, 29 November 2026, rule E3: one general move for every subject, a carrier, an enzyme, a
+  bank, a charge): when the line says a part takes a thing somewhere (PQ carries H+ across, a bank carries money, a
+  carrier protein takes glucose in), that move's by names the part (one of visual.parts, count 1, no loop); BIE makes
+  the part grip the thing at the path's start, travel with it along the path and let it go at its end, then go back
+  to its place. A route or a flow (protons through a channel, electrons from carrier to carrier, water, sugar)
   is shown by the thing itself travelling on it (moves), never by a line drawn along the route (Navin, 23 November
   2026: "Cheez khud chale"). grows: only something that really grows (a pollen tube, a root tip), a living line along
   points (2 to 8), label, ms (1000 to 8000), in a sentence that says it grows. fuses: two parts become one at x, y, with label ("n + n → 2n", "glucose").
@@ -751,6 +756,9 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
             out.append(f"{where}: a move's ms is 800 to 8000")
         if move.get("label") and not _tokens(move["label"]) & spoken:
             out.append(f"{where}: move label {move['label']!r} is not spoken in this sentence (dikhaya = bola)")
+        by = str(move.get("by") or "").strip()
+        if by and (int(move.get("count") or 1) != 1 or move.get("loop")):
+            out.append(f"{where}: a move carried by {by!r} is one trip (count 1, no loop) (rule E3)")
     if sentence.get("grows") and not GROWING.search(_plain(sentence.get("roman") or "")):
         out.append(f"{where}: a growing line shows a route here, but nothing grows in this line; show the moving thing "
                    "itself travelling on the route (moves), with no line (Navin, 23 November 2026: \"Cheez khud chale\")")
@@ -1351,9 +1359,12 @@ def parts_problems(film: dict) -> list:
             if not (_content_words(f"{part.get('name') or ''} {part.get('looks') or ''}") & prompt):
                 out.append(f"{sid}: part {pid!r} ({part.get('name')}) is not drawn by the image_prompt; describe it there as "
                            "its own clearly separate shape")
+        carriers = {str(m.get("by") or "") for s in sentences for m in s.get("moves") or []} - {""}
         for pid in names:
-            if not any(a.get("part") == pid for a in acted):
+            if not any(a.get("part") == pid for a in acted) and pid not in carriers:
                 out.append(f"{sid}: part {pid!r} is listed but nothing happens to it; act on it or leave it out")
+        for pid in sorted(carriers - set(names)):
+            out.append(f"{sid}: a move is carried by {pid!r}, which this shot's visual.parts does not list (rule E3)")
         for k, sentence in enumerate(sentences, 1):
             where = f"{sid} sentence {k}"
             acts = sentence.get("acts") or []
@@ -2963,6 +2974,7 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
 def acted_parts(shot: dict) -> list:
     """The parts of this shot's picture that some sentence acts on: the ones worth cutting."""
     acted = {a.get("part") for s in shot.get("sentences") or [] for a in s.get("acts") or []}
+    acted |= {m.get("by") for s in shot.get("sentences") or [] for m in s.get("moves") or [] if m.get("by")}   # E3 carriers
     if (shot.get("visual") or {}).get("type") not in ("photo", "cutaway"):
         return []
     return [p for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("id") in acted]
