@@ -3633,3 +3633,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   se" to a generic molecule; the origin now comes only from the same shot and only for the kit's molecules, and those
   films show no inset (none of their joinings has an input arriving in its own shot). Rendered checks, desktop and a
   sideways phone: no page errors, the inset clear of the place path.
+- **Also N8's band of years (same part):** `timeline` gives a history or economics film (by its course colour) a band
+  of the years its lines say and each line its year, leaving out money and counts; 3 more tests; rendered on desktop
+  and a sideways phone, no page errors.

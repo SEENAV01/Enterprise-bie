@@ -2454,3 +2454,30 @@ class JoiningAndWhereItCameFrom(unittest.TestCase):
             self.assertIn(needed, page)
         self.assertIn("rule E4", studio_film.INSTRUCTIONS)
         self.assertIn('"came"', json.dumps(studio_film.SCHEMA))
+
+
+class TimelineBandOfYears(unittest.TestCase):
+    """N8 (Navin, 29 November 2026): history and economics get a thin timeline band of years."""
+
+    def data(self, tint, lines):
+        return {"tint": tint, "shots": [{"parts": [], "sentences": [{"text": x, "dur": 3} for x in lines]}]}
+
+    def test_a_history_film_gets_its_band_and_each_line_its_year(self):
+        made = studio_film.finish_for_player(self.data("#8a3b2e", [
+            "1857 mein vidroh hua.", "Iske baad 1858 mein Company ka raj khatam hua.", "Aur yeh sab kyun hua?",
+            "1885 mein Congress bani, aur 2000 rupaye ka chanda aaya."]))
+        self.assertEqual(made["years"], [1857, 1885])
+        self.assertEqual([t.get("year") for t in made["shots"][0]["sentences"]], [1857, 1858, None, 1885])
+
+    def test_money_counts_and_other_subjects_get_no_band(self):
+        econ = studio_film.finish_for_player(self.data("#9a6b1f", ["2000 rupaye aur 1500 log.", "1991 mein sudhaar hue."]))
+        self.assertNotIn("years", econ)                              # one year only: no band
+        bio = studio_film.finish_for_player(self.data("#3f7d4e", ["1961 mein Peter Mitchell ne kaha.", "1978 mein Nobel mila."]))
+        self.assertNotIn("years", bio)
+        self.assertNotIn("year", bio["shots"][0]["sentences"][0])
+
+    def test_the_player_draws_the_band(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function yearsStep(t)", ".years{", "yearsStep(t);"):
+            self.assertIn(needed, page)
+        self.assertEqual(studio_film.TIMELINE_TINTS, {"#9a6b1f", "#8a3b2e"})

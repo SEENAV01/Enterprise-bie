@@ -2545,6 +2545,32 @@ def time_mark(sentence: dict) -> str:
     return found.group(0).strip() if found else ""
 
 
+# N8's timeline band (Navin, 29 November 2026: "history and economics get a thin timeline band of years"): the subjects
+# come from the same table that colours a course (``studio.SUBJECT_TINTS``), so a re-wrapped film knows its own
+TIMELINE_TINTS = frozenset(tint for pattern, tint in studio_terms.SUBJECT_TINTS if re.search(r"histor|econom", pattern))
+YEAR = re.compile(r"(?<![\d.,₹$])(1[0-9]{3}|20[0-9]{2})(?![\d.,%])(?!\s*(?:rupa|rs\b|crore|karo[dr]|lakh|hazaa?r|thousand|"
+                  r"million|billion|log\b|logon|people|km|kilo|kg|ton|metre|meter|feet|gaon|gaanv))", re.I)
+
+
+def timeline(data: dict) -> None:
+    """N8 for history and economics: each line that says a year carries ``year`` (its first), and a film whose lines say
+    two or more different years carries ``years`` [first, last] for the player's thin band of years. Money and counts
+    are not years ("2000 rupaye", "1500 log"). Other subjects get no band."""
+    if data.get("tint") not in TIMELINE_TINTS:
+        return
+    said, lines = [], []
+    for shot in data.get("shots") or []:
+        for t in shot.get("sentences") or []:
+            found = [int(y) for y in YEAR.findall(t.get("text") or "")]
+            if found:
+                lines.append((t, found[0]))
+                said += found
+    if len(set(said)) >= 2:
+        data["years"] = [min(said), max(said)]
+        for t, year in lines:
+            t["year"] = year
+
+
 def compare_problems(film: dict) -> list:
     """N6 and N5: a split names both halves and draws them; its table is short and only on a split shot; a figure panel is a
     real SVG drawing."""
@@ -2589,6 +2615,7 @@ def finish_for_player(data: dict) -> dict:
     player's "?" and small clock (H3); and the silences after each line with the question pauses of C4 and H3."""
     from .studio_voice import gaps, think_question
     came_from(data.get("shots") or [])                 # E4: where each input of a joining came from
+    timeline(data)                                      # N8: the band of years, for history and economics
     lines = []
     for shot in data.get("shots") or []:
         layers = shot.get("parts") or []

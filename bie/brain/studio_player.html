@@ -100,6 +100,12 @@
 /* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
 .came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
 .came.on{opacity:1}
+/* N8 for history and economics: a thin band of the film's years, a mark on the year the line says */
+.years{position:absolute;left:34%;right:4%;bottom:4.5%;height:1.2em;color:#ffe2a8;font-size:clamp(.5rem,.9vw,.72rem);font-weight:600;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}
+.years::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,226,168,.6);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.years .a,.years .b{position:absolute;top:-1.15em;opacity:.8}.years .a{left:0}.years .b{right:0}
+.years i{position:absolute;top:50%;left:0;width:.7em;height:.7em;margin:-.3em 0 0 -.35em;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px #ffd27a;opacity:0;transition:left 1.2s ease,opacity .4s}
+.years.on i{opacity:1}.years i b{position:absolute;bottom:1.1em;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff3d6}
 .came .row{display:flex;align-items:center;gap:.7em;white-space:nowrap}
 .came .row b{color:#ffd27a;min-width:2.2em}
 .came .rd{position:relative;display:flex;align-items:center;gap:1.1em;padding:0 .1em .6em}
@@ -144,7 +150,7 @@
   .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:2.5vh 4vw 2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
   .key{display:none}.sub{min-height:0;margin:0;text-align:center}
   .ctl{position:absolute;top:1vh;left:1vw;right:1vw;margin:0;opacity:.6;transition:opacity .3s}
-  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}.came{top:20%}}
+  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}.came{top:20%}.years{bottom:15%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="film">
@@ -606,6 +612,12 @@ function cameInset(t){const o=$('stage').querySelector('.came');if(o)o.remove();
   $('stage').appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));
   const my=token,ms=Math.max(1500,Math.min(9000,r.ms||4000)),flash=300+(r.delay!=null?r.delay*1000:0)+ms*.45;
   setTimeout(()=>{if(my===token)box.classList.remove('on');},flash+1400);}
+// N8 (history and economics): the band of the film's years; the mark goes to the year the line says and stays there
+function yearsStep(t){if(!F.years)return;let e=$('stage').querySelector('.years');
+  if(!e){e=el('div','years');e.appendChild(el('span','a',String(F.years[0])));e.appendChild(el('span','b',String(F.years[1])));
+    const m=el('i');m.appendChild(el('b'));e.appendChild(m);$('stage').appendChild(e);}
+  if(t.year){const a=F.years[0],z=F.years[1],m=e.querySelector('i');m.style.left=((t.year-a)/Math.max(1,z-a)*100).toFixed(1)+'%';
+    m.querySelector('b').textContent=t.year;e.classList.add('on');}}
 function build(i){const s=F.shots[i];remember();clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});
@@ -656,7 +668,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
-  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);
+  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);
   // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
   // keeps of its own track only the turn back to the whole picture
   const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};

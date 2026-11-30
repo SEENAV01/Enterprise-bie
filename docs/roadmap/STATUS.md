@@ -1016,8 +1016,11 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    film. Only the kit's molecules have an origin. The player lays it top-left (below the place path in full screen and
    on a sideways phone) as a very short road with a dot travelling it, else one line, from the line's start to a moment
    after the flash. On the old 11.6.3 films no joining's inputs arrive in the same shot, so they show no inset until
-   they are made again. Checked in rendered pages (desktop and a sideways phone, no page errors). Next in part 2: the
-   timeline band of years (history and economics) and the figure in the notes; then part 3.
+   they are made again. Checked in rendered pages (desktop and a sideways phone, no page errors). Also N8's band of
+   years: a history or economics film (known by its course colour, `studio.SUBJECT_TINTS`) whose lines say two or more
+   different years gets a thin band from the first year to the last, and a mark goes to the year each line says
+   (`timeline`; money and counts such as "2000 rupaye" are not years). The figure in the notes comes with the notes
+   section; next is part 3 (moving the picture's own parts: E2, E3, I2).
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
