@@ -1082,7 +1082,11 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    are as alike as its drawing allows, the demo's "kuchh to fark pada"), within the film's picture budget, and the
    player crosses through them one by one on the line's word (a jump into the shot keeps the state reached).
    `step_problems` keeps the states short and the indexes sound. A part can `stretch` toward a point like a spring and
-   spring back. Part 3 is built (IMPLEMENTED; INTEGRATED when part 4's real film uses it).
+   spring back. Part 3 is built (IMPLEMENTED; INTEGRATED when part 4's real film uses it). PR #253 merged 30 November.
+   **Part 4 queued (30 November):** VM job `p4-photosynthesis-1163-film-build`, one test film of heading 11.6.3 from
+   BIE's own chapter script (job k2), with every rule of parts 1 to 3, BIE's current voice, no cupboard, ₹0.
+   **Job en2 done (30 November):** part b of the 11.6.3 film dubbed into English again with the label rule of #252 ("sab
+   sahi", 28 lines, 2 rounds); with en1's other parts, all 209 lines of the film now carry English subtitles (rewrapped).
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
