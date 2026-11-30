@@ -1021,6 +1021,17 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    different years gets a thin band from the first year to the last, and a mark goes to the year each line says
    (`timeline`; money and counts such as "2000 rupaye" are not years). The figure in the notes comes with the notes
    section; next is part 3 (moving the picture's own parts: E2, E3, I2).
+   **Part 3a (30 November; IMPLEMENTED):** E2's checks and real molecules. Every molecule of the kit except the proton
+   and the electron is drawn from its real structure: `molecule_real.py` places its SMILES in 3D with RDKit (pinned
+   2026.9.1, BSD-3-Clause; ETKDG seed 7, MMFF), turns its longest spread across and writes the kit's own ball-and-stick
+   parts back to front, one scale for every molecule (so Pi beside ADP is as small as it is), hydrogens on the small
+   ones and NADPH's own hydrogen, the glow where it was (ATP's last phosphate, NADPH's hydrogen, the sugars); formulas
+   checked (NADPH C21H30N7O17P3, NADP⁺ C21H29N7O17P3⁺). A line that only names or defines a part lights it: an act other
+   than glow in a line with no word of moving or acting is a problem (`naming_act_problems`, script films; on the old
+   11.6.3 films it finds "Socho CF₁ ek mutthi hai" and the definition of conformational change, 2 of 42 acts). A part
+   cut to a speck stops the film, named first (`cut_parts` report `stops`). The turn on a cylinder (`part_spin`) and
+   the filled place under a moved part (`picture_parts.plate`) were already in code. Still to build in part 3: bend,
+   open and close, stretch, the step pictures of a big change of shape, breaking and spreading as events, E3, I2.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

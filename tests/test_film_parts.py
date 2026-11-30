@@ -346,7 +346,10 @@ class SectionCutting(unittest.TestCase):
         self.assertEqual((report["wanted"], report["cut"]), (3, 1))
         said = " ".join(report["problems"])
         self.assertIn("parts not found in the picture: adp_pi", said)
-        self.assertIn("part beta_top not cut cleanly (the cut is a speck)", said)
+        # E2 (Navin, 28 November 2026): a speck-sized part stops the film, named first, instead of a move nobody sees
+        self.assertNotIn("beta_top", said)
+        self.assertEqual(report["stops"], ["s1: part beta_top is a speck in its picture (the cut is a speck); the film is "
+                                           "not ready (rule E2)"])
 
     def test_no_cutting_environment_plays_uncut(self):
         made = acts_film()

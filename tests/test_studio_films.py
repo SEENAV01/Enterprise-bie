@@ -2481,3 +2481,59 @@ class TimelineBandOfYears(unittest.TestCase):
         for needed in ("function yearsStep(t)", ".years{", "yearsStep(t);"):
             self.assertIn(needed, page)
         self.assertEqual(studio_film.TIMELINE_TINTS, {"#9a6b1f", "#8a3b2e"})
+
+
+class MovingPartsOf28November(unittest.TestCase):
+    """Rule E2 (Navin, 28 November 2026), the checks: a line that only names a part lights it, never moves it."""
+
+    def test_a_line_that_only_names_a_part_lights_it(self):
+        made = film()
+        line = made["shots"][0]["sentences"][0]
+        line["roman"] = "Yeh NADP reductase naam ka enzyme hai."
+        line["acts"] = [{"part": "reductase", "do": "squeeze", "toward": [], "turns": 0, "rider": ""}]
+        found = studio_film.naming_act_problems(made)
+        self.assertEqual(len(found), 1)
+        self.assertIn("only names reductase", found[0])
+        line["acts"][0]["do"] = "glow"
+        self.assertEqual(studio_film.naming_act_problems(made), [])
+        line["acts"][0]["do"] = "grab"
+        line["roman"] = "Yeh enzyme NADP+ ko pakadta hai."
+        self.assertEqual(studio_film.naming_act_problems(made), [])
+        line["roman"] = "Stalk ghoomta hai aur head ke hisse dabte hain."
+        line["acts"][0]["do"] = "squeeze"
+        self.assertEqual(studio_film.naming_act_problems(made), [])
+
+    def test_kit_molecules_are_drawn_from_their_real_structures(self):
+        # E2: "a molecule a line names is drawn from its real structure" (Claude's first NADPH used three balls)
+        kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))
+        from bie.brain import molecule_real
+        for name, spec in kit["molecules"].items():
+            if name in ("H+", "e-"):
+                self.assertNotIn("smiles", spec)                     # particles, not molecules
+                continue
+            self.assertEqual(spec["smiles"], molecule_real.SMILES[name])
+            self.assertIn("RDKit", spec["drawn_from"])
+        formula = {n: kit["molecules"][n]["formula"] for n in ("NADPH", "NADP+", "ATP", "glucose", "RuBP")}
+        self.assertEqual(formula, {"NADPH": "C21H30N7O17P3", "NADP+": "C21H29N7O17P3+", "ATP": "C10H16N5O13P3",
+                                   "glucose": "C6H12O6", "RuBP": "C5H12O11P2"})
+        atoms = lambda n, e: sum(1 for p in kit["molecules"][n]["parts"] if p[0] == "a" and p[1] == e)
+        self.assertEqual((atoms("ATP", "P"), atoms("ADP", "P"), atoms("NADPH", "N"), atoms("glucose", "C")), (3, 2, 7, 6))
+        glow = lambda n: [p[4] for p in kit["molecules"][n]["parts"] if p[0] == "g"]
+        self.assertEqual((glow("ATP"), glow("NADPH"), glow("NADP+")), (["P"], ["H"], []))   # the energy stays where it was
+
+    def test_the_real_drawing_is_the_same_on_every_run(self):
+        try:
+            import rdkit  # noqa: F401
+        except ImportError:
+            self.skipTest("RDKit is in the studio extra")
+        from bie.brain import molecule_real
+        kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))
+        for name in ("CO2", "3-PGA", "NADPH"):
+            made, kept = molecule_real.parts(name)["parts"], kit["molecules"][name]["parts"]
+            self.assertEqual([p[0] for p in made], [p[0] for p in kept])
+            for a, b in zip(made, kept):                              # the same drawing, give or take float rounding
+                for x, y in zip(a[1:], b[1:]):
+                    if isinstance(x, float):
+                        self.assertAlmostEqual(x, y, delta=0.03)
+                    else:
+                        self.assertEqual(x, y)

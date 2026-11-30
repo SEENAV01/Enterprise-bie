@@ -3636,3 +3636,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Also N8's band of years (same part):** `timeline` gives a history or economics film (by its course colour) a band
   of the years its lines say and each line its year, leaving out money and counts; 3 more tests; rendered on desktop
   and a sideways phone, no page errors.
+## Entry · real molecules and the naming line (film build part 3a, rule E2)
+
+- **Taught by:** rule E2 (Navin, 28 November 2026): a molecule a line names is drawn from its real structure (Claude's
+  first NADPH demo used three balls and Navin caught it; the RDKit NADPH of r3 passed); a line that only names or
+  defines a part lights it and does not move it (11.6.2c squeezed the reductase while defining it); a speck-sized cut
+  part stops the film (11.6.2a s6, the bond at 0.03 % of the picture).
+- **Changed in BIE:** `molecule_real.py` redraws the kit from SMILES with RDKit (3D, one scale, back to front) into the
+  kit's own parts, so the player and the films need no change and no RDKit; `naming_act_problems` and `ACTING_WORDS`;
+  `cut_parts` reports a speck under `stops`, put first in the film's problems.
+- **Measured:** 158 film tests and the parts tests pass (5 new or changed). The redrawn kit keeps every name, the
+  carbon counts (RuBP 5, 3-PGA 3, G3P 3, OAA 4) and the glows; the formulas match. Sizes: a first try sized each
+  molecule on its own and made Pi's atoms twice as big as ADP's beside it; a second, one small scale, made water a dot;
+  the kept scale (0.45 units per angstrom, balls 1.2 times ball-and-stick) gives water 1.1 units, a 3-carbon acid 3,
+  NADPH 7.7. On the old 11.6.3 films the naming check finds 2 of 42 acts (both a part named or defined, not acting).

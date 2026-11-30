@@ -324,7 +324,7 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
     import subprocess
     from PIL import Image
     from bie.brain import studio_film
-    report = {"wanted": 0, "cut": 0, "problems": [], "parts": {}}
+    report = {"wanted": 0, "cut": 0, "problems": [], "stops": [], "parts": {}}
     shots = []
     for shot in film.get("shots") or []:
         sid = shot.get("id")
@@ -369,7 +369,12 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
         scale = min(1.0, 1600 / max(1, width))
         for got in row.get("layers") or []:
             report["parts"][f"{sid}.{got.get('id')}"] = {k: got.get(k) for k in ("area", "score", "box", "problems")}
-            if got.get("problems"):
+            if any("speck" in str(p) for p in got.get("problems") or []):
+                # E2 (Navin, 28 November 2026): a part the size of a speck cannot be seen moving (11.6.2a s6, the bond at
+                # 0.03 % of the picture), so the film stops on it rather than playing a move nobody sees
+                report["stops"].append(f"{sid}: part {got.get('id')} is a speck in its picture "
+                                       f"({'; '.join(got['problems'])}); the film is not ready (rule E2)")
+            elif got.get("problems"):
                 report["problems"].append(f"{sid}: part {got.get('id')} not cut cleanly ({'; '.join(got['problems'])})")
             elif got.get("file") and Path(got["file"]).exists():
                 layer = {"id": got["id"], "img": layer_uri(got["file"], scale), "box": got["box"], "centre": got.get("centre")}
@@ -516,7 +521,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                                                    f"({type(exc).__name__}: {str(exc)[:80]})"]
         # the parts that move, cut out of their pictures (Navin's routeS choice, 23 November 2026)
         layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"])
-        record["problems"] = record["problems"] + cut_report["problems"]
+        record["problems"] = cut_report.get("stops", []) + record["problems"] + cut_report["problems"]
         images.update({sid: image_uri(path) for sid, path in plates.items()})
         # a shot that needs a picture and has none plays as a black screen with its labels: said first, by name
         dark = studio_film.missing_pictures(film, images)

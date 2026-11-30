@@ -956,7 +956,7 @@ def problems(film, question: dict) -> list:
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
             + overlay_problems(film) + _aatma_problems(film) + time_problems(film) + compare_problems(film)
             + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film)
-               + joining_problems(film) if scripted else []))
+               + joining_problems(film) + naming_act_problems(film) if scripted else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
@@ -1137,6 +1137,33 @@ def unspoken_move_problems(film: dict) -> list:
 
 
 
+
+
+# what a part does to a thing, said in the line (Navin, 23 and 24 November 2026: "pressure, moving, rotating, khulna band
+# hona jaise nigalna pakdna, kisi jagah par chipkana"; "compress hone, suction, pakadne, chipakne ka effect")
+ACTING_WORDS = re.compile(r"(?i)\b(?:pakad\w*|dab\w*|kas(?:ta|te|ti|kar|a|e|i)\b|khul\w*|khol\w*|band\s+(?:ho|kar)\w*|chipak\w*|"
+                          r"nigal\w*|kheench\w*|khinch\w*|ghuma\w*|sikud\w*|phool\w*|daba\w*|ras\w*|"
+                          r"press\w*|grip\w*|squeez\w*|rotat\w*|turn\w*|spin\w*|open\w*|clos\w*|bind\w*|attach\w*|"
+                          r"grab\w*|hold\w*|suck\w*|pull\w*|push\w*|ruk\w*|tham\w*|stop\w*|dheel\w*|loos\w*)")
+
+
+DOES_WORK = re.compile(r"(?i)\bkaam\b.*\bkar(?:ta|te|ti|ega|enge|egi)\b")     # "yeh kaam PQ ke saath karti hai": the act said
+
+
+def naming_act_problems(film: dict) -> list:
+    """Rule E2 (Navin, 28 November 2026): a line that only names or defines a part lights it and does not move it (the
+    11.6.2c review: a line defining the reductase squeezed it). A part's act other than glow needs a line that speaks of
+    moving, changing or acting on something; otherwise the act is a glow."""
+    out = []
+    for where, shot, sentence in _sentences(film):
+        roman = sentence.get("roman") or ""
+        if MOVING_WORDS.search(roman) or ACTING_WORDS.search(roman) or DOES_WORK.search(roman):
+            continue
+        for act in sentence.get("acts") or []:
+            if act.get("do") and act.get("do") != "glow":
+                out.append(f"{where}: the line only names {act.get('part') or 'a part'} and does not say it acts; light it "
+                           f"(glow) instead of {act.get('do')} (rule E2)")
+    return out
 
 
 def still_line_problems(film: dict) -> list:
