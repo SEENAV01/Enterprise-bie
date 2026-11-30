@@ -1,0 +1,2457 @@
+{
+ "language": "en",
+ "film": {
+  "title": "How does electron transport create a proton gradient?",
+  "look": "Ek hi thylakoid ka safar; membrane deep teal, lumen pale gold, stroma ivory, PS II forest green, PS I blue green, PQ ochre, cytochrome b6f rust, PC cyan, Fd purple, NADP reductase rose; ATP machine ka channel amber, stalk copper aur head violet; electrons red aur H⁺ gold.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "The gradient question",
+    "key": "The answer to the H⁺ count is hidden in the electron's path.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific section of one closed flattened thylakoid sac, deep teal enclosing membrane, pale gold lumen and ivory surrounding stroma. Forest green PS II left and blue green PS I right embedded in its upper membrane. Both sealed ends visible. No text, free molecules or arrows. Clear fluid space for animation. Upper membrane region at 50,48 available for a molecular dive.",
+     "svg": "",
+     "library": "",
+     "parts": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now the next question: how is this gradient formed?",
+      "voice": "Now the next question: how is this gradient formed?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "hook",
+      "hinglish": "Ab agla sawaal: yeh dhalaan banti kaise hai?"
+     },
+     {
+      "roman": "Who fills the inside with H⁺?",
+      "voice": "Who fills the inside with H plus?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 62,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          35,
+          62
+         ],
+         [
+          43,
+          65
+         ]
+        ],
+        "count": 3,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Andar jama H⁺ ki wajah ka sawaal.",
+      "part": "hook",
+      "hinglish": "H⁺ ko andar bharta kaun hai?"
+     },
+     {
+      "roman": "The answer to who fills the inside with H⁺ is hidden in the same path we have already studied: the electron waking up and moving forward.",
+      "voice": "The answer to who fills the inside with H plus is hidden in the same path we have already studied: the electron waking up and moving forward.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50.0,
+       "y": 43.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          27.0,
+          39.0
+         ],
+         [
+          40.0,
+          41.0
+         ],
+         [
+          57.0,
+          41.0
+         ],
+         [
+          72.0,
+          39.0
+         ]
+        ],
+        "count": 1,
+        "ms": 4000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "H⁺ ko andar kaun bharta hai, iska jawab usi raaste mein chhupa hai jo hum pehle padh chuke hain: electron ka jaagna aur aage badhna."
+     },
+     {
+      "roman": "So let us follow that path once again, but this time we will keep our eyes on H⁺.",
+      "voice": "So let us follow that path once again, but this time we will keep our eyes on H plus.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 28,
+        "x1": 65,
+        "y0": 56,
+        "y1": 72
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50.0,
+       "y": 43.0,
+       "scale": 1.3
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Isliye wahi raasta ek baar phir chalenge, par is baar nazar H⁺ par rakhenge."
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "The electron wakes up",
+    "key": "After light falls, the acceptor and carriers take the electron forward.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular section of preceding upper thylakoid membrane. Deep teal bilayer at y58, pale gold lumen below, ivory stroma above. Forest green PS II at20,53 and blue green PS I at72,53, integrated reaction centre pockets. Primary acceptor cofactors at23,32 and75,32. Ochre quinone binding region x36; rust cytochrome b6f x47,y56 fully visible and opaque with real multimeric protein surface; cyan plastocyanin x60,y68. Clear surrounding space for electron animations, no loose molecules, text or arrows.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "carrier",
+       "name": "electron carriers",
+       "looks": "Rust cytochrome b6f complex at47,56, opaque membrane-spanning protein with visible cofactor-bearing surface."
+      }
+     ]
+    },
+    "dive": {
+     "x": 50.0,
+     "y": 43.0
+    },
+    "place": "Membrane ke andar",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "You already know about the electron waking up, or activation of electrons: light falls on the reaction centre P680 of PS II and the reaction centre P700 of PS I, and their electron gains energy and jumps up.",
+      "voice": "You already know about the electron waking up, or activation of electrons: light falls on the reaction centre P680 of PS II and the reaction centre P700 of PS I, and their electron gains energy and jumps up.",
+      "pins": [
+       {
+        "label": "PS II P680",
+        "x": 13,
+        "y": 61
+       },
+       {
+        "label": "PS I P700",
+        "x": 80,
+        "y": 61
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "Light",
+        "points": [
+         [
+          8.0,
+          12.0
+         ],
+         [
+          17.0,
+          48.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1600,
+        "loop": false
+       },
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "Light",
+        "points": [
+         [
+          60.0,
+          12.0
+         ],
+         [
+          82.0,
+          47.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1600,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          17.0,
+          48.0
+         ],
+         [
+          20.0,
+          30.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          82.0,
+          47.0
+         ],
+         [
+          86.0,
+          29.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "P680 aur P700 par excitation ka recall.",
+      "part": "prerequisite",
+      "hinglish": "Electron ka jaagna, yaani activation of electrons, aap jaante ho: roshni PS II ke reaction centre P680 aur PS I ke reaction centre P700 par padti hai, aur unka electron energy lekar upar uchhalta hai."
+     },
+     {
+      "roman": "The primary acceptor is the first to catch the electron that jumps up.",
+      "voice": "The primary acceptor is the first to catch the electron that jumps up.",
+      "pins": [
+       {
+        "label": "Primary acceptor",
+        "x": 23,
+        "y": 21
+       },
+       {
+        "label": "Primary acceptor",
+        "x": 75,
+        "y": 21
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 19,
+        "x1": 27,
+        "y0": 28,
+        "y1": 36
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 38,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          20,
+          36
+         ],
+         [
+          23,
+          32
+         ]
+        ],
+        "count": 1,
+        "ms": 1200,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          72,
+          36
+         ],
+         [
+          75,
+          32
+         ]
+        ],
+        "count": 1,
+        "ms": 1200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Primary acceptor ko pehla transfer.",
+      "part": "prerequisite",
+      "hinglish": "Uchhle electron ko sabse pehle primary acceptor pakadta hai."
+     },
+     {
+      "roman": "Then that electron moves forward from one carrier to another in a chain of electron carriers; this is electron transport.",
+      "voice": "Then that electron moves forward from one carrier to another in a chain of electron carriers; this is electron transport.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          23.0,
+          36.0
+         ],
+         [
+          31.0,
+          47.0
+         ],
+         [
+          46.0,
+          49.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "",
+        "points": [
+         [
+          62.0,
+          80.0
+         ],
+         [
+          82.0,
+          47.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "carrier",
+        "do": "carry",
+        "toward": [
+         62.0,
+         80.0
+        ],
+        "turns": 0,
+        "rider": "e-"
+       }
+      ],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Carrier chain par electron transfer dikhata hai.",
+      "part": "prerequisite",
+      "hinglish": "Phir woh electron carriers ki kadi mein ek se doosre tak aage badhta hai; yahi electron ka transport hai."
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "The journey through Figure 11.7",
+    "key": "The complete electron transport path around the enclosed lumen.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific Figure 11.7-like thylakoid panorama without printed labels. Closed flattened sac, deep teal perimeter x8 to92, upper membrane y48, lower membrane y83, sealed rounded ends. Pale gold lumen y52 to80, ivory stroma above. Forest green PS II x20,y48 with lumen-facing oxygen evolving surface20,62; ochre compact PQ x34,y48; opaque rust cytochrome b6f x45,y48 fully visible with realistic multimeric surface and clear surrounding space; cyan PC x56,y62; blue green PS I x65,y48; purple Fd x74,y30; rose NADP reductase x84,y25. Integrated primary acceptors20,29 and65,29. Amber ATP machine ring89,48, copper stalk and violet six-lobed head89,35. Leave fluid spaces clear for animation and lower strip clear for counts. No free molecules, arrows or text.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "b6f",
+       "name": "cytochrome b6f",
+       "looks": "Opaque rust multimeric membrane complex centred45,48, fully visible with room toward lumen-side PC."
+      }
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Poora thylakoid",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now look at Figure 11.7; let us read it together.",
+      "voice": "Now look at Figure 11 point 7; let us read it together.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Ab Figure 11.7 dekho; ise saath-saath padhenge."
+     },
+     {
+      "roman": "In the middle is the closed membrane of the thylakoid.",
+      "voice": "In the middle is the closed membrane of the thylakoid.",
+      "pins": [
+       {
+        "label": "Thylakoid membrane",
+        "x": 40.0,
+        "y": 72.5
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 8.0,
+        "x1": 92.0,
+        "y0": 69.5,
+        "y1": 75.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 62,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Band compartment ki boundary.",
+      "part": "concept",
+      "hinglish": "Beech mein thylakoid ki band membrane hai."
+     },
+     {
+      "roman": "The space inside is labelled lumen, high H⁺; outside, it says stroma, low H⁺.",
+      "voice": "The space inside is labelled lumen, high H plus; outside, it says stroma, low H plus.",
+      "pins": [
+       {
+        "label": "Lumen high H⁺",
+        "x": 45.0,
+        "y": 67.0
+       },
+       {
+        "label": "Stroma low H⁺",
+        "x": 43,
+        "y": 12
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          28.0,
+          64.0
+         ],
+         [
+          32.0,
+          67.0
+         ]
+        ],
+        "count": 6,
+        "ms": 1200,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          40,
+          23
+         ],
+         [
+          44,
+          24
+         ]
+        ],
+        "count": 1,
+        "ms": 1200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Dono taraf H⁺ ka antar.",
+      "part": "concept",
+      "hinglish": "Andar ki jagah par likha hai lumen, high H⁺; bahar likha hai stroma, low H⁺."
+     },
+     {
+      "roman": "That means more H⁺ inside and less outside.",
+      "voice": "That means more H plus inside and less outside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 60,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "hinglish": "Yaani andar H⁺ zyada, bahar kam."
+     },
+     {
+      "roman": "PS II and PS I sit in the membrane, and arrows of light fall on both: on P680 and on P700.",
+      "voice": "PS II and PS I sit in the membrane, and arrows of light fall on both: on P680 and on P700.",
+      "pins": [
+       {
+        "label": "PS II P680",
+        "x": 14.0,
+        "y": 45.0
+       },
+       {
+        "label": "PS I P700",
+        "x": 65.0,
+        "y": 48.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 44,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "Light",
+        "points": [
+         [
+          12.0,
+          19.0
+         ],
+         [
+          14.0,
+          43.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       },
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "Light",
+        "points": [
+         [
+          57.0,
+          19.0
+         ],
+         [
+          65.0,
+          43.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Dono reaction centres ki jagah.",
+      "part": "concept",
+      "hinglish": "Membrane mein PS II aur PS I baithe hain, aur dono par roshni ke teer pad rahe hain: P680 par aur P700 par."
+     },
+     {
+      "roman": "Near PS II, on the inner side, water is splitting.",
+      "voice": "Near PS II, on the inner side, water is splitting.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 10.0,
+        "x1": 18.0,
+        "y0": 56.5,
+        "y1": 65.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 14.0,
+       "y": 61.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          9.0,
+          67.0
+         ],
+         [
+          14.0,
+          61.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Water splitting ki lumen-side jagah.",
+      "part": "concept",
+      "hinglish": "PS II ke paas, andar ki taraf, paani toot raha hai."
+     },
+     {
+      "roman": "It says ½O₂ there because one molecule of water gives half an O₂ molecule; two molecules together give one whole O₂.",
+      "voice": "It says half O 2 there because one molecule of water gives half an O 2 molecule; two molecules together give one whole O 2.",
+      "pins": [
+       {
+        "label": "½O₂",
+        "x": 9,
+        "y": 57
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 14.0,
+       "y": 61.0,
+       "scale": 1.2
+      },
+      "moves": [
+       {
+        "what": "H2O",
+        "colour": "blue",
+        "label": "Water",
+        "points": [
+         [
+          9.0,
+          67.0
+         ],
+         [
+          14.0,
+          61.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1600,
+        "loop": false
+       },
+       {
+        "what": "O2",
+        "colour": "white",
+        "label": "O₂",
+        "points": [
+         [
+          14.0,
+          61.0
+         ],
+         [
+          8.0,
+          65.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 92,
+       "groups": [
+        {
+         "n": 2,
+         "label": "H₂O ke O",
+         "colour": "blue"
+        }
+       ],
+       "then": [
+        {
+         "n": 2,
+         "label": "Ek O₂",
+         "colour": "blue"
+        }
+       ]
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Do paani se ek O₂ ka oxygen hisaab.",
+      "part": "concept",
+      "hinglish": "Wahan ½O₂ likha hai, kyunki paani ke ek molecule se aadha O₂ molecule milta hai; do molecule milkar ek poora O₂ dete hain."
+     },
+     {
+      "roman": "Now follow the electron's path with your finger: from PS II to PQ, that is, plastoquinone; then cytochrome b6f; then PC, that is, plastocyanin; then PS I.",
+      "voice": "Now follow the electron's path with your finger: from PS II to PQ, that is, plastoquinone; then cytochrome b6f; then PC, that is, plastocyanin; then PS I.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 44,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "PQ plastoquinone",
+        "points": [
+         [
+          14.0,
+          48.0
+         ],
+         [
+          27.5,
+          48.0
+         ],
+         [
+          40.5,
+          48.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2500,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "PC plastocyanin",
+        "points": [
+         [
+          43.0,
+          61.0
+         ],
+         [
+          52.5,
+          60.5
+         ]
+        ],
+        "count": 1,
+        "ms": 1000,
+        "loop": false
+       },
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "",
+        "points": [
+         [
+          52.5,
+          60.5
+         ],
+         [
+          64.0,
+          54.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "b6f",
+        "do": "carry",
+        "toward": [
+         43.0,
+         65.0
+        ],
+        "turns": 0,
+        "rider": "e-"
+       }
+      ],
+      "step": 6,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "PQ, b6f aur PC ka transport kram.",
+      "part": "concept",
+      "hinglish": "Ab electron ke raaste par ungli rakh kar chalo: PS II se PQ, yaani plastoquinone; phir cytochrome b6f; phir PC, yaani plastocyanin; phir PS I."
+     },
+     {
+      "roman": "After PS I, the electron goes to Fd, that is, ferredoxin, and then NADP reductase makes NADPH from NADP⁺.",
+      "voice": "After PS I, the electron goes to Fd, that is, ferredoxin, and then NADP reductase makes NADPH from NADP plus.",
+      "pins": [
+       {
+        "label": "Fd ferredoxin",
+        "x": 71.5,
+        "y": 32.0
+       },
+       {
+        "label": "NADP reductase",
+        "x": 79.5,
+        "y": 25.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 75,
+       "y": 32,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "red",
+        "label": "electron",
+        "points": [
+         [
+          65.0,
+          48.0
+         ],
+         [
+          65.0,
+          34.0
+         ],
+         [
+          71.5,
+          32.0
+         ],
+         [
+          79.5,
+          25.0
+         ]
+        ],
+        "count": 2,
+        "ms": 3500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "NADP+",
+          "from": [
+           87.0,
+           12.0
+          ]
+         }
+        ],
+        "at": [
+         79.5,
+         25.0
+        ],
+        "outputs": [
+         {
+          "what": "NADPH",
+          "to": [
+           85.0,
+           35.0
+          ]
+         }
+        ],
+        "label": "NADP⁺ to NADPH",
+        "ms": 6000,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 7,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Stromal NADPH formation tak electron pahunchta hai.",
+      "part": "concept",
+      "hinglish": "PS I ke baad electron Fd, yaani ferredoxin, ke paas jaata hai, aur phir NADP reductase NADP⁺ se NADPH banata hai."
+     },
+     {
+      "roman": "This is the same Z scheme path we studied earlier.",
+      "voice": "This is the same Z scheme path we studied earlier.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 91,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Pehle padhi Z scheme se sambandh.",
+      "part": "prerequisite",
+      "hinglish": "Yeh wahi Z scheme ka raasta hai jo humne pehle padha tha."
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "The return of H⁺",
+    "key": "H⁺ returning from the lumen to the stroma are linked to ATP formation.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular section inside preceding right-hand membrane region. Deep teal bilayer y48, pale gold enclosed lumen below, ivory stroma above, lower membrane y91 and sealed right end visible. ATP machine x68 has amber membrane ring and open proton channel with a continuous visible aqueous passage from lumen at68,56 to stroma at70,40, copper stalk and violet six-lobed stromal head68,27; entire assembly opaque and fully visible with clear space around. At left x14,y48 a rust b6f proton-carrying complex, anatomically detailed and fully visible. Empty fluid space for animation and clear region x25 to43 for triangular gradient overlay. No text, free molecules or arrows.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "proton_route",
+       "name": "H⁺ ke teer",
+       "looks": "Rust membrane-spanning b6f carrier at14,48 with lumen-facing release surface."
+      },
+      {
+       "id": "machine",
+       "name": "machine",
+       "looks": "Amber membrane ring68,48, copper stalk and violet six-lobed head68,27."
+      }
+     ]
+    },
+    "dive": {
+     "x": 90.5,
+     "y": 47.0
+    },
+    "place": "Membrane ki machine",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "Now look at the H⁺ arrows: some arrows go from the stroma into the lumen, and all the arrows appear to collect in the lumen itself.",
+      "voice": "Now look at the H plus arrows: some arrows go from the stroma into the lumen, and all the arrows appear to collect in the lumen itself.",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 25,
+        "y": 19
+       },
+       {
+        "label": "Lumen",
+        "x": 42,
+        "y": 77
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 44,
+       "y": 51,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          13.0,
+          43.0
+         ],
+         [
+          13.0,
+          89.0
+         ]
+        ],
+        "count": 5,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "proton_route",
+        "do": "carry",
+        "toward": [
+         13.0,
+         89.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       2
+      ],
+      "beyond": "Stroma se lumen tak proton movement.",
+      "part": "concept",
+      "hinglish": "Ab H⁺ ke teer dekho: kuch teer stroma se uthkar andar lumen mein jaate hain, aur saare teer lumen mein hi jama hote dikhte hain."
+     },
+     {
+      "roman": "There is also a machine in the figure, with one part embedded in the membrane and one part sticking out.",
+      "voice": "There is also a machine in the figure, with one part embedded in the membrane and one part sticking out.",
+      "pins": [
+       {
+        "label": "Membrane",
+        "x": 45.0,
+        "y": 65.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 71.0,
+       "y": 40.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "machine",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Machine ki membrane aur stromal orientation.",
+      "part": "prerequisite",
+      "hinglish": "Figure mein ek machine bhi hai, jiska ek hissa membrane mein dhansa hai aur ek bahar nikla hai."
+     },
+     {
+      "roman": "H⁺ from the lumen return to the stroma through this machine, and right there, ATP is shown being formed from ADP + Pi.",
+      "voice": "H plus from the lumen return to the stroma through this machine, and right there, ATP is shown being formed from ADP and P i.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 71.0,
+       "y": 40.0,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          70.5,
+          81.0
+         ],
+         [
+          70.5,
+          70.0
+         ],
+         [
+          70.5,
+          59.0
+         ],
+         [
+          71.0,
+          47.0
+         ]
+        ],
+        "count": 3,
+        "ms": 3000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "ADP",
+          "from": [
+           49,
+           20
+          ]
+         },
+         {
+          "what": "Pi",
+          "from": [
+           82,
+           18
+          ]
+         }
+        ],
+        "at": [
+         72.0,
+         22.0
+        ],
+        "outputs": [
+         {
+          "what": "ATP",
+          "to": [
+           84,
+           34
+          ]
+         }
+        ],
+        "label": "ADP + Pi to ATP",
+        "ms": 5000,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Khule channel se H⁺ ki waapsi aur ATP formation ka basic sambandh.",
+      "part": "use",
+      "hinglish": "Lumen ke H⁺ isi se bahar stroma mein lautte hain, aur wahin ADP + Pi se ATP banta dikhaya hai."
+     },
+     {
+      "roman": "We will open up this machine in a little while.",
+      "voice": "We will open up this machine in a little while.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 71.0,
+       "y": 40.0,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "machine",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Machine ke agle detailed explanation ka sanket.",
+      "part": "use",
+      "hinglish": "Is machine ko hum thodi der mein kholenge."
+     },
+     {
+      "roman": "There is also a triangular mark that gets narrower from high inside to low outside; it is labelled electrochemical potential gradient.",
+      "voice": "There is also a triangular mark that gets narrower from high inside to low outside; it is labelled electrochemical potential gradient.",
+      "pins": [
+       {
+        "label": "Electrochemical potential gradient",
+        "x": 34,
+        "y": 34
+       }
+      ],
+      "arrows": [
+       {
+        "points": [
+         [
+          25,
+          74
+         ],
+         [
+          43,
+          74
+         ],
+         [
+          34,
+          20
+         ],
+         [
+          25,
+          74
+         ]
+        ],
+        "label": ""
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 34,
+       "y": 48,
+       "scale": 1.2
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Triangle ka high se low gradient arth.",
+      "part": "concept",
+      "hinglish": "Aur ek tikona nishaan hai, jo andar high se bahar low ki taraf patla hota jaata hai; uspar likha hai electrochemical potential gradient."
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "The two sides of the gradient",
+    "key": "Chemical and electrical gradients; the H⁺ count changes at three places.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 closer section of the lumen-facing membrane interface, following preceding membrane toward left. Deep teal membrane y43, pale gold lumen below, ivory stroma above, enclosing lower membrane near93. Forest green PS II oxygen evolving surface20,55 left, ochre compact PQ47,43 fully visible as a realistic compact ball-and-stick quinone group with space to travel, rust b6f57,43, rose NADP reductase81,24 on stromal side. Preserve left-right order of full thylakoid panorama. Clear fluid spaces for animations and clear lower count band. No free molecules other than the single explicitly movable PQ, no text or arrows.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Ochre compact ball-and-stick quinone at47,43, fully visible within the membrane with room to move."
+      }
+     ]
+    },
+    "dive": {
+     "x": 28.0,
+     "y": 73.0
+    },
+    "place": "Lumen ki satah",
+    "aside": false,
+    "sentences": [
+     {
+      "roman": "It is Electrochemical because the gradient has two aspects.",
+      "voice": "It is Electrochemical because the gradient has two aspects.",
+      "pins": [
+       {
+        "label": "Electrochemical",
+        "x": 43.0,
+        "y": 48.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 2,
+         "label": "Pehlu",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Electrochemical gradient ke do pehlu.",
+      "part": "concept",
+      "hinglish": "Electrochemical isliye, kyunki dhalaan do cheezon ki hai."
+     },
+     {
+      "roman": "Chemical means the count: there is more H⁺ inside.",
+      "voice": "Chemical means the count: there is more H plus inside.",
+      "pins": [
+       {
+        "label": "Chemical",
+        "x": 25,
+        "y": 75
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 62,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          30,
+          62
+         ],
+         [
+          35,
+          65
+         ]
+        ],
+        "count": 6,
+        "ms": 1500,
+        "loop": false
+       },
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          34,
+          24
+         ],
+         [
+          39,
+          25
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Concentration difference ka chemical pehlu.",
+      "part": "concept",
+      "hinglish": "Chemical yaani ginti: andar H⁺ zyada."
+     },
+     {
+      "roman": "Electro means charge: H⁺ are positive, so there is also more positive charge inside.",
+      "voice": "Electro means charge: H plus are positive, so there is also more positive charge inside.",
+      "pins": [
+       {
+        "label": "Positive charge",
+        "x": 66,
+        "y": 75
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 29,
+        "x1": 67,
+        "y0": 57,
+        "y1": 69
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 63,
+       "scale": 1.15
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          45,
+          62
+         ],
+         [
+          51,
+          64
+         ]
+        ],
+        "count": 3,
+        "ms": 1600,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Positive H⁺ se electrical pehlu.",
+      "part": "concept",
+      "hinglish": "Electro yaani charge: H⁺ positive hain, toh andar positive charge bhi zyada."
+     },
+     {
+      "roman": "Together, both push H⁺ from inside towards the outside.",
+      "voice": "Together, both push H plus from inside towards the outside.",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 62,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          70,
+          69
+         ],
+         [
+          70,
+          52
+         ]
+        ],
+        "count": 2,
+        "ms": 2000,
+        "loop": false
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Outward tendency dikhata hai, membrane ke paar free passage nahi.",
+      "part": "concept",
+      "hinglish": "Dono milkar H⁺ ko andar se bahar ki taraf dhakelte hain."
+     },
+     {
+      "roman": "Along this entire path, the H⁺ count changes at three places.",
+      "voice": "Along this entire path, the H plus count changes at three places.",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 11.5,
+        "x1": 20.5,
+        "y0": 67.0,
+        "y1": 79.0
+       },
+       {
+        "type": "glow",
+        "x0": 35.5,
+        "x1": 43.5,
+        "y0": 43.5,
+        "y1": 55.5
+       },
+       {
+        "type": "glow",
+        "x0": 81.0,
+        "x1": 91.0,
+        "y0": 16.5,
+        "y1": 27.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 3,
+         "label": "Jagah",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Teen proton-accounting sites ki pehchaan.",
+      "part": "concept",
+      "hinglish": "Is poore raaste mein teen jagah H⁺ ka hisaab badalta hai."
+     },
+     {
+      "roman": "These are the three processes we need to find: water splitting, PQ carrying H⁺, and NADPH formation.",
+      "voice": "These are the three processes we need to find: water splitting, PQ carrying H plus, and NADPH formation.",
+      "pins": [
+       {
+        "label": "Water splitting",
+        "x": 16.0,
+        "y": 73.0
+       },
+       {
+        "label": "NADPH formation",
+        "x": 86.0,
+        "y": 22.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         39.5,
+         64.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 1,
+         "label": "Paani",
+         "colour": "blue"
+        },
+        {
+         "n": 1,
+         "label": "PQ",
+         "colour": "gold"
+        },
+        {
+         "n": 1,
+         "label": "NADPH",
+         "colour": "green"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Teen causes ko naam se pehchaanata hai.",
+      "part": "recap",
+      "hinglish": "Yahi teen kaam humein dhoondhne hain: paani ka tootna, PQ ka H⁺ dhona, aur NADPH ka banna."
+     }
+    ]
+   }
+  ]
+ },
+ "question": {
+  "id": "h11-6-3b",
+  "pillar": "11.6.3",
+  "question": "How does electron transport create a proton gradient?",
+  "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+  "points": [
+   {
+    "block_ids": [
+     "p0010-b0040",
+     "p0010-b0041",
+     "p0010-b0042",
+     "p0010-b0043"
+    ],
+    "point": "Let us understand what causes the proton gradient across the membrane. We need to consider again the processes that take place during the activation of electrons and their transport to determine the s",
+    "kind": "cause_effect",
+    "item_id": "p010-i15"
+   },
+   {
+    "block_ids": [],
+    "point": "A closed thylakoid membrane encloses a lumen with high H⁺; the surrounding stroma has low H⁺. Light reaches P680 PS II and P700 PS I. Electron flow is shown from PS II through plastoquinone, cytochrom",
+    "kind": "figure",
+    "item_id": "p011-i1"
+   }
+  ],
+  "film": {
+   "length": "long",
+   "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+  },
+  "game_stage": {
+   "mechanic": "choose_and_see",
+   "idea": ""
+  },
+  "naksha": true,
+  "script_lines": true,
+  "teacher_lines": [
+   {
+    "roman": "Ab agla sawaal: yeh dhalaan banti kaise hai?",
+    "note": "overview · screen: PS II ke P680 aur PS I ke P700 par roshni, electron uchhalta; primary acceptor aur carriers ki kadi; phir thylakoid ka aar-paar kaat (Figure 11.7 jaisa), har label tabhi jab line uska naam le: lumen high H⁺, stroma low H⁺, PS II, PS I, paani ka tootna aur ½O₂, PQ, cytochrome b6f, PC, Fd, NADP reductase, H⁺ ke teer, ATP synthase (abhi naam nahi), tikona electrochemical potential gradient; aakhir mein teen jagah: paani, PQ, NADPH.",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "H⁺ ko andar bharta kaun hai?",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "H⁺ ko andar kaun bharta hai, iska jawab usi raaste mein chhupa hai jo hum pehle padh chuke hain: electron ka jaagna aur aage badhna.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Isliye wahi raasta ek baar phir chalenge, par is baar nazar H⁺ par rakhenge.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Electron ka jaagna, yaani activation of electrons, aap jaante ho: roshni PS II ke reaction centre P680 aur PS I ke reaction centre P700 par padti hai, aur unka electron energy lekar upar uchhalta hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Uchhle electron ko sabse pehle primary acceptor pakadta hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Phir woh electron carriers ki kadi mein ek se doosre tak aage badhta hai; yahi electron ka transport hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Ab Figure 11.7 dekho; ise saath-saath padhenge.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Beech mein thylakoid ki band membrane hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Andar ki jagah par likha hai lumen, high H⁺; bahar likha hai stroma, low H⁺.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Yaani andar H⁺ zyada, bahar kam.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Membrane mein PS II aur PS I baithe hain, aur dono par roshni ke teer pad rahe hain: P680 par aur P700 par.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "PS II ke paas, andar ki taraf, paani toot raha hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Wahan ½O₂ likha hai, kyunki paani ke ek molecule se aadha O₂ molecule milta hai; do molecule milkar ek poora O₂ dete hain.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Ab electron ke raaste par ungli rakh kar chalo: PS II se PQ, yaani plastoquinone; phir cytochrome b6f; phir PC, yaani plastocyanin; phir PS I.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "PS I ke baad electron Fd, yaani ferredoxin, ke paas jaata hai, aur phir NADP reductase NADP⁺ se NADPH banata hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Yeh wahi Z scheme ka raasta hai jo humne pehle padha tha.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Ab H⁺ ke teer dekho: kuch teer stroma se uthkar andar lumen mein jaate hain, aur saare teer lumen mein hi jama hote dikhte hain.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Figure mein ek machine bhi hai, jiska ek hissa membrane mein dhansa hai aur ek bahar nikla hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Lumen ke H⁺ isi se bahar stroma mein lautte hain, aur wahin ADP + Pᵢ se ATP banta dikhaya hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Is machine ko hum thodi der mein kholenge.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Aur ek tikona nishaan hai, jo andar high se bahar low ki taraf patla hota jaata hai; uspar likha hai electrochemical potential gradient.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Electrochemical isliye, kyunki dhalaan do cheezon ki hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Chemical yaani ginti: andar H⁺ zyada.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Electro yaani charge: H⁺ positive hain, toh andar positive charge bhi zyada.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Dono milkar H⁺ ko andar se bahar ki taraf dhakelte hain.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Is poore raaste mein teen jagah H⁺ ka hisaab badalta hai.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   },
+   {
+    "roman": "Yahi teen kaam humein dhoondhne hain: paani ka tootna, PQ ka H⁺ dhona, aur NADPH ka banna.",
+    "note": "overview",
+    "kind": "overview",
+    "point": "11.6.3-k3"
+   }
+  ],
+  "heading": {
+   "section": "11.6.3",
+   "title": "Chemiosmotic Hypothesis",
+   "film": 2,
+   "films": 6
+  }
+ },
+ "answer": {
+  "title": "How does electron transport create a proton gradient?",
+  "question": "How does electron transport create a proton gradient?",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "The gradient question",
+    "key": "The answer to the H⁺ count is hidden in the electron's path."
+   },
+   {
+    "id": "s2",
+    "title": "The electron wakes up",
+    "key": "After light falls, the acceptor and carriers take the electron forward."
+   },
+   {
+    "id": "s3",
+    "title": "The journey through Figure 11.7",
+    "key": "The complete electron transport path around the enclosed lumen."
+   },
+   {
+    "id": "s4",
+    "title": "The return of H⁺",
+    "key": "H⁺ returning from the lumen to the stroma are linked to ATP formation."
+   },
+   {
+    "id": "s5",
+    "title": "The two sides of the gradient",
+    "key": "Chemical and electrical gradients; the H⁺ count changes at three places."
+   }
+  ],
+  "lines": [
+   {
+    "id": "s1.0",
+    "screen": "Now the next question: how is this gradient formed?",
+    "voice": "Now the next question: how is this gradient formed?"
+   },
+   {
+    "id": "s1.1",
+    "screen": "Who fills the inside with H⁺?",
+    "voice": "Who fills the inside with H plus?"
+   },
+   {
+    "id": "s1.2",
+    "screen": "The answer to who fills the inside with H⁺ is hidden in the same path we have already studied: the electron waking up and moving forward.",
+    "voice": "The answer to who fills the inside with H plus is hidden in the same path we have already studied: the electron waking up and moving forward."
+   },
+   {
+    "id": "s1.3",
+    "screen": "So let us follow that path once again, but this time we will keep our eyes on H⁺.",
+    "voice": "So let us follow that path once again, but this time we will keep our eyes on H plus."
+   },
+   {
+    "id": "s2.0",
+    "screen": "You already know about the electron waking up, or activation of electrons: light falls on the reaction centre P680 of PS II and the reaction centre P700 of PS I, and their electron gains energy and jumps up.",
+    "voice": "You already know about the electron waking up, or activation of electrons: light falls on the reaction centre P680 of PS II and the reaction centre P700 of PS I, and their electron gains energy and jumps up."
+   },
+   {
+    "id": "s2.1",
+    "screen": "The primary acceptor is the first to catch the electron that jumps up.",
+    "voice": "The primary acceptor is the first to catch the electron that jumps up."
+   },
+   {
+    "id": "s2.2",
+    "screen": "Then that electron moves forward from one carrier to another in a chain of electron carriers; this is electron transport.",
+    "voice": "Then that electron moves forward from one carrier to another in a chain of electron carriers; this is electron transport."
+   },
+   {
+    "id": "s3.0",
+    "screen": "Now look at Figure 11.7; let us read it together.",
+    "voice": "Now look at Figure 11 point 7; let us read it together."
+   },
+   {
+    "id": "s3.1",
+    "screen": "In the middle is the closed membrane of the thylakoid.",
+    "voice": "In the middle is the closed membrane of the thylakoid."
+   },
+   {
+    "id": "s3.2",
+    "screen": "The space inside is labelled lumen, high H⁺; outside, it says stroma, low H⁺.",
+    "voice": "The space inside is labelled lumen, high H plus; outside, it says stroma, low H plus."
+   },
+   {
+    "id": "s3.3",
+    "screen": "That means more H⁺ inside and less outside.",
+    "voice": "That means more H plus inside and less outside."
+   },
+   {
+    "id": "s3.4",
+    "screen": "PS II and PS I sit in the membrane, and arrows of light fall on both: on P680 and on P700.",
+    "voice": "PS II and PS I sit in the membrane, and arrows of light fall on both: on P680 and on P700."
+   },
+   {
+    "id": "s3.5",
+    "screen": "Near PS II, on the inner side, water is splitting.",
+    "voice": "Near PS II, on the inner side, water is splitting."
+   },
+   {
+    "id": "s3.6",
+    "screen": "It says ½O₂ there because one molecule of water gives half an O₂ molecule; two molecules together give one whole O₂.",
+    "voice": "It says half O 2 there because one molecule of water gives half an O 2 molecule; two molecules together give one whole O 2."
+   },
+   {
+    "id": "s3.7",
+    "screen": "Now follow the electron's path with your finger: from PS II to PQ, that is, plastoquinone; then cytochrome b6f; then PC, that is, plastocyanin; then PS I.",
+    "voice": "Now follow the electron's path with your finger: from PS II to PQ, that is, plastoquinone; then cytochrome b6f; then PC, that is, plastocyanin; then PS I."
+   },
+   {
+    "id": "s3.8",
+    "screen": "After PS I, the electron goes to Fd, that is, ferredoxin, and then NADP reductase makes NADPH from NADP⁺.",
+    "voice": "After PS I, the electron goes to Fd, that is, ferredoxin, and then NADP reductase makes NADPH from NADP plus."
+   },
+   {
+    "id": "s3.9",
+    "screen": "This is the same Z scheme path we studied earlier.",
+    "voice": "This is the same Z scheme path we studied earlier."
+   },
+   {
+    "id": "s4.0",
+    "screen": "Now look at the H⁺ arrows: some arrows go from the stroma into the lumen, and all the arrows appear to collect in the lumen itself.",
+    "voice": "Now look at the H plus arrows: some arrows go from the stroma into the lumen, and all the arrows appear to collect in the lumen itself."
+   },
+   {
+    "id": "s4.1",
+    "screen": "There is also a machine in the figure, with one part embedded in the membrane and one part sticking out.",
+    "voice": "There is also a machine in the figure, with one part embedded in the membrane and one part sticking out."
+   },
+   {
+    "id": "s4.2",
+    "screen": "H⁺ from the lumen return to the stroma through this machine, and right there, ATP is shown being formed from ADP + Pi.",
+    "voice": "H plus from the lumen return to the stroma through this machine, and right there, ATP is shown being formed from ADP and P i."
+   },
+   {
+    "id": "s4.3",
+    "screen": "We will open up this machine in a little while.",
+    "voice": "We will open up this machine in a little while."
+   },
+   {
+    "id": "s4.4",
+    "screen": "There is also a triangular mark that gets narrower from high inside to low outside; it is labelled electrochemical potential gradient.",
+    "voice": "There is also a triangular mark that gets narrower from high inside to low outside; it is labelled electrochemical potential gradient."
+   },
+   {
+    "id": "s5.0",
+    "screen": "It is Electrochemical because the gradient has two aspects.",
+    "voice": "It is Electrochemical because the gradient has two aspects."
+   },
+   {
+    "id": "s5.1",
+    "screen": "Chemical means the count: there is more H⁺ inside.",
+    "voice": "Chemical means the count: there is more H plus inside."
+   },
+   {
+    "id": "s5.2",
+    "screen": "Electro means charge: H⁺ are positive, so there is also more positive charge inside.",
+    "voice": "Electro means charge: H plus are positive, so there is also more positive charge inside."
+   },
+   {
+    "id": "s5.3",
+    "screen": "Together, both push H⁺ from inside towards the outside.",
+    "voice": "Together, both push H plus from inside towards the outside."
+   },
+   {
+    "id": "s5.4",
+    "screen": "Along this entire path, the H⁺ count changes at three places.",
+    "voice": "Along this entire path, the H plus count changes at three places."
+   },
+   {
+    "id": "s5.5",
+    "screen": "These are the three processes we need to find: water splitting, PQ carrying H⁺, and NADPH formation.",
+    "voice": "These are the three processes we need to find: water splitting, PQ carrying H plus, and NADPH formation."
+   }
+  ],
+  "labels": [
+   {
+    "from": "H⁺",
+    "to": "H⁺"
+   },
+   {
+    "from": "electron",
+    "to": "electron"
+   },
+   {
+    "from": "PS II P680",
+    "to": "PS II P680"
+   },
+   {
+    "from": "PS I P700",
+    "to": "PS I P700"
+   },
+   {
+    "from": "roshni",
+    "to": "Light"
+   },
+   {
+    "from": "Primary acceptor",
+    "to": "Primary acceptor"
+   },
+   {
+    "from": "Thylakoid membrane",
+    "to": "Thylakoid membrane"
+   },
+   {
+    "from": "Lumen high H⁺",
+    "to": "Lumen high H⁺"
+   },
+   {
+    "from": "Stroma low H⁺",
+    "to": "Stroma low H⁺"
+   },
+   {
+    "from": "paani",
+    "to": "Water"
+   },
+   {
+    "from": "½O₂",
+    "to": "½O₂"
+   },
+   {
+    "from": "O₂",
+    "to": "O₂"
+   },
+   {
+    "from": "PQ plastoquinone",
+    "to": "PQ plastoquinone"
+   },
+   {
+    "from": "PC plastocyanin",
+    "to": "PC plastocyanin"
+   },
+   {
+    "from": "Fd ferredoxin",
+    "to": "Fd ferredoxin"
+   },
+   {
+    "from": "NADP reductase",
+    "to": "NADP reductase"
+   },
+   {
+    "from": "NADP⁺ se NADPH",
+    "to": "NADP⁺ to NADPH"
+   },
+   {
+    "from": "Stroma",
+    "to": "Stroma"
+   },
+   {
+    "from": "Lumen",
+    "to": "Lumen"
+   },
+   {
+    "from": "Membrane",
+    "to": "Membrane"
+   },
+   {
+    "from": "ADP + Pi se ATP",
+    "to": "ADP + Pi to ATP"
+   },
+   {
+    "from": "Electrochemical potential gradient",
+    "to": "Electrochemical potential gradient"
+   },
+   {
+    "from": "Electrochemical",
+    "to": "Electrochemical"
+   },
+   {
+    "from": "Chemical",
+    "to": "Chemical"
+   },
+   {
+    "from": "Positive charge",
+    "to": "Positive charge"
+   },
+   {
+    "from": "Paani ka tootna",
+    "to": "Water splitting"
+   },
+   {
+    "from": "NADPH ka banna",
+    "to": "NADPH formation"
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s3.6: the numbers must stay the same as in the Hinglish line (none)",
+    "s4.1: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.0: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.4: the numbers must stay the same as in the Hinglish line (none)",
+    "s5.5: the numbers must stay the same as in the Hinglish line (none)"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": []
+  }
+ ]
+}
