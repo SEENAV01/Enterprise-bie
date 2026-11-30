@@ -3546,3 +3546,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on k2's own script and chapter map, the "no line says them" check before: 1 heading held (11.10.2,
   "lL⁻"); after: 0, and no other heading's result changes. 289 tests pass in the suites that use the check (1 new), the
   passed outputs included. No AI call, ₹0.
+
+## Entry · the Hindi voice says a line in one go (voice tests of 30 November 2026)
+
+- **Taught by:** Navin on the 11.6.3 film's voice ("kayi vakyo ke ant mein ya shuru hone se pehale artificial si lagti
+  hai ... vakya toota toota sa ho jata hai", his example: shot 13, "fir ps1, ps1 se ferredoxin"), and Claude's voice tests
+  of the same day measured with a listener program (faster-whisper) and the pitch track: one line was said as five
+  sentences (the pitch fell at every ";" and ":" cut), Roman Hindi words among Devanagari ones switched the phonemizer's
+  language mid-line, "Fd" was heard "epti" and "b6f" "bee six aap hai", and espeak writes ड़ as "r." (a full stop) so
+  दौड़, थोड़ा, बड़ा stopped the voice.
+- **Changed in BIE:** `bie/brain/bolna.py` turns the whole line into one string of Kokoro phonemes (Roman Hindi into
+  Devanagari by a word list and rules; English words from a list of Indian spellings, else espeak's English phonemes moved
+  to Indian sounds; numbers in Hindi words; ड़ as a flap); `bolna_shabd.json` holds the list (317 Hindi, 205 English words,
+  seeded for Chapter 11; a chapter's own list can be passed in); `studio_voice` says a statement whole for the Hindi
+  Kokoro voice (`parts(..., whole=True)`, breath lengthened inside Kokoro's own silence at marks, `LINE_BREATH`), and says
+  "Fd", "e⁻" and µlL⁻¹ by name. English voice and the Indic engines unchanged.
+- **Measured:** 20 lines of the 11.6.3 film (8 picked by kind, 12 at random from the rest), BIE's female Hindi voice:
+  words heard right 34 % → 74 %; stray full stops heard 2 → 0; speech 129 s → 97 s, silence 36 s → 28 s (125 → 165
+  words a minute); making the audio 152 s → 114 s on 2 CPU cores. 1,210 tests pass in the suites near the voice
+  (8 new), the passed outputs included. No AI call, ₹0.

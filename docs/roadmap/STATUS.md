@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -880,7 +880,18 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    films. **Closed (30 November):** the check misread the book's µlL⁻¹ (microlitre per litre) as "lL⁻", because µ and the
    superscript ¹ were not read as part of a name; every line of 11.10.2 says µlL⁻¹ and opens it ("har ek litre hawa mein
    kitne microlitre CO₂"). With the check fixed (`studio_script.NAME`), 11.10.2 has 0 problems and no other heading of
-   the chapter changes; the script is not rewritten. Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
+   the chapter changes; the script is not rewritten.
+   **The voice, 30 November (Navin: "vakya toota toota sa ho jata hai"; "right and clear pronounciation of english and
+   hindi words in my hinglish script, Indian accent").** Found on shot 13 of the 11.6.3 film: the line was cut at every
+   ";" and ":" and each piece said as its own sentence; Roman Hindi words among Devanagari ones made the phonemizer switch
+   language inside the line; espeak writes ड़ as "r.", a full stop in the phonemes. Now (`bie/brain/bolna.py`, the word list
+   `bie/brain/bolna_shabd.json`, `studio_voice`): the Hindi voice says a statement in one go (questions and sentences keep
+   their pauses), Hindi words in Devanagari, English words the Indian way, numbers in Hindi words, ड़ as a flap, "Fd",
+   "b6f", "e⁻" and µlL⁻¹ said by name. On 20 lines of the 11.6.3 film with BIE's female voice, a listener program heard
+   34 % of the words right before and 74 % after, with no stray full stops (2 before); the voice now speaks about 165
+   words a minute (125 before, when every cut added a pause and a falling end). Navin's own voice: he chose E and C of his
+   voice tests (Claude's tests, his voice changed from the same base); the next test, AI4Bharat's IndicF5 (MIT) on his
+   recording, waits for his Hugging Face token; training a small fast engine on a free GPU waits for his yes. Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
    tools) are settled next, so that the Chapter 11 film job comes out top class.
    **Claude's demos of 29 November (learning track, scratch folder only, never in `tests/fixtures/passed_outputs/`):**
    the van Helmont film v3 with tight masks (GrabCut cut-outs, only the uncovered place filled; no edge moving behind

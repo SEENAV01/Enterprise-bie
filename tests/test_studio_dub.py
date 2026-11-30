@@ -575,5 +575,82 @@ class DubStage(unittest.TestCase):
             self.assertIn("--language for dub", summary["error"])
 
 
+class WholeLineVoice(unittest.TestCase):
+    """Navin, 30 November 2026: "vakya toota toota sa ho jata hai" and "right and clear pronounciation of english and hindi
+    words in my hinglish script, Indian accent". The Hindi voice says a statement in one go, every word in its sound."""
+
+    def test_roman_hindi_words_come_out_in_devanagari(self):
+        from bie.brain import bolna
+        for roman, dev in (("raaste", "रास्ते"), ("ungli", "उँगली"), ("chalo", "चलो"), ("saalon", "सालों"), ("hain", "हैं"),
+                           ("thailiyan", "थैलियाँ"), ("rakhein", "रखें"), ("andar", "अंदर"), ("kahaani", "कहानी"),
+                           ("dikhaate", "दिखाते"), ("raaston", "रास्तों")):
+            self.assertEqual(bolna.roman_hindi(roman), dev, roman)
+
+    def test_numbers_are_said_in_hindi(self):
+        from bie.brain import bolna
+        self.assertEqual(bolna.hindi_number(1961), "उन्नीस सौ इकसठ")
+        self.assertEqual(bolna.hindi_number(360), "तीन सौ साठ")
+        self.assertEqual(bolna.hindi_number(9), "नौ")
+        self.assertEqual(bolna.hindi_number(125000), "एक लाख पच्चीस हज़ार")
+        self.assertEqual(bolna.line_text("3.5 guna aur 20% zyada")[1], "तीन दशमलव पाँच गुना और बीस प्रतिशत ज़्यादा")
+
+    def test_a_line_becomes_one_run_of_devanagari_with_english_said_the_indian_way(self):
+        from bie.brain import bolna
+        said = studio_voice.spoken("PS I ke baad electron Fd, yaani ferredoxin, ke paas jaata hai; phir cytochrome b6f.")
+        pieces, shown = bolna.line_text(said)
+        self.assertEqual(shown, "पी एस वन के बाद इलेक्ट्रॉन एफ़ डी, यानी फ़ेरेडॉक्सिन, के पास जाता है; फिर साइटोक्रोम बी सिक्स एफ़.")
+        self.assertEqual([lang for lang, _ in pieces], ["hi"])                  # one language, one flow
+        # an English word no list holds goes to English phonemes, moved to Indian sounds; the Hindi around it stays Hindi
+        pieces, shown = bolna.line_text("Isme Zeaxanthin hota hai")
+        self.assertEqual(pieces, [("hi", "इसमें "), ("en", "Zeaxanthin"), ("hi", " होता है")])
+        # a chapter's own list is read first
+        self.assertEqual(bolna.line_text("Isme Zeaxanthin hota hai", {"zeaxanthin": "ज़ियाज़ैंथिन"})[1], "इसमें ज़ियाज़ैंथिन होता है")
+
+    def test_english_phonemes_are_moved_to_indian_sounds(self):
+        from bie.brain import bolna
+        self.assertEqual(bolna.indian("wˈɔːɾɚ", "water"), "ʋˈɔːʈəɾ")
+        self.assertEqual(bolna.indian("ᵻlˈɛktɹɑːn", "electron"), "ɪlˈɛkʈɾɔn")
+        self.assertEqual(bolna.indian("θˈaɪlɐkˌɔɪd", "thylakoid"), "tʰˈaɪləkˌɔɪɖ")
+
+    def test_the_flap_is_never_read_as_a_full_stop(self):
+        from bie.brain import bolna
+        fake = lambda text, lang: "dˈɔːr. ɔːɾ ɟˈoːr. hɛː" if lang == "hi" else ""
+        self.assertEqual(bolna.hindi_phonemes("दौड़ और जोड़ है", fake), "dˈɔːɽ ɔːɾ ɟˈoːɽ hɛː")
+        said = bolna.phonemes("Electron ki daud aur jod", lambda text, lang: f"<{lang}:{text}>")
+        self.assertEqual(said, "<hi:इलेक्ट्रॉन की दौड़ और जोड़>")
+
+    def test_short_forms_and_units_said_the_teachers_way(self):
+        self.assertEqual(studio_voice.spoken("Fd yaani ferredoxin"), "एफ़ डी yaani ferredoxin")
+        self.assertEqual(studio_voice.spoken("4 e⁻ aur 4 H⁺"), "4 इलेक्ट्रॉन aur 4 एच प्लस")
+        self.assertEqual(studio_voice.spoken("lagbhag 360 µlL⁻¹ par"), "lagbhag 360 माइक्रोलीटर प्रति लीटर par")
+
+    def test_a_statement_stays_whole_and_a_question_keeps_its_pause(self):
+        self.assertEqual(studio_voice.parts("Kyun chahiye? Jawab hai: jamav; aur kuch nahi.", whole=True),
+                         [("Kyun chahiye?", studio_voice.QUESTION_PAUSE), ("Jawab hai: jamav; aur kuch nahi.", 0.0)])
+        import numpy as np
+
+        class Engine:
+            label, whole_lines, said = "fake", True, []
+
+            def speak(self, text, pace):
+                self.said.append(text)
+                return np.ones(1000, dtype="float32"), 1000
+        voice = studio_voice.Voice.__new__(studio_voice.Voice)
+        voice.engine, voice.tone, voice.language, voice.who, voice.pace = Engine(), None, "hi", "female", 1.0
+        made = voice.say("Kyun chahiye? Jawab hai: jamav.")
+        self.assertEqual(Engine.said, ["Kyun chahiye?", "Jawab hai: jamav."])     # no cut at ":", no breath added
+        self.assertAlmostEqual(made["dur"], 2 + studio_voice.QUESTION_PAUSE, places=2)
+
+    def test_the_word_list_is_devanagari_and_lower_case(self):
+        from bie.brain import bolna
+        words = bolna.words()
+        self.assertGreater(len(words["hindi"]), 200)
+        self.assertGreater(len(words["english"]), 150)
+        for side in ("hindi", "english"):
+            for roman, dev in words[side].items():
+                self.assertEqual(roman, roman.lower(), roman)
+                self.assertRegex(dev, r"^[\u0900-\u097F\s-]+$", roman)
+
+
 if __name__ == "__main__":
     unittest.main()

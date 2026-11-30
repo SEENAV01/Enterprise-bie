@@ -52,6 +52,10 @@ THINK_PAUSE = 0.90        # after a question the learner is asked to think about
 CLAUSE_PAUSE = 0.22       # a short breath at ";", ":" and "—" inside a statement (one long flow sounded like a paragraph)
 QUESTION_SPEED = 0.97     # a question is asked a little slower than the answer is told (0.92 at the old pace 0.95)
 CLAUSE = re.compile(r"\s*(?:;|:|—|–)\s*")
+# Navin, 30 November 2026: the cut pieces sounded broken ("vakya toota toota sa ho jata hai"): the Hindi voice says a
+# statement in one go (``bolna``), and the breath at ",", ";" and ":" is lengthened inside the silence Kokoro itself
+# leaves there, never cut into the sound
+LINE_BREATH = 0.15
 THINK = re.compile(r"\b(?:ruko|rukiye|ruk kar|socho|sochiye|sochie|sochein|sochen|soch kar|andaza|andaaza|anuman|guess|"
                    r"think|predict)\b|(?:रुको|रुकिए|रुकिये|रुककर|सोचो|सोचिए|सोचिये|सोचें|सोचकर|अंदाज़ा|अंदाजा|अनुमान)", re.I)
 # Navin's Q14 verdict (21 November 2026): "aayiye jaante hai ... thoda ruko, pehle yaad kijiye bolo": every sentence of a
@@ -115,7 +119,9 @@ SAID = {"PSII": ("पी एस टू", "P S two"), "PSI": ("पी एस व�
         "PS I": ("पी एस वन", "P S one"), "RuBisCO": ("रूबिस्को", "rubisco"), "RuBisCo": ("रूबिस्को", "rubisco"),
         "Rubisco": ("रूबिस्को", "rubisco"), "RUBISCO": ("रूबिस्को", "rubisco"), "P680": ("पी सिक्स एटी", "P six eighty"),
         "P700": ("पी सेवन हंड्रेड", "P seven hundred"), "NEET": ("नीट", "NEET"), "Pi": ("पी आई", "P i"),
-        "PEPcase": ("पेप केस", "pep case"), "PEPCase": ("पेप केस", "pep case")}
+        "PEPcase": ("पेप केस", "pep case"), "PEPCase": ("पेप केस", "pep case"),
+        # ferredoxin's short form ran together as "एफ्टी" / "epti" (voice tests, 30 November 2026)
+        "Fd": ("एफ़ डी", "F d")}
 FORMULA_WORD = re.compile(r"(?:फ़ॉर्मूला|फार्मूला|फ़ार्मूला|फॉर्मूला|formula)\s*$", re.I)
 DEVANAGARI_FORMULA = {"सीओ₂": "CO2", "सीओ2": "CO2", "सीओ टू": "CO2", "सीओटू": "CO2", "एच₂ओ": "H2O", "ओ₂": "O2",
                       "सी₃": "C3", "सी₄": "C4"}
@@ -131,6 +137,7 @@ DEVANAGARI_LETTER = re.compile(r"[ऀ-ॿ]")
 # was said "en em", "25°C" lost its degree, "360 µL/L" was "micro L slash L", "3 × 6" and an arrow were dropped and "~"
 # was "tilde"). "+", "=" and "%" it already says as plus, barabar and pratishat.
 UNITS = ((r"[µμu][Ll]\s?/\s?[Ll]", "माइक्रोलीटर प्रति लीटर", "microlitres per litre"),
+         (r"[µμ][Ll]\s?L⁻¹", "माइक्रोलीटर प्रति लीटर", "microlitres per litre"),        # the book's µlL⁻¹ (11.10.2)
          (r"°\s?C|ºC|℃", "डिग्री सेल्सियस", "degrees Celsius"), (r"°\s?F", "डिग्री फ़ारेनहाइट", "degrees Fahrenheit"),
          (r"°|º", "डिग्री", "degrees"), (r"nm", "नैनोमीटर", "nanometres"), (r"[µμ]m", "माइक्रोमीटर", "micrometres"),
          (r"mm", "मिलीमीटर", "millimetres"), (r"cm", "सेंटीमीटर", "centimetres"), (r"km", "किलोमीटर", "kilometres"),
@@ -141,7 +148,8 @@ SIGNS = ((re.compile(r"(?<=\d)\s?:\s?(?=\d)"), " अनुपात ", " to "), 
          (re.compile(r"\s*(?:→|⟶|->|⇒|➝)\s*"), " से ", " gives "),
          (re.compile(r"(?:≈|~|∼)\s*(?=\d)"), "लगभग ", "about "),
          (re.compile(r"\s*×\s*"), " गुणा ", " times "), (re.compile(r"\s*÷\s*"), " भाग ", " divided by "),
-         (re.compile(r"\s*±\s*"), " प्लस माइनस ", " plus or minus "))
+         (re.compile(r"\s*±\s*"), " प्लस माइनस ", " plus or minus "),
+         (re.compile(r"(?<![A-Za-z])e⁻"), "इलेक्ट्रॉन", "electrons"))                       # 4 e⁻, the book's electrons
 # Devanagari spellings Kokoro says better (A6; Navin's yes, 22 November 2026): the same word as the film maker writes it,
 # respelled so the vowel or sound comes out as a teacher says it (phonemizer: "थायलाकोइड" ends "koːɪɖ", "थायलाकॉइड" ends
 # "kɔɪɖ" as in thylakoid; "फियो" starts with an aspirated p, "फ़ियो" with f). The screen keeps the maker's spelling.
@@ -247,14 +255,15 @@ def _clause_pause(bit: str) -> float:
     return INVITE_PAUSE if INVITE.search(bit) and len(bit.split()) <= INVITE_WORDS else CLAUSE_PAUSE
 
 
-def parts(text: str) -> list:
+def parts(text: str, whole: bool = False) -> list:
     """The pieces a line is spoken in, with the silence after each: a question on its own with QUESTION_PAUSE after it;
     a statement in one flow, with a short breath (CLAUSE_PAUSE) at ";", ":" and "—"; every sentence on its own, with
     SENTENCE_PAUSE after its full stop (INVITE_PAUSE after an invitation: "Aaiye jaante hain." or "Aaiye jaante hain;").
     A question the learner is asked to think about first ("Ruko, pehle khud socho: ...?") gets THINK_PAUSE.
     "Band membrane kyun chahiye? Iska seedha sa jawab hai: jamav." -> [("Band membrane kyun chahiye?", 0.30),
     ("Iska seedha sa jawab hai", 0.22), ("jamav.", 0.0)]. A line that ends with its question keeps the question's pause
-    at its end; ``gaps`` then adds what makes ASK_PAUSE after it."""
+    at its end; ``gaps`` then adds what makes ASK_PAUSE after it. ``whole``: a statement's clauses stay together (the
+    engine says the sentence in one go and breathes at its marks; Navin, 30 November 2026)."""
     out = []
     for piece in [p.strip() for p in re.split(r"(?<=\?)\s*", (text or "").strip()) if p.strip()]:
         if piece.endswith("?"):
@@ -262,7 +271,7 @@ def parts(text: str) -> list:
             continue
         sentences = [x.strip() for x in SENTENCE_END.split(piece) if x.strip()]
         for n, sentence in enumerate(sentences):
-            bits = [b.strip() for b in CLAUSE.split(sentence) if b.strip()]
+            bits = [sentence] if whole else [b.strip() for b in CLAUSE.split(sentence) if b.strip()]
             out.extend((b, _clause_pause(b)) for b in bits[:-1])
             last = n == len(sentences) - 1
             out.append((bits[-1], 0.0 if last else (INVITE_PAUSE if INVITE.search(sentence) else SENTENCE_PAUSE)))
@@ -346,10 +355,18 @@ class KokoroEngine:
                 Path(tmp.name).replace(target)
         self.engine = Kokoro(str(path / "kokoro-v1.0.onnx"), str(path / "voices-v1.0.bin"))
         self.label = f"kokoro {self.voice}"
+        # the Hindi voice says a sentence in one go, every word in its own sound (``bolna``); English as before
+        self.whole_lines = self.lang == "hi"
+        self.words = {}                     # a chapter's own {word: devanagari} list, when the film step has one
 
     def speak(self, text: str, pace: float):
         import numpy as np
-        made, rate = self.engine.create(text, voice=self.voice, speed=pace, lang=self.lang)
+        if self.whole_lines:
+            from bie.brain import bolna
+            said = bolna.phonemes(text, self.engine.tokenizer.phonemize, self.words)
+            made, rate = self.engine.create(said, voice=self.voice, speed=pace, is_phonemes=True, clause_pause=LINE_BREATH)
+        else:
+            made, rate = self.engine.create(text, voice=self.voice, speed=pace, lang=self.lang)
         return np.asarray(made, dtype="float32"), rate
 
 
@@ -498,7 +515,7 @@ class Voice:
         import numpy as np
         chunks, rate = [], 24000
         base = getattr(self, "pace", None) or pace()
-        for part, pause in parts(spoken(text, self.language)):
+        for part, pause in parts(spoken(text, self.language), whole=bool(getattr(self.engine, "whole_lines", False))):
             made, rate = self.engine.speak(part, speed(part, base))
             chunks.append(made)
             if pause:
