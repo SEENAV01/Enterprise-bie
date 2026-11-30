@@ -575,6 +575,18 @@ class DubStage(unittest.TestCase):
             self.assertIn("--language for dub", summary["error"])
 
 
+class DubLabelsWithHinglish(unittest.TestCase):
+    def test_a_label_joined_by_hinglish_words_is_said_in_the_language(self):
+        # job en1 (30 November 2026): "NADP⁺ se NADPH" was kept whole, so "se" stayed in the English line and the English
+        # check refused it; three lines could never pass
+        self.assertFalse(studio_dub.technical("NADP⁺ se NADPH"))
+        self.assertFalse(studio_dub.technical("ATP nahi"))
+        self.assertTrue(studio_dub.technical("NADP⁺"))
+        self.assertTrue(studio_dub.technical("ADP + Pi"))
+        kept = studio_dub.kept_terms("Phir NADP⁺ se NADPH banta hai.", ["NADP⁺ se NADPH"])
+        self.assertEqual(kept, ["NADP", "NADPH"])
+
+
 class WholeLineVoice(unittest.TestCase):
     """Navin, 30 November 2026: "vakya toota toota sa ho jata hai" and "right and clear pronounciation of english and hindi
     words in my hinglish script, Indian accent". The Hindi voice says a statement in one go, every word in its sound."""

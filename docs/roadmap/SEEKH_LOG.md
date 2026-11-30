@@ -3593,3 +3593,29 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   line says `to` and that the path ends within 12 % of the place's pin when it is pinned.
 - **Measured:** 1,217 tests pass in the suites near the film maker (1 new), the passed outputs included. Old films have
   no `to` and are not checked; the first real film with it is part 4.
+## Entry · the real time in a corner (film build part 2c, rule N8)
+
+- **Taught by:** rule N8 (Navin, 29 November 2026: "haan tumhare sujhav ke according shi matlb"): a process shown far
+  slower or faster than it is gets a small mark with its real time, only when the time is known and the gap could
+  mislead; the script is unchanged; a line that says a time brings its mark.
+- **Changed in BIE:** the film schema's sentence has `real_time`; the director is told when to give it;
+  `time_mark` takes it, else a time span the line itself says (`TIME_SAID`); `time_problems` keeps it a short span;
+  the player shows it as "Asli mein: ..." in the top-right corner while the line plays.
+- **Also N6 and N5 (same part):** a shot has `split` (two things in one picture, both halves named), `table` (the
+  differences, for the shot's end) and `figure` (BIE's SVG of the book's figure, in a panel); `compare_problems` keeps
+  them sound; the player draws the divider and names, lights a part on both halves together, shows the table and the
+  panel, and lights a figure part by id.
+- **Measured:** 1,219 tests pass in the suites near the film maker (3 new), the passed outputs included; on the 11.6.3
+  films no line says a time span, so no mark appears there; rendered checks of the mark, the split, the table and the
+  panel showed no page errors.
+## Entry · a dub label joined by Hinglish words (job en1)
+
+- **Taught by:** job en1 (30 November 2026), BIE's English autodub of the six 11.6.3 films for Navin's English subtitles:
+  three lines of part b and one of part a ended needs_fix after three rounds. The film's label "NADP⁺ se NADPH" counted
+  as technical (it has a short form), so the dub was told to keep it whole, and the English check then refused the "se"
+  it kept: two rules that could not both pass.
+- **Changed in BIE:** `studio_dub.technical` says a label that joins its terms with Hinglish words is not technical: the
+  dub says it in the language and keeps its short forms (they stay in `kept_terms`).
+- **Measured:** on job en1's own answers the check's findings go 4 → 3 (part a's "keep 'ATP nahi'" is gone; part b's
+  three lines keep the "se" the old rule asked for, until part b is dubbed again with the new rule). 53 dub and voice
+  tests pass (1 new). ₹0.

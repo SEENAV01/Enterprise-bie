@@ -89,6 +89,17 @@
 @keyframes qin{from{opacity:0;transform:translate(-50%,-12px)}}
 .qmark{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3.4vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(232,185,72,.95);color:#17140a;font-weight:900;font-size:clamp(.8rem,1.9vw,1.3rem);animation:qpulse 1.3s ease-out infinite,inn .4s both;pointer-events:none}
 @keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(232,185,72,.75)}70%{box-shadow:0 0 0 14px rgba(232,185,72,0)}100%{box-shadow:0 0 0 0 rgba(232,185,72,0)}}
+/* the real time of a process shown slower or faster than it is (N8, 29 November 2026): a small corner mark */
+.when{position:absolute;right:1.6%;top:3%;padding:.3em .75em;border-radius:8px;background:rgba(8,26,33,.78);color:#ffe2a8;font-size:clamp(.56rem,1.05vw,.8rem);font-weight:600;opacity:0;transition:opacity .45s;pointer-events:none;max-width:40%}
+.when.on{opacity:1}
+/* N6: two things compared on one split picture; N5: the book's figure, drawn by BIE, in a panel (29 November 2026) */
+.world .split{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid rgba(255,236,190,.85);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
+.world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
+.tbl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
+.tbl b{color:#ffd27a}
+.fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
+.fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
+.fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
 .path{position:absolute;left:1.6%;bottom:3%;display:flex;gap:.35em;align-items:center;padding:.3em .75em;border-radius:999px;background:rgba(8,26,33,.74);color:#cfdadc;font-size:clamp(.56rem,1.1vw,.82rem);font-weight:600;pointer-events:none;animation:inn .6s both}
 .path i{font-style:normal;opacity:.6}.path b{color:var(--gold)}.path b.new{animation:pathnew 1.4s .3s both}
 @keyframes pathnew{from{opacity:0;transform:translateX(-8px)}}
@@ -127,7 +138,7 @@
 </style></head>
 <body><div class="film">
 <div class="top"><span class="mark" id="mark">BIE</span><span class="sc" id="sc"></span></div>
-<div class="stage" id="stage"><div class="world" id="world"></div><div class="spot" id="spot"></div><svg class="ssvg" id="ssvg" viewBox="0 0 100 56.25" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div></div>
+<div class="stage" id="stage"><div class="world" id="world"></div><div class="spot" id="spot"></div><svg class="ssvg" id="ssvg" viewBox="0 0 100 56.25" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div><div class="when" id="when"></div></div>
 <div class="band"><div class="key" id="key"></div><div class="sub" id="sub"></div></div>
 <div class="ctl"><button class="play" id="play">&#9654; Film chalaiye</button><button id="again">&#8634; Shuru se</button><div class="bar" id="bar" role="progressbar" aria-label="Film kitni chal chuki hai"><i id="barfill"></i></div><button class="full" id="full" aria-label="Poori screen">&#x26F6; Poori screen</button></div>
 <div class="vnote" id="vnote" hidden>Awaaz band hai: tablet ki awaaz/volume dekhiye, ya file ko Chrome mein kholiye. Film captions ke saath chal rahi hai.</div>
@@ -188,10 +199,16 @@ function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.fr
 let spotKey='';
 // a strong light on the part the line names (rule F1, Navin, 29 November 2026, "3 tez roshni"): small and clear on any
 // picture (the old light, centred on the zoom point and gentle on light pictures, was hardly seen)
-function spotlight(){const k=Math.max(0,Math.min(1,cam.litK||0))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+(cam.lx||0).toFixed(1)+' '+(cam.ly||0).toFixed(1);
-  if(key===spotKey)return;spotKey=key;const e=$('spot');e.style.opacity=(k*.85).toFixed(3);
+function spotlight(){if(cam.litMany)return spotMany();const k=Math.max(0,Math.min(1,cam.litK||0))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+(cam.lx||0).toFixed(1)+' '+(cam.ly||0).toFixed(1);
+  if(key===spotKey)return;spotKey=key;const e=$('spot');if(e.style.maskImage||e.style.webkitMaskImage){e.style.maskImage='';e.style.webkitMaskImage='';}
+  e.style.opacity=(k*.85).toFixed(3);
   const dark=.5;
   if(k>0)e.style.background='radial-gradient(ellipse 21% 30% at '+cam.lx.toFixed(1)+'% '+cam.ly.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
+// N6: the same part on both halves lit together; the dark stays only where every light's mask is dark
+function spotMany(){const e=$('spot'),pts=cam.litMany.map(p=>toScreen(p.x,p.y)),key='m'+pts.map(c=>c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
+  if(key===spotKey)return;spotKey=key;e.style.opacity='.85';e.style.background='rgba(4,10,12,.5)';
+  const m=pts.map(c=>'radial-gradient(ellipse 15% 24% at '+c[0].toFixed(1)+'% '+c[1].toFixed(1)+'%,transparent 55%,#000 100%)').join(',');
+  e.style.webkitMaskImage=m;e.style.maskImage=m;e.style.webkitMaskComposite=pts.map(()=>'source-in').join(',');e.style.maskComposite=pts.map(()=>'intersect').join(',');}
 function toScreen(x,y){return[cam.ox+(x-cam.ox)*cam.s+(cam.tx||0),cam.oy+(y-cam.oy)*cam.s+(cam.ty||0)];}   // percent of the frame
 
 // --- world layers -------------------------------------------------------------------------------------------------------
@@ -559,10 +576,18 @@ function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!label
 function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
   if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
 function clearShot(){actors=[];labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forEach(e=>e.remove());
+  if(s.split&&s.split.left){const w=$('world');w.appendChild(el('div','split'));
+    [[s.split.left,25],[s.split.right,75]].forEach(([n,x])=>{const c=el('div','side');c.textContent=n;c.style.left=x+'%';w.appendChild(c);});}
+  if(s.figure&&s.figure.svg){const f=el('div','fig'),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';b.innerHTML=s.figure.svg;
+    f.appendChild(t);f.appendChild(b);$('stage').appendChild(f);}}
+function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
+  [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
+  $('stage').appendChild(t);}
 function build(i){const s=F.shots[i];remember();clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});
-  aliveLayer(s);worldLayers();if(s.type==='diagram')textLayer();$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
+  aliveLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
 // where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
 function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
@@ -608,6 +633,8 @@ function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
 function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
+  {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
+  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);
   // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
   // keeps of its own track only the turn back to the whole picture
   const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
@@ -625,7 +652,9 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   (t.acts||[]).forEach((a,i)=>actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:400+i*1400),done:false}));
-  const w=$('world');w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));(t.focus||[]).forEach(id=>{const q=CSS.escape(id);w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit'));});
+  // what the line names lights in the picture's drawing and in the book figure's panel (N5)
+  const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
+  (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
   if(playing)speak(t);}
 function speak(t){clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my===token)next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}

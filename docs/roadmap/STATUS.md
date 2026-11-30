@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (film build part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -978,6 +978,12 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    light, the 51 lines that went past 1.1x now stay at most 1.1x, 11 questions wait 2 s and 3 think questions 3 s with
    the clock; no page errors in a phone held sideways or a tablet in full screen. Not in part 1: the English lines need
    the English dub of the 11.6.3 films (VM job, ₹0); N5, N6 and N8 need the maker's data and come with part 2.
+   **English subtitles (30 November, job en1, ₹0, 24 minutes):** BIE's English autodub of the six 11.6.3 films gave all
+   209 lines in English; `tools/studio_rewrap.py --english` shows them under the film (a short clip went to Navin).
+   Three lines kept a Hinglish word ("NADP⁺ se NADPH", "NADPH ka banna"): the film's label "NADP⁺ se NADPH" counted as
+   technical, so the dub was told to keep it whole while the English check refused its "se", a rule that could never
+   pass. Fixed: a label joined by Hinglish words is said in the language, its short forms kept (`studio_dub.technical`);
+   part b of the dub is made again after the fix.
    **Part 2a built (30 November; IMPLEMENTED):** a film made from the chapter's script has no count of lines or
    characters per picture (A5): a picture stays while the script speaks of its place, and `still_line_problems` asks
    that every line brings something new on it (a label, a move, a part's act, a camera turn, or a part already on the
@@ -992,7 +998,16 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    when that place is pinned on the picture, that the path's last point sits within 12 % of its pin. A first try that
    guessed the end place from the line's words alone found 97 faults on the old 11.6.3 films, most of them not faults,
    so the director now names it. E6 was already in code (22 November: a counting line shows beads; before and after
-   match). Next in part 2: E4, N5, N6, N8.
+   match).
+   **Part 2c (30 November; IMPLEMENTED):** N8: each line has `real_time`, the real time in
+   a few words when the film shows a process far slower or faster than it is ("" on most lines); the player shows it,
+   or a time span the line itself says, as a small corner mark "Asli mein: ..." (no line of the 11.6.3 films says one).
+   The timeline band of years for history and economics comes with those subjects. N6: a shot that compares two things
+   is one picture split down the middle (`split`: both halves named and drawn in the same frame), a part the line names
+   is pinned on both halves and lit on both together (`both`, a light with two holes), and a short `table` of the
+   differences shows at the shot's end. N5: a shot may carry `figure`, BIE's own SVG drawing of the book's figure in
+   its layout and labels, shown in a panel on the right, its parts lit by id as the line names them. Checked in a
+   rendered page (no page errors); the notes' copy of the figure comes with the notes section. Next in part 2: E4.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

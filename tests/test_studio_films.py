@@ -2331,6 +2331,58 @@ class DirectorRulesOf29November(unittest.TestCase):
         self.assertIn("rule E1", studio_film.INSTRUCTIONS)
         moves = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["sentences"]["items"]["properties"]["moves"]
         self.assertIn("to", moves["items"]["required"])
+    def test_the_real_time_gets_a_corner_mark(self):
+        # N8: the director's real_time, else the time span the line itself says; never a sentence
+        self.assertEqual(studio_film.time_mark({"text": "Yeh chhalang ek second ke hazaarven hisse mein hoti hai."}),
+                         "ek second ke hazaarven hisse")
+        self.assertEqual(studio_film.time_mark({"text": "1961 mein Mitchell ne kaha."}), "")
+        self.assertEqual(studio_film.time_mark({"text": "Electron uchhalta hai.", "real_time": "1 second ka hazaarvan hissa"}),
+                         "1 second ka hazaarvan hissa")
+        made = film()
+        made["shots"][0]["sentences"][0]["real_time"] = "Yeh bahut tez hota hai aur hum ise dheere dikha rahe hain"
+        self.assertIn("real_time is a short time span", " ".join(studio_film.time_problems(made)))
+        props = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["sentences"]["items"]
+        self.assertIn("real_time", props["required"])
+        self.assertIn("rule N8", studio_film.INSTRUCTIONS)
+        data = studio_film.finish_for_player({"shots": [{"sentences": [{"text": "Isme kai hafte lagte hain.", "dur": 3}]}]})
+        self.assertEqual(data["shots"][0]["sentences"][0]["when"], "kai hafte")
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn('<div class="when" id="when"></div>', page)
+        self.assertIn("w.textContent='Asli mein: '+t.when", page)
+
+    def test_two_things_compared_on_one_split_picture(self):
+        # N6: both halves named and drawn; what a line names is pinned on both halves and lit together; a short table
+        made = film()
+        shot = made["shots"][0]
+        shot["split"] = {"left": "Cyclic", "right": "Non-cyclic"}
+        shot["table"] = [{"left": "sirf ATP", "right": "ATP aur NADPH"}]
+        self.assertIn("draws the left half", " ".join(studio_film.compare_problems(made)))
+        shot["visual"]["image_prompt"] += "; the picture is split: left half cyclic, right half non-cyclic, same frame"
+        self.assertEqual(studio_film.compare_problems(made), [])
+        shot["split"]["right"] = ""
+        found = " ".join(studio_film.compare_problems(made))
+        self.assertIn("names both halves", found)
+        self.assertIn("belongs to a split shot", found)
+        data = studio_film.finish_for_player({"shots": [{"split": {"left": "Cyclic", "right": "Non-cyclic"}, "parts": [],
+                                                         "sentences": [{"text": "Dono mein PS I hai.", "dur": 3,
+                                                                        "pins": [{"t": "PS I", "x": 30, "y": 50},
+                                                                                 {"t": "PS I", "x": 80, "y": 50}]}]}]})
+        line = data["shots"][0]["sentences"][0]
+        self.assertEqual(line["both"], [{"x": 30.0, "y": 50.0}, {"x": 80.0, "y": 50.0}])
+        self.assertEqual(line["lights"], [])
+
+    def test_the_books_figure_in_a_panel(self):
+        # N5: BIE's own drawing of the book's figure; its parts light by id when a line names them
+        made = film()
+        shot = made["shots"][0]
+        shot["figure"] = {"svg": SVG, "title": "Figure 11.7"}
+        shot["sentences"][0]["focus"] = ["slope"]
+        self.assertNotIn("focus ids not in the svg", " ".join(studio_film.problems(made, QUESTION)))
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function sideLayers(s)", "function showTable(s)", "function spotMany()", ".fig{", ".world .split{"):
+            self.assertIn(needed, page)
+        self.assertIn("rule N6", studio_film.INSTRUCTIONS)
+        self.assertIn("rule N5", studio_film.INSTRUCTIONS)
 
     def test_the_director_is_told_the_rules(self):
         part = studio_film.SCRIPT_PART
