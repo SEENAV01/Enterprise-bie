@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -877,7 +877,10 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    step pictures "kuchh to fark pada"; the pixel turn of the stalk "sahi laga". Next: the remaining rules (dher 2, dher 3, N3–N8); then E2 into the
    film engine with tests and a real film. **Job k2 done (29 November):** all 17 headings written; one check left
    open: 11.10.2 names a unit of the book that no line says ("lL⁻", item p020-i4), to be fixed before the chapter's
-   films. Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
+   films. **Closed (30 November):** the check misread the book's µlL⁻¹ (microlitre per litre) as "lL⁻", because µ and the
+   superscript ¹ were not read as part of a name; every line of 11.10.2 says µlL⁻¹ and opens it ("har ek litre hawa mein
+   kitne microlitre CO₂"). With the check fixed (`studio_script.NAME`), 11.10.2 has 0 problems and no other heading of
+   the chapter changes; the script is not rewritten. Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
    tools) are settled next, so that the Chapter 11 film job comes out top class.
    **Claude's demos of 29 November (learning track, scratch folder only, never in `tests/fixtures/passed_outputs/`):**
    the van Helmont film v3 with tight masks (GrabCut cut-outs, only the uncovered place filled; no edge moving behind
@@ -942,7 +945,7 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    (`studio_player.html`, `studio_film.finish_for_player`, `studio_voice`); 2 the director and maker rules and checks
    (A5 and A7 counts out, E1 path end, E5, E6, E8, D6, F-4 move timing, N5 the book's figure, N6 split screen, N8 time
    mark, E4 inset, short names from the maker); 3 pixel moves (E2, E3, I2; OpenCV, LaMa, RDKit, licence-checked);
-   4 a real 11.6.3 film on the VM, then k2's 11.10.2 fix, then Chapter 11's films.
+   4 a real 11.6.3 film on the VM, then Chapter 11's films (k2's 11.10.2 check closed on 30 November).
    **Part 1 built (29 November, branch `film-player-niyam`; IMPLEMENTED, offline tests and the old 11.6.3 film wrapped
    again; INTEGRATED when BIE's next film is made with it):** C4 (2 s after a question) and H3 on screen (3 s, a "?" and a
    clock that runs the whole wait) in `studio_voice.gaps`; F1 and F2 (a strong light glides to the part the voice names,

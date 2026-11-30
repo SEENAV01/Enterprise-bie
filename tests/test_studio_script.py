@@ -670,6 +670,22 @@ class PadhaiPehle(unittest.TestCase):
         found = " | ".join(studio_script.problems(parts()[1], heads[1], ch, parts()[:1], []))
         self.assertIn("the book writes these here and no line says them: ATP (p001-i3)", found)
 
+    def test_a_unit_with_micro_and_superscript_one_is_read_whole(self):
+        # job k2, 29 November 2026: 11.10.2 was held for "lL⁻" although every line said µlL⁻¹ and opened it, because µ and
+        # the superscripts ¹ ² ³ (outside ⁰-⁹ in Unicode) were not read as part of the name
+        self.assertEqual(studio_script.book_names("C₄ plants show saturation at about 360 µlL⁻¹; C₃ beyond 450 µlL⁻¹; "
+                                                  "flux in m s⁻¹, area in cm²"),
+                         ["C₄", "µlL⁻¹", "C₃", "s⁻¹", "cm²"])
+        ch = chapter()
+        ch["items"]["p001-i3"]["content"] = "C₄ plants show saturation at about 360 µlL⁻¹."
+        heads = studio_script.headings(ch)
+        part = copy.deepcopy(parts()[1])
+        found = " | ".join(studio_script.problems(part, heads[1], ch, parts()[:1], []))
+        self.assertIn("the book writes these here and no line says them: C₄ (p001-i3), µlL⁻¹ (p001-i3)", found)
+        part["points"][0]["says"].append("C₄ paudhe lagbhag 360 µlL⁻¹ par saturation dikhate hain, yaani microlitre per litre.")
+        found = " | ".join(studio_script.problems(part, heads[1], ch, parts()[:1], []))
+        self.assertNotIn("no line says them", found)
+
     def test_book_words_are_never_counted_as_everyday_english(self):
         ch = chapter()
         line = "Plants apna food make karte hain, aur light reactions protons released karti hain."
