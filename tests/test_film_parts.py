@@ -526,5 +526,67 @@ class PartsThatBend(unittest.TestCase):
             self.assertIn(needed, page)
 
 
+class CutPartsRecord(unittest.TestCase):
+    """Rule I2 (Navin, 29 November 2026): a record of every picture's cut parts, reused when the same picture comes
+    again; for a new picture of the same kind it tells how to cut, never pastes old pixels."""
+
+    def two_shots(self):
+        made = copy.deepcopy(acts_film())
+        second = copy.deepcopy(made["shots"][0])
+        second["id"] = "s2"
+        made["shots"].append(second)
+        return made
+
+    def test_the_record_says_what_each_part_is_and_does(self):
+        made = acts_film()
+        placed = {"s1": {"parts": {"beta_top": {"inside": [[50, 15]], "box": [40, 2, 60, 30]}}}}
+        report = {"parts": {"s1.stalk": {"box": [40, 35, 55, 60], "area": 2.0, "problems": [], "turns": "upright"},
+                            "s1.beta_top": {"box": [40, 30, 56, 36], "area": 1.0, "problems": [], "bends": True}}}
+        record = studio_film.parts_record(made, placed, report)
+        rows = {r["id"]: r for r in record[0]["parts"]}
+        self.assertEqual(record[0]["picture"], "s1")
+        self.assertEqual(rows["stalk"]["moves"], "turns (upright)")
+        self.assertEqual(rows["beta_top"]["moves"], "bends at its hinge")
+        self.assertEqual([d["do"] for d in rows["beta_top"]["does"]], ["tight", "open"])
+        self.assertEqual([d["line"] for d in rows["beta_top"]["does"]], [2, 3])
+        self.assertFalse(rows["adp_pi"]["cut"])                                  # not in the cutter's report
+
+    def test_a_new_picture_of_the_same_kind_is_guided_by_the_earlier_one(self):
+        made = self.two_shots()
+        placed = {"s1": {"parts": {"beta_top": {"inside": [[50, 15]], "box": [40, 2, 60, 30]}}}}
+        hints = studio_film.earlier_parts(made, made["shots"][1], placed)
+        self.assertEqual([(h["id"], h["box there"], h["picture"]) for h in hints], [("beta_top", [40, 2, 60, 30], "s1")])
+        self.assertEqual(studio_film.earlier_parts(made, made["shots"][0], placed), [])
+        text = studio_film.place_messages([], {"type": "image_url"}, studio_film.acted_parts(made["shots"][1]), hints)[1]
+        self.assertIn("not their place here", text["content"][0]["text"])
+
+    def test_the_same_picture_again_is_cut_once(self):
+        made = self.two_shots()
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            pic = folder / "s1.png"
+            picture(400, 225).save(pic)
+            same = folder / "s2.png"
+            same.write_bytes(pic.read_bytes())
+            pointed = {"stalk": {"inside": [[47, 45]], "outside": [], "box": [40, 35, 55, 60]}}
+            placed = {"s1": {"parts": pointed}, "s2": {"parts": pointed}}
+            asked = []
+
+            def run(cmd, env=None, timeout=None, check=False):
+                request = json.loads(Path(cmd[cmd.index("--request") + 1]).read_text())
+                asked.append([sh["id"] for sh in request["shots"]])
+                Image.new("RGBA", (40, 40), (200, 100, 50, 255)).save(folder / "cut-stalk.png")
+                Path(cmd[cmd.index("--result") + 1]).write_text(json.dumps({"error": None, "shots": [{
+                    "id": "s1", "layers": [{"id": "stalk", "file": str(folder / "cut-stalk.png"), "box": [40, 35, 55, 60],
+                                            "centre": [47, 47], "area": 2.0, "score": 0.95, "problems": []}]}]}))
+
+            layers, _, report = vm_studio.cut_parts(made, placed, {"s1": pic, "s2": same}, folder / "parts",
+                                                    python=sys.executable, run=run)
+        self.assertEqual(asked, [["s1"]])
+        self.assertEqual([p["id"] for p in layers["s2"]], ["stalk"])
+        self.assertEqual(report["reused"], {"s2": "s1"})
+        self.assertIn("s2.stalk", report["parts"])
+
+
 if __name__ == "__main__":
     unittest.main()

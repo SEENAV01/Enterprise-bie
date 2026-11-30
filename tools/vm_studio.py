@@ -337,8 +337,8 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
     import subprocess
     from PIL import Image
     from bie.brain import studio_film
-    report = {"wanted": 0, "cut": 0, "problems": [], "stops": [], "parts": {}}
-    shots = []
+    report = {"wanted": 0, "cut": 0, "problems": [], "stops": [], "parts": {}, "reused": {}}
+    shots, first, again = [], {}, {}
     for shot in film.get("shots") or []:
         sid = shot.get("id")
         acted = studio_film.acted_parts(shot)
@@ -350,6 +350,13 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
         if missing:
             report["problems"].append(f"{sid}: parts not found in the picture: {', '.join(map(str, missing))}")
         if wanted and paths.get(sid):
+            # I2 (Navin, 29 November 2026): the same picture again with the same parts is cut once and its cuts reused
+            import hashlib
+            key = (hashlib.sha1(Path(paths[sid]).read_bytes()).hexdigest(), tuple(sorted(w["id"] for w in wanted)))
+            if key in first:
+                again[sid] = first[key]
+                continue
+            first[key] = sid
             shots.append({"id": sid, "image": str(paths[sid]), "parts": wanted})
     if not shots:
         return {}, {}, report
@@ -412,6 +419,16 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
                 report["cut"] += 1
         if row.get("plate") and Path(row["plate"]).exists():
             plates[sid] = Path(row["plate"])
+    for sid, source in again.items():                   # the same picture again: its cuts, not a second cutting
+        if source in layers:
+            layers[sid] = copy.deepcopy(layers[source])
+            report["cut"] += len(layers[sid])
+        if source in plates:
+            plates[sid] = plates[source]
+        for name, row in list(report["parts"].items()):
+            if name.startswith(f"{source}."):
+                report["parts"][f"{sid}.{name.split('.', 1)[1]}"] = dict(row)
+        report["reused"][sid] = source
     return layers, plates, report
 
 
@@ -520,7 +537,8 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                     # the labels go where the picture really shows their structure (Navin's Q14 review, 20 Nov 2026)
                     nxt = shots[number + 1] if number + 1 < len(shots) else None
                     before = copy.deepcopy(shot)
-                    placed[shot.get("id")] = studio_film.place(client, model, shot, nxt, vision_part(saved))
+                    placed[shot.get("id")] = studio_film.place(client, model, shot, nxt, vision_part(saved),
+                                                               studio_film.earlier_parts(film, shot, placed))
                     for key in usage:
                         usage[key] += int((placed[shot.get("id")].get("usage") or {}).get(key) or 0)
                     # each part in the colour the film gave it (24 November 2026): one redraw, kept only when better
@@ -563,6 +581,10 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                                                    "placement": placed, "parts": cut_report},
                                                                   ensure_ascii=False, indent=1),
                                                        encoding="utf-8")
+        if cut_report["wanted"]:                    # I2: the record of every picture's cut parts, kept with the film
+            (out / "films" / "parts" / q["id"]).mkdir(parents=True, exist_ok=True)
+            (out / "films" / "parts" / q["id"] / "record.json").write_text(
+                json.dumps(studio_film.parts_record(film, placed, cut_report), ensure_ascii=False, indent=1), encoding="utf-8")
         if cut_report["wanted"]:                    # Navin's page of the parts that move (a review page)
             (out / "films" / f"{q['id']}-hisse.html").write_text(
                 studio_film.acts_page(film, cut_report, question=q, chapter=plan.get("chapter_title", "")), encoding="utf-8")

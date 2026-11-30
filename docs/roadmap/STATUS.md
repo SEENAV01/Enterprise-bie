@@ -1048,7 +1048,16 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    it, so it is cut); the player makes the part grip the thing at the path's start (its bend frames close, else a
    squeeze, with a pressure ring), travel with it along the path, let it go at the end and go back to its place.
    Rendered on the 11.6.3d PQ shot: PQ grips H⁺, carries it and comes back. The same move in games comes with the game
-   work. Still to build in part 3: stretch, the step pictures of a big change of shape (the fist), I2.
+   work.
+   **Part 3e (30 November; IMPLEMENTED):** I2, the record of cut parts: each film writes `films/parts/<qid>/record.json`
+   (`parts_record`: for every picture with parts, each part's name, looks, box, size, whether it was cut, how it moves:
+   turns, bends at its hinge or stiff, and what it does in which line, carrying included); a picture that comes again
+   with the same parts (the same bytes) is cut once and its cuts reused (`cut_parts`, report `reused`); and for a new
+   picture with parts of the same name, the placement call is given where they sat and how they looked in the earlier
+   picture, as a guide only (`earlier_parts`; no old pixels are pasted). Across a heading's films the record waits for
+   the heading store (D8). Still to build in part 3: stretch, and the step pictures of a big change of shape (the fist:
+   five pictures from the image service, which takes text only, so they are drawn as five prompts; the demo's verdict
+   was "kuchh to fark pada").
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

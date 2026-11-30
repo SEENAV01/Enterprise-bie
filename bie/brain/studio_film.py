@@ -2980,7 +2980,7 @@ def acted_parts(shot: dict) -> list:
     return [p for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("id") in acted]
 
 
-def place_messages(items: list, image_part: dict, parts: list = ()) -> list:
+def place_messages(items: list, image_part: dict, parts: list = (), earlier: list = ()) -> list:
     listed = [{k: v for k, v in it.items() if k != "set"} for it in items]
     text = ("The picture is attached. The items BIE will draw over it, with the points BIE guessed:\n"
             + json.dumps(listed, ensure_ascii=False))
@@ -2988,6 +2988,10 @@ def place_messages(items: list, image_part: dict, parts: list = ()) -> list:
         text += ("\nThe parts BIE will cut out and move:\n"
                  + json.dumps([{"id": p.get("id"), "name": p.get("name"), "looks": p.get("looks")} for p in parts],
                               ensure_ascii=False))
+    if earlier:
+        text += ("\nAn earlier picture of this film showed parts of the same name; where they were and how they looked "
+                 "there (a guide to finding them, not their place here: point at what THIS picture shows):\n"
+                 + json.dumps(list(earlier), ensure_ascii=False))
     return [{"role": "system", "content": PLACE_INSTRUCTIONS},
             {"role": "user", "content": [{"type": "text", "text": text}, image_part]}]
 
@@ -3063,15 +3067,15 @@ def part_requests(shot: dict, pointed: dict) -> list:
     return out
 
 
-def place(client, model: str, shot: dict, next_shot: dict | None, image_part: dict) -> dict:
-    """One vision call: move this shot's points onto its picture, and point at the parts to cut. A failed call keeps the
-    maker's points (and cuts no part)."""
+def place(client, model: str, shot: dict, next_shot: dict | None, image_part: dict, earlier: list = ()) -> dict:
+    """One vision call: move this shot's points onto its picture, and point at the parts to cut (``earlier``: where parts
+    of the same name sat in an earlier picture, rule I2). A failed call keeps the maker's points (and cuts no part)."""
     items = place_items(shot, next_shot)
     parts = acted_parts(shot)
     if not items and not parts:
         return {"items": 0, "moved": 0, "refused": 0, "missing": [], "usage": {}}
     try:
-        reply = client.chat(model=model, messages=place_messages(items, image_part, parts), schema=PLACE_SCHEMA)
+        reply = client.chat(model=model, messages=place_messages(items, image_part, parts, earlier), schema=PLACE_SCHEMA)
         answer = parse(reply.get("content", ""))
         result = apply_places(items, answer)
         if parts:
@@ -3080,6 +3084,55 @@ def place(client, model: str, shot: dict, next_shot: dict | None, image_part: di
     except Exception as exc:                          # the film still plays with the maker's points; the report says so
         result = {"items": len(items), "moved": 0, "refused": 0, "missing": [], "error": str(exc)[:160], "usage": {}}
     return result
+
+
+def _part_key(part: dict) -> str:
+    return " ".join(sorted(_tokens(part.get("name") or part.get("id") or "")))
+
+
+def earlier_parts(film: dict, shot: dict, placed: dict) -> list:
+    """Rule I2 (Navin, 29 November 2026): for a new picture of the same kind, the record tells how to cut, never pastes
+    old pixels. For each part this shot will cut, the same-named part of the latest earlier picture the checker pointed
+    at: its name, looks and box there, for the placement call to read as a guide."""
+    wanted = {_part_key(p): p for p in acted_parts(shot)}
+    out, seen = [], set()
+    for other in reversed((film.get("shots") or [])[:(film.get("shots") or []).index(shot)] if shot in (film.get("shots") or []) else []):
+        pointed = ((placed or {}).get(other.get("id")) or {}).get("parts") or {}
+        for part in acted_parts(other):
+            key = _part_key(part)
+            got = pointed.get(part.get("id"))
+            if key in wanted and key not in seen and got and got.get("box"):
+                seen.add(key)
+                out.append({"id": wanted[key].get("id"), "name": part.get("name"), "looks there": part.get("looks"),
+                            "box there": got["box"], "picture": other.get("id")})
+    return out
+
+
+def parts_record(film: dict, placed: dict, report: dict) -> list:
+    """Rule I2: a record of every picture's cut parts: what each is, where it sat, how it moves (turns on a cylinder,
+    bends at a hinge, or the stiff jaw) and what it does in which line; one entry per picture with parts."""
+    out = []
+    for shot in film.get("shots") or []:
+        parts = acted_parts(shot)
+        if not parts:
+            continue
+        sid = shot.get("id")
+        pointed = ((placed or {}).get(sid) or {}).get("parts") or {}
+        rows = []
+        for part in parts:
+            pid = part.get("id")
+            cut = ((report or {}).get("parts") or {}).get(f"{sid}.{pid}") or {}
+            does = [{"line": k, "do": a.get("do"), "toward": a.get("toward") or []}
+                    for k, s in enumerate(shot.get("sentences") or [], 1) for a in s.get("acts") or [] if a.get("part") == pid]
+            does += [{"line": k, "do": "carries", "what": m.get("what")}
+                     for k, s in enumerate(shot.get("sentences") or [], 1) for m in s.get("moves") or [] if m.get("by") == pid]
+            how = cut.get("turns") and f"turns ({cut['turns']})" or ("bends at its hinge" if cut.get("bends") else "stiff")
+            rows.append({"id": pid, "name": part.get("name"), "looks": part.get("looks"),
+                         "box": cut.get("box") or (pointed.get(pid) or {}).get("box") or [],
+                         "area": cut.get("area"), "cut": bool(cut) and not cut.get("problems"),
+                         "moves": how, "does": does})
+        out.append({"picture": sid, "parts": rows})
+    return out
 
 
 ACT_WORDS = {"turn": "ghoomta hai", "spin": "ghoomta rehta hai", "stop": "rukta hai", "open": "khulta hai",

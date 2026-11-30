@@ -3665,3 +3665,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   carries, releases and returns the part (bend frames when it has them).
 - **Measured:** 192 film and parts tests pass (1 new); an old test's hook on the move's hold stays as it was. Rendered
   on the 11.6.3d PQ shot, no page errors.
+## Entry · the record of cut parts (film build part 3e, rule I2)
+
+- **Taught by:** rule I2 (Navin, 29 November 2026): a record of every picture's cut parts (what, where it bends, what it
+  does in which line); reused when the same picture comes again; for a new picture of the same kind it tells how to
+  cut, never pastes old pixels.
+- **Changed in BIE:** `parts_record` and `record.json` per film; `cut_parts` cuts a repeated picture once (by its bytes
+  and part ids) and copies its cuts; `earlier_parts` and `place_messages(..., earlier)` guide the placement of
+  same-named parts in a new picture (work moved from guessing again to what the film already found).
+- **Measured:** 35 parts tests pass (3 new) and the 10 other suites near the films section pass. The saving shows on
+  the next VM film with a repeated picture (one SAM cutting fewer per repeat).
