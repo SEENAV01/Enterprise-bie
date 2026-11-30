@@ -668,3 +668,81 @@ class WholeLineVoice(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChapterWords(unittest.TestCase):
+    """Voice step 2 (Navin, 30 November 2026): BIE makes and hears a chapter's own word list, so no hour of list work per
+    chapter; the voice then says each word the chapter's way."""
+
+    def test_the_words_bies_list_lacks_are_found(self):
+        from bie.brain import uchharan
+        found = uchharan.terms(["Yeh Ghat ki deewar hai? Aaiye dekhein.", "Isse Conformation change kehte hain, aur "
+                                "activation energy bhi; thylakoid aur ATP pehle se list mein hain."])
+        self.assertEqual(found, ["Conformation", "activation"])                 # not Aaiye, ATP or thylakoid
+
+    def test_the_makers_spellings_are_checked(self):
+        from bie.brain import uchharan
+        answer = {"words": [{"word": "conformation", "best": "कन्फ़ॉर्मेशन", "other": "कॉन्फ़र्मेशन"},
+                            {"word": "activation", "best": "activation", "other": ""},            # Roman: refused
+                            {"word": "extra", "best": "एक्स्ट्रा", "other": ""}]}                # not asked
+        table = uchharan.parse(json.dumps(answer), ["Conformation", "activation"])
+        self.assertEqual(table, {"Conformation": {"best": "कन्फ़ॉर्मेशन", "other": "कॉन्फ़र्मेशन"}})
+        self.assertIn("Indian\naccent", uchharan.messages(["Conformation"], "NEET Biology")[0]["content"])
+
+    def test_the_spelling_heard_better_is_kept(self):
+        from bie.brain import uchharan
+        table = {"grana": {"best": "ग्रैना", "other": "ग्राना"}, "lumen": {"best": "ल्यूमेन", "other": ""}}
+        said = []
+        heard = {"ग्रैना": "इसे क्रैन कहते हैं", "ग्राना": "इसे ग्राना कहते हैं", "ल्यूमेन": "इसे पत्थर कहते हैं"}
+        result = uchharan.listen(table, lambda text: said.append(text) or text,
+                                 lambda text: heard[text.split()[1]])
+        self.assertEqual(result["grana"]["use"], "ग्राना")
+        self.assertTrue(result["grana"]["right"])
+        self.assertFalse(result["lumen"]["right"])                               # named for Navin's review page
+        self.assertEqual(uchharan.chosen(table, result), {"grana": "ग्राना", "lumen": "ल्यूमेन"})
+
+    def test_a_voice_line_says_each_word_the_chapters_way(self):
+        from bie.brain import uchharan
+        choice = {"thylakoid": "थायलाकॉइड", "ferredoxin": "फ़ेरेडॉक्सिन"}
+        line = "इन थायलाकोइड में फेरेडॉक्सिन, और थैलियाँ भी हैं।"
+        self.assertEqual(uchharan.respell(line, choice), "इन थायलाकॉइड में फ़ेरेडॉक्सिन, और थैलियाँ भी हैं।")
+        self.assertEqual(uchharan.respell("स्ट्रोमा।", {"stroma": "स्ट्रोमा"}), "स्ट्रोमा।")     # the danda stays
+        self.assertEqual(uchharan.words_for_voice({"Grana": "ग्राना"}), {"grana": "ग्राना"})
+
+    def test_the_films_step_makes_the_list_once_and_gives_it_to_the_voice(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import vm_studio
+        film = {"shots": [{"sentences": [{"roman": "Isse Conformation change kehte hain."}]}]}
+
+        class Client:
+            calls = 0
+
+            def chat(self, *, model, messages, schema=None):
+                Client.calls += 1
+                return {"content": json.dumps({"words": [{"word": "Conformation", "best": "कन्फ़ॉर्मेशन", "other": ""}]}),
+                        "usage": {"input_tokens": 5, "output_tokens": 3}}
+
+        class Engine:
+            words = {}
+
+        class Voice:
+            engine = Engine()
+
+            def render(self, text):
+                import numpy as np
+                return np.zeros(2400, dtype="float32"), 24000
+
+        state = {"words": {}, "heard": {}, "choice": {}, "listener": None}
+        usage = {"input_tokens": 0, "output_tokens": 0}
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder)
+            for _ in range(2):
+                vm_studio.said_words(Client(), "m", film, SimpleNamespace(course="Biology"), Voice(), state, usage, out,
+                                     hear=lambda path: "इसे कन्फ़ॉर्मेशन कहते हैं")
+            record = json.loads((out / "films" / "uchharan.json").read_text(encoding="utf-8"))
+        self.assertEqual(Client.calls, 1)                                       # once per run, not per film
+        self.assertEqual(state["choice"], {"Conformation": "कन्फ़ॉर्मेशन"})
+        self.assertEqual(Voice.engine.words, {"conformation": "कन्फ़ॉर्मेशन"})
+        self.assertTrue(record["listener"])
+        self.assertTrue(record["heard"]["Conformation"]["right"])
+        self.assertEqual(usage["output_tokens"], 3)

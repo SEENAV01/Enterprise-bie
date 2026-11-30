@@ -463,6 +463,65 @@ def recolour(client, model, shot: dict, before: dict, nxt, saved: Path, look: st
                            for p in wrong], usage, 1
 
 
+def hearer():
+    """faster-whisper's small model as the listener (``uchharan.listen``), or None when this machine has none."""
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+
+    def hear(path):
+        segments, _ = model.transcribe(str(path), language="hi", beam_size=5)
+        return " ".join(s.text.strip() for s in segments)
+    return hear
+
+
+def said_words(client, model, film: dict, args, voice, state: dict, usage: dict, out: Path, *, hear=None) -> None:
+    """Voice step 2 (Navin, 30 November 2026: clear Hindi and English words, Indian accent, and no hour of list work per
+    chapter): the film's English and science words that BIE's list lacks are spelled by the maker once, heard by the
+    listener when this machine has one, and kept for the whole run (``films/uchharan.json``); the voice then says them
+    the chapter's way, in Roman lines and in the Devanagari voice lines (``uchharan.respell``)."""
+    import tempfile
+    from bie.brain import uchharan
+    romans = [s.get("roman") or "" for shot in film.get("shots") or [] for s in shot.get("sentences") or []]
+    new = [w for w in uchharan.terms(romans) if w.lower() not in {k.lower() for k in state["words"]}]
+    if new:
+        try:
+            reply = client.chat(model=model, messages=uchharan.messages(new, getattr(args, "course", "")), schema=uchharan.SCHEMA)
+            for key in usage:
+                usage[key] += int((reply.get("usage") or {}).get(key) or 0)
+            table = uchharan.parse(reply.get("content", ""), new)
+        except Exception as exc:                        # the film is voiced with BIE's own list; the record says so
+            table = {}
+            state.setdefault("problems", []).append(f"spellings not written ({str(exc)[:100]})")
+        if table:
+            if state["listener"] is None:
+                state["listener"] = hear or hearer() or False
+            if state["listener"]:
+                folder = Path(tempfile.mkdtemp(prefix="bie-uchharan-"))
+
+                def say(text, folder=folder):
+                    import soundfile as sf
+                    samples, rate = voice.render(text)
+                    path = folder / f"w{len(list(folder.iterdir()))}.wav"
+                    sf.write(str(path), samples, rate)
+                    return path
+                try:
+                    state["heard"].update(uchharan.listen(table, say, state["listener"]))
+                except Exception as exc:                # unheard, the maker's best spelling is used
+                    state.setdefault("problems", []).append(f"spellings not heard ({str(exc)[:100]})")
+            state["words"].update(table)
+    state["choice"] = uchharan.chosen(state["words"], state["heard"])
+    engine = getattr(voice, "engine", None)
+    if engine is not None and isinstance(getattr(engine, "words", None), dict):
+        engine.words.update(uchharan.words_for_voice(state["choice"]))
+    (out / "films").mkdir(exist_ok=True)
+    (out / "films" / "uchharan.json").write_text(json.dumps(
+        {"words": state["words"], "heard": state["heard"], "listener": bool(state["listener"]),
+         "problems": state.get("problems", [])}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=None):
     from bie.brain import studio_film, studio_voice
     wanted = [q.strip() for q in (args.videos or "").split(",") if q.strip()]
@@ -489,6 +548,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
     (out / "films").mkdir(exist_ok=True)
     (out / "questions.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     rows, usage, played = [], {"input_tokens": 0, "output_tokens": 0}, {}
+    spoken_words = {"words": {}, "heard": {}, "choice": {}, "listener": None}   # voice step 2: the chapter's own words
     def one(q):
         q = dict(q)
         ids = [i for p in q.get("points") or [] for i in p.get("block_ids") or []]
@@ -573,10 +633,14 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                             stepped[shot.get("id")] = drawn_steps
                 except Exception as exc:             # one failed picture does not stop the film; the report names it
                     record["problems"] = record["problems"] + [f"{shot.get('id')}: image not made ({str(exc)[:120]})"]
+            if voice and number == 0:          # the chapter's own words, made and heard once before this film is voiced
+                said_words(client, model, film, args, voice, spoken_words, usage, out)
             for k, sentence in enumerate(shot.get("sentences") or []):
                 if voice:
                     try:
-                        audio[(shot.get("id"), k)] = voice.say(sentence.get("voice") or sentence.get("roman") or "")
+                        from bie.brain import uchharan
+                        audio[(shot.get("id"), k)] = voice.say(uchharan.respell(sentence.get("voice") or sentence.get("roman") or "",
+                                                                                spoken_words["choice"]))
                     except Exception as exc:         # a line left unvoiced is timed by its text; the report names it
                         record["problems"] = record["problems"] + [f"{shot.get('id')} sentence {k + 1}: not voiced "
                                                                    f"({type(exc).__name__}: {str(exc)[:80]})"]
