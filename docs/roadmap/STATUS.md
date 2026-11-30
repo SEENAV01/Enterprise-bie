@@ -1037,9 +1037,13 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    was) to open (+18°), each pixel turned about the hinge by an angle that grows smoothly toward the free end, on a
    canvas with room for the swing; `cut_parts` gives such a part its frames (`bend`), and the player steps through them
    on the act (open to the last, tight and grab to the first, loose to rest). A part with no clear long axis keeps the
-   stiff jaw. Tried on the 11.6.3f catalytic site cut: its lower jaw swings open and shut while the upper stays. Still
-   to build in part 3: stretch, the step pictures of a big change of shape (the fist), breaking and spreading as
-   events, E3, I2.
+   stiff jaw. Tried on the 11.6.3f catalytic site cut: its lower jaw swings open and shut while the upper stays.
+   **Part 3c (30 November; IMPLEMENTED):** breaking and spreading as events: the director is told that something that
+   breaks is a react with it as the one input and its pieces as outputs going where they really go (two waters at PS
+   II: 4 e⁻, 4 H⁺, O₂); new effects `spread` (a scent, dye or heat going out from a place: a soft glow growing and dots
+   drifting out over its box) and `level` (a lake or a filling vessel: a water level rising from the bottom of its box;
+   its edges are the box's, not yet the picture's own shape). Rendered on an 11.6.3 shot, no page errors. Still to build
+   in part 3: stretch, the step pictures of a big change of shape (the fist), E3, I2.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

@@ -3653,3 +3653,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Also bending (part 3b):** `part_bend.py` bends a part that opens or closes about its hinge (frames closed, rest,
   open; rest is the cut exactly); `cut_parts` adds the frames and the player steps through them on the act. 3 more
   tests (32 parts tests pass); on the 11.6.3f catalytic site's real cut the lower jaw swings and the upper stays.
+- **Also breaking and spreading (part 3c):** the director's instructions say how a break is a react; the effects `spread`
+  and `level` join rise, rain, glow and spin. A first spread put its dots in a ring and its fog vanished on a light
+  picture; the kept one scatters 26 dots by the golden angle with a darker rim. 1 more test.

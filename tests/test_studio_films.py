@@ -2537,3 +2537,12 @@ class MovingPartsOf28November(unittest.TestCase):
                         self.assertAlmostEqual(x, y, delta=0.03)
                     else:
                         self.assertEqual(x, y)
+
+    def test_breaking_and_spreading_are_events(self):
+        # E2 (4): tootna and failna as events: a break is a react with one input; spreading and a rising level are effects
+        self.assertIn("spread", studio_film.EFFECTS)
+        self.assertIn("level", studio_film.EFFECTS)
+        self.assertIn("BREAKING AND SPREADING AS EVENTS", studio_film.INSTRUCTIONS)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in (".spread i{", "@keyframes spreadout", ".level i{", "@keyframes levelup", "f.type==='spread'"):
+            self.assertIn(needed, page)

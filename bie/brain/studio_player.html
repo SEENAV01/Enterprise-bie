@@ -50,6 +50,13 @@
 @keyframes inn{from{opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes rain{to{background-position:-14px 60px}}
 @keyframes rise{0%{transform:translateY(40%);opacity:0}25%{opacity:.95}100%{transform:translateY(-110%);opacity:0}}
 @keyframes glow{50%{transform:scale(1.3)}}
+/* E2: spreading and a rising level as events (Navin, 28 November 2026, demo c2 the lake rising) */
+.spread{position:absolute;pointer-events:none}.spread::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,70,.42),rgba(255,176,70,0));animation:spreadfog 3.4s ease-out both}
+.spread i{position:absolute;left:50%;top:50%;width:.8vw;height:.8vw;margin:-.4vw;border-radius:50%;background:#ffc861;box-shadow:0 0 0 1px rgba(60,30,0,.35),0 0 .6vw #ffb84d;animation:spreadout 3.4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes spreadout{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:.55}}
+@keyframes spreadfog{from{transform:scale(.1);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:.8}}
+.level{position:absolute;overflow:hidden;pointer-events:none}.level i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,rgba(60,140,200,.55),rgba(120,190,235,.35));border-top:2px solid rgba(220,240,255,.8);animation:levelup 3.6s ease-in-out forwards}
+@keyframes levelup{to{height:100%}}
 .spin{position:absolute;aspect-ratio:1;border-radius:50%;border:.25vw dashed rgba(255,226,160,.85);transform:translate(-50%,-50%);animation:inn .6s both}
 .spin i{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite}.spin i::after{content:'';position:absolute;top:-6%;left:44%;width:12%;height:12%;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd27a}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -595,6 +602,10 @@ function fxAdd(arrows,effects){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],
     if(a.label){const m=a.points[Math.floor(a.points.length/2)];const lb=el('div','flab',a.label);lb.style.left=m[0]+'%';lb.style.top=m[1]+'%';fxBox.appendChild(lb);}});
   effects.forEach(f=>{const e=el('div',f.type);e.style.left=f.x0+'%';e.style.top=f.y0+'%';e.style.width=Math.max(2,f.x1-f.x0)+'%';e.style.height=Math.max(2,f.y1-f.y0)+'%';
     if(f.type==='spin'){e.style.left=((f.x0+f.x1)/2)+'%';e.style.top=((f.y0+f.y1)/2)+'%';e.style.width=Math.max(4,Math.min(f.x1-f.x0,(f.y1-f.y0)*.5625))+'%';e.style.height='';e.appendChild(el('i'));}
+    if(f.type==='spread')for(let i=0;i<26;i++){const ii=el('i'),an=i*2.39996,r=10+(i*37%39);ii.style.setProperty('--dx',(Math.cos(an)*r)+'cqw');
+      ii.style.setProperty('--dy',(Math.sin(an)*r)+'cqh');ii.style.animationDelay=(i%7*.14)+'s';e.appendChild(ii);}
+    if(f.type==='spread')e.style.containerType='size';
+    if(f.type==='level')e.appendChild(el('i'));
     if(f.type==='rise')for(let i=0;i<12;i++){const ii=el('i');ii.style.left=(4+i*8)+'%';ii.style.animationDelay=(i*.37%2.6)+'s';e.appendChild(ii);}fxBox.appendChild(e);});}
 
 // --- shots and sentences -------------------------------------------------------------------------------------------------

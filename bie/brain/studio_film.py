@@ -55,7 +55,7 @@ N = {"type": "number"}
 S = {"type": "string"}
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 SHOTS = {"long": (5, 12), "short": (2, 5)}
-EFFECTS = ("rise", "rain", "glow", "spin")
+EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level")
 SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
@@ -381,6 +381,11 @@ with a process written inside a box instead of happening on screen):
   (becomes 3-PGA, takes CO2), 90 "reduction" (becomes G3P, takes ATP and NADPH, gives ADP, NADP+ and G3P), 200
   "regeneration" (becomes RuBP, takes ATP, gives ADP).
   effects can also be spin (a turning rotor, such as the central stalk of ATP synthase; the box is where it turns).
+  BREAKING AND SPREADING AS EVENTS (Navin, 28 November 2026, rule E2: "tootna aur failna"): something that breaks
+  apart is a react with it as the one input and its pieces as the outputs, each going where it really goes (two H2O
+  breaking at PS II: 4 e- into PS II, 4 H+ into the lumen, O2 out, with a count when the line says the numbers);
+  something that spreads out from a place (a scent, a dye, heat) is the effect spread, its box the area it fills; a
+  level that rises (a lake, a filling vessel) is the effect level, its box the space it fills from the bottom up.
   Use [] when nothing moves in that sentence. EVERY shot moves in at least one sentence, and in a long film at least half
   of all sentences move (moves, grows, fuses, reacts or cycles).
 - TWO THINGS COMPARED (Navin, 29 November 2026, rule N6): when the line compares two things (cyclic and non-cyclic,
