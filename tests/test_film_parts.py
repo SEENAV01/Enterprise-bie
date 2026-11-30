@@ -346,7 +346,10 @@ class SectionCutting(unittest.TestCase):
         self.assertEqual((report["wanted"], report["cut"]), (3, 1))
         said = " ".join(report["problems"])
         self.assertIn("parts not found in the picture: adp_pi", said)
-        self.assertIn("part beta_top not cut cleanly (the cut is a speck)", said)
+        # E2 (Navin, 28 November 2026): a speck-sized part stops the film, named first, instead of a move nobody sees
+        self.assertNotIn("beta_top", said)
+        self.assertEqual(report["stops"], ["s1: part beta_top is a speck in its picture (the cut is a speck); the film is "
+                                           "not ready (rule E2)"])
 
     def test_no_cutting_environment_plays_uncut(self):
         made = acts_film()
@@ -453,6 +456,136 @@ class SpinningParts(unittest.TestCase):
         spin = part_spin.spin_layer(runner(120, 80), scale=0.5)
         self.assertEqual((spin["axis"], spin["n"]), ("upright", part_spin.FRAMES))
         self.assertGreater(spin["pitch"], 0)
+
+
+def lobe(w=160, h=60):
+    """A long lobe with spots along it (the free end on the right), as a cut part."""
+    from PIL import ImageDraw
+    image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((5, 10, w - 5, h - 10), 12, fill=(150, 60, 200, 255))
+    for x in range(15, w - 10, 14):
+        draw.ellipse((x, h // 2 - 8, x + 9, h // 2 + 8), fill=(220, 180, 250, 255))
+    return image
+
+
+class PartsThatBend(unittest.TestCase):
+    """Rule E2 (Navin, 28 November 2026): a part that opens or closes moves its own pixels, bending about its hinge."""
+
+    def free_end(self, frame):
+        ys, xs = np.nonzero(frame[..., 3] > 128)
+        right = xs > xs.mean()
+        return xs[right].mean(), ys[right].mean()
+
+    def test_the_lobe_bends_open_away_from_what_it_closes_onto(self):
+        from bie.brain import part_bend
+        strip, n, rest, room = part_bend.bend_frames(lobe(), (150, 0))       # it closes onto a point above its tip
+        self.assertEqual((n, rest), (10, 3))
+        w = strip.width // n
+        frames = [np.asarray(strip.crop((k * w, 0, (k + 1) * w, strip.height))) for k in range(n)]
+        cut = np.zeros_like(frames[rest])
+        cut[room:room + 60, room:room + 160] = np.asarray(lobe())
+        self.assertEqual(np.abs(frames[rest].astype(int) - cut.astype(int)).max(), 0)     # rest is the cut as it was
+        tight, still, opened = (self.free_end(frames[k]) for k in (0, rest, n - 1))
+        self.assertLess(tight[1], still[1] - 5)                                 # closes up onto the point
+        self.assertGreater(opened[1], still[1] + 15)                            # opens away from it
+        hinge = lambda f: np.nonzero(f[:, : room + 30, 3] > 128)[0].mean()       # the hinge end hardly moves
+        self.assertLess(abs(hinge(frames[n - 1]) - hinge(frames[rest])), 2.5)
+
+    def test_a_round_part_keeps_its_stiff_jaw(self):
+        from PIL import ImageDraw
+        from bie.brain import part_bend
+        ball = Image.new("RGBA", (80, 80), (0, 0, 0, 0))
+        ImageDraw.Draw(ball).ellipse((5, 5, 75, 75), fill=(200, 100, 50, 255))
+        self.assertIsNone(part_bend.bend_frames(ball, (40, 0)))
+        layer = part_bend.bend_layer(lobe(), [40, 30, 56, 36], [55, 30])
+        self.assertTrue(layer["frames"].startswith("data:image/webp;base64,"))
+        self.assertLess(layer["box"][0], 40)
+        self.assertGreater(layer["box"][3], 36)                                 # room around the part for the swing
+        self.assertIsNone(part_bend.bend_layer(lobe(), [40, 30, 56, 36], []))
+
+    def test_the_films_section_gives_an_opening_part_its_frames(self):
+        made = acts_film()
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            pic = folder / "s1.png"
+            picture(400, 225).save(pic)
+            placed = {"s1": {"parts": {"beta_top": {"inside": [[50, 15]], "outside": [], "box": [40, 2, 60, 30]}}}}
+
+            def run(cmd, env=None, timeout=None, check=False):
+                lobe(160, 60).save(folder / "cut-beta.png")
+                Path(cmd[cmd.index("--result") + 1]).write_text(json.dumps({"error": None, "shots": [{
+                    "id": "s1", "layers": [{"id": "beta_top", "file": str(folder / "cut-beta.png"), "box": [40, 30, 56, 36],
+                                            "centre": [48, 33], "area": 2.0, "score": 0.95, "problems": []}]}]}))
+
+            layers, _, report = vm_studio.cut_parts(made, placed, {"s1": pic}, folder / "parts", python=sys.executable, run=run)
+        self.assertEqual(layers["s1"][0]["bend"]["n"], 10)
+        self.assertTrue(report["parts"]["s1.beta_top"]["bends"])
+        page = (Path(__file__).resolve().parents[1] / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function bendEl(b)", "function bendTo(", "POSE[a.do]&&P.bend", ".part.p-bend .pb>img"):
+            self.assertIn(needed, page)
+
+
+class CutPartsRecord(unittest.TestCase):
+    """Rule I2 (Navin, 29 November 2026): a record of every picture's cut parts, reused when the same picture comes
+    again; for a new picture of the same kind it tells how to cut, never pastes old pixels."""
+
+    def two_shots(self):
+        made = copy.deepcopy(acts_film())
+        second = copy.deepcopy(made["shots"][0])
+        second["id"] = "s2"
+        made["shots"].append(second)
+        return made
+
+    def test_the_record_says_what_each_part_is_and_does(self):
+        made = acts_film()
+        placed = {"s1": {"parts": {"beta_top": {"inside": [[50, 15]], "box": [40, 2, 60, 30]}}}}
+        report = {"parts": {"s1.stalk": {"box": [40, 35, 55, 60], "area": 2.0, "problems": [], "turns": "upright"},
+                            "s1.beta_top": {"box": [40, 30, 56, 36], "area": 1.0, "problems": [], "bends": True}}}
+        record = studio_film.parts_record(made, placed, report)
+        rows = {r["id"]: r for r in record[0]["parts"]}
+        self.assertEqual(record[0]["picture"], "s1")
+        self.assertEqual(rows["stalk"]["moves"], "turns (upright)")
+        self.assertEqual(rows["beta_top"]["moves"], "bends at its hinge")
+        self.assertEqual([d["do"] for d in rows["beta_top"]["does"]], ["tight", "open"])
+        self.assertEqual([d["line"] for d in rows["beta_top"]["does"]], [2, 3])
+        self.assertFalse(rows["adp_pi"]["cut"])                                  # not in the cutter's report
+
+    def test_a_new_picture_of_the_same_kind_is_guided_by_the_earlier_one(self):
+        made = self.two_shots()
+        placed = {"s1": {"parts": {"beta_top": {"inside": [[50, 15]], "box": [40, 2, 60, 30]}}}}
+        hints = studio_film.earlier_parts(made, made["shots"][1], placed)
+        self.assertEqual([(h["id"], h["box there"], h["picture"]) for h in hints], [("beta_top", [40, 2, 60, 30], "s1")])
+        self.assertEqual(studio_film.earlier_parts(made, made["shots"][0], placed), [])
+        text = studio_film.place_messages([], {"type": "image_url"}, studio_film.acted_parts(made["shots"][1]), hints)[1]
+        self.assertIn("not their place here", text["content"][0]["text"])
+
+    def test_the_same_picture_again_is_cut_once(self):
+        made = self.two_shots()
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            pic = folder / "s1.png"
+            picture(400, 225).save(pic)
+            same = folder / "s2.png"
+            same.write_bytes(pic.read_bytes())
+            pointed = {"stalk": {"inside": [[47, 45]], "outside": [], "box": [40, 35, 55, 60]}}
+            placed = {"s1": {"parts": pointed}, "s2": {"parts": pointed}}
+            asked = []
+
+            def run(cmd, env=None, timeout=None, check=False):
+                request = json.loads(Path(cmd[cmd.index("--request") + 1]).read_text())
+                asked.append([sh["id"] for sh in request["shots"]])
+                Image.new("RGBA", (40, 40), (200, 100, 50, 255)).save(folder / "cut-stalk.png")
+                Path(cmd[cmd.index("--result") + 1]).write_text(json.dumps({"error": None, "shots": [{
+                    "id": "s1", "layers": [{"id": "stalk", "file": str(folder / "cut-stalk.png"), "box": [40, 35, 55, 60],
+                                            "centre": [47, 47], "area": 2.0, "score": 0.95, "problems": []}]}]}))
+
+            layers, _, report = vm_studio.cut_parts(made, placed, {"s1": pic, "s2": same}, folder / "parts",
+                                                    python=sys.executable, run=run)
+        self.assertEqual(asked, [["s1"]])
+        self.assertEqual([p["id"] for p in layers["s2"]], ["stalk"])
+        self.assertEqual(report["reused"], {"s2": "s1"})
+        self.assertIn("s2.stalk", report["parts"])
 
 
 if __name__ == "__main__":

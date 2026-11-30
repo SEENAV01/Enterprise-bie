@@ -10,6 +10,7 @@
 .stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#081014}
 .world{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity}
 .world img{width:100%;height:100%;object-fit:cover;display:block}
+.world img.stepimg{position:absolute;inset:0;opacity:0;transition:opacity .5s}
 .world .svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f7f4ec}
 .world .svg svg{width:100%;height:100%}
 .svg .lit{filter:drop-shadow(0 0 6px #e8a93a)}
@@ -50,6 +51,13 @@
 @keyframes inn{from{opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes rain{to{background-position:-14px 60px}}
 @keyframes rise{0%{transform:translateY(40%);opacity:0}25%{opacity:.95}100%{transform:translateY(-110%);opacity:0}}
 @keyframes glow{50%{transform:scale(1.3)}}
+/* E2: spreading and a rising level as events (Navin, 28 November 2026, demo c2 the lake rising) */
+.spread{position:absolute;pointer-events:none}.spread::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,70,.42),rgba(255,176,70,0));animation:spreadfog 3.4s ease-out both}
+.spread i{position:absolute;left:50%;top:50%;width:.8vw;height:.8vw;margin:-.4vw;border-radius:50%;background:#ffc861;box-shadow:0 0 0 1px rgba(60,30,0,.35),0 0 .6vw #ffb84d;animation:spreadout 3.4s cubic-bezier(.2,.7,.3,1) both}
+@keyframes spreadout{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:.55}}
+@keyframes spreadfog{from{transform:scale(.1);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:.8}}
+.level{position:absolute;overflow:hidden;pointer-events:none}.level i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,rgba(60,140,200,.55),rgba(120,190,235,.35));border-top:2px solid rgba(220,240,255,.8);animation:levelup 3.6s ease-in-out forwards}
+@keyframes levelup{to{height:100%}}
 .spin{position:absolute;aspect-ratio:1;border-radius:50%;border:.25vw dashed rgba(255,226,160,.85);transform:translate(-50%,-50%);animation:inn .6s both}
 .spin i{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite}.spin i::after{content:'';position:absolute;top:-6%;left:44%;width:12%;height:12%;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd27a}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -68,9 +76,12 @@
    (bie/brain/part_spin.py) and the strip runs while it spins; on r2 of 11.6.3b (24 November 2026) the turbine's blades
    had not moved by a pixel */
 .part .roll{position:absolute;inset:0;overflow:hidden;opacity:0}.part .pb .roll img{position:absolute;left:0;top:0;height:100%;max-width:none;animation-play-state:paused}
+/* E2: a part that opens or closes bends its own pixels; its frames (closed, rest, open) replace the stiff cut */
+.part .bend{position:absolute;overflow:hidden}.part .bend img{position:absolute;left:0;top:0;height:100%;max-width:none}
+.part.p-bend .pb>img{opacity:0}
 .part.p-roll .roll{opacity:1}.part.p-roll .roll img{animation-play-state:running}.part.p-roll .pb>img,.part.p-roll .sheen{opacity:0}
 @keyframes rollframes{to{transform:translateX(-100%)}}
-.part.p-glow .pb{filter:brightness(1.3) drop-shadow(0 0 .8vw rgba(255,220,140,.95))}
+.part.p-glow .pb,.part.p-glow .bend{filter:brightness(1.3) drop-shadow(0 0 .8vw rgba(255,220,140,.95))}
 @keyframes roll{to{transform:translateX(-3%)}}
 .rider{position:absolute;width:2.2%;aspect-ratio:1;margin:-1.1% 0 0 -1.1%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe9f1 55%,#8aa3b5);box-shadow:0 0 6px rgba(255,255,255,.8);color:#33475a;font:800 clamp(7px,1vw,12px)/1 system-ui;display:flex;align-items:center;justify-content:center;opacity:0}
 .pring{fill:none;stroke:#ff8a5c;stroke-width:.4}
@@ -97,6 +108,22 @@
 .world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
 .tbl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
+/* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
+.came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
+.came.on{opacity:1}
+/* N8 for history and economics: a thin band of the film's years, a mark on the year the line says */
+.years{position:absolute;left:34%;right:4%;bottom:4.5%;height:1.2em;color:#ffe2a8;font-size:clamp(.5rem,.9vw,.72rem);font-weight:600;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}
+.years::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,226,168,.6);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+.years .a,.years .b{position:absolute;top:-1.15em;opacity:.8}.years .a{left:0}.years .b{right:0}
+.years i{position:absolute;top:50%;left:0;width:.7em;height:.7em;margin:-.3em 0 0 -.35em;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px #ffd27a;opacity:0;transition:left 1.2s ease,opacity .4s}
+.years.on i{opacity:1}.years i b{position:absolute;bottom:1.1em;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff3d6}
+.came .row{display:flex;align-items:center;gap:.7em;white-space:nowrap}
+.came .row b{color:#ffd27a;min-width:2.2em}
+.came .rd{position:relative;display:flex;align-items:center;gap:1.1em;padding:0 .1em .6em}
+.came .rd::after{content:'';position:absolute;left:0;right:0;bottom:.18em;border-top:1px dashed rgba(255,236,190,.55)}
+.came .rd span{position:relative}.came .rd span+span::before{content:'\203a';position:absolute;left:-.8em;color:rgba(255,236,190,.75)}
+.came .rd i{position:absolute;bottom:.18em;left:0;width:.5em;height:.5em;margin:0 0 -.25em -.25em;border-radius:50%;background:#ffd27a;box-shadow:0 0 6px #ffd27a;animation:came 1.8s ease-in-out 2 both}
+@keyframes came{from{left:0}to{left:100%}}
 .fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
 .fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
 .fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
@@ -126,6 +153,7 @@
    the subtitle band never covers it */
 .film.calm:fullscreen .ctl{opacity:0;pointer-events:none}
 .film:fullscreen .path{bottom:auto;top:9%}
+.film:fullscreen .came{top:18%}
 .full{margin-left:auto}
 @media (orientation:landscape) and (max-height:540px){
   .film{max-width:none;padding:0;min-height:100dvh;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
@@ -133,7 +161,7 @@
   .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:2.5vh 4vw 2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
   .key{display:none}.sub{min-height:0;margin:0;text-align:center}
   .ctl{position:absolute;top:1vh;left:1vw;right:1vw;margin:0;opacity:.6;transition:opacity .3s}
-  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}}
+  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}.came{top:20%}.years{bottom:15%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="film">
@@ -284,8 +312,17 @@ const TAIL=[.035,.07,.105];
 function addMove(m,born,until){const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);g.style.opacity=0;items.push(g);}
-  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what]});
+  const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
+  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what],by,phase:0});if(by)actors[actors.length-1].until=0;
   if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
+// E3 (Navin, 29 November 2026): "pakdo, le jao, chhodo", one move for a carrier, an enzyme, a bank or a charge: the part
+// grips the thing where its path starts, goes along with it, lets it go at the end and goes back to its place
+function carrierStep(ac,t,now){const P=ac.by;if(t<0)return;const u=Math.min(1,t/ac.ms),p0=ac.path.at(0),p=ac.path.at(ease(u)*.98+u*.02);
+  if(ac.phase===0){ac.phase=1;if(P.bend)bendTo(P.bend,0,now,500,false);else squash(P,now,null,.9,600);pressure([p0[0],p0[1]/.5625],now+200);}
+  if(ac.phase===1){P.to=null;P.now.tx=p[0]-p0[0];P.now.ty=(p[1]-p0[1])/.5625;
+    if(u>=1){ac.phase=2;if(P.bend)bendTo(P.bend,P.bend.n-1,now,500,false);else squash(P,now,null,1.06,500);
+      const my=token;setTimeout(()=>{if(my!==token||!parts[P.id])return;if(P.bend)bendTo(P.bend,P.bend.rest,performance.now(),600,false);
+        P.from=Object.assign({},P.now);P.to=Object.assign({},P.now,{tx:0,ty:0});P.t0=performance.now();P.ms=reduced?1:1400;},650);}}}
 // a molecule that carries its own name tag needs no second label of the same name (11.6.2a in Navin's voice, 23 November
 // 2026: ATP, NADPH and O₂ each on screen twice, a tag under the molecule and a pin at the end of its move)
 const SUBS={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
@@ -377,8 +414,16 @@ function partEl(p){const d=el('div','part');d.dataset.part=p.id;const b=el('div'
   b.style.left=p.box[0]+'%';b.style.top=p.box[1]+'%';b.style.width=(p.box[2]-p.box[0])+'%';b.style.height=(p.box[3]-p.box[1])+'%';
   const im=el('img');im.alt='';im.src=p.img;b.appendChild(im);const sh=el('div','sheen');sh.style.maskImage=sh.style.webkitMaskImage='url("'+p.img+'")';
   sh.appendChild(el('i'));b.appendChild(sh);const roll=rollEl(p.spin);if(roll)b.appendChild(roll);d.appendChild(b);
+  const bend=bendEl(p.bend);if(bend){d.appendChild(bend.el);d.classList.add('p-bend');}
   const c=p.centre||[(p.box[0]+p.box[2])/2,(p.box[1]+p.box[3])/2];
-  d.style.transformOrigin=c[0]+'% '+c[1]+'%';parts[p.id]={id:p.id,name:p.name||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null};return d;}
+  d.style.transformOrigin=c[0]+'% '+c[1]+'%';parts[p.id]={id:p.id,name:p.name||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};return d;}
+// E2: the bent frames of a part that opens or closes, side by side; k is the frame shown (rest at first)
+function bendEl(b){if(!b||!b.frames||!(b.n>1)||!b.box)return null;const e=el('div','bend'),im=el('img');im.alt='';im.src=b.frames;
+  e.style.left=b.box[0]+'%';e.style.top=b.box[1]+'%';e.style.width=(b.box[2]-b.box[0])+'%';e.style.height=(b.box[3]-b.box[1])+'%';
+  im.style.width=(b.n*100)+'%';e.appendChild(im);const B={el:e,im,n:b.n,rest:b.rest||0,k:b.rest||0,from:0,to:null,t0:0,ms:1};bendShow(B);return B;}
+function bendShow(B){B.im.style.transform='translateX('+(-Math.round(B.k)*100/B.n).toFixed(4)+'%)';}
+function bendTo(B,k,now,ms,instant){if(instant){B.k=k;B.to=null;bendShow(B);return;}B.from=B.k;B.to=k;B.t0=now;B.ms=reduced?1:ms;}
+function bendStep(B,now){if(!B||B.to==null)return;const u=ease((now-B.t0)/B.ms);B.k=B.from+(B.to-B.from)*u;bendShow(B);if(u>=1)B.to=null;}
 // one blade's pitch of the turn, frame by frame, at about 120 degrees a second
 function rollEl(s){if(!s||!s.frames||!(s.n>1))return null;const r=el('div','roll'),im=el('img');im.alt='';im.src=s.frames;
   im.style.width=(s.n*100)+'%';im.style.animationName='rollframes';im.style.animationTimingFunction='steps('+s.n+')';
@@ -387,7 +432,7 @@ function rollEl(s){if(!s||!s.frames||!(s.n>1))return null;const r=el('div','roll
 function drawPart(P,now){const n=P.now,chew=now<P.chew?1+.018*Math.sin((P.chew-now)/70):1,[px,py]=pulseNow(P,now);
   P.el.style.transform=`translate(${(n.tx+n.jx).toFixed(3)}%,${(n.ty+n.jy).toFixed(3)}%) rotate(${(n.rot+n.jr).toFixed(2)}deg) scale(${(n.s*chew*px).toFixed(4)},${(n.s*chew*py).toFixed(4)})`;
   P.el.style.opacity=n.op.toFixed(3);}
-function partsStep(now){for(const id in parts){const P=parts[id];if(P.to){const u=ease((now-P.t0)/P.ms);
+function partsStep(now){for(const id in parts){const P=parts[id];bendStep(P.bend,now);if(P.to){const u=ease((now-P.t0)/P.ms);
     for(const k in P.to)P.now[k]=P.from[k]+(P.to[k]-P.from[k])*u;if(u>=1)P.to=null;}drawPart(P,now);}}
 // the jaw moves along the line from the point it closes onto (toward) to its own centre: open moves away, tight moves in
 function jaw(P,T,q){if(!T)return{jx:0,jy:0};const vx=P.c[0]-T[0],vy=(P.c[1]-T[1])*.5625,l=Math.hypot(vx,vy)||1;
@@ -405,6 +450,7 @@ function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,t
   // the part is named on screen as the voice names it (its act starts on its name)
   if(!instant&&P.name&&a.do!=='stop'&&a.do!=='loose')addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now);
   if(a.do==='squeeze'){if(!instant){squash(P,now,T,.8,1500);pressure(P.c,now+150);P.chew=now+1500;}return;}
+  if(a.do==='stretch'){if(!instant)squash(P,now,T,1.28,2000);return;}   // E2: like a spring, toward T, and back
   if(a.do==='suck'&&T){if(!instant)suction(P,T,a.rider,now);return;}
   if(a.do==='carry'&&T){if(!instant)carry(P,T,a.rider,now);return;}
   if(a.do==='grab'&&T){a=Object.assign({},a,{do:'tight'});P.jawT=T;if(a.rider)holdAt(T,a.rider,now,instant,P);}
@@ -415,6 +461,8 @@ function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,t
   if(a.do==='turn'){to.rot=n.rot+(+a.turns||0);ms=1500;}
   else if(a.do==='tight'&&T&&beyondReach(P,T)){P.jawT=T;to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];to.jx=0;to.jy=0;to.jr=0;to.s=.97;ms=1500;
     if(!instant){pressure(T,now+1250);P.chew=now+1500+1100;}}
+  else if(POSE[a.do]&&P.bend){const B=P.bend,k=a.do==='open'?B.n-1:a.do==='tight'?0:B.rest;bendTo(B,k,now,1100,instant);
+    if(a.do==='tight'&&!instant){pressure(T||P.c,now+450);P.chew=now+1100+1300;}return;}
   else if(POSE[a.do]){if(T)P.jawT=T;const k=jawScale(P),q0=POSE[a.do],q={d:q0.d*k,s:1+(q0.s-1)*Math.min(1.6,k),r:q0.r*Math.min(1.6,k)},
     j=jaw(P,P.jawT,q);to.jx=j.jx;to.jy=j.jy;to.jr=q.r;to.s=q.s;ms=1100;
     if(a.do==='tight'&&!instant){pressure(P.c,now+450);P.chew=now+1100+1300;}}
@@ -459,11 +507,14 @@ function pressure(T,born){const x=T[0],y=T[1]*.5625,rings=[0,1,2].map(()=>{const
   actors.push({kind:'press',rings,born});}
 function bond(T,born){const b=el('div','bond');b.style.left=T[0]+'%';b.style.top=T[1]+'%';fxBox.appendChild(b);actors.push({kind:'bond',b,born});}
 // a jump into the middle of a shot first puts every part where the earlier sentences left it
-function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (s.sentences[j]||{}).acts||[])doAct(a,performance.now(),true);}
+function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (s.sentences[j]||{}).acts||[])doAct(a,performance.now(),true);
+  let st=0;for(let j=0;j<k;j++){const v=(s.sentences[j]||{}).to_step;if(v>=0)st=v;}   // a jump into the shot keeps its state
+  if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
+    requestAnimationFrame(()=>m.style.transition='');});}}
 
 function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);ridersStep(now);
   for(const ac of actors){const t=now-ac.born;
-    if(ac.kind==='move'){ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
+    if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
         if(!rep&&ac.until){if(u<Math.max(1,Math.ceil((ac.until-ac.born-i*ac.gap)/ac.ms)))rep=true;else{hide();return;}}
         if(rep)u=u%1;else if(u>1){g.style.opacity=u>1.15?0:1-(u-1)/.15;u=1;}
@@ -565,6 +616,10 @@ function fxAdd(arrows,effects){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],
     if(a.label){const m=a.points[Math.floor(a.points.length/2)];const lb=el('div','flab',a.label);lb.style.left=m[0]+'%';lb.style.top=m[1]+'%';fxBox.appendChild(lb);}});
   effects.forEach(f=>{const e=el('div',f.type);e.style.left=f.x0+'%';e.style.top=f.y0+'%';e.style.width=Math.max(2,f.x1-f.x0)+'%';e.style.height=Math.max(2,f.y1-f.y0)+'%';
     if(f.type==='spin'){e.style.left=((f.x0+f.x1)/2)+'%';e.style.top=((f.y0+f.y1)/2)+'%';e.style.width=Math.max(4,Math.min(f.x1-f.x0,(f.y1-f.y0)*.5625))+'%';e.style.height='';e.appendChild(el('i'));}
+    if(f.type==='spread')for(let i=0;i<26;i++){const ii=el('i'),an=i*2.39996,r=10+(i*37%39);ii.style.setProperty('--dx',(Math.cos(an)*r)+'cqw');
+      ii.style.setProperty('--dy',(Math.sin(an)*r)+'cqh');ii.style.animationDelay=(i%7*.14)+'s';e.appendChild(ii);}
+    if(f.type==='spread')e.style.containerType='size';
+    if(f.type==='level')e.appendChild(el('i'));
     if(f.type==='rise')for(let i=0;i<12;i++){const ii=el('i');ii.style.left=(4+i*8)+'%';ii.style.animationDelay=(i*.37%2.6)+'s';e.appendChild(ii);}fxBox.appendChild(e);});}
 
 // --- shots and sentences -------------------------------------------------------------------------------------------------
@@ -584,8 +639,31 @@ function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forE
 function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
   [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
   $('stage').appendChild(t);}
+// E4 (Navin, 29 November 2026): just before a joining, where each input came from; it goes a moment after the flash
+const TAGS={'H+':'H\u207a','e-':'e\u207b'};
+function tagOf(w){const m=KIT.molecules[w];return TAGS[w]||(m&&m.tag)||w;}
+function cameInset(t){const o=$('stage').querySelector('.came');if(o)o.remove();
+  const r=(t.reacts||[]).find(r=>(r.inputs||[]).length>1&&(r.inputs||[]).some(x=>x.came||(x.road||[]).length>1));if(!r)return;
+  const box=el('div','came');(r.inputs||[]).filter(x=>x.came||(x.road||[]).length>1).forEach(x=>{const row=el('div','row');row.appendChild(el('b','',tagOf(x.what)));
+    if((x.road||[]).length>1){const rd=el('span','rd');x.road.forEach(n=>rd.appendChild(el('span','',n)));rd.appendChild(el('i'));row.appendChild(rd);}
+    else row.appendChild(el('span','',x.came||''));box.appendChild(row);});
+  $('stage').appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));
+  const my=token,ms=Math.max(1500,Math.min(9000,r.ms||4000)),flash=300+(r.delay!=null?r.delay*1000:0)+ms*.45;
+  setTimeout(()=>{if(my===token)box.classList.remove('on');},flash+1400);}
+// N8 (history and economics): the band of the film's years; the mark goes to the year the line says and stays there
+function yearsStep(t){if(!F.years)return;let e=$('stage').querySelector('.years');
+  if(!e){e=el('div','years');e.appendChild(el('span','a',String(F.years[0])));e.appendChild(el('span','b',String(F.years[1])));
+    const m=el('i');m.appendChild(el('b'));e.appendChild(m);$('stage').appendChild(e);}
+  if(t.year){const a=F.years[0],z=F.years[1],m=e.querySelector('i');m.style.left=((t.year-a)/Math.max(1,z-a)*100).toFixed(1)+'%';
+    m.querySelector('b').textContent=t.year;e.classList.add('on');}}
+// E2's big change of shape: one picture per state over the shot's own, gone through one by one on the line's word
+let stepAt=0;
+function stepTo(target,startMs){const imgs=[...$('world').querySelectorAll(':scope>img.stepimg')];if(!imgs.length)return;const my=token;
+  const go=()=>{if(my!==token||stepAt===target)return;stepAt+=target>stepAt?1:-1;imgs.forEach((m,j)=>m.style.opacity=j+1<=stepAt?1:0);
+    setTimeout(go,reduced?0:520);};setTimeout(go,startMs);}
 function build(i){const s=F.shots[i];remember();clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
+  (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});
   aliveLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
 // where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
@@ -634,7 +712,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
-  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);
+  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400);
   // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
   // keeps of its own track only the turn back to the whole picture
   const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};

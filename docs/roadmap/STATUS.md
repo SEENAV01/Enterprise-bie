@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -1007,7 +1007,63 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    is pinned on both halves and lit on both together (`both`, a light with two holes), and a short `table` of the
    differences shows at the shot's end. N5: a shot may carry `figure`, BIE's own SVG drawing of the book's figure in
    its layout and labels, shown in a panel on the right, its parts lit by id as the line names them. Checked in a
-   rendered page (no page errors); the notes' copy of the figure comes with the notes section. Next in part 2: E4.
+   rendered page (no page errors); the notes' copy of the figure comes with the notes section.
+   **Part 2d (30 November; IMPLEMENTED):** E4: a line shows at most one joining (a meeting with two or more inputs, a
+   fuse or a stick; `joining_problems`, script films). Before the joining a small inset shows where each input came
+   from: `came_from` takes it from the same shot first (an earlier move of that molecule gives its road, the pins it
+   passed and its `to`; a reaction that made it gives "ADP + Pi › ATP"; a cycle station that gave it gives "<cycle>
+   se"), else the director's `came` (a few words) or `road` (2 to 4 places); an input with no origin stops a script
+   film. Only the kit's molecules have an origin. The player lays it top-left (below the place path in full screen and
+   on a sideways phone) as a very short road with a dot travelling it, else one line, from the line's start to a moment
+   after the flash. On the old 11.6.3 films no joining's inputs arrive in the same shot, so they show no inset until
+   they are made again. Checked in rendered pages (desktop and a sideways phone, no page errors). Also N8's band of
+   years: a history or economics film (known by its course colour, `studio.SUBJECT_TINTS`) whose lines say two or more
+   different years gets a thin band from the first year to the last, and a mark goes to the year each line says
+   (`timeline`; money and counts such as "2000 rupaye" are not years). The figure in the notes comes with the notes
+   section; next is part 3 (moving the picture's own parts: E2, E3, I2).
+   **Part 3a (30 November; IMPLEMENTED):** E2's checks and real molecules. Every molecule of the kit except the proton
+   and the electron is drawn from its real structure: `molecule_real.py` places its SMILES in 3D with RDKit (pinned
+   2026.9.1, BSD-3-Clause; ETKDG seed 7, MMFF), turns its longest spread across and writes the kit's own ball-and-stick
+   parts back to front, one scale for every molecule (so Pi beside ADP is as small as it is), hydrogens on the small
+   ones and NADPH's own hydrogen, the glow where it was (ATP's last phosphate, NADPH's hydrogen, the sugars); formulas
+   checked (NADPH C21H30N7O17P3, NADP⁺ C21H29N7O17P3⁺). A line that only names or defines a part lights it: an act other
+   than glow in a line with no word of moving or acting is a problem (`naming_act_problems`, script films; on the old
+   11.6.3 films it finds "Socho CF₁ ek mutthi hai" and the definition of conformational change, 2 of 42 acts). A part
+   cut to a speck stops the film, named first (`cut_parts` report `stops`). The turn on a cylinder (`part_spin`) and
+   the filled place under a moved part (`picture_parts.plate`) were already in code.
+   **Part 3b (30 November; IMPLEMENTED):** a part told to open, close (tight), grab or loosen bends its own pixels
+   instead of moving as one stiff piece: `part_bend.py` finds the part's long axis, the free end (nearest the point it
+   closes onto) and the hinge (the far end), and draws ten frames from closed (-9°) through rest (the cut exactly as it
+   was) to open (+18°), each pixel turned about the hinge by an angle that grows smoothly toward the free end, on a
+   canvas with room for the swing; `cut_parts` gives such a part its frames (`bend`), and the player steps through them
+   on the act (open to the last, tight and grab to the first, loose to rest). A part with no clear long axis keeps the
+   stiff jaw. Tried on the 11.6.3f catalytic site cut: its lower jaw swings open and shut while the upper stays.
+   **Part 3c (30 November; IMPLEMENTED):** breaking and spreading as events: the director is told that something that
+   breaks is a react with it as the one input and its pieces as outputs going where they really go (two waters at PS
+   II: 4 e⁻, 4 H⁺, O₂); new effects `spread` (a scent, dye or heat going out from a place: a soft glow growing and dots
+   drifting out over its box) and `level` (a lake or a filling vessel: a water level rising from the bottom of its box;
+   its edges are the box's, not yet the picture's own shape). Rendered on an 11.6.3 shot, no page errors.
+   **Part 3d (30 November; IMPLEMENTED):** E3, "pakdo, le jao, chhodo" as one move: a move's `by` names the part of the
+   picture that carries it (count 1, no loop; the part must be listed, and carrying counts as something happening to
+   it, so it is cut); the player makes the part grip the thing at the path's start (its bend frames close, else a
+   squeeze, with a pressure ring), travel with it along the path, let it go at the end and go back to its place.
+   Rendered on the 11.6.3d PQ shot: PQ grips H⁺, carries it and comes back. The same move in games comes with the game
+   work.
+   **Part 3e (30 November; IMPLEMENTED):** I2, the record of cut parts: each film writes `films/parts/<qid>/record.json`
+   (`parts_record`: for every picture with parts, each part's name, looks, box, size, whether it was cut, how it moves:
+   turns, bends at its hinge or stiff, and what it does in which line, carrying included); a picture that comes again
+   with the same parts (the same bytes) is cut once and its cuts reused (`cut_parts`, report `reused`); and for a new
+   picture with parts of the same name, the placement call is given where they sat and how they looked in the earlier
+   picture, as a guide only (`earlier_parts`; no old pixels are pasted). Across a heading's films the record waits for
+   the heading store (D8).
+   **Part 3f (30 November; IMPLEMENTED):** the last of E2. A big change of shape (a hand into a fist, a bud opening):
+   `visual.steps` lists 3 to 5 states, the first the picture as drawn, and a line's `to_step` names the state it
+   reaches; the films section draws one picture per later state from the image service (`step_prompt`: the same
+   picture, framing, light and colours, only the subject in that state; the service takes text only, so the states
+   are as alike as its drawing allows, the demo's "kuchh to fark pada"), within the film's picture budget, and the
+   player crosses through them one by one on the line's word (a jump into the shot keeps the state reached).
+   `step_problems` keeps the states short and the indexes sound. A part can `stretch` toward a point like a spring and
+   spring back. Part 3 is built (IMPLEMENTED; INTEGRATED when part 4's real film uses it).
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

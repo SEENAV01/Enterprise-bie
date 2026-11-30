@@ -651,6 +651,25 @@ class FilmStage(unittest.TestCase):
             self.assertNotIn("/*__VOICE__*/", page)
             self.assertTrue((out / "FILMS.md").exists())
 
+    def test_films_stage_draws_a_picture_per_state_of_a_big_change(self):
+        # E2 (2): the state pictures come from the image service, one per state after the first
+        made = film()
+        made["shots"][0]["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+        made["shots"][0]["sentences"][1]["to_step"] = 2
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder) / "qrun"
+            run_dir.mkdir()
+            (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}), encoding="utf-8")
+            args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                                   pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+            client = FakeClient([made])
+            vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+            page = (Path(folder) / "out" / "films" / "q01.html").read_text(encoding="utf-8")
+        self.assertEqual(client.images, 3)                                       # the picture and its two later states
+        data = json.loads(page.split("const F=", 1)[1].split(";const NS=", 1)[0])
+        self.assertEqual(len(data["shots"][0]["steps"]), 3)
+        self.assertEqual(data["shots"][0]["sentences"][1]["to_step"], 2)
+
     def test_films_stage_writes_the_ncert_page(self):
         lines = [{"text": "The wind climbs the Ghats and cools.", "box": LINE(0.2)},
                  {"text": "Air coming down the other side stays dry.", "box": LINE(0.22)}]
@@ -2389,3 +2408,219 @@ class DirectorRulesOf29November(unittest.TestCase):
         for needed in ("rule A5", "EVERY LINE BRINGS SOMETHING NEW", "rule E8", "rule E5"):
             self.assertIn(needed, part)
         self.assertIn("rule D6", studio_film.INSTRUCTIONS)
+
+
+def _react(inputs, outputs, label="", **extra):
+    return dict({"inputs": [dict({"what": w, "from": [10, 20]}, **e) for w, e in inputs],
+                 "at": [50, 50], "outputs": [{"what": w, "to": [70, 50]} for w in outputs], "label": label, "ms": 4000,
+                 "loop": False}, **extra)
+
+
+class JoiningAndWhereItCameFrom(unittest.TestCase):
+    """Rule E4 (Navin, 29 November 2026): one joining per line; before it, an inset shows where both came from, as a very
+    short road where possible, else a line."""
+
+    def test_one_joining_per_line(self):
+        line = {"reacts": [_react([("ADP", {}), ("Pi", {})], ["ATP"])], "fuses": [{"x": 1, "y": 2, "label": ""}]}
+        self.assertEqual(studio_film.joinings(line), 2)
+        self.assertEqual(studio_film.joinings({"reacts": [_react([("H2O", {})], ["O2", "H+"])]}), 0)   # a split
+        self.assertEqual(studio_film.joinings({"acts": [{"part": "pi", "do": "stick"}, {"part": "a", "do": "turn"}]}), 1)
+        made = film()
+        made["shots"][0]["sentences"][1].update(line)
+        self.assertIn("2 joinings in one line", " | ".join(studio_film.joining_problems(made)))
+
+    def test_where_it_came_from_is_taken_from_the_film_itself(self):
+        shots = [{"id": "s1", "sentences": [
+            {"pins": [{"label": "stroma", "x": 20, "y": 30}, {"label": "PQ", "x": 45, "y": 50}],
+             "moves": [{"what": "H+", "points": [[20, 31], [44, 52], [70, 70]], "to": "lumen"}]},
+            {"reacts": [_react([("ADP", {}), ("Pi", {})], ["ATP"], "ADP + Pi → ATP")]},
+            {"cycles": [{"label": "Calvin cycle", "stations": [{"at": 90, "gives": ["NADP+"]}]}]},
+            {"reacts": [_react([("NADP+", {}), ("H+", {})], ["NADPH"])]},
+            {"reacts": [_react([("ATP", {}), ("CO2", {"came": "hawa se, stomata ke raaste"})], ["3-PGA"])]}]}]
+        missing = studio_film.came_from(shots)
+        self.assertEqual(missing, ["s1 sentence 2: ADP", "s1 sentence 2: Pi"])     # nothing earlier shows them arriving
+        nadph = shots[0]["sentences"][3]["reacts"][0]["inputs"]
+        self.assertEqual(nadph[0]["came"], "Calvin cycle se")                       # a station that gave it: one line
+        self.assertEqual(nadph[1]["road"], ["stroma", "PQ", "lumen"])               # a move: the pins it passed, its end
+        pga = shots[0]["sentences"][4]["reacts"][0]["inputs"]
+        self.assertEqual(pga[0]["road"], ["ADP + Pi", "ATP"])                       # a reaction that made it
+        self.assertEqual(pga[1]["came"], "hawa se, stomata ke raaste")              # the director's own words stay
+
+    def test_an_input_with_no_known_origin_stops_a_script_film(self):
+        made = film()
+        made["shots"][0]["sentences"][1]["reacts"] = [_react([("ADP", {}), ("Pi", {"came": "stroma mein pehle se"})], ["ATP"])]
+        found = " | ".join(studio_film.joining_problems(made))
+        self.assertIn("s1 sentence 2: ADP joins here but the film never shows where it came from", found)
+        self.assertNotIn(": Pi joins", found)
+        made["shots"][0]["sentences"][1]["reacts"][0]["inputs"][0]["road"] = ["Calvin cycle", "stroma"]
+        self.assertEqual(studio_film.joining_problems(made), [])
+        made["shots"][0]["sentences"][1]["reacts"][0]["inputs"][0]["road"] = ["x"] * 5
+        self.assertIn("2 to 4 short place names", " ".join(studio_film.joining_problems(made)))
+        scripted = " | ".join(studio_film.problems(made, dict(QUESTION, script_lines=True, teacher_lines=[{"roman": "x"}])))
+        self.assertIn("rule E4", scripted)
+        self.assertNotIn("rule E4", " | ".join(studio_film.problems(made, QUESTION)))
+
+    def test_the_player_lays_the_inset_before_the_joining(self):
+        data = studio_film.finish_for_player({"shots": [{"parts": [], "sentences": [
+            {"text": "H+ lumen mein jaata hai.", "dur": 3, "pins": [{"t": "lumen", "x": 70, "y": 70}],
+             "moves": [{"what": "H+", "points": [[20, 30], [70, 70]], "to": "lumen"}]},
+            {"text": "NADP+ aur H+ milkar NADPH banate hain.", "dur": 4,
+             "reacts": [_react([("NADP+", {"came": "Calvin cycle se"}), ("H+", {})], ["NADPH"])]}]}]})
+        inputs = data["shots"][0]["sentences"][1]["reacts"][0]["inputs"]
+        self.assertEqual(inputs[1]["came"], "lumen se")                             # one known place: one line
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function cameInset(t)", ".came{", "@keyframes came", "cameInset(t);"):
+            self.assertIn(needed, page)
+        self.assertIn("rule E4", studio_film.INSTRUCTIONS)
+        self.assertIn('"came"', json.dumps(studio_film.SCHEMA))
+
+
+class TimelineBandOfYears(unittest.TestCase):
+    """N8 (Navin, 29 November 2026): history and economics get a thin timeline band of years."""
+
+    def data(self, tint, lines):
+        return {"tint": tint, "shots": [{"parts": [], "sentences": [{"text": x, "dur": 3} for x in lines]}]}
+
+    def test_a_history_film_gets_its_band_and_each_line_its_year(self):
+        made = studio_film.finish_for_player(self.data("#8a3b2e", [
+            "1857 mein vidroh hua.", "Iske baad 1858 mein Company ka raj khatam hua.", "Aur yeh sab kyun hua?",
+            "1885 mein Congress bani, aur 2000 rupaye ka chanda aaya."]))
+        self.assertEqual(made["years"], [1857, 1885])
+        self.assertEqual([t.get("year") for t in made["shots"][0]["sentences"]], [1857, 1858, None, 1885])
+
+    def test_money_counts_and_other_subjects_get_no_band(self):
+        econ = studio_film.finish_for_player(self.data("#9a6b1f", ["2000 rupaye aur 1500 log.", "1991 mein sudhaar hue."]))
+        self.assertNotIn("years", econ)                              # one year only: no band
+        bio = studio_film.finish_for_player(self.data("#3f7d4e", ["1961 mein Peter Mitchell ne kaha.", "1978 mein Nobel mila."]))
+        self.assertNotIn("years", bio)
+        self.assertNotIn("year", bio["shots"][0]["sentences"][0])
+
+    def test_the_player_draws_the_band(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function yearsStep(t)", ".years{", "yearsStep(t);"):
+            self.assertIn(needed, page)
+        self.assertEqual(studio_film.TIMELINE_TINTS, {"#9a6b1f", "#8a3b2e"})
+
+
+class MovingPartsOf28November(unittest.TestCase):
+    """Rule E2 (Navin, 28 November 2026), the checks: a line that only names a part lights it, never moves it."""
+
+    def test_a_line_that_only_names_a_part_lights_it(self):
+        made = film()
+        line = made["shots"][0]["sentences"][0]
+        line["roman"] = "Yeh NADP reductase naam ka enzyme hai."
+        line["acts"] = [{"part": "reductase", "do": "squeeze", "toward": [], "turns": 0, "rider": ""}]
+        found = studio_film.naming_act_problems(made)
+        self.assertEqual(len(found), 1)
+        self.assertIn("only names reductase", found[0])
+        line["acts"][0]["do"] = "glow"
+        self.assertEqual(studio_film.naming_act_problems(made), [])
+        line["acts"][0]["do"] = "grab"
+        line["roman"] = "Yeh enzyme NADP+ ko pakadta hai."
+        self.assertEqual(studio_film.naming_act_problems(made), [])
+        line["roman"] = "Stalk ghoomta hai aur head ke hisse dabte hain."
+        line["acts"][0]["do"] = "squeeze"
+        self.assertEqual(studio_film.naming_act_problems(made), [])
+
+    def test_kit_molecules_are_drawn_from_their_real_structures(self):
+        # E2: "a molecule a line names is drawn from its real structure" (Claude's first NADPH used three balls)
+        kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))
+        from bie.brain import molecule_real
+        for name, spec in kit["molecules"].items():
+            if name in ("H+", "e-"):
+                self.assertNotIn("smiles", spec)                     # particles, not molecules
+                continue
+            self.assertEqual(spec["smiles"], molecule_real.SMILES[name])
+            self.assertIn("RDKit", spec["drawn_from"])
+        formula = {n: kit["molecules"][n]["formula"] for n in ("NADPH", "NADP+", "ATP", "glucose", "RuBP")}
+        self.assertEqual(formula, {"NADPH": "C21H30N7O17P3", "NADP+": "C21H29N7O17P3+", "ATP": "C10H16N5O13P3",
+                                   "glucose": "C6H12O6", "RuBP": "C5H12O11P2"})
+        atoms = lambda n, e: sum(1 for p in kit["molecules"][n]["parts"] if p[0] == "a" and p[1] == e)
+        self.assertEqual((atoms("ATP", "P"), atoms("ADP", "P"), atoms("NADPH", "N"), atoms("glucose", "C")), (3, 2, 7, 6))
+        glow = lambda n: [p[4] for p in kit["molecules"][n]["parts"] if p[0] == "g"]
+        self.assertEqual((glow("ATP"), glow("NADPH"), glow("NADP+")), (["P"], ["H"], []))   # the energy stays where it was
+
+    def test_the_real_drawing_is_the_same_on_every_run(self):
+        try:
+            import rdkit  # noqa: F401
+        except ImportError:
+            self.skipTest("RDKit is in the studio extra")
+        from bie.brain import molecule_real
+        kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))
+        for name in ("CO2", "3-PGA", "NADPH"):
+            made, kept = molecule_real.parts(name)["parts"], kit["molecules"][name]["parts"]
+            self.assertEqual([p[0] for p in made], [p[0] for p in kept])
+            for a, b in zip(made, kept):                              # the same drawing, give or take float rounding
+                for x, y in zip(a[1:], b[1:]):
+                    if isinstance(x, float):
+                        self.assertAlmostEqual(x, y, delta=0.03)
+                    else:
+                        self.assertEqual(x, y)
+
+    def test_breaking_and_spreading_are_events(self):
+        # E2 (4): tootna and failna as events: a break is a react with one input; spreading and a rising level are effects
+        self.assertIn("spread", studio_film.EFFECTS)
+        self.assertIn("level", studio_film.EFFECTS)
+        self.assertIn("BREAKING AND SPREADING AS EVENTS", studio_film.INSTRUCTIONS)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in (".spread i{", "@keyframes spreadout", ".level i{", "@keyframes levelup", "f.type==='spread'"):
+            self.assertIn(needed, page)
+
+    def test_pakdo_le_jao_chhodo_is_one_move_for_every_carrier(self):
+        # E3 (Navin, 29 November 2026): a part grips a thing, takes it along its path and lets it go
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["type"] = "cutaway"
+        shot["visual"]["parts"] = [{"id": "bank", "name": "bank", "looks": "a small stone bank building on the green slope"}]
+        shot["visual"]["image_prompt"] += ", a small stone bank building on the green slope"
+        move = dict(CLOUDS, loop=False, count=1, by="bank")
+        shot["sentences"][1]["moves"] = [move]
+        found = " | ".join(studio_film.problems(made, QUESTION))
+        self.assertNotIn("'bank' is listed but nothing happens to it", found)        # carrying is something happening
+        self.assertNotIn("rule E3", found)
+        self.assertEqual([p["id"] for p in studio_film.acted_parts(shot)], ["bank"])  # so it is cut from the picture
+        move.update(loop=True)
+        self.assertIn("is one trip (count 1, no loop) (rule E3)", " | ".join(studio_film.problems(made, QUESTION)))
+        move.update(loop=False, by="vault")
+        self.assertIn("carried by 'vault', which this shot's visual.parts does not list", " | ".join(studio_film.problems(made, QUESTION)))
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("function carrierStep(ac,t,now)", page)
+        self.assertIn("PAKDO, LE JAO, CHHODO", studio_film.INSTRUCTIONS)
+
+    def test_a_big_change_of_shape_goes_through_pictures_of_its_states(self):
+        # E2 (2): a hand into a fist uses pictures of the same thing in steps, gone through on the line's word
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+        shot["sentences"][1]["to_step"] = 2
+        shot["sentences"][0]["to_step"] = -1
+        self.assertEqual(studio_film.step_problems(made), [])
+        shot["sentences"][1]["to_step"] = 3
+        self.assertIn("to_step 3 is not one of this picture's steps", " ".join(studio_film.step_problems(made)))
+        shot["visual"]["steps"] = ["open", "fist"]
+        self.assertIn("3 to 5 short states", " ".join(studio_film.step_problems(made)))
+        shot["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+        prompt = studio_film.step_prompt(shot, "monsoon greens", None, 2)
+        self.assertIn("THE SAME PICTURE", prompt)
+        self.assertIn("a tight fist (state 3 of 3, after fingers half closed)", prompt)
+        shot["sentences"][1]["to_step"] = 2
+        data = studio_film.player_data(made, images={"s1": "data:a"}, audio={}, chapter="", question=QUESTION,
+                                       steps={"s1": ["data:a", "data:b", "data:c"]})
+        self.assertEqual(data["shots"][0]["steps"], ["data:a", "data:b", "data:c"])
+        self.assertEqual([t["to_step"] for t in data["shots"][0]["sentences"]], [-1, 2])
+        self.assertEqual([t["to_step"] for t in data["shots"][1]["sentences"]], [-1, -1])   # no steps, no state
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function stepTo(target,startMs)", "img.stepimg", "stepTo(t.to_step,400)"):
+            self.assertIn(needed, page)
+
+    def test_a_part_stretches_like_a_spring(self):
+        # E2 (1): stretch like a spring toward a point, then spring back
+        self.assertIn("stretch", studio_film.DOES)
+        self.assertIn("stretch", studio_film.TOWARD)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("if(a.do==='stretch')", page)
+        made = film()
+        line = made["shots"][0]["sentences"][1]
+        line["roman"] = "Yeh spring khinchta hai."
+        line["acts"] = [{"part": "spring", "do": "stretch", "toward": [60, 40], "turns": 0, "rider": ""}]
+        self.assertEqual(studio_film.naming_act_problems(made), [])

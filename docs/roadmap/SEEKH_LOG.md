@@ -3619,3 +3619,70 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on job en1's own answers the check's findings go 4 → 3 (part a's "keep 'ATP nahi'" is gone; part b's
   three lines keep the "se" the old rule asked for, until part b is dubbed again with the new rule). 53 dub and voice
   tests pass (1 new). ₹0.
+## Entry · one joining per line, and where both came from (film build part 2d, rule E4)
+
+- **Taught by:** rule E4 (Navin, 29 November 2026, on the card, with his addition): one joining per line; before it,
+  an inset shows where both came from, as a very short mechanism or road where possible, else a line.
+- **Changed in BIE:** `joinings` counts a line's joinings (a meeting with two or more inputs, a fuse, a stick) and
+  `joining_problems` allows one; a react input has `came` and `road`; `came_from` fills them from the same shot first
+  (an earlier move's pins and `to`, a reaction that made the molecule, a cycle station that gave it), so the director
+  writes them only for what the film never shows arriving (work moved from AI to code); the player's `cameInset` shows
+  the road with a travelling dot, else the line, top-left until a moment after the flash.
+- **Measured:** 152 film tests pass (4 new) and the six other suites that use the film maker pass. On the old 11.6.3
+  films a first version that looked across shots gave "H⁺: lumen se" to a chemistry recall line and "Protein ka raasta
+  se" to a generic molecule; the origin now comes only from the same shot and only for the kit's molecules, and those
+  films show no inset (none of their joinings has an input arriving in its own shot). Rendered checks, desktop and a
+  sideways phone: no page errors, the inset clear of the place path.
+- **Also N8's band of years (same part):** `timeline` gives a history or economics film (by its course colour) a band
+  of the years its lines say and each line its year, leaving out money and counts; 3 more tests; rendered on desktop
+  and a sideways phone, no page errors.
+## Entry · real molecules and the naming line (film build part 3a, rule E2)
+
+- **Taught by:** rule E2 (Navin, 28 November 2026): a molecule a line names is drawn from its real structure (Claude's
+  first NADPH demo used three balls and Navin caught it; the RDKit NADPH of r3 passed); a line that only names or
+  defines a part lights it and does not move it (11.6.2c squeezed the reductase while defining it); a speck-sized cut
+  part stops the film (11.6.2a s6, the bond at 0.03 % of the picture).
+- **Changed in BIE:** `molecule_real.py` redraws the kit from SMILES with RDKit (3D, one scale, back to front) into the
+  kit's own parts, so the player and the films need no change and no RDKit; `naming_act_problems` and `ACTING_WORDS`;
+  `cut_parts` reports a speck under `stops`, put first in the film's problems.
+- **Measured:** 158 film tests and the parts tests pass (5 new or changed). The redrawn kit keeps every name, the
+  carbon counts (RuBP 5, 3-PGA 3, G3P 3, OAA 4) and the glows; the formulas match. Sizes: a first try sized each
+  molecule on its own and made Pi's atoms twice as big as ADP's beside it; a second, one small scale, made water a dot;
+  the kept scale (0.45 units per angstrom, balls 1.2 times ball-and-stick) gives water 1.1 units, a 3-carbon acid 3,
+  NADPH 7.7. On the old 11.6.3 films the naming check finds 2 of 42 acts (both a part named or defined, not acting).
+- **Also bending (part 3b):** `part_bend.py` bends a part that opens or closes about its hinge (frames closed, rest,
+  open; rest is the cut exactly); `cut_parts` adds the frames and the player steps through them on the act. 3 more
+  tests (32 parts tests pass); on the 11.6.3f catalytic site's real cut the lower jaw swings and the upper stays.
+- **Also breaking and spreading (part 3c):** the director's instructions say how a break is a react; the effects `spread`
+  and `level` join rise, rain, glow and spin. A first spread put its dots in a ring and its fog vanished on a light
+  picture; the kept one scatters 26 dots by the golden angle with a darker rim. 1 more test.
+## Entry · pakdo, le jao, chhodo (film build part 3d, rule E3)
+
+- **Taught by:** rule E3 (Navin, 29 November 2026): one general move for every subject: a carrier, an enzyme, a bank,
+  a charge grips a thing, takes it along and lets it go.
+- **Changed in BIE:** a move has `by`; `parts_problems` counts a carrier as acted on and names an unlisted one;
+  `acted_parts` cuts carriers; the move check keeps a carried move to one trip; the player's `carrierStep` grips,
+  carries, releases and returns the part (bend frames when it has them).
+- **Measured:** 192 film and parts tests pass (1 new); an old test's hook on the move's hold stays as it was. Rendered
+  on the 11.6.3d PQ shot, no page errors.
+## Entry · the record of cut parts (film build part 3e, rule I2)
+
+- **Taught by:** rule I2 (Navin, 29 November 2026): a record of every picture's cut parts (what, where it bends, what it
+  does in which line); reused when the same picture comes again; for a new picture of the same kind it tells how to
+  cut, never pastes old pixels.
+- **Changed in BIE:** `parts_record` and `record.json` per film; `cut_parts` cuts a repeated picture once (by its bytes
+  and part ids) and copies its cuts; `earlier_parts` and `place_messages(..., earlier)` guide the placement of
+  same-named parts in a new picture (work moved from guessing again to what the film already found).
+- **Measured:** 35 parts tests pass (3 new) and the 10 other suites near the films section pass. The saving shows on
+  the next VM film with a repeated picture (one SAM cutting fewer per repeat).
+## Entry · a big change of shape, and the spring (film build part 3f, rule E2)
+
+- **Taught by:** rule E2 (2) and (1) (Navin, 28 November 2026): a big change of shape like a hand into a fist uses
+  pictures of the same thing in steps from the image service, gone through on the line's word (the five step pictures:
+  "kuchh to fark pada"); a part stretches like a spring.
+- **Changed in BIE:** `visual.steps` and a sentence's `to_step` in the schema and the director's instructions;
+  `step_problems`; `step_prompt`; the films section draws the state pictures within `MAX_IMAGES_PER_FILM`; the player's
+  `stepTo` crosses through them; the act `stretch`.
+- **Measured:** 198 film and parts tests pass (3 new: the checks and data, the films stage drawing 3 pictures for a
+  3-state change, the stretch). Rendered with the earlier fist pictures: the crossing works, no page errors; pictures
+  of different framing cross with a ghost between them, so the prompt asks for the same framing.
