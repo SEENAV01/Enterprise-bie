@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (film build part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (film build part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -987,7 +987,12 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    it nor speaks of moving (E8), and a move starts on the word the line uses for it (F-4, `MOVER_WORDS`: "e-" is said
    "electron", a drop "paani"). On the old 11.6.3 films (209 lines, 168 moves): 2 still lines, 7 moves no line speaks of,
    and untimed moves 29 → 21 (the 21 are lines with no word for the thing; 7 of them are the E8 finds, the rest say it
-   with a pronoun or a verb). Next in part 2: E1 (a path ends at the part the line names), E6, E4, N5, N6, N8.
+   with a pronoun or a verb). **Part 2b (30 November; IMPLEMENTED):** E1: every move names its end place in `to` (the
+   words the line uses for it, "" when the line names no end); `path_end_problems` checks that the line says it and,
+   when that place is pinned on the picture, that the path's last point sits within 12 % of its pin. A first try that
+   guessed the end place from the line's words alone found 97 faults on the old 11.6.3 films, most of them not faults,
+   so the director now names it. E6 was already in code (22 November: a counting line shows beads; before and after
+   match). Next in part 2: E4, N5, N6, N8.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
