@@ -2624,3 +2624,120 @@ class MovingPartsOf28November(unittest.TestCase):
         line["roman"] = "Yeh spring khinchta hai."
         line["acts"] = [{"part": "spring", "do": "stretch", "toward": [60, 40], "turns": 0, "rider": ""}]
         self.assertEqual(studio_film.naming_act_problems(made), [])
+
+
+def two_pictures():
+    """The test film with a big change of shape in s1 and a photo in s2 too (job p4's 11.6.3f, in small)."""
+    made = film()
+    made["shots"][0]["visual"]["steps"] = ["hand open", "fingers half closed", "a tight fist"]
+    made["shots"][0]["sentences"][1]["to_step"] = 2
+    made["shots"][1]["visual"] = {"type": "photo", "image_prompt": "Photorealistic view of the dry leeward side of the "
+                                  "Western Ghats with brown fields", "svg": ""}
+    for line in made["shots"][1]["sentences"]:
+        line["focus"] = []
+    return made
+
+
+def films_run(folder, client):
+    run_dir = Path(folder) / "qrun"
+    run_dir.mkdir()
+    (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}), encoding="utf-8")
+    args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                           pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+    return vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+
+
+class FixesOfJobP4(unittest.TestCase):
+    """What the first real 11.6.3 film of the film build (job p4, 30 November 2026) taught."""
+
+    def test_state_pictures_never_leave_a_later_shot_black(self):
+        from unittest import mock
+        self.assertEqual(studio_film.problems(two_pictures(), QUESTION), [])
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(vm_studio, "MAX_IMAGES_PER_FILM", 3):
+            client = FakeClient([two_pictures()])
+            summary = films_run(folder, client)
+            data = json.loads((Path(folder) / "out" / "films" / "q01.html").read_text(encoding="utf-8")
+                              .split("const F=", 1)[1].split(";const NS=", 1)[0])
+        self.assertEqual(client.images, 2)                       # both shots drawn, the two state pictures not
+        self.assertEqual(data["shots"][0].get("steps") or [], [])
+        self.assertTrue(data["shots"][1].get("img"))
+        problems = " | ".join(summary["films"][0]["problems"])
+        self.assertIn("s1: its change of shape plays on one picture", problems)
+        self.assertNotIn("black screen", problems)
+
+    def test_state_pictures_drawn_when_the_later_shots_still_fit(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(vm_studio, "MAX_IMAGES_PER_FILM", 4):
+            client = FakeClient([two_pictures()])
+            summary = films_run(folder, client)
+        self.assertEqual(client.images, 4)
+        self.assertEqual(summary["films"][0]["problems"], [])
+
+    def speck_run(self, still_speck):
+        from unittest import mock
+        calls = []
+
+        def cut(film_, placed, paths, folder, *, python=None, run=None):
+            calls.append(dict(paths))
+            speck = still_speck or len(calls) == 1
+            report = {"wanted": 0, "cut": 0, "problems": [], "reused": {},
+                      "parts": {"s1.cloud": {"area": 0.03, "problems": ["the cut is a speck (0.03% of the picture)"]
+                                             if speck else []}},
+                      "stops": ["s1: part cloud is a speck in its picture (the cut is a speck (0.03% of the picture)); "
+                                "the film is not ready (rule E2)"] if speck else []}
+            return {}, {}, report
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(vm_studio, "cut_parts", cut):
+            client = FakeClient([film()])
+            summary = films_run(folder, client)
+            record = json.loads((Path(folder) / "out" / "films" / "q01.json").read_text(encoding="utf-8"))
+            redrawn = (Path(folder) / "out" / "films" / "img" / "q01-s1-bada.png").exists()
+        return client, summary, record, calls, redrawn
+
+    def test_a_speck_part_is_drawn_again_large_and_the_film_goes_on(self):
+        client, summary, record, calls, redrawn = self.speck_run(still_speck=False)
+        self.assertEqual(client.images, 2)                       # the picture, then once more with the part large
+        self.assertTrue(redrawn)
+        self.assertEqual(len(calls), 2)                          # cut again from the new picture
+        self.assertTrue(calls[1]["s1"].name.endswith("-bada.png"))
+        self.assertEqual(record["parts"]["speck_redraws"], {"s1": True})
+        self.assertEqual(summary["films"][0]["problems"], [])
+
+    def test_a_speck_that_stays_a_speck_still_stops_the_film(self):
+        client, summary, record, calls, redrawn = self.speck_run(still_speck=True)
+        self.assertEqual(client.images, 2)
+        self.assertEqual(record["parts"]["speck_redraws"], {"s1": False})
+        self.assertIn("(drawn again with it large, still a speck)", summary["films"][0]["problems"][0])
+        self.assertEqual(summary["status"], "needs_fix")
+
+    def test_speck_parts_from_the_cutters_report(self):
+        report = {"parts": {"s2.lamp": {"problems": ["the cut is a speck (0.03% of the picture)"]},
+                            "s2.turbine": {"problems": []}, "s5.rotor": {"problems": ["edges ragged"]}}}
+        self.assertEqual(vm_studio.speck_parts(report), {"s2": ["lamp"]})
+
+    def test_a_line_taught_in_another_part_of_the_heading(self):
+        # 11.6.3b was refused 5 rounds for a line part a teaches; the heading's parts are one film for its book lines
+        line = "The chemiosmotic hypothesis has been put forward to explain the mechanism."
+        part_a = {"shots": [{"id": "s1", "sentences": [
+            {"roman": "Mitchell ke is samjhaane wale vichaar ko chemiosmotic hypothesis kehte hain.", "teaches": []}]}]}
+        part_b = {"shots": [{"id": "s1", "sentences": [{"roman": "Ab proton gradient dekhiye.", "teaches": [1]}]}]}
+        lines_b = [{"n": 1, "text": "Protons accumulate inside the lumen."}, {"n": 2, "text": line}]
+        found = studio_film.heading_lines([("h1a", part_a, []), ("h1b", part_b, lines_b)])
+        self.assertEqual(found["h1b"][0]["line"], 2)
+        self.assertEqual(found["h1b"][0]["qid"], "h1a")
+        self.assertNotIn("h1a", found)
+        # a sentence with only a word or two of the line in common is not taken for it
+        self.assertIsNone(studio_film.taught_elsewhere(line, [("h1c", {"shots": [{"sentences": [
+            {"roman": "Is mechanism ko dhyan se dekhiye."}]}]})]))
+
+    def test_the_maker_is_not_asked_again_for_an_earlier_parts_line(self):
+        line = "The chemiosmotic hypothesis has been put forward to explain the mechanism."
+        part_a = {"shots": [{"id": "s1", "sentences": [
+            {"roman": "Mitchell ke is samjhaane wale vichaar ko chemiosmotic hypothesis kehte hain."}]}]}
+        made = film()
+        for shot in made["shots"]:
+            for s in shot["sentences"]:
+                s["teaches"] = []
+        question = dict(QUESTION, book_lines=[{"n": 1, "text": line}])
+        self.assertIn("book line B1 is not taught", " ".join(studio_film.book_problems(made, question)))
+        question["earlier_parts"] = [("h11-6-3a", part_a)]
+        self.assertNotIn("book line B1 is not taught", " ".join(studio_film.book_problems(made, question)))

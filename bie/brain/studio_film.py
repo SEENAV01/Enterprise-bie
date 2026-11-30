@@ -1785,7 +1785,9 @@ def book_problems(film: dict, question: dict) -> list:
         said = claims.get(line["n"])
         words = _content_words(line["text"])
         if not said:
-            out.append(f"book line B{line['n']} is not taught: {line['text'][:160]}")
+            # taught by an earlier part of the same heading (job p4: 11.6.3b spent its 5 rounds on part a's line)
+            if not taught_elsewhere(line["text"], question.get("earlier_parts") or []):
+                out.append(f"book line B{line['n']} is not taught: {line['text'][:160]}")
         # a follow-up line with no key word of its own ("If yes, which one?", Photosynthesis q08, 21 November 2026) is
         # taught by the sentence that lists it; asking for its key words could never be met and spent 3 extra rounds
         elif words and not words & _spoken_words(" ".join(said)):
@@ -2842,6 +2844,45 @@ def html(data: dict, template: str) -> str:
     from .studio_voice import with_player_voice
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return with_player_voice(template).replace("/*__FILM__*/null", blob, 1)
+
+
+UNTAUGHT = re.compile(r"^book line B(\d+) is not taught: ")
+
+
+def taught_elsewhere(line_text: str, films: list) -> dict | None:
+    """A book line that one part of a heading's film leaves untaught, found in another part of the same heading (job p4,
+    30 November 2026: 11.6.3b was refused 5 rounds for "The chemiosmotic hypothesis has been put forward to explain the
+    mechanism", which part a teaches). A sentence there must speak at least two of the line's key words (one, for a line
+    of one) and at least half of its long ones (8 letters or more: the specific words). ``films`` is [(film id, film)].
+    Returns {"qid", "roman"} or None."""
+    words = _content_words(line_text)
+    if not words:
+        return None
+    long = {w for w in words if len(w) >= 8}
+    for qid, film in films:
+        for _where, _shot, sentence in _sentences(film if isinstance(film, dict) else {}):
+            said = words & _spoken_words(sentence.get("roman") or "")
+            if len(said) >= min(2, len(words)) and len(said & long) * 2 >= len(long):
+                return {"qid": qid, "roman": sentence.get("roman") or ""}
+    return None
+
+
+def heading_lines(parts: list) -> dict:
+    """The book lines each part of one heading's film does not teach (no sentence lists them in ``teaches``) but another
+    part of the heading does (``taught_elsewhere``). ``parts`` is [(film id, film, book lines)]; returns
+    {film id: [{"line", "text", "qid", "roman"}]}."""
+    out = {}
+    for qid, film, lines in parts:
+        claimed = {n for _w, _s, sentence in _sentences(film if isinstance(film, dict) else {})
+                   for n in sentence.get("teaches") or [] if isinstance(n, int)}
+        others = [(o, f) for o, f, _l in parts if o != qid]
+        for n, line in enumerate(lines or [], 1):
+            if n in claimed:
+                continue
+            found = taught_elsewhere(line.get("text") or "", others)
+            if found:
+                out.setdefault(qid, []).append(dict(found, line=n, text=line.get("text") or ""))
+    return out
 
 
 def coverage(film: dict, question: dict) -> dict:

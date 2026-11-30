@@ -70,7 +70,11 @@ sys.path.insert(0, str(ROOT))
 from bie.brain import studio  # noqa: E402
 
 STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub")
-MAX_IMAGES_PER_FILM = 12
+# Pictures one film may ask the image service for: its shots' pictures first, then a big change's state pictures (rule
+# E2) and the redraw of a speck-sized part, only from what the later shots leave (job p4, 30 November 2026: 11.6.3f drew
+# 5 state pictures in s4 and s5 under the old limit of 12, and s8 to s10 were left as black screens).
+MAX_IMAGES_PER_FILM = 16
+MAX_SPECK_REDRAWS = 2       # a film draws at most this many pictures again for a part the size of a speck (rule E2)
 # A picture the image service did not hand back is asked for again (11.6.2's film, f3: one failed try, "codex exec finished
 # but no generated image was found", left the gulel shot a black screen with only its labels; Navin saw it).
 IMAGE_TRIES = 3
@@ -463,6 +467,40 @@ def recolour(client, model, shot: dict, before: dict, nxt, saved: Path, look: st
                            for p in wrong], usage, 1
 
 
+def speck_parts(report: dict) -> dict:
+    """{shot id: [part ids]} of the parts the cutter found the size of a speck (rule E2), from cut_parts' report."""
+    out = {}
+    for name, row in (report.get("parts") or {}).items():
+        if "." in name and any("speck" in str(p) for p in (row or {}).get("problems") or []):
+            sid, part = name.split(".", 1)
+            out.setdefault(sid, []).append(part)
+    return out
+
+
+def enlarge(client, model, shot: dict, before: dict, nxt, saved: Path, ids: list, look: str, style, earlier=()):
+    """Draw a shot's picture once more with the parts that came out the size of a speck drawn large (rule E2), and place
+    it afresh from the shot as it was before placement. Returns ((picture, placement) or None, usage, why it failed)."""
+    from bie.brain import studio_film
+    named = [p for p in (before.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("id") in ids]
+    names = ", ".join(str(p.get("name") or p.get("id")) + (f" ({p['looks']})" if p.get("looks") else "") for p in named) \
+        or ", ".join(ids)
+    note = (f" IMPORTANT: {names} must be drawn large, near the front and plainly visible, filling at least about a "
+            "tenth of the picture: it moves in this shot, and a tiny one cannot be seen moving.")
+    again = saved.with_name(f"{saved.stem}-bada.png")
+    try:
+        done = client.generate_image(studio_film.image_prompt(before, look, style) + note, again)
+        again = again.with_name(done["file"]) if isinstance(done, dict) and done.get("file") else again
+        if not again.exists():
+            raise FileNotFoundError(again.name)
+        trial = copy.deepcopy(before)
+        placed = studio_film.place(client, model, trial, nxt, vision_part(again), earlier)
+    except Exception as exc:                 # the first picture stays; the stop says the redraw failed
+        return None, {}, f"the redraw with it large failed: {str(exc)[:80]}"
+    shot.clear()
+    shot.update(trial)
+    return (again, placed), placed.get("usage") or {}, ""
+
+
 def hearer():
     """faster-whisper's small model as the listener (``uchharan.listen``), or None when this machine has none."""
     try:
@@ -553,6 +591,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
     (out / "films").mkdir(exist_ok=True)
     (out / "questions.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     rows, usage, played = [], {"input_tokens": 0, "output_tokens": 0}, {}
+    made_films = {}                                 # film id -> (film, book lines): a heading's parts checked together
     spoken_words = {"words": {}, "heard": {}, "choice": {}, "listener": None}   # voice step 2: the chapter's own words
     def one(q):
         q = dict(q)
@@ -571,12 +610,15 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                   for x in teacher["lines"] if isinstance(x, dict)]
             q["earlier_film"] = teacher.get("film") if isinstance(teacher.get("film"), dict) else {}
         q["library"] = cupboard(args)
+        section = (q.get("heading") or {}).get("section") or ""
+        q["earlier_parts"] = [(i, m[0]) for i, m in made_films.items() if section and m[2] == section]
         record = studio_film.write(client, model, q, course=args.course, language=args.language,
                                    chapter=plan.get("chapter_title", ""), max_rounds=args.max_rounds, look=getattr(args, "look", "") or None)
         for key in usage:
             usage[key] += record["usage"].get(key, 0)
         film = record.get("film") if isinstance(record.get("film"), dict) else {}
         images, audio, made, files, placed, kept, paths, redrawn, stepped = {}, {}, 0, {}, {}, 0, {}, 0, {}
+        befores = {}                                # each drawn shot as it was before placement, for a later redraw
         shots = film.get("shots") or []
         for number, shot in enumerate(shots):
             if (shot.get("visual") or {}).get("type") in ("photo", "cutaway") and made < MAX_IMAGES_PER_FILM \
@@ -604,6 +646,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                     before = copy.deepcopy(shot)
                     placed[shot.get("id")] = studio_film.place(client, model, shot, nxt, vision_part(saved),
                                                                studio_film.earlier_parts(film, shot, placed))
+                    befores[shot.get("id")] = (before, nxt)
                     for key in usage:
                         usage[key] += int((placed[shot.get("id")].get("usage") or {}).get(key) or 0)
                     # each part in the colour the film gave it (24 November 2026): one redraw, kept only when better
@@ -620,7 +663,13 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                     paths[shot.get("id")] = saved
                     # E2 (Navin, 28 November 2026): a big change of shape, one picture per state, played on the word
                     states = (shot.get("visual") or {}).get("steps") or []
-                    if 3 <= len(states) <= 5 and made + len(states) - 1 <= MAX_IMAGES_PER_FILM:
+                    later = sum(1 for s in shots[number + 1:] if (s.get("visual") or {}).get("type") in ("photo", "cutaway"))
+                    if 3 <= len(states) <= 5 and made + len(states) - 1 + later > MAX_IMAGES_PER_FILM:
+                        record["problems"] = record["problems"] + [
+                            f"{shot.get('id')}: its change of shape plays on one picture; its {len(states) - 1} state "
+                            f"pictures would leave the later shots without a picture (at most {MAX_IMAGES_PER_FILM} "
+                            "pictures a film)"]
+                    elif 3 <= len(states) <= 5:
                         drawn_steps = [image_uri(saved)]
                         for k in range(1, len(states)):
                             step = target.with_name(f"{target.stem}-haal{k}.png")
@@ -651,6 +700,30 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                                                    f"({type(exc).__name__}: {str(exc)[:80]})"]
         # the parts that move, cut out of their pictures (Navin's routeS choice, 23 November 2026)
         layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"])
+        # E2: a part the size of a speck stops the film; first its picture is drawn once more with the part large (job p4,
+        # 30 November 2026: 11.6.3g s2, a lamp at 0.03 % of the picture, stopped the film with no way to mend it)
+        specks, tried, changed = speck_parts(cut_report), {}, set()
+        if specks and hasattr(client, "generate_image"):
+            for sid, ids in specks.items():
+                shot = next((s for s in shots if s.get("id") == sid), None)
+                if shot is None or sid not in befores or len(tried) >= MAX_SPECK_REDRAWS or made >= MAX_IMAGES_PER_FILM:
+                    continue
+                before, nxt = befores[sid]
+                got, more, failed = enlarge(client, model, shot, before, nxt, paths[sid], ids, film.get("look", ""),
+                                            getattr(args, "look", "") or None, studio_film.earlier_parts(film, shot, placed))
+                made += 1
+                tried[sid] = failed or "drawn again with it large, still a speck"
+                for key in usage:
+                    usage[key] += int(more.get(key) or 0)
+                if got:
+                    paths[sid], placed[sid] = got
+                    images[sid], files[sid] = image_uri(paths[sid]), paths[sid].name
+                    changed.add(sid)
+            if changed:
+                layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"])
+                cut_report["stops"] = [f"{stop} ({tried[stop.split(':', 1)[0]]})" if stop.split(":", 1)[0] in tried else stop
+                                       for stop in cut_report.get("stops", [])]
+            cut_report["speck_redraws"] = {sid: sid not in speck_parts(cut_report) for sid in tried}
         record["problems"] = cut_report.get("stops", []) + record["problems"] + cut_report["problems"]
         images.update({sid: image_uri(path) for sid, path in plates.items()})
         # a shot that needs a picture and has none plays as a black screen with its labels: said first, by name
@@ -662,6 +735,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
         (out / "films" / f"{q['id']}.html").write_text(studio_film.html(data, template), encoding="utf-8")
         played[q["id"]] = data
         covered = studio_film.coverage(film, q)
+        made_films[q["id"]] = (film, q.get("book_lines") or [], section)
         (out / "films" / f"{q['id']}.json").write_text(json.dumps({"film": film, "problems": record["problems"],
                                                                    "rounds": record["rounds"], "images": files,
                                                                    "book_lines": q.get("book_lines") or [],
@@ -699,6 +773,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                          "beyond": 0, "points_moved": 0, "teacher_lines": 0, "kept_pictures": 0, "colour_redraws": 0,
                          "not_in_picture": [],
                          "failed": True})
+    heading_book_lines(questions, made_films, rows, out)
     whole = whole_films(questions, played, rows, out, template)
     lines = ["# Filmein", "", f"Awaaz: {summary['voice']}", ""]
     for row in whole:
@@ -715,6 +790,33 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
     (out / "FILMS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     summary.update(films=rows, whole_films=whole, usage=usage, model=model,
                    status="ok" if rows and not any(r["problems"] for r in rows) else ("needs_fix" if any(not r.get("failed") for r in rows) else "failed"))
+
+
+def heading_book_lines(questions: list, made: dict, rows: list, out: Path) -> None:
+    """A heading cut into parts is checked as one film for its book lines: a line one part leaves untaught counts as
+    taught when another part of the same heading teaches it (``studio_film.heading_lines``); the part's row and record
+    then name where (``taught_in_other_part``) instead of a problem."""
+    from bie.brain import studio_film
+    groups = {}
+    for q in questions:
+        heading = q.get("heading") or {}
+        if (heading.get("films") or 1) > 1 and q.get("id") in made:
+            groups.setdefault(heading.get("section") or "", []).append(q["id"])
+    by_id = {r.get("qid"): r for r in rows}
+    for ids in groups.values():
+        parts = [(i, made[i][0], made[i][1]) for i in ids]
+        for qid, found in studio_film.heading_lines(parts).items():
+            row = by_id[qid]
+            gone = {f"book line B{f['line']} is not taught: " for f in found}
+            row["problems"] = [p for p in row["problems"] if not any(str(p).startswith(g) for g in gone)]
+            row["taught_in_other_part"] = found
+            taught, total = (int(x) for x in row["book_lines"].split("/"))
+            row["book_lines"] = f"{min(total, taught + len(found))}/{total}"
+            path = out / "films" / f"{qid}.json"
+            if path.exists():
+                record = json.loads(path.read_text(encoding="utf-8"))
+                record.update(problems=row["problems"], taught_in_other_part=found)
+                path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def whole_films(questions: list, played: dict, rows: list, out: Path, template: str) -> list:

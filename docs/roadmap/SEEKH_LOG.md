@@ -3696,3 +3696,23 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   changes 5 words (two variant spellings) and no Hindi word; a first version ate the danda (।) after a word, fixed.
   IndicF5 (Claude's test): likeness 0.96 against his own 0.975, words heard 81 % against 77 % for BIE's voice, about
   24 to 60 times slower than real time on this CPU; digits must reach it in words.
+## Entry · the first real 11.6.3 film of the film build (job p4, film build part 4)
+
+- **Run:** `p4-photosynthesis-1163-film-build`, stage films, heading 11.6.3 from BIE's own script (job k2), maker Codex
+  `gpt-6.1-sol` on the ChatGPT plan, images through the plan, voice Kokoro; ₹0; plan usage 0 % → 2 %; 230.7 minutes;
+  1,226,651 tokens in and 399,510 out.
+- **Taught:** 7 parts, 49 shots, 50 pictures, 287 of 287 lines voiced, rounds 3/5/4/4/4/3/3 (one part, b, used all 5);
+  status needs_fix with 6 problems: three black shots in part f (no picture: the 12-picture limit was used by 5 state
+  pictures first), one book line in part b that part a teaches (5 rounds spent on it), one speck-sized part (a lamp,
+  0.03 % of the picture) in part g, one part not found (sacs, on a black shot). Played shot by shot in Chromium: no page
+  errors, 46 of 49 shots with a picture.
+- **Changed in BIE (IMPLEMENTED):** state pictures only when every later shot keeps its picture, and
+  `MAX_IMAGES_PER_FILM` 12 → 16; a heading's parts count as one film for their book lines (`taught_elsewhere`,
+  `heading_lines`, `question.earlier_parts` in `book_problems`, `heading_book_lines` and `taught_in_other_part` in the
+  record); a speck-sized part's picture is drawn once more with the part large and cut afresh before rule E2 stops the
+  film (`speck_parts`, `enlarge`, `MAX_SPECK_REDRAWS` 2, the record's `parts.speck_redraws`).
+- **Measured:** 7 new tests (412 in the 11 studio suites pass). On p4's own films: the heading check finds B2 taught in
+  part a ("Mitchell ke is samjhaane wale vichaar ko chemiosmotic hypothesis kehte hain") and nothing else untaught; with
+  the new picture rule part f would draw its 10 shots and 5 state pictures within 16. Expected on the next run: no black
+  shot, part b in fewer rounds, part g's lamp drawn large; the next 11.6.3 run measures it.
+
