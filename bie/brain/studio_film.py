@@ -150,6 +150,7 @@ SENTENCE = _obj({
     "step": I,
     "count": _obj({"x": N, "y": N, "groups": BEADS, "then": BEADS}),
     "teaches": _arr(I), "beyond": S, "part": {"type": "string", "enum": list(PARTS)},
+    "real_time": S,
 })
 SCHEMA = _obj({
     "title": S, "look": S,
@@ -160,6 +161,9 @@ SCHEMA = _obj({
         "dive": _obj({"x": N, "y": N}),
         "place": S,
         "aside": B,
+        "split": _obj({"left": S, "right": S}),
+        "table": _arr(_obj({"left": S, "right": S})),
+        "figure": _obj({"svg": S, "title": S}),
         "sentences": _arr(SENTENCE),
     })),
 })
@@ -373,6 +377,23 @@ with a process written inside a box instead of happening on screen):
   effects can also be spin (a turning rotor, such as the central stalk of ATP synthase; the box is where it turns).
   Use [] when nothing moves in that sentence. EVERY shot moves in at least one sentence, and in a long film at least half
   of all sentences move (moves, grows, fuses, reacts or cycles).
+- TWO THINGS COMPARED (Navin, 29 November 2026, rule N6): when the line compares two things (cyclic and non-cyclic,
+  C3 and C4 plants), the shot's one picture is split down the middle: its image_prompt draws the left half and the right
+  half in the same frame, scale, angle and colours, one thing in each; split.left and split.right name them as the line
+  does (both "" on every other shot). Each difference the line names is pinned on both halves in that line (the same
+  part, once on the left at x below 50 and once on the right at x above 50), and BIE lights both together. table lists
+  the differences said in the shot, a few words per side (at most 6 rows; [] on every other shot); BIE shows it at the
+  shot's end for the recap and the notes.
+- THE BOOK'S FIGURE (Navin, 29 November 2026, rule N5): where the script walks the book's figure or recaps it, the
+  shot may carry figure.svg: BIE's own clean 2D drawing of that figure in the book's layout with its labels (an SVG
+  like a diagram: viewBox, shapes with ids, short labels), and figure.title (such as "Figure 11.7"). BIE shows it in a
+  panel on the right for that shot, so the photo leaves its right third clear; a part the line names lights in the
+  panel too (its id in focus). No line speaks about the panel. figure.svg is "" on every other shot.
+- THE REAL TIME (Navin, 29 November 2026, rule N8): when a line shows a process far slower or faster than it really
+  happens (an electron's leap shown over seconds, a plant's growth over weeks shown in a minute), real_time is the real
+  time in a few Hinglish words ("1 second ka hazaarvan hissa", "kai hafte"), only when the real time is known and the gap
+  could mislead; "" otherwise and on most lines. BIE shows it in a small corner mark ("Asli mein: ..."); the line's
+  words stay as they are.
 - At most 3 pins per sentence and at most {picture_pins} on a picture overall; labels of 1 to 3 words; two pins of one sentence are
   at least {pin_gap} percent apart (a part inside another, such as the lumen inside a thylakoid, is pinned in its own
   inner space). The picture names what the voice names, as it is said (Navin, 24 November 2026: "labelling itni use karo
@@ -831,6 +852,8 @@ def problems(film, question: dict) -> list:
             ids = svg_ids(visual.get("svg") or "")
         else:
             out.append(f"{sid}: visual.type must be photo, cutaway or diagram")
+        if ((shot.get("figure") or {}).get("svg") or "").strip():          # N5: the book figure's parts light by id too
+            ids = ids | svg_ids(shot["figure"]["svg"])
         dive = shot.get("dive") or {"x": -1, "y": -1}
         if not (dive.get("x") == -1 and dive.get("y") == -1) and not (0 <= float(dive.get("x", -5)) <= 100
                                                                     and 0 <= float(dive.get("y", -5)) <= 100):
@@ -925,7 +948,7 @@ def problems(film, question: dict) -> list:
     if missing_points:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
-            + overlay_problems(film) + _aatma_problems(film)
+            + overlay_problems(film) + _aatma_problems(film) + time_problems(film) + compare_problems(film)
             + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film) if scripted else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
@@ -2081,6 +2104,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "reacts": timed(sentence.get("reacts") or [], text, clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "cycles": sentence.get("cycles") or [],
                               "step": _int(sentence.get("step")), "count": sentence.get("count") or {},
+                              "real_time": str(sentence.get("real_time") or ""),
                               "acts": act_times([{"part": a.get("part"), "do": a.get("do"), "toward": a.get("toward") or [],
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or ""}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
@@ -2106,7 +2130,11 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       # "thoda hilti lage na jaise ek living organism ke andar cells wagarh aise hilti hai")
                       "alive": visual.get("type") == "cutaway",
                       "svg": visual.get("svg", "") if visual.get("type") == "diagram" else "", "sentences": sentences,
-                      "parts": layers})
+                      "parts": layers,
+                      # N6 and N5 (29 November 2026): two things side by side, and the book's figure in a panel
+                      "split": dict(shot.get("split") or {}) if (shot.get("split") or {}).get("left") else None,
+                      "table": list(shot.get("table") or []),
+                      "figure": dict(shot.get("figure") or {}) if ((shot.get("figure") or {}).get("svg") or "").strip() else None})
     return finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
                               "kit": kit_for(shots)})
@@ -2386,6 +2414,59 @@ def light_track(sentence: dict, layers: list) -> tuple:
     return lights[:8], False
 
 
+# a line that says a time span brings its own corner mark (N8): "ek second ke hazaarven hisse mein", "kai hafte"
+TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|bees|sau|hazaar|lakh|karod|kuch|kai|aadha|aadhe)"
+                       r"\s+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
+                       r"hafton|mahina|mahine|mahinon|saal|saalon|varsh|millisecond|milliseconds|microsecond|nanosecond|"
+                       r"picosecond)\w*(?:\s+(?:ke|ka|ki)\s+\w+\s+hisse)?")
+
+
+def time_mark(sentence: dict) -> str:
+    """The corner mark of a line (N8): the director's real_time, else the time span the line itself says; "" else."""
+    given = str(sentence.get("real_time") or "").strip()
+    if given:
+        return given[:60]
+    found = TIME_SAID.search(sentence.get("text") or sentence.get("roman") or "")
+    return found.group(0).strip() if found else ""
+
+
+def compare_problems(film: dict) -> list:
+    """N6 and N5: a split names both halves and draws them; its table is short and only on a split shot; a figure panel is a
+    real SVG drawing."""
+    out = []
+    for number, shot in enumerate(film.get("shots") or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        split = shot.get("split") or {}
+        left, right = str(split.get("left") or "").strip(), str(split.get("right") or "").strip()
+        if bool(left) != bool(right):
+            out.append(f"{sid}: a split names both halves (split.left and split.right), or neither")
+        if left and right:
+            prompt = (shot.get("visual") or {}).get("image_prompt") or ""
+            if not (re.search(r"(?i)\bleft\b", prompt) and re.search(r"(?i)\bright\b", prompt)):
+                out.append(f"{sid}: a split shot's image_prompt draws the left half ({left}) and the right half ({right}) in the "
+                           "same frame")
+        table = shot.get("table") or []
+        if table and not (left and right):
+            out.append(f"{sid}: a table of differences belongs to a split shot")
+        if len(table) > 6 or any(len(str(r.get("left") or "")) > 48 or len(str(r.get("right") or "")) > 48 for r in table):
+            out.append(f"{sid}: a table has at most 6 rows of a few words per side")
+        figure = (shot.get("figure") or {}).get("svg") or ""
+        if figure.strip():
+            out += [f"{sid} figure: {p}" for p in svg_problems(figure)]
+    return out
+
+
+def time_problems(film: dict) -> list:
+    """A real_time is a short time span (a number or a time word), never a sentence (N8)."""
+    out = []
+    for where, shot, sentence in _sentences(film):
+        given = str(sentence.get("real_time") or "").strip()
+        if given and (len(given) > 48 or not re.search(r"\d|second|minute|ghant|din|haft|mahin|saal|varsh|hissa", given, re.I)):
+            out.append(f"{where}: real_time is a short time span such as \"1 second ka hazaarvan hissa\" or \"kai hafte\" "
+                       "(at most 48 characters), or \"\"")
+    return out
+
+
 def finish_for_player(data: dict) -> dict:
     """The decided rules of 29 November 2026 laid on a film's player data (a new film's, or an old film's re-wrapped):
     the camera turns at most SOFT outside a dive (F1); each line's light track, or the whole picture and no light for two
@@ -2403,6 +2484,10 @@ def finish_for_player(data: dict) -> dict:
             t["track"] = [dict(c, scale=round(max(1.0, min(SOFT, float(c.get("scale") or 1))), 2)) for c in t.get("track") or []]
             lights, wide = light_track(t, layers)
             t["lights"] = lights
+            if (shot.get("split") or {}).get("left"):          # N6: what the line names lights on both halves together
+                both = [{"x": float(p["x"]), "y": float(p["y"])} for p in t.get("pins") or [] if "x" in p and "y" in p]
+                if both:
+                    t["both"], t["lights"], wide = both[:6], [], False
             if wide:
                 t["zoom"] = {"x": 50.0, "y": 50.0, "scale": 1.0}
                 t["track"] = [c for c in t["track"] if float(c.get("scale") or 1) <= 1.0]
@@ -2416,6 +2501,9 @@ def finish_for_player(data: dict) -> dict:
                     move["ls"] = short
             if think_question(t.get("text") or ""):
                 t["think"] = True
+            when = time_mark(t)
+            if when:
+                t["when"] = when
             lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
                               "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))
     for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
