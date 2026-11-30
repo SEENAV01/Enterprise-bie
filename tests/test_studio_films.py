@@ -1120,7 +1120,7 @@ class TwoFilmsOf1163b(unittest.TestCase):
         made["shots"][0]["visual"]["image_prompt"] = "a membrane; the upper centre is left clear"
         self.assertEqual(studio_film.overlay_problems(made), [])
         text = studio_film.messages(QUESTION, course="Geography", language="Hinglish")[0]["content"]
-        self.assertIn("checklist, a panel or", text)
+        self.assertIn("checklist, a panel, an", text)        # D6 (29 November 2026) adds insets and small pictures
 
 
 class LookWordsAndLabelGaps(unittest.TestCase):
@@ -2245,3 +2245,72 @@ class FilmRulesOf29November(unittest.TestCase):
         self.assertTrue(all("lights" in t for s in data["shots"] for t in s["sentences"]))
         with self.assertRaises(ValueError):
             studio_rewrap.film_data("<html>no film</html>")
+
+
+class DirectorRulesOf29November(unittest.TestCase):
+    """Film build part 2 (Navin, 29 November 2026): rules A5, E8, E5 and D6 in the director's instructions and checks."""
+
+    def test_a_script_film_has_no_count_of_lines_per_picture(self):
+        made = film()
+        long_shot = made["shots"][0]
+        long_shot["sentences"] = [sentence(f"Yeh Ghat ki deewar ka hissa {n} hai aur hawa yahan chadhti hai.",
+                                           "यह घाट की दीवार का हिस्सा है और हवा यहाँ चढ़ती है।", ["Ghat"], moves=[CLOUDS])
+                                  for n in range(14)]
+        plain = " | ".join(studio_film.problems(made, QUESTION))
+        self.assertIn("14 sentences; write 2 to 6", plain)
+        self.assertIn("characters of narration", plain)
+        scripted = " | ".join(studio_film.problems(made, dict(QUESTION, script_lines=True, teacher_lines=[{"roman": "x"}])))
+        self.assertNotIn("sentences; write 2 to", scripted)
+        self.assertNotIn("characters of narration", scripted)
+
+    def test_a_script_film_moves_only_where_its_line_moves(self):
+        made = film()
+        for shot in made["shots"]:
+            for s in shot["sentences"]:
+                s["moves"], s["grows"], s["fuses"] = [], [], []
+        self.assertIn("nothing moves in", " | ".join(studio_film.problems(made, QUESTION)))
+        scripted = " | ".join(studio_film.problems(made, dict(QUESTION, script_lines=True, teacher_lines=[{"roman": "x"}])))
+        self.assertNotIn("nothing moves in", scripted)
+
+    def test_every_line_brings_something_new_on_its_picture(self):
+        made = film()
+        shot = made["shots"][0]
+        shot["sentences"] = [sentence("Yeh Ghat ki deewar hai.", "यह घाट की दीवार है।", ["Ghat"]),
+                             sentence("Isliye baarish yahin hoti hai.", "इसलिए बारिश यहीं होती है।"),
+                             sentence("Yeh Ghat bahut ooncha hai.", "यह घाट बहुत ऊँचा है।")]
+        for s in shot["sentences"][1:]:
+            s["arrows"] = []
+        found = studio_film.still_line_problems(made)
+        self.assertEqual(len([x for x in found if x.startswith("s1 ")]), 1)              # line 3 names the pinned Ghat
+        self.assertIn("s1 sentence 2: nothing new on the picture", found[0])
+        shot["sentences"][1]["zoom"] = {"x": 30, "y": 40, "scale": 1.1}                  # a camera turn is something new
+        self.assertEqual([x for x in studio_film.still_line_problems(made) if x.startswith("s1 ")], [])
+
+    def test_a_move_starts_on_the_word_the_line_uses_for_it(self):
+        # F-4: "e-" is said "electron", a drop is said "paani"; both started with their line before
+        line = "Pehle electron aage badhta hai, phir paani girta hai."
+        said = studio_film.word_times({"pins": [], "moves": [{"what": "e-", "label": "", "points": [[10, 10], [50, 50]]},
+                                                             {"what": "drop", "label": "", "points": [[10, 10], [50, 50]]}]},
+                                      line, 6.0)
+        first, second = (m["at"] for m in said["moves"])
+        self.assertLess(first, second)
+        self.assertGreater(second, 2.0)
+
+    def test_a_move_the_line_does_not_speak_of_is_found(self):
+        made = film()
+        shot = made["shots"][0]
+        h = {"what": "H+", "colour": "gold", "label": "", "points": [[10, 60], [60, 40]], "count": 3, "ms": 2000, "loop": False}
+        shot["sentences"] = [sentence("Is jagah ko intermembrane space kehte hain.", "इस जगह को इंटरमेम्ब्रेन स्पेस कहते हैं।",
+                                      ["intermembrane space"], moves=[h]),
+                             sentence("Woh seedhe lumen mein hi chhoot jaate hain.", "वो सीधे ल्यूमेन में ही छूट जाते हैं।",
+                                      moves=[h])]
+        found = studio_film.unspoken_move_problems(made)
+        self.assertEqual([x for x in found if x.startswith("s1 ")],
+                         ["s1 sentence 1: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the "
+                          "move: the light, labels and camera keep the picture alive"])
+
+    def test_the_director_is_told_the_rules(self):
+        part = studio_film.SCRIPT_PART
+        for needed in ("rule A5", "EVERY LINE BRINGS SOMETHING NEW", "rule E8", "rule E5"):
+            self.assertIn(needed, part)
+        self.assertIn("rule D6", studio_film.INSTRUCTIONS)

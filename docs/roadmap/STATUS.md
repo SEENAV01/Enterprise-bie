@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (film build part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -978,6 +978,16 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    light, the 51 lines that went past 1.1x now stay at most 1.1x, 11 questions wait 2 s and 3 think questions 3 s with
    the clock; no page errors in a phone held sideways or a tablet in full screen. Not in part 1: the English lines need
    the English dub of the 11.6.3 films (VM job, ₹0); N5, N6 and N8 need the maker's data and come with part 2.
+   **Part 2a built (30 November; IMPLEMENTED):** a film made from the chapter's script has no count of lines or
+   characters per picture (A5): a picture stays while the script speaks of its place, and `still_line_problems` asks
+   that every line brings something new on it (a label, a move, a part's act, a camera turn, or a part already on the
+   picture that the line names, which the light then finds); things move only where the line speaks of moving (E8: the
+   every-shot-moves and half-the-lines-move checks are off for script films), one event per line (E5), and the image
+   model never paints an inset or a small picture (D6); `unspoken_move_problems` finds a move whose line neither names
+   it nor speaks of moving (E8), and a move starts on the word the line uses for it (F-4, `MOVER_WORDS`: "e-" is said
+   "electron", a drop "paani"). On the old 11.6.3 films (209 lines, 168 moves): 2 still lines, 7 moves no line speaks of,
+   and untimed moves 29 → 21 (the 21 are lines with no word for the thing; 7 of them are the E8 finds, the rest say it
+   with a pronoun or a verb). Next in part 2: E1 (a path ends at the part the line names), E6, E4, N5, N6, N8.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

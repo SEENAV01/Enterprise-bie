@@ -321,8 +321,9 @@ with a process written inside a box instead of happening on screen):
   A photo shows the real thing where it is, at its real size, in natural light (a real dam and its turbine, never a
   teaching model, a toy or a glossy render of them).
   No picture draws loose molecules, ions or a crowd of them (BIE moves a few over it): never "proton population",
-  "dense H⁺" or "many tokens"; write that the space is left clear. Nor does a picture draw a checklist, a panel or
-  empty boxes for what BIE draws over it (counts, lists, labels): leave that space clear too.
+  "dense H⁺" or "many tokens"; write that the space is left clear. Nor does a picture draw a checklist, a panel, an
+  inset, a small picture inside the picture or empty boxes for what BIE draws over it (counts, lists, labels, insets):
+  leave that space clear too; BIE lays an inset over the picture when one is needed (rule D6, 29 November 2026).
   visual.type "diagram": you draw it as one SVG illustration in the style of BIE's Pollen Lab (a calm background colour,
   gradients and soft shading, rounded natural shapes, depth, short labels with leader lines; at least one gradient and at
   least 12 drawn shapes; viewBox; no script, no images, no style element; give every part you will light up an id);
@@ -594,6 +595,15 @@ opener ("Iska seedha sa jawab hai ..."), no question opener ("Ab sawaal uthta ha
 no invitation, no bridge between shots, no question of your own and no recap of your own: the film opens on the
 script's first line and ends on its last. The rules above on the opening question, openers, invitations, bridges and the
 closing recap are for films without a script; here the script's own lines do that work.
+A PICTURE STAYS AS LONG AS ITS PLACE IS TALKED ABOUT (Navin, 29 November 2026, rule A5: "agar script ki baat ek tasveer se
+ho rahi hai puri to mai jabardasti beech mein kyu tasveer badlun"): there is no count of lines or characters per picture;
+a picture stays while the script speaks of the same place or mechanism, and a new picture comes only when the script
+moves to a new place, a closer look or its own everyday picture. EVERY LINE BRINGS SOMETHING NEW on it, only what the
+line says: a label, a move, an act of a part, a camera turn (zoom), or a part it names, which BIE lights. THINGS MOVE ONLY
+WHEN THE LINE SPEAKS OF MOVING OR CHANGING (rule E8): a line that explains, names or compares keeps the picture alive with
+labels, the light and the camera, never with a move it does not speak of; the rules above that every shot and half of
+the sentences move are for films without a script. ONE EVENT PER LINE (rule E5): a line shows the one event it tells,
+with every molecule of it, and never two separate events at once.
 Where the script asks, the film asks. The screen shows what each line says while it is said (Navin, 26 November 2026: "jo script keh rahi hai wo hi visuals ke
 madhyam se samajh mein aaye"): the picture, its pins and its motion follow the line, and nothing is shown that the line
 does not speak of. A NOTE under a line is the script's instruction for the screen (the point's kind and what the screen
@@ -802,6 +812,7 @@ def problems(film, question: dict) -> list:
     if not low <= len(shots) <= high:
         out.append(f"there are {len(shots)} shots; this {length} film needs {low} to {high}")
     covered, moving_shots, diagrams, cuts, moving, total = set(), set(), 0, 0, 0, 0
+    scripted = bool(question.get("script_lines"))
     for number, shot in enumerate(shots, 1):
         sid = shot.get("id") or f"shot {number}"
         covered.update(shot.get("covers") or [])
@@ -830,7 +841,9 @@ def problems(film, question: dict) -> list:
         sentences = shot.get("sentences") or []
         stepped = stepped_shot(shot)
         most = STEP_SHOT_SENTENCES if stepped else 6
-        if not 2 <= len(sentences) <= most:
+        if scripted and not sentences:
+            out.append(f"{sid}: no sentences")
+        elif not scripted and not 2 <= len(sentences) <= most:
             out.append(f"{sid}: {len(sentences)} sentences; write 2 to {most}")
         labels = set()
         for k, sentence in enumerate(sentences, 1):
@@ -883,15 +896,15 @@ def problems(film, question: dict) -> list:
             out.append(f"{sid}: {len(labels)} different pins on one picture; at most {PICTURE_PINS}")
         chars = sum(len((sentence.get("roman") or "").strip()) for sentence in sentences)
         most_chars = STEP_SHOT_CHARS if stepped else MAX_SHOT_CHARS
-        if chars > most_chars:
+        if chars > most_chars and not scripted:            # A5: a script film has no count per picture
             out.append(f"{sid}: {chars} characters of narration (about {chars * 0.078:.0f} seconds) on one picture; at most "
                        f"{most_chars}: split it into two shots, the second a closer look")
     still = [shot.get("id") or f"shot {n}" for n, shot in enumerate(shots, 1)
              if (shot.get("id") or f"shot {n}") not in moving_shots]
-    if shots and still:
+    if shots and still and not scripted:                   # E8: a script film moves only where its line moves
         out.append(f"nothing moves in {', '.join(still)}: every shot shows its process happening (moves, grows, fuses, "
                    "reacts or cycles); show what travels travelling")
-    if length == "long" and total and moving * 2 < total:
+    if length == "long" and total and moving * 2 < total and not scripted:
         out.append(f"only {moving} of {total} sentences move; in a long film at least half move (a still picture with a "
                    "voice over it is a slide)")
     if cuts > 1:
@@ -910,10 +923,67 @@ def problems(film, question: dict) -> list:
     if missing_points:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
-            + overlay_problems(film) + _aatma_problems(film))
+            + overlay_problems(film) + _aatma_problems(film)
+            + (still_line_problems(film) + unspoken_move_problems(film) if scripted else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
+
+
+SHOWS = ("pins", "arrows", "moves", "grows", "fuses", "reacts", "cycles", "acts", "effects", "focus")
+# a line that speaks of moving or changing, in Hinglish or English (rule E8)
+MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)|aa(?:ta|te|ti|ya|ye|kar|yega)|pahunch\w*|chal\w*|"
+                          r"daud\w*|bah\w*|ghoom\w*|laut\w*|nikal\w*|chhod\w*|chhoot\w*|utha\w*|tair\w*|fail\w*|phail\w*|gir\w*|"
+                          r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
+                          r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
+                          r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*)\b")
+
+
+def unspoken_move_problems(film: dict) -> list:
+    """Rule E8 (Navin, 29 November 2026): things move only when the line speaks of moving or changing. A move whose thing
+    the line never names, in a line with no word of moving, is a move the line does not speak of; the director removes it
+    (the light, labels and camera keep the picture alive). A script film cannot change its line (B8)."""
+    out = []
+    for where, shot, sentence in _sentences(film):
+        roman = sentence.get("roman") or ""
+        if MOVING_WORDS.search(roman):
+            continue
+        for move in word_times(sentence, roman, 6.0)["moves"]:
+            if move.get("at") is None:
+                out.append(f"{where}: {move.get('what') or 'a thing'} moves but the line neither names it nor speaks of moving "
+                           "(rule E8); remove the move: the light, labels and camera keep the picture alive")
+    return out
+
+
+
+
+
+def still_line_problems(film: dict) -> list:
+    """Rule A5 (Navin, 29 November 2026): a picture may stay for many lines, so every line brings something new on it: a
+    label, an arrow, a move, a part's act, an effect, a count, a camera turn, or a part already on the picture that the
+    line names (BIE lights it). A line that brings none of these leaves the learner looking at the same still picture."""
+    out = []
+    for number, shot in enumerate(film.get("shots") or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        names, last_zoom = set(), None
+        for part in (shot.get("visual") or {}).get("parts") or []:
+            names |= _tokens(part.get("name"))
+        for k, sentence in enumerate(shot.get("sentences") or [], 1):
+            spoken = _tokens(sentence.get("roman")) | _tokens(sentence.get("voice"))
+            zoom = sentence.get("zoom") or {}
+            here = (round(float(zoom.get("x", 50)), 1), round(float(zoom.get("y", 50)), 1), round(float(zoom.get("scale", 1)), 2))
+            new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
+                   or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
+            if k > 1 and not new:
+                out.append(f"{sid} sentence {k}: nothing new on the picture while it is said; give it what the line speaks of "
+                           "(a label, a move, a part's act, a camera turn) or let it name a part already on the picture, "
+                           "which BIE lights")
+            for pin in sentence.get("pins") or []:
+                names |= _tokens(pin.get("label"))
+            for move in sentence.get("moves") or []:
+                names |= _tokens(move.get("label"))
+            last_zoom = here
+    return out
 
 
 # --- Navin, 24 November 2026, on r3 of 11.6.3b (the hybrid look passed): questions said as questions and shown on the
@@ -2331,6 +2401,16 @@ def said_at(names: list, roman: str, seconds: float) -> float | None:
     return round(max(0.3, min(min(found) / len(low) * seconds - 0.2, seconds - 1.5)), 2)
 
 
+# the words a line uses for a thing that moves (rule F-4, 29 November 2026: a move without its word started with its line;
+# 29 of the 168 moves of the 11.6.3 films had no word: "e-" was never found in "electron", a drop never in "paani")
+MOVER_WORDS = {"e-": ["electron"], "H+": ["proton", "hydrogen ion", "H+"], "H2O": ["paani", "pani", "water", "H2O"],
+               "O2": ["oxygen", "O2"], "CO2": ["CO2", "carbon dioxide"], "Pi": ["phosphate", "Pi"],
+               "NADP+": ["NADP"], "glucose": ["glucose", "sugar", "shakkar"], "G3P": ["G3P", "triose", "sugar"],
+               "drop": ["paani", "pani", "boond", "water", "jal"], "spark": ["bijli", "energy", "urja", "current", "turbine"],
+               "light": ["roshni", "light", "photon", "prakash", "dhoop"], "pollen": ["pollen", "paraag"],
+               "cell": ["cell", "koshika"]}
+
+
 def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     """Each pin and each move of a sentence starts as the voice says its name (``at``, seconds); one the line never
     names keeps the player's own start."""
@@ -2344,7 +2424,8 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     for move in sentence.get("moves") or []:
         move = dict(move)
         what = str(move.get("what") or "")
-        at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what], roman, seconds)
+        at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what]
+                     + MOVER_WORDS.get(what, []), roman, seconds)
         if at is not None:
             move["at"] = at
         moves.append(move)

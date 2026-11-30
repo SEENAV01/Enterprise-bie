@@ -3568,3 +3568,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Correction (same day):** the first report gave only the Roman-script numbers as if they were the films'. Navin
   heard that the "before" samples did not sound like BIE's films: films speak the maker's Devanagari `voice` field.
   Lesson: measure a change on the input the product really uses.
+## Entry · the director without counts (film build part 2a)
+
+- **Taught by:** Navin's film rules of 29 November 2026 on Claude's demos: A5 ("ginti se kya karna agar script ki baat
+  ek tasveer se ho rahi hai puri to mai jabardasti beech mein kyu tasveer badlun"), E8, E5 and D6.
+- **Changed in BIE:** `studio_film.SCRIPT_PART` tells the director of a script film that a picture stays while its place
+  is spoken of, that every line brings something new on it, that things move only where the line speaks of moving and
+  one event per line; `INSTRUCTIONS` forbids a painted inset or small picture (D6). `problems` no longer counts sentences
+  or characters per shot, nor asks every shot and half the lines to move, in a script film; `still_line_problems` (new)
+  asks for something new on every line of a script film; `unspoken_move_problems` (new) finds a move its line neither
+  names nor speaks of (E8); `MOVER_WORDS` starts a move on the word the line uses for it (F-4).
+- **Measured:** on the old 11.6.3 films (6 parts, 209 lines, 168 moves): 2 lines with nothing new; 7 moves no line
+  speaks of; untimed moves 29 → 21. The counting checks it lifts found 0 problems there (those films were cut to fit
+  them). 1,208 tests pass in the suites near the film maker (6 new), the passed outputs included. Quality and first-try
+  pass rate are measured on the next real film (part 4).
