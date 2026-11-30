@@ -3535,3 +3535,14 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   before, no line had a light of its own and 51 lines went past 1.1x; after, 166 lines have a light that follows the
   voice and none passes 1.1x; 11 questions wait 2 s, 3 think questions 3 s with the clock. No AI call, ₹0. Quality and
   first-try pass rate are measured on the next real film (part 4), against 11.6.3's earlier film.
+
+## Entry · the book's units read whole (job k2's 11.10.2)
+
+- **Taught by:** job k2 (29 November), the whole Chapter 11 script: 11.10.2 was held for one problem, "the book writes
+  lL⁻ (p020-i4) and no line says it", while every line said µlL⁻¹ and opened it ("microlitre per litre, yaani har ek litre
+  hawa mein kitne microlitre CO₂"). The writer named the cause in its reply: the check's name pattern stopped at µ and at
+  the superscript ¹ (U+00B9; ¹ ² ³ sit outside ⁰-⁹, U+2070-2079, in Unicode).
+- **Changed in BIE:** `studio_script.NAME` starts a name at µ and reads ¹ ² ³ as part of it; a test holds it.
+- **Measured:** on k2's own script and chapter map, the "no line says them" check before: 1 heading held (11.10.2,
+  "lL⁻"); after: 0, and no other heading's result changes. 289 tests pass in the suites that use the check (1 new), the
+  passed outputs included. No AI call, ₹0.

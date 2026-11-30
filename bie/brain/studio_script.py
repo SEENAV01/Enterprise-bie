@@ -181,7 +181,9 @@ GLOSS = re.compile(r"yaani|yani|matlab|kehte|kehlata|kehlati|kehlate|kehlaata|ke
                                                                                                       # word it opens
 # a name the book writes as a short form or a formula (ATP, ETS, P680, CF₀, NADP⁺, ½O₂, Pᵢ): the learner meets it in the
 # book and in its figures, so the script says it (Claude's first 11.6.3 script never said ETS, P680, P700, B6f or ½O₂)
-NAME = re.compile(r"½?[A-Za-z][A-Za-z0-9₀-₉⁰-⁹⁺⁻ᵢ]*")
+# a short form or formula as the book writes it; µ starts a unit (µlL⁻¹) and the superscripts ¹ ² ³ are their own letters
+# (U+00B9, U+00B2, U+00B3), outside ⁰-⁹ (U+2070-2079): job k2's 11.10.2 was held for "lL⁻", read from the book's µlL⁻¹
+NAME = re.compile(r"½?[A-Za-zµμ][A-Za-z0-9₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵢ]*")
 ROMAN = frozenset({"I", "II", "III", "IV", "V", "VI"})
 GENERIC = frozenset("versus between inner outer side sides part parts involves gain movement driven arrangement "
                     "separating embedded basic idea role roles first need needs".split())
