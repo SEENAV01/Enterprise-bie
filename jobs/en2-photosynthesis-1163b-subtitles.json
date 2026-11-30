@@ -1,0 +1,16 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "en2-photosynthesis-1163b-subtitles",
+ "section": "studio",
+ "stage": "dub",
+ "language": "en",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-f1-photosynthesis-1163-claude-script-brain-studio",
+ "source": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-inputs/chapters/ncert-class11-biology-ch11-photosynthesis.pdf",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "maker": "codex",
+ "reviewer": "codex",
+ "max_inr": 1,
+ "max_rounds": 3,
+ "note": "Navin, 29 November 2026 (rule F-1): English subtitles under the Hinglish voice. Job en1's check found three lines of part b keeping Hinglish joining words in labels; PR #252 (merged 30 November) says such a label in the language. This job dubs part b again with that rule, so its subtitles can be rewrapped (tools/studio_rewrap.py --english). Through the ChatGPT plan, Rs 0.",
+ "videos": "h11-6-3b"
+}
