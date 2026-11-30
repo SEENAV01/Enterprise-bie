@@ -3582,3 +3582,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   speaks of; untimed moves 29 → 21. The counting checks it lifts found 0 problems there (those films were cut to fit
   them). 1,208 tests pass in the suites near the film maker (6 new), the passed outputs included. Quality and first-try
   pass rate are measured on the next real film (part 4).
+
+## Entry · a dub label joined by Hinglish words (job en1)
+
+- **Taught by:** job en1 (30 November 2026), BIE's English autodub of the six 11.6.3 films for Navin's English subtitles:
+  three lines of part b and one of part a ended needs_fix after three rounds. The film's label "NADP⁺ se NADPH" counted
+  as technical (it has a short form), so the dub was told to keep it whole, and the English check then refused the "se"
+  it kept: two rules that could not both pass.
+- **Changed in BIE:** `studio_dub.technical` says a label that joins its terms with Hinglish words is not technical: the
+  dub says it in the language and keeps its short forms (they stay in `kept_terms`).
+- **Measured:** on job en1's own answers the check's findings go 4 → 3 (part a's "keep 'ATP nahi'" is gone; part b's
+  three lines keep the "se" the old rule asked for, until part b is dubbed again with the new rule). 53 dub and voice
+  tests pass (1 new). ₹0.
