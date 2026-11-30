@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -897,6 +897,25 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    chose E and C of his voice tests (Claude's tests, his voice changed from the same base); the next test, AI4Bharat's
    IndicF5 (MIT) on his recording, waits for his Hugging Face token; training a small fast engine on a free GPU waits
    for his yes.
+   **IndicF5 tested (30 November, Claude's test, not BIE output; Navin said yes to an unlocked copy of the weights for the
+   test, sha256 checked against two other copies; nothing of his voice in the repo):** AI4Bharat's IndicF5 (MIT; its
+   terms: clone only voices with permission) on his 11.6 s clip, on the CPU of the cloud workspace, the films' own
+   Devanagari voice text, 8 lines of 11.6.3. Likeness to his voice (levelled, resemblyzer): 0.96 (his own recording's
+   other half 0.975; the best earlier change of his voice, E, 0.93; BIE's female voice 0.71). A listener program heard
+   81 % of the words right (BIE's female voice on the same lines 77 %). It cannot read digits (१९६१ came out as noise):
+   its input is BIE's own spoken form (`bolna.line_text`, numbers in words). Speed: about 60 times slower than real time
+   at 32 steps on 2 cores; 16 steps with int8 weights about 24 times (a 4.7 s line in 110 s, heard right). Navin's ear
+   on test 5 (A BIE now, B IndicF5) decides; making it fast enough (a small engine trained on IndicF5's speech of his
+   voice, on a free GPU) waits for his yes, and BIE's own copy of the weights for his Hugging Face sign-in.
+   **Voice step 2 (30 November; IMPLEMENTED):** BIE makes each chapter's own word list itself (Navin: "har chapter se
+   pehale ek ghanta lagega is uchharan list aur uski jaanch mein" — it should not): `uchharan.terms` finds the English
+   and science words of the film's lines that `bolna_shabd.json` lacks; the maker spells each the Indian teacher's way in
+   Devanagari, a best and an other (`uchharan.messages`, checked by `parse`), once per run; the listener (faster-whisper,
+   when the machine has it) hears each in "इसे ... कहते हैं" and keeps the spelling heard closer (`listen`; words heard
+   wrong both ways are named in `films/uchharan.json`); the voice says them that way in Roman lines
+   (`KokoroEngine.words`) and in the Devanagari voice lines, where every spelling that sounds like a listed word is
+   written the chapter's way (`respell`; on the 209 voice lines of the 11.6.3 films it changes थायलाकोइड → थायलाकॉइड and
+   फेरेडॉक्सिन → फ़ेरेडॉक्सिन and nothing else). The same list serves any voice engine.
    Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
    tools) are settled next, so that the Chapter 11 film job comes out top class.
    **Claude's demos of 29 November (learning track, scratch folder only, never in `tests/fixtures/passed_outputs/`):**
@@ -1063,7 +1082,11 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    are as alike as its drawing allows, the demo's "kuchh to fark pada"), within the film's picture budget, and the
    player crosses through them one by one on the line's word (a jump into the shot keeps the state reached).
    `step_problems` keeps the states short and the indexes sound. A part can `stretch` toward a point like a spring and
-   spring back. Part 3 is built (IMPLEMENTED; INTEGRATED when part 4's real film uses it).
+   spring back. Part 3 is built (IMPLEMENTED; INTEGRATED when part 4's real film uses it). PR #253 merged 30 November.
+   **Part 4 queued (30 November):** VM job `p4-photosynthesis-1163-film-build`, one test film of heading 11.6.3 from
+   BIE's own chapter script (job k2), with every rule of parts 1 to 3, BIE's current voice, no cupboard, ₹0.
+   **Job en2 done (30 November):** part b of the 11.6.3 film dubbed into English again with the label rule of #252 ("sab
+   sahi", 28 lines, 2 rounds); with en1's other parts, all 209 lines of the film now carry English subtitles (rewrapped).
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

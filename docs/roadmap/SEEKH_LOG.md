@@ -3686,3 +3686,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** 198 film and parts tests pass (3 new: the checks and data, the films stage drawing 3 pictures for a
   3-state change, the stretch). Rendered with the earlier fist pictures: the crossing works, no page errors; pictures
   of different framing cross with a ghost between them, so the prompt asks for the same framing.
+## Entry · the chapter's own words, and IndicF5 on Navin's voice (voice step 2)
+
+- **Taught by:** Navin, 30 November 2026: clear Hindi and English words with an Indian accent, and no hour of list work
+  per chapter; the IndicF5 test on his voice (his yes to the unlocked copy, for the test).
+- **Changed in BIE:** `bie/brain/uchharan.py` (terms, the maker's spellings, the listener's choice, respell) and
+  `vm_studio.said_words` / `hearer` in the films stage, with `films/uchharan.json` as the record.
+- **Measured:** 5 new tests (255 in the dub, film and parts suites pass). On the 11.6.3 films' 209 voice lines respell
+  changes 5 words (two variant spellings) and no Hindi word; a first version ate the danda (।) after a word, fixed.
+  IndicF5 (Claude's test): likeness 0.96 against his own 0.975, words heard 81 % against 77 % for BIE's voice, about
+  24 to 60 times slower than real time on this CPU; digits must reach it in words.
