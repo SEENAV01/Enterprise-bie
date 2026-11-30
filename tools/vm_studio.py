@@ -502,10 +502,15 @@ def said_words(client, model, film: dict, args, voice, state: dict, usage: dict,
                 folder = Path(tempfile.mkdtemp(prefix="bie-uchharan-"))
 
                 def say(text, folder=folder):
-                    import soundfile as sf
+                    import wave
+                    import numpy as np
                     samples, rate = voice.render(text)
                     path = folder / f"w{len(list(folder.iterdir()))}.wav"
-                    sf.write(str(path), samples, rate)
+                    with wave.open(str(path), "wb") as out_wav:     # the standard library: no soundfile needed
+                        out_wav.setnchannels(1)
+                        out_wav.setsampwidth(2)
+                        out_wav.setframerate(int(rate))
+                        out_wav.writeframes((np.clip(np.asarray(samples, dtype="float32"), -1, 1) * 32767).astype("<i2").tobytes())
                     return path
                 try:
                     state["heard"].update(uchharan.listen(table, say, state["listener"]))
