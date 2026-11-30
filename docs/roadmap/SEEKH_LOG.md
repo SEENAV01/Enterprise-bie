@@ -3561,7 +3561,10 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   seeded for Chapter 11; a chapter's own list can be passed in); `studio_voice` says a statement whole for the Hindi
   Kokoro voice (`parts(..., whole=True)`, breath lengthened inside Kokoro's own silence at marks, `LINE_BREATH`), and says
   "Fd", "e⁻" and µlL⁻¹ by name. English voice and the Indic engines unchanged.
-- **Measured:** 20 lines of the 11.6.3 film (8 picked by kind, 12 at random from the rest), BIE's female Hindi voice:
-  words heard right 34 % → 74 %; stray full stops heard 2 → 0; speech 129 s → 97 s, silence 36 s → 28 s (125 → 165
-  words a minute); making the audio 152 s → 114 s on 2 CPU cores. 1,210 tests pass in the suites near the voice
-  (8 new), the passed outputs included. No AI call, ₹0.
+- **Measured:** 20 lines of the 11.6.3 film (8 picked by kind, 12 at random from the rest), BIE's female Hindi voice,
+  with the films' own Devanagari voice text: words heard right 76 % → 79 %; speech 101 s → 97 s, silence 30 s → 28 s.
+  With the same lines in Roman script (the dub, or a line without a Devanagari voice): 34 % → 74 %. 1,210 tests pass
+  in the suites near the voice (8 new), the passed outputs included. No AI call, ₹0.
+- **Correction (same day):** the first report gave only the Roman-script numbers as if they were the films'. Navin
+  heard that the "before" samples did not sound like BIE's films: films speak the maker's Devanagari `voice` field.
+  Lesson: measure a change on the input the product really uses.
