@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -978,6 +978,12 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    light, the 51 lines that went past 1.1x now stay at most 1.1x, 11 questions wait 2 s and 3 think questions 3 s with
    the clock; no page errors in a phone held sideways or a tablet in full screen. Not in part 1: the English lines need
    the English dub of the 11.6.3 films (VM job, ₹0); N5, N6 and N8 need the maker's data and come with part 2.
+   **English subtitles (30 November, job en1, ₹0, 24 minutes):** BIE's English autodub of the six 11.6.3 films gave all
+   209 lines in English; `tools/studio_rewrap.py --english` shows them under the film (a short clip went to Navin).
+   Three lines kept a Hinglish word ("NADP⁺ se NADPH", "NADPH ka banna"): the film's label "NADP⁺ se NADPH" counted as
+   technical, so the dub was told to keep it whole while the English check refused its "se", a rule that could never
+   pass. Fixed: a label joined by Hinglish words is said in the language, its short forms kept (`studio_dub.technical`);
+   part b of the dub is made again after the fix.
    **Part 2a built (30 November; IMPLEMENTED):** a film made from the chapter's script has no count of lines or
    characters per picture (A5): a picture stays while the script speaks of its place, and `still_line_problems` asks
    that every line brings something new on it (a label, a move, a part's act, a camera turn, or a part already on the
