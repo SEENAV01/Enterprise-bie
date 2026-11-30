@@ -2309,6 +2309,29 @@ class DirectorRulesOf29November(unittest.TestCase):
                          ["s1 sentence 1: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the "
                           "move: the light, labels and camera keep the picture alive"])
 
+    def test_a_path_ends_on_the_place_its_line_names(self):
+        # E1: the director names the end place in "to"; the line says it; the path's last point sits on its pin
+        made = film()
+        shot = made["shots"][0]
+        e = {"what": "e-", "colour": "gold", "label": "", "points": [[20, 60], [50, 40]], "count": 1, "ms": 2000,
+             "loop": False, "to": "PQ"}
+        first = sentence("Yeh PS II hai aur yeh PQ hai.", "यह पी एस टू है और यह पी क्यू है।", ["PS II"])
+        first["pins"].append({"label": "PQ", "x": 70, "y": 30})
+        shot["sentences"] = [first, sentence("Electron PS II se PQ tak jaata hai.", "इलेक्ट्रॉन पी एस टू से पी क्यू तक जाता है।",
+                                             moves=[e])]
+        found = [x for x in studio_film.path_end_problems(made) if x.startswith("s1 ")]
+        self.assertEqual(len(found), 1)
+        self.assertIn("goes to 'PQ' but its path ends at 50, 40", found[0])
+        e["points"][-1] = [68, 31]
+        self.assertEqual([x for x in studio_film.path_end_problems(made) if x.startswith("s1 ")], [])
+        e["to"] = "lumen"
+        self.assertIn("which the line does not say", studio_film.path_end_problems(made)[0])
+        e["to"] = ""
+        self.assertEqual([x for x in studio_film.path_end_problems(made) if x.startswith("s1 ")], [])
+        self.assertIn("rule E1", studio_film.INSTRUCTIONS)
+        moves = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["sentences"]["items"]["properties"]["moves"]
+        self.assertIn("to", moves["items"]["required"])
+
     def test_the_director_is_told_the_rules(self):
         part = studio_film.SCRIPT_PART
         for needed in ("rule A5", "EVERY LINE BRINGS SOMETHING NEW", "rule E8", "rule E5"):

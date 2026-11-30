@@ -137,7 +137,7 @@ SENTENCE = _obj({
     "zoom": _obj({"x": N, "y": N, "scale": N}),
     "moves": _arr(_obj({"what": {"type": "string", "enum": list(ACTORS)},
                         "colour": {"type": "string", "enum": list(COLOURS)}, "label": S,
-                        "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B})),
+                        "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B, "to": S})),
     "grows": _arr(_obj({"points": _arr(_arr(N)), "label": S, "ms": N})),
     "fuses": _arr(_obj({"x": N, "y": N, "label": S})),
     "reacts": _arr(_obj({"inputs": _arr(_obj({"what": WHAT, "from": _arr(N)})), "at": _arr(N),
@@ -353,8 +353,10 @@ with a process written inside a box instead of happening on screen):
   moves: things sent along a path over the picture: what (pollen, cell, dot, drop, molecule, light, spark, or a molecule
   from BIE's kit: {molecules}), colour (gold,
   green, blue, red, white, purple), label (1 to 3 spoken words, or ""), points (2 to 6 [x, y] in percent, the path in
-  order), count (1 to 12 copies, one after another), ms (how long one trip takes, 800 to 8000) and loop (keep moving
-  until the shot ends). A route or a flow (protons through a channel, electrons from carrier to carrier, water, sugar)
+  order), count (1 to 12 copies, one after another), ms (how long one trip takes, 800 to 8000), loop (keep moving
+  until the shot ends) and to (where the path ends, in the words the line names that place, such as "lumen" or "PQ",
+  "" when the line names no end; the path's last point sits on that place's pin: Navin, 29 November 2026, rule E1,
+  "the path ends where the line says"). A route or a flow (protons through a channel, electrons from carrier to carrier, water, sugar)
   is shown by the thing itself travelling on it (moves), never by a line drawn along the route (Navin, 23 November
   2026: "Cheez khud chale"). grows: only something that really grows (a pollen tube, a root tip), a living line along
   points (2 to 8), label, ms (1000 to 8000), in a sentence that says it grows. fuses: two parts become one at x, y, with label ("n + n → 2n", "glucose").
@@ -924,7 +926,7 @@ def problems(film, question: dict) -> list:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
             + overlay_problems(film) + _aatma_problems(film)
-            + (still_line_problems(film) + unspoken_move_problems(film) if scripted else []))
+            + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film) if scripted else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
@@ -937,6 +939,47 @@ MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)
                           r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
                           r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
                           r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*)\b")
+
+
+PATH_END_GAP = 12.0            # percent: how far a path may end from the pin of the place its line takes it to (E1)
+
+
+def path_end_problems(film: dict) -> list:
+    """Rule E1 (Navin, 29 November 2026): a moving thing's path ends at the part the line names. The director names that
+    place in the move's ``to``; the line must say it, and when the place is pinned on the picture (in this line or an
+    earlier one of the shot) the path's last point must sit on its pin. Otherwise the film names the fault."""
+    out = []
+    for number, shot in enumerate(film.get("shots") or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        pinned = []
+        for k, sentence in enumerate(shot.get("sentences") or [], 1):
+            for pin in sentence.get("pins") or []:
+                try:
+                    pinned.append((_tokens(pin.get("label")), float(pin["x"]), float(pin["y"]), str(pin.get("label") or "")))
+                except (KeyError, TypeError, ValueError):
+                    continue
+            spoken = _tokens(sentence.get("roman")) | _tokens(sentence.get("voice"))
+            for move in sentence.get("moves") or []:
+                to = str(move.get("to") or "").strip()
+                points = move.get("points") or []
+                if not to or move.get("loop") or len(points) < 2:
+                    continue
+                words = _tokens(to)
+                if words and not words & spoken:
+                    out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} ends at {to!r}, which the line does not "
+                               "say; to is the place the line itself names (rule E1)")
+                    continue
+                places = [p for p in pinned if p[0] & words]          # the pin of the place the move goes to
+                if not places:
+                    continue
+                label, x, y = places[-1][3], places[-1][1], places[-1][2]
+                end = points[-1]
+                gap = ((float(end[0]) - x) ** 2 + (float(end[1]) - y) ** 2) ** 0.5
+                if gap > PATH_END_GAP:
+                    out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} goes to {to!r} but its path ends at "
+                               f"{float(end[0]):.0f}, {float(end[1]):.0f}, {gap:.0f}% from the {label!r} pin at {x:.0f}, {y:.0f}; "
+                               "end the path on that pin (rule E1)")
+    return out
 
 
 def unspoken_move_problems(film: dict) -> list:

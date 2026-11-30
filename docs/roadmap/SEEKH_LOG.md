@@ -3582,3 +3582,14 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   speaks of; untimed moves 29 → 21. The counting checks it lifts found 0 problems there (those films were cut to fit
   them). 1,208 tests pass in the suites near the film maker (6 new), the passed outputs included. Quality and first-try
   pass rate are measured on the next real film (part 4).
+
+## Entry · a path ends where its line says (film build part 2b, rule E1)
+
+- **Taught by:** rule E1 (Navin, 29 November 2026, card: "the path ends where the line says, else the film stops"),
+  and a first check that guessed the end place from the line's words: on the old 11.6.3 films it found 97 faults, most
+  of them not faults (several moves in one line, places such as lumen that are wide regions, analogy pins).
+- **Changed in BIE:** the film schema's move has `to`, the place where its path ends in the line's own words; the
+  director is told to put the path's last point on that place's pin; `path_end_problems` (script films) checks that the
+  line says `to` and that the path ends within 12 % of the place's pin when it is pinned.
+- **Measured:** 1,217 tests pass in the suites near the film maker (1 new), the passed outputs included. Old films have
+  no `to` and are not checked; the first real film with it is part 4.
