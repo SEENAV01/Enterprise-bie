@@ -458,5 +458,73 @@ class SpinningParts(unittest.TestCase):
         self.assertGreater(spin["pitch"], 0)
 
 
+def lobe(w=160, h=60):
+    """A long lobe with spots along it (the free end on the right), as a cut part."""
+    from PIL import ImageDraw
+    image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rounded_rectangle((5, 10, w - 5, h - 10), 12, fill=(150, 60, 200, 255))
+    for x in range(15, w - 10, 14):
+        draw.ellipse((x, h // 2 - 8, x + 9, h // 2 + 8), fill=(220, 180, 250, 255))
+    return image
+
+
+class PartsThatBend(unittest.TestCase):
+    """Rule E2 (Navin, 28 November 2026): a part that opens or closes moves its own pixels, bending about its hinge."""
+
+    def free_end(self, frame):
+        ys, xs = np.nonzero(frame[..., 3] > 128)
+        right = xs > xs.mean()
+        return xs[right].mean(), ys[right].mean()
+
+    def test_the_lobe_bends_open_away_from_what_it_closes_onto(self):
+        from bie.brain import part_bend
+        strip, n, rest, room = part_bend.bend_frames(lobe(), (150, 0))       # it closes onto a point above its tip
+        self.assertEqual((n, rest), (10, 3))
+        w = strip.width // n
+        frames = [np.asarray(strip.crop((k * w, 0, (k + 1) * w, strip.height))) for k in range(n)]
+        cut = np.zeros_like(frames[rest])
+        cut[room:room + 60, room:room + 160] = np.asarray(lobe())
+        self.assertEqual(np.abs(frames[rest].astype(int) - cut.astype(int)).max(), 0)     # rest is the cut as it was
+        tight, still, opened = (self.free_end(frames[k]) for k in (0, rest, n - 1))
+        self.assertLess(tight[1], still[1] - 5)                                 # closes up onto the point
+        self.assertGreater(opened[1], still[1] + 15)                            # opens away from it
+        hinge = lambda f: np.nonzero(f[:, : room + 30, 3] > 128)[0].mean()       # the hinge end hardly moves
+        self.assertLess(abs(hinge(frames[n - 1]) - hinge(frames[rest])), 2.5)
+
+    def test_a_round_part_keeps_its_stiff_jaw(self):
+        from PIL import ImageDraw
+        from bie.brain import part_bend
+        ball = Image.new("RGBA", (80, 80), (0, 0, 0, 0))
+        ImageDraw.Draw(ball).ellipse((5, 5, 75, 75), fill=(200, 100, 50, 255))
+        self.assertIsNone(part_bend.bend_frames(ball, (40, 0)))
+        layer = part_bend.bend_layer(lobe(), [40, 30, 56, 36], [55, 30])
+        self.assertTrue(layer["frames"].startswith("data:image/webp;base64,"))
+        self.assertLess(layer["box"][0], 40)
+        self.assertGreater(layer["box"][3], 36)                                 # room around the part for the swing
+        self.assertIsNone(part_bend.bend_layer(lobe(), [40, 30, 56, 36], []))
+
+    def test_the_films_section_gives_an_opening_part_its_frames(self):
+        made = acts_film()
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            pic = folder / "s1.png"
+            picture(400, 225).save(pic)
+            placed = {"s1": {"parts": {"beta_top": {"inside": [[50, 15]], "outside": [], "box": [40, 2, 60, 30]}}}}
+
+            def run(cmd, env=None, timeout=None, check=False):
+                lobe(160, 60).save(folder / "cut-beta.png")
+                Path(cmd[cmd.index("--result") + 1]).write_text(json.dumps({"error": None, "shots": [{
+                    "id": "s1", "layers": [{"id": "beta_top", "file": str(folder / "cut-beta.png"), "box": [40, 30, 56, 36],
+                                            "centre": [48, 33], "area": 2.0, "score": 0.95, "problems": []}]}]}))
+
+            layers, _, report = vm_studio.cut_parts(made, placed, {"s1": pic}, folder / "parts", python=sys.executable, run=run)
+        self.assertEqual(layers["s1"][0]["bend"]["n"], 10)
+        self.assertTrue(report["parts"]["s1.beta_top"]["bends"])
+        page = (Path(__file__).resolve().parents[1] / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function bendEl(b)", "function bendTo(", "POSE[a.do]&&P.bend", ".part.p-bend .pb>img"):
+            self.assertIn(needed, page)
+
+
 if __name__ == "__main__":
     unittest.main()

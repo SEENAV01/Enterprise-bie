@@ -3650,3 +3650,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   molecule on its own and made Pi's atoms twice as big as ADP's beside it; a second, one small scale, made water a dot;
   the kept scale (0.45 units per angstrom, balls 1.2 times ball-and-stick) gives water 1.1 units, a 3-carbon acid 3,
   NADPH 7.7. On the old 11.6.3 films the naming check finds 2 of 42 acts (both a part named or defined, not acting).
+- **Also bending (part 3b):** `part_bend.py` bends a part that opens or closes about its hinge (frames closed, rest,
+  open; rest is the cut exactly); `cut_parts` adds the frames and the player steps through them on the act. 3 more
+  tests (32 parts tests pass); on the 11.6.3f catalytic site's real cut the lower jaw swings and the upper stays.

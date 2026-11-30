@@ -306,6 +306,19 @@ def image_width(path, default: int = 1600) -> int:
         return image.width
 
 
+BENDS = ("open", "tight", "grab", "loose")
+
+
+def bend_of(path, box, toward, scale: float = 1.0) -> dict | None:
+    """A part that opens or closes, drawn bending about its hinge (bie/brain/part_bend.py); None when it has no clear
+    hinge or could not be drawn (the part keeps its stiff jaw)."""
+    from bie.brain import part_bend
+    try:
+        return part_bend.bend_layer(path, box, toward, scale)
+    except Exception:                                   # a part that cannot be drawn bending still plays
+        return None
+
+
 def spin_of(path, scale: float = 1.0) -> dict | None:
     """A spinning part seen from the side, drawn turning (bie/brain/part_spin.py); None for a wheel facing us (the player
     turns it in the picture's plane) or if the frames could not be drawn (the part keeps its old way)."""
@@ -360,6 +373,13 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
     layers, plates = {}, {}
     spinning = {(shot.get("id"), a.get("part")) for shot in film.get("shots") or [] for s in shot.get("sentences") or []
                 for a in s.get("acts") or [] if a.get("do") == "spin"}
+    # E2 (Navin, 28 November 2026): a part that opens or closes bends its own pixels about its hinge (bie/brain/part_bend.py)
+    bending = {}
+    for shot in film.get("shots") or []:
+        for s in shot.get("sentences") or []:
+            for a in s.get("acts") or []:
+                if a.get("do") in BENDS and len(a.get("toward") or []) == 2:
+                    bending.setdefault((shot.get("id"), a.get("part")), list(a["toward"]))
     for row in result.get("shots") or []:
         sid = row.get("id")
         if row.get("error"):
@@ -383,6 +403,11 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
                     if spin:
                         layer["spin"] = spin
                     report["parts"][f"{sid}.{got['id']}"]["turns"] = spin["axis"] if spin else "facing"
+                elif (sid, got["id"]) in bending:
+                    bend = bend_of(got["file"], got["box"], bending[(sid, got["id"])], scale)
+                    if bend:
+                        layer["bend"] = bend
+                    report["parts"][f"{sid}.{got['id']}"]["bends"] = bool(bend)
                 layers.setdefault(sid, []).append(layer)
                 report["cut"] += 1
         if row.get("plate") and Path(row["plate"]).exists():

@@ -68,9 +68,12 @@
    (bie/brain/part_spin.py) and the strip runs while it spins; on r2 of 11.6.3b (24 November 2026) the turbine's blades
    had not moved by a pixel */
 .part .roll{position:absolute;inset:0;overflow:hidden;opacity:0}.part .pb .roll img{position:absolute;left:0;top:0;height:100%;max-width:none;animation-play-state:paused}
+/* E2: a part that opens or closes bends its own pixels; its frames (closed, rest, open) replace the stiff cut */
+.part .bend{position:absolute;overflow:hidden}.part .bend img{position:absolute;left:0;top:0;height:100%;max-width:none}
+.part.p-bend .pb>img{opacity:0}
 .part.p-roll .roll{opacity:1}.part.p-roll .roll img{animation-play-state:running}.part.p-roll .pb>img,.part.p-roll .sheen{opacity:0}
 @keyframes rollframes{to{transform:translateX(-100%)}}
-.part.p-glow .pb{filter:brightness(1.3) drop-shadow(0 0 .8vw rgba(255,220,140,.95))}
+.part.p-glow .pb,.part.p-glow .bend{filter:brightness(1.3) drop-shadow(0 0 .8vw rgba(255,220,140,.95))}
 @keyframes roll{to{transform:translateX(-3%)}}
 .rider{position:absolute;width:2.2%;aspect-ratio:1;margin:-1.1% 0 0 -1.1%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe9f1 55%,#8aa3b5);box-shadow:0 0 6px rgba(255,255,255,.8);color:#33475a;font:800 clamp(7px,1vw,12px)/1 system-ui;display:flex;align-items:center;justify-content:center;opacity:0}
 .pring{fill:none;stroke:#ff8a5c;stroke-width:.4}
@@ -394,8 +397,16 @@ function partEl(p){const d=el('div','part');d.dataset.part=p.id;const b=el('div'
   b.style.left=p.box[0]+'%';b.style.top=p.box[1]+'%';b.style.width=(p.box[2]-p.box[0])+'%';b.style.height=(p.box[3]-p.box[1])+'%';
   const im=el('img');im.alt='';im.src=p.img;b.appendChild(im);const sh=el('div','sheen');sh.style.maskImage=sh.style.webkitMaskImage='url("'+p.img+'")';
   sh.appendChild(el('i'));b.appendChild(sh);const roll=rollEl(p.spin);if(roll)b.appendChild(roll);d.appendChild(b);
+  const bend=bendEl(p.bend);if(bend){d.appendChild(bend.el);d.classList.add('p-bend');}
   const c=p.centre||[(p.box[0]+p.box[2])/2,(p.box[1]+p.box[3])/2];
-  d.style.transformOrigin=c[0]+'% '+c[1]+'%';parts[p.id]={id:p.id,name:p.name||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null};return d;}
+  d.style.transformOrigin=c[0]+'% '+c[1]+'%';parts[p.id]={id:p.id,name:p.name||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};return d;}
+// E2: the bent frames of a part that opens or closes, side by side; k is the frame shown (rest at first)
+function bendEl(b){if(!b||!b.frames||!(b.n>1)||!b.box)return null;const e=el('div','bend'),im=el('img');im.alt='';im.src=b.frames;
+  e.style.left=b.box[0]+'%';e.style.top=b.box[1]+'%';e.style.width=(b.box[2]-b.box[0])+'%';e.style.height=(b.box[3]-b.box[1])+'%';
+  im.style.width=(b.n*100)+'%';e.appendChild(im);const B={el:e,im,n:b.n,rest:b.rest||0,k:b.rest||0,from:0,to:null,t0:0,ms:1};bendShow(B);return B;}
+function bendShow(B){B.im.style.transform='translateX('+(-Math.round(B.k)*100/B.n).toFixed(4)+'%)';}
+function bendTo(B,k,now,ms,instant){if(instant){B.k=k;B.to=null;bendShow(B);return;}B.from=B.k;B.to=k;B.t0=now;B.ms=reduced?1:ms;}
+function bendStep(B,now){if(!B||B.to==null)return;const u=ease((now-B.t0)/B.ms);B.k=B.from+(B.to-B.from)*u;bendShow(B);if(u>=1)B.to=null;}
 // one blade's pitch of the turn, frame by frame, at about 120 degrees a second
 function rollEl(s){if(!s||!s.frames||!(s.n>1))return null;const r=el('div','roll'),im=el('img');im.alt='';im.src=s.frames;
   im.style.width=(s.n*100)+'%';im.style.animationName='rollframes';im.style.animationTimingFunction='steps('+s.n+')';
@@ -404,7 +415,7 @@ function rollEl(s){if(!s||!s.frames||!(s.n>1))return null;const r=el('div','roll
 function drawPart(P,now){const n=P.now,chew=now<P.chew?1+.018*Math.sin((P.chew-now)/70):1,[px,py]=pulseNow(P,now);
   P.el.style.transform=`translate(${(n.tx+n.jx).toFixed(3)}%,${(n.ty+n.jy).toFixed(3)}%) rotate(${(n.rot+n.jr).toFixed(2)}deg) scale(${(n.s*chew*px).toFixed(4)},${(n.s*chew*py).toFixed(4)})`;
   P.el.style.opacity=n.op.toFixed(3);}
-function partsStep(now){for(const id in parts){const P=parts[id];if(P.to){const u=ease((now-P.t0)/P.ms);
+function partsStep(now){for(const id in parts){const P=parts[id];bendStep(P.bend,now);if(P.to){const u=ease((now-P.t0)/P.ms);
     for(const k in P.to)P.now[k]=P.from[k]+(P.to[k]-P.from[k])*u;if(u>=1)P.to=null;}drawPart(P,now);}}
 // the jaw moves along the line from the point it closes onto (toward) to its own centre: open moves away, tight moves in
 function jaw(P,T,q){if(!T)return{jx:0,jy:0};const vx=P.c[0]-T[0],vy=(P.c[1]-T[1])*.5625,l=Math.hypot(vx,vy)||1;
@@ -432,6 +443,8 @@ function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,t
   if(a.do==='turn'){to.rot=n.rot+(+a.turns||0);ms=1500;}
   else if(a.do==='tight'&&T&&beyondReach(P,T)){P.jawT=T;to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];to.jx=0;to.jy=0;to.jr=0;to.s=.97;ms=1500;
     if(!instant){pressure(T,now+1250);P.chew=now+1500+1100;}}
+  else if(POSE[a.do]&&P.bend){const B=P.bend,k=a.do==='open'?B.n-1:a.do==='tight'?0:B.rest;bendTo(B,k,now,1100,instant);
+    if(a.do==='tight'&&!instant){pressure(T||P.c,now+450);P.chew=now+1100+1300;}return;}
   else if(POSE[a.do]){if(T)P.jawT=T;const k=jawScale(P),q0=POSE[a.do],q={d:q0.d*k,s:1+(q0.s-1)*Math.min(1.6,k),r:q0.r*Math.min(1.6,k)},
     j=jaw(P,P.jawT,q);to.jx=j.jx;to.jy=j.jy;to.jr=q.r;to.s=q.s;ms=1100;
     if(a.do==='tight'&&!instant){pressure(P.c,now+450);P.chew=now+1100+1300;}}

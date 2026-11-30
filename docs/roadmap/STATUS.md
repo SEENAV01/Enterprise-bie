@@ -1030,8 +1030,16 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    than glow in a line with no word of moving or acting is a problem (`naming_act_problems`, script films; on the old
    11.6.3 films it finds "Socho CF₁ ek mutthi hai" and the definition of conformational change, 2 of 42 acts). A part
    cut to a speck stops the film, named first (`cut_parts` report `stops`). The turn on a cylinder (`part_spin`) and
-   the filled place under a moved part (`picture_parts.plate`) were already in code. Still to build in part 3: bend,
-   open and close, stretch, the step pictures of a big change of shape, breaking and spreading as events, E3, I2.
+   the filled place under a moved part (`picture_parts.plate`) were already in code.
+   **Part 3b (30 November; IMPLEMENTED):** a part told to open, close (tight), grab or loosen bends its own pixels
+   instead of moving as one stiff piece: `part_bend.py` finds the part's long axis, the free end (nearest the point it
+   closes onto) and the hinge (the far end), and draws ten frames from closed (-9°) through rest (the cut exactly as it
+   was) to open (+18°), each pixel turned about the hinge by an angle that grows smoothly toward the free end, on a
+   canvas with room for the swing; `cut_parts` gives such a part its frames (`bend`), and the player steps through them
+   on the act (open to the last, tight and grab to the first, loose to rest). A part with no clear long axis keeps the
+   stiff jaw. Tried on the 11.6.3f catalytic site cut: its lower jaw swings open and shut while the upper stays. Still
+   to build in part 3: stretch, the step pictures of a big change of shape (the fist), breaking and spreading as
+   events, E3, I2.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 
