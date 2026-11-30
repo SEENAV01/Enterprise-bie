@@ -1,0 +1,88 @@
+{
+ "shots": [
+  {
+   "id": "s1",
+   "layers": [
+    {
+     "id": "fnr",
+     "box": [
+      68.72,
+      28.055,
+      83.134,
+      49.097
+     ],
+     "centre": [
+      76.09,
+      38.51
+     ],
+     "area": 1.71,
+     "score": 0.972,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3d/s1-fnr.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      20.455,
+      51.01,
+      36.902,
+      61.318
+     ],
+     "centre": [
+      27.18,
+      56.6
+     ],
+     "area": 0.29,
+     "score": 0.861,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3d/s1-pq.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.5
+  },
+  {
+   "id": "s3",
+   "layers": [
+    {
+     "id": "teeno_kaam",
+     "box": [
+      1.854,
+      22.635,
+      89.653,
+      76.727
+     ],
+     "centre": [
+      47.13,
+      50.35
+     ],
+     "area": 22.36,
+     "score": 0.845,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3d/s3-teeno_kaam.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      19.199,
+      46.546,
+      35.526,
+      57.492
+     ],
+     "centre": [
+      25.74,
+      52.23
+     ],
+     "area": 0.33,
+     "score": 0.852,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3d/s3-pq.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3d/s3-plate.png",
+   "seconds": 3.97
+  }
+ ],
+ "error": null,
+ "load_s": 3.9
+}

@@ -1,0 +1,380 @@
+[
+ {
+  "picture": "s1",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "proton pump",
+    "looks": "Rust membrane-spanning complex x30 y50, accessible lumen outlet.",
+    "box": [
+     4.785,
+     31.881,
+     39.713,
+     93.73
+    ],
+    "area": 13.57,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 5,
+      "do": "carry",
+      "toward": [
+       20.0,
+       95.0
+      ]
+     },
+     {
+      "line": 6,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Amber compact ball-and-stick plastoquinone x23 y49.",
+    "box": [
+     38.876,
+     58.874,
+     56.699,
+     76.089
+    ],
+    "area": 0.52,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 7,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "synthase",
+    "name": "ATP synthase enzyme",
+    "looks": "Exposed coral central stalk x76 y39 connecting ring and head.",
+    "box": [
+     73.086,
+     30.393,
+     82.596,
+     73.645
+    ],
+    "area": 1.82,
+    "cut": true,
+    "moves": "turns (upright)",
+    "does": [
+     {
+      "line": 10,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s2",
+  "parts": [
+   {
+    "id": "lamp",
+    "name": "bijli",
+    "looks": "Actual generator indicator lamp x89 y65.",
+    "box": [
+     67.9,
+     59.8,
+     69.1,
+     62.3
+    ],
+    "area": 0.03,
+    "cut": false,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s3",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "H⁺ andar bharne wala hissa",
+    "looks": "Rust proton-translocating complex x29 y50.",
+    "box": [
+     19.378,
+     44.315,
+     35.586,
+     83.422
+    ],
+    "area": 3.66,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "carry",
+      "toward": [
+       28.0,
+       84.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "synthase",
+    "name": "ATP ka banna",
+    "looks": "Intact ATP synthase x76, violet head and coral stalk above amber ring.",
+    "box": [
+     77.452,
+     14.453,
+     99.821,
+     72.37
+    ],
+    "area": 6.79,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 6,
+      "do": "stop",
+      "toward": []
+     },
+     {
+      "line": 7,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s4",
+  "parts": [
+   {
+    "id": "cf_one",
+    "name": "CF₁",
+    "looks": "Violet exposed catalytic lobe x76 y49.",
+    "box": [
+     64.653,
+     5.845,
+     97.907,
+     53.454
+    ],
+    "area": 10.65,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 2,
+      "do": "open",
+      "toward": [
+       81.0,
+       29.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "enzyme",
+    "name": "enzyme",
+    "looks": "Green stromal enzyme active-site domain x20 y40.",
+    "box": [
+     0.718,
+     29.968,
+     30.084,
+     72.689
+    ],
+    "area": 7.92,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 10,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s5",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Amber compact ball-and-stick plastoquinone x29 y51.",
+    "box": [
+     20.993,
+     53.985,
+     31.16,
+     64.718
+    ],
+    "area": 0.21,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 3,
+      "do": "carry",
+      "toward": [
+       29.0,
+       75.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pump",
+    "name": "electron carriers",
+    "looks": "Rust cytochrome b6f electron-carrier complex x40 y50, fully exposed.",
+    "box": [
+     27.931,
+     37.726,
+     47.847,
+     77.896
+    ],
+    "area": 5.02,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "carry",
+      "toward": [
+       48.0,
+       59.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s6",
+  "parts": [
+   {
+    "id": "cf_one",
+    "name": "CF₁",
+    "looks": "Violet exposed catalytic beta lobe x70 y32 with open cleft.",
+    "box": [
+     49.821,
+     5.951,
+     70.275,
+     44.527
+    ],
+    "area": 4.73,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "phosphate",
+    "name": "phosphate",
+    "looks": "Compact ball-and-stick inorganic phosphate x87 y18.",
+    "box": [
+     80.622,
+     8.714,
+     93.182,
+     29.543
+    ],
+    "area": 0.55,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "synthase",
+    "name": "ATP synthase",
+    "looks": "Coral exposed central stalk x55 y47 coupled to amber rotor.",
+    "box": [
+     30.562,
+     25.399,
+     53.469,
+     98.618
+    ],
+    "area": 8.05,
+    "cut": true,
+    "moves": "turns (upright)",
+    "does": [
+     {
+      "line": 4,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s7",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "pump",
+    "looks": "Actual pump impeller x24 y65 with visible inlet and rising outlet.",
+    "box": [
+     0.658,
+     40.489,
+     31.639,
+     71.52
+    ],
+    "area": 4.33,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "carry",
+      "toward": [
+       30.0,
+       14.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "turbine",
+    "name": "turbine",
+    "looks": "Violet actual turbine rotor x80 y75.",
+    "box": [
+     68.541,
+     57.811,
+     88.636,
+     85.547
+    ],
+    "area": 3.75,
+    "cut": true,
+    "moves": "turns (facing)",
+    "does": [
+     {
+      "line": 1,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]

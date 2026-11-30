@@ -1,0 +1,55 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3b",
+ "shots": [
+  {
+   "id": "s6",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3b-s6.png",
+   "parts": [
+    {
+     "id": "pq",
+     "inside": [
+      [
+       20.5,
+       46.5
+      ],
+      [
+       20.6,
+       50.6
+      ],
+      [
+       23.4,
+       47.5
+      ],
+      [
+       26.0,
+       47.4
+      ],
+      [
+       28.0,
+       47.0
+      ]
+     ],
+     "outside": [
+      [
+       22.3,
+       52.5
+      ],
+      [
+       26.8,
+       43.1
+      ]
+     ],
+     "box": [
+      18.3,
+      42.7,
+      28.5,
+      51.8
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "shots": [
+  {
+   "id": "s1",
+   "layers": [
+    {
+     "id": "pump",
+     "box": [
+      4.785,
+      31.881,
+      39.713,
+      93.73
+     ],
+     "centre": [
+      21.89,
+      62.88
+     ],
+     "area": 13.57,
+     "score": 0.954,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s1-pump.png"
+    },
+    {
+     "id": "synthase",
+     "box": [
+      73.086,
+      30.393,
+      82.596,
+      73.645
+     ],
+     "centre": [
+      77.67,
+      50.11
+     ],
+     "area": 1.82,
+     "score": 0.965,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s1-synthase.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      38.876,
+      58.874,
+      56.699,
+      76.089
+     ],
+     "centre": [
+      45.79,
+      67.96
+     ],
+     "area": 0.52,
+     "score": 0.781,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s1-pq.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 3.03
+  },
+  {
+   "id": "s2",
+   "layers": [
+    {
+     "id": "lamp",
+     "box": null,
+     "centre": null,
+     "area": 0.03,
+     "score": 0.891,
+     "problems": [
+      "the cut is a speck (0.03% of the picture)"
+     ]
+    }
+   ],
+   "plate": null,
+   "seconds": 2.29
+  },
+  {
+   "id": "s3",
+   "layers": [
+    {
+     "id": "synthase",
+     "box": [
+      77.452,
+      14.453,
+      99.821,
+      72.37
+     ],
+     "centre": [
+      88.39,
+      40.64
+     ],
+     "area": 6.79,
+     "score": 0.897,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s3-synthase.png"
+    },
+    {
+     "id": "pump",
+     "box": [
+      19.378,
+      44.315,
+      35.586,
+      83.422
+     ],
+     "centre": [
+      27.72,
+      63.64
+     ],
+     "area": 3.66,
+     "score": 0.953,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s3-pump.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.4
+  },
+  {
+   "id": "s4",
+   "layers": [
+    {
+     "id": "cf_one",
+     "box": [
+      64.653,
+      5.845,
+      97.907,
+      53.454
+     ],
+     "centre": [
+      81.15,
+      29.67
+     ],
+     "area": 10.65,
+     "score": 0.953,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s4-cf_one.png"
+    },
+    {
+     "id": "enzyme",
+     "box": [
+      0.718,
+      29.968,
+      30.084,
+      72.689
+     ],
+     "centre": [
+      14.96,
+      51.27
+     ],
+     "area": 7.92,
+     "score": 0.96,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s4-enzyme.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s4-plate.png",
+   "seconds": 3.41
+  },
+  {
+   "id": "s5",
+   "layers": [
+    {
+     "id": "pump",
+     "box": [
+      27.931,
+      37.726,
+      47.847,
+      77.896
+     ],
+     "centre": [
+      37.71,
+      58.37
+     ],
+     "area": 5.02,
+     "score": 0.949,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s5-pump.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      20.993,
+      53.985,
+      31.16,
+      64.718
+     ],
+     "centre": [
+      25.14,
+      59.39
+     ],
+     "area": 0.21,
+     "score": 0.82,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s5-pq.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.61
+  },
+  {
+   "id": "s6",
+   "layers": [
+    {
+     "id": "synthase",
+     "box": [
+      30.562,
+      25.399,
+      53.469,
+      98.618
+     ],
+     "centre": [
+      42.35,
+      71.3
+     ],
+     "area": 8.05,
+     "score": 0.792,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s6-synthase.png"
+    },
+    {
+     "id": "cf_one",
+     "box": [
+      49.821,
+      5.951,
+      70.275,
+      44.527
+     ],
+     "centre": [
+      59.89,
+      25.36
+     ],
+     "area": 4.73,
+     "score": 0.909,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s6-cf_one.png"
+    },
+    {
+     "id": "phosphate",
+     "box": [
+      80.622,
+      8.714,
+      93.182,
+      29.543
+     ],
+     "centre": [
+      86.91,
+      19.84
+     ],
+     "area": 0.55,
+     "score": 0.938,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s6-phosphate.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.58
+  },
+  {
+   "id": "s7",
+   "layers": [
+    {
+     "id": "pump",
+     "box": [
+      0.658,
+      40.489,
+      31.639,
+      71.52
+     ],
+     "centre": [
+      16.76,
+      57.74
+     ],
+     "area": 4.33,
+     "score": 0.874,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s7-pump.png"
+    },
+    {
+     "id": "turbine",
+     "box": [
+      68.541,
+      57.811,
+      88.636,
+      85.547
+     ],
+     "centre": [
+      78.84,
+      71.07
+     ],
+     "area": 3.75,
+     "score": 0.87,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3g/s7-turbine.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.59
+  }
+ ],
+ "error": null,
+ "load_s": 4.1
+}

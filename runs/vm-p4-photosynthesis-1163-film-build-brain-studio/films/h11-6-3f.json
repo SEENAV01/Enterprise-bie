@@ -1,0 +1,3369 @@
+{
+ "film": {
+  "title": "H⁺ ki dhalaan se ATP tak",
+  "look": "Lagataar biological geography aur asli structural-biology banawat; thylakoid membrane olive-green, lumen amber, stroma pale teal, CF₀ cobalt-blue, central stalk copper, CF₁ violet six-lobed head; ATP gold, ADP blue, Pᵢ white; laboratory vessels colourless aur haath natural brown.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Machine ke do hisse",
+    "key": "CF₀ membrane mein, CF₁ stroma ki taraf.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 local scientific cross-section of authentic chloroplast ATP synthase. Olive-green thylakoid membrane crosses lower middle, amber lumen below, pale teal stroma above. Cobalt-blue CF0 ring and protein-lined transmembrane channel at 46,65; copper central stalk; violet six-lobed CF1 head at 46,32 facing upward into stroma. Resolve membrane depth and authentic protein surfaces. Leave fluid spaces and right margin clear for animation and labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Chalo, ab is machine ko paas se dekhte hain.",
+      "voice": "चलो, अब इस मशीन को पास से देखते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 26.5,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "ATP synthase ek enzyme hai, aur synthase ka matlab hai kuch banane wala; yeh enzyme ATP banata hai.",
+      "voice": "एटीपी सिंथेज़ एक एंज़ाइम है, और सिंथेज़ का मतलब है कुछ बनाने वाला; यह एंज़ाइम एटीपी बनाता है।",
+      "pins": [
+       {
+        "label": "ATP synthase",
+        "x": 22.0,
+        "y": 29.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 17.0,
+        "x1": 36.0,
+        "y0": 21.0,
+        "y1": 71.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 26.5,
+       "y": 42.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "gold",
+        "label": "ATP",
+        "points": [
+         [
+          46,
+          32
+         ],
+         [
+          77,
+          32
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Synthase naam ka matlab aur enzyme ka kaam samjhata hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Iske do hisse hain, aur dono ke naam mein CF aata hai; yahan C ka matlab hai chloroplast.",
+      "voice": "इसके दो हिस्से हैं, और दोनों के नाम में सीएफ आता है; यहाँ सी का मतलब है क्लोरोप्लास्ट।",
+      "pins": [
+       {
+        "label": "C = chloroplast",
+        "x": 73,
+        "y": 20
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 17.0,
+        "x1": 36.0,
+        "y0": 21.0,
+        "y1": 71.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 69,
+       "y": 82,
+       "groups": [
+        {
+         "n": 2,
+         "label": "hisse",
+         "colour": "purple"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "CF mein C ka chloroplast se sambandh batata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Pehla hissa CF₀ hai, jo thylakoid membrane ke andar dhansa hua hai.",
+      "voice": "पहला हिस्सा सीएफ़ ज़ीरो है, जो थायलाकोइड मेम्ब्रेन के अंदर धँसा हुआ है।",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 23.0,
+        "y": 75.0
+       },
+       {
+        "label": "Thylakoid membrane",
+        "x": 75,
+        "y": 61
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 18.0,
+        "x1": 35.0,
+        "y0": 66.0,
+        "y1": 84.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 26.5,
+       "y": 75.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "CF₀ hi woh transmembrane channel banata hai, jisse H⁺ aar-paar jaate hain.",
+      "voice": "सीएफ़ ज़ीरो ही वह ट्रांसमेम्ब्रेन चैनल बनाता है, जिससे एच प्लस आर-पार जाते हैं।",
+      "pins": [
+       {
+        "label": "Transmembrane channel",
+        "x": 26.7,
+        "y": 78.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 26.5,
+       "y": 75.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          26.5,
+          90.0
+         ],
+         [
+          26.7,
+          78.0
+         ],
+         [
+          27.0,
+          67.0
+         ],
+         [
+          38.5,
+          54.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2200,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Doosra hissa CF₁ hai, jo membrane se bahar nikla hua hai, aur stroma ki taraf munh kiye hai.",
+      "voice": "दूसरा हिस्सा सीएफ़ वन है, जो मेम्ब्रेन से बाहर निकला हुआ है, और स्ट्रोमा की तरफ़ मुँह किए है।",
+      "pins": [
+       {
+        "label": "CF₁",
+        "x": 34.0,
+        "y": 27.0
+       },
+       {
+        "label": "Stroma",
+        "x": 73,
+        "y": 39
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 15.0,
+        "x1": 38.0,
+        "y0": 17.5,
+        "y1": 38.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 26.5,
+       "y": 28.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Gate wali nali",
+    "key": "CF₀ nali jaisa, CF₁ turbine jaisa.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real small hydroelectric installation inside an accessible turbine hall. Actual gated steel water conduit on left-middle enters a genuine exposed maintenance-access turbine casing on right-middle. Concrete walls and industrial-scale machinery. Leave surrounding wall space clear for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh ki nali",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Baandh se samjho toh CF₀ woh gate wali nali hai, aur CF₁ uske munh par lagi turbine.",
+      "voice": "बाँध से समझो तो सीएफ़ ज़ीरो वह गेट वाली नली है, और सीएफ़ वन उसके मुँह पर लगी टर्बाइन।",
+      "pins": [
+       {
+        "label": "Nali = CF₀",
+        "x": 32,
+        "y": 62
+       },
+       {
+        "label": "Turbine = CF₁",
+        "x": 67.0,
+        "y": 60.0
+       },
+       {
+        "label": "Baandh",
+        "x": 18,
+        "y": 25
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 49,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "CF₀ aur CF₁ ko baandh ki nali aur turbine se map karta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Raasta aur dhalaan",
+    "key": "Facilitated diffusion ki energy CF₁ ka aakaar badalti hai.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to identical local ATP synthase cross-section. Olive-green membrane across lower middle, amber lumen below, pale teal stroma above, cobalt-blue CF0 at 46,65, copper central stalk, violet six-lobed CF1 at 46,32. Resolve intact lipid core beside the authentic protein-lined proton path with entry and exit visible. Fully expose an opaque violet front catalytic lobe, its actual protein surface and cleft, with clear room for deformation. Leave surrounding fluid regions and right margin clear.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "cfone",
+       "name": "CF₁",
+       "looks": "Opaque violet front catalytic lobe of the six-lobed head at 46,32, resolved open cleft and clear surrounding space."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ab socho, H⁺ ko is nali ki zaroorat kyun padti hai?",
+      "voice": "अब सोचो, एच प्लस को इस नली की ज़रूरत क्यों पड़ती है?",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 21.5,
+        "x1": 36.5,
+        "y0": 65.5,
+        "y1": 84.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 29.0,
+       "y": 75.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "H⁺ ko nali ki zaroorat isliye padti hai, kyunki membrane ki tel jaisi parat charge wale H⁺ ko seedhe nahi nikalne deti.",
+      "voice": "एच प्लस को नली की ज़रूरत इसलिए पड़ती है, क्योंकि मेम्ब्रेन की तेल जैसी परत चार्ज वाले एच प्लस को सीधे नहीं निकलने देती।",
+      "pins": [
+       {
+        "label": "Tel jaisi parat",
+        "x": 74.0,
+        "y": 76.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 72.0,
+       "y": 76.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          73.0,
+          91.0
+         ],
+         [
+          73.0,
+          84.0
+         ],
+         [
+          75.0,
+          91.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2000,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Lipid parat charged H⁺ ko seedha paar nahi jaane deti.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "CF₀ ka protein unhe ek aasaan raasta de deta hai, ek tarah ki madad.",
+      "voice": "सीएफ़ ज़ीरो का प्रोटीन उन्हें एक आसान रास्ता दे देता है, एक तरह की मदद।",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 33.0,
+        "y": 75.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 21.5,
+        "x1": 36.5,
+        "y0": 65.5,
+        "y1": 84.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 29.0,
+       "y": 75.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Aur H⁺ zyada se kam ki taraf ja rahe hain, isliye unhe dhakelne mein koi energy nahi lagti.",
+      "voice": "और एच प्लस ज़्यादा से कम की तरफ़ जा रहे हैं, इसलिए उन्हें धकेलने में कोई एनर्जी नहीं लगती।",
+      "pins": [
+       {
+        "label": "Zyada",
+        "x": 55.0,
+        "y": 92.0
+       },
+       {
+        "label": "Kam",
+        "x": 78,
+        "y": 45
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 64,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          23.0,
+          96.0
+         ],
+         [
+          23.0,
+          77.0
+         ],
+         [
+          23.0,
+          59.0
+         ],
+         [
+          45.0,
+          53.0
+         ]
+        ],
+        "count": 5,
+        "ms": 2300,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Downhill flow ko dhakelne ke liye alag energy input nahi chahiye.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Aise madad wale raaste se apne aap failne ko facilitated diffusion kehte hain.",
+      "voice": "ऐसे मदद वाले रास्ते से अपने आप फैलने को फैसिलिटेटेड डिफ्यूज़न कहते हैं।",
+      "pins": [
+       {
+        "label": "Facilitated diffusion",
+        "x": 24.0,
+        "y": 75.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 21.5,
+        "x1": 36.5,
+        "y0": 65.5,
+        "y1": 84.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 29.0,
+       "y": 75.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Facilitated yaani madad diya hua, aur diffusion yaani zyada se kam ki taraf failna, jaisa agarbatti mein dekha.",
+      "voice": "फैसिलिटेटेड यानी मदद दिया हुआ, और डिफ्यूज़न यानी ज़्यादा से कम की तरफ़ फैलना, जैसा अगरबत्ती में देखा।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 12.0,
+        "x1": 46.0,
+        "y0": 69.0,
+        "y1": 81.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 57,
+       "y": 55,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Shabdon ka matlab aur pehle ki agarbatti wali yaad jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yaad rakho: H⁺ ko lumen mein bharne mein energy lagti hai, par lumen se bahar aane mein nahi.",
+      "voice": "याद रखो: एच प्लस को ल्यूमेन में भरने में एनर्जी लगती है, पर ल्यूमेन से बाहर आने में नहीं।",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 53.0,
+        "y": 92.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 15.0,
+        "x1": 83.0,
+        "y0": 84.0,
+        "y1": 102.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 65,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Gradient banana aur downhill nikalna alag karta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ab sabse zaroori baat: H⁺ ke behne se ATP banta kaise hai?",
+      "voice": "अब सबसे ज़रूरी बात: एच प्लस के बहने से एटीपी बनता कैसे है?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 34.0,
+       "y": 26.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "H⁺ ke behne se ATP aise banta hai: jab H⁺ CF₀ se guzarte hain, toh dhalaan ki energy CF₁ tak pahunchti hai.",
+      "voice": "एच प्लस के बहने से एटीपी ऐसे बनता है: जब एच प्लस सीएफ़ ज़ीरो से गुज़रते हैं, तो ढलान की एनर्जी सीएफ़ वन तक पहुँचती है।",
+      "pins": [
+       {
+        "label": "CF₁",
+        "x": 34.0,
+        "y": 32.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 26.5,
+        "x1": 35.5,
+        "y0": 43.0,
+        "y1": 65.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          23.0,
+          96.0
+         ],
+         [
+          23.0,
+          77.0
+         ],
+         [
+          23.0,
+          59.0
+         ],
+         [
+          45.0,
+          53.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2400,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dekho, yeh energy CF₁ ki shakal badal deti hai.",
+      "voice": "देखो, यह एनर्जी सीएफ़ वन की शक्ल बदल देती है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 22.5,
+        "x1": 45.5,
+        "y0": 19.5,
+        "y1": 40.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 34.0,
+       "y": 30.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "cfone",
+        "do": "squeeze",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 6,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Is enzyme jaise kisi bhi protein ki shakal ya banawat ko uski conformation kehte hain.",
+      "voice": "इस एंज़ाइम जैसे किसी भी प्रोटीन की शक्ल या बनावट को उसकी कॉन्फ़ॉर्मेशन कहते हैं।",
+      "pins": [
+       {
+        "label": "Conformation",
+        "x": 35.0,
+        "y": 34.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 22.5,
+        "x1": 45.5,
+        "y0": 19.5,
+        "y1": 40.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 34.0,
+       "y": 30.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Protein ki conformation ka aam matlab samjhata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Conformation yaani uska aakaar.",
+      "voice": "कॉन्फ़ॉर्मेशन यानी उसका आकार।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 22.5,
+        "x1": 45.5,
+        "y0": 19.5,
+        "y1": 40.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 34.0,
+       "y": 30.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Conformation ka saral arth dohrata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh shakal ke is badalne ko conformational change kehte hain.",
+      "voice": "तो शक्ल के इस बदलने को कॉन्फ़ॉर्मेशनल चेंज कहते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 22.5,
+        "x1": 45.5,
+        "y0": 19.5,
+        "y1": 40.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 34.0,
+       "y": 30.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Mutthi ka aakaar",
+    "key": "Mutthi ki tarah pakadna, jodna aur chhodna.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 actual natural-brown adult human hand above a plain table, palm facing camera at 45,52. All fingers, thumb and wrist visible, with clear surrounding room for closing and reopening. Empty palm and clear space above it for animated molecular overlays.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": [
+      "haath khula",
+      "ungliyan aadhi band",
+      "mutthi band",
+      "haath dobara khula"
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Apni mutthi",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ise apni mutthi se samjho: haath khula, phir band, phir khula.",
+      "voice": "इसे अपनी मुट्ठी से समझो: हाथ खुला, फिर बंद, फिर खुला।",
+      "pins": [
+       {
+        "label": "Mutthi = aakaar",
+        "x": 56.0,
+        "y": 70.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Mutthi ka aakaar protein ke badalte aakaar se map hota hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": 3
+     },
+     {
+      "roman": "Aapke khule haath mein ADP aur Pᵢ aakar baith jaate hain.",
+      "voice": "आपके खुले हाथ में एडीपी और पी आई आकर बैठ जाते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 56.0,
+       "y": 68.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ADP",
+        "colour": "blue",
+        "label": "ADP",
+        "points": [
+         [
+          18,
+          30
+         ],
+         [
+          39,
+          51
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false,
+        "to": "",
+        "by": ""
+       },
+       {
+        "what": "Pi",
+        "colour": "white",
+        "label": "Pᵢ",
+        "points": [
+         [
+          72,
+          30
+         ],
+         [
+          51,
+          51
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Khula haath substrates ko pakadne wale site ki analogy hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Mutthi band hoti hai, toh dono ko daba kar jod deti hai, aur ATP ban jaata hai.",
+      "voice": "मुट्ठी बंद होती है, तो दोनों को दबा कर जोड़ देती है, और एटीपी बन जाता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 39,
+        "x1": 51,
+        "y0": 44,
+        "y1": 58
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 56.0,
+       "y": 68.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [
+       {
+        "x": 45,
+        "y": 51,
+        "label": "ATP"
+       }
+      ],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Pichhli line ke dono substrates ko mutthi dabakar jodti hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": 2
+     },
+     {
+      "roman": "Mutthi phir khulti hai, ATP bahar aa jaata hai, aur nayi ADP aur Pᵢ andar aa jaati hain.",
+      "voice": "मुट्ठी फिर खुलती है, एटीपी बाहर आ जाता है, और नई एडीपी और पी आई अंदर आ जाती हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "gold",
+        "label": "ATP",
+        "points": [
+         [
+          45,
+          51
+         ],
+         [
+          75,
+          25
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       },
+       {
+        "what": "ADP",
+        "colour": "blue",
+        "label": "ADP",
+        "points": [
+         [
+          18,
+          30
+         ],
+         [
+          39,
+          51
+         ]
+        ],
+        "count": 1,
+        "ms": 2800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       },
+       {
+        "what": "Pi",
+        "colour": "white",
+        "label": "Pᵢ",
+        "points": [
+         [
+          72,
+          65
+         ],
+         [
+          51,
+          51
+         ]
+        ],
+        "count": 1,
+        "ms": 2800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Product release aur naye substrates ka aana samjhata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": 3
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Rotation se shape change",
+    "key": "CF₀ ka rotation CF₁ ka aakaar badalta hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to identical ATP synthase section. Olive-green membrane lower middle, amber lumen below, pale teal stroma above. Cobalt-blue CF0 rotor ring at 46,65, copper central stalk at 46,48, violet six-lobed CF1 at 46,32. Oblique side view exposes the complete opaque rotor, stalk and front catalytic lobe independently, with clear room around each. Authentic protein surfaces and catalytic cleft at 46,31. Clear right fluid region for successive ATP products.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "rotor",
+       "name": "CF₀ ka hissa",
+       "looks": "Cobalt-blue membrane rotor ring at 46,65, fully exposed obliquely."
+      },
+      {
+       "id": "stalk",
+       "name": "Ghoomna",
+       "looks": "Copper central stalk at 46,48, completely visible between ring and head."
+      },
+      {
+       "id": "cfone",
+       "name": "CF₁",
+       "looks": "Violet front catalytic lobe at 46,32 with authentic resolved cleft."
+      }
+     ],
+     "steps": [
+      "CF₁ ki cleft khuli",
+      "CF₁ ki cleft band",
+      "CF₁ ki cleft dobara khuli"
+     ]
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Jab tak H⁺ behte rahenge, tab tak yeh khulna aur band hona chalta rahega.",
+      "voice": "जब तक एच प्लस बहते रहेंगे, तब तक यह खुलना और बंद होना चलता रहेगा।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          24.0,
+          91.0
+         ],
+         [
+          24.5,
+          81.0
+         ],
+         [
+          25.0,
+          70.0
+         ],
+         [
+          26.0,
+          61.0
+         ]
+        ],
+        "count": 5,
+        "ms": 2200,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Proton flow ke saath catalytic cleft band hokar dobara khulti hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": 2
+     },
+     {
+      "roman": "Isliye dekho, ek nahi, balki kai saare ATP bante jaate hain, aur har ATP energy se bhara hota hai.",
+      "voice": "इसलिए देखो, एक नहीं, बल्कि कई सारे एटीपी बनते जाते हैं, और हर एटीपी एनर्जी से भरा होता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 69,
+        "x1": 87,
+        "y0": 23,
+        "y1": 45
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 36.0,
+       "y": 29.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "gold",
+        "label": "ATP",
+        "points": [
+         [
+          46,
+          31
+         ],
+         [
+          78,
+          37
+         ]
+        ],
+        "count": 6,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Asal mein CF₀ ka ek hissa H⁺ ke guzarne par turbine ki tarah ghoomta hai.",
+      "voice": "असल में सीएफ़ ज़ीरो का एक हिस्सा एच प्लस के गुज़रने पर टर्बाइन की तरह घूमता है।",
+      "pins": [
+       {
+        "label": "CF₀",
+        "x": 30.0,
+        "y": 75.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 33.5,
+       "y": 77.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          24.0,
+          91.0
+         ],
+         [
+          24.5,
+          81.0
+         ],
+         [
+          25.0,
+          70.0
+         ],
+         [
+          26.0,
+          61.0
+         ]
+        ],
+        "count": 3,
+        "ms": 2600,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "rotor",
+        "do": "spin",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "CF₀ rotor ki asli rotary mechanism batata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yahi ghoomna CF₁ ki shakal badalta hai.",
+      "voice": "यही घूमना सीएफ़ वन की शक्ल बदलता है।",
+      "pins": [
+       {
+        "label": "CF₁",
+        "x": 37.0,
+        "y": 29.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 36.0,
+       "y": 29.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "stalk",
+        "do": "spin",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       },
+       {
+        "part": "cfone",
+        "do": "squeeze",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Central stalk ka rotation catalytic lobe ko deform karta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "Baandh ki energy",
+    "key": "Behta paani turbine ko ghumata hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real small hydroelectric installation with the same concrete and steel conduit geography as earlier. Actual water falls onto a fully visible working steel turbine wheel at 43,55. Its shaft couples to a generator at 72,55 and a real connected lamp at 84,38. Complete turbine rim and blades visible with clear movement space.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "turbine",
+       "name": "Turbine",
+       "looks": "Actual steel bladed wheel at 43,55 with complete visible circumference."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh ki turbine",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Baandh mein bhi girta paani turbine ghumata hai, aur ghoomti turbine bijli banati hai.",
+      "voice": "बाँध में भी गिरता पानी टर्बाइन घुमाता है, और घूमती टर्बाइन बिजली बनाती है।",
+      "pins": [
+       {
+        "label": "Paani = H⁺",
+        "x": 43.0,
+        "y": 33.0
+       },
+       {
+        "label": "Turbine = rotor",
+        "x": 47.0,
+        "y": 57.0
+       },
+       {
+        "label": "Bijli = ATP",
+        "x": 90.2,
+        "y": 17.5
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 85.19999999999999,
+        "x1": 95.19999999999999,
+        "y0": 9.5,
+        "y1": 25.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 51,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Paani",
+        "points": [
+         [
+          41.0,
+          27.0
+         ],
+         [
+          44.0,
+          35.0
+         ],
+         [
+          38.0,
+          52.0
+         ],
+         [
+          32.0,
+          83.0
+         ]
+        ],
+        "count": 8,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "turbine",
+        "do": "spin",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Paani, turbine aur output ko H⁺, rotor aur ATP se map karta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "Energy ka safar",
+    "key": "Roshni ki energy ATP tak pahunchti hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to identical ATP synthase local section. Olive-green membrane lower middle, amber lumen below, pale teal stroma above. Cobalt-blue CF0 at 46,65, copper stalk, violet six-lobed CF1 at 46,32. Leave fluid spaces and upper-right region clear for sequential energy-transfer overlays.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Yahan bijli ki jagah ATP banta hai.",
+      "voice": "यहाँ बिजली की जगह एटीपी बनता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 25.0,
+       "y": 25.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "gold",
+        "label": "ATP",
+        "points": [
+         [
+          46,
+          31
+         ],
+         [
+          76,
+          33
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Baandh ki analogy ko ATP output se wapas jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Socho, ATP mein band yeh energy asal mein kahan se aayi?",
+      "voice": "सोचो, एटीपी में बंद यह एनर्जी असल में कहाँ से आई?",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 71,
+        "x1": 81,
+        "y0": 27,
+        "y1": 40
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 76,
+       "y": 33,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "ATP energy ke mool source par sawaal uthata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "ATP mein band yeh energy asal mein roshni ki hai: roshni se electron mein, electron se H⁺ ki dhalaan mein, aur dhalaan se ATP mein.",
+      "voice": "एटीपी में बंद यह एनर्जी असल में रोशनी की है: रोशनी से इलेक्ट्रॉन में, इलेक्ट्रॉन से एच प्लस की ढलान में, और ढलान से एटीपी में।",
+      "pins": [
+       {
+        "label": "Roshni",
+        "x": 17,
+        "y": 18
+       },
+       {
+        "label": "Electron",
+        "x": 40,
+        "y": 18
+       },
+       {
+        "label": "H⁺ ki dhalaan",
+        "x": 67,
+        "y": 18
+       }
+      ],
+      "arrows": [
+       {
+        "points": [
+         [
+          20,
+          18
+         ],
+         [
+          35,
+          18
+         ]
+        ],
+        "label": ""
+       },
+       {
+        "points": [
+         [
+          45,
+          18
+         ],
+         [
+          61,
+          18
+         ]
+        ],
+        "label": ""
+       },
+       {
+        "points": [
+         [
+          72,
+          20
+         ],
+         [
+          76,
+          33
+         ]
+        ],
+        "label": "ATP"
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 51,
+       "y": 33,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Light se electron, gradient aur ATP tak energy transfer jodta hai.",
+      "part": "recap",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "1966 ka prayog",
+    "key": "Isolated thylakoids par gradient ka test.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific laboratory preparation at organelle scale. An authentic chloroplast at 27,48 with opened envelope and olive-green stacked thylakoids. A separated group of intact flattened olive-green thylakoid sacs at 46,50, each enclosing amber lumen, fully visible. Clear experimental vessel edge at right, laboratory bench context. Leave surrounding space clear. Protein machinery is below this scale.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "sacs",
+       "name": "Thylakoid ki thailiyan",
+       "looks": "Authentic separated closed olive-green flattened sacs at 46,50 with amber interiors."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Prayogshala",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ab ek prayog dekho, jisne Mitchell ki baat ko pakka kar diya.",
+      "voice": "अब एक प्रयोग देखो, जिसने मिचेल की बात को पक्का कर दिया।",
+      "pins": [
+       {
+        "label": "Mitchell",
+        "x": 76,
+        "y": 19
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 54,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Chemiosmosis ko parakhne wala historical experiment shuru karta hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "1966 mein Andre Jagendorf naam ke vaigyanik ne chloroplast se thylakoid ki thailiyan alag nikaal li.",
+      "voice": "1966 में आंद्रे जैगेंडॉर्फ़ नाम के वैज्ञानिक ने क्लोरोप्लास्ट से थायलाकोइड की थैलियाँ अलग निकाल लीं।",
+      "pins": [
+       {
+        "label": "1966: Andre Jagendorf",
+        "x": 55,
+        "y": 19
+       },
+       {
+        "label": "Chloroplast",
+        "x": 27,
+        "y": 48
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "sacs",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "1966 mein isolated thylakoids ka istemal batata hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s9",
+    "title": "Andhere mein dhalaan",
+    "key": "pH 4 se pH 8: andar zyada H⁺, bahar kam.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 enlarged experimental preparation from the isolated sacs. Authentic closed flattened olive-green thylakoid sac centred at 46,52, amber lumen enclosed by membrane. Transparent scientific section reveals interior while complete sealed perimeter remains unmistakable. Surrounding experimental solution and distant glass vessel edge at right. Leave interior and exterior fluid spaces clear for molecular animation and labels. Protein machinery is below this sac scale.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": 46,
+     "y": 50
+    },
+    "place": "Thylakoid ki thailiyan",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Unhone in thailiyon ko andhere mein ek khatte ghol mein rakha, jiska pH lagbhag 4 tha.",
+      "voice": "उन्होंने इन थैलियों को अँधेरे में एक खट्टे घोल में रखा, जिसका पीएच लगभग 4 था।",
+      "pins": [
+       {
+        "label": "Andhere mein",
+        "x": 19,
+        "y": 18
+       },
+       {
+        "label": "pH ≈ 4",
+        "x": 78,
+        "y": 52
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 25,
+        "x1": 66,
+        "y0": 38,
+        "y1": 66
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Andhere mein pH lagbhag 4 ki acid incubation dikhata hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Kuch der mein thailiyon ka lumen bhi khatta ho gaya, yaani andar H⁺ bhar gaye.",
+      "voice": "कुछ देर में थैलियों का ल्यूमेन भी खट्टा हो गया, यानी अंदर एच प्लस भर गए।",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 35,
+        "y": 52
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 52,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          22,
+          28
+         ],
+         [
+          35,
+          43
+         ],
+         [
+          50,
+          52
+         ]
+        ],
+        "count": 8,
+        "ms": 2600,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Acid incubation se lumen acidify hota hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Phir unhone thailiyon ko jaldi se ek kam khatte ghol mein daala, jiska pH lagbhag 8 tha.",
+      "voice": "फिर उन्होंने थैलियों को जल्दी से एक कम खट्टे घोल में डाला, जिसका पीएच लगभग 8 था।",
+      "pins": [
+       {
+        "label": "pH ≈ 8",
+        "x": 78,
+        "y": 65
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 68,
+        "x1": 90,
+        "y0": 35,
+        "y1": 75
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Rapid transfer ke baad bahar ka pH lagbhag 8 hota hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Saath mein unhone ADP aur Pᵢ bhi milaaye.",
+      "voice": "साथ में उन्होंने एडीपी और पी आई भी मिलाए।",
+      "pins": [
+       {
+        "label": "Pᵢ",
+        "x": 82,
+        "y": 37
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 76,
+        "x1": 88,
+        "y0": 30,
+        "y1": 44
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 70,
+       "y": 38,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ADP",
+        "colour": "blue",
+        "label": "ADP",
+        "points": [
+         [
+          80,
+          12
+         ],
+         [
+          65,
+          32
+         ]
+        ],
+        "count": 2,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Experimental solution mein ATP synthesis ke substrates milte hain.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Gaur karo, poore prayog mein na roshni thi, na koi electron chal raha tha.",
+      "voice": "ग़ौर करो, पूरे प्रयोग में न रोशनी थी, न कोई इलेक्ट्रॉन चल रहा था।",
+      "pins": [
+       {
+        "label": "Roshni nahi",
+        "x": 30,
+        "y": 18
+       },
+       {
+        "label": "Electron nahi",
+        "x": 65,
+        "y": 18
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Light aur electron transport ke bina experiment ki condition ubharta hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Bas andar H⁺ bahut the, aur bahar bahut kam.",
+      "voice": "बस अंदर एच प्लस बहुत थे, और बाहर बहुत कम।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 28,
+        "x1": 65,
+        "y0": 41,
+        "y1": 64
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 6,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Artificial proton gradient ki direction saaf karta hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ruko, pehle khud socho: bina roshni aur bina electron ke, kya in thailiyon mein ATP banega?",
+      "voice": "रुको, पहले ख़ुद सोचो: बिना रोशनी और बिना इलेक्ट्रॉन के, क्या इन थैलियों में एटीपी बनेगा?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 57,
+       "y": 40,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Prediction ke liye sawaal ke baad teen second ka silent pause.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s10",
+    "title": "Gradient ka seedha saboot",
+    "key": "Taiyaar H⁺ gradient andhere mein bhi ATP synthesis chalata hai.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 dive into upper-right membrane of experimental thylakoid, enlarged authentic ATP synthase cross-section. Olive-green membrane lower middle, amber acidic lumen below, pale teal external pH8 experimental solution above. Cobalt-blue CF0 channel at 46,65, copper central stalk, violet six-lobed CF1 at 46,32 facing external solution. Intact bilayer beside protein, resolved proton entry and exit. Leave surrounding fluid regions clear for added substrates and successive ATP products.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": 57,
+     "y": 40
+    },
+    "place": "Thaili ki membrane",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Aapne socha hoga ki roshni ke bina kuch nahi banega, par ATP bana, aur khoob bana.",
+      "voice": "आपने सोचा होगा कि रोशनी के बिना कुछ नहीं बनेगा, पर एटीपी बना, और ख़ूब बना।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 32,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "ATP",
+        "colour": "gold",
+        "label": "ATP",
+        "points": [
+         [
+          46,
+          31
+         ],
+         [
+          77,
+          36
+         ]
+        ],
+        "count": 7,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Dark acid-base transition experiment ka ATP-positive result dikhata hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "ATP isliye bana, kyunki H⁺ ki dhalaan taiyaar thi, aur andar ke H⁺ ATP synthase se bahar bahne lage.",
+      "voice": "एटीपी इसलिए बना, क्योंकि एच प्लस की ढलान तैयार थी, और अंदर के एच प्लस एटीपी सिंथेज़ से बाहर बहने लगे।",
+      "pins": [
+       {
+        "label": "ATP synthase",
+        "x": 28,
+        "y": 44
+       },
+       {
+        "label": "Andar",
+        "x": 28,
+        "y": 83
+       },
+       {
+        "label": "Bahar",
+        "x": 80,
+        "y": 48
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 63,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "H⁺",
+        "points": [
+         [
+          28,
+          83
+         ],
+         [
+          43,
+          72
+         ],
+         [
+          49,
+          57
+         ],
+         [
+          67,
+          48
+         ]
+        ],
+        "count": 6,
+        "ms": 2400,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       3
+      ],
+      "beyond": "Experimental gradient ka ATP synthase se discharge result ki wajah hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Matlab ATP banane ke liye asli zaroorat H⁺ ki dhalaan ki hai.",
+      "voice": "मतलब एटीपी बनाने के लिए असली ज़रूरत एच प्लस की ढलान की है।",
+      "pins": [
+       {
+        "label": "H⁺ ki dhalaan",
+        "x": 75,
+        "y": 73
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 37,
+        "x1": 55,
+        "y0": 54,
+        "y1": 75
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 63,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Experiment se gradient ki direct driving role nikaalta hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Roshni aur electron ka kaam bas yeh dhalaan banana hai.",
+      "voice": "रोशनी और इलेक्ट्रॉन का काम बस यह ढलान बनाना है।",
+      "pins": [
+       {
+        "label": "Roshni",
+        "x": 20,
+        "y": 18
+       },
+       {
+        "label": "Electron",
+        "x": 44,
+        "y": 18
+       }
+      ],
+      "arrows": [
+       {
+        "points": [
+         [
+          24,
+          18
+         ],
+         [
+          39,
+          18
+         ]
+        ],
+        "label": ""
+       },
+       {
+        "points": [
+         [
+          49,
+          18
+         ],
+         [
+          80,
+          41
+         ],
+         [
+          75,
+          73
+         ]
+        ],
+        "label": ""
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Normal light reaction mein light aur electron transport gradient banate hain; experiment mein unka flow nahi dikhata.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yahi prayog Mitchell ki chemiosmotic hypothesis ki sabse saaf jeet bana.",
+      "voice": "यही प्रयोग मिचेल की केमिऑस्मॉटिक हाइपॉथिसिस की सबसे साफ़ जीत बना।",
+      "pins": [
+       {
+        "label": "Chemiosmotic hypothesis",
+        "x": 64,
+        "y": 91
+       },
+       {
+        "label": "Mitchell",
+        "x": 24,
+        "y": 91
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 34,
+        "x1": 59,
+        "y0": 21,
+        "y1": 75
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Jagendorf experiment ko Mitchell ki hypothesis ke experimental support se jodta hai.",
+      "part": "recap",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "s8: no picture, so this shot is a black screen with only its labels (the film is not ready)",
+  "s9: no picture, so this shot is a black screen with only its labels (the film is not ready)",
+  "s10: no picture, so this shot is a black screen with only its labels (the film is not ready)",
+  "s8: parts not found in the picture: sacs"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s3 sentence 4: labels 'Kam H⁺' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s3 sentence 5: move label 'H⁺' is not spoken in this sentence (dikhaya = bola)",
+    "s9 sentence 1: pin 'Andhera' is not spoken in this sentence (dikhaya = bola)",
+    "s9 sentence 2: labels 'Lumen' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s10 sentence 2: labels 'Bahar' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s3 sentence 13: part 'CF₁' squeezes here but the line does not name it (dikhaya = bola)",
+    "s5 sentence 1: part 'CF₁' squeezes here but the line does not name it (dikhaya = bola)",
+    "s5 sentence 1: part 'CF₁' opens here but the line does not name it (dikhaya = bola)",
+    "s9 sentence 1: part 'Thailiyan' arrives here but the line does not name it (dikhaya = bola)",
+    "s9 sentence 3: part 'Thailiyan' arrives here but the line does not name it (dikhaya = bola)",
+    "s2: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "s4: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "s2: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s4: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s6: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s7: the image_prompt asks for a 'insets'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s9: the image_prompt asks for a 'insets'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s9 sentence 4: Pi moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+    "s3 sentence 13: the line only names cfone and does not say it acts; light it (glow) instead of squeeze (rule E2)",
+    "s8 sentence 2: the line only names sacs and does not say it acts; light it (glow) instead of arrive (rule E2)",
+    "s9 sentence 1: the line only names sac and does not say it acts; light it (glow) instead of arrive (rule E2)",
+    "s9 sentence 3: the line only names sac and does not say it acts; light it (glow) instead of arrive (rule E2)",
+    "s4 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s4 sentence 3: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s5 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s5 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s7 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s7 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s10 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s10 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s3 sentence 10: step 6 adds nothing to the picture; each step draws its own arrow, pin or motion on it",
+    "s4: the aside maps the analogy in a pin (\"baandh = membrane\")",
+    "s6: the aside maps the analogy in a pin (\"baandh = membrane\")"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "s3: 9 different pins on one picture; at most 8"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": []
+  }
+ ],
+ "images": {
+  "s1": "h11-6-3f-s1.png",
+  "s2": "h11-6-3f-s2.png",
+  "s3": "h11-6-3f-s3.png",
+  "s4": "h11-6-3f-s4.png",
+  "s5": "h11-6-3f-s5.png",
+  "s6": "h11-6-3f-s6.png",
+  "s7": "h11-6-3f-s7.png"
+ },
+ "book_lines": [
+  {
+   "n": 1,
+   "text": "The ATP synthase enzyme consists of two parts: one called the CF₀ is embedded in the thylakoid membrane and forms a transmembrane channel that carries out facilitated diffusion of protons across the membrane.",
+   "page": "142",
+   "blocks": [
+    "p0012-b0002",
+    "p0012-b0004",
+    "p0012-b0006",
+    "p0012-b0007"
+   ]
+  },
+  {
+   "n": 2,
+   "text": "The other portion is called CF₁ and protrudes on the outer surface of the thylakoid membrane on the side that faces the stroma.",
+   "page": "142",
+   "blocks": [
+    "p0012-b0007",
+    "p0012-b0009",
+    "p0012-b0010"
+   ]
+  },
+  {
+   "n": 3,
+   "text": "The break down of the gradient provides enough energy to cause a conformational change in the CF₁ particle of the ATP synthase, which makes the enzyme synthesise several molecules of energy-packed ATP.",
+   "page": "142",
+   "blocks": [
+    "p0012-b0010",
+    "p0012-b0011",
+    "p0012-b0013",
+    "p0012-b0014"
+   ]
+  }
+ ],
+ "placement": {
+  "s1": {
+   "items": 18,
+   "moved": 14,
+   "refused": 0,
+   "missing": [
+    "path of the moving ATP",
+    "label 'C = chloroplast'"
+   ],
+   "usage": {
+    "input_tokens": 6257,
+    "output_tokens": 437,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 38
+   }
+  },
+  "s2": {
+   "items": 3,
+   "moved": 1,
+   "refused": 0,
+   "missing": [
+    "label 'Baandh'"
+   ],
+   "usage": {
+    "input_tokens": 5267,
+    "output_tokens": 111,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 34
+   }
+  },
+  "s3": {
+   "items": 30,
+   "moved": 29,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "cfone": {
+     "inside": [
+      [
+       33.0,
+       16.0
+      ],
+      [
+       28.0,
+       28.0
+      ],
+      [
+       34.0,
+       36.0
+      ],
+      [
+       40.0,
+       31.0
+      ],
+      [
+       35.0,
+       43.0
+      ]
+     ],
+     "outside": [
+      [
+       24.0,
+       27.0
+      ],
+      [
+       46.0,
+       26.0
+      ],
+      [
+       31.0,
+       52.0
+      ]
+     ],
+     "box": [
+      25.5,
+      8.5,
+      44.8,
+      49.5
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 7137,
+    "output_tokens": 773,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 92
+   }
+  },
+  "s4": {
+   "items": 10,
+   "moved": 3,
+   "refused": 7,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5757,
+    "output_tokens": 288,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 114
+   }
+  },
+  "s5": {
+   "items": 9,
+   "moved": 7,
+   "refused": 2,
+   "missing": [],
+   "parts": {
+    "rotor": {
+     "inside": [
+      [
+       24.7,
+       73.0
+      ],
+      [
+       28.0,
+       84.0
+      ],
+      [
+       35.8,
+       84.0
+      ],
+      [
+       42.3,
+       76.0
+      ],
+      [
+       42.5,
+       64.0
+      ]
+     ],
+     "outside": [
+      [
+       33.7,
+       58.0
+      ],
+      [
+       18.8,
+       74.0
+      ],
+      [
+       49.0,
+       75.0
+      ]
+     ],
+     "box": [
+      20.5,
+      58.0,
+      46.8,
+      96.0
+     ]
+    },
+    "stalk": {
+     "inside": [
+      [
+       33.2,
+       47.5
+      ],
+      [
+       34.0,
+       55.0
+      ],
+      [
+       33.5,
+       63.0
+      ]
+     ],
+     "outside": [
+      [
+       35.3,
+       42.0
+      ],
+      [
+       32.0,
+       73.0
+      ]
+     ],
+     "box": [
+      29.2,
+      42.8,
+      39.3,
+      69.0
+     ]
+    },
+    "cfone": {
+     "inside": [
+      [
+       35.8,
+       15.0
+      ],
+      [
+       33.0,
+       26.0
+      ],
+      [
+       38.0,
+       32.0
+      ],
+      [
+       36.8,
+       41.0
+      ]
+     ],
+     "outside": [
+      [
+       26.0,
+       29.0
+      ],
+      [
+       46.5,
+       30.0
+      ],
+      [
+       33.0,
+       51.0
+      ]
+     ],
+     "box": [
+      28.7,
+      9.3,
+      44.9,
+      48.5
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 5961,
+    "output_tokens": 525,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 111
+   }
+  },
+  "s6": {
+   "items": 5,
+   "moved": 5,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "turbine": {
+     "inside": [
+      [
+       46.0,
+       44.0
+      ],
+      [
+       52.0,
+       50.0
+      ],
+      [
+       53.0,
+       65.0
+      ],
+      [
+       40.0,
+       66.0
+      ],
+      [
+       44.0,
+       56.0
+      ]
+     ],
+     "outside": [
+      [
+       44.6,
+       71.0
+      ],
+      [
+       60.0,
+       58.5
+      ],
+      [
+       40.0,
+       34.0
+      ]
+     ],
+     "box": [
+      35.1,
+      37.5,
+      57.3,
+      76.2
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 5463,
+    "output_tokens": 290,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 82
+   }
+  },
+  "s7": {
+   "items": 10,
+   "moved": 1,
+   "refused": 0,
+   "missing": [
+    "path of the moving ATP",
+    "centre of the glowing part this sentence talks about",
+    "camera target: the part this sentence talks about",
+    "label 'Roshni'",
+    "label 'Electron'",
+    "label 'H⁺ ki dhalaan'",
+    "arrow",
+    "arrow",
+    "arrow ATP"
+   ],
+   "usage": {
+    "input_tokens": 5755,
+    "output_tokens": 266,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 40
+   }
+  }
+ },
+ "parts": {
+  "wanted": 6,
+  "cut": 5,
+  "problems": [
+   "s8: parts not found in the picture: sacs"
+  ],
+  "stops": [],
+  "parts": {
+   "s3.cfone": {
+    "area": 5.3,
+    "score": 0.937,
+    "box": [
+     24.342,
+     7.333,
+     45.754,
+     50.372
+    ],
+    "problems": []
+   },
+   "s5.rotor": {
+    "area": 7.22,
+    "score": 0.908,
+    "box": [
+     19.677,
+     56.961,
+     47.667,
+     97.024
+    ],
+    "problems": [],
+    "turns": "facing"
+   },
+   "s5.cfone": {
+    "area": 3.99,
+    "score": 0.939,
+    "box": [
+     27.691,
+     8.395,
+     45.754,
+     49.522
+    ],
+    "problems": []
+   },
+   "s5.stalk": {
+    "area": 1.81,
+    "score": 0.969,
+    "box": [
+     28.289,
+     41.658,
+     40.012,
+     69.819
+    ],
+    "problems": [],
+    "turns": "facing"
+   },
+   "s6.turbine": {
+    "area": 5.54,
+    "score": 0.903,
+    "box": [
+     34.33,
+     36.876,
+     57.835,
+     76.514
+    ],
+    "problems": [],
+    "turns": "facing"
+   }
+  },
+  "reused": {}
+ }
+}

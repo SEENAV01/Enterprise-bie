@@ -1,0 +1,2682 @@
+{
+ "film": {
+  "title": "Electron transport proton gradient kaise banata hai?",
+  "look": "Ek anatomical duniya; chloroplast envelope sage green, thylakoid membrane olive green, lumen pale amber, stroma blue-green; mitochondrial outer membrane slate blue, inner membrane terracotta, intermembrane space peach; PS II forest green, PQ ochre, cytochrome b6f rust, PC turquoise, PS I teal, ferredoxin mauve, NADP reductase lavender, ATP synthase violet head aur amber channel; electrons gold, H⁺ blue.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Gradient aur ATP",
+    "key": "ATP synthesis proton gradient se judi hai.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 anatomical comparison split vertically at equal organelle scale. Left chloroplast with sage-green envelope, blue-green stroma and olive-green thylakoid stacks, enclosed pale-amber lumen exposed by a section at x25 y55. Right mitochondrion with slate-blue outer membrane, terracotta inner membrane and peach intermembrane space. Anatomically accurate membranes with depth. Clear surrounding space for labels; molecular proteins are not visible at this scale.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Do organelles",
+    "aside": false,
+    "split": {
+     "left": "Photosynthesis",
+     "right": "Respiration"
+    },
+    "table": [
+     {
+      "left": "Proton gradient se ATP",
+      "right": "Proton gradient se ATP"
+     }
+    ],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Jaise respiration mein, waise hi photosynthesis mein bhi ATP ka banna ek membrane ke aar-paar bani proton gradient se juda hai.",
+      "voice": "जैसे रेस्पिरेशन में, वैसे ही फोटोसिंथेसिस में भी एटीपी का बनना एक मेम्ब्रेन के आर-पार बनी प्रोटॉन ग्रेडिएंट से जुड़ा है।",
+      "pins": [
+       {
+        "label": "Proton gradient",
+        "x": 23.0,
+        "y": 58.0
+       },
+       {
+        "label": "Proton gradient",
+        "x": 77.0,
+        "y": 35.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       3
+      ],
+      "beyond": "Script ko shabdashah rakha hai; B2 ka chemiosmotic hypothesis naam script ki kisi line mein nahi hai, isliye uske liye extra spoken line nahi jodi.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Band thylakoid",
+    "key": "Thylakoid stroma mein doobi band chapti thaili hai.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 inside the preceding left chloroplast. Sage-green envelope at distant margins; blue-green stroma surrounds olive-green stacked flattened thylakoid sacs. Foreground sac centre-left has an intact perimeter and sectional opening revealing enclosed pale-amber lumen. Clear space around the sac for labels. Molecular proteins are not visible at this scale.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": 25,
+     "y": 55
+    },
+    "place": "Chloroplast",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Photosynthesis mein yeh membrane hai thylakoid ki membrane.",
+      "voice": "फोटोसिंथेसिस में यह मेम्ब्रेन है थायलाकोइड की मेम्ब्रेन।",
+      "pins": [
+       {
+        "label": "Thylakoid membrane",
+        "x": 36.0,
+        "y": 64.5
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 23.5,
+        "x1": 48.5,
+        "y0": 60.5,
+        "y1": 68.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 36.0,
+       "y": 64.5,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yaad karo, thylakoid ek chapti, band thaili hai, jo chloroplast ke gaadhe dravya, yaani stroma, mein doobi rehti hai.",
+      "voice": "याद करो, थायलाकोइड एक चपटी, बंद थैली है, जो क्लोरोप्लास्ट के गाढ़े द्रव्य, यानी स्ट्रोमा, में डूबी रहती है।",
+      "pins": [
+       {
+        "label": "Thylakoid",
+        "x": 30.0,
+        "y": 36.0
+       },
+       {
+        "label": "Stroma",
+        "x": 73.0,
+        "y": 65.0
+       },
+       {
+        "label": "Chloroplast",
+        "x": 85.0,
+        "y": 95.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Band sac aur stroma ka spatial prerequisite.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Balti aur gubbara",
+    "key": "Jhilli membrane, andar lumen, bahar ka paani stroma.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real transparent household bucket full of water on a work surface. A tied translucent pale-amber balloon with olive-green rubber boundary is submerged centre-left, tethered to a small bottom weight. Actual household objects at normal size. Clearly visible bucket rim, water surface, balloon boundary and enclosed interior. Leave interior and surrounding water clear for overlays.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Balti aur gubbara",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ise aise socho: paani se bhari balti mein ek band gubbara dooba hua hai.",
+      "voice": "इसे ऐसे सोचो: पानी से भरी बाल्टी में एक बंद गुब्बारा डूबा हुआ है।",
+      "pins": [
+       {
+        "label": "Balti",
+        "x": 78.0,
+        "y": 66.0
+       },
+       {
+        "label": "Band gubbara",
+        "x": 39,
+        "y": 52
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 52,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Band gubbara compartment ki analogy hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Gubbare ki jhilli thylakoid membrane hai, aur gubbare ke andar ki jagah lumen hai.",
+      "voice": "गुब्बारे की झिल्ली थायलाकोइड मेम्ब्रेन है, और गुब्बारे के अंदर की जगह ल्यूमेन है।",
+      "pins": [
+       {
+        "label": "Jhilli = membrane",
+        "x": 25.7,
+        "y": 42.0
+       },
+       {
+        "label": "Andar = lumen",
+        "x": 45,
+        "y": 57
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 52,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4,
+       5
+      ],
+      "beyond": "Gubbare ki boundary aur interior ko map kiya.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Bahar balti ka paani stroma hai.",
+      "voice": "बाहर बाल्टी का पानी स्ट्रोमा है।",
+      "pins": [
+       {
+        "label": "Paani = stroma",
+        "x": 68,
+        "y": 45
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 68,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Bahar ke paani ko stroma se map kiya.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Chloroplast mein H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain.",
+      "voice": "क्लोरोप्लास्ट में एच प्लस इस गुब्बारे के अंदर, यानी ल्यूमेन में, जमा होते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 57,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          35,
+          54
+         ],
+         [
+          45,
+          57
+         ]
+        ],
+        "count": 4,
+        "ms": 1500,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Analogy mein andar accumulation dikhaya.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yahan ek fark dhyan se samjho, kyunki exam mein yahi baat ulat-palat kar poochhi jaati hai.",
+      "voice": "यहाँ एक फ़र्क ध्यान से समझो, क्योंकि एग्ज़ाम में यही बात उलट-पलट कर पूछी जाती है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 31,
+        "x1": 55,
+        "y0": 43,
+        "y1": 69
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 57,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Accumulation ki side par exam-oriented dhyan.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "Mitochondria ki beech wali jagah",
+    "key": "Respiration mein H⁺ intermembrane space mein jama hote hain.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 sectional view inside a mitochondrion. Slate-blue outer membrane above, terracotta inner membrane folding into cristae below; narrow peach intermembrane space continuous with crista lumen. Foreground inner membrane enlarged sufficiently to resolve respiratory ETS protein chain at x53 y57. Retain both membranes and matrix context. Leave intervening space clear for overlays.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Mitochondria",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Respiration mitochondria mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+      "voice": "रेस्पिरेशन माइटोकॉन्ड्रिया में होती है, और माइटोकॉन्ड्रिया की दो मेम्ब्रेन होती हैं: एक बाहर वाली, और एक अंदर वाली।",
+      "pins": [
+       {
+        "label": "Mitochondria",
+        "x": 15,
+        "y": 17
+       },
+       {
+        "label": "Bahar wali membrane",
+        "x": 48.0,
+        "y": 7.0
+       },
+       {
+        "label": "Andar wali membrane",
+        "x": 41.0,
+        "y": 45.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 48,
+       "y": 44,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "Double membrane ka prerequisite.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dono membranes ke beech ki patli-si jagah ko intermembrane space kehte hain.",
+      "voice": "दोनों मेम्ब्रेन्स के बीच की पतली-सी जगह को इंटरमेम्ब्रेन स्पेस कहते हैं।",
+      "pins": [
+       {
+        "label": "Intermembrane space",
+        "x": 38.0,
+        "y": 32.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38.0,
+       "y": 32.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "Beech ki jagah locate ki.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Inter yaani beech, aur space yaani jagah.",
+      "voice": "इंटर यानी बीच, और स्पेस यानी जगह।",
+      "pins": [
+       {
+        "label": "Inter = beech",
+        "x": 72.0,
+        "y": 14.0
+       },
+       {
+        "label": "Space = jagah",
+        "x": 75.0,
+        "y": 14.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38.0,
+       "y": 32.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Naam ka arth.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Wahan electron ek electron transport system, yaani ETS, se guzarte hain.",
+      "voice": "वहाँ इलेक्ट्रॉन एक इलेक्ट्रॉन ट्रांसपोर्ट सिस्टम, यानी ईटीएस, से गुज़रते हैं।",
+      "pins": [
+       {
+        "label": "ETS",
+        "x": 53.0,
+        "y": 47.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 53.0,
+       "y": 47.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          23.0,
+          46.0
+         ],
+         [
+          35.0,
+          49.0
+         ],
+         [
+          53.0,
+          47.0
+         ]
+        ],
+        "count": 2,
+        "ms": 3500,
+        "loop": false,
+        "to": "ETS",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Aur H⁺ isi beech wali jagah mein jama hote hain.",
+      "voice": "और एच प्लस इसी बीच वाली जगह में जमा होते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38.0,
+       "y": 32.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          50.0,
+          50.0
+         ],
+         [
+          59.0,
+          32.0
+         ]
+        ],
+        "count": 5,
+        "ms": 1700,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Andar ya beech",
+    "key": "Chloroplast mein lumen; mitochondria mein intermembrane space.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 split anatomical comparison with opening orientation and organelle scale. Left chloroplast: sage-green envelope, blue-green stroma, olive-green thylakoid stacks, enclosed pale-amber lumen at x25 y55. Right mitochondrion: slate-blue outer membrane, terracotta inner membrane, peach intermembrane space at x75 y38. Clear margins for labels. Molecular proteins are not visible.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Accumulation ki jagah",
+    "aside": false,
+    "split": {
+     "left": "Chloroplast",
+     "right": "Mitochondria"
+    },
+    "table": [
+     {
+      "left": "H⁺ thaili ke andar",
+      "right": "H⁺ membranes ke beech"
+     }
+    ],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Toh dekho, chloroplast mein H⁺ thaili ke bilkul andar jama hote hain, aur mitochondria mein do membranes ke beech.",
+      "voice": "तो देखो, क्लोरोप्लास्ट में एच प्लस थैली के बिल्कुल अंदर जमा होते हैं, और माइटोकॉन्ड्रिया में दो मेम्ब्रेन्स के बीच।",
+      "pins": [
+       {
+        "label": "Chloroplast: andar",
+        "x": 20.0,
+        "y": 51.0
+       },
+       {
+        "label": "Mitochondria: beech",
+        "x": 79.0,
+        "y": 25.5
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 11.0,
+        "x1": 29.0,
+        "y0": 45.0,
+        "y1": 57.0
+       },
+       {
+        "type": "glow",
+        "x0": 69.0,
+        "x1": 89.0,
+        "y0": 19.5,
+        "y1": 31.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5,
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Mitochondria ki yeh poori baat aap aage respiration ke chapter mein padhoge.",
+      "voice": "माइटोकॉन्ड्रिया की यह पूरी बात आप आगे रेस्पिरेशन के चैप्टर में पढ़ोगे।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 75,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       6
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Abhi hamare saamne sawaal yeh hai ki chloroplast mein yeh H⁺ lumen mein pahunchte kaise hain.",
+      "voice": "अभी हमारे सामने सवाल यह है कि क्लोरोप्लास्ट में ये एच प्लस ल्यूमेन में पहुँचते कैसे हैं?",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 20.0,
+        "y": 51.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 20.0,
+       "y": 51.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       7
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s6",
+    "title": "Electron ka safar",
+    "key": "Teen jagah lumen aur stroma ke H⁺ badalti hain.",
+    "covers": [
+     1,
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular sectional view of thylakoid sac. Biological scene occupies left two-thirds; right third clear for figure overlay. Olive-green bilayer encloses pale-amber lumen below, blue-green stroma above; curved return boundary establishes closed sac. Forest-green PS II x14 y49 with lumen-facing water-splitting complex x14 y63; ochre compact ball-and-stick PQ x27 y48, rust cytochrome b6f x34 y49, turquoise PC x39 y58, teal PS I x45 y49, mauve ferredoxin x52 y31, lavender NADP reductase x56 y29. Peripheral ATP synthase has amber membrane ring and stalk with violet six-lobed stromal head. PQ fully visible, opaque, with room toward both membrane surfaces and cytochrome b6f. Actual structural architecture. Compartment spaces left clear for animation.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "Carrier",
+       "looks": "Ochre compact ball-and-stick plastoquinone fully visible at x27 y48 within membrane, with room toward both surfaces and cytochrome b6f."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": 25,
+     "y": 55
+    },
+    "place": "Thylakoid membrane",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 650\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop stop-color=\"#deede5\"/><stop offset=\"1\" stop-color=\"#c5d9cb\"/></linearGradient></defs><rect width=\"440\" height=\"650\" rx=\"18\" fill=\"url(#bg)\"/><rect x=\"20\" y=\"240\" width=\"400\" height=\"200\" rx=\"40\" fill=\"#f2dfb6\" stroke=\"#75894c\" stroke-width=\"14\"/><text x=\"25\" y=\"40\" font-size=\"18\">Stroma</text><text x=\"28\" y=\"408\" font-size=\"18\">Lumen</text><text x=\"90\" y=\"472\" font-size=\"15\">Thylakoid membrane</text><ellipse id=\"psii\" cx=\"65\" cy=\"250\" rx=\"22\" ry=\"35\" fill=\"#2c7047\"/><ellipse id=\"water_split\" cx=\"65\" cy=\"297\" rx=\"19\" ry=\"12\" fill=\"#416b55\"/><ellipse id=\"pq\" cx=\"121\" cy=\"251\" rx=\"12\" ry=\"8\" fill=\"#b98b35\"/><rect id=\"cytb6f\" x=\"158\" y=\"220\" width=\"32\" height=\"65\" rx=\"12\" fill=\"#a45d3d\"/><ellipse id=\"pc\" cx=\"216\" cy=\"300\" rx=\"14\" ry=\"10\" fill=\"#4ba5a3\"/><ellipse id=\"psi\" cx=\"259\" cy=\"250\" rx=\"22\" ry=\"35\" fill=\"#287f79\"/><ellipse id=\"fd\" cx=\"301\" cy=\"165\" rx=\"13\" ry=\"10\" fill=\"#a77b9b\"/><ellipse id=\"fnr\" cx=\"360\" cy=\"145\" rx=\"24\" ry=\"16\" fill=\"#a591c5\"/><rect id=\"cf0\" x=\"372\" y=\"234\" width=\"22\" height=\"36\" rx=\"7\" fill=\"#bb8b40\"/><rect x=\"380\" y=\"199\" width=\"7\" height=\"37\" fill=\"#aa8b55\"/><ellipse id=\"cf1\" cx=\"383\" cy=\"187\" rx=\"25\" ry=\"16\" fill=\"#8661a5\"/><path id=\"electron_route\" d=\"M65 214 L85 150 L121 237 L174 214 L216 287 L259 214 L281 120 L301 152 L340 145\" fill=\"none\" stroke=\"#c29929\" stroke-width=\"3\"/><path id=\"proton_route\" d=\"M121 190 V320\" fill=\"none\" stroke=\"#3978b6\" stroke-width=\"3\"/><path d=\"M44 90 L62 150 L75 135 L65 181 M235 75 L253 131 L266 118 L259 171\" fill=\"none\" stroke=\"#d5ad34\" stroke-width=\"4\"/><text x=\"30\" y=\"75\" font-size=\"13\">Light</text><text x=\"223\" y=\"60\" font-size=\"13\">Light</text><text x=\"40\" y=\"337\" font-size=\"14\">PS II</text><text x=\"108\" y=\"280\" font-size=\"13\">PQ</text><text x=\"137\" y=\"201\" font-size=\"12\">Cytochrome b6f</text><text x=\"207\" y=\"328\" font-size=\"13\">PC</text><text x=\"242\" y=\"337\" font-size=\"14\">PS I</text><text x=\"289\" y=\"140\" font-size=\"13\">Fd</text><text x=\"280\" y=\"103\" font-size=\"12\">NADP reductase</text><path d=\"M349 110 L358 127\" stroke=\"#685975\"/><text x=\"23\" y=\"369\" font-size=\"12\">2H2O → O2 + 4H+ + 4e−</text><text x=\"220\" y=\"30\" font-size=\"12\">NADP+ + 2e− + H+ → NADPH</text><path d=\"M358 40 L360 125\" stroke=\"#685975\"/><text x=\"342\" y=\"211\" font-size=\"12\">CF1</text><text x=\"388\" y=\"292\" font-size=\"12\">CF0</text><text x=\"285\" y=\"505\" font-size=\"13\">ATP synthase</text><path d=\"M350 490 L385 305\" stroke=\"#715a84\"/><text x=\"24\" y=\"540\" font-size=\"14\" fill=\"#ac8420\">Gold: electrons</text><text x=\"24\" y=\"564\" font-size=\"14\" fill=\"#3978b6\">Blue: H+</text><text x=\"24\" y=\"592\" font-size=\"13\">1 Water splitting</text><text x=\"24\" y=\"614\" font-size=\"13\">2 Carrier: stroma → lumen</text><text x=\"24\" y=\"636\" font-size=\"13\">3 NADPH formation</text></svg>",
+     "title": "Figure 11.7"
+    },
+    "sentences": [
+     {
+      "roman": "H⁺ lumen mein kaise jama hote hain, yeh jaanne ke liye hamein electron ka safar ek baar phir dekhna padega.",
+      "voice": "एच प्लस ल्यूमेन में कैसे जमा होते हैं, यह जानने के लिए हमें इलेक्ट्रॉन का सफ़र एक बार फिर देखना पड़ेगा।",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 39,
+        "y": 77
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "electron_route"
+      ],
+      "zoom": {
+       "x": 32,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       7,
+       8
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Roshni padte hi reaction centre ka electron energy lekar uchhalta hai.",
+      "voice": "रोशनी पड़ते ही रिएक्शन सेंटर का इलेक्ट्रॉन एनर्जी लेकर उछलता है।",
+      "pins": [
+       {
+        "label": "Reaction centre",
+        "x": 10.0,
+        "y": 45.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "psii"
+      ],
+      "zoom": {
+       "x": 10.0,
+       "y": 45.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          7.0,
+          15.0
+         ],
+         [
+          10.0,
+          45.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1200,
+        "loop": false,
+        "to": "reaction centre",
+        "by": ""
+       },
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "Electron",
+        "points": [
+         [
+          10.0,
+          45.0
+         ],
+         [
+          8.0,
+          33.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1400,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "Light absorption se excitation ka recall.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Is jaagne ko activation of electrons kehte hain.",
+      "voice": "इस जागने को ऐक्टिवेशन ऑफ़ इलेक्ट्रॉन्स कहते हैं।",
+      "pins": [
+       {
+        "label": "Activation of electrons",
+        "x": 8.0,
+        "y": 33.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "psii"
+      ],
+      "zoom": {
+       "x": 8.0,
+       "y": 33.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Activation yaani jagaana, kaam ke liye taiyaar karna.",
+      "voice": "ऐक्टिवेशन यानी जगाना, काम के लिए तैयार करना।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 5.0,
+        "x1": 11.0,
+        "y0": 29.0,
+        "y1": 37.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 8.0,
+       "y": 33.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Activation ka aasaan arth.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Phir electron carriers ki kadi se aage badhta hai, aur isi ko electron ka transport kehte hain.",
+      "voice": "फिर इलेक्ट्रॉन कैरियर्स की कड़ी से आगे बढ़ता है, और इसी को इलेक्ट्रॉन का ट्रांसपोर्ट कहते हैं।",
+      "pins": [
+       {
+        "label": "Transport",
+        "x": 23.0,
+        "y": 47.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "electron_route",
+       "pq",
+       "cytb6f",
+       "pc",
+       "psi",
+       "fd"
+      ],
+      "zoom": {
+       "x": 23.0,
+       "y": 47.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         24.0,
+         57.0
+        ],
+        "turns": 0,
+        "rider": "e-"
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dekho, is safar mein teen jagah aisi hain, jahan lumen aur stroma ke H⁺ badalte hain.",
+      "voice": "देखो, इस सफ़र में तीन जगह ऐसी हैं, जहाँ ल्यूमेन और स्ट्रोमा के एच प्लस बदलते हैं।",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 33,
+        "y": 17
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 7.0,
+        "x1": 15.0,
+        "y0": 57.0,
+        "y1": 67.0
+       },
+       {
+        "type": "glow",
+        "x0": 19.0,
+        "x1": 27.0,
+        "y0": 42.0,
+        "y1": 52.0
+       },
+       {
+        "type": "glow",
+        "x0": 48.0,
+        "x1": 56.0,
+        "y0": 25.0,
+        "y1": 35.0
+       }
+      ],
+      "focus": [
+       "water_split",
+       "proton_route",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 34,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [
+        {
+         "n": 3,
+         "label": "Jagah",
+         "colour": "white"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       7,
+       8
+      ],
+      "beyond": "Teen contributing locations ka overview.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Pehli jagah: paani ka tootna, jo thaili ke andar hota hai.",
+      "voice": "पहली जगह: पानी का टूटना, जो थैली के अंदर होता है।",
+      "pins": [
+       {
+        "label": "1 Paani tootna",
+        "x": 11.0,
+        "y": 62.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 7.0,
+        "x1": 15.0,
+        "y0": 57.0,
+        "y1": 67.0
+       }
+      ],
+      "focus": [
+       "water_split"
+      ],
+      "zoom": {
+       "x": 11.0,
+       "y": 62.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8,
+       9
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Doosri jagah: ek khaas carrier, jo stroma se H⁺ utha kar andar chhod aata hai.",
+      "voice": "दूसरी जगह: एक ख़ास कैरियर, जो स्ट्रोमा से एच प्लस उठा कर अंदर छोड़ आता है।",
+      "pins": [
+       {
+        "label": "2 Khaas carrier",
+        "x": 23.0,
+        "y": 47.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "pq",
+       "proton_route"
+      ],
+      "zoom": {
+       "x": 23.0,
+       "y": 47.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "carry",
+        "toward": [
+         24.0,
+         57.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 4,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "Carrier ka stromal H+ lumen ki taraf pahunchana.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Teesri jagah: NADPH ka banna, jisme stroma ke H⁺ kharch hote hain.",
+      "voice": "तीसरी जगह: एनएडीपीएच का बनना, जिसमें स्ट्रोमा के एच प्लस ख़र्च होते हैं।",
+      "pins": [
+       {
+        "label": "3 NADPH banna",
+        "x": 52.0,
+        "y": 30.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 48.0,
+        "x1": 56.0,
+        "y0": 26.0,
+        "y1": 34.0
+       }
+      ],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 52.0,
+       "y": 30.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          47.0,
+          16.0
+         ],
+         [
+          52.0,
+          30.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "NADPH formation mein stromal H+ consumption.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Figure 11.7 mein yeh teeno dikhaye gaye hain; chalo, ek-ek karke dekhte hain.",
+      "voice": "फ़िगर ग्यारह दशमलव सात में ये तीनों दिखाए गए हैं; चलो, एक-एक करके देखते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "water_split",
+       "proton_route",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 34,
+       "y": 47,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 35,
+       "y": 89,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       8
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s7",
+    "title": "Paani se lumen ke H⁺",
+    "key": "Water splitting lumen ki taraf H⁺ chhodti hai.",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 molecular section into preceding PS II. Forest-green PS II centre-left x32 y44 embedded in olive-green bilayer; detailed lumen-facing oxygen-evolving complex fully visible at x32 y61. Blue-green stroma above, pale-amber lumen below, distant sac return enclosing lumen. At right x74 y45 intact bilayer exposes hydrophobic fatty-acid core between polar surfaces without a gap. Actual PS II structural architecture. Lower lumen clear for animated proton release and counts; right membrane surface clear for proton collision.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": 11.0,
+     "y": 62.0
+    },
+    "place": "PS II",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Pehli jagah se shuru karte hain: paani ka tootna.",
+      "voice": "पहली जगह से शुरू करते हैं: पानी का टूटना।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 20.0,
+        "x1": 34.0,
+        "y0": 64.0,
+        "y1": 74.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 27.0,
+       "y": 69.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yaad karo, paani PS II ke paas toot-ta hai.",
+      "voice": "याद करो, पानी पीएस टू के पास टूटता है।",
+      "pins": [
+       {
+        "label": "PS II",
+        "x": 32,
+        "y": 43
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 20.0,
+        "x1": 34.0,
+        "y0": 64.0,
+        "y1": 74.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 32,
+       "y": 53,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "PS II ka recall.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Aur paani todne wala hissa membrane ki inner side par, lumen ki taraf khula hai.",
+      "voice": "और पानी तोड़ने वाला हिस्सा मेम्ब्रेन की इनर साइड पर, ल्यूमेन की तरफ़ खुला है।",
+      "pins": [
+       {
+        "label": "Paani todne wala",
+        "x": 27.0,
+        "y": 69.0
+       },
+       {
+        "label": "Lumen",
+        "x": 56,
+        "y": 74
+       },
+       {
+        "label": "Membrane",
+        "x": 74,
+        "y": 43
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 27.0,
+       "y": 69.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Isliye paani ke tootne se bane H⁺ seedhe lumen mein hi chhootte hain.",
+      "voice": "इसलिए पानी के टूटने से बने एच प्लस सीधे ल्यूमेन में ही छूटते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 38.0,
+       "y": 81.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          27.0,
+          69.0
+         ],
+         [
+          38.0,
+          81.0
+         ],
+         [
+          56.0,
+          84.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.",
+      "voice": "दो पानी के मॉलेक्यूल टूटते हैं, तो चार एच प्लस एक साथ ल्यूमेन में आ जाते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 23.0,
+        "x1": 31.0,
+        "y0": 65.0,
+        "y1": 73.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 38.0,
+       "y": 81.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          27.0,
+          69.0
+         ],
+         [
+          38.0,
+          81.0
+         ],
+         [
+          56.0,
+          84.0
+         ]
+        ],
+        "count": 4,
+        "ms": 1800,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 47,
+       "y": 88,
+       "groups": [
+        {
+         "n": 2,
+         "label": "Paani molecules",
+         "colour": "white"
+        },
+        {
+         "n": 4,
+         "label": "H⁺",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "Do paani se chaar H+ ka stoichiometric count.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "H⁺ asal mein ek proton hi hai, isliye use kabhi proton kehte hain, kabhi hydrogen ion.",
+      "voice": "एच प्लस असल में एक प्रोटॉन ही है, इसलिए उसे कभी प्रोटॉन कहते हैं, कभी हाइड्रोजन आयन।",
+      "pins": [
+       {
+        "label": "H⁺ = proton",
+        "x": 58,
+        "y": 70
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 58,
+       "y": 70,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Protons or hydrogen ions, dono ka matlab ek hi hai.",
+      "voice": "प्रोटॉन्स ऑर हाइड्रोजन आयन्स, दोनों का मतलब एक ही है।",
+      "pins": [
+       {
+        "label": "Hydrogen ion",
+        "x": 68,
+        "y": 81
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 54,
+        "x1": 63,
+        "y0": 66,
+        "y1": 75
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 58,
+       "y": 70,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale jaate hain?",
+      "voice": "अब सोचो, क्या ये एच प्लस ल्यूमेन से निकल कर बाहर स्ट्रोमा में चले जाते हैं?",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 74,
+        "y": 22
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74,
+       "y": 43,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Retention ka sawaal.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yeh H⁺ lumen se nikal kar bahar nahi ja paate, kyunki membrane unhe aasaani se aar-paar nahi jaane deti.",
+      "voice": "ये एच प्लस ल्यूमेन से निकल कर बाहर नहीं जा पाते, क्योंकि मेम्ब्रेन उन्हें आसानी से आर-पार नहीं जाने देती।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 74,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          68,
+          69
+         ],
+         [
+          74,
+          53
+         ],
+         [
+          69,
+          65
+         ]
+        ],
+        "count": 1,
+        "ms": 2600,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "Low proton permeability accumulation ko banaye rakhti hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Membrane ke beech ki parat tel jaisi hai, aur charge wale H⁺ tel ki parat se apne aap nahi guzar paate.",
+      "voice": "मेम्ब्रेन के बीच की परत तेल जैसी है, और चार्ज वाले एच प्लस तेल की परत से अपने आप नहीं गुज़र पाते।",
+      "pins": [
+       {
+        "label": "Tel jaisi parat",
+        "x": 83,
+        "y": 44
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 66,
+        "x1": 88,
+        "y0": 40,
+        "y1": 48
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 78,
+       "y": 44,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Hydrophobic core charged ions ke liye barrier hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh dekho, lumen mein H⁺ ki ginti badhti jaati hai, aur yahi dhalaan ki pehli eent hai.",
+      "voice": "तो देखो, ल्यूमेन में एच प्लस की गिनती बढ़ती जाती है, और यही ढलान की पहली ईंट है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 56,
+       "y": 74,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H⁺",
+        "points": [
+         [
+          27.0,
+          69.0
+         ],
+         [
+          38.0,
+          81.0
+         ],
+         [
+          56.0,
+          84.0
+         ]
+        ],
+        "count": 4,
+        "ms": 1600,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 87,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       7,
+       9
+      ],
+      "beyond": "Release aur retention ko gradient-building se joda.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s8",
+    "title": "Baandh ke peeche",
+    "key": "Andar accumulation ko baandh ke peeche badhta paani samjhiye.",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real small masonry dam viewed from its bank. Reservoir occupies left two-thirds; actual stone retaining wall crosses right third diagonally. Clearly visible waterline against stonework with room above for a small rise. Broad reservoir surface clear for water-level animation and mapping labels. Actual outdoor site.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Baandh ki bhasha mein, deewaar ke peeche paani ka level thoda upar chadh gaya.",
+      "voice": "बाँध की भाषा में, दीवार के पीछे पानी का लेवल थोड़ा ऊपर चढ़ गया।",
+      "pins": [
+       {
+        "label": "Deewaar = membrane",
+        "x": 83.0,
+        "y": 46.0
+       },
+       {
+        "label": "Paani = H⁺",
+        "x": 35,
+        "y": 47
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "level",
+        "x0": 12,
+        "x1": 63,
+        "y0": 43,
+        "y1": 68
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 42,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Baandh ki deewaar membrane aur badhta paani proton accumulation ki analogy hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s9",
+    "title": "Andar hi paida hue",
+    "key": "Water splitting ke H⁺ lumen ke andar hi paida hote hain.",
+    "covers": [
+     2
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to same PS II molecular section as before dam analogy. Forest-green PS II centre-left x32 y44 across olive-green bilayer, lumen-facing oxygen-evolving complex x32 y61. Blue-green stroma above, enclosed pale-amber lumen below, intact hydrophobic membrane core on right x74 y45. Preserve exact anatomy, orientation and surrounding sac boundary. Leave lower lumen clear for retained overlays.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "PS II",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Exam ki ek baareek baat yaad rakho: paani ke yeh H⁺ kahin bahar se laaye nahi gaye.",
+      "voice": "एग्ज़ाम की एक बारीक बात याद रखो: पानी के ये एच प्लस कहीं बाहर से लाए नहीं गए।",
+      "pins": [
+       {
+        "label": "H⁺",
+        "x": 56,
+        "y": 74
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 24,
+        "x1": 40,
+        "y0": 56,
+        "y1": 67
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 32,
+       "y": 61,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 90,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "Local proton production ko outside se transport se alag kiya.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yeh lumen ke andar hi paida hue.",
+      "voice": "ये ल्यूमेन के अंदर ही पैदा हुए।",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 46,
+        "y": 83
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 28,
+        "x1": 60,
+        "y0": 58,
+        "y1": 80
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 43,
+       "y": 68,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 90,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       9
+      ],
+      "beyond": "",
+      "part": "recap",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "book line B2 is not taught: The chemiosmotic hypothesis has been put forward to explain the mechanism."
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s6 sentence 1: pin 'Stroma' is not spoken in this sentence (dikhaya = bola)",
+    "s6 sentence 2: labels 'Reaction centre' and 'Roshni' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s6 sentence 9: labels '3 NADPH banna' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s7 sentence 2: a react has 1 to 3 inputs and 1 to 3 outputs",
+    "s7 sentence 5: a react has 1 to 3 inputs and 1 to 3 outputs",
+    "s9 sentence 1: pin 'Lumen' is not spoken in this sentence (dikhaya = bola)",
+    "s9 sentence 2: move label 'H⁺' is not spoken in this sentence (dikhaya = bola)",
+    "s3: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "s8: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "s3: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s7: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s8: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s9: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s9 sentence 2: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+    "s4 sentence 4: e- goes to 'ETS' but its path ends at 65, 56, 12% from the 'ETS' pin at 53, 57; end the path on that pin (rule E1)",
+    "s4 sentence 5: H+ ends at 'intermembrane space', which the line does not say; to is the place the line itself names (rule E1)",
+    "s6 sentence 8: H+ ends at 'lumen', which the line does not say; to is the place the line itself names (rule E1)",
+    "book line B2 is listed in teaches, but none of its key words is spoken there: The chemiosmotic hypothesis has been put forward to explain the mechanism.",
+    "s6 sentence 7: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s6 sentence 7: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s7 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s7 sentence 5: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s7 sentence 5: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s8: the aside maps the analogy in a pin (\"baandh = membrane\")",
+    "s6 sentence 5: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it",
+    "s6 sentence 8: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "book line B2 is not taught: The chemiosmotic hypothesis has been put forward to explain the mechanism.",
+    "s7 sentence 5: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s7 sentence 5: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s6 sentence 5: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": [
+    "book line B2 is listed in teaches, but none of its key words is spoken there: The chemiosmotic hypothesis has been put forward to explain the mechanism."
+   ]
+  },
+  {
+   "round": 4,
+   "problems": [
+    "the film has 41 sentences and the teacher's script 40 lines: the film's sentences are his lines, every one, in his order",
+    "s1 sentence 2 is not the teacher's line L2 (\"Photosynthesis mein yeh membrane hai thylakoid ...\"; 33% of his words kept): keep his words, fixing only spelling slips",
+    "s2 sentence 1 is not the teacher's line L3 (\"Yaad karo, thylakoid ek chapti, band ...\"; 19% of his words kept): keep his words, fixing only spelling slips",
+    "s2 sentence 2 is not the teacher's line L4 (\"Ise aise socho: paani se bhari ...\"; 25% of his words kept): keep his words, fixing only spelling slips",
+    "s3 sentence 1 is not the teacher's line L5 (\"Gubbare ki jhilli thylakoid membrane hai, ...\"; 11% of his words kept): keep his words, fixing only spelling slips",
+    "s3 sentence 2 is not the teacher's line L6 (\"Bahar balti ka paani stroma hai. ...\"; 20% of his words kept): keep his words, fixing only spelling slips",
+    "s3 sentence 3 is not the teacher's line L7 (\"Chloroplast mein H⁺ is gubbare ke ...\"; 0% of his words kept): keep his words, fixing only spelling slips",
+    "s3 sentence 4 is not the teacher's line L8 (\"Yahan ek fark dhyan se samjho, ...\"; 7% of his words kept): keep his words, fixing only spelling slips",
+    "s3 sentence 5 is not the teacher's line L9 (\"Respiration mitochondria mein hoti hai, aur ...\"; 18% of his words kept): keep his words, fixing only spelling slips",
+    "s4 sentence 1 is not the teacher's line L10 (\"Dono membranes ke beech ki patli-si ...\"; 20% of his words kept): keep his words, fixing only spelling slips",
+    "s4 sentence 2 is not the teacher's line L11 (\"Inter yaani beech, aur space yaani ...\"; 50% of his words kept): keep his words, fixing only spelling slips",
+    "s4 sentence 3 is not the teacher's line L12 (\"Wahan electron ek electron transport system, ...\"; 12% of his words kept): keep his words, fixing only spelling slips",
+    "s4 sentence 4 is not the teacher's line L13 (\"Aur H⁺ isi beech wali jagah ...\"; 10% of his words kept): keep his words, fixing only spelling slips",
+    "s4 sentence 5 is not the teacher's line L14 (\"Toh dekho, chloroplast mein H⁺ thaili ...\"; 47% of his words kept): keep his words, fixing only spelling slips",
+    "s5 sentence 1 is not the teacher's line L15 (\"Mitochondria ki yeh poori baat aap ...\"; 20% of his words kept): keep his words, fixing only spelling slips",
+    "s5 sentence 2 is not the teacher's line L16 (\"Abhi hamare saamne sawaal yeh hai ...\"; 15% of his words kept): keep his words, fixing only spelling slips",
+    "s5 sentence 3 is not the teacher's line L17 (\"H⁺ lumen mein kaise jama hote ...\"; 35% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 1 is not the teacher's line L18 (\"Roshni padte hi reaction centre ka ...\"; 11% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 2 is not the teacher's line L19 (\"Is jaagne ko activation of electrons ...\"; 20% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 3 is not the teacher's line L20 (\"Activation yaani jagaana, kaam ke liye ...\"; 14% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 4 is not the teacher's line L21 (\"Phir electron carriers ki kadi se ...\"; 0% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 5 is not the teacher's line L22 (\"Dekho, is safar mein teen jagah ...\"; 15% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 6 is not the teacher's line L23 (\"Pehli jagah: paani ka tootna, jo ...\"; 11% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 7 is not the teacher's line L24 (\"Doosri jagah: ek khaas carrier, jo ...\"; 31% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 8 is not the teacher's line L25 (\"Teesri jagah: NADPH ka banna, jisme ...\"; 30% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 9 is not the teacher's line L26 (\"Figure 11.7 mein yeh teeno dikhaye ...\"; 10% of his words kept): keep his words, fixing only spelling slips",
+    "s6 sentence 10 is not the teacher's line L27 (\"Pehli jagah se shuru karte hain: ...\"; 14% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 1 is not the teacher's line L28 (\"Yaad karo, paani PS II ke ...\"; 11% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 2 is not the teacher's line L29 (\"Aur paani todne wala hissa membrane ...\"; 15% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 3 is not the teacher's line L30 (\"Isliye paani ke tootne se bane ...\"; 20% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 4 is not the teacher's line L31 (\"Do paani ke molecule tootte hain, ...\"; 42% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 5 is not the teacher's line L32 (\"H⁺ asal mein ek proton hi ...\"; 30% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 6 is not the teacher's line L33 (\"Protons or hydrogen ions, dono ka ...\"; 40% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 7 is not the teacher's line L34 (\"Ab socho, kya yeh H⁺ lumen ...\"; 7% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 8 is not the teacher's line L35 (\"Yeh H⁺ lumen se nikal kar ...\"; 35% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 9 is not the teacher's line L36 (\"Membrane ke beech ki parat tel ...\"; 27% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 10 is not the teacher's line L37 (\"Toh dekho, lumen mein H⁺ ki ...\"; 21% of his words kept): keep his words, fixing only spelling slips",
+    "s7 sentence 11 is not the teacher's line L38 (\"Baandh ki bhasha mein, deewaar ke ...\"; 9% of his words kept): keep his words, fixing only spelling slips",
+    "s8 sentence 1 is not the teacher's line L39 (\"Exam ki ek baareek baat yaad ...\"; 8% of his words kept): keep his words, fixing only spelling slips",
+    "s9 sentence 1 is not the teacher's line L40 (\"Yeh lumen ke andar hi paida ...\"; 20% of his words kept): keep his words, fixing only spelling slips"
+   ]
+  },
+  {
+   "round": 5,
+   "problems": [
+    "book line B2 is not taught: The chemiosmotic hypothesis has been put forward to explain the mechanism."
+   ]
+  }
+ ],
+ "images": {
+  "s1": "h11-6-3b-s1.png",
+  "s2": "h11-6-3b-s2.png",
+  "s3": "h11-6-3b-s3.png",
+  "s4": "h11-6-3b-s4.png",
+  "s5": "h11-6-3b-s5.png",
+  "s6": "h11-6-3b-s6.png",
+  "s7": "h11-6-3b-s7.png",
+  "s8": "h11-6-3b-s8.png",
+  "s9": "h11-6-3b-s9.png"
+ },
+ "book_lines": [
+  {
+   "n": 1,
+   "text": "Let us now try and understand how actually ATP is synthesised in the chloroplast.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0032",
+    "p0010-b0033"
+   ]
+  },
+  {
+   "n": 2,
+   "text": "The chemiosmotic hypothesis has been put forward to explain the mechanism.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0033",
+    "p0010-b0034"
+   ]
+  },
+  {
+   "n": 3,
+   "text": "Like in respiration, in photosynthesis too, ATP synthesis is linked to development of a proton gradient across a membrane.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0034",
+    "p0010-b0035"
+   ]
+  },
+  {
+   "n": 4,
+   "text": "This time these are the membranes of thylakoid.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0035",
+    "p0010-b0036"
+   ]
+  },
+  {
+   "n": 5,
+   "text": "There is one difference though, here the proton accumulation is towards the inside of the membrane, i.e., in the lumen.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0036",
+    "p0010-b0037",
+    "p0010-b0038"
+   ]
+  },
+  {
+   "n": 6,
+   "text": "In respiration, protons accumulate in the intermembrane space of the mitochondria when electrons move through the ETS (Chapter 12).",
+   "page": "140",
+   "blocks": [
+    "p0010-b0038",
+    "p0010-b0039"
+   ]
+  },
+  {
+   "n": 7,
+   "text": "Let us understand what causes the proton gradient across the membrane.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0040",
+    "p0010-b0041"
+   ]
+  },
+  {
+   "n": 8,
+   "text": "We need to consider again the processes that take place during the activation of electrons and their transport to determine the steps that cause a proton gradient to develop (Figure 11.7).",
+   "page": "140",
+   "blocks": [
+    "p0010-b0041",
+    "p0010-b0042",
+    "p0010-b0043"
+   ]
+  },
+  {
+   "n": 9,
+   "text": "(a) Since splitting of the water molecule takes place on the inner side of the membrane, the protons or hydrogen ions that are produced by the splitting of water accumulate within the lumen of the thylakoids.",
+   "page": "140",
+   "blocks": [
+    "p0010-b0044",
+    "p0010-b0045",
+    "p0010-b0046"
+   ]
+  }
+ ],
+ "placement": {
+  "s1": {
+   "items": 3,
+   "moved": 2,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5271,
+    "output_tokens": 136,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 61
+   }
+  },
+  "s2": {
+   "items": 6,
+   "moved": 6,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5458,
+    "output_tokens": 202,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 63
+   }
+  },
+  "s3": {
+   "items": 11,
+   "moved": 2,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5759,
+    "output_tokens": 297,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 66
+   }
+  },
+  "s4": {
+   "items": 13,
+   "moved": 12,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5838,
+    "output_tokens": 525,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 250
+   }
+  },
+  "s5": {
+   "items": 8,
+   "moved": 6,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5641,
+    "output_tokens": 286,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 114
+   }
+  },
+  "s6": {
+   "items": 27,
+   "moved": 25,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "pq": {
+     "inside": [
+      [
+       20.5,
+       46.5
+      ],
+      [
+       20.6,
+       50.6
+      ],
+      [
+       23.4,
+       47.5
+      ],
+      [
+       26.0,
+       47.4
+      ],
+      [
+       28.0,
+       47.0
+      ]
+     ],
+     "outside": [
+      [
+       22.3,
+       52.5
+      ],
+      [
+       26.8,
+       43.1
+      ]
+     ],
+     "box": [
+      18.3,
+      42.7,
+      28.5,
+      51.8
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 6903,
+    "output_tokens": 746,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 125
+   }
+  },
+  "s7": {
+   "items": 28,
+   "moved": 11,
+   "refused": 0,
+   "missing": [
+    "label 'H⁺ = proton'",
+    "camera target: the part this sentence talks about",
+    "label 'Hydrogen ion'",
+    "centre of the glowing part this sentence talks about",
+    "camera target: the part this sentence talks about"
+   ],
+   "usage": {
+    "input_tokens": 6879,
+    "output_tokens": 647,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 70
+   }
+  },
+  "s8": {
+   "items": 3,
+   "moved": 1,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5259,
+    "output_tokens": 111,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 35
+   }
+  },
+  "s9": {
+   "items": 6,
+   "moved": 0,
+   "refused": 0,
+   "missing": [
+    "label 'H⁺'"
+   ],
+   "usage": {
+    "input_tokens": 5417,
+    "output_tokens": 226,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 92
+   }
+  }
+ },
+ "parts": {
+  "wanted": 1,
+  "cut": 1,
+  "problems": [],
+  "stops": [],
+  "parts": {
+   "s6.pq": {
+    "area": 0.57,
+    "score": 0.732,
+    "box": [
+     16.986,
+     41.552,
+     29.605,
+     52.922
+    ],
+    "problems": []
+   }
+  },
+  "reused": {}
+ }
+}

@@ -1,0 +1,151 @@
+[
+ {
+  "picture": "pq_mechanism",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Baingani compact plastoquinone ball-and-stick group at x43 y43, exposed quinone oxygen edge, membrane ke stromal leaflet mein.",
+    "box": [
+     34.569,
+     37.088,
+     53.289,
+     54.198
+    ],
+    "area": 0.6,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 9,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 11,
+      "do": "grab",
+      "toward": [
+       39.3,
+       39.5
+      ]
+     },
+     {
+      "line": 12,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   },
+   {
+    "id": "b6f",
+    "name": "Cytochrome B6f",
+    "looks": "Peele cytochrome B6f ka exposed electron-receiving domain at x78 y51; quinol-binding opening x72 y54 aur resolved electron-transfer region saaf aur poore dikhte hain.",
+    "box": [
+     66.866,
+     19.129,
+     100.0,
+     84.166
+    ],
+    "area": 13.66,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 13,
+      "do": "carry",
+      "toward": [
+       82.0,
+       85.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "boat",
+  "parts": [
+   {
+    "id": "naav",
+    "name": "naav",
+    "looks": "Baayein kinare par poori dikh rahi bhoori lakdi ki asli passenger boat, ek baithi sawaari ke saath.",
+    "box": [
+     8.493,
+     60.68,
+     48.684,
+     80.34
+    ],
+    "area": 3.07,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "carries",
+      "what": "dot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "pq_return",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Baingani compact plastoquinone ball-and-stick group at x43 y43, exposed quinone oxygen edge.",
+    "box": [
+     30.861,
+     34.431,
+     47.847,
+     47.821
+    ],
+    "area": 0.53,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 1,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "dam_pump",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "pump",
+    "looks": "Asli industrial pump ka poora steel housing, lower basin ke paas x31 y67, inlet aur rising outlet saaf.",
+    "box": [
+     23.864,
+     60.893,
+     49.522,
+     82.572
+    ],
+    "area": 3.34,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "carry",
+      "toward": [
+       90.0,
+       40.0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

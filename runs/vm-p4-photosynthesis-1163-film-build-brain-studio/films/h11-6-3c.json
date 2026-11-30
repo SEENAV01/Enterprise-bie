@@ -1,0 +1,3093 @@
+{
+ "film": {
+  "title": "Electron transport proton gradient kaise banata hai?",
+  "look": "Ek hi thylakoid ki scientific duniya; membrane gulabi, lumen cream, stroma neela-hara, PS II teal, primary acceptor olive, PS I gehra neela, PQ baingani, cytochrome B6f peela, PC tambai, Fd bhoora, FNR coral, ATP synthase violet head aur amber channel; electrons gold, H⁺ green, light orange; molecular machinery structural-biology aakaar mein, camera ki disha sthir.",
+  "shots": [
+   {
+    "id": "figure",
+    "title": "Figure 11.7 ka naksha",
+    "key": "Electron aur H⁺ ke raaste alag pehchaaniye.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "diagram",
+     "image_prompt": "",
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1200 750\"><defs><linearGradient id=\"background\" x2=\"0\" y2=\"1\"><stop stop-color=\"#d4e9e6\"/><stop offset=\"1\" stop-color=\"#b5d2cf\"/></linearGradient><linearGradient id=\"pink\" x2=\"0\" y2=\"1\"><stop stop-color=\"#e9a5bb\"/><stop offset=\"1\" stop-color=\"#be6d91\"/></linearGradient></defs><rect id=\"stroma\" width=\"1200\" height=\"750\" fill=\"url(#background)\"/><rect id=\"membrane\" x=\"65\" y=\"290\" width=\"1060\" height=\"240\" rx=\"65\" fill=\"url(#pink)\" stroke=\"#a4597c\" stroke-width=\"4\"/><rect id=\"lumen\" x=\"100\" y=\"325\" width=\"990\" height=\"170\" rx=\"35\" fill=\"#f5ead5\"/><path id=\"psii\" d=\"M180 260 Q150 275 155 320 L180 350 H250 L275 320 Q280 265 245 255Z\" fill=\"#378f91\" stroke=\"#236b71\" stroke-width=\"4\"/><ellipse id=\"acceptor\" cx=\"233\" cy=\"247\" rx=\"20\" ry=\"12\" fill=\"#8caa94\"/><ellipse id=\"pq\" cx=\"350\" cy=\"310\" rx=\"25\" ry=\"15\" fill=\"#9464ad\"/><path id=\"b6f\" d=\"M470 265 Q435 275 440 320 L460 355 H520 L540 320 Q545 275 510 265Z\" fill=\"#dfbe52\" stroke=\"#a88e34\" stroke-width=\"4\"/><ellipse id=\"pc\" cx=\"610\" cy=\"370\" rx=\"22\" ry=\"17\" fill=\"#ae785c\"/><path id=\"psi\" d=\"M710 260 Q675 270 680 320 L700 350 H775 L800 320 Q805 270 770 255Z\" fill=\"#42628e\" stroke=\"#2e4869\" stroke-width=\"4\"/><ellipse id=\"fd\" cx=\"835\" cy=\"215\" rx=\"23\" ry=\"16\" fill=\"#927359\"/><path id=\"fnr\" d=\"M915 195 Q950 175 975 205 Q990 235 960 250 Q925 260 910 235Z\" fill=\"#cf897c\" stroke=\"#a3625a\" stroke-width=\"3\"/><g id=\"synthase\"><rect id=\"cf0\" x=\"840\" y=\"493\" width=\"55\" height=\"55\" rx=\"15\" fill=\"#c18a43\"/><rect x=\"862\" y=\"545\" width=\"12\" height=\"42\" rx=\"5\" fill=\"#9b7951\"/><g id=\"cf1\" fill=\"#8b6bb0\" stroke=\"#68518a\" stroke-width=\"2\"><ellipse cx=\"840\" cy=\"596\" rx=\"19\" ry=\"17\"/><ellipse cx=\"867\" cy=\"585\" rx=\"19\" ry=\"17\"/><ellipse cx=\"894\" cy=\"596\" rx=\"19\" ry=\"17\"/><ellipse cx=\"840\" cy=\"619\" rx=\"19\" ry=\"17\"/><ellipse cx=\"867\" cy=\"633\" rx=\"19\" ry=\"17\"/><ellipse cx=\"894\" cy=\"619\" rx=\"19\" ry=\"17\"/></g></g><g id=\"light\" fill=\"#e69b40\"><path d=\"M185 105 L208 210 L194 203 L218 245 L220 195 L211 204 L202 102Z\"/><path d=\"M712 105 L735 210 L721 203 L745 245 L747 195 L738 204 L729 102Z\"/></g><g id=\"water\" stroke=\"#8ba6ad\" stroke-width=\"3\" fill=\"none\"><path d=\"M175 410 L200 365 M195 370 L200 365 L201 375\"/></g><path id=\"nadph\" d=\"M990 225 H1080 M1070 218 L1080 225 L1070 232\" fill=\"none\" stroke=\"#8ba6ad\" stroke-width=\"3\"/><g id=\"protons\" fill=\"#529e65\"><text x=\"300\" y=\"405\">H⁺</text><text x=\"390\" y=\"445\">H⁺</text><text x=\"540\" y=\"420\">H⁺</text><text x=\"700\" y=\"445\">H⁺</text><path d=\"M350 250 V365 L342 353 M350 365 L358 353 M867 440 V490 L859 478 M867 490 L875 478\" fill=\"none\" stroke=\"#529e65\" stroke-width=\"4\"/></g><path id=\"high_low\" d=\"M120 580 H280 L345 610 L280 640 H120Z\" fill=\"#6f9c80\"/><path id=\"atp\" d=\"M945 615 H1080 M1070 608 L1080 615 L1070 622\" stroke=\"#8ba6ad\" stroke-width=\"3\" fill=\"none\"/></svg>",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid ka naksha",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ab Figure 11.7 par ungli rakho; yahi aaj ki hamari poori kahani ka naksha hai.",
+      "voice": "अब फ़िगर 11.7 पर उंगली रखो; यही आज की हमारी पूरी कहानी का नक्शा है।",
+      "pins": [
+       {
+        "label": "Figure 11.7",
+        "x": 50,
+        "y": 7
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "hook",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dekho, beech mein gulabi rang ki ek band jhilli hai; uspar likha hai Thylakoid membrane.",
+      "voice": "देखो, बीच में गुलाबी रंग की एक बंद झिल्ली है; उसपर लिखा है थायलाकोइड मेम्ब्रेन।",
+      "pins": [
+       {
+        "label": "Thylakoid membrane",
+        "x": 87,
+        "y": 69
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "membrane"
+      ],
+      "zoom": {
+       "x": 80,
+       "y": 65,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Band thylakoid ki boundary compartment ka prerequisite banati hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Jhilli ke andar ki jagah par likha hai Lumen (high H⁺), yaani andar H⁺ zyada hain.",
+      "voice": "झिल्ली के अंदर की जगह पर लिखा है ल्यूमेन (हाई एच प्लस), यानी अंदर एच प्लस ज़्यादा हैं।",
+      "pins": [
+       {
+        "label": "Lumen (high H⁺)",
+        "x": 47,
+        "y": 62
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "lumen"
+      ],
+      "zoom": {
+       "x": 47,
+       "y": 58,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Lumen ki high H⁺ concentration ka spatial context.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Jhilli ke bahar likha hai Stroma (low H⁺), yaani bahar H⁺ kam hain.",
+      "voice": "झिल्ली के बाहर लिखा है स्ट्रोमा (लो एच प्लस), यानी बाहर एच प्लस कम हैं।",
+      "pins": [
+       {
+        "label": "Stroma (low H⁺)",
+        "x": 48,
+        "y": 19
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "stroma"
+      ],
+      "zoom": {
+       "x": 48,
+       "y": 22,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Stroma ki low H⁺ concentration ka context.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Upar se narangi teer aa rahe hain, jin par likha hai Light; roshni do jagah padti hai.",
+      "voice": "ऊपर से नारंगी तीर आ रहे हैं, जिन पर लिखा है लाइट; रोशनी दो जगह पड़ती है।",
+      "pins": [
+       {
+        "label": "Light",
+        "x": 17,
+        "y": 14
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "light"
+      ],
+      "zoom": {
+       "x": 46,
+       "y": 23,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          17,
+          14
+         ],
+         [
+          18,
+          35
+         ]
+        ],
+        "count": 1,
+        "ms": 1300,
+        "loop": false,
+        "to": "",
+        "by": ""
+       },
+       {
+        "what": "light",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          60,
+          14
+         ],
+         [
+          62,
+          35
+         ]
+        ],
+        "count": 1,
+        "ms": 1300,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Light reactions ka context.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Baayein P680 wala PS II hai, aur daayein P700 wala PS I.",
+      "voice": "बाएँ पी680 वाला पीएस टू है, और दाएँ पी700 वाला पीएस वन।",
+      "pins": [
+       {
+        "label": "P680 PS II",
+        "x": 18,
+        "y": 39
+       },
+       {
+        "label": "P700 PS I",
+        "x": 62,
+        "y": 39
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "psii",
+       "psi"
+      ],
+      "zoom": {
+       "x": 43,
+       "y": 39,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Dono reaction centres ke naam aur jagah.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "PS II ke neeche H₂O se ½O₂ aur H⁺ banne ka teer hai.",
+      "voice": "पीएस टू के नीचे एच टू ओ से आधा ओ टू और एच प्लस बनने का तीर है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          14,
+          55
+         ],
+         [
+          18,
+          48
+         ]
+        ],
+        "label": "H₂O → ½O₂ + H⁺"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "water",
+       "psii"
+      ],
+      "zoom": {
+       "x": 18,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Water oxidation se H⁺ aane ka context.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ise Oxidation of water kehte hain, kyunki paani apne electron kho raha hai.",
+      "voice": "इसे ऑक्सिडेशन ऑफ़ वॉटर कहते हैं, क्योंकि पानी अपने इलेक्ट्रॉन खो रहा है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          12,
+          59
+         ],
+         [
+          16,
+          53
+         ]
+        ],
+        "label": "Oxidation of water"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "water"
+      ],
+      "zoom": {
+       "x": 18,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "electron",
+        "points": [
+         [
+          15,
+          54
+         ],
+         [
+          18,
+          39
+         ]
+        ],
+        "count": 2,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Oxidation ko electron loss se samjhata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dhyan do, ½O₂ ka matlab aadha molecule nahi hai.",
+      "voice": "ध्यान दो, आधा ओ टू का मतलब आधा मॉलिक्यूल नहीं है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "water"
+      ],
+      "zoom": {
+       "x": 18,
+       "y": 54,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Fractional stoichiometry actual aadha molecule nahi hoti.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ek paani se oxygen ka sirf ek atom milta hai, aur do paani milkar ek poori O₂ dete hain.",
+      "voice": "एक पानी से ऑक्सीजन का सिर्फ़ एक ऐटम मिलता है, और दो पानी मिलकर एक पूरी ओ टू देते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "water"
+      ],
+      "zoom": {
+       "x": 18,
+       "y": 54,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [
+       {
+        "x": 24,
+        "y": 76,
+        "label": "O₂"
+       }
+      ],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 24,
+       "y": 76,
+       "groups": [
+        {
+         "n": 1,
+         "label": "pehle paani ka O",
+         "colour": "blue"
+        },
+        {
+         "n": 1,
+         "label": "doosre paani ka O",
+         "colour": "blue"
+        }
+       ],
+       "then": [
+        {
+         "n": 2,
+         "label": "O₂",
+         "colour": "blue"
+        }
+       ]
+      },
+      "teaches": [],
+      "beyond": "Do water ke oxygen atoms ek O₂ banate hain.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ab electron ka raasta ungli se pakdo: PS II se electron pehle PQ par jaata hai.",
+      "voice": "अब इलेक्ट्रॉन का रास्ता उंगली से पकड़ो: पीएस टू से इलेक्ट्रॉन पहले पीक्यू पर जाता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "psii",
+       "pq"
+      ],
+      "zoom": {
+       "x": 25,
+       "y": 40,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "PQ",
+        "points": [
+         [
+          18,
+          39
+         ],
+         [
+          20,
+          33
+         ],
+         [
+          29,
+          41
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false,
+        "to": "PQ",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electron transport ka carrier sequence.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "PQ ka poora naam Plastoquinone hai, aur H⁺ lene ke baad yahi PQH₂ ban jaata hai.",
+      "voice": "पीक्यू का पूरा नाम प्लास्टोक्विनोन है, और एच प्लस लेने के बाद यही पीक्यूएच टू बन जाता है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          29,
+          37
+         ],
+         [
+          29,
+          41
+         ]
+        ],
+        "label": "Plastoquinone → PQH₂"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "pq"
+      ],
+      "zoom": {
+       "x": 29,
+       "y": 40,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "green",
+        "label": "H⁺",
+        "points": [
+         [
+          31,
+          25
+         ],
+         [
+          29,
+          41
+         ]
+        ],
+        "count": 2,
+        "ms": 1500,
+        "loop": false,
+        "to": "PQ",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "PQ aur reduced PQH₂ ki pehchaan.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "PQ se electron peele rang ke Cytochrome B6f complex par pahunchta hai.",
+      "voice": "पीक्यू से इलेक्ट्रॉन पीले रंग के साइटोक्रोम बी6एफ़ कॉम्प्लेक्स पर पहुँचता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "pq",
+       "b6f"
+      ],
+      "zoom": {
+       "x": 40,
+       "y": 41,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "Cytochrome B6f",
+        "points": [
+         [
+          29,
+          41
+         ],
+         [
+          41,
+          41
+         ]
+        ],
+        "count": 1,
+        "ms": 1900,
+        "loop": false,
+        "to": "Cytochrome B6f",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "PQ ke baad B6f ka sequence.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Wahan se PC, yaani Plastocyanin, electron ko PS I tak le jaata hai.",
+      "voice": "वहाँ से पीसी, यानी प्लास्टोसायनिन, इलेक्ट्रॉन को पीएस वन तक ले जाता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "pc",
+       "psi"
+      ],
+      "zoom": {
+       "x": 52,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "PC Plastocyanin",
+        "points": [
+         [
+          41,
+          41
+         ],
+         [
+          51,
+          49
+         ],
+         [
+          62,
+          39
+         ]
+        ],
+        "count": 1,
+        "ms": 2600,
+        "loop": false,
+        "to": "PS I",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "PC ka electron shuttle context.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "PS I par roshni dobara dhakka deti hai, aur electron upar Fd par pahunchta hai.",
+      "voice": "पीएस वन पर रोशनी दोबारा धक्का देती है, और इलेक्ट्रॉन ऊपर एफ़डी पर पहुँचता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 57,
+        "x1": 67,
+        "y0": 34,
+        "y1": 46
+       }
+      ],
+      "focus": [
+       "psi",
+       "fd",
+       "light"
+      ],
+      "zoom": {
+       "x": 66,
+       "y": 32,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "Fd",
+        "points": [
+         [
+          62,
+          39
+         ],
+         [
+          64,
+          24
+         ],
+         [
+          70,
+          29
+         ]
+        ],
+        "count": 1,
+        "ms": 2300,
+        "loop": false,
+        "to": "Fd",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "PS I par electron ko dobara energy milti hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Fd ka poora naam ferredoxin hai, aur yeh electron ko FNR naam ke enzyme tak le jaata hai.",
+      "voice": "एफ़डी का पूरा नाम फ़ेरेडॉक्सिन है, और यह इलेक्ट्रॉन को एफ़एनआर नाम के एंज़ाइम तक ले जाता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fd",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 75,
+       "y": 29,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "ferredoxin → FNR",
+        "points": [
+         [
+          70,
+          29
+         ],
+         [
+          79,
+          29
+         ]
+        ],
+        "count": 1,
+        "ms": 1900,
+        "loop": false,
+        "to": "FNR",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 6,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Fd se FNR tak electron transfer.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "FNR wahi NADP reductase hai jo humne pichhli film mein dekha tha.",
+      "voice": "एफ़एनआर वही एनएडीपी रिडक्टेज़ है जो हमने पिछली फ़िल्म में देखा था।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          83,
+          23
+         ],
+         [
+          79,
+          29
+         ]
+        ],
+        "label": "NADP reductase"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 79,
+       "y": 29,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Pehle padhe NADP reductase se sambandh.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Iska poora naam ferredoxin NADP⁺ reductase hai.",
+      "voice": "इसका पूरा नाम फ़ेरेडॉक्सिन एनएडीपी प्लस रिडक्टेज़ है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          87,
+          19
+         ],
+         [
+          79,
+          29
+         ]
+        ],
+        "label": "ferredoxin NADP⁺ reductase"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 79,
+       "y": 29,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "FNR ka poora naam.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "FNR ke paas NADP⁺ + H⁺ se NADPH banne ka teer hai.",
+      "voice": "एफ़एनआर के पास एनएडीपी प्लस और एच प्लस से एनएडीपीएच बनने का तीर है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          83,
+          30
+         ],
+         [
+          91,
+          30
+         ]
+        ],
+        "label": "NADP⁺ + H⁺ → NADPH"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "fnr",
+       "nadph"
+      ],
+      "zoom": {
+       "x": 85,
+       "y": 30,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 7,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "NADPH product aur stromal H⁺ consumption ka context.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Socho, yeh poora raasta wahi Z scheme hai, bas yahan har carrier membrane mein apni sahi jagah par dikhaya gaya hai.",
+      "voice": "सोचो, यह पूरा रास्ता वही ज़ेड स्कीम है, बस यहाँ हर कैरियर मेम्ब्रेन में अपनी सही जगह पर दिखाया गया है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "psii",
+       "pq",
+       "b6f",
+       "pc",
+       "psi",
+       "fd",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 40,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Z scheme ko spatial arrangement se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ab figure ke H⁺ dekho: lumen mein jagah-jagah H⁺ likhe hain, aur hare teer unka aana-jaana dikhate hain.",
+      "voice": "अब फ़िगर के एच प्लस देखो: ल्यूमेन में जगह-जगह एच प्लस लिखे हैं, और हरे तीर उनका आना-जाना दिखाते हैं।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          29,
+          34
+         ],
+         [
+          29,
+          49
+         ]
+        ],
+        "label": "H⁺"
+       },
+       {
+        "points": [
+         [
+          72,
+          59
+         ],
+         [
+          72,
+          66
+         ]
+        ],
+        "label": "H⁺"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "protons",
+       "lumen"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 56,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electron aur H⁺ ke raaste alag karta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Neeche ek machine hai jiska naam ATP synthase hai.",
+      "voice": "नीचे एक मशीन है जिसका नाम एटीपी सिंथेज़ है।",
+      "pins": [
+       {
+        "label": "ATP synthase",
+        "x": 71,
+        "y": 91
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "synthase"
+      ],
+      "zoom": {
+       "x": 73,
+       "y": 77,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Gradient istemaal karne wali machine ki pehchaan.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Iske do hisse CF₀ aur CF₁ likhe hain, aur paas mein ADP + Pᵢ se ATP banne ka teer hai.",
+      "voice": "इसके दो हिस्से सीएफ़ ज़ीरो और सीएफ़ वन लिखे हैं, और पास में एडीपी और पीआई से एटीपी बनने का तीर है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          78,
+          70
+         ],
+         [
+          73,
+          70
+         ]
+        ],
+        "label": "CF₀"
+       },
+       {
+        "points": [
+         [
+          78,
+          87
+         ],
+         [
+          73,
+          81
+         ]
+        ],
+        "label": "CF₁"
+       },
+       {
+        "points": [
+         [
+          79,
+          82
+         ],
+         [
+          90,
+          82
+         ]
+        ],
+        "label": "ADP + Pᵢ → ATP"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "cf0",
+       "cf1",
+       "atp"
+      ],
+      "zoom": {
+       "x": 78,
+       "y": 79,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "ATP synthesis ke inputs, output aur synthase ke hisse.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Baayein neeche ek nokdaar patti par High se Low likha hai.",
+      "voice": "बाएँ नीचे एक नोकदार पट्टी पर हाई से लो लिखा है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          12,
+          81
+         ],
+         [
+          26,
+          81
+         ]
+        ],
+        "label": "High → Low"
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "high_low"
+      ],
+      "zoom": {
+       "x": 20,
+       "y": 81,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Figure ki gradient patti ki pehchaan.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "H⁺ ke teer, yeh patti aur yeh machine kya kehte hain, yeh ab hum ek-ek karke kholte hain.",
+      "voice": "एच प्लस के तीर, यह पट्टी और यह मशीन क्या कहते हैं, यह अब हम एक-एक करके खोलते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "protons",
+       "high_low",
+       "synthase"
+      ],
+      "zoom": {
+       "x": 50,
+       "y": 64,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "pq_mechanism",
+    "title": "PQ stroma se lumen tak",
+    "key": "PQ stroma se H⁺ leta hai aur lumen mein chhodta hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 structural-biology cross-section inside the upper-left membrane region of the preceding thylakoid. Pink lipid bilayer across the middle, blue-green stroma above, cream lumen below; surrounding sac curvature establishes a closed thylakoid. Teal PS II left at x20 y48, resolved reaction centre and olive primary acceptor at x28 y34 on its stromal side. Yellow cytochrome B6f right at x78 y51 with resolved transmembrane helices and lumen-facing electron-transfer region. Its yellow electron-receiving domain is opaque, fully exposed and structurally detailed, with clear space around its quinol-binding opening at x72 y54 and electron-transfer exit at x78 y51. One purple plastoquinone compact chemically accurate ball-and-stick group at x43 y43, fully visible, its quinone oxygen edge exposed. Leave clear membrane space toward x69 y56 for lateral travel, clear aqueous space above and below for animated particles. Keep every listed part opaque, detailed and unobstructed. Background contains only the membrane and its immediate aqueous surroundings.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Baingani compact plastoquinone ball-and-stick group at x43 y43, exposed quinone oxygen edge, membrane ke stromal leaflet mein."
+      },
+      {
+       "id": "b6f",
+       "name": "Cytochrome B6f",
+       "looks": "Peele cytochrome B6f ka exposed electron-receiving domain at x78 y51; quinol-binding opening x72 y54 aur resolved electron-transfer region saaf aur poore dikhte hain."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": 29,
+     "y": 41
+    },
+    "place": "Membrane ke andar",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ab doosri jagah dekho, jo sabse dilchasp hai.",
+      "voice": "अब दूसरी जगह देखो, जो सबसे दिलचस्प है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 47,
+       "y": 45,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yaad karo, roshni se uchhla electron sabse pehle reaction centre ke primary acceptor ke paas jaata hai.",
+      "voice": "याद करो, रोशनी से उछला इलेक्ट्रॉन सबसे पहले रिएक्शन सेंटर के प्राइमरी ऐक्सेप्टर के पास जाता है।",
+      "pins": [
+       {
+        "label": "reaction centre",
+        "x": 20.0,
+        "y": 44.0
+       },
+       {
+        "label": "primary acceptor",
+        "x": 28,
+        "y": 34
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 24,
+       "y": 41,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          20.0,
+          44.0
+         ],
+         [
+          28.0,
+          34.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false,
+        "to": "primary acceptor",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Excitation aur primary acceptor ka prerequisite recall.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "PS II ka yeh primary acceptor membrane ki bahar wali taraf, yaani stroma ki taraf, baitha hai.",
+      "voice": "पीएस टू का यह प्राइमरी ऐक्सेप्टर मेम्ब्रेन की बाहर वाली तरफ़, यानी स्ट्रोमा की तरफ़, बैठा है।",
+      "pins": [
+       {
+        "label": "membrane",
+        "x": 57,
+        "y": 54
+       },
+       {
+        "label": "stroma",
+        "x": 54,
+        "y": 20
+       }
+      ],
+      "arrows": [
+       {
+        "points": [
+         [
+          10,
+          61
+         ],
+         [
+          20,
+          48
+         ]
+        ],
+        "label": "PS II"
+       }
+      ],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 25,
+        "x1": 32,
+        "y0": 29,
+        "y1": 39
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 34,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Carriers do tarah ke hote hain: kuch sirf electron uthate hain, aur kuch electron ke saath H⁺ bhi utha lete hain.",
+      "voice": "कैरियर्स दो तरह के होते हैं: कुछ सिर्फ़ इलेक्ट्रॉन उठाते हैं, और कुछ इलेक्ट्रॉन के साथ एच प्लस भी उठा लेते हैं।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          34,
+          27
+         ],
+         [
+          28,
+          34
+         ]
+        ],
+        "label": "electron"
+       },
+       {
+        "points": [
+         [
+          48.0,
+          28.0
+         ],
+         [
+          39.5,
+          45.5
+         ]
+        ],
+        "label": "electron + H⁺"
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 36,
+       "y": 38,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Electron-only aur H-carrying roles ka farq.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Jo sirf electron le jaaye, woh electron carrier hai.",
+      "voice": "जो सिर्फ़ इलेक्ट्रॉन ले जाए, वह इलेक्ट्रॉन कैरियर है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          34,
+          27
+         ],
+         [
+          28,
+          34
+         ]
+        ],
+        "label": "electron carrier"
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 34,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Jo electron ke saath H⁺ bhi le jaaye, use H carrier kehte hain.",
+      "voice": "जो इलेक्ट्रॉन के साथ एच प्लस भी ले जाए, उसे एच कैरियर कहते हैं।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          48.0,
+          28.0
+         ],
+         [
+          39.5,
+          45.5
+         ]
+        ],
+        "label": "H carrier"
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain, isliye iska naam H carrier pada.",
+      "voice": "इलेक्ट्रॉन और एच प्लस मिलकर एक पूरा हाइड्रोजन ऐटम बन जाते हैं, इसलिए इसका नाम एच कैरियर पड़ा।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 39.4,
+       "y": 43.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "e-",
+          "from": [
+           28.0,
+           34.0
+          ],
+          "came": "hydrogen ke electron ka hisaab",
+          "road": []
+         },
+         {
+          "what": "H+",
+          "from": [
+           52,
+           20
+          ],
+          "came": "hydrogen ke proton ka hisaab",
+          "road": []
+         }
+        ],
+        "at": [
+         39.4,
+         43.0
+        ],
+        "outputs": [
+         {
+          "what": "molecule",
+          "to": [
+           39.4,
+           46.0
+          ]
+         }
+        ],
+        "label": "electron + H⁺ → hydrogen atom",
+        "ms": 2200,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "H carrier ke naam ko hydrogen ki composition se jodta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yahan primary acceptor apna electron kisi electron carrier ko nahi, balki ek H carrier ko deta hai.",
+      "voice": "यहाँ प्राइमरी ऐक्सेप्टर अपना इलेक्ट्रॉन किसी इलेक्ट्रॉन कैरियर को नहीं, बल्कि एक एच कैरियर को देता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 35,
+       "y": 39,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "H carrier",
+        "points": [
+         [
+          28.0,
+          34.0
+         ],
+         [
+          39.5,
+          45.5
+         ]
+        ],
+        "count": 1,
+        "ms": 2000,
+        "loop": false,
+        "to": "H carrier",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yeh H carrier wahi PQ hai, jo humne figure mein dekha.",
+      "voice": "यह एच कैरियर वही पीक्यू है, जो हमने फ़िगर में देखा।",
+      "pins": [
+       {
+        "label": "PQ",
+        "x": 39.5,
+        "y": 45.5
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "H carrier ko PQ se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Socho, PQ ko electron mila; ab woh apne saath H⁺ kahan se lega?",
+      "voice": "सोचो, पीक्यू को इलेक्ट्रॉन मिला; अब वह अपने साथ एच प्लस कहाँ से लेगा?",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 35.5,
+        "x1": 43.5,
+        "y0": 41.0,
+        "y1": 50.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "PQ apne saath H⁺ stroma se hi leta hai, kyunki woh membrane ki stroma wali taraf khada hai.",
+      "voice": "पीक्यू अपने साथ एच प्लस स्ट्रोमा से ही लेता है, क्योंकि वह मेम्ब्रेन की स्ट्रोमा वाली तरफ़ खड़ा है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "green",
+        "label": "H⁺",
+        "points": [
+         [
+          54.0,
+          20.0
+         ],
+         [
+          39.3,
+          39.5
+         ]
+        ],
+        "count": 1,
+        "ms": 1500,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "grab",
+        "toward": [
+         39.3,
+         39.5
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dekho, phir PQ membrane ke andar hi tair kar doosri taraf, inner side tak pahunchta hai.",
+      "voice": "देखो, फिर पीक्यू मेम्ब्रेन के अंदर ही तैर कर दूसरी तरफ़, इनर साइड तक पहुँचता है।",
+      "pins": [
+       {
+        "label": "inner side",
+        "x": 65.0,
+        "y": 62.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 59,
+       "y": 49,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "green",
+        "label": "",
+        "points": [
+         [
+          39.5,
+          45.5
+         ],
+         [
+          55.0,
+          48.0
+         ],
+         [
+          69.0,
+          59.0
+         ]
+        ],
+        "count": 1,
+        "ms": 4000,
+        "loop": false,
+        "to": "inner side",
+        "by": "pq"
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Wahan woh apna electron agle electron carrier, yaani Cytochrome B6f, ko de deta hai.",
+      "voice": "वहाँ वह अपना इलेक्ट्रॉन अगले इलेक्ट्रॉन कैरियर, यानी साइटोक्रोम बी6एफ़, को दे देता है।",
+      "pins": [
+       {
+        "label": "Cytochrome B6f",
+        "x": 78,
+        "y": 51
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 78.0,
+       "y": 53.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "b6f",
+        "do": "carry",
+        "toward": [
+         82.0,
+         85.0
+        ],
+        "turns": 0,
+        "rider": "e-"
+       }
+      ],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Electron chala gaya, toh saath wala H⁺ akela reh gaya, aur use lumen mein chhod diya jaata hai.",
+      "voice": "इलेक्ट्रॉन चला गया, तो साथ वाला एच प्लस अकेला रह गया, और उसे ल्यूमेन में छोड़ दिया जाता है।",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 69,
+        "y": 76
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 69,
+       "y": 65,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "green",
+        "label": "",
+        "points": [
+         [
+          69.0,
+          59.0
+         ],
+         [
+          69.0,
+          76.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2100,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "boat",
+    "title": "Naav wali tasveer",
+    "key": "Ek kinare se sawaari uthti hai, doosre par utarti hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real small river ferry at a rural crossing, elevated bank viewpoint. Near bank left foreground at x22 y68, opposite bank right background at x77 y35. One actual brown wooden passenger boat fully visible near the left bank, one seated passenger inside it, naturally proportioned. Open navigable water gives the boat room to move toward the opposite bank. Both banks remain visible in one continuous landscape. Leave sky and bank ground clear for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "naav",
+       "name": "naav",
+       "looks": "Baayein kinare par poori dikh rahi bhoori lakdi ki asli passenger boat, ek baithi sawaari ke saath."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Nadi ki naav",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ise nadi ki ek naav ki tarah socho, jo is kinare se sawaari utha kar us kinare utaar deti hai.",
+      "voice": "इसे नदी की एक नाव की तरह सोचो, जो इस किनारे से सवारी उठा कर उस किनारे उतार देती है।",
+      "pins": [
+       {
+        "label": "is kinare",
+        "x": 22.0,
+        "y": 87.0
+       },
+       {
+        "label": "us kinare",
+        "x": 77.0,
+        "y": 40.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 51,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "dot",
+        "colour": "white",
+        "label": "",
+        "points": [
+         [
+          22.0,
+          87.0
+         ],
+         [
+          53.0,
+          65.0
+         ],
+         [
+          77.0,
+          44.0
+         ]
+        ],
+        "count": 1,
+        "ms": 6500,
+        "loop": false,
+        "to": "us kinare",
+        "by": "naav"
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Naav ki sawaari se PQ transport ki analogy.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Is kinara hai stroma, us kinara hai lumen, aur sawaari hai H⁺.",
+      "voice": "इस किनारा है स्ट्रोमा, उस किनारा है ल्यूमेन, और सवारी है एच प्लस।",
+      "pins": [
+       {
+        "label": "stroma",
+        "x": 22.0,
+        "y": 87.0
+       },
+       {
+        "label": "lumen",
+        "x": 77.0,
+        "y": 40.0
+       },
+       {
+        "label": "sawaari = H⁺",
+        "x": 24.6,
+        "y": 66.5
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 51,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Kinare compartments aur sawaari H⁺ se map hote hain.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "pq_return",
+    "title": "Gradient aur PQH₂",
+    "key": "PQ do electron aur do H⁺ lekar PQH₂ banta hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to exactly the earlier membrane cross-section, same angle, scale and layout. Pink horizontal bilayer through centre, blue-green stroma above, cream lumen below, teal PS II left with olive primary acceptor at x28 y34, yellow cytochrome B6f right at x78 y51. Purple plastoquinone is one chemically accurate compact ball-and-stick group at x43 y43 in the stromal leaflet, opaque and fully exposed with quinone oxygen edge clear. Keep the membrane travel corridor and aqueous surroundings clear for animation. Preserve resolved transmembrane helices and closed sac context.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Baingani compact plastoquinone ball-and-stick group at x43 y43, exposed quinone oxygen edge."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Membrane ke andar",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Isliye electron ke har safar ke saath stroma ka ek H⁺ kam hota hai, aur lumen ka ek H⁺ badhta hai.",
+      "voice": "इसलिए इलेक्ट्रॉन के हर सफ़र के साथ स्ट्रोमा का एक एच प्लस कम होता है, और ल्यूमेन का एक एच प्लस बढ़ता है।",
+      "pins": [
+       {
+        "label": "stroma",
+        "x": 43,
+        "y": 23
+       },
+       {
+        "label": "lumen",
+        "x": 69,
+        "y": 76
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 54,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "green",
+        "label": "",
+        "points": [
+         [
+          43.0,
+          23.0
+         ],
+         [
+          35.0,
+          41.0
+         ],
+         [
+          60.0,
+          52.0
+         ],
+         [
+          69.0,
+          76.0
+         ]
+        ],
+        "count": 1,
+        "ms": 4500,
+        "loop": false,
+        "to": "lumen",
+        "by": "pq"
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 1,
+         "label": "stroma H⁺",
+         "colour": "green"
+        }
+       ],
+       "then": [
+        {
+         "n": 1,
+         "label": "lumen H⁺",
+         "colour": "green"
+        }
+       ]
+      },
+      "teaches": [
+       1,
+       3,
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Asal mein PQ ek baar mein do electron aur do H⁺ uthata hai, aur tab woh PQH₂ kehlata hai.",
+      "voice": "असल में पीक्यू एक बार में दो इलेक्ट्रॉन और दो एच प्लस उठाता है, और तब वह पीक्यूएच टू कहलाता है।",
+      "pins": [
+       {
+        "label": "PQH₂",
+        "x": 35.0,
+        "y": 41.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 35.0,
+       "y": 41.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          28.0,
+          34.0
+         ],
+         [
+          35.0,
+          41.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1500,
+        "loop": false,
+        "to": "PQ",
+        "by": ""
+       },
+       {
+        "what": "H+",
+        "colour": "green",
+        "label": "",
+        "points": [
+         [
+          43.0,
+          23.0
+         ],
+         [
+          35.0,
+          41.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1500,
+        "loop": false,
+        "to": "PQ",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [
+        {
+         "n": 2,
+         "label": "electron",
+         "colour": "gold"
+        },
+        {
+         "n": 2,
+         "label": "H⁺",
+         "colour": "green"
+        }
+       ],
+       "then": [
+        {
+         "n": 2,
+         "label": "PQH₂ mein e⁻",
+         "colour": "gold"
+        },
+        {
+         "n": 2,
+         "label": "PQH₂ mein H⁺",
+         "colour": "green"
+        }
+       ]
+      },
+      "teaches": [],
+      "beyond": "PQ ki actual two-electron two-proton stoichiometry.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "dam_pump",
+    "title": "Electron ki energy",
+    "key": "Electron ke chalne ki energy se H⁺ jama hote hain.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real pumped-storage dam installation on a hillside, camera beside lower water basin. Lower basin left foreground at x17 y78, industrial pump fully visible at x31 y67, rising steel water pipe leads toward an upper reservoir behind a concrete retaining wall at x73 y48. Visible ordinary water discharge at x83 y35 enters the upper reservoir. Show the whole height relationship in one continuous real landscape. Leave water surface and sky clear for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pump",
+       "name": "pump",
+       "looks": "Asli industrial pump ka poora steel housing, lower basin ke paas x31 y67, inlet aur rising outlet saaf."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh ka pump",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Baandh mein yeh pump ka kaam hai: neeche ka paani utha kar deewaar ke peeche upar bhar dena.",
+      "voice": "बाँध में यह पंप का काम है: नीचे का पानी उठा कर दीवार के पीछे ऊपर भर देना।",
+      "pins": [
+       {
+        "label": "baandh = membrane",
+        "x": 73.0,
+        "y": 57.0
+       },
+       {
+        "label": "paani = H⁺",
+        "x": 17.0,
+        "y": 90.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "level",
+        "x0": 77,
+        "x1": 93,
+        "y0": 29,
+        "y1": 43
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 53,
+       "y": 53,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pump",
+        "do": "carry",
+        "toward": [
+         90.0,
+         40.0
+        ],
+        "turns": 0,
+        "rider": "drop"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Baandh membrane aur paani H⁺ ka visual mapping; pump energy laga kar upar jama karta hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Aur is pump ko chalane ki energy electron ke chalne se aati hai.",
+      "voice": "और इस पंप को चलाने की एनर्जी इलेक्ट्रॉन के चलने से आती है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          43.0,
+          71.0
+         ],
+         [
+          31.0,
+          71.0
+         ]
+        ],
+        "label": "electron ki energy"
+       }
+      ],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 26.0,
+        "x1": 37.0,
+        "y0": 65.0,
+        "y1": 78.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 31.0,
+       "y": 71.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "Pump analogy ki energy ko biological electron transport se map karta hai.",
+      "part": "recap",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "pq_mechanism sentence 2: labels 'primary acceptor' and 'electron' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "pq_mechanism sentence 13: labels 'Cytochrome B6f' and 'electron' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "pq_mechanism sentence 14: labels 'lumen' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "boat sentence 1: labels 'us kinare' and 'sawaari' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "pq_return sentence 1: labels 'lumen' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "pq_return sentence 2: labels 'PQH₂' and 'electron' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "pq_return sentence 2: labels 'PQH₂' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "pq_return sentence 2: labels 'electron' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "boat: the photo asks for a 'models'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "dam_pump: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "pq_mechanism: the image_prompt asks for a 'insets'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "boat: the image_prompt asks for a 'insets'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "pq_return: the image_prompt asks for a 'insets'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "dam_pump: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "figure sentence 8: e- ends at 'PS II', which the line does not say; to is the place the line itself names (rule E1)",
+    "figure sentence 10: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "figure sentence 10: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "figure sentence 10: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "figure sentence 10: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "pq_mechanism sentence 11: step 2 adds nothing to the picture; each step draws its own arrow, pin or motion on it",
+    "dam_pump: the aside maps the analogy in a pin (\"baandh = membrane\")",
+    "pq_mechanism sentence 13: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "pq_mechanism: 9 different pins on one picture; at most 8",
+    "pq_mechanism sentence 13: part 'PQ' carrys here but the line does not name it (dikhaya = bola)"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": [
+    "pq_mechanism sentence 13: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it"
+   ]
+  },
+  {
+   "round": 4,
+   "problems": []
+  }
+ ],
+ "images": {
+  "pq_mechanism": "h11-6-3c-pq_mechanism.png",
+  "boat": "h11-6-3c-boat.png",
+  "pq_return": "h11-6-3c-pq_return.png",
+  "dam_pump": "h11-6-3c-dam_pump.png"
+ },
+ "book_lines": [
+  {
+   "n": 1,
+   "text": "(b) As electrons move through the photosystems, protons are transported across the membrane.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0003",
+    "p0011-b0004"
+   ]
+  },
+  {
+   "n": 2,
+   "text": "This happens because the primary accepter of electron which is located towards the outer side of the membrane transfers its electron not to an electron carrier but to an H carrier.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0004",
+    "p0011-b0005",
+    "p0011-b0006"
+   ]
+  },
+  {
+   "n": 3,
+   "text": "Hence, this molecule removes a proton from the stroma while transporting an electron.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0007",
+    "p0011-b0008"
+   ]
+  },
+  {
+   "n": 4,
+   "text": "When this molecule passes on its electron to the electron carrier on the inner side of the membrane, the proton is released into the inner side or the lumen side of the membrane.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0008",
+    "p0011-b0009",
+    "p0011-b0010"
+   ]
+  }
+ ],
+ "placement": {
+  "pq_mechanism": {
+   "items": 39,
+   "moved": 22,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "pq": {
+     "inside": [
+      [
+       39.3,
+       39.5
+      ],
+      [
+       39.3,
+       45.5
+      ],
+      [
+       39.3,
+       52.0
+      ],
+      [
+       44.0,
+       46.6
+      ],
+      [
+       49.3,
+       46.8
+      ]
+     ],
+     "outside": [
+      [
+       36.8,
+       56.0
+      ],
+      [
+       47.5,
+       52.0
+      ]
+     ],
+     "box": [
+      35.5,
+      38.0,
+      52.3,
+      53.6
+     ]
+    },
+    "b6f": {
+     "inside": [
+      [
+       84.7,
+       25.5
+      ],
+      [
+       75.1,
+       34.8
+      ],
+      [
+       92.7,
+       40.8
+      ],
+      [
+       77.6,
+       61.9
+      ],
+      [
+       82.1,
+       74.6
+      ]
+     ],
+     "outside": [
+      [
+       69.5,
+       44.0
+      ],
+      [
+       98.2,
+       56.0
+      ]
+     ],
+     "box": [
+      67.8,
+      19.8,
+      97.5,
+      83.5
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 7777,
+    "output_tokens": 1071,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 63
+   }
+  },
+  "boat": {
+   "items": 6,
+   "moved": 6,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "naav": {
+     "inside": [
+      [
+       18.0,
+       75.4
+      ],
+      [
+       29.0,
+       74.5
+      ],
+      [
+       39.0,
+       71.5
+      ],
+      [
+       44.8,
+       66.8
+      ],
+      [
+       24.4,
+       66.8
+      ]
+     ],
+     "outside": [
+      [
+       31.0,
+       79.0
+      ],
+      [
+       46.5,
+       72.0
+      ]
+     ],
+     "box": [
+      9.4,
+      60.2,
+      47.8,
+      79.6
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 5525,
+    "output_tokens": 365,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 139
+   }
+  },
+  "pq_return": {
+   "items": 7,
+   "moved": 5,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "pq": {
+     "inside": [
+      [
+       34.4,
+       40.3
+      ],
+      [
+       36.1,
+       42.2
+      ],
+      [
+       40.9,
+       41.1
+      ],
+      [
+       45.5,
+       40.2
+      ]
+     ],
+     "outside": [
+      [
+       38.3,
+       37.1
+      ],
+      [
+       39.0,
+       46.5
+      ]
+     ],
+     "box": [
+      31.7,
+      35.4,
+      47.0,
+      47.1
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 5762,
+    "output_tokens": 322,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 71
+   }
+  },
+  "dam_pump": {
+   "items": 6,
+   "moved": 6,
+   "refused": 0,
+   "missing": [],
+   "parts": {
+    "pump": {
+     "inside": [
+      [
+       31.5,
+       71.5
+      ],
+      [
+       28.5,
+       72.0
+      ],
+      [
+       37.2,
+       73.0
+      ],
+      [
+       43.5,
+       71.5
+      ],
+      [
+       41.0,
+       79.5
+      ]
+     ],
+     "outside": [
+      [
+       24.0,
+       72.0
+      ],
+      [
+       31.5,
+       61.5
+      ],
+      [
+       39.0,
+       84.0
+      ]
+     ],
+     "box": [
+      25.3,
+      62.1,
+      48.7,
+      81.9
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 5532,
+    "output_tokens": 379,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 153
+   }
+  }
+ },
+ "parts": {
+  "wanted": 5,
+  "cut": 5,
+  "problems": [],
+  "stops": [],
+  "parts": {
+   "pq_mechanism.b6f": {
+    "area": 13.66,
+    "score": 0.95,
+    "box": [
+     66.866,
+     19.129,
+     100.0,
+     84.166
+    ],
+    "problems": []
+   },
+   "pq_mechanism.pq": {
+    "area": 0.6,
+    "score": 0.774,
+    "box": [
+     34.569,
+     37.088,
+     53.289,
+     54.198
+    ],
+    "problems": [],
+    "bends": true
+   },
+   "boat.naav": {
+    "area": 3.07,
+    "score": 0.947,
+    "box": [
+     8.493,
+     60.68,
+     48.684,
+     80.34
+    ],
+    "problems": []
+   },
+   "pq_return.pq": {
+    "area": 0.53,
+    "score": 0.762,
+    "box": [
+     30.861,
+     34.431,
+     47.847,
+     47.821
+    ],
+    "problems": []
+   },
+   "dam_pump.pump": {
+    "area": 3.34,
+    "score": 0.874,
+    "box": [
+     23.864,
+     60.893,
+     49.522,
+     82.572
+    ],
+    "problems": []
+   }
+  },
+  "reused": {}
+ }
+}

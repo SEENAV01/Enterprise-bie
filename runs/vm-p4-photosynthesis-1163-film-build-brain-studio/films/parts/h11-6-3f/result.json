@@ -1,0 +1,112 @@
+{
+ "shots": [
+  {
+   "id": "s3",
+   "layers": [
+    {
+     "id": "cfone",
+     "box": [
+      24.342,
+      7.333,
+      45.754,
+      50.372
+     ],
+     "centre": [
+      34.69,
+      28.34
+     ],
+     "area": 5.3,
+     "score": 0.937,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3f/s3-cfone.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 3.11
+  },
+  {
+   "id": "s5",
+   "layers": [
+    {
+     "id": "rotor",
+     "box": [
+      19.677,
+      56.961,
+      47.667,
+      97.024
+     ],
+     "centre": [
+      33.51,
+      77.77
+     ],
+     "area": 7.22,
+     "score": 0.908,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3f/s5-rotor.png"
+    },
+    {
+     "id": "cfone",
+     "box": [
+      27.691,
+      8.395,
+      45.754,
+      49.522
+     ],
+     "centre": [
+      36.58,
+      29.46
+     ],
+     "area": 3.99,
+     "score": 0.939,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3f/s5-cfone.png"
+    },
+    {
+     "id": "stalk",
+     "box": [
+      28.289,
+      41.658,
+      40.012,
+      69.819
+     ],
+     "centre": [
+      33.93,
+      56.45
+     ],
+     "area": 1.81,
+     "score": 0.969,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3f/s5-stalk.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.9
+  },
+  {
+   "id": "s6",
+   "layers": [
+    {
+     "id": "turbine",
+     "box": [
+      34.33,
+      36.876,
+      57.835,
+      76.514
+     ],
+     "centre": [
+      46.5,
+      55.75
+     ],
+     "area": 5.54,
+     "score": 0.903,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3f/s6-turbine.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.37
+  }
+ ],
+ "error": null,
+ "load_s": 3.4
+}

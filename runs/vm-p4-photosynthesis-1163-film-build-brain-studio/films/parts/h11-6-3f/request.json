@@ -1,0 +1,243 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3f",
+ "shots": [
+  {
+   "id": "s3",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3f-s3.png",
+   "parts": [
+    {
+     "id": "cfone",
+     "inside": [
+      [
+       33.0,
+       16.0
+      ],
+      [
+       28.0,
+       28.0
+      ],
+      [
+       34.0,
+       36.0
+      ],
+      [
+       40.0,
+       31.0
+      ],
+      [
+       35.0,
+       43.0
+      ]
+     ],
+     "outside": [
+      [
+       24.0,
+       27.0
+      ],
+      [
+       46.0,
+       26.0
+      ],
+      [
+       31.0,
+       52.0
+      ]
+     ],
+     "box": [
+      25.5,
+      8.5,
+      44.8,
+      49.5
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3f-s5.png",
+   "parts": [
+    {
+     "id": "rotor",
+     "inside": [
+      [
+       24.7,
+       73.0
+      ],
+      [
+       28.0,
+       84.0
+      ],
+      [
+       35.8,
+       84.0
+      ],
+      [
+       42.3,
+       76.0
+      ],
+      [
+       42.5,
+       64.0
+      ]
+     ],
+     "outside": [
+      [
+       33.7,
+       58.0
+      ],
+      [
+       18.8,
+       74.0
+      ],
+      [
+       49.0,
+       75.0
+      ]
+     ],
+     "box": [
+      20.5,
+      58.0,
+      46.8,
+      96.0
+     ],
+     "moves": false,
+     "molecule": false
+    },
+    {
+     "id": "stalk",
+     "inside": [
+      [
+       33.2,
+       47.5
+      ],
+      [
+       34.0,
+       55.0
+      ],
+      [
+       33.5,
+       63.0
+      ]
+     ],
+     "outside": [
+      [
+       35.3,
+       42.0
+      ],
+      [
+       32.0,
+       73.0
+      ]
+     ],
+     "box": [
+      29.2,
+      42.8,
+      39.3,
+      69.0
+     ],
+     "moves": false,
+     "molecule": false
+    },
+    {
+     "id": "cfone",
+     "inside": [
+      [
+       35.8,
+       15.0
+      ],
+      [
+       33.0,
+       26.0
+      ],
+      [
+       38.0,
+       32.0
+      ],
+      [
+       36.8,
+       41.0
+      ]
+     ],
+     "outside": [
+      [
+       26.0,
+       29.0
+      ],
+      [
+       46.5,
+       30.0
+      ],
+      [
+       33.0,
+       51.0
+      ]
+     ],
+     "box": [
+      28.7,
+      9.3,
+      44.9,
+      48.5
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3f-s6.png",
+   "parts": [
+    {
+     "id": "turbine",
+     "inside": [
+      [
+       46.0,
+       44.0
+      ],
+      [
+       52.0,
+       50.0
+      ],
+      [
+       53.0,
+       65.0
+      ],
+      [
+       40.0,
+       66.0
+      ],
+      [
+       44.0,
+       56.0
+      ]
+     ],
+     "outside": [
+      [
+       44.6,
+       71.0
+      ],
+      [
+       60.0,
+       58.5
+      ],
+      [
+       40.0,
+       34.0
+      ]
+     ],
+     "box": [
+      35.1,
+      37.5,
+      57.3,
+      76.2
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+[
+ {
+  "picture": "s6",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "Carrier",
+    "looks": "Ochre compact ball-and-stick plastoquinone fully visible at x27 y48 within membrane, with room toward both surfaces and cytochrome b6f.",
+    "box": [
+     16.986,
+     41.552,
+     29.605,
+     52.922
+    ],
+    "area": 0.57,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 5,
+      "do": "carry",
+      "toward": [
+       24.0,
+       57.0
+      ]
+     },
+     {
+      "line": 8,
+      "do": "carry",
+      "toward": [
+       24.0,
+       57.0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

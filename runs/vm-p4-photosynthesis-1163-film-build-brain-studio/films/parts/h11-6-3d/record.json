@@ -1,0 +1,109 @@
+[
+ {
+  "picture": "s1",
+  "parts": [
+   {
+    "id": "fnr",
+    "name": "FNR",
+    "looks": "Violet globular enzyme at 79,30, fully exposed substrate cleft.",
+    "box": [
+     68.72,
+     28.055,
+     83.134,
+     49.097
+    ],
+    "area": 1.71,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 3,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 11,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Amber chemically detailed quinone and isoprenoid tail at 30,49.",
+    "box": [
+     20.455,
+     51.01,
+     36.902,
+     61.318
+    ],
+    "area": 0.29,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 11,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s3",
+  "parts": [
+   {
+    "id": "teeno_kaam",
+    "name": "teeno kaam",
+    "looks": "Three exposed functional regions treated as one highlight group: forest green PS II water-splitting region at 17,59, amber PQ reaction region at 30,49, and violet FNR cleft at 79,30.",
+    "box": [
+     1.854,
+     22.635,
+     89.653,
+     76.727
+    ],
+    "area": 22.36,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Amber chemically accurate quinone with isoprenoid tail at 30,49.",
+    "box": [
+     19.199,
+     46.546,
+     35.526,
+     57.492
+    ],
+    "area": 0.33,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 3,
+      "do": "grab",
+      "toward": [
+       22.9,
+       47.1
+      ]
+     },
+     {
+      "line": 2,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   }
+  ]
+ }
+]

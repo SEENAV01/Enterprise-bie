@@ -1,0 +1,2055 @@
+{
+ "chapter_title": "11. Photosynthesis in Higher Plants",
+ "naksha": true,
+ "script": true,
+ "questions": [
+  {
+   "id": "h11-6-3a",
+   "pillar": "11.6.3",
+   "question": "Jab koi bhi electron ADP tak pahuncha hi nahi, toh ADP ko teesra phosphate jodne ki taakat mili kahan se?",
+   "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+   "points": [],
+   "film": {
+    "length": "long",
+    "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Pichhli film mein humne roshni se ATP banne ke do raaste dekhe the.",
+     "note": "recap · screen: Pichhli film ke dono raaste saath-saath: seedha raasta (paani, PS II, kadi, PS I, NADP⁺; ATP aur NADPH) aur gol raasta (PS I se wapas P 700; sirf ATP); dabba 'Yaad rakhein: electron ne ADP ko seedhe nahi chhua'; ADP ke molecule par teesre phosphate ki khaali jagah, uspar sawaal 'taakat kahan se?'.",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Seedhe raaste mein electron paani se chal kar NADP⁺ tak jaata hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Is raaste mein ATP ke saath NADPH bhi banta hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Gol raaste mein electron ghoom kar wapas P 700 par laut aata hai, aur sirf ATP banta hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Yaad rakhein: dono raaston mein ATP bana, lekin electron ne ADP ko kabhi seedhe haath tak nahi lagaya.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Aage hum dekhenge ki ATP asal mein kis jagah, aur kis tareeke se banta hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Toh socho: jab koi bhi electron ADP tak pahuncha hi nahi, toh ADP ko teesra phosphate jodne ki taakat mili kahan se?",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Is sawaal ka jawab dhoondhne se pehle hamein ek purani galatfahmi todni padegi.",
+     "note": "story · screen: Kadi par utarta electron aur ADP ke beech seedha teer, jis par kaata nishaan; purani prayogshala mein vaigyanik ek 'beech wale molecule' ko dhoondhte, khaali haath; 1961: Peter Mitchell aur unka vichaar, membrane ka ek tukda; 1978 ka Nobel Prize; label 'chemiosmotic hypothesis' do tukdon mein: chemi = chemical kaam (ATP banana), osmotic = membrane ke aar-paar jaana (H⁺ ka).",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Aksar hum sochte hain ki electron jab kadi par neeche utarta hai, toh uski energy seedhe ADP mein chali jaati hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Par aisa nahi hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Woh saalon tak aise molecule ko dhoondhte rahe, jo electron se energy lekar seedhe ADP ko de de.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Bahut dhoondha gaya, par aisa koi molecule kabhi mila hi nahi.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Phir 1961 mein Peter Mitchell naam ke ek vaigyanik ne bilkul nayi baat kahi.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Unhone kaha ki beech mein aisa koi molecule hai hi nahi.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "ATP ka banna ek membrane se juda hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Pehle bahut logon ne yeh baat nahi maani.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Par baad ke prayogon ne Mitchell ko sahi saabit kiya.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Isi kaam ke liye 1978 mein unhe chemistry ka Nobel Prize mila.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Mitchell ke is samjhaane wale vichaar ko chemiosmotic hypothesis kehte hain.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Hypothesis ka matlab aap pehle dekh chuke ho: ek samjhaane wala vichaar, jise baad mein prayog parakhte hain.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Ab chemiosmotic shabd ko do hisson mein todo.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Chemi yaani chemical kaam; yahan woh kaam hai ATP ka banna.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Dekho, naam hi bata deta hai ki membrane ke aar-paar H⁺ ke jaane se ATP banta hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "H⁺ ke jaane se ATP kaise banta hai, yeh samajhne ke liye chalo, pehle H⁺ ko phir se pehchano.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Pichhli filmon mein humne dekha tha ki hydrogen ke atom se uska electron nikal jaaye, toh sirf ek proton bachta hai.",
+     "note": "explain · screen: Hydrogen atom: ek proton, ek electron; electron nikalta, bacha proton = H⁺ (plus ka nishaan); kamre ke kone mein agarbatti, khushboo dheere-dheere poore kamre mein (zyada se kam), label 'diffusion'; ulti disha ka teer 'energy chahiye'; baandh (apni tasveer): deewaar ke peeche ooncha paani, doosri taraf neecha; pump paani upar chadhata, bijli ka meter ghoomta; label 'gradient = dhalaan'; phir paani ki jagah H⁺: membrane ke ek taraf bahut H⁺, doosri taraf thode, label 'proton gradient'.",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Usi akele proton ko H⁺ likhte hain, aur uske upar ka plus uska positive charge batata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Ab ek purani baat yaad karo.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Jahan koi cheez zyada bhari ho, wahan se woh apne aap kam wali jagah ki taraf failne lagti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Kamre ke ek kone mein agarbatti jalao, toh thodi der mein uski khushboo poore kamre mein fail jaati hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Dekho, khushboo ko failne ke liye kisi dhakke ki zaroorat nahi padti.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Zyada se kam ki taraf jaana uska apna swabhaav hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Is apne aap failne ko diffusion kehte hain, yaani zyada se kam ki taraf khud-ba-khud jaana.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Ab ulta socho: kam wali jagah se zyada wali jagah mein cheez bharni ho, toh kya woh apne aap jaayegi?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Kam wali jagah se zyada wali jagah mein cheez apne aap nahi jaati.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Use dhakelne mein zor, yaani energy, lagti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Isko ek baandh se samjho, jo aaj ki poori kahani mein hamare saath chalega.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Baandh ki deewaar ke peeche paani ooncha ruka hota hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Deewaar ke doosri taraf paani bahut neeche hota hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Paani hamesha oonchai se neeche ki taraf bahna chahta hai, bina kisi ke dhakele.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Aur neeche ka paani wapas upar chadhana ho, toh pump chalana padta hai, jisme bijli kharch hoti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Kisi cheez ki maatra mein aise ek taraf zyada aur ek taraf kam wale fark ko gradient kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Gradient ka seedha matlab hai dhalaan, jaise pahaad ki dhalaan.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Ab socho, baandh ke paani ki jagah H⁺ hain: membrane ke ek taraf bahut saare H⁺, aur doosri taraf thode-se.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "H⁺ ke is upar-neeche wale fark ko proton gradient kehte hain, yaani protons ki dhalaan.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Aur baandh ke paani ki tarah H⁺ bhi zyada wali taraf se kam wali taraf bahna chahte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Chalo, ab dekhte hain ki chloroplast mein yeh dhalaan kis membrane ke aar-paar banti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 1,
+    "films": 7
+   }
+  },
+  {
+   "id": "h11-6-3b",
+   "pillar": "11.6.3",
+   "question": "Electron transport proton gradient kaise banata hai?",
+   "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+   "points": [
+    {
+     "block_ids": [
+      "p0010-b0032",
+      "p0010-b0033",
+      "p0010-b0034",
+      "p0010-b0035",
+      "p0010-b0036",
+      "p0010-b0037",
+      "p0010-b0038",
+      "p0010-b0039"
+     ],
+     "point": "Let us now try and understand how actually ATP is synthesised in the chloroplast. The chemiosmotic hypothesis has been put forward to explain the mechanism. Like in respiration, in photosynthesis too,",
+     "kind": "comparison",
+     "item_id": "p010-i14"
+    },
+    {
+     "block_ids": [
+      "p0010-b0040",
+      "p0010-b0041",
+      "p0010-b0042",
+      "p0010-b0043"
+     ],
+     "point": "Let us understand what causes the proton gradient across the membrane. We need to consider again the processes that take place during the activation of electrons and their transport to determine the s",
+     "kind": "cause_effect",
+     "item_id": "p010-i15"
+    },
+    {
+     "block_ids": [
+      "p0010-b0044",
+      "p0010-b0045",
+      "p0010-b0046"
+     ],
+     "point": "(a) Since splitting of the water molecule takes place on the inner side of the membrane, the protons or hydrogen ions that are produced by the splitting of water accumulate within the lumen of the thy",
+     "kind": "cause_effect",
+     "item_id": "p010-i16"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Jaise respiration mein, waise hi photosynthesis mein bhi ATP ka banna ek membrane ke aar-paar bani proton gradient se juda hai.",
+     "note": "explain · screen: Balti mein dooba band gubbara (apni tasveer): jhilli = thylakoid membrane, andar = lumen, bahar ka paani = stroma; lumen mein H⁺ jama hote; phir mitochondria ka cutaway: bahar aur andar ki do membrane, beech ki patli jagah (label 'intermembrane space: inter = beech'), ETS se guzarte electron aur beech mein jama H⁺; exam card: chloroplast mein lumen, mitochondria mein intermembrane space.",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Photosynthesis mein yeh membrane hai thylakoid ki membrane.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Yaad karo, thylakoid ek chapti, band thaili hai, jo chloroplast ke gaadhe dravya, yaani stroma, mein doobi rehti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Ise aise socho: paani se bhari balti mein ek band gubbara dooba hua hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Gubbare ki jhilli thylakoid membrane hai, aur gubbare ke andar ki jagah lumen hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Bahar balti ka paani stroma hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Chloroplast mein H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Yahan ek fark dhyan se samjho, kyunki exam mein yahi baat ulat-palat kar poochhi jaati hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Respiration mitochondria mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Dono membranes ke beech ki patli-si jagah ko intermembrane space kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Inter yaani beech, aur space yaani jagah.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Wahan electron ek electron transport system, yaani ETS, se guzarte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Aur H⁺ isi beech wali jagah mein jama hote hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Toh dekho, chloroplast mein H⁺ thaili ke bilkul andar jama hote hain, aur mitochondria mein do membranes ke beech.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Mitochondria ki yeh poori baat aap aage respiration ke chapter mein padhoge.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "Abhi hamare saamne sawaal yeh hai ki chloroplast mein yeh H⁺ lumen mein pahunchte kaise hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k4"
+    },
+    {
+     "roman": "H⁺ lumen mein kaise jama hote hain, yeh jaanne ke liye hamein electron ka safar ek baar phir dekhna padega.",
+     "note": "overview · screen: Thylakoid ki thaili: roshni padti, electron uchhalta (label 'activation of electrons'); electron carriers ki kadi par chalta (label 'transport'); teen jagah ke number: 1 paani ka tootna (andar), 2 khaas carrier (stroma se andar), 3 NADPH ka banna (stroma mein).",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Roshni padte hi reaction centre ka electron energy lekar uchhalta hai.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Is jaagne ko activation of electrons kehte hain.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Activation yaani jagaana, kaam ke liye taiyaar karna.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Phir electron carriers ki kadi se aage badhta hai, aur isi ko electron ka transport kehte hain.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Dekho, is safar mein teen jagah aisi hain, jahan lumen aur stroma ke H⁺ badalte hain.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Pehli jagah: paani ka tootna, jo thaili ke andar hota hai.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Doosri jagah: ek khaas carrier, jo stroma se H⁺ utha kar andar chhod aata hai.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Teesri jagah: NADPH ka banna, jisme stroma ke H⁺ kharch hote hain.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Figure 11.7 mein yeh teeno dikhaye gaye hain; chalo, ek-ek karke dekhte hain.",
+     "note": "overview",
+     "kind": "overview",
+     "point": "11.6.3-k5"
+    },
+    {
+     "roman": "Pehli jagah se shuru karte hain: paani ka tootna.",
+     "note": "explain · screen: Thaili ka cutaway: membrane mein dhansa PS II, uska paani todne wala hissa lumen ki taraf; do paani toot kar chaar H⁺ andar lumen mein; label 'H⁺ = proton = hydrogen ion'; H⁺ membrane se takra kar wapas, membrane ki beech ki tel jaisi parat; lumen mein H⁺ ki ginti badhti; kone mein baandh ke peeche paani ka level thoda upar.",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Yaad karo, paani PS II ke paas toot-ta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Aur paani todne wala hissa membrane ki inner side par, lumen ki taraf khula hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Isliye paani ke tootne se bane H⁺ seedhe lumen mein hi chhootte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "H⁺ asal mein ek proton hi hai, isliye use kabhi proton kehte hain, kabhi hydrogen ion.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Protons or hydrogen ions, dono ka matlab ek hi hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale jaate hain?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Yeh H⁺ lumen se nikal kar bahar nahi ja paate, kyunki membrane unhe aasaani se aar-paar nahi jaane deti.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Membrane ke beech ki parat tel jaisi hai, aur charge wale H⁺ tel ki parat se apne aap nahi guzar paate.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Toh dekho, lumen mein H⁺ ki ginti badhti jaati hai, aur yahi dhalaan ki pehli eent hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Baandh ki bhasha mein, deewaar ke peeche paani ka level thoda upar chadh gaya.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Exam ki ek baareek baat yaad rakho: paani ke yeh H⁺ kahin bahar se laaye nahi gaye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    },
+    {
+     "roman": "Yeh lumen ke andar hi paida hue.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k6"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 2,
+    "films": 7
+   }
+  },
+  {
+   "id": "h11-6-3c",
+   "pillar": "11.6.3",
+   "question": "Electron transport proton gradient kaise banata hai?",
+   "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+   "points": [
+    {
+     "block_ids": [],
+     "point": "A closed thylakoid membrane encloses a lumen with high H⁺; the surrounding stroma has low H⁺. Light reaches P680 PS II and P700 PS I. Electron flow is shown from PS II through plastoquinone, cytochrom",
+     "kind": "figure",
+     "item_id": "p011-i1"
+    },
+    {
+     "block_ids": [
+      "p0011-b0003",
+      "p0011-b0004",
+      "p0011-b0005",
+      "p0011-b0006",
+      "p0011-b0007",
+      "p0011-b0008",
+      "p0011-b0009",
+      "p0011-b0010"
+     ],
+     "point": "(b) As electrons move through the photosystems, protons are transported across the membrane. This happens because the primary acceptor of electron which is located towards the outer side of the membra",
+     "kind": "cause_effect",
+     "item_id": "p011-i20"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Ab Figure 11.7 par ungli rakho; yahi aaj ki hamari poori kahani ka naksha hai.",
+     "note": "figure · screen: Figure 11.7 jaisa drishya, har label tabhi jab line uska naam le: gulabi band Thylakoid membrane; andar Lumen (high H⁺), bahar Stroma (low H⁺); narangi Light ke teer P680 PS II aur P700 PS I par; PS II ke neeche H₂O se ½O₂ aur H⁺ (Oxidation of water), label 'ek paani = ek O atom'; electron ka raasta chamakta: PQ (Plastoquinone, PQH₂), peela Cytochrome B6f, PC (Plastocyanin), PS I, Fd, FNR, NADP⁺ + H⁺ se NADPH; phir lumen ke H⁺ aur hare teer; neeche ATP synthase (CF₀, CF₁) aur ADP + Pᵢ se ATP; nokdaar patti High se Low.",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Dekho, beech mein gulabi rang ki ek band jhilli hai; uspar likha hai Thylakoid membrane.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Jhilli ke andar ki jagah par likha hai Lumen (high H⁺), yaani andar H⁺ zyada hain.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Jhilli ke bahar likha hai Stroma (low H⁺), yaani bahar H⁺ kam hain.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Upar se narangi teer aa rahe hain, jin par likha hai Light; roshni do jagah padti hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Baayein P680 wala PS II hai, aur daayein P700 wala PS I.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "PS II ke neeche H₂O se ½O₂ aur H⁺ banne ka teer hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Ise Oxidation of water kehte hain, kyunki paani apne electron kho raha hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Dhyan do, ½O₂ ka matlab aadha molecule nahi hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Ek paani se oxygen ka sirf ek atom milta hai, aur do paani milkar ek poori O₂ dete hain.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Ab electron ka raasta ungli se pakdo: PS II se electron pehle PQ par jaata hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "PQ ka poora naam Plastoquinone hai, aur H⁺ lene ke baad yahi PQH₂ ban jaata hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "PQ se electron peele rang ke Cytochrome B6f complex par pahunchta hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Wahan se PC, yaani Plastocyanin, electron ko PS I tak le jaata hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "PS I par roshni dobara dhakka deti hai, aur electron upar Fd par pahunchta hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Fd ka poora naam ferredoxin hai, aur yeh electron ko FNR naam ke enzyme tak le jaata hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "FNR wahi NADP reductase hai jo humne pichhli film mein dekha tha.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Iska poora naam ferredoxin NADP⁺ reductase hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "FNR ke paas NADP⁺ + H⁺ se NADPH banne ka teer hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Socho, yeh poora raasta wahi Z scheme hai, bas yahan har carrier membrane mein apni sahi jagah par dikhaya gaya hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Ab figure ke H⁺ dekho: lumen mein jagah-jagah H⁺ likhe hain, aur hare teer unka aana-jaana dikhate hain.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Neeche ek machine hai jiska naam ATP synthase hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Iske do hisse CF₀ aur CF₁ likhe hain, aur paas mein ADP + Pᵢ se ATP banne ka teer hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Baayein neeche ek nokdaar patti par High se Low likha hai.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "H⁺ ke teer, yeh patti aur yeh machine kya kehte hain, yeh ab hum ek-ek karke kholte hain.",
+     "note": "figure",
+     "kind": "figure",
+     "point": "11.6.3-k7"
+    },
+    {
+     "roman": "Ab doosri jagah dekho, jo sabse dilchasp hai.",
+     "note": "explain · screen: Membrane ka cutaway: PS II ka primary acceptor stroma wali taraf; do tarah ke carrier (sirf electron / electron ke saath H⁺); PQ stroma se H⁺ uthata, membrane ke andar tair kar inner side tak, electron Cytochrome B6f ko, H⁺ lumen mein; nadi ki naav (apni tasveer): is kinare stroma, us kinare lumen, sawaari H⁺; label 'PQ + 2e⁻ + 2H⁺ = PQH₂'; kone mein baandh ka pump paani upar chadhata.",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Yaad karo, roshni se uchhla electron sabse pehle reaction centre ke primary acceptor ke paas jaata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "PS II ka yeh primary acceptor membrane ki bahar wali taraf, yaani stroma ki taraf, baitha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Carriers do tarah ke hote hain: kuch sirf electron uthate hain, aur kuch electron ke saath H⁺ bhi utha lete hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Jo sirf electron le jaaye, woh electron carrier hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Jo electron ke saath H⁺ bhi le jaaye, use H carrier kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain, isliye iska naam H carrier pada.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Yahan primary acceptor apna electron kisi electron carrier ko nahi, balki ek H carrier ko deta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Yeh H carrier wahi PQ hai, jo humne figure mein dekha.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Socho, PQ ko electron mila; ab woh apne saath H⁺ kahan se lega?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "PQ apne saath H⁺ stroma se hi leta hai, kyunki woh membrane ki stroma wali taraf khada hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Dekho, phir PQ membrane ke andar hi tair kar doosri taraf, inner side tak pahunchta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Wahan woh apna electron agle electron carrier, yaani Cytochrome B6f, ko de deta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Electron chala gaya, toh saath wala H⁺ akela reh gaya, aur use lumen mein chhod diya jaata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Ise nadi ki ek naav ki tarah socho, jo is kinare se sawaari utha kar us kinare utaar deti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Is kinara hai stroma, us kinara hai lumen, aur sawaari hai H⁺.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Isliye electron ke har safar ke saath stroma ka ek H⁺ kam hota hai, aur lumen ka ek H⁺ badhta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Asal mein PQ ek baar mein do electron aur do H⁺ uthata hai, aur tab woh PQH₂ kehlata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Baandh mein yeh pump ka kaam hai: neeche ka paani utha kar deewaar ke peeche upar bhar dena.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    },
+    {
+     "roman": "Aur is pump ko chalane ki energy electron ke chalne se aati hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k8"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 3,
+    "films": 7
+   }
+  },
+  {
+   "id": "h11-6-3d",
+   "pillar": "11.6.3",
+   "question": "Electron transport proton gradient kaise banata hai?",
+   "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+   "points": [
+    {
+     "block_ids": [
+      "p0011-b0011",
+      "p0011-b0012",
+      "p0011-b0013",
+      "p0011-b0014"
+     ],
+     "point": "(c) The NADP reductase enzyme is located on the stroma side of the membrane. Along with electrons that come from the acceptor of electrons of PS I, protons are necessary for the reduction of NADP⁺ to ",
+     "kind": "cause_effect",
+     "item_id": "p011-i21"
+    },
+    {
+     "block_ids": [
+      "p0011-b0015",
+      "p0011-b0016",
+      "p0011-b0017",
+      "p0011-b0018"
+     ],
+     "point": "Hence, within the chloroplast, protons in the stroma decrease in number, while in the lumen there is accumulation of protons. This creates a proton gradient across the thylakoid membrane as well as a ",
+     "kind": "cause_effect",
+     "item_id": "p011-i22"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Ab teesri jagah chalo, electron ke safar ke bilkul aakhir mein.",
+     "note": "explain · screen: Membrane ki stroma side par baitha enzyme (label 'NADP reductase = FNR'); PS I ke acceptor se Fd ke raaste electron aate; NADP⁺ + 2e⁻ + H⁺ se NADPH, H⁺ stroma se uthaya jaata; stroma mein H⁺ ki ginti ghat-ti; ek taraf PQ H⁺ andar bharta, doosri taraf FNR stroma ke H⁺ kharch karta; kone mein baandh ki neeche wali taraf se paani nikaala jaata.",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Yaad karo, NADP⁺ electron lekar NADPH banta hai, aur electron lene ko hi reduction kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Is reduction ko karaane wala enzyme NADP reductase hai, jo figure mein FNR likha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Yeh enzyme membrane ki stroma wali taraf, yaani stroma side par, baitha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Electron toh PS I ke acceptor se Fd ke raaste is enzyme tak pahunch jaate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Par NADP⁺ ko NADPH banne ke liye sirf electron kaafi nahi.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Saath mein H⁺ bhi chahiye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Toh NADPH banne ke liye yeh H⁺ kahan se aate hain?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "NADPH banne ke liye H⁺ stroma se hi aate hain, kyunki enzyme stroma ki taraf baitha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Matlab dekho, NADPH ke har molecule ke saath stroma ka ek aur H⁺ kam ho jaata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Socho, ek taraf PQ stroma ke H⁺ andar bhar raha hai, aur doosri taraf FNR bhi stroma ke H⁺ kharch kar raha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Dono milkar stroma ko H⁺ se aur khaali kar dete hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Baandh mein yeh aisa hai jaise neeche wali taraf se paani alag se nikaal liya jaaye, taaki fark aur bada ho jaaye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k9"
+    },
+    {
+     "roman": "Chalo, ab teeno kaam ek saath jodo.",
+     "note": "explain · screen: Teeno kaam ek saath: lumen mein H⁺ badhte (paani se, PQ se), stroma mein ghat-te (PQ, NADPH); label 'proton gradient: andar bahut, bahar thode'; pH ki patti 0 se 14, zyada H⁺ = kam pH = khatta; nimbu ka ras (apni tasveer); 'H⁺ badhe to pH badhe' par kaata nishaan; lumen pH lagbhag 5, stroma pH lagbhag 8, label 'lagbhag 1000 guna H⁺'; figure ki nokdaar patti High Electrochemical Potential Gradient Low; electro = charge, chemical = ginti; baandh ke peeche paani poori oonchai par.",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Lumen mein paani ke tootne se H⁺ badhe, aur PQ ne stroma se laakar aur H⁺ bhar diye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Udhar stroma mein PQ ne H⁺ uthaye, aur NADPH banne mein bhi H⁺ kharch hue.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Toh chloroplast ke andar stroma mein H⁺ ghatte jaate hain, aur lumen mein jama hote jaate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Isse thylakoid membrane ke aar-paar ek proton gradient ban jaata hai: andar bahut, bahar thode.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Saath mein lumen ka pH bhi kaafi gir jaata hai, aur yeh girna naapa ja sakta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "pH kya hai, yeh Class 10 se yaad karo: pH batata hai ki kisi ghol mein H⁺ kitne hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Jitne zyada H⁺, utna kam pH, aur ghol utna zyada khatta, yaani acidic.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Aap jaante ho, nimbu ka ras isliye khatta hai, kyunki usme H⁺ bahut hain aur uska pH kam hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Aksar log sochte hain ki H⁺ badhe toh pH bhi badhega.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Par asal mein ulta hota hai: H⁺ badhe toh pH ghatta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Lumen ka pH lagbhag 5 tak gir jaata hai, jabki stroma ka pH lagbhag 8 rehta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "pH ka har ek number das guna fark hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Toh teen number ke fark ka matlab hai lumen mein lagbhag hazaar guna zyada H⁺.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Ab figure ki nokdaar patti dekho; uspar High Electrochemical Potential Gradient Low likha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Iska mota sira lumen ki taraf High hai, aur patla sira stroma ki taraf Low.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Yahi dhalaan ki disha hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Electrochemical do hisson se bana hai: electro yaani charge ka fark, aur chemical yaani H⁺ ki ginti ka fark.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka positive charge bhi wahan zyada jama hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Dono milkar H⁺ ko bahar ki taraf dhakelte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    },
+    {
+     "roman": "Socho, baandh ki deewaar ke peeche ab paani poori oonchai tak bhar chuka hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k10"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 4,
+    "films": 7
+   }
+  },
+  {
+   "id": "h11-6-3e",
+   "pillar": "11.6.3",
+   "question": "Gradient aur ATP synthase ke beech actual connection kya hai?",
+   "hook": "In-text challenge: proton gradient mein itni interest kyun—sirf H⁺ jama karne se ATP ban jayega?",
+   "points": [
+    {
+     "block_ids": [
+      "p0011-b0019"
+     ],
+     "point": "Why are we so interested in the proton gradient?",
+     "kind": "none",
+     "item_id": "p011-i23"
+    },
+    {
+     "block_ids": [
+      "p0011-b0019",
+      "p0011-b0020",
+      "p0011-b0021",
+      "p0011-b0022"
+     ],
+     "point": "This gradient is important because it is the breakdown of this gradient that leads to the synthesis of ATP. The gradient is broken down due to the movement of protons across the membrane to the stroma",
+     "kind": "cause_effect",
+     "item_id": "p011-i24"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "ATP synthase ka enlarged local section, CF₀ channel, CF₁ head aur lumen-to-stroma H⁺ path."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Ab ginti karke dekho ki sirf do paani ke molecule par kya hota hai.",
+     "note": "explain · screen: Ginti ka board: do paani se 4 H⁺ lumen mein; 4 electron PQ se, PQ stroma se 4 H⁺ lumen mein; lumen +8; 4 electron se 2 NADPH, stroma −2; stroma kul −6; sawaal '8 aur 6 barabar kyun nahi?'; paani ke 4 H⁺ lumen ke andar hi bane, stroma se nahi.",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Do paani tootne se chaar H⁺ seedhe lumen mein aaye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Unke chaar electron PQ se hokar gaye, aur PQ stroma se chaar H⁺ utha kar lumen mein chhod aaya.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Toh lumen mein kul aath H⁺ badh gaye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Wahi chaar electron aakhir mein do NADPH banate hain, aur har NADPH stroma ka ek H⁺ le leta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Toh batao, stroma se kul kitne H⁺ kam hue?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NADPH ne liye.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Par lumen mein aath badhe aur stroma se chhe ghate; yeh ginti barabar kyun nahi hai?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Ginti barabar isliye nahi hai, kyunki paani ke chaar H⁺ stroma se aaye hi nahi.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Woh lumen ke andar hi paida hue.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Isliye dekho, dhalaan dono taraf se badhti hai: andar H⁺ judte hain, aur bahar se ghat-te hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k11"
+    },
+    {
+     "roman": "Ab ek seedha sawaal: hum is proton gradient ke peeche itna kyun pade hain?",
+     "note": "explain · screen: Sawaal 'proton gradient ke peeche kyun?'; baandh: ruka paani bijli nahi banata, behta paani turbine ghumata (apni tasveer); lumen se stroma ki taraf H⁺ bahte, dhalaan ghat-ti (label 'breakdown of this gradient': H⁺ nasht nahi, fark ghata); membrane par rok, ek hi darwaza: ATP synthase ka CF₀; nali membrane ke aar-paar (label 'transmembrane channel: trans = aar-paar'); H⁺ nali se stroma mein; kone mein baandh ka gate.",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Hum proton gradient ke peeche isliye pade hain, kyunki ATP ki asli kahani isi mein chhupi hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Socho, baandh ke peeche ruka paani bijli kab banata hai: jab woh ruka rahe, ya jab woh neeche bahe?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Baandh ka paani bijli tab banata hai jab woh neeche bahta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Ruka hua paani sirf taakat sambhaal kar rakhta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "H⁺ ke saath bhi bilkul yahi hota hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Jab lumen ke H⁺ wapas stroma mein bahte hain, tab dhalaan dheere-dheere kam hoti hai, aur isi se ATP banta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Dhalaan ke is kam hone ko breakdown of this gradient kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Breakdown yaani tootna, ghatte-ghatte mit jaana.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Yaad rakho, isme H⁺ nasht nahi hote; bas dono taraf ka fark ghatta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Par membrane toh H⁺ ko aar-paar jaane hi nahi deti, toh yeh H⁺ bahar nikalenge kahan se?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "H⁺ bahar membrane ke ek khaas darwaze se nikalte hain, jo ATP synthase naam ki machine ke CF₀ hisse mein bana hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Yeh darwaza ek nali jaisa raasta hai, jo membrane ke is paar se us paar tak jaata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Membrane ke aar-paar faile aise raaste ko transmembrane channel kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Trans yaani aar-paar, aur channel yaani nali.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Dekho, is nali se H⁺ lumen se nikal kar stroma mein aate hain, aur dhalaan par neeche bahte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    },
+    {
+     "roman": "Baandh mein yahi woh gate hai, jahan se paani turbine ki taraf girta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k12"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 5,
+    "films": 7
+   }
+  },
+  {
+   "id": "h11-6-3f",
+   "pillar": "11.6.3",
+   "question": "Gradient aur ATP synthase ke beech actual connection kya hai?",
+   "hook": "In-text challenge: proton gradient mein itni interest kyun—sirf H⁺ jama karne se ATP ban jayega?",
+   "points": [
+    {
+     "block_ids": [
+      "p0012-b0002",
+      "p0012-b0004",
+      "p0012-b0006",
+      "p0012-b0007",
+      "p0012-b0009",
+      "p0012-b0010"
+     ],
+     "point": "channel of the CF₀ of the ATP synthase. The ATP synthase enzyme consists of two parts: one called the CF₀ is embedded in the thylakoid membrane and forms a transmembrane channel that carries out facil",
+     "kind": "structure",
+     "item_id": "p012-i1"
+    },
+    {
+     "block_ids": [
+      "p0012-b0010",
+      "p0012-b0011",
+      "p0012-b0013",
+      "p0012-b0014"
+     ],
+     "point": "The break down of the gradient provides enough energy to cause a conformational change in the CF₁ particle of the ATP synthase, which makes the enzyme synthesise several molecules of energy-packed ATP",
+     "kind": "cause_effect",
+     "item_id": "p012-i2"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "ATP synthase ka enlarged local section, CF₀ channel, CF₁ head aur lumen-to-stroma H⁺ path."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Chalo, ab is machine ko paas se dekhte hain.",
+     "note": "explain · screen: ATP synthase paas se: membrane mein dhansa CF₀ (nali), uske upar stroma ki taraf nikla CF₁ (sir); label 'C = chloroplast'; kone mein baandh ki gate wali nali aur uske munh par turbine; H⁺ tel jaisi parat se takrate, CF₀ ki nali se aasaani se guzarte; label 'facilitated = madad diya hua, diffusion = zyada se kam'; exam card 'andar bharna: energy; bahar aana: energy nahi'.",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "ATP synthase ek enzyme hai, aur synthase ka matlab hai kuch banane wala; yeh enzyme ATP banata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Iske do hisse hain, aur dono ke naam mein CF aata hai; yahan C ka matlab hai chloroplast.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Pehla hissa CF₀ hai, jo thylakoid membrane ke andar dhansa hua hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "CF₀ hi woh transmembrane channel banata hai, jisse H⁺ aar-paar jaate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Doosra hissa CF₁ hai, jo membrane se bahar nikla hua hai, aur stroma ki taraf munh kiye hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Baandh se samjho toh CF₀ woh gate wali nali hai, aur CF₁ uske munh par lagi turbine.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Ab socho, H⁺ ko is nali ki zaroorat kyun padti hai?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "H⁺ ko nali ki zaroorat isliye padti hai, kyunki membrane ki tel jaisi parat charge wale H⁺ ko seedhe nahi nikalne deti.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "CF₀ ka protein unhe ek aasaan raasta de deta hai, ek tarah ki madad.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Aur H⁺ zyada se kam ki taraf ja rahe hain, isliye unhe dhakelne mein koi energy nahi lagti.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Aise madad wale raaste se apne aap failne ko facilitated diffusion kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Facilitated yaani madad diya hua, aur diffusion yaani zyada se kam ki taraf failna, jaisa agarbatti mein dekha.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Yaad rakho: H⁺ ko lumen mein bharne mein energy lagti hai, par lumen se bahar aane mein nahi.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k13"
+    },
+    {
+     "roman": "Ab sabse zaroori baat: H⁺ ke behne se ATP banta kaise hai?",
+     "note": "explain · screen: CF₀ se guzarte H⁺, energy CF₁ tak; CF₁ ki shakal badalti (label 'conformation = protein ka aakaar'); mutthi (apni tasveer): khule haath mein ADP aur Pᵢ, mutthi band, ATP bana, haath khula, ATP bahar, nayi ADP aur Pᵢ; ATP ke kai molecule ek ke baad ek; CF₀ ka hissa turbine jaisa ghoomta; kone mein baandh ki turbine aur bijli; energy ka safar: roshni, electron, H⁺ ki dhalaan, ATP.",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "H⁺ ke behne se ATP aise banta hai: jab H⁺ CF₀ se guzarte hain, toh dhalaan ki energy CF₁ tak pahunchti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Dekho, yeh energy CF₁ ki shakal badal deti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Is enzyme jaise kisi bhi protein ki shakal ya banawat ko uski conformation kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Conformation yaani uska aakaar.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Toh shakal ke is badalne ko conformational change kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Ise apni mutthi se samjho: haath khula, phir band, phir khula.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Aapke khule haath mein ADP aur Pᵢ aakar baith jaate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Mutthi band hoti hai, toh dono ko daba kar jod deti hai, aur ATP ban jaata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Mutthi phir khulti hai, ATP bahar aa jaata hai, aur nayi ADP aur Pᵢ andar aa jaati hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Jab tak H⁺ behte rahenge, tab tak yeh khulna aur band hona chalta rahega.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Isliye dekho, ek nahi, balki kai saare ATP bante jaate hain, aur har ATP energy se bhara hota hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Asal mein CF₀ ka ek hissa H⁺ ke guzarne par turbine ki tarah ghoomta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Yahi ghoomna CF₁ ki shakal badalta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Baandh mein bhi girta paani turbine ghumata hai, aur ghoomti turbine bijli banati hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Yahan bijli ki jagah ATP banta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Socho, ATP mein band yeh energy asal mein kahan se aayi?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "ATP mein band yeh energy asal mein roshni ki hai: roshni se electron mein, electron se H⁺ ki dhalaan mein, aur dhalaan se ATP mein.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k14"
+    },
+    {
+     "roman": "Ab ek prayog dekho, jisne Mitchell ki baat ko pakka kar diya.",
+     "note": "example · screen: Prayogshala, 1966: chloroplast se alag ki gayi thylakoid ki thailiyan; andhera (bulb band ka nishaan); thailiyan pH 4 ke khatte ghol mein, lumen mein H⁺ bharte; phir pH 8 ke ghol mein, saath mein ADP aur Pᵢ; 'roshni nahi, electron nahi' ke do nishaan; sawaal 'Ruko, pehle khud socho: ATP banega?', bada '?' aur chhoti ghadi (teen second); phir ATP ke molecule bante, H⁺ ATP synthase se bahar bahte.",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "1966 mein Andre Jagendorf naam ke vaigyanik ne chloroplast se thylakoid ki thailiyan alag nikaal li.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Unhone in thailiyon ko andhere mein ek khatte ghol mein rakha, jiska pH lagbhag 4 tha.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Kuch der mein thailiyon ka lumen bhi khatta ho gaya, yaani andar H⁺ bhar gaye.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Phir unhone thailiyon ko jaldi se ek kam khatte ghol mein daala, jiska pH lagbhag 8 tha.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Saath mein unhone ADP aur Pᵢ bhi milaaye.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Gaur karo, poore prayog mein na roshni thi, na koi electron chal raha tha.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Bas andar H⁺ bahut the, aur bahar bahut kam.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Ruko, pehle khud socho: bina roshni aur bina electron ke, kya in thailiyon mein ATP banega?",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Aapne socha hoga ki roshni ke bina kuch nahi banega, par ATP bana, aur khoob bana.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "ATP isliye bana, kyunki H⁺ ki dhalaan taiyaar thi, aur andar ke H⁺ ATP synthase se bahar bahne lage.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Matlab ATP banane ke liye asli zaroorat H⁺ ki dhalaan ki hai.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Roshni aur electron ka kaam bas yeh dhalaan banana hai.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    },
+    {
+     "roman": "Yahi prayog Mitchell ki chemiosmotic hypothesis ki sabse saaf jeet bana.",
+     "note": "example",
+     "kind": "example",
+     "point": "11.6.3-k15"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 6,
+    "films": 7
+   }
+  },
+  {
+   "id": "h11-6-3g",
+   "pillar": "11.6.3",
+   "question": "Gradient aur ATP synthase ke beech actual connection kya hai?",
+   "hook": "In-text challenge: proton gradient mein itni interest kyun—sirf H⁺ jama karne se ATP ban jayega?",
+   "points": [
+    {
+     "block_ids": [
+      "p0012-b0015",
+      "p0012-b0016",
+      "p0012-b0017",
+      "p0012-b0018",
+      "p0012-b0019",
+      "p0012-b0020"
+     ],
+     "point": "Chemiosmosis requires a membrane, a proton pump, a proton gradient and ATP synthase. Energy is used to pump protons across a membrane, to create a gradient or a high concentration of protons within th",
+     "kind": "process",
+     "item_id": "p012-i3"
+    },
+    {
+     "block_ids": [
+      "p0012-b0021",
+      "p0012-b0022",
+      "p0012-b0023"
+     ],
+     "point": "Along with the NADPH produced by the movement of electrons, the ATP will be used immediately in the biosynthetic reaction taking place in the stroma, responsible for fixing CO₂, and synthesis of sugar",
+     "kind": "process",
+     "item_id": "p012-i4"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "ATP synthase ka enlarged local section, CF₀ channel, CF₁ head aur lumen-to-stroma H⁺ path."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Ab tak ki saari baat ek line mein dekho: pehle H⁺ ko andar bharo, phir unhe ek darwaze se bahar bahne do.",
+     "note": "explain · screen: Ek line mein poora tareeka: H⁺ andar bharte, phir darwaze se bahar; label 'chemiosmosis'; chaar khaane: membrane, proton pump (electron ka safar aur PQ), proton gradient (lumen mein bahut H⁺), ATP synthase; har khaane ke saath baandh ki tasveer: deewaar, pump, upar-neeche paani, turbine; ek khaana hatate hi bijli ka bulb bujhta.",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Membrane ke aar-paar H⁺ ki dhalaan bana kar, aur unhe ATP synthase se wapas baha kar ATP banane ko chemiosmosis kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Yaad rakho, chemiosmosis ke liye chaar cheezein zaroori hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Pehli, ek membrane, jo H⁺ ko apne aap aar-paar na jaane de.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Doosri, ek proton pump, jo energy laga kar H⁺ ko dhalaan ke ulte, thylakoid lumen mein bhar de.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Pump yaani zor laga kar kisi cheez ko upar ya andar dhakelna.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Yahan yeh kaam electron ka safar aur PQ karte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Teesri, khud proton gradient, yaani H⁺ ki dhalaan, jisse lumen mein H⁺ bahut zyada ho jaate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Aur chauthi, ATP synthase, jiske channel se H⁺ wapas bahte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "H⁺ ke is wapas bahne se itni energy nikalti hai ki ATP synthase enzyme chal padta hai, aur ATP banata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Socho, baandh mein bhi yahi chaar cheezein hain: deewaar, paani upar chadhane wala pump, upar-neeche paani ka fark, aur turbine.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Inme se ek bhi hata do, toh bijli nahi banegi; isliye chemiosmosis mein bhi chaaron zaroori hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k16"
+    },
+    {
+     "roman": "Socho, baandh ki deewaar mein kahin daraar pad jaaye, toh paani turbine tak pahunchne se pehle hi bah jaayega.",
+     "note": "checkpoint · screen: Baandh ki deewaar mein daraar, paani turbine se pehle hi bahta (apni tasveer); sawaal ka dabba; chhedon wali thylakoid membrane: electron chalte, H⁺ andar jaate par chhedon se laut aate; CF₀ khaali, ATP nahi; garmi ki lehrein; aakhir mein electron aur ATP ke beech 'H⁺ ki dhalaan' ka pul.",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Ab aap batao: agar thylakoid membrane mein chhote-chhote chhed ho jaayein, toh kya electron chalte rahenge, aur kya ATP banega?",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Membrane mein chhed hon, toh bhi electron chalte rahenge, aur H⁺ andar bharte bhi rahenge.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Par H⁺ CF₀ ke bajaay chhedon se hi wapas bah jaayenge, aur dhalaan kabhi ban hi nahi paayegi.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Isliye ATP nahi banega; energy bas garmi ban kar bekaar chali jaayegi.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Kuch rasayan sach mein membrane ko aisa hi chhedon wala bana dete hain.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Tab electron chalne par bhi ATP ruk jaata hai.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Isse saaf hai ki electron ka chalna aur ATP ka banna seedhe jude nahi.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Dekho, dono ke beech H⁺ ki dhalaan ka pul hai.",
+     "note": "checkpoint",
+     "kind": "checkpoint",
+     "point": "11.6.3-k17"
+    },
+    {
+     "roman": "Ab dekho ki yeh ATP banta kahan hai.",
+     "note": "explain · screen: CF₁ ka munh stroma ki taraf, ATP stroma mein chhootta; FNR stroma side par, NADPH bhi stroma mein; dono turant stroma ki sugar banane wali reaction mein; hawa ka CO₂ pakad kar sugar ka molecule (label 'fixing CO₂'); label 'biosynthetic: bio = jeevan, synthesis = banana'; stroma mein enzyme.",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "CF₁ ka munh stroma ki taraf hai, isliye naya bana ATP seedhe stroma mein chhootta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Aur FNR bhi stroma side par baitha hai, isliye NADPH bhi stroma mein hi banta hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Socho, electron ke chalne se bana NADPH aur yeh ATP turant stroma mein hi kaam aate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Stroma mein ek biosynthetic reaction chalti hai, jo hawa ke CO₂ ko pakad kar sugar banati hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Biosynthetic yaani jeev ke andar naye molecule banane wala.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Bio yaani jeevan, aur synthesis yaani banana.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "CO₂ ke carbon ko pakad kar kisi molecule ka pakka hissa bana dene ko fixing CO₂ kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Matlab ATP aur NADPH ko kahin door nahi jaana padta; jahan bante hain, wahin kaam aate hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Yaad karo, sugar banane wale enzyme bhi stroma mein hi rehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k18"
+    },
+    {
+     "roman": "Chalo, ab aaj ka poora safar ek saath dekhte hain, roshni se ATP tak.",
+     "note": "retell · screen: Aaj ki kahani ek patti par: roshni, electron uchhla, kadi; paani ka tootna (lumen mein H⁺), PQ ki naav (stroma se lumen), FNR (stroma ke H⁺ kharch); proton gradient aur pH ki patti; CF₀ ki nali se H⁺ laut-te, CF₁ ki mutthi ATP banati; shuru ka sawaal laut kar, jawab ke teer: electron se H⁺ ki dhalaan, dhalaan se ATP; kone mein baandh, pump, turbine, bijli; label 'chemiosmosis'; aakhir mein stroma mein ATP aur NADPH, CO₂ aur sugar ke beech '?' khula.",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Roshni electron ko uchhaalti hai, aur electron carriers ki kadi par aage badhta hai.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Raaste mein paani ka tootna lumen mein H⁺ chhodta hai, aur PQ stroma ke H⁺ utha kar lumen mein bharta hai.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Stroma side par NADPH banne mein stroma ke aur H⁺ kharch hote hain.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Andar H⁺ bahut aur bahar thode: yahi proton gradient hai, aur isse lumen khatta ho jaata hai.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Membrane H⁺ ko seedhe bahar nahi jaane deti.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Woh sirf ATP synthase ke CF₀ channel se stroma mein laut sakte hain.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Unke behne ki energy CF₁ ki shakal badalti hai, aur CF₁ ADP aur Pᵢ ko jod kar kai ATP banata hai.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Ab shuru wala sawaal phir se socho: jab electron ne ADP ko chhua hi nahi, toh teesre phosphate ko jodne ki energy aayi kahan se?",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Teesre phosphate ko jodne ki energy H⁺ ki dhalaan se aayi.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Electron ne apni energy H⁺ ko lumen mein bharne mein lagayi, aur lautte H⁺ ne woh energy ATP synthase ko de di.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Bilkul baandh ki tarah: pump ne paani upar chadhaya, aur girte paani ne turbine ghuma kar bijli banayi.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Isi poore tareeke ko chemiosmosis kehte hain, aur yahi Mitchell ki chemiosmotic hypothesis thi.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Ab ATP aur NADPH dono stroma mein taiyaar hain, aur turant kaam mein lagne wale hain.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    },
+    {
+     "roman": "Par stroma mein CO₂ se sugar banane mein yeh dono kaise kharch hote hain, aur kya us kaam ke liye roshni chahiye, yeh aage hum dekhenge.",
+     "note": "retell",
+     "kind": "retell",
+     "point": "11.6.3-k19"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 7,
+    "films": 7
+   }
+  }
+ ]
+}

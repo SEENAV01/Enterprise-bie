@@ -1,0 +1,245 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/parts/h11-6-3c",
+ "shots": [
+  {
+   "id": "pq_mechanism",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3c-pq_mechanism.png",
+   "parts": [
+    {
+     "id": "pq",
+     "inside": [
+      [
+       39.3,
+       39.5
+      ],
+      [
+       39.3,
+       45.5
+      ],
+      [
+       39.3,
+       52.0
+      ],
+      [
+       44.0,
+       46.6
+      ],
+      [
+       49.3,
+       46.8
+      ]
+     ],
+     "outside": [
+      [
+       36.8,
+       56.0
+      ],
+      [
+       47.5,
+       52.0
+      ]
+     ],
+     "box": [
+      35.5,
+      38.0,
+      52.3,
+      53.6
+     ],
+     "moves": true,
+     "molecule": false
+    },
+    {
+     "id": "b6f",
+     "inside": [
+      [
+       84.7,
+       25.5
+      ],
+      [
+       75.1,
+       34.8
+      ],
+      [
+       92.7,
+       40.8
+      ],
+      [
+       77.6,
+       61.9
+      ],
+      [
+       82.1,
+       74.6
+      ]
+     ],
+     "outside": [
+      [
+       69.5,
+       44.0
+      ],
+      [
+       98.2,
+       56.0
+      ]
+     ],
+     "box": [
+      67.8,
+      19.8,
+      97.5,
+      83.5
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "boat",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3c-boat.png",
+   "parts": [
+    {
+     "id": "naav",
+     "inside": [
+      [
+       18.0,
+       75.4
+      ],
+      [
+       29.0,
+       74.5
+      ],
+      [
+       39.0,
+       71.5
+      ],
+      [
+       44.8,
+       66.8
+      ],
+      [
+       24.4,
+       66.8
+      ]
+     ],
+     "outside": [
+      [
+       31.0,
+       79.0
+      ],
+      [
+       46.5,
+       72.0
+      ]
+     ],
+     "box": [
+      9.4,
+      60.2,
+      47.8,
+      79.6
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "pq_return",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3c-pq_return.png",
+   "parts": [
+    {
+     "id": "pq",
+     "inside": [
+      [
+       34.4,
+       40.3
+      ],
+      [
+       36.1,
+       42.2
+      ],
+      [
+       40.9,
+       41.1
+      ],
+      [
+       45.5,
+       40.2
+      ]
+     ],
+     "outside": [
+      [
+       38.3,
+       37.1
+      ],
+      [
+       39.0,
+       46.5
+      ]
+     ],
+     "box": [
+      31.7,
+      35.4,
+      47.0,
+      47.1
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "dam_pump",
+   "image": "/var/lib/bie/runs/p4-photosynthesis-1163-film-build/films/img/h11-6-3c-dam_pump.png",
+   "parts": [
+    {
+     "id": "pump",
+     "inside": [
+      [
+       31.5,
+       71.5
+      ],
+      [
+       28.5,
+       72.0
+      ],
+      [
+       37.2,
+       73.0
+      ],
+      [
+       43.5,
+       71.5
+      ],
+      [
+       41.0,
+       79.5
+      ]
+     ],
+     "outside": [
+      [
+       24.0,
+       72.0
+      ],
+      [
+       31.5,
+       61.5
+      ],
+      [
+       39.0,
+       84.0
+      ]
+     ],
+     "box": [
+      25.3,
+      62.1,
+      48.7,
+      81.9
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

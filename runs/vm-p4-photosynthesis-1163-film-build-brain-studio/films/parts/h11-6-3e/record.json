@@ -1,0 +1,31 @@
+[
+ {
+  "picture": "s1",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Ochre compact quinone ball-and-stick group at 43,43, fully visible in the membrane.",
+    "box": [
+     38.158,
+     41.445,
+     53.589,
+     54.942
+    ],
+    "area": 0.41,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 3,
+      "do": "carry",
+      "toward": [
+       43.0,
+       58.0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

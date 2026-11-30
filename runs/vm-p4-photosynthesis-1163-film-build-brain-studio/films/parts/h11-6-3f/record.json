@@ -1,0 +1,143 @@
+[
+ {
+  "picture": "s3",
+  "parts": [
+   {
+    "id": "cfone",
+    "name": "CF₁",
+    "looks": "Opaque violet front catalytic lobe of the six-lobed head at 46,32, resolved open cleft and clear surrounding space.",
+    "box": [
+     24.342,
+     7.333,
+     45.754,
+     50.372
+    ],
+    "area": 5.3,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 10,
+      "do": "squeeze",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s5",
+  "parts": [
+   {
+    "id": "rotor",
+    "name": "CF₀ ka hissa",
+    "looks": "Cobalt-blue membrane rotor ring at 46,65, fully exposed obliquely.",
+    "box": [
+     19.677,
+     56.961,
+     47.667,
+     97.024
+    ],
+    "area": 7.22,
+    "cut": true,
+    "moves": "turns (facing)",
+    "does": [
+     {
+      "line": 3,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "stalk",
+    "name": "Ghoomna",
+    "looks": "Copper central stalk at 46,48, completely visible between ring and head.",
+    "box": [
+     28.289,
+     41.658,
+     40.012,
+     69.819
+    ],
+    "area": 1.81,
+    "cut": true,
+    "moves": "turns (facing)",
+    "does": [
+     {
+      "line": 4,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "cfone",
+    "name": "CF₁",
+    "looks": "Violet front catalytic lobe at 46,32 with authentic resolved cleft.",
+    "box": [
+     27.691,
+     8.395,
+     45.754,
+     49.522
+    ],
+    "area": 3.99,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 4,
+      "do": "squeeze",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s6",
+  "parts": [
+   {
+    "id": "turbine",
+    "name": "Turbine",
+    "looks": "Actual steel bladed wheel at 43,55 with complete visible circumference.",
+    "box": [
+     34.33,
+     36.876,
+     57.835,
+     76.514
+    ],
+    "area": 5.54,
+    "cut": true,
+    "moves": "turns (facing)",
+    "does": [
+     {
+      "line": 1,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s8",
+  "parts": [
+   {
+    "id": "sacs",
+    "name": "Thylakoid ki thailiyan",
+    "looks": "Authentic separated closed olive-green flattened sacs at 46,50 with amber interiors.",
+    "box": [],
+    "area": null,
+    "cut": false,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]
