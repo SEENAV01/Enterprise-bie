@@ -97,6 +97,16 @@
 .world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
 .tbl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
+/* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
+.came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
+.came.on{opacity:1}
+.came .row{display:flex;align-items:center;gap:.7em;white-space:nowrap}
+.came .row b{color:#ffd27a;min-width:2.2em}
+.came .rd{position:relative;display:flex;align-items:center;gap:1.1em;padding:0 .1em .6em}
+.came .rd::after{content:'';position:absolute;left:0;right:0;bottom:.18em;border-top:1px dashed rgba(255,236,190,.55)}
+.came .rd span{position:relative}.came .rd span+span::before{content:'\203a';position:absolute;left:-.8em;color:rgba(255,236,190,.75)}
+.came .rd i{position:absolute;bottom:.18em;left:0;width:.5em;height:.5em;margin:0 0 -.25em -.25em;border-radius:50%;background:#ffd27a;box-shadow:0 0 6px #ffd27a;animation:came 1.8s ease-in-out 2 both}
+@keyframes came{from{left:0}to{left:100%}}
 .fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
 .fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
 .fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
@@ -126,6 +136,7 @@
    the subtitle band never covers it */
 .film.calm:fullscreen .ctl{opacity:0;pointer-events:none}
 .film:fullscreen .path{bottom:auto;top:9%}
+.film:fullscreen .came{top:18%}
 .full{margin-left:auto}
 @media (orientation:landscape) and (max-height:540px){
   .film{max-width:none;padding:0;min-height:100dvh;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
@@ -133,7 +144,7 @@
   .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:2.5vh 4vw 2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
   .key{display:none}.sub{min-height:0;margin:0;text-align:center}
   .ctl{position:absolute;top:1vh;left:1vw;right:1vw;margin:0;opacity:.6;transition:opacity .3s}
-  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}}
+  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}.came{top:20%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div class="film">
@@ -584,6 +595,17 @@ function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forE
 function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
   [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
   $('stage').appendChild(t);}
+// E4 (Navin, 29 November 2026): just before a joining, where each input came from; it goes a moment after the flash
+const TAGS={'H+':'H\u207a','e-':'e\u207b'};
+function tagOf(w){const m=KIT.molecules[w];return TAGS[w]||(m&&m.tag)||w;}
+function cameInset(t){const o=$('stage').querySelector('.came');if(o)o.remove();
+  const r=(t.reacts||[]).find(r=>(r.inputs||[]).length>1&&(r.inputs||[]).some(x=>x.came||(x.road||[]).length>1));if(!r)return;
+  const box=el('div','came');(r.inputs||[]).filter(x=>x.came||(x.road||[]).length>1).forEach(x=>{const row=el('div','row');row.appendChild(el('b','',tagOf(x.what)));
+    if((x.road||[]).length>1){const rd=el('span','rd');x.road.forEach(n=>rd.appendChild(el('span','',n)));rd.appendChild(el('i'));row.appendChild(rd);}
+    else row.appendChild(el('span','',x.came||''));box.appendChild(row);});
+  $('stage').appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));
+  const my=token,ms=Math.max(1500,Math.min(9000,r.ms||4000)),flash=300+(r.delay!=null?r.delay*1000:0)+ms*.45;
+  setTimeout(()=>{if(my===token)box.classList.remove('on');},flash+1400);}
 function build(i){const s=F.shots[i];remember();clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});
@@ -634,7 +656,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
-  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);
+  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);
   // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
   // keeps of its own track only the turn back to the whole picture
   const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};

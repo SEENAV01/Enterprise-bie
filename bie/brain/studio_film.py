@@ -140,7 +140,7 @@ SENTENCE = _obj({
                         "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B, "to": S})),
     "grows": _arr(_obj({"points": _arr(_arr(N)), "label": S, "ms": N})),
     "fuses": _arr(_obj({"x": N, "y": N, "label": S})),
-    "reacts": _arr(_obj({"inputs": _arr(_obj({"what": WHAT, "from": _arr(N)})), "at": _arr(N),
+    "reacts": _arr(_obj({"inputs": _arr(_obj({"what": WHAT, "from": _arr(N), "came": S, "road": _arr(S)})), "at": _arr(N),
                          "outputs": _arr(_obj({"what": WHAT, "to": _arr(N)})), "label": S, "ms": N, "loop": B})),
     "cycles": _arr(_obj({"x": N, "y": N, "rx": N, "ry": N, "label": S, "carriers": I, "ms": N,
                          "stations": _arr(_obj({"at": N, "label": S, "becomes": WHAT, "takes": _arr(WHAT),
@@ -367,6 +367,12 @@ with a process written inside a box instead of happening on screen):
   reacts: a reaction seen happening: inputs (1 to 3, each what + from [x, y]) fly to "at" [x, y], a flash, and the outputs
   (1 to 3, each what + to [x, y]) appear there and travel to where they go, where they stay; label is the spoken equation
   ("CO2 + RuBP → 3-PGA") or ""; ms 1500 to 9000; loop true repeats it while the shot lasts (a steady process).
+  ONE JOINING PER LINE, AND WHERE BOTH CAME FROM (Navin, 29 November 2026, rule E4): a line shows at most one joining (a
+  react with two or more inputs, a fuse or a stick). Just before the joining BIE lays a small inset of where each input
+  came from, as a very short road where it can (a dot travelling "paani › PS II › lumen"), else one line ("Calvin cycle
+  se wapas"). BIE fills it from the film itself when an earlier line moved, made or gave that molecule; for an input
+  the film never shows arriving, write came (where it came from, a few words in the line's language in Roman script,
+  such as "hawa se, stomata ke raaste") or road (2 to 4 short place names of its way here); otherwise "" and [].
   cycles: a process that goes round (the Calvin cycle): an oval track at x, y with rx, ry (percent of width and of height,
   8 to 40; the whole oval inside the picture), carriers (1 to 4 molecules riding it), ms (one lap, 6000 to 30000), label (the
   cycle's spoken name or ""), and 2 to 5 stations: at (degrees, 0 = right, 90 = bottom, clockwise), label (spoken in this
@@ -949,7 +955,8 @@ def problems(film, question: dict) -> list:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
             + overlay_problems(film) + _aatma_problems(film) + time_problems(film) + compare_problems(film)
-            + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film) if scripted else []))
+            + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film)
+               + joining_problems(film) if scripted else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
@@ -965,6 +972,114 @@ MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)
 
 
 PATH_END_GAP = 12.0            # percent: how far a path may end from the pin of the place its line takes it to (E1)
+
+
+JOINING_ACTS = ("stick",)
+
+
+def joinings(sentence: dict) -> int:
+    """How many joinings a line shows: a react with two or more inputs, a fuse, a part that sticks (rule E4)."""
+    return (sum(len(r.get("inputs") or []) >= 2 for r in sentence.get("reacts") or [])
+            + len(sentence.get("fuses") or [])
+            + sum(a.get("do") in JOINING_ACTS for a in sentence.get("acts") or []))
+
+
+def _tag(what: str) -> str:
+    spec = KIT["molecules"].get(str(what)) or {}
+    return str(spec.get("tag") or spec.get("name") or what or "")
+
+
+def _road_of(move: dict, pins: list) -> list:
+    """The places a move passed, in order: the pin nearest each point of its path (within 12% of the frame), then its
+    ``to``; at most four stops (the first, the last and two between)."""
+    stops = []
+    for point in move.get("points") or []:
+        try:
+            px, py = float(point[0]), float(point[1])
+        except (TypeError, ValueError, IndexError):
+            continue
+        near = min(((abs(px - x) ** 2 + abs(py - y) ** 2) ** 0.5, label) for label, x, y in pins) if pins else None
+        name = short_name(near[1]) or near[1] if near else ""
+        if near and near[0] <= PATH_END_GAP and (not stops or stops[-1] != name):
+            stops.append(name)
+    to = str(move.get("to") or "").strip()
+    if to and (not stops or _tokens(stops[-1]).isdisjoint(_tokens(to))):
+        stops.append(to)
+    if len(stops) > 4:
+        stops = [stops[0]] + stops[1:-1][:2] + [stops[-1]]
+    return stops
+
+
+def came_from(shots: list, *, fill: bool = True) -> list:
+    """Rule E4 (Navin, 29 November 2026): before a joining, an inset shows where each input came from, as a very short
+    road where possible, else a line. What the shot itself showed is used first (another shot's picture is another
+    place, and a recall line elsewhere is not this molecule's road): an earlier move of the same molecule gives its road
+    (the pins it passed, then its ``to``), a reaction that made it gives "ADP + Pi › ATP", a cycle station that gave it
+    gives "<cycle> se". The director's own ``came`` or ``road`` stays as written. Only the kit's molecules have an origin
+    (a generic "molecule" has none to tell). Fills the inputs in place when ``fill``; returns the inputs that still have
+    no origin, as "<shot> sentence <k>: <what>"."""
+    missing = []
+    for number, shot in enumerate(shots or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        pins, history = [], []
+        for k, t in enumerate(shot.get("sentences") or [], 1):
+            for pin in t.get("pins") or []:
+                try:
+                    pins.append((str(pin.get("t") or pin.get("label") or ""), float(pin["x"]), float(pin["y"])))
+                except (KeyError, TypeError, ValueError):
+                    continue
+            for react in t.get("reacts") or []:
+                inputs = react.get("inputs") or []
+                if len(inputs) < 2:
+                    continue
+                for x in inputs:
+                    road = [str(r).strip() for r in x.get("road") or [] if str(r).strip()]
+                    if x.get("what") not in KIT["molecules"] or str(x.get("came") or "").strip() or len(road) >= 2:
+                        continue
+                    found = next((h for h in reversed(history) if h[0] == x.get("what")), None)
+                    if not found:
+                        missing.append(f"{sid} sentence {k}: {x.get('what')}")
+                    elif fill:
+                        x["came"], x["road"] = found[1], list(found[2])
+            for move in t.get("moves") or []:
+                road = _road_of(move, pins)
+                if len(road) >= 2:
+                    history.append((move.get("what"), "", road))
+                elif road and len(road[0].split()) <= 3:
+                    history.append((move.get("what"), f"{road[0]} se", []))
+            for react in t.get("reacts") or []:
+                made = " + ".join(_tag(x.get("what")) for x in react.get("inputs") or [])
+                for o in react.get("outputs") or []:
+                    if made:
+                        history.append((o.get("what"), "", [made, _tag(o.get("what"))]))
+            for cycle in t.get("cycles") or []:
+                name = str(cycle.get("label") or "").strip()
+                for station in cycle.get("stations") or []:
+                    for gave in station.get("gives") or []:
+                        if name:
+                            history.append((gave, f"{name} se", []))
+    return missing
+
+
+def joining_problems(film: dict) -> list:
+    """Rule E4: one joining per line, and every input of a joining has a known origin (from the film, or the director's
+    ``came`` or ``road``); a came is a few words and a road 2 to 4 short places."""
+    import copy
+    out = []
+    for where, shot, sentence in _sentences(film):
+        n = joinings(sentence)
+        if n > 1:
+            out.append(f"{where}: {n} joinings in one line (a meeting, a fuse or a stick each); one joining per line (rule E4)")
+        for react in sentence.get("reacts") or []:
+            for x in react.get("inputs") or []:
+                road = [str(r) for r in x.get("road") or []]
+                if len(str(x.get("came") or "")) > 40 or (road and (not 2 <= len(road) <= 4 or any(len(r) > 24 for r in road))):
+                    out.append(f"{where}: {x.get('what')}'s came is a few words (at most 40 characters) and its road 2 to 4 "
+                               "short place names (rule E4)")
+    for gap in came_from(copy.deepcopy(film.get("shots") or []), fill=False):
+        out.append(f"{gap} joins here but the film never shows where it came from; give that input came (a few words) or "
+                   "road (rule E4)")
+    return out
 
 
 def path_end_problems(film: dict) -> list:
@@ -2473,6 +2588,7 @@ def finish_for_player(data: dict) -> dict:
     far places named at once (the director's table); each pin's short form (G2); a think question flagged for the
     player's "?" and small clock (H3); and the silences after each line with the question pauses of C4 and H3."""
     from .studio_voice import gaps, think_question
+    came_from(data.get("shots") or [])                 # E4: where each input of a joining came from
     lines = []
     for shot in data.get("shots") or []:
         layers = shot.get("parts") or []

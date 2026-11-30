@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 30 November 2026 (a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 30 November 2026 (film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -1007,7 +1007,17 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    is pinned on both halves and lit on both together (`both`, a light with two holes), and a short `table` of the
    differences shows at the shot's end. N5: a shot may carry `figure`, BIE's own SVG drawing of the book's figure in
    its layout and labels, shown in a panel on the right, its parts lit by id as the line names them. Checked in a
-   rendered page (no page errors); the notes' copy of the figure comes with the notes section. Next in part 2: E4.
+   rendered page (no page errors); the notes' copy of the figure comes with the notes section.
+   **Part 2d (30 November; IMPLEMENTED):** E4: a line shows at most one joining (a meeting with two or more inputs, a
+   fuse or a stick; `joining_problems`, script films). Before the joining a small inset shows where each input came
+   from: `came_from` takes it from the same shot first (an earlier move of that molecule gives its road, the pins it
+   passed and its `to`; a reaction that made it gives "ADP + Pi › ATP"; a cycle station that gave it gives "<cycle>
+   se"), else the director's `came` (a few words) or `road` (2 to 4 places); an input with no origin stops a script
+   film. Only the kit's molecules have an origin. The player lays it top-left (below the place path in full screen and
+   on a sideways phone) as a very short road with a dot travelling it, else one line, from the line's start to a moment
+   after the flash. On the old 11.6.3 films no joining's inputs arrive in the same shot, so they show no inset until
+   they are made again. Checked in rendered pages (desktop and a sideways phone, no page errors). Next in part 2: the
+   timeline band of years (history and economics) and the figure in the notes; then part 3.
 
 ## Film-pehle course studio: the Monsoon demo and its method (18 November 2026, learning track)
 

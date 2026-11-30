@@ -3619,3 +3619,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on job en1's own answers the check's findings go 4 → 3 (part a's "keep 'ATP nahi'" is gone; part b's
   three lines keep the "se" the old rule asked for, until part b is dubbed again with the new rule). 53 dub and voice
   tests pass (1 new). ₹0.
+## Entry · one joining per line, and where both came from (film build part 2d, rule E4)
+
+- **Taught by:** rule E4 (Navin, 29 November 2026, on the card, with his addition): one joining per line; before it,
+  an inset shows where both came from, as a very short mechanism or road where possible, else a line.
+- **Changed in BIE:** `joinings` counts a line's joinings (a meeting with two or more inputs, a fuse, a stick) and
+  `joining_problems` allows one; a react input has `came` and `road`; `came_from` fills them from the same shot first
+  (an earlier move's pins and `to`, a reaction that made the molecule, a cycle station that gave it), so the director
+  writes them only for what the film never shows arriving (work moved from AI to code); the player's `cameInset` shows
+  the road with a travelling dot, else the line, top-left until a moment after the flash.
+- **Measured:** 152 film tests pass (4 new) and the six other suites that use the film maker pass. On the old 11.6.3
+  films a first version that looked across shots gave "H⁺: lumen se" to a chemistry recall line and "Protein ka raasta
+  se" to a generic molecule; the origin now comes only from the same shot and only for the kit's molecules, and those
+  films show no inset (none of their joinings has an input arriving in its own shot). Rendered checks, desktop and a
+  sideways phone: no page errors, the inset clear of the place path.

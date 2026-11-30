@@ -2389,3 +2389,68 @@ class DirectorRulesOf29November(unittest.TestCase):
         for needed in ("rule A5", "EVERY LINE BRINGS SOMETHING NEW", "rule E8", "rule E5"):
             self.assertIn(needed, part)
         self.assertIn("rule D6", studio_film.INSTRUCTIONS)
+
+
+def _react(inputs, outputs, label="", **extra):
+    return dict({"inputs": [dict({"what": w, "from": [10, 20]}, **e) for w, e in inputs],
+                 "at": [50, 50], "outputs": [{"what": w, "to": [70, 50]} for w in outputs], "label": label, "ms": 4000,
+                 "loop": False}, **extra)
+
+
+class JoiningAndWhereItCameFrom(unittest.TestCase):
+    """Rule E4 (Navin, 29 November 2026): one joining per line; before it, an inset shows where both came from, as a very
+    short road where possible, else a line."""
+
+    def test_one_joining_per_line(self):
+        line = {"reacts": [_react([("ADP", {}), ("Pi", {})], ["ATP"])], "fuses": [{"x": 1, "y": 2, "label": ""}]}
+        self.assertEqual(studio_film.joinings(line), 2)
+        self.assertEqual(studio_film.joinings({"reacts": [_react([("H2O", {})], ["O2", "H+"])]}), 0)   # a split
+        self.assertEqual(studio_film.joinings({"acts": [{"part": "pi", "do": "stick"}, {"part": "a", "do": "turn"}]}), 1)
+        made = film()
+        made["shots"][0]["sentences"][1].update(line)
+        self.assertIn("2 joinings in one line", " | ".join(studio_film.joining_problems(made)))
+
+    def test_where_it_came_from_is_taken_from_the_film_itself(self):
+        shots = [{"id": "s1", "sentences": [
+            {"pins": [{"label": "stroma", "x": 20, "y": 30}, {"label": "PQ", "x": 45, "y": 50}],
+             "moves": [{"what": "H+", "points": [[20, 31], [44, 52], [70, 70]], "to": "lumen"}]},
+            {"reacts": [_react([("ADP", {}), ("Pi", {})], ["ATP"], "ADP + Pi → ATP")]},
+            {"cycles": [{"label": "Calvin cycle", "stations": [{"at": 90, "gives": ["NADP+"]}]}]},
+            {"reacts": [_react([("NADP+", {}), ("H+", {})], ["NADPH"])]},
+            {"reacts": [_react([("ATP", {}), ("CO2", {"came": "hawa se, stomata ke raaste"})], ["3-PGA"])]}]}]
+        missing = studio_film.came_from(shots)
+        self.assertEqual(missing, ["s1 sentence 2: ADP", "s1 sentence 2: Pi"])     # nothing earlier shows them arriving
+        nadph = shots[0]["sentences"][3]["reacts"][0]["inputs"]
+        self.assertEqual(nadph[0]["came"], "Calvin cycle se")                       # a station that gave it: one line
+        self.assertEqual(nadph[1]["road"], ["stroma", "PQ", "lumen"])               # a move: the pins it passed, its end
+        pga = shots[0]["sentences"][4]["reacts"][0]["inputs"]
+        self.assertEqual(pga[0]["road"], ["ADP + Pi", "ATP"])                       # a reaction that made it
+        self.assertEqual(pga[1]["came"], "hawa se, stomata ke raaste")              # the director's own words stay
+
+    def test_an_input_with_no_known_origin_stops_a_script_film(self):
+        made = film()
+        made["shots"][0]["sentences"][1]["reacts"] = [_react([("ADP", {}), ("Pi", {"came": "stroma mein pehle se"})], ["ATP"])]
+        found = " | ".join(studio_film.joining_problems(made))
+        self.assertIn("s1 sentence 2: ADP joins here but the film never shows where it came from", found)
+        self.assertNotIn(": Pi joins", found)
+        made["shots"][0]["sentences"][1]["reacts"][0]["inputs"][0]["road"] = ["Calvin cycle", "stroma"]
+        self.assertEqual(studio_film.joining_problems(made), [])
+        made["shots"][0]["sentences"][1]["reacts"][0]["inputs"][0]["road"] = ["x"] * 5
+        self.assertIn("2 to 4 short place names", " ".join(studio_film.joining_problems(made)))
+        scripted = " | ".join(studio_film.problems(made, dict(QUESTION, script_lines=True, teacher_lines=[{"roman": "x"}])))
+        self.assertIn("rule E4", scripted)
+        self.assertNotIn("rule E4", " | ".join(studio_film.problems(made, QUESTION)))
+
+    def test_the_player_lays_the_inset_before_the_joining(self):
+        data = studio_film.finish_for_player({"shots": [{"parts": [], "sentences": [
+            {"text": "H+ lumen mein jaata hai.", "dur": 3, "pins": [{"t": "lumen", "x": 70, "y": 70}],
+             "moves": [{"what": "H+", "points": [[20, 30], [70, 70]], "to": "lumen"}]},
+            {"text": "NADP+ aur H+ milkar NADPH banate hain.", "dur": 4,
+             "reacts": [_react([("NADP+", {"came": "Calvin cycle se"}), ("H+", {})], ["NADPH"])]}]}]})
+        inputs = data["shots"][0]["sentences"][1]["reacts"][0]["inputs"]
+        self.assertEqual(inputs[1]["came"], "lumen se")                             # one known place: one line
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function cameInset(t)", ".came{", "@keyframes came", "cameInset(t);"):
+            self.assertIn(needed, page)
+        self.assertIn("rule E4", studio_film.INSTRUCTIONS)
+        self.assertIn('"came"', json.dumps(studio_film.SCHEMA))
