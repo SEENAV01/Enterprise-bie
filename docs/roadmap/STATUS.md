@@ -887,11 +887,17 @@ problems go back (at most `max_rounds`); a stage with problems left is reported 
    language inside the line; espeak writes ड़ as "r.", a full stop in the phonemes. Now (`bie/brain/bolna.py`, the word list
    `bie/brain/bolna_shabd.json`, `studio_voice`): the Hindi voice says a statement in one go (questions and sentences keep
    their pauses), Hindi words in Devanagari, English words the Indian way, numbers in Hindi words, ड़ as a flap, "Fd",
-   "b6f", "e⁻" and µlL⁻¹ said by name. On 20 lines of the 11.6.3 film with BIE's female voice, a listener program heard
-   34 % of the words right before and 74 % after, with no stray full stops (2 before); the voice now speaks about 165
-   words a minute (125 before, when every cut added a pause and a falling end). Navin's own voice: he chose E and C of his
-   voice tests (Claude's tests, his voice changed from the same base); the next test, AI4Bharat's IndicF5 (MIT) on his
-   recording, waits for his Hugging Face token; training a small fast engine on a free GPU waits for his yes. Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
+   "b6f", "e⁻" and µlL⁻¹ said by name (PR #247). Measured on 20 lines of the 11.6.3 film with BIE's female voice and the
+   films' own Devanagari voice text: a listener program heard 76 % of the words right before and 79 % after (speech
+   101 s → 97 s, silence 30 s → 28 s); for films the change is the whole sentence in one go and the ड़ fix, small by this
+   measure, and Navin's ear decides. **Correction:** the first measurement (34 % → 74 %, 125 → 165 words a minute) fed
+   the lines in Roman script, which films do not speak (they speak the maker's Devanagari `voice` field); Navin heard
+   that its "before" samples did not sound like BIE's films ("legacy wale samples ... waise to nahi bolta tha kokoro
+   female"). That gain holds only for Roman text (the dub, or a line without a Devanagari voice). Navin's own voice: he
+   chose E and C of his voice tests (Claude's tests, his voice changed from the same base); the next test, AI4Bharat's
+   IndicF5 (MIT) on his recording, waits for his Hugging Face token; training a small fast engine on a free GPU waits
+   for his yes.
+   Navin (29 November): the script section is final; the film section and what it needs (director, libraries,
    tools) are settled next, so that the Chapter 11 film job comes out top class.
    **Claude's demos of 29 November (learning track, scratch folder only, never in `tests/fixtures/passed_outputs/`):**
    the van Helmont film v3 with tight masks (GrabCut cut-outs, only the uncovered place filled; no edge moving behind
