@@ -3088,3 +3088,41 @@ class APartIsOneThing(unittest.TestCase):
                                                               "looks": "three proteins in the membrane", "seen": ""}]},
                            "sentences": [{"roman": "teeno kaam", "acts": [{"part": "teeno_kaam", "do": "glow", "toward": []}]}]}]}
         self.assertTrue(any("named as a job or a group" in p for p in studio_film.parts_problems(made)))
+
+
+class TheFilmFollowsThePlan(unittest.TestCase):
+    """A7 (the review of 1 December 2026): each line's planned way (and a refusal) is seen in the film, checked by code;
+    Navin on g1: "baaki kucch cheejen to tumne hi final kar di"."""
+
+    NOTES = ["NEW SHOT G1 (photo: x). WAY naam (Naam). ON SCREEN: Ghat named. TOOLS: pins",
+             "WAY ghatna (Ghatna). ON SCREEN: clouds rise. TOOLS: moves",
+             "WAY tulna (Tulna). ON SCREEN: two halves. TOOLS: split",
+             "WAY galatfahmi (Galat-fahmi). ON SCREEN: a cross. RELATION reject: a cross mark. TOOLS: card"]
+
+    def film_and_lines(self, notes=None):
+        made = film()
+        lines = [{"roman": s.get("roman") or "", "note": "GOLDEN PLAN: " + n}
+                 for s, n in zip((s for shot in made["shots"] for s in shot["sentences"]), notes or self.NOTES)]
+        return made, dict(QUESTION, teacher_lines=lines)
+
+    def test_each_planned_way_is_checked_on_its_line(self):
+        made, q = self.film_and_lines()
+        said = " | ".join(studio_film.plan_problems(made, q))
+        self.assertNotIn("(line 1)", said)                                  # the name is pinned
+        self.assertNotIn("(line 2)", said)                                  # the clouds move: the event happens
+        self.assertIn("(line 3): the scene plan shows this line by the way 'tulna'", said)
+        self.assertIn("(line 4): the plan says this line refuses something", said)
+
+    def test_an_everyday_example_on_a_cutaway_and_a_still_event_are_named(self):
+        made, q = self.film_and_lines(["WAY ghatna (Ghatna). ON SCREEN: x", "WAY misaal (Misaal). ON SCREEN: y"])
+        made["shots"][0]["visual"]["type"] = "cutaway"
+        said = " | ".join(studio_film.plan_problems(made, q))
+        self.assertIn("(line 1): the scene plan shows this line by the way 'ghatna'", said)   # line 1 moves nothing
+        self.assertIn("(line 2): the scene plan shows this line by the way 'misaal'", said)
+
+    def test_a_film_that_follows_the_plan_passes(self):
+        made, q = self.film_and_lines()
+        made["shots"][1]["split"] = {"left": "Hawa ki taraf", "right": "Doosri taraf"}
+        made["shots"][1]["sentences"][1]["pins"] = [{"label": "\u2715 baarish nahi", "x": 50, "y": 20}]
+        self.assertEqual(studio_film.plan_problems(made, q), [])
+        self.assertEqual(studio_film.plan_problems(made, QUESTION), [])    # no teacher lines: nothing to follow

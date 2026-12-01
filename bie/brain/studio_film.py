@@ -1095,7 +1095,8 @@ def problems(film, question: dict) -> list:
             + (still_line_problems(film) + unspoken_move_problems(film) + naming_act_problems(film)
                if scripted and not golden else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
-            + teacher_problems(film, question) + library_problems(film, question) + same_as_problems(film)
+            + teacher_problems(film, question) + plan_problems(film, question) + library_problems(film, question)
+            + same_as_problems(film)
             + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
 
@@ -1766,6 +1767,68 @@ def teacher_problems(film: dict, question: dict) -> list:
                 if len(added) >= ADDED_WORDS:
                     out.append(f"{where} adds words the script's line L{n} does not say ({' '.join(added[:6])}): say the "
                                "line as written, with no opener, question opener or bridge in front of it")
+    return out
+
+
+PLANNED_WAY = re.compile(r"\bWAY ([a-z]+)\b")
+PLANNED_RELATION = re.compile(r"\bRELATION ([a-z_]+):")
+CROSS = re.compile(r"[\u2715\u2716\u274c\u2717]|\b(?:nahi|nahin|galat|wrong|not)\b", re.I)
+
+
+def _does_something(sentence: dict) -> bool:
+    return bool(sentence.get("reacts") or sentence.get("moves") or sentence.get("acts") or sentence.get("fuses")
+                or sentence.get("grows") or sentence.get("cycles") or sentence.get("effects"))
+
+
+def _crowd(sentence: dict) -> bool:
+    return any(int(m.get("count") or 1) >= 6 or m.get("loop") for m in sentence.get("moves") or [])
+
+
+def _on_figure(shot: dict, k: int) -> bool:
+    figure = shot.get("figure") or {}
+    return bool(str(figure.get("svg") or "").strip()) and (not figure.get("on") or k in figure.get("on"))
+
+
+# what each way of the book needs to be seen on its line (A7, the review of 1 December 2026: the director follows the
+# scene plan line by line, checked by code; Navin on g1: "baaki kucch cheejen to tumne hi final kar di")
+WAY_NEEDS = {
+    "ghatna": (lambda shot, s, k: _does_something(s), "the event happens on its line (reacts, moves, acts or effects)"),
+    "mechanism": (lambda shot, s, k: bool(s.get("acts") or s.get("reacts") or s.get("to_step") or (shot.get("visual") or {}).get("steps")),
+                  "the machine works on its line (acts on its parts, a step picture, or reacts at the site)"),
+    "kahani": (lambda shot, s, k: (shot.get("visual") or {}).get("type") in ("photo", "diagram"),
+               "a story is told on a picture of the people (photo, or a rich illustration), not on a cutaway"),
+    "misaal": (lambda shot, s, k: (shot.get("visual") or {}).get("type") == "photo",
+               "an everyday example is shown on its own real photo"),
+    "bheed": (lambda shot, s, k: _crowd(s) or bool(s.get("count")),
+              "a crowd is many molecules moving in their place (a move with count 6 or more, or loop), or a spoken count"),
+    "urja": (lambda shot, s, k: bool(s.get("pins") or s.get("moves") or s.get("effects") or s.get("acts")) or _on_figure(shot, k),
+             "the high and the low are shown (cards by them, a move from high to low, or the inset)"),
+    "tulna": (lambda shot, s, k: bool(shot.get("split") or shot.get("table")), "a comparison is shown side by side (split or table)"),
+    "naam": (lambda shot, s, k: bool(s.get("pins") or s.get("focus")), "the name is pinned on its thing (pins or focus)"),
+}
+
+
+def plan_problems(film: dict, question: dict) -> list:
+    """The scene plan's way (and a refusal) on each line is seen in the film: each line's NOTE carries its ``WAY <id>``
+    and maybe ``RELATION reject:`` from BIE's scene planner (``bie/brain/dikhana.py``); the film's sentences are the
+    script's lines in order."""
+    lines = question.get("teacher_lines") or []
+    if not lines:
+        return []
+    out = []
+    for n, (line, (where, shot, sentence)) in enumerate(zip(lines, _sentences(film)), 1):
+        note = str(line.get("note") or "")
+        k = int(where.rsplit(" ", 1)[-1]) if where.rsplit(" ", 1)[-1].isdigit() else 0
+        way = PLANNED_WAY.search(note)
+        need = WAY_NEEDS.get(way.group(1)) if way else None
+        if need and not need[0](shot, sentence, k):
+            out.append(f"{where} (line {n}): the scene plan shows this line by the way {way.group(1)!r}: {need[1]}")
+        relation = PLANNED_RELATION.search(note)
+        if relation and relation.group(1) == "reject":
+            labels = " ".join(str(p.get("label") or "") for p in sentence.get("pins") or [])
+            if not CROSS.search(labels):
+                out.append(f"{where} (line {n}): the plan says this line refuses something: a card with \u2715 on the thing "
+                           "refused, on this line")
     return out
 
 
