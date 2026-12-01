@@ -2785,7 +2785,7 @@ class MovingPartsOf28November(unittest.TestCase):
         self.assertTrue(studio_film.figure_problems(made))
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         for needed in ("function addStream(", "function addField(", "F.type==='diffuse'", "F.type==='smoke'", "a.do==='go'",
-                       "P.ez==='fall'", "c-top-right", ".pin.bubble", "k==='o'"):
+                       "P.ez==='fall'", "c-top-right", ".pin.bubble", "k==='o'", "P.seen==='front'&&wheelLike(P)"):
             self.assertIn(needed, page)
         for word in ("go (the part moves", "diffuse is grains", "smoke is wisps", "water is a stream", "figure.corner"):
             self.assertIn(word, studio_film.INSTRUCTIONS)

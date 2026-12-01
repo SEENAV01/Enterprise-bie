@@ -469,7 +469,7 @@ function partEl(p){const d=el('div','part');d.dataset.part=p.id;const b=el('div'
   sh.appendChild(el('i'));b.appendChild(sh);const roll=rollEl(p.spin);if(roll)b.appendChild(roll);d.appendChild(b);
   const bend=bendEl(p.bend);if(bend){d.appendChild(bend.el);d.classList.add('p-bend');}
   const c=p.centre||[(p.box[0]+p.box[2])/2,(p.box[1]+p.box[3])/2];
-  d.style.transformOrigin=c[0]+'% '+c[1]+'%';d.dataset.state=p.state||0;parts[p.id]={id:p.id,name:p.name||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};return d;}
+  d.style.transformOrigin=c[0]+'% '+c[1]+'%';d.dataset.state=p.state||0;parts[p.id]={id:p.id,name:p.name||'',seen:p.seen||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};return d;}
 // E2: the bent frames of a part that opens or closes, side by side; k is the frame shown (rest at first)
 function bendEl(b){if(!b||!b.frames||!(b.n>1)||!b.box)return null;const e=el('div','bend'),im=el('img');im.alt='';im.src=b.frames;
   e.style.left=b.box[0]+'%';e.style.top=b.box[1]+'%';e.style.width=(b.box[2]-b.box[0])+'%';e.style.height=(b.box[3]-b.box[1])+'%';
@@ -525,7 +525,7 @@ function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,t
   else if(a.do==='arrive'&&T){n.tx=T[0]-P.c[0];n.ty=T[1]-P.c[1];n.op=0;to.tx=0;to.ty=0;to.op=1;ms=1600;}
   else if(a.do==='go'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=1900;}
   else return;
-  if(['go','arrive','leave'].includes(a.do)&&wheelLike(P)){   // it rolls: one turn for each length of its own rim it travels
+  if(['go','arrive','leave'].includes(a.do)&&P.seen==='front'&&wheelLike(P)){   // a ball rolls: one turn per length of its rim
     const dx=(to.tx-n.tx)*16,dy=(to.ty-n.ty)*9,r=Math.max(.5,(P.box[2]-P.box[0])*16/2);to.rot=n.rot+Math.hypot(dx,dy)/r*57.3*(dx>=0?1:-1);
     P.ez=dy>0?'fall':dy<0?'climb':null;ms=Math.max(ms,1300+Math.hypot(dx,dy)*1.2);}
   else P.ez=null;

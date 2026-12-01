@@ -263,8 +263,8 @@ with a process written inside a box instead of happening on screen):
   ADP), leave (the part drifts to toward and is gone: ATP released), arrive (the part comes in from toward to its place),
   glow (the part lights up while it is named), stretch (the part stretches like a spring toward toward and springs back:
   rule E2, Navin, 28 November 2026), go (the part moves to toward and stays there: a hand pushing a ball up a slope). A
-  round part (a ball, a wheel) that moves (go, arrive, leave) rolls as it goes, faster and faster going down and slower
-  going up, as a real ball does (Navin's passed ball demo, 29 November 2026). toward is [x, y] in percent for open,
+  round part seen face-on (seen "front": a ball, a wheel) that moves (go, arrive, leave) rolls as it goes, faster and
+  faster going down and slower going up, as a real ball does (Navin's passed ball demo, 29 November 2026). toward is [x, y] in percent for open,
   tight, suck, grab, carry, stick, leave, arrive, stretch and go, else []; turns is 0 except for turn; rider (a molecule) is given for suck, grab and carry, may be
   given for spin, and is "" otherwise. Use the act that shows what the line says the part does to the thing, so the
   learner sees the press, the pull or the grip (Navin, 24 November 2026: "compress hone, suction, pakadne, chipakne ka
@@ -2540,8 +2540,11 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
         layers = [dict(p) for p in (parts or {}).get(shot.get("id")) or [] if p.get("img") and p.get("box")]
         cut = {p.get("id") for p in layers}
         names = {p.get("id"): p.get("name") or "" for p in visual.get("parts") or [] if isinstance(p, dict)}
+        seen_as = {p.get("id"): str(p.get("seen") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
         for layer in layers:                 # a part is named on screen as the voice names it (Navin, 24 November 2026)
             layer["name"] = names.get(layer.get("id"), "")
+            if seen_as.get(layer.get("id")):  # a round part seen face-on (a ball, a wheel) rolls when it moves
+                layer["seen"] = seen_as[layer.get("id")]
         sentences = []
         camera = steady_camera(shot.get("sentences") or [])
         state = 0                            # E2: the picture's state as the shot goes on (its line's to_step)
