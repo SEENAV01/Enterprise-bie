@@ -112,6 +112,19 @@ class TheRun(unittest.TestCase):
             self.assertEqual(sum(1 for p in client.calls[1]["messages"][1]["content"] if p.get("type") == "image"), 1)
             self.assertNotIn("dikhaya", client.calls[0]["messages"][0]["content"].lower())
 
+    def test_the_films_come_from_film_list_as_the_films_stage_takes_them(self):
+        # job free1 (1 December 2026): run() iterated film_list's (plan, questions) pair and stopped on KeyError 'id'
+        from unittest import mock
+        client = FakeClient([json.dumps(PLAN), FRAGMENT])
+        q = {"id": "h11-6-3a", "teacher_lines": LINES, "heading": {"title": "11.6.3"}}
+        with tempfile.TemporaryDirectory() as folder, \
+                mock.patch.object(vm_studio, "film_list", return_value=({"questions": [q]}, [q])):
+            summary = {}
+            free.run(types.SimpleNamespace(voice_from="", course="NEET"), client, "m", Path(folder), summary,
+                     draw=fake_draw, node="/no/node")
+            self.assertEqual([r["qid"] for r in summary["free"]], ["h11-6-3a"])
+            self.assertEqual(summary["status"], "ok")
+
     def test_a_script_without_online_is_sent_back(self):
         client = FakeClient([json.dumps(PLAN), "<div>no script</div>", FRAGMENT])
         with tempfile.TemporaryDirectory() as folder:

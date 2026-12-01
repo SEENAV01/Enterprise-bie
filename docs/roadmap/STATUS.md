@@ -18,6 +18,10 @@ Updated: 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's 
 
 Claude's technical review and the ordered plan are in `docs/roadmap/REVIEW_2026-12-01.md` (engineering) and in the Claude Doc "BIE: poora review aur aage ka plan" (Navin's Hinglish copy). The largest finding: the October and November showing parts (the three layers of the 3 November agreement, the scene-plan language `bie.scene-plan/1` in `bie/brain/video/showplan.py`, the dikhaya-bola check `shown_said.py`, the 15 relations of `visual_verbs.json`, the needs list and asset library of Part D1, the visual levels and the kriya ke saanche) were built on the canvas path and none of them reaches the VM studio film. Every next studio task extends them (or retires one explicitly here); no third showing system is started. Plan order: A1 merges and the free Codex film, A2 the scene planner on the old vocabulary, A3 the needs list on `bie.brain.needs/1`, A4/A5 tools (LaMa, GrabCut, cut check, protein carry, cards, kankaal, three.js), A6 the per-line review page and AI viewer on `tools/vm_look.py`, A7 the slim director with the plan and shown-said checks, A8 golden g2; then voice, notes golden, game golden, scale. Nothing here is ACCEPTED; it is a plan.
 
+## Job free1 failed: the free stage read film_list wrongly (1 December 2026, branch `free-fix-film-list`)
+
+Job `free1-codex-khula-1163a` (₹0, 8.3 minutes, results `blindtest-results:runs/vm-free1-codex-khula-1163a-brain-studio`) stopped at once with `KeyError: 'id'`: `vm_free_film.run` iterated `film_list`'s (plan, questions) pair, a fault of the refactor that made `film_list` (PR #261); its tests passed the questions in and never met it. Fixed (`film_list(args)[1]`) with a test that goes through `film_list`; the job is queued again as `free2-codex-khula-1163a`.
+
 ## Course studio on the VM: Navin's decisions of 18 November 2026
 
 Decision cards in the planning chat, 18 November 2026:
