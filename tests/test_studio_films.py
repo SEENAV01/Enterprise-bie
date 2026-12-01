@@ -720,6 +720,60 @@ class FilmStage(unittest.TestCase):
             codex_vm.validate({"job": "bie.vm-job/1", "id": "studio-films-x", "section": "studio", "stage": "films"})
 
 
+class NavinsVerdictOnG1(unittest.TestCase):
+    """Job g1 (the golden film of 11.6.3 part a, 1 December 2026) and the p4 parts check: what code mends."""
+
+    def test_a_part_seen_from_the_side_turns_about_its_own_line(self):
+        from PIL import Image, ImageDraw
+        from bie.brain import part_spin
+        ring = Image.new("RGBA", (120, 100), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(ring)
+        for x in range(10, 110, 8):                         # an upright ribbed ring, about as wide as tall
+            draw.rectangle([x, 10, x + 5, 90], fill=(40, 70, 200, 255))
+        self.assertIsNotNone(part_spin.spin_layer(ring, seen="side"))
+        self.assertIsNone(part_spin.spin_layer(ring, seen="front"))
+
+    def test_the_parts_schema_asks_how_a_turning_part_is_seen(self):
+        part = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["visual"]["properties"]["parts"]["items"]
+        self.assertIn("seen", part["required"])
+        self.assertEqual(part["properties"]["seen"]["enum"], ["side", "front", ""])
+        self.assertIn("part is ONE real thing in the picture", studio_film.INSTRUCTIONS)
+
+    def test_a_molecules_name_leaves_with_its_line(self):
+        for name in ("ADP", "H⁺", "e⁻", "NADP⁺", "Pi", "proton"):
+            self.assertTrue(studio_film.molecule_name(name), name)
+        for name in ("ATP synthase", "Thylakoid", "Cytochrome b6f", "Chemi: ATP banna"):
+            self.assertFalse(studio_film.molecule_name(name), name)
+        data = {"shots": [{"id": "s", "parts": [], "dive": None, "sentences": [
+            {"text": "ADP yahan hai.", "dur": 2.0, "pins": [{"t": "ADP", "x": 80, "y": 20}, {"t": "CF1", "x": 70, "y": 30}]}]}]}
+        pins = studio_film.finish_for_player(data)["shots"][0]["sentences"][0]["pins"]
+        self.assertEqual([p.get("m") for p in pins], [1, None])
+        self.assertIn("moving:!!(p.w||p.m)", PLAYER_PAGE())
+
+    def test_the_books_figure_shows_only_on_its_lines(self):
+        shot = {"id": "s", "parts": [], "dive": None, "figure": {"svg": "<svg viewBox='0 0 10 10'></svg>", "title": "F"},
+                "sentences": [{"text": "Electron chala.", "dur": 2}, {"text": "Ab Figure 11.7 dekho.", "dur": 2},
+                              {"text": "Aage.", "dur": 2}]}
+        self.assertEqual(studio_film.finish_for_player({"shots": [shot]})["shots"][0]["figure"]["lines"], [1])
+        quiet = {"id": "q", "parts": [], "dive": None, "figure": {"svg": "<svg viewBox='0 0 10 10'></svg>", "title": "F"},
+                 "sentences": [{"text": "a", "dur": 1}, {"text": "b", "dur": 1}, {"text": "c", "dur": 1}]}
+        self.assertEqual(studio_film.figure_lines(quiet), [2])
+        self.assertIn("fl.indexOf(k)>=0", PLAYER_PAGE())
+
+    def test_a_story_scene_brings_its_later_things_on_their_line(self):
+        self.assertIn('data-from="n"', studio_film.INSTRUCTIONS)
+        self.assertIn("#world [data-from]", PLAYER_PAGE())
+
+    def test_the_light_is_gentle_and_off_on_a_drawn_scene(self):
+        page = PLAYER_PAGE()
+        self.assertIn("dark=sh.type==='diagram'?0:(sh.light!=null&&sh.light>.55?.12:.2)", page)
+        self.assertNotIn(".24:.62", page)
+
+
+def PLAYER_PAGE():
+    return (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -1075,7 +1129,7 @@ class TwoFilmsOf1163b(unittest.TestCase):
         self.assertNotIn("at", said["pins"][1])                  # never said: the player starts it with the line
         self.assertIn("at", said["moves"][0])
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!p.w})", page)
+        self.assertIn("addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m)})", page)
         self.assertIn("born=now+(m.at!=null?m.at*1000:300)", page[page.index("function handOff("):])
 
     def test_the_camera_stays_unless_the_line_brings_something_new(self):
@@ -2865,7 +2919,7 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertEqual((place["x"], place["y"]), (40, 70))
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         self.assertIn("p.w?'pin word':'pin new'", page)
-        self.assertIn("moving:!!p.w", page)
+        self.assertIn("moving:!!(p.w||p.m)", page)
         self.assertIn("l.word?[l.x,l.y]:toScreen(l.x,l.y)", page)
         film = {"shots": [{"id": "s1", "sentences": [{"roman": "Phir 1961 mein Peter Mitchell aaye.", "voice": "फिर १९६१ में पीटर मिचेल आए।",
                                                       "pins": [{"label": "Peter Mitchell · 1961", "x": 50, "y": 50, "card": True},

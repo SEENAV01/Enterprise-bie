@@ -3772,3 +3772,23 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** 5 new tests; the studio, task 045/046 and VM suites run 1,341 tests with only the workspace's known
   `test_task046d2_pictures` failure. The golden part a measures it.
 
+## Entry · job g1 and the p4 parts: what code mends (1 December 2026)
+
+- **Run:** `g1-golden-1163a` (the golden film of 11.6.3 part a, Navin's screen plan) and the p4 film's 30 cut parts, every
+  line seen in Chromium (g1: three frames a line; p4: seven frames through each act).
+- **Taught:** the turn of a part was guessed from its pixels (`part_spin.axis`): the CF₀ ring (width/height 1.22, edge
+  direction 0.099) and the stalk (0.66, 0.07) were guessed "facing" and turned in the picture's plane, so the ring tumbled
+  like a box and the stalk swung like a clock hand; nothing asked the director how the picture shows the part. A
+  molecule's pin stayed as a structure's small name. The book's figure panel stood over the whole shot. A story scene's
+  SVG showed everything from its first line. The 24 November light darkened light pictures to .62.
+- **Changed in BIE (IMPLEMENTED):** `visual.parts[].seen` ("side", "front", "") and the instruction that a part is one real
+  thing; `part_spin.spin_layer(seen=)` draws the upright turn for "side" and none for "front", the pixel guess only when
+  the director gives none; `molecule_name` and the pin's `m` (the player lets it go with its line); `figure_lines` and the
+  player's panel per line; `data-from` on a diagram's later things, shown from their line; the light .12/.2, none on a
+  diagram. Code, not the maker, except the two instruction lines.
+- **Measured:** 6 new tests, 278 in the films, dub and parts suites pass (the passed Q14 film among them). p4 shot 35
+  re-wrapped with the side turn: ring and stalk upright in every frame (before: tilted up to the ring's full height). g1
+  re-wrapped: the figure panel on 1 line of shot 1 instead of 4, the "ADP" name gone after its line, the story scene and
+  the dam no longer greyed. The crowd scene's order needs a new run (its SVG has no `data-from` yet). Still open: a small
+  dark patch where the ring meets the stalk once it turns (the plate's fill; LaMa, step 4).
+

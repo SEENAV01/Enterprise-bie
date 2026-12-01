@@ -43,6 +43,7 @@ from __future__ import annotations
 import json
 import math
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -73,6 +74,8 @@ DOES = ("turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "gr
         "glow", "stretch")
 TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", "stretch")   # acts that need a point: where it closes,
 #                                                                                   pulls, lets go or goes
+SEEN = ("side", "front", "")   # how a part that turns is seen (job p4, 1 December 2026: the CF0 ring and the stalk, seen from
+#                               the side, were turned in the picture's plane because the turn was guessed from their pixels)
 RIDES = ("spin", "suck", "grab", "carry")   # acts that take a molecule: riding on a spinning part, pulled in, held, carried
 UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive")   # acts that uncover what lay under the part (a plate)
 MAX_PARTS = 6                 # parts cut from one picture
@@ -158,7 +161,8 @@ SCHEMA = _obj({
     "shots": _arr(_obj({
         "id": S, "title": S, "key": S, "covers": _arr({"type": "integer"}),
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
-                        "parts": _arr(_obj({"id": S, "name": S, "looks": S})), "steps": _arr(S)}),
+                        "parts": _arr(_obj({"id": S, "name": S, "looks": S,
+                                            "seen": {"type": "string", "enum": list(SEEN)}})), "steps": _arr(S)}),
         "dive": _obj({"x": N, "y": N}),
         "place": S,
         "aside": B,
@@ -227,7 +231,13 @@ with a process written inside a box instead of happening on screen):
   catalytic site opening and closing, a channel opening, an enzyme gripping and joining molecules), BIE cuts the parts
   that move out of the AI picture and moves them while the narration says so. visual.parts lists them ([] when nothing
   in the picture moves): id (short, a-z and _), name (what the narration calls the part, spoken in every sentence that
-  acts on it), looks (how it looks in this picture, so it can be found: colour, shape, place). The image_prompt draws
+  acts on it), looks (how it looks in this picture, so it can be found: colour, shape, place), seen (for a part that
+  turns or spins: "side" when the picture shows it from the side, so it turns about its own up-down line, as a ring of
+  CF0 in a membrane, a stalk, a drum or a turbine runner seen edge-on; "front" when its face looks at the viewer, so it
+  turns in the picture's plane, as a wheel seen face-on or CF1 seen from the top; "" for a part that does not turn). A
+  part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, a hand, a ball, one molecule), named by
+  what it is; never a group of things or a job ("teeno kaam", "ghoomna" are not parts: job p4 cut half a membrane with
+  four proteins as "teeno kaam"). The image_prompt draws
   every listed part in its own colour, opaque and fully in view, not hidden behind another part, with the opening drawn
   where something opens and room around a part that moves, and as real and detailed as the rest of the picture (its true
   structure and surface, never a simplified or toy shape: Navin on the first parts film, 23 November 2026, "ekdum
@@ -333,7 +343,11 @@ with a process written inside a box instead of happening on screen):
   visual.type "diagram": you draw it as one SVG illustration in the style of BIE's Pollen Lab (a calm background colour,
   gradients and soft shading, rounded natural shapes, depth, short labels with leader lines; at least one gradient and at
   least 12 drawn shapes; viewBox; no script, no images, no style element; give every part you will light up an id);
-  image_prompt is "". Use diagram for graphs, cycles, flow charts and comparisons.
+  image_prompt is "". Use diagram for graphs, cycles, flow charts and comparisons. A thing the narration brings later in
+  the shot (a board of experiments, a medal, ✓ marks, a speech bubble, a new person, a crossed-out idea) carries
+  data-from="n", n being the shot's line number from which it is seen (1 = the shot's first line); it is hidden before
+  that line, so the story is told in its order and never shown whole from its first line (job g1, 1 December 2026: the
+  crowd's ✓ board and Mitchell's medal stood on the screen while the line said nobody believed him).
   visual.type "cutaway": an AI picture drawn as a transparent scientific cutaway or cross-section (glossy cells, soft
   volumetric light, depth, a calm dark background), for the inside of things a camera cannot see: the inside of a leaf,
   a chloroplast, an ovule, a root, a membrane and its proteins. image_prompt describes it fully like a photo prompt (what
@@ -2825,6 +2839,8 @@ def finish_for_player(data: dict) -> dict:
                 short = pin.get("s") or short_name(pin.get("t") or "")
                 if short and short != pin.get("t"):
                     pin["s"] = short
+                if not pin.get("w") and molecule_name(pin.get("t") or ""):
+                    pin["m"] = 1                         # a molecule's name leaves with its line (job g1: "ADP" stayed 5 lines)
             for move in t.get("moves") or []:
                 short = move.get("ls") or short_name(move.get("label") or "")
                 if move.get("label") and short != move.get("label"):
@@ -2839,7 +2855,34 @@ def finish_for_player(data: dict) -> dict:
     for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
         if t.get("audio"):
             t["after"] = gap
+    for shot in data.get("shots") or []:                # N5: the book's figure for a while, not over the whole shot
+        if isinstance(shot.get("figure"), dict):
+            shot["figure"]["lines"] = figure_lines(shot)
     return data
+
+
+def molecule_name(label: str) -> bool:
+    """A pin that names a molecule or an ion (ADP, H⁺, NADPH), not a structure: it leaves after its line (G2's moving
+    things), so a molecule that has gone on does not leave its name on an empty place."""
+    key = re.sub(r"[\s₀-₉⁰-⁹⁺⁻+\-\u2212]", "", unicodedata.normalize("NFKC", str(label or ""))).lower()
+    if not key:
+        return False
+    names = {re.sub(r"[\s+\-]", "", m).lower() for m in MOLECULES}
+    names |= {re.sub(r"[\s+\-]", "", str((KIT["molecules"].get(m) or {}).get("name") or "")).lower() for m in MOLECULES}
+    names |= {"proton", "protons", "electron", "electrons", "h", "e"}
+    return key in names - {""}
+
+
+FIGURE_WORD = re.compile(r"(?i)(?<![a-z])(?:fig(?:ure)?\.?|chitra|चित्र|naksh[ae])(?![a-z])")
+
+
+def figure_lines(shot: dict) -> list:
+    """The lines on which the book's figure panel shows (N5: "kuchh der ke liye side pan par ya recap mein"): the lines
+    that name the figure, else the shot's last line only (job g1, 1 December 2026: the panel covered a third of the
+    picture for four lines and hid the electron's road to FNR)."""
+    sentences = shot.get("sentences") or []
+    named = [k for k, t in enumerate(sentences) if FIGURE_WORD.search(t.get("text") or t.get("roman") or "")]
+    return named or ([len(sentences) - 1] if sentences else [])
 
 
 def said_at(names: list, roman: str, seconds: float) -> float | None:
