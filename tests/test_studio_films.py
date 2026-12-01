@@ -2886,7 +2886,7 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertNotIn("golden", done[1])
         self.assertEqual(done[1]["teacher_lines"], qs[1]["teacher_lines"])
         text = studio_film._teacher_part(done[0])
-        self.assertIn("NAVIN'S GOLDEN FILM", text)
+        self.assertIn("THE SCENE PLAN", text)
         self.assertIn("NOTE: fact · GOLDEN PLAN: Paani tootkar electron bane.", text)
         self.assertIn("Jeevant aur sahi.", text)
         self.assertIn("lumen gold", text)

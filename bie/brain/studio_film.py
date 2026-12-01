@@ -718,18 +718,19 @@ def _teacher_part(question: dict) -> str:
 
 
 GOLDEN_PART = """
-NAVIN'S GOLDEN FILM (1 December 2026): this film is the golden sample from which the film rules will be written. Each
-line's NOTE carries a GOLDEN PLAN written from Navin's own comments: what the screen shows on that line. Follow it before
-any other rule above where they differ, and keep the facts exact (only what is true in the subject; a structure the line
-needs is in the picture, such as ATP synthase wherever ATP is made). What Navin wants, in his words: "script jo achhi bani
-hai use dikhaya bhi waise hi behtareen tarike se jana chahiye ... usme hone wali ghatnayein, cheejen, kriya, processes,
-physics process jitne jeevant tarike se dikha sako dikhao, but without making mistakes and precision".
-For this film: a story line (people, history, a thought, an argument) may be a diagram shot that draws a simple flat 2D
-scene in SVG: people as simple flat figures (never a real person's face; a name card carries the name), a lab, a
-microscope, a thought or speech bubble, a crowd, a list, a ✕ or ✓, each part an id so its line lights it (focus); more
-than one such diagram is fine. An analogy's photo may carry a small inset of the science it maps (the dam with the
-membrane inset), drawn into the picture. Every line moves or changes what its words tell; nothing important is left as
-a label. {brief}"""
+THE SCENE PLAN (Navin, 1 December 2026): this film follows a scene plan written before it (Navin's golden plan, or BIE's
+scene planner with its book of ways). Each line's NOTE carries its GOLDEN PLAN: its shot, its way of showing and exactly
+what the screen shows on that line. Follow it before any other rule above where they differ, and keep the facts exact
+(only what is true in the subject; a structure the line needs is in the picture, such as ATP synthase wherever ATP is
+made). What Navin wants, in his words: "script jo achhi bani hai use dikhaya bhi waise hi behtareen tarike se jana
+chahiye ... usme hone wali ghatnayein, cheejen, kriya, processes, physics process jitne jeevant tarike se dikha sako
+dikhao, but without making mistakes and precision".
+A story line (people, history, a thought, an argument) is a real-looking photo of the people where the plan says photo
+(generic figures, never a real person's face; a name card carries the name), one scene in one picture while its moment
+lasts, a later change in it told as a step of the same picture; a drawn scene only where the plan says diagram, and then
+a rich illustration whose later things carry data-from (Navin on job g1: the flat 2D figures were taken "itna
+seriously" where he wanted the scene itself). An analogy's photo may carry a small inset of the science it maps. Every
+line moves or changes what its words tell; nothing important is left as a label. {brief}"""
 
 
 def golden_part(question: dict) -> str:
