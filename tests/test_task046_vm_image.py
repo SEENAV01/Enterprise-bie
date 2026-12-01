@@ -59,6 +59,16 @@ class Base(unittest.TestCase):
 
 
 class ImagesThroughThePlan(Base):
+    def test_a_state_picture_is_an_edit_of_its_reference(self):
+        ref = self.base / "ref.png"
+        ref.write_bytes(PNG)
+        self.client().generate_image(PROMPT, self.base / "out" / "r2-9", reference=ref)
+        args = self.calls()[-1]["args"]
+        self.assertIn("--image", args)
+        self.assertEqual(args[args.index("--image") + 1], str(ref))
+        self.client().generate_image(PROMPT, self.base / "out" / "r2-10")
+        self.assertNotIn("--image", self.calls()[-1]["args"])
+
     def test_one_image_is_saved_from_codex_home_with_only_the_image_tool_on(self):
         info = self.client().generate_image(PROMPT, self.base / "out" / "r2-1")
         self.assertEqual((info["file"], info["found_by"], info["bytes"]), ("r2-1.png", "codex_home", len(PNG)))
