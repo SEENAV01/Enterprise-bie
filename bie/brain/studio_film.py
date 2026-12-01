@@ -916,6 +916,7 @@ def problems(film, question: dict) -> list:
         out.append(f"there are {len(shots)} shots; this {length} film needs {low} to {high}")
     covered, moving_shots, diagrams, cuts, moving, total = set(), set(), 0, 0, 0, 0
     scripted = bool(question.get("script_lines"))
+    golden = bool(question.get("golden"))             # Navin's golden film: his screen plan decides shots and cuts
     for number, shot in enumerate(shots, 1):
         sid = shot.get("id") or f"shot {number}"
         covered.update(shot.get("covers") or [])
@@ -1016,10 +1017,9 @@ def problems(film, question: dict) -> list:
     if length == "long" and total and moving * 2 < total and not scripted:
         out.append(f"only {moving} of {total} sentences move; in a long film at least half move (a still picture with a "
                    "voice over it is a slide)")
-    if cuts > 1:
+    if cuts > 1 and not golden:
         out.append(f"{cuts} shots cut instead of diving; the film is one world: every shot after the first dives into a "
                    "point of the picture before it (at most one cut)")
-    golden = bool(question.get("golden"))
     if diagrams > 1 and not golden:                    # a golden plan may draw 2D story scenes as diagrams
         out.append(f"{diagrams} diagram shots; at most one, for a comparison or a graph: show places and processes on AI "
                    "pictures (photo or cutaway)")
@@ -1592,7 +1592,7 @@ def teaching_problems(film: dict, question: dict) -> list:
             if visual.get("type") != "photo":
                 out.append(f"{sid}: an aside is an everyday picture, a photo of the analogy's own thing")
             pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
-            if not any(MAPPING.search(label) for label in pins):
+            if not any(MAPPING.search(label) for label in pins) and not question.get("golden"):   # the plan says what it shows
                 out.append(f"{sid}: the aside maps the analogy in a pin (\"baandh = membrane\")")
             if (shot.get("dive") or {}).get("x", -1) != -1:
                 out.append(f"{sid}: an aside cuts in (dive -1, -1); it is outside the film's world")

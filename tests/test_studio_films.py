@@ -2849,6 +2849,9 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertIn("inset", found)
         golden = " ".join(studio_film.problems(film, dict(question, golden={"brief": ""})))
         self.assertNotIn("asks for a 'inset'", golden)
+        cut = {"look": "x" * 30, "shots": [dict(film["shots"][0], id=f"s{i}", dive={"x": -1, "y": -1}) for i in range(1, 4)]}
+        self.assertIn("shots cut instead of diving", " ".join(studio_film.problems(cut, question)))
+        self.assertNotIn("shots cut instead of diving", " ".join(studio_film.problems(cut, dict(question, golden={"brief": ""}))))
 
     def test_a_word_is_a_card_near_the_top_that_leaves_with_its_line(self):
         said = studio_film.word_times({"pins": [{"label": "Peter Mitchell · 1961", "x": 20, "y": 30, "card": True},
