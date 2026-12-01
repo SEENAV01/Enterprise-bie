@@ -161,6 +161,7 @@ SCHEMA = _obj({
     "shots": _arr(_obj({
         "id": S, "title": S, "key": S, "covers": _arr({"type": "integer"}),
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
+                        "same_as": S,
                         "parts": _arr(_obj({"id": S, "name": S, "looks": S,
                                             "seen": {"type": "string", "enum": list(SEEN)}})), "steps": _arr(S)}),
         "dive": _obj({"x": N, "y": N}),
@@ -352,6 +353,10 @@ with a process written inside a box instead of happening on screen):
   volumetric light, depth, a calm dark background), for the inside of things a camera cannot see: the inside of a leaf,
   a chloroplast, an ovule, a root, a membrane and its proteins. image_prompt describes it fully like a photo prompt (what
   is where; BIE adds how it is rendered); svg is "".
+  visual.same_as (rule D8, one picture per place): the id of an EARLIER photo or cutaway shot of this film whose picture
+  this shot shows again (the same place seen again after another shot); BIE does not draw it twice, so every structure,
+  colour and position stays the same (job g1: one membrane came back as four different pictures). Its image_prompt then
+  copies the earlier one. Else "".
 - dive: {{"x": 0-100, "y": 0-100}} when this shot is a close-up INSIDE a point of the previous picture (the camera dives
   into that point, then this shot opens); {{"x": -1, "y": -1}} otherwise (and always for the first shot).
 - place: what this shot's picture shows, as the narration calls it, 1 to 4 words ("Thylakoid", "ATP synthase", "CF₁ ka
@@ -626,6 +631,32 @@ def missing_pictures(film: dict, images: dict) -> list:
             if (s.get("visual") or {}).get("type") in ("photo", "cutaway") and not images.get(s.get("id"))]
 
 
+def same_as_problems(film: dict) -> list:
+    """Rule D8: a shot that shows an earlier picture again names an earlier photo or cutaway shot of this film, and is a
+    photo or cutaway itself."""
+    out, earlier = [], {}
+    for number, shot in enumerate((film or {}).get("shots") or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        visual = shot.get("visual") or {}
+        same = str(visual.get("same_as") or "").strip()
+        if same:
+            if same not in earlier:
+                out.append(f"{sid}: same_as {same!r} is not an earlier shot of this film")
+            elif earlier[same] not in ("photo", "cutaway"):
+                out.append(f"{sid}: same_as {same!r} is a {earlier[same]}, not a picture")
+            elif visual.get("type") not in ("photo", "cutaway"):
+                out.append(f"{sid}: a shot that shows an earlier picture again is a photo or cutaway")
+        earlier[shot.get("id")] = visual.get("type")
+    return out
+
+
+def drawn_elsewhere(shot: dict) -> bool:
+    """The shot's picture is not drawn from its own image_prompt: a kept picture (``library``) or an earlier shot's
+    (``same_as``)."""
+    visual = shot.get("visual") or {}
+    return bool(str(visual.get("library") or "").strip() or str(visual.get("same_as") or "").strip())
+
+
 def library_problems(film: dict, question: dict) -> list:
     """A shot that names a kept picture names one that is in the cupboard, of a type that is a picture."""
     kept = {e.get("id"): e for e in question.get("library") or []}
@@ -725,6 +756,8 @@ what the screen shows on that line. Follow it before any other rule above where 
 made). What Navin wants, in his words: "script jo achhi bani hai use dikhaya bhi waise hi behtareen tarike se jana
 chahiye ... usme hone wali ghatnayein, cheejen, kriya, processes, physics process jitne jeevant tarike se dikha sako
 dikhao, but without making mistakes and precision".
+Shots: each plan shot (G1, G2, ...) is a shot with that id (a second shot made from one plan shot adds a letter: G3b); a
+plan shot that is "the same picture as G1" sets visual.same_as to "G1", so the place is never drawn twice (rule D8).
 A story line (people, history, a thought, an argument) is a real-looking photo of the people where the plan says photo
 (generic figures, never a real person's face; a name card carries the name), one scene in one picture while its moment
 lasts, a later change in it told as a step of the same picture; a drawn scene only where the plan says diagram, and then
@@ -1057,7 +1090,8 @@ def problems(film, question: dict) -> list:
             + (still_line_problems(film) + unspoken_move_problems(film) + naming_act_problems(film)
                if scripted and not golden else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
-            + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
+            + teacher_problems(film, question) + library_problems(film, question) + same_as_problems(film)
+            + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
 
 
@@ -2189,8 +2223,8 @@ def crowd_problems(film: dict) -> list:
     khichdi of the two (23 November 2026)."""
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
-        if ((shot.get("visual") or {}).get("library") or "").strip():
-            continue                          # a kept picture is already made and was chosen; its words stay
+        if drawn_elsewhere(shot):
+            continue                          # a kept or earlier picture is already made and was chosen; its words stay
         prompt = (shot.get("visual") or {}).get("image_prompt") or ""
         found = CROWD.search(prompt)
         if found:
@@ -2210,8 +2244,8 @@ def overlay_problems(film: dict) -> list:
     both looks (look test, 23 November 2026)."""
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
-        if ((shot.get("visual") or {}).get("library") or "").strip():
-            continue                          # a kept picture is already made and was chosen; its words stay
+        if drawn_elsewhere(shot):
+            continue                          # a kept or earlier picture is already made and was chosen; its words stay
         found = OVERLAY_ASK.search((shot.get("visual") or {}).get("image_prompt") or "")
         if found and re.match(r"(?i)insets?|picture", found.group(0)):
             # r4 of 11.6.3b (24 November 2026): two pictures carried a small picture of another place in a corner
@@ -2235,7 +2269,7 @@ def photo_problems(film: dict) -> list:
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
         visual = shot.get("visual") or {}
-        if visual.get("type") != "photo" or (visual.get("library") or "").strip():
+        if visual.get("type") != "photo" or drawn_elsewhere(shot):
             continue
         found = PHOTO_MODEL.search(visual.get("image_prompt") or "")
         if found:
