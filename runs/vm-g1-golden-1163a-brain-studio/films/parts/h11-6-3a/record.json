@@ -1,0 +1,54 @@
+[
+ {
+  "picture": "G1",
+  "parts": [
+   {
+    "id": "electron",
+    "name": "electron",
+    "looks": "Compact blue electron marker at PS I, 43,55.",
+    "box": [
+     37.201,
+     48.672,
+     41.567,
+     55.048
+    ],
+    "area": 0.08,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 4,
+      "do": "turn",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "G10",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "pump",
+    "looks": "Exposed real pump wheel at 83,70 beside low river.",
+    "box": [
+     83.313,
+     67.269,
+     88.636,
+     76.514
+    ],
+    "area": 0.19,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 5,
+      "do": "turn",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]

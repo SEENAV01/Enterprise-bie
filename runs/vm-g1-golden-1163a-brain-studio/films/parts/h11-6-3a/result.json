@@ -1,0 +1,54 @@
+{
+ "shots": [
+  {
+   "id": "G1",
+   "layers": [
+    {
+     "id": "electron",
+     "box": [
+      37.201,
+      48.672,
+      41.567,
+      55.048
+     ],
+     "centre": [
+      39.36,
+      51.9
+     ],
+     "area": 0.08,
+     "score": 0.951,
+     "problems": [],
+     "file": "/var/lib/bie/runs/g1-golden-1163a/films/parts/h11-6-3a/G1-electron.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/g1-golden-1163a/films/parts/h11-6-3a/G1-plate.png",
+   "seconds": 13.59
+  },
+  {
+   "id": "G10",
+   "layers": [
+    {
+     "id": "pump",
+     "box": [
+      83.313,
+      67.269,
+      88.636,
+      76.514
+     ],
+     "centre": [
+      85.92,
+      71.91
+     ],
+     "area": 0.19,
+     "score": 0.916,
+     "problems": [],
+     "file": "/var/lib/bie/runs/g1-golden-1163a/films/parts/h11-6-3a/G10-pump.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/g1-golden-1163a/films/parts/h11-6-3a/G10-plate.png",
+   "seconds": 5.78
+  }
+ ],
+ "error": null,
+ "load_s": 18.5
+}

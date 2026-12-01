@@ -1,0 +1,320 @@
+{
+ "chapter_title": "11. Photosynthesis in Higher Plants",
+ "naksha": true,
+ "script": true,
+ "questions": [
+  {
+   "id": "h11-6-3a",
+   "pillar": "11.6.3",
+   "question": "Jab koi bhi electron ADP tak pahuncha hi nahi, toh ADP ko teesra phosphate jodne ki taakat mili kahan se?",
+   "hook": "Compartment puzzle: thylakoid ke andar H⁺ badh rahe hain aur bahar ghat rahe hain—teen causes dhundo.",
+   "points": [],
+   "film": {
+    "length": "long",
+    "showing_moment": "Figure 11.7 ka complete labelled thylakoid diagram, separate electron/proton colours aur all carrier labels."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": true,
+   "script_lines": true,
+   "teacher_lines": [
+    {
+     "roman": "Pichhli film mein humne roshni se ATP banne ke do raaste dekhe the.",
+     "note": "recap · screen: Pichhli film ke dono raaste saath-saath: seedha raasta (paani, PS II, kadi, PS I, NADP⁺; ATP aur NADPH) aur gol raasta (PS I se wapas P 700; sirf ATP); dabba 'Yaad rakhein: electron ne ADP ko seedhe nahi chhua'; ADP ke molecule par teesre phosphate ki khaali jagah, uspar sawaal 'taakat kahan se?'.",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Seedhe raaste mein electron paani se chal kar NADP⁺ tak jaata hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Is raaste mein ATP ke saath NADPH bhi banta hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Gol raaste mein electron ghoom kar wapas P 700 par laut aata hai, aur sirf ATP banta hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Yaad rakhein: dono raaston mein ATP bana, lekin electron ne ADP ko kabhi seedhe haath tak nahi lagaya.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Aage hum dekhenge ki ATP asal mein kis jagah, aur kis tareeke se banta hai.",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Toh socho: jab koi bhi electron ADP tak pahuncha hi nahi, toh ADP ko teesra phosphate jodne ki taakat mili kahan se?",
+     "note": "recap",
+     "kind": "recap",
+     "point": "11.6.3-k1"
+    },
+    {
+     "roman": "Is sawaal ka jawab dhoondhne se pehle hamein ek purani galatfahmi todni padegi.",
+     "note": "story · screen: Kadi par utarta electron aur ADP ke beech seedha teer, jis par kaata nishaan; purani prayogshala mein vaigyanik ek 'beech wale molecule' ko dhoondhte, khaali haath; 1961: Peter Mitchell aur unka vichaar, membrane ka ek tukda; 1978 ka Nobel Prize; label 'chemiosmotic hypothesis' do tukdon mein: chemi = chemical kaam (ATP banana), osmotic = membrane ke aar-paar jaana (H⁺ ka).",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Aksar hum sochte hain ki electron jab kadi par neeche utarta hai, toh uski energy seedhe ADP mein chali jaati hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Par aisa nahi hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Woh saalon tak aise molecule ko dhoondhte rahe, jo electron se energy lekar seedhe ADP ko de de.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Bahut dhoondha gaya, par aisa koi molecule kabhi mila hi nahi.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Phir 1961 mein Peter Mitchell naam ke ek vaigyanik ne bilkul nayi baat kahi.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Unhone kaha ki beech mein aisa koi molecule hai hi nahi.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "ATP ka banna ek membrane se juda hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Pehle bahut logon ne yeh baat nahi maani.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Par baad ke prayogon ne Mitchell ko sahi saabit kiya.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Isi kaam ke liye 1978 mein unhe chemistry ka Nobel Prize mila.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Mitchell ke is samjhaane wale vichaar ko chemiosmotic hypothesis kehte hain.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Hypothesis ka matlab aap pehle dekh chuke ho: ek samjhaane wala vichaar, jise baad mein prayog parakhte hain.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Ab chemiosmotic shabd ko do hisson mein todo.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Chemi yaani chemical kaam; yahan woh kaam hai ATP ka banna.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Dekho, naam hi bata deta hai ki membrane ke aar-paar H⁺ ke jaane se ATP banta hai.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "H⁺ ke jaane se ATP kaise banta hai, yeh samajhne ke liye chalo, pehle H⁺ ko phir se pehchano.",
+     "note": "story",
+     "kind": "story",
+     "point": "11.6.3-k2"
+    },
+    {
+     "roman": "Pichhli filmon mein humne dekha tha ki hydrogen ke atom se uska electron nikal jaaye, toh sirf ek proton bachta hai.",
+     "note": "explain · screen: Hydrogen atom: ek proton, ek electron; electron nikalta, bacha proton = H⁺ (plus ka nishaan); kamre ke kone mein agarbatti, khushboo dheere-dheere poore kamre mein (zyada se kam), label 'diffusion'; ulti disha ka teer 'energy chahiye'; baandh (apni tasveer): deewaar ke peeche ooncha paani, doosri taraf neecha; pump paani upar chadhata, bijli ka meter ghoomta; label 'gradient = dhalaan'; phir paani ki jagah H⁺: membrane ke ek taraf bahut H⁺, doosri taraf thode, label 'proton gradient'.",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Usi akele proton ko H⁺ likhte hain, aur uske upar ka plus uska positive charge batata hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Ab ek purani baat yaad karo.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Jahan koi cheez zyada bhari ho, wahan se woh apne aap kam wali jagah ki taraf failne lagti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Kamre ke ek kone mein agarbatti jalao, toh thodi der mein uski khushboo poore kamre mein fail jaati hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Dekho, khushboo ko failne ke liye kisi dhakke ki zaroorat nahi padti.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Zyada se kam ki taraf jaana uska apna swabhaav hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Is apne aap failne ko diffusion kehte hain, yaani zyada se kam ki taraf khud-ba-khud jaana.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Ab ulta socho: kam wali jagah se zyada wali jagah mein cheez bharni ho, toh kya woh apne aap jaayegi?",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Kam wali jagah se zyada wali jagah mein cheez apne aap nahi jaati.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Use dhakelne mein zor, yaani energy, lagti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Isko ek baandh se samjho, jo aaj ki poori kahani mein hamare saath chalega.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Baandh ki deewaar ke peeche paani ooncha ruka hota hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Deewaar ke doosri taraf paani bahut neeche hota hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Paani hamesha oonchai se neeche ki taraf bahna chahta hai, bina kisi ke dhakele.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Aur neeche ka paani wapas upar chadhana ho, toh pump chalana padta hai, jisme bijli kharch hoti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Kisi cheez ki maatra mein aise ek taraf zyada aur ek taraf kam wale fark ko gradient kehte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Gradient ka seedha matlab hai dhalaan, jaise pahaad ki dhalaan.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Ab socho, baandh ke paani ki jagah H⁺ hain: membrane ke ek taraf bahut saare H⁺, aur doosri taraf thode-se.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "H⁺ ke is upar-neeche wale fark ko proton gradient kehte hain, yaani protons ki dhalaan.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Aur baandh ke paani ki tarah H⁺ bhi zyada wali taraf se kam wali taraf bahna chahte hain.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    },
+    {
+     "roman": "Chalo, ab dekhte hain ki chloroplast mein yeh dhalaan kis membrane ke aar-paar banti hai.",
+     "note": "explain",
+     "kind": "explain",
+     "point": "11.6.3-k3"
+    }
+   ],
+   "heading": {
+    "section": "11.6.3",
+    "title": "Chemiosmotic Hypothesis",
+    "film": 1,
+    "films": 7
+   }
+  }
+ ]
+}

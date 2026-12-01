@@ -1,0 +1,88 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/g1-golden-1163a/films/parts/h11-6-3a",
+ "shots": [
+  {
+   "id": "G1",
+   "image": "/var/lib/bie/runs/g1-golden-1163a/films/img/h11-6-3a-G1.png",
+   "parts": [
+    {
+     "id": "electron",
+     "inside": [
+      [
+       39.25,
+       51.5
+      ],
+      [
+       39.5,
+       52.3
+      ]
+     ],
+     "outside": [
+      [
+       38.1,
+       51.8
+      ],
+      [
+       40.5,
+       52.5
+      ]
+     ],
+     "box": [
+      38.2,
+      49.8,
+      40.6,
+      54.0
+     ],
+     "moves": true,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "image": "/var/lib/bie/runs/g1-golden-1163a/films/img/h11-6-3a-G10.png",
+   "parts": [
+    {
+     "id": "pump",
+     "inside": [
+      [
+       84.3,
+       70.0
+      ],
+      [
+       86.0,
+       72.0
+      ],
+      [
+       87.0,
+       74.0
+      ],
+      [
+       85.0,
+       75.0
+      ]
+     ],
+     "outside": [
+      [
+       82.1,
+       72.0
+      ],
+      [
+       90.0,
+       74.0
+      ]
+     ],
+     "box": [
+      82.7,
+      66.0,
+      89.4,
+      76.8
+     ],
+     "moves": true,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}
