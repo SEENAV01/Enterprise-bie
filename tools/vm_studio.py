@@ -70,7 +70,8 @@ sys.path.insert(0, str(ROOT))
 from bie.brain import studio  # noqa: E402
 
 STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub",
-          "free")   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
+          "free",   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
+          "scenes")   # the scene planner (Navin, 1 December 2026): bie/brain/dikhana.py, a plan.json for the films stage
 # Pictures one film may ask the image service for: its shots' pictures first, then a big change's state pictures (rule
 # E2) and the redraw of a speck-sized part, only from what the later shots leave (job p4, 30 November 2026: 11.6.3f drew
 # 5 state pictures in s4 and s5 under the old limit of 12, and s8 to s10 were left as black screens).
@@ -597,6 +598,49 @@ def with_golden_plan(questions: list, source: str) -> list:
                                   for n, line in enumerate(q.get("teacher_lines") or [], 1)]
         out.append(q)
     return out
+
+
+def scenes(args, client, model, pages, out: Path, summary: dict):
+    """The scene planner (bie/brain/dikhana.py): each wanted film's screen, line by line, with a way of showing from BIE's
+    book of ways, checked by code and mended by the maker; ``plan.json`` is the films stage's ``--plan``."""
+    from bie.brain import dikhana
+    _, questions = film_list(args, pages)
+    folder = out / "scenes"
+    folder.mkdir(parents=True, exist_ok=True)
+    usage, rows, merged = {"input_tokens": 0, "output_tokens": 0}, [], {"about": "", "brief": "", "look": "", "parts": {}}
+    for q in questions:
+        texts = [str(x.get("roman") or "") for x in q.get("teacher_lines") or []]
+        title = (q.get("heading") or {}).get("title") or q.get("question") or q["id"]
+        convo, plan, found, rounds = dikhana.messages(texts, title, args.course), {}, ["no answer"], 0
+        for rounds in range(1, args.max_rounds + 1):
+            reply = client.chat(model=model, messages=convo, schema=dikhana.schema())
+            for key in usage:
+                usage[key] += int((reply.get("usage") or {}).get(key) or 0)
+            try:
+                plan = dikhana.parse(reply.get("content", ""))
+                found = dikhana.problems(plan, len(texts))
+            except ValueError as exc:
+                plan, found = {}, [f"the answer is not JSON ({str(exc)[:80]})"]
+            if not found:
+                break
+            convo = convo + [{"role": "assistant", "content": reply.get("content", "")},
+                             {"role": "user", "content": dikhana.PROBLEMS_PROMPT + "\n- ".join(found)}]
+        (folder / f"{q['id']}.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+        (folder / f"{q['id']}.md").write_text(dikhana.page(plan, texts, title), encoding="utf-8")
+        if plan:
+            one = dikhana.to_plan(plan, q["id"], texts)
+            merged["parts"].update(one["parts"])
+            merged["brief"] = (merged["brief"] + "\n" + one["brief"]).strip()
+            merged["look"] = merged["look"] or one["look"]
+            merged["about"] = one["about"]
+        rows.append({"qid": q["id"], "lines": len(texts), "shots": len(plan.get("shots") or []), "rounds": rounds,
+                     "problems": found, "ways": sorted({str(r.get("way")) for r in plan.get("lines") or []})})
+    (out / "plan.json").write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "SCENES.md").write_text("# Scene plans\n\n" + "\n".join(
+        f"- **{r['qid']}** · {r['lines']} lines · {r['shots']} shots · rounds {r['rounds']} · ways {', '.join(r['ways'])}"
+        + (f" · kamiyan: {len(r['problems'])}" if r["problems"] else "") for r in rows) + "\n", encoding="utf-8")
+    summary.update(scenes=rows, usage=usage, model=model,
+                   status="ok" if rows and not any(r["problems"] for r in rows) else ("needs_fix" if rows else "failed"))
 
 
 def film_list(args, pages=None) -> tuple:
@@ -1143,10 +1187,12 @@ def run(args, *, client=None, load=None, voice_maker=None, read=None) -> dict:
         if args.source:
             source_hash, page_count, pages = load((read or read_pdf)(args.source), args.pages or None, with_images=False)
             summary.update(source_sha256=source_hash, page_count=page_count, pages_read=[p.number for p in pages])
-        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free"):
+        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free", "scenes"):
             if args.stage == "free":
                 import vm_free_film
                 vm_free_film.run(args, client, model, out, summary)
+            elif args.stage == "scenes":
+                scenes(args, client, model, pages, out, summary)
             elif args.stage == "naksha":
                 naksha(args, client, model, out, summary)
             elif args.stage == "script":
@@ -1227,7 +1273,7 @@ def main(argv=None):
         parser.error("--source is needed for questions")
     if args.stage == "pyq" and not (args.source and args.pyqs):
         parser.error("--source and --pyqs are needed for pyq")
-    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free") and not args.from_run:
+    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free", "scenes") and not args.from_run:
         parser.error(f"--from-run is needed for {args.stage}")
     summary = run(args)
     print(json.dumps({k: summary.get(k) for k in ("status", "questions", "coverage", "voice", "error")}, ensure_ascii=False))

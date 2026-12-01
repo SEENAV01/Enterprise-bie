@@ -3792,3 +3792,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the dam no longer greyed. The crowd scene's order needs a new run (its SVG has no `data-from` yet). Still open: a small
   dark patch where the ring meets the stalk once it turns (the plate's fill; LaMa, step 4).
 
+## Entry · the scene planner and the book of ways (Navin's verdict on job g1, 1 December 2026)
+
+- **Taught (Navin, 15:06):** "sab tools honge par director ko pata hi nhi hoga is scene ko kaise dikhana hai konsi cheej use
+  karni konsa tool"; his comments on p4 had not reached g1 because Claude's plan turned the hydrogen of split water into a
+  2D atom diagram and Mitchell's story into flat SVG figures ("2d wali baat ko itna seriously le liya gaya"); "agar har
+  vakya ek screen par nhi dikhaya ja sakta to us vakya ke liye alag se shot bane". The passed demos (ATP synthase route S,
+  van Helmont, the scent, the ball, the balance) had become tools but never ways the director was told to use.
+- **Changed in BIE (IMPLEMENTED):** the book of ways (`rulebook/dikhane_ki_kitaab.json`, read as data by `rulebook.py`);
+  the scene planner stage `scenes` (`bie/brain/dikhana.py`, `vm_studio.scenes`): plan, code checks, mending rounds,
+  `plan.json` for the films stage; the director's scene-plan part (`GOLDEN_PART`) asks for photos of people for a story.
+- **Measured:** 14 new tests (`tests/test_studio_scenes.py`); films, dub, parts, free and scenes suites 305 pass; the
+  rulebook-reading suites (task 039, 043, 044, 045, p1) pass. The first real plan (11.6.3 part a) measures it.
+
