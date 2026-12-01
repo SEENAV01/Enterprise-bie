@@ -3189,14 +3189,17 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
     """Every point drawn over this shot's picture, as {id, what, said, points, set}; ``set`` writes corrected points back."""
     items = []
 
-    def add(iid, what, said, points, setter):
-        items.append({"id": iid, "what": what, "said": said, "points": [list(map(float, p)) for p in points], "set": setter})
+    def add(iid, what, said, points, setter, miss=None):
+        items.append({"id": iid, "what": what, "said": said, "points": [list(map(float, p)) for p in points], "set": setter,
+                      **({"miss": miss} if miss else {})})
 
     for k, s in enumerate(shot.get("sentences") or []):
         said = s.get("roman") or ""
         for j, p in enumerate(s.get("pins") or []):
+            # a label whose thing the picture does not show becomes a word card, never a ring on an empty place (review
+            # task A3, Navin's note on g1: words stuck on empty places)
             add(f"s{k}.pin{j}", f"label '{p.get('label')}'", said, [[p.get("x", 50), p.get("y", 50)]],
-                lambda pts, p=p: p.update(x=pts[0][0], y=pts[0][1]))
+                lambda pts, p=p: p.update(x=pts[0][0], y=pts[0][1]), miss=lambda p=p: p.update(card=True))
         for j, a in enumerate(s.get("arrows") or []):
             add(f"s{k}.arrow{j}", f"arrow {a.get('label') or ''}".strip(), said, a.get("points") or [],
                 lambda pts, a=a: a.update(points=pts))
@@ -3264,7 +3267,7 @@ def acted_parts(shot: dict) -> list:
 
 
 def place_messages(items: list, image_part: dict, parts: list = (), earlier: list = ()) -> list:
-    listed = [{k: v for k, v in it.items() if k != "set"} for it in items]
+    listed = [{k: v for k, v in it.items() if k not in ("set", "miss")} for it in items]
     text = ("The picture is attached. The items BIE will draw over it, with the points BIE guessed:\n"
             + json.dumps(listed, ensure_ascii=False))
     if parts:
@@ -3304,6 +3307,8 @@ def apply_places(items: list, answer) -> dict:
             moved += 1
         if got.get("visible") is False:
             missing.append(it["what"])
+            if it.get("miss"):
+                it["miss"]()
     return {"items": len(items), "moved": moved, "refused": refused, "missing": missing}
 
 

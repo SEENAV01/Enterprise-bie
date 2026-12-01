@@ -559,6 +559,16 @@ class LabelsOnThePicture(unittest.TestCase):
         self.assertEqual((result["moved"], result["refused"]), (2, 2))
         self.assertEqual(result["missing"], ["camera target: the part this sentence talks about"])
 
+    def test_a_label_the_picture_does_not_show_becomes_a_word_card(self):
+        # review task A3 (Navin on g1: words stuck on empty places): a pin the checker cannot see is a card, not a ring
+        f, s = self.shot()
+        items = studio_film.place_items(s, None)
+        result = studio_film.apply_places(items, {"items": [{"id": "s0.pin0", "points": [[20, 20]], "visible": False}]})
+        self.assertEqual(result["missing"], ["label 'stroma'"])
+        self.assertIs(s["sentences"][0]["pins"][0]["card"], True)
+        msgs = studio_film.place_messages(items, {"type": "image", "media_type": "image/jpeg", "data": "AAAA"})
+        self.assertNotIn('"miss"', msgs[1]["content"][0]["text"])
+
     def test_a_failed_call_keeps_the_makers_points(self):
         f, s = self.shot()
         class Broken:
