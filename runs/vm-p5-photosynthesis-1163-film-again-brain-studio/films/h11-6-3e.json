@@ -1,0 +1,1881 @@
+{
+ "film": {
+  "title": "Gradient aur ATP synthase ka actual connection",
+  "look": "Ek hi chloroplast ki anatomical journey; thylakoid membrane olive green, lumen pale amber, stroma teal, PQ ochre, ATP synthase ka CF₀ amber aur CF₁ violet; baandh ke dono views mein wahi concrete gate aur blue-green reservoir.",
+  "shots": [
+   {
+    "id": "s1",
+    "title": "Dono taraf ki ginti",
+    "key": "Lumen mein +8 H⁺, stroma mein −6 H⁺",
+    "covers": [],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific section of a closed flattened thylakoid sac. Olive green membrane encloses pale amber lumen below; teal stroma above. Enclosing lateral and lower boundaries remain visible. At molecular scale show water-splitting machinery at left, an opaque ochre compact quinone PQ in the central membrane beside cytochrome b6f, and the terminal reduction site in upper-right stroma. ATP synthase at far right has amber membrane CF0 and violet six-lobed stromal CF1. Preserve real protein architecture. Leave fluid spaces clear for moving molecules and lower foreground clear for bead counts. PQ is fully visible with room to travel.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Opaque ochre compact quinone group in the central membrane, fully visible."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ab ginti karke dekho ki sirf do paani ke molecule par kya hota hai.",
+      "voice": "अब गिनती करके देखो कि सिर्फ दो पानी के मॉलिक्यूल पर क्या होता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 18.0,
+       "y": 65.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 25,
+       "y": 85,
+       "groups": [
+        {
+         "n": 2,
+         "label": "paani",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Do paani ke molecules se gradient banne ka prerequisite hisaab.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Do paani tootne se chaar H⁺ seedhe lumen mein aaye.",
+      "voice": "दो पानी टूटने से चार एच प्लस सीधे ल्यूमेन में आए।",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 40,
+        "y": 70
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 12.5,
+        "x1": 23.5,
+        "y0": 60.0,
+        "y1": 70.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 18.0,
+       "y": 65.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          18.0,
+          65.0
+         ],
+         [
+          40.0,
+          70.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2200,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 25,
+       "y": 85,
+       "groups": [
+        {
+         "n": 2,
+         "label": "paani",
+         "colour": "blue"
+        },
+        {
+         "n": 4,
+         "label": "H⁺ lumen",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Paani se lumen mein milne wale chaar protons ka hisaab.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Unke chaar electron PQ se hokar gaye, aur PQ stroma se chaar H⁺ utha kar lumen mein chhod aaya.",
+      "voice": "उनके चार इलेक्ट्रॉन पीक्यू से होकर गए, और पीक्यू स्ट्रोमा से चार एच प्लस उठा कर ल्यूमेन में छोड़ आया।",
+      "pins": [
+       {
+        "label": "PQ",
+        "x": 37.3,
+        "y": 48.0
+       },
+       {
+        "label": "stroma",
+        "x": 48,
+        "y": 25
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 37.3,
+       "y": 48.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "electron",
+        "points": [
+         [
+          24.0,
+          45.0
+         ],
+         [
+          37.3,
+          48.0
+         ],
+         [
+          51.0,
+          46.0
+         ]
+        ],
+        "count": 4,
+        "ms": 3200,
+        "loop": false,
+        "to": "",
+        "by": ""
+       },
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          48.0,
+          25.0
+         ],
+         [
+          37.3,
+          48.0
+         ],
+         [
+          40.0,
+          70.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3500,
+        "loop": false,
+        "to": "lumen",
+        "by": "pq"
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "grab",
+        "toward": [
+         37.3,
+         45.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 85,
+       "groups": [
+        {
+         "n": 4,
+         "label": "electron",
+         "colour": "gold"
+        },
+        {
+         "n": 4,
+         "label": "H⁺ transfer",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "PQ ke raaste proton transfer ka net chaar-electron hisaab.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh lumen mein kul aath H⁺ badh gaye.",
+      "voice": "तो ल्यूमेन में कुल आठ एच प्लस बढ़ गए।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 20,
+        "x1": 65,
+        "y0": 58,
+        "y1": 74
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 70,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 45,
+       "y": 85,
+       "groups": [
+        {
+         "n": 8,
+         "label": "H⁺ lumen",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Lumen ka net proton addition.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Wahi chaar electron aakhir mein do NADPH banate hain, aur har NADPH stroma ka ek H⁺ le leta hai.",
+      "voice": "वही चार इलेक्ट्रॉन आखिर में दो एनएडीपीएच बनाते हैं, और हर एनएडीपीएच स्ट्रोमा का एक एच प्लस ले लेता है।",
+      "pins": [
+       {
+        "label": "NADPH",
+        "x": 77,
+        "y": 22
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 68.0,
+       "y": 30.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [
+       {
+        "inputs": [
+         {
+          "what": "e-",
+          "from": [
+           51.0,
+           46.0
+          ],
+          "came": "PQ se",
+          "road": []
+         },
+         {
+          "what": "H+",
+          "from": [
+           57,
+           25
+          ],
+          "came": "stroma se",
+          "road": []
+         }
+        ],
+        "at": [
+         68.0,
+         30.0
+        ],
+        "outputs": [
+         {
+          "what": "NADPH",
+          "to": [
+           77,
+           22
+          ]
+         }
+        ],
+        "label": "",
+        "ms": 4000,
+        "loop": false
+       }
+      ],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 55,
+       "y": 85,
+       "groups": [
+        {
+         "n": 4,
+         "label": "electron",
+         "colour": "gold"
+        },
+        {
+         "n": 2,
+         "label": "NADPH",
+         "colour": "green"
+        },
+        {
+         "n": 2,
+         "label": "H⁺ liye",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "NADPH formation mein stromal proton consumption ka hisaab.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh batao, stroma se kul kitne H⁺ kam hue?",
+      "voice": "तो बताओ, स्ट्रोमा से कुल कितने एच प्लस कम हुए?",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 35,
+        "x1": 85,
+        "y0": 15,
+        "y1": 35
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 57,
+       "y": 25,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Stromal proton loss ka retrieval sawaal.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NADPH ne liye.",
+      "voice": "स्ट्रोमा से कुल छह एच प्लस कम हुए: चार पीक्यू ने उठाए, और दो एनएडीपीएच ने लिए।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 40,
+        "x1": 83,
+        "y0": 20,
+        "y1": 48
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 60,
+       "y": 32,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 85,
+       "groups": [
+        {
+         "n": 4,
+         "label": "PQ",
+         "colour": "gold"
+        },
+        {
+         "n": 2,
+         "label": "NADPH",
+         "colour": "green"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Chaar aur do milkar stromal loss chhe banate hain.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Par lumen mein aath badhe aur stroma se chhe ghate; yeh ginti barabar kyun nahi hai?",
+      "voice": "पर ल्यूमेन में आठ बढ़े और स्ट्रोमा से छह घटे; यह गिनती बराबर क्यों नहीं है?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 85,
+       "groups": [
+        {
+         "n": 8,
+         "label": "lumen +",
+         "colour": "gold"
+        },
+        {
+         "n": 6,
+         "label": "stroma −",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Dono compartments ke alag net changes ka sawaal.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ginti barabar isliye nahi hai, kyunki paani ke chaar H⁺ stroma se aaye hi nahi.",
+      "voice": "गिनती बराबर इसलिए नहीं है, क्योंकि पानी के चार एच प्लस स्ट्रोमा से आए ही नहीं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 8.0,
+        "x1": 28.0,
+        "y0": 55.0,
+        "y1": 75.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 18.0,
+       "y": 65.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 6,
+      "count": {
+       "x": 28,
+       "y": 85,
+       "groups": [
+        {
+         "n": 4,
+         "label": "paani ke H⁺",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Water-derived protons ko stromal transfer se alag karta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Woh lumen ke andar hi paida hue.",
+      "voice": "वो ल्यूमेन के अंदर ही पैदा हुए।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 20,
+        "x1": 40,
+        "y0": 58,
+        "y1": 72
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 40,
+       "y": 70,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 7,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Proton release ka lumen-side location.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Isliye dekho, dhalaan dono taraf se badhti hai: andar H⁺ judte hain, aur bahar se ghat-te hain.",
+      "voice": "इसलिए देखो, ढलान दोनों तरफ से बढ़ती है: अंदर एच प्लस जुड़ते हैं, और बाहर से घटते हैं।",
+      "pins": [
+       {
+        "label": "dhalaan",
+        "x": 65,
+        "y": 52
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 48,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          18.0,
+          65.0
+         ],
+         [
+          40.0,
+          70.0
+         ]
+        ],
+        "count": 4,
+        "ms": 2500,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 85,
+       "groups": [
+        {
+         "n": 8,
+         "label": "andar +",
+         "colour": "gold"
+        },
+        {
+         "n": 6,
+         "label": "bahar −",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Dono taraf ke proton changes gradient badhate hain; pehle ka hisaab phir jodta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "title": "Gradient mein dilchaspi",
+    "key": "ATP ki kahani proton gradient se judi hai",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 enlarged local section inside the right-hand thylakoid membrane from the previous scene. Olive green membrane across middle, pale amber lumen below, teal stroma above. ATP synthase on right at x72, with amber membrane CF0, central stalk and violet six-lobed CF1 facing stroma. Preserve authentic structural architecture. Leave fluid spaces and left side clear for gradient annotations.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": 88,
+     "y": 45
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Ab ek seedha sawaal: hum is proton gradient ke peeche itna kyun pade hain?",
+      "voice": "अब एक सीधा सवाल: हम इस प्रोटॉन ग्रेडिएंट के पीछे इतना क्यों पड़े हैं?",
+      "pins": [
+       {
+        "label": "proton gradient",
+        "x": 28,
+        "y": 48
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "hook",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Hum proton gradient ke peeche isliye pade hain, kyunki ATP ki asli kahani isi mein chhupi hai.",
+      "voice": "हम प्रोटॉन ग्रेडिएंट के पीछे इसलिए पड़े हैं, क्योंकि एटीपी की असली कहानी इसी में छुपी है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 18,
+        "x1": 42,
+        "y0": 30,
+        "y1": 68
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s3",
+    "title": "Ruka aur behta paani",
+    "key": "Ruka paani taakat rakhta hai; behta paani kaam karta hai",
+    "covers": [],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real hydroelectric dam from a service-side vantage. Blue-green reservoir behind concrete dam at left, an actual open outlet and descending water route toward turbine-house intake at lower right. Concrete gate at x48 y45. Real engineering scale and surroundings. Keep reservoir and descending route readable and leave clear space for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Socho, baandh ke peeche ruka paani bijli kab banata hai: jab woh ruka rahe, ya jab woh neeche bahe?",
+      "voice": "सोचो, बाँध के पीछे रुका पानी बिजली कब बनाता है: जब वो रुका रहे, या जब वो नीचे बहे?",
+      "pins": [
+       {
+        "label": "baandh = membrane",
+        "x": 48,
+        "y": 45
+       },
+       {
+        "label": "paani = H⁺",
+        "x": 40.0,
+        "y": 23.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Baandh aur paani se membrane aur proton storage ka analogy.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Baandh ka paani bijli tab banata hai jab woh neeche bahta hai.",
+      "voice": "बाँध का पानी बिजली तब बनाता है जब वो नीचे बहता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 32.0,
+       "y": 66.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "paani",
+        "points": [
+         [
+          25.0,
+          26.0
+         ],
+         [
+          25.0,
+          54.0
+         ],
+         [
+          34.0,
+          71.0
+         ],
+         [
+          61.0,
+          90.0
+         ]
+        ],
+        "count": 6,
+        "ms": 3000,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Flow se stored energy ka usable hona.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ruka hua paani sirf taakat sambhaal kar rakhta hai.",
+      "voice": "रुका हुआ पानी सिर्फ ताकत सँभाल कर रखता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 26.0,
+        "x1": 54.0,
+        "y0": 12.0,
+        "y1": 34.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 40.0,
+       "y": 23.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Stored potential energy ka everyday arth.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s4",
+    "title": "CF₀ se stroma tak",
+    "key": "CF₀ se H⁺ ka return gradient ghatata hai aur ATP banwata hai",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to the identical local ATP synthase section. Olive green membrane across middle, pale amber lumen below, teal stroma above. ATP synthase on right at x72: amber CF0 ring and subunit-a interface with authentic offset half-channel vestibules; central stalk reaches violet six-lobed CF1 at x72 y23 facing stroma. Clear sectional proton-access route at CF0, intact uninterrupted membrane on left. Leave fluid spaces clear for proton overlays, upper right clear for ATP output and left side clear for gradient annotations. Preserve the same angle and anatomical positions as the earlier local section.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "ATP synthase",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "H⁺ ke saath bhi bilkul yahi hota hai.",
+      "voice": "एच प्लस के साथ भी बिल्कुल यही होता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 35,
+        "x1": 55,
+        "y0": 58,
+        "y1": 76
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 46,
+       "y": 68,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Baandh ke paani ko H⁺ se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Jab lumen ke H⁺ wapas stroma mein bahte hain, tab dhalaan dheere-dheere kam hoti hai, aur isi se ATP banta hai.",
+      "voice": "जब ल्यूमेन के एच प्लस वापस स्ट्रोमा में बहते हैं, तब ढलान धीरे-धीरे कम होती है, और इसी से एटीपी बनता है।",
+      "pins": [
+       {
+        "label": "lumen",
+        "x": 52.0,
+        "y": 90.0
+       },
+       {
+        "label": "stroma",
+        "x": 88.0,
+        "y": 30.0
+       },
+       {
+        "label": "ATP",
+        "x": 87,
+        "y": 17
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 72,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          70.0,
+          92.0
+         ],
+         [
+          72.0,
+          81.0
+         ],
+         [
+          79.0,
+          73.0
+         ],
+         [
+          82.0,
+          61.0
+         ],
+         [
+          88.0,
+          43.0
+         ]
+        ],
+        "count": 4,
+        "ms": 4500,
+        "loop": false,
+        "to": "stroma",
+        "by": ""
+       },
+       {
+        "what": "ATP",
+        "colour": "purple",
+        "label": "",
+        "points": [
+         [
+          72,
+          23
+         ],
+         [
+          87,
+          17
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false,
+        "to": "ATP",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dhalaan ke is kam hone ko breakdown of this gradient kehte hain.",
+      "voice": "ढलान के इस कम होने को ब्रेकडाउन ऑफ़ दिस ग्रेडिएंट कहते हैं।",
+      "pins": [
+       {
+        "label": "gradient breakdown",
+        "x": 28,
+        "y": 48
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 15,
+        "x1": 42,
+        "y0": 30,
+        "y1": 70
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Breakdown yaani tootna, ghatte-ghatte mit jaana.",
+      "voice": "ब्रेकडाउन यानी टूटना, घटते-घटते मिट जाना।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 15,
+        "x1": 42,
+        "y0": 40,
+        "y1": 56
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 28,
+       "y": 48,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Breakdown shabd ka arth gradient difference par lagata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yaad rakho, isme H⁺ nasht nahi hote; bas dono taraf ka fark ghatta hai.",
+      "voice": "याद रखो, इसमें एच प्लस नष्ट नहीं होते; बस दोनों तरफ का फर्क घटता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 44,
+        "x1": 85,
+        "y0": 30,
+        "y1": 76
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Proton destruction aur concentration difference ghatne ka antar.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Par membrane toh H⁺ ko aar-paar jaane hi nahi deti, toh yeh H⁺ bahar nikalenge kahan se?",
+      "voice": "पर मेम्ब्रेन तो एच प्लस को आर-पार जाने ही नहीं देती, तो ये एच प्लस बाहर निकलेंगे कहाँ से?",
+      "pins": [
+       {
+        "label": "membrane",
+        "x": 43.0,
+        "y": 68.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 10.0,
+        "x1": 58.0,
+        "y0": 62.0,
+        "y1": 74.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 43.0,
+       "y": 68.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Intact membrane ki proton barrier ka context.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "H⁺ bahar membrane ke ek khaas darwaze se nikalte hain, jo ATP synthase naam ki machine ke CF₀ hisse mein bana hai.",
+      "voice": "एच प्लस बाहर मेम्ब्रेन के एक खास दरवाज़े से निकलते हैं, जो एटीपी सिंथेज़ नाम की मशीन के सीएफ़ ज़ीरो हिस्से में बना है।",
+      "pins": [
+       {
+        "label": "ATP synthase",
+        "x": 72,
+        "y": 21
+       },
+       {
+        "label": "CF₀",
+        "x": 67.0,
+        "y": 71.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 73.0,
+       "y": 69.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          70.0,
+          92.0
+         ],
+         [
+          72.0,
+          81.0
+         ],
+         [
+          79.0,
+          73.0
+         ],
+         [
+          82.0,
+          61.0
+         ],
+         [
+          88.0,
+          43.0
+         ]
+        ],
+        "count": 2,
+        "ms": 4000,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yeh darwaza ek nali jaisa raasta hai, jo membrane ke is paar se us paar tak jaata hai.",
+      "voice": "यह दरवाज़ा एक नली जैसा रास्ता है, जो मेम्ब्रेन के इस पार से उस पार तक जाता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 72.0,
+        "x1": 86.0,
+        "y0": 62.5,
+        "y1": 83.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 73.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Membrane ke aar-paar faile aise raaste ko transmembrane channel kehte hain.",
+      "voice": "मेम्ब्रेन के आर-पार फैले ऐसे रास्ते को ट्रांसमेम्ब्रेन चैनल कहते हैं।",
+      "pins": [
+       {
+        "label": "transmembrane channel",
+        "x": 79.0,
+        "y": 73.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 73.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Trans yaani aar-paar, aur channel yaani nali.",
+      "voice": "ट्रांस यानी आर-पार, और चैनल यानी नली।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 72.0,
+        "x1": 86.0,
+        "y0": 62.5,
+        "y1": 83.5
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 73.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "Transmembrane channel naam ke shabdon ka arth.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dekho, is nali se H⁺ lumen se nikal kar stroma mein aate hain, aur dhalaan par neeche bahte hain.",
+      "voice": "देखो, इस नली से एच प्लस ल्यूमेन से निकल कर स्ट्रोमा में आते हैं, और ढलान पर नीचे बहते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 79.0,
+       "y": 73.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "gold",
+        "label": "",
+        "points": [
+         [
+          70.0,
+          92.0
+         ],
+         [
+          72.0,
+          81.0
+         ],
+         [
+          79.0,
+          73.0
+         ],
+         [
+          82.0,
+          61.0
+         ],
+         [
+          88.0,
+          43.0
+         ]
+        ],
+        "count": 4,
+        "ms": 4500,
+        "loop": false,
+        "to": "stroma",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "s5",
+    "title": "Wahi gate",
+    "key": "CF₀ ka raasta baandh ke gate jaisa hai",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 closer real view of the same hydroelectric dam outlet. Concrete gate at x35 y35 releases a descending water stream toward the actual turbine-house intake at x77 y73. Blue-green reservoir remains at upper left. Real penstock entrance and engineering surroundings, readable water route and clear space for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh ka gate",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Baandh mein yahi woh gate hai, jahan se paani turbine ki taraf girta hai.",
+      "voice": "बाँध में यही वो गेट है, जहाँ से पानी टर्बाइन की तरफ गिरता है।",
+      "pins": [
+       {
+        "label": "gate = CF₀",
+        "x": 25.0,
+        "y": 30.0
+       },
+       {
+        "label": "turbine",
+        "x": 74.0,
+        "y": 81.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 55,
+       "y": 55,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          26.0,
+          37.0
+         ],
+         [
+          34.0,
+          56.0
+         ],
+         [
+          53.0,
+          79.0
+         ],
+         [
+          72.0,
+          83.0
+         ]
+        ],
+        "count": 6,
+        "ms": 3000,
+        "loop": false,
+        "to": "turbine",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "CF₀ ke proton-return route ko baandh ke gate se map karta hai.",
+      "part": "recap",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   }
+  ]
+ },
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "s4 sentence 2: labels 'stroma' and 'H⁺' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s4: 9 different pins on one picture; at most 8",
+    "s5 sentence 1: labels 'turbine' and 'paani' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "s1 sentence 11: the line says a part 'judte' but nothing moves; show it on the part (acts)",
+    "s3: the photo asks for a 'models'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "s5: the photo asks for a 'toy'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "s3: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s4: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s5: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "s1 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s1 sentence 5: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "s3: the aside maps the analogy in a pin (\"baandh = membrane\")",
+    "s5: the aside maps the analogy in a pin (\"baandh = membrane\")"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "s1 sentence 11: part 'PQ' carrys here but the line does not name it (dikhaya = bola)"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": []
+  }
+ ],
+ "images": {
+  "s1": "h11-6-3e-s1.png",
+  "s2": "h11-6-3e-s2.png",
+  "s3": "h11-6-3e-s3.png",
+  "s4": "h11-6-3e-s4.png",
+  "s5": "h11-6-3e-s5.png"
+ },
+ "book_lines": [
+  {
+   "n": 1,
+   "text": "Why are we so interested in the proton gradient?",
+   "page": "141",
+   "blocks": [
+    "p0011-b0019"
+   ]
+  },
+  {
+   "n": 2,
+   "text": "This gradient is important because it is the breakdown of this gradient that leads to the synthesis of ATP.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0019",
+    "p0011-b0020",
+    "p0011-b0021"
+   ]
+  },
+  {
+   "n": 3,
+   "text": "The gradient is broken down due to the movement of protons across the membrane to the stroma through the transmembrane channel of the CF₀ of the ATP synthase.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0021",
+    "p0011-b0022"
+   ]
+  }
+ ],
+ "placement": {
+  "s1": {
+   "items": 29,
+   "moved": 15,
+   "refused": 0,
+   "missing": [
+    "label 'NADPH'"
+   ],
+   "parts": {
+    "pq": {
+     "inside": [
+      [
+       36.0,
+       46.0
+      ],
+      [
+       38.5,
+       47.0
+      ],
+      [
+       37.0,
+       51.0
+      ]
+     ],
+     "outside": [
+      [
+       33.0,
+       47.0
+      ],
+      [
+       41.0,
+       48.0
+      ],
+      [
+       37.0,
+       54.5
+      ]
+     ],
+     "box": [
+      34.0,
+      42.4,
+      40.5,
+      54.3
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 7036,
+    "output_tokens": 726,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 59
+   }
+  },
+  "s2": {
+   "items": 4,
+   "moved": 0,
+   "refused": 4,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5312,
+    "output_tokens": 156,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 82
+   }
+  },
+  "s3": {
+   "items": 6,
+   "moved": 5,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5468,
+    "output_tokens": 211,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 67
+   }
+  },
+  "s4": {
+   "items": 28,
+   "moved": 17,
+   "refused": 10,
+   "missing": [],
+   "usage": {
+    "input_tokens": 7022,
+    "output_tokens": 647,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 106
+   }
+  },
+  "s5": {
+   "items": 3,
+   "moved": 3,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5259,
+    "output_tokens": 209,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 120
+   }
+  }
+ },
+ "parts": {
+  "wanted": 1,
+  "cut": 1,
+  "problems": [],
+  "stops": [],
+  "parts": {
+   "s1.pq": {
+    "area": 0.49,
+    "score": 0.967,
+    "box": [
+     33.254,
+     41.233,
+     41.328,
+     55.048
+    ],
+    "problems": [],
+    "bends": false
+   }
+  },
+  "reused": {}
+ }
+}

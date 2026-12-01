@@ -1,0 +1,90 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3a",
+ "shots": [
+  {
+   "id": "s6",
+   "image": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/img/h11-6-3a-s6.png",
+   "parts": [
+    {
+     "id": "pump",
+     "inside": [
+      [
+       47.0,
+       78.0
+      ],
+      [
+       51.0,
+       79.0
+      ],
+      [
+       61.0,
+       79.5
+      ],
+      [
+       68.5,
+       80.0
+      ],
+      [
+       68.8,
+       74.0
+      ]
+     ],
+     "outside": [
+      [
+       77.0,
+       81.0
+      ],
+      [
+       51.0,
+       88.0
+      ]
+     ],
+     "box": [
+      43.0,
+      68.5,
+      74.5,
+      89.5
+     ],
+     "moves": true,
+     "molecule": false
+    },
+    {
+     "id": "meter",
+     "inside": [
+      [
+       91.5,
+       68.0
+      ],
+      [
+       90.0,
+       72.0
+      ],
+      [
+       93.0,
+       73.5
+      ]
+     ],
+     "outside": [
+      [
+       87.5,
+       65.0
+      ],
+      [
+       95.5,
+       79.0
+      ]
+     ],
+     "box": [
+      87.6,
+      64.5,
+      95.2,
+      77.8
+     ],
+     "moves": true,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

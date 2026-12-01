@@ -1,0 +1,208 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d",
+ "shots": [
+  {
+   "id": "fnr",
+   "image": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/img/h11-6-3d-fnr.png",
+   "parts": [
+    {
+     "id": "fnr_site",
+     "inside": [
+      [
+       65.0,
+       23.0
+      ],
+      [
+       68.0,
+       30.0
+      ],
+      [
+       65.0,
+       37.0
+      ],
+      [
+       59.0,
+       37.0
+      ]
+     ],
+     "outside": [
+      [
+       63.0,
+       42.0
+      ]
+     ],
+     "box": [
+      56.6,
+      18.5,
+      71.3,
+      41.2
+     ],
+     "moves": true,
+     "molecule": false
+    },
+    {
+     "id": "pq",
+     "inside": [
+      [
+       19.1,
+       43.5
+      ],
+      [
+       19.5,
+       48.5
+      ],
+      [
+       18.6,
+       52.3
+      ],
+      [
+       16.6,
+       53.9
+      ]
+     ],
+     "outside": [
+      [
+       17.0,
+       45.0
+      ],
+      [
+       20.7,
+       49.0
+      ]
+     ],
+     "box": [
+      15.4,
+      39.7,
+      20.9,
+      55.5
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  },
+  {
+   "id": "three_causes",
+   "image": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/img/h11-6-3d-three_causes.png",
+   "parts": [
+    {
+     "id": "pq",
+     "inside": [
+      [
+       25.2,
+       49.9
+      ],
+      [
+       29.0,
+       50.5
+      ],
+      [
+       33.4,
+       50.4
+      ],
+      [
+       35.9,
+       50.5
+      ]
+     ],
+     "outside": [
+      [
+       25.5,
+       45.0
+      ],
+      [
+       29.0,
+       54.5
+      ],
+      [
+       37.0,
+       52.0
+      ]
+     ],
+     "box": [
+      22.9,
+      45.6,
+      37.2,
+      54.4
+     ],
+     "moves": true,
+     "molecule": false
+    },
+    {
+     "id": "fnr",
+     "inside": [
+      [
+       82.6,
+       26.4
+      ],
+      [
+       85.0,
+       34.4
+      ],
+      [
+       90.4,
+       22.6
+      ],
+      [
+       93.3,
+       30.5
+      ]
+     ],
+     "outside": [
+      [
+       79.0,
+       34.8
+      ],
+      [
+       88.0,
+       42.3
+      ]
+     ],
+     "box": [
+      79.1,
+      17.4,
+      96.4,
+      40.8
+     ],
+     "moves": true,
+     "molecule": true
+    },
+    {
+     "id": "teeno_kaam",
+     "inside": [
+      [
+       15.5,
+       49.0
+      ],
+      [
+       25.5,
+       50.0
+      ],
+      [
+       42.0,
+       48.0
+      ],
+      [
+       66.5,
+       46.0
+      ],
+      [
+       88.0,
+       27.0
+      ]
+     ],
+     "outside": [],
+     "box": [
+      0.2,
+      17.4,
+      99.4,
+      88.1
+     ],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

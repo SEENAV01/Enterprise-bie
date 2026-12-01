@@ -1,0 +1,55 @@
+[
+ {
+  "picture": "s4",
+  "parts": [
+   {
+    "id": "pq_carrier",
+    "name": "Khaas carrier",
+    "looks": "Ochre compact plastoquinone ball-and-stick group x26 y49, fully visible within deep-teal membrane.",
+    "box": [
+     18.72,
+     45.909,
+     30.203,
+     56.429
+    ],
+    "area": 0.25,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 9,
+      "do": "carry",
+      "toward": [
+       35.0,
+       72.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pc_carrier",
+    "name": "Electron carriers",
+    "looks": "Turquoise authentic compact plastocyanin copper protein x41 y61 on lumen side, fully exposed between rust cytochrome b6f and blue PS I.",
+    "box": [
+     38.397,
+     57.917,
+     47.488,
+     73.007
+    ],
+    "area": 0.61,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 6,
+      "do": "carry",
+      "toward": [
+       46.8,
+       63.0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

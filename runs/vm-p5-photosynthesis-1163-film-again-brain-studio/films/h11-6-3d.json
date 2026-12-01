@@ -1,0 +1,2455 @@
+{
+ "film": {
+  "title": "Electron transport proton gradient kaise banata hai?",
+  "look": "Ek hi thylakoid ki structural-biology duniya: membrane sage-green, lumen pale teal neeche, stroma ivory upar; PS II olive left, PQ amber left-middle, cytochrome b6f slate-blue, PC copper, PS I forest-green middle-right, Fd rust-red aur FNR violet right; electron gold aur H+ blue; har tasveer mein yahi rang aur disha.",
+  "shots": [
+   {
+    "id": "fnr",
+    "title": "Teesra kaaran",
+    "key": "NADPH banne mein stroma ke H+ kharch hote hain.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cross-section of thylakoid membrane, sage-green bilayer horizontal, ivory stroma above and pale teal lumen below. Forest-green PS I at left with stromal acceptor exposed; rust-red ferredoxin centrally between PS I and violet FNR at right on stromal membrane surface. FNR has accurate folded flavoprotein domains and an exposed catalytic cleft, opaque and unobstructed with room for domain movement. Far left amber plastoquinone with compact quinone head and isoprenoid tail beside slate-blue cytochrome b6f. Leave compartment spaces and catalytic approach clear for animation. Right third remains clear for figure overlay. No embedded text or free ions.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "fnr_site",
+       "name": "FNR",
+       "looks": "Violet folded catalytic domains at right on stromal surface, exposed cleft fully visible."
+      },
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Amber quinone head and attached isoprenoid tail at far-left bilayer, fully visible."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Stroma side",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 460\"><defs><linearGradient id=\"bg\" x2=\"0\" y2=\"1\"><stop stop-color=\"#f5f1df\"/><stop offset=\"1\" stop-color=\"#b9dcd5\"/></linearGradient></defs><rect width=\"640\" height=\"460\" rx=\"18\" fill=\"url(#bg)\"/><rect id=\"membrane\" x=\"20\" y=\"190\" width=\"600\" height=\"115\" rx=\"24\" fill=\"#95ae8a\"/><path d=\"M25 200H615M25 295H615\" stroke=\"#607b58\" stroke-width=\"4\"/><text x=\"25\" y=\"32\" font-size=\"18\">Stroma</text><text x=\"25\" y=\"420\" font-size=\"18\">Lumen</text><text x=\"22\" y=\"282\" font-size=\"12\">Thylakoid membrane</text><ellipse id=\"psii\" cx=\"85\" cy=\"240\" rx=\"28\" ry=\"52\" fill=\"#788247\"/><text x=\"65\" y=\"245\" font-size=\"15\">PS II</text><circle id=\"a2\" cx=\"85\" cy=\"156\" r=\"12\" fill=\"#788247\"/><text x=\"28\" y=\"131\" font-size=\"12\">Electron acceptor</text><ellipse id=\"pq\" cx=\"162\" cy=\"232\" rx=\"20\" ry=\"13\" fill=\"#c39432\"/><text x=\"151\" y=\"267\" font-size=\"14\">PQ</text><rect id=\"b6f\" x=\"210\" y=\"190\" width=\"45\" height=\"108\" rx=\"18\" fill=\"#637c93\"/><text x=\"194\" y=\"328\" font-size=\"12\">Cytochrome b6f</text><ellipse id=\"pc\" cx=\"298\" cy=\"341\" rx=\"18\" ry=\"12\" fill=\"#b77c57\"/><text x=\"287\" y=\"370\" font-size=\"14\">PC</text><ellipse id=\"psi\" cx=\"360\" cy=\"240\" rx=\"29\" ry=\"53\" fill=\"#2f664b\"/><text x=\"342\" y=\"245\" font-size=\"15\" fill=\"white\">PS I</text><circle id=\"acceptor\" cx=\"360\" cy=\"155\" r=\"13\" fill=\"#718568\"/><text x=\"313\" y=\"130\" font-size=\"12\">PS I acceptor</text><ellipse id=\"fd\" cx=\"420\" cy=\"111\" rx=\"17\" ry=\"12\" fill=\"#a85437\"/><text x=\"410\" y=\"89\" font-size=\"14\">Fd</text><path id=\"fnr\" d=\"M460 143Q440 110 469 99Q487 87 503 108Q530 96 539 121Q545 151 516 160Q480 167 460 143Z\" fill=\"#8b70a8\"/><text x=\"437\" y=\"66\" font-size=\"13\">NADP reductase = FNR</text><path id=\"atp\" d=\"M558 191V149H548V130H592V149H579V191Z\" fill=\"#9471b0\"/><text x=\"536\" y=\"114\" font-size=\"11\">ATP synthase</text><path d=\"M85 187V169M98 160L143 218M181 231H209M255 291L281 332M316 335L343 291M360 187V169M373 148L404 119M438 114L459 126\" stroke=\"#d1a62a\" stroke-width=\"3\" fill=\"none\"/><path d=\"M151 176V323M228 317V370M481 82V99\" stroke=\"#3c85c3\" stroke-width=\"3\" fill=\"none\"/><text x=\"32\" y=\"395\" font-size=\"12\">H2O → O2 + H+</text><text x=\"440\" y=\"38\" font-size=\"12\">NADP+ → NADPH + H+</text><path id=\"gradient\" d=\"M582 377H618L600 64Z\" fill=\"#508db8\"/><text id=\"high\" x=\"566\" y=\"404\" font-size=\"14\">High</text><text id=\"low\" x=\"580\" y=\"55\" font-size=\"14\">Low</text><text x=\"305\" y=\"451\" font-size=\"13\">Electrochemical Potential Gradient</text><circle cx=\"34\" cy=\"55\" r=\"4\" fill=\"#d1a62a\"/><text x=\"44\" y=\"60\" font-size=\"12\">e−</text><circle cx=\"90\" cy=\"55\" r=\"4\" fill=\"#3c85c3\"/><text x=\"100\" y=\"60\" font-size=\"12\">H+</text></svg>",
+     "title": "Figure 11.7"
+    },
+    "sentences": [
+     {
+      "roman": "Ab teesri jagah chalo, electron ke safar ke bilkul aakhir mein.",
+      "voice": "अब तीसरी जगह चलो, इलेक्ट्रॉन के सफर के बिल्कुल आखिर में।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 64.0,
+       "y": 31.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electron transport ke antim hisse par dhyaan laata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yaad karo, NADP⁺ electron lekar NADPH banta hai, aur electron lene ko hi reduction kehte hain.",
+      "voice": "याद करो, एनएडीपी प्लस इलेक्ट्रॉन लेकर एनएडीपीएच बनता है, और इलेक्ट्रॉन लेने को ही रिडक्शन कहते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 64.0,
+       "y": 31.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "electron",
+        "points": [
+         [
+          54.0,
+          31.0
+         ],
+         [
+          62.0,
+          34.0
+         ]
+        ],
+        "count": 2,
+        "ms": 1600,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Reduction ka matlab electron lena recall karta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Is reduction ko karaane wala enzyme NADP reductase hai, jo figure mein FNR likha hai.",
+      "voice": "इस रिडक्शन को कराने वाला एंज़ाइम एनएडीपी रिडक्टेज़ है, जो फिगर में एफएनआर लिखा है।",
+      "pins": [
+       {
+        "label": "NADP reductase = FNR",
+        "x": 66.0,
+        "y": 29.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 64.0,
+       "y": 31.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fnr_site",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "FNR aur NADP reductase ko ek enzyme ke naam batata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yeh enzyme membrane ki stroma wali taraf, yaani stroma side par, baitha hai.",
+      "voice": "यह एंज़ाइम मेम्ब्रेन की स्ट्रोमा वाली तरफ, यानी स्ट्रोमा साइड पर, बैठा है।",
+      "pins": [
+       {
+        "label": "Stroma",
+        "x": 46,
+        "y": 13
+       },
+       {
+        "label": "Membrane",
+        "x": 75.0,
+        "y": 48.0
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 58.0,
+        "x1": 70.0,
+        "y0": 23.0,
+        "y1": 39.0
+       }
+      ],
+      "focus": [
+       "fnr",
+       "membrane"
+      ],
+      "zoom": {
+       "x": 64.0,
+       "y": 34.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Electron toh PS I ke acceptor se Fd ke raaste is enzyme tak pahunch jaate hain.",
+      "voice": "इलेक्ट्रॉन तो पीएस वन के एक्सेप्टर से एफडी के रास्ते इस एंज़ाइम तक पहुँच जाते हैं।",
+      "pins": [
+       {
+        "label": "PS I acceptor",
+        "x": 44.0,
+        "y": 26.0
+       },
+       {
+        "label": "Fd",
+        "x": 54.0,
+        "y": 31.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "psi",
+       "acceptor",
+       "fd",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 41,
+       "y": 35,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "e-",
+        "colour": "gold",
+        "label": "Electron",
+        "points": [
+         [
+          44.0,
+          26.0
+         ],
+         [
+          54.0,
+          31.0
+         ],
+         [
+          62.0,
+          34.0
+         ]
+        ],
+        "count": 2,
+        "ms": 2600,
+        "loop": false,
+        "to": "enzyme",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "Fd ka electron-transfer raasta jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Par NADP⁺ ko NADPH banne ke liye sirf electron kaafi nahi.",
+      "voice": "पर एनएडीपी प्लस को एनएडीपीएच बनने के लिए सिर्फ इलेक्ट्रॉन काफी नहीं।",
+      "pins": [
+       {
+        "label": "NADP+",
+        "x": 53,
+        "y": 18
+       },
+       {
+        "label": "NADPH",
+        "x": 63,
+        "y": 18
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 64.0,
+       "y": 31.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Saath mein H⁺ bhi chahiye.",
+      "voice": "साथ में एच प्लस भी चाहिए।",
+      "pins": [
+       {
+        "label": "H+",
+        "x": 53,
+        "y": 28
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 59.0,
+       "y": 18.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       2
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh NADPH banne ke liye yeh H⁺ kahan se aate hain?",
+      "voice": "तो एनएडीपीएच बनने के लिए ये एच प्लस कहाँ से आते हैं?",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 59.0,
+       "y": 18.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "NADPH banne ke liye H⁺ stroma se hi aate hain, kyunki enzyme stroma ki taraf baitha hai.",
+      "voice": "एनएडीपीएच बनने के लिए एच प्लस स्ट्रोमा से ही आते हैं, क्योंकि एंज़ाइम स्ट्रोमा की तरफ बैठा है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 64.0,
+       "y": 31.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H+",
+        "points": [
+         [
+          59.0,
+          18.0
+         ],
+         [
+          64.0,
+          31.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false,
+        "to": "enzyme",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       1,
+       3
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Matlab dekho, NADPH ke har molecule ke saath stroma ka ek aur H⁺ kam ho jaata hai.",
+      "voice": "मतलब देखो, एनएडीपीएच के हर मॉलिक्यूल के साथ स्ट्रोमा का एक और एच प्लस कम हो जाता है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "fnr"
+      ],
+      "zoom": {
+       "x": 64.0,
+       "y": 31.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "NADPH",
+        "colour": "purple",
+        "label": "NADPH",
+        "points": [
+         [
+          64.0,
+          31.0
+         ],
+         [
+          64.0,
+          12.0
+         ]
+        ],
+        "count": 1,
+        "ms": 2400,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 40,
+       "y": 84,
+       "groups": [
+        {
+         "n": 1,
+         "label": "H+ kam",
+         "colour": "blue"
+        },
+        {
+         "n": 1,
+         "label": "NADPH",
+         "colour": "purple"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [
+       2,
+       3
+      ],
+      "beyond": "Script net ek H+ consumption batata hai; NADPH + H+ ki aggregate notation ko alag se nahi bolta.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Socho, ek taraf PQ stroma ke H⁺ andar bhar raha hai, aur doosri taraf FNR bhi stroma ke H⁺ kharch kar raha hai.",
+      "voice": "सोचो, एक तरफ पीक्यू स्ट्रोमा के एच प्लस अंदर भर रहा है, और दूसरी तरफ एफएनआर भी स्ट्रोमा के एच प्लस खर्च कर रहा है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "pq",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 39,
+       "y": 45,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H+",
+        "points": [
+         [
+          19.0,
+          30.0
+         ],
+         [
+          19.0,
+          44.0
+         ],
+         [
+          25.0,
+          53.0
+         ],
+         [
+          25.0,
+          78.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3000,
+        "loop": false,
+        "to": "",
+        "by": "pq"
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "fnr_site",
+        "do": "grab",
+        "toward": [
+         63.0,
+         33.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "PQ uptake aur FNR consumption ko ek hi stromal pool se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dono milkar stroma ko H⁺ se aur khaali kar dete hain.",
+      "voice": "दोनों मिलकर स्ट्रोमा को एच प्लस से और खाली कर देते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 4.0,
+        "x1": 67.0,
+        "y0": -5.0,
+        "y1": 31.0
+       }
+      ],
+      "focus": [
+       "pq",
+       "fnr"
+      ],
+      "zoom": {
+       "x": 37,
+       "y": 28,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "lower_water",
+    "title": "Neeche ka paani",
+    "key": "Neeche ka paani nikaalne se fark badhta hai.",
+    "covers": [
+     0
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real concrete dam seen from the side, reservoir left, low downstream basin right. A drainage outlet takes water from the low basin farther right. Exposed banks make the downstream level visible. Leave open space above basin and along outlet for animation and labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Baandh mein yeh aisa hai jaise neeche wali taraf se paani alag se nikaal liya jaaye, taaki fark aur bada ho jaaye.",
+      "voice": "बाँध में यह ऐसा है जैसे नीचे वाली तरफ से पानी अलग से निकाल लिया जाए, ताकि फर्क और बड़ा हो जाए।",
+      "pins": [
+       {
+        "label": "Baandh = membrane",
+        "x": 34.0,
+        "y": 65.0
+       },
+       {
+        "label": "Neeche = stroma",
+        "x": 62.0,
+        "y": 77.0
+       },
+       {
+        "label": "Paani = H+",
+        "x": 70,
+        "y": 81
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 73.0,
+       "y": 78.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "drop",
+        "colour": "blue",
+        "label": "Paani",
+        "points": [
+         [
+          88.0,
+          72.0
+         ],
+         [
+          93.0,
+          78.0
+         ],
+         [
+          98.0,
+          82.0
+         ]
+        ],
+        "count": 5,
+        "ms": 2600,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Stroma se H+ removal ko neeche ke basin se paani nikaalne se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "three_causes",
+    "title": "Teeno kaam",
+    "key": "Lumen mein H+ jama, stroma mein H+ kam.",
+    "covers": [
+     0,
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 scientific cutaway of one closed flattened thylakoid sac with visible closed ends. Sage-green membrane encloses pale teal lumen below, ivory stroma outside above. Olive PS II far left with water-oxidizing site facing lumen; amber PQ and slate-blue cytochrome b6f left-middle; copper PC luminal; forest-green PS I middle-right; rust-red Fd and violet FNR stromal right. Accurate protein architecture. PQ quinone head and tail are fully visible with space along bilayer route. Violet FNR catalytic domains are opaque, exposed and unobstructed. The continuous membrane region spanning the three working locations, from PS II at left through PQ to FNR at right, is fully visible as one uninterrupted structural assembly for a coordinated highlight, with its actual protein surfaces preserved. Keep lumen and stroma clear for animation, right edge clear for pH labels. No free ions or embedded text.",
+     "svg": "",
+     "library": "",
+     "parts": [
+      {
+       "id": "pq",
+       "name": "PQ",
+       "looks": "Amber quinone head and tail at left-middle membrane, fully exposed."
+      },
+      {
+       "id": "fnr",
+       "name": "NADPH banane wala FNR",
+       "looks": "Violet folded catalytic domains on right stromal surface, cleft exposed."
+      },
+      {
+       "id": "teeno_kaam",
+       "name": "Teeno kaam",
+       "looks": "Ek continuous sage-green membrane assembly, left ke olive water-splitting region se amber carrier region hote hue right ke violet stromal enzyme tak; teen working locations ka saath highlight hone wala asli structural region."
+      }
+     ],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Chalo, ab teeno kaam ek saath jodo.",
+      "voice": "चलो, अब तीनों काम एक साथ जोड़ो।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "teeno_kaam",
+        "do": "glow",
+        "toward": [],
+        "turns": 0,
+        "rider": ""
+       }
+      ],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Teeno kaam ka continuous structural region ek saath highlight hota hai; jodo ka matlab kaaranon ko saath samajhna hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Lumen mein paani ke tootne se H⁺ badhe, aur PQ ne stroma se laakar aur H⁺ bhar diye.",
+      "voice": "ल्यूमेन में पानी के टूटने से एच प्लस बढ़े, और पीक्यू ने स्ट्रोमा से लाकर और एच प्लस भर दिए।",
+      "pins": [
+       {
+        "label": "Lumen",
+        "x": 47,
+        "y": 73
+       },
+       {
+        "label": "Stroma",
+        "x": 47,
+        "y": 19
+       },
+       {
+        "label": "Paani",
+        "x": 16,
+        "y": 59
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 11.0,
+        "x1": 21.0,
+        "y0": 61.0,
+        "y1": 71.0
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 29,
+       "y": 55,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H+",
+        "points": [
+         [
+          16.0,
+          67.0
+         ],
+         [
+          26.0,
+          69.0
+         ]
+        ],
+        "count": 3,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       },
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          29.0,
+          29.0
+         ],
+         [
+          25.5,
+          50.0
+         ],
+         [
+          42.0,
+          52.0
+         ],
+         [
+          47.0,
+          73.0
+         ]
+        ],
+        "count": 1,
+        "ms": 3200,
+        "loop": false,
+        "to": "Lumen",
+        "by": "pq"
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 1,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Paani se aaye H+ aur PQ se aaye H+ recall karta hai; unspoken electron aur oxygen nahi dikhata.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Udhar stroma mein PQ ne H⁺ uthaye, aur NADPH banne mein bhi H⁺ kharch hue.",
+      "voice": "उधर स्ट्रोमा में पीक्यू ने एच प्लस उठाए, और एनएडीपीएच बनने में भी एच प्लस खर्च हुए।",
+      "pins": [
+       {
+        "label": "PQ",
+        "x": 25.5,
+        "y": 50.0
+       },
+       {
+        "label": "NADPH",
+        "x": 78,
+        "y": 24
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 54,
+       "y": 32,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H+",
+        "points": [
+         [
+          86.0,
+          14.0
+         ],
+         [
+          87.0,
+          29.0
+         ]
+        ],
+        "count": 1,
+        "ms": 1800,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [
+       {
+        "part": "pq",
+        "do": "grab",
+        "toward": [
+         25.5,
+         50.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       },
+       {
+        "part": "fnr",
+        "do": "grab",
+        "toward": [
+         87.0,
+         29.0
+        ],
+        "turns": 0,
+        "rider": "H+"
+       }
+      ],
+      "step": 2,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       3,
+       4
+      ],
+      "beyond": "PQ uptake aur NADPH banne ka consumption saath dikhata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh chloroplast ke andar stroma mein H⁺ ghatte jaate hain, aur lumen mein jama hote jaate hain.",
+      "voice": "तो क्लोरोप्लास्ट के अंदर स्ट्रोमा में एच प्लस घटते जाते हैं, और ल्यूमेन में जमा होते जाते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 12,
+        "x1": 87,
+        "y0": 63,
+        "y1": 79
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 50,
+       "y": 49,
+       "scale": 1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "",
+        "points": [
+         [
+          24,
+          64
+         ],
+         [
+          39,
+          70
+         ],
+         [
+          47,
+          73
+         ]
+        ],
+        "count": 5,
+        "ms": 1800,
+        "loop": false,
+        "to": "lumen",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 3,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Isse thylakoid membrane ke aar-paar ek proton gradient ban jaata hai: andar bahut, bahar thode.",
+      "voice": "इससे थायलाकोइड मेम्ब्रेन के आर-पार एक प्रोटॉन ग्रेडिएंट बन जाता है: अंदर बहुत, बाहर थोड़े।",
+      "pins": [
+       {
+        "label": "Thylakoid membrane",
+        "x": 54,
+        "y": 51
+       },
+       {
+        "label": "Proton gradient",
+        "x": 89,
+        "y": 46
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 56,
+       "y": 51,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 4,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Saath mein lumen ka pH bhi kaafi gir jaata hai, aur yeh girna naapa ja sakta hai.",
+      "voice": "साथ में ल्यूमेन का पीएच भी काफी गिर जाता है, और यह गिरना नापा जा सकता है।",
+      "pins": [
+       {
+        "label": "pH",
+        "x": 83,
+        "y": 75
+       }
+      ],
+      "arrows": [
+       {
+        "points": [
+         [
+          88,
+          63
+         ],
+         [
+          88,
+          80
+         ]
+        ],
+        "label": ""
+       }
+      ],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 78,
+       "y": 71,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 5,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "pH kya hai, yeh Class 10 se yaad karo: pH batata hai ki kisi ghol mein H⁺ kitne hain.",
+      "voice": "पीएच क्या है, यह क्लास टेन से याद करो: पीएच बताता है कि किसी घोल में एच प्लस कितने हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 78,
+        "x1": 90,
+        "y0": 68,
+        "y1": 81
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 83,
+       "y": 75,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "pH aur H+ concentration ka prerequisite recall karta hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Jitne zyada H⁺, utna kam pH, aur ghol utna zyada khatta, yaani acidic.",
+      "voice": "जितने ज़्यादा एच प्लस, उतना कम पीएच, और घोल उतना ज़्यादा खट्टा, यानी एसिडिक।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 14,
+        "x1": 85,
+        "y0": 64,
+        "y1": 80
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 65,
+       "y": 73,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Zyada H+ ko kam pH aur acidity se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "lemon",
+    "title": "Nimbu ka ras",
+    "key": "H+ zyada, pH kam.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real kitchen tabletop with a freshly cut yellow lemon at left and freshly squeezed lemon juice in a small clear glass at center. Real fruit and juice at ordinary size. Leave open space around the glass for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Nimbu ka ras",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Aap jaante ho, nimbu ka ras isliye khatta hai, kyunki usme H⁺ bahut hain aur uska pH kam hai.",
+      "voice": "आप जानते हो, नींबू का रस इसलिए खट्टा है, क्योंकि उसमें एच प्लस बहुत हैं और उसका पीएच कम है।",
+      "pins": [
+       {
+        "label": "Ras = acidic ghol",
+        "x": 40.0,
+        "y": 62.0
+       },
+       {
+        "label": "H+ bahut",
+        "x": 36.0,
+        "y": 57.0
+       },
+       {
+        "label": "pH kam",
+        "x": 45.0,
+        "y": 59.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 40.0,
+       "y": 60.0,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Nimbu ka ras kam pH aur acidity ka real-life udaaharan hai.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "gradient",
+    "title": "Electrochemical dhalaan",
+    "key": "Lumen mein H+ aur positive charge zyada hain.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "cutaway",
+     "image_prompt": "16:9 return to identical closed thylakoid sac: sage-green membrane, pale teal lumen below, ivory stroma above. Olive PS II left, amber PQ and slate-blue cytochrome b6f left-middle, copper PC luminal, forest-green PS I middle-right, rust-red Fd and violet FNR stromal right. Accurate structures with surrounding compartments. Keep compartments clear for overlays and animation; intact membrane without gaps. Leave right third clear for figure overlay and lower margin clear for numerical labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Thylakoid",
+    "aside": false,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 500\"><defs><linearGradient id=\"g\" x2=\"0\" y2=\"1\"><stop stop-color=\"#faf3df\"/><stop offset=\"1\" stop-color=\"#b7ddd5\"/></linearGradient></defs><rect width=\"400\" height=\"500\" rx=\"16\" fill=\"url(#g)\"/><text x=\"18\" y=\"35\" font-size=\"18\">Stroma</text><text x=\"18\" y=\"450\" font-size=\"18\">Lumen</text><rect id=\"membrane\" x=\"15\" y=\"210\" width=\"370\" height=\"65\" rx=\"12\" fill=\"#98ad8a\"/><path d=\"M15 219H385M15 266H385\" stroke=\"#647a59\" stroke-width=\"3\"/><ellipse id=\"psii\" cx=\"45\" cy=\"240\" rx=\"17\" ry=\"36\" fill=\"#788247\"/><text x=\"24\" y=\"300\" font-size=\"12\">PS II</text><circle id=\"a2\" cx=\"45\" cy=\"180\" r=\"9\" fill=\"#788247\"/><text x=\"16\" y=\"161\" font-size=\"10\">Acceptor</text><ellipse id=\"pq\" cx=\"91\" cy=\"239\" rx=\"12\" ry=\"8\" fill=\"#c39432\"/><text x=\"79\" y=\"286\" font-size=\"12\">PQ</text><rect id=\"b6f\" x=\"119\" y=\"212\" width=\"26\" height=\"60\" rx=\"10\" fill=\"#637c93\"/><text x=\"108\" y=\"317\" font-size=\"11\">Cyt b6f</text><ellipse id=\"pc\" cx=\"167\" cy=\"292\" rx=\"12\" ry=\"8\" fill=\"#b77c57\"/><text x=\"157\" y=\"326\" font-size=\"12\">PC</text><ellipse id=\"psi\" cx=\"201\" cy=\"240\" rx=\"17\" ry=\"36\" fill=\"#2f664b\"/><text x=\"185\" y=\"300\" font-size=\"12\">PS I</text><circle id=\"acceptor\" cx=\"201\" cy=\"179\" r=\"10\" fill=\"#718568\"/><text x=\"154\" y=\"158\" font-size=\"10\">PS I acceptor</text><ellipse id=\"fd\" cx=\"235\" cy=\"143\" rx=\"11\" ry=\"8\" fill=\"#a85437\"/><text x=\"226\" y=\"123\" font-size=\"12\">Fd</text><ellipse id=\"fnr\" cx=\"272\" cy=\"180\" rx=\"20\" ry=\"14\" fill=\"#8b70a8\"/><text x=\"240\" y=\"101\" font-size=\"11\">NADP reductase</text><text x=\"260\" y=\"119\" font-size=\"12\">FNR</text><path id=\"atp\" d=\"M300 209V185H293V167H326V185H316V209Z\" fill=\"#9471b0\"/><text x=\"274\" y=\"320\" font-size=\"11\">ATP synthase</text><path d=\"M45 204V189M54 184L80 230M104 239H119M145 269L156 285M179 286L192 272M201 204V189M209 172L226 150M245 150L259 169\" fill=\"none\" stroke=\"#d0a22b\" stroke-width=\"2\"/><path d=\"M87 191V343M133 281V350M272 144V165\" stroke=\"#3c85c3\" stroke-width=\"2\" fill=\"none\"/><text x=\"18\" y=\"380\" font-size=\"11\">H2O → O2 + H+</text><text x=\"212\" y=\"65\" font-size=\"11\">NADP+ → NADPH + H+</text><path id=\"gradient\" d=\"M337 405H383L360 62Z\" fill=\"#478ab4\"/><text id=\"low\" x=\"343\" y=\"48\" font-size=\"16\">Low</text><text id=\"high\" x=\"341\" y=\"435\" font-size=\"16\">High</text><text x=\"18\" y=\"482\" font-size=\"14\">Electrochemical Potential Gradient</text><circle cx=\"20\" cy=\"78\" r=\"4\" fill=\"#d0a22b\"/><text x=\"30\" y=\"83\" font-size=\"12\">e−</text><circle cx=\"80\" cy=\"78\" r=\"4\" fill=\"#3c85c3\"/><text x=\"90\" y=\"83\" font-size=\"12\">H+</text></svg>",
+     "title": "Figure 11.7"
+    },
+    "sentences": [
+     {
+      "roman": "Aksar log sochte hain ki H⁺ badhe toh pH bhi badhega.",
+      "voice": "अक्सर लोग सोचते हैं कि एच प्लस बढ़े तो पीएच भी बढ़ेगा।",
+      "pins": [
+       {
+        "label": "H+ badhe",
+        "x": 20,
+        "y": 14
+       },
+       {
+        "label": "pH bhi badhega",
+        "x": 48,
+        "y": 14
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 35,
+       "y": 19,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "pH ki aam galatfahmi saamne laata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Par asal mein ulta hota hai: H⁺ badhe toh pH ghatta hai.",
+      "voice": "पर असल में उल्टा होता है: एच प्लस बढ़े तो पीएच घटता है।",
+      "pins": [
+       {
+        "label": "pH ghatta hai",
+        "x": 48,
+        "y": 30
+       }
+      ],
+      "arrows": [
+       {
+        "points": [
+         [
+          39,
+          9
+         ],
+         [
+          58,
+          19
+         ]
+        ],
+        "label": ""
+       },
+       {
+        "points": [
+         [
+          39,
+          19
+         ],
+         [
+          58,
+          9
+         ]
+        ],
+        "label": ""
+       }
+      ],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 38,
+        "x1": 61,
+        "y0": 25,
+        "y1": 35
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 45,
+       "y": 27,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "H+ aur pH ka ulta sambandh spasht karta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Lumen ka pH lagbhag 5 tak gir jaata hai, jabki stroma ka pH lagbhag 8 rehta hai.",
+      "voice": "ल्यूमेन का पीएच लगभग पाँच तक गिर जाता है, जबकि स्ट्रोमा का पीएच लगभग आठ रहता है।",
+      "pins": [
+       {
+        "label": "Lumen pH ≈5",
+        "x": 35,
+        "y": 74
+       },
+       {
+        "label": "Stroma pH ≈8",
+        "x": 35.0,
+        "y": 18.0
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 36,
+       "y": 54,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Lumen aur stroma ke lagbhag pH values jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "pH ka har ek number das guna fark hai.",
+      "voice": "पीएच का हर एक नंबर दस गुना फर्क है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [],
+      "zoom": {
+       "x": 35,
+       "y": 55,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 32,
+       "y": 88,
+       "groups": [
+        {
+         "n": 1,
+         "label": "1 hissa H+",
+         "colour": "blue"
+        },
+        {
+         "n": 10,
+         "label": "10 hisse H+",
+         "colour": "blue"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "pH ki logarithmic scale ka das-guna sambandh batata hai.",
+      "part": "prerequisite",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Toh teen number ke fark ka matlab hai lumen mein lagbhag hazaar guna zyada H⁺.",
+      "voice": "तो तीन नंबर के फर्क का मतलब है ल्यूमेन में लगभग हज़ार गुना ज़्यादा एच प्लस।",
+      "pins": [
+       {
+        "label": "≈1000 guna H+",
+        "x": 53,
+        "y": 76
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 16,
+        "x1": 63,
+        "y0": 64,
+        "y1": 81
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 43,
+       "y": 72,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 31,
+       "y": 88,
+       "groups": [
+        {
+         "n": 3,
+         "label": "10 × 10 × 10 = 1000",
+         "colour": "gold"
+        }
+       ],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Teen pH units ko lagbhag 1000 guna concentration se jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Ab figure ki nokdaar patti dekho; uspar High Electrochemical Potential Gradient Low likha hai.",
+      "voice": "अब फिगर की नोकदार पट्टी देखो; उस पर हाई इलेक्ट्रोकेमिकल पोटेंशियल ग्रेडिएंट लो लिखा है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "gradient",
+       "high",
+       "low"
+      ],
+      "zoom": {
+       "x": 87,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "Figure ki electrochemical-potential patti padhna sikhata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Iska mota sira lumen ki taraf High hai, aur patla sira stroma ki taraf Low.",
+      "voice": "इसका मोटा सिरा ल्यूमेन की तरफ हाई है, और पतला सिरा स्ट्रोमा की तरफ लो।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "high",
+       "low",
+       "gradient"
+      ],
+      "zoom": {
+       "x": 87,
+       "y": 50,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       5
+      ],
+      "beyond": "High aur Low ko compartments se map karta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Yahi dhalaan ki disha hai.",
+      "voice": "यही ढलान की दिशा है।",
+      "pins": [],
+      "arrows": [
+       {
+        "points": [
+         [
+          96,
+          79
+         ],
+         [
+          96,
+          23
+         ]
+        ],
+        "label": ""
+       }
+      ],
+      "effects": [],
+      "focus": [
+       "gradient"
+      ],
+      "zoom": {
+       "x": 87,
+       "y": 50,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "High se Low ki driving direction batata hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Electrochemical do hisson se bana hai: electro yaani charge ka fark, aur chemical yaani H⁺ ki ginti ka fark.",
+      "voice": "इलेक्ट्रोकेमिकल दो हिस्सों से बना है: इलेक्ट्रो यानी चार्ज का फर्क, और केमिकल यानी एच प्लस की गिनती का फर्क।",
+      "pins": [
+       {
+        "label": "Electro: charge",
+        "x": 18,
+        "y": 94
+       },
+       {
+        "label": "Chemical: H+ ginti",
+        "x": 53,
+        "y": 94
+       }
+      ],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "gradient"
+      ],
+      "zoom": {
+       "x": 44,
+       "y": 65,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Electrical aur concentration components alag karta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka positive charge bhi wahan zyada jama hai.",
+      "voice": "ल्यूमेन में एच प्लस गिनती में भी ज़्यादा हैं, और उनका पॉज़िटिव चार्ज भी वहाँ ज़्यादा जमा है।",
+      "pins": [],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 12,
+        "x1": 63,
+        "y0": 62,
+        "y1": 81
+       }
+      ],
+      "focus": [
+       "high"
+      ],
+      "zoom": {
+       "x": 40,
+       "y": 72,
+       "scale": 1.1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [
+       4
+      ],
+      "beyond": "Proton concentration ke saath electrical contribution jodta hai.",
+      "part": "concept",
+      "real_time": "",
+      "to_step": -1
+     },
+     {
+      "roman": "Dono milkar H⁺ ko bahar ki taraf dhakelte hain.",
+      "voice": "दोनों मिलकर एच प्लस को बाहर की तरफ धकेलते हैं।",
+      "pins": [],
+      "arrows": [],
+      "effects": [],
+      "focus": [
+       "gradient"
+      ],
+      "zoom": {
+       "x": 49.0,
+       "y": 46.0,
+       "scale": 1.1
+      },
+      "moves": [
+       {
+        "what": "H+",
+        "colour": "blue",
+        "label": "H+",
+        "points": [
+         [
+          49,
+          71
+         ],
+         [
+          49,
+          60
+         ]
+        ],
+        "count": 1,
+        "ms": 2200,
+        "loop": false,
+        "to": "",
+        "by": ""
+       }
+      ],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Outward driving force dikhata hai; H+ intact membrane paar nahi jaata.",
+      "part": "use",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   },
+   {
+    "id": "full_dam",
+    "title": "Bhara hua baandh",
+    "key": "Jama H+ mein ab dhalaan ki taaqat hai.",
+    "covers": [
+     1
+    ],
+    "visual": {
+     "type": "photo",
+     "image_prompt": "16:9 real concrete dam from the same side as earlier, reservoir left held at full operating height behind the wall, downstream basin much lower at right. Real water and closed spillway. Leave water surface and wall clear for labels.",
+     "svg": "",
+     "library": "",
+     "parts": [],
+     "steps": []
+    },
+    "dive": {
+     "x": -1,
+     "y": -1
+    },
+    "place": "Baandh",
+    "aside": true,
+    "split": {
+     "left": "",
+     "right": ""
+    },
+    "table": [],
+    "figure": {
+     "svg": "",
+     "title": ""
+    },
+    "sentences": [
+     {
+      "roman": "Socho, baandh ki deewaar ke peeche ab paani poori oonchai tak bhar chuka hai.",
+      "voice": "सोचो, बाँध की दीवार के पीछे अब पानी पूरी ऊँचाई तक भर चुका है।",
+      "pins": [
+       {
+        "label": "Deewaar = membrane",
+        "x": 49,
+        "y": 48
+       },
+       {
+        "label": "Paani = H+",
+        "x": 23,
+        "y": 34
+       }
+      ],
+      "arrows": [],
+      "effects": [
+       {
+        "type": "glow",
+        "x0": 5,
+        "x1": 41,
+        "y0": 30,
+        "y1": 77
+       }
+      ],
+      "focus": [],
+      "zoom": {
+       "x": 32,
+       "y": 46,
+       "scale": 1
+      },
+      "moves": [],
+      "grows": [],
+      "fuses": [],
+      "reacts": [],
+      "cycles": [],
+      "acts": [],
+      "step": 0,
+      "count": {
+       "x": 50,
+       "y": 86,
+       "groups": [],
+       "then": []
+      },
+      "teaches": [],
+      "beyond": "Jama proton gradient ko poori oonchai ke paani se jodta hai.",
+      "part": "recap",
+      "real_time": "",
+      "to_step": -1
+     }
+    ]
+   }
+  ]
+ },
+ "problems": [
+  "three_causes: part teeno_kaam not cut cleanly (the cut covers 46% of the picture, so it took the background)"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": [
+    "three_causes sentence 2: labels 'Lumen' and 'H+' are 0% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+    "three_causes sentence 1: the line says a part 'jodo' but nothing moves; show it on the part (acts)",
+    "lemon: the photo asks for a 'models'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+    "lower_water: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "full_dam: the image_prompt asks for a 'inset'; a picture shows one place, with no small picture of another place in it (BIE shows the path of places in a corner)",
+    "fnr sentence 5: e- ends at 'NADP reductase = FNR', which the line does not say; to is the place the line itself names (rule E1)",
+    "fnr sentence 9: H+ ends at 'NADP reductase = FNR', which the line does not say; to is the place the line itself names (rule E1)",
+    "fnr sentence 10: NADP+'s came is a few words (at most 40 characters) and its road 2 to 4 short place names (rule E4)",
+    "fnr sentence 10: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "fnr sentence 10: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "three_causes sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "three_causes sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "three_causes sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+    "lower_water: the aside maps the analogy in a pin (\"baandh = membrane\")",
+    "three_causes sentence 3: step 2 adds nothing to the picture; each step draws its own arrow, pin or motion on it",
+    "lemon: the aside maps the analogy in a pin (\"baandh = membrane\")",
+    "full_dam: the aside maps the analogy in a pin (\"baandh = membrane\")"
+   ]
+  },
+  {
+   "round": 2,
+   "problems": [
+    "fnr: 10 different pins on one picture; at most 8",
+    "three_causes sentence 1: part 'PQ' glows here but the line does not name it (dikhaya = bola)",
+    "three_causes sentence 1: part 'NADPH banane wala FNR' glows here but the line does not name it (dikhaya = bola)"
+   ]
+  },
+  {
+   "round": 3,
+   "problems": [
+    "three_causes sentence 1: the line says a part 'jodo' but nothing moves; show it on the part (acts)"
+   ]
+  },
+  {
+   "round": 4,
+   "problems": []
+  }
+ ],
+ "images": {
+  "fnr": "h11-6-3d-fnr.png",
+  "lower_water": "h11-6-3d-lower_water.png",
+  "three_causes": "h11-6-3d-three_causes.png",
+  "lemon": "h11-6-3d-lemon.png",
+  "gradient": "h11-6-3d-gradient.png",
+  "full_dam": "h11-6-3d-full_dam.png"
+ },
+ "book_lines": [
+  {
+   "n": 1,
+   "text": "(c) The NADP reductase enzyme is located on the stroma side of the membrane.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0011",
+    "p0011-b0012"
+   ]
+  },
+  {
+   "n": 2,
+   "text": "Along with electrons that come from the acceptor of electrons of PS I, protons are necessary for the reduction of NADP⁺ to NADPH+ H⁺.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0012",
+    "p0011-b0013",
+    "p0011-b0014"
+   ]
+  },
+  {
+   "n": 3,
+   "text": "These protons are also removed from the stroma.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0014"
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Hence, within the chloroplast, protons in the stroma decrease in number, while in the lumen there is accumulation of protons.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0015",
+    "p0011-b0016"
+   ]
+  },
+  {
+   "n": 5,
+   "text": "This creates a proton gradient across the thylakoid membrane as well as a measurable decrease in pH in the lumen.",
+   "page": "141",
+   "blocks": [
+    "p0011-b0016",
+    "p0011-b0017",
+    "p0011-b0018"
+   ]
+  }
+ ],
+ "placement": {
+  "fnr": {
+   "items": 25,
+   "moved": 21,
+   "refused": 3,
+   "missing": [],
+   "parts": {
+    "fnr_site": {
+     "inside": [
+      [
+       65.0,
+       23.0
+      ],
+      [
+       68.0,
+       30.0
+      ],
+      [
+       65.0,
+       37.0
+      ],
+      [
+       59.0,
+       37.0
+      ]
+     ],
+     "outside": [
+      [
+       63.0,
+       42.0
+      ]
+     ],
+     "box": [
+      56.6,
+      18.5,
+      71.3,
+      41.2
+     ]
+    },
+    "pq": {
+     "inside": [
+      [
+       19.1,
+       43.5
+      ],
+      [
+       19.5,
+       48.5
+      ],
+      [
+       18.6,
+       52.3
+      ],
+      [
+       16.6,
+       53.9
+      ]
+     ],
+     "outside": [
+      [
+       17.0,
+       45.0
+      ],
+      [
+       20.7,
+       49.0
+      ]
+     ],
+     "box": [
+      15.4,
+      39.7,
+      20.9,
+      55.5
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 6774,
+    "output_tokens": 737,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 99
+   }
+  },
+  "lower_water": {
+   "items": 5,
+   "moved": 4,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5460,
+    "output_tokens": 229,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 107
+   }
+  },
+  "three_causes": {
+   "items": 23,
+   "moved": 7,
+   "refused": 2,
+   "missing": [],
+   "parts": {
+    "pq": {
+     "inside": [
+      [
+       25.2,
+       49.9
+      ],
+      [
+       29.0,
+       50.5
+      ],
+      [
+       33.4,
+       50.4
+      ],
+      [
+       35.9,
+       50.5
+      ]
+     ],
+     "outside": [
+      [
+       25.5,
+       45.0
+      ],
+      [
+       29.0,
+       54.5
+      ],
+      [
+       37.0,
+       52.0
+      ]
+     ],
+     "box": [
+      22.9,
+      45.6,
+      37.2,
+      54.4
+     ]
+    },
+    "fnr": {
+     "inside": [
+      [
+       82.6,
+       26.4
+      ],
+      [
+       85.0,
+       34.4
+      ],
+      [
+       90.4,
+       22.6
+      ],
+      [
+       93.3,
+       30.5
+      ]
+     ],
+     "outside": [
+      [
+       79.0,
+       34.8
+      ],
+      [
+       88.0,
+       42.3
+      ]
+     ],
+     "box": [
+      79.1,
+      17.4,
+      96.4,
+      40.8
+     ]
+    },
+    "teeno_kaam": {
+     "inside": [
+      [
+       15.5,
+       49.0
+      ],
+      [
+       25.5,
+       50.0
+      ],
+      [
+       42.0,
+       48.0
+      ],
+      [
+       66.5,
+       46.0
+      ],
+      [
+       88.0,
+       27.0
+      ]
+     ],
+     "outside": [],
+     "box": [
+      0.2,
+      17.4,
+      99.4,
+      88.1
+     ]
+    }
+   },
+   "usage": {
+    "input_tokens": 6955,
+    "output_tokens": 747,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 39
+   }
+  },
+  "lemon": {
+   "items": 4,
+   "moved": 4,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5351,
+    "output_tokens": 123,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 28
+   }
+  },
+  "gradient": {
+   "items": 21,
+   "moved": 2,
+   "refused": 0,
+   "missing": [
+    "label 'H+ badhe'",
+    "label 'pH bhi badhega'",
+    "label 'pH ghatta hai'",
+    "arrow",
+    "arrow",
+    "centre of the glowing part this sentence talks about",
+    "camera target: the part this sentence talks about",
+    "camera target: the part this sentence talks about",
+    "arrow",
+    "camera target: the part this sentence talks about",
+    "label 'Electro: charge'",
+    "label 'Chemical: H+ ginti'",
+    "path of the moving H+"
+   ],
+   "usage": {
+    "input_tokens": 6387,
+    "output_tokens": 572,
+    "cached_input_tokens": 2560,
+    "reasoning_tokens": 133
+   }
+  },
+  "full_dam": {
+   "items": 3,
+   "moved": 0,
+   "refused": 0,
+   "missing": [],
+   "usage": {
+    "input_tokens": 5259,
+    "output_tokens": 77,
+    "cached_input_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  }
+ },
+ "parts": {
+  "wanted": 5,
+  "cut": 4,
+  "problems": [
+   "three_causes: part teeno_kaam not cut cleanly (the cut covers 46% of the picture, so it took the background)"
+  ],
+  "stops": [],
+  "parts": {
+   "fnr.fnr_site": {
+    "area": 2.14,
+    "score": 0.967,
+    "box": [
+     55.742,
+     17.747,
+     72.01,
+     41.552
+    ],
+    "problems": [],
+    "bends": true
+   },
+   "fnr.pq": {
+    "area": 0.28,
+    "score": 0.852,
+    "box": [
+     14.294,
+     38.895,
+     21.95,
+     56.429
+    ],
+    "problems": []
+   },
+   "three_causes.teeno_kaam": {
+    "area": 46.45,
+    "score": 0.897,
+    "box": null,
+    "problems": [
+     "the cut covers 46% of the picture, so it took the background"
+    ]
+   },
+   "three_causes.fnr": {
+    "area": 2.73,
+    "score": 0.959,
+    "box": [
+     78.23,
+     16.578,
+     97.189,
+     41.445
+    ],
+    "problems": [],
+    "bends": true
+   },
+   "three_causes.pq": {
+    "area": 0.37,
+    "score": 0.923,
+    "box": [
+     21.95,
+     44.633,
+     38.098,
+     55.473
+    ],
+    "problems": [],
+    "bends": true
+   }
+  },
+  "reused": {}
+ }
+}

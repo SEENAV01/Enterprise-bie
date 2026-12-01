@@ -1,0 +1,267 @@
+[
+ {
+  "picture": "s1",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "proton pump",
+    "looks": "Moss-green membrane electron-transfer assembly at 23,55.",
+    "box": [
+     12.679,
+     38.576,
+     29.545,
+     76.302
+    ],
+    "area": 4.02,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 5,
+      "do": "carry",
+      "toward": [
+       21.0,
+       77.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Copper compact plastoquinone group at 30,55.",
+    "box": [
+     27.392,
+     49.628,
+     36.244,
+     67.906
+    ],
+    "area": 0.85,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 7,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "machine",
+    "name": "ATP synthase",
+    "looks": "Exposed violet catalytic lobe at 75,32.",
+    "box": [
+     62.799,
+     11.158,
+     85.586,
+     42.614
+    ],
+    "area": 4.55,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 10,
+      "do": "squeeze",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s2",
+  "parts": [
+   {
+    "id": "turbine",
+    "name": "turbine",
+    "looks": "Violet real turbine wheel at 78,67.",
+    "box": [
+     37.081,
+     62.274,
+     55.562,
+     85.122
+    ],
+    "area": 2.47,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s4",
+  "parts": [
+   {
+    "id": "cf_one",
+    "name": "CF₁",
+    "looks": "Violet catalytic lobe at 75,49.",
+    "box": [
+     60.526,
+     8.82,
+     93.481,
+     56.217
+    ],
+    "area": 10.12,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 2,
+      "do": "open",
+      "toward": [
+       77.0,
+       33.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fnr",
+    "name": "FNR",
+    "looks": "Coral globular protein at 34,61.",
+    "box": [
+     13.577,
+     43.677,
+     33.911,
+     74.389
+    ],
+    "area": 3.76,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 3,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "enzyme",
+    "name": "enzyme",
+    "looks": "Moss-green stromal enzyme at 49,29.",
+    "box": [
+     29.545,
+     0.319,
+     57.596,
+     47.078
+    ],
+    "area": 7.71,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 10,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s5",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Copper compact plastoquinone group at 30,56.",
+    "box": [
+     26.435,
+     52.391,
+     34.928,
+     69.182
+    ],
+    "area": 0.62,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 3,
+      "do": "carry",
+      "toward": [
+       30.5,
+       72.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "catalytic",
+    "name": "CF₁",
+    "looks": "Violet exposed catalytic lobe at 81,32.",
+    "box": [
+     64.952,
+     16.366,
+     90.251,
+     57.279
+    ],
+    "area": 5.09,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 8,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "synthase",
+    "name": "ATP synthase",
+    "looks": "Teal central stalk at 77,46.",
+    "box": [
+     73.744,
+     31.243,
+     80.443,
+     56.961
+    ],
+    "area": 0.66,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 11,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s6",
+  "parts": [
+   {
+    "id": "turbine",
+    "name": "turbine",
+    "looks": "Violet real turbine wheel at 78,67.",
+    "box": [
+     66.986,
+     53.56,
+     76.734,
+     72.476
+    ],
+    "area": 0.86,
+    "cut": true,
+    "moves": "turns (facing)",
+    "does": [
+     {
+      "line": 1,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]

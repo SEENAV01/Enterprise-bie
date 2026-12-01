@@ -1,0 +1,95 @@
+{
+ "shots": [
+  {
+   "id": "s3",
+   "layers": [
+    {
+     "id": "cf1_lobe",
+     "box": [
+      36.483,
+      4.463,
+      57.715,
+      49.097
+     ],
+     "centre": [
+      47.41,
+      27.16
+     ],
+     "area": 5.52,
+     "score": 0.954,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3f/s3-cf1_lobe.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.74
+  },
+  {
+   "id": "s5",
+   "layers": [
+    {
+     "id": "rotor",
+     "box": [
+      36.304,
+      38.151,
+      57.297,
+      97.343
+     ],
+     "centre": [
+      46.77,
+      74.87
+     ],
+     "area": 6.68,
+     "score": 0.901,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3f/s5-rotor.png"
+    },
+    {
+     "id": "head",
+     "box": [
+      40.61,
+      7.12,
+      58.792,
+      50.691
+     ],
+     "centre": [
+      49.87,
+      28.6
+     ],
+     "area": 4.45,
+     "score": 0.968,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3f/s5-head.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.57
+  },
+  {
+   "id": "s6",
+   "layers": [
+    {
+     "id": "turbine",
+     "box": [
+      30.203,
+      30.925,
+      47.548,
+      76.833
+     ],
+     "centre": [
+      38.96,
+      52.15
+     ],
+     "area": 4.63,
+     "score": 0.855,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3f/s6-turbine.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.29
+  }
+ ],
+ "error": null,
+ "load_s": 3.5
+}

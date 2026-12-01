@@ -1,0 +1,47 @@
+{
+ "shots": [
+  {
+   "id": "s6",
+   "layers": [
+    {
+     "id": "pump",
+     "box": [
+      42.285,
+      67.694,
+      73.684,
+      90.329
+     ],
+     "centre": [
+      58.19,
+      79.43
+     ],
+     "area": 3.07,
+     "score": 0.847,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3a/s6-pump.png"
+    },
+    {
+     "id": "meter",
+     "box": [
+      87.022,
+      63.443,
+      96.172,
+      78.427
+     ],
+     "centre": [
+      91.54,
+      70.94
+     ],
+     "area": 0.69,
+     "score": 0.952,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3a/s6-meter.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3a/s6-plate.png",
+   "seconds": 3.37
+  }
+ ],
+ "error": null,
+ "load_s": 3.8
+}

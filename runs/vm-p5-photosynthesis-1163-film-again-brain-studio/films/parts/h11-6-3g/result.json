@@ -1,0 +1,228 @@
+{
+ "shots": [
+  {
+   "id": "s1",
+   "layers": [
+    {
+     "id": "machine",
+     "box": [
+      62.799,
+      11.158,
+      85.586,
+      42.614
+     ],
+     "centre": [
+      74.13,
+      26.37
+     ],
+     "area": 4.55,
+     "score": 0.937,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s1-machine.png"
+    },
+    {
+     "id": "pump",
+     "box": [
+      12.679,
+      38.576,
+      29.545,
+      76.302
+     ],
+     "centre": [
+      20.92,
+      57.32
+     ],
+     "area": 4.02,
+     "score": 0.937,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s1-pump.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      27.392,
+      49.628,
+      36.244,
+      67.906
+     ],
+     "centre": [
+      31.78,
+      58.62
+     ],
+     "area": 0.85,
+     "score": 0.957,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s1-pq.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 3.25
+  },
+  {
+   "id": "s2",
+   "layers": [
+    {
+     "id": "turbine",
+     "box": [
+      37.081,
+      62.274,
+      55.562,
+      85.122
+     ],
+     "centre": [
+      46.63,
+      74.44
+     ],
+     "area": 2.47,
+     "score": 0.909,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s2-turbine.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 4.38
+  },
+  {
+   "id": "s4",
+   "layers": [
+    {
+     "id": "cf_one",
+     "box": [
+      60.526,
+      8.82,
+      93.481,
+      56.217
+     ],
+     "centre": [
+      76.89,
+      33.04
+     ],
+     "area": 10.12,
+     "score": 0.939,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s4-cf_one.png"
+    },
+    {
+     "id": "enzyme",
+     "box": [
+      29.545,
+      0.319,
+      57.596,
+      47.078
+     ],
+     "centre": [
+      43.52,
+      23.53
+     ],
+     "area": 7.71,
+     "score": 0.954,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s4-enzyme.png"
+    },
+    {
+     "id": "fnr",
+     "box": [
+      13.577,
+      43.677,
+      33.911,
+      74.389
+     ],
+     "centre": [
+      23.69,
+      60.05
+     ],
+     "area": 3.76,
+     "score": 0.949,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s4-fnr.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s4-plate.png",
+   "seconds": 4.19
+  },
+  {
+   "id": "s5",
+   "layers": [
+    {
+     "id": "catalytic",
+     "box": [
+      64.952,
+      16.366,
+      90.251,
+      57.279
+     ],
+     "centre": [
+      77.78,
+      32.95
+     ],
+     "area": 5.09,
+     "score": 0.941,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s5-catalytic.png"
+    },
+    {
+     "id": "synthase",
+     "box": [
+      73.744,
+      31.243,
+      80.443,
+      56.961
+     ],
+     "centre": [
+      77.24,
+      46.02
+     ],
+     "area": 0.66,
+     "score": 0.944,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s5-synthase.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      26.435,
+      52.391,
+      34.928,
+      69.182
+     ],
+     "centre": [
+      30.64,
+      60.69
+     ],
+     "area": 0.62,
+     "score": 0.94,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s5-pq.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 3.02
+  },
+  {
+   "id": "s6",
+   "layers": [
+    {
+     "id": "turbine",
+     "box": [
+      66.986,
+      53.56,
+      76.734,
+      72.476
+     ],
+     "centre": [
+      71.94,
+      63.76
+     ],
+     "area": 0.86,
+     "score": 0.866,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3g/s6-turbine.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.35
+  }
+ ],
+ "error": null,
+ "load_s": 4.4
+}

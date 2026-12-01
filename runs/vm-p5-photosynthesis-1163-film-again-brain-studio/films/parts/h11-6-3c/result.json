@@ -1,0 +1,153 @@
+{
+ "shots": [
+  {
+   "id": "pq_transfer",
+   "layers": [
+    {
+     "id": "b6f",
+     "box": [
+      61.423,
+      7.545,
+      98.744,
+      86.929
+     ],
+     "centre": [
+      81.37,
+      46.19
+     ],
+     "area": 20.01,
+     "score": 0.93,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/pq_transfer-b6f.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      26.435,
+      41.764,
+      60.825,
+      64.081
+     ],
+     "centre": [
+      40.27,
+      54.39
+     ],
+     "area": 1.86,
+     "score": 0.807,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/pq_transfer-pq.png"
+    },
+    {
+     "id": "acceptor",
+     "box": [
+      9.629,
+      21.892,
+      23.684,
+      39.851
+     ],
+     "centre": [
+      16.11,
+      30.82
+     ],
+     "area": 0.7,
+     "score": 0.836,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/pq_transfer-acceptor.png"
+    },
+    {
+     "id": "bound_h",
+     "box": [
+      30.562,
+      71.201,
+      37.62,
+      82.359
+     ],
+     "centre": [
+      34.06,
+      76.76
+     ],
+     "area": 0.36,
+     "score": 0.979,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/pq_transfer-bound_h.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/pq_transfer-plate.png",
+   "seconds": 4.1
+  },
+  {
+   "id": "boat",
+   "layers": [
+    {
+     "id": "naav",
+     "box": [
+      20.455,
+      43.571,
+      68.002,
+      58.13
+     ],
+     "centre": [
+      44.31,
+      51.38
+     ],
+     "area": 3.34,
+     "score": 0.895,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/boat-naav.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.27
+  },
+  {
+   "id": "net_effect",
+   "layers": [
+    {
+     "id": "pq",
+     "box": [
+      30.861,
+      43.252,
+      50.299,
+      59.936
+     ],
+     "centre": [
+      38.83,
+      52.18
+     ],
+     "area": 0.63,
+     "score": 0.831,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/net_effect-pq.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.11
+  },
+  {
+   "id": "pump",
+   "layers": [
+    {
+     "id": "pump",
+     "box": [
+      15.849,
+      27.63,
+      41.148,
+      69.501
+     ],
+     "centre": [
+      29.27,
+      50.62
+     ],
+     "area": 2.37,
+     "score": 0.807,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3c/pump-pump.png"
+    }
+   ],
+   "plate": null,
+   "seconds": 2.18
+  }
+ ],
+ "error": null,
+ "load_s": 3.4
+}

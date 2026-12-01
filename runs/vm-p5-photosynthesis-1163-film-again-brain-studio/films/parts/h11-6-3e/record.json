@@ -1,0 +1,36 @@
+[
+ {
+  "picture": "s1",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Opaque ochre compact quinone group in the central membrane, fully visible.",
+    "box": [
+     33.254,
+     41.233,
+     41.328,
+     55.048
+    ],
+    "area": 0.49,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 3,
+      "do": "grab",
+      "toward": [
+       37.3,
+       45.0
+      ]
+     },
+     {
+      "line": 3,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   }
+  ]
+ }
+]

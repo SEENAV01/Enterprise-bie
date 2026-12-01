@@ -1,0 +1,219 @@
+[
+ {
+  "picture": "pq_transfer",
+  "parts": [
+   {
+    "id": "acceptor",
+    "name": "primary acceptor",
+    "looks": "Exposed stromal redox cofactor at 20,32 beside teal PS II.",
+    "box": [
+     9.629,
+     21.892,
+     23.684,
+     39.851
+    ],
+    "area": 0.7,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "carry",
+      "toward": [
+       24.0,
+       37.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Baingani compact ball-and-stick plastoquinone at 39,40 within bilayer.",
+    "box": [
+     26.435,
+     41.764,
+     60.825,
+     64.081
+    ],
+    "area": 1.86,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 3,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 4,
+      "do": "grab",
+      "toward": [
+       33.9,
+       41.2
+      ]
+     },
+     {
+      "line": 5,
+      "do": "carry",
+      "toward": [
+       34.1,
+       83.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b6f",
+    "name": "Cytochrome B6f",
+    "looks": "Peela authentic electron-accepting cofactor-bearing domain of cytochrome B6f at 80,51, fully exposed beside donor position 74,58.",
+    "box": [
+     61.423,
+     7.545,
+     98.744,
+     86.929
+    ],
+    "area": 20.01,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 6,
+      "do": "carry",
+      "toward": [
+       73.0,
+       86.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bound_h",
+    "name": "saath wala H⁺",
+    "looks": "PQ ke lumen-facing proton-binding oxygen ka exposed terminal protonated group; baingani oxygen-bearing head group, clear at the inner-side release position 74,58 after transport.",
+    "box": [
+     30.562,
+     71.201,
+     37.62,
+     82.359
+    ],
+    "area": 0.36,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 7,
+      "do": "carry",
+      "toward": [
+       34.1,
+       84.0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "boat",
+  "parts": [
+   {
+    "id": "naav",
+    "name": "naav",
+    "looks": "Real wooden ferry at 35,57, full hull visible.",
+    "box": [
+     20.455,
+     43.571,
+     68.002,
+     58.13
+    ],
+    "area": 3.34,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 1,
+      "do": "carries",
+      "what": "dot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "net_effect",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Baingani compact ball-and-stick plastoquinone at 39,40.",
+    "box": [
+     30.861,
+     43.252,
+     50.299,
+     59.936
+    ],
+    "area": 0.63,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 1,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "pump",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "pump",
+    "looks": "Industrial pump housing at 37,68 with exposed intake and delivery pipe.",
+    "box": [
+     15.849,
+     27.63,
+     41.148,
+     69.501
+    ],
+    "area": 2.37,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 2,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 1,
+      "do": "carries",
+      "what": "drop"
+     }
+    ]
+   }
+  ]
+ }
+]

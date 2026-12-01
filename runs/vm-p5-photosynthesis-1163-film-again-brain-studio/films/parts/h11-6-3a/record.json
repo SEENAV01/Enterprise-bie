@@ -1,0 +1,49 @@
+[
+ {
+  "picture": "s6",
+  "parts": [
+   {
+    "id": "pump",
+    "name": "pump",
+    "looks": "Authentic steel motor shaft and coupled pump assembly at x62 y78, fully visible through maintenance guard.",
+    "box": [
+     42.285,
+     67.694,
+     73.684,
+     90.329
+    ],
+    "area": 3.07,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 5,
+      "do": "turn",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "meter",
+    "name": "bijli",
+    "looks": "Real electricity meter aluminium disc at x86 y82, fully visible in its window.",
+    "box": [
+     87.022,
+     63.443,
+     96.172,
+     78.427
+    ],
+    "area": 0.69,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 5,
+      "do": "turn",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]

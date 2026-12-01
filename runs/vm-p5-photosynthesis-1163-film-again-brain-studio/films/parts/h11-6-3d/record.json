@@ -1,0 +1,136 @@
+[
+ {
+  "picture": "fnr",
+  "parts": [
+   {
+    "id": "fnr_site",
+    "name": "FNR",
+    "looks": "Violet folded catalytic domains at right on stromal surface, exposed cleft fully visible.",
+    "box": [
+     55.742,
+     17.747,
+     72.01,
+     41.552
+    ],
+    "area": 2.14,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 3,
+      "do": "glow",
+      "toward": []
+     },
+     {
+      "line": 11,
+      "do": "grab",
+      "toward": [
+       63.0,
+       33.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Amber quinone head and attached isoprenoid tail at far-left bilayer, fully visible.",
+    "box": [
+     14.294,
+     38.895,
+     21.95,
+     56.429
+    ],
+    "area": 0.28,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 11,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "three_causes",
+  "parts": [
+   {
+    "id": "pq",
+    "name": "PQ",
+    "looks": "Amber quinone head and tail at left-middle membrane, fully exposed.",
+    "box": [
+     21.95,
+     44.633,
+     38.098,
+     55.473
+    ],
+    "area": 0.37,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 3,
+      "do": "grab",
+      "toward": [
+       25.5,
+       50.0
+      ]
+     },
+     {
+      "line": 2,
+      "do": "carries",
+      "what": "H+"
+     }
+    ]
+   },
+   {
+    "id": "fnr",
+    "name": "NADPH banane wala FNR",
+    "looks": "Violet folded catalytic domains on right stromal surface, cleft exposed.",
+    "box": [
+     78.23,
+     16.578,
+     97.189,
+     41.445
+    ],
+    "area": 2.73,
+    "cut": true,
+    "moves": "bends at its hinge",
+    "does": [
+     {
+      "line": 3,
+      "do": "grab",
+      "toward": [
+       87.0,
+       29.0
+      ]
+     }
+    ]
+   },
+   {
+    "id": "teeno_kaam",
+    "name": "Teeno kaam",
+    "looks": "Ek continuous sage-green membrane assembly, left ke olive water-splitting region se amber carrier region hote hue right ke violet stromal enzyme tak; teen working locations ka saath highlight hone wala asli structural region.",
+    "box": [
+     0.2,
+     17.4,
+     99.4,
+     88.1
+    ],
+    "area": 46.45,
+    "cut": false,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 1,
+      "do": "glow",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]

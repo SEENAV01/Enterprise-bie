@@ -1,0 +1,101 @@
+[
+ {
+  "picture": "s3",
+  "parts": [
+   {
+    "id": "cf1_lobe",
+    "name": "CF₁",
+    "looks": "Violet front catalytic lobe at 52,29 with exposed nucleotide cleft and room around its full silhouette.",
+    "box": [
+     36.483,
+     4.463,
+     57.715,
+     49.097
+    ],
+    "area": 5.52,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 10,
+      "do": "squeeze",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s5",
+  "parts": [
+   {
+    "id": "rotor",
+    "name": "CF₀ ka hissa",
+    "looks": "Copper c-ring with connected asymmetric central stalk at 51,55, exposed side view.",
+    "box": [
+     36.304,
+     38.151,
+     57.297,
+     97.343
+    ],
+    "area": 6.68,
+    "cut": true,
+    "moves": "turns (upright)",
+    "does": [
+     {
+      "line": 3,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   },
+   {
+    "id": "head",
+    "name": "CF₁",
+    "looks": "Violet front catalytic lobe at 52,29 with exposed nucleotide cleft.",
+    "box": [
+     40.61,
+     7.12,
+     58.792,
+     50.691
+    ],
+    "area": 4.45,
+    "cut": true,
+    "moves": "stiff",
+    "does": [
+     {
+      "line": 4,
+      "do": "squeeze",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "picture": "s6",
+  "parts": [
+   {
+    "id": "turbine",
+    "name": "turbine",
+    "looks": "Real steel turbine runner at 58,49 with fully exposed distinct blades.",
+    "box": [
+     30.203,
+     30.925,
+     47.548,
+     76.833
+    ],
+    "area": 4.63,
+    "cut": true,
+    "moves": "turns (upright)",
+    "does": [
+     {
+      "line": 1,
+      "do": "spin",
+      "toward": []
+     }
+    ]
+   }
+  ]
+ }
+]

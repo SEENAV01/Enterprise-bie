@@ -1,0 +1,98 @@
+{
+ "shots": [
+  {
+   "id": "fnr",
+   "layers": [
+    {
+     "id": "fnr_site",
+     "box": [
+      55.742,
+      17.747,
+      72.01,
+      41.552
+     ],
+     "centre": [
+      64.23,
+      30.65
+     ],
+     "area": 2.14,
+     "score": 0.967,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d/fnr-fnr_site.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      14.294,
+      38.895,
+      21.95,
+      56.429
+     ],
+     "centre": [
+      18.61,
+      47.46
+     ],
+     "area": 0.28,
+     "score": 0.852,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d/fnr-pq.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d/fnr-plate.png",
+   "seconds": 3.46
+  },
+  {
+   "id": "three_causes",
+   "layers": [
+    {
+     "id": "teeno_kaam",
+     "box": null,
+     "centre": null,
+     "area": 46.45,
+     "score": 0.897,
+     "problems": [
+      "the cut covers 46% of the picture, so it took the background"
+     ]
+    },
+    {
+     "id": "fnr",
+     "box": [
+      78.23,
+      16.578,
+      97.189,
+      41.445
+     ],
+     "centre": [
+      87.47,
+      29.16
+     ],
+     "area": 2.73,
+     "score": 0.959,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d/three_causes-fnr.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      21.95,
+      44.633,
+      38.098,
+      55.473
+     ],
+     "centre": [
+      28.28,
+      50.18
+     ],
+     "area": 0.37,
+     "score": 0.923,
+     "problems": [],
+     "file": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d/three_causes-pq.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/p5-photosynthesis-1163-film-again/films/parts/h11-6-3d/three_causes-plate.png",
+   "seconds": 3.16
+  }
+ ],
+ "error": null,
+ "load_s": 3.5
+}
