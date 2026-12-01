@@ -2,6 +2,7 @@
 safe SVG, coverage of the question's points) and turned into a phone film. Offline: fake maker, fake pictures, fake voice."""
 from __future__ import annotations
 
+import copy
 import json
 import sys
 import tempfile
@@ -2967,3 +2968,51 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--plan") + 1], "https://raw.githubusercontent.com/x/y/codex-jobs/plans/g1.json")
         with self.assertRaises(codex_vm.JobError):
             codex_vm.validate(dict(job, plan="file:///etc/passwd"))
+
+
+class OnePicturePerPlace(unittest.TestCase):
+    """Rule D8 (the review of 1 December 2026; job g1: one membrane came back as four different pictures): a place seen
+    again is the earlier shot's picture, named by visual.same_as, never a second drawing."""
+
+    def again(self):
+        made = film()
+        back = copy.deepcopy(made["shots"][0])
+        back.update(id="s3", title="Phir Ghat", dive={"x": -1, "y": -1})
+        back["visual"]["same_as"] = "s1"
+        made["shots"].append(back)
+        return made
+
+    def test_schema_and_instructions(self):
+        self.assertTrue(strict_ready(studio_film.SCHEMA))
+        visual = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["visual"]
+        self.assertIn("same_as", visual["required"])
+        self.assertIn("visual.same_as (rule D8", studio_film.INSTRUCTIONS)
+        self.assertIn('sets visual.same_as to "G1"', studio_film.GOLDEN_PART)
+
+    def test_same_as_names_an_earlier_picture(self):
+        self.assertEqual(studio_film.same_as_problems(self.again()), [])
+        made = self.again()
+        made["shots"][2]["visual"]["same_as"] = "s2"
+        self.assertIn("s3: same_as 's2' is a diagram, not a picture", studio_film.same_as_problems(made))
+        made["shots"][2]["visual"]["same_as"] = "s9"
+        self.assertIn("s3: same_as 's9' is not an earlier shot of this film", studio_film.same_as_problems(made))
+        self.assertTrue(studio_film.drawn_elsewhere(self.again()["shots"][2]))
+        self.assertFalse(studio_film.drawn_elsewhere(film()["shots"][0]))
+
+    def test_the_stage_draws_the_place_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder) / "qrun"
+            run_dir.mkdir()
+            (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}),
+                                                    encoding="utf-8")
+            client = FakeClient([self.again()] * 3)
+            args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                                   pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+            summary = vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+            row = summary["films"][0]
+            self.assertEqual((client.images, row["same_pictures"]), (1, 1), summary)
+            self.assertIn("1 shot pehle wali tasveer par (D8)", (Path(folder) / "out" / "FILMS.md").read_text(encoding="utf-8"))
+            page = (Path(folder) / "out" / "films" / "q01.html").read_text(encoding="utf-8")
+            data = json.loads(page.split("const F=", 1)[1].split(";const NS=", 1)[0])
+            pictures = {s["id"]: s.get("img") for s in data["shots"]}
+            self.assertEqual(pictures["s1"], pictures["s3"])

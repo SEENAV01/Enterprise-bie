@@ -3812,6 +3812,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   rulebook-reading suites (task 039, 043, 044, 045, p1) pass. The first real plan (11.6.3 part a) measures it.
 
 - **The review of 1 December (later the same day):** the studio path had never used the October and November showing parts. The scene planner now speaks the closed relation list of `visual_verbs.json` (kitaab ways name their relations; a plan line names its relation), carries the cue word of `bie.scene-plan/1`, and checks dikhaya-bola (`shown_said.py`'s rule and 95 % target) on the plan. Measured: offline only (21 scene tests); the effect on a film is measured on sp1 and g2.
+- **Rule D8 in code:** `visual.same_as` makes a place seen again the earlier shot's picture (no second drawing). Measured offline: the test film draws its place once (1 picture, not 2); on g2 the count of distinct membrane pictures is the measure (g1: 4).
 
 ## Entry · a state picture is an edit of the shot's own picture (job g1, 1 December 2026)
 

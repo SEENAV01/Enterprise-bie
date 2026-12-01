@@ -734,6 +734,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
             usage[key] += record["usage"].get(key, 0)
         film = record.get("film") if isinstance(record.get("film"), dict) else {}
         images, audio, made, files, placed, kept, paths, redrawn, stepped = {}, {}, 0, {}, {}, 0, {}, 0, {}
+        reused = 0                                  # shots that showed an earlier shot's picture again (rule D8)
         befores = {}                                # each drawn shot as it was before placement, for a later redraw
         shots = film.get("shots") or []
         for number, shot in enumerate(shots):
@@ -744,7 +745,12 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                 try:
                     entry = {e["id"]: e for e in q.get("library") or []}.get(((shot.get("visual") or {}).get("library") or "").strip())
                     saved, fresh = None, False
-                    if entry:                        # a kept picture from the cupboard (Navin, 21 November 2026)
+                    same = str((shot.get("visual") or {}).get("same_as") or "").strip()
+                    if same and paths.get(same) and not entry:
+                        # rule D8 (one picture per place): the same place again is the earlier shot's picture, not a new
+                        # drawing (job g1, 1 December 2026: one membrane came back as four different pictures)
+                        saved, reused = paths[same], reused + 1
+                    elif entry:                      # a kept picture from the cupboard (Navin, 21 November 2026)
                         try:
                             target.write_bytes(read_bytes(entry.get("source") or args.from_run, entry["file"]))
                             saved, kept = target, kept + 1
@@ -875,7 +881,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                      "book_lines": f"{covered['taught']}/{covered['total']}", "beyond": len(covered["beyond"]),
                      "points_moved": sum(p.get("moved", 0) for p in placed.values()),
                      "teacher_lines": len(q.get("teacher_lines") or []),
-                     "kept_pictures": kept, "colour_redraws": redrawn, "black_shots": dark,
+                     "kept_pictures": kept, "same_pictures": reused, "colour_redraws": redrawn, "black_shots": dark,
                      "parts_cut": cut_report["cut"], "parts_wanted": cut_report["wanted"],
                      "not_in_picture": [m for p in placed.values() for m in p.get("missing", [])]})
 
@@ -903,6 +909,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                      + (f" · hilte hisse {row['parts_cut']}/{row['parts_wanted']}" if row.get("parts_wanted") else "")
                      + (f" · teacher ki {row['teacher_lines']} lines" if row.get("teacher_lines") else "")
                      + (f" · almaari se {row['kept_pictures']} tasveer" if row.get("kept_pictures") else "")
+                     + (f" · {row['same_pictures']} shot pehle wali tasveer par (D8)" if row.get("same_pictures") else "")
                      + (f" · kamiyan: {len(row['problems'])}" if row["problems"] else ""))
     (out / "FILMS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     summary.update(films=rows, whole_films=whole, usage=usage, model=model,
