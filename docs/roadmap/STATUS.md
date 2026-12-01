@@ -3142,6 +3142,7 @@ PR B (only after Navin's yes): live runs on the Gemini key, maker `google/gemini
 
 ## Known technical debts
 
+- F-11 again (1 December 2026, PR #265, toolbox lane job `demos (2)`, job 142649913575, head `885b1f46`): the step "System libraries and fonts" stopped with "apt downloads did not finish within the 480 s budget" after the mirror fail-over had moved to the image's next listed mirror; no test or demo had started (the next step found no outputs to upload). `demos (1)`, `demos (3)` and the same job on PR #266 at the same hour passed. Rerun once under rule CI-2.
 - F-19 (1 November 2026, PR #121 run 41349009752, job `demos (3)` of the toolbox lane, head `49d5a79f`): the
   `law-procedure-flow` demo failed with `SourceError: URLError: <urlopen error [Errno -5] No address associated with
   hostname> (https://indiacode.gov.in/server/api/discover/search/objects)`; 21 of 22 demos passed, and the same job passed on
