@@ -142,24 +142,34 @@ class Cutter(unittest.TestCase):
 
     def test_worker_reports_a_failed_cutter_and_writes_layers(self):
         import picture_parts_worker
-        old = picture_parts.Sam2Cutter
+        old, old_lama = picture_parts.Sam2Cutter, picture_parts.LamaFiller
 
         def broken(*args, **kwargs):
             raise RuntimeError("no torch here")
+
+        def no_lama(*args, **kwargs):                 # never the network or the real model in a test
+            raise ImportError("no onnxruntime here")
         with tempfile.TemporaryDirectory() as folder:
             pic, req, res = Path(folder) / "s1.png", Path(folder) / "req.json", Path(folder) / "res.json"
             picture().save(pic)
             req.write_text(json.dumps({"out": folder, "shots": [{"id": "s1", "image": str(pic), "parts": [
                 {"id": "ring", "inside": [[50, 50]], "outside": [], "box": [30, 30, 70, 70], "moves": True}]}]}))
             try:
-                picture_parts.Sam2Cutter = broken
+                picture_parts.Sam2Cutter, picture_parts.LamaFiller = broken, no_lama
                 self.assertEqual(picture_parts_worker.main(["--request", str(req), "--result", str(res)]), 1)
                 self.assertIn("no torch here", json.loads(res.read_text())["error"])
                 picture_parts.Sam2Cutter = lambda *args, **kwargs: FakeCutter()
                 self.assertEqual(picture_parts_worker.main(["--request", str(req), "--result", str(res)]), 0)
+                result = json.loads(res.read_text())
+                self.assertTrue(result["fill"].startswith("push-pull (lama unavailable: ImportError"))
+                self.assertEqual(result["shots"][0]["filled_by"], "push-pull")
+                picture_parts.LamaFiller = lambda *args, **kwargs: fake_lama()
+                self.assertEqual(picture_parts_worker.main(["--request", str(req), "--result", str(res)]), 0)
+                with_lama = json.loads(res.read_text())
+                self.assertEqual((with_lama["fill"], with_lama["shots"][0]["filled_by"]), ("lama", "lama"))
             finally:
-                picture_parts.Sam2Cutter = old
-            shot = json.loads(res.read_text())["shots"][0]
+                picture_parts.Sam2Cutter, picture_parts.LamaFiller = old, old_lama
+            shot = result["shots"][0]
             self.assertTrue(Path(shot["layers"][0]["file"]).exists())
             self.assertTrue(Path(shot["plate"]).exists())
             self.assertEqual(shot["layers"][0]["problems"], [])
@@ -590,3 +600,139 @@ class CutPartsRecord(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FakeSession:
+    """onnxruntime stand-in: records what LaMa is given and paints the hole a flat colour."""
+
+    def __init__(self, colour=(10, 200, 30)):
+        self.colour, self.seen = colour, []
+
+    def run(self, outputs, feeds):
+        self.seen.append(feeds)
+        image = feeds["image"].copy()
+        out = np.zeros_like(image)
+        for c, v in enumerate(self.colour):
+            out[0, c] = v
+        return [out]
+
+
+REAL_LAMA = picture_parts.LamaFiller
+
+
+def fake_lama(session=None):
+    filler = REAL_LAMA.__new__(REAL_LAMA)
+    filler.session = session or FakeSession()
+    return filler
+
+
+class LamaFill(unittest.TestCase):
+    """What a moving part uncovers, painted by LaMa (the review of 1 December 2026, task A4), the old fill kept when
+    LaMa is not there."""
+
+    def test_the_hole_is_painted_and_every_known_pixel_stays(self):
+        rgb = np.asarray(picture(200, 100))
+        hole = rect(100, 200, 80, 30, 110, 60)
+        session = FakeSession()
+        out = fake_lama(session)(rgb, hole)
+        self.assertTrue((out[~hole] == rgb[~hole]).all())
+        self.assertEqual(tuple(out[45, 95]), (10, 200, 30))
+        feeds = session.seen[0]
+        self.assertEqual(feeds["image"].shape, (1, 3, 512, 512))
+        self.assertEqual(feeds["mask"].shape, (1, 1, 512, 512))
+        # the export does not blank the hole itself: BIE does, or the old part stays as a ghost
+        centre = feeds["mask"][0, 0] > 0
+        self.assertEqual(float(np.abs(feeds["image"][0][:, centre]).max()), 0.0)
+
+    @unittest.skipUnless(HAVE_SCIPY, "scipy not here")
+    def test_two_far_holes_are_painted_in_their_own_crops(self):
+        hole = rect(100, 200, 10, 10, 30, 30) | rect(100, 200, 160, 60, 190, 90)
+        self.assertEqual(len(picture_parts.holes_of(hole)), 2)
+        session = FakeSession()
+        fake_lama(session)(np.asarray(picture(200, 100)), hole)
+        self.assertEqual(len(session.seen), 2)
+
+    def test_the_crop_holds_the_hole_inside_the_picture(self):
+        hole = rect(100, 200, 180, 80, 199, 99)
+        x0, y0, x1, y1 = picture_parts.square_around(hole, 200, 100)
+        self.assertEqual(x1 - x0, y1 - y0)
+        self.assertTrue(0 <= x0 and x1 <= 200 and 0 <= y0 and y1 <= 100)
+        self.assertTrue(x0 <= 180 and y0 <= 80 and x1 >= 199 and y1 >= 99)
+
+    def test_a_lama_plate_is_darkened_less(self):
+        image = Image.new("RGB", (60, 40), (200, 200, 200))
+        mask = rect(40, 60, 20, 10, 40, 30)
+        flat = picture_parts.plate(image, [mask], grow=0, filler=fake_lama(FakeSession((200, 200, 200))))
+        old = picture_parts.plate(image, [mask], grow=0)
+        self.assertGreater(flat.getpixel((30, 20))[0], old.getpixel((30, 20))[0])
+        self.assertEqual(picture_parts.LAMA_SHADE, 1.0)
+
+    def test_lamas_hole_takes_in_the_parts_halo(self):
+        # p4 test, 1 December 2026: a halo left outside a 5 px hole became a grey cloud; LaMa's hole grows by 1 %
+        seen = []
+
+        class Record:
+            name = "lama"
+
+            def __call__(self, rgb, hole, known=None):
+                seen.append(int(hole.sum()))
+                return rgb
+        image = Image.new("RGB", (1600, 900), (200, 200, 200))
+        mask = rect(900, 1600, 700, 400, 800, 500)
+        picture_parts.plate(image, [mask], filler=Record())
+        picture_parts.plate(image, [mask], filler=lambda rgb, hole, known=None: seen.append(int(hole.sum())) or rgb)
+        self.assertEqual(seen[0], (100 + 32) ** 2)       # grown 16 px each side (MaxFilter square)
+        self.assertEqual(seen[1], (100 + 10) ** 2)       # the old fill keeps its 5 px
+
+    def test_lama_failing_leaves_the_old_fill_and_says_so(self):
+        class Broken:
+            name = "lama"
+
+            def __call__(self, rgb, hole, known=None):
+                raise RuntimeError("no model")
+        parts = [{"id": "stalk", "inside": [[47, 45]], "box": [40, 35, 55, 60], "moves": True}]
+        done = picture_parts.cut_shot(picture(), parts, FakeCutter(), Broken())
+        self.assertIsNotNone(done["plate"])
+        self.assertTrue(done["filled_by"].startswith("push-pull (lama failed: no model"))
+        self.assertEqual(picture_parts.cut_shot(picture(), parts, FakeCutter())["filled_by"], "push-pull")
+        self.assertEqual(picture_parts.cut_shot(picture(), parts, FakeCutter(), fake_lama())["filled_by"], "lama")
+
+    def test_the_model_file_is_checked(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "m.onnx"
+            path.write_bytes(b"not the model")
+            with self.assertRaises(ValueError):
+                picture_parts.check_sha256(path, picture_parts.LAMA_SHA256)
+        self.assertIn("Apache-2.0", picture_parts.LAMA_LICENCE)
+        self.assertEqual(len(picture_parts.LAMA_REVISION), 40)
+
+    def test_lamas_runtime_is_added_once_and_a_failure_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            python = Path(folder) / "venv" / "bin" / "python"
+            python.parent.mkdir(parents=True)
+            python.write_text("")
+            calls = []
+            got = vm_studio.ensure_parts_extras(str(python), run=lambda cmd, **k: calls.append(cmd))
+            self.assertEqual(got, {"installed": True})
+            self.assertIn("onnxruntime==1.20.1", calls[0])
+            self.assertEqual(vm_studio.ensure_parts_extras(str(python), run=lambda cmd, **k: 1 / 0), {"installed": False})
+            other = Path(folder) / "v2" / "bin" / "python"
+            other.parent.mkdir(parents=True)
+            other.write_text("")
+            self.assertIn("ZeroDivisionError", vm_studio.ensure_parts_extras(str(other), run=lambda cmd, **k: 1 / 0)["error"])
+
+    def test_the_cutting_step_reports_which_fill_made_the_plates(self):
+        made = acts_film()
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            pic = folder / "s1.png"
+            picture(400, 225).save(pic)
+            placed = {"s1": {"parts": {"stalk": {"inside": [[47, 45]], "outside": [], "box": [40, 35, 55, 60]}}}}
+
+            def run(cmd, env=None, timeout=None, check=False):
+                Path(cmd[cmd.index("--result") + 1]).write_text(json.dumps({"error": None, "fill": "lama", "shots": []}))
+
+            _, _, report = vm_studio.cut_parts(made, placed, {"s1": pic}, folder / "parts", python=sys.executable, run=run,
+                                               extras=lambda python: {"installed": False, "error": "no network"})
+        self.assertEqual(report["fill"], "lama")
+        self.assertIn("LaMa not installed (no network)", " ".join(report["problems"]))

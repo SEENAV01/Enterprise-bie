@@ -3792,3 +3792,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the dam no longer greyed. The crowd scene's order needs a new run (its SVG has no `data-from` yet). Still open: a small
   dark patch where the ring meets the stalk once it turns (the plate's fill; LaMa, step 4).
 
+## Entry · LaMa fill for the plates (review task A4, 1 December 2026)
+
+- **Taught (job p4 and the review):** a part that moves away left a dark push-pull smear; Navin's passed ATP demo used LaMa.
+- **Changed:** `picture_parts.LamaFiller` (ONNX, sha256-checked, onnxruntime), the parts worker's fill choice and report, the studio's one-time onnxruntime install; LaMa holes grow by 1 % and are not darkened.
+- **Measured:** on all 18 p4 pictures with parts, LaMa gives a real background where the old fill gave a smear in 16 of 18 by Claude's look; 5 to 28 s a picture on this CPU. On a VM film: pending.

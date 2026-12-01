@@ -274,6 +274,25 @@ def script(args, client, model, out: Path, summary: dict):
 
 PARTS_WORKER = ROOT / "tools" / "picture_parts_worker.py"
 PARTS_TIMEOUT = 900
+# LaMa's runtime in the cutting environment (the review of 1 December 2026, task A4): onnxruntime (MIT) added to the voice
+# environment once, beside its pins, without rebuilding it; its model is checked by sha256 in picture_parts.LamaFiller.
+PARTS_EXTRAS = ("onnxruntime==1.20.1",)
+
+
+def ensure_parts_extras(python: str, run=None) -> dict:
+    """``PARTS_EXTRAS`` in the cutting environment, installed once (a marker beside the python); a failed install leaves
+    the old fill and is reported, never stops the film."""
+    import subprocess
+    marker = Path(python).resolve().parent.parent / ".bie-parts-extras"
+    want = json.dumps(list(PARTS_EXTRAS))
+    if marker.exists() and marker.read_text(encoding="utf-8") == want:
+        return {"installed": False}
+    try:
+        (run or subprocess.run)([python, "-m", "pip", "install", "-q", *PARTS_EXTRAS], check=True, timeout=1200)
+    except Exception as exc:
+        return {"installed": False, "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
+    marker.write_text(want, encoding="utf-8")
+    return {"installed": True}
 
 
 def parts_python():
@@ -334,7 +353,7 @@ def spin_of(path, scale: float = 1.0, seen: str = "") -> dict | None:
         return None
 
 
-def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=None, run=None):
+def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=None, run=None, extras=None):
     """Cut every acted part of the film's pictures (bie/brain/picture_parts.py, in the voice environment, the model loaded
     once per film). Returns ({shot id: [{id, img, box, centre}]}, {shot id: plate path}, report); a part that was not
     found or not cut cleanly is named in the report's problems and plays uncut."""
@@ -365,10 +384,15 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
             shots.append({"id": sid, "image": str(paths[sid]), "parts": wanted})
     if not shots:
         return {}, {}, report
+    own = python is None                              # the machine's own cutting environment: LaMa's runtime is added once
     python = python or parts_python()
     if not python:
         report["problems"].append("parts not cut: the cutting environment (torch and transformers) is not on this machine")
         return {}, {}, report
+    if own or extras:
+        got = (extras or ensure_parts_extras)(python)
+        if got.get("error"):
+            report["problems"].append(f"LaMa not installed ({got['error']}); plates use the old fill")
     folder.mkdir(parents=True, exist_ok=True)
     request, result_path = folder / "request.json", folder / "result.json"
     request.write_text(json.dumps({"threads": os.cpu_count(), "out": str(folder), "shots": shots}, indent=1), encoding="utf-8")
@@ -382,6 +406,7 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
     result = json.loads(result_path.read_text(encoding="utf-8")) if result_path.exists() else {"error": "the cutter wrote no result"}
     if result.get("error"):
         report["problems"].append(f"parts not cut: {str(result['error'])[:160]}")
+    report["fill"] = result.get("fill")
     layers, plates = {}, {}
     spinning = {(shot.get("id"), a.get("part")) for shot in film.get("shots") or [] for s in shot.get("sentences") or []
                 for a in s.get("acts") or [] if a.get("do") == "spin"}
