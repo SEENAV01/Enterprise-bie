@@ -60,6 +60,11 @@ class TheBook(unittest.TestCase):
         self.assertIn("agarbatti", ways["misaal"]["namuna"])
         self.assertIn("rugby", ways["misaal"]["namuna"])
 
+    def test_every_tool_the_book_names_is_a_tool_bie_has(self):
+        self.assertEqual(dikhana.unknown_tools(), [])
+        self.assertIn("same_as", dikhana.known_tools())
+        self.assertNotIn("hologram", dikhana.known_tools())
+
     def test_the_planner_sees_every_way_and_every_line(self):
         text = dikhana.messages(LINES, "11.6.3 a")[0]["content"]
         for wid in dikhana.ways():

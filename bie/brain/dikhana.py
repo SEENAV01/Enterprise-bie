@@ -58,6 +58,29 @@ def relations() -> dict:
 RELATION_NONE = "none"
 
 
+def known_tools() -> set:
+    """Every tool word the film director can really use (the film schema's fields, acts and effects, and the player's own
+    cards): a way of showing may name only these, so the planner never plans with a tool BIE does not have (the review
+    of 1 December 2026: the book named an inset before BIE had one)."""
+    from bie.brain import studio_film as film
+    shot = film.SCHEMA["properties"]["shots"]["items"]["properties"]
+    words = set(film.SENTENCE["properties"]) | set(shot) | set(shot["visual"]["properties"])
+    words |= set(film.SENTENCE["properties"]["moves"]["items"]["properties"]) | set(film.DOES) | set(film.EFFECTS)
+    words |= {"card", "cards", "data-from", "question", "photo", "diagram", "cutaway", "seen", "points", "loop"}
+    return words
+
+
+def unknown_tools() -> list:
+    """The book's tools that name no tool BIE has: [(way id, tool text)]."""
+    known = known_tools()
+    out = []
+    for way in kitaab()["ways"]:
+        for tool in way.get("auzaar") or []:
+            if not set(re.findall(r"[a-z][a-z_\-]*", tool.lower())) & known:
+                out.append((way["id"], tool))
+    return out
+
+
 def schema() -> dict:
     ids = list(ways())
     return {"type": "object", "additionalProperties": False, "required": ["brief", "look", "shots", "lines"], "properties": {
