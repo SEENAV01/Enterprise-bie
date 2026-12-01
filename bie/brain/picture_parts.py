@@ -281,15 +281,17 @@ def holes_of(hole: np.ndarray) -> list:
 
 
 def square_around(hole: np.ndarray, w: int, h: int, margin: float = 0.6, least: int = 96) -> tuple:
-    """A square crop holding the hole with room around it (``margin`` of its size on each side), inside the picture."""
+    """A crop holding the whole hole with room around it (``margin`` of its size on each side), inside the picture:
+    square where the picture allows, wider or taller only when the hole itself is (a hole wider than the picture is tall,
+    or several holes painted together without scipy, still lies wholly inside its crop)."""
     ys, xs = np.nonzero(hole)
     bx0, by0, bx1, by1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
-    side = int(max(bx1 - bx0, by1 - by0) * (1 + 2 * margin))
-    side = min(max(side, least), w, h)
+    side = max(int(max(bx1 - bx0, by1 - by0) * (1 + 2 * margin)), least)
+    sx, sy = max(min(side, w), bx1 - bx0), max(min(side, h), by1 - by0)
     cx, cy = (bx0 + bx1) // 2, (by0 + by1) // 2
-    x0 = min(max(0, cx - side // 2), w - side)
-    y0 = min(max(0, cy - side // 2), h - side)
-    return x0, y0, x0 + side, y0 + side
+    x0 = max(min(max(0, cx - sx // 2), w - sx, bx0), bx1 - sx, 0)
+    y0 = max(min(max(0, cy - sy // 2), h - sy, by0), by1 - sy, 0)
+    return x0, y0, min(w, x0 + sx), min(h, y0 + sy)
 
 
 def _grow(mask: np.ndarray, pixels: int) -> np.ndarray:

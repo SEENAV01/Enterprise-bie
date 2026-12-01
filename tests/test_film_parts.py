@@ -644,13 +644,23 @@ class LamaFill(unittest.TestCase):
         centre = feeds["mask"][0, 0] > 0
         self.assertEqual(float(np.abs(feeds["image"][0][:, centre]).max()), 0.0)
 
-    @unittest.skipUnless(HAVE_SCIPY, "scipy not here")
     def test_two_far_holes_are_painted_in_their_own_crops(self):
+        # with scipy each hole gets its own crop; without it (the canonical gate's machine) the whole hole is one crop;
+        # the gate allows no skipped test, so both cases are checked here
         hole = rect(100, 200, 10, 10, 30, 30) | rect(100, 200, 160, 60, 190, 90)
-        self.assertEqual(len(picture_parts.holes_of(hole)), 2)
+        want = 2 if HAVE_SCIPY else 1
+        self.assertEqual(len(picture_parts.holes_of(hole)), want)
         session = FakeSession()
-        fake_lama(session)(np.asarray(picture(200, 100)), hole)
-        self.assertEqual(len(session.seen), 2)
+        out = fake_lama(session)(np.asarray(picture(200, 100)), hole)
+        self.assertEqual(len(session.seen), want)
+        self.assertEqual(tuple(out[20, 20]), (10, 200, 30))
+        self.assertEqual(tuple(out[75, 175]), (10, 200, 30))
+
+    def test_a_hole_wider_than_the_picture_is_tall_lies_wholly_in_its_crop(self):
+        hole = rect(100, 200, 10, 10, 30, 30) | rect(100, 200, 160, 60, 190, 90)    # both, as one hole
+        x0, y0, x1, y1 = picture_parts.square_around(hole, 200, 100)
+        self.assertTrue(x0 <= 10 and y0 <= 10 and x1 >= 190 and y1 >= 90)
+        self.assertTrue(0 <= x0 and x1 <= 200 and 0 <= y0 and y1 <= 100)
 
     def test_the_crop_holds_the_hole_inside_the_picture(self):
         hole = rect(100, 200, 180, 80, 199, 99)
