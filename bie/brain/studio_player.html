@@ -687,9 +687,12 @@ function yearsStep(t){if(!F.years)return;let e=$('stage').querySelector('.years'
     m.querySelector('b').textContent=t.year;e.classList.add('on');}}
 // E2's big change of shape: one picture per state over the shot's own, gone through one by one on the line's word
 let stepAt=0;
-function stepTo(target,startMs){const imgs=[...$('world').querySelectorAll(':scope>img.stepimg')];if(!imgs.length)return;const my=token;
-  const go=()=>{if(my!==token||stepAt===target)return;stepAt+=target>stepAt?1:-1;imgs.forEach((m,j)=>m.style.opacity=j+1<=stepAt?1:0);
-    setTimeout(go,reduced?0:520);};setTimeout(go,startMs);}
+// E2: each state comes as the line names it (times, seconds after the line starts; null keeps the 520 ms beat)
+function stepTo(target,startMs,times){const imgs=[...$('world').querySelectorAll(':scope>img.stepimg')];if(!imgs.length)return;const my=token;
+  let from=stepAt,at=0,j=0;
+  while(from!==target){from+=target>from?1:-1;const w=times&&times[j]!=null?times[j]*1000:null;
+    at=j===0?(w!=null?w:startMs):Math.max(at+520,w!=null?w:at+520);const to=from;
+    setTimeout(()=>{if(my!==token)return;stepAt=to;imgs.forEach((m,q)=>m.style.opacity=q+1<=stepAt?1:0);},reduced?0:at);j++;}}
 function build(i){const s=F.shots[i];remember();clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
@@ -741,7 +744,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
-  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400);
+  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400,t.step_at);
   // N5: the book's figure only on its own lines; a diagram's later things (data-from) come in on their line (job g1)
   {const fl=s.figure&&s.figure.lines;document.querySelectorAll('#stage>.fig').forEach(f=>{f.style.display=!fl||fl.indexOf(k)>=0?'':'none';});
    document.querySelectorAll('#world [data-from]').forEach(e=>{const on=k+1>=(+e.getAttribute('data-from')||1);e.style.transition='opacity .6s';e.style.opacity=on?'':'0';});}

@@ -559,6 +559,16 @@ class LabelsOnThePicture(unittest.TestCase):
         self.assertEqual((result["moved"], result["refused"]), (2, 2))
         self.assertEqual(result["missing"], ["camera target: the part this sentence talks about"])
 
+    def test_a_label_the_picture_does_not_show_becomes_a_word_card(self):
+        # review task A3 (Navin on g1: words stuck on empty places): a pin the checker cannot see is a card, not a ring
+        f, s = self.shot()
+        items = studio_film.place_items(s, None)
+        result = studio_film.apply_places(items, {"items": [{"id": "s0.pin0", "points": [[20, 20]], "visible": False}]})
+        self.assertEqual(result["missing"], ["label 'stroma'"])
+        self.assertIs(s["sentences"][0]["pins"][0]["card"], True)
+        msgs = studio_film.place_messages(items, {"type": "image", "media_type": "image/jpeg", "data": "AAAA"})
+        self.assertNotIn('"miss"', msgs[1]["content"][0]["text"])
+
     def test_a_failed_call_keeps_the_makers_points(self):
         f, s = self.shot()
         class Broken:
@@ -2698,8 +2708,69 @@ class MovingPartsOf28November(unittest.TestCase):
         self.assertEqual([t["to_step"] for t in data["shots"][0]["sentences"]], [-1, 2])
         self.assertEqual([t["to_step"] for t in data["shots"][1]["sentences"]], [-1, -1])   # no steps, no state
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        for needed in ("function stepTo(target,startMs)", "img.stepimg", "stepTo(t.to_step,400)"):
+        for needed in ("function stepTo(target,startMs,times)", "img.stepimg", "stepTo(t.to_step,400,t.step_at)"):
             self.assertIn(needed, page)
+
+    def test_a_thing_that_goes_round_and_comes_back_shows_ghoom(self):
+        # 11.6.3a line 4: "electron ghoom kar wapas P 700 par laut aata hai" is the electron's own round road (Navin,
+        # 1 December 2026, 18:13), not a machine part turning
+        made = film()
+        s = made["shots"][0]["sentences"][0]
+        s["roman"] = "Gol raaste mein electron ghoom kar wapas P 700 par laut aata hai."
+        s["moves"] = [{"what": "e-", "colour": "blue", "label": "", "points": [[56, 59], [62, 46], [36, 60], [45, 72], [56, 61]],
+                       "count": 1, "ms": 5000, "loop": False, "to": "", "by": ""}]
+        self.assertFalse(any("says something turns" in p for p in studio_film.mechanism_problems(made)))
+        s["moves"][0]["points"] = [[56, 59], [62, 46], [36, 60], [69, 44]]      # one way only: still asked to turn
+        self.assertTrue(any("says something turns" in p for p in studio_film.mechanism_problems(made)))
+        self.assertFalse(studio_film.round_trip({"points": [[1, 1], [2, 2]]}))
+
+    def test_a_word_card_is_not_where_a_path_ends(self):
+        # 11.6.3a line 2: the card "Paani → NADP⁺" stands near the top; the electron's path ends at FNR, not at the card
+        made = film()
+        s = made["shots"][0]["sentences"][0]
+        s["roman"] = "Seedhe raaste mein electron paani se chal kar NADP⁺ tak jaata hai."
+        s["pins"] = [{"label": "Paani → NADP⁺", "x": 50, "y": 12, "card": True}]
+        s["moves"] = [{"what": "e-", "colour": "blue", "label": "", "points": [[14, 58], [71, 40]], "count": 1, "ms": 4000,
+                       "loop": False, "to": "NADP⁺", "by": ""}]
+        self.assertEqual(studio_film.path_end_problems(made), [])
+        s["pins"][0]["card"] = False                    # a pin on the picture is a place: the path must end on it
+        self.assertEqual(len(studio_film.path_end_problems(made)), 1)
+
+    def test_a_word_pointing_back_names_the_part_of_the_line_before(self):
+        # 11.6.3a lines 36-37: "... cheez apne aap nahi jaati." then "Use dhakelne mein zor lagti hai."
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["type"] = "photo"
+        shot["visual"]["parts"] = [{"id": "gend", "name": "cheez", "looks": "a football on the grass", "seen": ""}]
+        shot["sentences"][0]["roman"] = "Kam wali jagah se zyada wali jagah mein cheez apne aap nahi jaati."
+        shot["sentences"][0]["acts"] = [{"part": "gend", "do": "arrive", "toward": [70, 38], "turns": 0, "rider": ""}]
+        shot["sentences"][1]["roman"] = "Use dhakelne mein zor, yaani energy, lagti hai."
+        shot["sentences"][1]["acts"] = [{"part": "gend", "do": "leave", "toward": [66, 40], "turns": 0, "rider": ""}]
+        said = [p for p in studio_film.parts_problems(made) if "does not name it" in p]
+        self.assertEqual(said, [])
+        shot["sentences"][1]["roman"] = "Dhakelne mein zor, yaani energy, lagti hai."     # no word pointing back
+        self.assertTrue(any("does not name it" in p for p in studio_film.parts_problems(made)))
+
+    def test_a_state_comes_as_the_line_names_it(self):
+        # Claude's gold film of 11.6.3a: the faces changed 0.4 s into each line; a state now comes on its own word
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["steps"] = ["scientists at work", "dhoondhte, magnifier se", "mila hi nahi, khaali haath"]
+        shot["sentences"][0]["roman"] = "Woh saalon tak aise molecule ko dhoondhte rahe."
+        shot["sentences"][0]["to_step"] = 1
+        shot["sentences"][1]["roman"] = "Bahut kaam hua, par aisa koi molecule kabhi mila hi nahi."
+        shot["sentences"][1]["to_step"] = 2
+        data = studio_film.player_data(made, images={"s1": "data:a"}, audio={}, chapter="", question=QUESTION,
+                                       steps={"s1": ["data:a", "data:b", "data:c"]})
+        first, second = data["shots"][0]["sentences"][:2]
+        self.assertEqual(len(first["step_at"]), 1)
+        self.assertGreater(first["step_at"][0], 1.0)              # on "dhoondhte", not at the line's start
+        self.assertGreater(second["step_at"][0], 2.0)             # on "mila", late in the line
+        # a jump over a state times each state on its own word; one never said keeps the player's beat (None)
+        self.assertEqual(studio_film.step_times(["a", "zzz", "mila hi nahi"], 0, 2, "Par kuch mila hi nahi.", 3.0)[0], None)
+        self.assertIsNotNone(studio_film.step_times(["a", "zzz", "mila hi nahi"], 0, 2, "Par kuch mila hi nahi.", 3.0)[1])
+        self.assertEqual(studio_film.step_times(["a", "b", "c"], 2, 0, "x y z", 3.0), [None, None])   # back, unnamed
+        self.assertNotIn("step_at", data["shots"][1]["sentences"][0])
 
     def test_a_part_stretches_like_a_spring(self):
         # E2 (1): stretch like a spring toward a point, then spring back
@@ -3058,3 +3129,61 @@ class ThePumpsMouth(unittest.TestCase):
         self.assertIn("function mouth(P,at,now,ms)", page)
         self.assertIn("squash(P,n,O,.97,700);mouth(P,E,n,700)", page)
         self.assertNotIn("squash(P,n,O,.84,700)", page)
+
+
+class APartIsOneThing(unittest.TestCase):
+    """Job p4 (1 December 2026): "teeno kaam" was cut as a part and took half a membrane with four proteins; the rule
+    "a part is ONE real thing" is now checked by code (review task A4)."""
+
+    def test_a_job_or_a_group_is_not_a_part(self):
+        for pid, name in (("teeno_kaam", "teeno kaam"), ("ghoomna", "ghoomna"), ("both_heads", "dono heads"),
+                          ("flow", "proton flow")):
+            self.assertTrue(studio_film.NOT_ONE_THING.search(f"{pid.replace('_', ' ')} {name}"), name)
+        for pid, name in (("ring", "CF0 ring"), ("stalk", "gamma stalk"), ("head", "CF1 ka catalytic hissa"),
+                          ("runner", "turbine runner"), ("pq", "plastoquinone"), ("hand", "haath"), ("ball", "gend")):
+            self.assertIsNone(studio_film.NOT_ONE_THING.search(f"{pid} {name}"), name)
+
+    def test_the_film_check_names_it(self):
+        made = {"shots": [{"id": "s1", "visual": {"type": "cutaway", "image_prompt": "a membrane with three proteins",
+                                                   "parts": [{"id": "teeno_kaam", "name": "teeno kaam",
+                                                              "looks": "three proteins in the membrane", "seen": ""}]},
+                           "sentences": [{"roman": "teeno kaam", "acts": [{"part": "teeno_kaam", "do": "glow", "toward": []}]}]}]}
+        self.assertTrue(any("named as a job or a group" in p for p in studio_film.parts_problems(made)))
+
+
+class TheFilmFollowsThePlan(unittest.TestCase):
+    """A7 (the review of 1 December 2026): each line's planned way (and a refusal) is seen in the film, checked by code;
+    Navin on g1: "baaki kucch cheejen to tumne hi final kar di"."""
+
+    NOTES = ["NEW SHOT G1 (photo: x). WAY naam (Naam). ON SCREEN: Ghat named. TOOLS: pins",
+             "WAY ghatna (Ghatna). ON SCREEN: clouds rise. TOOLS: moves",
+             "WAY tulna (Tulna). ON SCREEN: two halves. TOOLS: split",
+             "WAY galatfahmi (Galat-fahmi). ON SCREEN: a cross. RELATION reject: a cross mark. TOOLS: card"]
+
+    def film_and_lines(self, notes=None):
+        made = film()
+        lines = [{"roman": s.get("roman") or "", "note": "GOLDEN PLAN: " + n}
+                 for s, n in zip((s for shot in made["shots"] for s in shot["sentences"]), notes or self.NOTES)]
+        return made, dict(QUESTION, teacher_lines=lines)
+
+    def test_each_planned_way_is_checked_on_its_line(self):
+        made, q = self.film_and_lines()
+        said = " | ".join(studio_film.plan_problems(made, q))
+        self.assertNotIn("(line 1)", said)                                  # the name is pinned
+        self.assertNotIn("(line 2)", said)                                  # the clouds move: the event happens
+        self.assertIn("(line 3): the scene plan shows this line by the way 'tulna'", said)
+        self.assertIn("(line 4): the plan says this line refuses something", said)
+
+    def test_an_everyday_example_on_a_cutaway_and_a_still_event_are_named(self):
+        made, q = self.film_and_lines(["WAY ghatna (Ghatna). ON SCREEN: x", "WAY misaal (Misaal). ON SCREEN: y"])
+        made["shots"][0]["visual"]["type"] = "cutaway"
+        said = " | ".join(studio_film.plan_problems(made, q))
+        self.assertIn("(line 1): the scene plan shows this line by the way 'ghatna'", said)   # line 1 moves nothing
+        self.assertIn("(line 2): the scene plan shows this line by the way 'misaal'", said)
+
+    def test_a_film_that_follows_the_plan_passes(self):
+        made, q = self.film_and_lines()
+        made["shots"][1]["split"] = {"left": "Hawa ki taraf", "right": "Doosri taraf"}
+        made["shots"][1]["sentences"][1]["pins"] = [{"label": "\u2715 baarish nahi", "x": 50, "y": 20}]
+        self.assertEqual(studio_film.plan_problems(made, q), [])
+        self.assertEqual(studio_film.plan_problems(made, QUESTION), [])    # no teacher lines: nothing to follow

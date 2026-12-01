@@ -1095,7 +1095,8 @@ def problems(film, question: dict) -> list:
             + (still_line_problems(film) + unspoken_move_problems(film) + naming_act_problems(film)
                if scripted and not golden else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
-            + teacher_problems(film, question) + library_problems(film, question) + same_as_problems(film)
+            + teacher_problems(film, question) + plan_problems(film, question) + library_problems(film, question)
+            + same_as_problems(film)
             + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
 
@@ -1249,6 +1250,8 @@ def path_end_problems(film: dict) -> list:
         pinned = []
         for k, sentence in enumerate(shot.get("sentences") or [], 1):
             for pin in sentence.get("pins") or []:
+                if pin.get("card"):                   # a word card stands near the top, not on a place (its x, y unused)
+                    continue
                 try:
                     pinned.append((_tokens(pin.get("label")), float(pin["x"]), float(pin["y"]), str(pin.get("label") or "")))
                 except (KeyError, TypeError, ValueError):
@@ -1474,6 +1477,19 @@ def _point(value) -> bool:
     return isinstance(value, list) and len(value) == 2 and all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in value)
 
 
+# a part named as a job or a group is not one real thing (job p4, 1 December 2026: "teeno kaam" cut half a membrane with
+# four proteins; the review's task A4 turns the director's rule into a code check)
+NOT_ONE_THING = re.compile(r"(?i)(?<![a-z])(kaam|kaamon|process(es)?|prakriya|movement|motion|rotation|flow|reaction|"
+                           r"teeno|teenon|dono|donon|saare|sab|sabhi|group|groups|all|both|"
+                           r"ghoom(na|ta|te|ti)|ghum(na|ta|te|ti)|khul(na|ta|te|ti)|jod(na|ta|te)|tod(na|ta|te)|"
+                           r"chal(na|ta|te)|pakad(na|ta|te)|chhod(na|ta|te)|daud(na|ta|te))(?![a-z])")
+
+
+# a line that speaks of a part by a word pointing back ("Use dhakelne mein zor lagti hai": use = the cheez of the line
+# before, 11.6.3a lines 36-37) names it, when an earlier line of the same shot said its name
+REFERS_BACK = re.compile(r"(?i)\b(use|usse|usko|ise|isse|isko|inhe|unhe|woh|wo|yeh|ye|it|them)\b")
+
+
 def parts_problems(film: dict) -> list:
     """Parts cut from an AI picture move as the narration says (Navin's routeS choice, 23 November 2026): every act names
     a listed part of its own picture, says what it does in a way the player can draw, and is spoken while it happens;
@@ -1498,6 +1514,10 @@ def parts_problems(film: dict) -> list:
                 out.append(f"{sid}: part id {pid!r} must be short, unique, a-z, digits and _")
             seen.add(pid)
             names[pid] = str(part.get("name") or "")
+            job = NOT_ONE_THING.search(f"{pid.replace('_', ' ')} {part.get('name') or ''}")
+            if job:
+                out.append(f"{sid}: part {pid!r} ({part.get('name')}) is named as a job or a group ({job.group(0)!r}); a part is "
+                           "ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is")
             if len((part.get("looks") or "").strip()) < 8:
                 out.append(f"{sid}: part {pid!r} needs looks: how it looks in this picture (colour, shape, place)")
             if not (_content_words(f"{part.get('name') or ''} {part.get('looks') or ''}") & prompt):
@@ -1538,7 +1558,10 @@ def parts_problems(film: dict) -> list:
                     out.append(f"{where}: {do} on {pid!r} needs rider: the molecule it {what}")
                 if act.get("rider") and do not in RIDES:
                     out.append(f"{where}: only {', '.join(RIDES)} take a rider; {do} on {pid!r} has rider \"\"")
-                if do not in ("stop", "loose") and not (_spoken_words(names[pid]) & spoken):
+                if do not in ("stop", "loose") and not (_spoken_words(names[pid]) & spoken) \
+                        and not (REFERS_BACK.search(sentence.get("roman") or "") and any(
+                            _spoken_words(names[pid]) & _spoken_words(f"{s.get('roman') or ''} {s.get('voice') or ''}")
+                            for s in sentences[:k - 1])):
                     out.append(f"{where}: part {names[pid]!r} {do}s here but the line does not name it (dikhaya = bola)")
             if parts and TOUCHING.search(sentence.get("roman") or "") and not acts and not moves(sentence) \
                     and sentence.get("part") not in ("hook", "recap"):
@@ -1757,6 +1780,68 @@ def teacher_problems(film: dict, question: dict) -> list:
     return out
 
 
+PLANNED_WAY = re.compile(r"\bWAY ([a-z]+)\b")
+PLANNED_RELATION = re.compile(r"\bRELATION ([a-z_]+):")
+CROSS = re.compile(r"[\u2715\u2716\u274c\u2717]|\b(?:nahi|nahin|galat|wrong|not)\b", re.I)
+
+
+def _does_something(sentence: dict) -> bool:
+    return bool(sentence.get("reacts") or sentence.get("moves") or sentence.get("acts") or sentence.get("fuses")
+                or sentence.get("grows") or sentence.get("cycles") or sentence.get("effects"))
+
+
+def _crowd(sentence: dict) -> bool:
+    return any(int(m.get("count") or 1) >= 6 or m.get("loop") for m in sentence.get("moves") or [])
+
+
+def _on_figure(shot: dict, k: int) -> bool:
+    figure = shot.get("figure") or {}
+    return bool(str(figure.get("svg") or "").strip()) and (not figure.get("on") or k in figure.get("on"))
+
+
+# what each way of the book needs to be seen on its line (A7, the review of 1 December 2026: the director follows the
+# scene plan line by line, checked by code; Navin on g1: "baaki kucch cheejen to tumne hi final kar di")
+WAY_NEEDS = {
+    "ghatna": (lambda shot, s, k: _does_something(s), "the event happens on its line (reacts, moves, acts or effects)"),
+    "mechanism": (lambda shot, s, k: bool(s.get("acts") or s.get("reacts") or s.get("to_step") or (shot.get("visual") or {}).get("steps")),
+                  "the machine works on its line (acts on its parts, a step picture, or reacts at the site)"),
+    "kahani": (lambda shot, s, k: (shot.get("visual") or {}).get("type") in ("photo", "diagram"),
+               "a story is told on a picture of the people (photo, or a rich illustration), not on a cutaway"),
+    "misaal": (lambda shot, s, k: (shot.get("visual") or {}).get("type") == "photo",
+               "an everyday example is shown on its own real photo"),
+    "bheed": (lambda shot, s, k: _crowd(s) or bool(s.get("count")),
+              "a crowd is many molecules moving in their place (a move with count 6 or more, or loop), or a spoken count"),
+    "urja": (lambda shot, s, k: bool(s.get("pins") or s.get("moves") or s.get("effects") or s.get("acts")) or _on_figure(shot, k),
+             "the high and the low are shown (cards by them, a move from high to low, or the inset)"),
+    "tulna": (lambda shot, s, k: bool(shot.get("split") or shot.get("table")), "a comparison is shown side by side (split or table)"),
+    "naam": (lambda shot, s, k: bool(s.get("pins") or s.get("focus")), "the name is pinned on its thing (pins or focus)"),
+}
+
+
+def plan_problems(film: dict, question: dict) -> list:
+    """The scene plan's way (and a refusal) on each line is seen in the film: each line's NOTE carries its ``WAY <id>``
+    and maybe ``RELATION reject:`` from BIE's scene planner (``bie/brain/dikhana.py``); the film's sentences are the
+    script's lines in order."""
+    lines = question.get("teacher_lines") or []
+    if not lines:
+        return []
+    out = []
+    for n, (line, (where, shot, sentence)) in enumerate(zip(lines, _sentences(film)), 1):
+        note = str(line.get("note") or "")
+        k = int(where.rsplit(" ", 1)[-1]) if where.rsplit(" ", 1)[-1].isdigit() else 0
+        way = PLANNED_WAY.search(note)
+        need = WAY_NEEDS.get(way.group(1)) if way else None
+        if need and not need[0](shot, sentence, k):
+            out.append(f"{where} (line {n}): the scene plan shows this line by the way {way.group(1)!r}: {need[1]}")
+        relation = PLANNED_RELATION.search(note)
+        if relation and relation.group(1) == "reject":
+            labels = " ".join(str(p.get("label") or "") for p in sentence.get("pins") or [])
+            if not CROSS.search(labels):
+                out.append(f"{where} (line {n}): the plan says this line refuses something: a card with \u2715 on the thing "
+                           "refused, on this line")
+    return out
+
+
 TURNING = re.compile(r"\b(ghoom\w*|ghuma\w*|rotor|rotate\w*|spin\w*)\b", re.I)
 # "made again": regenerate, or again (dobara, phir se) with a making word close after it ("RuBP dobara banta hai",
 # "acceptor dobara kaise milta hai"); a plain "dobara" is not a return ("dobara proton pumping ki energy": the first
@@ -1764,6 +1849,24 @@ TURNING = re.compile(r"\b(ghoom\w*|ghuma\w*|rotor|rotate\w*|spin\w*)\b", re.I)
 AGAIN = re.compile(r"\bregenerat\w*|\b(?:dobara|phir se)\s+(?:\w+\s+){0,2}?(?:ban\w*|mil\w*|taiyaa?r\w*|restor\w*|renew\w*)\b",
                    re.I)
 EVERYDAY = re.compile(r"\b(jaise|jaisa|jaisi|samajhiye|samjhiye|misaal|ki tarah|baandh|dam|motor|battery|turbine|conveyor)\b", re.I)
+
+
+ROUND_TRIP_GAP = 6.0          # percent: a path that ends this close to where it began has gone round
+
+
+def round_trip(move: dict) -> bool:
+    """A thing that goes round on the picture and comes back to where it started (Navin, 1 December 2026, 18:13: "cycle
+    wale raaste mein electron ghum kar wahi aa rha hai"): its path has 3 or more points and ends within ROUND_TRIP_GAP of
+    its start. Such a move shows a line's "ghoom kar" (the cyclic electron in 11.6.3a, line 4, was asked for a turning
+    machine part)."""
+    points = [p for p in move.get("points") or [] if isinstance(p, (list, tuple)) and len(p) == 2]
+    if len(points) < 3:
+        return False
+    try:
+        (x0, y0), (x1, y1) = (float(v) for v in points[0]), (float(v) for v in points[-1])
+    except (TypeError, ValueError):
+        return False
+    return ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 <= ROUND_TRIP_GAP
 
 
 def mechanism_problems(film: dict, question: dict | None = None) -> list:
@@ -1792,7 +1895,8 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
         for k, s in enumerate(sentences, 1):
             where, roman = f"{sid} sentence {k}", s.get("roman") or ""
             if TURNING.search(roman) and not s.get("cycles") and not any(e.get("type") == "spin" for e in s.get("effects") or []) \
-                    and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k):
+                    and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k) \
+                    and not any(round_trip(m) for m in s.get("moves") or []):
                 out.append(f"{where}: the line says something turns ({TURNING.search(roman).group(0)!r}); show it turning: "
                            "the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram")
             if AGAIN.search(roman) and not has_wheel:
@@ -2402,6 +2506,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             layer["name"] = names.get(layer.get("id"), "")
         sentences = []
         camera = steady_camera(shot.get("sentences") or [])
+        state = 0                            # E2: the picture's state as the shot goes on (its line's to_step)
         for k, sentence in enumerate(shot.get("sentences") or []):
             clip = audio.get((shot.get("id"), k)) or {}
             text = sentence.get("roman", "")
@@ -2424,6 +2529,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or ""}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
+            if sentences[-1]["to_step"] >= 0:
+                sentences[-1]["step_at"] = step_times(list(visual.get("steps") or []), state, sentences[-1]["to_step"],
+                                                      text, sentences[-1]["dur"])
+                state = sentences[-1]["to_step"]
             if text.rstrip().endswith("?"):  # the question is on the screen while it is asked (Navin, 24 November 2026)
                 sentences[-1]["ask"] = dict({"q": ask_card(text)}, **(question_subject(text, shot, layers) or {}))
             sentences[-1]["track"] = camera_track(sentences[-1], layers,
@@ -2960,6 +3069,18 @@ MOVER_WORDS = {"e-": ["electron"], "H+": ["proton", "hydrogen ion", "H+"], "H2O"
                "cell": ["cell", "koshika"]}
 
 
+def step_times(states: list, start: int, target: int, roman: str, seconds: float) -> list:
+    """E2's change of shape plays as the line names it (Claude's gold film of 11.6.3a, 1 December 2026: the scientists'
+    faces changed 0.4 s into every line, before the voice said what changed): for each state passed on the way from
+    ``start`` to ``target``, the second at which the line first says a word of that state's own description
+    (visual.steps), else None, and the player keeps its own beat for it."""
+    out, j = [], start
+    while j != target:
+        j += 1 if target > j else -1
+        out.append(said_at([states[j]], roman, seconds) if 0 <= j < len(states) else None)
+    return out
+
+
 def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     """Each pin and each move of a sentence starts as the voice says its name (``at``, seconds); one the line never
     names keeps the player's own start."""
@@ -3177,14 +3298,17 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
     """Every point drawn over this shot's picture, as {id, what, said, points, set}; ``set`` writes corrected points back."""
     items = []
 
-    def add(iid, what, said, points, setter):
-        items.append({"id": iid, "what": what, "said": said, "points": [list(map(float, p)) for p in points], "set": setter})
+    def add(iid, what, said, points, setter, miss=None):
+        items.append({"id": iid, "what": what, "said": said, "points": [list(map(float, p)) for p in points], "set": setter,
+                      **({"miss": miss} if miss else {})})
 
     for k, s in enumerate(shot.get("sentences") or []):
         said = s.get("roman") or ""
         for j, p in enumerate(s.get("pins") or []):
+            # a label whose thing the picture does not show becomes a word card, never a ring on an empty place (review
+            # task A3, Navin's note on g1: words stuck on empty places)
             add(f"s{k}.pin{j}", f"label '{p.get('label')}'", said, [[p.get("x", 50), p.get("y", 50)]],
-                lambda pts, p=p: p.update(x=pts[0][0], y=pts[0][1]))
+                lambda pts, p=p: p.update(x=pts[0][0], y=pts[0][1]), miss=lambda p=p: p.update(card=True))
         for j, a in enumerate(s.get("arrows") or []):
             add(f"s{k}.arrow{j}", f"arrow {a.get('label') or ''}".strip(), said, a.get("points") or [],
                 lambda pts, a=a: a.update(points=pts))
@@ -3252,7 +3376,7 @@ def acted_parts(shot: dict) -> list:
 
 
 def place_messages(items: list, image_part: dict, parts: list = (), earlier: list = ()) -> list:
-    listed = [{k: v for k, v in it.items() if k != "set"} for it in items]
+    listed = [{k: v for k, v in it.items() if k not in ("set", "miss")} for it in items]
     text = ("The picture is attached. The items BIE will draw over it, with the points BIE guessed:\n"
             + json.dumps(listed, ensure_ascii=False))
     if parts:
@@ -3292,6 +3416,8 @@ def apply_places(items: list, answer) -> dict:
             moved += 1
         if got.get("visible") is False:
             missing.append(it["what"])
+            if it.get("miss"):
+                it["miss"]()
     return {"items": len(items), "moved": moved, "refused": refused, "missing": missing}
 
 
