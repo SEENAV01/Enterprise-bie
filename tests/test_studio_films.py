@@ -3058,3 +3058,23 @@ class ThePumpsMouth(unittest.TestCase):
         self.assertIn("function mouth(P,at,now,ms)", page)
         self.assertIn("squash(P,n,O,.97,700);mouth(P,E,n,700)", page)
         self.assertNotIn("squash(P,n,O,.84,700)", page)
+
+
+class APartIsOneThing(unittest.TestCase):
+    """Job p4 (1 December 2026): "teeno kaam" was cut as a part and took half a membrane with four proteins; the rule
+    "a part is ONE real thing" is now checked by code (review task A4)."""
+
+    def test_a_job_or_a_group_is_not_a_part(self):
+        for pid, name in (("teeno_kaam", "teeno kaam"), ("ghoomna", "ghoomna"), ("both_heads", "dono heads"),
+                          ("flow", "proton flow")):
+            self.assertTrue(studio_film.NOT_ONE_THING.search(f"{pid.replace('_', ' ')} {name}"), name)
+        for pid, name in (("ring", "CF0 ring"), ("stalk", "gamma stalk"), ("head", "CF1 ka catalytic hissa"),
+                          ("runner", "turbine runner"), ("pq", "plastoquinone"), ("hand", "haath"), ("ball", "gend")):
+            self.assertIsNone(studio_film.NOT_ONE_THING.search(f"{pid} {name}"), name)
+
+    def test_the_film_check_names_it(self):
+        made = {"shots": [{"id": "s1", "visual": {"type": "cutaway", "image_prompt": "a membrane with three proteins",
+                                                   "parts": [{"id": "teeno_kaam", "name": "teeno kaam",
+                                                              "looks": "three proteins in the membrane", "seen": ""}]},
+                           "sentences": [{"roman": "teeno kaam", "acts": [{"part": "teeno_kaam", "do": "glow", "toward": []}]}]}]}
+        self.assertTrue(any("named as a job or a group" in p for p in studio_film.parts_problems(made)))
