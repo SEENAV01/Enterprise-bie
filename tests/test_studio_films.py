@@ -2741,3 +2741,21 @@ class FixesOfJobP4(unittest.TestCase):
         self.assertIn("book line B1 is not taught", " ".join(studio_film.book_problems(made, question)))
         question["earlier_parts"] = [("h11-6-3a", part_a)]
         self.assertNotIn("book line B1 is not taught", " ".join(studio_film.book_problems(made, question)))
+
+    def test_a_pin_naming_only_the_figure_lights_nothing(self):
+        """11.6.3c shot "figure": "Ab Figure 11.7 par ungli rakho" pinned "Figure 11.7" on an empty spot at the top, and
+        the light there dimmed the whole diagram."""
+        for name in ("Figure 11.7", "Fig. 11.7", "fig 11.7a", "चित्र 11.7", "Chitra 4"):
+            self.assertTrue(studio_film.figure_name_pin({"t": name}), name)
+        for part in ("Thylakoid membrane", "PS II", "Figure ka PS II", "11.7"):
+            self.assertFalse(studio_film.figure_name_pin({"t": part}), part)
+        data = {"shots": [{"id": "figure", "parts": [], "dive": None, "sentences": [
+            {"text": "Ab Figure 11.7 par ungli rakho.", "dur": 4.0, "pins": [{"t": "Figure 11.7", "x": 50, "y": 7, "at": 0.4}],
+             "moves": [], "acts": [], "reacts": [], "zoom": {"x": 50, "y": 50, "scale": 1}},
+            {"text": "Beech mein Thylakoid membrane hai.", "dur": 4.0, "moves": [], "acts": [], "reacts": [],
+             "pins": [{"t": "Figure 11.7", "x": 50, "y": 7, "at": 0.2}, {"t": "Thylakoid membrane", "x": 87, "y": 69, "at": 1.2}],
+             "zoom": {"x": 50, "y": 50, "scale": 1}}]}]}
+        first, second = studio_film.finish_for_player(data)["shots"][0]["sentences"]
+        self.assertEqual((first["pins"], first["lights"]), ([], []))
+        self.assertEqual([p["t"] for p in second["pins"]], ["Thylakoid membrane"])
+        self.assertEqual([(l["x"], l["y"]) for l in second["lights"]], [(87.0, 69.0)])

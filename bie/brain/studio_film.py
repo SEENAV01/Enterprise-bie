@@ -2472,7 +2472,7 @@ def question_subject(roman: str, shot: dict, layers: list) -> dict | None:
             found.append((0, at, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, max(1.0, min(ASK_SCALE, 40 / size))))
     for sentence in shot.get("sentences") or []:
         for pin in sentence.get("pins") or []:
-            at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) else None
+            at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) and not figure_name_pin(pin) else None
             if at is not None and _point([pin.get("x"), pin.get("y")]):
                 found.append((0, at, float(pin["x"]), float(pin["y"]), ASK_SCALE))
         for move in sentence.get("moves") or []:
@@ -2613,6 +2613,16 @@ def light_track(sentence: dict, layers: list) -> tuple:
     return lights[:8], False
 
 
+# a pin that names only the book's figure ("Figure 11.7", "Fig. 11.7", "चित्र 11.7") points at no part of the picture: in job
+# p4 (11.6.3c, shot "figure") it lit an empty spot at the top and dimmed the whole diagram while the line said "Figure 11.7
+# par ungli rakho"; the shot's title carries the figure's name, so the player leaves such a pin out
+FIGURE_NAME = re.compile(r"(?i)^\s*(?:fig(?:ure)?\.?|chitra|चित्र)\s*\d+(?:\.\d+)*\s*[a-z]?\s*$")
+
+
+def figure_name_pin(pin) -> bool:
+    return isinstance(pin, dict) and bool(FIGURE_NAME.match(str(pin.get("t") or pin.get("label") or "")))
+
+
 # a line that says a time span brings its own corner mark (N8): "ek second ke hazaarven hisse mein", "kai hafte"
 TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|bees|sau|hazaar|lakh|karod|kuch|kai|aadha|aadhe)"
                        r"\s+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
@@ -2709,6 +2719,8 @@ def finish_for_player(data: dict) -> dict:
                 zm["scale"] = round(max(1.0, min(SOFT, float(zm.get("scale") or 1))), 2)
                 t["zoom"] = zm
             t["track"] = [dict(c, scale=round(max(1.0, min(SOFT, float(c.get("scale") or 1))), 2)) for c in t.get("track") or []]
+            if any(figure_name_pin(p) for p in t.get("pins") or []):
+                t["pins"] = [p for p in t["pins"] if not figure_name_pin(p)]
             lights, wide = light_track(t, layers)
             t["lights"] = lights
             if (shot.get("split") or {}).get("left"):          # N6: what the line names lights on both halves together
