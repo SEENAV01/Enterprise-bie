@@ -3047,3 +3047,14 @@ class TheInset(unittest.TestCase):
         from bie.brain import dikhana
         self.assertTrue(any("figure.on" in t for t in dikhana.ways()["urja"]["auzaar"]))
         self.assertTrue(any("figure.on" in t for t in dikhana.ways()["misaal"]["auzaar"]))
+
+
+class ThePumpsMouth(unittest.TestCase):
+    """Navin on job p4 (1 December 2026): "protein poora na phoole, sirf munh hile": a carry gulps at the pump's opening
+    and the body only stirs."""
+
+    def test_carry_gulps_at_the_mouth(self):
+        page = vm_studio.PLAYER.read_text(encoding="utf-8")
+        self.assertIn("function mouth(P,at,now,ms)", page)
+        self.assertIn("squash(P,n,O,.97,700);mouth(P,E,n,700)", page)
+        self.assertNotIn("squash(P,n,O,.84,700)", page)
