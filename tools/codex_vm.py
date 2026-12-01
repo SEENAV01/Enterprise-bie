@@ -59,7 +59,8 @@ SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canv
 LOOKS = ("glossy", "mixed", "matte", "structure", "close_up", "overview", "asli", "asli_mixed")
 TOOL_SECTIONS = ("image", "look", "voice")
 STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub", "copy",  # dub: autodub (Navin, 21 November 2026)
-                 "chapter")    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
+                 "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
+                 "free")       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
@@ -104,7 +105,7 @@ def validate(job: dict) -> dict:
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "keep", "keep_from",
-               "per_window", "plan"}
+               "per_window", "plan", "voice_from"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -115,7 +116,8 @@ def validate(job: dict) -> dict:
         raise JobError("look: one of " + ", ".join(LOOKS))
     if out["maker"] not in MAKERS or out["reviewer"] not in REVIEWERS:
         raise JobError("maker or reviewer: not allowed")
-    for name in ("source", "chapter_map", "from_run", "resume_from", "library", "prompts", "request", "pyqs", "keep_from", "plan"):
+    for name in ("source", "chapter_map", "from_run", "resume_from", "library", "prompts", "request", "pyqs", "keep_from", "plan",
+                 "voice_from"):
         if out.get(name) and not URL.match(str(out[name])):
             raise JobError(f"{name}: an https URL")
     if out["section"] == "image" and not out.get("prompts"):
@@ -237,7 +239,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         cmd = [python, "-B", str(ROOT / "tools" / "vm_studio.py"), "--stage", job.get("stage") or "questions",
                "--out", str(out), "--max-rounds", str(job["max_rounds"])]
         for name in ("source", "chapter_map", "from_run", "library", "pages", "course", "language", "videos", "pyqs", "look",
-                     "plan"):
+                     "plan", "voice_from"):
             if job.get(name):                       # chapter_map: films from a script run (the naksha run it was written from);
                                                     # library: a picture cupboard of its own (Navin, 24 November 2026);
                                                     # plan: Navin's golden screen plan for a film (1 December 2026)
