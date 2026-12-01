@@ -233,7 +233,8 @@ def run(args, client, model, out: Path, summary: dict, *, read=None, draw=None, 
     draw = draw or vm_studio.draw
     image_uri = image_uri or vm_studio.image_uri
     vision_part = vision_part or vm_studio.vision_part
-    questions = questions if questions is not None else vm_studio.film_list(args)
+    # film_list gives (the question plan, the wanted questions): job free1 iterated the pair and stopped on KeyError 'id'
+    questions = questions if questions is not None else vm_studio.film_list(args)[1]
     folder = out / "free"
     folder.mkdir(parents=True, exist_ok=True)
     usage, rows = {"input_tokens": 0, "output_tokens": 0}, []
