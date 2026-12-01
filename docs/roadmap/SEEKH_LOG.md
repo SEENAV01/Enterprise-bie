@@ -3811,6 +3811,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** 14 new tests (`tests/test_studio_scenes.py`); films, dub, parts, free and scenes suites 305 pass; the
   rulebook-reading suites (task 039, 043, 044, 045, p1) pass. The first real plan (11.6.3 part a) measures it.
 
+- **The review of 1 December (later the same day):** the studio path had never used the October and November showing parts. The scene planner now speaks the closed relation list of `visual_verbs.json` (kitaab ways name their relations; a plan line names its relation), carries the cue word of `bie.scene-plan/1`, and checks dikhaya-bola (`shown_said.py`'s rule and 95 % target) on the plan. Measured: offline only (21 scene tests); the effect on a film is measured on sp1 and g2.
+
 ## Entry · a state picture is an edit of the shot's own picture (job g1, 1 December 2026)
 
 - **Taught:** g1's ball shot drew its later states as new pictures from the prompt: the football at the foot of the slope
