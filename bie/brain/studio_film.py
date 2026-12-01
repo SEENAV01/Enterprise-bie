@@ -2545,6 +2545,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
         sentences = []
         camera = steady_camera(shot.get("sentences") or [])
         state = 0                            # E2: the picture's state as the shot goes on (its line's to_step)
+        part_states = {p.get("id"): int(p.get("state") or 0) for p in visual.get("parts") or [] if isinstance(p, dict)}
         for k, sentence in enumerate(shot.get("sentences") or []):
             clip = audio.get((shot.get("id"), k)) or {}
             text = sentence.get("roman", "")
@@ -2570,6 +2571,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             if sentences[-1]["to_step"] >= 0:
                 sentences[-1]["step_at"] = step_times(list(visual.get("steps") or []), state, sentences[-1]["to_step"],
                                                       text, sentences[-1]["dur"])
+                sentences[-1]["acts"] = framed_acts(sentences[-1]["acts"], part_states, sentences[-1]["step_at"], state,
+                                                    sentences[-1]["to_step"])
                 state = sentences[-1]["to_step"]
             if text.rstrip().endswith("?"):  # the question is on the screen while it is asked (Navin, 24 November 2026)
                 sentences[-1]["ask"] = dict({"q": ask_card(text)}, **(question_subject(text, shot, layers) or {}))
@@ -3196,7 +3199,26 @@ def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
             cursor = min(found) + 1
         at = min(max(0.3, guess, last + 1.2), max(0.3, seconds - 1.6))
         act["at"] = round(at, 2)
+        act["named"] = bool(found)                # the player names a part on screen only when the line says its name
         last = at
+        out.append(act)
+    return out
+
+
+def framed_acts(acts: list, states: dict, step_at: list, start: int, target: int) -> list:
+    """An act on a part of a story frame (its state) that the line does not name comes just after that frame appears
+    (Claude's fresh gold film of 11.6.3a: Mitchell's hand pushed before his "no" frame was on the screen)."""
+    if not step_at:
+        return acts
+    times, j = {}, start
+    for k, at in enumerate(step_at):
+        j += 1 if target > j else -1
+        times[j] = at if at is not None else 0.4 + 0.52 * k
+    out = []
+    for act in acts:
+        state = states.get(act.get("part")) or 0
+        if state in times and not act.get("named"):
+            act = dict(act, at=round(max(float(act.get("at") or 0), times[state] + 0.6), 2))
         out.append(act)
     return out
 

@@ -502,7 +502,7 @@ function beyondReach(P,T){const b=P.box,x=T[0]-P.now.tx,y=T[1]-P.now.ty;
   return x<b[0]-REACH||x>b[2]+REACH||y<b[1]-REACH||y>b[3]+REACH;}
 function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,to=Object.assign({},n),T=a.toward&&a.toward.length===2?a.toward:null;let ms=1200;
   // the part is named on screen as the voice names it (its act starts on its name)
-  if(!instant&&P.name&&a.do!=='stop'&&a.do!=='loose')addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now);
+  if(!instant&&P.name&&a.named!==false&&a.do!=='stop'&&a.do!=='loose')addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now);
   if(a.do==='squeeze'){if(!instant){squash(P,now,T,.8,1500);pressure(P.c,now+150);P.chew=now+1500;}return;}
   if(a.do==='stretch'){if(!instant)squash(P,now,T,1.28,2000);return;}   // E2: like a spring, toward T, and back
   if(a.do==='suck'&&T){if(!instant)suction(P,T,a.rider,now);return;}

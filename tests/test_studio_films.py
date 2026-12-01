@@ -2790,6 +2790,19 @@ class MovingPartsOf28November(unittest.TestCase):
         for word in ("go (the part moves", "diffuse is grains", "smoke is wisps", "water is a stream", "figure.corner"):
             self.assertIn(word, studio_film.INSTRUCTIONS)
 
+    def test_a_frame_part_acts_after_its_frame_and_is_named_only_when_said(self):
+        # the fresh gold film's first build: Mitchell's hand pushed before his "no" frame showed, and "medal" stood over the
+        # clapping crowd before the medal frame came
+        acts = studio_film.act_times([{"part": "haath", "do": "stretch"}], {"haath": "haath"}, "Unhone kaha ki aisa koi nahi.", 4.0)
+        self.assertFalse(acts[0]["named"])
+        later = studio_film.framed_acts(acts, {"haath": 2}, [0.8, 1.6], 0, 2)
+        self.assertGreaterEqual(later[0]["at"], 2.2)                       # after state 2 appears (1.6 s) and a breath
+        said = studio_film.act_times([{"part": "medal", "do": "glow"}], {"medal": "Nobel medal"},
+                                     "Unhe chemistry ka Nobel Prize mila.", 4.0)
+        self.assertTrue(said[0]["named"])
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("a.named!==false", page)
+
     def test_a_script_film_takes_a_shot_for_each_subject(self):
         # Navin, 1 December 2026, 15:06: "agar har vakya ek screen par nhi dikhaya ja sakta to us vakya ke liye alag se shot bane"
         made = film()
