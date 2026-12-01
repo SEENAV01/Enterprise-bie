@@ -1,0 +1,149 @@
+{
+ "idea": "A continuous animated vector film connects electron transport, Mitchell’s proposal, diffusion and a working dam analogy, then transforms the dam into a proton-separating membrane. Consistent colours distinguish electrons (cyan), H⁺ (orange), phosphate (violet) and ATP (gold). All diagrams, particles, labels and motion will be drawn in code; no generated pictures are needed. Scientific caveats appear visually without interrupting the narration: diffusion involves random motion, proton flow depends on an electrochemical gradient, and H⁺ crosses through membrane proteins rather than freely through lipid.",
+ "scenes": [
+  {
+   "lines": [
+    1,
+    2,
+    3
+   ],
+   "shows": "Open on two small route diagrams, then enlarge the linear route. A cyan electron marker travels from water through PSII, electron carriers and PSI toward NADP⁺ reduction; light pulses strike both photosystems. A separate product area shows ATP and NADPH appearing. Label the path ‘Linear electron flow’; keep ATP formation spatially separate from the electron track, with a small membrane-and-ATP-synthase icon producing ATP rather than an electron hitting ADP."
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "shows": "Enlarge the cyclic route: light excites PSI at P700, and a cyan marker follows the carrier loop back to P700. ATP appears beside the separate ATP-synthase icon; NADPH does not appear. Bring linear and cyclic routes side by side. Their electron paths glow cyan, while ADP remains outside those paths. A clear gap and a crossed-out direct electron-to-ADP arrow establish that neither route transfers electrons to ADP."
+  },
+  {
+   "lines": [
+    6,
+    7
+   ],
+   "shows": "Camera moves toward the separate ATP-making area. Display ADP and inorganic phosphate, Pi, with a ghosted third phosphate position on the future ATP symbol. An electron continues past on its own track without approaching ADP. A question mark appears over the energy input, while ‘ADP + Pi → ATP’ remains unfinished. Use schematic tokens, not a chemically misleading molecular bonding animation."
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10
+   ],
+   "shows": "Place a proposed mechanism inside an amber frame labelled ‘Old idea’. An electron steps down an energy-level staircase, and a dashed energy arrow seems to run directly to ADP. At ‘Par aisa nahi hai’, freeze and cross out only that direct coupling arrow. Retain the electron’s real energy decrease; do not imply electron transport itself is false."
+  },
+  {
+   "lines": [
+    11,
+    12,
+    13
+   ],
+   "shows": "Transition to a stylised historical research desk with anonymous scientist silhouettes, notebooks and a timeline of passing years. Between an electron-carrier symbol and ADP sits a dashed slot labelled ‘Proposed chemical intermediate’. Candidate abstract molecule tokens are examined under a magnifier but never fill the slot. End with the specific proposed intermediate marked ‘Not found’, rather than suggesting no chemical intermediates exist anywhere in metabolism."
+  },
+  {
+   "lines": [
+    14,
+    15,
+    16
+   ],
+   "shows": "A clean timeline stops at ‘1961 — Peter Mitchell’, using a name card rather than a portrait. The missing-intermediate slot fades out. A membrane extends across the screen; unequal H⁺ populations appear on its two sides. An embedded ATP-synthase schematic links H⁺ return to ATP production on one side. Present this as Mitchell’s replacement explanation, not direct electron-to-ADP transfer."
+  },
+  {
+   "lines": [
+    17,
+    18,
+    19
+   ],
+   "shows": "Initial question-mark cards surround the membrane model. Experimental-result cards then build a simple chain: maintained gradient, H⁺ return through ATP synthase, ATP production. Question marks turn into evidence checkmarks without fabricated data or named experiments. Advance the timeline to ‘1978 — Nobel Prize in Chemistry’, accompanied by a generic gold award disc with no invented portrait or official medal design."
+  },
+  {
+   "lines": [
+    20,
+    21
+   ],
+   "shows": "Title ‘Chemiosmotic hypothesis’ settles over the membrane model. Below it, an explanatory cycle builds: ‘Proposed explanation → Test by experiment → Evidence’. A miniature of the gradient-and-ATP mechanism occupies the explanation card and is linked to the evidence cards. Keep the historically named hypothesis distinct from an untested guess."
+  },
+  {
+   "lines": [
+    22,
+    23,
+    24,
+    25
+   ],
+   "shows": "Split the displayed word into ‘Chemi’ and ‘osmotic’. Under ‘Chemi’, ADP + Pi becomes ATP. Under ‘osmotic’, orange H⁺ markers pass through a membrane-spanning ATP-synthase channel, never through bare lipid. Rejoin the word as these views merge into one mechanism. Small clarification text reads ‘Here: H⁺ movement across a membrane; not water osmosis’. H⁺ flows from a densely populated side toward a sparsely populated side, and ATP appears at the enzyme head."
+  },
+  {
+   "lines": [
+    26,
+    27,
+    28
+   ],
+   "shows": "Zoom into one orange H⁺ token and rewind it into a simplified hydrogen atom: one central proton and one cyan electron shown as a probability-cloud schematic, not a literal planetary orbit. Remove the electron to a separate location, leaving the proton. Build ‘H⁺’ beside it and magnify the superscript plus with ‘Positive charge’. Add the small caption ‘Simplified proton symbol’ so the token is not presented as a naked proton travelling independently through water."
+  },
+  {
+   "lines": [
+    29,
+    30
+   ],
+   "shows": "Pull back to a transparent particle chamber with many neutral tracer dots at the left and few at the right. Dots undergo continuous random motion in all directions. A translucent concentration overlay shows the initial imbalance flattening, while a broad arrow labelled ‘Net movement’ points from high to low concentration. Individual dots also cross the opposite way."
+  },
+  {
+   "lines": [
+    31,
+    32,
+    33,
+    34
+   ],
+   "shows": "Match-cut the chamber into a simple room with an incense stick in one corner. A brief visible plume establishes the source, then a magnified overlay represents invisible fragrance molecules as dots. Their random movement spreads them throughout the room; use accelerated time and the label ‘Schematic diffusion; real air currents also help’. No pushing hand or motor appears. Finish on a high-to-low concentration profile flattening beneath the label ‘Diffusion’, while particle motion continues even after distribution becomes uniform."
+  },
+  {
+   "lines": [
+    35,
+    36,
+    37
+   ],
+   "shows": "Return to the particle chamber with low concentration on the left and high on the right. A proposed bulk transfer from low to high appears as a dashed arrow with a question mark. Random particles still move both ways, but they do not spontaneously accumulate on the already concentrated side. An energy-powered transporter then moves particles against the concentration gradient; its energy indicator decreases. Caption: ‘Net transfer against the gradient needs energy’."
+  },
+  {
+   "lines": [
+    38,
+    39,
+    40
+   ],
+   "shows": "Transform the chamber divider into a dam wall in a clean side cutaway. Reveal a high reservoir on the left and a low tailwater pool on the right. Water surfaces remain horizontal. Camera glides from the high surface down to the low surface; code-drawn height guides make the stored head visible. A closed sluice keeps the two levels separated."
+  },
+  {
+   "lines": [
+    41,
+    42
+   ],
+   "shows": "Open a controlled lower conduit. Water flows from the high reservoir toward the low pool and turns a small turbine. Then highlight a separate return pipe with a pump that carries water from the low pool back into the high reservoir. Its electric power indicator lights only during pumping. Direction arrows and moving water tracers distinguish the downhill release from the energy-requiring uphill return."
+  },
+  {
+   "lines": [
+    43,
+    44
+   ],
+   "shows": "Hold the high and low levels and bracket their height difference as ‘Gradient: a difference across space’. Briefly dissolve to a mountain slope with an elevated and a lower point, then return to the dam. Show a separate high-to-low concentration strip so viewers see that concentration gradients are differences in abundance, not necessarily physical height."
+  },
+  {
+   "lines": [
+    45,
+    46
+   ],
+   "shows": "Morph the dam wall into a horizontal lipid membrane and replace water with orange H⁺ symbols in aqueous compartments. Turn the former height guides into concentration bars: many H⁺ above, few below. Label ‘Higher H⁺ concentration’ and ‘Lower H⁺ concentration’, with a cross-membrane bracket labelled ‘Proton gradient’. Remove the mountain and water completely. A small note says ‘Concentration difference—not literal height’."
+  },
+  {
+   "lines": [
+    47
+   ],
+   "shows": "H⁺ symbols jiggle randomly on both sides and rebound from bare membrane. Highlight an ATP-synthase passage: H⁺ now makes a net return from the high-concentration side to the low-concentration side through the protein. A restrained glow at its catalytic head previews ATP formation. Add ‘Driven by the electrochemical gradient’ with small concentration and electrical-potential icons; do not depict concentration as the only possible driving force or positive charge as a gravity-like force."
+  },
+  {
+   "lines": [
+    48
+   ],
+   "shows": "Zoom out into a chloroplast cutaway containing clearly separated envelope membranes and internal thylakoid stacks. Follow the highlighted membrane into one thylakoid cross-section. Label ‘Thylakoid membrane’, ‘Lumen’ inside and ‘Stroma’ outside. Reveal the proton-gradient bracket specifically across the thylakoid membrane, with more H⁺ in the lumen and fewer in the stroma; ATP-synthase heads face the stroma. End on this stable orientation to prepare the next film."
+  }
+ ],
+ "pictures": []
+}

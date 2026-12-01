@@ -1,0 +1,144 @@
+<style>
+#bie-film{width:1600px;height:900px;position:relative;background:#091521;overflow:hidden}
+#bie-film canvas{display:block;width:1600px;height:900px}
+</style>
+<div id="bie-film"><canvas id="bie-canvas" width="1600" height="900" aria-label="Animated explanation of chemiosmosis and proton gradients"></canvas></div>
+<script>
+(()=>{
+const c=document.getElementById('bie-canvas'),g=c.getContext('2d');
+const C={bg:'#091521',panel:'#102636',ink:'#edf7fc',muted:'#91acbb',cyan:'#56d9f1',orange:'#ffad59',gold:'#ffdb70',purple:'#bb9bff',green:'#74e0ba',red:'#ff7b85'};
+let line=0,time=0,duration=5;
+const clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,p)=>a+(b-a)*p;
+function rect(x,y,w,h,fill,r=18,stroke){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function text(s,x,y,size=28,color=C.ink,align='left',weight=500){g.fillStyle=color;g.font=weight+' '+size+'px Arial, sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)}
+function path(points,color,width=4,dash=[]){g.beginPath();g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash);points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();g.setLineDash([])}
+function arrow(x,y,X,Y,color=C.muted,width=4,dashed=false){path([[x,y],[X,Y]],color,width,dashed?[10,9]:[]);let a=Math.atan2(Y-y,X-x);path([[X-15*Math.cos(a-.5),Y-15*Math.sin(a-.5)],[X,Y],[X-15*Math.cos(a+.5),Y-15*Math.sin(a+.5)]],color,width)}
+function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=color;g.fill()}
+function pill(s,x,y,color=C.cyan,w=200){rect(x,y,w,44,C.panel,22,color);text(s,x+w/2,y+22,20,color,'center')}
+function title(a,b){text(a,90,103,49,C.ink,'left',700);if(b)text(b,92,155,23,C.muted)}
+function card(x,y,w,h){rect(x,y,w,h,C.panel,24,'#244555')}
+function proton(x,y,r=16){dot(x,y,r,C.orange);text('+',x,y,Math.max(16,r+3),C.bg,'center',700)}
+function electron(x,y,r=12){dot(x,y,r,C.cyan);text('−',x,y,18,C.bg,'center',700)}
+function cross(x,y,s=25){path([[x-s,y-s],[x+s,y+s]],C.red,5);path([[x-s,y+s],[x+s,y-s]],C.red,5)}
+function check(x,y){path([[x-12,y],[x-2,y+11],[x+20,y-16]],C.green,5)}
+function token(s,x,y,color,w=130){rect(x-w/2,y-30,w,60,C.bg,16,color);text(s,x,y,28,color,'center',700)}
+function atp(x,y,scale=1){g.save();g.translate(x,y);g.scale(scale,scale);token('ATP',0,0,C.gold,115);for(let k=0;k<3;k++)dot(-29+k*29,48,9,k===2?C.purple:C.gold);g.restore()}
+function reaction(x,y,complete=true){token('ADP',x,y,C.ink);text('+',x+105,y,32);token('Pi',x+181,y,C.purple,70);arrow(x+240,y,x+340,y,C.gold);if(complete)atp(x+435,y);else {rect(x+380,y-31,112,62,C.panel,16,C.muted);text('?',x+436,y,36,C.gold,'center')}}
+function light(x,y){path([[x-25,y-74],[x+5,y-49],[x-10,y-27],[x+18,y]],C.gold,5);text('light',x,y-100,19,C.gold,'center')}
+function membrane(y=440,enzyme=true,x0=120,x1=1480){rect(x0,y-31,x1-x0,62,'#1c4052',8);for(let x=x0+12;x<x1;x+=26){dot(x,y-24,8,'#5c8797');dot(x,y+24,8,'#5c8797');path([[x-4,y-14],[x-4,y+14]],'#416675',3);path([[x+4,y-14],[x+4,y+14]],'#416675',3)}
+if(enzyme){rect(988,y-49,64,112,'#30696c',18,C.green);rect(1006,y+51,28,54,C.green,8);g.beginPath();g.ellipse(1020,y+116,80,40,0,0,Math.PI*2);g.fillStyle='#254d4b';g.fill();g.strokeStyle=C.green;g.lineWidth=3;g.stroke();text('ATP synthase',1140,y+117,24,C.green)}}
+function gradient(opts={}){
+const y=440;membrane(y,true);
+text(opts.thyl?'Lumen':'Higher H⁺ concentration',145,243,29,C.orange);
+text(opts.thyl?'Stroma':'Lower H⁺ concentration',145,675,29,C.orange);
+for(let k=0;k<36;k++){let x=170+(k*137%1220),yy=280+(k*71%105);proton(x+7*Math.sin(time*1.8+k),yy+6*Math.cos(time*1.4+k),13)}
+for(let k=0;k<8;k++)proton(200+k*144+6*Math.cos(time+k),565+(k%2)*43,13);
+text(opts.thyl?'Thylakoid membrane':'Membrane',260,440,23,C.ink);
+if(opts.flow){for(let k=0;k<4;k++){let p=(time*.28+k/4)%1;proton(1020,340+p*205,13)}arrow(1100,330,1100,510,C.orange);atp(1260,620,.83);g.save();g.globalAlpha=.2+.15*Math.sin(time*3);dot(1020,556,70,C.gold);g.restore()}
+path([[1430,295],[1460,295],[1460,606],[1430,606]],C.orange,3);
+text('Proton gradient',1325,718,24,C.orange,'center');
+if(opts.note)text(opts.note,800,777,23,C.muted,'center');
+}
+function travel(points,p,col=C.cyan){let lens=[],total=0;for(let k=1;k<points.length;k++){let a=points[k-1],b=points[k];total+=Math.hypot(b[0]-a[0],b[1]-a[1]);lens.push(total)}let d=p*total,prev=0;for(let k=0;k<lens.length;k++){if(d<=lens[k]){let f=(d-prev)/(lens[k]-prev),a=points[k],b=points[k+1];electron(mix(a[0],b[0],f),mix(a[1],b[1],f));return}prev=lens[k]}}
+function linear(x,y,w=1250){const pts=[[x,y],[x+w*.19,y],[x+w*.43,y],[x+w*.65,y],[x+w,y]];path(pts,C.cyan,4);['H₂O','PSII','Carriers','PSI','NADP⁺'].forEach((s,k)=>{let xx=pts[k][0];token(s,xx,y,k===0?C.ink:C.cyan,k===2?155:115);if(k===1||k===3)light(xx,y-36)});travel(pts,(time*.19)%1);text('Linear electron flow',x+w/2,y+85,27,C.cyan,'center')}
+function cyclic(x,y){let pts=[[x,y],[x+280,y],[x+280,y+170],[x,y+170],[x,y]];path(pts,C.cyan,4);token('PSI · P700',x,y,C.cyan,180);token('Carriers',x+280,y+85,C.cyan,155);light(x,y-35);travel(pts,(time*.16)%1);text('Cyclic electron flow',x+140,y+220,27,C.cyan,'center')}
+function synthMini(x,y){rect(x-75,y-25,150,22,'#426878',4);rect(x-15,y-45,30,70,'#2e766f',10,C.green);dot(x,y+47,33,'#2e766f');proton(x,y-68,11);arrow(x-47,y-70,x-47,y+30,C.orange,3);atp(x+140,y+50,.7)}
+function intro(){
+if(line<=2){title(line===0?'Two routes. One energy question.':'Linear electron flow','Electrons are cyan. ATP is gold.');if(line===0){card(80,240,850,480);g.save();g.translate(100,365);g.scale(.56,.8);linear(55,0,1240);g.restore();card(970,240,550,480);cyclic(1080,375)}else linear(180,390,1230);if(line===2){card(340,580,900,160);synthMini(470,632);token('NADPH',1070,660,C.cyan,180);text('Products',800,560,23,C.muted,'center')}}
+else if(line===3){title('The electron returns to P700','Cyclic flow makes ATP, not NADPH');cyclic(510,325);synthMini(1070,520);pill('ATP only',1045,680,C.gold,220)}
+else if(line===4){title('No direct electron transfer to ADP','Both routes make ATP — neither gives its electron to ADP.');g.save();g.translate(80,300);g.scale(.55,.68);linear(100,0,1280);g.restore();cyclic(1020,300);token('ADP',700,650,C.ink);arrow(700,435,700,590,C.cyan,4,true);cross(700,515,24);text('Not a direct electron → ADP transfer',800,770,28,C.red,'center')}
+else{title(line===5?'Where is ATP actually made?':'Where does the energy come from?','ADP needs inorganic phosphate (Pi) and an energy input.');path([[170,285],[1430,285]],C.cyan,3);electron(170+(time*150%1260),285);text('Electron transport',180,245,23,C.cyan);card(300,400,1000,310);reaction(470,555,false);text('Energy input?',800,447,31,C.gold,'center');arrow(800,477,800,515,C.gold,3,true);text('Schematic chemical tokens',800,751,22,C.muted,'center')}
+}
+function oldIdea(){title('An old explanation','The electron loses energy — but not by directly energising ADP.');rect(130,215,1340,535,'#302a23',25,'#9a7750');pill('OLD IDEA',180,245,C.orange,180);let pts=[[240,360],[490,360],[490,440],[690,440],[690,520],[850,520]];path(pts,C.cyan,6);travel(pts,(time*.18)%1);text('Electron energy decreases',230,640,26,C.cyan);token('ADP',1230,530,C.ink,150);arrow(860,520,1120,530,C.gold,4,true);text('Direct energy transfer?',1070,447,24,C.gold,'center');if(line===9)cross(1000,525,43);text(line===9?'This direct coupling is not the mechanism.':'Keep the energy decrease. Question the proposed coupling.',800,803,27,line===9?C.red:C.muted,'center')}
+function history(){title('Searching for a chemical link','A historical proposal — not a claim about all metabolic intermediates.');rect(100,630,1400,22,'#48606a',5);for(let k=0;k<3;k++){let x=190+k*140;dot(x,475,32,'#456575');rect(x-44,515,88,110,'#304c5d',24);rect(x-55,590,110,36,'#d1d7cf',5);path([[x-42,603],[x+30,603]],'#6d7f7b',2)}
+token('Electron carrier',420,300,C.cyan,240);arrow(565,300,665,300,C.muted);rect(700,250,380,100,'#102636',16,C.orange);text('Proposed chemical',890,280,24,C.orange,'center');text('intermediate',890,315,24,C.orange,'center');arrow(1100,300,1200,300);token('ADP',1310,300,C.ink);
+for(let k=0;k<5;k++){let x=755+k*100;dot(x,520+15*Math.sin(time+k),22,C.purple);text('?',x,520+15*Math.sin(time+k),23,C.bg,'center')}
+let mx=840+130*Math.sin(time*.8);g.beginPath();g.arc(mx,500,70,0,7);g.strokeStyle=C.ink;g.lineWidth=6;g.stroke();path([[mx+50,550],[mx+100,600]],C.ink,10);text('Years of searching',920,707,29,C.muted,'center');if(line===12){pill('Specific proposed intermediate: NOT FOUND',565,770,C.red,740);cross(1080,250,20)}}
+function mitchell(){
+title(line===18?'Recognition followed evidence':line>=19?'Chemiosmotic hypothesis':'A different explanation','Peter Mitchell · membrane-linked ATP synthesis');
+if(line===13){pill('1961',110,205,C.gold,170);text('Peter Mitchell',310,229,38,C.ink);gradient({flow:true,note:'A membrane separates H⁺ populations; their return can power ATP synthesis.'})}
+else if(line===14){card(220,265,1160,390);token('Electron transport',450,435,C.cyan,300);rect(730,380,360,110,C.bg,15,C.muted);text('Chemical intermediate?',910,435,27,C.muted,'center');cross(910,435,80);text('Replace the missing link with a membrane mechanism',800,720,30,C.green,'center')}
+else if(line===15||line===16){gradient({flow:line===15});if(line===16){['?','?','?'].forEach((s,k)=>{pill(s,390+k*300,207,C.orange,90)});text('A proposal to be tested',800,773,27,C.muted,'center')}}
+else if(line===17){let labs=['Maintained H⁺ gradient','H⁺ through ATP synthase','ATP production'];labs.forEach((s,k)=>{card(110+k*490,330,430,250);text(s,325+k*490,420,26,C.ink,'center');check(325+k*490,500);if(k<2)arrow(550+k*490,455,585+k*490,455,C.green)});text('Experimental evidence supports the mechanism',800,690,32,C.green,'center')}
+else if(line===18){path([[220,630],[1370,630]],C.muted,3);dot(340,630,9,C.gold);dot(1150,630,9,C.gold);text('1961',340,690,30,C.ink,'center');text('1978',1150,690,30,C.gold,'center');dot(800,400,125,C.gold);g.beginPath();g.arc(800,400,103,0,7);g.strokeStyle='#a3822d';g.lineWidth=3;g.stroke();text('CHEMISTRY',800,382,24,C.bg,'center',700);text('1978',800,430,39,C.bg,'center',700);text('Nobel Prize in Chemistry',800,212,34,C.gold,'center')}
+else if(line===19){gradient({flow:true,note:'A historically named hypothesis, supported by experiment.'})}
+else{let labs=['Proposed explanation','Test by experiment','Evidence'];labs.forEach((s,k)=>{card(105+k*500,300,400,310);text(s,305+k*500,355,27,C.ink,'center');if(k===0){path([[180,465],[430,465]],C.muted,13);proton(230,420);proton(275,420);proton(320,510);arrow(360,420,360,530,C.orange);text('Membrane + H⁺',305,565,22,C.orange,'center')}if(k===1){rect(765,410,80,115,C.bg,15,C.cyan);path([[775,480],[835,480]],C.cyan,5);text('Measure & test',805,565,22,C.cyan,'center')}if(k===2){check(1305,470);text('Supported explanation',1305,565,22,C.green,'center')}if(k<2)arrow(515+k*500,450,590+k*500,450,C.green)});text('A hypothesis is an explanation that can be tested.',800,730,29,C.muted,'center')}
+}
+function words(){
+title('Chemi + osmotic','One coupled mechanism');
+if(line<=22){card(130,250,640,460);card(810,250,660,460);text('Chemi',450,325,57,C.gold,'center',700);text('osmotic',1140,325,57,C.orange,'center',700);g.save();g.translate(180,475);g.scale(.85,.85);reaction(80,0,true);g.restore();text('Chemical work: ATP formation',450,620,25,C.gold,'center');path([[880,470],[1400,470]],C.muted,35);rect(1110,425,55,100,'#34776c',14,C.green);proton(1138,390);proton(1138,550);arrow(1210,390,1210,555,C.orange);text('H⁺ crosses through a protein',1140,620,25,C.orange,'center');if(line===21){path([[735,220],[790,240],[850,220]],C.gold,3)}}
+else gradient({flow:true,note:'Here: H⁺ across a membrane — not water osmosis. No crossing through bare lipid.'});
+}
+function hydrogen(){
+title('Meet H⁺','A simplified view of hydrogen losing its electron');
+const p=clamp(time/duration),remove=line>=27?1:line===26?clamp((p-.22)/.6):0;
+g.save();g.globalAlpha=(1-remove)*.65;let grd=g.createRadialGradient(650,450,20,650,450,175);grd.addColorStop(0,'#56d9f13a');grd.addColorStop(.6,'#56d9f160');grd.addColorStop(1,'#56d9f100');g.fillStyle=grd;g.fillRect(450,250,400,400);g.restore();
+proton(650,450,57);electron(mix(745,1150,remove),mix(380,320,remove),22);text('proton',650,563,28,C.orange,'center');text('electron',mix(745,1150,remove),mix(310,255,remove),26,C.cyan,'center');
+if(remove>.1)arrow(840,365,1050,330,C.cyan,3,true);
+text(remove>.85?'H⁺':'Hydrogen atom',650,687,65,C.orange,'center',700);
+if(line===27){pill('Positive charge',990,460,C.orange,320);arrow(990,480,725,638,C.orange,3);text('+',884,589,74,C.orange,'center',700)}
+text('Electron cloud schematic • not a literal orbit',800,756,23,C.muted,'center');text('H⁺ tokens are simplified proton symbols in water.',800,794,23,C.muted,'center');
+}
+function particleBox(room=false,reverse=false){
+let p=clamp(time/duration),spread=reverse?0:line===28?0:line===29?p:line===30?p*.7:line===31?.55+p*.4:1;
+const x0=150,y0=260,w=1300,h=390;
+card(x0,y0,w,h);
+if(room){path([[200,610],[225,530]],'#b39b7b',9);dot(226,525,7,C.gold);for(let k=0;k<10;k++){let yy=510-k*12;dot(225+Math.sin(time*2-k*.7)*13,yy,3,'#899b9f')}text('Incense',220,700,24,C.muted,'center');text('Room · accelerated time',800,220,25,C.muted,'center')}
+for(let k=0;k<125;k++){
+let seed=((k*73)%127)/127,base=reverse?(k<22?.03+seed*.32:.55+seed*.4):.03+seed*.29;
+let final=.025+((k*47)%127)/127*.95;
+let xx=x0+w*mix(base,final,spread)+14*Math.sin(time*2.1+k*2.7);
+let yy=y0+30+((k*89)%320)+12*Math.cos(time*1.7+k*1.9);
+dot(xx,yy,5,room?'#c5b0ee':C.cyan);
+}
+if(reverse){text('Low concentration',260,217,28,C.muted);text('High concentration',1090,217,28,C.cyan);arrow(530,706,1080,706,line===36?C.gold:C.muted,5,line!==36);
+if(line===34){text('Spontaneous net transfer?',800,768,30,C.muted,'center');text('?',800,465,74,C.gold,'center')}
+if(line===35){cross(800,706,24);text('Random motion continues both ways; no uphill net accumulation.',800,775,26,C.muted,'center')}
+if(line===36){rect(760,345,80,220,'#285863',18,C.green);for(let k=0;k<4;k++){let f=(time*.4+k/4)%1;dot(650+300*f,455,9,C.cyan)}pill('Energy input',650,770,C.gold,300);rect(1090,755,190,32,'#29414b',5);rect(1094,759,182*(1-.7*p),24,C.gold,3);text('Against the gradient',800,218,28,C.gold,'center')}
+}else{
+arrow(510,704,1090,704,C.cyan,5);text('Net movement: high → low',800,755,29,C.cyan,'center');
+if(room)text('Schematic diffusion; real air currents also help.',800,802,22,C.muted,'center');
+if(line===33){text('Random motion continues at equilibrium.',800,218,28,C.green,'center');path([[260,615],[1330,615]],C.green,2)}
+}
+}
+function diffusion(){title(line===33?'Diffusion':line>=34?'Can the net flow go uphill?':'Particles spread by random motion',line>=34?'Net transfer against a concentration gradient needs energy.':'Individual particles move in both directions.');particleBox(line>=30&&line<=33,line>=34)}
+function dam(){
+const pump=line===41,flow=line>=40;title(line===43?'Gradient = a difference across space':pump?'Returning water costs energy':'A dam stores a difference','Water is an analogy. Height is not proton concentration.');
+if(line===43){
+path([[170,650],[610,300],[1040,650]],'#6f8991',16);path([[610,300],[720,390]],'#b5cad2',5);dot(610,300,12,C.gold);dot(1020,635,12,C.gold);arrow(660,355,990,610,C.gold,6);text('Slope',820,430,35,C.gold,'center');card(1100,280,360,390);text('Concentration',1280,330,27,C.cyan,'center');for(let k=0;k<40;k++)dot(1140+(k%8)*35,400+Math.floor(k/8)*22,7,C.cyan);for(let k=0;k<8;k++)dot(1140+k*35,590,7,C.cyan);text('Not necessarily height',1280,710,23,C.muted,'center');return}
+rect(110,270,1380,450,'#10232d',10);rect(140,330,620,360,'#19546e',3);rect(840,565,610,125,'#19546e',3);
+path([[140,330],[760,330]],C.cyan,4);path([[840,565],[1450,565]],C.cyan,4);
+rect(760,270,80,430,'#70818a',5);text('High reservoir',350,275,29,C.cyan,'center');text('Low pool',1190,520,29,C.cyan,'center');text('Dam',800,230,26,C.ink,'center');
+path([[141,700],[1450,700]],'#9a9b89',12);
+path([[690,620],[910,620]],flow?C.cyan:'#29414a',28);
+if(!flow){rect(786,584,28,75,'#87949b',3);text('Closed sluice',590,759,24,C.muted)}
+else {for(let k=0;k<8;k++)dot(690+(k*29+time*100)%225,620,4,C.ink);arrow(900,620,1010,620,C.cyan);g.save();g.translate(948,620);g.rotate(time*2.8);for(let k=0;k<6;k++){g.rotate(Math.PI/3);path([[0,0],[0,-30]],C.green,6)}g.restore();text('Turbine',1000,682,22,C.green)}
+path([[610,330],[580,330],[580,565],[610,565]],C.gold,3);text('Height difference',405,448,25,C.gold,'center');
+if(pump){path([[1240,580],[1240,240],[490,240],[490,330]],C.purple,12);for(let k=0;k<7;k++){let f=(time*.12+k/7)%1;let pts=[[1240,580],[1240,240],[490,240],[490,330]];travel(pts,f)}dot(1240,400,44,'#50446e');text('PUMP',1240,400,21,C.ink,'center',700);pill('Electric power ON',1000,755,C.gold,360);arrow(1310,520,1310,300,C.purple,4)}
+if(line===42){text('Gradient: a difference across space',800,782,31,C.gold,'center');pill('High',143,365,C.cyan,130);pill('Low',1280,610,C.cyan,130)}
+}
+function chloroplast(){
+title('Inside the chloroplast','The gradient is across the thylakoid membrane.');
+const p=clamp(time/duration);
+if(p<.43){
+g.beginPath();g.ellipse(800,468,626,242,0,0,7);g.fillStyle='#153c36';g.fill();g.strokeStyle=C.green;g.lineWidth=5;g.stroke();g.beginPath();g.ellipse(800,468,609,224,0,0,7);g.strokeStyle='#498879';g.lineWidth=3;g.stroke();
+for(let j=0;j<4;j++){let x=400+j*240;for(let k=0;k<4;k++){rect(x,390+k*35,150,26,'#347864',13,C.green)}if(j<3)path([[x+150,460],[x+240,460]],C.green,7)}
+text('Envelope: two membranes',800,751,28,C.green,'center');text('Thylakoid stacks',800,312,26,C.gold,'center');rect(615,380,175,161,'#ffffff08',15,C.gold);arrow(704,565,704,640,C.gold);text('Zoom into one thylakoid',704,675,25,C.gold,'center');
+}else{
+gradient({thyl:true,flow:true,note:'H⁺-rich lumen → ATP synthase → stroma; ATP is made on the stroma side.'});
+text('Thylakoid cross-section',800,206,24,C.green,'center');
+}
+}
+function render(){
+g.clearRect(0,0,1600,900);g.fillStyle=C.bg;g.fillRect(0,0,1600,900);
+let bg=g.createRadialGradient(1200,180,30,1000,350,1100);bg.addColorStop(0,'#153144');bg.addColorStop(1,C.bg);g.fillStyle=bg;g.fillRect(0,0,1600,900);
+for(let k=0;k<34;k++)dot((k*197)%1600,(k*113)%850,1,'#254152');
+text('B I E   /   LIGHT → ATP',91,39,17,C.muted,'left',700);text(String(line+1).padStart(2,'0')+' / 48',1506,39,18,C.muted,'right');
+if(line<=6)intro();else if(line<=9)oldIdea();else if(line<=12)history();else if(line<=20)mitchell();else if(line<=24)words();else if(line<=27)hydrogen();else if(line<=36)diffusion();else if(line<=43)dam();else if(line<=46){title('From water levels to proton gradients',line===46?'A protein provides the return path.':'A concentration difference — not literal height.');gradient({flow:line===46,note:line===46?'Driven by the electrochemical gradient: concentration + electrical potential.':'H⁺ concentration differs across a membrane; the lipid blocks free H⁺ passage.'});if(line===46){pill('Concentration',180,820,C.orange,240);pill('Electrical potential',440,820,C.purple,280)}}else chloroplast();
+path([[90,867],[1510,867]],'#294350',3);path([[90,867],[90+1420*((line+clamp(time/duration))/48),867]],C.green,3);
+}
+window.onLine=(i,seconds)=>{line=Math.max(0,Math.min(47,i));time=0;duration=seconds||window.LINES?.[line]?.seconds||5;render()};
+window.onTime=(i,t,seconds)=>{line=Math.max(0,Math.min(47,i));time=Math.max(0,t||0);duration=seconds||window.LINES?.[line]?.seconds||5;render()};
+render();
+})();
+</script>
