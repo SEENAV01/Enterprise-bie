@@ -3796,4 +3796,4 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 
 - **Taught (job p4 and the review):** a part that moves away left a dark push-pull smear; Navin's passed ATP demo used LaMa.
 - **Changed:** `picture_parts.LamaFiller` (ONNX, sha256-checked, onnxruntime), the parts worker's fill choice and report, the studio's one-time onnxruntime install; LaMa holes grow by 1 % and are not darkened.
-- **Measured:** on all 18 p4 pictures with parts, LaMa gives a real background where the old fill gave a smear in 16 of 18 by Claude's look; 5 to 28 s a picture on this CPU. On a VM film: pending.
+- **Measured:** on all 18 p4 pictures with parts, LaMa gives a real background where the old fill gave a smear in 15 of 18 by Claude's look (still a smudge in 3c-pq_mechanism, 3c-boat and 3d-s3, where one hole covers much of the picture); 5 to 28 s a picture on this CPU. On a VM film: pending.
