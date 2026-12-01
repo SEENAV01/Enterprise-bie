@@ -12,12 +12,19 @@ its box with a soft edge, laid back exactly where it was, so the picture looks t
 parts that move away (a jaw that opens, a molecule that slides or leaves, a rotor that turns) the picture gets a plate:
 the hole filled from its surroundings (push-pull), so a moving part leaves no ghost.
 
+What a moving part uncovers is filled by LaMa when it is there (Navin's passed ATP demo used it; the review of 1 December
+2026, task A4): ``LamaFiller`` runs big-lama exported to ONNX (``Carve/LaMa-ONNX``, Apache-2.0, at a fixed revision and a
+checked sha256) with onnxruntime (MIT) on the CPU, about 5 s per 512 x 512 crop around each hole; an ONNX file is a
+graph of numbers, no code runs from it. Without onnxruntime or the model the old push-pull fill stays, and the result
+says which fill made the plate.
+
 Only ``Sam2Cutter`` needs torch and transformers; the studio machine's voice environment has both (chatterbox-tts 0.1.7
 pins torch 2.6.0 and transformers 5.2.0), so the films section runs ``tools/picture_parts_worker.py`` with that
 environment's python. Everything else needs only numpy and Pillow (scipy, when present, cleans the cut)."""
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -32,6 +39,15 @@ MIN_AREA, MAX_AREA = 0.05, 45.0      # percent of the picture: smaller is a spec
 MIN_INSIDE = 0.5                     # share of the pointed points that fall on the cut
 MIN_OVERLAP = 0.2                    # the cut's box against the pointed box (intersection over union)
 PAD = 1.0                            # percent of margin around a layer's crop, so its soft edge is not clipped
+LAMA_REPO = "Carve/LaMa-ONNX"
+LAMA_FILE = "lama_fp32.onnx"
+LAMA_REVISION = "c3c0c9e468934d62e79c329e35d82dd09ff8c444"   # Hugging Face, Apache-2.0 (read 1 December 2026)
+LAMA_SHA256 = "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6"
+LAMA_LICENCE = "LaMa (Samsung AI, big-lama) Apache-2.0, ONNX export Carve/LaMa-ONNX Apache-2.0; onnxruntime MIT"
+LAMA_SIDE = 512                      # the export's fixed input
+LAMA_GROW = 0.01                     # LaMa's hole is grown by 1 % of the picture's long side (16 px at 1600): a part's soft
+                                     # halo left outside the hole was spread by LaMa into a grey cloud (p4 test, 1 December)
+LAMA_SHADE = 1.0                     # LaMa paints a real background: no darkening (0.85 left grey ghosts of the part, p4 test 1 Dec)
 
 
 class Sam2Cutter:
@@ -204,6 +220,78 @@ def fill(rgb: np.ndarray, hole: np.ndarray, known: np.ndarray | None = None) -> 
     return out
 
 
+class LamaFiller:
+    """big-lama (ONNX) on the CPU: ``filler(rgb, hole)`` returns the picture with the hole painted from what is around it,
+    each separate hole in its own square crop (so a small hole keeps its detail), every known pixel unchanged."""
+
+    name = "lama"
+
+    def __init__(self, path: str | None = None, threads: int | None = None):
+        import onnxruntime
+        if path is None:
+            from huggingface_hub import hf_hub_download
+            path = hf_hub_download(LAMA_REPO, LAMA_FILE, revision=LAMA_REVISION)
+        check_sha256(path, LAMA_SHA256)
+        options = onnxruntime.SessionOptions()
+        if threads:
+            options.intra_op_num_threads = int(threads)
+        self.session = onnxruntime.InferenceSession(str(path), options, providers=["CPUExecutionProvider"])
+
+    def paint(self, crop: np.ndarray, hole: np.ndarray) -> np.ndarray:
+        """One square crop (any size) and its hole: the crop painted, at its own size."""
+        size = crop.shape[1], crop.shape[0]
+        x = np.asarray(Image.fromarray(crop).resize((LAMA_SIDE, LAMA_SIDE), Image.BICUBIC), np.float32) / 255.0
+        m = np.asarray(Image.fromarray((hole * 255).astype(np.uint8)).resize((LAMA_SIDE, LAMA_SIDE), Image.BILINEAR)) > 0
+        m = _grow(m, 2).astype(np.float32)
+        x = x * (1 - m[..., None])                    # the export does not blank the hole itself (a ghost stays otherwise)
+        out = self.session.run(None, {"image": x.transpose(2, 0, 1)[None], "mask": m[None, None]})[0][0]
+        out = np.clip(out.transpose(1, 2, 0), 0, 255).astype(np.uint8)
+        return np.asarray(Image.fromarray(out).resize(size, Image.BICUBIC))
+
+    def __call__(self, rgb: np.ndarray, hole: np.ndarray, known: np.ndarray | None = None) -> np.ndarray:
+        out = rgb.copy()
+        hole = hole.astype(bool)
+        for one in holes_of(hole):
+            box = square_around(one, rgb.shape[1], rgb.shape[0])
+            x0, y0, x1, y1 = box
+            painted = self.paint(out[y0:y1, x0:x1], hole[y0:y1, x0:x1])
+            area = one[y0:y1, x0:x1]
+            out[y0:y1, x0:x1][area] = painted[area]
+        return out
+
+
+def check_sha256(path, want: str) -> None:
+    import hashlib
+    digest = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    if digest.hexdigest() != want:
+        raise ValueError(f"{Path(path).name}: sha256 {digest.hexdigest()[:12]} is not the checked file")
+
+
+def holes_of(hole: np.ndarray) -> list:
+    """The separate holes (scipy's labels when scipy is here, else the whole hole as one)."""
+    try:
+        from scipy import ndimage
+    except ImportError:
+        return [hole] if hole.any() else []
+    labels, count = ndimage.label(_grow(hole, 8))         # holes closer than 16 pixels are painted together
+    return [hole & (labels == n) for n in range(1, count + 1) if (hole & (labels == n)).any()]
+
+
+def square_around(hole: np.ndarray, w: int, h: int, margin: float = 0.6, least: int = 96) -> tuple:
+    """A square crop holding the hole with room around it (``margin`` of its size on each side), inside the picture."""
+    ys, xs = np.nonzero(hole)
+    bx0, by0, bx1, by1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+    side = int(max(bx1 - bx0, by1 - by0) * (1 + 2 * margin))
+    side = min(max(side, least), w, h)
+    cx, cy = (bx0 + bx1) // 2, (by0 + by1) // 2
+    x0 = min(max(0, cx - side // 2), w - side)
+    y0 = min(max(0, cy - side // 2), h - side)
+    return x0, y0, x0 + side, y0 + side
+
+
 def _grow(mask: np.ndarray, pixels: int) -> np.ndarray:
     return np.asarray(Image.fromarray((mask * 255).astype(np.uint8), "L").filter(ImageFilter.MaxFilter(2 * pixels + 1))) > 0
 
@@ -212,9 +300,15 @@ SHADE = 0.6       # what a moving part uncovers lies in its shadow: the filled h
                   # opening, an empty pocket), not as a pale smear of the neighbours' colours (the ATP demo, 23 November 2026)
 
 
-def plate(image: Image.Image, masks: list, grow: int = 5, shade: float = SHADE) -> Image.Image:
+def plate(image: Image.Image, masks: list, grow: int | None = None, shade: float | None = None, filler=None) -> Image.Image:
     """The picture with what lies under ``masks`` filled from around it and shaded (each mask grown by ``grow`` pixels,
-    so the part's rim does not stay behind as a ghost)."""
+    so the part's rim does not stay behind as a ghost). ``filler``: a ``LamaFiller`` (or any ``f(rgb, hole)``); the
+    push-pull ``fill`` when none."""
+    lama = getattr(filler, "name", "") == "lama"
+    if shade is None:
+        shade = LAMA_SHADE if lama else SHADE
+    if grow is None:
+        grow = max(5, round(LAMA_GROW * max(image.size))) if lama else 5
     if not masks:
         return image.convert("RGB")
     hole = np.zeros(masks[0].shape, dtype=bool)
@@ -222,13 +316,13 @@ def plate(image: Image.Image, masks: list, grow: int = 5, shade: float = SHADE) 
         hole |= m.astype(bool)
     if grow:
         hole = _grow(hole, grow)
-    filled = fill(np.asarray(image.convert("RGB")), hole).astype(np.float32)
+    filled = (filler or fill)(np.asarray(image.convert("RGB")), hole).astype(np.float32)
     soft = np.asarray(Image.fromarray((hole * 255).astype(np.uint8), "L").filter(ImageFilter.GaussianBlur(grow or 1)),
                       dtype=np.float32)[..., None] / 255.0
     return Image.fromarray(np.clip(filled * (1 - (1 - shade) * soft), 0, 255).astype(np.uint8), "RGB")
 
 
-def cut_shot(image: Image.Image, parts: list, cutter) -> dict:
+def cut_shot(image: Image.Image, parts: list, cutter, filler=None) -> dict:
     """Every part of one picture. ``parts``: [{id, inside: [[x, y], ...], outside: [[x, y], ...], box: [x0, y0, x1, y1] or
     [], moves: bool, molecule: bool}] in percent; ``outside`` are points on neighbours that touch the part but are not
     it. Each part is cut with and without its box and its outside points, and SAM's most confident mask is kept (a
@@ -285,7 +379,14 @@ def cut_shot(image: Image.Image, parts: list, cutter) -> dict:
         if part.get("moves"):
             moving.append(mask if held is None else mask | held)
     rows.sort(key=lambda r: -(r.get("area") or 0))   # the player lays big parts first, what they hold on top
-    return {"layers": rows, "plate": plate(image, moving) if moving else None}
+    if not moving:
+        return {"layers": rows, "plate": None, "filled_by": None}
+    if filler is not None:
+        try:
+            return {"layers": rows, "plate": plate(image, moving, filler=filler), "filled_by": "lama"}
+        except Exception as exc:                     # LaMa failing leaves the old fill, said in the result
+            return {"layers": rows, "plate": plate(image, moving), "filled_by": f"push-pull (lama failed: {exc!s:.80})"}
+    return {"layers": rows, "plate": plate(image, moving), "filled_by": "push-pull"}
 
 
 def inside_box(inner, outer) -> bool:
