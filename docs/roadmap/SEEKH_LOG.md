@@ -3728,3 +3728,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   figure's name. Code, not the maker: no new rule in the prompt and no extra round.
 - **Measured:** 1 new test (172 in `tests/test_studio_films.py` pass; the passed-output check passes). Re-wrapping p4's
   film: 1 line had a figure-name pin, its light at (50, 7) before and none after; no other line changed.
+
+## Entry · 11.6.3 again with p4's fixes (job p5)
+
+- **Run:** `p5-photosynthesis-1163-film-again`, the same job as p4 (BIE's script from job k2, maker Codex `gpt-6.1-sol` on
+  the ChatGPT plan, voice Kokoro), ₹0, plan usage 2 % → 4 %, 229.5 minutes, 1,184,343 tokens in and 376,375 out.
+- **Measured against p4:** black shots 3 → 0; part b's rounds 5 → 3 (B2 recorded as taught in part a); problems 6 → 1;
+  speck stops 1 → 0 (the redraw was not called); rounds 3/5/4/4/4/3/3 → 3/3/5/4/3/3/4. The word list: 7 words spelled by
+  the maker, used unheard (`listener: false`).
+- **Taught:** the three fixes work on a real film, but they were not what made p4 bad. Navin's verdict on p4 and Claude's
+  look at every line (see STATUS, 1 December) name the real causes, and p5 shows each of them again: no colour key across a
+  heading's parts (N2 not built), a new dam photo for every analogy shot (D8 and X1 not built), every label kept and lit
+  (G2 and F1 built wider than decided), the maker's crude figure SVG.
+- **Changed in BIE:** nothing yet from this run; the work waits for Navin's answer on the proposal.
+
