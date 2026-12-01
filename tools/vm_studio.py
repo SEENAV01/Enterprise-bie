@@ -624,7 +624,7 @@ def scenes(args, client, model, pages, out: Path, summary: dict):
                 usage[key] += int((reply.get("usage") or {}).get(key) or 0)
             try:
                 plan = dikhana.parse(reply.get("content", ""))
-                found = dikhana.problems(plan, len(texts))
+                found = dikhana.problems(plan, len(texts), texts)
             except ValueError as exc:
                 plan, found = {}, [f"the answer is not JSON ({str(exc)[:80]})"]
             if not found:

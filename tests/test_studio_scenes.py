@@ -26,11 +26,12 @@ GOOD = {"brief": "Electron, Mitchell, baandh.", "look": "membrane deep teal, lum
                    "picture": "A 1961 laboratory, a scientist (generic figure) at a microscope looking at a leaf."},
                   {"id": "G3", "type": "photo", "same_as": "",
                    "picture": "A real dam from the side: high reservoir behind the wall, the low river, pipe and turbine."}],
-        "lines": [{"n": 1, "shot": "G1", "way": "ghatna", "tools": "reacts, moves",
-                   "seen": "Water breaks at PS II on the lumen side and the electron runs fast through every carrier to FNR."},
-                  {"n": 2, "shot": "G2", "way": "kahani", "tools": "photo, card",
+        "lines": [{"n": 1, "shot": "G1", "way": "ghatna", "tools": "reacts, moves", "relation": "sequence", "cue": "jaata",
+                   "seen": "Water breaks at PS II on the lumen side and the electron runs fast through every carrier to "
+                           "FNR, where NADP+ lights."},
+                  {"n": 2, "shot": "G2", "way": "kahani", "tools": "photo, card", "relation": "none", "cue": "Mitchell",
                    "seen": "The scientist looks up from the microscope; a bulb lights over him; a bubble from his mouth."},
-                  {"n": 3, "shot": "G3", "way": "misaal", "tools": "pins, card",
+                  {"n": 3, "shot": "G3", "way": "misaal", "tools": "pins, card", "relation": "more_less", "cue": "ooncha",
                    "seen": "The high water behind the wall lights and a card 'zyada potential energy' stands by it."}]}
 
 
@@ -71,6 +72,7 @@ class TheBook(unittest.TestCase):
 class TheChecks(unittest.TestCase):
     def test_a_good_plan_passes(self):
         self.assertEqual(dikhana.problems(GOOD, 3), [])
+        self.assertEqual(dikhana.problems(GOOD, 3, LINES), [])
 
     def test_a_missing_line_is_named(self):
         plan = dict(GOOD, lines=GOOD["lines"][:2])
@@ -95,6 +97,62 @@ class TheChecks(unittest.TestCase):
     def test_a_place_seen_again_is_a_new_shot(self):
         lines = [GOOD["lines"][0], GOOD["lines"][1], dict(GOOD["lines"][2], shot="G1", way="ghatna")]
         self.assertTrue(any("same_as" in p for p in dikhana.problems(dict(GOOD, lines=lines), 3)))
+
+
+class JoinedToTheEarlierParts(unittest.TestCase):
+    """The review of 1 December 2026: the studio's scene plan speaks the relations of visual_verbs.json, carries the cue
+    word of the scene-plan language and checks dikhaya-bola (shown_said, 5 November) on the plan."""
+
+    def test_every_way_names_relations_from_the_closed_list(self):
+        known = set(dikhana.relations())
+        self.assertIn("reject", known)
+        for way in dikhana.kitaab()["ways"]:
+            self.assertTrue(way.get("rishte"), way["id"])
+            self.assertLessEqual(set(way["rishte"]), known, way["id"])
+        self.assertEqual(dikhana.ways()["galatfahmi"]["rishte"][0], "reject")
+
+    def test_the_planner_is_told_how_each_relation_is_shown(self):
+        text = dikhana.messages(LINES, "11.6.3 a")[0]["content"]
+        self.assertIn("THE RELATIONS", text)
+        self.assertIn("- reject: " + dikhana.relations()["reject"]["show"], text)
+        self.assertIn("cue (the one word", text)
+        enum = dikhana.schema()["properties"]["lines"]["items"]["properties"]["relation"]["enum"]
+        self.assertIn("compulsory", enum)
+        self.assertIn("none", enum)
+
+    def test_a_cue_that_is_not_in_the_line_is_named(self):
+        lines = [dict(GOOD["lines"][0], cue="banata"), GOOD["lines"][1], GOOD["lines"][2]]
+        found = dikhana.problems(dict(GOOD, lines=lines), 3, LINES)
+        self.assertTrue(any("line 1: cue 'banata'" in p for p in found))
+
+    def test_names_the_line_says_are_found(self):
+        self.assertEqual(dikhana.named_things("PS II se H\u207a jaate hain, ATP aur CO2; NCERT ka figure"),
+                         ["PS II", "H\u207a", "ATP", "CO2"])
+        self.assertEqual(dikhana.named_things("ADP aur Pi milte hain; CF0 ghoomta hai"), ["ADP", "Pi", "CF0"])
+
+    def test_dikhaya_bola_on_the_plan(self):
+        lines = [dict(GOOD["lines"][0], seen="Water breaks at PS II and the electron runs fast through every carrier."),
+                 GOOD["lines"][1], GOOD["lines"][2]]
+        found = dikhana.problems(dict(GOOD, lines=lines), 3, LINES)
+        self.assertTrue(any("line 1: it says NADP+" in p for p in found))
+        # an unknown relation is named too
+        lines = [dict(GOOD["lines"][0], relation="kuch"), GOOD["lines"][1], GOOD["lines"][2]]
+        self.assertTrue(any("relation 'kuch'" in p for p in dikhana.problems(dict(GOOD, lines=lines), 3)))
+
+    def test_one_miss_in_twenty_is_inside_the_agreed_target(self):
+        texts = [f"Line {n} mein ATP banta hai." for n in range(1, 21)]
+        rows = [{"n": n, "shot": "G1", "way": "ghatna", "relation": "none", "cue": "banta", "tools": "reacts",
+                 "seen": "ATP appears at the CF1 head on the stroma side and lights." if n != 7
+                 else "The head of the machine turns once and lights on the stroma side."} for n in range(1, 21)]
+        plan = dict(GOOD, shots=GOOD["shots"][:1], lines=rows)
+        self.assertEqual(dikhana.problems(plan, 20, texts), [])
+
+    def test_the_director_gets_the_cue_and_the_relation(self):
+        notes = dikhana.to_plan(GOOD, "h11-6-3a", LINES)["parts"]["h11-6-3a"]
+        self.assertIn("ON THE WORD 'jaata'", notes["1"])
+        self.assertIn("RELATION more_less: " + dikhana.relations()["more_less"]["show"], notes["3"])
+        self.assertNotIn("RELATION", notes["2"])
+        self.assertIn("rishta: sequence", dikhana.page(GOOD, LINES, "t"))
 
 
 class ThePlanForTheDirector(unittest.TestCase):
