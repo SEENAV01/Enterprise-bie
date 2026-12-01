@@ -171,10 +171,12 @@ def roll_frames(image, frames: int = FRAMES, period: float | None = None):
     return Image.fromarray(np.clip(strip, 0, 255).astype(np.uint8), "RGBA")
 
 
-def spin_layer(image, scale: float = 1.0, frames: int = FRAMES) -> dict | None:
+def spin_layer(image, scale: float = 1.0, frames: int = FRAMES, seen: str = "") -> dict | None:
     """What the player needs to turn a spinning part seen from the side: {axis, frames (a WEBP strip as a data URI), n,
     pitch (degrees)}; None for a part that faces us (the player turns it in the picture's plane) or when numpy is not on
-    this machine (the part then keeps its old way)."""
+    this machine (the part then keeps its old way). ``seen`` is the director's word for how the picture shows the part
+    ("side" or "front"); only when it gives none is the view guessed from the pixels (job p4, 1 December 2026: the CF0
+    ring and the stalk, both seen from the side, were guessed as facing and tumbled in the picture's plane)."""
     try:
         from PIL import Image
         if not isinstance(image, Image.Image):
@@ -182,7 +184,7 @@ def spin_layer(image, scale: float = 1.0, frames: int = FRAMES) -> dict | None:
         image = image.convert("RGBA")
         if scale < 1:
             image = image.resize((max(1, round(image.width * scale)), max(1, round(image.height * scale))))
-        if axis(image) != "upright":
+        if seen == "front" or (seen != "side" and axis(image) != "upright"):
             return None
         rgba, mask = _arrays(image)
         period = pitch(rgba, mask)

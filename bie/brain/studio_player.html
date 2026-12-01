@@ -242,7 +242,9 @@ function spotlight(){if(cam.litMany)return spotMany();if(!CAM29)return oldSpot()
 // picture (Navin, 23 November 2026: "zoom sahi jagah, roshni sahi jagah")
 function oldSpot(){const k=Math.max(0,Math.min(1,cam.lit))*(cam.fade>=.98?1:0),key='o'+k.toFixed(2)+' '+cam.ox.toFixed(1)+' '+cam.oy.toFixed(1);
   if(key===spotKey)return;spotKey=key;const e=$('spot');if(e.style.maskImage||e.style.webkitMaskImage){e.style.maskImage='';e.style.webkitMaskImage='';}
-  e.style.opacity=(k*.85).toFixed(3);const sh=F.shots[si]||{},dark=sh.light!=null&&sh.light>.55?.24:.62;
+  // gentle (Navin on job g1, 1 December 2026: "roshni bhi aise hi kaam kar rahi hai": the old .62 greyed light pictures
+  // and the story scenes); a drawn diagram keeps all its light
+  const sh=F.shots[si]||{},dark=sh.type==='diagram'?0:(sh.light!=null&&sh.light>.55?.12:.2);e.style.opacity=(k*.85).toFixed(3);
   if(k>0)e.style.background='radial-gradient(ellipse 40% 52% at '+cam.ox.toFixed(1)+'% '+cam.oy.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
 // N6: the same part on both halves lit together; the dark stays only where every light's mask is dark
 function spotMany(){const e=$('spot'),pts=cam.litMany.map(p=>toScreen(p.x,p.y)),key='m'+pts.map(c=>c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
@@ -726,6 +728,9 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
   cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400);
+  // N5: the book's figure only on its own lines; a diagram's later things (data-from) come in on their line (job g1)
+  {const fl=s.figure&&s.figure.lines;document.querySelectorAll('#stage>.fig').forEach(f=>{f.style.display=!fl||fl.indexOf(k)>=0?'':'none';});
+   document.querySelectorAll('#world [data-from]').forEach(e=>{const on=k+1>=(+e.getAttribute('data-from')||1);e.style.transition='opacity .6s';e.style.opacity=on?'':'0';});}
   // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
   // keeps of its own track only the turn back to the whole picture
   const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
@@ -739,7 +744,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
-  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!p.w}));fxAdd(t.arrows||[],t.effects||[]);
+  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m)}));fxAdd(t.arrows||[],t.effects||[]);
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   (t.acts||[]).forEach((a,i)=>actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:400+i*1400),done:false}));

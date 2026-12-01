@@ -324,12 +324,13 @@ def bend_of(path, box, toward, scale: float = 1.0) -> dict | None:
         return None
 
 
-def spin_of(path, scale: float = 1.0) -> dict | None:
+def spin_of(path, scale: float = 1.0, seen: str = "") -> dict | None:
     """A spinning part seen from the side, drawn turning (bie/brain/part_spin.py); None for a wheel facing us (the player
-    turns it in the picture's plane) or if the frames could not be drawn (the part keeps its old way)."""
+    turns it in the picture's plane) or if the frames could not be drawn (the part keeps its old way). ``seen``: the
+    director's "side" or "front" for the part, else the view is guessed from its pixels."""
     from bie.brain import part_spin
     try:
-        return part_spin.spin_layer(path, scale)
+        return part_spin.spin_layer(path, scale, seen=seen)
     except Exception:                                   # a part that cannot be drawn turning still plays
         return None
 
@@ -385,6 +386,8 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
     layers, plates = {}, {}
     spinning = {(shot.get("id"), a.get("part")) for shot in film.get("shots") or [] for s in shot.get("sentences") or []
                 for a in s.get("acts") or [] if a.get("do") == "spin"}
+    seen = {(shot.get("id"), part.get("id")): str(part.get("seen") or "") for shot in film.get("shots") or []
+            for part in (shot.get("visual") or {}).get("parts") or [] if isinstance(part, dict)}
     # E2 (Navin, 28 November 2026): a part that opens or closes bends its own pixels about its hinge (bie/brain/part_bend.py)
     bending = {}
     for shot in film.get("shots") or []:
@@ -411,7 +414,7 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
             elif got.get("file") and Path(got["file"]).exists():
                 layer = {"id": got["id"], "img": layer_uri(got["file"], scale), "box": got["box"], "centre": got.get("centre")}
                 if (sid, got["id"]) in spinning:
-                    spin = spin_of(got["file"], scale)
+                    spin = spin_of(got["file"], scale, seen.get((sid, got["id"]), ""))
                     if spin:
                         layer["spin"] = spin
                     report["parts"][f"{sid}.{got['id']}"]["turns"] = spin["axis"] if spin else "facing"
