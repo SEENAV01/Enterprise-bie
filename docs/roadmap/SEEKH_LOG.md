@@ -3835,3 +3835,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   part of the line before (`REFERS_BACK`).
 - **Measured:** Claude's first form had 17 problems by BIE's checks (14 Claude's, 3 BIE's); 0 after one round of fixes.
 
+## Entry · tools for the fresh gold plan of 11.6.3a (1 December 2026)
+
+- **Taught (Navin, 21:10):** the first gold film still fell short: old pictures carried old faults, the story stood still,
+  the H atom step was skipped, the dam's turbine and water did not move, the inset covered the picture. "Jaise tum ek
+  achhe script writer bane waise hi tumhe ek achha scene planner banna padega."
+- **Changed in BIE (IMPLEMENTED):** H and O atoms, chained meetings, diffusion and smoke, rolling parts and `go`, water
+  streams, the corner inset with an earlier picture, speech bubbles, word-timed arrows, a shot per subject in script
+  films, everyday machines that work unnamed. The passed demos of 29 November (incense, ball) became player tools.
+- **Measured:** 350 tests pass; the fresh film of 11.6.3a measures them.
+

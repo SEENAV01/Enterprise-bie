@@ -3870,6 +3870,47 @@
    "smiles": "OC(=O)C[C@H](O)C(=O)O",
    "formula": "C4H6O5",
    "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across"
+  },
+  "H": {
+   "tag": "H",
+   "name": "hydrogen",
+   "note": "hydrogen atom: one proton and one electron on its orbit",
+   "parts": [
+    [
+     "o",
+     0.0,
+     0.0,
+     0.78
+    ],
+    [
+     "a",
+     "H",
+     0.0,
+     0.0,
+     0.34
+    ],
+    [
+     "a",
+     "N",
+     0.78,
+     0.0,
+     0.14
+    ]
+   ]
+  },
+  "O": {
+   "tag": "O",
+   "name": "oxygen",
+   "note": "oxygen atom",
+   "parts": [
+    [
+     "a",
+     "O",
+     0.0,
+     0.0,
+     0.36
+    ]
+   ]
   }
  }
 }

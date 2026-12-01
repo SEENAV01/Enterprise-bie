@@ -128,6 +128,12 @@
 .came .rd span{position:relative}.came .rd span+span::before{content:'\203a';position:absolute;left:-.8em;color:rgba(255,236,190,.75)}
 .came .rd i{position:absolute;bottom:.18em;left:0;width:.5em;height:.5em;margin:0 0 -.25em -.25em;border-radius:50%;background:#ffd27a;box-shadow:0 0 6px #ffd27a;animation:came 1.8s ease-in-out 2 both}
 @keyframes came{from{left:0}to{left:100%}}
+/* a small inset in a corner the picture leaves empty (Navin, 1 December 2026: "baandh ne poora picture dhak liya") */
+.fig.corner{top:auto;bottom:auto;right:auto;left:auto;width:21%;height:auto}.fig.corner .fs{aspect-ratio:16/10;flex:none}
+.fig.corner img{width:100%;height:100%;object-fit:cover;display:block}
+.fig.c-top-left{left:1.6%;top:6%}.fig.c-top-right{right:1.6%;top:6%}.fig.c-bottom-left{left:1.6%;bottom:16%}.fig.c-bottom-right{right:1.6%;bottom:16%}
+.pin.bubble{background:#fffdf6;color:#1d1a12;border:2px solid #1d1a12;border-radius:16px;font-size:clamp(.72rem,1.5vw,1.05rem);padding:6px 14px;font-weight:700;white-space:normal;max-width:34%}
+canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
 .fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
 .fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
@@ -262,7 +268,33 @@ function worldLayers(){wsvg=sv('svg',{class:'wsvg',viewBox:'0 0 100 56.25',prese
   Object.keys(KIT.elements).forEach(k=>{const c=KIT.elements[k],g=sv('radialGradient',{id:'e-'+k,cx:'35%',cy:'30%',r:'75%'},defs);
     sv('stop',{offset:'0',['stop-color']:c[0]},g);sv('stop',{offset:'.5',['stop-color']:c[1]},g);sv('stop',{offset:'1',['stop-color']:c[2]},g);});
   const f=sv('filter',{id:'halo',x:'-1',y:'-1',width:'3',height:'3'},defs);sv('feGaussianBlur',{stdDeviation:'.6'},f);
-  fxBox=el('div','fx');$('world').appendChild(fxBox);}
+  fxBox=el('div','fx');$('world').appendChild(fxBox);fxc=el('canvas','fxc');$('world').appendChild(fxc);fields=[];}
+// DIFFUSION AND SMOKE (Navin's passed incense demo, 29 November 2026; his verdict of 1 December): grains of a scent born at
+// the source wander at random (a smooth random walk, bouncing off the space's walls), thick near the source, even at last;
+// smoke rises from the source, curling and thinning. Coordinates in percent of the picture; the grains keep wandering
+// through the shot's later lines when the same diffuse comes again.
+let fxc=null,fields=[];
+function addField(f,born){const key=f.type+':'+[f.x0,f.y0,f.x1,f.y1].join(',');const old=fields.find(q=>q.key===key);if(old){old.seen=born;return;}
+  fields.push({key,type:f.type,sx:+f.x0,sy:+f.y0,bx0:Math.min(f.x0,f.x1),bx1:Math.max(f.x0,f.x1),by0:Math.min(f.y0,f.y1),by1:Math.max(f.y0,f.y1),
+    top:+f.y1,sway:Math.abs(f.x1-f.x0),born,seen:born,last:born,g:[],w:[],seed:7});}
+function rnd(F){F.seed=(F.seed*16807)%2147483647;return F.seed/2147483647;}
+function gauss(F){return Math.sqrt(-2*Math.log(rnd(F)+1e-9))*Math.cos(6.2832*rnd(F));}
+function fieldsStep(now){if(!fxc||!fields.length)return;const W=fxc.clientWidth,H=fxc.clientHeight;if(!W||!H)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);if(fxc.width!==Math.round(W*dpr)){fxc.width=Math.round(W*dpr);fxc.height=Math.round(H*dpr);}
+  const c=fxc.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+  for(const F of fields){const dt=Math.min(.05,(now-F.last)/1000);F.last=now;const age=(now-F.born)/1000;if(age<0)continue;
+    const X=x=>x/100*W,Y=y=>y/100*H;
+    if(F.type==='diffuse'){if(F.g.length<420&&!reduced){const n=age<3?6:2;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.8,y:F.sy-1+gauss(F)*.7,vx:gauss(F)*2,vy:gauss(F)*2-1.5,b:now});}
+      for(const q of F.g){q.vx=q.vx*.95+gauss(F)*2.6;q.vy=q.vy*.95+gauss(F)*2.6*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;
+        if(q.x<F.bx0){q.x=2*F.bx0-q.x;q.vx*=-1;}if(q.x>F.bx1){q.x=2*F.bx1-q.x;q.vx*=-1;}if(q.y<F.by0){q.y=2*F.by0-q.y;q.vy*=-1;}if(q.y>F.by1){q.y=2*F.by1-q.y;q.vy*=-1;}
+        const a=Math.min(1,(now-q.b)/500)*.62;c.fillStyle='rgba(255,236,190,'+(a*.35).toFixed(3)+')';c.beginPath();c.arc(X(q.x),Y(q.y),W*.0042,0,6.2832);c.fill();
+        c.fillStyle='rgba(255,250,232,'+a.toFixed(3)+')';c.beginPath();c.arc(X(q.x),Y(q.y),W*.0016,0,6.2832);c.fill();}}
+    else if(F.type==='smoke'){if(!reduced&&rnd(F)<.9)F.w.push({b:now,ph:rnd(F)*6.28,dx:gauss(F)*.3});F.w=F.w.filter(q=>now-q.b<2800);
+      const rise=Math.max(4,F.sy-F.top);
+      for(const q of F.w){const a=(now-q.b)/1000,u=a/2.8,x=F.sx+q.dx+(F.sway/2.5)*Math.sin(a*2.2+q.ph)*u+F.sway*.25*u*Math.sin(q.ph),y=F.sy-rise*(u*.8+u*u*.2);
+        c.fillStyle='rgba(235,232,226,'+(.16*Math.pow(1-u,1.3)).toFixed(3)+')';c.beginPath();c.arc(X(x),Y(y),W*(.003+.012*u),0,6.2832);c.fill();}
+      const gl=c.createRadialGradient(X(F.sx),Y(F.sy),0,X(F.sx),Y(F.sy),W*.012);gl.addColorStop(0,'rgba(255,150,60,.95)');gl.addColorStop(1,'rgba(255,120,40,0)');
+      c.fillStyle=gl;c.beginPath();c.arc(X(F.sx),Y(F.sy),W*.012*(1+.15*Math.sin(now/140)),0,6.2832);c.fill();}}}
 // a copy of the diagram that shows only its words, above the sprites; ids move to data-oid so ids stay unique
 function textLayer(){const base=$('world').querySelector('.svg.base');if(!base)return;const t=base.cloneNode(true);t.className='svg tl';
   t.querySelectorAll('[id]').forEach(e=>{e.dataset.oid=e.id;e.removeAttribute('id');});$('world').appendChild(t);texts=[...t.querySelectorAll('text')];}
@@ -293,6 +325,7 @@ function molecule(name,parent){const spec=KIT.molecules[name],E=KIT.elements;con
     else if(k==='r'){const pts=[];for(let i=0;i<q[5];i++){const an=(q[6]+i*360/q[5])*Math.PI/180;pts.push((q[2]+q[4]*Math.cos(an)).toFixed(3)+','+(q[3]+q[4]*Math.sin(an)).toFixed(3));}
       sv('polygon',{points:pts.join(' '),fill:'url(#e-'+q[1]+')',stroke:(E[q[1]]||['#fff'])[0],'stroke-width':.08},inner);low=Math.max(low,q[3]+q[4]);}
     else if(k==='g')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:(E[q[4]]||['#fff'])[0],opacity:.5,filter:'url(#halo)'},inner);
+    else if(k==='o')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:'none',stroke:'#bfe6ff','stroke-width':.07,'stroke-dasharray':'.18 .12',opacity:.9},inner);
     else if(k==='t')sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':.62,'font-weight':800,fill:'#1a1206'},inner).textContent=q[1];}
   if(spec.tag){const fs=Math.max(1.2,10.5/unitPx()),w=spec.tag.length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
     sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:'rgba(255,255,255,.35)','stroke-width':.08},tg);
@@ -324,7 +357,12 @@ let actors=[];      // live animations of the current shot: {kind, ...}
 // the thing itself travels its route with a short tail that fades at once; no line stays on the picture (Navin, 23
 // November 2026: "Cheez khud chale")
 const TAIL=[.035,.07,.105];
-function addMove(m,born,until){const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
+function addStream(m,born,until){const path=spline(m.points||[]);
+  const body=sv('path',{d:path.d,fill:'none',stroke:'#3d8fc8','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0},wsvg);
+  const shine=sv('path',{d:path.d,fill:'none',stroke:'#dff4ff','stroke-width':.55,'stroke-linecap':'round','stroke-dasharray':'1.1 2.2',opacity:0},wsvg);
+  const foam=sv('path',{d:path.d,fill:'none',stroke:'#ffffff','stroke-width':.25,'stroke-linecap':'round','stroke-dasharray':'.3 3.1',opacity:0},wsvg);
+  actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
+function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);g.style.opacity=0;items.push(g);}
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
@@ -447,7 +485,8 @@ function rollEl(s){if(!s||!s.frames||!(s.n>1))return null;const r=el('div','roll
 function drawPart(P,now){const n=P.now,chew=now<P.chew?1+.018*Math.sin((P.chew-now)/70):1,[px,py]=pulseNow(P,now);
   P.el.style.transform=`translate(${(n.tx+n.jx).toFixed(3)}%,${(n.ty+n.jy).toFixed(3)}%) rotate(${(n.rot+n.jr).toFixed(2)}deg) scale(${(n.s*chew*px).toFixed(4)},${(n.s*chew*py).toFixed(4)})`;
   P.el.style.opacity=n.op.toFixed(3);}
-function partsStep(now){for(const id in parts){const P=parts[id];bendStep(P.bend,now);if(P.to){const u=ease((now-P.t0)/P.ms);
+function partsStep(now){for(const id in parts){const P=parts[id];bendStep(P.bend,now);if(P.to){const r=Math.max(0,Math.min(1,(now-P.t0)/P.ms)),
+      u=P.ez==='fall'?r*r:P.ez==='climb'?1-(1-r)*(1-r):ease(r);
     for(const k in P.to)P.now[k]=P.from[k]+(P.to[k]-P.from[k])*u;if(u>=1)P.to=null;}drawPart(P,now);}}
 // the jaw moves along the line from the point it closes onto (toward) to its own centre: open moves away, tight moves in
 function jaw(P,T,q){if(!T)return{jx:0,jy:0};const vx=P.c[0]-T[0],vy=(P.c[1]-T[1])*.5625,l=Math.hypot(vx,vy)||1;
@@ -484,7 +523,12 @@ function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,t
   else if(a.do==='stick'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=1500;if(!instant){bond(T,now+1350);squash(P,now+1350,T,.88,700);}}
   else if(a.do==='leave'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];to.op=0;ms=1800;}
   else if(a.do==='arrive'&&T){n.tx=T[0]-P.c[0];n.ty=T[1]-P.c[1];n.op=0;to.tx=0;to.ty=0;to.op=1;ms=1600;}
+  else if(a.do==='go'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=1900;}
   else return;
+  if(['go','arrive','leave'].includes(a.do)&&wheelLike(P)){   // it rolls: one turn for each length of its own rim it travels
+    const dx=(to.tx-n.tx)*16,dy=(to.ty-n.ty)*9,r=Math.max(.5,(P.box[2]-P.box[0])*16/2);to.rot=n.rot+Math.hypot(dx,dy)/r*57.3*(dx>=0?1:-1);
+    P.ez=dy>0?'fall':dy<0?'climb':null;ms=Math.max(ms,1300+Math.hypot(dx,dy)*1.2);}
+  else P.ez=null;
   if(instant){P.now=to;P.to=null;return;}P.from=Object.assign({},P.now);P.to=to;P.t0=now;P.ms=reduced?1:ms;}
 // a point just outside the part, beyond T as seen from the part's centre (where a pulled or gripped molecule comes from)
 function outside(P,T,d){const vx=(T[0]-P.c[0])*16,vy=(T[1]-P.c[1])*9,l=Math.hypot(vx,vy);const ux=l>.5?vx/l:0,uy=l>.5?vy/l:-1;
@@ -536,7 +580,7 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
   if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
     requestAnimationFrame(()=>m.style.transition='');});}}
 
-function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);ridersStep(now);
+function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);ridersStep(now);fieldsStep(now);
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
@@ -557,6 +601,12 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);rider
       const v=Math.max(0,(t-1000)/900);ac.a.style.opacity=ac.b.style.opacity=u<1?1:0;ac.made.style.opacity=u<1?0:1;ac.made.setAttribute('transform',`translate(${ac.x} ${ac.y}) scale(${(1.25+.08*Math.sin(now/240)).toFixed(2)})`);
       ac.ring.setAttribute('r',(.5+v*6).toFixed(2));ac.ring.setAttribute('opacity',v>0&&v<1?(1-v).toFixed(2):0);}
     else if(ac.kind==='react')stepReact(ac,t,now);
+    else if(ac.kind==='stream'){const grow=Math.max(0,Math.min(1,t/ac.ms)),gone=!ac.loop&&ac.until&&now>ac.until+800?Math.max(0,1-(now-ac.until-800)/700):1,
+        op=t<0?0:gone,L=ac.path.total||100,flow=-(now-ac.born)/1000*L*.55;
+      [ac.body,ac.shine,ac.foam].forEach((e,j)=>{e.style.opacity=(op*[.62,.85,.8][j]).toFixed(3);});
+      ac.body.setAttribute('stroke-dasharray',(L*grow).toFixed(2)+' '+L.toFixed(2));
+      ac.shine.setAttribute('stroke-dashoffset',flow.toFixed(2));ac.foam.setAttribute('stroke-dashoffset',(flow*1.4).toFixed(2));
+      if(grow<1){ac.shine.style.opacity=ac.foam.style.opacity=(op*grow).toFixed(3);}}
     else if(ac.kind==='cycle')stepCycle(ac,t,now);
     else if(ac.kind==='act'){if(!ac.done&&t>=0){ac.done=true;doAct(ac.a,now);}}
     else if(ac.kind==='held'){ac.g.style.opacity=t<0||(ac.until&&now>ac.until)?0:1;if(t>=0)ac.g.setAttribute('transform',`translate(${ac.T[0]} ${(ac.T[1]*.5625+Math.sin(now/260)*.12).toFixed(3)})`);}
@@ -639,11 +689,13 @@ function countAdd(c){if(!c||!(c.groups||[]).length)return;const box=el('div','be
   // a new count written where an earlier one stands takes its place, as a teacher wipes that part of the board
   const top=c.y==null?86:c.y;fxBox.querySelectorAll('.beads').forEach(o=>{if(Math.abs((parseFloat(o.style.top)||86)-top)<12)o.remove();});
   beadRow(c.groups,box);if((c.then||[]).length){const t=el('span','then');t.appendChild(el('span','','='));beadRow(c.then,t);box.appendChild(t);}fxBox.appendChild(box);fitBeads(box);}
-function fxAdd(arrows,effects){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],p[1]*.5625]);let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' L'+P[i][0]+' '+P[i][1];
-    sv('path',{d,class:'ar',pathLength:'100'},wsvg);const e=P[P.length-1],f=P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]);
-    const h=sv('path',{class:'ah',d:`M${e[0]+Math.cos(g)*2} ${e[1]+Math.sin(g)*2} L${e[0]+Math.cos(g+2.5)*2} ${e[1]+Math.sin(g+2.5)*2} L${e[0]+Math.cos(g-2.5)*2} ${e[1]+Math.sin(g-2.5)*2}Z`},wsvg);h.style.fill='#e8c26a';h.style.animation='inn .3s 1s both';
-    if(a.label){const m=a.points[Math.floor(a.points.length/2)];const lb=el('div','flab',a.label);lb.style.left=m[0]+'%';lb.style.top=m[1]+'%';fxBox.appendChild(lb);}});
-  effects.forEach(f=>{const e=el('div',f.type);e.style.left=f.x0+'%';e.style.top=f.y0+'%';e.style.width=Math.max(2,f.x1-f.x0)+'%';e.style.height=Math.max(2,f.y1-f.y0)+'%';
+function fxAdd(arrows,effects,now){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],p[1]*.5625]);let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' L'+P[i][0]+' '+P[i][1];
+    // an arrow grows as the voice says its label (Navin, 1 December 2026: the branches of "ATP kaise banta" each on its word)
+    const wait=(a.at>0&&!reduced?a.at:0).toFixed(2)+'s';
+    const ln=sv('path',{d,class:'ar',pathLength:'100'},wsvg);ln.style.animationDelay=wait;const e=P[P.length-1],f=P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]);
+    const h=sv('path',{class:'ah',d:`M${e[0]+Math.cos(g)*2} ${e[1]+Math.sin(g)*2} L${e[0]+Math.cos(g+2.5)*2} ${e[1]+Math.sin(g+2.5)*2} L${e[0]+Math.cos(g-2.5)*2} ${e[1]+Math.sin(g-2.5)*2}Z`},wsvg);h.style.fill='#e8c26a';h.style.animation='inn .3s '+(1+(a.at>0&&!reduced?a.at:0)).toFixed(2)+'s both';
+    if(a.label){const m=a.points[Math.floor(a.points.length/2)];const lb=el('div','flab',a.label);lb.style.left=m[0]+'%';lb.style.top=m[1]+'%';lb.style.animationDelay=wait;fxBox.appendChild(lb);}});
+  effects.forEach(f=>{if(f.type==='diffuse'||f.type==='smoke'){addField(f,now||performance.now());return;}const e=el('div',f.type);e.style.left=f.x0+'%';e.style.top=f.y0+'%';e.style.width=Math.max(2,f.x1-f.x0)+'%';e.style.height=Math.max(2,f.y1-f.y0)+'%';
     if(f.type==='spin'){e.style.left=((f.x0+f.x1)/2)+'%';e.style.top=((f.y0+f.y1)/2)+'%';e.style.width=Math.max(4,Math.min(f.x1-f.x0,(f.y1-f.y0)*.5625))+'%';e.style.height='';e.appendChild(el('i'));}
     if(f.type==='spread')for(let i=0;i<26;i++){const ii=el('i'),an=i*2.39996,r=10+(i*37%39);ii.style.setProperty('--dx',(Math.cos(an)*r)+'cqw');
       ii.style.setProperty('--dy',(Math.sin(an)*r)+'cqh');ii.style.animationDelay=(i%7*.14)+'s';e.appendChild(ii);}
@@ -659,11 +711,12 @@ function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!label
   seen[key]=labels.filter(l=>!l.math&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y}));}
 function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
   if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
-function clearShot(){actors=[];labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function clearShot(){actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forEach(e=>e.remove());
   if(s.split&&s.split.left){const w=$('world');w.appendChild(el('div','split'));
     [[s.split.left,25],[s.split.right,75]].forEach(([n,x])=>{const c=el('div','side');c.textContent=n;c.style.left=x+'%';w.appendChild(c);});}
-  if(s.figure&&s.figure.svg){const f=el('div','fig'),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';b.innerHTML=s.figure.svg;
+  if(s.figure&&(s.figure.svg||s.figure.img)){const f=el('div','fig'+(s.figure.corner?' corner c-'+s.figure.corner:'')),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';
+    if(s.figure.img){const im=el('img');im.alt='';im.src=s.figure.img;b.appendChild(im);}else b.innerHTML=s.figure.svg;
     f.appendChild(t);f.appendChild(b);$('stage').appendChild(f);}}
 function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
   [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
@@ -761,7 +814,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
-  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m)}));fxAdd(t.arrows||[],t.effects||[]);
+  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':p.b?'pin new bubble':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m||p.b)}));fxAdd(t.arrows||[],t.effects||[],now);
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   (t.acts||[]).forEach((a,i)=>actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:400+i*1400),done:false}));
