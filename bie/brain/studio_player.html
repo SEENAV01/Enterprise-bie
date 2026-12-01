@@ -31,6 +31,9 @@
 .pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.6rem,1.15vw,.86rem);
   text-shadow:0 0 3px rgba(5,14,18,.95),0 0 7px rgba(5,14,18,.85),0 0 12px rgba(5,14,18,.6);animation:none}
 .lead.oldl,.dot.oldd{opacity:0!important}
+/* a word card (Navin, 1 December 2026: words stuck on empty places stayed on the picture): no ring or line, near the
+   top, gone with its line */
+.pin.word{background:rgba(10,22,26,.88);border:1px solid var(--gold);color:#ffe7ad;font-size:clamp(.74rem,1.6vw,1.1rem);padding:4px 13px;border-radius:8px}
 .pin.math{font-size:clamp(.8rem,2.2vw,1.35rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
 .dot{fill:none;stroke:var(--gold);stroke-width:.35}.lead{stroke:rgba(255,248,225,.9);stroke-width:.18}
 .ar{fill:none;stroke:var(--gold);stroke-width:.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s ease-out forwards}
@@ -560,7 +563,7 @@ function addLabel(text,x,y,cls,showAt,o){o=o||{};const same=labels.find(l=>l.tex
   labels.filter(l=>l.text===text&&l.k!==labelRound).forEach(l=>{l.box.remove();l.dot.remove();l.lead.remove();});labels=labels.filter(l=>l.box.isConnected);
   const b=el('div',cls,text);b.style.opacity=0;$('labels').appendChild(b);
   const dot=sv('ellipse',{class:'dot',rx:1.6,ry:1.6},$('ssvg')),lead=sv('line',{class:'lead'},$('ssvg'));dot.style.opacity=lead.style.opacity=0;
-  labels.forEach(l=>l.box.classList.remove('new'));const made={box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),k:labelRound,short:o.short||'',moving:!!o.moving};labels.push(made);
+  labels.forEach(l=>l.box.classList.remove('new'));const made={box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),word:/word/.test(cls),k:labelRound,short:o.short||'',moving:!!o.moving};labels.push(made);
   for(const l of labels.filter(l=>!l.math&&l.k<labelRound)){if(labels.length<=MAX_LABELS)break;dropLabel(l);}
   labels=labels.filter(l=>l.box.isConnected);return made;}
 // the picture names what the voice says now, as it says it; an earlier line's labels stay on the shot, quieter, so the
@@ -578,10 +581,11 @@ function retireLabels(){labels.forEach(l=>{if(!l.math&&l.k<labelRound){if(l.movi
   labels=labels.filter(l=>!l.gone);}
 // a label whose place the camera has left (a question's push-in, a closer look) waits off the screen and comes back with
 // the place; r4m of 11.6.3b (24 November 2026) showed three labels squeezed on the bottom edge, their lines pointing out
-function placeLabels(){const now=performance.now();for(const l of labels){const [sx,sy]=toScreen(l.x,l.y);const y=sy*.5625;
+function placeLabels(){const now=performance.now();for(const l of labels){const [sx,sy]=l.word?[l.x,l.y]:toScreen(l.x,l.y);   // a word card stays put on the screen
+const y=sy*.5625;
     const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&inView;
     const right=sx<62,lx=right?sx+5:sx-5,ly=Math.max(3,Math.min(53,y-4));
-    if(l.math){l.box.style.left=sx+'%';l.box.style.top=(sy/1)+'%';l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
+    if(l.math||l.word){l.box.style.left=sx+'%';l.box.style.top=(sy/1)+'%';l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
     else if(l.box.classList.contains('old')){l.box.style.left=sx+'%';l.box.style.right='';l.box.style.top=sy+'%';
       l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
     else{l.box.style.transform='';l.dot.setAttribute('cx',sx);l.dot.setAttribute('cy',y);l.lead.setAttribute('x1',sx);l.lead.setAttribute('y1',y);l.lead.setAttribute('x2',lx);l.lead.setAttribute('y2',ly);
@@ -735,7 +739,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
-  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||''}));fxAdd(t.arrows||[],t.effects||[]);
+  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!p.w}));fxAdd(t.arrows||[],t.effects||[]);
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   (t.acts||[]).forEach((a,i)=>actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:400+i*1400),done:false}));

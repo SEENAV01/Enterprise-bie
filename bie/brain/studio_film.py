@@ -130,7 +130,7 @@ WHAT = {"type": "string", "enum": list(ACTORS)}
 BEADS = _arr(_obj({"n": I, "label": S, "colour": {"type": "string", "enum": list(COLOURS)}}))
 SENTENCE = _obj({
     "roman": S, "voice": S,
-    "pins": _arr(_obj({"label": S, "x": N, "y": N})),
+    "pins": _arr(_obj({"label": S, "x": N, "y": N, "card": B})),
     "arrows": _arr(_obj({"points": _arr(_arr(N)), "label": S})),
     "effects": _arr(_obj({"type": {"type": "string", "enum": list(EFFECTS)}, "x0": N, "x1": N, "y0": N, "y1": N})),
     "focus": _arr(S),
@@ -419,6 +419,12 @@ with a process written inside a box instead of happening on screen):
   ki baat clear ho jaaye script ke bolne ke sath"): every structure, compartment or part a line speaks of gets its name
   in that line, as a pin, a move's label or the act of a listed part (BIE names a part as it acts); a name already on the
   picture is not pinned again.
+- A WORD IS A CARD, NOT A PIN (Navin, 1 December 2026: words stuck on empty places, "Vaigyanik", "1978 Nobel Prize",
+  "Inter = beech", stayed on the picture): a pin with card false names a part, place or thing that is in the picture,
+  at that thing, and its small name stays on it (rule G2); a term, a name, a year or a meaning that is not a thing in the
+  picture ("Peter Mitchell · 1961", "Chemi = chemical kaam", "Diffusion") is a pin with card true: BIE shows it as a small
+  card near the top while its line is spoken and takes it away after the line (x, y are not used). Never pin a word on an
+  empty place.
 
 Answer with the JSON object only."""
 
@@ -693,8 +699,32 @@ def _teacher_part(question: dict) -> str:
     text = "\n".join(f"L{n}: {line.get('roman', '').strip()}" + (f"\n    NOTE: {line['note'].strip()}" if (line.get("note") or "").strip()
                                                                    else "") for n, line in enumerate(lines, 1))
     if question.get("script_lines"):
-        return SCRIPT_PART.format(lines=text)
+        return SCRIPT_PART.format(lines=text) + golden_part(question)
     return TEACHER_PART.format(lines=text, film=json.dumps(question.get("earlier_film") or {}, ensure_ascii=False))
+
+
+GOLDEN_PART = """
+NAVIN'S GOLDEN FILM (1 December 2026): this film is the golden sample from which the film rules will be written. Each
+line's NOTE carries a GOLDEN PLAN written from Navin's own comments: what the screen shows on that line. Follow it before
+any other rule above where they differ, and keep the facts exact (only what is true in the subject; a structure the line
+needs is in the picture, such as ATP synthase wherever ATP is made). What Navin wants, in his words: "script jo achhi bani
+hai use dikhaya bhi waise hi behtareen tarike se jana chahiye ... usme hone wali ghatnayein, cheejen, kriya, processes,
+physics process jitne jeevant tarike se dikha sako dikhao, but without making mistakes and precision".
+For this film: a story line (people, history, a thought, an argument) may be a diagram shot that draws a simple flat 2D
+scene in SVG: people as simple flat figures (never a real person's face; a name card carries the name), a lab, a
+microscope, a thought or speech bubble, a crowd, a list, a ✕ or ✓, each part an id so its line lights it (focus); more
+than one such diagram is fine. An analogy's photo may carry a small inset of the science it maps (the dam with the
+membrane inset), drawn into the picture. Every line moves or changes what its words tell; nothing important is left as
+a label. {brief}"""
+
+
+def golden_part(question: dict) -> str:
+    golden = question.get("golden") or {}
+    if not golden:
+        return ""
+    brief = str(golden.get("brief") or "").strip()
+    look = str(golden.get("look") or "").strip()
+    return GOLDEN_PART.format(brief=(brief + (f"\nThe colours of this heading (every part of it keeps them): {look}" if look else "")))
 
 
 def _book_part(question: dict) -> str:
@@ -932,7 +962,7 @@ def problems(film, question: dict) -> list:
             pins = sentence.get("pins") or []
             if len(pins) > 3:
                 out.append(f"{where}: {len(pins)} pins; at most 3 per sentence")
-            marks = pins + [{"label": m.get("label"), "x": (m.get("points") or [[None]])[-1][0],
+            marks = [p for p in pins if not p.get("card")] + [{"label": m.get("label"), "x": (m.get("points") or [[None]])[-1][0],
                              "y": (m.get("points") or [[None, None]])[-1][-1]}
                             for m in sentence.get("moves") or [] if (m.get("label") or "").strip()]
             for a, b in ((a, b) for i, a in enumerate(marks) for b in marks[i + 1:]):
@@ -944,6 +974,10 @@ def problems(film, question: dict) -> list:
                     out.append(f"{where}: labels {a.get('label')!r} and {b.get('label')!r} are {apart:.0f}% apart, on top of each "
                                f"other; keep two labels (pins, and the end of a labelled move) at least {PIN_GAP}% apart")
             for pin in pins:
+                if pin.get("card"):                        # a word card: not a place on the picture
+                    if not _tokens(pin.get("label")) & spoken:
+                        out.append(f"{where}: card {pin.get('label')!r} is not spoken in this sentence (dikhaya = bola)")
+                    continue
                 labels.add(pin.get("label"))
                 if not (3 <= float(pin.get("x", -1)) <= 97 and 3 <= float(pin.get("y", -1)) <= 97):
                     out.append(f"{where}: pin {pin.get('label')!r} is outside 3..97")
@@ -985,7 +1019,8 @@ def problems(film, question: dict) -> list:
     if cuts > 1:
         out.append(f"{cuts} shots cut instead of diving; the film is one world: every shot after the first dives into a "
                    "point of the picture before it (at most one cut)")
-    if diagrams > 1:
+    golden = bool(question.get("golden"))
+    if diagrams > 1 and not golden:                    # a golden plan may draw 2D story scenes as diagrams
         out.append(f"{diagrams} diagram shots; at most one, for a comparison or a graph: show places and processes on AI "
                    "pictures (photo or cutaway)")
     opening = ((shots[0].get("sentences") or [{}])[0].get("roman") or "") if shots else ""
@@ -998,10 +1033,14 @@ def problems(film, question: dict) -> list:
     if missing_points:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
-            + overlay_problems(film) + _aatma_problems(film) + time_problems(film) + compare_problems(film)
-            + step_problems(film)
-            + (still_line_problems(film) + unspoken_move_problems(film) + path_end_problems(film)
-               + joining_problems(film) + naming_act_problems(film) if scripted else []))
+            + ([] if golden else overlay_problems(film)) + _aatma_problems(film) + time_problems(film)
+            + compare_problems(film) + step_problems(film)
+            + (path_end_problems(film) + joining_problems(film) if scripted else [])
+            # Navin's golden film (1 December 2026): the checks that stopped good showing in job p4 are off for a film made
+            # to Navin's own screen plan: D6's no-inset (above), A5's something-new on every line (words were pinned on
+            # empty places to pass it), E8's no move the line does not speak of, and E2's naming line that may only glow
+            + (still_line_problems(film) + unspoken_move_problems(film) + naming_act_problems(film)
+               if scripted and not golden else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
@@ -1711,7 +1750,7 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
                 out.append(f"{where}: a meeting and {len(s.get('moves'))} other flows in one sentence; besides the meeting, "
                            "at most one flow moves")
             spoken = _tokens(roman) | _tokens(s.get("voice") or "")
-            for r in reacts:
+            for r in ([] if (question or {}).get("golden") else reacts):   # a script line names what it names (B8)
                 for x in (r.get("inputs") or []) + (r.get("outputs") or []):
                     what = str(x.get("what") or "")
                     if KIT["molecules"].get(what) and not _tokens(KIT["molecules"][what].get("name") or what) & spoken \
@@ -2510,7 +2549,8 @@ def question_subject(roman: str, shot: dict, layers: list) -> dict | None:
                           max(1.0 if CAMERA_RULES_29NOV else 1.1, min(ASK_SCALE, 40 / size))))
     for sentence in shot.get("sentences") or []:
         for pin in sentence.get("pins") or []:
-            at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) and not figure_name_pin(pin) else None
+            at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) and not figure_name_pin(pin) \
+                and not pin.get("card") else None
             if at is not None and _point([pin.get("x"), pin.get("y")]):
                 found.append((0, at, float(pin["x"]), float(pin["y"]), ASK_SCALE))
         for move in sentence.get("moves") or []:
@@ -2740,6 +2780,9 @@ def time_problems(film: dict) -> list:
     return out
 
 
+CARD_Y, CARD_STEP = 12.0, 8.0   # where a line's word cards stand (percent of the frame's height), one under another
+
+
 def finish_for_player(data: dict) -> dict:
     """The decided rules laid on a film's player data (a new film's, or an old film's re-wrapped): the camera leans at
     most CAM_TURN outside a dive; while CAMERA_RULES_29NOV is on (off since 1 December 2026), each line's light track or
@@ -2765,7 +2808,11 @@ def finish_for_player(data: dict) -> dict:
                           for c in t.get("track") or []]
             if any(figure_name_pin(p) for p in t.get("pins") or []):
                 t["pins"] = [p for p in t["pins"] if not figure_name_pin(p)]
-            lights, wide = light_track(t, layers) if CAMERA_RULES_29NOV else ([], False)
+            cards = [p for p in t.get("pins") or [] if p.get("w")]
+            for n, card in enumerate(cards):              # a word card sits near the top, one under another
+                card["x"], card["y"] = 50.0, CARD_Y + CARD_STEP * n
+            places = dict(t, pins=[p for p in t.get("pins") or [] if not p.get("w")])
+            lights, wide = light_track(places, layers) if CAMERA_RULES_29NOV else ([], False)
             t["lights"] = lights
             if (shot.get("split") or {}).get("left"):          # N6: what the line names lights on both halves together
                 both = [{"x": float(p["x"]), "y": float(p["y"])} for p in t.get("pins") or [] if "x" in p and "y" in p]
@@ -2830,7 +2877,7 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     names keeps the player's own start."""
     pins, moves = [], []
     for pin in sentence.get("pins") or []:
-        pin = {"t": pin["label"], "x": pin["x"], "y": pin["y"]}
+        pin = {"t": pin["label"], "x": pin["x"], "y": pin["y"], **({"w": 1} if pin.get("card") else {})}
         at = said_at([pin["t"]], roman, seconds)
         if at is not None:
             pin["at"] = at

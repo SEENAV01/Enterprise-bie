@@ -565,6 +565,36 @@ def said_words(client, model, film: dict, args, voice, state: dict, usage: dict,
          "problems": state.get("problems", [])}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def golden_plan(source: str) -> dict:
+    """Navin's golden screen plan (1 December 2026: "in 6 shots par aapki raaye aur mere comments aur pichhle message ka mera
+    vision milake golden output banwao"): {"brief", "look", "parts": {film id: {line number: what the screen shows}}}."""
+    if not source:
+        return {}
+    if source.startswith("https://"):
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request(source, headers={"user-agent": "bie-studio/1"}), timeout=120) as r:
+            return json.loads(r.read(4 * 1024 * 1024).decode("utf-8"))
+    return json.loads(Path(source).read_text(encoding="utf-8"))
+
+
+def with_golden_plan(questions: list, source: str) -> list:
+    """Each planned film's lines carry their GOLDEN PLAN in the line's note (the director follows a NOTE), and the film
+    carries the plan's brief and colours (``question["golden"]``: the checks that stopped good showing are off for it)."""
+    plan = golden_plan(source)
+    parts = plan.get("parts") or {}
+    out = []
+    for q in questions:
+        notes = parts.get(q.get("id")) or {}
+        if notes:
+            q = dict(q, golden={"brief": plan.get("brief") or "", "look": plan.get("look") or ""})
+            q["teacher_lines"] = [dict(line, note=" · ".join(x for x in (str(line.get("note") or "").strip(),
+                                                                             "GOLDEN PLAN: " + str(notes[str(n)]).strip()
+                                                                             if str(notes.get(str(n)) or "").strip() else "") if x))
+                                  for n, line in enumerate(q.get("teacher_lines") or [], 1)]
+        out.append(q)
+    return out
+
+
 def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=None):
     from bie.brain import studio_film, studio_voice
     wanted = [q.strip() for q in (args.videos or "").split(",") if q.strip()]
@@ -583,6 +613,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
         plan = studio.with_unit_overview(plan, pages)
     # a script's films come already chosen: a heading asked for by its film id ("h11-6-3") brings all its parts
     questions = [q for q in plan.get("questions") or [] if not wanted or plan.get("script") or q.get("id") in wanted]
+    questions = with_golden_plan(questions, getattr(args, "plan", "") or "")
     blocks = studio.all_blocks(pages) if pages else {}
     terms = frozenset(studio.chapter_terms(pages)) if pages else frozenset()
     voice, why = (voice_maker or studio_voice.make)()
@@ -1167,6 +1198,8 @@ def main(argv=None):
     parser.add_argument("--look", default="", help="films: how the pictures are drawn (glossy, mixed, matte, structure, "
                         "close_up, overview, asli, asli_mixed; studio_film.FILM_STYLE when not given)")
     parser.add_argument("--pyqs", default="", help="pyq: the questions JSON (https URL or file)")
+    parser.add_argument("--plan", default="", help="films: Navin's golden screen plan (https URL or file): a brief, a "
+                        "colour line and, per film id, a note for each line number")
     parser.add_argument("--out", required=True)
     parser.add_argument("--pages", default="")
     parser.add_argument("--course", default="")

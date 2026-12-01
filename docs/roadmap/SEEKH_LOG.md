@@ -3758,3 +3758,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   studio and task 045–046 suites run (one failure that main has in this workspace too, `test_task046d2_pictures` Index).
   The next 11.6.3 film measures the camera and K1.
 
+## Entry · Navin's comments on p4 shots 1–6 and the golden plan (1 December)
+
+- **Taught (Navin's comments on the review page):** the screen must tell each event from start to end (water breaks, the
+  electron runs its whole way fast, the last place lights with what was made); a molecule sits in its place as a molecule;
+  a story line gets its story (scientists searching, Mitchell in 1961 with a microscope, a speech bubble, a crowd that
+  disagrees and later agrees); a wrong idea is shown and crossed; an inset where it helps; physics shown as physics
+  (height = potential energy, a pump needs energy); passed demos (the spreading scent, the rolling ball) reused. Claude's
+  checks: p4's shot 1 had no ATP synthase in either half, so "ATP bana" had no place; ATP is not made by an electron
+  arriving (NADPH is), which is the heading's lesson.
+- **Changed in BIE (IMPLEMENTED):** a job's `plan` gives the director a note per line and a brief; the golden film's
+  checks; word cards (rule G3).
+- **Measured:** 5 new tests; the studio, task 045/046 and VM suites run 1,341 tests with only the workspace's known
+  `test_task046d2_pictures` failure. The golden part a measures it.
+

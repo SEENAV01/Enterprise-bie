@@ -1075,7 +1075,7 @@ class TwoFilmsOf1163b(unittest.TestCase):
         self.assertNotIn("at", said["pins"][1])                  # never said: the player starts it with the line
         self.assertIn("at", said["moves"][0])
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||''})", page)
+        self.assertIn("addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!p.w})", page)
         self.assertIn("born=now+(m.at!=null?m.at*1000:300)", page[page.index("function handOff("):])
 
     def test_the_camera_stays_unless_the_line_brings_something_new(self):
@@ -2806,3 +2806,79 @@ class NavinsVerdictOnP4(unittest.TestCase):
         self.assertIn("WHAT THE SCRIPT SAYS IS SEEN HAPPENING", joined)
         self.assertIn("A label, a light or a camera move never stands in for an action the line tells", joined)
         self.assertIn("seen from the top, the head CF₁ opens and\ncloses", joined)
+
+
+class GoldenFilmPlan(unittest.TestCase):
+    """Navin, 1 December 2026: "in 6 shots par aapki raaye aur mere comments aur pichhle message ka mera vision milake golden
+    output banwao vm par". The golden screen plan reaches the director as each line's NOTE, the checks that stopped good
+    showing in job p4 are off for that film, and a word is a card, not a pin on an empty place."""
+
+    def test_the_plan_reaches_each_line_and_the_film(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import tempfile
+        import vm_studio
+        plan = {"brief": "Jeevant aur sahi.", "look": "membrane deep teal, lumen gold, stroma ivory",
+                "parts": {"h11-6-3a": {"1": "Paani tootkar electron bane.", "3": "NADPH FNR par bane."}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "plan.json"
+            path.write_text(json.dumps(plan), encoding="utf-8")
+            qs = [{"id": "h11-6-3a", "script_lines": True, "teacher_lines": [{"roman": "a", "note": "fact"}, {"roman": "b"},
+                                                                             {"roman": "c", "note": "picture"}]},
+                  {"id": "h11-6-3b", "teacher_lines": [{"roman": "d", "note": "fact"}]}]
+            done = vm_studio.with_golden_plan(qs, str(path))
+        self.assertEqual([l.get("note") for l in done[0]["teacher_lines"]],
+                         ["fact · GOLDEN PLAN: Paani tootkar electron bane.", "", "picture · GOLDEN PLAN: NADPH FNR par bane."])
+        self.assertEqual(done[0]["golden"]["look"], plan["look"])
+        self.assertNotIn("golden", done[1])
+        self.assertEqual(done[1]["teacher_lines"], qs[1]["teacher_lines"])
+        text = studio_film._teacher_part(done[0])
+        self.assertIn("NAVIN'S GOLDEN FILM", text)
+        self.assertIn("NOTE: fact · GOLDEN PLAN: Paani tootkar electron bane.", text)
+        self.assertIn("Jeevant aur sahi.", text)
+        self.assertIn("lumen gold", text)
+        self.assertEqual(vm_studio.with_golden_plan(qs, ""), qs)
+
+    def test_the_checks_that_stopped_good_showing_are_off_for_a_golden_film(self):
+        film = {"look": "x" * 30, "shots": [{"id": "s1", "visual": {"type": "photo", "image_prompt": "a dam with a small inset of the membrane",
+                                                                    "svg": "", "parts": [], "steps": []},
+                                             "sentences": [{"roman": "Baandh ka paani dekho yahan.", "voice": "बाँध का पानी देखो यहाँ।",
+                                                            "pins": [], "moves": [], "acts": []}]}]}
+        self.assertTrue(any("inset" in p for p in studio_film.overlay_problems(film)))
+        question = dict(QUESTION, script_lines=True, teacher_lines=[{"roman": "Baandh ka paani dekho yahan."}])
+        found = " ".join(studio_film.problems(film, question))
+        self.assertIn("inset", found)
+        golden = " ".join(studio_film.problems(film, dict(question, golden={"brief": ""})))
+        self.assertNotIn("asks for a 'inset'", golden)
+
+    def test_a_word_is_a_card_near_the_top_that_leaves_with_its_line(self):
+        said = studio_film.word_times({"pins": [{"label": "Peter Mitchell · 1961", "x": 20, "y": 30, "card": True},
+                                                {"label": "membrane", "x": 40, "y": 70, "card": False}]},
+                                      "1961 mein Peter Mitchell ne membrane ki baat kahi.", 4.0)
+        self.assertEqual([p.get("w") for p in said["pins"]], [1, None])
+        data = studio_film.finish_for_player({"shots": [{"id": "s", "parts": [], "sentences": [
+            {"text": "x", "dur": 3.0, "pins": said["pins"], "moves": [], "acts": [], "reacts": []}]}]})
+        card, place = data["shots"][0]["sentences"][0]["pins"]
+        self.assertEqual((card["x"], card["y"]), (50.0, studio_film.CARD_Y))
+        self.assertEqual((place["x"], place["y"]), (40, 70))
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("p.w?'pin word':'pin new'", page)
+        self.assertIn("moving:!!p.w", page)
+        self.assertIn("l.word?[l.x,l.y]:toScreen(l.x,l.y)", page)
+        film = {"shots": [{"id": "s1", "sentences": [{"roman": "Phir 1961 mein Peter Mitchell aaye.", "voice": "फिर १९६१ में पीटर मिचेल आए।",
+                                                      "pins": [{"label": "Peter Mitchell · 1961", "x": 50, "y": 50, "card": True},
+                                                               {"label": "Nobel", "x": 52, "y": 50, "card": True}]}]}]}
+        self.assertNotIn("apart", " ".join(studio_film.problems(film, QUESTION)))
+        self.assertIn("card 'Nobel' is not spoken", " ".join(studio_film.problems(film, QUESTION)))
+        self.assertIn('"card"', json.dumps(studio_film.SENTENCE))
+
+    def test_a_job_carries_the_plan_to_the_films_stage(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import codex_vm
+        job = codex_vm.validate({"job": "bie.vm-job/1", "id": "g1-golden-1163a", "section": "studio", "stage": "films",
+                                 "from_run": "https://raw.githubusercontent.com/x/y/z/runs/k2", "videos": "h11-6-3a",
+                                 "plan": "https://raw.githubusercontent.com/x/y/codex-jobs/plans/g1.json", "maker": "codex",
+                                 "reviewer": "codex"})
+        cmd = codex_vm.argv(job, Path("/tmp/out"), "python")
+        self.assertEqual(cmd[cmd.index("--plan") + 1], "https://raw.githubusercontent.com/x/y/codex-jobs/plans/g1.json")
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(dict(job, plan="file:///etc/passwd"))
