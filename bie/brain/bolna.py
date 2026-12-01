@@ -157,8 +157,10 @@ def indian(phonemes: str, spelling: str) -> str:
 
 
 def hindi_phonemes(text: str, phonemize) -> str:
-    """espeak's Hindi phonemes, with ड़ and ढ़ as the flap they are (espeak writes "r.", which reads as a full stop)."""
-    return phonemize(text, "hi").replace("r.", "ɽ")
+    """espeak's Hindi phonemes, with ड़ and ढ़ as the flap they are (espeak writes "r.", which reads as a full stop; ढ़ is
+    the breathy flap ɽʰ, not ɽ and an h), and a doubled breathy stop said once held (गड्ढा: ɖɖʰ, not ɖʰɖʰ)."""
+    said = phonemize(text, "hi").replace("r.h", "ɽʰ").replace("r.", "ɽ")
+    return re.sub(r"([bdɖɡkptʈcɟ])ʰ\1ʰ", r"\1\1ʰ", said)
 
 
 WORD = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*|[^A-Za-z]+")

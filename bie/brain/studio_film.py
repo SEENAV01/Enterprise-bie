@@ -350,11 +350,7 @@ with a process written inside a box instead of happening on screen):
 - Every sentence says what appears WHILE it is spoken ("dikhaya = bola"): pins (a short label at x,y in percent of the
   picture, 3 to 97; the label's words must be spoken in that sentence), arrows (2 to 4 points in percent, a short label or
   ""), effects (rise for rising air or heat, rain, glow; a box x0,x1,y0,y1 in percent), focus (ids of SVG parts to light up;
-  [] for photos) and zoom (x, y in percent and scale 1.0 to 1.1: where the camera turns for this sentence; 1.0 shows the
-  whole picture, 1.1 turns slightly towards one part while the whole picture stays in view; BIE puts a strong light on
-  the part the line names, so the light points, not a zoom. A road or a process told step by step: 1.1 towards each
-  named part; two parts far apart or a comparison: 1.0; one part's own inner working is a close-up picture of its own
-  (a shot that dives in), never a closer zoom).
+  [] for photos) and zoom {zoom_rule}
 - Motion, as in the approved Pollen-to-seed film: whatever travels in the story is SHOWN travelling while it is spoken.
   moves: things sent along a path over the picture: what (pollen, cell, dot, drop, molecule, light, spark, or a molecule
   from BIE's kit: {molecules}), colour (gold,
@@ -457,6 +453,22 @@ def look_rule(look: str | None) -> str:
                                     "every picture: never write glossy, matte or a render style into the look or an image_prompt.")
 
 
+ZOOM_RULE_29NOV = """(x, y in percent and scale 1.0 to 1.1: where the camera turns for this sentence; 1.0 shows the
+  whole picture, 1.1 turns slightly towards one part while the whole picture stays in view; BIE puts a strong light on
+  the part the line names, so the light points, not a zoom. A road or a process told step by step: 1.1 towards each
+  named part; two parts far apart or a comparison: 1.0; one part's own inner working is a close-up picture of its own
+  (a shot that dives in), never a closer zoom)."""
+# the camera of 24 November (Navin, 1 December 2026: the 29 November light and camera rules are off)
+ZOOM_RULE_OLD = """(x, y in percent and scale 1.0 to 1.3: where the camera moves for this sentence; 1.0 shows the
+  whole picture, 1.2 to 1.3 leans towards one part while the rest stays in view, and BIE lights that part and dims the
+  rest; BIE never goes closer than 1.3, so nothing the learner needs is cut off the screen; one part's own inner working
+  is a close-up picture of its own, a shot that dives in)."""
+
+
+def zoom_rule() -> str:
+    return ZOOM_RULE_29NOV if CAMERA_RULES_29NOV else ZOOM_RULE_OLD
+
+
 def messages(question: dict, *, course: str, language: str, chapter: str = "", look: str | None = None) -> list:
     length = (question.get("film") or {}).get("length", "long")
     low, high = SHOTS.get(length, SHOTS["long"])
@@ -471,7 +483,7 @@ def messages(question: dict, *, course: str, language: str, chapter: str = "", l
                                                               pin_gap=PIN_GAP, step_sentences=STEP_SHOT_SENTENCES,
                                                               step_chars=STEP_SHOT_CHARS, beads=BEADS_MAX,
                                                               max_parts=MAX_PARTS, max_acts=MAX_ACTS, picture_pins=PICTURE_PINS,
-                                                              look_rule=look_rule(look))
+                                                              look_rule=look_rule(look), zoom_rule=zoom_rule())
              + _aatma_part(course)},
             {"role": "user", "content": user + _overview_part(question) + _naksha_part(question) + _teacher_part(question)
              + _library_part(question)}]
@@ -645,11 +657,23 @@ A PICTURE STAYS AS LONG AS ITS PLACE IS TALKED ABOUT (Navin, 29 November 2026, r
 ho rahi hai puri to mai jabardasti beech mein kyu tasveer badlun"): there is no count of lines or characters per picture;
 a picture stays while the script speaks of the same place or mechanism, and a new picture comes only when the script
 moves to a new place, a closer look or its own everyday picture. EVERY LINE BRINGS SOMETHING NEW on it, only what the
-line says: a label, a move, an act of a part, a camera turn (zoom), or a part it names, which BIE lights. THINGS MOVE ONLY
-WHEN THE LINE SPEAKS OF MOVING OR CHANGING (rule E8): a line that explains, names or compares keeps the picture alive with
-labels, the light and the camera, never with a move it does not speak of; the rules above that every shot and half of
-the sentences move are for films without a script. ONE EVENT PER LINE (rule E5): a line shows the one event it tells,
-with every molecule of it, and never two separate events at once.
+line says: a label, a move, an act of a part, or a camera move (zoom). THINGS MOVE ONLY WHEN THE LINE SPEAKS OF MOVING OR
+CHANGING (rule E8): a line that explains, names or compares keeps the picture alive with labels and the camera, never with
+a move it does not speak of; the rules above that every shot and half of the sentences move are for films without a
+script. ONE EVENT PER LINE (rule E5): a line shows the one event it tells, with every molecule of it, and never two
+separate events at once.
+WHAT THE SCRIPT SAYS IS SEEN HAPPENING (Navin, 1 December 2026: "script jo bol rahi hai wo hota dikhe jahan ho sake ...
+kriya hoti dikhe, internal details mechanism saaf dikhayi de"): wherever a line tells an action of the physical world,
+the screen shows that action happening on the very thing that does it, while the line says it: a part grips or grabs
+(acts grab, carry), presses or squeezes (squeeze, tight), turns or spins (turn, spin), opens or closes (open, loose),
+sticks two things together (stick), pulls in (suck), stretches (stretch); a thing moves along its way (moves, with by when
+a part carries it); something breaks or two things join (reacts); a big change of shape goes through its states (steps).
+A label, a light or a camera move never stands in for an action the line tells. The inner mechanism is shown plainly:
+when a line opens up a structure and tells how its parts work, the film goes into a close-up picture of that structure
+(a shot that dives in, its parts cut so they can act) and shows each part doing what the line says. For ATP synthase:
+H⁺ go into CF₀ one after another and make it turn; the stalk turns with it; seen from the top, the head CF₁ opens and
+closes; open, it takes ADP and Pi in; closing, it presses them together into ATP; opening again, it lets ATP go (the top
+view of CF₁ opening and closing and gripping ADP and Pi passed as a demo on 28 November 2026).
 Where the script asks, the film asks. The screen shows what each line says while it is said (Navin, 26 November 2026: "jo script keh rahi hai wo hi visuals ke
 madhyam se samajh mein aaye"): the picture, its pins and its motion follow the line, and nothing is shown that the line
 does not speak of. A NOTE under a line is the script's instruction for the screen (the point's kind and what the screen
@@ -2399,15 +2423,26 @@ CAM_MAX = 1.3
 # "halka sa zoom just like adjusting camera angle"; demo f1d "paas hai halka zoom aur roshni wali"); going closer is for one
 # part's inner working, through a close-up picture (a dive), never a closer zoom of the same picture
 SOFT = 1.1
+# Navin, 1 December 2026, after job p4 ("roshni zoom ke latest niyam bhi hata do jo tab chal rahe the unhe hi chalne do"):
+# the light and camera rules of 29 November (F1's light on each named place, the 1.1x turn, the director's table, F2's
+# slight turn) are switched off and the camera of 24 November runs again: it leans in up to CAM_MAX on what acts,
+# travels or meets, and the player's light sits gently on the camera's point. The code stays for a later choice.
+CAMERA_RULES_29NOV = False
+CAM_TURN = SOFT if CAMERA_RULES_29NOV else CAM_MAX
+
+
+def cam_turn() -> float:
+    """How far the camera leans outside a dive, read when it is used (the switch above can be turned in a test)."""
+    return SOFT if CAMERA_RULES_29NOV else CAM_MAX
 
 
 def _zoom(z: dict) -> tuple:
     z = z or {}
     return (50.0 if z.get("x") is None else float(z["x"]), 50.0 if z.get("y") is None else float(z["y"]),
-            max(1.0, min(SOFT, float(z.get("scale") or 1))))
+            max(1.0, min(cam_turn(), float(z.get("scale") or 1))))
 
 
-SCALE_STEP = round((SOFT - 1) / 2, 4)   # the least change of zoom that counts as the camera moving
+SCALE_STEP = round((SOFT - 1) / 2, 4) if CAMERA_RULES_29NOV else 0.15   # the least change of zoom that is a camera move
 
 
 def steady_camera(sentences: list) -> list:
@@ -2428,11 +2463,13 @@ def steady_camera(sentences: list) -> list:
     return out
 
 
-TRACK_MIN = 1.05       # a part this big already: no turn towards it (the light points)
-TRACK_MAX = SOFT       # how far the camera turns to what the voice names now (rule F1: the light does the rest)
-FOLLOW_SCALE = SOFT    # the camera on a thing that travels
-REACT_SCALE = SOFT     # the camera on a meeting
-ASK_SCALE = SOFT       # the camera on what a question asks about
+# how close the camera goes to what the voice names now, to a thing that travels, a meeting and what a question asks
+# about: 24 November's values, or 29 November's 1.1x turn while CAMERA_RULES_29NOV is on
+TRACK_MIN = 1.05 if CAMERA_RULES_29NOV else 1.12
+TRACK_MAX = SOFT if CAMERA_RULES_29NOV else CAM_MAX
+FOLLOW_SCALE = SOFT if CAMERA_RULES_29NOV else 1.2
+REACT_SCALE = SOFT if CAMERA_RULES_29NOV else 1.25
+ASK_SCALE = SOFT if CAMERA_RULES_29NOV else 1.2
 
 
 def ask_card(roman: str) -> str:
@@ -2469,7 +2506,8 @@ def question_subject(roman: str, shot: dict, layers: list) -> dict | None:
         at = _named_at(layer.get("name") or "", low)
         if box and at is not None:
             size = max(box[2] - box[0], (box[3] - box[1]) * 0.5625, 1.0)
-            found.append((0, at, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, max(1.0, min(ASK_SCALE, 40 / size))))
+            found.append((0, at, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
+                          max(1.0 if CAMERA_RULES_29NOV else 1.1, min(ASK_SCALE, 40 / size))))
     for sentence in shot.get("sentences") or []:
         for pin in sentence.get("pins") or []:
             at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) and not figure_name_pin(pin) else None
@@ -2501,7 +2539,7 @@ def camera_track(sentence: dict, layers: list, *, last: bool = False, question: 
         if ask.get("x") is None:
             return []
         return [{"at": 0.15, "x": round(float(ask["x"]), 1), "y": round(float(ask["y"]), 1),
-                 "scale": round(min(SOFT, float(ask.get("scale") or ASK_SCALE)), 2), "ms": 1300}]
+                 "scale": round(min(CAM_TURN, float(ask.get("scale") or ASK_SCALE)), 2), "ms": 1300}]
     dur = float(sentence.get("dur") or 0) or 3.0
     boxes = {p.get("id"): p.get("box") for p in layers if p.get("box")}
     events = []
@@ -2703,25 +2741,31 @@ def time_problems(film: dict) -> list:
 
 
 def finish_for_player(data: dict) -> dict:
-    """The decided rules of 29 November 2026 laid on a film's player data (a new film's, or an old film's re-wrapped):
-    the camera turns at most SOFT outside a dive (F1); each line's light track, or the whole picture and no light for two
-    far places named at once (the director's table); each pin's short form (G2); a think question flagged for the
-    player's "?" and small clock (H3); and the silences after each line with the question pauses of C4 and H3."""
+    """The decided rules laid on a film's player data (a new film's, or an old film's re-wrapped): the camera leans at
+    most CAM_TURN outside a dive; while CAMERA_RULES_29NOV is on (off since 1 December 2026), each line's light track or
+    the whole picture and no light for two far places named at once (F1, the director's table); each pin's short form
+    (G2); a think question flagged for the player's "?" and small clock (H3); and the silences after each line with the
+    question pauses of C4 and H3."""
     from .studio_voice import gaps, think_question
     came_from(data.get("shots") or [])                 # E4: where each input of a joining came from
     timeline(data)                                      # N8: the band of years, for history and economics
-    lines = []
+    lines, turn = [], cam_turn()
+    if CAMERA_RULES_29NOV:
+        data["camera29"] = True                         # the player's 1.1x turn and its light on each named place
+    else:
+        data.pop("camera29", None)
     for shot in data.get("shots") or []:
         layers = shot.get("parts") or []
         for k, t in enumerate(shot.get("sentences") or []):
             zm = dict(t.get("zoom") or {})
             if zm:
-                zm["scale"] = round(max(1.0, min(SOFT, float(zm.get("scale") or 1))), 2)
+                zm["scale"] = round(max(1.0, min(turn, float(zm.get("scale") or 1))), 2)
                 t["zoom"] = zm
-            t["track"] = [dict(c, scale=round(max(1.0, min(SOFT, float(c.get("scale") or 1))), 2)) for c in t.get("track") or []]
+            t["track"] = [dict(c, scale=round(max(1.0, min(turn, float(c.get("scale") or 1))), 2))
+                          for c in t.get("track") or []]
             if any(figure_name_pin(p) for p in t.get("pins") or []):
                 t["pins"] = [p for p in t["pins"] if not figure_name_pin(p)]
-            lights, wide = light_track(t, layers)
+            lights, wide = light_track(t, layers) if CAMERA_RULES_29NOV else ([], False)
             t["lights"] = lights
             if (shot.get("split") or {}).get("left"):          # N6: what the line names lights on both halves together
                 both = [{"x": float(p["x"]), "y": float(p["y"])} for p in t.get("pins") or [] if "x" in p and "y" in p]

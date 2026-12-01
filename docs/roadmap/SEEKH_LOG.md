@@ -3742,3 +3742,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   (G2 and F1 built wider than decided), the maker's crude figure SVG.
 - **Changed in BIE:** nothing yet from this run; the work waits for Navin's answer on the proposal.
 
+## Entry · Navin's verdict on p4 and on Claude's demo: the camera of 24 November, rule K1, and andar (1 December)
+
+- **Taught:** the voice said every अंदर as "aandre" in job p5 and in Claude's demo: `uchharan.respell` took अंदर (sound key
+  "andr") for the chapter's word "Andre" (Jagendorf's first name, key "andre", 0.89 alike), and अँधेरे too (0.91). A loose
+  likeness test is safe only for long words. The 29 November light and 1.1x turn, judged on one structure-rich shot, made
+  p4's pictures dim and grey and lit empty places; Navin took them off. The passed demos' mechanism (CF₁ seen from the top
+  opening and gripping ADP and Pi) never reached a BIE film, because nothing told the director to show it.
+- **Changed in BIE (IMPLEMENTED):** `respell` matches a short word only exactly, never an everyday Hindi word of BIE's list,
+  never a word two sounds longer or shorter or the listed word with an ending; ढ़ → ɽʰ, ɖʰɖʰ → ɖɖʰ; `CAMERA_RULES_29NOV =
+  False` with 24 November's camera values and light; rule K1 in the director's instructions.
+- **Measured:** on the 496 voice lines of the f1 and p4 films with p5's list, rewrites before: 4 kinds of wrong ones
+  (अंदर, अन्दर, अँधेरे → आंद्रे; कॉन्फ़ॉर्मेशनल → कॉन्फॉर्मेशन) besides the right ones; after: only थायलाकोइड → थायलाकॉइड (10),
+  फेरेडॉक्सिन → फ़ेरेडॉक्सिन (2), कॉन्फ़ॉर्मेशन → कॉन्फॉर्मेशन (3), जैगेंडॉर्फ़ → जैगेंडॉर्फ (1). 6 new tests; 865 tests of the
+  studio and task 045–046 suites run (one failure that main has in this workspace too, `test_task046d2_pictures` Index).
+  The next 11.6.3 film measures the camera and K1.
+

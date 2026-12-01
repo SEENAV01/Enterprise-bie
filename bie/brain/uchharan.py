@@ -140,22 +140,49 @@ def words_for_voice(choice: dict) -> dict:
     return {w.lower(): v for w, v in choice.items() if v}
 
 
+SHORT_KEY = 5        # a word whose sound key is shorter than this is matched only exactly (अंदर "andr" is not Andre)
+
+
+def _alike(kt: str, kw: str) -> float:
+    """How alike a line's word and a listed spelling sound, by their keys, for ``respell``. A short word counts only when
+    it sounds exactly like it, a word two sounds longer or shorter is another word (कॉन्फ़ॉर्मेशनल is not कॉन्फ़ॉर्मेशन), and
+    a word of five or six sounds must be very close (Navin, 1 December 2026: every अंदर was said "aandre" and अँधेरे turned
+    into the same name Andre of the chapter's list, 0.89 and 0.91 alike by the loose test)."""
+    if not kt or not kw or abs(len(kt) - len(kw)) > 1:
+        return 0.0
+    if kt != kw and (kt.startswith(kw) or kw.startswith(kt)):     # the listed word with an ending added or cut off
+        return 0.0
+    if len(kt) < SHORT_KEY:
+        return 1.0 if kt == kw else 0.0
+    ratio = difflib.SequenceMatcher(None, kt, kw).ratio()
+    return ratio if len(kt) > 6 or ratio >= 0.95 else 0.0
+
+
+def _everyday() -> set:
+    """The everyday Hindi words of BIE's word list, in Devanagari: never rewritten as a chapter's term."""
+    try:
+        from bie.brain import bolna
+        return {str(v) for v in bolna.words()["hindi"].values()}
+    except Exception:                    # the word list is missing: the short-word test still guards
+        return set()
+
+
 def respell(text: str, choice: dict) -> str:
     """The voice line with every Devanagari spelling that sounds like a listed word written the chapter's way."""
     if not choice:
         return text
     targets = [(word, use, key(word), key(use)) for word, use in choice.items() if use]
+    everyday = _everyday()
 
     def fix(match):
         token = match.group(0)
-        if len(token) < 4:
+        if len(token) < 4 or token in everyday:
             return token
-        best = None
+        kt, best = key(token), None
         for word, use, kw, ku in targets:
             if token == use:
                 return token
-            score = max(difflib.SequenceMatcher(None, key(token), kw).ratio(),
-                        difflib.SequenceMatcher(None, key(token), ku).ratio())
+            score = max(_alike(kt, kw), _alike(kt, ku))
             if score >= NEAR and (best is None or score > best[0]):
                 best = (score, use)
         return best[1] if best else token

@@ -6,6 +6,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -1087,7 +1088,7 @@ class TwoFilmsOf1163b(unittest.TestCase):
         got = [(c["x"], c["y"], c["scale"]) for c in studio_film.steady_camera(lines)]
         # (1.6 asked, played at SOFT since rule F1, Navin, 29 November 2026: "halka sa zoom just like adjusting camera
         # angle", demo f1d passed; at CAM_MAX from 24 November)
-        self.assertEqual(got, [(60, 60, studio_film.SOFT)] * 4 + [(40, 20, studio_film.SOFT)])
+        self.assertEqual(got, [(60, 60, studio_film.CAM_TURN)] * 4 + [(40, 20, min(1.2, studio_film.CAM_TURN))])
         data = studio_film.player_data(film(), images={}, audio={}, chapter="", question=QUESTION)
         self.assertTrue(all(set(s["zoom"]) == {"x", "y", "scale"} for s in data["shots"][0]["sentences"]))
 
@@ -1687,7 +1688,7 @@ class HybridRemakeOf1163b(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         sentence = page[page.index("function sentence(k)"):page.index("function speak(")]
         self.assertIn("tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){", sentence)
-        self.assertIn("camTo(c.x,c.y,Math.min(SOFT,Math.max(1,c.scale||1)),c.ms||1200)", sentence)
+        self.assertIn("camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200)", sentence)
 
     def test_parts_press_pull_and_grip(self):
         import sys as _sys
@@ -1845,13 +1846,15 @@ class QuestionPauseAndGentleCamera(unittest.TestCase):
         scales = [s["zoom"]["scale"] for shot in data["shots"] for s in shot["sentences"]]
         scales += [c["scale"] for shot in data["shots"] for s in shot["sentences"] for c in s.get("track") or []]
         self.assertTrue(scales)
-        self.assertLessEqual(max(scales), studio_film.SOFT)
+        self.assertLessEqual(max(scales), studio_film.CAM_TURN)
         layers = [{"id": "head", "box": [55, 25, 60, 30]}]                   # a small part: once a 2.0 push-in
         track = studio_film.camera_track({"dur": 5.0, "acts": [{"part": "head", "do": "squeeze", "at": 1.0}],
                                           "moves": [{"what": "H+", "points": [[10, 80], [70, 20]], "at": 2, "ms": 2000}],
                                           "reacts": [{"at": [40, 40], "delay": 3}]}, layers)
         self.assertLessEqual(max(c["scale"] for c in track), studio_film.CAM_MAX)
-        self.assertIn("scale 1.0 to 1.1", studio_film.INSTRUCTIONS)          # rule F1 (29 November 2026)
+        self.assertIn("{zoom_rule}", studio_film.INSTRUCTIONS)
+        self.assertIn("scale 1.0 to 1.1", studio_film.ZOOM_RULE_29NOV)       # rule F1 (29 November 2026), off since 1 December
+        self.assertIn("scale 1.0 to 1.3", studio_film.zoom_rule())
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         self.assertIn("const CAM_MAX=1.3,SOFT=1.1;", page)
         self.assertNotIn("Math.min(2.2,", page)
@@ -2169,6 +2172,7 @@ class FilmRulesOf29November(unittest.TestCase):
         asked = studio_film.light_track({"dur": 3.0, "ask": {"q": "?", "x": 60, "y": 40}}, [])[0]
         self.assertEqual((asked[0]["at"], asked[0]["x"]), (0.15, 60.0))           # a question: on what it asks about
 
+    @mock.patch.object(studio_film, "CAMERA_RULES_29NOV", True)        # the 29 November light (off since 1 December)
     def test_two_far_places_named_at_once_keep_the_whole_picture(self):
         """The director's table: two parts far apart or a comparison keep the whole picture and no light (the demo's
         line 5, "Membrane mein PS II aur PS I baithe hain")."""
@@ -2200,6 +2204,7 @@ class FilmRulesOf29November(unittest.TestCase):
         for whole in ("NADP reductase", "cytochrome b6f", "PS II P680", "Thylakoid membrane", "Lumen high H⁺"):
             self.assertEqual(studio_film.short_name(whole), whole)
 
+    @mock.patch.object(studio_film, "CAMERA_RULES_29NOV", True)        # the 29 November light (off since 1 December)
     def test_the_finishing_pass(self):
         made = film()
         audio = {(shot["id"], k): {"uri": "data:audio/mpeg;base64,AA", "dur": 3.0}
@@ -2209,7 +2214,7 @@ class FilmRulesOf29November(unittest.TestCase):
                                        english={("s1", 1): "Here the air rises, cools and rains."})
         lines = [t for s in data["shots"] for t in s["sentences"]]
         scales = [t["zoom"]["scale"] for t in lines] + [c["scale"] for t in lines for c in t["track"]]
-        self.assertLessEqual(max(scales), studio_film.SOFT)                     # F1: a slight turn at most
+        self.assertLessEqual(max(scales), studio_film.CAM_TURN)                     # F1: a slight turn at most
         self.assertTrue(all("lights" in t for t in lines))
         self.assertEqual(lines[0]["pins"][0]["s"], "PQ")                        # G2's short form
         self.assertEqual(lines[1]["en"], "Here the air rises, cools and rains.")  # the English under the film
@@ -2742,6 +2747,7 @@ class FixesOfJobP4(unittest.TestCase):
         question["earlier_parts"] = [("h11-6-3a", part_a)]
         self.assertNotIn("book line B1 is not taught", " ".join(studio_film.book_problems(made, question)))
 
+    @mock.patch.object(studio_film, "CAMERA_RULES_29NOV", True)        # the 29 November light (off since 1 December)
     def test_a_pin_naming_only_the_figure_lights_nothing(self):
         """11.6.3c shot "figure": "Ab Figure 11.7 par ungli rakho" pinned "Figure 11.7" on an empty spot at the top, and
         the light there dimmed the whole diagram."""
@@ -2759,3 +2765,44 @@ class FixesOfJobP4(unittest.TestCase):
         self.assertEqual((first["pins"], first["lights"]), ([], []))
         self.assertEqual([p["t"] for p in second["pins"]], ["Thylakoid membrane"])
         self.assertEqual([(l["x"], l["y"]) for l in second["lights"]], [(87.0, 69.0)])
+
+
+class NavinsVerdictOnP4(unittest.TestCase):
+    """Navin, 1 December 2026, after the p4 film ("ekdum bakwas"): the 29 November light and camera rules are taken off and
+    the camera of 24 November runs again ("roshni zoom ke latest niyam bhi hata do jo tab chal rahe the unhe hi chalne
+    do"), and what the script says is seen happening ("kriya hoti dikhe, internal details mechanism saaf dikhayi de")."""
+
+    def test_the_29_november_light_and_turn_are_off(self):
+        self.assertFalse(studio_film.CAMERA_RULES_29NOV)
+        self.assertEqual(studio_film.cam_turn(), studio_film.CAM_MAX)
+        line = {"text": "PS II se electron PQ tak jaata hai.", "dur": 4.0, "moves": [], "acts": [], "reacts": [],
+                "pins": [{"t": "PS II", "x": 14, "y": 47, "at": 1.0}], "zoom": {"x": 14, "y": 47, "scale": 1.3},
+                "track": [{"at": 0.5, "x": 14, "y": 47, "scale": 1.3, "ms": 900}]}
+        data = studio_film.finish_for_player({"shots": [{"id": "s", "parts": [], "sentences": [line]}]})
+        done = data["shots"][0]["sentences"][0]
+        self.assertEqual((done["lights"], done["zoom"]["scale"], done["track"][0]["scale"]), ([], 1.3, 1.3))
+        self.assertNotIn("camera29", data)
+        with mock.patch.object(studio_film, "CAMERA_RULES_29NOV", True):
+            again = studio_film.finish_for_player({"shots": [{"id": "s", "parts": [], "sentences": [dict(line)]}]})
+        self.assertTrue(again["camera29"])
+        self.assertEqual(again["shots"][0]["sentences"][0]["zoom"]["scale"], 1.1)
+        self.assertEqual(studio_film.TRACK_MAX, studio_film.CAM_MAX)
+        self.assertEqual((studio_film.FOLLOW_SCALE, studio_film.REACT_SCALE, studio_film.ASK_SCALE), (1.2, 1.25, 1.2))
+
+    def test_the_player_has_the_light_of_24_november_back(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("const CAM29=typeof F!=='undefined'&&!!F.camera29,TURN=CAM29?SOFT:CAM_MAX;", page)
+        self.assertIn("if(!CAM29)return oldSpot();", page)
+        self.assertIn("ellipse 40% 52% at '+cam.ox", page)
+        self.assertIn("const f=CAM29&&cam.s>1.0001", page)
+
+    def test_the_director_is_told_to_show_the_action_and_the_mechanism(self):
+        messages = studio_film.messages(dict(QUESTION, script_lines=[{"n": 1, "roman": "CF₁ khulta hai."}]), course="NEET",
+                                        language="Hinglish")
+        text = messages[0]["content"] + messages[1]["content"]
+        self.assertIn("scale 1.0 to 1.3", text)
+        self.assertNotIn("BIE puts a strong light on", text)
+        joined = studio_film.SCRIPT_PART
+        self.assertIn("WHAT THE SCRIPT SAYS IS SEEN HAPPENING", joined)
+        self.assertIn("A label, a light or a camera move never stands in for an action the line tells", joined)
+        self.assertIn("seen from the top, the head CF₁ opens and\ncloses", joined)

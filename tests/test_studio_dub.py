@@ -709,6 +709,24 @@ class ChapterWords(unittest.TestCase):
         self.assertEqual(uchharan.respell("स्ट्रोमा।", {"stroma": "स्ट्रोमा"}), "स्ट्रोमा।")     # the danda stays
         self.assertEqual(uchharan.words_for_voice({"Grana": "ग्राना"}), {"grana": "ग्राना"})
 
+    def test_an_everyday_hindi_word_is_never_taken_for_a_listed_name(self):
+        """Job p5 and Claude's demo (1 December 2026): the chapter's list held "Andre" (Jagendorf's first name) and every
+        अंदर in the films was rewritten आंद्रे and said "aandre" (Navin: "andar ko aandre bolti hai")."""
+        from bie.brain import uchharan
+        choice = {"Andre": "आंद्रे", "Jagendorf": "जैगेंडॉर्फ", "thylakoid": "थायलाकॉइड"}
+        line = "H⁺ अंदर जमा होते हैं, अन्दर ज़्यादा; आन्ड्रे जैगेनडॉर्फ ने थायलाकोइड लिए।"
+        self.assertEqual(uchharan.respell(line, choice), "H⁺ अंदर जमा होते हैं, अन्दर ज़्यादा; आंद्रे जैगेंडॉर्फ ने थायलाकॉइड लिए।")
+        self.assertEqual(uchharan.respell("अंडर", choice), "अंडर")
+        self.assertEqual(uchharan.respell("अँधेरे में", choice), "अँधेरे में")                    # not Andre either
+        self.assertEqual(uchharan.respell("कॉन्फ़ॉर्मेशनल बदलाव", {"conformation": "कॉन्फॉर्मेशन"}), "कॉन्फ़ॉर्मेशनल बदलाव")
+
+    def test_the_breathy_flap_and_a_doubled_breathy_stop(self):
+        from bie.brain import bolna
+        fake = lambda text, lang: {"बढ़ते": "bˈʌr.hətˌeː", "गड्ढा": "ɡˈʌɖʰɖʰaː", "पड़ता": "pˈʌr.tˌaː"}[text]
+        self.assertEqual(bolna.hindi_phonemes("बढ़ते", fake), "bˈʌɽʰətˌeː")
+        self.assertEqual(bolna.hindi_phonemes("गड्ढा", fake), "ɡˈʌɖɖʰaː")
+        self.assertEqual(bolna.hindi_phonemes("पड़ता", fake), "pˈʌɽtˌaː")
+
     def test_the_films_step_makes_the_list_once_and_gives_it_to_the_voice(self):
         sys.path.insert(0, str(ROOT / "tools"))
         import vm_studio
