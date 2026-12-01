@@ -322,10 +322,12 @@ class CodexExecClient:
     def home(self) -> Path:
         return Path(self.codex_home or os.environ.get("CODEX_HOME") or Path.home() / ".codex")
 
-    def generate_image(self, prompt: str, out: Path, *, model: str | None = None) -> dict:
+    def generate_image(self, prompt: str, out: Path, *, model: str | None = None, reference: Path | None = None) -> dict:
         """One picture from Codex's built-in ``image_gen`` tool through the ChatGPT plan, saved to ``out`` (its suffix
         follows the image's format). Returns where Codex put it, the seconds, the usage and the event types seen. The run
-        is read-only and starts in an empty folder; only the image tool is on."""
+        is read-only and starts in an empty folder; only the image tool is on. ``reference``: a picture attached to the
+        call, so the new one is an edit of it (a state of the same picture: job g1, 1 December 2026, drew a football's
+        next state as a rugby ball in another place)."""
         images_dir = self.home() / "generated_images"
         before = {p: p.stat().st_mtime for p in images_dir.rglob("*") if p.is_file()} if images_dir.exists() else {}
         with tempfile.TemporaryDirectory(prefix="bie-codex-image-") as folder:
@@ -342,10 +344,15 @@ class CodexExecClient:
                 cmd += ["-c", setting]
             for feature in IMAGE_FEATURES_OFF:
                 cmd += ["--disable", feature]
+            if reference is not None and Path(reference).is_file():
+                cmd += ["--image", str(reference)]
             cmd += ["--", "-"]
             started = self._clock()
             try:
-                message = f"{IMAGE_SKILL} <bie-image-prompt>\n{prompt}\n</bie-image-prompt>"
+                edit = (" Edit the attached picture: keep it the same picture (the same objects, the same place, framing, "
+                        "light and colours) and change only what this description says." if reference is not None
+                        and Path(reference).is_file() else "")
+                message = f"{IMAGE_SKILL}{edit} <bie-image-prompt>\n{prompt}\n</bie-image-prompt>"
                 done = self._run(cmd, input=message, capture_output=True,
                                  text=True, timeout=self.timeout, env=self.child_env())
             except FileNotFoundError:

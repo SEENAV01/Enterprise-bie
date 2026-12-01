@@ -3805,3 +3805,14 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** 14 new tests (`tests/test_studio_scenes.py`); films, dub, parts, free and scenes suites 305 pass; the
   rulebook-reading suites (task 039, 043, 044, 045, p1) pass. The first real plan (11.6.3 part a) measures it.
 
+## Entry · a state picture is an edit of the shot's own picture (job g1, 1 December 2026)
+
+- **Taught:** g1's ball shot drew its later states as new pictures from the prompt: the football at the foot of the slope
+  came back as a rugby ball pushed up another slope under another sky. Rule E2's "about 5 step pictures" needs the same
+  objects in every state.
+- **Changed in BIE (IMPLEMENTED):** `CodexExecClient.generate_image(reference=)` attaches the shot's own picture to the image
+  call (`--image`) and asks for an edit that keeps the objects, place, framing, light and colours; `vm_studio.draw(reference=)`
+  passes it for every state picture (an image service that cannot edit draws afresh, as before).
+- **Measured:** 2 new tests (the call carries `--image` only with a reference; the film stage hands the shot's own picture to
+  each state). Whether Codex's image tool keeps the object is measured on the next real film with steps.
+
