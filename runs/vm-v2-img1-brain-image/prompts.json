@@ -1,0 +1,22 @@
+{
+ "schema": "bie.image-prompts/1",
+ "version": "2026-12-01.2",
+ "prompts": [
+  {
+   "id": "v2-membrane",
+   "prompt": "16:9 photoreal structural-biology cutaway of one thylakoid membrane, seen from a three-quarter oblique angle slightly above, so the top surface, the cut edge and the inside of the lipid bilayer are all visible. The membrane runs left to right across the middle (y 48 to 66): a deep teal lipid bilayer with visible lipid heads and tails, its sealed rounded edges at the far left and far right. The ivory stroma fills the upper part, the warm golden lumen fills the lower part. Proteins in the membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 13 (a large complex spanning the membrane, its water-splitting side on the lumen face), a small amber plastoquinone at x 25 inside the membrane, copper cytochrome b6f at x 36 spanning the membrane, a small cyan plastocyanin on the lumen face at x 45, blue-green Photosystem I at x 56 spanning the membrane, a small rust ferredoxin on the stroma face at x 63, a violet FNR on the stroma face at x 69, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma. A large clear open stroma in the upper-left quarter (x 3 to 48, y 4 to 40); clear stroma left of the CF1 head; clear lumen below all the proteins. Soft even studio light, no glow, no light rays, every protein fully visible and sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere."
+  },
+  {
+   "id": "v2-atp",
+   "prompt": "16:9 photoreal structural-biology close-up, side view, of one chloroplast ATP synthase standing in a thylakoid membrane. A deep teal lipid bilayer with visible lipid heads and tails runs across the picture at y 44 to 68. In it at the centre (x 48 to 68) the amber CF0 ring, with the narrow channel at its side through which ions pass. The copper central stalk rises from the ring to the violet six-lobed CF1 head above in the ivory stroma (head at y 6 to 40, x 42 to 74). Below the membrane a large band of warm golden lumen (y 70 to 100) left open and clear; open ivory stroma left and right of the head. The whole machine fully in view, sharp, in its true structure. Soft even light, no glow. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere."
+  },
+  {
+   "id": "v2-ps2",
+   "prompt": "16:9 photoreal structural-biology close-up of Photosystem II in a thylakoid membrane, seen from the side and a little from below, so its lumen face is in view. The forest-green protein complex spans a deep teal lipid bilayer across the upper middle (y 22 to 52); the ivory stroma is a thin band at the very top. On its lumen face, at x 45 y 56, the water-splitting site: a small cluster of four dark-purple manganese spheres and one grey calcium sphere held in the green protein. Below, a large open warm golden lumen (y 58 to 100) left clear for molecules. Soft even light, sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere."
+  },
+  {
+   "id": "v2-membrane-up",
+   "prompt": "16:9 photoreal structural-biology cutaway of one thylakoid membrane drawn horizontally across the middle (y 40 to 60), seen slightly from the side, with the warm golden lumen ABOVE the membrane (y 0 to 38) and the ivory stroma BELOW it (y 62 to 100). In the membrane from left to right, in their true shapes and colours: forest-green Photosystem II at x 12, a small amber plastoquinone at x 23, copper cytochrome b6f at x 33, blue-green Photosystem I at x 45, and ATP synthase at x 60 with its amber CF0 ring in the membrane and its copper stalk and violet six-lobed CF1 head hanging DOWN into the stroma. The right part (x 70 to 100) shows only plain membrane, with open lumen above and open stroma below; the upper-right corner (x 72 to 98, y 3 to 34) is empty lumen. A large open lumen above for many ions. Soft even light, sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere."
+  }
+ ]
+}
