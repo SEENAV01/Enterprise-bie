@@ -3716,3 +3716,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the new picture rule part f would draw its 10 shots and 5 state pictures within 16. Expected on the next run: no black
   shot, part b in fewer rounds, part g's lamp drawn large; the next 11.6.3 run measures it.
 
+## Entry · a pin that names only the figure (job p4, shot 16)
+
+- **Run:** the same job p4 (`p4-photosynthesis-1163-film-build`), part 11.6.3c, shot "figure" (shot 16 of 49).
+- **Taught:** the line "Ab Figure 11.7 par ungli rakho; yahi aaj ki hamari poori kahani ka naksha hai." carried one pin,
+  "Figure 11.7", at the top middle of the diagram (x 50, y 7), where the diagram has nothing; rule F1's light went there
+  and dimmed the whole map for the line that asks the learner to look at all of it.
+- **Changed in BIE (IMPLEMENTED):** a pin whose label is only the book's figure ("Figure 11.7", "Fig. 11.7", "चित्र 11.7")
+  is left out of the player data before the light is laid, and a question's subject never sits on one
+  (`studio_film.FIGURE_NAME`, `figure_name_pin`, `finish_for_player`, `question_subject`); the shot's title carries the
+  figure's name. Code, not the maker: no new rule in the prompt and no extra round.
+- **Measured:** 1 new test (172 in `tests/test_studio_films.py` pass; the passed-output check passes). Re-wrapping p4's
+  film: 1 line had a figure-name pin, its light at (50, 7) before and none after; no other line changed.
