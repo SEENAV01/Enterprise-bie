@@ -3831,6 +3831,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   lines into 6 pictures from a one-line "screen:" hint; 12 lines of story sat on one membrane picture); the scene plan is
   the step that was missing. For the gold film Claude wrote the plan and filled the form, and BIE's checks judged it.
 - **Changed in BIE (IMPLEMENTED):** state pictures on their word (`step_times`, the player's `stepTo`), a round trip
-  counts as "ghoom" (`round_trip`), word cards skipped by rule E1's path end.
+  counts as "ghoom" (`round_trip`), word cards skipped by rule E1's path end, a word pointing back names the
+  part of the line before (`REFERS_BACK`).
 - **Measured:** Claude's first form had 17 problems by BIE's checks (14 Claude's, 3 BIE's); 0 after one round of fixes.
 

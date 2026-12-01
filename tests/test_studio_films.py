@@ -2736,6 +2736,21 @@ class MovingPartsOf28November(unittest.TestCase):
         s["pins"][0]["card"] = False                    # a pin on the picture is a place: the path must end on it
         self.assertEqual(len(studio_film.path_end_problems(made)), 1)
 
+    def test_a_word_pointing_back_names_the_part_of_the_line_before(self):
+        # 11.6.3a lines 36-37: "... cheez apne aap nahi jaati." then "Use dhakelne mein zor lagti hai."
+        made = film()
+        shot = made["shots"][0]
+        shot["visual"]["type"] = "photo"
+        shot["visual"]["parts"] = [{"id": "gend", "name": "cheez", "looks": "a football on the grass", "seen": ""}]
+        shot["sentences"][0]["roman"] = "Kam wali jagah se zyada wali jagah mein cheez apne aap nahi jaati."
+        shot["sentences"][0]["acts"] = [{"part": "gend", "do": "arrive", "toward": [70, 38], "turns": 0, "rider": ""}]
+        shot["sentences"][1]["roman"] = "Use dhakelne mein zor, yaani energy, lagti hai."
+        shot["sentences"][1]["acts"] = [{"part": "gend", "do": "leave", "toward": [66, 40], "turns": 0, "rider": ""}]
+        said = [p for p in studio_film.parts_problems(made) if "does not name it" in p]
+        self.assertEqual(said, [])
+        shot["sentences"][1]["roman"] = "Dhakelne mein zor, yaani energy, lagti hai."     # no word pointing back
+        self.assertTrue(any("does not name it" in p for p in studio_film.parts_problems(made)))
+
     def test_a_state_comes_as_the_line_names_it(self):
         # Claude's gold film of 11.6.3a: the faces changed 0.4 s into each line; a state now comes on its own word
         made = film()

@@ -1485,6 +1485,11 @@ NOT_ONE_THING = re.compile(r"(?i)(?<![a-z])(kaam|kaamon|process(es)?|prakriya|mo
                            r"chal(na|ta|te)|pakad(na|ta|te)|chhod(na|ta|te)|daud(na|ta|te))(?![a-z])")
 
 
+# a line that speaks of a part by a word pointing back ("Use dhakelne mein zor lagti hai": use = the cheez of the line
+# before, 11.6.3a lines 36-37) names it, when an earlier line of the same shot said its name
+REFERS_BACK = re.compile(r"(?i)\b(use|usse|usko|ise|isse|isko|inhe|unhe|woh|wo|yeh|ye|it|them)\b")
+
+
 def parts_problems(film: dict) -> list:
     """Parts cut from an AI picture move as the narration says (Navin's routeS choice, 23 November 2026): every act names
     a listed part of its own picture, says what it does in a way the player can draw, and is spoken while it happens;
@@ -1553,7 +1558,10 @@ def parts_problems(film: dict) -> list:
                     out.append(f"{where}: {do} on {pid!r} needs rider: the molecule it {what}")
                 if act.get("rider") and do not in RIDES:
                     out.append(f"{where}: only {', '.join(RIDES)} take a rider; {do} on {pid!r} has rider \"\"")
-                if do not in ("stop", "loose") and not (_spoken_words(names[pid]) & spoken):
+                if do not in ("stop", "loose") and not (_spoken_words(names[pid]) & spoken) \
+                        and not (REFERS_BACK.search(sentence.get("roman") or "") and any(
+                            _spoken_words(names[pid]) & _spoken_words(f"{s.get('roman') or ''} {s.get('voice') or ''}")
+                            for s in sentences[:k - 1])):
                     out.append(f"{where}: part {names[pid]!r} {do}s here but the line does not name it (dikhaya = bola)")
             if parts and TOUCHING.search(sentence.get("roman") or "") and not acts and not moves(sentence) \
                     and sentence.get("part") not in ("hook", "recap"):
