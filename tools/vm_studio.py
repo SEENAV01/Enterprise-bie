@@ -69,7 +69,8 @@ sys.path.insert(0, str(ROOT))
 
 from bie.brain import studio  # noqa: E402
 
-STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub")
+STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub",
+          "free")   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
 # Pictures one film may ask the image service for: its shots' pictures first, then a big change's state pictures (rule
 # E2) and the redraw of a speck-sized part, only from what the later shots leave (job p4, 30 November 2026: 11.6.3f drew
 # 5 state pictures in s4 and s5 under the old limit of 12, and s8 to s10 were left as black screens).
@@ -598,8 +599,8 @@ def with_golden_plan(questions: list, source: str) -> list:
     return out
 
 
-def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=None):
-    from bie.brain import studio_film, studio_voice
+def film_list(args, pages=None) -> tuple:
+    """The films a films (or free) stage makes: (the question plan, the wanted questions with Navin's golden plan)."""
     wanted = [q.strip() for q in (args.videos or "").split(",") if q.strip()]
     script = maybe_json(args.from_run, "script.json")
     if isinstance(script, dict) and script.get("parts"):
@@ -617,6 +618,12 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
     # a script's films come already chosen: a heading asked for by its film id ("h11-6-3") brings all its parts
     questions = [q for q in plan.get("questions") or [] if not wanted or plan.get("script") or q.get("id") in wanted]
     questions = with_golden_plan(questions, getattr(args, "plan", "") or "")
+    return plan, questions
+
+
+def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=None):
+    from bie.brain import studio_film, studio_voice
+    plan, questions = film_list(args, pages)
     blocks = studio.all_blocks(pages) if pages else {}
     terms = frozenset(studio.chapter_terms(pages)) if pages else frozenset()
     voice, why = (voice_maker or studio_voice.make)()
@@ -1136,8 +1143,11 @@ def run(args, *, client=None, load=None, voice_maker=None, read=None) -> dict:
         if args.source:
             source_hash, page_count, pages = load((read or read_pdf)(args.source), args.pages or None, with_images=False)
             summary.update(source_sha256=source_hash, page_count=page_count, pages_read=[p.number for p in pages])
-        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub"):
-            if args.stage == "naksha":
+        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free"):
+            if args.stage == "free":
+                import vm_free_film
+                vm_free_film.run(args, client, model, out, summary)
+            elif args.stage == "naksha":
                 naksha(args, client, model, out, summary)
             elif args.stage == "script":
                 script(args, client, model, out, summary)
@@ -1203,6 +1213,8 @@ def main(argv=None):
     parser.add_argument("--pyqs", default="", help="pyq: the questions JSON (https URL or file)")
     parser.add_argument("--plan", default="", help="films: Navin's golden screen plan (https URL or file): a brief, a "
                         "colour line and, per film id, a note for each line number")
+    parser.add_argument("--voice-from", default="", help="free: a films run (folder or https URL) whose films/<id>.html "
+                        "speaks the same lines; its voice and seconds are used")
     parser.add_argument("--out", required=True)
     parser.add_argument("--pages", default="")
     parser.add_argument("--course", default="")
@@ -1215,7 +1227,7 @@ def main(argv=None):
         parser.error("--source is needed for questions")
     if args.stage == "pyq" and not (args.source and args.pyqs):
         parser.error("--source and --pyqs are needed for pyq")
-    if args.stage in ("naksha", "script", "films", "games", "book", "dub") and not args.from_run:
+    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free") and not args.from_run:
         parser.error(f"--from-run is needed for {args.stage}")
     summary = run(args)
     print(json.dumps({k: summary.get(k) for k in ("status", "questions", "coverage", "voice", "error")}, ensure_ascii=False))
