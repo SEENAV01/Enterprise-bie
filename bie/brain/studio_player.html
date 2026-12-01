@@ -69,6 +69,7 @@
    where it was in the picture, over a plate where the picture is filled in under it, so it can turn, open, close, slide */
 .part{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
 .part .pb{position:absolute}.part .pb img{width:100%;height:100%;display:block}
+.part .pb.mouth{pointer-events:none}
 .part .sheen{position:absolute;inset:0;overflow:hidden;mix-blend-mode:overlay;-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:0;transition:opacity .4s}
 .part .sheen i{position:absolute;top:0;bottom:0;left:0;width:200%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(255,255,255,.5) 3%,rgba(0,0,0,.45) 6%)}
 .part.p-spin .sheen{opacity:1}.part.p-spin .sheen i{animation:roll .45s linear infinite}
@@ -507,9 +508,18 @@ function carry(P,T,what,now){let dx=T[0]-P.c[0],dy=T[1]-P.c[1];const l=Math.hypo
   for(let r=0;r<2;r++){const t0=now+r*2900;
     addMove({what,points:[O,E],count:1,ms:900,colour:'gold',label:''},t0,0);
     const g=pri(sprite(what,'gold',wsvg),1);g.style.opacity=0;actors.push({kind:'held',g,T:E,born:t0+880,until:t0+1380});
-    later(r*2900+850,n=>{squash(P,n,O,.84,700);pressure(E,n);});
+    later(r*2900+850,n=>{squash(P,n,O,.97,700);mouth(P,E,n,700);pressure(E,n);});
     addMove({what,points:[E,P.c,X,T,G],count:1,ms:1500,colour:'gold',label:''},t0+1380,0);
-    later(r*2900+1950,n=>squash(P,n,T,.9,550));}}
+    later(r*2900+1950,n=>{squash(P,n,T,.98,550);mouth(P,X,n,550);});}}
+// the pump's mouth gulps, not its whole body (Navin on job p4, 1 December 2026: "protein poora na phoole, sirf munh hile"):
+// a copy of the part's pixels round the opening, laid over it, swells and settles while the body only stirs
+function mouth(P,at,now,ms){if(reduced)return;const b=P.el.querySelector('.pb');if(!b)return;const src=b.querySelector('img');if(!src)return;
+  const bx=P.box,w=bx[2]-bx[0]||1,h=bx[3]-bx[1]||1,rx=Math.max(0,Math.min(100,(at[0]-bx[0])/w*100)),ry=Math.max(0,Math.min(100,(at[1]-bx[1])/h*100));
+  const m=el('div','pb mouth');m.style.left=b.style.left;m.style.top=b.style.top;m.style.width=b.style.width;m.style.height=b.style.height;
+  const im=el('img');im.alt='';im.src=src.src;m.appendChild(im);m.style.clipPath=`circle(22% at ${rx.toFixed(1)}% ${ry.toFixed(1)}%)`;
+  m.style.transformOrigin=`${rx.toFixed(1)}% ${ry.toFixed(1)}%`;P.el.appendChild(m);
+  const a=m.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.3},{transform:'scale(1.05)',offset:.6},{transform:'scale(1.1)',offset:.8},
+    {transform:'scale(1)'}],{duration:ms,easing:'ease-in-out'});a.onfinish=()=>m.remove();}
 // riders go round with a spinning part seen from the side: across the front (x = centre + half width x sin), hidden behind
 function addRiders(P,what){if(!what||P.riders.length)return;const label=what==='H+'?'H\u207a':what;
   for(let i=0;i<3;i++){const r=el('div','rider',label);P.el.appendChild(r);const o={el:r,P,phase:i/3*Math.PI*2};P.riders.push(o);riders.push(o);}}
