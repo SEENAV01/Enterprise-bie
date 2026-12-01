@@ -26,6 +26,10 @@ Claude's technical review and the ordered plan are in `docs/roadmap/REVIEW_2026-
 
 Job `free1-codex-khula-1163a` (₹0, 8.3 minutes, results `blindtest-results:runs/vm-free1-codex-khula-1163a-brain-studio`) stopped at once with `KeyError: 'id'`: `vm_free_film.run` iterated `film_list`'s (plan, questions) pair, a fault of the refactor that made `film_list` (PR #261); its tests passed the questions in and never met it. Fixed (`film_list(args)[1]`) with a test that goes through `film_list`; the job is queued again as `free2-codex-khula-1163a`.
 
+## ड़ and ढ़ back to espeak's own sound (Navin's ear, 1 December 2026)
+
+Navin heard 15 words in BIE's female voice (the 30 November flap ɽ for ड़/ढ़ against espeak's own "r.") and found the new ones "totli"; then four ways for six sentences (A espeak's own, B a tap ɾ, C a stop ɖ, D the flap ɽ): **"A tarika sahi hai"**. `bolna.hindi_phonemes` now keeps espeak's spelling for ड़ and ढ़ (the doubled breathy stop of गड्ढा stays fixed). Plain ड and ढ were not changed; the voice's own weakness on them waits for the voice section (his own voice).
+
 ## Course studio on the VM: Navin's decisions of 18 November 2026
 
 Decision cards in the planning chat, 18 November 2026:

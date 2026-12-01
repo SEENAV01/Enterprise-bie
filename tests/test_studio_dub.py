@@ -626,10 +626,11 @@ class WholeLineVoice(unittest.TestCase):
         self.assertEqual(bolna.indian("ᵻlˈɛktɹɑːn", "electron"), "ɪlˈɛkʈɾɔn")
         self.assertEqual(bolna.indian("θˈaɪlɐkˌɔɪd", "thylakoid"), "tʰˈaɪləkˌɔɪɖ")
 
-    def test_the_flap_is_never_read_as_a_full_stop(self):
+    def test_the_flap_stays_as_espeak_writes_it(self):
+        # Navin's ear, 1 December 2026: of four ways, espeak's own "r." was right; the flap ɽ sounded "totli"
         from bie.brain import bolna
         fake = lambda text, lang: "dˈɔːr. ɔːɾ ɟˈoːr. hɛː" if lang == "hi" else ""
-        self.assertEqual(bolna.hindi_phonemes("दौड़ और जोड़ है", fake), "dˈɔːɽ ɔːɾ ɟˈoːɽ hɛː")
+        self.assertEqual(bolna.hindi_phonemes("दौड़ और जोड़ है", fake), "dˈɔːr. ɔːɾ ɟˈoːr. hɛː")
         said = bolna.phonemes("Electron ki daud aur jod", lambda text, lang: f"<{lang}:{text}>")
         self.assertEqual(said, "<hi:इलेक्ट्रॉन की दौड़ और जोड़>")
 
@@ -723,9 +724,9 @@ class ChapterWords(unittest.TestCase):
     def test_the_breathy_flap_and_a_doubled_breathy_stop(self):
         from bie.brain import bolna
         fake = lambda text, lang: {"बढ़ते": "bˈʌr.hətˌeː", "गड्ढा": "ɡˈʌɖʰɖʰaː", "पड़ता": "pˈʌr.tˌaː"}[text]
-        self.assertEqual(bolna.hindi_phonemes("बढ़ते", fake), "bˈʌɽʰətˌeː")
+        self.assertEqual(bolna.hindi_phonemes("बढ़ते", fake), "bˈʌr.hətˌeː")
         self.assertEqual(bolna.hindi_phonemes("गड्ढा", fake), "ɡˈʌɖɖʰaː")
-        self.assertEqual(bolna.hindi_phonemes("पड़ता", fake), "pˈʌɽtˌaː")
+        self.assertEqual(bolna.hindi_phonemes("पड़ता", fake), "pˈʌr.tˌaː")
 
     def test_the_films_step_makes_the_list_once_and_gives_it_to_the_voice(self):
         sys.path.insert(0, str(ROOT / "tools"))
