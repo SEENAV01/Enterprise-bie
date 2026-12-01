@@ -1,0 +1,23 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "free",
+ "status": "failed",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": "KeyError: 'id'",
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 4,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796506744,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 4,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796506744,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "minutes": 0.2
+}
