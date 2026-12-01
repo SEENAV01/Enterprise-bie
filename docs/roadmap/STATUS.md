@@ -25,7 +25,7 @@ Navin's verdict on the first gold film (21:10): the dam inset covered the pictur
 - **A speech bubble** at a speaker's mouth (`pin.bubble`), for its line only; **arrows grow on their word** (each branch of a map as the voice names it).
 - **A part of a story frame moves** (`visual.parts[].state`): it is cut from that frame's own picture (the cutter gets each stepped shot's state pictures; the frame's plate replaces that frame), and the player shows it only while its frame is shown (`framedParts`): Mitchell's hand can push forward in his "no" frame (Navin: "cheejon ko hila paaoge vaigyanik wali story mein").
 - **Script films**: a shot for each subject (Navin, 15:06), so the 12-shot cap gives way to one shot per three lines; **an everyday machine works without its name** in an aside picture (the turbine).
-Measured: 351 tests pass in the films, scenes, dub, parts, free and review suites. The film made with them is the measure.
+Measured: 352 tests pass in the films, scenes, dub, parts, free and review suites. The fresh gold film of 11.6.3a (1 December, night: 13 shots, 48 lines, 4.4 minutes; 11 new pictures from jobs v2-img1..3, ₹0; Claude's form passes BIE's checks with 0 problems; every line checked from three frames, five fixes and a rebuild) was sent to Navin; his verdict decides. Not ACCEPTED; not in `tests/fixtures/passed_outputs/`.
 
 ## Claude's gold film of 11.6.3a: four gaps BIE's checks showed (1 December 2026, branch `step-on-word`; IMPLEMENTED)
 
