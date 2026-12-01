@@ -1474,6 +1474,14 @@ def _point(value) -> bool:
     return isinstance(value, list) and len(value) == 2 and all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in value)
 
 
+# a part named as a job or a group is not one real thing (job p4, 1 December 2026: "teeno kaam" cut half a membrane with
+# four proteins; the review's task A4 turns the director's rule into a code check)
+NOT_ONE_THING = re.compile(r"(?i)(?<![a-z])(kaam|kaamon|process(es)?|prakriya|movement|motion|rotation|flow|reaction|"
+                           r"teeno|teenon|dono|donon|saare|sab|sabhi|group|groups|all|both|"
+                           r"ghoom(na|ta|te|ti)|ghum(na|ta|te|ti)|khul(na|ta|te|ti)|jod(na|ta|te)|tod(na|ta|te)|"
+                           r"chal(na|ta|te)|pakad(na|ta|te)|chhod(na|ta|te)|daud(na|ta|te))(?![a-z])")
+
+
 def parts_problems(film: dict) -> list:
     """Parts cut from an AI picture move as the narration says (Navin's routeS choice, 23 November 2026): every act names
     a listed part of its own picture, says what it does in a way the player can draw, and is spoken while it happens;
@@ -1498,6 +1506,10 @@ def parts_problems(film: dict) -> list:
                 out.append(f"{sid}: part id {pid!r} must be short, unique, a-z, digits and _")
             seen.add(pid)
             names[pid] = str(part.get("name") or "")
+            job = NOT_ONE_THING.search(f"{pid.replace('_', ' ')} {part.get('name') or ''}")
+            if job:
+                out.append(f"{sid}: part {pid!r} ({part.get('name')}) is named as a job or a group ({job.group(0)!r}); a part is "
+                           "ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is")
             if len((part.get("looks") or "").strip()) < 8:
                 out.append(f"{sid}: part {pid!r} needs looks: how it looks in this picture (colour, shape, place)")
             if not (_content_words(f"{part.get('name') or ''} {part.get('looks') or ''}") & prompt):
