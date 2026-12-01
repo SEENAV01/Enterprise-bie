@@ -399,6 +399,42 @@ class SectionCutting(unittest.TestCase):
         self.assertTrue(spin["frames"].startswith("data:image/webp;base64,"))
         self.assertEqual(report["parts"]["s1.stalk"]["turns"], "upright")
 
+    def test_a_part_of_a_story_frame_is_cut_from_that_frame(self):
+        # Navin, 1 December 2026: "mai umeed kar rha tha tum cheejon ko hila paaoge vaigyanik wali story mein": a part of
+        # state 2 (Mitchell's hand in his "no" frame) is cut from the frame's own picture and carries its state
+        made = copy.deepcopy(acts_film())
+        made["shots"][0]["visual"]["parts"] = [dict(made["shots"][0]["visual"]["parts"][0], id="haath", state=2)]
+        for s in made["shots"][0]["sentences"]:
+            s["acts"] = []
+        made["shots"][0]["sentences"][0]["acts"] = [{"part": "haath", "do": "stretch", "toward": [50, 50], "turns": 0, "rider": ""}]
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            frames = [folder / f"f{k}.png" for k in range(3)]
+            for f in frames:
+                picture(400, 225).save(f)
+            placed = {"s1": {"parts": {"haath": {"inside": [[47, 45]], "outside": [], "box": [40, 35, 55, 60]}}}}
+            asked = {}
+
+            def run(cmd, env=None, timeout=None, check=False):
+                request = json.loads(Path(cmd[cmd.index("--request") + 1]).read_text())
+                asked.update({s["id"]: s["image"] for s in request["shots"]})
+                runner(60, 60).save(folder / "cut.png")
+                picture(400, 225).save(folder / "plate.png")
+                Path(cmd[cmd.index("--result") + 1]).write_text(json.dumps({"error": None, "shots": [{
+                    "id": "s1~2", "plate": str(folder / "plate.png"), "layers": [{"id": "haath", "file": str(folder / "cut.png"),
+                    "box": [40, 35, 55, 60], "centre": [47, 47], "area": 2.0, "score": 0.95, "problems": []}]}]}))
+
+            layers, plates, report = vm_studio.cut_parts(made, placed, {"s1": frames[0]}, folder / "parts",
+                                                         python=sys.executable, run=run, states={"s1": frames})
+            self.assertEqual(asked, {"s1~2": str(frames[2])})
+            self.assertEqual(layers["s1"][0]["state"], 2)
+            images, stepped = {"s1": "data:base"}, {"s1": ["data:a", "data:b", "data:c"]}
+            vm_studio.apply_plates(plates, images, stepped)
+            self.assertTrue(stepped["s1"][2].startswith("data:image/"))       # the frame's own plate
+            self.assertEqual(images["s1"], "data:base")
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("function framedParts()", page)
+
     def test_a_film_without_parts_never_calls_the_cutter(self):
         made = copy.deepcopy(acts_film())
         for s in made["shots"][0]["sentences"]:

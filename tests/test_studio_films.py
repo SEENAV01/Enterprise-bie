@@ -256,7 +256,7 @@ class LivingFilm(unittest.TestCase):
             self.assertIn(name, studio_film.ACTORS)
         for name, spec in kit["molecules"].items():
             for part in spec["parts"]:
-                self.assertIn(part[0], "bargt", (name, part))
+                self.assertIn(part[0], "bargto", (name, part))      # o: an atom's electron orbit (H, 1 December 2026)
                 if part[0] in "ar":
                     self.assertIn(part[1], kit["elements"], (name, part))
         carbons = lambda n: sum(1 for p in kit["molecules"][n]["parts"] if p[0] == "a" and p[1] == "C")
@@ -759,7 +759,7 @@ class NavinsVerdictOnG1(unittest.TestCase):
             {"text": "ADP yahan hai.", "dur": 2.0, "pins": [{"t": "ADP", "x": 80, "y": 20}, {"t": "CF1", "x": 70, "y": 30}]}]}]}
         pins = studio_film.finish_for_player(data)["shots"][0]["sentences"][0]["pins"]
         self.assertEqual([p.get("m") for p in pins], [1, None])
-        self.assertIn("moving:!!(p.w||p.m)", PLAYER_PAGE())
+        self.assertIn("moving:!!(p.w||p.m||p.b)", PLAYER_PAGE())
 
     def test_the_books_figure_shows_only_on_its_lines(self):
         shot = {"id": "s", "parts": [], "dive": None, "figure": {"svg": "<svg viewBox='0 0 10 10'></svg>", "title": "F"},
@@ -1168,7 +1168,7 @@ class TwoFilmsOf1163b(unittest.TestCase):
         self.assertNotIn("at", said["pins"][1])                  # never said: the player starts it with the line
         self.assertIn("at", said["moves"][0])
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("addLabel(p.t,p.x,p.y,p.w?'pin word':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m)})", page)
+        self.assertIn("addLabel(p.t,p.x,p.y,p.w?'pin word':p.b?'pin new bubble':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m||p.b)})", page)
         self.assertIn("born=now+(m.at!=null?m.at*1000:300)", page[page.index("function handOff("):])
 
     def test_the_camera_stays_unless_the_line_brings_something_new(self):
@@ -2625,8 +2625,8 @@ class MovingPartsOf28November(unittest.TestCase):
         kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))
         from bie.brain import molecule_real
         for name, spec in kit["molecules"].items():
-            if name in ("H+", "e-"):
-                self.assertNotIn("smiles", spec)                     # particles, not molecules
+            if name in ("H+", "e-", "H", "O"):
+                self.assertNotIn("smiles", spec)                     # particles and single atoms, not molecules
                 continue
             self.assertEqual(spec["smiles"], molecule_real.SMILES[name])
             self.assertIn("RDKit", spec["drawn_from"])
@@ -2751,6 +2751,80 @@ class MovingPartsOf28November(unittest.TestCase):
         shot["sentences"][1]["roman"] = "Dhakelne mein zor, yaani energy, lagti hai."     # no word pointing back
         self.assertTrue(any("does not name it" in p for p in studio_film.parts_problems(made)))
 
+    def test_the_tools_of_the_fresh_gold_plan(self):
+        # Navin, 1 December 2026, 21:10: water into 2 H + O, then an H loses its electron; the scent wanders; the ball rolls;
+        # water flows; the dam beside the membrane in a small corner; Mitchell's words at his mouth; each branch on its word
+        self.assertIn("H", studio_film.ACTORS)
+        self.assertIn("O", studio_film.ACTORS)
+        self.assertEqual(studio_film.KIT["molecules"]["H"]["name"], "hydrogen")
+        split = {"inputs": [{"what": "H2O", "from": [10, 80]}], "at": [14, 74], "outputs": [{"what": "H", "to": [20, 70]},
+                 {"what": "H", "to": [8, 70]}, {"what": "O", "to": [14, 86]}], "label": "", "ms": 3000}
+        lose = {"inputs": [{"what": "H", "from": [20, 70]}], "at": [20, 70], "outputs": [{"what": "e-", "to": [14, 60]},
+                {"what": "H+", "to": [22, 74]}], "label": "", "ms": 2400}
+        self.assertTrue(studio_film.chained([split, lose]))
+        self.assertFalse(studio_film.chained([lose, split]))
+        line = "Pichhli filmon mein humne dekha tha ki hydrogen ke atom se uska electron nikal jaaye, toh sirf ek proton bachta hai."
+        first, second = studio_film.timed([split, lose], line, 7.0)
+        self.assertLess(first["delay"], second["delay"])                     # the H atoms first, then the electron leaves
+        made = film()
+        shot = made["shots"][0]
+        shot["sentences"][0]["reacts"] = [split, lose]
+        self.assertFalse(any("meetings in one sentence" in p for p in studio_film.mechanism_problems(made)))
+        # word-timed arrows and the speech bubble reach the player
+        s = {"pins": [{"label": "Koi molecule nahi!", "x": 40, "y": 30, "card": False, "bubble": True}],
+             "arrows": [{"points": [[10, 10], [20, 10]], "label": "Kis jagah"}]}
+        said = studio_film.word_times(s, "Aage hum dekhenge ki ATP kis jagah banta hai.", 4.0)
+        self.assertEqual(said["pins"][0]["b"], 1)
+        self.assertGreater(said["arrows"][0]["at"], 1.0)
+        # the inset: an earlier picture in a corner; a later or unknown shot is named
+        made["shots"][1]["figure"] = {"svg": "", "title": "Baandh", "on": [1], "shot": "s1", "corner": "top-right"}
+        made["shots"][0]["visual"]["type"] = "photo"
+        self.assertEqual(studio_film.figure_problems(made), [])
+        self.assertEqual(studio_film.inset_of(made["shots"][1], {"s1": "data:x"})["img"], "data:x")
+        made["shots"][1]["figure"]["shot"] = "s9"
+        self.assertTrue(studio_film.figure_problems(made))
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for needed in ("function addStream(", "function addField(", "F.type==='diffuse'", "F.type==='smoke'", "a.do==='go'",
+                       "P.ez==='fall'", "c-top-right", ".pin.bubble", "k==='o'", "P.seen==='front'&&wheelLike(P)"):
+            self.assertIn(needed, page)
+        for word in ("go (the part moves", "diffuse is grains", "smoke is wisps", "water is a stream", "figure.corner"):
+            self.assertIn(word, studio_film.INSTRUCTIONS)
+
+    def test_a_frame_part_acts_after_its_frame_and_is_named_only_when_said(self):
+        # the fresh gold film's first build: Mitchell's hand pushed before his "no" frame showed, and "medal" stood over the
+        # clapping crowd before the medal frame came
+        acts = studio_film.act_times([{"part": "haath", "do": "stretch"}], {"haath": "haath"}, "Unhone kaha ki aisa koi nahi.", 4.0)
+        self.assertFalse(acts[0]["named"])
+        later = studio_film.framed_acts(acts, {"haath": 2}, [0.8, 1.6], 0, 2)
+        self.assertGreaterEqual(later[0]["at"], 2.2)                       # after state 2 appears (1.6 s) and a breath
+        said = studio_film.act_times([{"part": "medal", "do": "glow"}], {"medal": "Nobel medal"},
+                                     "Unhe chemistry ka Nobel Prize mila.", 4.0)
+        self.assertTrue(said[0]["named"])
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("a.named!==false", page)
+
+    def test_a_script_film_takes_a_shot_for_each_subject(self):
+        # Navin, 1 December 2026, 15:06: "agar har vakya ek screen par nhi dikhaya ja sakta to us vakya ke liye alag se shot bane"
+        made = film()
+        base = made["shots"][0]
+        made["shots"] = [dict(base, id=f"s{n}", sentences=base["sentences"] * 3) for n in range(14)]
+        q = dict(QUESTION, script_lines=True)
+        self.assertFalse(any("shots; this" in p for p in studio_film.problems(made, q)))
+        self.assertTrue(any("shots; this" in p for p in studio_film.problems(made, QUESTION)))
+
+    def test_an_everyday_machine_works_without_its_name(self):
+        # Navin, 1 December 2026: "kya turbine ghuma" (the turbine was taken out because the line did not name it)
+        made = film()
+        shot = made["shots"][0]
+        shot["aside"] = True
+        shot["visual"]["type"] = "photo"
+        shot["visual"]["parts"] = [{"id": "turbine", "name": "turbine", "looks": "the wheel", "seen": "front"}]
+        shot["sentences"][0]["roman"] = "Paani hamesha oonchai se neeche ki taraf bahna chahta hai."
+        shot["sentences"][0]["acts"] = [{"part": "turbine", "do": "spin", "toward": [], "turns": 0, "rider": ""}]
+        self.assertFalse(any("does not name it" in p for p in studio_film.parts_problems(made)))
+        shot["aside"] = False
+        self.assertTrue(any("does not name it" in p for p in studio_film.parts_problems(made)))
+
     def test_a_state_comes_as_the_line_names_it(self):
         # Claude's gold film of 11.6.3a: the faces changed 0.4 s into each line; a state now comes on its own word
         made = film()
@@ -2836,7 +2910,7 @@ class FixesOfJobP4(unittest.TestCase):
         from unittest import mock
         calls = []
 
-        def cut(film_, placed, paths, folder, *, python=None, run=None):
+        def cut(film_, placed, paths, folder, *, python=None, run=None, states=None):
             calls.append(dict(paths))
             speck = still_speck or len(calls) == 1
             report = {"wanted": 0, "cut": 0, "problems": [], "reused": {},
@@ -3018,8 +3092,8 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertEqual((card["x"], card["y"]), (50.0, studio_film.CARD_Y))
         self.assertEqual((place["x"], place["y"]), (40, 70))
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("p.w?'pin word':'pin new'", page)
-        self.assertIn("moving:!!(p.w||p.m)", page)
+        self.assertIn("p.w?'pin word':p.b?'pin new bubble':'pin new'", page)
+        self.assertIn("moving:!!(p.w||p.m||p.b)", page)
         self.assertIn("l.word?[l.x,l.y]:toScreen(l.x,l.y)", page)
         film = {"shots": [{"id": "s1", "sentences": [{"roman": "Phir 1961 mein Peter Mitchell aaye.", "voice": "फिर १९६१ में पीटर मिचेल आए।",
                                                       "pins": [{"label": "Peter Mitchell · 1961", "x": 50, "y": 50, "card": True},
