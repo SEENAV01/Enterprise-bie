@@ -51,9 +51,9 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | Code | Rule | State | Decided by, when |
 |---|---|---|---|
 | F-0a | Dikhaya = bola: the picture speaks with the narration; every NCERT line the question covers is taught; going beyond the book is welcome; words outside the book are free | TAY | Navin, 18–20 Nov |
-| F-0b | Pictures glossy (not matte with controlled light) | TAY | Navin, 23 Nov |
+| F-0b | Pictures in the Hybrid look (`mixed`, the films' default); `asli` and `asli_mixed` only as a job's choice. (Was: glossy, not matte; the 23 Nov look test kept glossy, then the Hybrid card replaced it) | BADLA → TAY | Navin, 23 Nov; Hybrid by card 24 Nov |
 | F-0c | "Cheez khud chale": a route is shown by the thing moving, not a glowing line | TAY | Navin, 23 Nov (card) |
-| F-0d | The female voice stays for the films for now (his clone later, in the voice section) | TAY | Navin, 23 Nov |
+| F-0d | Films speak in Navin's own voice, and it must sound good; the work starts from his recording (cleaning it or a better recording), the engine after. (Was: the female voice for now) | BADLA → TAY | Navin, 23 Nov; his own voice 1 Dec |
 | F-0e | No paid AI video model, not even for a test; ₹0 ways to move things | TAY | Navin, 29 Nov |
 | J1 | One heading, one film, in the chapter map's order; made in parts, joined as one; headings joined by B3 | TAY | 28 Nov |
 | X3 | The script sets the film's length; the film cuts nothing | TAY | 28 Nov |
