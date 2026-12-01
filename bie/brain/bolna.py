@@ -157,9 +157,11 @@ def indian(phonemes: str, spelling: str) -> str:
 
 
 def hindi_phonemes(text: str, phonemize) -> str:
-    """espeak's Hindi phonemes, with ड़ and ढ़ as the flap they are (espeak writes "r.", which reads as a full stop; ढ़ is
-    the breathy flap ɽʰ, not ɽ and an h), and a doubled breathy stop said once held (गड्ढा: ɖɖʰ, not ɖʰɖʰ)."""
-    said = phonemize(text, "hi").replace("r.h", "ɽʰ").replace("r.", "ɽ")
+    """espeak's Hindi phonemes, and a doubled breathy stop said once held (गड्ढा: ɖɖʰ, not ɖʰɖʰ). ड़ and ढ़ stay as espeak
+    writes them ("r.", "r.h"): Navin heard four ways on 1 December 2026 (espeak's own, a tap ɾ, a stop ɖ, the flap ɽ of
+    30 November) and chose espeak's own; with ɽ the Hindi voice sounded "totli" (the voice was trained on espeak's
+    spelling, so its own sign is the one it says best)."""
+    said = phonemize(text, "hi")
     return re.sub(r"([bdɖɡkptʈcɟ])ʰ\1ʰ", r"\1\1ʰ", said)
 
 
