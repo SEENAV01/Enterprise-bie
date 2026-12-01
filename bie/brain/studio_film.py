@@ -169,7 +169,7 @@ SCHEMA = _obj({
         "aside": B,
         "split": _obj({"left": S, "right": S}),
         "table": _arr(_obj({"left": S, "right": S})),
-        "figure": _obj({"svg": S, "title": S}),
+        "figure": _obj({"svg": S, "title": S, "on": _arr(I)}),
         "sentences": _arr(SENTENCE),
     })),
 })
@@ -427,6 +427,11 @@ with a process written inside a box instead of happening on screen):
   like a diagram: viewBox, shapes with ids, short labels), and figure.title (such as "Figure 11.7"). BIE shows it in a
   panel on the right for that shot, so the photo leaves its right third clear; a part the line names lights in the
   panel too (its id in focus). No line speaks about the panel. figure.svg is "" on every other shot.
+  The same panel is BIE's INSET (rule X1, the review of 1 December 2026): beside an everyday photo, a small drawing of
+  the science it maps (the membrane with H+ high on one side beside the dam), or an energy slope beside a membrane (the
+  side with more H+ drawn high, the side with fewer low); figure.title names it in a few words. figure.on lists the
+  shot's line numbers (1 = its first line) on which the panel shows; [] lets BIE show the book's figure on the lines that
+  name it, else on the shot's last line.
 - THE REAL TIME (Navin, 29 November 2026, rule N8): when a line shows a process far slower or faster than it really
   happens (an electron's leap shown over seconds, a plant's growth over weeks shown in a minute), real_time is the real
   time in a few Hinglish words ("1 second ka hazaarvan hissa", "kai hafte"), only when the real time is known and the gap
@@ -2916,6 +2921,11 @@ def figure_lines(shot: dict) -> list:
     that name the figure, else the shot's last line only (job g1, 1 December 2026: the panel covered a third of the
     picture for four lines and hid the electron's road to FNR)."""
     sentences = shot.get("sentences") or []
+    # X1: an inset shows on the lines the director gave it (figure.on, 1 = the shot's first line)
+    chosen = sorted({int(n) - 1 for n in (shot.get("figure") or {}).get("on") or []
+                     if isinstance(n, (int, float)) and 1 <= int(n) <= len(sentences)})
+    if chosen:
+        return chosen
     named = [k for k, t in enumerate(sentences) if FIGURE_WORD.search(t.get("text") or t.get("roman") or "")]
     return named or ([len(sentences) - 1] if sentences else [])
 

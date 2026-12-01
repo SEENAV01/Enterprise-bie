@@ -3026,3 +3026,24 @@ class WordCardsKeepOffTheScene(unittest.TestCase):
         page = vm_studio.PLAYER.read_text(encoding="utf-8")
         self.assertIn("querySelectorAll('svg text')", page)
         self.assertIn("...(shown[i].word?scene:[])", page)
+
+
+class TheInset(unittest.TestCase):
+    """Rule X1 made real (the review of 1 December 2026): the book's figure panel is also BIE's inset, shown on the lines
+    the director gives it (figure.on); the book of ways names it as the tool."""
+
+    def shot(self, on):
+        lines = [{"text": "Baandh ka paani ooncha hai."}, {"text": "Neeche nadi hai."}, {"text": "Yahi baat membrane par."}]
+        return {"sentences": lines, "figure": {"svg": "<svg/>", "title": "Energy ki dhalaan", "on": on}}
+
+    def test_the_inset_shows_on_its_lines(self):
+        self.assertEqual(studio_film.figure_lines(self.shot([2, 3])), [1, 2])
+        self.assertEqual(studio_film.figure_lines(self.shot([])), [2])          # the book figure's rule: the last line
+        self.assertEqual(studio_film.figure_lines(self.shot([9])), [2])         # a line the shot does not have is ignored
+        self.assertTrue(strict_ready(studio_film.SCHEMA))
+        self.assertIn("INSET (rule X1", studio_film.INSTRUCTIONS)
+
+    def test_the_book_of_ways_names_the_inset_tool(self):
+        from bie.brain import dikhana
+        self.assertTrue(any("figure.on" in t for t in dikhana.ways()["urja"]["auzaar"]))
+        self.assertTrue(any("figure.on" in t for t in dikhana.ways()["misaal"]["auzaar"]))
