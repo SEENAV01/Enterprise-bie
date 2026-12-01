@@ -3016,3 +3016,13 @@ class OnePicturePerPlace(unittest.TestCase):
             data = json.loads(page.split("const F=", 1)[1].split(";const NS=", 1)[0])
             pictures = {s["id"]: s.get("img") for s in data["shots"]}
             self.assertEqual(pictures["s1"], pictures["s3"])
+
+
+class WordCardsKeepOffTheScene(unittest.TestCase):
+    """Job g1, 11.6.3a line 13: the word card "Molecule nahi mila" sat on the drawn scene's "e- \u2192 ? \u2192 ADP"; a word card
+    now keeps off the scene's own words and the question card (the review of 1 December 2026, task A4)."""
+
+    def test_the_player_counts_the_scenes_words_as_taken_places(self):
+        page = vm_studio.PLAYER.read_text(encoding="utf-8")
+        self.assertIn("querySelectorAll('svg text')", page)
+        self.assertIn("...(shown[i].word?scene:[])", page)
