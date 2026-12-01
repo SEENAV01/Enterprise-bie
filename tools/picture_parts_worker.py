@@ -7,7 +7,9 @@ which has torch and transformers:
 request.json: {"revision": ..., "threads": 2, "out": <folder>, "shots": [{"id": ..., "image": <png>, "parts": [{"id": ...,
 "inside": [[x, y]], "box": [x0, y0, x1, y1], "moves": true}]}]}. Each sound part is written as <out>/<shot>-<part>.png
 (the part's crop, transparent outside it), each plate as <out>/<shot>-plate.png; result.json lists them with their boxes
-and every cut that failed with its reason. The model is loaded once for the whole film."""
+and every cut that failed with its reason. The model is loaded once for the whole film. The plates are filled by LaMa
+(``picture_parts.LamaFiller``) when onnxruntime and its checked model are here, else by the push-pull fill; result.json
+says which (``fill`` and each shot's ``filled_by``)."""
 from __future__ import annotations
 
 import argparse
@@ -36,11 +38,18 @@ def main(argv=None) -> int:
         t0 = time.monotonic()
         cutter = picture_parts.Sam2Cutter(request.get("revision") or picture_parts.REVISION, request.get("threads"))
         result["load_s"] = round(time.monotonic() - t0, 1)
+        filler = None
+        try:
+            filler = picture_parts.LamaFiller(request.get("lama"), request.get("threads"))
+            result["fill"] = "lama"
+        except Exception as exc:                     # no onnxruntime or no model: the old fill, said in the result
+            result["fill"] = f"push-pull (lama unavailable: {type(exc).__name__}: {str(exc)[:120]})"
         for shot in request.get("shots") or []:
             t1 = time.monotonic()
             row = {"id": shot["id"], "layers": [], "plate": None}
             try:
-                done = picture_parts.cut_shot(Image.open(shot["image"]), shot.get("parts") or [], cutter)
+                done = picture_parts.cut_shot(Image.open(shot["image"]), shot.get("parts") or [], cutter, filler)
+                row["filled_by"] = done.get("filled_by")
                 for got in done["layers"]:
                     entry = {k: got.get(k) for k in ("id", "box", "centre", "area", "score", "problems")}
                     if got.get("image") is not None:
