@@ -649,6 +649,21 @@ def scenes(args, client, model, pages, out: Path, summary: dict):
                    status="ok" if rows and not any(r["problems"] for r in rows) else ("needs_fix" if rows else "failed"))
 
 
+def review_film(page: Path, folder: Path, question: dict, reviewer=None) -> str:
+    """The film's per-line review page (bie/brain/film_review.py) when this machine has Playwright's Chromium: its path
+    under films/, else why not. A review that fails never stops the film."""
+    try:
+        if reviewer is None:
+            from bie.brain import film_review
+            reviewer = film_review.review
+        notes = {str(n): str(line.get("note") or "").split("GOLDEN PLAN:", 1)[-1].strip()
+                 for n, line in enumerate(question.get("teacher_lines") or [], 1)}
+        got = reviewer(page, folder, str((question.get("heading") or {}).get("title") or question.get("id") or ""), notes)
+        return f"review/{folder.name}/{got.get('page', 'review.html')} ({got.get('lines', 0)} lines)"
+    except Exception as exc:                        # no browser here, or it failed: the film stands, the row says why
+        return f"no review page ({type(exc).__name__}: {str(exc)[:80]})"
+
+
 def film_list(args, pages=None) -> tuple:
     """The films a films (or free) stage makes: (the question plan, the wanted questions with Navin's golden plan)."""
     wanted = [q.strip() for q in (args.videos or "").split(",") if q.strip()]
@@ -832,6 +847,9 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                        tint=studio.subject_tint(args.course), parts=layers, steps=stepped)
         (out / "films" / f"{q['id']}.html").write_text(studio_film.html(data, template), encoding="utf-8")
         played[q["id"]] = data
+        # task A6 (the review of 1 December 2026): every line's frames on one page, where this machine has a browser
+        reviewed = review_film(out / "films" / f"{q['id']}.html", out / "films" / "review" / q["id"], q) \
+            if getattr(args, "review", False) else ""
         covered = studio_film.coverage(film, q)
         made_films[q["id"]] = (film, q.get("book_lines") or [], section)
         (out / "films" / f"{q['id']}.json").write_text(json.dumps({"film": film, "problems": record["problems"],
@@ -857,6 +875,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                      "points_moved": sum(p.get("moved", 0) for p in placed.values()),
                      "teacher_lines": len(q.get("teacher_lines") or []),
                      "kept_pictures": kept, "same_pictures": reused, "colour_redraws": redrawn, "black_shots": dark,
+                     "review": reviewed,
                      "parts_cut": cut_report["cut"], "parts_wanted": cut_report["wanted"],
                      "not_in_picture": [m for p in placed.values() for m in p.get("missing", [])]})
 
@@ -1273,6 +1292,8 @@ def main(argv=None):
     parser.add_argument("--pyqs", default="", help="pyq: the questions JSON (https URL or file)")
     parser.add_argument("--plan", default="", help="films: Navin's golden screen plan (https URL or file): a brief, a "
                         "colour line and, per film id, a note for each line number")
+    parser.add_argument("--review", action="store_true", help="films: every line's frames on one review page "
+                        "(bie/brain/film_review.py, where Playwright's Chromium is installed)")
     parser.add_argument("--voice-from", default="", help="free: a films run (folder or https URL) whose films/<id>.html "
                         "speaks the same lines; its voice and seconds are used")
     parser.add_argument("--out", required=True)

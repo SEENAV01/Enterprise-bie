@@ -74,3 +74,27 @@ class TheFrames(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheStageAndTheJob(unittest.TestCase):
+    def test_the_films_stage_makes_the_page_only_when_asked_and_never_fails_on_it(self):
+        import vm_studio
+        calls = []
+
+        def reviewer(page, folder, title, notes):
+            calls.append((Path(page).name, folder.name, title, notes))
+            return {"lines": 2, "page": "review.html"}
+        q = {"id": "h1", "heading": {"title": "11.6.3"}, "teacher_lines": [{"roman": "a", "note": "x · GOLDEN PLAN: ON SCREEN: y"}]}
+        got = vm_studio.review_film(Path("/f/h1.html"), Path("/out/review/h1"), q, reviewer=reviewer)
+        self.assertEqual(got, "review/h1/review.html (2 lines)")
+        self.assertEqual(calls[0][3], {"1": "ON SCREEN: y"})
+        broken = vm_studio.review_film(Path("/f/h1.html"), Path("/o/h1"), q, reviewer=lambda *a: 1 / 0)
+        self.assertTrue(broken.startswith("no review page (ZeroDivisionError"))
+
+    def test_a_job_asks_for_the_review(self):
+        import codex_vm
+        job = codex_vm.validate({"job": codex_vm.JOB_SCHEMA, "id": "g2-golden-1163a", "section": "studio", "stage": "films",
+                                 "from_run": "https://raw.githubusercontent.com/x/y/z/run", "review": True})
+        self.assertIn("--review", codex_vm.argv(job, Path("/tmp/out"), "python3"))
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(dict(job, review="yes"))

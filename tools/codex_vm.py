@@ -106,7 +106,7 @@ def validate(job: dict) -> dict:
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "keep", "keep_from",
-               "per_window", "plan", "voice_from"}
+               "per_window", "plan", "voice_from", "review"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -205,7 +205,7 @@ def validate(job: dict) -> dict:
         value = out[name]
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
             raise JobError(f"{name}: between {low} and {high}")
-    for name in ("with_visual", "with_canvas", "with_show", "render", "fake"):
+    for name in ("with_visual", "with_canvas", "with_show", "render", "fake", "review"):
         if name in out and not isinstance(out[name], bool):
             raise JobError(f"{name}: true or false")
     if out.get("fake") and os.environ.get("BIE_VM_ALLOW_FAKE") != "1":
@@ -245,6 +245,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
                                                     # library: a picture cupboard of its own (Navin, 24 November 2026);
                                                     # plan: Navin's golden screen plan for a film (1 December 2026)
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
+        if job.get("review"):                       # films: every line's frames on one page (review task A6)
+            cmd += ["--review"]
         return cmd
     if job["section"] == "voice":
         return [python, "-B", str(ROOT / "tools" / "vm_voice.py"), "speak", "--from-run", str(job["from_run"]),
