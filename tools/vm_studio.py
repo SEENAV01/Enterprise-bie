@@ -361,10 +361,25 @@ def spin_of(path, scale: float = 1.0, seen: str = "") -> dict | None:
         return None
 
 
-def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=None, run=None, extras=None):
+def apply_plates(plates: dict, images: dict, stepped: dict) -> None:
+    """Each plate (the picture with its moving parts taken out and filled) takes its picture's place: a shot's own
+    picture, or the n-th state picture of a story told in frames ("<shot id>~<n>")."""
+    for key, path in plates.items():
+        sid, _, state = str(key).partition("~")
+        if state.isdigit() and sid in stepped and int(state) < len(stepped[sid]):
+            stepped[sid][int(state)] = image_uri(path)
+        elif not state:
+            images[sid] = image_uri(path)
+            if sid in stepped and stepped[sid]:
+                stepped[sid][0] = images[sid]
+
+
+def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=None, run=None, extras=None, states=None):
     """Cut every acted part of the film's pictures (bie/brain/picture_parts.py, in the voice environment, the model loaded
     once per film). Returns ({shot id: [{id, img, box, centre}]}, {shot id: plate path}, report); a part that was not
-    found or not cut cleanly is named in the report's problems and plays uncut."""
+    found or not cut cleanly is named in the report's problems and plays uncut. A part of a state (``state`` n > 0, a
+    frame of a story told in pictures) is cut from that state's picture (``states``: {shot id: [picture paths]}); its
+    layer carries the state, and the plate of that frame is keyed "<shot id>~<n>"."""
     import os
     import subprocess
     from PIL import Image
@@ -381,15 +396,22 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
         missing = [p.get("id") for p in acted if p.get("id") not in {w["id"] for w in wanted}]
         if missing:
             report["problems"].append(f"{sid}: parts not found in the picture: {', '.join(map(str, missing))}")
-        if wanted and paths.get(sid):
+        frames = (states or {}).get(sid) or []
+        for state in sorted({int(w.get("state") or 0) for w in wanted}):
+            image = paths.get(sid) if state == 0 else (frames[state] if state < len(frames) else None)
+            mine = [w for w in wanted if int(w.get("state") or 0) == state]
+            if not image:
+                report["problems"].append(f"{sid}: parts of state {state} not cut (no picture of that state)")
+                continue
             # I2 (Navin, 29 November 2026): the same picture again with the same parts is cut once and its cuts reused
             import hashlib
-            key = (hashlib.sha1(Path(paths[sid]).read_bytes()).hexdigest(), tuple(sorted(w["id"] for w in wanted)))
+            row_id = sid if state == 0 else f"{sid}~{state}"
+            key = (hashlib.sha1(Path(image).read_bytes()).hexdigest(), tuple(sorted(w["id"] for w in mine)))
             if key in first:
-                again[sid] = first[key]
+                again[row_id] = first[key]
                 continue
-            first[key] = sid
-            shots.append({"id": sid, "image": str(paths[sid]), "parts": wanted})
+            first[key] = row_id
+            shots.append({"id": row_id, "image": str(image), "parts": mine})
     if not shots:
         return {}, {}, report
     own = python is None                              # the machine's own cutting environment: LaMa's runtime is added once
@@ -428,9 +450,11 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
                 if a.get("do") in BENDS and len(a.get("toward") or []) == 2:
                     bending.setdefault((shot.get("id"), a.get("part")), list(a["toward"]))
     for row in result.get("shots") or []:
-        sid = row.get("id")
+        row_id = row.get("id")
+        sid, _, state = str(row_id).partition("~")      # a state's parts come back as "<shot id>~<n>"
+        state = int(state) if state.isdigit() else 0
         if row.get("error"):
-            report["problems"].append(f"{sid}: parts not cut ({str(row['error'])[:120]})")
+            report["problems"].append(f"{row_id}: parts not cut ({str(row['error'])[:120]})")
             continue
         width = image_width(paths.get(sid))
         scale = min(1.0, 1600 / max(1, width))
@@ -444,7 +468,8 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
             elif got.get("problems"):
                 report["problems"].append(f"{sid}: part {got.get('id')} not cut cleanly ({'; '.join(got['problems'])})")
             elif got.get("file") and Path(got["file"]).exists():
-                layer = {"id": got["id"], "img": layer_uri(got["file"], scale), "box": got["box"], "centre": got.get("centre")}
+                layer = {"id": got["id"], "img": layer_uri(got["file"], scale), "box": got["box"], "centre": got.get("centre"),
+                         **({"state": state} if state else {})}
                 if (sid, got["id"]) in spinning:
                     spin = spin_of(got["file"], scale, seen.get((sid, got["id"]), ""))
                     if spin:
@@ -458,17 +483,18 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
                 layers.setdefault(sid, []).append(layer)
                 report["cut"] += 1
         if row.get("plate") and Path(row["plate"]).exists():
-            plates[sid] = Path(row["plate"])
-    for sid, source in again.items():                   # the same picture again: its cuts, not a second cutting
-        if source in layers:
+            plates[row_id] = Path(row["plate"])
+    for row_id, source in again.items():                # the same picture again: its cuts, not a second cutting
+        sid = row_id.partition("~")[0]
+        if source.partition("~")[0] in layers and row_id == sid:
             layers[sid] = copy.deepcopy(layers[source])
             report["cut"] += len(layers[sid])
         if source in plates:
-            plates[sid] = plates[source]
+            plates[row_id] = plates[source]
         for name, row in list(report["parts"].items()):
             if name.startswith(f"{source}."):
                 report["parts"][f"{sid}.{name.split('.', 1)[1]}"] = dict(row)
-        report["reused"][sid] = source
+        report["reused"][row_id] = source
     return layers, plates, report
 
 
@@ -750,6 +776,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
         film = record.get("film") if isinstance(record.get("film"), dict) else {}
         images, audio, made, files, placed, kept, paths, redrawn, stepped = {}, {}, 0, {}, {}, 0, {}, 0, {}
         reused = 0                                  # shots that showed an earlier shot's picture again (rule D8)
+        step_paths = {}                             # each stepped shot's state pictures, for the parts of a state
         befores = {}                                # each drawn shot as it was before placement, for a later redraw
         shots = film.get("shots") or []
         for number, shot in enumerate(shots):
@@ -807,7 +834,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                             f"pictures would leave the later shots without a picture (at most {MAX_IMAGES_PER_FILM} "
                             "pictures a film)"]
                     elif 3 <= len(states) <= 5:
-                        drawn_steps = [image_uri(saved)]
+                        drawn_steps, step_files = [image_uri(saved)], [saved]
                         for k in range(1, len(states)):
                             step = target.with_name(f"{target.stem}-haal{k}.png")
                             done = draw(client, studio_film.step_prompt(shot, film.get("look", ""),
@@ -821,8 +848,10 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                 drawn_steps = []
                                 break
                             drawn_steps.append(image_uri(step))
+                            step_files.append(step)
                         if drawn_steps:
                             stepped[shot.get("id")] = drawn_steps
+                            step_paths[shot.get("id")] = step_files
                 except Exception as exc:             # one failed picture does not stop the film; the report names it
                     record["problems"] = record["problems"] + [f"{shot.get('id')}: image not made ({str(exc)[:120]})"]
             if voice and number == 0:          # the chapter's own words, made and heard once before this film is voiced
@@ -837,7 +866,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                         record["problems"] = record["problems"] + [f"{shot.get('id')} sentence {k + 1}: not voiced "
                                                                    f"({type(exc).__name__}: {str(exc)[:80]})"]
         # the parts that move, cut out of their pictures (Navin's routeS choice, 23 November 2026)
-        layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"])
+        layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"], states=step_paths)
         # E2: a part the size of a speck stops the film; first its picture is drawn once more with the part large (job p4,
         # 30 November 2026: 11.6.3g s2, a lamp at 0.03 % of the picture, stopped the film with no way to mend it)
         specks, tried, changed = speck_parts(cut_report), {}, set()
@@ -858,12 +887,12 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                     images[sid], files[sid] = image_uri(paths[sid]), paths[sid].name
                     changed.add(sid)
             if changed:
-                layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"])
+                layers, plates, cut_report = cut_parts(film, placed, paths, out / "films" / "parts" / q["id"], states=step_paths)
                 cut_report["stops"] = [f"{stop} ({tried[stop.split(':', 1)[0]]})" if stop.split(":", 1)[0] in tried else stop
                                        for stop in cut_report.get("stops", [])]
             cut_report["speck_redraws"] = {sid: sid not in speck_parts(cut_report) for sid in tried}
         record["problems"] = cut_report.get("stops", []) + record["problems"] + cut_report["problems"]
-        images.update({sid: image_uri(path) for sid, path in plates.items()})
+        apply_plates(plates, images, stepped)
         # a shot that needs a picture and has none plays as a black screen with its labels: said first, by name
         dark = studio_film.missing_pictures(film, images)
         record["problems"] = [f"{sid}: no picture, so this shot is a black screen with only its labels (the film is "

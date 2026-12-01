@@ -77,7 +77,7 @@ TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", 
 SEEN = ("side", "front", "")   # how a part that turns is seen (job p4, 1 December 2026: the CF0 ring and the stalk, seen from
 #                               the side, were turned in the picture's plane because the turn was guessed from their pixels)
 RIDES = ("spin", "suck", "grab", "carry")   # acts that take a molecule: riding on a spinning part, pulled in, held, carried
-UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive")   # acts that uncover what lay under the part (a plate)
+UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive", "go")   # acts that uncover what lay under the part (a plate)
 MAX_PARTS = 6                 # parts cut from one picture
 MAX_ACTS = 3                  # acts in one sentence: one thing at a time
 PICTURE_PINS = 8              # different pins on one picture (6 until Navin, 24 November 2026: "labelling bahut kam")
@@ -166,7 +166,8 @@ SCHEMA = _obj({
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
                         "same_as": S,
                         "parts": _arr(_obj({"id": S, "name": S, "looks": S,
-                                            "seen": {"type": "string", "enum": list(SEEN)}})), "steps": _arr(S)}),
+                                            "seen": {"type": "string", "enum": list(SEEN)}, "state": I})),
+                        "steps": _arr(S)}),
         "dive": _obj({"x": N, "y": N}),
         "place": S,
         "aside": B,
@@ -239,7 +240,10 @@ with a process written inside a box instead of happening on screen):
   acts on it), looks (how it looks in this picture, so it can be found: colour, shape, place), seen (for a part that
   turns or spins: "side" when the picture shows it from the side, so it turns about its own up-down line, as a ring of
   CF0 in a membrane, a stalk, a drum or a turbine runner seen edge-on; "front" when its face looks at the viewer, so it
-  turns in the picture's plane, as a wheel seen face-on or CF1 seen from the top; "" for a part that does not turn). A
+  turns in the picture's plane, as a wheel seen face-on or CF1 seen from the top; "" for a part that does not turn),
+  state (0 for the picture as drawn; n for a part that moves in the picture of the n-th of visual.steps: in a story told
+  in frames, Mitchell's hand pushing forward in his "no" frame, a magnifier coming to an eye; Navin, 1 December 2026:
+  "mai umeed kar rha tha tum cheejon ko hila paaoge vaigyanik wali story mein"; the part is seen only in its frame). A
   part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, a hand, a ball, one molecule), named by
   what it is; never a group of things or a job ("teeno kaam", "ghoomna" are not parts: job p4 cut half a membrane with
   four proteins as "teeno kaam"). The image_prompt draws
@@ -3535,7 +3539,8 @@ def part_requests(shot: dict, pointed: dict) -> list:
             continue
         does = {a.get("do") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("part") == part.get("id")}
         out.append({"id": part["id"], "inside": got.get("inside") or [], "outside": got.get("outside") or [],
-                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)), "molecule": _molecule_part(part)})
+                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)), "molecule": _molecule_part(part),
+                    "state": max(0, int(part.get("state") or 0))})
     return out
 
 

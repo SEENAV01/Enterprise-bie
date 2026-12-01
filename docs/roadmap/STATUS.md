@@ -23,8 +23,9 @@ Navin's verdict on the first gold film (21:10): the dam inset covered the pictur
 - **Water flows** (`water` move): a stream along its way with moving shine, not drops.
 - **A small corner inset** (`figure.corner`) that shows an SVG or an earlier shot's picture (`figure.shot`, checked by `figure_problems`), instead of the panel over a third of the frame.
 - **A speech bubble** at a speaker's mouth (`pin.bubble`), for its line only; **arrows grow on their word** (each branch of a map as the voice names it).
+- **A part of a story frame moves** (`visual.parts[].state`): it is cut from that frame's own picture (the cutter gets each stepped shot's state pictures; the frame's plate replaces that frame), and the player shows it only while its frame is shown (`framedParts`): Mitchell's hand can push forward in his "no" frame (Navin: "cheejon ko hila paaoge vaigyanik wali story mein").
 - **Script films**: a shot for each subject (Navin, 15:06), so the 12-shot cap gives way to one shot per three lines; **an everyday machine works without its name** in an aside picture (the turbine).
-Measured: 350 tests pass in the films, scenes, dub, parts, free and review suites. The film made with them is the measure.
+Measured: 351 tests pass in the films, scenes, dub, parts, free and review suites. The film made with them is the measure.
 
 ## Claude's gold film of 11.6.3a: four gaps BIE's checks showed (1 December 2026, branch `step-on-word`; IMPLEMENTED)
 

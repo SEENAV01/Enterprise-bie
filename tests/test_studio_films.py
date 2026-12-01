@@ -2897,7 +2897,7 @@ class FixesOfJobP4(unittest.TestCase):
         from unittest import mock
         calls = []
 
-        def cut(film_, placed, paths, folder, *, python=None, run=None):
+        def cut(film_, placed, paths, folder, *, python=None, run=None, states=None):
             calls.append(dict(paths))
             speck = still_speck or len(calls) == 1
             report = {"wanted": 0, "cut": 0, "problems": [], "reused": {},
