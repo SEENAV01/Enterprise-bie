@@ -163,10 +163,16 @@ def cupboard(args) -> list:
     return out
 
 
-def draw(client, prompt: str, target):
-    """The image service's picture for ``prompt``, asked up to IMAGE_TRIES times; the last failure when none came."""
+def draw(client, prompt: str, target, reference=None):
+    """The image service's picture for ``prompt``, asked up to IMAGE_TRIES times; the last failure when none came.
+    ``reference``: a picture the new one edits (a state of the same picture)."""
     for attempt in range(IMAGE_TRIES):
         try:
+            if reference is not None:
+                try:
+                    return client.generate_image(prompt, target, reference=reference)
+                except TypeError:                # an image service that cannot edit draws the picture afresh
+                    pass
             return client.generate_image(prompt, target)
         except Exception:
             if attempt == IMAGE_TRIES - 1:
@@ -759,7 +765,8 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                         for k in range(1, len(states)):
                             step = target.with_name(f"{target.stem}-haal{k}.png")
                             done = draw(client, studio_film.step_prompt(shot, film.get("look", ""),
-                                                                        getattr(args, "look", "") or None, k), step)
+                                                                        getattr(args, "look", "") or None, k), step,
+                                        reference=saved)     # an edit of the shot's own picture, the same objects
                             step = step.with_name(done["file"]) if isinstance(done, dict) and done.get("file") else step
                             made += 1
                             if not step.exists():

@@ -764,6 +764,34 @@ class NavinsVerdictOnG1(unittest.TestCase):
         self.assertIn('data-from="n"', studio_film.INSTRUCTIONS)
         self.assertIn("#world [data-from]", PLAYER_PAGE())
 
+    def test_a_state_picture_edits_the_shots_own_picture(self):
+        # job g1 (1 December 2026): the ball's next state was drawn afresh and came back a rugby ball in another place
+        made = film()
+        made["shots"][0]["visual"]["steps"] = ["ball at the foot", "ball half way up", "ball at the top"]
+        made["shots"][0]["sentences"][1]["to_step"] = 2
+
+        class EditingClient(FakeClient):
+            def __init__(self, answers):
+                super().__init__(answers)
+                self.references = []
+
+            def generate_image(self, prompt, out, model=None, reference=None):
+                self.references.append(Path(reference).name if reference else None)
+                return super().generate_image(prompt, out, model)
+
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder) / "qrun"
+            run_dir.mkdir()
+            (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}),
+                                                    encoding="utf-8")
+            args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                                   pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+            client = EditingClient([made])
+            vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+        self.assertEqual(client.references[0], None)                          # the shot's own picture, drawn afresh
+        self.assertEqual(len(client.references), 3)
+        self.assertTrue(all(r and r.startswith("q01-") and "haal" not in r for r in client.references[1:]))
+
     def test_the_light_is_gentle_and_off_on_a_drawn_scene(self):
         page = PLAYER_PAGE()
         self.assertIn("dark=sh.type==='diagram'?0:(sh.light!=null&&sh.light>.55?.12:.2)", page)
