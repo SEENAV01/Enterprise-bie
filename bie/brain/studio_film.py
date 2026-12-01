@@ -1250,6 +1250,8 @@ def path_end_problems(film: dict) -> list:
         pinned = []
         for k, sentence in enumerate(shot.get("sentences") or [], 1):
             for pin in sentence.get("pins") or []:
+                if pin.get("card"):                   # a word card stands near the top, not on a place (its x, y unused)
+                    continue
                 try:
                     pinned.append((_tokens(pin.get("label")), float(pin["x"]), float(pin["y"]), str(pin.get("label") or "")))
                 except (KeyError, TypeError, ValueError):
@@ -1841,6 +1843,24 @@ AGAIN = re.compile(r"\bregenerat\w*|\b(?:dobara|phir se)\s+(?:\w+\s+){0,2}?(?:ba
 EVERYDAY = re.compile(r"\b(jaise|jaisa|jaisi|samajhiye|samjhiye|misaal|ki tarah|baandh|dam|motor|battery|turbine|conveyor)\b", re.I)
 
 
+ROUND_TRIP_GAP = 6.0          # percent: a path that ends this close to where it began has gone round
+
+
+def round_trip(move: dict) -> bool:
+    """A thing that goes round on the picture and comes back to where it started (Navin, 1 December 2026, 18:13: "cycle
+    wale raaste mein electron ghum kar wahi aa rha hai"): its path has 3 or more points and ends within ROUND_TRIP_GAP of
+    its start. Such a move shows a line's "ghoom kar" (the cyclic electron in 11.6.3a, line 4, was asked for a turning
+    machine part)."""
+    points = [p for p in move.get("points") or [] if isinstance(p, (list, tuple)) and len(p) == 2]
+    if len(points) < 3:
+        return False
+    try:
+        (x0, y0), (x1, y1) = (float(v) for v in points[0]), (float(v) for v in points[-1])
+    except (TypeError, ValueError):
+        return False
+    return ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 <= ROUND_TRIP_GAP
+
+
 def mechanism_problems(film: dict, question: dict | None = None) -> list:
     """Navin's choice after comparing every Q14 film (21 November 2026): the whole mechanism shown (a turning machine
     turns, a returning process is a wheel), molecules meeting one at a time and named as they meet, a question before
@@ -1867,7 +1887,8 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
         for k, s in enumerate(sentences, 1):
             where, roman = f"{sid} sentence {k}", s.get("roman") or ""
             if TURNING.search(roman) and not s.get("cycles") and not any(e.get("type") == "spin" for e in s.get("effects") or []) \
-                    and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k):
+                    and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k) \
+                    and not any(round_trip(m) for m in s.get("moves") or []):
                 out.append(f"{where}: the line says something turns ({TURNING.search(roman).group(0)!r}); show it turning: "
                            "the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram")
             if AGAIN.search(roman) and not has_wheel:
@@ -2477,6 +2498,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             layer["name"] = names.get(layer.get("id"), "")
         sentences = []
         camera = steady_camera(shot.get("sentences") or [])
+        state = 0                            # E2: the picture's state as the shot goes on (its line's to_step)
         for k, sentence in enumerate(shot.get("sentences") or []):
             clip = audio.get((shot.get("id"), k)) or {}
             text = sentence.get("roman", "")
@@ -2499,6 +2521,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or ""}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
+            if sentences[-1]["to_step"] >= 0:
+                sentences[-1]["step_at"] = step_times(list(visual.get("steps") or []), state, sentences[-1]["to_step"],
+                                                      text, sentences[-1]["dur"])
+                state = sentences[-1]["to_step"]
             if text.rstrip().endswith("?"):  # the question is on the screen while it is asked (Navin, 24 November 2026)
                 sentences[-1]["ask"] = dict({"q": ask_card(text)}, **(question_subject(text, shot, layers) or {}))
             sentences[-1]["track"] = camera_track(sentences[-1], layers,
@@ -3033,6 +3059,18 @@ MOVER_WORDS = {"e-": ["electron"], "H+": ["proton", "hydrogen ion", "H+"], "H2O"
                "drop": ["paani", "pani", "boond", "water", "jal"], "spark": ["bijli", "energy", "urja", "current", "turbine"],
                "light": ["roshni", "light", "photon", "prakash", "dhoop"], "pollen": ["pollen", "paraag"],
                "cell": ["cell", "koshika"]}
+
+
+def step_times(states: list, start: int, target: int, roman: str, seconds: float) -> list:
+    """E2's change of shape plays as the line names it (Claude's gold film of 11.6.3a, 1 December 2026: the scientists'
+    faces changed 0.4 s into every line, before the voice said what changed): for each state passed on the way from
+    ``start`` to ``target``, the second at which the line first says a word of that state's own description
+    (visual.steps), else None, and the player keeps its own beat for it."""
+    out, j = [], start
+    while j != target:
+        j += 1 if target > j else -1
+        out.append(said_at([states[j]], roman, seconds) if 0 <= j < len(states) else None)
+    return out
 
 
 def word_times(sentence: dict, roman: str, seconds: float) -> dict:
