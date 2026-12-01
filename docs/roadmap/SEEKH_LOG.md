@@ -3797,3 +3797,31 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Taught (job p4 and the review):** a part that moves away left a dark push-pull smear; Navin's passed ATP demo used LaMa.
 - **Changed:** `picture_parts.LamaFiller` (ONNX, sha256-checked, onnxruntime), the parts worker's fill choice and report, the studio's one-time onnxruntime install; LaMa holes grow by 1 % and are not darkened.
 - **Measured:** on all 18 p4 pictures with parts, LaMa gives a real background where the old fill gave a smear in 15 of 18 by Claude's look (still a smudge in 3c-pq_mechanism, 3c-boat and 3d-s3, where one hole covers much of the picture); 5 to 28 s a picture on this CPU. On a VM film: pending.
+
+## Entry · the scene planner and the book of ways (Navin's verdict on job g1, 1 December 2026)
+
+- **Taught (Navin, 15:06):** "sab tools honge par director ko pata hi nhi hoga is scene ko kaise dikhana hai konsi cheej use
+  karni konsa tool"; his comments on p4 had not reached g1 because Claude's plan turned the hydrogen of split water into a
+  2D atom diagram and Mitchell's story into flat SVG figures ("2d wali baat ko itna seriously le liya gaya"); "agar har
+  vakya ek screen par nhi dikhaya ja sakta to us vakya ke liye alag se shot bane". The passed demos (ATP synthase route S,
+  van Helmont, the scent, the ball, the balance) had become tools but never ways the director was told to use.
+- **Changed in BIE (IMPLEMENTED):** the book of ways (`rulebook/dikhane_ki_kitaab.json`, read as data by `rulebook.py`);
+  the scene planner stage `scenes` (`bie/brain/dikhana.py`, `vm_studio.scenes`): plan, code checks, mending rounds,
+  `plan.json` for the films stage; the director's scene-plan part (`GOLDEN_PART`) asks for photos of people for a story.
+- **Measured:** 14 new tests (`tests/test_studio_scenes.py`); films, dub, parts, free and scenes suites 305 pass; the
+  rulebook-reading suites (task 039, 043, 044, 045, p1) pass. The first real plan (11.6.3 part a) measures it.
+
+- **The review of 1 December (later the same day):** the studio path had never used the October and November showing parts. The scene planner now speaks the closed relation list of `visual_verbs.json` (kitaab ways name their relations; a plan line names its relation), carries the cue word of `bie.scene-plan/1`, and checks dikhaya-bola (`shown_said.py`'s rule and 95 % target) on the plan. Measured: offline only (21 scene tests); the effect on a film is measured on sp1 and g2.
+- **Rule D8 in code:** `visual.same_as` makes a place seen again the earlier shot's picture (no second drawing). Measured offline: the test film draws its place once (1 picture, not 2); on g2 the count of distinct membrane pictures is the measure (g1: 4).
+
+## Entry · a state picture is an edit of the shot's own picture (job g1, 1 December 2026)
+
+- **Taught:** g1's ball shot drew its later states as new pictures from the prompt: the football at the foot of the slope
+  came back as a rugby ball pushed up another slope under another sky. Rule E2's "about 5 step pictures" needs the same
+  objects in every state.
+- **Changed in BIE (IMPLEMENTED):** `CodexExecClient.generate_image(reference=)` attaches the shot's own picture to the image
+  call (`--image`) and asks for an edit that keeps the objects, place, framing, light and colours; `vm_studio.draw(reference=)`
+  passes it for every state picture (an image service that cannot edit draws afresh, as before).
+- **Measured:** 2 new tests (the call carries `--image` only with a reference; the film stage hands the shot's own picture to
+  each state). Whether Codex's image tool keeps the object is measured on the next real film with steps.
+

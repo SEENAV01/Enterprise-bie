@@ -2,6 +2,7 @@
 safe SVG, coverage of the question's points) and turned into a phone film. Offline: fake maker, fake pictures, fake voice."""
 from __future__ import annotations
 
+import copy
 import json
 import sys
 import tempfile
@@ -763,6 +764,34 @@ class NavinsVerdictOnG1(unittest.TestCase):
     def test_a_story_scene_brings_its_later_things_on_their_line(self):
         self.assertIn('data-from="n"', studio_film.INSTRUCTIONS)
         self.assertIn("#world [data-from]", PLAYER_PAGE())
+
+    def test_a_state_picture_edits_the_shots_own_picture(self):
+        # job g1 (1 December 2026): the ball's next state was drawn afresh and came back a rugby ball in another place
+        made = film()
+        made["shots"][0]["visual"]["steps"] = ["ball at the foot", "ball half way up", "ball at the top"]
+        made["shots"][0]["sentences"][1]["to_step"] = 2
+
+        class EditingClient(FakeClient):
+            def __init__(self, answers):
+                super().__init__(answers)
+                self.references = []
+
+            def generate_image(self, prompt, out, model=None, reference=None):
+                self.references.append(Path(reference).name if reference else None)
+                return super().generate_image(prompt, out, model)
+
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder) / "qrun"
+            run_dir.mkdir()
+            (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}),
+                                                    encoding="utf-8")
+            args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                                   pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+            client = EditingClient([made])
+            vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+        self.assertEqual(client.references[0], None)                          # the shot's own picture, drawn afresh
+        self.assertEqual(len(client.references), 3)
+        self.assertTrue(all(r and r.startswith("q01-") and "haal" not in r for r in client.references[1:]))
 
     def test_the_light_is_gentle_and_off_on_a_drawn_scene(self):
         page = PLAYER_PAGE()
@@ -2886,7 +2915,7 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertNotIn("golden", done[1])
         self.assertEqual(done[1]["teacher_lines"], qs[1]["teacher_lines"])
         text = studio_film._teacher_part(done[0])
-        self.assertIn("NAVIN'S GOLDEN FILM", text)
+        self.assertIn("THE SCENE PLAN", text)
         self.assertIn("NOTE: fact · GOLDEN PLAN: Paani tootkar electron bane.", text)
         self.assertIn("Jeevant aur sahi.", text)
         self.assertIn("lumen gold", text)
@@ -2939,3 +2968,93 @@ class GoldenFilmPlan(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--plan") + 1], "https://raw.githubusercontent.com/x/y/codex-jobs/plans/g1.json")
         with self.assertRaises(codex_vm.JobError):
             codex_vm.validate(dict(job, plan="file:///etc/passwd"))
+
+
+class OnePicturePerPlace(unittest.TestCase):
+    """Rule D8 (the review of 1 December 2026; job g1: one membrane came back as four different pictures): a place seen
+    again is the earlier shot's picture, named by visual.same_as, never a second drawing."""
+
+    def again(self):
+        made = film()
+        back = copy.deepcopy(made["shots"][0])
+        back.update(id="s3", title="Phir Ghat", dive={"x": -1, "y": -1})
+        back["visual"]["same_as"] = "s1"
+        made["shots"].append(back)
+        return made
+
+    def test_schema_and_instructions(self):
+        self.assertTrue(strict_ready(studio_film.SCHEMA))
+        visual = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["visual"]
+        self.assertIn("same_as", visual["required"])
+        self.assertIn("visual.same_as (rule D8", studio_film.INSTRUCTIONS)
+        self.assertIn('sets visual.same_as to "G1"', studio_film.GOLDEN_PART)
+
+    def test_same_as_names_an_earlier_picture(self):
+        self.assertEqual(studio_film.same_as_problems(self.again()), [])
+        made = self.again()
+        made["shots"][2]["visual"]["same_as"] = "s2"
+        self.assertIn("s3: same_as 's2' is a diagram, not a picture", studio_film.same_as_problems(made))
+        made["shots"][2]["visual"]["same_as"] = "s9"
+        self.assertIn("s3: same_as 's9' is not an earlier shot of this film", studio_film.same_as_problems(made))
+        self.assertTrue(studio_film.drawn_elsewhere(self.again()["shots"][2]))
+        self.assertFalse(studio_film.drawn_elsewhere(film()["shots"][0]))
+
+    def test_the_stage_draws_the_place_once(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder) / "qrun"
+            run_dir.mkdir()
+            (run_dir / "questions.json").write_text(json.dumps({"chapter_title": "Monsoon", "questions": [QUESTION]}),
+                                                    encoding="utf-8")
+            client = FakeClient([self.again()] * 3)
+            args = SimpleNamespace(stage="films", source="", from_run=str(run_dir), videos="q01", out=str(Path(folder) / "out"),
+                                   pages="", course="Class 9", language="Hinglish", model="", max_rounds=2)
+            summary = vm_studio.run(args, client=client, load=None, voice_maker=lambda: (FakeVoice(), None))
+            row = summary["films"][0]
+            self.assertEqual((client.images, row["same_pictures"]), (1, 1), summary)
+            self.assertIn("1 shot pehle wali tasveer par (D8)", (Path(folder) / "out" / "FILMS.md").read_text(encoding="utf-8"))
+            page = (Path(folder) / "out" / "films" / "q01.html").read_text(encoding="utf-8")
+            data = json.loads(page.split("const F=", 1)[1].split(";const NS=", 1)[0])
+            pictures = {s["id"]: s.get("img") for s in data["shots"]}
+            self.assertEqual(pictures["s1"], pictures["s3"])
+
+
+class WordCardsKeepOffTheScene(unittest.TestCase):
+    """Job g1, 11.6.3a line 13: the word card "Molecule nahi mila" sat on the drawn scene's "e- \u2192 ? \u2192 ADP"; a word card
+    now keeps off the scene's own words and the question card (the review of 1 December 2026, task A4)."""
+
+    def test_the_player_counts_the_scenes_words_as_taken_places(self):
+        page = vm_studio.PLAYER.read_text(encoding="utf-8")
+        self.assertIn("querySelectorAll('svg text')", page)
+        self.assertIn("...(shown[i].word?scene:[])", page)
+
+
+class TheInset(unittest.TestCase):
+    """Rule X1 made real (the review of 1 December 2026): the book's figure panel is also BIE's inset, shown on the lines
+    the director gives it (figure.on); the book of ways names it as the tool."""
+
+    def shot(self, on):
+        lines = [{"text": "Baandh ka paani ooncha hai."}, {"text": "Neeche nadi hai."}, {"text": "Yahi baat membrane par."}]
+        return {"sentences": lines, "figure": {"svg": "<svg/>", "title": "Energy ki dhalaan", "on": on}}
+
+    def test_the_inset_shows_on_its_lines(self):
+        self.assertEqual(studio_film.figure_lines(self.shot([2, 3])), [1, 2])
+        self.assertEqual(studio_film.figure_lines(self.shot([])), [2])          # the book figure's rule: the last line
+        self.assertEqual(studio_film.figure_lines(self.shot([9])), [2])         # a line the shot does not have is ignored
+        self.assertTrue(strict_ready(studio_film.SCHEMA))
+        self.assertIn("INSET (rule X1", studio_film.INSTRUCTIONS)
+
+    def test_the_book_of_ways_names_the_inset_tool(self):
+        from bie.brain import dikhana
+        self.assertTrue(any("figure.on" in t for t in dikhana.ways()["urja"]["auzaar"]))
+        self.assertTrue(any("figure.on" in t for t in dikhana.ways()["misaal"]["auzaar"]))
+
+
+class ThePumpsMouth(unittest.TestCase):
+    """Navin on job p4 (1 December 2026): "protein poora na phoole, sirf munh hile": a carry gulps at the pump's opening
+    and the body only stirs."""
+
+    def test_carry_gulps_at_the_mouth(self):
+        page = vm_studio.PLAYER.read_text(encoding="utf-8")
+        self.assertIn("function mouth(P,at,now,ms)", page)
+        self.assertIn("squash(P,n,O,.97,700);mouth(P,E,n,700)", page)
+        self.assertNotIn("squash(P,n,O,.84,700)", page)

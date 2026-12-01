@@ -1,0 +1,117 @@
+{
+ "schema": "bie.brain.dikhane-ki-kitaab/1",
+ "version": 2,
+ "about": "Dikhane ki kitaab: how BIE shows each kind of moment of a script, and with which tool, written from the demos Navin passed and his comments on the 11.6.3 films (1 December 2026: 'sab tools honge par director ko pata hi nhi hoga is scene ko kaise dikhana hai konsi cheej use karni konsa tool to film achhi kaise banegi'). The scene planner gives every line one way; the director gets that way's how with the line. Navin's goal for every way: 'script ke hisab se usme hone wali ghatnayein, cheejen, kriya, processes, mechanism, physics process jitne jeevant tarike se dikha sako, bina galti ke aur precision ke saath'. Version 2 (1 December 2026, the review): every way names the relations of visual_verbs.json (the closed list of 2 November) it usually shows, so the studio's scene plan speaks the same relations as the canvas path.",
+ "ways": [
+  {
+   "id": "ghatna",
+   "naam": "Ghatna apni jagah par",
+   "kab": "The line tells something that happens at a place: water breaks, an electron runs, NADPH or ATP is made, a molecule is taken or given, something reaches somewhere.",
+   "kaise": "Stay on the science picture of that place. The molecules are kit molecules at their real places (water at PS II on the lumen side, NADP+ at FNR on the stroma side, ADP and Pi at the CF1 head on the stroma side), never a word stuck on an empty place. The event happens on the word that tells it (reacts at the site, its inputs coming from where they really come). When the line speaks of a road, the travelling thing follows that road on the picture itself, through every station the line names (moves with points through each station): a straight road goes on to its last station, which lights with what was made there; a cyclic road goes round and comes back to where it started. The thing moving is the road: never an arrow in its place (F-0c).",
+   "auzaar": ["reacts (inputs from their real places, at the site, outputs)", "moves (points through every station, to = end station, count small)", "effects glow on the end place", "pins only on real structures", "cards for the result's name"],
+   "namuna": "Navin, 1 December 2026, 18:13: 'electron raaste ka jikar hua hai to electron raaste ko follow karta dikhe jaise cycle wale raaste mein electron ghum kar wahi aa rha hai, isme seedha raasta follow karega' (his earlier 'fast path' on p4 shot 1 was context for that one line, where the two roads were only pointed at, not taught; it is no rule). His comments on p4 shot 1: 'paani ke tutne se electron bana dikhake electron ko flow hote dikhana tha'; 'electron ko ghumne wale raaste par daudate dikhana chahiye tha aur last ka point highlight karna tha ki wahi pahunche electron aur khali ATP bana, NADPH nahi bana'; 'ADP ko molecule ki format mein uski sahi location par dikhana chahiye tha'.",
+   "jaanch": ["event_seen"],
+   "rishte": ["sequence", "change", "place"]
+  },
+  {
+   "id": "mechanism",
+   "naam": "Machine ka andar ka kaam",
+   "kab": "The line opens up how a machine or a structure works inside: a part turns, opens, closes, presses, grips, carries; ATP synthase, a pump, a channel, an enzyme, a motor, a turbine.",
+   "kaise": "Show it from inside, each part doing what the line says, as in the ATP synthase demo Navin passed: first the whole machine from the side in its membrane; then a dive closer; H+ enter the small channel of the 'a' part and sit on the teeth of the ring, the ring (CF0) turns about its own upright line (seen 'side') and lets them out on the other side; then a dive to the TOP VIEW of the head: the crooked stalk turns in the middle and the three catalytic lobes take turns: open, loose with ADP and Pi held, tight where they are pressed into ATP, then open again letting ATP go; then a close-up of ADP + Pi joining into ATP. A change of a part's shape is told with 3 to 5 step pictures of the SAME picture (steps), a turn with acts spin/turn on a part whose seen is given, a grip with grab/tight, a carry with carry. A part is one real thing.",
+   "auzaar": ["dive (closer, then the top view)", "visual.parts with seen side/front", "acts spin, turn, grab, tight, loose, open, carry", "visual.steps (3 to 5 states of one picture) for a change of shape", "reacts at the site"],
+   "namuna": "Claude's ATP synthase demo, route S (23 November 2026, passed on card 'routeS: AI tasveer + SAM 2'; Navin, 1 December 2026: 'ek demo ke top view mein bade achhe se khulta dikhaya tha, ADP Pi ko pakadta dikhaya tha'). Demo files: scratch atp/routeS.mp4.",
+   "jaanch": ["mechanism_acts"],
+   "rishte": ["part_whole", "sequence", "cause_effect"]
+  },
+  {
+   "id": "kahani",
+   "naam": "Insaan aur kahani",
+   "kab": "The line tells about people: scientists, an experiment's story, a discovery, what someone said, believed or did, a crowd that agreed or disagreed.",
+   "kaise": "Each moment of the story is its own picture of the people (a real-looking photo or a painterly illustration; no real person's face; a scientist is a generic figure with a name card). One scene in ONE picture while the same moment goes on, so a face never changes; a later change in the scene (an idea coming, a medal) is a step of the same picture, or a later element of the scene that appears on its own line. What a person says is a speech bubble near the mouth (a card near the person), a refusal shown with a gesture. A crowd that disagrees and later agrees is the same crowd, first with crossed arms and '✕' bubbles, then the experiments' list beside them, then nodding with '✓'. The story's order is kept: nothing of a later line is on the screen before that line.",
+   "auzaar": ["visual.type photo (people, room, lab) or diagram as a rich illustration", "visual.steps for a change in the same scene", "cards as speech bubbles near a person", "data-from on a diagram's later things", "dive -1 (cut) into the story and back"],
+   "namuna": "Claude's van Helmont film v3 (29 November 2026, 'haan yeh sahi bani hai'): one scene in one picture so his face stays the same through the 1640 lines, his arm and the jug's spout moving with the pour; Navin, 29 November: 'kahan kankaal kahan pixel ... yahi director ka kaam hai'. His comments on p4 shot 2 (1 December): 'vaigyanik sochte huye ... aise molecule ki khoj karte huye', 'sab prayog karne ke baad bhi khaali haath', 'Peter Mitchell ki tasveer microscope ke saath, year 1961, jo patti ki jaanch kar raha hai, phir 1961 mein uske dimag se ek idea aane ka bhav', 'uske muh ke paas se hi ek dialogue box mein aisa koi raasta hai hi nahi, mana karne ka ishara', 'safed khali jagah par 2D characters bheed jo show kar rahe hain we disagree', 'wahi log agree hote dikhe'.",
+   "jaanch": ["story_picture"],
+   "rishte": ["sequence"]
+  },
+  {
+   "id": "misaal",
+   "naam": "Roz ki misaal",
+   "kab": "The line compares the science to an everyday thing: a scent spreading, a ball on a slope, a dam, a pump, a battery, a crowd at a door.",
+   "kaise": "The everyday thing in its own real picture, doing exactly what happens in real life, by the laws of physics: a scent spreads from the incense across the room by itself; a ball left on a slope rolls DOWN by itself, never up, and goes up only when a hand pushes it; water flows from the high reservoir down through the pipe, turning the turbine (a wheel seen face-on turns in the picture's plane, a runner seen edge-on about its line), and goes up only through a pump that uses electricity. The same object stays the same object in every step (a step picture is an edit of the same picture). The mapping to the science comes as a small inset of the science beside it (rule X1) or by going back to the science picture, never as words on empty space.",
+   "auzaar": ["visual.type photo", "effects spread (a scent), level (water rising), glow", "moves drop/ball with points down the slope or the pipe", "acts on the cut part: turn/spin with seen, carry for a hand pushing", "visual.steps as edits of one picture", "an inset of the science it maps (X1): figure.svg, figure.on = the lines it shows on"],
+   "namuna": "The scent and the ball demos Navin praised on the p4 review page (1 December 2026: 'jo agarbatti aur gend ke demo banaye the wo awesome rehte, usme failna bhi achhe se dikhaya gaya tha'); E2 clips of 28 November passed: g7 (the ball rolling), c2 (the lake rising), e3 (the gradient breaking down). Job g1's mistake: the step pictures turned a football into a rugby ball.",
+   "jaanch": ["physics_direction"],
+   "rishte": ["compare"]
+  },
+  {
+   "id": "urja",
+   "naam": "Physics: oonchai, energy aur dhalaan",
+   "kab": "The line speaks of energy, a gradient, a slope, high and low, more and less, pressure, flowing by itself or needing a push.",
+   "kaise": "Show the physics as physics: what is high has more potential energy, what is low less, and things go from more to less by themselves; against the slope needs energy (a pump, a push). Put the energy words where they belong (a card 'zyada potential energy' by the high water, 'kam' by the low), and the slope itself as a slope (an inset energy slope beside the membrane: the side with more H+ high, the side with fewer low; if 'upar' and 'neeche' are said, the lumen is drawn on top). A gradient is two places with a visible difference, never a word alone.",
+   "auzaar": ["cards next to the high and the low place", "an inset energy slope (X1): figure.svg drawn by the director, figure.on = the lines it shows on", "moves from high to low by themselves", "acts of the pump with carry"],
+   "namuna": "Navin's comments on p4 shots 5 and 6 (1 December 2026): 'gradient ko energy se jodna tha, paani height par hai yaani higher potential energy aur neeche lower potential energy'; 'pump ka chalna, energy needed likha aana'; 'inset mein baandh ki tasveer ke saath analogy dikhate huye ... upar se neeche word use karna tha to lumen upar hona tha, stroma neeche'.",
+   "jaanch": [],
+   "rishte": ["more_less", "cause_effect", "change"]
+  },
+  {
+   "id": "bheed",
+   "naam": "Bheed aur ginti",
+   "kab": "The line says a place has many of something and another few (H+ crowd in the lumen, few in the stroma), or counts an amount.",
+   "kaise": "A crowd is many molecules wandering INSIDE that place (moves of the molecule, count 8 to 12, small loops within the place) and a few on the other side; then some of the crowd move toward the side with fewer when the line says they go. Beads in a row (count) only when the line says numbers (5 + 1 = 6), never as a legend for a crowd.",
+   "auzaar": ["moves with loop inside the place, count 8 to 12", "moves across the barrier when the line says they go", "count only for spoken numbers"],
+   "namuna": "Navin on p4 shot 3 (1 December 2026): 'osmotic ka effect yeh show hona tha ki idhar H plus ki bheed udhar kam ... idhar ke H plus CF0 ke raaste udhar bhaag rahe hain'. Job g1's mistake: the crowd was a row of dots in a legend.",
+   "jaanch": ["crowd_in_place"],
+   "rishte": ["count", "more_less"]
+  },
+  {
+   "id": "galatfahmi",
+   "naam": "Galat-fahmi aur uska kaatna",
+   "kab": "The line tells a wrong idea people have, then says it is not so.",
+   "kaise": "Show the wrong idea happening as people imagine it (the electron coming down the chain handing its energy straight to ADP), clearly, on the same picture; on the line that says it is not so, a big ✕ falls on that very spot and the wrong event fades; then the right idea is shown when the script tells it.",
+   "auzaar": ["moves and reacts for the wrong idea", "a card '✕ ...' placed on the spot of the wrong event", "the same picture (stays on screen; visual.same_as when the place comes back after another shot)"],
+   "namuna": "Navin on p4 shot 2 (1 December 2026): 'electron ko energy loss karke ADP ko milte dikhana chahiye tha along with cross ka nishan yaani yeh galatfehmi hai'.",
+   "jaanch": [],
+   "rishte": ["reject", "accept"]
+  },
+  {
+   "id": "naam",
+   "naam": "Naam, matlab, saal",
+   "kab": "The line gives a term, its meaning, a year or a name that is not a thing in the picture (chemiosmotic, hypothesis, 1961, Nobel Prize).",
+   "kaise": "A word card near the top while the line is said (card true), gone with the line; if the term names something in the picture, that thing lights or acts at the same time (chemi at the CF1 head where ATP is made; osmotic where H+ cross the membrane through CF0). Never a word pinned on an empty place.",
+   "auzaar": ["pins with card true", "the named thing acting at its place"],
+   "namuna": "Rule G3 (1 December 2026); Navin on p4 shot 3: 'chemi ka matlab us site par dikhana tha jahan ATP banta hai'.",
+   "jaanch": [],
+   "rishte": ["part_whole"]
+  },
+  {
+   "id": "sawaal",
+   "naam": "Sawaal aur pehle khud socho",
+   "kab": "The line asks a question (rules C1, H3).",
+   "kaise": "The question card on the screen with the thing it asks about in view; the camera still; the pause of C4 or H3. If the question compares two things (two roads), both are seen.",
+   "auzaar": ["the question card (BIE's)", "zoom 1 or a slight lean to the thing asked about"],
+   "namuna": "Rules C4 and H3 (29 November 2026).",
+   "jaanch": [],
+   "rishte": ["question"]
+  },
+  {
+   "id": "tulna",
+   "naam": "Tulna",
+   "kab": "The line compares two things side by side (cyclic and non-cyclic, C3 and C4).",
+   "kaise": "The split picture of rule N6, the same frame on both halves, the named difference lighting on both halves together, a small table at the end.",
+   "auzaar": ["split", "pins on both halves", "table"],
+   "namuna": "Rule N6 (29 November 2026).",
+   "jaanch": [],
+   "rishte": ["compare", "more_less"]
+  },
+  {
+   "id": "jod",
+   "naam": "Jodne wali line",
+   "kab": "A review, recap or bridge line, or a line that only leads on.",
+   "kaise": "The whole picture of what is being recalled, the parts it names lighting one after another (or the book's figure for a while, rule N5); a bridge looks toward the next place.",
+   "auzaar": ["zoom 1", "focus or pins on the named parts", "figure (N5) for a while"],
+   "namuna": "Rules B3 and N5.",
+   "jaanch": [],
+   "rishte": ["cause_effect"]
+  }
+ ]
+}

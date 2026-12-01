@@ -60,7 +60,8 @@ LOOKS = ("glossy", "mixed", "matte", "structure", "close_up", "overview", "asli"
 TOOL_SECTIONS = ("image", "look", "voice")
 STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub", "copy",  # dub: autodub (Navin, 21 November 2026)
                  "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
-                 "free")       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
+                 "free",       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
+                 "scenes")     # the scene planner: each line's screen and way of showing (Navin, 1 December 2026)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in

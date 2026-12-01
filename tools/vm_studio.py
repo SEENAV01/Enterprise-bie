@@ -70,7 +70,8 @@ sys.path.insert(0, str(ROOT))
 from bie.brain import studio  # noqa: E402
 
 STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub",
-          "free")   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
+          "free",   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
+          "scenes")   # the scene planner (Navin, 1 December 2026): bie/brain/dikhana.py, a plan.json for the films stage
 # Pictures one film may ask the image service for: its shots' pictures first, then a big change's state pictures (rule
 # E2) and the redraw of a speck-sized part, only from what the later shots leave (job p4, 30 November 2026: 11.6.3f drew
 # 5 state pictures in s4 and s5 under the old limit of 12, and s8 to s10 were left as black screens).
@@ -162,10 +163,16 @@ def cupboard(args) -> list:
     return out
 
 
-def draw(client, prompt: str, target):
-    """The image service's picture for ``prompt``, asked up to IMAGE_TRIES times; the last failure when none came."""
+def draw(client, prompt: str, target, reference=None):
+    """The image service's picture for ``prompt``, asked up to IMAGE_TRIES times; the last failure when none came.
+    ``reference``: a picture the new one edits (a state of the same picture)."""
     for attempt in range(IMAGE_TRIES):
         try:
+            if reference is not None:
+                try:
+                    return client.generate_image(prompt, target, reference=reference)
+                except TypeError:                # an image service that cannot edit draws the picture afresh
+                    pass
             return client.generate_image(prompt, target)
         except Exception:
             if attempt == IMAGE_TRIES - 1:
@@ -624,6 +631,49 @@ def with_golden_plan(questions: list, source: str) -> list:
     return out
 
 
+def scenes(args, client, model, pages, out: Path, summary: dict):
+    """The scene planner (bie/brain/dikhana.py): each wanted film's screen, line by line, with a way of showing from BIE's
+    book of ways, checked by code and mended by the maker; ``plan.json`` is the films stage's ``--plan``."""
+    from bie.brain import dikhana
+    _, questions = film_list(args, pages)
+    folder = out / "scenes"
+    folder.mkdir(parents=True, exist_ok=True)
+    usage, rows, merged = {"input_tokens": 0, "output_tokens": 0}, [], {"about": "", "brief": "", "look": "", "parts": {}}
+    for q in questions:
+        texts = [str(x.get("roman") or "") for x in q.get("teacher_lines") or []]
+        title = (q.get("heading") or {}).get("title") or q.get("question") or q["id"]
+        convo, plan, found, rounds = dikhana.messages(texts, title, args.course), {}, ["no answer"], 0
+        for rounds in range(1, args.max_rounds + 1):
+            reply = client.chat(model=model, messages=convo, schema=dikhana.schema())
+            for key in usage:
+                usage[key] += int((reply.get("usage") or {}).get(key) or 0)
+            try:
+                plan = dikhana.parse(reply.get("content", ""))
+                found = dikhana.problems(plan, len(texts), texts)
+            except ValueError as exc:
+                plan, found = {}, [f"the answer is not JSON ({str(exc)[:80]})"]
+            if not found:
+                break
+            convo = convo + [{"role": "assistant", "content": reply.get("content", "")},
+                             {"role": "user", "content": dikhana.PROBLEMS_PROMPT + "\n- ".join(found)}]
+        (folder / f"{q['id']}.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+        (folder / f"{q['id']}.md").write_text(dikhana.page(plan, texts, title), encoding="utf-8")
+        if plan:
+            one = dikhana.to_plan(plan, q["id"], texts)
+            merged["parts"].update(one["parts"])
+            merged["brief"] = (merged["brief"] + "\n" + one["brief"]).strip()
+            merged["look"] = merged["look"] or one["look"]
+            merged["about"] = one["about"]
+        rows.append({"qid": q["id"], "lines": len(texts), "shots": len(plan.get("shots") or []), "rounds": rounds,
+                     "problems": found, "ways": sorted({str(r.get("way")) for r in plan.get("lines") or []})})
+    (out / "plan.json").write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "SCENES.md").write_text("# Scene plans\n\n" + "\n".join(
+        f"- **{r['qid']}** · {r['lines']} lines · {r['shots']} shots · rounds {r['rounds']} · ways {', '.join(r['ways'])}"
+        + (f" · kamiyan: {len(r['problems'])}" if r["problems"] else "") for r in rows) + "\n", encoding="utf-8")
+    summary.update(scenes=rows, usage=usage, model=model,
+                   status="ok" if rows and not any(r["problems"] for r in rows) else ("needs_fix" if rows else "failed"))
+
+
 def film_list(args, pages=None) -> tuple:
     """The films a films (or free) stage makes: (the question plan, the wanted questions with Navin's golden plan)."""
     wanted = [q.strip() for q in (args.videos or "").split(",") if q.strip()]
@@ -684,6 +734,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
             usage[key] += record["usage"].get(key, 0)
         film = record.get("film") if isinstance(record.get("film"), dict) else {}
         images, audio, made, files, placed, kept, paths, redrawn, stepped = {}, {}, 0, {}, {}, 0, {}, 0, {}
+        reused = 0                                  # shots that showed an earlier shot's picture again (rule D8)
         befores = {}                                # each drawn shot as it was before placement, for a later redraw
         shots = film.get("shots") or []
         for number, shot in enumerate(shots):
@@ -694,7 +745,12 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                 try:
                     entry = {e["id"]: e for e in q.get("library") or []}.get(((shot.get("visual") or {}).get("library") or "").strip())
                     saved, fresh = None, False
-                    if entry:                        # a kept picture from the cupboard (Navin, 21 November 2026)
+                    same = str((shot.get("visual") or {}).get("same_as") or "").strip()
+                    if same and paths.get(same) and not entry:
+                        # rule D8 (one picture per place): the same place again is the earlier shot's picture, not a new
+                        # drawing (job g1, 1 December 2026: one membrane came back as four different pictures)
+                        saved, reused = paths[same], reused + 1
+                    elif entry:                      # a kept picture from the cupboard (Navin, 21 November 2026)
                         try:
                             target.write_bytes(read_bytes(entry.get("source") or args.from_run, entry["file"]))
                             saved, kept = target, kept + 1
@@ -740,7 +796,8 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                         for k in range(1, len(states)):
                             step = target.with_name(f"{target.stem}-haal{k}.png")
                             done = draw(client, studio_film.step_prompt(shot, film.get("look", ""),
-                                                                        getattr(args, "look", "") or None, k), step)
+                                                                        getattr(args, "look", "") or None, k), step,
+                                        reference=saved)     # an edit of the shot's own picture, the same objects
                             step = step.with_name(done["file"]) if isinstance(done, dict) and done.get("file") else step
                             made += 1
                             if not step.exists():
@@ -824,7 +881,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                      "book_lines": f"{covered['taught']}/{covered['total']}", "beyond": len(covered["beyond"]),
                      "points_moved": sum(p.get("moved", 0) for p in placed.values()),
                      "teacher_lines": len(q.get("teacher_lines") or []),
-                     "kept_pictures": kept, "colour_redraws": redrawn, "black_shots": dark,
+                     "kept_pictures": kept, "same_pictures": reused, "colour_redraws": redrawn, "black_shots": dark,
                      "parts_cut": cut_report["cut"], "parts_wanted": cut_report["wanted"],
                      "not_in_picture": [m for p in placed.values() for m in p.get("missing", [])]})
 
@@ -852,6 +909,7 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                      + (f" · hilte hisse {row['parts_cut']}/{row['parts_wanted']}" if row.get("parts_wanted") else "")
                      + (f" · teacher ki {row['teacher_lines']} lines" if row.get("teacher_lines") else "")
                      + (f" · almaari se {row['kept_pictures']} tasveer" if row.get("kept_pictures") else "")
+                     + (f" · {row['same_pictures']} shot pehle wali tasveer par (D8)" if row.get("same_pictures") else "")
                      + (f" · kamiyan: {len(row['problems'])}" if row["problems"] else ""))
     (out / "FILMS.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     summary.update(films=rows, whole_films=whole, usage=usage, model=model,
@@ -1168,10 +1226,12 @@ def run(args, *, client=None, load=None, voice_maker=None, read=None) -> dict:
         if args.source:
             source_hash, page_count, pages = load((read or read_pdf)(args.source), args.pages or None, with_images=False)
             summary.update(source_sha256=source_hash, page_count=page_count, pages_read=[p.number for p in pages])
-        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free"):
+        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free", "scenes"):
             if args.stage == "free":
                 import vm_free_film
                 vm_free_film.run(args, client, model, out, summary)
+            elif args.stage == "scenes":
+                scenes(args, client, model, pages, out, summary)
             elif args.stage == "naksha":
                 naksha(args, client, model, out, summary)
             elif args.stage == "script":
@@ -1252,7 +1312,7 @@ def main(argv=None):
         parser.error("--source is needed for questions")
     if args.stage == "pyq" and not (args.source and args.pyqs):
         parser.error("--source and --pyqs are needed for pyq")
-    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free") and not args.from_run:
+    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free", "scenes") and not args.from_run:
         parser.error(f"--from-run is needed for {args.stage}")
     summary = run(args)
     print(json.dumps({k: summary.get(k) for k in ("status", "questions", "coverage", "voice", "error")}, ensure_ascii=False))
