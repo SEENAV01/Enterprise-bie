@@ -3797,3 +3797,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Taught (job p4 and the review):** a part that moves away left a dark push-pull smear; Navin's passed ATP demo used LaMa.
 - **Changed:** `picture_parts.LamaFiller` (ONNX, sha256-checked, onnxruntime), the parts worker's fill choice and report, the studio's one-time onnxruntime install; LaMa holes grow by 1 % and are not darkened.
 - **Measured:** on all 18 p4 pictures with parts, LaMa gives a real background where the old fill gave a smear in 15 of 18 by Claude's look (still a smudge in 3c-pq_mechanism, 3c-boat and 3d-s3, where one hole covers much of the picture); 5 to 28 s a picture on this CPU. On a VM film: pending.
+
+## Entry · the scene planner and the book of ways (Navin's verdict on job g1, 1 December 2026)
+
+- **Taught (Navin, 15:06):** "sab tools honge par director ko pata hi nhi hoga is scene ko kaise dikhana hai konsi cheej use
+  karni konsa tool"; his comments on p4 had not reached g1 because Claude's plan turned the hydrogen of split water into a
+  2D atom diagram and Mitchell's story into flat SVG figures ("2d wali baat ko itna seriously le liya gaya"); "agar har
+  vakya ek screen par nhi dikhaya ja sakta to us vakya ke liye alag se shot bane". The passed demos (ATP synthase route S,
+  van Helmont, the scent, the ball, the balance) had become tools but never ways the director was told to use.
+- **Changed in BIE (IMPLEMENTED):** the book of ways (`rulebook/dikhane_ki_kitaab.json`, read as data by `rulebook.py`);
+  the scene planner stage `scenes` (`bie/brain/dikhana.py`, `vm_studio.scenes`): plan, code checks, mending rounds,
+  `plan.json` for the films stage; the director's scene-plan part (`GOLDEN_PART`) asks for photos of people for a story.
+- **Measured:** 14 new tests (`tests/test_studio_scenes.py`); films, dub, parts, free and scenes suites 305 pass; the
+  rulebook-reading suites (task 039, 043, 044, 045, p1) pass. The first real plan (11.6.3 part a) measures it.
+
