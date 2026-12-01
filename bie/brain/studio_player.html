@@ -205,6 +205,9 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 // sirf use dikhane ke chakkar mein bahut kuchh screen ka hissa chhup jata hai, isme sudhar karo" (a dive is apart: it goes
 // inside). ``lit`` is the light on the part the camera leans to, full on any lean
 const CAM_MAX=1.3,SOFT=1.1;   // SOFT: the camera's turn on a road or a process (rule F1, Navin, 29 November 2026)
+// Navin, 1 December 2026: the 29 November light and camera rules are off unless the film says camera29; the camera of
+// 24 November leans in up to CAM_MAX and the light sits gently on its point
+const CAM29=typeof F!=='undefined'&&!!F.camera29,TURN=CAM29?SOFT:CAM_MAX;
 const cam={ox:50,oy:50,s:1,lit:0,from:null,to:null,t0:0,ms:1600,fade:1,tx:0,ty:0,litAt:null,litK:0,lx:null,ly:null};
 function camTo(x,y,s,ms){cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
 function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
@@ -212,7 +215,7 @@ function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.fr
   // as the camera turns it brings the part towards the middle (60% of the way at a full turn), never so far that the
   // picture's edge shows (29 November 2026: a part at the edge stayed at the edge and half its light fell off); a dive
   // (a scale past CAM_MAX, or under 1) goes through its point as before
-  const f=cam.s>1.0001&&cam.s<=CAM_MAX+1e-6?Math.min(1,(cam.s-1)/(SOFT-1)):0,cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v));
+  const f=CAM29&&cam.s>1.0001&&cam.s<=CAM_MAX+1e-6?Math.min(1,(cam.s-1)/(SOFT-1)):0,cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v));
   cam.tx=cl((50-cam.ox)*.6*f,cam.ox*(cam.s-1),(100-cam.ox)*(1-cam.s));cam.ty=cl((50-cam.oy)*.6*f,cam.oy*(cam.s-1),(100-cam.oy)*(1-cam.s));
   if(f===0){cam.tx=0;cam.ty=0;}
   const w=$('world');w.style.transformOrigin=cam.ox+'% '+cam.oy+'%';
@@ -227,11 +230,17 @@ function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.fr
 let spotKey='';
 // a strong light on the part the line names (rule F1, Navin, 29 November 2026, "3 tez roshni"): small and clear on any
 // picture (the old light, centred on the zoom point and gentle on light pictures, was hardly seen)
-function spotlight(){if(cam.litMany)return spotMany();const k=Math.max(0,Math.min(1,cam.litK||0))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+(cam.lx||0).toFixed(1)+' '+(cam.ly||0).toFixed(1);
+function spotlight(){if(cam.litMany)return spotMany();if(!CAM29)return oldSpot();const k=Math.max(0,Math.min(1,cam.litK||0))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+(cam.lx||0).toFixed(1)+' '+(cam.ly||0).toFixed(1);
   if(key===spotKey)return;spotKey=key;const e=$('spot');if(e.style.maskImage||e.style.webkitMaskImage){e.style.maskImage='';e.style.webkitMaskImage='';}
   e.style.opacity=(k*.85).toFixed(3);
   const dark=.5;
   if(k>0)e.style.background='radial-gradient(ellipse 21% 30% at '+cam.lx.toFixed(1)+'% '+cam.ly.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
+// the light of 24 November: as the camera leans to a part, the rest dims around the camera's point, gently on a light
+// picture (Navin, 23 November 2026: "zoom sahi jagah, roshni sahi jagah")
+function oldSpot(){const k=Math.max(0,Math.min(1,cam.lit))*(cam.fade>=.98?1:0),key='o'+k.toFixed(2)+' '+cam.ox.toFixed(1)+' '+cam.oy.toFixed(1);
+  if(key===spotKey)return;spotKey=key;const e=$('spot');if(e.style.maskImage||e.style.webkitMaskImage){e.style.maskImage='';e.style.webkitMaskImage='';}
+  e.style.opacity=(k*.85).toFixed(3);const sh=F.shots[si]||{},dark=sh.light!=null&&sh.light>.55?.24:.62;
+  if(k>0)e.style.background='radial-gradient(ellipse 40% 52% at '+cam.ox.toFixed(1)+'% '+cam.oy.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
 // N6: the same part on both halves lit together; the dark stays only where every light's mask is dark
 function spotMany(){const e=$('spot'),pts=cam.litMany.map(p=>toScreen(p.x,p.y)),key='m'+pts.map(c=>c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
   if(key===spotKey)return;spotKey=key;e.style.opacity='.85';e.style.background='rgba(4,10,12,.5)';
@@ -718,10 +727,10 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
     if(!(p.at>0))go();else setTimeout(go,p.at*1000);});}
   const zm=t.zoom||{},tr=L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
-  if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(SOFT,Math.max(1,zm.scale||1)),1700);
+  if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700);
   // the camera goes close to what the voice names now and follows a thing that travels (Navin, 24 November 2026: "zoom
   // effects camera angles ka behtreen use krke taaki user ka dhyan script ke sath bandh jaaye"); BIE times it to the words
-  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001)cam.litAt=null;camTo(c.x,c.y,Math.min(SOFT,Math.max(1,c.scale||1)),c.ms||1200);}},Math.max(0,(c.at||0)*1000)));}
+  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001)cam.litAt=null;camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200);}},Math.max(0,(c.at||0)*1000)));}
   // a new step: what earlier steps sent moving goes quiet too, so the new step's flow is the one that glows (F1)
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
