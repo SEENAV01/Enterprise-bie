@@ -189,7 +189,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sk.chalk{stroke:#f4f1e6;stroke-width:.5;opacity:.9}.skt{font-size:2.1px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.35px}
 .skt.thought{fill:#7a4c14;stroke:rgba(255,248,230,.85)}.skfill{fill:rgba(240,220,180,.12)}.skdraw{animation:skd 1.2s ease-out both}
 @keyframes skd{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-canvas.deep{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas.deep,canvas.clipc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .part.p-ball{filter:drop-shadow(0 .55vw .35vw rgba(0,0,0,.45))}
 .film.cinema{max-width:none;padding:0;width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
 .film.cinema .top,.film.cinema .ctl,.film.cinema .vnote,.film.cinema .key{display:none}
@@ -545,7 +545,7 @@ function deepLayer(s){deep=null;if(!s.depth||!s.depth.length||reduced||s.type!==
   imgs.forEach((im,i)=>{up(im,tex,i);const d=new Image();d.src=s.depth[Math.min(i,s.depth.length-1)];up(d,dtex,i);});
   base.after(cv);deep={cv,gl,pr,imgs,tex,dtex,need:imgs.length*2,from:0,to:0,t0:0,o:[0,0],u:{}};
   ['a','b','da','db','o','m'].forEach(k=>deep.u[k]=gl.getUniformLocation(pr,k));}
-function deepTo(k){if(!deep)return;deep.from=deep.to;deep.to=Math.max(0,Math.min(deep.imgs.length-1,k));deep.t0=performance.now();}
+function deepTo(k,now){if(!deep)return;deep.from=deep.to;deep.to=Math.max(0,Math.min(deep.imgs.length-1,k));deep.t0=now?performance.now()-600:performance.now();}
 function deepStep(now){const D=deep;if(!D||D.need>0&&D.tex.length<D.imgs.length)return;const gl=D.gl;const W=$('world');
   const r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);if(!w||!h)return;
   if(D.cv.width!==w||D.cv.height!==h){D.cv.width=w;D.cv.height=h;}gl.viewport(0,0,w,h);
@@ -665,7 +665,7 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
   if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
     requestAnimationFrame(()=>m.style.transition='');});}framedParts();}
 
-function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepStep(now);ridersStep(now);fieldsStep(now);followStep(now);
+function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
@@ -797,7 +797,7 @@ function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!label
   seen[key]=labels.filter(l=>!l.math&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y}));}
 function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
   if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
-function clearShot(){actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function clearShot(){clip=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forEach(e=>e.remove());
   if(s.split&&s.split.left){const w=$('world');w.appendChild(el('div','split'));
     [[s.split.left,25],[s.split.right,75]].forEach(([n,x])=>{const c=el('div','side');c.textContent=n;c.style.left=x+'%';w.appendChild(c);});}
@@ -828,10 +828,22 @@ function yearsStep(t){if(!F.years)return;let e=$('stage').querySelector('.years'
 let stepAt=0;
 // E2: each state comes as the line names it (times, seconds after the line starts; null keeps the 520 ms beat)
 function stepTo(target,startMs,times){const imgs=[...$('world').querySelectorAll(':scope>img.stepimg')];if(!imgs.length)return;const my=token;
-  let from=stepAt,at=0,j=0;
+  let from=stepAt,at=0,j=0;const dir=target>stepAt?1:-1;
   while(from!==target){from+=target>from?1:-1;const w=times&&times[j]!=null?times[j]*1000:null;
     at=j===0?(w!=null?w:startMs):Math.max(at+520,w!=null?w:at+520);const to=from;
-    setTimeout(()=>{if(my!==token)return;stepAt=to;imgs.forEach((m,q)=>m.style.opacity=q+1<=stepAt?1:0);deepTo(stepAt);framedParts();},reduced?0:at);j++;}}
+    const tw=(F.shots[si].tweens||[])[dir>0?to-1:to];
+    const show=()=>{if(my!==token)return;stepAt=to;imgs.forEach((m,q)=>m.style.opacity=q+1<=stepAt?1:0);imgs.forEach(m=>m.style.transition='none');deepTo(stepAt,true);framedParts();};
+    setTimeout(()=>{if(my!==token)return;if(tw&&tw.length&&!reduced)flip(dir>0?tw:tw.slice().reverse(),TWEEN_FPS,false,show);else show();},reduced?0:at);j++;}}
+// the frames between two story frames (tools/film_tween.py, FILM) and a line's own clip (a 3D scene, tools/film_3d.py) play
+// on a canvas over the picture, under the cut parts and labels; an overlay clip (a 3D person over a photo) keeps the photo
+const TWEEN_FPS=24;let clip=null;
+function clipCanvas(){let c=$('world').querySelector('canvas.clipc');if(!c){c=el('canvas','clipc');const first=$('world').querySelector('.part');
+    first?$('world').insertBefore(c,first):$('world').appendChild(c);}return c;}
+function flip(frames,fps,overlay,done,hold){const my=token,c=clipCanvas(),ims=frames.map(u=>{const m=new Image();m.src=u;return m;});clip={c,ims,fps,overlay,t0:performance.now(),my,done,hold:!!hold};}
+function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;return;}const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
+  if(C.c.width!==w||C.c.height!==h){C.c.width=w;C.c.height=h;}const k=Math.max(0,Math.floor((now-C.t0)/1000*C.fps)),ctx=C.c.getContext('2d');
+  if(k>=C.ims.length){if(!C.hold){ctx.clearRect(0,0,w,h);clip=null;if(C.done)C.done();}else{const m=C.ims[C.ims.length-1];if(m.complete&&m.naturalWidth){ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}}return;}
+  const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
 // a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
 function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
 function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside?'none':'';}follow=null;
@@ -999,6 +1011,10 @@ function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'
       [[bx,by,1.1],[cx+(tx-cx)*.78,y1+(ty-y1)*.68,.7]].forEach(([x,y,r])=>sv('circle',{cx:x,cy:y,r,class:'sk '+st},g));}}
   else if(it.kind==='blob'){const [x,y]=P[0];[[-1.3,.3,1.5],[1.1,-.4,1.3],[0,1.2,1.1]].forEach(([dx,dy,r])=>sv('circle',{cx:x+dx,cy:y+dy,r,class:'sk thought'},g));
     const q=sv('text',{x,y:y+1,'text-anchor':'middle',class:'skt thought'},g);q.textContent='?';}
+  else if(it.kind==='lens'){const lg=sv('g',{class:'lens'},g);sv('circle',{cx:0,cy:0,r:3.2,fill:'rgba(255,255,255,.14)',class:'sk ink'},lg);
+    sv('line',{x1:2.3,y1:2.3,x2:5.4,y2:5.4,class:'sk ink',style:'stroke-width:.9'},lg);const t0=performance.now(),my=token,n=P.length;
+    const go=now=>{if(my!==token||!lg.isConnected)return;const u=((now-t0)/2600)%1,f=u*(n-1),i=Math.min(n-2,Math.floor(f)),e=ease(f-i),a=P[i],b=P[i+1]||P[i];
+      lg.setAttribute('transform',`translate(${(a[0]+(b[0]-a[0])*e).toFixed(2)} ${(a[1]+(b[1]-a[1])*e).toFixed(2)})`);requestAnimationFrame(go);};requestAnimationFrame(go);}
   else if(it.kind==='dot')sv('circle',{cx:P[0][0],cy:P[0][1],r:.9,fill:st==='red'?'#ff6a55':st==='gold'?'#f2c75c':'#fff',class:'skdraw'},g);
   if(it.text){const mid=it.kind==='measure'||it.kind==='line',a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
     const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);q.textContent=it.text;}
@@ -1020,6 +1036,7 @@ function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).
   (b.add||[]).forEach(q=>{if(![...e.children].some(c=>c.textContent===q))e.appendChild(el('span','',q));});
   [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&c.textContent===b.lit));if(b.lit)dreamEvent('chime',{soft:1});}
 function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
+  if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true));
   (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>sketchDo(it)));
   (t.unsketch||[]).forEach(it=>later(it.at,()=>unsketchDo(it)));if(t.board)later(.2,()=>boardDo(t.board));
   (t.sounds||[]).forEach(q=>later(q.at,()=>dreamEvent('sound',{what:q.kind})));

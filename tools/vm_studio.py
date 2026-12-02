@@ -195,6 +195,64 @@ def image_uri(path, width: int = 1600) -> str:
 _SOUNDS = {}
 
 
+def story_tweens(stepped_paths: dict, out: Path, python: str = "", n: int = 12) -> dict:
+    """{shot id: [[in-between frame data URI, ...] per step]} for the stories told in photo frames (tools/film_tween.py,
+    FILM, in the parts environment); {} when it cannot run, and the frames cross-fade as before."""
+    import subprocess
+    done = {}
+    for sid, frames in stepped_paths.items():
+        frames = [str(f) for f in frames]
+        if len(frames) < 2:
+            continue
+        try:
+            made = json.loads(subprocess.run([python or sys.executable, str(Path(__file__).with_name("film_tween.py")),
+                                              str(out / sid), str(n)] + frames, capture_output=True, text=True, check=True,
+                                             timeout=7200).stdout.strip().splitlines()[-1])
+        except Exception:
+            continue
+        done[sid] = [[image_uri(Path(f), 960) for f in made.get(f"{a}|{b}") or []] for a, b in zip(frames, frames[1:])]
+    return done
+
+
+def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = "") -> tuple:
+    """Render every shot's 3D scene (visual.scene3d) line by line (tools/film_3d.py): ({(shot id, k): {frames, fps,
+    overlay}}, {shot id: first frame path for the shot's picture}); ({}, {}) when it cannot run."""
+    import subprocess
+    from bie.brain import studio_film
+    segments = []
+    for shot in film.get("shots") or []:
+        if str((shot.get("visual") or {}).get("scene3d") or "").strip():
+            mine = {k: v for (sid, k), v in seconds.items() if sid == shot.get("id")}
+            segments += [dict(seg, shot=shot.get("id")) for seg in studio_film.scene_segments(shot, mine)]
+    if not segments:
+        return {}, {}
+    spec = out / "scene3d.json"
+    out.mkdir(parents=True, exist_ok=True)
+    spec.write_text(json.dumps({"three": three, "segments": segments}), encoding="utf-8")
+    try:
+        made = json.loads(subprocess.run([python or sys.executable, str(Path(__file__).with_name("film_3d.py")), str(spec),
+                                          str(out)], capture_output=True, text=True, check=True,
+                                         timeout=7200).stdout.strip().splitlines()[-1])
+    except Exception:
+        return {}, {}
+    clips, firsts = {}, {}
+    for seg in segments:
+        files = made.get(seg["id"]) or []
+        if not files:
+            continue
+        clips[(seg["shot"], seg["k"])] = {"frames": [image_uri(Path(f), 960) if not seg["overlay"] else _alpha_uri(Path(f))
+                                                     for f in files], "fps": seg["fps"], "overlay": seg["overlay"]}
+        if not seg["overlay"]:
+            firsts.setdefault(seg["shot"], Path(files[0]))
+    return clips, firsts
+
+
+def _alpha_uri(path: Path) -> str:
+    """A frame with transparency as a WebP data URI (an overlay: a 3D person over a photo)."""
+    import base64
+    return "data:image/webp;base64," + base64.b64encode(Path(path).read_bytes()).decode("ascii")
+
+
 def depth_maps(paths: dict, states: dict, out: Path, python: str = "") -> dict:
     """{shot id: [depth map data URI per frame]} for the photos of a film (tools/film_depth.py, run with the parts
     environment's Python); {} when it cannot run, and the film plays without its 2.5D camera."""

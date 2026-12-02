@@ -14,6 +14,32 @@ Updated: 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's 
 | Canonical main | `a76003bd` (PR #147: Part F decision report) on `cec89b9d` (PR #146) … PRs #131–#145 (Phase 1 parts B–F) … on `3cd3c19e` (PR #127: Task 048 first slice) on `a14e732f` (PR #126: Task 046 Part D3, the general fixes) on `e8bc9968` (PR #125: the addendum proof's docs) on `d51a5cf3` (PR #124) on `4f612f20` (PR #123) on `3be6680f` (PR #121) on `a568edaf` (PR #120) on `866d171d` (PR #119) on `788106ba` (PR #118) on `ef77d816` (PR #117) on `7e06fa1e` (PR #115: Part D2) on `65e87a6e` (PR #114: Part D1 proof run b, the fetch rules, currency icons, the six pin) on `d6174636` (PR #113: F-18, the Section 18 sidecar race) on `18595156` (PR #112: the proof fixes) on `e998f926` (PR #111: Part D1) on `73a07941` (PR #109: the render publish step retries) on `16c1e5fe` (PR #110: the Money chapter's report); earlier: `f99b77a6` (PR #93: PR 3, the bank kit) on `f929d5a5` (PR #92: docs, the proof's numbers and the chosen video) on `d265dc90` (PR #90: the everyday words of money and the W-01 source-packet phrases; PR #91 `abeb70b0` F-16 skyfield files in the shared asset cache; PR #89 `f03c9208` plan review; PR #88 `182c9b01` page review; PR #87 `995c808b` map review; PR #86 `8612d724` render speed; PR #85 `78a9a721` PR 2 and Navin's addition; PR #81 `d7ce8388`: F-14b, Codex image calls keep the code-mode host on, Navin's yes; PR #80 `4128cbdd` F-14; PR #77 `aa8d6519` VM image and look jobs; PR #79 `2c6c2fc5` F-13c + F-11 toolbox lane; PR #78 `c4375064` F-13b; PR #74 `39e3430e` Task 046 Part A) |
 | Keys | Never the Anthropic key. GPT API key off. Gemini key (AICredits) for the checker; it may call only `google/gemini-4-argon`. GPT only through ChatGPT Pro, signed in with Codex on Navin's machine (Hostinger KVM 2, Mumbai). On the VM, from 25 October 2026, the checker is Navin's free Google AI Studio key `GEMINI_API_KEY` in `/etc/bie/bie.env` (direct route, `gemini-3.8-flash`); the AICredits key stays there unused (a job can still choose it with `routes google=aicredits`). Since 24 October a free Google AI Studio key is the GitHub secret `GEMINI_API_KEY` (Navin's choice for now, sample content only, never student data); it serves GitHub Actions runs only and wins over AICredits there: `gemini-3.8-flash` answers (smoke run 40114580580), `gemini-4-argon` gives 429 quota and `gemini-3.1-pro` 404, so a run that uses it passes `models=google=gemini-3.8-flash` |
 
+## The dream film of 11.6.3a, round three: people that move (2 December 2026, branch `dream-film-3`; IMPLEMENTED)
+
+Navin, 12:04 and 12:37: the dam's cutaway "10 mein se 10" (a tool for the living book, history, economics and above all
+geography, never a rule that replaces photos); the heads moved "ajeeb ... natural smooth nhi hai peeche chhap rehti hai";
+try 3D characters inside a photo and a whole story in 3D, all in the next film; show line 18's experiment even though
+the script does not name it; "Hum bahut kareeb hai golden namune ke". All in one film:
+- **Smooth story frames**: `tools/film_tween.py` (FILM, Google Research, Apache-2.0, TorchScript export pinned on Hugging
+  Face; about 15 s a frame on the CPU) draws the frames between two story frames; the player plays them on the line's
+  word (shot `tweens`, `flip`, `clipStep`). Mitchell's head rising with his idea and his hand turning into "nahi" now
+  move smoothly, nothing cut or left behind. Seen: frames that differ too much (the lab's pouring and leaning) melt, so
+  a story's frames must stay close (one small change each; in the director's rules); the lab cross-fades for now.
+- **3D people** (`visual.scene3d`, `tools/film_3d.py`, `bie/brain/scene3d.html`): Quaternius' CC0 characters (pinned
+  collection on Hugging Face) with their own animations (sitting, clapping, idle) and head moves made in code (shake,
+  nod, up, turn), a gold medal, a 1960s lecture hall built by code and a camera path, rendered frame by frame with
+  three.js 0.186.1 in a headless browser: the hall in lines 17 and 19 is told wholly in 3D; in the room a 3D woman sits on
+  the photo's sofa (set "none": frames with transparency over the photo). `scene3d_problems` checks the scene; a story
+  told in 3D needs no image_prompt.
+- **The search and the experiment as processes**: line 13 on the membrane, a magnifier (sketch `lens`) searching the
+  empty place between the chain and ADP; line 18 Jagendorf's acid bath (1966) as a cutaway: H⁺ go into the thylakoids in
+  acid, then in the dark beaker with ADP, ATP is made.
+- **A cutaway in an aside** when its inside is the lesson (`CUTAWAY_INSIDE`: cutaway, cut open, cross-section, museum
+  model); photos stay the first choice.
+- Fixed while watching: a clip's first frame could come before its start (no frame was drawn).
+Measured: 489 tests pass in the studio suites; BIE's checks on the form: 0 problems; played whole: 48 lines, 0 screen
+problems. Sent to Navin; his verdict decides which way people move from now on.
+
 ## The dream film of 11.6.3a, round two (2 December 2026, branch `dream-film-2`; IMPLEMENTED)
 
 Navin's verdict on the dream film (10:34): "bahut hi saaf suthara neat and clean samjh mein aane wala video ... 10 mein se

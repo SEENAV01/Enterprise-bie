@@ -3867,3 +3867,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the player, the shot's ghost keeping its pictures.
 - **Measured:** the round-two film played whole with 0 screen problems; Navin's verdict decides.
 
+## Entry · people that move, three ways in one film (2 December 2026)
+
+- **Taught (Navin, 12:37):** a cut head turned on a photo looks made by AI and leaves a mark; try every way in one film
+  instead of one film per try; a later experiment may be shown even when the script only says "baad ke prayog".
+- **Changed in BIE (IMPLEMENTED):** frames between story frames (FILM, CPU, Apache-2.0), 3D scenes with CC0 people in
+  three.js (a whole story, or a person over a photo), the line clip and tween player, the searching lens, a cutaway in
+  an aside when its inside is the lesson.
+- **Measured:** FILM is smooth for small changes (Mitchell) and melts big ones (the lab); the film played whole with 0
+  screen problems. Navin's verdict decides the way forward.
+
