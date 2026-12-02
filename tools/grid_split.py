@@ -23,8 +23,8 @@ def _runs(mask) -> list:
     return out
 
 
-def split(path, out=None, *, size=(1280, 720)) -> list:
-    """Returns the four panel files written."""
+def split(path, out=None, *, size=(1280, 720), stem: str | None = None) -> list:
+    """Returns the four panel files written (<stem>-1.png .. <stem>-4.png; by default the file's stem without a "d-")."""
     import numpy as np
     from PIL import Image
     path = Path(path)
@@ -47,7 +47,7 @@ def split(path, out=None, *, size=(1280, 720)) -> list:
     x0, x1 = edge(col, w)
     y0, y1 = edge(row, h)
     boxes = [(x0, y0, cx[0], ry[0]), (cx[1], y0, x1, ry[0]), (x0, ry[1], cx[0], y1), (cx[1], ry[1], x1, y1)]
-    stem = path.stem[2:] if path.stem.startswith("d-") else path.stem
+    stem = stem or (path.stem[2:] if path.stem.startswith("d-") else path.stem)
     files = []
     for k, box in enumerate(boxes, 1):
         panel = image.crop(box)

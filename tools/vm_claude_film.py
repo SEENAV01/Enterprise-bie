@@ -178,7 +178,7 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
             failed.append(p["id"])
             continue
         if p.get("grid"):
-            made[p["id"]] = [f.name for f in grid_split.split(found[0], folder)]
+            made[p["id"]] = [f.name for f in grid_split.split(found[0], folder, stem=p["id"])]
         else:
             target = folder / (p["id"] + ".png")
             from PIL import Image
@@ -187,11 +187,27 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
     return {"made": made, "failed": failed, "status": (summary or {}).get("status")}
 
 
-def measure(made: dict, folder: Path, measure_pair=None) -> dict:
-    """Every neighbouring pair of a grid's frames: the whole-frame jump and the face jump."""
+def measure(made: dict, folder: Path, measure_pair=None, python: str = "") -> dict:
+    """Every neighbouring pair of a grid's frames: the whole-frame jump and the face jump (in the parts environment when
+    this one has no OpenCV, as on the studio machine)."""
     if measure_pair is None:
+        import importlib.util
         import film_tween
-        measure_pair = lambda a, b: {"jump": film_tween.jump(a, b), "face": film_tween.face_jump(a, b)}
+        if importlib.util.find_spec("cv2") is not None or not python:
+            measure_pair = lambda a, b: {"jump": film_tween.jump(a, b), "face": film_tween.face_jump(a, b)}
+        else:
+            import film_build
+            pairs = {f"{Path(a).name}|{Path(b).name}": [] for files in made.values() for a, b in zip(files, files[1:])}
+            listed = folder / "pairs.json"
+            listed.write_text(json.dumps(pairs), encoding="utf-8")
+            try:
+                _, report = film_build.measured(listed, folder, (), python)
+            except Exception as exc:
+                report = {}
+                measure_pair = lambda a, b, exc=exc: {"error": type(exc).__name__}
+            else:
+                measure_pair = lambda a, b: {k: v for k, v in report.get(f"{Path(a).stem}|{Path(b).stem}", {}).items()
+                                             if k in ("jump", "face")}
     out = {}
     for pid, files in made.items():
         for a, b in zip(files, files[1:]):
@@ -325,7 +341,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
         drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
         report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": measure(drawn["made"], work / "pictures",
-                                                                                     measure_pair)}
+                                                                                     measure_pair, python)}
         (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
         summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
         step("place", PLACE.format(**fill))
@@ -336,7 +352,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 more = draw(again, work / "pictures", client=client, image_run=image_run)
                 report["made"].update(more["made"])
                 report["failed"] = sorted(set(report["failed"]) - set(more["made"]) | set(more["failed"]))
-                report["pairs"].update(measure(more["made"], work / "pictures", measure_pair))
+                report["pairs"].update(measure(more["made"], work / "pictures", measure_pair, python))
                 (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
                 summary["pictures"]["redrawn"] = len(more["made"])
                 step("place again", AGAIN.format(**fill))
