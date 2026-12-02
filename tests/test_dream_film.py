@@ -517,3 +517,28 @@ class LivelyPeople(unittest.TestCase):
         env = np.array([np.abs(x[i:i + 441]).max() for i in range(0, len(x) - 441, 441)])
         self.assertGreater(env.max() / env.mean(), 2.2)     # distinct claps, not an even hiss
 
+    def test_the_player_script_parses(self):
+        """A slip in the player's script stops the whole film (round five: a name declared twice); node checks it."""
+        import re
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        scripts = [m for m in re.findall(r"<script>(.*?)</script>", page, re.S) if m.strip()]
+        self.assertTrue(scripts)
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, code in enumerate(scripts):
+                path = Path(tmp) / f"player{i}.js"
+                path.write_text(code, encoding="utf-8")
+                done = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
+                self.assertEqual(done.returncode, 0, done.stderr[-600:])
+
+    def test_a_line_that_draws_moves_the_camera(self):
+        still = studio_film.steady_camera([sentence(zoom={"x": 50, "y": 50, "scale": 1.0}),
+                                           sentence(zoom={"x": 79, "y": 42, "scale": 1.3},
+                                                    sketch=[{"id": "l", "kind": "lens", "points": [[70, 45], [80, 40]],
+                                                             "text": "", "style": "ink", "on": ""}])])
+        self.assertEqual((still[1]["x"], still[1]["scale"]), (79.0, 1.3))
+

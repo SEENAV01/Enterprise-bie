@@ -1024,6 +1024,7 @@ function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'
     const q=sv('text',{x,y:y+1,'text-anchor':'middle',class:'skt thought'},g);q.textContent='?';}
   else if(it.kind==='lens'){const lg=sv('g',{class:'lens'},g);sv('circle',{cx:0,cy:0,r:3.2,fill:'rgba(255,255,255,.14)',class:'sk ink'},lg);
     sv('line',{x1:2.3,y1:2.3,x2:5.4,y2:5.4,class:'sk ink',style:'stroke-width:.9'},lg);const t0=performance.now(),my=token,n=P.length;
+    lg.setAttribute('transform',`translate(${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)})`);
     const go=now=>{if(my!==token||!lg.isConnected)return;const u=((now-t0)/2600)%1,f=u*(n-1),i=Math.min(n-2,Math.floor(f)),e=ease(f-i),a=P[i],b=P[i+1]||P[i];
       lg.setAttribute('transform',`translate(${(a[0]+(b[0]-a[0])*e).toFixed(2)} ${(a[1]+(b[1]-a[1])*e).toFixed(2)})`);requestAnimationFrame(go);};requestAnimationFrame(go);}
   else if(it.kind==='bubble'&&P.length>1){const [mx,my]=P[0],[bx,by]=P[1],txt=String(it.text||''),w=Math.max(6,txt.length*1.05+2.4),h=4.2;
@@ -1031,7 +1032,8 @@ function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'
     const ax=Math.max(bx-w/2+1.2,Math.min(bx+w/2-1.2,mx)),ay=by+(my>by?h/2:-h/2),side=my>by?1:-1;
     sv('path',{d:`M${ax-1.1} ${ay} L${mx} ${my} L${ax+1.1} ${ay} Z`,class:'bubf'},bg);sv('rect',{x:bx-w/2,y:by-h/2,width:w,height:h,rx:1.6,class:'bubf'},bg);
     sv('path',{d:`M${ax-1.1} ${ay-side*.05} L${ax+1.1} ${ay-side*.05}`,class:'bubh'},bg);
-    const q=sv('text',{x:bx,y:by+.75,'text-anchor':'middle',class:'bubt'},bg);q.textContent=txt;return;}
+    const q=sv('text',{x:bx,y:by+.75,'text-anchor':'middle',class:'bubt'},bg);q.textContent=txt;
+    const tk=token;setTimeout(()=>{if(tk!==token||!bg.isConnected)return;bg.style.transition='opacity .45s';bg.style.opacity='0';setTimeout(()=>bg.remove(),500);},2800);return;}
   else if(it.kind==='shake'){const [x,y]=P[0],sg=sv('g',{class:'emn'},g);[[-1,1],[1,1]].forEach(([s1])=>{[0,1].forEach(j=>{const r=2.2+j*1.1;
       sv('path',{d:`M${x+s1*r} ${y-1.4} Q${x+s1*(r+.9)} ${y} ${x+s1*r} ${y+1.4}`,class:'sk '+st,style:'stroke-width:.38'},sg);});});return;}
   else if(it.kind==='sparkle'){P.forEach(([x,y],i)=>{[[0,0,1],[2.2,-1.6,.6],[-1.8,1.2,.5],[1.4,1.8,.45]].forEach(([dx,dy,k],j)=>{

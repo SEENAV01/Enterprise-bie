@@ -2864,7 +2864,9 @@ def steady_camera(sentences: list) -> list:
     out, last = [], (50.0, 50.0, 1.0)
     for sentence in sentences:
         want = _zoom(sentence.get("zoom"))
-        new = any(sentence.get(k) for k in ("pins", "moves", "reacts", "acts", "focus", "cycles", "fuses")) or sentence.get("step")
+        # a line that draws something new (a lens searching, a thought, a big word) brings something to look at too
+        new = any(sentence.get(k) for k in ("pins", "moves", "reacts", "acts", "focus", "cycles", "fuses", "sketch",
+                                             "words")) or sentence.get("step")
         question = (sentence.get("roman") or "").rstrip().endswith("?")
         small = abs(want[2] - last[2]) < SCALE_STEP - 1e-9 and (want[2] <= 1.0 or math.hypot(want[0] - last[0], want[1] - last[1]) < 5)
         keep = last if (question or not new or small) else want

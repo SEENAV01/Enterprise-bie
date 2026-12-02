@@ -3900,3 +3900,5 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   half see-through and stay still. The voice ran 2.7 s ahead in the test MP4 before the flash fix. 556 tests pass.
 - **Navin's verdict (17:49):** right, but claps must sound like claps, and the people speak after the teacher's line, never
   over it. Both are now in code: the applause maker, and the timing in `player_data`.
+- **Lines 11-19 the same way:** a line that only draws now moves the camera; bubbles fade; story people get no name label;
+  the player's script is checked by node in the tests.

@@ -35,8 +35,23 @@ puppets, a model turning into a cartoon and 3D figurines were tried first and he
   it, and the test MP4's voice ran 2.7 s ahead of its pictures.
 - Seen: the hall's six heads cut cleanly and shake well. On the stage, Mitchell's head and the people's small side-on
   heads cut half see-through, so they stay still; claps, bubbles and the medal carry that shot.
+- **Lines 11-19, the whole story this way** (Navin, 18:02: "haan karo shuru"):
+  - the lab model: three scientists nod and shake their heads, a lens searches the membrane's empty gap, and would-be
+    molecules come and break;
+  - Mitchell's model: he looks up, an idea sparkles and his words are in a bubble, and the ATP synthase head turns while
+    H⁺ cross and ATP is made;
+  - lines 17-19 as he passed them.
+  Fixed while watching:
+  - a line that only draws (a lens, a thought) kept the last camera, so the camera never went to the gap; drawn lines
+    now count as something new to look at (`steady_camera`);
+  - bubbles piled up over later lines; they now fade after a moment;
+  - the lens showed for a frame in the corner;
+  - people whose part name matched a word of the line got a name label; story people are now named so they get none;
+  - a name declared twice in the player stopped the whole film, so a new test checks that the player's script parses
+    (node).
 Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 played whole: 3 lines, 0 screen
-problems, voices and pictures in step. Sent to Navin; his verdict decides the next round (ways 1 and 4 together).
+problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
+Sent to Navin; his verdict decides the next round (ways 1 and 4 together).
 
 ## The dream film of 11.6.3a, round four: one story, four ways (2 December 2026, PR #276 merged; IMPLEMENTED)
 
