@@ -61,7 +61,8 @@ TOOL_SECTIONS = ("image", "look", "voice")
 STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub", "copy",  # dub: autodub (Navin, 21 November 2026)
                  "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
                  "free",       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
-                 "scenes")     # the scene planner: each line's screen and way of showing (Navin, 1 December 2026)
+                 "scenes",     # the scene planner: each line's screen and way of showing (Navin, 1 December 2026)
+                 "film")       # one heading's film by the Claude maker, built by BIE (Navin, 2 December 2026, 22:47)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
@@ -72,7 +73,9 @@ MAKERS = ("codex", "google", "openai", "claude")
 # "claude" (Navin, 26 November 2026: "tumhe hi script writing ke kaam mein baitha deta hun vm ke raaste se"): the chapter
 # script written by Claude Code on this machine with Navin's Claude plan and the bie-script-writer skill
 # (tools/vm_claude.py); only for studio script so far
-CLAUDE_STAGES = ("script", "copy", "chapter")   # copy: a newer locked copy of the taught chat (Navin, 27 November 2026)
+CLAUDE_STAGES = ("script", "copy", "chapter",   # copy: a newer locked copy of the taught chat (Navin, 27 November 2026)
+                 "film")    # film: a heading's film planned and directed by Claude, built by BIE, pictures by Codex
+                            # (Navin, 2 December 2026, 22:47: "yess for the claude film step"; tools/vm_claude_film.py)
 # chapter (Navin, 28 November 2026, "Option 1 chapter job ka code banaunga"): one call per heading; the job ends each call
 # "paused" with resume_at and runs again when that time comes, so other jobs run between its headings (tools/vm_claude.py)
 COPY_URL = "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/"
@@ -195,6 +198,13 @@ def validate(job: dict) -> dict:
             raise JobError("keep_from: with keep (the headings to take from it)")
     elif any(name in out for name in ("keep", "keep_from", "per_window")):
         raise JobError("keep, keep_from and per_window: only for studio chapter")
+    # film: one heading's film planned and directed by Claude with the bie-scene-planner skill, built by BIE, its
+    # pictures drawn by Codex (Navin, 2 December 2026, 22:47: "yess for the claude film step")
+    if out["section"] == "studio" and out.get("stage") == "film":
+        if out["maker"] != "claude":
+            raise JobError("studio film: only with maker claude (Codex films are the films stage)")
+        if not out.get("from_run") or not out.get("videos") or "," in str(out.get("videos")):
+            raise JobError("studio film: from_run (the script run) and one film in videos")
     if out["section"] in ("lesson", "notes", "game", "notespages", "gamelevels") and not out.get("chapter_map"):
         raise JobError("chapter_map: needed for lesson, notes and game")
     if out["section"] in ("director", "visual", "canvas", "coder", "showplan") and not out.get("from_run"):

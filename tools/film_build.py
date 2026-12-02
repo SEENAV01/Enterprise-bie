@@ -73,6 +73,19 @@ def kept_cut(saved: dict, folder: Path, paths: dict, skip=()) -> tuple:
     return layers, plates
 
 
+def measured(made: Path, base: Path, trust: tuple, python: str = "") -> tuple:
+    """``film_tween.checked`` on the in-between frames listed in ``made``; in the parts environment (``python``) when this
+    one has no OpenCV (the studio machine's main environment), so every pair is measured wherever the film is built."""
+    import importlib.util
+    import subprocess
+    import film_tween
+    if importlib.util.find_spec("cv2") is not None or not python:
+        return film_tween.checked(json.loads(made.read_text(encoding="utf-8")), base=base, trusted=trust)
+    cmd = [python, str(Path(film_tween.__file__)), "--check", str(made), str(base)] + (["--trust", ",".join(trust)] if trust else [])
+    done = json.loads(subprocess.run(cmd, capture_output=True, text=True, check=True, timeout=1800).stdout.strip().splitlines()[-1])
+    return done["kept"], done["report"]
+
+
 def build(spec_path: Path) -> dict:
     import film_tween
     import vm_studio
@@ -128,7 +141,8 @@ def build(spec_path: Path) -> dict:
                 part_film = {"shots": [s for s in film["shots"] if s["id"] in wanted]}
                 got_layers, got_plates, report = vm_studio.cut_parts(part_film, wanted, paths, out / "parts",
                                                                      python=spec.get("python") or None,
-                                                                     extras=lambda py: {"installed": False})
+                                                                     extras=vm_studio.ensure_parts_extras if
+                                                                     spec.get("python") else lambda py: {"installed": False})
                 kept.mkdir(parents=True, exist_ok=True)
                 names = {}
                 for sid, path in got_plates.items():
@@ -162,8 +176,7 @@ def build(spec_path: Path) -> dict:
     trust = tuple(spec.get("trust") or ())
     jumps, between = {}, {}
     for name in spec.get("tweens") or []:
-        kept_frames, report = film_tween.checked(json.loads(_p(base, name).read_text(encoding="utf-8")), base=base,
-                                                 trusted=trust)
+        kept_frames, report = measured(_p(base, name), base, trust, spec.get("python") or "")
         jumps.update(report)
         for key, files in kept_frames.items():
             a, b = (Path(x).stem for x in key.split("|"))
