@@ -3845,3 +3845,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   films, everyday machines that work unnamed. The passed demos of 29 November (incense, ball) became player tools.
 - **Measured:** 350 tests pass; the fresh film of 11.6.3a measures them.
 
+## Entry · Claude watches the film himself, then the dream film (2 December 2026)
+
+- **Taught (Navin, 06:48 and 07:24):** Claude should find the faults himself instead of waiting for Navin's notes, say
+  what the dream film of the same script would be, then make it. Played whole, the v2 film showed faults that three
+  stills per line had missed (a hydrogen that stayed whole beside its proton, a ball floating uphill on its own, cut
+  question cards in the player's page, a membrane turned upside down).
+- **Changed in BIE (IMPLEMENTED):** watching a film whole is a BIE step (`tools/film_watch.py`, with the MP4); big moving
+  words, sketches with shatter, the question board, sounds and music by code, shots that open from a line or zoom out,
+  a turned picture, the ball's push, try and back with the camera following, the chain fix, leaving and bigger
+  molecules, haze.
+- **Measured:** see STATUS; the dream film of 11.6.3a measures them, and Navin's verdict decides.
+

@@ -192,6 +192,46 @@ def image_uri(path, width: int = 1600) -> str:
     return "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
+def turned_picture(path, target, colours=None) -> Path:
+    """The picture turned a quarter round clockwise and laid on a 16:9 frame of the same height (Navin's dream film, 2
+    December 2026: the membrane stands up like a dam wall, its lumen on the left, the stroma on the right). The empty
+    sides are filled with the colours of the picture's own bottom (now left) and top (now right) edges, fading in, so the
+    lumen and the stroma go on to the frame's edges. The same proteins as in the picture lying down: one picture, turned
+    (rule D8)."""
+    from PIL import Image, ImageFilter
+    image = Image.open(path).convert("RGB")
+    upright = image.transpose(Image.Transpose.ROTATE_270)          # clockwise: the top goes right, the bottom left
+    height = image.height
+    width = round(height * 16 / 9)
+    if upright.height != height:
+        upright = upright.resize((round(upright.width * height / upright.height), height))
+    left_colour = colours[0] if colours else _edge_colour(upright, "left")
+    right_colour = colours[1] if colours else _edge_colour(upright, "right")
+    frame = Image.new("RGB", (width, height), left_colour)
+    x0 = (width - upright.width) // 2
+    middle = x0 + upright.width // 2                               # behind each faded edge, its own side's colour
+    frame.paste(Image.new("RGB", (width - middle, height), right_colour), (middle, 0))
+    # soften the joins: the turned picture's edges fade into the filled sides
+    mask = Image.new("L", upright.size, 255)
+    edge = max(8, upright.width // 5)
+    for i in range(edge):
+        v = round(255 * i / edge)
+        for x in (i, upright.width - 1 - i):
+            mask.paste(v, (x, 0, x + 1, upright.height))
+    frame.paste(upright, (x0, 0), mask.filter(ImageFilter.GaussianBlur(2)))
+    target = Path(target)
+    frame.save(target)
+    return target
+
+
+def _edge_colour(image, side: str) -> tuple:
+    """The median colour of a picture's left or right strip (5 % of its width)."""
+    from PIL import ImageStat
+    w = max(1, image.width // 50)
+    box = (0, 0, w, image.height) if side == "left" else (image.width - w, 0, image.width, image.height)
+    return tuple(int(v) for v in ImageStat.Stat(image.crop(box)).median)
+
+
 def naksha(args, client, model, out: Path, summary: dict):
     """Stage ``naksha`` (Navin, 21 November 2026): from Section 1's chapter map (``from_run``: an understand run) BIE
     writes the chapter file and asks for the two naksha, shape A (films by student question inside each heading) and
@@ -792,6 +832,8 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                         # rule D8 (one picture per place): the same place again is the earlier shot's picture, not a new
                         # drawing (job g1, 1 December 2026: one membrane came back as four different pictures)
                         saved, reused = paths[same], reused + 1
+                        if (shot.get("visual") or {}).get("turn") == 90:   # the same membrane stood up like a dam wall
+                            saved = turned_picture(saved, target.with_name(target.stem + "-turned.png"))
                     elif entry:                      # a kept picture from the cupboard (Navin, 21 November 2026)
                         try:
                             target.write_bytes(read_bytes(entry.get("source") or args.from_run, entry["file"]))
