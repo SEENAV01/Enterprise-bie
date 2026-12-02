@@ -166,3 +166,33 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   that is too far apart, instead of melting it. "Kaafi had tak": one pair (Mitchell's finger up → raised hand, line 15)
   scored above the line and was let through after Claude looked at it; it is the likeliest place for what is left.
 - Both ways teach the story: Tareeka 4 alone and the blend. Which one the whole film uses is still his to choose.
+
+## 2026-12-02 · Navin on other subjects, the golden film, the skill and faces (19:29-19:44)
+
+- Most melting left in the blend was line 17 (the hall leaning to the board while saying "nahi, molecule to hoga"): its
+  frames were older than the jump check and were used again unmeasured (13). Fixed in the full film with new close
+  frames (4.9-5.7), and BIE now measures every pair again at build. Learned: a fix that is not run on old files is not
+  a fix.
+- Other subjects: the way is chosen by the line, not the subject; the blend (photo for people and places, model for a
+  hidden process, motion graphics for numbers and terms) is the base for every subject. A graph that draws itself is
+  not in BIE yet.
+- "jo ab poori video banaoge khalli wo golden namune mein jaaegi ya yeh demos bhi": golden is the full film he passes;
+  the demos go into the skill as a record of what was tried and why.
+- "skill bna do par mujhse kuchh mat maangna ... mai just yeh chahta hun ki skill se vm wala claude ki wahi aa jaaye
+  jahan ab tum khade ho": the skill `bie-scene-planner` (repo `.claude/skills/`, copies in the project's
+  `scene-planner/`). Running a film job on the VM is still to come and needs his security yes.
+- Faces: "yeh to historical chehre hai jaise peter mitchel jiska chehra public domain mein hai". Open (NIYAM W5); until
+  settled, a made-up face with a name card.
+
+## 2026-12-02 · Navin's verdict on the full film of 11.6.3a (20:37)
+
+- "haan yeh sahi hai yeh golden namuna hai bas agarbatti mein mahilla sar ghumati hai tab thoda melting effect hai".
+  The full 48-line film (lines 1-10 and 20-48 from the dream rounds, the blend for 11-19, line 17's new frames) is the
+  golden namuna of 11.6.3a's film.
+- The room's frames scored 4.8-6.7, under the 7.5 line, and the woman's head turn still melted a little. Learned: the
+  whole-frame measure averages; a face is a small part of a room, so its melt hides in the mean. The measure has to look
+  at the moving part itself (faces, small blocks), and a head turn needs closer frames.
+- His questions: how the VM Claude's job grows to films and who then asks Codex for pictures; where the 18-line grammar
+  is (it was in the chat only and was lost when the chat was shortened: never written to a file); the skill was made
+  before the golden film (it must now carry the golden); whether the Codex test still holds now that there is one build
+  tool; whether the skill is for the scene plan only or for making the film too.

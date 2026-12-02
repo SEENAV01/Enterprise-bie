@@ -87,3 +87,11 @@ with their states are in `docs/roadmap/NIYAM.md`.
   Claude answered that most of his photos belong to photographers or the Nobel Foundation and that Claude does not put
   a famous person's photo from the web into a film. **Open question, to settle with him:** real faces of historical
   people. Until then: a made-up face with a name card.
+- **20:37, on the full 48-line film:** "haan yeh sahi hai yeh golden namuna hai bas agarbatti mein mahilla sar ghumati
+  hai tab thoda melting effect hai". The film of 11.6.3a is the golden namuna of a heading's film. The room's frames had
+  passed the whole-frame check (4.8-6.7) while the woman's face changed 46-59: the check now measures faces too, and the
+  room gets closer frames.
+- **21:00:** "yess this order works": golden marked in the skill and held back from a maker of 11.6.3a, the room fixed,
+  the face measure, the 18 kinds of line written again from the golden film; then the plan for the VM Claude's film
+  stage (his security yes), then the Codex test. On scale: "is baat ka koi raasta bhi to hona hai ki dimag yaani ai koi
+  bhi ho wo bhi vaise hi kaam kare jaise tum kar paate ho" (the way lives in BIE: skill, golden, code checks, the test).

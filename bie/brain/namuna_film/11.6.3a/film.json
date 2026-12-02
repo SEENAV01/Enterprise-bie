@@ -3984,7 +3984,7 @@
    "covers": [],
    "visual": {
     "type": "photo",
-    "image_prompt": "A 2x2 grid of four 16:9 frames with thin white gutters: the same real photograph of the same living room from the same fixed camera in all four frames; only the woman on the sofa changes. The room: wide view, wooden floor, closed windows, a ceiling fan that is still (switched off) at the top middle (x 50 y 9), a small wooden side table in the far left corner with a brass incense holder and two thin lit incense sticks (x 8 y 62), a sofa against the far right wall. A young woman in a plain kurta sits at the right end of the sofa (x 82 y 60), small and whole in the frame. Frame 1: she reads a book, head down. Frame 2: she lifts her head a little, nose up, as if she has just noticed a smell. Frame 3: she smiles with her eyes closed, enjoying the scent. Frame 4: she turns her head toward the incense in the far corner, smiling. Natural daylight, everything sharp; the floor and air between the incense and the sofa open and empty. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a split second apart. All four panels: the SAME room from the SAME fixed camera position and framing, the SAME woman with the SAME face, clothes, hands and place, the same light. Between panels only her HEAD moves, and only a LITTLE (a slight lift or tilt, a small change of expression); her hands, the book, her body and every object stay exactly where they are; nothing appears or disappears. A generic woman, not any real or famous person. Photorealistic, natural colour, soft daylight, everything sharp. The room: a wide view of a calm Indian living room, wooden floor, closed windows with curtains on the far wall, a ceiling fan that is still (switched off) at the top middle, a small wooden side table in the far left corner with a brass incense holder and two thin lit incense sticks, a light sofa against the far right wall. A young woman in a plain green kurta sits at the right end of the sofa holding an open book in her lap, small and whole in the frame, her face turned towards the camera side. The floor and air between the incense and the sofa are open and empty. Panel 1: she reads, head bent down a little over the book. Panel 2: the same, her head lifted only a little, eyes still low. Panel 3: her head lifted a little more, chin slightly up, as if she has just noticed a pleasant smell. Panel 4: the same pose, a small soft smile, eyes half closed, enjoying the scent. No text, no letters, no numbers, no logos anywhere, no captions.",
     "svg": "",
     "library": "",
     "same_as": "",
@@ -4024,8 +4024,8 @@
      "pins": [
       {
        "label": "Agarbatti",
-       "x": 9,
-       "y": 58,
+       "x": 8.5,
+       "y": 69.0,
        "card": false,
        "bubble": false
       }
@@ -4034,16 +4034,16 @@
      "effects": [
       {
        "type": "smoke",
-       "x0": 8.6,
-       "x1": 11.6,
-       "y0": 46.5,
-       "y1": 22.5
+       "x0": 8.3,
+       "x1": 10.5,
+       "y0": 58.5,
+       "y1": 32.5
       },
       {
        "type": "haze",
-       "x0": 8.6,
+       "x0": 8.3,
        "x1": 99,
-       "y0": 45.5,
+       "y0": 57.5,
        "y1": 6
       }
      ],
@@ -4091,8 +4091,8 @@
      "pins": [
       {
        "label": "Dhakka nahi",
-       "x": 50,
-       "y": 9,
+       "x": 52.0,
+       "y": 8.0,
        "card": false,
        "bubble": false
       }
@@ -4101,16 +4101,16 @@
      "effects": [
       {
        "type": "smoke",
-       "x0": 8.6,
-       "x1": 11.6,
-       "y0": 46.5,
-       "y1": 22.5
+       "x0": 8.3,
+       "x1": 10.5,
+       "y0": 58.5,
+       "y1": 32.5
       },
       {
        "type": "haze",
-       "x0": 8.6,
+       "x0": 8.3,
        "x1": 99,
-       "y0": 45.5,
+       "y0": 57.5,
        "y1": 6
       }
      ],
@@ -4145,12 +4145,12 @@
        "kind": "line",
        "points": [
         [
-         43,
-         1.5
+         45.0,
+         1.0
         ],
         [
-         57,
-         11
+         59.0,
+         12.0
         ]
        ],
        "text": "",
@@ -4162,12 +4162,12 @@
        "kind": "line",
        "points": [
         [
-         57,
-         1.5
+         59.0,
+         1.0
         ],
         [
-         43,
-         11
+         45.0,
+         12.0
         ]
        ],
        "text": "",
@@ -4188,15 +4188,15 @@
      "pins": [
       {
        "label": "Zyada",
-       "x": 14,
-       "y": 44,
+       "x": 14.0,
+       "y": 50.0,
        "card": false,
        "bubble": false
       },
       {
        "label": "Kam",
-       "x": 70,
-       "y": 22,
+       "x": 70.0,
+       "y": 30.0,
        "card": false,
        "bubble": false
       }
@@ -4205,16 +4205,16 @@
      "effects": [
       {
        "type": "smoke",
-       "x0": 8.6,
-       "x1": 11.6,
-       "y0": 46.5,
-       "y1": 22.5
+       "x0": 8.3,
+       "x1": 10.5,
+       "y0": 58.5,
+       "y1": 32.5
       },
       {
        "type": "haze",
-       "x0": 8.6,
+       "x0": 8.3,
        "x1": 99,
-       "y0": 45.5,
+       "y0": 57.5,
        "y1": 6
       }
      ],
@@ -4249,16 +4249,16 @@
        "kind": "arrow",
        "points": [
         [
-         18,
-         34
+         17.0,
+         46.0
         ],
         [
-         45,
-         30
+         45.0,
+         38.0
         ],
         [
-         68,
-         28
+         68.0,
+         33.0
         ]
        ],
        "text": "",
@@ -4281,16 +4281,16 @@
      "effects": [
       {
        "type": "smoke",
-       "x0": 8.6,
-       "x1": 11.6,
-       "y0": 46.5,
-       "y1": 22.5
+       "x0": 8.3,
+       "x1": 10.5,
+       "y0": 58.5,
+       "y1": 32.5
       },
       {
        "type": "haze",
-       "x0": 8.6,
+       "x0": 8.3,
        "x1": 99,
-       "y0": 45.5,
+       "y0": 57.5,
        "y1": 6
       }
      ],

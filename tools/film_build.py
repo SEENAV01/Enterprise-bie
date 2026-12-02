@@ -20,7 +20,8 @@ Usage: python tools/film_build.py SPEC.json  (paths in the spec are relative to 
 The spec: {"film": "film.json", "question": "q.json", "chapter": "chapter.txt", "subject": "NEET + Class 11 Biology
 (NCERT)", "pictures": {"G1": "img/membrane.png", ...}, "states": {"G10": ["a.png", "b.png"]}, "placed": "placed.json",
 "parts_kept": ["cache/parts/<key>", ...], "cache": "cache", "tweens": ["tween_lab.json", ...], "trust": ["a|b"],
-"flips": {"P11|0": ["img/lab-1.png", ...]}, "depth": ["G9"], "english": "en.json", "out": "out", "page": "film.html"}
+"flips": {"P11|0": ["img/lab-1.png", ...]}, "depth": ["G9"], "english": "en.json", "three": "node_modules/three" (only
+for 3D scenes), "out": "out", "page": "film.html"}
 """
 from __future__ import annotations
 
@@ -62,6 +63,16 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12) -> dict:
     return {"frames": frames, "order": order, "fps": fps, "overlay": False}
 
 
+def kept_cut(saved: dict, folder: Path, paths: dict, skip=()) -> tuple:
+    """The layers and plates of a kept cut for the shots this film has: a shot's plate (its picture with the parts taken
+    out and filled) and the plate of each of its state pictures ("<shot id>~<n>", the frame where the hands push the
+    ball). Navin, 2 December 2026, 22:01: in the golden film the hands and the ball stood still behind the ones that
+    moved, as in the first dream film; the push frame's plate had been left out, so its own hands and ball stayed."""
+    layers = {sid: layer for sid, layer in saved["layers"].items() if sid in paths and sid not in skip}
+    plates = {key: folder / name for key, name in saved["plates"].items() if key.partition("~")[0] in layers}
+    return layers, plates
+
+
 def build(spec_path: Path) -> dict:
     import film_tween
     import vm_studio
@@ -98,11 +109,9 @@ def build(spec_path: Path) -> dict:
 
     def take(folder: Path):
         saved = json.loads((folder / "cut.json").read_text(encoding="utf-8"))
-        for sid, layer in saved["layers"].items():
-            if sid in paths and sid not in layers:
-                layers[sid] = layer
-                if sid in saved["plates"]:
-                    plates[sid] = folder / saved["plates"][sid]
+        got_layers, got_plates = kept_cut(saved, folder, paths, skip=set(layers))
+        layers.update(got_layers)
+        plates.update(got_plates)
         for k in ("wanted", "cut"):
             cut[k] += saved["report"].get(k) or 0
         cut["problems"] += saved["report"].get("problems") or []
@@ -164,6 +173,16 @@ def build(spec_path: Path) -> dict:
         sid, k = key.split("|")[0], int(key.split("|")[1])
         if (sid, k) in seconds:
             clips[(sid, k)] = flipbook([_p(base, f) for f in frames], between, seconds[(sid, k)], vm_studio.image_uri)
+
+    # 3D scenes (visual.scene3d), line by line as long as each line's voice, as the round-four build did; the spec's
+    # "three" names three.js's folder (node_modules/three). A film without 3D scenes skips this.
+    if any((s.get("visual") or {}).get("scene3d") for s in film["shots"]):
+        made3d, firsts = vm_studio.scene_clips(film, seconds, out / "scene3d", str(_p(base, spec.get("three") or "three")),
+                                               python=spec.get("python") or "", fps=int(spec.get("fps3d") or 10))
+        clips.update(made3d)
+        for sid, first in firsts.items():
+            paths[sid] = first
+            images[sid] = vm_studio.image_uri(first)
 
     # 5 · depth for the 2.5D camera
     depths = {}
