@@ -14,6 +14,42 @@ Updated: 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's 
 | Canonical main | `a76003bd` (PR #147: Part F decision report) on `cec89b9d` (PR #146) … PRs #131–#145 (Phase 1 parts B–F) … on `3cd3c19e` (PR #127: Task 048 first slice) on `a14e732f` (PR #126: Task 046 Part D3, the general fixes) on `e8bc9968` (PR #125: the addendum proof's docs) on `d51a5cf3` (PR #124) on `4f612f20` (PR #123) on `3be6680f` (PR #121) on `a568edaf` (PR #120) on `866d171d` (PR #119) on `788106ba` (PR #118) on `ef77d816` (PR #117) on `7e06fa1e` (PR #115: Part D2) on `65e87a6e` (PR #114: Part D1 proof run b, the fetch rules, currency icons, the six pin) on `d6174636` (PR #113: F-18, the Section 18 sidecar race) on `18595156` (PR #112: the proof fixes) on `e998f926` (PR #111: Part D1) on `73a07941` (PR #109: the render publish step retries) on `16c1e5fe` (PR #110: the Money chapter's report); earlier: `f99b77a6` (PR #93: PR 3, the bank kit) on `f929d5a5` (PR #92: docs, the proof's numbers and the chosen video) on `d265dc90` (PR #90: the everyday words of money and the W-01 source-packet phrases; PR #91 `abeb70b0` F-16 skyfield files in the shared asset cache; PR #89 `f03c9208` plan review; PR #88 `182c9b01` page review; PR #87 `995c808b` map review; PR #86 `8612d724` render speed; PR #85 `78a9a721` PR 2 and Navin's addition; PR #81 `d7ce8388`: F-14b, Codex image calls keep the code-mode host on, Navin's yes; PR #80 `4128cbdd` F-14; PR #77 `aa8d6519` VM image and look jobs; PR #79 `2c6c2fc5` F-13c + F-11 toolbox lane; PR #78 `c4375064` F-13b; PR #74 `39e3430e` Task 046 Part A) |
 | Keys | Never the Anthropic key. GPT API key off. Gemini key (AICredits) for the checker; it may call only `google/gemini-4-argon`. GPT only through ChatGPT Pro, signed in with Codex on Navin's machine (Hostinger KVM 2, Mumbai). On the VM, from 25 October 2026, the checker is Navin's free Google AI Studio key `GEMINI_API_KEY` in `/etc/bie/bie.env` (direct route, `gemini-3.8-flash`); the AICredits key stays there unused (a job can still choose it with `routes google=aicredits`). Since 24 October a free Google AI Studio key is the GitHub secret `GEMINI_API_KEY` (Navin's choice for now, sample content only, never student data); it serves GitHub Actions runs only and wins over AICredits there: `gemini-3.8-flash` answers (smoke run 40114580580), `gemini-4-argon` gives 429 quota and `gemini-3.1-pro` 404, so a run that uses it passes `models=google=gemini-3.8-flash` |
 
+## Tools for Claude's dream film of 11.6.3a (2 December 2026, branch `dream-film`; IMPLEMENTED)
+
+Navin, 06:48: "mere batane ki bajaye tum khud video dekho aur mujhe raaye do ... yhi script par tumhare hisab se dream
+video kya kaisi hogi"; Claude played the v2 film whole and wrote the page "11.6.3a Film Ki Raaye" (5 lines wrong, 16
+weak, from the frames). 07:24: "jo dream video tumne sochi hai vo banao wo bhi dekh lun". His card of the same morning:
+the story keeps its photo pictures; lumen below, the membrane stood up like the dam wall; sounds and soft music.
+- **Big moving words** (`words`: show, split, fly, join, count, gone) for a new term, timed on their word (`on`):
+  CHEMIOSMOTIC breaks into CHEMI and OSMOTIC, each flies to its own work, both join as "H⁺ aar-paar → ATP".
+- **Sketches on the picture** (`sketch`: line, steps, arrow, measure, cloud, blob, dot, text; styles thought, ink, red,
+  gold, chalk) and **`unsketch`** (shatter like glass, fade): the old wrong idea drawn as a thought and shattered on
+  "Par aisa nahi hai"; the scientists' thought with the ghost molecule they never found; the dam's "fark" and "dhalaan".
+- **The board** of the film's open questions in a corner (`board`: add, lit), hidden on story shots.
+- **Sound** (`bie/brain/film_sound.py`): water, applause, murmur, match, glass, whoosh, pop, tick, chime, hum, page, pump,
+  roll, all made by code (no library, no licence), a soft music bed by the shot's `mood`, ducked under the voice.
+- **How a shot comes in** (`enter`, `enter_at`): `from_line` (the membrane opens out of a line after Mitchell's "no"),
+  `zoom_out` (the membrane shrinks into the chloroplast), `turn`. **`visual.turn` 90**: the same membrane picture turned
+  a quarter round on a 16:9 frame, lumen left (`vm_studio.turned_picture`).
+- **The ball on the ground**: acts `push` (the part in `with_part`, the hands, goes along), `try` (a little way up, then
+  back by itself), `back`; `follow` keeps the camera on it; a rolling ball casts a shadow.
+- **Fixes from Claude's viewing**: a product a later meeting takes is the same thing (the hydrogen that gives its electron
+  away goes; its proton stays); a meeting's products can `leave`; molecules can be bigger (`size`); `haze` is a scent as
+  a soft mist; a cutaway in an analogy does not ripple.
+- **`tools/film_watch.py`**: the film played whole full screen (`#cinema`) and recorded, its events kept, the screen
+  checked four times a second (text outside the frame, a moving part gone see-through) and the motion of every line
+  measured; then the MP4 with its sound. `dream_problems` checks the new tools in the form. Two checks learned from the
+  film: the hands that go along with a push are a cut part, and a shot may have two frames when the second is a frame
+  for its moving parts (not a change of shape).
+Measured: 478 tests pass in the films, scenes, dub, parts, free, review, naksha, script, VM image and voice suites and
+the new `tests/test_dream_film.py`. The dream film of 11.6.3a (2 December: 13 shots, 48 lines, 5 min 6 s played; 4 new
+pictures from jobs dream-img1/2, ₹0; the story's photo frames kept): BIE's checks leave one problem on purpose, the dam
+drawn as a cutaway where an analogy's picture is to be a photo (the cutaway shows the two water levels; Navin decides);
+watched whole three times, the last watch flags one small name at the frame's edge while the camera leans; the MP4 is
+1280×720 with voice, sounds and music (−17.5 dB mean). Sent to Navin; his verdict decides. Not done: people that move
+as puppets (Navin chose the photo story), a depth camera, a true shape morph from the dam to the membrane (a cross-fade
+with the wall in the same place).
+
 ## Tools for the fresh gold plan of 11.6.3a (1 December 2026, branch `scene-tools`; IMPLEMENTED)
 
 Navin's verdict on the first gold film (21:10): the dam inset covered the picture, the old incense and ball pictures brought their old faults, the story did not move, the H atom step was skipped, the turbine did not turn and the water did not flow, line 6 wanted a branching "ATP formation" arrow; "naye sire se banao ... tumhare paas script hai sab tools hai". Claude's new scene plan (`plan-11.6.3a-v2`) names ten things BIE lacked; built here as general tools (not one film's patches), with tests:
