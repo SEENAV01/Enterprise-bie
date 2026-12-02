@@ -91,7 +91,7 @@ CORNERS = ("", "top-left", "top-right", "bottom-left", "bottom-right")
 # big moving words for a new term, simple sketches on the picture (a thought, a staircase, a height), a corner board of
 # the film's open questions, sounds besides the voice, soft music by mood and the ways a shot comes in
 WORD_DOES = ("show", "split", "fly", "join", "count", "gone")
-SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text")
+SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text", "lens")
 SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk")
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
@@ -183,7 +183,7 @@ SCHEMA = _obj({
     "shots": _arr(_obj({
         "id": S, "title": S, "key": S, "covers": _arr({"type": "integer"}),
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
-                        "same_as": S, "turn": I,
+                        "same_as": S, "turn": I, "scene3d": S,
                         "parts": _arr(_obj({"id": S, "name": S, "looks": S,
                                             "seen": {"type": "string", "enum": list(SEEN)}, "state": I,
                                             "whole_from": S, "fill_from": _arr(N)})),
@@ -472,7 +472,15 @@ with a process written inside a box instead of happening on screen):
   enter_at on the new one: the camera leaving a membrane to see the whole chloroplast), "turn" (the old picture turns a
   quarter round into the new one), "" a soft cut; enter_at is (-1, -1) when not needed. visual.turn 90 shows the
   same_as picture turned a quarter round clockwise (a membrane standing like a dam wall, its lumen on the left); 0
-  otherwise. Acts on a round part on the ground (a ball): push takes it to toward with the part named in with_part
+  otherwise. A story told in photo frames moves smoothly from one frame to the next by itself (BIE draws the frames in
+  between), so keep the frames close: the same people, the same camera, one small change of pose each. visual.scene3d
+  (Navin, 2 December 2026: try 3D people inside a photo and a story told in 3D) is "" or a JSON text that BIE renders
+  in 3D: {{"set": "hall" (a 1960s lecture room built by code) or "none" (the people alone, over this shot's photo),
+  "benches": [{{"x", "z", "w"}}], "people": [{{"id", "model": man_suit|man_shirt|woman_dress|woman_casual, "x", "z",
+  "rot" (radians), "height" (metres), "hold": "" or "medal"}}], "lines": {{"<sentence number from 1>": {{"camera":
+  [{{"t", "pos": [x,y,z], "at": [x,y,z]}}], "acts": {{"<person id>": {{"anim": Sitting|Clapping|Idle|Standing,
+  "head": ""|shake|nod|up|turn|down}}}}}}}}}}. A sketch of kind lens is a magnifier that searches along its points through
+  the line (something looked for and not found). Acts on a round part on the ground (a ball): push takes it to toward with the part named in with_part
   going along (the hands that push it), try rolls it a little toward toward and lets it roll back by itself, back rolls
   it home; follow true keeps the camera on it as it goes. A part half hidden in its frame (the ball under the hands)
   names in whole_from the part cut whole in another frame of the shot (the ball alone), so it rolls whole under the
@@ -1059,7 +1067,8 @@ def problems(film, question: dict) -> list:
             out.append(f"{sid}: key (the takeaway line) is missing")
         ids = set()
         if visual.get("type") in ("photo", "cutaway"):
-            if len((visual.get("image_prompt") or "").strip()) < 60:
+            # a story told in 3D draws its own picture (tools/film_3d.py); it needs no image_prompt
+            if len((visual.get("image_prompt") or "").strip()) < 60 and not drawn_in_3d(visual):
                 out.append(f"{sid}: image_prompt needs a full description (at least 60 characters)")
         elif visual.get("type") == "diagram":
             diagrams += 1
@@ -1751,7 +1760,11 @@ def teaching_problems(film: dict, question: dict) -> list:
                                "show the count with beads (count) while it is said")
         if shot.get("aside"):
             visual = shot.get("visual") or {}
-            if visual.get("type") != "photo":
+            # an aside is a photo of the analogy's own thing; a cutaway of it only when its inside is the lesson (the dam's
+            # two water levels, an experiment's beakers: Navin, 2 December 2026, "10 mein se 10", as a chosen tool, never
+            # a rule that replaces the photos)
+            if visual.get("type") != "photo" and not (visual.get("type") == "cutaway" and CUTAWAY_INSIDE.search(
+                    visual.get("image_prompt") or "")):
                 out.append(f"{sid}: an aside is an everyday picture, a photo of the analogy's own thing")
             pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
             if not any(MAPPING.search(label) for label in pins) and not question.get("golden"):   # the plan says what it shows
@@ -2569,7 +2582,8 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
                 parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
-                sounds: dict | None = None, depths: dict | None = None) -> dict:
+                sounds: dict | None = None, depths: dict | None = None, tweens: dict | None = None,
+                clips: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
@@ -2647,6 +2661,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             for field in ("words", "sketch", "unsketch", "sounds"):
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
+            made = (clips or {}).get((shot.get("id"), k))           # a 3D clip of this line (tools/film_3d.py)
+            if made and made.get("frames"):
+                sentences[-1]["clip"] = {"frames": list(made["frames"]), "fps": made.get("fps", 12),
+                                         "overlay": bool(made.get("overlay")), "at": made.get("at", 0)}
             board = sentence.get("board") or {}
             if board.get("add") or str(board.get("lit") or "").strip():
                 sentences[-1]["board"] = {"add": [str(q) for q in board.get("add") or [] if str(q).strip()],
@@ -2687,6 +2705,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "figure": inset_of(shot, images),
                       **({"aside": True} if shot.get("aside") else {}),   # the board of open questions hides on a story
                       **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
+                      **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
+                         if (tweens or {}).get(shot.get("id")) else {}),
                       **entering(shot)})
     return finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
@@ -3225,6 +3245,79 @@ def entering(shot: dict) -> dict:
     return out
 
 
+SCENE_MODELS = ("man_suit", "man_shirt", "woman_dress", "woman_casual")
+SCENE_ANIMS = ("Sitting", "Clapping", "Idle", "Standing", "Walk")
+SCENE_HEADS = ("", "shake", "nod", "up", "turn", "down")
+
+
+def drawn_in_3d(visual: dict) -> bool:
+    """A shot whose picture is a 3D scene with its own set (a story told in 3D), not a photo with people over it."""
+    try:
+        return json.loads(str(visual.get("scene3d") or "") or "{}").get("set") == "hall"
+    except (ValueError, AttributeError):
+        return False
+
+
+def scene3d_problems(sid: str, text: str) -> list:
+    """A shot's 3D scene (visual.scene3d) as BIE can render it: its set, its people and each line's camera and acts."""
+    try:
+        scene = json.loads(text)
+    except ValueError:
+        return [f"{sid}: visual.scene3d is not JSON"]
+    if not isinstance(scene, dict):
+        return [f"{sid}: visual.scene3d is a JSON object"]
+    out, ids = [], set()
+    if scene.get("set") not in ("hall", "none"):
+        out.append(f"{sid}: scene3d set is hall or none")
+    for person in scene.get("people") or []:
+        ids.add(str(person.get("id") or ""))
+        if person.get("model") not in SCENE_MODELS:
+            out.append(f"{sid}: scene3d person {person.get('id')!r} model is one of {', '.join(SCENE_MODELS)}")
+        if not all(isinstance(person.get(k), (int, float)) for k in ("x", "z")):
+            out.append(f"{sid}: scene3d person {person.get('id')!r} needs x and z")
+    if not scene.get("people"):
+        out.append(f"{sid}: scene3d has no people")
+    for key, line in (scene.get("lines") or {}).items():
+        if not str(key).isdigit():
+            out.append(f"{sid}: scene3d lines are keyed by the sentence number from 1")
+        for pid, act in ((line or {}).get("acts") or {}).items():
+            if pid not in ids:
+                out.append(f"{sid}: scene3d line {key} acts on {pid!r}, who is not in the scene")
+            if act.get("anim", "Idle") not in SCENE_ANIMS or act.get("head", "") not in SCENE_HEADS:
+                out.append(f"{sid}: scene3d line {key}: anim is one of {', '.join(SCENE_ANIMS)} and head one of "
+                           f"{', '.join(h or '\'\'' for h in SCENE_HEADS)}")
+        for cam in (line or {}).get("camera") or []:
+            if not (len(cam.get("pos") or []) == 3 and len(cam.get("at") or []) == 3):
+                out.append(f"{sid}: scene3d line {key}: each camera key has pos and at as [x, y, z]")
+    return out
+
+
+def scene_segments(shot: dict, seconds: dict, fps: int = 12) -> list:
+    """The render segments of a shot's 3D scene, one per sentence with an entry in its lines, each as long as the
+    sentence's voice (``seconds``: {sentence index from 0: seconds}); tools/film_3d.py renders them."""
+    scene = json.loads(str((shot.get("visual") or {}).get("scene3d") or "{}") or "{}")
+    out = []
+    for key, line in sorted((scene.get("lines") or {}).items(), key=lambda kv: int(kv[0])):
+        k = int(key) - 1
+        if k not in seconds:
+            continue
+        people = []
+        for person in scene.get("people") or []:
+            act = ((line or {}).get("acts") or {}).get(person.get("id")) or {}
+            people.append(dict(person, anim=act.get("anim", person.get("anim", "Idle")), phase=person.get("phase", 0),
+                               acts=[{"t": 0, "anim": act.get("anim", person.get("anim", "Idle")),
+                                      "head": act.get("head", ""), "dur": seconds[k] + 1}]))
+        out.append({"id": f"{shot.get('id')}-{k}", "k": k, "seconds": seconds[k] + 0.5, "fps": fps,
+                    "overlay": scene.get("set") == "none",
+                    "scene": {key2: scene[key2] for key2 in ("set", "benches", "desk", "marks", "background", "sun", "fov",
+                                                             "exposure") if key2 in scene}
+                    | {"people": people, "camera": (line or {}).get("camera") or scene.get("camera") or []}})
+    return out
+
+
+CUTAWAY_INSIDE = re.compile(r"(?i)\b(cutaway|cut open|cut in half|cross[- ]section|museum (?:science )?model)\b")
+
+
 def dream_problems(film: dict) -> list:
     """The dream tools used as their rules say: words, sketches, unsketches, sounds, enter, mood, a turned picture, the
     ball's acts, sizes and leaving outputs (Navin, 2 December 2026)."""
@@ -3233,6 +3326,8 @@ def dream_problems(film: dict) -> list:
     for number, shot in enumerate(film.get("shots") or [], 1):
         sid, drawn = shot.get("id") or f"shot {number}", set()
         visual = shot.get("visual") or {}
+        if str(visual.get("scene3d") or "").strip():
+            out += scene3d_problems(sid, str(visual["scene3d"]))
         if (visual.get("turn") or 0) not in (0, 90):
             out.append(f"{sid}: visual.turn is 0 or 90")
         if visual.get("turn") and not str(visual.get("same_as") or "").strip():
@@ -3272,7 +3367,7 @@ def dream_problems(film: dict) -> list:
                                f"{', '.join(SKETCH_STYLES)}")
                 if not str(item.get("id") or "").strip():
                     out.append(f"{where}: a sketch needs an id")
-                need = {"line": 2, "steps": 2, "arrow": 2, "measure": 2, "cloud": 2}.get(kind, 1)
+                need = {"line": 2, "steps": 2, "arrow": 2, "measure": 2, "cloud": 2, "lens": 2}.get(kind, 1)
                 if len(points) < need or any(len(q) != 2 or not all(inside(v) for v in q) for q in points):
                     out.append(f"{where}: sketch {item.get('id')!r} ({kind}) needs {need}+ points inside the picture")
                 if kind == "text" and not str(item.get("text") or "").strip():

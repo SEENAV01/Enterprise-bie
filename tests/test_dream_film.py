@@ -182,7 +182,7 @@ class RoundTwo(unittest.TestCase):
                                        sounds=sounds, depths={"G9": ["data:image/webp;base64,AA"]})
         self.assertEqual(data["sound"], sounds)
         self.assertEqual(data["shots"][0]["depth"], ["data:image/webp;base64,AA"])
-        for needed in ("const BIESound=", "BIESound.event(e)", "function deepLayer(", "function deepStep(", "deepTo(stepAt)",
+        for needed in ("const BIESound=", "BIESound.event(e)", "function deepLayer(", "function deepStep(", "deepTo(stepAt,true)",
                        "P.z-.45", "canvas.alive,canvas.deep"):
             self.assertIn(needed, PLAYER)
 
@@ -210,6 +210,75 @@ class RoundTwo(unittest.TestCase):
         self.assertEqual(set(made["clips"]), set(film_sound.SOUND_KINDS))
         self.assertEqual(set(made["music"]), set(film_sound.CHORDS))
         self.assertLess(sum(len(v) for v in made["clips"].values()) + sum(len(v) for v in made["music"].values()), 2_000_000)
+
+
+class RoundThree(unittest.TestCase):
+    """Navin, 2 December 2026, 12:37: heads moved "ajeeb", with a mark left behind; try 3D people inside a photo and a
+    story told in 3D; show what was searched for and the experiment that proved Mitchell right."""
+
+    SCENE = {"set": "hall", "benches": [{"x": 0, "z": 0.25, "w": 5}],
+             "people": [{"id": "a1", "model": "man_suit", "x": 0, "z": 0, "rot": 3.14},
+                        {"id": "m", "model": "man_suit", "x": -1, "z": -2, "hold": "medal"}],
+             "lines": {"1": {"camera": [{"t": 0, "pos": [0, 1.5, -3], "at": [0, 1, 1]}],
+                             "acts": {"a1": {"anim": "Sitting", "head": "shake"}, "m": {"anim": "Idle", "head": ""}}}}}
+
+    def test_a_good_scene_passes_and_a_bad_one_is_named(self):
+        self.assertEqual(studio_film.scene3d_problems("G5", json.dumps(self.SCENE)), [])
+        bad = dict(self.SCENE, set="castle", people=[{"id": "x", "model": "robot"}],
+                   lines={"one": {"camera": [{"t": 0, "pos": [0, 1]}], "acts": {"y": {"anim": "Dance", "head": "spin"}}}})
+        found = " | ".join(studio_film.scene3d_problems("G5", json.dumps(bad)))
+        for words in ("set is hall or none", "model is one of", "needs x and z", "keyed by the sentence number",
+                      "acts on 'y'", "anim is one of", "pos and at"):
+            self.assertIn(words, found)
+        self.assertEqual(studio_film.scene3d_problems("G5", "{nope"), ["G5: visual.scene3d is not JSON"])
+
+    def test_a_scene_renders_one_segment_per_line_as_long_as_its_voice(self):
+        sh = shot("G5", [sentence("Pehle bahut logon ne yeh baat nahi maani.")])
+        sh["visual"]["scene3d"] = json.dumps(self.SCENE)
+        seg = studio_film.scene_segments(sh, {0: 3.9})
+        self.assertEqual(len(seg), 1)
+        self.assertEqual((seg[0]["id"], seg[0]["k"], seg[0]["overlay"]), ("G5-0", 0, False))
+        self.assertAlmostEqual(seg[0]["seconds"], 4.4)
+        people = {p["id"]: p for p in seg[0]["scene"]["people"]}
+        self.assertEqual((people["a1"]["anim"], people["a1"]["acts"][0]["head"]), ("Sitting", "shake"))
+        over = dict(self.SCENE, set="none")
+        sh["visual"]["scene3d"] = json.dumps(over)
+        self.assertTrue(studio_film.scene_segments(sh, {0: 3.9})[0]["overlay"])
+        self.assertEqual(studio_film.scene_segments(sh, {}), [])                 # no voice for the line: nothing to render
+
+    def test_tweens_and_clips_reach_the_player(self):
+        sh = shot("G3", [sentence("Phir 1961 mein Peter Mitchell ne nayi baat kahi.")])
+        sh["visual"].update({"type": "photo", "steps": ["a", "b", "c"]})
+        data = studio_film.player_data({"shots": [sh]}, images={"G3": ""}, audio={}, chapter="", question={},
+                                       tweens={"G3": [["data:t1", "data:t2"], ["data:t3"]]},
+                                       clips={("G3", 0): {"frames": ["data:c1"], "fps": 12, "overlay": True}})
+        out = data["shots"][0]
+        self.assertEqual(out["tweens"], [["data:t1", "data:t2"], ["data:t3"]])
+        self.assertEqual(out["sentences"][0]["clip"], {"frames": ["data:c1"], "fps": 12, "overlay": True, "at": 0})
+
+    def test_the_lens_searches_and_is_checked(self):
+        self.assertIn("lens", studio_film.SKETCH_KINDS)
+        good = sentence(sketch=[{"id": "k", "kind": "lens", "points": [[40, 40], [60, 30]], "text": "", "style": "ink",
+                                 "on": ""}])
+        film = {"shots": [shot(sentences=[good] + [sentence("Ek line.")] * 3)]}
+        self.assertEqual(studio_film.dream_problems(film), [])
+        good["sketch"][0]["points"] = [[40, 40]]
+        self.assertTrue(studio_film.dream_problems(film))
+
+    def test_the_player_and_the_tools(self):
+        import film_3d
+        import film_tween
+        for needed in ("function flip(", "function clipStep(", "TWEEN_FPS", "it.kind==='lens'", "t.clip&&t.clip.frames",
+                       "canvas.clipc"):
+            self.assertIn(needed, PLAYER)
+        self.assertIn("Apache-2.0", film_tween.LICENCE)
+        self.assertEqual(len(film_tween.REVISION), 40)
+        self.assertIn("CC0", film_3d.LICENCE)
+        self.assertEqual(len(film_3d.CHARACTERS_REVISION), 40)
+        self.assertEqual(set(film_3d.CHARACTERS), set(studio_film.SCENE_MODELS))
+        page = film_3d.PAGE.read_text(encoding="utf-8")
+        for needed in ('"importmap"', "window.frame", "SkeletonUtils.clone", "hold === 'medal'", "h === 'shake'"):
+            self.assertIn(needed, page)
 
 
 class TurnedPicture(unittest.TestCase):
