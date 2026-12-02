@@ -75,6 +75,11 @@ class FilmCheck(unittest.TestCase):
         good = film_check.picture_problems({"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}],
                                             "shots": {"S1": "lab-3"}}, film)
         self.assertEqual(good, [])
+        film["shots"][0]["visual"]["steps"] = ["akeli", "dhakka"]
+        states = film_check.picture_problems({"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}],
+                                              "shots": {"S1": "lab-1"}, "states": {"S1": ["lab-1", "lab-9"]},
+                                              "depth": ["S1", "S7"]}, film)
+        self.assertEqual(states, ["states S1: picture 'lab-9' is not in the list", "depth S7: no picture for this shot"])
 
     def test_the_golden_films_hold_list_names_files_that_exist(self):
         hold = json.loads((ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "HOLD.json").read_text(encoding="utf-8"))
@@ -312,6 +317,40 @@ class AfterCf1(unittest.TestCase):
             self.assertNotIn("--resume", tasks[0])                                         # a new session ...
             self.assertIn("bie-scene-planner skill", tasks[0][2])                          # ... told what was done
             self.assertTrue((tmp / "out2" / "film.mp4").exists())
+
+    def test_the_vm_maker_has_the_golden_films_hands_states_depth_and_3d(self):
+        # the golden film's ball is pushed through state pictures and its photos have the 2.5D camera; the VM maker
+        # names both in pictures.json, and three.js is installed once for 3D scenes
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "question.json").write_text(json.dumps({"course": "NEET"}))
+            pictures = {"pictures": [{"id": "slope", "prompt": "x" * 50}, {"id": "push", "prompt": "x" * 50},
+                                     {"id": "hall", "prompt": "x" * 50, "grid": True}],
+                        "shots": {"G10": "slope", "P17": "hall-2"}, "states": {"G10": ["slope", "push"], "P17": ["nope"]},
+                        "depth": ["G10", "X1"]}
+            spec = json.loads(vm_claude_film.spec_of(work, {}, pictures, {}, python="py", question_file=work / "question.json",
+                                                     three="/var/lib/bie/film-tools/node_modules/three").read_text())
+            self.assertEqual(spec["states"], {"G10": ["pictures/slope.png", "pictures/push.png"]})
+            self.assertEqual(spec["depth"], ["G10"])
+            self.assertEqual(spec["pictures"]["P17"], "pictures/hall-2.png")
+            self.assertEqual(spec["three"], "/var/lib/bie/film-tools/node_modules/three")
+            none = json.loads(vm_claude_film.spec_of(work, {}, pictures, {}, python="py", question_file=work / "question.json",
+                                                     three="missing: npm").read_text())
+            self.assertNotIn("three", none)
+
+            calls = []
+
+            def npm(cmd, **kw):
+                calls.append(cmd)
+                folder = Path(cmd[cmd.index("--prefix") + 1]) / "node_modules" / "three"
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "package.json").write_text(json.dumps({"version": vm_claude_film.THREE}))
+            got = vm_claude_film.ensure_three(work / "film-tools", npm)
+            self.assertTrue(got.endswith("node_modules/three"))
+            self.assertEqual(vm_claude_film.ensure_three(work / "film-tools", npm), got)
+            self.assertEqual(len(calls), 1)                                  # installed once
+            self.assertIn(f"three@{vm_claude_film.THREE}", calls[0])
+            self.assertTrue(vm_claude_film.ensure_three(work / "other", lambda cmd, **kw: None).startswith("missing"))
 
     def test_resume_from_is_a_film_jobs_field_only(self):
         out = codex_vm.validate(job(resume_from="https://example.org/failed"))

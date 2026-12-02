@@ -56,7 +56,9 @@ Step 1 of 3. Write, all inside {work}:
    word and in order.
 3. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}. Prompts as the skill says: no text in a picture, generic
-   people, a grid of four story frames where only heads move a little. At most {max_pictures} pictures.
+   people, a grid of four story frames where only heads move a little. At most {max_pictures} pictures. Two more keys
+   when a shot needs them: "states": {{"<shot id>": ["<picture or frame>", ...]}}, the pictures of its visual.steps in
+   order (the first is the shot's own picture), and "depth": ["<shot id>", ...], the photos that get the 2.5D camera.{no3d}
 4. english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line (the
    subtitle under the film, rule F-1).
 Run, until it finds nothing:
@@ -227,6 +229,7 @@ def ensure_tools(python: str, run=subprocess.run) -> dict:
             except OSError as exc:
                 report["marker_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
     report["parts_extras"] = vm_studio.ensure_parts_extras(python, run=lambda cmd, **kw: run(cmd, capture_output=True, **kw))
+    report["three"] = ensure_three(vm_studio.env_root(python).parent / "film-tools", run)
     for name, code in (("opencv", "import cv2; print(cv2.__version__)"),
                        ("torch", "import torch; print(torch.__version__)"),
                        ("browser", "from playwright.sync_api import sync_playwright as s; p=s().start(); "
@@ -238,6 +241,29 @@ def ensure_tools(python: str, run=subprocess.run) -> dict:
         except Exception as exc:
             report[name] = f"missing: {type(exc).__name__}"
     return report
+
+
+THREE = "0.186.1"           # three.js, MIT, the version tools/film_3d.py and bie/brain/scene3d.html were made with
+
+
+def ensure_three(folder: Path, run=subprocess.run) -> str:
+    """three.js for 3D scenes (``visual.scene3d``) in ``folder``/node_modules/three, installed once with npm: its folder,
+    or "missing: ..." (the planner is then told to plan no 3D scene)."""
+    package = folder / "node_modules" / "three" / "package.json"
+
+    def version():
+        try:
+            return json.loads(package.read_text(encoding="utf-8")).get("version")
+        except (OSError, ValueError):
+            return None
+    if version() != THREE:
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            run(["npm", "install", "--prefix", str(folder), "--no-audit", "--no-fund", "--save-exact", f"three@{THREE}"],
+                check=True, timeout=900, capture_output=True)
+        except Exception as exc:
+            return f"missing: {type(exc).__name__}: {str(exc)[:120]}"
+    return str(package.parent) if version() == THREE else "missing: three.js not installed"
 
 
 def lines_md(question: dict) -> str:
@@ -324,7 +350,7 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
     return target
 
 
-def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str, question_file: Path) -> Path:
+def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str, question_file: Path, three: str = "") -> Path:
     """The build spec for ``tools/film_build.py`` from the maker's files."""
     names = {}
     for p in pictures.get("pictures") or []:
@@ -339,7 +365,12 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             "placed": "placed.json" if (work / "placed.json").exists() else "", "cache": "cache", "python": python,
             "tweens": ["tween.json"] if (work / "tween.json").exists() else [], "trust": flips.get("trust") or [],
             "flips": {k: [f"pictures/{f}" for f in v] for k, v in (flips.get("lines") or {}).items()},
-            "english": "english.json" if (work / "english.json").exists() else "", "out": "built", "page": "film.html"}
+            "english": "english.json" if (work / "english.json").exists() else "", "out": "built", "page": "film.html",
+            "states": {sid: [names[n] for n in ns if n in names] for sid, ns in (pictures.get("states") or {}).items()
+                       if isinstance(ns, list) and all(n in names for n in ns)},
+            "depth": [sid for sid in pictures.get("depth") or [] if sid in shots]}
+    if three and not three.startswith("missing"):
+        spec["three"] = three
     target = work / "spec.json"
     target.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     return target
@@ -410,7 +441,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                      "from you (a test): plan from the script.")
         fill = dict(work=work, film=args.videos, title=(question.get("heading") or {}).get("title") or args.videos,
                     n=len(question.get("teacher_lines") or []), course=args.course or "", language=args.language or "Hinglish",
-                    python=sys.executable, max_pictures=MAX_PICTURES, max_redraw=MAX_REDRAW, hold=hold_note)
+                    python=sys.executable, max_pictures=MAX_PICTURES, max_redraw=MAX_REDRAW, hold=hold_note,
+                    no3d=("" if not str(summary["tools"].get("three") or "missing").startswith("missing") else
+                          " This machine cannot draw 3D scenes now: plan none (no visual.scene3d)."))
         session, usage = "", {"input_tokens": 0, "output_tokens": 0}
 
         def step(name: str, task: str):
@@ -470,7 +503,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             pictures_now = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
             if flips.get("lines") and python:
                 tween_pairs(flips, work / "pictures", work / "tween", python, run)
-            spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json")
+            spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json",
+                           three=str(summary["tools"].get("three") or ""))
             if build is None:
                 import film_build
                 built = film_build.build(spec)

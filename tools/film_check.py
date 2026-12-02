@@ -70,6 +70,16 @@ def picture_problems(pictures: dict, film: dict) -> list:
             out.append(f"shot {shot.get('id')}: no picture in pictures.json")
         elif name not in names:
             out.append(f"shot {shot.get('id')}: picture {name!r} is not in the list")
+    # the pictures of a shot's visual.steps, in order, and the photos with the 2.5D camera
+    steps_of = {s.get("id"): (s.get("visual") or {}).get("steps") or [] for s in film.get("shots") or []}
+    for sid, listed in (pictures.get("states") or {}).items():
+        if sid not in steps_of:
+            out.append(f"states {sid}: no such shot")
+        elif not isinstance(listed, list) or len(listed) != len(steps_of[sid]):
+            out.append(f"states {sid}: one picture for each of its {len(steps_of[sid])} visual.steps")
+        else:
+            out += [f"states {sid}: picture {n!r} is not in the list" for n in listed if n not in names]
+    out += [f"depth {sid}: no picture for this shot" for sid in pictures.get("depth") or [] if sid not in shots]
     return out
 
 

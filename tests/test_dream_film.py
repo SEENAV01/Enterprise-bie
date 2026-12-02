@@ -705,6 +705,39 @@ class FilmMaker(unittest.TestCase):
         layers, plates = film_build.kept_cut(saved, Path("/kept"), {"G10": "slope.png"}, skip={"G10"})
         self.assertEqual((layers, plates), ({}, {}))
 
+    def test_the_builder_gives_the_cutter_each_shots_state_pictures(self):
+        # the VM rehearsal of 2 December 2026: a maker's own film with the ball pushed up the slope (visual.steps and a
+        # part of state 1) reached the cutter without its state pictures, so "parts of state 1 not cut"
+        import film_build
+        import vm_studio
+        from unittest import mock
+        from PIL import Image
+        from bie.brain import studio_voice
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for name in ("slope", "push"):
+                Image.new("RGB", (64, 36), (90, 120, 60)).save(tmp / f"{name}.png")
+            film = {"shots": [{"id": "G10", "visual": {"type": "photo", "image_prompt": "a ball on a slope",
+                                                       "steps": ["gend akeli", "haath dhakelte"],
+                                                       "parts": [{"id": "gend", "name": "gend", "looks": "the ball",
+                                                                  "seen": "small", "acts": [{"at": 0, "do": "move"}]}]},
+                               "sentences": [{"roman": "Gend upar jaati hai.", "to_step": 1}]}]}
+            (tmp / "film.json").write_text(json.dumps(film))
+            (tmp / "placed.json").write_text(json.dumps({"G10": {"parts": {"gend": {"inside": [[50, 50]], "outside": [],
+                                                                                    "box": [40, 40, 60, 60]}}}}))
+            spec = {"film": "film.json", "pictures": {"G10": "slope.png"}, "states": {"G10": ["slope.png", "push.png"]},
+                    "placed": "placed.json", "cache": "cache", "out": "out", "page": "f.html"}
+            (tmp / "spec.json").write_text(json.dumps(spec))
+            seen = {}
+
+            def cutter(part_film, wanted, paths, folder, **kw):
+                seen.update(kw)
+                return {}, {}, {"wanted": 1, "cut": 0, "problems": []}
+            with mock.patch.object(vm_studio, "cut_parts", cutter), \
+                    mock.patch.object(studio_voice, "make", lambda *a, **k: (None, "test")):
+                film_build.build(tmp / "spec.json")
+            self.assertEqual(seen["states"], {"G10": [tmp / "slope.png", tmp / "push.png"]})
+
     def test_a_flip_book_holds_its_keys_and_plays_a_backwards_pair_backwards(self):
         import film_build
         uri = lambda path, width=960: str(path)

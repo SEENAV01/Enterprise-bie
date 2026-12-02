@@ -76,6 +76,16 @@ Job `cf1-claude-film-1163a` (11.6.3a, golden held back) failed after 68 minutes,
   - the tools are checked before Claude starts: no OpenCV or no browser stops the job in its first minute;
   - each step's tokens are split (fresh, cache read, cache write, output);
   - `film_build` fetches the voice files on a machine that lacks them.
+- **The hands rehearsed before the rerun** (this machine, real tools; Claude and Codex were stand-ins that handed over
+  three golden shots). The rehearsal used a linked venv like the VM's, the k2 run read from GitHub, and real grid
+  splitting, pair measures, FILM, cutting, Kokoro voice, building, playing, frames and publishing:
+  - 22.6 minutes, played whole, 108 frames, all 6 frame pairs clean (faces 10.5-23.4);
+  - two more gaps found and fixed:
+    - the builder never gave the cutter a shot's state pictures, so the golden ball push could not be cut in a
+      maker's own film; now 3 of 3 parts are cut and the hands push the ball;
+    - the VM maker could not ask for state pictures, the 2.5D camera or 3D scenes. Now `pictures.json` takes
+      `states` and `depth` (checked by `film_check`), and three.js 0.186.1 (MIT) is installed once with npm. If it
+      is missing, the planner is told to plan no 3D scene.
 - cf1's own work cannot be taken back (it was removed before this fix), so 11.6.3a runs again whole after the merge.
 
 ## The Claude maker's film stage (2 December 2026, PR #280 merged `665f8147`; IMPLEMENTED, first VM run above)
