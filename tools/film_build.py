@@ -154,7 +154,7 @@ def build(spec_path: Path) -> dict:
     vm_studio.apply_plates(vm_studio.patch_plates(film, plates, layers, out / "parts"), images, stepped)
 
     # 3 · voice and the people's side voices
-    voice, why = studio_voice.make(fetch=False)
+    voice, why = studio_voice.make()        # fetched once to $BIE_HOME/models/kokoro when missing (a new machine)
     audio, voices = {}, {}
     (cache / "voice").mkdir(parents=True, exist_ok=True)
     for shot in film["shots"]:

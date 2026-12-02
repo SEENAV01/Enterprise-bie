@@ -53,7 +53,32 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
-## The Claude maker's film stage (2 December 2026, branch `claude-film-stage`; IMPLEMENTED, not yet run on the VM)
+## The first VM run of the film stage, and its fix (2 December 2026, PR #280 merged `665f8147`; branch `film-stage-resume`)
+
+Job `cf1-claude-film-1163a` (11.6.3a, golden held back) failed after 68 minutes, `blindtest-results:runs/vm-cf1-claude-film-1163a-brain-studio`:
+- What worked on the VM, for the first time:
+  - the tools: OpenCV 4.10.0, torch 2.6.0 and the browser all "ok" in the voice environment;
+  - the plan: 15 shots for all 48 lines, 11 pictures (4 grids, 7 single), `film_check` 0;
+  - Codex drew all 11 pictures;
+  - the placement: 4 shots with moving parts, 9 lines of photo frames;
+  - one redraw (`dam2`, the water was already pouring before the pump ran), placed again.
+- Claude's usage, 3 steps, 190 turns: 18.4 M input tokens (cache reads counted in) and 0.2 M output. Its share of
+  Navin's plan is not measured.
+- The failure was at the build: `PermissionError: '/usr/.bie-parts-extras'`. The marker of the cutting tools'
+  install followed the venv's python link to `/usr/bin/python3`. The film tools' marker had the same fault (only
+  reported). The work folder was then removed with everything in it.
+- Fixed on the branch (seekh → BIE):
+  - `vm_studio.env_root`: the link is not followed, and a marker that cannot be written is reported, not raised;
+  - the maker's work (plan, form, pictures, placement, flip-books, reports) is published whatever happens, with
+    `made.json` (the finished steps and the pictures);
+  - job field `resume_from` (stage film only): a later run takes that work back and goes on from the first unfinished
+    step, so Claude and Codex are not spent again; a resumed step starts a new session told what was done;
+  - the tools are checked before Claude starts: no OpenCV or no browser stops the job in its first minute;
+  - each step's tokens are split (fresh, cache read, cache write, output);
+  - `film_build` fetches the voice files on a machine that lacks them.
+- cf1's own work cannot be taken back (it was removed before this fix), so 11.6.3a runs again whole after the merge.
+
+## The Claude maker's film stage (2 December 2026, PR #280 merged `665f8147`; IMPLEMENTED, first VM run above)
 
 Navin, 22:47: "yess for the claude film step and this golden namuna is passed now". This was his security yes to the
 plan: Claude is the brain, BIE's code the hands, Codex draws. For the brain, Claude's suggestion stands (reversible):

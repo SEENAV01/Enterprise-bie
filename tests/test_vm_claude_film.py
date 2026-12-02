@@ -174,5 +174,152 @@ class Stage(unittest.TestCase):
             self.assertIn("opencv", summary["tools"])
 
 
+class AfterCf1(unittest.TestCase):
+    """cf1 on 2 December 2026: the marker beside a venv's python went to /usr (the link was followed) and the film stopped
+    at the build after 63 minutes; the plan, the 11 pictures and the placement were thrown away with the work folder."""
+
+    def test_the_marker_goes_beside_the_venv_even_when_its_python_is_a_link(self):
+        import vm_studio
+        with tempfile.TemporaryDirectory() as tmp:
+            venv = Path(tmp) / "venv"
+            (venv / "bin").mkdir(parents=True)
+            python = venv / "bin" / "python"
+            python.symlink_to(sys.executable)                       # as in a real venv
+            self.assertEqual(vm_studio.env_root(str(python)), venv)
+            got = vm_studio.ensure_parts_extras(str(python), run=lambda cmd, **kw: None)
+            self.assertEqual(got, {"installed": True})
+            self.assertTrue((venv / ".bie-parts-extras").exists())
+            tools = vm_claude_film.ensure_tools(str(python), run=lambda cmd, **kw: SimpleNamespace(
+                returncode=0, stdout="ok\n", stderr=""))
+            self.assertNotIn("install_error", tools)
+            self.assertTrue((venv / ".bie-film-extras").exists())
+
+    def test_a_machine_that_cannot_build_stops_before_claude_starts(self):
+        self.assertTrue(vm_claude_film.not_ready({"opencv": "4.10.0", "browser": "missing: no chromium"}))
+        self.assertEqual(vm_claude_film.not_ready({"opencv": "4.10.0", "browser": "ok", "torch": "2.6"}), [])
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = self._run_dir(tmp)
+            claude = []
+
+            def fake_run(cmd, **kw):
+                claude.append(cmd) if cmd[0] == "claude" else None
+                if cmd[0] != "claude" and "playwright" in " ".join(map(str, cmd)) and "-c" in cmd:
+                    return SimpleNamespace(returncode=1, stdout="", stderr="Error: missing libnss3")
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            summary = vm_claude_film.run_film(self._args(tmp, run_dir), run=fake_run, binary="claude",
+                                              python=str(tmp / "venv" / "bin" / "python"))
+            self.assertEqual(claude, [])
+            self.assertIn("cannot build and play", summary["error"])
+
+    def _run_dir(self, tmp):
+        run_dir = tmp / "run"
+        run_dir.mkdir()
+        (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+        (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
+        return run_dir
+
+    def _args(self, tmp, run_dir, out="out", resume=""):
+        return argparse.Namespace(out=str(tmp / out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                  language="Hinglish", resume_from=resume)
+
+    def test_a_failed_build_publishes_the_makers_work_and_a_later_run_goes_on_from_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = self._run_dir(tmp)
+            (tmp / "venv" / "bin").mkdir(parents=True)
+            tasks = []
+
+            def fake_run(cmd, **kw):
+                if cmd[0] == "claude":
+                    task = cmd[2]
+                    tasks.append(cmd)
+                    work = Path(cmd[cmd.index("--add-dir") + 1])
+                    if "Step 1 of 3" in task:
+                        lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                        (work / "film.json").write_text(json.dumps({"shots": [{"id": "S1", "visual": {"type": "photo"},
+                                                                    "sentences": [{"roman": r} for r in lines]}]}))
+                        (work / "pictures.json").write_text(json.dumps(
+                            {"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}], "shots": {"S1": "lab-1"}}))
+                    elif "Step 2 of 3" in task:
+                        (work / "flips.json").write_text(json.dumps({"lines": {"S1|0": ["lab-1.png", "lab-2.png"]}}))
+                    elif "Step 3 of 3" in task:
+                        self.assertTrue((work / "pictures" / "lab-3.png").exists())        # taken back from the JPEGs
+                        (work / "review.md").write_text("line 1: fine")
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s9",
+                                                                            "usage": {"input_tokens": 3, "output_tokens": 2,
+                                                                                      "cache_read_input_tokens": 100}}),
+                                           stderr="")
+                if cmd[0] == "ffmpeg":
+                    from PIL import Image
+                    Image.new("RGB", (64, 36)).save(cmd[-1]) if cmd[-1].endswith(".jpg") else Path(cmd[-1]).write_bytes(b"m")
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+                if "film_tween.py" in " ".join(map(str, cmd)):
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({f"{cmd[4]}|{cmd[5]}": []}), stderr="")
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            def fake_draw(prompts, folder, **kw):
+                from PIL import Image, ImageDraw
+                (folder / "images").mkdir(parents=True, exist_ok=True)
+                for p in prompts["prompts"]:
+                    im = Image.new("RGB", (1672, 941), "white")
+                    d = ImageDraw.Draw(im)
+                    for box in ((0, 0, 833, 466), (841, 0, 1672, 466), (0, 474, 833, 941), (841, 474, 1672, 941)):
+                        d.rectangle(box, fill=(90, 120, 60))
+                    im.save(folder / "images" / f"{p['id']}.png")
+                return {"status": "ok"}
+
+            def broken_build(spec):
+                raise PermissionError("[Errno 13] Permission denied: '/usr/.bie-parts-extras'")
+
+            first = vm_claude_film.run_film(self._args(tmp, run_dir), run=fake_run, binary="claude", image_run=fake_draw,
+                                            build=broken_build, watch=None, python=str(tmp / "venv" / "bin" / "python"),
+                                            measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+            out = tmp / "out"
+            self.assertIn("PermissionError", first["error"])
+            made = json.loads((out / "made.json").read_text())
+            self.assertEqual(made["done"], ["plan", "pictures", "place"])
+            self.assertEqual(made["pictures"], ["lab-1", "lab-2", "lab-3", "lab-4"])
+            for name in ("film.json", "pictures.json", "flips.json", "pictures-report.json", "pictures/lab-4.jpg"):
+                self.assertTrue((out / name).exists(), name)
+            self.assertEqual(first["steps"][0]["split"]["cache_read_input_tokens"], 100)
+            self.assertEqual(first["usage"]["input_tokens"], 2 * 103)
+
+            tasks.clear()
+
+            def fine_build(spec):
+                page = spec.parent / "built" / "film.html"
+                page.parent.mkdir(exist_ok=True)
+                page.write_text("<html>")
+                return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+            def fake_watch(page, folder):
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "film.mp4").write_bytes(b"mp4")
+                return {"problems": [], "lines": [{"n": 1, "start": 0.0, "end": 2.0, "moving": 80}]}
+
+            def no_draw(prompts, folder, **kw):
+                raise AssertionError("pictures drawn again")
+
+            second = vm_claude_film.run_film(self._args(tmp, run_dir, out="out2", resume=str(out)), run=fake_run,
+                                             binary="claude", image_run=no_draw, build=fine_build, watch=fake_watch,
+                                             python=str(tmp / "venv" / "bin" / "python"),
+                                             measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+            self.assertIsNone(second["error"], second)
+            self.assertEqual(second["resumed"]["done"], ["plan", "pictures", "place"])
+            self.assertEqual([s["step"] for s in second["steps"]], ["review"])               # no plan, no placing again
+            self.assertNotIn("--resume", tasks[0])                                         # a new session ...
+            self.assertIn("bie-scene-planner skill", tasks[0][2])                          # ... told what was done
+            self.assertTrue((tmp / "out2" / "film.mp4").exists())
+
+    def test_resume_from_is_a_film_jobs_field_only(self):
+        out = codex_vm.validate(job(resume_from="https://example.org/failed"))
+        cmd = codex_vm.argv(out, Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[cmd.index("--resume-from") + 1], "https://example.org/failed")
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(job(stage="script", resume_from="https://example.org/failed"))
+
+
 if __name__ == "__main__":
     unittest.main()
