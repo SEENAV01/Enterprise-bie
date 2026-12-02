@@ -70,16 +70,18 @@ VISUALS = ("photo", "cutaway", "diagram")
 # krne ka pakde ka chipakne ka effect": squeeze (pressed, it gives), suck (its opening pulls a molecule in), grab (it closes
 # on a molecule and holds it); Navin, 24 November 2026, on r3: "proton pump jeeta jaagta ... aisa lage jaise proton ko
 # pakadke lumen mein chhod rha ho": carry (it grips a molecule on its near side and lets it go on the far side, at toward)
-DOES = ("push", "try", "back", "nod", "shake", "turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "grab", "carry", "stick", "leave", "arrive",
+DOES = ("push", "try", "back", "nod", "shake", "swing", "turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "grab", "carry", "stick", "leave", "arrive",
         "glow", "stretch", "go")
-TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", "stretch", "go", "push", "try")   # acts that need a point: where it closes,
+TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", "stretch", "go", "push", "try", "swing")   # acts that need a point: where it closes,
 #                                                                                   pulls, lets go or goes
 SEEN = ("side", "front", "")   # how a part that turns is seen (job p4, 1 December 2026: the CF0 ring and the stalk, seen from
 #                               the side, were turned in the picture's plane because the turn was guessed from their pixels)
 RIDES = ("spin", "suck", "grab", "carry")   # acts that take a molecule: riding on a spinning part, pulled in, held, carried
-UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive", "go", "push", "try", "nod", "shake")   # acts that uncover what lay under the part (a plate)
+UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive", "go", "push", "try", "nod", "shake", "swing")   # acts that uncover what lay under the part (a plate)
 MAX_PARTS = 6                 # parts cut from one picture
 MAX_ACTS = 3                  # acts in one sentence: one thing at a time
+CROWD_ACTS = ("nod", "shake", "swing")   # people in a picture reacting together (Navin, 2 December 2026: the hall shakes its
+#                                    heads, the stage claps): one reaction of many people counts as one thing
 PICTURE_PINS = 8              # different pins on one picture (6 until Navin, 24 November 2026: "labelling bahut kam")
 ZOOM_MAX = 2.2
 I = {"type": "integer"}
@@ -91,7 +93,9 @@ CORNERS = ("", "top-left", "top-right", "bottom-left", "bottom-right")
 # big moving words for a new term, simple sketches on the picture (a thought, a staircase, a height), a corner board of
 # the film's open questions, sounds besides the voice, soft music by mood and the ways a shot comes in
 WORD_DOES = ("show", "split", "fly", "join", "count", "gone")
-SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text", "lens")
+SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text", "lens", "bubble", "shake", "sparkle",
+                "burst")
+VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
 SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk")
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
@@ -177,6 +181,7 @@ SENTENCE = _obj({
     "unsketch": _arr(_obj({"id": S, "how": {"type": "string", "enum": list(UNSKETCH)}, "on": S})),
     "board": _obj({"add": _arr(S), "lit": S}),
     "sounds": _arr(_obj({"kind": {"type": "string", "enum": list(SOUNDS)}, "on": S})),
+    "voices": _arr(_obj({"text": S, "who": {"type": "string", "enum": list(VOICE_WHO)}, "on": S})),
 })
 SCHEMA = _obj({
     "title": S, "look": S,
@@ -465,7 +470,14 @@ with a process written inside a box instead of happening on screen):
   or wrong), "ink", "red", "gold", "chalk"; items with one id are one drawing. unsketch takes a drawing away on a later
   line of its shot ("shatter": a wrong idea breaks like glass on the line that says it is wrong; "fade"). board keeps
   the film's open questions in a corner through the whole film: add them on the line that raises them; lit names the
-  one the line now answers or points to. sounds are what the learner hears besides the voice (kind, on); flowing water,
+  one the line now answers or points to. A story's people come alive in their own picture (Navin, 2 December 2026: like
+  the dam, the people in a 2D picture move): cut a person's head, or an arm with what it holds, as a part; shake or nod
+  heads (several people reacting together count as one act), swing an arm about its shoulder (toward = the shoulder,
+  turns = how far it lifts, in degrees); a sketch of kind bubble is a speech bubble (points: the speaker's mouth, then
+  the bubble's middle; text: a few words), shake draws motion lines beside a moving head, sparkle twinkles on a
+  shining thing, burst marks a clap or a sudden thing; voices are words people in the story say aloud in their own
+  voice (text, who: man, man2, woman or woman2, on), short, beside the teacher's line, never instead of it.
+  sounds are what the learner hears besides the voice (kind, on); flowing water,
   a turning wheel, a meeting of molecules, a shattering sketch and big words have their own sound by themselves. A
   shot's mood sets its soft music. enter is how the shot comes in: "from_line" (the new picture opens out of a thin line
   at enter_at.y: a line drawn in a thought becoming the real membrane), "zoom_out" (the old picture shrinks into
@@ -1629,8 +1641,10 @@ def parts_problems(film: dict) -> list:
         for k, sentence in enumerate(sentences, 1):
             where = f"{sid} sentence {k}"
             acts = sentence.get("acts") or []
-            if len(acts) > MAX_ACTS:
-                out.append(f"{where}: {len(acts)} acts in one sentence; at most {MAX_ACTS}, one thing at a time")
+            crowd = [a for a in acts if a.get("do") in CROWD_ACTS]
+            if len(acts) - len(crowd) + (1 if crowd else 0) > MAX_ACTS or len(crowd) > MAX_PARTS:
+                out.append(f"{where}: {len(acts)} acts in one sentence; at most {MAX_ACTS}, one thing at a time (people "
+                           f"nodding, shaking or swinging together count as one, up to {MAX_PARTS})")
             spoken = _spoken_words(f"{sentence.get('roman') or ''} {sentence.get('voice') or ''}")
             for act in acts:
                 pid, do = act.get("part"), act.get("do")
@@ -1646,9 +1660,11 @@ def parts_problems(film: dict) -> list:
                 if do not in TOWARD and toward:
                     out.append(f"{where}: {do} on {pid!r} takes no toward; write []")
                 turns = act.get("turns") or 0
+                if do == "swing" and not (isinstance(turns, (int, float)) and 5 <= abs(turns) <= 90):
+                    out.append(f"{where}: swing on {pid!r} needs turns in degrees, 5 to 90 (how far the arm lifts)")
                 if do == "turn" and not (isinstance(turns, (int, float)) and 5 <= abs(turns) <= 360):
                     out.append(f"{where}: turn on {pid!r} needs turns in degrees, 5 to 360 either way (-120 for one step)")
-                if do != "turn" and turns:
+                if do not in ("turn", "swing") and turns:
                     out.append(f"{where}: {do} on {pid!r} takes turns 0")
                 if do in ("suck", "grab", "carry") and not act.get("rider"):
                     what = {"suck": "pulls in", "grab": "holds", "carry": "carries across"}[do]
@@ -2586,7 +2602,7 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
                 parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
                 sounds: dict | None = None, depths: dict | None = None, tweens: dict | None = None,
-                clips: dict | None = None) -> dict:
+                clips: dict | None = None, voices: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
@@ -2661,9 +2677,15 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
             seconds = sentences[-1]["dur"]
-            for field in ("words", "sketch", "unsketch", "sounds"):
+            for field in ("words", "sketch", "unsketch", "sounds", "voices"):
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
+            if sentences[-1].get("voices"):          # a person in the story says a word aloud, in their own voice
+                sentences[-1]["voices"] = [dict(v, audio=(voices or {}).get((shot.get("id"), k, i), {}).get("uri", ""))
+                                           for i, v in enumerate(sentences[-1]["voices"])]
+                sentences[-1]["voices"] = [v for v in sentences[-1]["voices"] if v["audio"]]
+                if not sentences[-1]["voices"]:
+                    del sentences[-1]["voices"]
             made = (clips or {}).get((shot.get("id"), k))           # a 3D clip of this line (tools/film_3d.py)
             if made and made.get("frames"):
                 sentences[-1]["clip"] = {"frames": list(made["frames"]), "fps": made.get("fps", 12),
@@ -3382,7 +3404,9 @@ def dream_problems(film: dict) -> list:
                                f"{', '.join(SKETCH_STYLES)}")
                 if not str(item.get("id") or "").strip():
                     out.append(f"{where}: a sketch needs an id")
-                need = {"line": 2, "steps": 2, "arrow": 2, "measure": 2, "cloud": 2, "lens": 2}.get(kind, 1)
+                need = {"line": 2, "steps": 2, "arrow": 2, "measure": 2, "cloud": 2, "lens": 2, "bubble": 2}.get(kind, 1)
+                if kind == "bubble" and not (0 < len(str(item.get("text") or "").split()) <= 7):
+                    out.append(f"{where}: a speech bubble says a few words (1 to 7) in its text")
                 if len(points) < need or any(len(q) != 2 or not all(inside(v) for v in q) for q in points):
                     out.append(f"{where}: sketch {item.get('id')!r} ({kind}) needs {need}+ points inside the picture")
                 if kind == "text" and not str(item.get("text") or "").strip():
@@ -3396,6 +3420,9 @@ def dream_problems(film: dict) -> list:
             for sound in sentence.get("sounds") or []:
                 if sound.get("kind") not in SOUNDS:
                     out.append(f"{where}: a sound is one of {', '.join(SOUNDS)}")
+            for said in sentence.get("voices") or []:
+                if said.get("who") not in VOICE_WHO or not (0 < len(str(said.get("text") or "").split()) <= 6):
+                    out.append(f"{where}: a voice is who ({', '.join(VOICE_WHO)}) saying a few words (1 to 6)")
             for key in ("moves", "reacts"):
                 for m in sentence.get(key) or []:
                     size = m.get("size") or 0

@@ -527,6 +527,22 @@ class Voice:
         return samples, rate
 
 
+SIDE_VOICES = {"man": "hm_omega", "man2": "hm_psi", "woman": "hf_beta", "woman2": "hf_alpha"}   # Kokoro's Hindi voices
+_SIDE = {}
+
+
+def side_say(text: str, who: str, *, fetch: bool = False, path: Path | None = None) -> dict:
+    """A few words said aloud by a person in a story ("Nahi!", "Bravo!"), in one of Kokoro's Hindi voices, a little
+    faster than the teacher; {"uri", "dur"} like ``Voice.say`` (Navin, 2 December 2026: sounds and dialogue that make a
+    2D story lively)."""
+    if "engine" not in _SIDE:
+        _SIDE["engine"] = KokoroEngine("hi", "female", fetch=fetch, path=path)
+    engine = _SIDE["engine"]
+    engine.voice = SIDE_VOICES[who]
+    samples, rate = engine.speak(text, 1.08)
+    return clip(samples, rate)
+
+
 def clip(samples, rate: int) -> dict:
     """{"uri": data URI (mp3 when ffmpeg is here, else wav), "dur": seconds} for the film player."""
     wav = wav_bytes(samples, rate)

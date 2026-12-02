@@ -3887,3 +3887,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   dots from bone names), and added moves piled up on a still pose.
 - **Measured:** 75 lines in 7:42 played whole, 0 screen problems, voice in step with the pictures (it ran 3.3 s
   ahead before the watcher's fix); 548 tests pass. Navin's verdict decides which way the story is told from now on.
+
+## Entry · the people in a model picture move like the dam's turbine (2 December 2026)
+
+- **Taught (Navin, 15:55-16:47):** of the four ways, the photo story (1) and the dam-like model (4) are right; a
+  cartoon, a model that turns into a cartoon and 3D figurines all miss. The people in a 2D picture should move the way
+  the dam's turbine did. Sounds, speech bubbles and the people's own voices make a story lively.
+- **Changed in BIE (IMPLEMENTED):** crowd reactions (heads shaking or nodding together), the arm `swing`, the sketch
+  kinds `bubble`, `shake`, `sparkle` and `burst`, side `voices` in Kokoro's Hindi voices, and a magenta sync flash in
+  the watcher.
+- **Measured:** the hall's 6 heads cut cleanly and shake well. Small side-on heads (Mitchell, the stage audience) cut
+  half see-through and stay still. The voice ran 2.7 s ahead in the test MP4 before the flash fix. 556 tests pass.
+
