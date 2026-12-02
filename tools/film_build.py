@@ -1,0 +1,199 @@
+"""Build a film page from a director's film form and a build spec, the way Navin's passed films of 2 December 2026 were
+built (the dam the way of round two, "10 mein se 10"; the scientists' story as the blend of ways 1 and 4, "achha bana
+hai blend"). Before this, each film had its own build script in a scratch folder; this one tool does the same steps for
+any film, so a film is made the same way by any maker (Claude here, the VM Claude, Codex):
+
+1. the pictures (one per shot, rule D8: a shot that names ``same_as`` reuses that picture) and any state pictures;
+2. the cut parts (``vm_studio.cut_parts``, SAM + LaMa), made once and kept by a key of the placement and the pictures,
+   or taken from earlier cuts (``parts_kept``);
+3. the voice (Kokoro through ``studio_voice``, cached per line) and the people's side voices (``side_say``), which the
+   player plays after the teacher's line;
+4. flip-books of photo frames through FILM's in-between frames, every pair measured again here (``film_tween.checked``:
+   a pair too far apart is a cut, never a melt; Navin, 2 December 2026, 19:29);
+5. depth maps for the 2.5D camera on the photos named in ``depth``;
+6. the English under the film (rule F-1), the player page (``studio_film.player_data``), and a report with BIE's checks.
+
+Then ``tools/film_watch.py PAGE OUT`` plays the film whole, checks it and makes the MP4.
+
+Usage: python tools/film_build.py SPEC.json  (paths in the spec are relative to the spec's folder)
+
+The spec: {"film": "film.json", "question": "q.json", "chapter": "chapter.txt", "subject": "NEET + Class 11 Biology
+(NCERT)", "pictures": {"G1": "img/membrane.png", ...}, "states": {"G10": ["a.png", "b.png"]}, "placed": "placed.json",
+"parts_kept": ["cache/parts/<key>", ...], "cache": "cache", "tweens": ["tween_lab.json", ...], "trust": ["a|b"],
+"flips": {"P11|0": ["img/lab-1.png", ...]}, "depth": ["G9"], "english": "en.json", "out": "out", "page": "film.html"}
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+
+
+def _p(base: Path, value) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else base / path
+
+
+def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12) -> dict:
+    """The key frames in turn with the in-between frames from each to the next (a pair backwards plays its frames
+    backwards: a head that turns and turns back), the first and last key held longest, so the whole lasts the line."""
+    frames, index, order = [], {}, []
+
+    def at(path):
+        if str(path) not in index:
+            index[str(path)] = len(frames)
+            frames.append(uri(Path(path), 960))
+        return index[str(path)]
+
+    def mid(a, b):
+        a, b = Path(a).stem, Path(b).stem
+        return between.get((a, b)) or list(reversed(between.get((b, a)) or []))
+    moving = sum(len(mid(a, b)) for a, b in zip(keys, keys[1:]))
+    hold = max(2, round((dur * fps - moving) / max(1, len(keys))))
+    for i, key in enumerate(keys):
+        order += [at(key)] * (hold if i in (0, len(keys) - 1) else max(2, hold // 2))
+        if i + 1 < len(keys):
+            order += [at(f) for f in mid(key, keys[i + 1])]
+    return {"frames": frames, "order": order, "fps": fps, "overlay": False}
+
+
+def build(spec_path: Path) -> dict:
+    import film_tween
+    import vm_studio
+    from bie.brain import studio, studio_film, studio_voice, uchharan
+    base = spec_path.resolve().parent
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    out = _p(base, spec.get("out") or "out")
+    out.mkdir(parents=True, exist_ok=True)
+    film = json.loads(_p(base, spec["film"]).read_text(encoding="utf-8"))
+    question = json.loads(_p(base, spec["question"]).read_text(encoding="utf-8")) if spec.get("question") else {}
+    question["chapter_terms"] = frozenset(question.get("chapter_terms") or [])
+    chapter = _p(base, spec["chapter"]).read_text(encoding="utf-8") if spec.get("chapter") else ""
+    cache = _p(base, spec.get("cache") or "cache")
+
+    # 1 · pictures
+    pictures = {sid: _p(base, p) for sid, p in (spec.get("pictures") or {}).items()}
+    states = {sid: [_p(base, p) for p in ps] for sid, ps in (spec.get("states") or {}).items()}
+    paths, images = {}, {}
+    for shot in film["shots"]:
+        sid, same = shot["id"], (shot["visual"].get("same_as") or "").strip()
+        if same and same in paths:
+            paths[sid] = paths[same]
+            if shot["visual"].get("turn") == 90:
+                paths[sid] = vm_studio.turned_picture(paths[same], out / f"{sid}-turned.png")
+        elif sid in pictures and pictures[sid].exists():
+            paths[sid] = pictures[sid]
+        else:
+            continue                                   # a missing picture: studio_film.missing_pictures names it
+        images[sid] = vm_studio.image_uri(paths[sid])
+    stepped = {sid: [vm_studio.image_uri(p) for p in ps] for sid, ps in states.items()}
+
+    # 2 · cut parts: kept cuts first, then the film's own placement cut once and kept
+    layers, plates, cut = {}, {}, {"wanted": 0, "cut": 0, "problems": []}
+
+    def take(folder: Path):
+        saved = json.loads((folder / "cut.json").read_text(encoding="utf-8"))
+        for sid, layer in saved["layers"].items():
+            if sid in paths and sid not in layers:
+                layers[sid] = layer
+                if sid in saved["plates"]:
+                    plates[sid] = folder / saved["plates"][sid]
+        for k in ("wanted", "cut"):
+            cut[k] += saved["report"].get(k) or 0
+        cut["problems"] += saved["report"].get("problems") or []
+    for folder in spec.get("parts_kept") or []:
+        take(_p(base, folder))
+    if spec.get("placed"):
+        placed = json.loads(_p(base, spec["placed"]).read_text(encoding="utf-8"))
+        wanted = {sid: v for sid, v in placed.items() if sid in paths and sid not in layers}
+        if wanted:
+            key = hashlib.sha1(json.dumps([wanted, {s: hashlib.sha1(paths[s].read_bytes()).hexdigest() for s in wanted}],
+                                          sort_keys=True).encode()).hexdigest()[:16]
+            kept = cache / "parts" / key
+            if not (kept / "cut.json").exists():
+                part_film = {"shots": [s for s in film["shots"] if s["id"] in wanted]}
+                got_layers, got_plates, report = vm_studio.cut_parts(part_film, wanted, paths, out / "parts",
+                                                                     python=spec.get("python") or None,
+                                                                     extras=lambda py: {"installed": False})
+                kept.mkdir(parents=True, exist_ok=True)
+                names = {}
+                for sid, path in got_plates.items():
+                    names[sid] = f"plate-{sid}{Path(path).suffix}"
+                    shutil.copy(path, kept / names[sid])
+                (kept / "cut.json").write_text(json.dumps({"layers": got_layers, "report": report, "plates": names}),
+                                               encoding="utf-8")
+            take(kept)
+    vm_studio.apply_plates(vm_studio.patch_plates(film, plates, layers, out / "parts"), images, stepped)
+
+    # 3 · voice and the people's side voices
+    voice, why = studio_voice.make(fetch=False)
+    audio, voices = {}, {}
+    (cache / "voice").mkdir(parents=True, exist_ok=True)
+    for shot in film["shots"]:
+        for k, sentence in enumerate(shot["sentences"]):
+            if voice:
+                said = uchharan.respell(sentence.get("voice") or sentence["roman"], {})
+                clip = cache / "voice" / (hashlib.sha1((studio_voice.name() + "|" + said).encode()).hexdigest()[:20] + ".json")
+                if clip.exists():
+                    audio[(shot["id"], k)] = json.loads(clip.read_text(encoding="utf-8"))
+                else:
+                    audio[(shot["id"], k)] = voice.say(said)
+                    clip.write_text(json.dumps(audio[(shot["id"], k)]), encoding="utf-8")
+            for i, v in enumerate(sentence.get("voices") or []):
+                voices[(shot["id"], k, i)] = studio_voice.side_say(v["text"], v["who"])
+    seconds = {(sh["id"], k): float((audio.get((sh["id"], k)) or {}).get("dur") or 4.0)
+               for sh in film["shots"] for k in range(len(sh["sentences"]))}
+
+    # 4 · flip-books, every pair of frames measured again
+    trust = tuple(spec.get("trust") or ())
+    jumps, between = {}, {}
+    for name in spec.get("tweens") or []:
+        kept_frames, report = film_tween.checked(json.loads(_p(base, name).read_text(encoding="utf-8")), base=base,
+                                                 trusted=trust)
+        jumps.update(report)
+        for key, files in kept_frames.items():
+            a, b = (Path(x).stem for x in key.split("|"))
+            between[(a, b)] = [_p(base, f) if _p(base, f).exists() else ROOT / f for f in files]
+    clips = {}
+    for key, frames in (spec.get("flips") or {}).items():
+        sid, k = key.split("|")[0], int(key.split("|")[1])
+        if (sid, k) in seconds:
+            clips[(sid, k)] = flipbook([_p(base, f) for f in frames], between, seconds[(sid, k)], vm_studio.image_uri)
+
+    # 5 · depth for the 2.5D camera
+    depths = {}
+    if spec.get("depth"):
+        depths = vm_studio.depth_maps({sid: paths[sid] for sid in spec["depth"] if sid in paths},
+                                      {sid: ps for sid, ps in states.items() if sid in spec["depth"]}, out / "depth",
+                                      python=spec.get("python") or "")
+
+    # 6 · English, the page, the report
+    english_by = json.loads(_p(base, spec["english"]).read_text(encoding="utf-8")) if spec.get("english") else {}
+    english = {(sh["id"], k): english_by.get(f"{sh['id']}|{k}") or english_by.get(s["roman"]) or ""
+               for sh in film["shots"] for k, s in enumerate(sh["sentences"])}
+    data = studio_film.player_data(film, images=images, audio=audio, chapter=chapter, question=question,
+                                   tint=studio.subject_tint(spec.get("subject") or ""), parts=layers, steps=stepped,
+                                   english=english, sounds=vm_studio.film_sounds(), depths=depths, voices=voices,
+                                   clips=clips)
+    page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
+    page_path = out / (spec.get("page") or "film.html")
+    page_path.write_text(page, encoding="utf-8")
+    report = {"page": str(page_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
+              "problems": studio_film.problems(film, question), "dream_problems": studio_film.dream_problems(film),
+              "missing": studio_film.missing_pictures(film, images), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
+              "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
+              "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
+              "minutes": round(sum(s["dur"] for sh in data["shots"] for s in sh["sentences"]) / 60, 1),
+              "page_mb": round(len(page) / 1e6, 1)}
+    (out / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
+if __name__ == "__main__":
+    result = build(Path(sys.argv[1]))
+    print(json.dumps({k: v for k, v in result.items() if k != "jumps"}, ensure_ascii=False, indent=1))

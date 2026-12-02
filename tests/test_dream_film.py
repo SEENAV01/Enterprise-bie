@@ -542,3 +542,142 @@ class LivelyPeople(unittest.TestCase):
                                                              "text": "", "style": "ink", "on": ""}])])
         self.assertEqual((still[1]["x"], still[1]["scale"]), (79.0, 1.3))
 
+
+class Blend(unittest.TestCase):
+    """Navin, 2 December 2026, 18:28: ways 1 and 4 together; FILM's melting caught before it is seen (his yes, 16:06)."""
+
+    def test_the_jump_check_tells_close_frames_from_far_ones(self):
+        import importlib.util
+        import film_tween
+        text = (ROOT / "tools" / "film_tween.py").read_text(encoding="utf-8")
+        self.assertIn('"how": "cut"', text)
+        self.assertIn("trusted", text)
+        if importlib.util.find_spec("cv2") is None:
+            # a machine without OpenCV (the canonical gate's): the measure fails loudly, never lets a pair through
+            with self.assertRaises(ImportError):
+                film_tween.jump("a.png", "b.png")
+            return
+        import numpy as np
+        from PIL import Image
+        rng = np.random.default_rng(3)
+        base = (rng.random((270, 480)) * 255).astype("uint8")
+        base = np.asarray(Image.fromarray(base).resize((120, 68)).resize((480, 270)))   # smooth texture
+        with tempfile.TemporaryDirectory() as tmp:
+            a, near, far = Path(tmp) / "a.png", Path(tmp) / "near.png", Path(tmp) / "far.png"
+            Image.fromarray(base).convert("RGB").save(a)
+            Image.fromarray(np.roll(base, 3, axis=1)).convert("RGB").save(near)               # the same, moved a little
+            Image.fromarray(255 - base).convert("RGB").save(far)                             # something else
+            self.assertLess(film_tween.jump(a, near), film_tween.SMOOTH_MAX)
+            self.assertGreater(film_tween.jump(a, far), film_tween.SMOOTH_MAX)
+
+    def test_frames_made_earlier_are_measured_again_when_the_film_is_built(self):
+        # Navin, 19:29: line 17's hall frames were made before the check and used again unmeasured (they scored 13)
+        from unittest import mock
+        import film_tween
+        far_apart = lambda a, b: 13.0 if "far" in str(b) else 4.9                  # the measure itself: the test above
+        made = {"a.png|near.png": ["a__near-01.webp"], "a.png|far.png": ["a__far-01.webp", "a__far-02.webp"]}
+        with mock.patch.object(film_tween, "jump", side_effect=far_apart) as measured:
+            kept, report = film_tween.checked(made, base=Path("/frames"))
+            self.assertEqual(measured.call_count, 2)                               # every pair measured again
+            self.assertEqual(Path(measured.call_args_list[0].args[0]), Path("/frames/a.png"))
+            self.assertEqual(kept["a.png|near.png"], ["a__near-01.webp"])
+            self.assertEqual(kept["a.png|far.png"], [])                       # far apart: a cut, the old frames dropped
+            self.assertEqual(report["a|far"], {"jump": 13.0, "how": "cut"})
+            self.assertEqual(report["a|near"]["how"], "film")
+            kept, report = film_tween.checked(made, base=Path("/frames"), trusted=("a|far",))
+            self.assertEqual(len(kept["a.png|far.png"]), 2)                   # watched and passed
+
+    def test_a_story_told_beat_by_beat_in_asides_does_not_count_against_the_shot_limit(self):
+        # 48 lines may have 16 shots (three lines a shot); the scientists' story takes a picture for each of its lines
+        main = [shot(f"G{i}", [sentence()] * 3) for i in range(1, 11)]                       # 30 lines in 10 shots
+        story = [shot(f"S{i}", [sentence()], aside=True) for i in range(1, 9)]               # 8 beats, a line each
+        tail = [shot("G11", [sentence()] * 10)]
+        film = {"shots": main[:1] + story + main[1:] + tail}
+        question = {"script_lines": ["x"] * 48}
+        self.assertFalse([p for p in studio_film.problems(film, question) if "shots; this" in p])
+        for s in story:                                                                       # the same, not asides
+            s["aside"] = False
+        self.assertTrue([p for p in studio_film.problems(film, question) if "shots; this" in p])
+
+    def test_inside_a_story_one_aside_may_dive_into_the_next(self):
+        a = shot("P11", [sentence("Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.")], aside=True)
+        b = shot("G12", [sentence("Woh saalon tak aise molecule ko dhoondhte rahe.")], aside=True)
+        b["dive"] = {"x": 50, "y": 10}
+        film = {"shots": [shot("G1", [sentence()]), a, b]}
+        found = " | ".join(studio_film.problems(film, {}))
+        self.assertNotIn("G12: an aside cuts in", found)
+        b["aside"] = False
+        self.assertIn("G12: after an aside the film cuts back", " | ".join(studio_film.problems(film, {})))
+
+
+
+class FilmMaker(unittest.TestCase):
+    """Navin, 2 December 2026, 19:44: "skill bna do ... mai just yeh chahta hun ki skill se vm wala claude wahi aa jaaye
+    jahan ab tum khade ho". The scene planner's skill and the one build tool any maker uses."""
+
+    SKILL = ROOT / ".claude" / "skills" / "bie-scene-planner"
+
+    def test_the_skill_names_itself_and_every_file_it_points_to_exists(self):
+        import re
+        text = (self.SKILL / "SKILL.md").read_text(encoding="utf-8")
+        head = re.match(r"---\nname: (.+)\ndescription: (.+)\n---\n", text)
+        self.assertIsNotNone(head)
+        self.assertEqual(head.group(1), "bie-scene-planner")
+        self.assertIn("film", head.group(2))
+        for name in set(re.findall(r"`references/([\w./-]+)`", text)):
+            self.assertTrue((self.SKILL / "references" / name).exists(), name)
+        for path in ("tools/film_build.py", "tools/film_watch.py", "bie/brain/studio_film.py", "docs/roadmap/NIYAM.md",
+                     "CLAUDE.md", "docs/roadmap/STATUS.md"):
+            self.assertIn(path, text)
+            self.assertTrue((ROOT / path).exists(), path)
+
+    def test_the_skill_keeps_his_verdicts_and_what_he_rejected(self):
+        words = " ".join((self.SKILL / "references" / "film-verdicts.md").read_text(encoding="utf-8").split())
+        for said in ("tareeka 1 aur tareeka 4 hi shi hai", "haan yeh ab perfect hai", "haan kahani jamti hai",
+                     "achha bana hai blend", "Koi sa bhi achha ni laga", "10 mein se 10"):
+            self.assertIn(said, words)
+        skill = " ".join((self.SKILL / "SKILL.md").read_text(encoding="utf-8").split())
+        self.assertIn("after the teacher's line, never over her voice", skill)
+        self.assertIn("Claude's demo, not BIE output", skill)
+        tried = (self.SKILL / "references" / "kya-try-kiya.md").read_text(encoding="utf-8")
+        self.assertIn("not golden", tried)
+
+    def test_the_example_film_passes_bies_checks_and_is_marked_not_golden(self):
+        folder = self.SKILL / "references" / "namuna-11.6.3a"
+        self.assertIn("Not golden", (folder / "README.md").read_text(encoding="utf-8"))
+        film = json.loads((folder / "film.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(len(s["sentences"]) for s in film["shots"]), 48)
+        self.assertEqual(studio_film.dream_problems(film), [])
+        self.assertFalse([p for p in studio_film.problems(film, {"script_lines": ["x"] * 48}) if "shots; this" in p])
+
+    def test_a_grid_of_story_frames_splits_at_its_white_gutters(self):
+        import numpy as np
+        from PIL import Image
+        import grid_split
+        grid = np.full((941, 1672, 3), 255, dtype="uint8")
+        colours = [(200, 30, 30), (30, 200, 30), (30, 30, 200), (200, 200, 30)]
+        boxes = [(0, 0, 833, 466), (841, 0, 1672, 466), (0, 474, 833, 941), (841, 474, 1672, 941)]
+        for (x0, y0, x1, y1), c in zip(boxes, colours):
+            grid[y0:y1, x0:x1] = c
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.fromarray(grid).save(Path(tmp) / "d-hall.png")
+            files = grid_split.split(Path(tmp) / "d-hall.png")
+            self.assertEqual([f.name for f in files], ["hall-1.png", "hall-2.png", "hall-3.png", "hall-4.png"])
+            for f, c in zip(files, colours):
+                panel = Image.open(f)
+                self.assertEqual(panel.size, (1280, 720))
+                self.assertEqual(panel.getpixel((640, 360)), c)                    # no white gutter left inside
+                self.assertEqual(panel.getpixel((2, 2)), c)
+
+    def test_a_flip_book_holds_its_keys_and_plays_a_backwards_pair_backwards(self):
+        import film_build
+        uri = lambda path, width=960: str(path)
+        between = {("a", "b"): ["ab1", "ab2"]}
+        clip = film_build.flipbook([Path("a.png"), Path("b.png"), Path("a.png")], between, 2.0, uri, fps=12)
+        frames = [clip["frames"][i] for i in clip["order"]]
+        self.assertEqual(frames[0], "a.png")
+        self.assertIn("ab1", frames)
+        first_back = frames.index("b.png") + frames.count("b.png")
+        self.assertEqual(frames[first_back:first_back + 2], ["ab2", "ab1"])   # b back to a: the frames reversed
+        self.assertGreaterEqual(len(clip["order"]), 20)                        # about the line's length at 12 a second
+        self.assertEqual(len(clip["frames"]), 4)                               # each picture once

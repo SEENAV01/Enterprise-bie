@@ -51,7 +51,78 @@ puppets, a model turning into a cartoon and 3D figurines were tried first and he
     (node).
 Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 played whole: 3 lines, 0 screen
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
-Sent to Navin; his verdict decides the next round (ways 1 and 4 together).
+Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
+
+## The full film of 11.6.3a and the scene planner's skill (2 December 2026, branch `dream-film-6`; IMPLEMENTED)
+
+Navin, 19:44: "line 17 ki melting jo poori 48 lines wali full video banao usme sudhar lena"; "skill bna do par mujhse
+kuchh mat maangna ... mai just yeh chahta hun ki skill se vm wala claude ki wahi aa jaaye jahan ab tum khade ho"; the
+golden namuna is the full film he passes, and the demos teach as records.
+- **The full film** (Claude's demo, not BIE output), with 48 lines in 5:27:
+  - lines 1-10 and 20-48 as round four told them;
+  - the blend for the story (lines 11-19);
+  - line 17 on new close frames of the doubting hall from job dream-img8 (₹0; only heads move a little). Its pairs
+    score 4.9-5.7, where the old ones scored 13.
+- **Every pair measured again at build** (`film_tween.checked`): line 17's old frames had been made before the check
+  and were used again unmeasured. Navin saw the melting there.
+- **One build tool** (`tools/film_build.py SPEC.json`) replaces the scratch build scripts. It handles:
+  - pictures, kept or new cut parts, voice and side voices;
+  - flip-books with checked pairs, depth and English;
+  - the page and a report.
+  The full film was built with it. `tools/grid_split.py` splits a Codex 2x2 grid of story frames at its gutters.
+- **A story told beat by beat in asides** (one line, one picture) no longer counts against the three-lines-a-shot
+  limit (rule W4). The limit had refused the story Navin passed.
+- **The skill** `.claude/skills/bie-scene-planner`, read by the VM Claude in the repository. It covers:
+  - the way from script to film and the choice of way by line;
+  - the people alive, the picture prompts, the form, the build and the viewing check;
+  - his film verdicts verbatim, the 34 notes (`tippani-se-seekh`), every way tried with its verdict, the tools guide;
+  - its own yaadein and the 11.6.3a film form with its build spec, marked not golden until he passes the whole film.
+  The script writer's `yaadein.md` in the repository is brought up to today.
+- **NIYAM:**
+  - new rules W1-W4 (the two ways, the people alive, the jump check, story beats);
+  - the rejected ways as NAHI;
+  - real faces of historical people as BAAKI, with his words of 19:44.
+- **CI on PR #278:** the canonical gate failed on two skipped tests, because its machine has no OpenCV and the gate
+  allows no skips. The tests no longer skip:
+  - without OpenCV the measure must fail loudly;
+  - the build-time check is tested with the measure stubbed.
+Measured:
+- every story frame pair at build is under 7.5, a cut (four pairs) or watched and trusted (one, 9.5);
+- BIE's checks find 0 problems;
+- the watcher reports 0 screen problems except line 35's question pause (3.8 s still);
+- Claude watched the whole film at 1-2 second frames and line 17 at half-second frames, with no melted face.
+- Not yet: a `maker: claude` film stage on the VM (the VM Claude can read the skill, but its job runs only the script
+  stage; widening what it may run is Navin's security decision).
+
+## The dream film of 11.6.3a, round five: ways 1 and 4 together (2 December 2026, branch `dream-film-6`; IMPLEMENTED)
+
+Navin, 18:28: "haan krke achhe se plan aur shuru karo". In Claude's words: way 1 for the people's story and way 4 for
+the concept inside it. Built as a film of lines 11-19 (Claude's demo, not BIE output):
+- the people's lines (11, 13, 14, 15, 17, 19) are photo frames that move through FILM's in-between frames. Their bubbles,
+  their own voices and the crowd's sounds come after the teacher's line;
+- the concept's lines (12, 16, 18) use the dam-like models. The camera dives from the scientists' thought cloud into
+  the lab model (12), and from Mitchell's head into the membrane model (16), where the ATP synthase head turns like the
+  dam's turbine.
+
+Changed in BIE:
+- **Jump check before in-betweens** (`tools/film_tween.py`). BIE now measures how far each pair of frames is apart
+  (optical flow, the mean leftover after warping one frame onto the other). Above `SMOOTH_MAX` = 7.5 the pair is a cut,
+  with no in-between frames, because FILM melts faces between far frames. A pair Claude has looked at can be trusted
+  (`--trust`). Each run writes `tween-report.json`.
+  - Measured on the round-four frames: clean pairs 3.5-7.1, melted pairs 8.3-23.
+  - In this film: Mitchell bent over → finger up (14.1) and the lab's two head turns (8.3) became cuts.
+- **One aside may dive into the next** inside a story; before, the check refused every dive between asides.
+- **A transition keeps a flip-book's last frame** (`freezeClip`). Before, the dive out of Mitchell showed his first frame
+  (bent over) instead of his raised hand.
+
+Measured:
+- 561 tests pass in the studio and film suites;
+- the film played whole: 9 lines in 69 s, 0 screen problems;
+- no melted face in the checked frames.
+
+Navin's verdict (19:22): "achha bana hai blend"; way 4 alone also teaches well; the melting is "kaafi had tak sahi"
+because the movement came in small controlled steps. The one pair let through above the line (Mitchell's finger up →
+raised hand, 9.5) is the likeliest place for what is left.
 
 ## The dream film of 11.6.3a, round four: one story, four ways (2 December 2026, PR #276 merged; IMPLEMENTED)
 

@@ -3902,3 +3902,35 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   over it. Both are now in code: the applause maker, and the timing in `player_data`.
 - **Lines 11-19 the same way:** a line that only draws now moves the camera; bubbles fade; story people get no name label;
   the player's script is checked by node in the tests.
+
+## Entry · ways 1 and 4 together, and a jump check before FILM (2 December 2026)
+
+- **Taught (Navin, 15:55 and 18:27-18:28):** FILM's melting still showed in way 1, and Navin's story of lines 11-19 told
+  the dam's way works ("haan kahani jamti hai"). Next: the people's story in photos (way 1), the concept inside it on the
+  models (way 4).
+- **Changed in BIE (IMPLEMENTED):**
+  - `tools/film_tween.py` measures each frame pair before making in-betweens. A pair above 7.5 is a cut, not a melt.
+  - One aside may dive into the next inside a story.
+  - A transition keeps a flip-book's last frame.
+- **Measured:**
+  - Round-four frames: clean pairs scored 3.5-7.1, melted pairs 8.3-23.
+  - In the blend film, three melting pairs became cuts.
+  - 9 lines played whole in 69 s, 0 screen problems, 561 tests pass.
+  - Work moved from AI to code: Claude no longer has to watch every pair for melting; BIE flags it, and only pairs near
+    the line need a look.
+
+## Entry · the full film of 11.6.3a, one build tool, the scene planner's skill (2 December 2026)
+
+- **Taught (Navin, 19:29-19:44):** most melting left was line 17, whose frames were older than the jump check; a fix
+  that is not applied to old files is not a fix. He wants the VM Claude to stand where this chat stands, from a skill.
+- **Changed in BIE (IMPLEMENTED):**
+  - `film_tween.checked` measures every pair again at build;
+  - `tools/film_build.py` builds any film from a spec, so the steps live in code, not in one maker's scratch scripts;
+  - story beats in asides no longer count against the shot limit;
+  - the skill `.claude/skills/bie-scene-planner` holds the way, his verdicts, the notes, the record of what was tried,
+    the tools and the example film.
+- **Measured:**
+  - line 17's new frames scored 4.9-5.7 (13 before), with no melted face in half-second frames;
+  - the full film: 48 lines in 5:27, 0 checks failed, one still stretch (line 35, a question pause).
+- **CI taught:** the canonical gate's machine has no OpenCV and allows no skipped test. A test that needs an optional
+  library asserts the loud failure without it instead of skipping.

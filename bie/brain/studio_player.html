@@ -866,6 +866,10 @@ function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage')
 function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
   const p=s.path.length>4?['\u2026',...s.path.slice(-3)]:s.path;   // the last three places, after a long way in
   p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);}
+// the old picture that zooms or fades away keeps the frame its clip was showing (a story's last photo frame, not its
+// first: the blend of 2 December 2026 dived out of Mitchell bent over his microscope after he had raised his hand)
+function freezeClip(old,ghost){const c=old.querySelector('canvas.clipc'),im=ghost.querySelector(':scope>img');if(!c||!c.width||!im)return;
+  try{im.src=c.toDataURL('image/jpeg',.88);ghost.querySelectorAll('img.stepimg').forEach(m=>m.remove());}catch(e){}}
 function show(i,k,viaDive){const s=F.shots[i];
   // going inside: the camera first goes onto the dive point of the picture we are in, then through it (Navin, 24 November
   // 2026: "kisi part ke molecular level par jaane ka effect yaani zoom in jaise patte ke andar karte the")
@@ -874,11 +878,11 @@ function show(i,k,viaDive){const s=F.shots[i];
   const my=++token;si=i;ki=0;
   // the next picture opens inside the dive point while the old picture zooms past and fades (one world, no slide cut);
   // a shot without a dive cross-fades
-  if(viaDive&&!reduced&&s.enter&&!s.dive&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');
+  if(viaDive&&!reduced&&s.enter&&!s.dive&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
     ghost.querySelectorAll('canvas').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');$('stage').insertBefore(ghost,s.enter==='from_line'?old:old.nextSibling);
     build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=s.enter==='from_line'?1:0;
     enterShot(s,ghost,$('world'),my,()=>{});setTimeout(()=>{if(my===token)sentence(k||0);},350);return;}
-  if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');
+  if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
     ghost.querySelectorAll('canvas.alive,canvas.deep').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
     $('stage').insertBefore(ghost,old);const g0={ox:cam.ox,oy:cam.oy,s:cam.s},d=s.dive||{x:50,y:50},deep=!!s.dive,ms=deep?1600:900;
     build(i);setPath(s,deep);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
