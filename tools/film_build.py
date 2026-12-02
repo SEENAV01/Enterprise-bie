@@ -134,15 +134,23 @@ def build(spec_path: Path) -> dict:
         placed = json.loads(_p(base, spec["placed"]).read_text(encoding="utf-8"))
         wanted = {sid: v for sid, v in placed.items() if sid in paths and sid not in layers}
         if wanted:
-            key = hashlib.sha1(json.dumps([wanted, {s: hashlib.sha1(paths[s].read_bytes()).hexdigest() for s in wanted}],
-                                          sort_keys=True).encode()).hexdigest()[:16]
+            # the state pictures go to the cutter too: a part that moves in the n-th of visual.steps is cut from that
+            # state's picture (the golden film's ball pushed up the slope; the VM rehearsal of 2 December 2026 found
+            # them left out, so a maker's own film could not cut them)
+            their_states = {sid: ps for sid, ps in states.items() if sid in wanted}
+            keyed = [wanted, {s: hashlib.sha1(paths[s].read_bytes()).hexdigest() for s in wanted}]
+            if their_states:                               # (a film without state pictures keeps its old cache key)
+                keyed.append({s: [hashlib.sha1(p.read_bytes()).hexdigest() for p in ps if p.exists()]
+                              for s, ps in their_states.items()})
+            key = hashlib.sha1(json.dumps(keyed, sort_keys=True).encode()).hexdigest()[:16]
             kept = cache / "parts" / key
             if not (kept / "cut.json").exists():
                 part_film = {"shots": [s for s in film["shots"] if s["id"] in wanted]}
                 got_layers, got_plates, report = vm_studio.cut_parts(part_film, wanted, paths, out / "parts",
                                                                      python=spec.get("python") or None,
                                                                      extras=vm_studio.ensure_parts_extras if
-                                                                     spec.get("python") else lambda py: {"installed": False})
+                                                                     spec.get("python") else lambda py: {"installed": False},
+                                                                     states=their_states)
                 kept.mkdir(parents=True, exist_ok=True)
                 names = {}
                 for sid, path in got_plates.items():
@@ -154,7 +162,7 @@ def build(spec_path: Path) -> dict:
     vm_studio.apply_plates(vm_studio.patch_plates(film, plates, layers, out / "parts"), images, stepped)
 
     # 3 · voice and the people's side voices
-    voice, why = studio_voice.make(fetch=False)
+    voice, why = studio_voice.make()        # fetched once to $BIE_HOME/models/kokoro when missing (a new machine)
     audio, voices = {}, {}
     (cache / "voice").mkdir(parents=True, exist_ok=True)
     for shot in film["shots"]:

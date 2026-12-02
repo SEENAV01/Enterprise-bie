@@ -56,7 +56,9 @@ Step 1 of 3. Write, all inside {work}:
    word and in order.
 3. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}. Prompts as the skill says: no text in a picture, generic
-   people, a grid of four story frames where only heads move a little. At most {max_pictures} pictures.
+   people, a grid of four story frames where only heads move a little. At most {max_pictures} pictures. Two more keys
+   when a shot needs them: "states": {{"<shot id>": ["<picture or frame>", ...]}}, the pictures of its visual.steps in
+   order (the first is the shot's own picture), and "depth": ["<shot id>", ...], the photos that get the 2.5D camera.{no3d}
 4. english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line (the
    subtitle under the film, rule F-1).
 Run, until it finds nothing:
@@ -87,6 +89,81 @@ every frame pair. Look at the frames of every line as a learner would (read the 
 thing on its word, is the science right, does a face melt, does a copy stay behind a moving part, does a bubble leave
 the frame? Write {work}/review.md, line by line: what is wrong and what you change. Then fix film.json, placed.json and
 flips.json (no new pictures) and run film_check. Add what you learned to {work}/YAADEIN_NEW.md. Reply in one line."""
+
+
+AGAIN_FRESH = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-planner/SKILL.md and the files it names first.{hold}
+Course: {course}. Language: {language}. This job goes on with the film of {film} ({title}) that an earlier session
+planned and placed; its work is in {work}: plan.md, film.json, pictures.json, placed.json, flips.json, english.json, the
+pictures in pictures/ and their pairs in pictures-report.json; the script's lines are in lines.md, the heading in
+question.json and book.md. Read them before the step below. Run film_check as
+{python} tools/film_check.py --film {work}/film.json --question {work}/question.json --pictures {work}/pictures.json
+
+"""
+
+# What a run publishes of the maker's work, whatever happens (cf1 on 2 December 2026 lost 63 minutes of planning, drawing
+# and placing to one error at the build), and what a later run takes back from it (``resume_from``).
+PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
+           "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md")
+TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
+             "pictures-report.json")
+MADE_SCHEMA = "bie.claude-film-made/1"
+
+
+def publish(work: Path, out: Path, done: list) -> dict:
+    """The maker's files and pictures copied out of the work folder (pictures as JPEG, quality 92), with ``made.json``:
+    the steps finished and the pictures, so a later run can go on from here."""
+    if not work.is_dir():
+        return {}
+    for name in PUBLISH:
+        if (work / name).exists():
+            shutil.copy(work / name, out / name)
+    stems = []
+    if (work / "pictures").is_dir():
+        from PIL import Image
+        (out / "pictures").mkdir(exist_ok=True)
+        for f in sorted((work / "pictures").glob("*.png")):
+            Image.open(f).convert("RGB").save(out / "pictures" / (f.stem + ".jpg"), quality=92)
+            stems.append(f.stem)
+    made = {"schema": MADE_SCHEMA, "done": list(done), "pictures": stems}
+    (out / "made.json").write_text(json.dumps(made, indent=1), encoding="utf-8")
+    return made
+
+
+def take_back(source: str, work: Path) -> list:
+    """A published film run's finished work put back in the work folder (``made.json`` of ``publish``); returns its
+    finished steps."""
+    import vm_studio
+    from PIL import Image
+    import io
+    made = vm_studio.read_json(source, "made.json")
+    if made.get("schema") != MADE_SCHEMA:
+        raise SystemExit(f"resume_from: no {MADE_SCHEMA} made.json there")
+    for name in TAKE_BACK:
+        try:
+            (work / name).write_bytes(vm_studio.read_bytes(source, name))
+        except Exception:                                # a step not reached there: its file was never written
+            continue
+    if made.get("pictures"):
+        (work / "pictures").mkdir(parents=True, exist_ok=True)
+    for stem in made.get("pictures") or []:
+        data = vm_studio.read_bytes(source, f"pictures/{stem}.jpg")
+        Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{stem}.png")
+    done = [s for s in made.get("done") or [] if s in ("plan", "pictures", "place", "place again")]
+    if "plan" in done and not (work / "film.json").exists():
+        raise SystemExit("resume_from: the plan is marked done but its film.json is missing")
+    return done
+
+
+def not_ready(tools: dict) -> list:
+    """What the build needs and this machine lacks, found before Claude starts (cf1: the hands are checked before the
+    brain is spent)."""
+    out = []
+    if tools.get("error"):
+        out.append(tools["error"])
+    for name in ("opencv", "browser"):
+        if str(tools.get(name) or "missing").startswith("missing"):
+            out.append(f"{name}: {tools.get(name) or 'missing'}")
+    return out
 
 
 def golden_of(film_id: str) -> str:
@@ -129,19 +206,30 @@ def ensure_tools(python: str, run=subprocess.run) -> dict:
     """The film tools in the parts environment (it already holds torch for FILM and the cutters): OpenCV for the jump
     check and the face finder, Playwright and its Chromium for playing the film; installed once (a marker beside the
     python). Each failure is reported, never hidden: the film is then built without what is missing."""
+    import vm_studio
     report = {"python": python}
     if not python:
         return {**report, "error": "no parts environment on this machine (a voice job makes it)"}
-    marker = Path(python).resolve().parent.parent / ".bie-film-extras"
+    marker = vm_studio.env_root(python) / ".bie-film-extras"
     want = json.dumps(list(FILM_EXTRAS))
-    if not (marker.exists() and marker.read_text(encoding="utf-8") == want):
+    try:
+        marked = marker.exists() and marker.read_text(encoding="utf-8") == want
+    except OSError:
+        marked = False
+    if not marked:
         try:
             run([python, "-m", "pip", "install", "-q", *FILM_EXTRAS], check=True, timeout=1800, capture_output=True)
             run([python, "-m", "playwright", "install", "chromium"], check=True, timeout=1800, capture_output=True)
-            marker.write_text(want, encoding="utf-8")
             report["installed"] = True
         except Exception as exc:
             report["install_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+        else:
+            try:
+                marker.write_text(want, encoding="utf-8")
+            except OSError as exc:
+                report["marker_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    report["parts_extras"] = vm_studio.ensure_parts_extras(python, run=lambda cmd, **kw: run(cmd, capture_output=True, **kw))
+    report["three"] = ensure_three(vm_studio.env_root(python).parent / "film-tools", run)
     for name, code in (("opencv", "import cv2; print(cv2.__version__)"),
                        ("torch", "import torch; print(torch.__version__)"),
                        ("browser", "from playwright.sync_api import sync_playwright as s; p=s().start(); "
@@ -153,6 +241,29 @@ def ensure_tools(python: str, run=subprocess.run) -> dict:
         except Exception as exc:
             report[name] = f"missing: {type(exc).__name__}"
     return report
+
+
+THREE = "0.186.1"           # three.js, MIT, the version tools/film_3d.py and bie/brain/scene3d.html were made with
+
+
+def ensure_three(folder: Path, run=subprocess.run) -> str:
+    """three.js for 3D scenes (``visual.scene3d``) in ``folder``/node_modules/three, installed once with npm: its folder,
+    or "missing: ..." (the planner is then told to plan no 3D scene)."""
+    package = folder / "node_modules" / "three" / "package.json"
+
+    def version():
+        try:
+            return json.loads(package.read_text(encoding="utf-8")).get("version")
+        except (OSError, ValueError):
+            return None
+    if version() != THREE:
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            run(["npm", "install", "--prefix", str(folder), "--no-audit", "--no-fund", "--save-exact", f"three@{THREE}"],
+                check=True, timeout=900, capture_output=True)
+        except Exception as exc:
+            return f"missing: {type(exc).__name__}: {str(exc)[:120]}"
+    return str(package.parent) if version() == THREE else "missing: three.js not installed"
 
 
 def lines_md(question: dict) -> str:
@@ -239,7 +350,7 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
     return target
 
 
-def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str, question_file: Path) -> Path:
+def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str, question_file: Path, three: str = "") -> Path:
     """The build spec for ``tools/film_build.py`` from the maker's files."""
     names = {}
     for p in pictures.get("pictures") or []:
@@ -254,7 +365,12 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             "placed": "placed.json" if (work / "placed.json").exists() else "", "cache": "cache", "python": python,
             "tweens": ["tween.json"] if (work / "tween.json").exists() else [], "trust": flips.get("trust") or [],
             "flips": {k: [f"pictures/{f}" for f in v] for k, v in (flips.get("lines") or {}).items()},
-            "english": "english.json" if (work / "english.json").exists() else "", "out": "built", "page": "film.html"}
+            "english": "english.json" if (work / "english.json").exists() else "", "out": "built", "page": "film.html",
+            "states": {sid: [names[n] for n in ns if n in names] for sid, ns in (pictures.get("states") or {}).items()
+                       if isinstance(ns, list) and all(n in names for n in ns)},
+            "depth": [sid for sid in pictures.get("depth") or [] if sid in shots]}
+    if three and not three.startswith("missing"):
+        spec["three"] = three
     target = work / "spec.json"
     target.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     return target
@@ -289,6 +405,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                "model": f"{vm_claude.MODEL}, effort {vm_claude.EFFORT}", "cost": {"total_inr": 0.0}, "error": None,
                "steps": []}
     work = out / "work"
+    done, usage = [], None
     try:
         base = args.chapter_map or args.from_run
         chapter = vm_studio.read_json(base, "chapter_map.json")
@@ -310,6 +427,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                           encoding="utf-8")
         python = python if python is not None else (vm_studio.parts_python() or "")
         summary["tools"] = ensure_tools(python, run) if python else {"error": "no parts environment"}
+        missing = not_ready(summary["tools"])
+        if missing:                                      # before Claude starts: nothing of the plan is spent
+            raise SystemExit("this machine cannot build and play the film: " + "; ".join(missing))
+        if getattr(args, "resume_from", ""):
+            done = take_back(args.resume_from, work)
+            summary["resumed"] = {"from": args.resume_from, "done": list(done)}
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         hold = held(args.videos)
@@ -318,11 +441,15 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                      "from you (a test): plan from the script.")
         fill = dict(work=work, film=args.videos, title=(question.get("heading") or {}).get("title") or args.videos,
                     n=len(question.get("teacher_lines") or []), course=args.course or "", language=args.language or "Hinglish",
-                    python=sys.executable, max_pictures=MAX_PICTURES, max_redraw=MAX_REDRAW, hold=hold_note)
+                    python=sys.executable, max_pictures=MAX_PICTURES, max_redraw=MAX_REDRAW, hold=hold_note,
+                    no3d=("" if not str(summary["tools"].get("three") or "missing").startswith("missing") else
+                          " This machine cannot draw 3D scenes now: plan none (no visual.scene3d)."))
         session, usage = "", {"input_tokens": 0, "output_tokens": 0}
 
         def step(name: str, task: str):
             nonlocal session
+            if not session and name != "plan":           # a run that goes on from an earlier one: a new session
+                task = AGAIN_FRESH.format(**fill) + task
             cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session, hold=hold)
             try:
                 result = vm_claude.call_writer(cmd, env, run)
@@ -332,21 +459,33 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             got = vm_claude.usage_of(result)
             for k in usage:
                 usage[k] += got[k]
+            raw = result.get("usage") or {}
             summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
-                                     "turns": result.get("num_turns"), "usage": got})
+                                     "turns": result.get("num_turns"), "usage": got,
+                                     "split": {k: int(raw.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
+                                                                                 "cache_creation_input_tokens", "output_tokens")}})
 
-        step("plan", PLAN.format(**fill))
-        film = json.loads((work / "film.json").read_text(encoding="utf-8"))
+        if "plan" not in done:
+            step("plan", PLAN.format(**fill))
+            done.append("plan")
         pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
-        drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
-        report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": measure(drawn["made"], work / "pictures",
-                                                                                     measure_pair, python)}
-        (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-        summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
-        step("place", PLACE.format(**fill))
+        if "pictures" not in done:
+            drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
+            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": measure(drawn["made"], work / "pictures",
+                                                                                         measure_pair, python)}
+            (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+            summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
+            done.append("pictures")
+        else:
+            report = json.loads((work / "pictures-report.json").read_text(encoding="utf-8"))
+            summary["pictures"] = {"wanted": len(wanted), "made": len(report.get("made") or {}),
+                                   "failed": report.get("failed") or [], "taken_back": True}
+        if "place" not in done:
+            step("place", PLACE.format(**fill))
+            done.append("place")
         redraw = work / "redraw.json"
-        if redraw.exists():
+        if redraw.exists() and "place again" not in done:
             again = (json.loads(redraw.read_text(encoding="utf-8")).get("pictures") or [])[:MAX_REDRAW]
             if again:
                 more = draw(again, work / "pictures", client=client, image_run=image_run)
@@ -356,6 +495,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
                 summary["pictures"]["redrawn"] = len(more["made"])
                 step("place again", AGAIN.format(**fill))
+            done.append("place again")
 
         def make(rounds: str):
             film_now = json.loads((work / "film.json").read_text(encoding="utf-8"))
@@ -363,7 +503,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             pictures_now = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
             if flips.get("lines") and python:
                 tween_pairs(flips, work / "pictures", work / "tween", python, run)
-            spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json")
+            spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json",
+                           three=str(summary["tools"].get("three") or ""))
             if build is None:
                 import film_build
                 built = film_build.build(spec)
@@ -390,16 +531,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             shutil.rmtree(work / "frames", ignore_errors=True)
             summary["frames"] = frames_of(folder / "film.mp4", watched, work / "frames", run)
             step("review", REVIEW.format(**fill))
+            done.append("review")
             built, watched, folder = make("2")
-        summary.update(usage=usage, session_steps=len(summary["steps"]))
-        for name in ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md",
-                     "english.json", "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md"):
-            if (work / name).exists():
-                shutil.copy(work / name, out / name)
-        (out / "pictures").mkdir(exist_ok=True)
-        for f in (work / "pictures").glob("*.png"):
-            from PIL import Image
-            Image.open(f).convert("RGB").save(out / "pictures" / (f.stem + ".jpg"), quality=86)
+        summary.update(session_steps=len(summary["steps"]))
         if (folder / "film.mp4").exists():
             run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / "film.mp4"), "-c:v", "libx264", "-preset",
                  "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(out / "film.mp4")],
@@ -414,6 +548,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why
         summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    try:                                            # the maker's work is published whatever happened
+        summary["made"] = publish(work, out, done)
+    except Exception as exc:
+        summary["publish_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    if usage is not None:
+        summary["usage"] = usage
     shutil.rmtree(work, ignore_errors=True)
     summary["minutes"] = round((time.time() - started) / 60, 1)
     (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")

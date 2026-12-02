@@ -205,6 +205,8 @@ def validate(job: dict) -> dict:
             raise JobError("studio film: only with maker claude (Codex films are the films stage)")
         if not out.get("from_run") or not out.get("videos") or "," in str(out.get("videos")):
             raise JobError("studio film: from_run (the script run) and one film in videos")
+    elif out["section"] == "studio" and out.get("resume_from"):
+        raise JobError("resume_from: in the studio only for stage film (a failed film run, its finished steps kept)")
     if out["section"] in ("lesson", "notes", "game", "notespages", "gamelevels") and not out.get("chapter_map"):
         raise JobError("chapter_map: needed for lesson, notes and game")
     if out["section"] in ("director", "visual", "canvas", "coder", "showplan") and not out.get("from_run"):
@@ -237,7 +239,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         return cmd
     if job["section"] == "studio" and job.get("maker") == "claude":
         cmd = [python, "-B", str(ROOT / "tools" / "vm_claude.py"), job["stage"], "--out", str(out)]
-        for name in ("chapter_map", "from_run", "course", "language", "videos"):
+        for name in ("chapter_map", "from_run", "course", "language", "videos", "resume_from"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("fresh"):

@@ -425,19 +425,33 @@ PARTS_TIMEOUT = 900
 PARTS_EXTRAS = ("onnxruntime==1.20.1",)
 
 
+def env_root(python: str) -> Path:
+    """The environment a python belongs to: the folder above its ``bin``. The link is not followed: a venv's python is a
+    link to the system's (cf1 on 2 December 2026: following it put the marker in /usr and stopped the film after 63
+    minutes of the maker's work)."""
+    import os
+    return Path(os.path.abspath(python)).parent.parent
+
+
 def ensure_parts_extras(python: str, run=None) -> dict:
     """``PARTS_EXTRAS`` in the cutting environment, installed once (a marker beside the python); a failed install leaves
     the old fill and is reported, never stops the film."""
     import subprocess
-    marker = Path(python).resolve().parent.parent / ".bie-parts-extras"
+    marker = env_root(python) / ".bie-parts-extras"
     want = json.dumps(list(PARTS_EXTRAS))
-    if marker.exists() and marker.read_text(encoding="utf-8") == want:
-        return {"installed": False}
+    try:
+        if marker.exists() and marker.read_text(encoding="utf-8") == want:
+            return {"installed": False}
+    except OSError:
+        pass
     try:
         (run or subprocess.run)([python, "-m", "pip", "install", "-q", *PARTS_EXTRAS], check=True, timeout=1200)
     except Exception as exc:
         return {"installed": False, "error": f"{type(exc).__name__}: {str(exc)[:120]}"}
-    marker.write_text(want, encoding="utf-8")
+    try:
+        marker.write_text(want, encoding="utf-8")
+    except OSError as exc:                               # installed, only not marked: the next film installs again
+        return {"installed": True, "marker": f"{type(exc).__name__}: {str(exc)[:120]}"}
     return {"installed": True}
 
 

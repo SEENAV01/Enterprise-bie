@@ -149,7 +149,9 @@ measures every pair; step 2 you look at the pictures and write the points, `plac
 `redraw.json`); BIE builds and plays the film and puts frames of every line in `frames/`; step 3 you review them in
 `review.md`, fix the form, and BIE builds the film again. You never call Codex and never run BIE's builders; your one
 command is `tools/film_check.py`. A golden film of the heading you are making is held back from you, with the files
-that describe it.
+that describe it. In `pictures.json`, `states` gives a shot's state pictures for its `visual.steps` (the ball pushed up
+the slope), and `depth` the photos that get the 2.5D camera; both are drawn and built like the rest. If a run fails
+after your work, BIE keeps that work (`made.json`) and the next run goes on from the first unfinished step.
 
 ## Never again (each was tried and he rejected it)
 

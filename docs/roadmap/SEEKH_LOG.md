@@ -3951,3 +3951,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - The new room: faces 10.5-15.2.
 - **Lesson kept:** a list agreed in talk (the 18 kinds) lives only in a file; whatever is decided in the chat is written
   down in the same turn.
+
+## Entry · the first VM run of the Claude film stage (job cf1, 2 December 2026)
+
+- **Taught:** the VM Claude planned all 48 lines of 11.6.3a, Codex drew its 11 pictures, and Claude placed them and
+  asked for one good redraw. Then one wrong path, the marker beside a venv's python followed to `/usr`, stopped the
+  build after 63 minutes, and the work folder was removed with all of it. A machine fault must not cost the brain's work.
+- **Changed in BIE (IMPLEMENTED):**
+  - `vm_studio.env_root` does not follow the link;
+  - a marker failure is reported, not raised;
+  - the maker's work is published on every outcome, with `made.json`;
+  - `resume_from` lets a run go on from the first unfinished step;
+  - the tools are checked before Claude starts;
+  - tokens are split per step;
+  - the builder fetches missing voice files.
+- **Measured (cf1):**
+  - plan: 60 turns, 8.40 M input with cache, 148 k output;
+  - place: 110 turns, 8.20 M input, 46 k output;
+  - place again: 20 turns, 1.77 M input, 6 k output;
+  - Codex: 11 of 11 pictures, plus 1 redraw;
+  - 63 minutes to the failure;
+  - the fresh/cache split was not recorded then; from the next run it is.
+- **Lesson kept:** check the hands before spending the brain, and keep what the brain made whatever happens next.
