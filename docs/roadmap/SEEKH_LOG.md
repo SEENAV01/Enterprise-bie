@@ -3902,3 +3902,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   over it. Both are now in code: the applause maker, and the timing in `player_data`.
 - **Lines 11-19 the same way:** a line that only draws now moves the camera; bubbles fade; story people get no name label;
   the player's script is checked by node in the tests.
+
+## Entry · ways 1 and 4 together, and a jump check before FILM (2 December 2026)
+
+- **Taught (Navin, 15:55 and 18:27-18:28):** FILM's melting still showed in way 1, and Navin's story of lines 11-19 told
+  the dam's way works ("haan kahani jamti hai"). Next: the people's story in photos (way 1), the concept inside it on the
+  models (way 4).
+- **Changed in BIE (IMPLEMENTED):**
+  - `tools/film_tween.py` measures each frame pair before making in-betweens. A pair above 7.5 is a cut, not a melt.
+  - One aside may dive into the next inside a story.
+  - A transition keeps a flip-book's last frame.
+- **Measured:**
+  - Round-four frames: clean pairs scored 3.5-7.1, melted pairs 8.3-23.
+  - In the blend film, three melting pairs became cuts.
+  - 9 lines played whole in 69 s, 0 screen problems, 561 tests pass.
+  - Work moved from AI to code: Claude no longer has to watch every pair for melting; BIE flags it, and only pairs near
+    the line need a look.

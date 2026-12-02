@@ -51,7 +51,35 @@ puppets, a model turning into a cartoon and 3D figurines were tried first and he
     (node).
 Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 played whole: 3 lines, 0 screen
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
-Sent to Navin; his verdict decides the next round (ways 1 and 4 together).
+Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
+
+## The dream film of 11.6.3a, round five: ways 1 and 4 together (2 December 2026, branch `dream-film-6`; IMPLEMENTED)
+
+Navin, 18:28: "haan krke achhe se plan aur shuru karo". In Claude's words: way 1 for the people's story and way 4 for
+the concept inside it. Built as a film of lines 11-19 (Claude's demo, not BIE output):
+- the people's lines (11, 13, 14, 15, 17, 19) are photo frames that move through FILM's in-between frames. Their bubbles,
+  their own voices and the crowd's sounds come after the teacher's line;
+- the concept's lines (12, 16, 18) use the dam-like models. The camera dives from the scientists' thought cloud into
+  the lab model (12), and from Mitchell's head into the membrane model (16), where the ATP synthase head turns like the
+  dam's turbine.
+
+Changed in BIE:
+- **Jump check before in-betweens** (`tools/film_tween.py`). BIE now measures how far each pair of frames is apart
+  (optical flow, the mean leftover after warping one frame onto the other). Above `SMOOTH_MAX` = 7.5 the pair is a cut,
+  with no in-between frames, because FILM melts faces between far frames. A pair Claude has looked at can be trusted
+  (`--trust`). Each run writes `tween-report.json`.
+  - Measured on the round-four frames: clean pairs 3.5-7.1, melted pairs 8.3-23.
+  - In this film: Mitchell bent over → finger up (14.1) and the lab's two head turns (8.3) became cuts.
+- **One aside may dive into the next** inside a story; before, the check refused every dive between asides.
+- **A transition keeps a flip-book's last frame** (`freezeClip`). Before, the dive out of Mitchell showed his first frame
+  (bent over) instead of his raised hand.
+
+Measured:
+- 561 tests pass in the studio and film suites;
+- the film played whole: 9 lines in 69 s, 0 screen problems;
+- no melted face in the checked frames.
+
+Sent to Navin; his verdict decides the next step.
 
 ## The dream film of 11.6.3a, round four: one story, four ways (2 December 2026, PR #276 merged; IMPLEMENTED)
 

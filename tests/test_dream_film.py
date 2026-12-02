@@ -542,3 +542,39 @@ class LivelyPeople(unittest.TestCase):
                                                              "text": "", "style": "ink", "on": ""}])])
         self.assertEqual((still[1]["x"], still[1]["scale"]), (79.0, 1.3))
 
+
+class Blend(unittest.TestCase):
+    """Navin, 2 December 2026, 18:28: ways 1 and 4 together; FILM's melting caught before it is seen (his yes, 16:06)."""
+
+    def test_the_jump_check_tells_close_frames_from_far_ones(self):
+        try:
+            import cv2  # noqa: F401
+            import numpy as np
+            from PIL import Image
+        except ImportError:
+            self.skipTest("OpenCV is not installed")
+        import film_tween
+        rng = np.random.default_rng(3)
+        base = (rng.random((270, 480)) * 255).astype("uint8")
+        base = np.asarray(Image.fromarray(base).resize((120, 68)).resize((480, 270)))   # smooth texture
+        with tempfile.TemporaryDirectory() as tmp:
+            a, near, far = Path(tmp) / "a.png", Path(tmp) / "near.png", Path(tmp) / "far.png"
+            Image.fromarray(base).convert("RGB").save(a)
+            Image.fromarray(np.roll(base, 3, axis=1)).convert("RGB").save(near)               # the same, moved a little
+            Image.fromarray(255 - base).convert("RGB").save(far)                             # something else
+            self.assertLess(film_tween.jump(a, near), film_tween.SMOOTH_MAX)
+            self.assertGreater(film_tween.jump(a, far), film_tween.SMOOTH_MAX)
+        text = (ROOT / "tools" / "film_tween.py").read_text(encoding="utf-8")
+        self.assertIn('"how": "cut"', text)
+        self.assertIn("trusted", text)
+
+    def test_inside_a_story_one_aside_may_dive_into_the_next(self):
+        a = shot("P11", [sentence("Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.")], aside=True)
+        b = shot("G12", [sentence("Woh saalon tak aise molecule ko dhoondhte rahe.")], aside=True)
+        b["dive"] = {"x": 50, "y": 10}
+        film = {"shots": [shot("G1", [sentence()]), a, b]}
+        found = " | ".join(studio_film.problems(film, {}))
+        self.assertNotIn("G12: an aside cuts in", found)
+        b["aside"] = False
+        self.assertIn("G12: after an aside the film cuts back", " | ".join(studio_film.problems(film, {})))
+

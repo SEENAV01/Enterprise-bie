@@ -1789,9 +1789,12 @@ def teaching_problems(film: dict, question: dict) -> list:
             pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
             if not any(MAPPING.search(label) for label in pins) and not question.get("golden"):   # the plan says what it shows
                 out.append(f"{sid}: the aside maps the analogy in a pin (\"baandh = membrane\")")
-            if (shot.get("dive") or {}).get("x", -1) != -1:
+            # an aside cuts in from the film's world and back; inside a story told in asides, one aside may dive into the
+            # next (the scientists' thought into the model of what they searched for: Navin's blend, 2 December 2026)
+            inside = number > 1 and bool(shots[number - 2].get("aside"))
+            if (shot.get("dive") or {}).get("x", -1) != -1 and not inside:
                 out.append(f"{sid}: an aside cuts in (dive -1, -1); it is outside the film's world")
-            if number < len(shots) and (shots[number].get("dive") or {}).get("x", -1) != -1:
+            if number < len(shots) and (shots[number].get("dive") or {}).get("x", -1) != -1 and not shots[number].get("aside"):
                 out.append(f"{shots[number].get('id') or f'shot {number + 1}'}: after an aside the film cuts back to its "
                            "world (dive -1, -1)")
     process = sum(1 for point in question.get("points") or [] if isinstance(point, dict) and point.get("kind") == "process")
