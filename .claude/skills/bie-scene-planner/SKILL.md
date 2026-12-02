@@ -98,7 +98,7 @@ Pictures come from Codex image jobs on the VM (ChatGPT plan, ₹0): a prompts fi
   `film-verdicts.md`).
 - **Story frames**: one picture holding a 2x2 grid of four 16:9 panels with thin white gaps, the same room, camera,
   people, clothes and light in all four; between panels only heads move, and only a little. Split the grid at its
-  gutters, then measure every pair (`film_tween.jump`): below 7.5 the in-between frames stay clean. The Nobel stage
+  gutters (`tools/grid_split.py`), then measure every pair (`film_tween.jump`): below 7.5 the in-between frames stay clean. The Nobel stage
   scored 3.5-6.3 and the doubting hall 4.9-5.7 (clean); the lab that moved hands and bodies scored 8.3-23 and melted.
 - **Models (Tareeka 4)**: "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft
   light-grey studio background, simple clear shapes, even studio light", the thing cut open so its inside shows.

@@ -69,7 +69,7 @@ golden namuna is the full film he passes, and the demos teach as records.
   - pictures, kept or new cut parts, voice and side voices;
   - flip-books with checked pairs, depth and English;
   - the page and a report.
-  The full film was built with it.
+  The full film was built with it. `tools/grid_split.py` splits a Codex 2x2 grid of story frames at its gutters.
 - **A story told beat by beat in asides** (one line, one picture) no longer counts against the three-lines-a-shot
   limit (rule W4). The limit had refused the story Navin passed.
 - **The skill** `.claude/skills/bie-scene-planner`, read by the VM Claude in the repository. It covers:

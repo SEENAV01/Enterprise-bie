@@ -39,9 +39,8 @@ something not listed, write it on the needs list and build it in BIE with a test
   ({"schema": "bie.image-prompts/1", "version", "prompts": [{"id", "prompt"}]}), the job in `jobs/<job>.json`
   ({"job": "bie.vm-job/1", "id", "section": "image", "prompts": the raw URL, "max_images", "max_inr", "note"}). The VM
   writes `jobs/<job>.result.json` and the images to branch `blindtest-results`, `runs/vm-<job>-brain-image/images/`.
-- **Grids of story frames:** one 2x2 grid, split at its white gutters into four 1280x720 frames (the scratch tool of
-  2 December, `split5.py`, found the gutters by the white rows and columns; put a general splitter in BIE when it is
-  needed by a job).
+- **Grids of story frames:** one 2x2 grid, split at its white gutters into four 1280x720 frames:
+  `python tools/grid_split.py GRID.png --out DIR` (writes `<stem>-1.png` .. `<stem>-4.png`).
 - `vm_studio.image_uri(path, width)`: the picture as a WebP data URI (the film is one file that plays offline).
 - `vm_studio.turned_picture`: a picture turned a quarter round on a 16:9 frame (the membrane stood up like the dam wall).
 

@@ -650,6 +650,25 @@ class FilmMaker(unittest.TestCase):
         self.assertEqual(studio_film.dream_problems(film), [])
         self.assertFalse([p for p in studio_film.problems(film, {"script_lines": ["x"] * 48}) if "shots; this" in p])
 
+    def test_a_grid_of_story_frames_splits_at_its_white_gutters(self):
+        import numpy as np
+        from PIL import Image
+        import grid_split
+        grid = np.full((941, 1672, 3), 255, dtype="uint8")
+        colours = [(200, 30, 30), (30, 200, 30), (30, 30, 200), (200, 200, 30)]
+        boxes = [(0, 0, 833, 466), (841, 0, 1672, 466), (0, 474, 833, 941), (841, 474, 1672, 941)]
+        for (x0, y0, x1, y1), c in zip(boxes, colours):
+            grid[y0:y1, x0:x1] = c
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.fromarray(grid).save(Path(tmp) / "d-hall.png")
+            files = grid_split.split(Path(tmp) / "d-hall.png")
+            self.assertEqual([f.name for f in files], ["hall-1.png", "hall-2.png", "hall-3.png", "hall-4.png"])
+            for f, c in zip(files, colours):
+                panel = Image.open(f)
+                self.assertEqual(panel.size, (1280, 720))
+                self.assertEqual(panel.getpixel((640, 360)), c)                    # no white gutter left inside
+                self.assertEqual(panel.getpixel((2, 2)), c)
+
     def test_a_flip_book_holds_its_keys_and_plays_a_backwards_pair_backwards(self):
         import film_build
         uri = lambda path, width=960: str(path)
