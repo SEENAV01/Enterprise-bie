@@ -214,7 +214,7 @@ def story_tweens(stepped_paths: dict, out: Path, python: str = "", n: int = 12) 
     return done
 
 
-def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = "") -> tuple:
+def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = "", fps: int = 12) -> tuple:
     """Render every shot's 3D scene (visual.scene3d) line by line (tools/film_3d.py): ({(shot id, k): {frames, fps,
     overlay}}, {shot id: first frame path for the shot's picture}); ({}, {}) when it cannot run."""
     import subprocess
@@ -223,18 +223,28 @@ def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = 
     for shot in film.get("shots") or []:
         if str((shot.get("visual") or {}).get("scene3d") or "").strip():
             mine = {k: v for (sid, k), v in seconds.items() if sid == shot.get("id")}
-            segments += [dict(seg, shot=shot.get("id")) for seg in studio_film.scene_segments(shot, mine)]
+            segments += [dict(seg, shot=shot.get("id")) for seg in studio_film.scene_segments(shot, mine, fps=fps)]
     if not segments:
         return {}, {}
     spec = out / "scene3d.json"
     out.mkdir(parents=True, exist_ok=True)
-    spec.write_text(json.dumps({"three": three, "segments": segments}), encoding="utf-8")
+    text = json.dumps({"three": three, "segments": segments}, sort_keys=True)
+    kept = out / "scene3d.done.json"            # the same scenes as the last render: its frames are used again
     try:
-        made = json.loads(subprocess.run([python or sys.executable, str(Path(__file__).with_name("film_3d.py")), str(spec),
-                                          str(out)], capture_output=True, text=True, check=True,
-                                         timeout=7200).stdout.strip().splitlines()[-1])
-    except Exception:
-        return {}, {}
+        done = json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else {}
+    except ValueError:
+        done = {}
+    if done.get("spec") == text and all(Path(f).exists() for fs in done.get("made", {}).values() for f in fs):
+        made = done["made"]
+    else:
+        spec.write_text(text, encoding="utf-8")
+        try:
+            made = json.loads(subprocess.run([python or sys.executable, str(Path(__file__).with_name("film_3d.py")), str(spec),
+                                              str(out)], capture_output=True, text=True, check=True,
+                                             timeout=7200).stdout.strip().splitlines()[-1])
+        except Exception:
+            return {}, {}
+        kept.write_text(json.dumps({"spec": text, "made": made}), encoding="utf-8")
     clips, firsts = {}, {}
     for seg in segments:
         files = made.get(seg["id"]) or []

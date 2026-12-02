@@ -70,8 +70,16 @@ def render(spec: dict, out: Path) -> dict:
                     tab.evaluate(f"window.frame({k / fps})")
                     target = out / f"{seg['id']}-{k:03d}.webp"
                     tab.locator("canvas").screenshot(path=str(target.with_suffix(".png")), omit_background=True)
-                    from PIL import Image
-                    Image.open(target.with_suffix(".png")).save(target, "WEBP", quality=72)
+                    from PIL import Image, ImageDraw
+                    image = Image.open(target.with_suffix(".png"))
+                    if scene.get("cut_below"):      # a person behind something in the photo (a bench): hidden below its edge
+                        image = image.convert("RGBA")
+                        w, h = image.size
+                        edge = [(x * w / 100, y * h / 100) for x, y in scene["cut_below"]]
+                        mask = Image.new("L", (w, h), 255)
+                        ImageDraw.Draw(mask).polygon(edge + [(w, h), (0, h)], fill=0)
+                        image.putalpha(Image.composite(image.getchannel("A"), mask, mask))
+                    image.save(target, "WEBP", quality=72)
                     target.with_suffix(".png").unlink()
                     files.append(str(target))
                 done[seg["id"]] = files

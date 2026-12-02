@@ -227,7 +227,7 @@ class RoundThree(unittest.TestCase):
         bad = dict(self.SCENE, set="castle", people=[{"id": "x", "model": "robot"}],
                    lines={"one": {"camera": [{"t": 0, "pos": [0, 1]}], "acts": {"y": {"anim": "Dance", "head": "spin"}}}})
         found = " | ".join(studio_film.scene3d_problems("G5", json.dumps(bad)))
-        for words in ("set is hall or none", "model is one of", "needs x and z", "keyed by the sentence number",
+        for words in ("set is one of", "model is one of", "needs x and z", "keyed by the sentence number",
                       "acts on 'y'", "anim is one of", "pos and at"):
             self.assertIn(words, found)
         self.assertEqual(studio_film.scene3d_problems("G5", "{nope"), ["G5: visual.scene3d is not JSON"])
@@ -255,6 +255,16 @@ class RoundThree(unittest.TestCase):
         out = data["shots"][0]
         self.assertEqual(out["tweens"], [["data:t1", "data:t2"], ["data:t3"]])
         self.assertEqual(out["sentences"][0]["clip"], {"frames": ["data:c1"], "fps": 12, "overlay": True, "at": 0})
+
+    def test_a_clip_can_hold_its_frames_in_an_order(self):
+        sh = shot("V1a", [sentence("Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.")])
+        sh["visual"].update({"type": "photo"})
+        data = studio_film.player_data({"shots": [sh]}, images={"V1a": ""}, audio={}, chapter="", question={},
+                                       clips={("V1a", 0): {"frames": ["data:a", "data:b"], "order": [0, 0, 0, 1, 1],
+                                                           "fps": 12, "overlay": False}})
+        self.assertEqual(data["shots"][0]["sentences"][0]["clip"]["order"], [0, 0, 0, 1, 1])
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("t.clip.order", page)
 
     def test_the_lens_searches_and_is_checked(self):
         self.assertIn("lens", studio_film.SKETCH_KINDS)
@@ -365,3 +375,76 @@ class ThePlayer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RoundFour(unittest.TestCase):
+    """Navin, 2 December 2026, 13:51: every way tried on the whole story in one film; the story told in 3D needs its own
+    places (a lab, Mitchell's bench, the experiment), a held magnifier and a raised hand."""
+
+    def scene(self, **over):
+        base = {"set": "lab", "people": [{"id": "s2", "model": "woman_dress", "x": 0, "z": 0, "hold": "magnifier"},
+                                         {"id": "m", "model": "man_suit", "x": 1, "z": 0, "freeze": 4.0}],
+                "lines": {"1": {"camera": [{"t": 0, "pos": [0, 1.6, 3], "at": [0, 1.1, 0]}],
+                                "acts": {"s2": {"head": "down", "arm": "lift"},
+                                         "m": {"anim": "Sitting", "head": "shake", "arm": "raise", "at": 0.5}}}}}
+        base.update(over)
+        return base
+
+    def test_the_new_places_props_and_arms_pass_and_bad_ones_are_named(self):
+        for place in ("lab", "mlab", "beakers", "hall", "none"):
+            self.assertEqual(studio_film.scene3d_problems("V3a", json.dumps(self.scene(set=place))), [], place)
+        bad = self.scene(people=[{"id": "s2", "model": "woman_dress", "x": 0, "z": 0, "hold": "sword"}],
+                         lines={"1": {"acts": {"s2": {"arm": "wave", "at": -1}}}})
+        found = " | ".join(studio_film.scene3d_problems("V3a", json.dumps(bad)))
+        for words in ("holds one of", "arm is raise or lift", "an act's at"):
+            self.assertIn(words, found)
+
+    def test_a_story_drawn_in_3d_needs_no_picture_prompt(self):
+        for place in ("lab", "mlab", "beakers", "hall"):
+            self.assertTrue(studio_film.drawn_in_3d({"scene3d": json.dumps(self.scene(set=place))}))
+        self.assertFalse(studio_film.drawn_in_3d({"scene3d": json.dumps(self.scene(set="none"))}))
+
+    def test_the_arm_and_its_start_reach_the_render(self):
+        sh = shot("V3b", [sentence("Unhone kaha ki beech mein aisa koi molecule hai hi nahi.")])
+        sh["visual"]["scene3d"] = json.dumps(self.scene(set="mlab"))
+        seg = studio_film.scene_segments(sh, {0: 4.0})[0]
+        people = {p["id"]: p for p in seg["scene"]["people"]}
+        self.assertEqual({k: people["m"]["acts"][0][k] for k in ("t", "anim", "head", "arm")},
+                         {"t": 0.5, "anim": "Sitting", "head": "shake", "arm": "raise"})
+        self.assertEqual(people["m"]["freeze"], 4.0)
+        self.assertEqual(people["s2"]["hold"], "magnifier")
+
+    def test_the_3d_page_builds_the_places_and_finds_bones_without_dots(self):
+        page = (ROOT / "bie" / "brain" / "scene3d.html").read_text(encoding="utf-8")
+        for words in ("S.set === 'lab'", "S.set === 'beakers'", "p.hold === 'magnifier'", "arm === 'raise'",
+                      "replace(/[^A-Za-z0-9]/g, '')", "person.base"):
+            self.assertIn(words, page)
+
+    def test_a_clip_sits_under_the_drawing_layer(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("querySelector('.part, svg.wsvg')", page)
+
+    def test_unchanged_3d_scenes_are_not_rendered_again(self):
+        import vm_studio
+        sh = shot("V3b", [sentence("Unhone kaha ki beech mein aisa koi molecule hai hi nahi.")])
+        sh["visual"]["scene3d"] = json.dumps(self.scene(set="mlab"))
+        film = {"shots": [sh]}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            frame = out / "V3b-0-000.webp"
+            from PIL import Image
+            Image.new("RGB", (16, 9), "white").save(frame, "WEBP")
+            segments = [dict(seg, shot="V3b") for seg in studio_film.scene_segments(sh, {0: 4.0}, fps=10)]
+            text = json.dumps({"three": "three", "segments": segments}, sort_keys=True)
+            (out / "scene3d.done.json").write_text(json.dumps({"spec": text, "made": {"V3b-0": [str(frame)]}}))
+            clips, firsts = vm_studio.scene_clips(film, {("V3b", 0): 4.0}, out, "three", python="/no/such/python", fps=10)
+            self.assertEqual(list(clips), [("V3b", 0)])
+            self.assertEqual(firsts["V3b"], frame)
+            changed, _ = vm_studio.scene_clips(film, {("V3b", 0): 5.0}, out, "three", python="/no/such/python", fps=10)
+            self.assertEqual(changed, {})          # a changed scene is rendered again (here it cannot run: nothing)
+
+    def test_the_watcher_reads_the_flash_when_it_is_drawn(self):
+        text = (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8")
+        self.assertIn("requestAnimationFrame(() => { const t = performance.now()", text)
+        self.assertIn("i.decode()", text)
+
