@@ -20,7 +20,8 @@ Usage: python tools/film_build.py SPEC.json  (paths in the spec are relative to 
 The spec: {"film": "film.json", "question": "q.json", "chapter": "chapter.txt", "subject": "NEET + Class 11 Biology
 (NCERT)", "pictures": {"G1": "img/membrane.png", ...}, "states": {"G10": ["a.png", "b.png"]}, "placed": "placed.json",
 "parts_kept": ["cache/parts/<key>", ...], "cache": "cache", "tweens": ["tween_lab.json", ...], "trust": ["a|b"],
-"flips": {"P11|0": ["img/lab-1.png", ...]}, "depth": ["G9"], "english": "en.json", "out": "out", "page": "film.html"}
+"flips": {"P11|0": ["img/lab-1.png", ...]}, "depth": ["G9"], "english": "en.json", "three": "node_modules/three" (only
+for 3D scenes), "out": "out", "page": "film.html"}
 """
 from __future__ import annotations
 
@@ -172,6 +173,16 @@ def build(spec_path: Path) -> dict:
         sid, k = key.split("|")[0], int(key.split("|")[1])
         if (sid, k) in seconds:
             clips[(sid, k)] = flipbook([_p(base, f) for f in frames], between, seconds[(sid, k)], vm_studio.image_uri)
+
+    # 3D scenes (visual.scene3d), line by line as long as each line's voice, as the round-four build did; the spec's
+    # "three" names three.js's folder (node_modules/three). A film without 3D scenes skips this.
+    if any((s.get("visual") or {}).get("scene3d") for s in film["shots"]):
+        made3d, firsts = vm_studio.scene_clips(film, seconds, out / "scene3d", str(_p(base, spec.get("three") or "three")),
+                                               python=spec.get("python") or "", fps=int(spec.get("fps3d") or 10))
+        clips.update(made3d)
+        for sid, first in firsts.items():
+            paths[sid] = first
+            images[sid] = vm_studio.image_uri(first)
 
     # 5 · depth for the 2.5D camera
     depths = {}
