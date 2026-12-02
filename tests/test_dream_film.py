@@ -494,7 +494,9 @@ class LivelyPeople(unittest.TestCase):
                                        question={}, voices={("H17", 0, 0): {"uri": "data:audio/mpeg;base64,AA", "dur": 0.7}})
         said = data["shots"][0]["sentences"][0]["voices"][0]
         self.assertEqual((said["text"], said["audio"][:10]), ("Nahi!", "data:audio"))
-        self.assertGreater(said["at"], 1.0)
+        line = data["shots"][0]["sentences"][0]
+        self.assertGreaterEqual(said["at"], line["dur"])                  # after the teacher's line, never over her voice
+        self.assertGreaterEqual(line["after"], said["at"] + 0.7 - line["dur"])   # the next line waits for it
         none = studio_film.player_data(f, images={"H17": ""}, audio={}, chapter="", question={})
         self.assertNotIn("voices", none["shots"][0]["sentences"][0])          # a voice with no audio is left out
 
@@ -508,4 +510,10 @@ class LivelyPeople(unittest.TestCase):
         watch = (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8")
         self.assertIn("#ff00ff", watch)
         self.assertIn('e.get("kind") != "say"', watch)
+
+    def test_applause_is_people_clapping(self):
+        import numpy as np
+        x = film_sound.sound("applause", 2.0)
+        env = np.array([np.abs(x[i:i + 441]).max() for i in range(0, len(x) - 441, 441)])
+        self.assertGreater(env.max() / env.mean(), 2.2)     # distinct claps, not an even hiss
 

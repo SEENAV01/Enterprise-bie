@@ -476,7 +476,8 @@ with a process written inside a box instead of happening on screen):
   turns = how far it lifts, in degrees); a sketch of kind bubble is a speech bubble (points: the speaker's mouth, then
   the bubble's middle; text: a few words), shake draws motion lines beside a moving head, sparkle twinkles on a
   shining thing, burst marks a clap or a sudden thing; voices are words people in the story say aloud in their own
-  voice (text, who: man, man2, woman or woman2, on), short, beside the teacher's line, never instead of it.
+  voice (text, who: man, man2, woman or woman2), short; BIE plays them after the teacher finishes the line, one after
+  another, never over her voice, and a bubble with the same text pops up with its voice.
   sounds are what the learner hears besides the voice (kind, on); flowing water,
   a turning wheel, a meeting of molecules, a shattering sketch and big words have their own sound by themselves. A
   shot's mood sets its soft music. enter is how the shot comes in: "from_line" (the new picture opens out of a thin line
@@ -2681,7 +2682,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
             if sentences[-1].get("voices"):          # a person in the story says a word aloud, in their own voice
-                sentences[-1]["voices"] = [dict(v, audio=(voices or {}).get((shot.get("id"), k, i), {}).get("uri", ""))
+                sentences[-1]["voices"] = [dict(v, audio=(voices or {}).get((shot.get("id"), k, i), {}).get("uri", ""),
+                                                dur=float((voices or {}).get((shot.get("id"), k, i), {}).get("dur") or 1.0))
                                            for i, v in enumerate(sentences[-1]["voices"])]
                 sentences[-1]["voices"] = [v for v in sentences[-1]["voices"] if v["audio"]]
                 if not sentences[-1]["voices"]:
@@ -3210,6 +3212,24 @@ def finish_for_player(data: dict) -> dict:
     for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
         if t.get("audio"):
             t["after"] = gap
+    for shot in data.get("shots") or []:                # the people's own words come after the teacher's line, one after
+        for t in shot.get("sentences") or []:          # another, each with its bubble, never over her voice (Navin,
+            if not t.get("voices"):                     # 2 December 2026: "vakya khatam hone par yeh sounds honi chahiye")
+                continue
+            at = float(t.get("dur") or 0) + 0.25
+            for v in t["voices"]:
+                v["at"] = round(at, 2)
+                for item in t.get("sketch") or []:
+                    if item.get("kind") == "bubble" and str(item.get("text") or "").strip() == str(v.get("text") or "").strip():
+                        item["at"] = v["at"]
+                at += float(v.get("dur") or 1.0) + 0.2
+            t["after"] = round(max(float(t.get("after") or 0), at - float(t.get("dur") or 0) + 0.35), 2)
+            for q in t.get("sounds") or []:             # the crowd's murmur or applause comes with its words
+                if q.get("kind") in ("murmur", "applause"):
+                    q["at"] = round(max(0.0, t["voices"][0]["at"] - 0.3), 2)
+            for item in t.get("sketch") or []:          # and its claps and motion lines
+                if item.get("kind") in ("burst", "shake"):
+                    item["at"] = round(max(0.0, t["voices"][0]["at"] - 0.3), 2)
     for shot in data.get("shots") or []:                # N5: the book's figure for a while, not over the whole shot
         if isinstance(shot.get("figure"), dict):
             shot["figure"]["lines"] = figure_lines(shot)

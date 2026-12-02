@@ -27,6 +27,10 @@ puppets, a model turning into a cartoon and 3D figurines were tried first and he
   moving head), `sparkle` (twinkles on the medal), `burst` (claps). Sentence `voices`: the people's own words in
   Kokoro's other Hindi voices (`studio_voice.side_say`), played by the player and laid into the MP4.
 - 3D page: both hands on the head (`arm: "head"`) and a flat outlined look (`style: "flat"`), kept from the tries.
+- Navin's verdict on the test (17:49): "sahi hai", but the claps did not sound like claps, and the people's words came
+  over the teacher's voice. Fixed: applause is now 14 people each clapping at their own pace with their own hands, in a
+  room. The people's words, their bubbles, the crowd's murmur or applause and its claps now come after the teacher's
+  line, one after another, and the next line waits for them.
 - Fixed while watching: the watcher's sync flash is magenta now; a white flash was found in the blank page before
   it, and the test MP4's voice ran 2.7 s ahead of its pictures.
 - Seen: the hall's six heads cut cleanly and shake well. On the stage, Mitchell's head and the people's small side-on

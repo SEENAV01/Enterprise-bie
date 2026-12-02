@@ -3898,4 +3898,5 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the watcher.
 - **Measured:** the hall's 6 heads cut cleanly and shake well. Small side-on heads (Mitchell, the stage audience) cut
   half see-through and stay still. The voice ran 2.7 s ahead in the test MP4 before the flash fix. 556 tests pass.
-
+- **Navin's verdict (17:49):** right, but claps must sound like claps, and the people speak after the teacher's line, never
+  over it. Both are now in code: the applause maker, and the timing in `player_data`.

@@ -128,12 +128,25 @@ def sound(kind: str, seconds: float = 0.0, *, seed: int = 7) -> np.ndarray:
         swell = .55 + .45 * np.sin(2 * math.pi * .7 * t + 1) * np.sin(2 * math.pi * 1.9 * t)
         return _norm(x * swell * _env(n, .4, .6))
     if kind == "applause":
-        x = np.zeros(n)
-        clap = _band(_noise(0.03, rng), 900, 6000) * np.exp(-np.linspace(0, 8, int(0.03 * RATE)))
-        for start in rng.uniform(0, max(0.1, seconds - 0.05), int(seconds * 38)):
-            i = int(start * RATE)
-            x[i:i + len(clap)] += clap[:len(x[i:i + len(clap)])] * rng.uniform(.4, 1)
-        return _norm(x * _env(n, .25, 1.0))
+        # a room of people clapping (Navin, 2 December 2026: "taali ki aawaj taali ki aawaj nhi lag rahi"): each person
+        # claps at their own steady pace with their own hands (a cupped, low clap or a flat, bright one), each clap a
+        # sharp crack that dies in a few hundredths of a second, all of it in a small room
+        x = np.zeros(n + RATE)
+        for person in range(14):
+            lo = rng.uniform(500, 1400)
+            hands = [_band(_noise(0.06, rng), lo, lo * rng.uniform(2.2, 4.0)) * np.exp(-_t(0.06) * rng.uniform(55, 110))
+                     for _ in range(3)]
+            hands = [h / (np.max(np.abs(h)) or 1) for h in hands]
+            pace, loud = rng.uniform(3.6, 5.6), rng.uniform(.35, 1.0)
+            at = rng.uniform(0, 0.5)
+            while at < seconds:
+                i = int(at * RATE)
+                h = hands[int(rng.integers(0, 3))]
+                x[i:i + len(h)] += h * loud * rng.uniform(.75, 1.0)
+                at += (1 / pace) * rng.uniform(.9, 1.1)
+        room = rng.standard_normal(int(0.32 * RATE)) * np.exp(-_t(0.32) * 14) * 0.012
+        x = x + np.convolve(x, room)[:len(x)]
+        return _norm(x[:n] * _env(n, .35, 1.2))
     if kind in ("tick", "pump"):
         x = np.zeros(n)
         every, hit = (0.5, _band(_noise(0.02, rng), 2000, 6000)) if kind == "tick" else \
