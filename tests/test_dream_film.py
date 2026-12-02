@@ -125,6 +125,93 @@ class TheBallAndItsHands(unittest.TestCase):
         self.assertTrue(studio_film.step_problems({"shots": [sh]}))
 
 
+class RoundTwo(unittest.TestCase):
+    """Navin's notes on the dream film (2 December 2026, 10:34): the pushed ball turns, no ghost of the hands, the HTML has
+    the sounds, English under the film, the story's heads move, a 2.5D camera."""
+
+    def test_a_half_hidden_ball_takes_the_whole_ball_and_lies_under_the_hands(self):
+        layers = {"G10": [{"id": "haath", "img": "data:h", "box": [0, 55, 30, 100], "state": 1},
+                          {"id": "gend2", "img": "data:half", "box": [22, 56, 38, 80], "state": 1},
+                          {"id": "gend", "img": "data:whole", "box": [24, 63, 34, 80], "state": 0}]}
+        parts = [{"id": "gend", "name": "gend", "looks": "ball", "seen": "front", "state": 0},
+                 {"id": "gend2", "name": "gend", "looks": "ball", "seen": "front", "state": 1, "whole_from": "gend"},
+                 {"id": "haath", "name": "haath", "looks": "hands", "seen": "", "state": 1}]
+        sh = shot("G10", [sentence("Use dhakelne mein zor lagti hai.")])
+        sh["visual"].update({"type": "photo", "parts": parts, "steps": ["a", "b"]})
+        out = studio_film.player_data({"shots": [sh]}, images={"G10": ""}, audio={}, chapter="", question={},
+                                      parts=layers)["shots"][0]["parts"]
+        ball = next(p for p in out if p["id"] == "gend2")
+        self.assertEqual(ball["img"], "data:whole")
+        self.assertAlmostEqual(ball["box"][2] - ball["box"][0], 16, places=2)       # as wide as the hidden ball
+        self.assertLess([p["id"] for p in out].index("gend2"), [p["id"] for p in out].index("haath"))
+
+    def test_heads_nod_and_shake_and_the_player_moves_them(self):
+        for do in ("nod", "shake"):
+            self.assertIn(do, studio_film.DOES)
+            self.assertIn(do, studio_film.UNCOVERS)
+        for needed in ("function wiggle(", "a.do==='nod'||a.do==='shake'", "P.wig="):
+            self.assertIn(needed, PLAYER)
+
+    def test_a_big_part_on_grass_is_backed_by_clean_grass(self):
+        import base64
+        import io
+        import vm_studio
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            plate = Image.new("RGB", (100, 50), (40, 160, 40))
+            plate.paste((230, 200, 170), (0, 25, 20, 50))                      # a smear where the hands were
+            path = Path(tmp) / "G10~1.png"
+            plate.save(path)
+            cut = Image.new("RGBA", (20, 25), (230, 200, 170, 255))
+            buf = io.BytesIO()
+            cut.save(buf, "PNG")
+            layer = {"id": "haath", "state": 1, "box": [0, 50, 20, 100],
+                     "img": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()}
+            film = {"shots": [{"id": "G10", "visual": {"parts": [{"id": "haath", "fill_from": [40, 0]}]}}]}
+            out = vm_studio.patch_plates(film, {"G10~1": path}, {"G10": [layer]}, Path(tmp))
+            patched = Image.open(out["G10~1"]).convert("RGB")
+            r, g, b = patched.getpixel((8, 40))
+            self.assertGreater(g, r)                                           # grass now, not the smear
+            self.assertEqual(vm_studio.patch_plates({"shots": []}, {"X": path}, {}, Path(tmp)), {"X": path})
+
+    def test_the_player_carries_its_sounds_and_depth(self):
+        sounds = {"clips": {"pop": "data:audio/mp4;base64,AA"}, "music": {"calm": "data:audio/mp4;base64,AA"}}
+        sh = shot("G9", [sentence("Kamre mein khushboo failti hai.")])
+        sh["visual"]["type"] = "photo"
+        data = studio_film.player_data({"shots": [sh]}, images={"G9": ""}, audio={}, chapter="", question={},
+                                       sounds=sounds, depths={"G9": ["data:image/webp;base64,AA"]})
+        self.assertEqual(data["sound"], sounds)
+        self.assertEqual(data["shots"][0]["depth"], ["data:image/webp;base64,AA"])
+        for needed in ("const BIESound=", "BIESound.event(e)", "function deepLayer(", "function deepStep(", "deepTo(stepAt)",
+                       "P.z-.45", "canvas.alive,canvas.deep"):
+            self.assertIn(needed, PLAYER)
+
+    def test_the_depth_at_a_part_and_the_pinned_depth_model(self):
+        import base64
+        import io
+        import film_depth
+        from PIL import Image
+        image = Image.new("L", (100, 50), 30)
+        image.paste(220, (50, 0, 100, 50))                                     # near on the right
+        buf = io.BytesIO()
+        image.save(buf, "PNG")
+        uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+        self.assertGreater(studio_film.depth_at(uri, {"box": [60, 10, 90, 40]}), 0.8)
+        self.assertLess(studio_film.depth_at(uri, {"box": [5, 10, 30, 40]}), 0.2)
+        self.assertIsNone(studio_film.depth_at("", {"box": [0, 0, 1, 1]}))
+        self.assertIn("Apache-2.0", film_depth.LICENCE)
+        self.assertEqual(len(film_depth.REVISION), 40)
+
+    def test_the_player_sounds_are_small_and_cover_every_kind(self):
+        import shutil
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg")
+        made = film_sound.player_sounds(kbps=32)
+        self.assertEqual(set(made["clips"]), set(film_sound.SOUND_KINDS))
+        self.assertEqual(set(made["music"]), set(film_sound.CHORDS))
+        self.assertLess(sum(len(v) for v in made["clips"].values()) + sum(len(v) for v in made["music"].values()), 2_000_000)
+
+
 class TurnedPicture(unittest.TestCase):
     def test_the_membrane_stands_up_with_its_lumen_on_the_left(self):
         import vm_studio

@@ -70,14 +70,14 @@ VISUALS = ("photo", "cutaway", "diagram")
 # krne ka pakde ka chipakne ka effect": squeeze (pressed, it gives), suck (its opening pulls a molecule in), grab (it closes
 # on a molecule and holds it); Navin, 24 November 2026, on r3: "proton pump jeeta jaagta ... aisa lage jaise proton ko
 # pakadke lumen mein chhod rha ho": carry (it grips a molecule on its near side and lets it go on the far side, at toward)
-DOES = ("push", "try", "back", "turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "grab", "carry", "stick", "leave", "arrive",
+DOES = ("push", "try", "back", "nod", "shake", "turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "grab", "carry", "stick", "leave", "arrive",
         "glow", "stretch", "go")
 TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", "stretch", "go", "push", "try")   # acts that need a point: where it closes,
 #                                                                                   pulls, lets go or goes
 SEEN = ("side", "front", "")   # how a part that turns is seen (job p4, 1 December 2026: the CF0 ring and the stalk, seen from
 #                               the side, were turned in the picture's plane because the turn was guessed from their pixels)
 RIDES = ("spin", "suck", "grab", "carry")   # acts that take a molecule: riding on a spinning part, pulled in, held, carried
-UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive", "go", "push", "try")   # acts that uncover what lay under the part (a plate)
+UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive", "go", "push", "try", "nod", "shake")   # acts that uncover what lay under the part (a plate)
 MAX_PARTS = 6                 # parts cut from one picture
 MAX_ACTS = 3                  # acts in one sentence: one thing at a time
 PICTURE_PINS = 8              # different pins on one picture (6 until Navin, 24 November 2026: "labelling bahut kam")
@@ -185,7 +185,8 @@ SCHEMA = _obj({
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
                         "same_as": S, "turn": I,
                         "parts": _arr(_obj({"id": S, "name": S, "looks": S,
-                                            "seen": {"type": "string", "enum": list(SEEN)}, "state": I})),
+                                            "seen": {"type": "string", "enum": list(SEEN)}, "state": I,
+                                            "whole_from": S, "fill_from": _arr(N)})),
                         "steps": _arr(S)}),
         "dive": _obj({"x": N, "y": N}),
         "place": S,
@@ -473,7 +474,11 @@ with a process written inside a box instead of happening on screen):
   same_as picture turned a quarter round clockwise (a membrane standing like a dam wall, its lumen on the left); 0
   otherwise. Acts on a round part on the ground (a ball): push takes it to toward with the part named in with_part
   going along (the hands that push it), try rolls it a little toward toward and lets it roll back by itself, back rolls
-  it home; follow true keeps the camera on it as it goes. A react's outputs stay where they went unless leave is more
+  it home; follow true keeps the camera on it as it goes. A part half hidden in its frame (the ball under the hands)
+  names in whole_from the part cut whole in another frame of the shot (the ball alone), so it rolls whole under the
+  hands ("" otherwise); a big part on grass, sky or a wall names in fill_from an offset [dx, dy] (percent) to a
+  clean place of the same picture that is copied under it when it moves away ([] for the filler's guess). nod and shake move a person's head a little about the neck (a story told in photo frames: the
+  hall shakes its heads, then nods), the head being its own part of that frame. A react's outputs stay where they went unless leave is more
   than 0 (they go that many seconds after they arrive), so molecules never pile up; size (1 normal, up to 2.5) makes a
   react's or a move's molecules bigger where the learner must see one electron or one proton.
   A BIG CHANGE OF SHAPE (rule E2: a hand closing into a fist, a bud opening, a cell pinching in two): bending a cut
@@ -2563,7 +2568,8 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 
 
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
-                parts: dict | None = None, english: dict | None = None, steps: dict | None = None) -> dict:
+                parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
+                sounds: dict | None = None, depths: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
@@ -2593,6 +2599,18 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
         cut = {p.get("id") for p in layers}
         names = {p.get("id"): p.get("name") or "" for p in visual.get("parts") or [] if isinstance(p, dict)}
         seen_as = {p.get("id"): str(p.get("seen") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
+        whole = {p.get("id"): str(p.get("whole_from") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
+        cuts = {layer.get("id"): layer for layer in layers}
+        for layer in layers:                 # a half-hidden part takes the pixels of the same thing cut whole (the dream film)
+            src = cuts.get(whole.get(layer.get("id")))
+            if src and src is not layer:
+                layer.update(whole_layer(layer, src))
+        layers.sort(key=lambda layer: not whole.get(layer.get("id")))   # ... and lies under the parts that hide it
+        maps = list((depths or {}).get(shot.get("id")) or [])   # 2.5D: a depth map per frame (tools/film_depth.py)
+        for layer in layers:
+            z = depth_at(maps[min(int(layer.get("state") or 0), len(maps) - 1)] if maps else "", layer)
+            if z is not None:
+                layer["z"] = z
         for layer in layers:                 # a part is named on screen as the voice names it (Navin, 24 November 2026)
             layer["name"] = names.get(layer.get("id"), "")
             if seen_as.get(layer.get("id")):  # a round part seen face-on (a ball, a wheel) rolls when it moves
@@ -2668,10 +2686,40 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "table": list(shot.get("table") or []),
                       "figure": inset_of(shot, images),
                       **({"aside": True} if shot.get("aside") else {}),   # the board of open questions hides on a story
+                      **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
                       **entering(shot)})
     return finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
-                              "kit": kit_for(shots)})
+                              "kit": kit_for(shots), **({"sound": sounds} if sounds else {})})
+
+
+def depth_at(uri: str, layer: dict) -> float | None:
+    """The depth (0 far, 1 near) of a depth map's data URI at a part's centre, for the 2.5D camera; None without one."""
+    if not uri or not str(uri).startswith("data:image"):
+        return None
+    try:
+        import base64
+        import io
+        from PIL import Image
+        image = Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1]))).convert("L")
+        c = layer.get("centre") or [(layer["box"][0] + layer["box"][2]) / 2, (layer["box"][1] + layer["box"][3]) / 2]
+        x = min(image.width - 1, max(0, round(c[0] / 100 * image.width)))
+        y = min(image.height - 1, max(0, round(c[1] / 100 * image.height)))
+        return round(image.getpixel((x, y)) / 255, 3)
+    except Exception:
+        return None
+
+
+def whole_layer(layer: dict, src: dict) -> dict:
+    """The pixels of ``src`` (the same thing cut whole in another frame) in ``layer``'s place: centred where the
+    half-hidden part is, as wide as it, as tall as the whole cut's shape makes it (a 16:9 picture)."""
+    b, s = layer["box"], src["box"]
+    sw, sh = max(1e-6, (s[2] - s[0]) * 16), max(1e-6, (s[3] - s[1]) * 9)
+    w = b[2] - b[0]
+    h = w * 16 / 9 / (sw / sh)
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    return {"img": src["img"], "box": [round(cx - w / 2, 3), round(cy - h / 2, 3), round(cx + w / 2, 3), round(cy + h / 2, 3)],
+            "centre": [round(cx, 3), round(cy, 3)]}
 
 
 def joined(parts: list, *, qid: str, question: str, title: str = "") -> dict:

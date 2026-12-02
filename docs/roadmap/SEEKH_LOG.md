@@ -3857,3 +3857,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   molecules, haze.
 - **Measured:** see STATUS; the dream film of 11.6.3a measures them, and Navin's verdict decides.
 
+## Entry · the dream film, round two (2 December 2026)
+
+- **Taught (Navin, 10:34 and 10:47):** 9 of 10; a cutaway may teach where a photo cannot, but stays an exception so the
+  photoreal pictures do not stop; a pushed ball is physics and must turn; nothing may stay behind when a part moves; the
+  HTML film must sound like its MP4; English under the film every time.
+- **Changed in BIE (IMPLEMENTED):** `whole_from` (a hidden part takes its whole cut), `fill_from` (clean pixels under a
+  big moving part), `nod` and `shake`, the 2.5D camera from depth maps (CPU, Apache-2.0), the film's sounds and music in
+  the player, the shot's ghost keeping its pictures.
+- **Measured:** the round-two film played whole with 0 screen problems; Navin's verdict decides.
+

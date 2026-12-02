@@ -229,3 +229,26 @@ def write_wav(x: np.ndarray, path) -> Path:
         w.setframerate(RATE)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
     return path
+
+
+def player_sounds(*, kbps: int = 48) -> dict:
+    """The sounds and the music bed as small AAC data URIs for the film player, so the HTML film sounds like its MP4
+    (Navin, 2 December 2026: "html wale sound effects aur music kyu nahi"): {"clips": {kind: uri}, "music": {mood: uri}}.
+    The lasting sounds are made 4 s long and loop in the player; each mood's music is 16 s (its four chords) and loops."""
+    import base64
+    import subprocess
+    import tempfile
+    out = {"clips": {}, "music": {}}
+    with tempfile.TemporaryDirectory() as tmp:
+        def uri(x, name):
+            wav, m4a = Path(tmp) / f"{name}.wav", Path(tmp) / f"{name}.m4a"
+            write_wav(x, wav)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-c:a", "aac", "-b:a", f"{kbps}k", str(m4a)], check=True)
+            return "data:audio/mp4;base64," + base64.b64encode(m4a.read_bytes()).decode("ascii")
+        for kind in SOUND_KINDS:
+            out["clips"][kind] = uri(sound(kind, 4.0) * 0.9, kind)
+        for mood in CHORDS:
+            bed = music([(0.0, 4 * CHORD_S, mood)], 4 * CHORD_S)[:int(4 * CHORD_S * RATE)]
+            out["music"][mood] = uri(bed / max(1e-9, float(abs(bed).max())) * 0.6, mood)
+    return out
+
