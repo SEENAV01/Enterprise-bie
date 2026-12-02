@@ -141,6 +141,16 @@ weak. A film made outside BIE's own run is labelled "Claude's demo, not BIE outp
 `tests/fixtures/passed_outputs/`. After his verdict, add the learning to `references/yaadein.md` and his words to
 `references/film-verdicts.md`; a fix that BIE's code can do goes into BIE with a test (Seekh → BIE).
 
+## On the studio machine (stage `film`)
+
+BIE's job `tools/vm_claude.py film` (`tools/vm_claude_film.py`) runs these steps with you as the brain: step 1 you
+write `plan.md`, `film.json`, `pictures.json` and `english.json`; BIE draws the pictures through Codex, splits grids and
+measures every pair; step 2 you look at the pictures and write the points, `placed.json`, `flips.json` (and at most one
+`redraw.json`); BIE builds and plays the film and puts frames of every line in `frames/`; step 3 you review them in
+`review.md`, fix the form, and BIE builds the film again. You never call Codex and never run BIE's builders; your one
+command is `tools/film_check.py`. A golden film of the heading you are making is held back from you, with the files
+that describe it.
+
 ## Never again (each was tried and he rejected it)
 
 - A plan that only adds signs to the same scenes ("Yeh to same hi scene plan laga achhe se socho yaar").

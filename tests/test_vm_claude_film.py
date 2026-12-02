@@ -1,0 +1,178 @@
+"""Stage film of the Claude maker (Navin, 2 December 2026, 22:47: "yess for the claude film step"): Claude plans and
+directs, BIE draws through Codex, builds and plays; Claude reviews. Offline: Claude, Codex, the build and the browser are
+stand-ins; what is checked is the order of the steps, what Claude may do, what is held back and what is published."""
+import argparse
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+
+import codex_vm  # noqa: E402
+import vm_claude_film  # noqa: E402
+from tests.test_studio_naksha import chapter  # noqa: E402
+from tests.test_studio_script import parts  # noqa: E402
+
+
+def job(**extra):
+    base = {"job": codex_vm.JOB_SCHEMA, "id": "film-test", "section": "studio", "stage": "film", "maker": "claude",
+            "from_run": "https://example.org/run", "videos": "h11-6"}
+    base.update(extra)
+    return base
+
+
+class Job(unittest.TestCase):
+    def test_a_film_job_is_the_claude_makers_with_one_film_from_a_script_run(self):
+        out = codex_vm.validate(job())
+        self.assertEqual(out["stage"], "film")
+        cmd = codex_vm.argv(out, Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[2:4], [str(ROOT / "tools" / "vm_claude.py"), "film"])
+        self.assertIn("--from-run", cmd)
+        self.assertIn("h11-6", cmd)
+        for bad in (job(maker="codex"), job(videos="h11-6,h11-6-1"), job(from_run="")):
+            bad = {k: v for k, v in bad.items() if v != ""}
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
+
+class Permissions(unittest.TestCase):
+    def test_claude_may_read_the_repository_write_its_work_folder_and_run_only_the_film_check(self):
+        env = {"CLAUDE_CONFIG_DIR": "/var/lib/bie/claude", "BIE_HOME": "/var/lib/bie"}
+        work = Path("/var/lib/bie/out/work")
+        hold = vm_claude_film.held("h11-6-3a")
+        cmd = vm_claude_film.command("task", work, binary="claude", python="py", env=env, hold=hold)
+        allowed = cmd[cmd.index("--allowedTools") + 1:cmd.index("--disallowedTools")]
+        self.assertIn("Bash(py tools/film_check.py *)", allowed)
+        self.assertFalse([a for a in allowed if a.startswith("Bash(") and "film_check" not in a])
+        self.assertIn(f"Write(/{work}/**)", allowed)
+        refused = cmd[cmd.index("--disallowedTools") + 1:]
+        for secret in ("/var/lib/bie/claude", "/var/lib/bie/codex", "/var/lib/bie/deploy_key", "/etc", "/root"):
+            self.assertIn(f"Read(/{secret}/**)", refused)
+        golden = ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a"
+        self.assertIn(f"Read(/{golden}/**)", refused)                      # the golden film of the same heading
+        self.assertIn(f"Read(/{ROOT / '.claude/skills/bie-scene-planner/references/vyakaran.md'})", refused)
+        self.assertNotIn("--resume", cmd)
+        later = vm_claude_film.command("task", work, binary="claude", python="py", env=env, session="s1")
+        self.assertEqual(later[-2:], ["--resume", "s1"])                   # the later steps go on in the same session
+        self.assertEqual(vm_claude_film.held("h11-6-3b"), [])               # no golden film there: nothing held
+
+
+class FilmCheck(unittest.TestCase):
+    def test_the_makers_check_finds_a_missing_picture_and_lines_out_of_order(self):
+        import film_check
+        q = {"teacher_lines": [{"roman": "Pehli line."}, {"roman": "Doosri line."}], "script_lines": True}
+        film = {"shots": [{"id": "S1", "visual": {"type": "photo"}, "sentences": [{"roman": "Doosri line."},
+                                                                                   {"roman": "Pehli line."}]},
+                          {"id": "S2", "visual": {"type": "photo", "same_as": "S1"}, "sentences": []}]}
+        found = film_check.check(film, q, {"pictures": [{"id": "lab", "prompt": "x" * 50}], "shots": {}})
+        self.assertTrue(found["lines"])
+        self.assertIn("shot S1: no picture in pictures.json", found["pictures"])
+        self.assertFalse([p for p in found["pictures"] if "S2" in p])          # the same picture again needs none
+        good = film_check.picture_problems({"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}],
+                                            "shots": {"S1": "lab-3"}}, film)
+        self.assertEqual(good, [])
+
+    def test_the_golden_films_hold_list_names_files_that_exist(self):
+        hold = json.loads((ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "HOLD.json").read_text(encoding="utf-8"))
+        for path in hold["paths"]:
+            self.assertTrue((ROOT / path).exists(), path)
+
+
+class Stage(unittest.TestCase):
+    def test_plan_pictures_placement_build_review_and_what_is_published(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = tmp / "run"
+            run_dir.mkdir()
+            (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+            (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
+            out = tmp / "out"
+            calls, steps = [], []
+
+            def fake_run(cmd, **kw):
+                calls.append(cmd)
+                if cmd[0] == "claude":                                     # the maker: writes its files per step
+                    task, work = cmd[2], out / "work"
+                    if "Step 1 of 3" in task:
+                        steps.append("plan")
+                        lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                        film = {"shots": [{"id": "S1", "visual": {"type": "photo", "image_prompt": "a lab"},
+                                           "sentences": [{"roman": r} for r in lines]}]}
+                        (work / "film.json").write_text(json.dumps(film))
+                        (work / "pictures.json").write_text(json.dumps(
+                            {"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}], "shots": {"S1": "lab-1"}}))
+                    elif "Step 2 of 3" in task:
+                        steps.append("place")
+                        self.assertTrue((work / "pictures" / "lab-4.png").exists())     # the grid was split
+                        report = json.loads((work / "pictures-report.json").read_text())
+                        self.assertEqual(set(report["pairs"]), {"lab-1|lab-2", "lab-2|lab-3", "lab-3|lab-4"})
+                        (work / "flips.json").write_text(json.dumps({"lines": {"S1|0": ["lab-1.png", "lab-2.png"]}}))
+                    elif "Step 3 of 3" in task:
+                        steps.append("review")
+                        self.assertTrue(list((work / "frames").glob("*.jpg")))
+                        (work / "review.md").write_text("line 1: fine")
+                        (work / "YAADEIN_NEW.md").write_text("learned")
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
+                                                                            "usage": {"input_tokens": 10, "output_tokens": 5}}),
+                                           stderr="")
+                if cmd[0] == "ffmpeg":                                     # frames and the published MP4
+                    from PIL import Image
+                    Image.new("RGB", (64, 36)).save(cmd[-1]) if cmd[-1].endswith(".jpg") else Path(cmd[-1]).write_bytes(b"mp4")
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+                if "film_tween.py" in " ".join(map(str, cmd)):
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({f"{cmd[4]}|{cmd[5]}": []}), stderr="")
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")   # installs and tool checks
+
+            def fake_draw(prompts, folder, **kw):                         # Codex: one 2x2 grid with white gutters
+                from PIL import Image, ImageDraw
+                (folder / "images").mkdir(parents=True, exist_ok=True)
+                for p in prompts["prompts"]:
+                    im = Image.new("RGB", (1672, 941), "white")
+                    d = ImageDraw.Draw(im)
+                    for box in ((0, 0, 833, 466), (841, 0, 1672, 466), (0, 474, 833, 941), (841, 474, 1672, 941)):
+                        d.rectangle(box, fill=(90, 120, 60))
+                    im.save(folder / "images" / f"{p['id']}.png")
+                return {"status": "ok"}
+
+            def fake_build(spec):
+                data = json.loads(spec.read_text())
+                self.assertEqual(data["pictures"], {"S1": "pictures/lab-1.png"})
+                self.assertEqual(data["flips"], {"S1|0": ["pictures/lab-1.png", "pictures/lab-2.png"]})
+                page = spec.parent / "built" / "film.html"
+                page.parent.mkdir(exist_ok=True)
+                page.write_text("<html>")
+                return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+            def fake_watch(page, folder):
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "film.mp4").write_bytes(b"mp4")
+                return {"problems": [], "lines": [{"n": 1, "start": 0.0, "end": 2.0, "moving": 80}]}
+
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                      language="Hinglish")
+            venv = tmp / "venv" / "bin"
+            venv.mkdir(parents=True)
+            summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
+                                              watch=fake_watch, python=str(venv / "python"),
+                                              measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual(steps, ["plan", "place", "review"])
+            self.assertEqual(summary["status"], "ok")
+            self.assertEqual(summary["pictures"], {"wanted": 1, "made": 1, "failed": []})
+            for name in ("film.json", "pictures.json", "flips.json", "review.md", "YAADEIN_NEW.md", "film.mp4",
+                         "SUMMARY.json", "pictures/lab-1.jpg"):
+                self.assertTrue((out / name).exists(), name)
+            self.assertFalse((out / "work").exists())                      # the work folder is not published
+            claude_calls = [c for c in calls if c[0] == "claude"]
+            self.assertNotIn("--resume", claude_calls[0])
+            self.assertTrue(all("--resume" in c for c in claude_calls[1:]))
+            self.assertTrue((tmp / "venv" / ".bie-film-extras").exists())     # the film tools installed once, marked
+            self.assertIn("opencv", summary["tools"])
+
+
+if __name__ == "__main__":
+    unittest.main()

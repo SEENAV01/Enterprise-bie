@@ -6,6 +6,7 @@ jkawamoto/frame-interpolation-pytorch, pinned) draws between them, so a hand ris
 nothing left behind. It runs on the CPU (about 15 s a frame at 960x540). Run with the parts environment's Python:
 
     python tools/film_tween.py OUT_DIR N FRAME_A FRAME_B [FRAME_C ...] [--trust A_STEM|B_STEM,...]
+    python tools/film_tween.py --check MADE.json BASE_DIR [--trust ...]   (measure frames made earlier again)
 
 writes OUT_DIR/<a stem>__<b stem>-<k>.webp, N frames between each two neighbours, and prints
 {"a|b": [file, ...]} as JSON. The film player plays them on the line's word (a sentence's ``clip``).
@@ -167,4 +168,8 @@ if __name__ == "__main__":
     trusted = tuple(args[args.index("--trust") + 1].split(",")) if "--trust" in args else ()
     if "--trust" in args:
         del args[args.index("--trust"):args.index("--trust") + 2]
-    print(json.dumps(tween(args[2:], int(args[1]), Path(args[0]), trusted=trusted)))
+    if args and args[0] == "--check":           # python tools/film_tween.py --check MADE.json BASE_DIR [--trust a|b,...]
+        kept, report = checked(json.loads(Path(args[1]).read_text(encoding="utf-8")), base=Path(args[2]), trusted=trusted)
+        print(json.dumps({"kept": kept, "report": report}))
+    else:
+        print(json.dumps(tween(args[2:], int(args[1]), Path(args[0]), trusted=trusted)))

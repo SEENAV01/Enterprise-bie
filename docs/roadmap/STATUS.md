@@ -53,7 +53,38 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
-## The golden film of 11.6.3a (2 December 2026, branch `golden-11-6-3a`; IMPLEMENTED)
+## The Claude maker's film stage (2 December 2026, branch `claude-film-stage`; IMPLEMENTED, not yet run on the VM)
+
+Navin, 22:47: "yess for the claude film step and this golden namuna is passed now". This was his security yes to the
+plan: Claude is the brain, BIE's code the hands, Codex draws. For the brain, Claude's suggestion stands (reversible):
+a new session with the skill, not the 27 November chat copy.
+- `tools/vm_claude.py film` (`tools/vm_claude_film.py`) runs these steps:
+  1. Claude writes the scene plan, the film form, the pictures it needs and each line's English, until
+     `tools/film_check.py` finds nothing.
+  2. BIE draws the pictures through Codex (`vm_image.run`), splits the grids and measures every pair.
+  3. Claude places every point on the pictures, names the parts to cut and the frames each line plays (one redraw at
+     most).
+  4. BIE makes the in-between frames, builds (`film_build`), plays the film (`film_watch`) and takes frames of every
+     line.
+  5. Claude reviews the frames and fixes the form.
+  6. BIE builds again and publishes the plan, the form, the review, the pictures, the reports and the MP4.
+- What Claude may do: what the script stage allows, with one read-only command, `tools/film_check.py`, in place of
+  the script check.
+  - The machine's sign-ins, keys, the chat copy, `/etc` and `/root` stay refused.
+  - So is a golden film of the same heading, with the files its `HOLD.json` names.
+  - The later steps resume the first step's session.
+- `codex_vm.py`: stage `film` for maker `claude`, with one film in `videos` and a script run in `from_run`.
+- The film tools go into the parts environment once (`ensure_tools`): OpenCV and Playwright with its Chromium, both
+  pinned, Apache-2.0. Torch for FILM is already there. A missing piece is reported, never hidden. A machine without
+  the browser builds the film but does not play it.
+- `film_tween.py --check` measures pairs in the parts environment when the main one has no OpenCV.
+- Tests: `tests/test_vm_claude_film.py` covers the job, the permissions and the hold-back, and the whole stage with
+  stand-ins for Claude, Codex, the build and the browser.
+- **The first tests, Navin's card:** "Dono, pehle 11.6.3a". First 11.6.3a with its golden film and the files that
+  describe it held back. This is half an open-book test, because most of the skill was learned on 11.6.3a. Then 11.6.3b,
+  which the skill does not describe. Both use the script of job k2.
+
+## The golden film of 11.6.3a (2 December 2026, PR #279; IMPLEMENTED)
 
 Navin, 20:37: "haan yeh sahi hai yeh golden namuna hai bas agarbatti mein mahilla sar ghumati hai tab thoda melting
 effect hai". 21:00: "yess this order works". The order: golden in the skill, held back; the room fixed; the face
