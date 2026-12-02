@@ -694,6 +694,17 @@ class FilmMaker(unittest.TestCase):
                 self.assertEqual(panel.getpixel((640, 360)), c)                    # no white gutter left inside
                 self.assertEqual(panel.getpixel((2, 2)), c)
 
+    def test_a_kept_cut_brings_the_plates_of_its_state_pictures_too(self):
+        # Navin, 22:01: the hands and the ball stayed behind when the hands pushed (the push frame's plate was left out)
+        import film_build
+        saved = {"layers": {"G10": [{"id": "haath"}], "G11": [{"id": "turbine"}]},
+                 "plates": {"G10": "plate-G10.png", "G10~1": "plate-G10~1.png", "G11": "plate-G11.png"}}
+        layers, plates = film_build.kept_cut(saved, Path("/kept"), {"G10": "slope.png"})
+        self.assertEqual(set(layers), {"G10"})
+        self.assertEqual(plates, {"G10": Path("/kept/plate-G10.png"), "G10~1": Path("/kept/plate-G10~1.png")})
+        layers, plates = film_build.kept_cut(saved, Path("/kept"), {"G10": "slope.png"}, skip={"G10"})
+        self.assertEqual((layers, plates), ({}, {}))
+
     def test_a_flip_book_holds_its_keys_and_plays_a_backwards_pair_backwards(self):
         import film_build
         uri = lambda path, width=960: str(path)

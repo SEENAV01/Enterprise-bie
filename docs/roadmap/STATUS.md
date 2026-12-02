@@ -72,6 +72,12 @@ measure; the 18 kinds of line again; then the VM Claude's film stage for his sec
   2.7-3.2, faces 10.5-15.2. The incense, the fan's cross and the "zyada/kam" marks were read off the new picture.
 - **The 18 kinds of line** (`references/vyakaran.md`), written again from the golden film's 48 lines. The first list,
   of the morning, was only in the chat and was lost when the chat was shortened.
+- **Navin, 22:01:** "golden namune mein hath jab gend ko dhakelta hai to phir se wahi wali dikkat aa gayi peeche hath
+  aur gend ki copy wahi ruki dikhati hai". The fault was in the new build tool: a kept cut's plate of a state picture
+  ("G10~1", the frame where the hands push) was left out, so that frame's own hands and ball stayed while the cut ones
+  moved. The full film of 19:44 had it too, and Claude's frames every 1-2 s missed it. `film_build.kept_cut` now brings
+  every plate of the film's shots, with a test. The film was rebuilt and line 37 watched every 0.9 s: no copy left
+  behind.
 
 ## The full film of 11.6.3a and the scene planner's skill (2 December 2026, PR #278 merged; IMPLEMENTED)
 

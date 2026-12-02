@@ -128,7 +128,8 @@ beat in asides).
   which pairs became cuts.
 - `python tools/film_watch.py PAGE OUT_DIR` plays it whole like a learner, checks the screen four times a second (text
   outside the frame, a part gone see-through, long still stretches) and makes the MP4 with its sound.
-- Then look at the film yourself: frames of every line, twice a second where things move. Stills miss what moves
+- Then look at the film yourself: frames of every line, and big frames twice a second wherever a hand, a ball, a
+  face or a cut part moves (a copy left standing behind a moving part hides in small frames). Stills miss what moves
   (the v2 film: a ball floating uphill, a hydrogen that stayed whole beside its proton, a question card cut off, all
   missed by three stills a line). Navin, 2 December: "mere batane ki bajaye tum khud video dekho". You find the faults
   first; he should not have to point them out.

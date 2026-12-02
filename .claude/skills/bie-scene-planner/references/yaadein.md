@@ -121,3 +121,6 @@ recorded (the same chat did both).
   is clean); the room was made again with only her head lifting (faces 10.5-15.2).
 - The 18 kinds of line agreed in the morning were lost with the chat; they are written again from the golden film
   (`vyakaran.md`). Whatever is agreed in talk goes into a file the same turn.
+- 22:01: the hands and the ball left a copy behind when they pushed, in the golden film. The new build tool had left out
+  the push frame's plate. Fixed in `film_build.kept_cut`. Learned: wherever a hand, a ball or a cut part moves, look at
+  big frames every half second; small frames every 1-2 s missed a copy standing still.

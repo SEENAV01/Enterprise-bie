@@ -62,6 +62,16 @@ def flipbook(keys: list, between: dict, dur: float, uri, fps: int = 12) -> dict:
     return {"frames": frames, "order": order, "fps": fps, "overlay": False}
 
 
+def kept_cut(saved: dict, folder: Path, paths: dict, skip=()) -> tuple:
+    """The layers and plates of a kept cut for the shots this film has: a shot's plate (its picture with the parts taken
+    out and filled) and the plate of each of its state pictures ("<shot id>~<n>", the frame where the hands push the
+    ball). Navin, 2 December 2026, 22:01: in the golden film the hands and the ball stood still behind the ones that
+    moved, as in the first dream film; the push frame's plate had been left out, so its own hands and ball stayed."""
+    layers = {sid: layer for sid, layer in saved["layers"].items() if sid in paths and sid not in skip}
+    plates = {key: folder / name for key, name in saved["plates"].items() if key.partition("~")[0] in layers}
+    return layers, plates
+
+
 def build(spec_path: Path) -> dict:
     import film_tween
     import vm_studio
@@ -98,11 +108,9 @@ def build(spec_path: Path) -> dict:
 
     def take(folder: Path):
         saved = json.loads((folder / "cut.json").read_text(encoding="utf-8"))
-        for sid, layer in saved["layers"].items():
-            if sid in paths and sid not in layers:
-                layers[sid] = layer
-                if sid in saved["plates"]:
-                    plates[sid] = folder / saved["plates"][sid]
+        got_layers, got_plates = kept_cut(saved, folder, paths, skip=set(layers))
+        layers.update(got_layers)
+        plates.update(got_plates)
         for k in ("wanted", "cut"):
             cut[k] += saved["report"].get(k) or 0
         cut["problems"] += saved["report"].get("problems") or []
