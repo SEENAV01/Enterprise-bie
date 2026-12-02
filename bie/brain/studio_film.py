@@ -475,11 +475,14 @@ with a process written inside a box instead of happening on screen):
   otherwise. A story told in photo frames moves smoothly from one frame to the next by itself (BIE draws the frames in
   between), so keep the frames close: the same people, the same camera, one small change of pose each. visual.scene3d
   (Navin, 2 December 2026: try 3D people inside a photo and a story told in 3D) is "" or a JSON text that BIE renders
-  in 3D: {{"set": "hall" (a 1960s lecture room built by code) or "none" (the people alone, over this shot's photo),
-  "benches": [{{"x", "z", "w"}}], "people": [{{"id", "model": man_suit|man_shirt|woman_dress|woman_casual, "x", "z",
-  "rot" (radians), "height" (metres), "hold": "" or "medal"}}], "lines": {{"<sentence number from 1>": {{"camera":
-  [{{"t", "pos": [x,y,z], "at": [x,y,z]}}], "acts": {{"<person id>": {{"anim": Sitting|Clapping|Idle|Standing,
-  "head": ""|shake|nod|up|turn|down}}}}}}}}}}. A sketch of kind lens is a magnifier that searches along its points through
+  in 3D: {{"set": "hall" (a 1960s lecture room built by code), "lab" (a 1950s laboratory bench with glassware), "mlab"
+  (a small lab bench with a microscope), "beakers" (a bench with an acid beaker and a dark box) or "none" (the people
+  alone, over this shot's photo), "benches": [{{"x", "z", "w"}}], "people": [{{"id", "model":
+  man_suit|man_shirt|woman_dress|woman_casual, "x", "z", "rot" (radians), "height" (metres), "hold": ""|medal|magnifier,
+  "freeze": seconds (a still pose of its animation)}}], "lines": {{"<sentence number from 1>": {{"camera": [{{"t", "pos":
+  [x,y,z], "at": [x,y,z]}}], "acts": {{"<person id>": {{"anim": Sitting|Clapping|Idle|Standing, "head":
+  ""|shake|nod|up|turn|down, "arm": ""|raise (the right hand up, "nahi")|lift (a held lens brought up), "at": seconds into
+  the line it starts}}}}}}}}}}. A sketch of kind lens is a magnifier that searches along its points through
   the line (something looked for and not found). Acts on a round part on the ground (a ball): push takes it to toward with the part named in with_part
   going along (the hands that push it), try rolls it a little toward toward and lets it roll back by itself, back rolls
   it home; follow true keeps the camera on it as it goes. A part half hidden in its frame (the ball under the hands)
@@ -2664,7 +2667,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             made = (clips or {}).get((shot.get("id"), k))           # a 3D clip of this line (tools/film_3d.py)
             if made and made.get("frames"):
                 sentences[-1]["clip"] = {"frames": list(made["frames"]), "fps": made.get("fps", 12),
-                                         "overlay": bool(made.get("overlay")), "at": made.get("at", 0)}
+                                         "overlay": bool(made.get("overlay")), "at": made.get("at", 0),
+                                         **({"order": [int(i) for i in made["order"]]} if made.get("order") else {})}
             board = sentence.get("board") or {}
             if board.get("add") or str(board.get("lit") or "").strip():
                 sentences[-1]["board"] = {"add": [str(q) for q in board.get("add") or [] if str(q).strip()],
@@ -3248,12 +3252,15 @@ def entering(shot: dict) -> dict:
 SCENE_MODELS = ("man_suit", "man_shirt", "woman_dress", "woman_casual")
 SCENE_ANIMS = ("Sitting", "Clapping", "Idle", "Standing", "Walk")
 SCENE_HEADS = ("", "shake", "nod", "up", "turn", "down")
+SCENE_ARMS = ("", "raise", "lift")               # the right arm raised palm forward ("nahi"), or brought up (a lens held up)
+SCENE_SETS = ("hall", "lab", "mlab", "beakers", "none")
+SCENE_HOLDS = ("", "medal", "magnifier")
 
 
 def drawn_in_3d(visual: dict) -> bool:
     """A shot whose picture is a 3D scene with its own set (a story told in 3D), not a photo with people over it."""
     try:
-        return json.loads(str(visual.get("scene3d") or "") or "{}").get("set") == "hall"
+        return json.loads(str(visual.get("scene3d") or "") or "{}").get("set") in SCENE_SETS[:-1]   # any set but "none"
     except (ValueError, AttributeError):
         return False
 
@@ -3267,12 +3274,14 @@ def scene3d_problems(sid: str, text: str) -> list:
     if not isinstance(scene, dict):
         return [f"{sid}: visual.scene3d is a JSON object"]
     out, ids = [], set()
-    if scene.get("set") not in ("hall", "none"):
-        out.append(f"{sid}: scene3d set is hall or none")
+    if scene.get("set") not in SCENE_SETS:
+        out.append(f"{sid}: scene3d set is one of {', '.join(SCENE_SETS)}")
     for person in scene.get("people") or []:
         ids.add(str(person.get("id") or ""))
         if person.get("model") not in SCENE_MODELS:
             out.append(f"{sid}: scene3d person {person.get('id')!r} model is one of {', '.join(SCENE_MODELS)}")
+        if person.get("hold", "") not in SCENE_HOLDS:
+            out.append(f"{sid}: scene3d person {person.get('id')!r} holds one of {', '.join(h for h in SCENE_HOLDS if h)}")
         if not all(isinstance(person.get(k), (int, float)) for k in ("x", "z")):
             out.append(f"{sid}: scene3d person {person.get('id')!r} needs x and z")
     if not scene.get("people"):
@@ -3286,6 +3295,10 @@ def scene3d_problems(sid: str, text: str) -> list:
             if act.get("anim", "Idle") not in SCENE_ANIMS or act.get("head", "") not in SCENE_HEADS:
                 out.append(f"{sid}: scene3d line {key}: anim is one of {', '.join(SCENE_ANIMS)} and head one of "
                            f"{', '.join(h or '\'\'' for h in SCENE_HEADS)}")
+            if act.get("arm", "") not in SCENE_ARMS:
+                out.append(f"{sid}: scene3d line {key}: arm is raise or lift")
+            if not isinstance(act.get("at", 0), (int, float)) or act.get("at", 0) < 0:
+                out.append(f"{sid}: scene3d line {key}: an act's at is the seconds into the line it starts")
         for cam in (line or {}).get("camera") or []:
             if not (len(cam.get("pos") or []) == 3 and len(cam.get("at") or []) == 3):
                 out.append(f"{sid}: scene3d line {key}: each camera key has pos and at as [x, y, z]")
@@ -3305,12 +3318,14 @@ def scene_segments(shot: dict, seconds: dict, fps: int = 12) -> list:
         for person in scene.get("people") or []:
             act = ((line or {}).get("acts") or {}).get(person.get("id")) or {}
             people.append(dict(person, anim=act.get("anim", person.get("anim", "Idle")), phase=person.get("phase", 0),
-                               acts=[{"t": 0, "anim": act.get("anim", person.get("anim", "Idle")),
-                                      "head": act.get("head", ""), "dur": seconds[k] + 1}]))
+                               acts=[{"t": act.get("at", 0), "anim": act.get("anim", person.get("anim", "Idle")),
+                                      "head": act.get("head", ""), "arm": act.get("arm", ""), "yaw": act.get("yaw", 0.6),
+                                      "dur": seconds[k] + 1 - act.get("at", 0)}]))
         out.append({"id": f"{shot.get('id')}-{k}", "k": k, "seconds": seconds[k] + 0.5, "fps": fps,
                     "overlay": scene.get("set") == "none",
                     "scene": {key2: scene[key2] for key2 in ("set", "benches", "desk", "marks", "background", "sun", "fov",
-                                                             "exposure") if key2 in scene}
+                                                             "exposure", "shadow", "ground", "cut_below", "bench_z",
+                                                             "scope_x") if key2 in scene}
                     | {"people": people, "camera": (line or {}).get("camera") or scene.get("camera") or []}})
     return out
 

@@ -839,7 +839,7 @@ function stepTo(target,startMs,times){const imgs=[...$('world').querySelectorAll
 const TWEEN_FPS=24;let clip=null;
 function clipCanvas(){let c=$('world').querySelector('canvas.clipc');if(!c){c=el('canvas','clipc');const first=$('world').querySelector('.part');
     first?$('world').insertBefore(c,first):$('world').appendChild(c);}return c;}
-function flip(frames,fps,overlay,done,hold){const my=token,c=clipCanvas(),ims=frames.map(u=>{const m=new Image();m.src=u;return m;});clip={c,ims,fps,overlay,t0:performance.now(),my,done,hold:!!hold};}
+function flip(frames,fps,overlay,done,hold,order){const my=token,c=clipCanvas(),ims0=frames.map(u=>{const m=new Image();m.src=u;return m;}),ims=order&&order.length?order.map(i=>ims0[Math.max(0,Math.min(ims0.length-1,i))]):ims0;clip={c,ims,fps,overlay,t0:performance.now(),my,done,hold:!!hold};}
 function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;return;}const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
   if(C.c.width!==w||C.c.height!==h){C.c.width=w;C.c.height=h;}const k=Math.max(0,Math.floor((now-C.t0)/1000*C.fps)),ctx=C.c.getContext('2d');
   if(k>=C.ims.length){if(!C.hold){ctx.clearRect(0,0,w,h);clip=null;if(C.done)C.done();}else{const m=C.ims[C.ims.length-1];if(m.complete&&m.naturalWidth){ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}}return;}
@@ -1036,7 +1036,7 @@ function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).
   (b.add||[]).forEach(q=>{if(![...e.children].some(c=>c.textContent===q))e.appendChild(el('span','',q));});
   [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&c.textContent===b.lit));if(b.lit)dreamEvent('chime',{soft:1});}
 function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
-  if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true));
+  if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
   (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>sketchDo(it)));
   (t.unsketch||[]).forEach(it=>later(it.at,()=>unsketchDo(it)));if(t.board)later(.2,()=>boardDo(t.board));
   (t.sounds||[]).forEach(q=>later(q.at,()=>dreamEvent('sound',{what:q.kind})));

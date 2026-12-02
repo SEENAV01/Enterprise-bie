@@ -214,7 +214,7 @@ def story_tweens(stepped_paths: dict, out: Path, python: str = "", n: int = 12) 
     return done
 
 
-def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = "") -> tuple:
+def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = "", fps: int = 12) -> tuple:
     """Render every shot's 3D scene (visual.scene3d) line by line (tools/film_3d.py): ({(shot id, k): {frames, fps,
     overlay}}, {shot id: first frame path for the shot's picture}); ({}, {}) when it cannot run."""
     import subprocess
@@ -223,7 +223,7 @@ def scene_clips(film: dict, seconds: dict, out: Path, three: str, python: str = 
     for shot in film.get("shots") or []:
         if str((shot.get("visual") or {}).get("scene3d") or "").strip():
             mine = {k: v for (sid, k), v in seconds.items() if sid == shot.get("id")}
-            segments += [dict(seg, shot=shot.get("id")) for seg in studio_film.scene_segments(shot, mine)]
+            segments += [dict(seg, shot=shot.get("id")) for seg in studio_film.scene_segments(shot, mine, fps=fps)]
     if not segments:
         return {}, {}
     spec = out / "scene3d.json"
