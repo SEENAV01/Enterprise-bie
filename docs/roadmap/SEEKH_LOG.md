@@ -3877,3 +3877,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** FILM is smooth for small changes (Mitchell) and melts big ones (the lab); the film played whole with 0
   screen problems. Navin's verdict decides the way forward.
 
+## Entry · one story, four ways, each told whole (2 December 2026)
+
+- **Taught (Navin, 13:51):** an experiment is fair only when each way tells the whole story, not a piece of it; all of
+  them in one film, even if it runs ten minutes; Mitchell's story told like the dam, as 3D models.
+- **Changed in BIE (IMPLEMENTED):** 3D sets for a lab, Mitchell's bench and the acid-bath experiment; a held magnifier,
+  a raised or lifted arm, an act's start time, a still pose; people over a photo cast shadows and hide below the photo's
+  edge; a flip-book clip names the order of its frames. Fixed: hand and arm bones were never found (three.js drops the
+  dots from bone names), and added moves piled up on a still pose.
+- **Measured:** 75 lines in 7:42 played whole, 0 screen problems, voice in step with the pictures (it ran 3.3 s
+  ahead before the watcher's fix); 548 tests pass. Navin's verdict decides which way the story is told from now on.

@@ -420,3 +420,31 @@ class RoundFour(unittest.TestCase):
                       "replace(/[^A-Za-z0-9]/g, '')", "person.base"):
             self.assertIn(words, page)
 
+    def test_a_clip_sits_under_the_drawing_layer(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("querySelector('.part, svg.wsvg')", page)
+
+    def test_unchanged_3d_scenes_are_not_rendered_again(self):
+        import vm_studio
+        sh = shot("V3b", [sentence("Unhone kaha ki beech mein aisa koi molecule hai hi nahi.")])
+        sh["visual"]["scene3d"] = json.dumps(self.scene(set="mlab"))
+        film = {"shots": [sh]}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            frame = out / "V3b-0-000.webp"
+            from PIL import Image
+            Image.new("RGB", (16, 9), "white").save(frame, "WEBP")
+            segments = [dict(seg, shot="V3b") for seg in studio_film.scene_segments(sh, {0: 4.0}, fps=10)]
+            text = json.dumps({"three": "three", "segments": segments}, sort_keys=True)
+            (out / "scene3d.done.json").write_text(json.dumps({"spec": text, "made": {"V3b-0": [str(frame)]}}))
+            clips, firsts = vm_studio.scene_clips(film, {("V3b", 0): 4.0}, out, "three", python="/no/such/python", fps=10)
+            self.assertEqual(list(clips), [("V3b", 0)])
+            self.assertEqual(firsts["V3b"], frame)
+            changed, _ = vm_studio.scene_clips(film, {("V3b", 0): 5.0}, out, "three", python="/no/such/python", fps=10)
+            self.assertEqual(changed, {})          # a changed scene is rendered again (here it cannot run: nothing)
+
+    def test_the_watcher_reads_the_flash_when_it_is_drawn(self):
+        text = (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8")
+        self.assertIn("requestAnimationFrame(() => { const t = performance.now()", text)
+        self.assertIn("i.decode()", text)
+

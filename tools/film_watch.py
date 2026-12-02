@@ -43,12 +43,17 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
         ctx = browser.new_context(viewport=VIEW, record_video_dir=str(out), record_video_size=VIEW)
         tab = ctx.new_page()
         tab.goto(page.resolve().as_uri() + "#cinema")
+        # a big film (round four: 29 MB of pictures) is still decoding when it opens; the flash waits for every picture
+        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
+        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
         tab.wait_for_timeout(2500)
-        # a white flash ties the page's clock to the video's: its first white frame is mark_t in the page
-        mark_t = tab.evaluate("""() => { const d = document.createElement('div');
+        # a white flash ties the page's clock to the video's: its first white frame is mark_t in the page, read when the
+        # frame with the flash is drawn (round four: read before the paint, the clock ran 3.3 s ahead of the video and the
+        # MP4's voice ran ahead of its pictures)
+        mark_t = tab.evaluate("""() => new Promise(done => { const d = document.createElement('div');
             d.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:99999'; document.body.appendChild(d);
-            const t = performance.now(); setTimeout(() => d.remove(), 400); return t; }""")
-        tab.wait_for_timeout(900)
+            requestAnimationFrame(() => { const t = performance.now(); setTimeout(() => d.remove(), 600); done(t); }); })""")
+        tab.wait_for_timeout(1200)
         tab.evaluate("() => window.BIEFilm.play()")
         audits, t0 = [], time.time()
         while time.time() - t0 < limit_s:
@@ -70,7 +75,7 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
 
 def flash_at(video: Path) -> float:
     """The video second of the first nearly white frame (the flash)."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-t", "12", "-vf", "fps=25,scale=32:18,format=gray",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-t", "40", "-vf", "fps=25,scale=32:18,format=gray",
                           "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     size = 32 * 18
     for i in range(len(raw) // size):
