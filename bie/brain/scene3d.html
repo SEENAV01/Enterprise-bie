@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import {OutlineEffect} from 'three/addons/effects/OutlineEffect.js';
 const S = window.SCENE;
 const W = S.width || 960, H = S.height || 540;
 const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
@@ -20,6 +21,7 @@ renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = T
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = S.exposure || 1.05;
 document.body.appendChild(renderer.domElement);
+const outline = S.style === 'flat' ? new OutlineEffect(renderer, {defaultThickness: S.line || 0.006, defaultColor: [0.12, 0.12, 0.14]}) : null;
 const scene = new THREE.Scene();
 if (S.set !== 'none') scene.background = new THREE.Color(S.background || '#cbbfa9');
 const camera = new THREE.PerspectiveCamera(S.fov || 38, W / H, 0.05, 100);
@@ -27,7 +29,9 @@ scene.add(new THREE.HemisphereLight('#fff6e6', '#5a4a3a', S.set === 'none' ? 1.6
 const sun = new THREE.DirectionalLight('#fff1d6', S.set === 'none' ? 1.8 : 2.2);
 sun.position.set(...(S.sun || [-4, 7, 5])); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, {left: -8, right: 8, top: 8, bottom: -8}); scene.add(sun);
-const mat = (c, r = 0.85) => new THREE.MeshStandardMaterial({color: c, roughness: r});
+const TONES = (() => { const t = new THREE.DataTexture(new Uint8Array([90, 90, 90, 255, 200, 200, 200, 255, 255, 255, 255, 255]), 3, 1);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const mat = (c, r = 0.85) => S.style === 'flat' ? new THREE.MeshToonMaterial({color: c, gradientMap: TONES}) : new THREE.MeshStandardMaterial({color: c, roughness: r});
 if (S.set === 'none' && S.ground !== false) {   // people over a photo stand on it: a ground that shows only their shadows
   const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({opacity: S.shadow ?? 0.32}));
   g.rotation.x = -Math.PI / 2; g.position.y = S.ground_y || 0; g.receiveShadow = true; scene.add(g);
@@ -102,7 +106,9 @@ const ready = Promise.all((S.people || []).map(p => new Promise(ok => loader.loa
     // sized in metres whatever the bone's own scale: the hand's world scale is measured once the person is scaled
     o.updateMatrixWorld(true); const ws = new THREE.Vector3(); person.hand.getWorldScale(ws); const k3 = 1 / Math.max(1e-6, ws.x);
     g3.add(ring, lens, handle); g3.scale.setScalar(k3 * 1.3); g3.position.set(0, 0.13 * k3, 0.02 * k3); g3.rotation.x = Math.PI / 2; person.hand.add(g3); }
-  person.upper = bone('UpperArm.R'); person.lower = bone('LowerArm.R');
+  person.upper = bone('UpperArm.R'); person.lower = bone('LowerArm.R'); person.upperL = bone('UpperArm.L'); person.lowerL = bone('LowerArm.L');
+  if (S.style === 'flat') o.traverse(c => { if (c.isMesh && c.material) {   // a flat motion-graphics look: two tones and an outline
+    const m0 = c.material; c.material = new THREE.MeshToonMaterial({color: m0.color, map: m0.map || null, gradientMap: TONES}); c.castShadow = false; } });
   people.push(person); ok();
 }, undefined, () => ok()))));
 const lerp = (a, b, u) => a + (b - a) * u, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
@@ -116,7 +122,7 @@ function anim(person, t) {            // the person's animation at time t: its c
   const name = seg.anim || person.p.anim || 'Idle';
   if (person.act !== name && person.clips[name]) {
     person.mixer.stopAllAction(); person.action = person.mixer.clipAction(person.clips[name]); person.action.play(); person.act = name; person.t0 = seg.t || 0; }
-  const touched = [person.head, person.upper, person.lower].filter(Boolean);
+  const touched = [person.head, person.upper, person.lower, person.upperL, person.lowerL].filter(Boolean);
   if (person.base) touched.forEach((b, i) => b.quaternion.copy(person.base[i]));
   if (person.action) { const d = person.clips[name].duration, local = Math.max(0, t - (person.t0 || 0) + (person.p.phase || 0));
     person.mixer.setTime(person.p.freeze != null ? Math.min(person.p.freeze, d - 0.01) : (seg.once ? Math.min(local, d - 0.01) : local % d)); }
@@ -132,11 +138,14 @@ function anim(person, t) {            // the person's animation at time t: its c
   // (angles found by measuring where the palm goes: raise puts the elbow at the shoulder and the palm above the head's side)
   if (arm === 'raise' && person.upper && person.lower) { person.upper.rotation.x += -1.4 * ua; person.upper.rotation.z += 0.7 * ua; person.lower.rotation.z += 1.2 * ua; }
   else if (arm === 'lift' && person.upper && person.lower) { person.upper.rotation.x += -1.4 * ua; person.lower.rotation.x += -1.2 * ua; }
+  else if (arm === 'head' && person.upper && person.lower && person.upperL && person.lowerL) {   // both hands on the head, elbows out
+    person.upper.rotation.x += -1.4 * ua; person.upper.rotation.z += 1.4 * ua; person.lower.rotation.z += 1.8 * ua;
+    person.upperL.rotation.x += -1.4 * ua; person.upperL.rotation.z += -1.4 * ua; person.lowerL.rotation.z += -1.8 * ua; }
 }
 window.frame = t => {
   people.forEach(person => anim(person, t));
   const c = track(S.camera || [{t: 0, pos: [0, 1.6, 6], at: [0, 1, 0]}], t);
-  camera.position.set(...c.pos); camera.lookAt(...c.at); renderer.render(scene, camera); return true;
+  camera.position.set(...c.pos); camera.lookAt(...c.at); (outline || renderer).render(scene, camera); return true;
 };
 window.sceneReady = ready.then(() => { window.frame(0); return people.length; });
 </script></body></html>

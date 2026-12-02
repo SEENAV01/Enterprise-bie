@@ -448,3 +448,97 @@ class RoundFour(unittest.TestCase):
         self.assertIn("requestAnimationFrame(() => { const t = performance.now()", text)
         self.assertIn("i.decode()", text)
 
+
+class LivelyPeople(unittest.TestCase):
+    """Navin, 2 December 2026, 16:41-16:47: the people in a 2D model picture move like the dam's turbine; speech bubbles,
+    their own voices and sounds make the story lively."""
+
+    def film(self, acts, sketch=(), voices=()):
+        parts = [{"id": f"sir_{k}", "name": f"aadmi {k}", "looks": "a head", "seen": "", "state": 0} for k in "abcdef"]
+        parts.append({"id": "haath", "name": "medal wala haath", "looks": "an arm", "seen": "", "state": 0})
+        sh = shot("H17", [sentence("Pehle bahut logon ne yeh baat nahi maani.", acts=acts, sketch=list(sketch),
+                                   voices=list(voices))], aside=True)
+        sh["visual"].update({"type": "cutaway", "parts": parts})
+        return {"shots": [sh]}
+
+    def test_people_reacting_together_count_as_one_act(self):
+        crowd = [{"part": f"sir_{k}", "do": "shake", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": False}
+                 for k in "abcdef"]
+        found = " | ".join(studio_film.parts_problems(self.film(crowd)))
+        self.assertNotIn("acts in one sentence", found)
+        mixed = crowd[:1] + [dict(crowd[0], do=d, part="haath") for d in ("spin", "glow", "squeeze")]
+        self.assertIn("acts in one sentence", " | ".join(studio_film.parts_problems(self.film(mixed))))
+
+    def test_an_arm_swings_about_its_shoulder(self):
+        swing = {"part": "haath", "do": "swing", "toward": [43, 26], "turns": 14, "rider": "", "with_part": "", "follow": False}
+        found = " | ".join(studio_film.parts_problems(self.film([swing])))
+        self.assertNotIn("swing on", found)
+        self.assertIn("swing on 'haath' needs turns", " | ".join(studio_film.parts_problems(self.film([dict(swing, turns=0)]))))
+        self.assertIn("needs toward", " | ".join(studio_film.parts_problems(self.film([dict(swing, toward=[])]))))
+
+    def test_bubbles_and_voices_are_short_and_checked(self):
+        good = self.film([], sketch=[{"id": "b", "kind": "bubble", "points": [[18, 45], [11, 36]], "text": "Nahi!",
+                                      "style": "ink", "on": "logon"}],
+                         voices=[{"text": "Nahi!", "who": "man", "on": "logon"}])
+        self.assertEqual(studio_film.dream_problems(good), [])
+        bad = self.film([], sketch=[{"id": "b", "kind": "bubble", "points": [[18, 45], [11, 36]],
+                                     "text": "yeh ek bahut lamba vakya hai jo bubble mein nahi aata", "style": "ink", "on": ""}],
+                        voices=[{"text": "Nahi!", "who": "robot", "on": ""}])
+        found = " | ".join(studio_film.dream_problems(bad))
+        self.assertIn("speech bubble says a few words", found)
+        self.assertIn("a voice is who", found)
+
+    def test_a_voice_reaches_the_player_with_its_audio_and_time(self):
+        f = self.film([], voices=[{"text": "Nahi!", "who": "man", "on": "nahi"}])
+        data = studio_film.player_data(f, images={"H17": ""}, audio={("H17", 0): {"uri": "data:a", "dur": 4.0}}, chapter="",
+                                       question={}, voices={("H17", 0, 0): {"uri": "data:audio/mpeg;base64,AA", "dur": 0.7}})
+        said = data["shots"][0]["sentences"][0]["voices"][0]
+        self.assertEqual((said["text"], said["audio"][:10]), ("Nahi!", "data:audio"))
+        line = data["shots"][0]["sentences"][0]
+        self.assertGreaterEqual(said["at"], line["dur"])                  # after the teacher's line, never over her voice
+        self.assertGreaterEqual(line["after"], said["at"] + 0.7 - line["dur"])   # the next line waits for it
+        none = studio_film.player_data(f, images={"H17": ""}, audio={}, chapter="", question={})
+        self.assertNotIn("voices", none["shots"][0]["sentences"][0])          # a voice with no audio is left out
+
+    def test_the_player_and_the_tools_carry_the_lively_ways(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for words in ("it.kind==='bubble'", "it.kind==='shake'", "it.kind==='sparkle'", "it.kind==='burst'",
+                      "kind:'swing'", "dreamEvent('say'", "@keyframes bubin"):
+            self.assertIn(words, page)
+        from bie.brain import studio_voice
+        self.assertEqual(set(studio_voice.SIDE_VOICES), set(studio_film.VOICE_WHO))
+        watch = (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8")
+        self.assertIn("#ff00ff", watch)
+        self.assertIn('e.get("kind") != "say"', watch)
+
+    def test_applause_is_people_clapping(self):
+        import numpy as np
+        x = film_sound.sound("applause", 2.0)
+        env = np.array([np.abs(x[i:i + 441]).max() for i in range(0, len(x) - 441, 441)])
+        self.assertGreater(env.max() / env.mean(), 2.2)     # distinct claps, not an even hiss
+
+    def test_the_player_script_parses(self):
+        """A slip in the player's script stops the whole film (round five: a name declared twice); node checks it."""
+        import re
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        scripts = [m for m in re.findall(r"<script>(.*?)</script>", page, re.S) if m.strip()]
+        self.assertTrue(scripts)
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, code in enumerate(scripts):
+                path = Path(tmp) / f"player{i}.js"
+                path.write_text(code, encoding="utf-8")
+                done = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
+                self.assertEqual(done.returncode, 0, done.stderr[-600:])
+
+    def test_a_line_that_draws_moves_the_camera(self):
+        still = studio_film.steady_camera([sentence(zoom={"x": 50, "y": 50, "scale": 1.0}),
+                                           sentence(zoom={"x": 79, "y": 42, "scale": 1.3},
+                                                    sketch=[{"id": "l", "kind": "lens", "points": [[70, 45], [80, 40]],
+                                                             "text": "", "style": "ink", "on": ""}])])
+        self.assertEqual((still[1]["x"], still[1]["scale"]), (79.0, 1.3))
+

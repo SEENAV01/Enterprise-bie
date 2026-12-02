@@ -51,7 +51,7 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
         # frame with the flash is drawn (round four: read before the paint, the clock ran 3.3 s ahead of the video and the
         # MP4's voice ran ahead of its pictures)
         mark_t = tab.evaluate("""() => new Promise(done => { const d = document.createElement('div');
-            d.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:99999'; document.body.appendChild(d);
+            d.style.cssText = 'position:fixed;inset:0;background:#ff00ff;z-index:99999'; document.body.appendChild(d);
             requestAnimationFrame(() => { const t = performance.now(); setTimeout(() => d.remove(), 600); done(t); }); })""")
         tab.wait_for_timeout(1200)
         tab.evaluate("() => window.BIEFilm.play()")
@@ -74,13 +74,15 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
 
 
 def flash_at(video: Path) -> float:
-    """The video second of the first nearly white frame (the flash)."""
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-t", "40", "-vf", "fps=25,scale=32:18,format=gray",
+    """The video second of the first magenta frame (the flash). Magenta, not white: a page still loading is white, and
+    a white flash was once found in the blank page before it, so the MP4's voice ran 2.7 s ahead of its pictures."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-t", "40", "-vf", "fps=25,scale=32:18,format=rgb24",
                           "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
-    size = 32 * 18
+    size = 32 * 18 * 3
     for i in range(len(raw) // size):
         frame = raw[i * size:(i + 1) * size]
-        if sum(frame) / size > 235:
+        r, g, b = (sum(frame[c::3]) / (size // 3) for c in range(3))
+        if r > 200 and b > 200 and g < 80:
             return i / 25
     return 0.0
 
@@ -154,6 +156,18 @@ def mp4(page: Path, rec: dict, report: dict, out: Path) -> Path:
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ac", "1", "-ar", str(film_sound.RATE), str(wav)],
                            check=True)
         lines.append({"start": line["start"], "audio": wav, "dur": line["end"] - line["start"]})
+    for e in report["events"]:                # the words people in the story say aloud, at their times
+        if e.get("kind") != "say":
+            continue
+        try:
+            uri = data["shots"][e["shot"]]["sentences"][e["k"]]["voices"][e["i"]]["audio"]
+        except (IndexError, KeyError, TypeError):
+            continue
+        raw, wav = clips / f"say-{e['shot']}-{e['k']}-{e['i']}.src", clips / f"say-{e['shot']}-{e['k']}-{e['i']}.wav"
+        raw.write_bytes(base64.b64decode(uri.split(",", 1)[1]))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ac", "1", "-ar", str(film_sound.RATE), "-af", "volume=0.8",
+                        str(wav)], check=True)
+        lines.append({"start": e["t"], "audio": wav, "dur": 1.0})
     moods, shots = [], {}
     for line in report["lines"]:
         shots.setdefault(line["shot"], [line["start"], line["end"]])[1] = line["end"]
