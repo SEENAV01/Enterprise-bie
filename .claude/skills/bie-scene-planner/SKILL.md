@@ -28,9 +28,12 @@ it stood. You are an engine inside BIE: you fill BIE's own film form, BIE's code
 5. `references/yaadein.md`: this skill's running memory. Add to it after every film and every verdict.
 6. `docs/roadmap/NIYAM.md` (every rule with its state; a rule marked TAY is never asked again), `CLAUDE.md` and
    `docs/roadmap/STATUS.md`.
-7. The film of 11.6.3a (`references/namuna-11.6.3a/`): the form and the build spec of the whole heading. Learn the way
-   from it, never copy its lines into another heading. Read its README for its state (golden only after Navin passes
-   the whole film).
+7. `references/vyakaran.md`: the 18 kinds of line (recall, claim, question, wrong idea, story, a new term, an everyday
+   example, an analogy ...), each with what the screen does and its tool, from the golden film.
+8. **The golden film of 11.6.3a** (`bie/brain/namuna_film/11.6.3a/`, BIE's own folder of golden films; Navin, 2 December 2026, 20:37: "haan yeh sahi hai yeh
+   golden namuna hai"): the form and the build spec of the whole heading, as the script writer has its gold standard.
+   Learn the way from it, never copy its lines into another heading. **Never open it, or the golden line numbers in
+   `vyakaran.md`, while you plan heading 11.6.3a itself** (a test against it): BIE holds it back there, and so do you.
 
 ## The one rule under the others
 
@@ -98,8 +101,10 @@ Pictures come from Codex image jobs on the VM (ChatGPT plan, ₹0): a prompts fi
   `film-verdicts.md`).
 - **Story frames**: one picture holding a 2x2 grid of four 16:9 panels with thin white gaps, the same room, camera,
   people, clothes and light in all four; between panels only heads move, and only a little. Split the grid at its
-  gutters (`tools/grid_split.py`), then measure every pair (`film_tween.jump`): below 7.5 the in-between frames stay clean. The Nobel stage
-  scored 3.5-6.3 and the doubting hall 4.9-5.7 (clean); the lab that moved hands and bodies scored 8.3-23 and melted.
+  gutters (`tools/grid_split.py`), then measure every pair (`film_tween.jump` for the whole frame, below 7.5;
+  `film_tween.face_jump` inside each face, below 25). The Nobel stage scored 3.5-6.3 and the doubting hall 4.9-5.7
+  (clean); the lab that moved hands and bodies scored 8.3-23 and melted; the room's head turn scored only 4.8 for the
+  whole frame but 46-59 in her face, and it melted (20:37). A head that turns needs closer frames.
 - **Models (Tareeka 4)**: "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft
   light-grey studio background, simple clear shapes, even studio light", the thing cut open so its inside shows.
 - Every picture is made for this script (D8); an old picture brings its old faults (note 29).
@@ -151,7 +156,8 @@ weak. A film made outside BIE's own run is labelled "Claude's demo, not BIE outp
 - Every line of the script is in the film, in order, word for word.
 - Each line does one clear thing on its word; nothing happens that the line does not say.
 - The science is right: directions (H⁺ from lumen to stroma), what is made where, counts before and after.
-- Every story frame pair scored below 7.5, or is a cut, or you watched it frame by frame and trusted it.
+- Every story frame pair scored below 7.5 for the frame and below 25 in its faces, or is a cut, or you watched it frame
+  by frame and trusted it.
 - The people speak after the teacher; bubbles stay inside the frame and fade.
 - English under every line (rule F-1); no caution line on screen (D1-06).
 - `problems` and `dream_problems` empty; `film_watch` shows 0 screen problems; you watched it whole.

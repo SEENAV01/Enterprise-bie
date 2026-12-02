@@ -53,7 +53,27 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
-## The full film of 11.6.3a and the scene planner's skill (2 December 2026, branch `dream-film-6`; IMPLEMENTED)
+## The golden film of 11.6.3a (2 December 2026, branch `golden-11-6-3a`; IMPLEMENTED)
+
+Navin, 20:37: "haan yeh sahi hai yeh golden namuna hai bas agarbatti mein mahilla sar ghumati hai tab thoda melting
+effect hai". 21:00: "yess this order works". The order: golden in the skill, held back; the room fixed; the face
+measure; the 18 kinds of line again; then the VM Claude's film stage for his security yes; then the Codex test.
+- **The golden film** moves to BIE's own folder, `bie/brain/namuna_film/11.6.3a/` (form, build spec, README with his
+  words and which job made each picture). The skill points to it.
+  - It is held back from a maker of 11.6.3a itself (the Codex and VM Claude tests).
+  - It is a namuna, like the script's gold standard; nothing goes into `tests/fixtures/passed_outputs/`.
+- **The face measure** (`film_tween.face_jump`). YuNet (MIT, pinned on Hugging Face at `3cc26e7f`, sha256 checked)
+  finds the faces, and the change the motion cannot explain is measured inside each face. A pair is far apart above
+  7.5 for the frame or above 25 in a face. Measured:
+  - clean pairs' faces 3.7-23.4 (the Nobel stage, the doubting hall, the calm lab, Mitchell's watched pair);
+  - melted 33-59 (the room's head turns 46 and 59, the old hall 33-48, Mitchell bent over 37);
+  - the room had passed the whole-frame check at 4.8-6.7.
+- **The room on closer frames** (job dream-img9, ₹0). Only the woman's head lifts as she notices the scent: frames
+  2.7-3.2, faces 10.5-15.2. The incense, the fan's cross and the "zyada/kam" marks were read off the new picture.
+- **The 18 kinds of line** (`references/vyakaran.md`), written again from the golden film's 48 lines. The first list,
+  of the morning, was only in the chat and was lost when the chat was shortened.
+
+## The full film of 11.6.3a and the scene planner's skill (2 December 2026, PR #278 merged; IMPLEMENTED)
 
 Navin, 19:44: "line 17 ki melting jo poori 48 lines wali full video banao usme sudhar lena"; "skill bna do par mujhse
 kuchh mat maangna ... mai just yeh chahta hun ki skill se vm wala claude ki wahi aa jaaye jahan ab tum khade ho"; the

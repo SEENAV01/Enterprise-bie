@@ -3934,3 +3934,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - the full film: 48 lines in 5:27, 0 checks failed, one still stretch (line 35, a question pause).
 - **CI taught:** the canonical gate's machine has no OpenCV and allows no skipped test. A test that needs an optional
   library asserts the loud failure without it instead of skipping.
+
+## Entry · the golden film of 11.6.3a and the face measure (2 December 2026)
+
+- **Taught (Navin, 20:37):** the full film is the golden namuna; the room's woman turning her head still melted a little.
+  A whole-frame measure hides a face's melt in a wide picture.
+- **Changed in BIE (IMPLEMENTED):**
+  - `film_tween.face_jump` (YuNet, pinned) and `far_apart`: a pair is far apart when its frame or any face changed too
+    much;
+  - the golden film in `bie/brain/namuna_film/11.6.3a/`, held back from its own heading's maker;
+  - the 18 kinds of line in the skill;
+  - the room on closer frames.
+- **Measured:**
+  - Faces separate clean pairs (3.7-23.4) from melted ones (33-59), where the whole frame did not (the room's melted
+    pairs scored 4.8-6.7 against the clean hall's 4.9-5.7).
+  - The new room: faces 10.5-15.2.
+- **Lesson kept:** a list agreed in talk (the 18 kinds) lives only in a file; whatever is decided in the chat is written
+  down in the same turn.

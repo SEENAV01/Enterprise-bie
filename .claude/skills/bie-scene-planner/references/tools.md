@@ -58,8 +58,8 @@ something not listed, write it on the needs list and build it in BIE with a test
 
 - `tools/film_tween.py OUT N FRAME_A FRAME_B ...` (run with the parts environment's Python): FILM draws N frames between
   each two neighbours (about 15 s a frame on the CPU). It measures each pair first (`jump`, optical flow): above
-  `SMOOTH_MAX` = 7.5 the pair is a cut, no frames; `--trust a|b` lets a pair you watched frame by frame through.
-  Writes `tween-report.json`.
+  `SMOOTH_MAX` = 7.5 the pair is a cut, no frames; inside each face (`face_jump`, YuNet, MIT, pinned) above
+  `FACE_MAX` = 25 too; `--trust a|b` lets a pair you watched frame by frame through. Writes `tween-report.json`.
 - `film_tween.checked(made, base=...)`: measures every pair again when the film is built, so no old file escapes.
 - A sentence's `clip` {frames, order, fps}: the flip-book the player shows under the drawings (built by
   `tools/film_build.py` from the spec's `flips`).

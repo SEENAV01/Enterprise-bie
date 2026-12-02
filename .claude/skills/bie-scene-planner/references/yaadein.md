@@ -111,3 +111,13 @@ recorded (the same chat did both).
 - BIE's shot limit (three lines a shot) refused a story told beat by beat; Navin had passed that story, so one-line
   asides beside another aside now count as screens of their own (`studio_film.problems`).
 - The whole build is one tool now (`tools/film_build.py`), so any maker builds a film the same way.
+
+## 2026-12-02 · The golden film of 11.6.3a (20:37)
+
+- "haan yeh sahi hai yeh golden namuna hai bas agarbatti mein mahilla sar ghumati hai tab thoda melting effect hai".
+  The full film is the golden namuna of a heading (`bie/brain/namuna_film/11.6.3a/`).
+- The room's frames passed the whole-frame check (4.8-6.7) while the woman's face changed 46-59. Learned: measure the
+  moving part itself; a head that turns needs closer frames. `film_tween.face_jump` now measures inside faces (below 25
+  is clean); the room was made again with only her head lifting (faces 10.5-15.2).
+- The 18 kinds of line agreed in the morning were lost with the chat; they are written again from the golden film
+  (`vyakaran.md`). Whatever is agreed in talk goes into a file the same turn.

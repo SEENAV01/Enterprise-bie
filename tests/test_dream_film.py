@@ -576,16 +576,35 @@ class Blend(unittest.TestCase):
         import film_tween
         far_apart = lambda a, b: 13.0 if "far" in str(b) else 4.9                  # the measure itself: the test above
         made = {"a.png|near.png": ["a__near-01.webp"], "a.png|far.png": ["a__far-01.webp", "a__far-02.webp"]}
-        with mock.patch.object(film_tween, "jump", side_effect=far_apart) as measured:
+        with mock.patch.object(film_tween, "jump", side_effect=far_apart) as measured, \
+                mock.patch.object(film_tween, "face_jump", return_value=None):
             kept, report = film_tween.checked(made, base=Path("/frames"))
             self.assertEqual(measured.call_count, 2)                               # every pair measured again
             self.assertEqual(Path(measured.call_args_list[0].args[0]), Path("/frames/a.png"))
             self.assertEqual(kept["a.png|near.png"], ["a__near-01.webp"])
             self.assertEqual(kept["a.png|far.png"], [])                       # far apart: a cut, the old frames dropped
-            self.assertEqual(report["a|far"], {"jump": 13.0, "how": "cut"})
+            self.assertEqual(report["a|far"], {"jump": 13.0, "face": None, "how": "cut"})
             self.assertEqual(report["a|near"]["how"], "film")
             kept, report = film_tween.checked(made, base=Path("/frames"), trusted=("a|far",))
             self.assertEqual(len(kept["a.png|far.png"]), 2)                   # watched and passed
+
+    def test_a_face_that_melts_makes_a_pair_far_apart_even_when_the_whole_frame_is_close(self):
+        # Navin, 20:37: the room scored 4.8-6.7 and the woman's head still melted (her face: 46 and 59)
+        from unittest import mock
+        import film_tween
+        self.assertTrue(film_tween.far_apart(4.86, 47.1))                  # the room's head turn
+        self.assertFalse(film_tween.far_apart(4.94, 10.2))                 # the doubting hall: clean
+        self.assertFalse(film_tween.far_apart(6.31, None))                 # no face found: the frame decides
+        self.assertTrue(film_tween.far_apart(13.1, None))
+        made = {"room-1.png|room-2.png": ["r1", "r2"]}
+        with mock.patch.object(film_tween, "jump", return_value=4.86), \
+                mock.patch.object(film_tween, "face_jump", return_value=47.1):
+            kept, report = film_tween.checked(made, base=Path("/frames"))
+        self.assertEqual(kept["room-1.png|room-2.png"], [])
+        self.assertEqual(report["room-1|room-2"], {"jump": 4.86, "face": 47.1, "how": "cut"})
+        text = (ROOT / "tools" / "film_tween.py").read_text(encoding="utf-8")
+        self.assertIn('FACE_REVISION = "3cc26e7f', text)                    # the face model is pinned, with its sha256
+        self.assertIn("FACE_SHA256", text)
 
     def test_a_story_told_beat_by_beat_in_asides_does_not_count_against_the_shot_limit(self):
         # 48 lines may have 16 shots (three lines a shot); the scientists' story takes a picture for each of its lines
@@ -627,7 +646,7 @@ class FilmMaker(unittest.TestCase):
         for name in set(re.findall(r"`references/([\w./-]+)`", text)):
             self.assertTrue((self.SKILL / "references" / name).exists(), name)
         for path in ("tools/film_build.py", "tools/film_watch.py", "bie/brain/studio_film.py", "docs/roadmap/NIYAM.md",
-                     "CLAUDE.md", "docs/roadmap/STATUS.md"):
+                     "CLAUDE.md", "docs/roadmap/STATUS.md", "bie/brain/namuna_film/11.6.3a/"):
             self.assertIn(path, text)
             self.assertTrue((ROOT / path).exists(), path)
 
@@ -640,15 +659,21 @@ class FilmMaker(unittest.TestCase):
         self.assertIn("after the teacher's line, never over her voice", skill)
         self.assertIn("Claude's demo, not BIE output", skill)
         tried = (self.SKILL / "references" / "kya-try-kiya.md").read_text(encoding="utf-8")
-        self.assertIn("not golden", tried)
+        self.assertIn("only row 16, the full film, is golden", tried)       # the other ways are records, not golden
 
-    def test_the_example_film_passes_bies_checks_and_is_marked_not_golden(self):
-        folder = self.SKILL / "references" / "namuna-11.6.3a"
-        self.assertIn("Not golden", (folder / "README.md").read_text(encoding="utf-8"))
+    def test_the_golden_film_passes_bies_checks_and_is_held_back_from_a_maker_of_its_own_heading(self):
+        # Navin, 2 December 2026, 20:37: "haan yeh sahi hai yeh golden namuna hai"
+        folder = ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a"
+        self.assertIn("haan yeh sahi hai yeh golden namuna hai", (folder / "README.md").read_text(encoding="utf-8"))
         film = json.loads((folder / "film.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(len(s["sentences"]) for s in film["shots"]), 48)
         self.assertEqual(studio_film.dream_problems(film), [])
         self.assertFalse([p for p in studio_film.problems(film, {"script_lines": ["x"] * 48}) if "shots; this" in p])
+        skill = " ".join((self.SKILL / "SKILL.md").read_text(encoding="utf-8").split())
+        self.assertIn("Never open it, or the golden line numbers in `vyakaran.md`, while you plan heading 11.6.3a itself",
+                      skill)
+        kinds = (self.SKILL / "references" / "vyakaran.md").read_text(encoding="utf-8")
+        self.assertEqual(len([line for line in kinds.splitlines() if line.startswith("| ") and line[2:4].strip().isdigit()]), 18)
 
     def test_a_grid_of_story_frames_splits_at_its_white_gutters(self):
         import numpy as np

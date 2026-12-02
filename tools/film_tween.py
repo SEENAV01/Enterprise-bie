@@ -30,11 +30,22 @@ WIDTH = 960
 SMOOTH_MAX = 7.5       # the jump above which FILM melts (measured on 2 December's frames: Nobel 3.5-6.3, the room 4.9-6.7
 #                        and the calm lab 5.5-7.1 stayed clean; the lab pairs that melted were 8.3-23, among them two heads
 #                        turning at 8.3; a watched pair that stayed clean above it may be trusted)
+# A face is a small part of a wide picture, so its melt hides in the mean: the room of 11.6.3a scored 4.8-6.7 and the
+# woman's head still melted (Navin, 2 December 2026, 20:37: "agarbatti mein mahila sar ghumati hai tab thoda melting
+# effect hai"). So the change left inside each face (found by YuNet, MIT, pinned) is measured too. Measured that night:
+# the clean pairs' faces 3.7-22.8 (Nobel, the doubting hall, the calm lab, Mitchell's watched pair 11.9); the melted
+# ones 33-59 (the room's head turns 46 and 59, the old hall 33-48, Mitchell bent over to finger up 37).
+FACE_MAX = 25.0
+FACE_REPO = "opencv/face_detection_yunet"
+FACE_FILE = "face_detection_yunet_2023mar.onnx"
+FACE_REVISION = "3cc26e7f1014a5ee5d74a42acee58bafc9d0a310"   # pinned (2 December 2026)
+FACE_SHA256 = "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+FACE_LICENCE = "MIT (YuNet, Shiqi Yu; OpenCV model zoo; an ONNX graph, no code runs from it)"
 
 
-def jump(a_path, b_path) -> float:
-    """How far apart two frames are, as the change their motion does not explain: the mean grey-level difference left
-    after warping the second frame onto the first along the optical flow between them (Farneback, at 480 px)."""
+def _residual(a_path, b_path):
+    """The grey-level change left after warping the second frame onto the first along the optical flow between them
+    (Farneback, at 480 px): what the motion cannot explain."""
     import cv2
     import numpy as np
     load = lambda p: cv2.resize(cv2.cvtColor(cv2.imread(str(p)), cv2.COLOR_BGR2GRAY), (480, 270))
@@ -43,7 +54,50 @@ def jump(a_path, b_path) -> float:
     h, w = a.shape
     ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
     back = cv2.remap(b.astype(np.float32), xs + flow[..., 0], ys + flow[..., 1], cv2.INTER_LINEAR)
-    return round(float(np.abs(back - a.astype(np.float32)).mean()), 2)
+    return np.abs(back - a.astype(np.float32))
+
+
+def jump(a_path, b_path) -> float:
+    """How far apart two frames are: the mean of the change their motion does not explain."""
+    return round(float(_residual(a_path, b_path).mean()), 2)
+
+
+def face_model_path() -> Path:
+    import hashlib
+    from huggingface_hub import hf_hub_download
+    path = Path(hf_hub_download(FACE_REPO, FACE_FILE, revision=FACE_REVISION))
+    if hashlib.sha256(path.read_bytes()).hexdigest() != FACE_SHA256:
+        raise RuntimeError("the face model's sha256 does not match the pinned one")
+    return path
+
+
+def face_jump(a_path, b_path, model=None):
+    """The largest change the motion cannot explain inside any face of either frame (YuNet finds the faces at 960 px),
+    or None when the frames hold no face or the face model cannot be had (then only the whole-frame jump decides, and
+    the report says so)."""
+    import cv2
+    try:
+        detector = cv2.FaceDetectorYN.create(str(model or face_model_path()), "", (960, 540), 0.6, 0.3, 50)
+    except Exception:
+        return None
+    boxes = []
+    for path in (a_path, b_path):
+        _, found = detector.detect(cv2.resize(cv2.imread(str(path)), (960, 540)))
+        boxes += [f[:4] for f in (found if found is not None else [])]
+    if not boxes:
+        return None
+    residual = _residual(a_path, b_path)
+    values = []
+    for x, y, w, h in boxes:
+        x0, y0, x1, y1 = (int(max(0, v / 2)) for v in (x, y, x + w, y + h))
+        if x1 > x0 + 2 and y1 > y0 + 2:
+            values.append(float(residual[y0:y1, x0:x1].mean()))
+    return round(max(values), 1) if values else None
+
+
+def far_apart(gap: float, face, *, smooth_max: float = SMOOTH_MAX, face_max: float = FACE_MAX) -> bool:
+    """Too far apart for FILM: the whole frame changed too much, or a face did."""
+    return gap > smooth_max or (face is not None and face > face_max)
 
 
 def model_path() -> Path:
@@ -66,12 +120,12 @@ def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_m
 
     done, report = {}, {}
     for a_path, b_path in zip(frames, frames[1:]):
-        pair, gap = f"{Path(a_path).stem}|{Path(b_path).stem}", jump(a_path, b_path)
+        pair, gap, face = f"{Path(a_path).stem}|{Path(b_path).stem}", jump(a_path, b_path), face_jump(a_path, b_path)
         a, b = load(a_path), load(b_path)
-        if gap > smooth_max and pair not in trusted:          # too far apart: FILM would melt them, so a cut
-            done[f"{a_path}|{b_path}"], report[pair] = [], {"jump": gap, "how": "cut"}
+        if far_apart(gap, face, smooth_max=smooth_max) and pair not in trusted:   # FILM would melt them: a cut
+            done[f"{a_path}|{b_path}"], report[pair] = [], {"jump": gap, "face": face, "how": "cut"}
             continue
-        report[pair] = {"jump": gap, "how": "film"}
+        report[pair] = {"jump": gap, "face": face, "how": "film"}
         h, w = a.shape[2], a.shape[3]
         pad = lambda x: torch.nn.functional.pad(x, (0, (-w) % 64, 0, (-h) % 64), mode="replicate")
         a, b = pad(a), pad(b)
@@ -94,16 +148,17 @@ def checked(made: dict, *, base: Path | None = None, smooth_max: float = SMOOTH_
     made before the check existed and were used again unmeasured; they scored 13). ``made`` is what ``tween`` printed,
     {"A_PATH|B_PATH": [frame, ...]} (paths relative to ``base`` when not absolute). Returns (kept, report): a pair whose
     two key frames are farther apart than ``smooth_max`` keeps no frames (a cut), unless it is in ``trusted`` (its
-    stems, "a|b"); the report gives each pair's jump and how it goes."""
+    stems, "a|b"); a face that changed more than FACE_MAX makes a pair far apart too. The report gives each pair's
+    jump, its face jump (None: no face, or no face model) and how it goes."""
     root = Path(base) if base else Path(".")
     kept, report = {}, {}
     for key, files in made.items():
         a_path, b_path = (Path(x) if Path(x).is_absolute() else root / x for x in key.split("|"))
         pair = f"{a_path.stem}|{b_path.stem}"
-        gap = jump(a_path, b_path)
-        far = gap > smooth_max and pair not in trusted
+        gap, face = jump(a_path, b_path), face_jump(a_path, b_path)
+        far = far_apart(gap, face, smooth_max=smooth_max) and pair not in trusted
         kept[key] = [] if far else list(files)
-        report[pair] = {"jump": gap, "how": "cut" if far else ("film" if files else "cut")}
+        report[pair] = {"jump": gap, "face": face, "how": "cut" if far else ("film" if files else "cut")}
     return kept, report
 
 

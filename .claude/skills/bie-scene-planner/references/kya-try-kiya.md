@@ -1,6 +1,6 @@
 # Kya try kiya, kya mila: every way tried for 11.6.3a, with Navin's verdict
 
-These are Claude's demos (learning track), not BIE output and not golden. Each one taught something. Read this before
+These are Claude's demos (learning track), not BIE output; only row 16, the full film, is golden. Each one taught something. Read this before
 offering a way: what failed here fails again unless something real changed.
 
 | # | When | What was tried | His verdict | Why, as learned |
@@ -20,7 +20,7 @@ offering a way: what failed here fails again unless something real changed.
 | 13 | 2 Dec, 16:47-17:58 | Lines 17-19 on model pictures: heads cut and shaking, the medal arm swinging, bubbles, the people's own voices, motion lines, sparkles, claps | "sahi hai" with two faults; after the fix "haan yeh ab perfect hai" | The people speak after the teacher's line; applause must sound like many people clapping |
 | 14 | 2 Dec, 18:02-18:27 | Lines 11-19 wholly in Tareeka 4 with the people alive | "haan kahani jamti hai" | A story can be told wholly on models when people move and speak |
 | 15 | 2 Dec, 18:28-19:22 | The blend: photo frames for the people (Tareeka 1), models for the concept (Tareeka 4), the camera diving from a thought or a head into the model; the jump check turning far pairs into cuts | "achha bana hai blend"; melting "kaafi had tak sahi" | Small controlled steps between frames keep faces whole; one old pair left unmeasured (the hall, 13) still melted |
-| 16 | 2 Dec, 19:44 onward | The full 48-line film: lines 1-10 and 20-48 as in round four, the blend for 11-19, new close frames for the hall (4.9-5.7), every pair measured again at build time | awaiting his verdict | (`namuna-11.6.3a/`) |
+| 16 | 2 Dec, 19:44-20:37 | The full 48-line film: lines 1-10 and 20-48 as in round four, the blend for 11-19, new close frames for the hall (4.9-5.7), every pair measured again at build time | "haan yeh sahi hai yeh golden namuna hai"; a little melting where the room's woman turns her head | **The golden film** (`bie/brain/namuna_film/11.6.3a/`). A face is a small part of a wide frame: its melt hid in the whole-frame mean (4.8), her face scored 46-59; faces are measured now |
 
 ## What carried over into BIE (code, with tests)
 
