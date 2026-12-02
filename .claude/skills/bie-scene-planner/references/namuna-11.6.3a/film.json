@@ -1,0 +1,6090 @@
+{
+ "title": "11.6.3a · poori film (48 lines), kahani Tareeka 1 aur 4 saath",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; electrons blue, H+ gold-orange; proteins in their structural-biology shapes; the scientists' story as real photographs of the 1950s to 1970s with the same faces from frame to frame; a room, a slope and a dam as real photographs in natural light.",
+ "shots": [
+  {
+   "id": "G1",
+   "title": "Do raaste aur ek sawaal",
+   "key": "Electron ka raasta ADP tak nahi jaata, phir bhi ATP banta hai.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one thylakoid membrane, seen from a three-quarter oblique angle slightly above, so the top surface, the cut edge and the inside of the lipid bilayer are all visible. The membrane runs left to right across the middle (y 48 to 66): a deep teal lipid bilayer with visible lipid heads and tails, its sealed rounded edges at the far left and far right. The ivory stroma fills the upper part, the warm golden lumen fills the lower part. Proteins in the membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 13 (a large complex spanning the membrane, its water-splitting side on the lumen face), a small amber plastoquinone at x 25 inside the membrane, copper cytochrome b6f at x 36 spanning the membrane, a small cyan plastocyanin on the lumen face at x 45, blue-green Photosystem I at x 56 spanning the membrane, a small rust ferredoxin on the stroma face at x 63, a violet FNR on the stroma face at x 69, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma. A large clear open stroma in the upper-left quarter (x 3 to 48, y 4 to 40); clear stroma left of the CF1 head; clear lumen below all the proteins. Soft even studio light, no glow, no light rays, every protein fully visible and sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Thylakoid membrane",
+   "aside": false,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Pichhli film mein humne roshni se ATP banne ke do raaste dekhe the.",
+     "voice": "पिछली फ़िल्म में हमने रोशनी से एटीपी बनने के दो रास्ते देखे थे।",
+     "pins": [
+      {
+       "label": "Do raaste",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "light",
+       "colour": "gold",
+       "label": "roshni",
+       "points": [
+        [
+         11,
+         3
+        ],
+        [
+         15,
+         45
+        ]
+       ],
+       "count": 1,
+       "ms": 1400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         15,
+         60
+        ],
+        [
+         28,
+         59
+        ],
+        [
+         36,
+         60
+        ],
+        [
+         44,
+         70
+        ],
+        [
+         56,
+         58
+        ],
+        [
+         72,
+         40
+        ]
+       ],
+       "count": 1,
+       "ms": 3400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         56,
+         58
+        ],
+        [
+         65,
+         46
+        ],
+        [
+         36,
+         60
+        ],
+        [
+         44,
+         70
+        ],
+        [
+         56,
+         60
+        ]
+       ],
+       "count": 1,
+       "ms": 3400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Seedhe raaste mein electron paani se chal kar NADP⁺ tak jaata hai.",
+     "voice": "सीधे रास्ते में इलेक्ट्रॉन पानी से चल कर एनएडीपी प्लस तक जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 58,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         15,
+         60
+        ],
+        [
+         28,
+         59
+        ],
+        [
+         36,
+         60
+        ],
+        [
+         44,
+         70
+        ],
+        [
+         56,
+         58
+        ],
+        [
+         72,
+         40
+        ]
+       ],
+       "count": 1,
+       "ms": 5200,
+       "loop": false,
+       "to": "NADP⁺",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          24,
+          88
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        15,
+        77
+       ],
+       "outputs": [
+        {
+         "what": "e-",
+         "to": [
+          15,
+          60
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 2400,
+       "loop": false,
+       "leave": 0.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Is raaste mein ATP ke saath NADPH bhi banta hai.",
+     "voice": "इस रास्ते में एटीपी के साथ एनएडीपीएच भी बनता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 70,
+      "y": 40,
+      "scale": 1.12
+     },
+     "moves": [
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "ATP",
+       "points": [
+        [
+         80,
+         28
+        ],
+        [
+         70,
+         9
+        ]
+       ],
+       "count": 1,
+       "ms": 2600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "NADP+",
+         "from": [
+          69,
+          30
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        72,
+        40
+       ],
+       "outputs": [
+        {
+         "what": "NADPH",
+         "to": [
+          60,
+          20
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 2600,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Gol raaste mein electron ghoom kar wapas P 700 par laut aata hai, aur sirf ATP banta hai.",
+     "voice": "गोल रास्ते में इलेक्ट्रॉन घूम कर वापस पी सात सौ पर लौट आता है, और सिर्फ़ एटीपी बनता है।",
+     "pins": [
+      {
+       "label": "P 700",
+       "x": 56,
+       "y": 63,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Sirf ATP, NADPH ✕",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 54,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         56,
+         58
+        ],
+        [
+         65,
+         46
+        ],
+        [
+         36,
+         60
+        ],
+        [
+         44,
+         70
+        ],
+        [
+         56,
+         60
+        ]
+       ],
+       "count": 1,
+       "ms": 5000,
+       "loop": false,
+       "to": "P 700",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          73,
+          20
+         ],
+         "came": "stroma se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          75,
+          30
+         ],
+         "came": "stroma se",
+         "road": []
+        }
+       ],
+       "at": [
+        80,
+        28
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          70,
+          9
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Yaad rakhein: dono raaston mein ATP bana, lekin electron ne ADP ko kabhi seedhe haath tak nahi lagaya.",
+     "voice": "याद रखें: दोनों रास्तों में एटीपी बना, लेकिन इलेक्ट्रॉन ने एडीपी को कभी सीधे हाथ तक नहीं लगाया।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 46,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         15,
+         60
+        ],
+        [
+         28,
+         59
+        ],
+        [
+         36,
+         60
+        ],
+        [
+         44,
+         70
+        ],
+        [
+         56,
+         58
+        ],
+        [
+         72,
+         40
+        ]
+       ],
+       "count": 2,
+       "ms": 4200,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chhua",
+       "kind": "line",
+       "points": [
+        [
+         36,
+         46
+        ],
+        [
+         55,
+         32
+        ],
+        [
+         73,
+         20
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "adp"
+      },
+      {
+       "id": "chhua",
+       "kind": "line",
+       "points": [
+        [
+         52.5,
+         29
+        ],
+        [
+         57.5,
+         35
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "haath"
+      },
+      {
+       "id": "chhua",
+       "kind": "line",
+       "points": [
+        [
+         57.5,
+         29
+        ],
+        [
+         52.5,
+         35
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "haath"
+      },
+      {
+       "id": "chhua",
+       "kind": "text",
+       "points": [
+        [
+         55,
+         40
+        ]
+       ],
+       "text": "kabhi nahi chhua",
+       "style": "red",
+       "on": "haath"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Aage hum dekhenge ki ATP asal mein kis jagah, aur kis tareeke se banta hai.",
+     "voice": "आगे हम देखेंगे कि एटीपी असल में किस जगह, और किस तरीक़े से बनता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "naksha",
+       "kind": "arrow",
+       "points": [
+        [
+         5,
+         24
+        ],
+        [
+         19,
+         24
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aage"
+      },
+      {
+       "id": "naksha",
+       "kind": "text",
+       "points": [
+        [
+         19,
+         19
+        ]
+       ],
+       "text": "Aage: ATP kaise banta",
+       "style": "gold",
+       "on": "aage"
+      },
+      {
+       "id": "naksha",
+       "kind": "arrow",
+       "points": [
+        [
+         19,
+         24
+        ],
+        [
+         32,
+         14
+        ]
+       ],
+       "text": "Kis jagah",
+       "style": "gold",
+       "on": "jagah"
+      },
+      {
+       "id": "naksha",
+       "kind": "arrow",
+       "points": [
+        [
+         19,
+         24
+        ],
+        [
+         32,
+         34
+        ]
+       ],
+       "text": "Kis tareeke se",
+       "style": "gold",
+       "on": "tareeke"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chhua",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [
+       "Kis jagah?",
+       "Kis tareeke se?"
+      ],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Toh socho: jab koi bhi electron ADP tak pahuncha hi nahi, toh ADP ko teesra phosphate jodne ki taakat mili kahan se?",
+     "voice": "तो सोचो: जब कोई भी इलेक्ट्रॉन एडीपी तक पहुँचा ही नहीं, तो एडीपी को तीसरा फ़ॉस्फ़ेट जोड़ने की ताक़त मिली कहाँ से?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 64,
+      "y": 36,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "Pi",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         60,
+         9
+        ],
+        [
+         76,
+         24
+        ],
+        [
+         60,
+         9
+        ]
+       ],
+       "count": 2,
+       "ms": 2400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.4
+      },
+      {
+       "what": "ADP",
+       "colour": "gold",
+       "label": "ADP",
+       "points": [
+        [
+         73,
+         20
+        ],
+        [
+         73.5,
+         20
+        ]
+       ],
+       "count": 1,
+       "ms": 2500,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.4
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "naksha",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Is sawaal ka jawab dhoondhne se pehle hamein ek purani galatfahmi todni padegi.",
+     "voice": "इस सवाल का जवाब ढूँढने से पहले हमें एक पुरानी ग़लतफ़हमी तोड़नी पड़ेगी।",
+     "pins": [
+      {
+       "label": "Purani galatfahmi",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 50,
+      "scale": 1.08
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Aksar hum sochte hain ki electron jab kadi par neeche utarta hai, toh uski energy seedhe ADP mein chali jaati hai.",
+     "voice": "अक्सर हम सोचते हैं कि इलेक्ट्रॉन जब कड़ी पर नीचे उतरता है, तो उसकी एनर्जी सीधे एडीपी में चली जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 40,
+      "scale": 1.05
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         14,
+         30
+        ],
+        [
+         24,
+         36
+        ],
+        [
+         34,
+         42
+        ],
+        [
+         44,
+         48
+        ],
+        [
+         54,
+         54
+        ]
+       ],
+       "count": 1,
+       "ms": 4200,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      },
+      {
+       "what": "spark",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         36
+        ],
+        [
+         55,
+         25
+        ],
+        [
+         73,
+         20
+        ]
+       ],
+       "count": 3,
+       "ms": 2400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "galat",
+       "kind": "steps",
+       "points": [
+        [
+         14,
+         30
+        ],
+        [
+         24,
+         36
+        ],
+        [
+         34,
+         42
+        ],
+        [
+         44,
+         48
+        ],
+        [
+         54,
+         54
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "electron"
+      },
+      {
+       "id": "galat",
+       "kind": "text",
+       "points": [
+        [
+         14,
+         24
+        ]
+       ],
+       "text": "purani soch",
+       "style": "thought",
+       "on": "electron"
+      },
+      {
+       "id": "galat",
+       "kind": "arrow",
+       "points": [
+        [
+         24,
+         36
+        ],
+        [
+         60,
+         22
+        ],
+        [
+         70,
+         20
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "energy"
+      },
+      {
+       "id": "galat",
+       "kind": "arrow",
+       "points": [
+        [
+         44,
+         48
+        ],
+        [
+         64,
+         30
+        ],
+        [
+         71,
+         22
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "ADP"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Par aisa nahi hai.",
+     "voice": "पर ऐसा नहीं है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "galat",
+       "how": "shatter",
+       "on": "nahi"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "title": "Vaigyanik yahi maante the",
+   "key": "Bade-bade vaigyanik bhi beech mein ek molecule maante the.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a split second apart. All four panels: the SAME room from the SAME fixed camera position and framing, the SAME people with the SAME faces, clothes, hands and places, the same light. Between panels only HEADS move, and only a LITTLE (a slight turn or tilt, a small change of expression); hands, arms, bodies and every object stay exactly where they are; nothing appears or disappears. Generic people, not any real or famous person. Photorealistic, natural colour, soft daylight from a tall window, slight film grain. The place: a 1950s biochemistry laboratory, a wooden bench with glass flasks and a rack of test tubes, a tall window on the right, shelves of bottles behind. The people, seen from the front at the bench, from the chest up: an older man with grey hair and glasses (left), a young woman with dark curled 1950s hair (middle) and a man with a thin moustache (right), all three in white lab coats. Panel 1: all three look down at the test tubes in front of them, calm. Panel 2: the older man lifts his eyes a little towards the woman. Panel 3: the woman looks up at him with a small confident smile. Panel 4: the man on the right turns his head a little towards them and smiles slightly. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Prayogshala",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "mystery",
+   "sentences": [
+    {
+     "roman": "Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.",
+     "voice": "सोचो, एक ज़माने में बड़े-बड़े वैज्ञानिक भी यही मानते थे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "soch",
+       "kind": "cloud",
+       "points": [
+        [
+         29,
+         1
+        ],
+        [
+         69,
+         15
+        ],
+        [
+         51,
+         20
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "maante"
+      },
+      {
+       "id": "soch",
+       "kind": "dot",
+       "points": [
+        [
+         35.4,
+         8.0
+        ]
+       ],
+       "text": "e⁻",
+       "style": "ink",
+       "on": "maante"
+      },
+      {
+       "id": "sochg",
+       "kind": "blob",
+       "points": [
+        [
+         49.0,
+         8.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "maante"
+      },
+      {
+       "id": "soch",
+       "kind": "text",
+       "points": [
+        [
+         62.6,
+         9.0
+        ]
+       ],
+       "text": "ADP",
+       "style": "ink",
+       "on": "maante"
+      },
+      {
+       "id": "bk1",
+       "kind": "bubble",
+       "points": [
+        [
+         77,
+         38
+        ],
+        [
+         85.0,
+         9.0
+        ]
+       ],
+       "text": "Koi molecule zaroor hoga!",
+       "style": "ink",
+       "on": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [
+      {
+       "text": "Koi molecule zaroor hoga!",
+       "who": "man",
+       "on": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K12",
+   "title": "Kya dhoondh rahe the",
+   "key": "Kadi aur ADP ke beech ek molecule, jo kabhi nahi mila.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. LEFT HALF: a cut-open model of a small 1950s laboratory room (floor, a back wall and a side wall, a wooden bench with tiny flasks) with three small figurines of scientists in white coats at the bench. RIGHT HALF, floating above a small stand: a large clear glass model of a flat green membrane strip lying across, with a row of four coloured protein blocks (green, copper, teal, blue) set in it on the left, and on the right above the strip a golden model of an ADP molecule; between the last protein block and the ADP an EMPTY clear gap with nothing in it. No people other than the figurines. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": 49.0,
+    "y": 8.0
+   },
+   "place": "Prayogshala ka model",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "mystery",
+   "sentences": [
+    {
+     "roman": "Woh saalon tak aise molecule ko dhoondhte rahe, jo electron se energy lekar seedhe ADP ko de de.",
+     "voice": "वो सालों तक ऐसे मॉलिक्यूल को ढूँढते रहे, जो इलेक्ट्रॉन से एनर्जी लेकर सीधे एडीपी को दे दे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 79.0,
+      "y": 42.0,
+      "scale": 1.3
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "1945",
+       "do": "count",
+       "on": "saalon",
+       "x": 88,
+       "y": 86,
+       "parts": [
+        "1945",
+        "1960"
+       ],
+       "to": []
+      }
+     ],
+     "sketch": [
+      {
+       "id": "lens12",
+       "kind": "lens",
+       "points": [
+        [
+         67.0,
+         48.0
+        ],
+        [
+         79.0,
+         42.0
+        ],
+        [
+         85.0,
+         37.0
+        ],
+        [
+         74.0,
+         45.0
+        ],
+        [
+         79.0,
+         42.0
+        ]
+       ],
+       "text": "",
+       "style": "ink",
+       "on": "dhoondhte"
+      },
+      {
+       "id": "g1",
+       "kind": "blob",
+       "points": [
+        [
+         79.0,
+         42.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "molecule"
+      },
+      {
+       "id": "g2",
+       "kind": "blob",
+       "points": [
+        [
+         80.5,
+         41.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "energy"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "g1",
+       "how": "shatter",
+       "on": "electron"
+      },
+      {
+       "id": "g2",
+       "how": "shatter",
+       "on": "seedhe"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "title": "Mila hi nahi",
+   "key": "Bahut dhoondha, par woh molecule kabhi nahi mila.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a split second apart. All four panels: the SAME room from the SAME fixed camera position and framing, the SAME people with the SAME faces, clothes, hands and places, the same light. Between panels only HEADS move, and only a LITTLE (a slight turn or tilt, a small change of expression); hands, arms, bodies and every object stay exactly where they are; nothing appears or disappears. Generic people, not any real or famous person. Photorealistic, natural colour, soft daylight from a tall window, slight film grain. The place: a 1950s biochemistry laboratory, a wooden bench with glass flasks and a rack of test tubes, a tall window on the right, shelves of bottles behind. The people, seen from the front at the bench, from the chest up: an older man with grey hair and glasses (left), a young woman with dark curled 1950s hair (middle) and a man with a thin moustache (right), all three in white lab coats. Their hands rest on the bench beside the empty rack of test tubes in every panel. Panel 1: all three look down at the empty rack, puzzled. Panel 2: the older man's head is turned a little to his right and the others frown slightly. Panel 3: the older man's head is turned a little to his left, the woman's eyebrows are raised, the man on the right looks at the older man. Panel 4: all three look at each other, disappointed, mouths closed. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Prayogshala",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "mystery",
+   "sentences": [
+    {
+     "roman": "Bahut dhoondha gaya, par aisa koi molecule kabhi mila hi nahi.",
+     "voice": "बहुत ढूँढा गया, पर ऐसा कोई मॉलिक्यूल कभी मिला ही नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "nahi13",
+       "kind": "text",
+       "points": [
+        [
+         52,
+         72
+        ]
+       ],
+       "text": "✕ mila hi nahi",
+       "style": "red",
+       "on": "mila"
+      },
+      {
+       "id": "bk2",
+       "kind": "bubble",
+       "points": [
+        [
+         49,
+         38
+        ],
+        [
+         36.0,
+         10.0
+        ]
+       ],
+       "text": "Mila hi nahi!",
+       "style": "ink",
+       "on": ""
+      },
+      {
+       "id": "bk3",
+       "kind": "bubble",
+       "points": [
+        [
+         73,
+         36
+        ],
+        [
+         83.0,
+         10.0
+        ]
+       ],
+       "text": "Kahan gaya?",
+       "style": "ink",
+       "on": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [
+      {
+       "text": "Mila hi nahi!",
+       "who": "woman",
+       "on": ""
+      },
+      {
+       "text": "Kahan gaya?",
+       "who": "man2",
+       "on": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "title": "Peter Mitchell ki nayi baat",
+   "key": "1961: beech mein koi molecule nahi.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one story. Panels 1 to 3: the SAME small laboratory from the SAME fixed camera position and framing, the SAME man with the SAME face and clothes, same light; his face and both hands always clearly visible. The man: a British biochemist in his early forties (a generic face, not any real person): dark wavy hair, clean-shaven, white lab coat over a shirt and tie. The place: a 1961 laboratory: a black-and-brass light microscope on a wooden bench, a green leaf on a glass slide under the objective, notebooks, a small window behind, a plain pale wall to the right of his head. Panel 1 (top left): he looks down into the microscope eyepieces, examining the leaf, concentrating. Panel 2 (top right): he has lifted his head from the microscope, eyes wide, a sudden idea on his face, one finger raised, a slight smile. Panel 3 (bottom left): he faces the viewer and says no: one open palm raised firmly in a refusing gesture, mouth open as if speaking, confident. Panel 4 (bottom right): the SAME man about seventeen years older (grey hair, same face, dark suit and tie), standing on a stage holding a round gold medal in an open case, smiling, warm stage light, a dark curtain behind him. Photorealistic, natural colour, slight film grain. No text, no letters, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Peter Mitchell",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "bright",
+   "sentences": [
+    {
+     "roman": "Phir 1961 mein Peter Mitchell naam ke ek vaigyanik ne bilkul nayi baat kahi.",
+     "voice": "फिर उन्नीस सौ इकसठ में पीटर मिचेल नाम के एक वैज्ञानिक ने बिल्कुल नई बात कही।",
+     "pins": [
+      {
+       "label": "Peter Mitchell · 1961",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 40,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "idea",
+       "kind": "sparkle",
+       "points": [
+        [
+         68.0,
+         8.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nayi"
+      },
+      {
+       "id": "bm1",
+       "kind": "bubble",
+       "points": [
+        [
+         58.0,
+         33.0
+        ],
+        [
+         78.0,
+         18.0
+        ]
+       ],
+       "text": "Aha!",
+       "style": "ink",
+       "on": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [
+      {
+       "text": "Aha!",
+       "who": "man",
+       "on": ""
+      }
+     ]
+    },
+    {
+     "roman": "Unhone kaha ki beech mein aisa koi molecule hai hi nahi.",
+     "voice": "उन्होंने कहा कि बीच में ऐसा कोई मॉलिक्यूल है ही नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 40,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "purani",
+       "kind": "cloud",
+       "points": [
+        [
+         66,
+         3
+        ],
+        [
+         97,
+         17
+        ],
+        [
+         64,
+         16
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": ""
+      },
+      {
+       "id": "purani",
+       "kind": "dot",
+       "points": [
+        [
+         70.96,
+         10.0
+        ]
+       ],
+       "text": "e⁻",
+       "style": "ink",
+       "on": ""
+      },
+      {
+       "id": "puranig",
+       "kind": "blob",
+       "points": [
+        [
+         81.5,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": ""
+      },
+      {
+       "id": "purani",
+       "kind": "text",
+       "points": [
+        [
+         92.03999999999999,
+         11.0
+        ]
+       ],
+       "text": "ADP",
+       "style": "ink",
+       "on": ""
+      },
+      {
+       "id": "bm2",
+       "kind": "bubble",
+       "points": [
+        [
+         58.0,
+         33.0
+        ],
+        [
+         80.0,
+         26.0
+        ]
+       ],
+       "text": "Koi molecule nahi hai!",
+       "style": "ink",
+       "on": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "purani",
+       "how": "shatter",
+       "on": "nahi"
+      },
+      {
+       "id": "puranig",
+       "how": "shatter",
+       "on": "nahi"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [
+      {
+       "text": "Koi molecule nahi hai!",
+       "who": "man",
+       "on": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G16",
+   "title": "Membrane se juda",
+   "key": "ATP ka banna membrane se juda hai.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. LEFT: a cut-open model of a small 1961 laboratory with one figurine of a scientist in a white coat sitting at a bench with a tiny microscope. RIGHT, floating above a small stand: a large clear model of a flat teal membrane slab lying across, a closed space under it (gold-coloured inside, the lumen) and pale space above it (the stroma), with one purple-and-orange ATP synthase model standing in the slab (an orange ring in the membrane, a stalk, a round purple head above); open space above the slab and inside the gold space below. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [
+     {
+      "id": "cf1",
+      "name": "ATP synthase",
+      "seen": "side",
+      "state": 0,
+      "looks": "the round purple head of the ATP synthase model, with its lobes, on top of its stalk"
+     }
+    ],
+    "steps": []
+   },
+   "dive": {
+    "x": 58.0,
+    "y": 20.0
+   },
+   "place": "Mitchell ka model",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "bright",
+   "sentences": [
+    {
+     "roman": "ATP ka banna ek membrane se juda hai.",
+     "voice": "एटीपी का बनना एक मेम्ब्रेन से जुड़ा है।",
+     "pins": [
+      {
+       "label": "Membrane",
+       "x": 55.0,
+       "y": 42.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 72,
+      "y": 36,
+      "scale": 1.3
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         64.0,
+         62.0
+        ],
+        [
+         74.0,
+         53.0
+        ],
+        [
+         74.0,
+         45.0
+        ],
+        [
+         77.0,
+         36.0
+        ],
+        [
+         84.0,
+         30.0
+        ]
+       ],
+       "count": 3,
+       "ms": 3000,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          62.8,
+          10.0
+         ],
+         "came": "stroma se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          83.8,
+          9.0
+         ],
+         "came": "stroma se",
+         "road": []
+        }
+       ],
+       "at": [
+        73.8,
+        19.0
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          88.0,
+          9.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "cf1",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "hum",
+       "on": "membrane"
+      }
+     ],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "title": "Pehle nahi maana",
+   "key": "Pehle logon ne nahi maana.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a split second apart. All four panels: the SAME room from the SAME fixed camera position and framing, the SAME people with the SAME faces, clothes, hands and places, the same light. Between panels only HEADS move, and only a LITTLE (a slight turn or tilt, a small change of expression); hands, arms, bodies and every object stay exactly where they are; nothing appears or disappears. Generic people, not any real or famous person. Photorealistic, natural colour, soft daylight from high windows, slight film grain. The place: a 1960s lecture room; on the left wall a large dark-green chalkboard with three simple graphs drawn in white chalk (lines and curves only). The people: five scientists seated side by side in one row in the foreground, seen from the front and a little from the right, from the waist up, all with their arms crossed, all turned a little to the left towards the board: an older man with white hair (left), a woman with short dark 1960s hair, a bald man with glasses (middle), a man with a dark moustache, and a woman with grey hair in a bun (right); 1960s suits and dresses. Panel 1: all five look at the board with doubtful frowns. Panel 2: the older man on the left shakes his head slightly, the others unchanged. Panel 3: the bald man in the middle turns his head a little towards the woman beside him, frowning. Panel 4: the woman with the grey bun on the right raises her eyebrows and tilts her head a little, unconvinced. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Vaigyanikon ki sabha",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "warm",
+   "sentences": [
+    {
+     "roman": "Pehle bahut logon ne yeh baat nahi maani.",
+     "voice": "पहले बहुत लोगों ने यह बात नहीं मानी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "b1",
+       "kind": "bubble",
+       "points": [
+        [
+         17.0,
+         33.0
+        ],
+        [
+         17.0,
+         23.0
+        ]
+       ],
+       "text": "Nahi!",
+       "style": "ink",
+       "on": ""
+      },
+      {
+       "id": "b2",
+       "kind": "bubble",
+       "points": [
+        [
+         35.0,
+         34.0
+        ],
+        [
+         35.0,
+         25.0
+        ]
+       ],
+       "text": "Aisa kaise?",
+       "style": "ink",
+       "on": ""
+      },
+      {
+       "id": "b3",
+       "kind": "bubble",
+       "points": [
+        [
+         71.0,
+         31.0
+        ],
+        [
+         71.0,
+         22.0
+        ]
+       ],
+       "text": "Molecule to hoga!",
+       "style": "ink",
+       "on": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "murmur",
+       "on": "maani"
+      }
+     ],
+     "voices": [
+      {
+       "text": "Nahi!",
+       "who": "man",
+       "on": ""
+      },
+      {
+       "text": "Aisa kaise?",
+       "who": "woman",
+       "on": ""
+      },
+      {
+       "text": "Molecule to hoga!",
+       "who": "man2",
+       "on": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "J18",
+   "title": "Prayog ne sahi saabit kiya",
+   "key": "Tezaab mein bhigoye thylakoid andhere mein bhi ATP banate hain.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science model, on a plain soft light-grey studio background, of a famous 1966 plant-science experiment in two steps. LEFT (x 6 to 40): a tall clear glass beaker filled with pale orange liquid (an acid), and floating in it four flat green thylakoid discs, each shown cut open in half so its hollow inside (the lumen) is visible as a thin pale space between two green membranes; the discs are large and clear (each about 8 % of the picture wide). RIGHT (x 58 to 94): an open black box (darkness) holding a second clear glass beaker of pale blue liquid, with the same four green cut-open discs floating in it and a few small golden spheres scattered in the liquid around them. Between the two beakers (x 40 to 58, y 30 to 60) the background is empty and clear, for an arrow to be drawn later. Even studio light, everything sharp, simple clear shapes, nothing in front of the discs. No people, no hands. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Prayog",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "bright",
+   "sentences": [
+    {
+     "roman": "Par baad ke prayogon ne Mitchell ko sahi saabit kiya.",
+     "voice": "पर बाद के प्रयोगों ने मिचेल को सही साबित किया।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         8,
+         37
+        ],
+        [
+         10,
+         42
+        ],
+        [
+         12,
+         46
+        ],
+        [
+         13,
+         48.5
+        ]
+       ],
+       "count": 5,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          72,
+          58
+         ],
+         "came": "ghol se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          82,
+          58
+         ],
+         "came": "ghol se",
+         "road": []
+        }
+       ],
+       "at": [
+        77,
+        56
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          77,
+          38
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 2400,
+       "loop": false,
+       "leave": 0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "bhigo",
+       "kind": "text",
+       "points": [
+        [
+         20,
+         25
+        ]
+       ],
+       "text": "tezaab (pH 4)",
+       "style": "gold",
+       "on": ""
+      },
+      {
+       "id": "le",
+       "kind": "arrow",
+       "points": [
+        [
+         38,
+         46
+        ],
+        [
+         47,
+         40
+        ],
+        [
+         56,
+         46
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "baad"
+      },
+      {
+       "id": "andhera",
+       "kind": "text",
+       "points": [
+        [
+         77,
+         25
+        ]
+       ],
+       "text": "pH 8 + ADP, andhera",
+       "style": "gold",
+       "on": "prayogon"
+      },
+      {
+       "id": "ok",
+       "kind": "text",
+       "points": [
+        [
+         50,
+         12
+        ]
+       ],
+       "text": "✓ sahi",
+       "style": "gold",
+       "on": "sahi"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "sahi"
+      }
+     ],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "title": "Nobel Prize",
+   "key": "1978: chemistry ka Nobel Prize.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a moment apart. All four panels: the SAME room from the SAME fixed camera position and framing, the SAME people with the SAME faces, clothes and places, same light. Each panel changes only a LITTLE from the one before it (a head turned a little, a hand moved a little), like frames of a film a moment apart, never a new pose all at once. Generic people, not any real or famous person. Photorealistic, natural colour, soft daylight, slight film grain. The place: a stage with a dark red curtain behind and warm stage light. The man: a British biochemist in his late fifties (a generic face, not any real person): grey wavy hair, clean-shaven, dark suit and tie. Panel 1: he stands smiling, holding an open dark case with a round gold medal at waist height. Panel 2: he lifts the case a little. Panel 3: he holds the open case at his chest, the gold medal facing the viewer. Panel 4: he holds it a little higher, smiling warmly towards the audience. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Nobel",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "warm",
+   "sentences": [
+    {
+     "roman": "Isi kaam ke liye 1978 mein unhe chemistry ka Nobel Prize mila.",
+     "voice": "इसी काम के लिए उन्नीस सौ अठहत्तर में उन्हें केमिस्ट्री का नोबेल प्राइज़ मिला।",
+     "pins": [
+      {
+       "label": "Chemistry Nobel · 1978",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak",
+       "kind": "sparkle",
+       "points": [
+        [
+         52.0,
+         64.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Nobel"
+      },
+      {
+       "id": "b4",
+       "kind": "bubble",
+       "points": [
+        [
+         77.0,
+         62.0
+        ],
+        [
+         80.0,
+         48.0
+        ]
+       ],
+       "text": "Bravo!",
+       "style": "ink",
+       "on": ""
+      },
+      {
+       "id": "b5",
+       "kind": "bubble",
+       "points": [
+        [
+         11.0,
+         58.0
+        ],
+        [
+         17.0,
+         45.0
+        ]
+       ],
+       "text": "Badhaai ho!",
+       "style": "ink",
+       "on": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "applause",
+       "on": "mila"
+      },
+      {
+       "kind": "chime",
+       "on": "Nobel"
+      }
+     ],
+     "voices": [
+      {
+       "text": "Bravo!",
+       "who": "woman2",
+       "on": ""
+      },
+      {
+       "text": "Badhaai ho!",
+       "who": "man",
+       "on": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "title": "Chemiosmotic",
+   "key": "Membrane ke aar-paar H⁺ jaane se ATP banta hai.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up, side view, of one chloroplast ATP synthase standing in a thylakoid membrane. A deep teal lipid bilayer with visible lipid heads and tails runs across the picture at y 44 to 68. In it at the centre (x 48 to 68) the amber CF0 ring, with the narrow channel at its side through which ions pass. The copper central stalk rises from the ring to the violet six-lobed CF1 head above in the ivory stroma (head at y 6 to 40, x 42 to 74). Below the membrane a large band of warm golden lumen (y 70 to 100) left open and clear; open ivory stroma left and right of the head. The whole machine fully in view, sharp, in its true structure. Soft even light, no glow. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "ATP synthase",
+   "aside": false,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Mitchell ke is samjhaane wale vichaar ko chemiosmotic hypothesis kehte hain.",
+     "voice": "मिचेल के इस समझाने वाले विचार को केमिऑस्मॉटिक हाइपोथेसिस कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         5,
+         84
+        ],
+        [
+         20,
+         88
+        ],
+        [
+         35,
+         84
+        ],
+        [
+         70,
+         88
+        ],
+        [
+         95,
+         85
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         95,
+         93
+        ],
+        [
+         78,
+         96
+        ],
+        [
+         60,
+         92
+        ],
+        [
+         40,
+         96
+        ],
+        [
+         5,
+         93
+        ]
+       ],
+       "count": 7,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         8,
+         90
+        ],
+        [
+         26,
+         94
+        ],
+        [
+         45,
+         89
+        ],
+        [
+         85,
+         91
+        ]
+       ],
+       "count": 5,
+       "ms": 7600,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         10,
+         30
+        ],
+        [
+         28,
+         36
+        ]
+       ],
+       "count": 2,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CHEMIOSMOTIC HYPOTHESIS",
+       "do": "show",
+       "on": "chemiosmotic",
+       "x": 50,
+       "y": 36,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Hypothesis ka matlab aap pehle dekh chuke ho: ek samjhaane wala vichaar, jise baad mein prayog parakhte hain.",
+     "voice": "हाइपोथेसिस का मतलब आप पहले देख चुके हो: एक समझाने वाला विचार, जिसे बाद में प्रयोग परखते हैं।",
+     "pins": [
+      {
+       "label": "Hypothesis = samjhaane wala vichaar",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         5,
+         84
+        ],
+        [
+         20,
+         88
+        ],
+        [
+         35,
+         84
+        ],
+        [
+         70,
+         88
+        ],
+        [
+         95,
+         85
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         95,
+         93
+        ],
+        [
+         78,
+         96
+        ],
+        [
+         60,
+         92
+        ],
+        [
+         40,
+         96
+        ],
+        [
+         5,
+         93
+        ]
+       ],
+       "count": 7,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CHEMIOSMOTIC HYPOTHESIS",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Ab chemiosmotic shabd ko do hisson mein todo.",
+     "voice": "अब केमिऑस्मॉटिक शब्द को दो हिस्सों में तोड़ो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         5,
+         84
+        ],
+        [
+         20,
+         88
+        ],
+        [
+         35,
+         84
+        ],
+        [
+         70,
+         88
+        ],
+        [
+         95,
+         85
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         95,
+         93
+        ],
+        [
+         78,
+         96
+        ],
+        [
+         60,
+         92
+        ],
+        [
+         40,
+         96
+        ],
+        [
+         5,
+         93
+        ]
+       ],
+       "count": 7,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CHEMIOSMOTIC",
+       "do": "show",
+       "on": "chemiosmotic",
+       "x": 50,
+       "y": 36,
+       "parts": [],
+       "to": []
+      },
+      {
+       "text": "CHEMIOSMOTIC",
+       "do": "split",
+       "on": "hisson",
+       "x": 50,
+       "y": 14,
+       "parts": [
+        "CHEMI",
+        "OSMOTIC"
+       ],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Chemi yaani chemical kaam; yahan woh kaam hai ATP ka banna.",
+     "voice": "केमि यानी केमिकल काम; यहाँ वो काम है एटीपी का बनना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 28,
+      "scale": 1.2
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          20,
+          12
+         ],
+         "came": "stroma se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          22,
+          26
+         ],
+         "came": "stroma se",
+         "road": []
+        }
+       ],
+       "at": [
+        40,
+        24
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          80,
+          14
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CHEMI",
+       "do": "fly",
+       "on": "chemical",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [
+        40,
+        15
+       ]
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "voice": "ऑस्मॉटिक यानी किसी चीज़ का मेम्ब्रेन के आर-पार जाना; यहाँ एच प्लस का आर-पार जाना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 61,
+      "y": 66,
+      "scale": 1.12
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         62,
+         90
+        ],
+        [
+         61,
+         76
+        ],
+        [
+         61,
+         66
+        ],
+        [
+         60,
+         55
+        ],
+        [
+         70,
+         48
+        ]
+       ],
+       "count": 4,
+       "ms": 3600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         5,
+         84
+        ],
+        [
+         20,
+         88
+        ],
+        [
+         35,
+         84
+        ],
+        [
+         70,
+         88
+        ],
+        [
+         95,
+         85
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "OSMOTIC",
+       "do": "fly",
+       "on": "osmotic",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [
+        75,
+        66
+       ]
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Dekho, naam hi bata deta hai ki membrane ke aar-paar H⁺ ke jaane se ATP banta hai.",
+     "voice": "देखो, नाम ही बता देता है कि मेम्ब्रेन के आर-पार एच प्लस के जाने से एटीपी बनता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         62,
+         90
+        ],
+        [
+         61,
+         76
+        ],
+        [
+         61,
+         66
+        ],
+        [
+         60,
+         55
+        ],
+        [
+         70,
+         48
+        ]
+       ],
+       "count": 4,
+       "ms": 3600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          20,
+          12
+         ],
+         "came": "stroma se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          22,
+          26
+         ],
+         "came": "stroma se",
+         "road": []
+        }
+       ],
+       "at": [
+        40,
+        24
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          80,
+          14
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺ aar-paar → ATP",
+       "do": "join",
+       "on": "naam",
+       "x": 50,
+       "y": 36,
+       "parts": [
+        "CHEMI",
+        "OSMOTIC"
+       ],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "H⁺ ke jaane se ATP kaise banta hai, yeh samajhne ke liye chalo, pehle H⁺ ko phir se pehchano.",
+     "voice": "एच प्लस के जाने से एटीपी कैसे बनता है, यह समझने के लिए चलो, पहले एच प्लस को फिर से पहचानो।",
+     "pins": [
+      {
+       "label": "H⁺ ko pehchano",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 30,
+      "y": 88,
+      "scale": 1.7
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         62,
+         90
+        ],
+        [
+         61,
+         76
+        ],
+        [
+         61,
+         66
+        ],
+        [
+         60,
+         55
+        ],
+        [
+         70,
+         48
+        ]
+       ],
+       "count": 1,
+       "ms": 3200,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺ aar-paar → ATP",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "title": "H⁺ kahan se",
+   "key": "Paani toota: 2 H aur 1 O; H se electron gaya, proton (H⁺) bacha.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of Photosystem II in a thylakoid membrane, seen from the side and a little from below, so its lumen face is in view. The forest-green protein complex spans a deep teal lipid bilayer across the upper middle (y 22 to 52); the ivory stroma is a thin band at the very top. On its lumen face, at x 45 y 56, the water-splitting site: a small cluster of four dark-purple manganese spheres and one grey calcium sphere held in the green protein. Below, a large open warm golden lumen (y 58 to 100) left clear for molecules. Soft even light, sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "PS II",
+   "aside": false,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Pichhli filmon mein humne dekha tha ki hydrogen ke atom se uska electron nikal jaaye, toh sirf ek proton bachta hai.",
+     "voice": "पिछली फ़िल्मों में हमने देखा था कि हाइड्रोजन के ऐटम से उसका इलेक्ट्रॉन निकल जाए, तो सिर्फ़ एक प्रोटॉन बचता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 58,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          30,
+          80
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        34,
+        50
+       ],
+       "outputs": [
+        {
+         "what": "H",
+         "to": [
+          26,
+          60
+         ]
+        },
+        {
+         "what": "H",
+         "to": [
+          42,
+          60
+         ]
+        },
+        {
+         "what": "O",
+         "to": [
+          34,
+          69
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3000,
+       "loop": false,
+       "leave": 0,
+       "size": 2.2
+      },
+      {
+       "inputs": [
+        {
+         "what": "H",
+         "from": [
+          26,
+          60
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        26,
+        60
+       ],
+       "outputs": [
+        {
+         "what": "e-",
+         "to": [
+          31,
+          36
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          24,
+          67
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 2600,
+       "loop": false,
+       "leave": 0,
+       "size": 2.2
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Usi akele proton ko H⁺ likhte hain, aur uske upar ka plus uska positive charge batata hai.",
+     "voice": "उसी अकेले प्रोटॉन को एच प्लस लिखते हैं, और उसके ऊपर का प्लस उसका पॉज़िटिव चार्ज बताता है।",
+     "pins": [
+      {
+       "label": "H⁺",
+       "x": 24,
+       "y": 67,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "+ = positive charge",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 24,
+      "y": 67,
+      "scale": 1.3
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         67
+        ],
+        [
+         24.5,
+         67
+        ]
+       ],
+       "count": 1,
+       "ms": 2400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "title": "Zyada se kam",
+   "key": "Lumen mein H⁺ zyada, stroma mein kam: H⁺ CF0 se stroma ki taraf.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one thylakoid membrane, seen from a three-quarter oblique angle slightly above, so the top surface, the cut edge and the inside of the lipid bilayer are all visible. The membrane runs left to right across the middle (y 48 to 66): a deep teal lipid bilayer with visible lipid heads and tails, its sealed rounded edges at the far left and far right. The ivory stroma fills the upper part, the warm golden lumen fills the lower part. Proteins in the membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 13 (a large complex spanning the membrane, its water-splitting side on the lumen face), a small amber plastoquinone at x 25 inside the membrane, copper cytochrome b6f at x 36 spanning the membrane, a small cyan plastocyanin on the lumen face at x 45, blue-green Photosystem I at x 56 spanning the membrane, a small rust ferredoxin on the stroma face at x 63, a violet FNR on the stroma face at x 69, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma. A large clear open stroma in the upper-left quarter (x 3 to 48, y 4 to 40); clear stroma left of the CF1 head; clear lumen below all the proteins. Soft even studio light, no glow, no light rays, every protein fully visible and sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "G1",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Thylakoid membrane",
+   "aside": false,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Ab ek purani baat yaad karo.",
+     "voice": "अब एक पुरानी बात याद करो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 74,
+      "scale": 1.18
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         8,
+         84
+        ],
+        [
+         30,
+         88
+        ],
+        [
+         50,
+         84
+        ],
+        [
+         70,
+         88
+        ],
+        [
+         92,
+         85
+        ]
+       ],
+       "count": 9,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Jahan koi cheez zyada bhari ho, wahan se woh apne aap kam wali jagah ki taraf failne lagti hai.",
+     "voice": "जहाँ कोई चीज़ ज़्यादा भरी हो, वहाँ से वो अपने आप कम वाली जगह की तरफ़ फैलने लगती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66,
+      "y": 60,
+      "scale": 1.08
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         8,
+         84
+        ],
+        [
+         30,
+         88
+        ],
+        [
+         50,
+         84
+        ],
+        [
+         70,
+         88
+        ],
+        [
+         92,
+         85
+        ]
+       ],
+       "count": 9,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         84,
+         84
+        ],
+        [
+         86,
+         72
+        ],
+        [
+         86,
+         58
+        ],
+        [
+         86,
+         46
+        ],
+        [
+         80,
+         38
+        ]
+       ],
+       "count": 3,
+       "ms": 3600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "fail",
+       "kind": "arrow",
+       "points": [
+        [
+         40,
+         84
+        ],
+        [
+         62,
+         78
+        ],
+        [
+         80,
+         62
+        ]
+       ],
+       "text": "zyada → kam",
+       "style": "gold",
+       "on": "failne"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G9",
+   "title": "Agarbatti ki khushboo",
+   "key": "Zyada se kam ki taraf apne aap failna: diffusion.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "A 2x2 grid of four 16:9 frames with thin white gutters: the same real photograph of the same living room from the same fixed camera in all four frames; only the woman on the sofa changes. The room: wide view, wooden floor, closed windows, a ceiling fan that is still (switched off) at the top middle (x 50 y 9), a small wooden side table in the far left corner with a brass incense holder and two thin lit incense sticks (x 8 y 62), a sofa against the far right wall. A young woman in a plain kurta sits at the right end of the sofa (x 82 y 60), small and whole in the frame. Frame 1: she reads a book, head down. Frame 2: she lifts her head a little, nose up, as if she has just noticed a smell. Frame 3: she smiles with her eyes closed, enjoying the scent. Frame 4: she turns her head toward the incense in the far corner, smiling. Natural daylight, everything sharp; the floor and air between the incense and the sofa open and empty. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Kamra",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Kamre ke ek kone mein agarbatti jalao, toh thodi der mein uski khushboo poore kamre mein fail jaati hai.",
+     "voice": "कमरे के एक कोने में अगरबत्ती जलाओ, तो थोड़ी देर में उसकी ख़ुशबू पूरे कमरे में फैल जाती है।",
+     "pins": [
+      {
+       "label": "Agarbatti",
+       "x": 9,
+       "y": 58,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "smoke",
+       "x0": 8.6,
+       "x1": 11.6,
+       "y0": 46.5,
+       "y1": 22.5
+      },
+      {
+       "type": "haze",
+       "x0": 8.6,
+       "x1": 99,
+       "y0": 45.5,
+       "y1": 6
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "match",
+       "on": "jalao"
+      }
+     ]
+    },
+    {
+     "roman": "Dekho, khushboo ko failne ke liye kisi dhakke ki zaroorat nahi padti.",
+     "voice": "देखो, ख़ुशबू को फैलने के लिए किसी धक्के की ज़रूरत नहीं पड़ती।",
+     "pins": [
+      {
+       "label": "Dhakka nahi",
+       "x": 50,
+       "y": 9,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "smoke",
+       "x0": 8.6,
+       "x1": 11.6,
+       "y0": 46.5,
+       "y1": 22.5
+      },
+      {
+       "type": "haze",
+       "x0": 8.6,
+       "x1": 99,
+       "y0": 45.5,
+       "y1": 6
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "pankha",
+       "kind": "line",
+       "points": [
+        [
+         43,
+         1.5
+        ],
+        [
+         57,
+         11
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dhakke"
+      },
+      {
+       "id": "pankha",
+       "kind": "line",
+       "points": [
+        [
+         57,
+         1.5
+        ],
+        [
+         43,
+         11
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "dhakke"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Zyada se kam ki taraf jaana uska apna swabhaav hai.",
+     "voice": "ज़्यादा से कम की तरफ़ जाना उसका अपना स्वभाव है।",
+     "pins": [
+      {
+       "label": "Zyada",
+       "x": 14,
+       "y": 44,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Kam",
+       "x": 70,
+       "y": 22,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "smoke",
+       "x0": 8.6,
+       "x1": 11.6,
+       "y0": 46.5,
+       "y1": 22.5
+      },
+      {
+       "type": "haze",
+       "x0": 8.6,
+       "x1": 99,
+       "y0": 45.5,
+       "y1": 6
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "disha",
+       "kind": "arrow",
+       "points": [
+        [
+         18,
+         34
+        ],
+        [
+         45,
+         30
+        ],
+        [
+         68,
+         28
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kam"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Is apne aap failne ko diffusion kehte hain, yaani zyada se kam ki taraf khud-ba-khud jaana.",
+     "voice": "इस अपने आप फैलने को डिफ़्यूज़न कहते हैं, यानी ज़्यादा से कम की तरफ़ ख़ुद-ब-ख़ुद जाना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "smoke",
+       "x0": 8.6,
+       "x1": 11.6,
+       "y0": 46.5,
+       "y1": 22.5
+      },
+      {
+       "type": "haze",
+       "x0": 8.6,
+       "x1": 99,
+       "y0": 45.5,
+       "y1": 6
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "DIFFUSION",
+       "do": "show",
+       "on": "diffusion",
+       "x": 40,
+       "y": 82,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "title": "Ulta rukh",
+   "key": "Kam se zyada ki taraf jaane mein energy lagti hai.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, side view of a smooth grassy slope that rises in a straight line from the lower left to the upper right across the whole picture (the ground line runs from x 0 y 98 to x 100 y 26), trees and blue sky above it on the left and along the top. A worn white-and-black football rests alone on the slope at x 31 y 67, touching the grass, whole and fully in view, with a soft shadow under it. Nothing else on the slope: no people, no hands, no other objects. The grass from the ball up to the upper right is open and clear. Natural daylight, everything sharp. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [
+     {
+      "id": "gend",
+      "name": "gend",
+      "looks": "the worn white-and-black football alone on the slope, left of centre",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "gend2",
+      "name": "gend",
+      "looks": "the football with the hands on its back, in the hands frame",
+      "seen": "front",
+      "state": 1,
+      "whole_from": "gend",
+      "fill_from": [
+       40,
+       0
+      ]
+     },
+     {
+      "id": "haath",
+      "name": "haath",
+      "looks": "the two bare forearms and open hands from the bottom-left corner resting on the back of the ball, in the hands frame (0-29 x, 56-100 y)",
+      "seen": "",
+      "state": 1,
+      "fill_from": [
+       40,
+       0
+      ]
+     }
+    ],
+    "steps": [
+     "gend akeli dhalaan par",
+     "do haath gend ko dhakelne ko"
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Dhalaan",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "tense",
+   "sentences": [
+    {
+     "roman": "Ab ulta socho: kam wali jagah se zyada wali jagah mein cheez bharni ho, toh kya woh apne aap jaayegi?",
+     "voice": "अब उल्टा सोचो: कम वाली जगह से ज़्यादा वाली जगह में चीज़ भरनी हो, तो क्या वो अपने आप जाएगी?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 55,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gend",
+       "do": "try",
+       "toward": [
+        60,
+        55
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Kam wali jagah se zyada wali jagah mein cheez apne aap nahi jaati.",
+     "voice": "कम वाली जगह से ज़्यादा वाली जगह में चीज़ अपने आप नहीं जाती।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gend",
+       "do": "try",
+       "toward": [
+        60,
+        55
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "APNE AAP NAHI",
+       "do": "show",
+       "on": "nahi",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Use dhakelne mein zor, yaani energy, lagti hai.",
+     "voice": "उसे धकेलने में ज़ोर, यानी एनर्जी, लगती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gend2",
+       "do": "push",
+       "toward": [
+        58,
+        48.5
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "haath",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": 1,
+     "words": [
+      {
+       "text": "APNE AAP NAHI",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      },
+      {
+       "text": "ENERGY",
+       "do": "show",
+       "on": "energy",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G11",
+   "title": "Baandh",
+   "key": "Paani apne aap oonchai se neeche bahta hai; upar chadhane mein energy lagti hai.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum model cut in half, on a plain soft light-grey studio background. A tall concrete dam wall stands upright in the exact middle of the picture (from x 46 to x 54), from the ground at y 88 up to its top at y 22. On the left of the wall a deep blue reservoir lake, its flat water surface high at y 28, the cut face of the water showing its full depth down to the ground. On the right of the wall a shallow river, its flat water surface low at y 80. A wide steel penstock pipe runs through the base of the wall from the lake (inlet at x 40 y 76) down to a turbine with a clearly visible runner wheel, face-on, in a small open powerhouse on the right (wheel centre at x 64 y 80). Further right, at x 84 y 76, a small electric pump on the river bank with a thin pipe that climbs straight up and bends back over the top of the dam into the lake (the pipe's top at x 62 y 16). A small house at the far right (x 94 y 70) with one light bulb on its porch. The ground in cut section is brown earth. Everything sharp, simple clear shapes, nothing in front of the two water surfaces. No people. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [
+     {
+      "id": "turbine",
+      "name": "turbine",
+      "looks": "the round turbine runner wheel with curved blades, face-on, in the open powerhouse (54-66 x, 68-86 y)",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "pump",
+      "name": "pump",
+      "looks": "the blue electric pump on the river bank (79-83 x, 71-77 y)",
+      "seen": "",
+      "state": 0
+     }
+    ],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Baandh",
+   "aside": true,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Isko ek baandh se samjho, jo aaj ki poori kahani mein hamare saath chalega.",
+     "voice": "इसको एक बाँध से समझो, जो आज की पूरी कहानी में हमारे साथ चलेगा।",
+     "pins": [
+      {
+       "label": "Baandh",
+       "x": 45,
+       "y": 45,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "water",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         67,
+         87
+        ],
+        [
+         80,
+         87.5
+        ],
+        [
+         99,
+         87
+        ]
+       ],
+       "count": 1,
+       "ms": 2600,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Baandh ki deewaar ke peeche paani ooncha ruka hota hai.",
+     "voice": "बाँध की दीवार के पीछे पानी ऊँचा रुका होता है।",
+     "pins": [
+      {
+       "label": "Ooncha paani",
+       "x": 18,
+       "y": 34,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "oonch",
+       "kind": "line",
+       "points": [
+        [
+         1,
+         26.5
+        ],
+        [
+         36,
+         26.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ooncha"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Deewaar ke doosri taraf paani bahut neeche hota hai.",
+     "voice": "दीवार के दूसरी तरफ़ पानी बहुत नीचे होता है।",
+     "pins": [
+      {
+       "label": "Neeche paani",
+       "x": 70,
+       "y": 84,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "neech",
+       "kind": "line",
+       "points": [
+        [
+         67,
+         84
+        ],
+        [
+         99,
+         84
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "neeche"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Paani hamesha oonchai se neeche ki taraf bahna chahta hai, bina kisi ke dhakele.",
+     "voice": "पानी हमेशा ऊँचाई से नीचे की तरफ़ बहना चाहता है, बिना किसी के धकेले।",
+     "pins": [],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "glow",
+       "x0": 87.5,
+       "x1": 91.5,
+       "y0": 61,
+       "y1": 66
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "water",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         36,
+         74
+        ],
+        [
+         46,
+         75
+        ],
+        [
+         58,
+         77
+        ],
+        [
+         66,
+         80
+        ],
+        [
+         70,
+         83
+        ],
+        [
+         82,
+         85
+        ]
+       ],
+       "count": 1,
+       "ms": 2600,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "turbine",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "hum",
+       "on": "bahna"
+      }
+     ]
+    },
+    {
+     "roman": "Aur neeche ka paani wapas upar chadhana ho, toh pump chalana padta hai, jisme bijli kharch hoti hai.",
+     "voice": "और नीचे का पानी वापस ऊपर चढ़ाना हो, तो पम्प चलाना पड़ता है, जिसमें बिजली ख़र्च होती है।",
+     "pins": [
+      {
+       "label": "Bijli kharch",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "spark",
+       "colour": "gold",
+       "label": "bijli",
+       "points": [
+        [
+         93,
+         72
+        ],
+        [
+         84,
+         75
+        ]
+       ],
+       "count": 3,
+       "ms": 1400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "water",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         79,
+         73
+        ],
+        [
+         78,
+         40
+        ],
+        [
+         78,
+         14
+        ],
+        [
+         55,
+         14
+        ],
+        [
+         32,
+         15
+        ],
+        [
+         31.5,
+         24
+        ]
+       ],
+       "count": 1,
+       "ms": 3400,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "pump",
+       "do": "squeeze",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "pump",
+       "on": "pump"
+      }
+     ]
+    },
+    {
+     "roman": "Kisi cheez ki maatra mein aise ek taraf zyada aur ek taraf kam wale fark ko gradient kehte hain.",
+     "voice": "किसी चीज़ की मात्रा में ऐसे एक तरफ़ ज़्यादा और एक तरफ़ कम वाले फ़र्क़ को ग्रेडिएंट कहते हैं।",
+     "pins": [
+      {
+       "label": "Zyada",
+       "x": 18,
+       "y": 40,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Kam",
+       "x": 80,
+       "y": 83,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "GRADIENT",
+       "do": "show",
+       "on": "gradient",
+       "x": 26,
+       "y": 10,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [
+      {
+       "id": "fark",
+       "kind": "measure",
+       "points": [
+        [
+         73,
+         27
+        ],
+        [
+         73,
+         83.5
+        ]
+       ],
+       "text": "fark",
+       "style": "gold",
+       "on": "fark"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Gradient ka seedha matlab hai dhalaan, jaise pahaad ki dhalaan.",
+     "voice": "ग्रेडिएंट का सीधा मतलब है ढलान, जैसे पहाड़ की ढलान।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "spark",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         26.5
+        ],
+        [
+         57,
+         55
+        ],
+        [
+         90,
+         84
+        ]
+       ],
+       "count": 2,
+       "ms": 2600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "GRADIENT",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      },
+      {
+       "text": "GRADIENT = DHALAAN",
+       "do": "show",
+       "on": "dhalaan",
+       "x": 36,
+       "y": 10,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [
+      {
+       "id": "dhalaan",
+       "kind": "line",
+       "points": [
+        [
+         24,
+         26.5
+        ],
+        [
+         90,
+         84
+        ]
+       ],
+       "text": "dhalaan",
+       "style": "red",
+       "on": "dhalaan"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G12",
+   "title": "Protons ki dhalaan",
+   "key": "Lumen mein zyada H⁺, stroma mein kam: proton gradient.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one thylakoid membrane, seen from a three-quarter oblique angle slightly above, so the top surface, the cut edge and the inside of the lipid bilayer are all visible. The membrane runs left to right across the middle (y 48 to 66): a deep teal lipid bilayer with visible lipid heads and tails, its sealed rounded edges at the far left and far right. The ivory stroma fills the upper part, the warm golden lumen fills the lower part. Proteins in the membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 13 (a large complex spanning the membrane, its water-splitting side on the lumen face), a small amber plastoquinone at x 25 inside the membrane, copper cytochrome b6f at x 36 spanning the membrane, a small cyan plastocyanin on the lumen face at x 45, blue-green Photosystem I at x 56 spanning the membrane, a small rust ferredoxin on the stroma face at x 63, a violet FNR on the stroma face at x 69, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma. A large clear open stroma in the upper-left quarter (x 3 to 48, y 4 to 40); clear stroma left of the CF1 head; clear lumen below all the proteins. Soft even studio light, no glow, no light rays, every protein fully visible and sharp. No loose molecules or ions. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "G1",
+    "turn": 90,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Thylakoid membrane",
+   "aside": false,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "",
+   "enter_at": {
+    "x": -1,
+    "y": -1
+   },
+   "mood": "bright",
+   "sentences": [
+    {
+     "roman": "Ab socho, baandh ke paani ki jagah H⁺ hain: membrane ke ek taraf bahut saare H⁺, aur doosri taraf thode-se.",
+     "voice": "अब सोचो, बाँध के पानी की जगह एच प्लस हैं: मेम्ब्रेन के एक तरफ़ बहुत सारे एच प्लस, और दूसरी तरफ़ थोड़े-से।",
+     "pins": [
+      {
+       "label": "Bahut saare H⁺",
+       "x": 16,
+       "y": 6,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Thode-se",
+       "x": 80,
+       "y": 6,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Membrane",
+       "x": 46.5,
+       "y": 40,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4,
+         12
+        ],
+        [
+         16,
+         22
+        ],
+        [
+         30,
+         10
+        ],
+        [
+         40,
+         20
+        ]
+       ],
+       "count": 5,
+       "ms": 6000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38,
+         34
+        ],
+        [
+         24,
+         40
+        ],
+        [
+         10,
+         30
+        ],
+        [
+         4,
+         44
+        ]
+       ],
+       "count": 5,
+       "ms": 6500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         6,
+         56
+        ],
+        [
+         20,
+         62
+        ],
+        [
+         34,
+         52
+        ],
+        [
+         41,
+         60
+        ]
+       ],
+       "count": 5,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40,
+         74
+        ],
+        [
+         26,
+         80
+        ],
+        [
+         12,
+         70
+        ],
+        [
+         4,
+         86
+        ]
+       ],
+       "count": 5,
+       "ms": 7500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         8,
+         92
+        ],
+        [
+         22,
+         88
+        ],
+        [
+         36,
+         94
+        ],
+        [
+         41,
+         84
+        ]
+       ],
+       "count": 5,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70,
+         30
+        ],
+        [
+         84,
+         52
+        ],
+        [
+         74,
+         74
+        ]
+       ],
+       "count": 2,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "H⁺ ke is upar-neeche wale fark ko proton gradient kehte hain, yaani protons ki dhalaan.",
+     "voice": "एच प्लस के इस ऊपर-नीचे वाले फ़र्क़ को प्रोटॉन ग्रेडिएंट कहते हैं, यानी प्रोटॉन्स की ढलान।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4,
+         12
+        ],
+        [
+         16,
+         22
+        ],
+        [
+         30,
+         10
+        ],
+        [
+         40,
+         20
+        ]
+       ],
+       "count": 5,
+       "ms": 6000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38,
+         34
+        ],
+        [
+         24,
+         40
+        ],
+        [
+         10,
+         30
+        ],
+        [
+         4,
+         44
+        ]
+       ],
+       "count": 5,
+       "ms": 6500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         6,
+         56
+        ],
+        [
+         20,
+         62
+        ],
+        [
+         34,
+         52
+        ],
+        [
+         41,
+         60
+        ]
+       ],
+       "count": 5,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40,
+         74
+        ],
+        [
+         26,
+         80
+        ],
+        [
+         12,
+         70
+        ],
+        [
+         4,
+         86
+        ]
+       ],
+       "count": 5,
+       "ms": 7500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         8,
+         92
+        ],
+        [
+         22,
+         88
+        ],
+        [
+         36,
+         94
+        ],
+        [
+         41,
+         84
+        ]
+       ],
+       "count": 5,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70,
+         30
+        ],
+        [
+         84,
+         52
+        ],
+        [
+         74,
+         74
+        ]
+       ],
+       "count": 2,
+       "ms": 8000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "PROTON GRADIENT",
+       "do": "show",
+       "on": "proton",
+       "x": 72,
+       "y": 20,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [
+      {
+       "id": "pdhal",
+       "kind": "line",
+       "points": [
+        [
+         12,
+         18
+        ],
+        [
+         84,
+         82
+        ]
+       ],
+       "text": "dhalaan",
+       "style": "red",
+       "on": "dhalaan"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    },
+    {
+     "roman": "Aur baandh ke paani ki tarah H⁺ bhi zyada wali taraf se kam wali taraf bahna chahte hain.",
+     "voice": "और बाँध के पानी की तरह एच प्लस भी ज़्यादा वाली तरफ़ से कम वाली तरफ़ बहना चाहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "glow",
+       "x0": 40,
+       "x1": 60,
+       "y0": 78,
+       "y1": 94
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4,
+         12
+        ],
+        [
+         16,
+         22
+        ],
+        [
+         30,
+         10
+        ],
+        [
+         40,
+         20
+        ]
+       ],
+       "count": 5,
+       "ms": 6000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38,
+         34
+        ],
+        [
+         24,
+         40
+        ],
+        [
+         10,
+         30
+        ],
+        [
+         4,
+         44
+        ]
+       ],
+       "count": 5,
+       "ms": 6500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         22
+        ],
+        [
+         42.5,
+         23
+        ],
+        [
+         26,
+         24
+        ]
+       ],
+       "count": 2,
+       "ms": 1500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 1.4
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         40
+        ],
+        [
+         42.5,
+         41
+        ],
+        [
+         26,
+         42
+        ]
+       ],
+       "count": 2,
+       "ms": 1500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 1.4
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         58
+        ],
+        [
+         42.5,
+         59
+        ],
+        [
+         26,
+         60
+        ]
+       ],
+       "count": 2,
+       "ms": 1500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 1.4
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24,
+         76
+        ],
+        [
+         42.5,
+         77
+        ],
+        [
+         26,
+         78
+        ]
+       ],
+       "count": 2,
+       "ms": 1500,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 1.4
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "PROTON GRADIENT",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": []
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": []
+    }
+   ]
+  },
+  {
+   "id": "G13",
+   "title": "Kaun si membrane?",
+   "key": "Yeh dhalaan chloroplast ki kis membrane ke aar-paar banti hai?",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific cutaway illustration in a photoreal structural-biology style, of one chloroplast from a leaf cell, lens-shaped, lying across the picture: its smooth double envelope cut open along the top so the inside shows; inside, several green stacks of thylakoid discs (grana) joined by thin flat stroma lamellae, in a pale ivory-cream stroma; one granum stack near the centre-right shown a little larger and closer. Structurally credible, glossy but restrained, soft light, a calm plain light background. Deep teal-green thylakoid membranes, matching a film where the thylakoid membrane is deep teal. No text, no labels, no arrows, no loose molecules.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "place": "Chloroplast",
+   "aside": false,
+   "split": {
+    "left": "",
+    "right": ""
+   },
+   "table": [],
+   "figure": {
+    "svg": "",
+    "title": "",
+    "on": [],
+    "shot": "",
+    "corner": ""
+   },
+   "enter": "zoom_out",
+   "enter_at": {
+    "x": 61,
+    "y": 52
+   },
+   "mood": "mystery",
+   "sentences": [
+    {
+     "roman": "Chalo, ab dekhte hain ki chloroplast mein yeh dhalaan kis membrane ke aar-paar banti hai.",
+     "voice": "चलो, अब देखते हैं कि क्लोरोप्लास्ट में यह ढलान किस मेम्ब्रेन के आर-पार बनती है।",
+     "pins": [
+      {
+       "label": "Chloroplast",
+       "x": 6,
+       "y": 58,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 61,
+      "y": 52,
+      "scale": 1.15
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": "Kis jagah?"
+     },
+     "sounds": []
+    }
+   ]
+  }
+ ]
+}

@@ -67,3 +67,102 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   opening question again with its answer, and "ATP bana kaise, yeh aage hum dekhenge." 4 of 7 points word for word.
 - Navin: "Haan, pakka karo". The heading is `references/benchmark-11.6.2.json`. Its film (26 Nov) had a shot with no
   picture (the gulel, lines 18–19: black screen, labels only) and arrow colours that differ from the script: film work.
+
+## 2026-12-01 · scene planning for 11.6.3a · Navin's verdict on `scene-planner/tippani-se-seekh.md`
+
+- "tipaani se seekh file ok hai": the file stands (27 of his notes, each with what Claude understood and what applies to
+  the whole film system, plus 12 questions a scene planner asks). His notes teach what should happen in that shot for
+  that line of the script; Claude learns the reason and can teach it to Codex, but never turns a note made for one line
+  into a general rule ("tez raasta" was context for one line only).
+- Words: the director is BIE's section (`studio_film.py`: rules, the film form, code checks); the AI only fills the
+  form. Claude once called the form-filler "director AI", a slip that came from the code's prompt, which opens
+  "You are BIE's film director"; Navin's understanding is the right one.
+
+## 2026-12-01 · Navin's verdict on Claude's gold film of 11.6.3a (21:10)
+
+- "abhi bhi bahut kamiyan hai"; "jaise tum ek achhe script writer bane waise hi tumhe ek achha scene planner banna
+  padega". Six notes (the dam inset covered the picture; the old incense and ball pictures brought their old faults; the
+  story did not move; water → 2 H + O → one H loses its electron, the proton stays; the turbine did not turn and the
+  water did not flow; line 6 wanted an "ATP formation" arrow splitting into site and process) are notes 28-34 of
+  `scene-planner/tippani-se-seekh.md`.
+- Next: "naye sire se banao bina pehale ki koi tasvir": a new scene plan from the script alone, new pictures, the tools
+  BIE lacks built first. "4 5 video se mera matlb 4 5 heading ki video se tha": golden films are whole headings; after
+  11.6.3a passes, all of 11.6.3, then Codex and the VM Claude make the same, then he decides who plans and films.
+
+## 2026-12-02 · Navin's verdict on the v2 gold film of 11.6.3a, and Claude's own viewing
+
+- "Abhi bhi kuchh kamiyan hai mai chahta hun ki mere batane ki bajaye tum khud video dekho aur mujhe raaye do ki kya kya
+  aur krna chahiye"; "yhi script par tumhare hisab se dream video kya kaisi hogi, kaise wo banegi, kahan kya use hona
+  chahiye". From now on Claude finds the faults first; Navin should not have to point them out.
+- Claude played the film whole like a viewer (5:05, frames twice a second, motion per line) and found faults that the
+  three-frames-per-line check during the build had missed: the hydrogen that loses its electron stays as H while a
+  separate H⁺ appears (line 27); the ball floats up the slope on its own, see-through, while the hand stays behind (lines
+  36–37, the opposite of "dhakelne mein energy lagti hai"); the question card is cut off at the top (lines 7 and 35); the
+  membrane turns upside down and looks different from line 45. Weak: 66 s on one picture with a 14 px electron; the
+  wrong idea of line 9 never acted out; story people still within a line; the dam's height difference not visible;
+  no "dhalaan" for the proton gradient; no music or sound; the picture uses 64 % of the screen. Learned: judge a film
+  by playing it, not by stills; a still never shows where a thing goes.
+- Claude's dream film of the same script (page "11.6.3a Film Ki Raaye"): one membrane and one camera; the line's verb
+  happens on its word; people move as rigged puppets; true physics; big moving words only for new terms; full sound;
+  a full-screen MP4. Navin's decisions are pending (order, the face of real people, membrane orientation, music).
+
+## 2026-12-02 · Navin's verdict on Claude's dream film of 11.6.3a (10:34)
+
+- "badhayi ho jo bana hai bahut hi saaf suthara neat and clean samjh mein aane wala video bana yha 10 mein se 9 number
+  milte hai tumhe"; "baandh wali photo tasveer ki nhi thi phir bhi samjh mein aayi" (the dam as a side cutaway worked).
+- Still wanted: the story's people move only by picture changes; no 2.5D camera; the pushed ball does not turn ("yeh
+  to physics ki process hai na"); a copy of the hand stays behind when the hands push; the HTML had no sounds or music;
+  subtitles should have been English (rule F-1, missed); the voice must be final before whole-chapter work.
+- Learned: a film is judged clean when every line does one clear thing on its word, and a cutaway that shows the
+  inside of an analogy can teach better than its photo. Next: the full and the half Codex test on 11.6.3a ("dono
+  imtihaan karenge"), and the grammar of showing (18 line types) written into BIE after his yes.
+
+## 2026-12-02 · Navin on round two of the dream film (12:04)
+
+- The dam as a 3D-looking cutaway: "10 mein se 10"; "photorealistic tasvir ki jarurat nhi padi"; such cutaways will
+  serve the living book beside photos, and history, economics and above all geographical processes. Kept as a chosen
+  tool with its reason, never a rule that replaces photos (his 10:47 note).
+- People moving is still not good: work properly on photoreal actions (a hand, a head) on one or two moments of the
+  script, clear and not strange, so the viewer connects (as in the soil experiment, a hand pouring soil); if that fails,
+  try 3D characters. Optional: tell Mitchell's story the way the dam was shown, as a process that seems to really happen.
+
+## 2026-12-02 · Navin on round three (12:37) and round four (13:51-15:55)
+
+- Heads moving on photos: "bahut ajeeb lagta hai ... pakda jata hai ki ai ka kaam hai natural smooth nhi hai peeche
+  chhap rehti hai during motion". Try everything in one film: "jo bhi chejeen try karni hai wo ek video mein hi try
+  karlo ... iska matlb yeh nhi hai ki beech ki kucch cheejo par yeh try kar liya". Each way has to tell the whole story;
+  trying a way on one shot proves nothing.
+- Round four told lines 11-19 four times. His verdict: "tareeka 1 aur tareeka 4 hi shi hai" (photo + FILM, and the
+  dam-like model). He did not take up 3D people in photos or the full 3D story. The Nobel photo frames were the best of
+  all four, because the frames changed only a little. FILM still melts the lab ("melting effect ab bhi khatak rha
+  hai"), because those frames changed a lot. Plan he approved: BIE measures how much each pair of frames differs, and a
+  big jump gets a cut or more frames; the photo grids ask for 6-9 frames with one small change each.
+
+## 2026-12-02 · The story's people come alive in their own picture (16:16-17:58)
+
+- My first Tareeka 4 plan put signs on the same scenes; he rejected it: "Yeh to same hi scene plan laga achhe se socho
+  yaar". Flat 2D puppets, a model that turns into a cartoon, and 3D figurines: "Koi sa bhi achha ni laga".
+- What he meant: "in shots mein jo log hai wo baandh ki tarah 2d image hai aur motion wali cheejen kar sakte hain". The
+  people in the model picture move the way the dam's turbine did, cut from their own picture, plus sounds, speech
+  bubbles, their own voices and the other tricks of 2D animation.
+- Test of lines 17-19: the hall's heads shake with motion lines; bubbles say "Nahi!", "Aisa kaise?", "Molecule to
+  hoga!"; on the stage the medal arm swings, the medal sparkles, people clap. Small side-on heads cut half see-through
+  and are left still. Verdict (17:49): "sahi hai par taali ki aawaj taali ki aawaj nhi lag rahi aur kokoro female voice
+  ke beech mein nahi wo vakya khatam hone par yeh sounds honi chahiye thi". After the fix: "haan yeh ab perfect hai".
+- Learned: the people's words, their bubbles and the crowd's sounds come after the teacher's line, never over her voice.
+  Applause has to be many people clapping. Read his idea in his own picture before offering other styles: he meant the
+  dam's own trick, done on the people.
+- Lines 11-19 told wholly in Tareeka 4 (the model pictures, the people moving in them, bubbles and voices after the
+  teacher's line): "haan kahani jamti hai" (18:27). Next: ways 1 and 4 blended.
+
+## 2026-12-02 · Navin on the blend of ways 1 and 4, lines 11-19 (19:22)
+
+- "achha bana hai blend"; "khali tareeka 4 bhi achhe se samjha pa rha hai aur yeh blend wala bhi"; melting "kaafi had
+  tak sahi huyi hai kyuki controlled chhote steps mein movement huyi hai shayad isiliye".
+- The blend: the people's lines (11, 13, 14, 15, 17, 19) in photo frames moved by FILM; the concept's lines (12, 16, 18)
+  on the dam-like models; the camera dives from the scientists' thought into the lab model and from Mitchell's head into
+  the membrane model. Bubbles, voices and crowd sounds after the teacher's line, as he passed earlier.
+- Learned: his reading is right. FILM is clean only when two frames are close. BIE now measures each pair and cuts a pair
+  that is too far apart, instead of melting it. "Kaafi had tak": one pair (Mitchell's finger up → raised hand, line 15)
+  scored above the line and was let through after Claude looked at it; it is the likeliest place for what is left.
+- Both ways teach the story: Tareeka 4 alone and the blend. Which one the whole film uses is still his to choose.

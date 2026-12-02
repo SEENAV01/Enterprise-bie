@@ -88,6 +88,25 @@ def tween(frames: list, n: int, out: Path, model: str | None = None, *, smooth_m
     return done
 
 
+def checked(made: dict, *, base: Path | None = None, smooth_max: float = SMOOTH_MAX, trusted: tuple = ()) -> tuple:
+    """In-between frames made earlier, measured again when a film is built, so no old file escapes the jump check
+    (Navin, 2 December 2026, 19:29: the most melting was in line 17, the hall leaning towards the board; its frames were
+    made before the check existed and were used again unmeasured; they scored 13). ``made`` is what ``tween`` printed,
+    {"A_PATH|B_PATH": [frame, ...]} (paths relative to ``base`` when not absolute). Returns (kept, report): a pair whose
+    two key frames are farther apart than ``smooth_max`` keeps no frames (a cut), unless it is in ``trusted`` (its
+    stems, "a|b"); the report gives each pair's jump and how it goes."""
+    root = Path(base) if base else Path(".")
+    kept, report = {}, {}
+    for key, files in made.items():
+        a_path, b_path = (Path(x) if Path(x).is_absolute() else root / x for x in key.split("|"))
+        pair = f"{a_path.stem}|{b_path.stem}"
+        gap = jump(a_path, b_path)
+        far = gap > smooth_max and pair not in trusted
+        kept[key] = [] if far else list(files)
+        report[pair] = {"jump": gap, "how": "cut" if far else ("film" if files else "cut")}
+    return kept, report
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
     trusted = tuple(args[args.index("--trust") + 1].split(",")) if "--trust" in args else ()

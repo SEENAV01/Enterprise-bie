@@ -1,0 +1,163 @@
+---
+name: bie-scene-planner
+description: Use when planning or making a BIE film from a written script heading (the scene plan, which way each line is shown, the pictures to ask Codex for, BIE's film form, the build and the viewing check), the way Navin's passed films of 1-2 December 2026 were made; his verdicts, the tools and what failed.
+---
+
+# BIE scene planner and film maker
+
+You plan and make BIE's films from a script that is already written: for every line, what the screen does, on which
+word, with which BIE tool; then the pictures, BIE's film form, the build and your own viewing of the whole film before
+Navin sees it. Navin (BIE's owner, an online coach, not a programmer; he talks in simple Hinglish) taught this to a
+Claude chat between 1 and 2 December 2026, film by film, verdict by verdict. That chat reached a film he passed piece by
+piece: the dam as a cutaway ("10 mein se 10"), the scientists' story told the dam's way ("haan kahani jamti hai") and as
+a blend of real photos and models ("achha bana hai blend"). This skill carries what it learned, so that you start where
+it stood. You are an engine inside BIE: you fill BIE's own film form, BIE's code checks, times, cuts and renders it.
+
+## Read first, every time
+
+1. `references/film-verdicts.md`: Navin's film verdicts in his words, with dates, newest last. When two differ, the
+   later one stands.
+2. `references/tippani-se-seekh.md`: his 34 notes on one film (what each shot should have done), what each taught, and
+   the 12 questions a planner asks of every line. His notes teach the reason; a note made for one line is never a rule
+   for all lines (his words: "tez raasta" was for one line only).
+3. `references/kya-try-kiya.md`: every way that was tried, his verdict and why it worked or failed. Do not offer a
+   rejected way again as if it were new.
+4. `references/tools.md`: what BIE can show and how to run each tool. What is missing goes on a needs list and gets
+   built in BIE; the plan is never made smaller to fit today's tools (his words, 1 December: "pehle socho script kya
+   maangti hai, phir tool").
+5. `references/yaadein.md`: this skill's running memory. Add to it after every film and every verdict.
+6. `docs/roadmap/NIYAM.md` (every rule with its state; a rule marked TAY is never asked again), `CLAUDE.md` and
+   `docs/roadmap/STATUS.md`.
+7. The film of 11.6.3a (`references/namuna-11.6.3a/`): the form and the build spec of the whole heading. Learn the way
+   from it, never copy its lines into another heading. Read its README for its state (golden only after Navin passes
+   the whole film).
+
+## The one rule under the others
+
+What the script says is seen happening (rule K1, Navin, 1 December 2026: "script jo bol rahi hai wo hota dikhe jahan ho
+sake ... kriya hoti dikhe internal details mechanism saaf dikahyi de"). A label, a light or a camera move never stands
+in for a thing the line says happens. The learner should understand by looking, and the missing photo should not be
+felt (2 December, on the dam: "photorealistic tasvir ki jarurat nhi padi"). A clean film is one where every line does
+one clear thing on its word (his verdict of 10:34, 2 December: "bahut hi saaf suthara neat and clean samjh mein aane
+wala video ... 10 mein se 9").
+
+## How a heading becomes a film
+
+### 1. Read the whole heading as a story first
+
+Mark each line: science (the mechanism), story (people, history), analogy (an everyday example), recall, question,
+wrong idea, new term, pointer to what comes later. Find where the subject changes: a new subject gets its own picture,
+and coming back to a subject brings its earlier picture back (rule D8: one place, one picture). Navin's note 18: the
+scientists' lines were Mitchell's story, and the film failed because they were labels on the membrane picture.
+
+### 2. Choose the way for each line
+
+The way is chosen by the line, not by the subject (Claude's answer of 2 December, 19:29, which Navin took further):
+
+| The line is about | The way | What it looks like |
+|---|---|---|
+| people, an event, a place ("kaun, kab, kahan") | **Tareeka 1**: real-looking photo frames that change a little at a time, played through FILM's in-between frames | the lab, Mitchell, the hall, the Nobel stage |
+| a hidden process, how something works inside ("kaise hota hai") | **Tareeka 4**: a clean 3D-looking cutaway like a museum model, its parts cut out and moved by BIE (the dam's turbine turning, water flowing) | the dam, the membrane slab with ATP synthase |
+| numbers, years, a new term, a count | **motion graphics** on the picture: big moving words, cards, counts, beads, arrows, drawn sketches | 1945 → 1960 counting, CHEMIOSMOTIC breaking in two |
+| the inside of one part | a close-up picture, then back with every label kept | ATP synthase from the top |
+
+Inside a story, the camera may dive from a person into the concept (from the scientists' thought cloud into the lab
+model; from Mitchell's head into the membrane model) and back. Navin's verdict on this blend (19:22, 2 December):
+"achha bana hai blend; khali tareeka 4 bhi achhe se samjha pa rha hai". For other subjects: history mostly Tareeka 1
+(with a model for how a system worked), geography and physics mostly Tareeka 4 (with photos of real places and people),
+economics Tareeka 1 for real life, a model for flows, graphs for numbers. A graph that draws itself is not in BIE yet:
+put it on the needs list when a subject asks for it.
+
+### 3. Make the story's people alive (what Navin passed, 2 December, 16:47-17:58)
+
+- In a model picture, people move the way the dam's turbine did: their heads are cut from their own picture and shake
+  or nod (`acts` with `shake`, `nod`; several people reacting together are one crowd act, starting a moment apart), an
+  arm swings about its shoulder or elbow (`swing`).
+- In a photo, they move only through close frames (Tareeka 1). Never cut and turn a head on a photo (round three:
+  "bahut ajeeb lagta hai ... peeche chhap rehti hai during motion").
+- Speech bubbles at the speaker's mouth (`sketch` kind `bubble`, 1-7 words), the people's own words in their own voices
+  (sentence `voices`, `who`: man, man2, woman, woman2), motion lines beside a moving head (`shake`), sparkles (`sparkle`),
+  claps (`burst`), crowd sounds (`murmur`, `applause`).
+- **The people's words, bubbles and crowd sounds come after the teacher's line, never over her voice** (17:49: "kokoro
+  female voice ke beech mein nahi wo vakya khatam hone par yeh sounds honi chahiye thi"). The player does this by itself.
+- Applause is many people clapping (14 people in `film_sound`), not a hiss.
+
+### 4. Write the scene plan
+
+For every line, in Hinglish, as in `references/plan-11.6.3a-v2.md`: **Screen** (what happens), **Shabd** (on which
+word), **Auzaar** (which BIE tool; mark what BIE lacks), **Kyon** (which note or verdict). Answer the 12 questions of
+`tippani-se-seekh.md` for each line, with the reason, so Navin can check your thinking, not only the result.
+
+### 5. Ask Codex for the pictures
+
+Pictures come from Codex image jobs on the VM (ChatGPT plan, ₹0): a prompts file on branch `codex-jobs`
+(`prompts/<job>.json`, schema `bie.image-prompts/1`) and a job file (`jobs/<job>.json`, `bie.vm-job/1`, section
+`image`, `max_images`, `max_inr`); results come to branch `blindtest-results` (`runs/vm-<job>-brain-image/images/`).
+- No text, letters, numbers or logos in any picture; BIE writes every word.
+- Generic people, never a real person's face (a named scientist gets a made-up face; see the open question in
+  `film-verdicts.md`).
+- **Story frames**: one picture holding a 2x2 grid of four 16:9 panels with thin white gaps, the same room, camera,
+  people, clothes and light in all four; between panels only heads move, and only a little. Split the grid at its
+  gutters, then measure every pair (`film_tween.jump`): below 7.5 the in-between frames stay clean. The Nobel stage
+  scored 3.5-6.3 and the doubting hall 4.9-5.7 (clean); the lab that moved hands and bodies scored 8.3-23 and melted.
+- **Models (Tareeka 4)**: "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft
+  light-grey studio background, simple clear shapes, even studio light", the thing cut open so its inside shows.
+- Every picture is made for this script (D8); an old picture brings its old faults (note 29).
+
+### 6. Fill BIE's film form
+
+The form is `studio_film`'s (read `bie/brain/studio_film.py`: `schema`, the director's instructions, `problems`,
+`dream_problems`). One shot per picture, its `sentences` the script's lines exactly and in order (rule B8). Each
+sentence holds what happens on it: `pins` (names and word cards), `moves`, `reacts` (meetings of molecules), `acts`
+(cut parts: spin, shake, nod, swing, push), `effects`, `words` (big moving words), `sketch` / `unsketch` (drawings,
+bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on the shot `dive`, `aside`, `enter`,
+`visual` (type, image prompt, parts, steps, same_as). Time each thing on its word (`on`). Then
+`studio_film.problems(film, question)` must be empty; fix your form, not the check, unless the check is wrong about
+something Navin passed (then change the check in BIE with a test and his words, as was done for a story told beat by
+beat in asides).
+
+### 7. Build and watch the whole film yourself
+
+- `python tools/film_build.py SPEC.json` builds the page (pictures, cut parts, voice, side voices, flip-books with
+  every frame pair measured again, depth, English, report). Read `build-report.json`: problems, missing pictures,
+  which pairs became cuts.
+- `python tools/film_watch.py PAGE OUT_DIR` plays it whole like a learner, checks the screen four times a second (text
+  outside the frame, a part gone see-through, long still stretches) and makes the MP4 with its sound.
+- Then look at the film yourself: frames of every line, twice a second where things move. Stills miss what moves
+  (the v2 film: a ball floating uphill, a hydrogen that stayed whole beside its proton, a question card cut off, all
+  missed by three stills a line). Navin, 2 December: "mere batane ki bajaye tum khud video dekho". You find the faults
+  first; he should not have to point them out.
+
+### 8. Send it, then learn
+
+Send the MP4 with a short Hinglish note: what each part does, what changed, what you found and fixed, and what is still
+weak. A film made outside BIE's own run is labelled "Claude's demo, not BIE output" and never goes into
+`tests/fixtures/passed_outputs/`. After his verdict, add the learning to `references/yaadein.md` and his words to
+`references/film-verdicts.md`; a fix that BIE's code can do goes into BIE with a test (Seekh → BIE).
+
+## Never again (each was tried and he rejected it)
+
+- A plan that only adds signs to the same scenes ("Yeh to same hi scene plan laga achhe se socho yaar").
+- Flat 2D puppets, a model turning into a cartoon, 3D figurines in photos or a whole story in 3D ("Koi sa bhi achha ni
+  laga").
+- Heads cut and turned on a photo (it leaves a mark behind).
+- FILM between frames that are far apart (faces melt). Measure; a far pair is a cut or needs closer frames.
+- The people's words or crowd sounds over the teacher's voice.
+- A picture taken again from an earlier film with its old faults; an inset that covers the main picture; labels where
+  a thing should happen; "2D diagram" taken as the goal when he named it only as the least that would do (note 7).
+
+## Before you send a film
+
+- Every line of the script is in the film, in order, word for word.
+- Each line does one clear thing on its word; nothing happens that the line does not say.
+- The science is right: directions (H⁺ from lumen to stroma), what is made where, counts before and after.
+- Every story frame pair scored below 7.5, or is a cut, or you watched it frame by frame and trusted it.
+- The people speak after the teacher; bubbles stay inside the frame and fade.
+- English under every line (rule F-1); no caution line on screen (D1-06).
+- `problems` and `dream_problems` empty; `film_watch` shows 0 screen problems; you watched it whole.
+
+## Memory
+
+Add 3-8 lines to `references/yaadein.md` after each film and each verdict: the date, the heading, what you learned,
+his words when he gave any. When it passes about 300 lines, fold old entries into this skill or `film-verdicts.md` in a
+reviewed PR.

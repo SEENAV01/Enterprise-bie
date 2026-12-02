@@ -1070,6 +1070,12 @@ def problems(film, question: dict) -> list:
     if question.get("script_lines"):              # Navin, 1 December 2026, 15:06: "agar har vakya ek screen par nhi
         # dikhaya ja sakta to us vakya ke liye alag se shot bane": a script film's shots follow its subjects
         high = max(high, -(-sum(len(s.get("sentences") or []) for s in shots) // 3))
+        # a story told beat by beat in asides, one line to a picture (the scientists' story of 11.6.3a, lines 11-19,
+        # which Navin passed on 2 December 2026: "haan kahani jamti hai", "achha bana hai blend"): each one-line aside
+        # beside another aside is a screen of its own, so it does not count against the film's three lines a shot
+        side = [bool(s.get("aside")) for s in shots]
+        high += sum(1 for i, s in enumerate(shots) if side[i] and len(s.get("sentences") or []) == 1
+                    and ((i > 0 and side[i - 1]) or (i + 1 < len(shots) and side[i + 1])))
     if not low <= len(shots) <= high:
         out.append(f"there are {len(shots)} shots; this {length} film needs {low} to {high}")
     covered, moving_shots, diagrams, cuts, moving, total = set(), set(), 0, 0, 0, 0

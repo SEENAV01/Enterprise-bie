@@ -53,6 +53,47 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## The full film of 11.6.3a and the scene planner's skill (2 December 2026, branch `dream-film-6`; IMPLEMENTED)
+
+Navin, 19:44: "line 17 ki melting jo poori 48 lines wali full video banao usme sudhar lena"; "skill bna do par mujhse
+kuchh mat maangna ... mai just yeh chahta hun ki skill se vm wala claude ki wahi aa jaaye jahan ab tum khade ho"; the
+golden namuna is the full film he passes, and the demos teach as records.
+- **The full film** (Claude's demo, not BIE output), with 48 lines in 5:27:
+  - lines 1-10 and 20-48 as round four told them;
+  - the blend for the story (lines 11-19);
+  - line 17 on new close frames of the doubting hall from job dream-img8 (₹0; only heads move a little). Its pairs
+    score 4.9-5.7, where the old ones scored 13.
+- **Every pair measured again at build** (`film_tween.checked`): line 17's old frames had been made before the check
+  and were used again unmeasured. Navin saw the melting there.
+- **One build tool** (`tools/film_build.py SPEC.json`) replaces the scratch build scripts. It handles:
+  - pictures, kept or new cut parts, voice and side voices;
+  - flip-books with checked pairs, depth and English;
+  - the page and a report.
+  The full film was built with it.
+- **A story told beat by beat in asides** (one line, one picture) no longer counts against the three-lines-a-shot
+  limit (rule W4). The limit had refused the story Navin passed.
+- **The skill** `.claude/skills/bie-scene-planner`, read by the VM Claude in the repository. It covers:
+  - the way from script to film and the choice of way by line;
+  - the people alive, the picture prompts, the form, the build and the viewing check;
+  - his film verdicts verbatim, the 34 notes (`tippani-se-seekh`), every way tried with its verdict, the tools guide;
+  - its own yaadein and the 11.6.3a film form with its build spec, marked not golden until he passes the whole film.
+  The script writer's `yaadein.md` in the repository is brought up to today.
+- **NIYAM:**
+  - new rules W1-W4 (the two ways, the people alive, the jump check, story beats);
+  - the rejected ways as NAHI;
+  - real faces of historical people as BAAKI, with his words of 19:44.
+- **CI on PR #278:** the canonical gate failed on two skipped tests, because its machine has no OpenCV and the gate
+  allows no skips. The tests no longer skip:
+  - without OpenCV the measure must fail loudly;
+  - the build-time check is tested with the measure stubbed.
+Measured:
+- every story frame pair at build is under 7.5, a cut (four pairs) or watched and trusted (one, 9.5);
+- BIE's checks find 0 problems;
+- the watcher reports 0 screen problems except line 35's question pause (3.8 s still);
+- Claude watched the whole film at 1-2 second frames and line 17 at half-second frames, with no melted face.
+- Not yet: a `maker: claude` film stage on the VM (the VM Claude can read the skill, but its job runs only the script
+  stage; widening what it may run is Navin's security decision).
+
 ## The dream film of 11.6.3a, round five: ways 1 and 4 together (2 December 2026, branch `dream-film-6`; IMPLEMENTED)
 
 Navin, 18:28: "haan krke achhe se plan aur shuru karo". In Claude's words: way 1 for the people's story and way 4 for
