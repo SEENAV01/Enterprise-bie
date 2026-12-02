@@ -79,7 +79,9 @@ Measured:
 - the film played whole: 9 lines in 69 s, 0 screen problems;
 - no melted face in the checked frames.
 
-Sent to Navin; his verdict decides the next step.
+Navin's verdict (19:22): "achha bana hai blend"; way 4 alone also teaches well; the melting is "kaafi had tak sahi"
+because the movement came in small controlled steps. The one pair let through above the line (Mitchell's finger up →
+raised hand, 9.5) is the likeliest place for what is left.
 
 ## The dream film of 11.6.3a, round four: one story, four ways (2 December 2026, PR #276 merged; IMPLEMENTED)
 
