@@ -14,6 +14,33 @@ Updated: 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's 
 | Canonical main | `a76003bd` (PR #147: Part F decision report) on `cec89b9d` (PR #146) … PRs #131–#145 (Phase 1 parts B–F) … on `3cd3c19e` (PR #127: Task 048 first slice) on `a14e732f` (PR #126: Task 046 Part D3, the general fixes) on `e8bc9968` (PR #125: the addendum proof's docs) on `d51a5cf3` (PR #124) on `4f612f20` (PR #123) on `3be6680f` (PR #121) on `a568edaf` (PR #120) on `866d171d` (PR #119) on `788106ba` (PR #118) on `ef77d816` (PR #117) on `7e06fa1e` (PR #115: Part D2) on `65e87a6e` (PR #114: Part D1 proof run b, the fetch rules, currency icons, the six pin) on `d6174636` (PR #113: F-18, the Section 18 sidecar race) on `18595156` (PR #112: the proof fixes) on `e998f926` (PR #111: Part D1) on `73a07941` (PR #109: the render publish step retries) on `16c1e5fe` (PR #110: the Money chapter's report); earlier: `f99b77a6` (PR #93: PR 3, the bank kit) on `f929d5a5` (PR #92: docs, the proof's numbers and the chosen video) on `d265dc90` (PR #90: the everyday words of money and the W-01 source-packet phrases; PR #91 `abeb70b0` F-16 skyfield files in the shared asset cache; PR #89 `f03c9208` plan review; PR #88 `182c9b01` page review; PR #87 `995c808b` map review; PR #86 `8612d724` render speed; PR #85 `78a9a721` PR 2 and Navin's addition; PR #81 `d7ce8388`: F-14b, Codex image calls keep the code-mode host on, Navin's yes; PR #80 `4128cbdd` F-14; PR #77 `aa8d6519` VM image and look jobs; PR #79 `2c6c2fc5` F-13c + F-11 toolbox lane; PR #78 `c4375064` F-13b; PR #74 `39e3430e` Task 046 Part A) |
 | Keys | Never the Anthropic key. GPT API key off. Gemini key (AICredits) for the checker; it may call only `google/gemini-4-argon`. GPT only through ChatGPT Pro, signed in with Codex on Navin's machine (Hostinger KVM 2, Mumbai). On the VM, from 25 October 2026, the checker is Navin's free Google AI Studio key `GEMINI_API_KEY` in `/etc/bie/bie.env` (direct route, `gemini-3.8-flash`); the AICredits key stays there unused (a job can still choose it with `routes google=aicredits`). Since 24 October a free Google AI Studio key is the GitHub secret `GEMINI_API_KEY` (Navin's choice for now, sample content only, never student data); it serves GitHub Actions runs only and wins over AICredits there: `gemini-3.8-flash` answers (smoke run 40114580580), `gemini-4-argon` gives 429 quota and `gemini-3.1-pro` 404, so a run that uses it passes `models=google=gemini-3.8-flash` |
 
+## The dream film of 11.6.3a, round two (2 December 2026, branch `dream-film-2`; IMPLEMENTED)
+
+Navin's verdict on the dream film (10:34): "bahut hi saaf suthara neat and clean samjh mein aane wala video ... 10 mein se
+9"; the dam's cutaway taught even though it was not a photo, but it stays an exception, not a rule (10:47: a rule would
+stop the photoreal pictures, like the anther rolling on a real flower). Still wanted: the story's people move only by
+frame changes; no 2.5D camera; the pushed ball did not turn; a ghost of the hands stayed behind; the HTML had no sounds or
+music; the subtitles were not English (F-1); the voice is to be final before whole chapters (later, its own work).
+- **The pushed ball turns**: a part half hidden in its frame names `whole_from`, the same thing cut whole in another
+  frame; it takes those pixels, rolls whole, and lies under the hands. The camera goes close first, then follows.
+- **No ghost**: a big part on grass, sky or a wall names `fill_from` [dx, dy]; `vm_studio.patch_plates` copies that
+  clean place of the same picture under it, feathered, instead of the filler's guess.
+- **The story's heads move**: acts `nod` and `shake` on a head cut from its frame (Mitchell nods at his idea and shakes
+  his head at "nahi"; the hall shakes its heads, then nods). Not yet: whole bodies moving (talked about only: a free
+  open video model on a free GPU, which needs Navin's yes).
+- **2.5D camera**: `tools/film_depth.py` (Depth Anything V2 Small, Apache-2.0, pinned, about 2 s a picture on the
+  CPU, no GPU needed) makes a depth map of each photo and of each of its frames; the player draws the photo through
+  WebGL, near things moving more than far ones as the camera drifts and leans; cut parts move with the depth at their
+  centre; the frames cross-fade in the same layer; the films stage makes the maps (`depth_maps`).
+- **Sounds and music in the HTML player too**: `film_sound.player_sounds` (small AAC clips and loops, about 0.9 MB) ride
+  in the page; `BIESound` plays the film's events and the shot's mood music, softer under the voice; the films stage
+  adds them to every film (`film_sounds`).
+- **English under the film** (F-1): given to the player as before; in the films stage BIE's autodub gives it.
+- A shot's way out keeps its pictures (a 2.5D picture's images were hidden under its canvas, and the ghost showed only
+  the cut parts on black).
+Measured: 484 tests pass in the studio suites. The dream film (round two) played whole: 48 lines, 0 screen problems.
+Sent to Navin; his verdict decides.
+
 ## Tools for Claude's dream film of 11.6.3a (2 December 2026, branch `dream-film`; IMPLEMENTED)
 
 Navin, 06:48: "mere batane ki bajaye tum khud video dekho aur mujhe raaye do ... yhi script par tumhare hisab se dream

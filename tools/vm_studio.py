@@ -192,6 +192,36 @@ def image_uri(path, width: int = 1600) -> str:
     return "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
+_SOUNDS = {}
+
+
+def depth_maps(paths: dict, states: dict, out: Path, python: str = "") -> dict:
+    """{shot id: [depth map data URI per frame]} for the photos of a film (tools/film_depth.py, run with the parts
+    environment's Python); {} when it cannot run, and the film plays without its 2.5D camera."""
+    import subprocess
+    wanted = {sid: [Path(p) for p in (states.get(sid) or [paths[sid]])] for sid in paths}
+    files = sorted({str(p) for ps in wanted.values() for p in ps})
+    if not files:
+        return {}
+    try:
+        done = json.loads(subprocess.run([python or sys.executable, str(Path(__file__).with_name("film_depth.py")), str(out)] + files,
+                                         capture_output=True, text=True, check=True, timeout=1800).stdout.strip().splitlines()[-1])
+    except Exception:
+        return {}
+    return {sid: [image_uri(Path(done[str(p)]), 480) for p in ps if str(p) in done] for sid, ps in wanted.items()}
+
+
+def film_sounds() -> dict | None:
+    """The film's sounds and music for the player, made once per run (bie.brain.film_sound); None without ffmpeg."""
+    if "made" not in _SOUNDS:
+        try:
+            from bie.brain import film_sound
+            _SOUNDS["made"] = film_sound.player_sounds()
+        except Exception:
+            _SOUNDS["made"] = None
+    return _SOUNDS["made"]
+
+
 def turned_picture(path, target, colours=None) -> Path:
     """The picture turned a quarter round clockwise and laid on a 16:9 frame of the same height (Navin's dream film, 2
     December 2026: the membrane stands up like a dam wall, its lumen on the left, the stroma on the right). The empty
@@ -412,6 +442,47 @@ def apply_plates(plates: dict, images: dict, stepped: dict) -> None:
             images[sid] = image_uri(path)
             if sid in stepped and stepped[sid]:
                 stepped[sid][0] = images[sid]
+
+
+def patch_plates(film: dict, plates: dict, layers: dict, folder: Path) -> dict:
+    """A big part on grass, sky or a wall leaves a smear where the filler guessed what lay behind it (the dream film's
+    slope: a ghost of the hands stayed when they pushed the ball up). A part whose ``fill_from`` names an offset [dx, dy]
+    (percent of the picture) has the place under it copied from that clean place of the same plate instead, its edge
+    feathered. Returns the plates, the patched ones as new files."""
+    import base64
+    import io
+    from PIL import Image, ImageFilter
+    offsets = {}
+    for shot in film.get("shots") or []:
+        for part in (shot.get("visual") or {}).get("parts") or []:
+            off = part.get("fill_from") if isinstance(part, dict) else None
+            if isinstance(off, list) and len(off) == 2 and any(off):
+                offsets[(shot.get("id"), part.get("id"))] = (float(off[0]), float(off[1]))
+    out = dict(plates)
+    for key, path in plates.items():
+        sid, _, state = str(key).partition("~")
+        mine = [l for l in (layers.get(sid) or []) if (sid, l.get("id")) in offsets
+                and int(l.get("state") or 0) == (int(state) if state.isdigit() else 0)]
+        if not mine:
+            continue
+        plate = Image.open(path).convert("RGB")
+        W, H = plate.size
+        for layer in mine:
+            dx, dy = offsets[(sid, layer["id"])]
+            cut = Image.open(io.BytesIO(base64.b64decode(str(layer["img"]).split(",", 1)[1]))).convert("RGBA")
+            b = layer["box"]
+            box = (round(b[0] / 100 * W), round(b[1] / 100 * H), round(b[2] / 100 * W), round(b[3] / 100 * H))
+            mask = Image.new("L", (W, H), 0)
+            mask.paste(cut.split()[3].resize((max(1, box[2] - box[0]), max(1, box[3] - box[1]))), box[:2])
+            mask = mask.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(9))
+            shifted = plate.transform((W, H), Image.Transform.AFFINE, (1, 0, dx / 100 * W, 0, 1, dy / 100 * H),
+                                      resample=Image.Resampling.BILINEAR)
+            plate = Image.composite(shifted, plate, mask)
+        target = Path(folder) / f"{key}-patched.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        plate.save(target)
+        out[key] = target
+    return out
 
 
 def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=None, run=None, extras=None, states=None):
@@ -934,12 +1005,17 @@ def films(args, client, model, pages, out: Path, summary: dict, *, voice_maker=N
                                        for stop in cut_report.get("stops", [])]
             cut_report["speck_redraws"] = {sid: sid not in speck_parts(cut_report) for sid in tried}
         record["problems"] = cut_report.get("stops", []) + record["problems"] + cut_report["problems"]
-        apply_plates(plates, images, stepped)
+        apply_plates(patch_plates(film, plates, layers, out / "films" / "parts" / q["id"]), images, stepped)
         # a shot that needs a picture and has none plays as a black screen with its labels: said first, by name
         dark = studio_film.missing_pictures(film, images)
         record["problems"] = [f"{sid}: no picture, so this shot is a black screen with only its labels (the film is "
                               f"not ready)" for sid in dark] + record["problems"]
+        photos = {s.get("id"): paths[s.get("id")] for s in film.get("shots") or []
+                  if (s.get("visual") or {}).get("type") == "photo" and s.get("id") in paths}
+        depths = depth_maps(photos, {k: v for k, v in (step_paths or {}).items() if k in photos},
+                            out / "films" / "depth" / q["id"], python=parts_python())
         data = studio_film.player_data(film, images=images, audio=audio, chapter=plan.get("chapter_title", ""), question=q,
+                                       sounds=film_sounds(), depths=depths,
                                        tint=studio.subject_tint(args.course), parts=layers, steps=stepped)
         (out / "films" / f"{q['id']}.html").write_text(studio_film.html(data, template), encoding="utf-8")
         played[q["id"]] = data
