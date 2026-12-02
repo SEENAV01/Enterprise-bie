@@ -283,7 +283,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             raise SystemExit(f"videos: {args.videos!r} names {len(films)} films; one is needed")
         question = dict(films[0], course=args.course or "")
         items = chapter.get("items") or {}
-        taught = [p.get("item_id") for p in question.get("points") or [] if p.get("item_id") in items]
+        taught = [p.get("item_id") for p in question.get("points") or [] if p.get("item_id") in items] or \
+            [i for i, item in items.items() if item.get("ncert_section") == (question.get("heading") or {}).get("section")
+             and item.get("content")]
         work.mkdir(exist_ok=True)
         (work / "lines.md").write_text(lines_md(question), encoding="utf-8")
         (work / "question.json").write_text(json.dumps(question, ensure_ascii=False, indent=1), encoding="utf-8")
