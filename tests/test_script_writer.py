@@ -720,6 +720,18 @@ class WriterCopy(WriterBase):
         summary = self.vm_claude.install_copy(self.copy_args(path, sha), binary=str(self.fake))
         self.assertIn("did not unlock", summary["error"])
 
+    def test_a_wrong_key_whose_padding_happens_to_pass_still_does_not_unlock(self):
+        # PR #293's CI, 3 December 2026: about one wrong key in 256 leaves valid CBC padding, openssl exits 0 with noise
+        from types import SimpleNamespace
+        noise = SimpleNamespace(returncode=0, stdout=b"%D\x91 not a copy", stderr=b"")
+        with self.assertRaises(SystemExit) as caught:
+            self.vm_claude.unlock(b"locked", self.key, run=lambda *a, **k: noise)
+        self.assertIn("did not unlock", str(caught.exception))
+        failed = SimpleNamespace(returncode=1, stdout=b"", stderr=b"bad decrypt")
+        with self.assertRaises(SystemExit) as caught:
+            self.vm_claude.unlock(b"locked", self.key, run=lambda *a, **k: failed)
+        self.assertIn("did not unlock", str(caught.exception))
+
     def test_job_copies_beyond_five_are_deleted_never_the_copy_in_use(self):
         import os
         import time
