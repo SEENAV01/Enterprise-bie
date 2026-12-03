@@ -1,0 +1,19 @@
+{
+  "pictures": [
+    {
+      "id": "thylakoid-map",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology cutaway of a closed flattened thylakoid sac, slightly oblique view showing lipid surfaces and cut edges. Rose-pink lipid bilayer upper segment y36-49, lower segment y60-68, sealed rounded ends. Ivory stroma outside, cream-gold lumen inside. Detailed true molecular protein surfaces. Upper segment left to right: forest-green PS II centred x18 y39, muted-violet acceptor embedded in its stromal face; amber plastoquinone x30 y42 within membrane; golden-yellow cytochrome b6f centred x42 y40; cyan plastocyanin x52 y51 on lumen face; blue-green PS I centred x63 y39; small rust ferredoxin x73 y26; violet FNR enzyme x83 y26. Lower-right ATP synthase: amber CF0 at x76 y64, copper stalk projecting downward into exterior stroma, entire violet six-lobed CF1 head centred x76 y76 and ending above y81. Keep all essential anatomy above y81. Leave clear lumen y51-59 for animation. Leave lower-left exterior x10-44 y73-81 completely empty: do not paint a gradient wedge. No text, numbers, letters, arrows, symbols, labels, logos, loose particles or inset pictures."
+    },
+    {
+      "id": "pq-transfer",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology close-up, slightly oblique cutaway. Rose-pink lipid bilayer occupies y36-62; ivory stroma above, cream-gold lumen below. Forest-green PS II spans membrane at x22. Expose reaction-centre pigments centred x22 y43 and a distinct muted-violet primary acceptor cofactor embedded in the stromal-facing protein region at x30 y33. Golden-yellow cytochrome b6f spans membrane centred x70 y47, with accessible lumen-facing receiving region at x63 y59. Between proteins place ONE independent amber plastoquinone molecular group centred x44 y40: recognizable quinone head and tightly folded isoprenoid tail, entire molecule confined within x40-49 y38-47. It must not stretch across the whole corridor. Leave x50-62 y42-59 clear of protein so this compact molecule can move laterally within the bilayer toward b6f. Detailed realistic molecular surfaces, not toy blocks. Leave open stroma x38-60 y15-28 and open lumen x40-78 y67-78 for animated particles. Top-right x79-98 y3-23 clear. No loose ions, electrons, labels, text, numbers, arrows, logos or insets."
+    },
+    {
+      "id": "carrier-comparison",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology comparison, two equal halves with a narrow neutral separation at x50. Precisely matched scale, camera and lighting. Rose-pink lipid bilayer runs across both halves at y40-61; ivory stroma above, cream-gold lumen below. LEFT HALF ONLY: golden-yellow cytochrome b6f protein complex centred x26 y48, large detailed molecular surface, electron receiving site clearly exposed at x26 y43. RIGHT HALF ONLY: amber plastoquinone molecular group centred x73 y43, recognizable quinone head and tightly folded hydrophobic isoprenoid tail within membrane, entire group within x67-80 y41-56. Do not swap the objects: yellow protein LEFT, amber quinone RIGHT. No green protein, no second quinone, no additional complexes. Broad clear space above each half for animated payloads and names. No painted particles, text, labels, numbers, arrows, symbols, logos, boxes or insets."
+    }
+  ]
+}

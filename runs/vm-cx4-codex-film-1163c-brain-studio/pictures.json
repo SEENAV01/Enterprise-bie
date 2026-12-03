@@ -1,0 +1,50 @@
+{
+  "pictures": [
+    {
+      "id": "thylakoid-map",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology cutaway, three-quarter oblique view slightly above, of a closed flattened thylakoid sac. Its rose-pink lipid bilayer has individually visible lipid heads and tails, enclosing a warm cream-gold lumen; ivory stroma surrounds the sac. Upper membrane segment runs from x12 to x88 at y36 to y49; lower segment at y65 to y72, joined by rounded sealed ends. Molecular architecture is credible, detailed protein surfaces rather than geometric blocks. Upper segment, left to right: forest-green PS II at x18, its water oxidation site exposed toward the lumen and its muted-violet primary acceptor region visible toward the stroma; amber plastoquinone at x30 within the bilayer; golden-yellow cytochrome b6f at x42; cyan plastocyanin on the lumen face at x52; blue-green PS I at x63; rust ferredoxin on the stromal face at x73; violet FNR at x83 y26. Lower-right membrane segment holds ATP synthase at x76: amber CF0 embedded in membrane, copper stalk projecting outward downward, violet six-lobed CF1 head in the exterior stroma at y78. All important structures above y81. Leave clear lumen between y51 and y62 for animated ions, clear stroma above the proteins for labels and electron travel, and lower-left x12 to x44 y71 to y80 for a coded gradient wedge. No loose ions or molecules. No arrows, text, letters, numbers, logos, labels, inset pictures or panels."
+    },
+    {
+      "id": "water-site",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology close-up of forest-green Photosystem II in a rose-pink thylakoid lipid bilayer, three-quarter oblique view slightly from below, exposing the lumen-facing oxygen-evolving complex. Ivory stroma above y25, bilayer y26 to y44, warm cream-gold lumen below. PS II centred x53, detailed molecular surface; its lumen-facing manganese-calcium cluster clearly exposed at x48 y48, four dark-purple manganese centres and one grey calcium centre. Show enough bilayer and protein to establish location. Leave broad open lumen x18 to x80 y52 to y77 for large animated water molecules, oxygen atoms, protons and electrons. Water reaction centre and all important artwork above y80. Soft restrained structural detail, sharp cut edge and recognizable lipid heads and tails. No loose molecules or ions, no text, numbers, labels, arrows, logos, panels or insets."
+    },
+    {
+      "id": "pq-transfer",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology cutaway of the PS II to plastoquinone to cytochrome b6f region of a thylakoid membrane, three-quarter oblique angle slightly above. Rose-pink lipid bilayer y36 to y62 with individually visible lipid heads and tails; ivory stroma above, warm cream-gold lumen below. Forest-green PS II at x22 spans membrane. Clearly expose its reaction-centre pigment region at x22 y43 and its muted-violet stromal-side primary acceptor cofactor region at x30 y33, embedded in PS II rather than floating outside. One complete amber plastoquinone molecular group, recognizable quinone head and folded hydrophobic isoprenoid tail, at x44 y40 within bilayer; sufficiently large to cut and animate independently, isolated from neighbours. Golden-yellow cytochrome b6f at x70 spans bilayer with its lumen-facing quinol oxidation region clearly accessible near x63 y59. Open bilayer corridor between PQ and b6f for lateral carrier travel; keep all lipid detail behind the moving PQ visually continuous. Leave open stroma x38 to x60 y15 to y30 for proton pickup and lumen x40 to x78 y66 to y77 for release. Keep top-right x79 to x98 y3 to y23 clear for a later coded inset. No loose ions, electrons or other molecules. No text, labels, numbers, arrows, logos or inset pictures."
+    },
+    {
+      "id": "carrier-comparison",
+      "grid": false,
+      "prompt": "16:9 photoreal structural-biology comparison with two equally sized regions separated only by a narrow neutral gap. Same scale, viewing angle and rose-pink thylakoid bilayer y40 to y61 in both halves; ivory stroma above and warm cream-gold lumen below. LEFT: golden-yellow cytochrome b6f complex with detailed molecular surface, its electron receiving region exposed at x26 y43. RIGHT: amber plastoquinone at x73 y43, detailed quinone head and folded isoprenoid tail wholly within the bilayer, clear enough to identify. Both structures large, independent and fully visible; no geometric protein blocks. Leave open space around each receiving site for animated electrons and protons, and clear upper space for short coded comparison terms. All meaningful elements above y80. No loose particles, no text, letters, labels, numbers, arrows, logos, boxes or inset pictures."
+    },
+    {
+      "id": "river-boat",
+      "grid": false,
+      "prompt": "16:9 photoreal three-dimensional cutaway of a small river crossing, like a clean museum teaching model on a soft light-grey studio background. Viewed from above at a shallow oblique angle. Left departure bank x5 to x25, right arrival bank x77 to x96, blue river between them. Water surface and banks clearly meet. A small wooden ferry boat fully visible at x31 y52, pointed toward the opposite bank; one generic seated passenger in a plain orange shirt at x31 y45, entire body visible above the boat rim so it can be separately cut. No boatman, jetty, mooring rope or objects overlapping boat. Boat hull, passenger and their shadows clearly separable; open river corridor x36 to x73 y40 to y65 for boat and passenger moving together. Both banks have clear landing patches at y54. Reserve clear upper region for coded mapping names. All important action above y78. No text, letters, numbers, labels, arrows, logos, panels or insets."
+    },
+    {
+      "id": "dam-pump",
+      "grid": false,
+      "prompt": "16:9 photoreal three-dimensional side cutaway of a dam and return pump, like a clean museum teaching model on a soft light-grey studio background. Concrete wall x43 to x51 rises from y77 to y22. On left a deep blue reservoir with high water surface y29, full water depth visible in cut section down to y77. Right shallow blue river surface y72. Electric pump at x73 y64, opaque fully visible pump housing with room around it to animate gently. An exposed cutaway pipe intake from river x83 y72 reaches pump x73 y64, then climbs vertically at x67 to y17 and bends left over dam into reservoir at x32 y29. Pipe bore continuously visible so animated water can follow its exact route. A small electrical supply cable ends at pump; no turbine needed. Water levels, pump, pipe and destinations all above y80. Clear upper-right area and lower-left bank for coded names and height measurement. No flowing water already painted in the pipe, no text, letters, numbers, labels, arrows, logos, panels or inset pictures."
+    }
+  ],
+  "shots": {
+    "M": "thylakoid-map",
+    "W": "water-site",
+    "R": "thylakoid-map",
+    "G": "thylakoid-map",
+    "P": "pq-transfer",
+    "C": "carrier-comparison",
+    "H": "pq-transfer",
+    "T": "pq-transfer",
+    "B": "river-boat",
+    "Q": "pq-transfer",
+    "D": "dam-pump",
+    "E": "pq-transfer"
+  },
+  "states": {},
+  "depth": []
+}
