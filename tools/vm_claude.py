@@ -709,13 +709,21 @@ def finish_heading(state: dict, folder: Path, work: Path, chapter_map: dict, num
     return True
 
 
-def unlock(data: bytes, key: Path) -> bytes:
-    """The copy as Claude Code wrote it: AES-256-CBC with PBKDF2 (openssl enc), then gzip."""
-    done = subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-pass",
-                           f"file:{key}"], input=data, capture_output=True, timeout=300)
+def unlock(data: bytes, key: Path, run=subprocess.run) -> bytes:
+    """The copy as Claude Code wrote it: AES-256-CBC with PBKDF2 (openssl enc), then gzip.
+
+    CBC has no check of its own on the key: with a wrong key the padding still comes out valid about once in 256 tries,
+    openssl exits 0 and hands back noise (PR #293's CI, 3 December 2026: "BadGzipFile: Not a gzipped file" instead of
+    "did not unlock"). The copy's sha256 is checked before this, so output that is not the gzip of a copy can only mean
+    the wrong key."""
+    done = run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-pass", f"file:{key}"],
+               input=data, capture_output=True, timeout=300)
     if done.returncode != 0:
         raise SystemExit("the copy did not unlock with this machine's key (chat.key)")
-    return gzip.decompress(done.stdout)
+    try:
+        return gzip.decompress(done.stdout)
+    except Exception as exc:                                # BadGzipFile, zlib.error, EOFError: noise from a wrong key
+        raise SystemExit("the copy did not unlock with this machine's key (chat.key)") from exc
 
 
 def fetch(url: str) -> bytes:
@@ -851,6 +859,7 @@ def main(argv=None) -> int:
     parser.add_argument("--resume-from", default="")         # stage film: a failed film run, its finished steps kept
     parser.add_argument("--brain", default="claude", choices=["claude", "codex"])   # stage film: who plans and directs
     parser.add_argument("--redo", default="")                # stage film with resume_from: finished steps done again
+    parser.add_argument("--mp4", action="store_true")         # stage film: also play and record the film as an MP4
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     if args.stage == "copy":

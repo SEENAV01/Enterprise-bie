@@ -112,7 +112,7 @@ def validate(job: dict) -> dict:
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "keep", "keep_from",
-               "per_window", "plan", "voice_from", "review", "film_from", "redo"}
+               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -213,6 +213,8 @@ def validate(job: dict) -> dict:
             raise JobError("studio film: from_run (the script run) and one film in videos")
     elif out["section"] == "studio" and out.get("resume_from"):
         raise JobError("resume_from: in the studio only for stage film (a failed film run, its finished steps kept)")
+    if "mp4" in out and (not isinstance(out["mp4"], bool) or not (out["section"] == "studio" and out.get("stage") == "film")):
+        raise JobError("mp4: true or false, only for studio film (the film is its HTML page; an MP4 only when asked)")
     if out.get("redo") and not (out["section"] == "studio" and out.get("stage") == "film" and out.get("resume_from")
                                 and re.fullmatch(r"[a-z ,]{1,60}", str(out["redo"]))):
         raise JobError("redo: only for studio film with resume_from, the steps to do again (place, review ...)")
@@ -255,6 +257,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("fresh"):
             cmd.append("--fresh")
+        if job.get("mp4") is True and job.get("stage") == "film":    # the film recorded as an MP4 too (asked for)
+            cmd.append("--mp4")
         for name in ("url", "sha256", "tokens", "verdict", "keep", "keep_from", "per_window"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]

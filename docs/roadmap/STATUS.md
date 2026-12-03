@@ -14,6 +14,16 @@ Updated: 3 December 2026 (the brain test on 11.6.3c: Navin chose film A; A's gap
 | Canonical main | `a76003bd` (PR #147: Part F decision report) on `cec89b9d` (PR #146) … PRs #131–#145 (Phase 1 parts B–F) … on `3cd3c19e` (PR #127: Task 048 first slice) on `a14e732f` (PR #126: Task 046 Part D3, the general fixes) on `e8bc9968` (PR #125: the addendum proof's docs) on `d51a5cf3` (PR #124) on `4f612f20` (PR #123) on `3be6680f` (PR #121) on `a568edaf` (PR #120) on `866d171d` (PR #119) on `788106ba` (PR #118) on `ef77d816` (PR #117) on `7e06fa1e` (PR #115: Part D2) on `65e87a6e` (PR #114: Part D1 proof run b, the fetch rules, currency icons, the six pin) on `d6174636` (PR #113: F-18, the Section 18 sidecar race) on `18595156` (PR #112: the proof fixes) on `e998f926` (PR #111: Part D1) on `73a07941` (PR #109: the render publish step retries) on `16c1e5fe` (PR #110: the Money chapter's report); earlier: `f99b77a6` (PR #93: PR 3, the bank kit) on `f929d5a5` (PR #92: docs, the proof's numbers and the chosen video) on `d265dc90` (PR #90: the everyday words of money and the W-01 source-packet phrases; PR #91 `abeb70b0` F-16 skyfield files in the shared asset cache; PR #89 `f03c9208` plan review; PR #88 `182c9b01` page review; PR #87 `995c808b` map review; PR #86 `8612d724` render speed; PR #85 `78a9a721` PR 2 and Navin's addition; PR #81 `d7ce8388`: F-14b, Codex image calls keep the code-mode host on, Navin's yes; PR #80 `4128cbdd` F-14; PR #77 `aa8d6519` VM image and look jobs; PR #79 `2c6c2fc5` F-13c + F-11 toolbox lane; PR #78 `c4375064` F-13b; PR #74 `39e3430e` Task 046 Part A) |
 | Keys | Never the Anthropic key. GPT API key off. Gemini key (AICredits) for the checker; it may call only `google/gemini-4-argon`. GPT only through ChatGPT Pro, signed in with Codex on Navin's machine (Hostinger KVM 2, Mumbai). On the VM, from 25 October 2026, the checker is Navin's free Google AI Studio key `GEMINI_API_KEY` in `/etc/bie/bie.env` (direct route, `gemini-3.8-flash`); the AICredits key stays there unused (a job can still choose it with `routes google=aicredits`). Since 24 October a free Google AI Studio key is the GitHub secret `GEMINI_API_KEY` (Navin's choice for now, sample content only, never student data); it serves GitHub Actions runs only and wins over AICredits there: `gemini-3.8-flash` answers (smoke run 40114580580), `gemini-4-argon` gives 429 quota and `gemini-3.1-pro` 404, so a run that uses it passes `models=google=gemini-3.8-flash` |
 
+## A flaky test fixed at its cause: a wrong key that leaves valid padding (3 December 2026, branch `unlock-wrong-key`)
+
+PR #293's canonical-regression failed in `tests/test_script_writer.py`
+(`WriterCopy.test_a_copy_that_is_not_the_named_one_changes_nothing`: "BadGzipFile: Not a gzipped file" where "did not
+unlock" was expected), a test PR #293 did not touch. Cause: the taught chat's copy is AES-256-CBC (openssl enc), which has
+no check of its own on the key; about one wrong key in 256 leaves valid padding, openssl exits 0 and returns noise, and
+gzip then failed with its own error. `vm_claude.unlock` now reads any output that is not the gzip of a copy as a key that
+did not unlock (the copy's sha256 is checked before), with a test that hands it such noise. Not rerun (rule CI-2); PR #293
+goes on after this is merged.
+
 ## The dream film of 11.6.3a: the story's people come alive in their own picture (2 December 2026, branch `dream-film-5`; IMPLEMENTED)
 
 Navin, 15:55-16:47, after round four: ways 1 and 4 are right; tell the scientists' story the dam's way, so the missing
@@ -53,6 +63,24 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## Codex at the VM Claude's level: BIE serves its eyes and checks (3 December 2026, branch `codex-agent`)
+
+Navin, 19:04: "codex Wale faisle mein security oar meri haan hai tum use usi level par leke aao pehale dekenge scene plan
+kar sakta hai ya nhi agar nhi to ohir claude scene plan dega usko aur wo film bnayega". In the brain test Codex had one
+message a step and four film_check rounds, and never opened a picture or a frame or ran a check itself (the VM Claude
+took 65, 14 and 125 turns). Now each Codex step is an agent loop run by BIE (`film_brain.agent_step`, IMPLEMENTED, tests
+`tests/test_codex_agent.py`): Codex asks `<<<LOOK path>>>` (a picture, a ruled copy or a frame of its work folder),
+`<<<READ path>>>` (a text file of the work folder or the repository, nothing held back from the heading), `<<<CHECK>>>`
+(film_check with its notes), writes files as before and says `<<<DONE>>>`; BIE serves each, up to 30 replies a step,
+and older images leave the conversation so each turn stays small. Codex still runs read-only with no shell, so the keys,
+sign-ins and deploy key on the VM stay out of its reach: his security yes was not needed to open anything. Next: job cx4,
+Codex alone on 11.6.3c (plan, place, review); if its plan is weak, Codex gets the VM Claude's plan and does the rest.
+Also film A again (job cf3r, 3 December): the VM Claude reviewed its own film with PR #290's skill (36 minutes, 229
+turns): the H atom on PQ, green and orange arrows, the route not taken, PQ held at the inner side, a science fault of its
+own found (one water drawn as a whole O₂) and six new BIE gaps named (the camera following the first event, a carried
+part sent home, "½O₂" not naming an O atom, a line left after a shatter, names sliding off a picture shown again, O₂'s
+subscript in timing).
+
 ## The brain test on 11.6.3c: Navin's verdict, and A's gaps moved into BIE (3 December 2026, branch `film-seekh-ab`)
 
 Three films of 11.6.3c from the same script, skill, golden pictures and hands, shown to Navin blind: A = the VM Claude
@@ -71,6 +99,20 @@ will repeat, without counting them as problems (and the Codex brain does not tre
 on the thing itself and big; arrows for directions and routes; name where a trip goes; keep above the subtitle; a picture
 holds what the lines point at; look for causes in the review; and the VM Claude's own cf3 lessons in `yaadein.md`. Next:
 job cf3r, the VM Claude reviews film A again with this skill (resume from cf3, redo review), to show A improved by BIE.
+
+## Looking at a film without playing it (3 December 2026, branch `film-look`)
+
+Navin, 19:04: "html par 2 se 3 minute mein yeh jaanch ho jaaye to maja aa jaaye"; 19:33: "scene planner ko pata hai kis
+frame par cheej hilni hai to seedha wahan pahuncho na yaar ... jaanch ka kaam ke liye video chalane ki jarurat hi na
+pade". The film stage played each film in a browser at its real speed and recorded it, twice (film A of 11.6.3c: 7.5
+minutes a watch and 2.4 for the frames, 17.5 of its 78 minutes). `tools/film_look.py` (IMPLEMENTED) runs the page on its
+own clock instead (Playwright's clock, paused and moved in 0.1 s jumps; each voice clip a wait of its own length; CSS
+animations set to the same film time), keeps a frame every half second and runs the screen checks at every step. On film
+A again (cf3r) here: 2.5 minutes, 601 frames, the frames side by side with the recording's the same, and the same screen
+problems (more often seen, at ten checks a second). The film stage uses it for both looks; the MP4 is made only when a
+job asks (`mp4: true`), the film being its HTML page (16:33: "karna pada to mai khud convert kar lunga"); a run's status
+is ok on its film.html. Limit: the eased follow of a pushed part and the light's glow move at ten steps a second instead
+of sixty. Tests: `tests/test_film_look.py`.
 
 ## Codex's film of 11.6.3c lost its placement and review, and the fix (3 December 2026, branch `codex-steps`)
 

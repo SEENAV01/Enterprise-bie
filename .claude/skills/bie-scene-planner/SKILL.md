@@ -198,9 +198,10 @@ beat in asides).
 - `python tools/film_build.py SPEC.json` builds the page (pictures, cut parts, voice, side voices, flip-books with
   every frame pair measured again, depth, English, report). Read `build-report.json`: problems, missing pictures,
   which pairs became cuts.
-- `python tools/film_watch.py PAGE OUT_DIR` plays it whole like a learner, checks the screen four times a second (text
-  outside the frame or under the subtitle, a part gone see-through, long still stretches) and makes the MP4 with its
-  sound.
+- `python tools/film_look.py PAGE OUT_DIR` looks at it whole without playing it: the page runs on its own clock, a frame
+  every half second goes to `frames/`, and the screen is checked on every step (text outside the frame or under the
+  subtitle, a part gone see-through, long still stretches); about half the film's length. `python tools/film_watch.py
+  PAGE OUT_DIR` plays and records it with its sound, only when an MP4 is wanted.
 - Look for causes, not only lines: a fault seen on many lines is BIE's behaviour or a habit of yours (film A's review
   found two such causes, a short move that repeats and the band under the subtitle, and fixed every line they touched;
   film B's review fixed lines one by one and kept both faults). Write the cause in `YAADEIN_NEW.md` too.
@@ -234,9 +235,11 @@ after your work, BIE keeps that work (`made.json`) and the next run goes on from
 Every drawn picture has a copy with a percent ruler in `pictures/ruled/` (lines every 10 %): read points off it.
 
 The same stage runs with Codex as the brain (job `maker: codex`, rule W6): Codex has no shell and no files, so BIE puts
-this skill, every reference, NIYAM, the film form and the golden film in its message, attaches the pictures (ruled) or
-the frames (on contact sheets, line by line), writes the files it sends back as `<<<FILE name>>> ... <<<END>>>` and runs
-`film_check` for it, up to four rounds a step. The steps, the skill and the checks are the same for both brains.
+this skill, every reference, NIYAM, the film form and the golden film in its message and serves the rest turn after turn,
+up to 30 replies a step: `<<<LOOK path>>>` (a picture, a ruled copy or a frame of the work folder), `<<<READ path>>>` (a
+text file of the work folder or the repository), `<<<CHECK>>>` (film_check), files back as `<<<FILE name>>> ... <<<END>>>`,
+and `<<<DONE>>>` when film_check finds nothing (Navin, 3 December 2026, 19:04: "usi level par leke aao"). The steps, the
+skill and the checks are the same for both brains.
 
 ## Never again (each was tried and he rejected it)
 

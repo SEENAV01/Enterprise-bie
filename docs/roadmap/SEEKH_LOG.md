@@ -4010,3 +4010,18 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - film B replayed with the new watcher: 4 lines with text under the subtitle (9, 25, 38, 39);
   - the golden film of 11.6.3a: no move changed by the new rule (checked on its real line lengths).
 - **Lesson kept:** review for causes, not only lines; a fault on many lines is a behaviour to fix once.
+
+## Entry · looking at a film without playing it (3 December 2026)
+
+- **Taught:** checking a film by playing and recording it costs its real length every time (film A: 17.5 of 78 minutes,
+  two watches and the frames). The film is a page on its own clock, so the clock can be run instead of waited for.
+- **Changed in BIE (IMPLEMENTED):** `tools/film_look.py` (page clock paused and jumped, the voice as waits, CSS motion
+  set to film time, a frame every half second, the screen checks at every step); the film stage uses it for both looks;
+  the MP4 only on `mp4: true`.
+- **Measured:** film A of 11.6.3c (305 s): 2.5 minutes for 601 frames and the checks, against 7.5 + 2.4 minutes for one
+  watch and its frames on the VM; frames matched the recording side by side on lines 5, 21, 32, 37, 40, 44; screen
+  problems the same. Frame by frame on the clock (`run_for`) was slower (0.75-1 s a film second); jumps of 0.1 s were the
+  answer.
+- **Lesson kept:** a check that waits on real time scales with the film; one that runs the film's own clock scales with
+  the machine.
+
