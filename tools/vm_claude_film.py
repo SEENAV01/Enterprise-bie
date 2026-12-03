@@ -37,9 +37,10 @@ for path in (str(ROOT), str(ROOT / "tools")):
 
 MAKER = "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen"
 # The same stage with Codex as the brain (Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar
-# le aao"): read-only, no shell, no files; the skill and the work files go in its message (tools/film_brain.py)
-CODEX_MAKER = ("codex (Codex on Navin's ChatGPT plan: read-only, no shell, no files; the bie-scene-planner skill in its "
-               "message, film_check run by BIE); pictures by Codex image_gen")
+# le aao"): read-only, no shell, no files; the skill and the work files go in its message, and BIE serves what it asks
+# to see, read and check, turn after turn (tools/film_brain.py, agent_step)
+CODEX_MAKER = ("codex (Codex on Navin's ChatGPT plan: read-only, no shell; BIE serves what it asks to see, read and "
+               "check, turn after turn; the bie-scene-planner skill in its message); pictures by Codex image_gen")
 CODEX_TIMEOUT = 3600.0
 BRAINS = ("claude", "codex")
 MAX_PICTURES = 20
@@ -510,33 +511,23 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             codex_context = film_brain.context(hold)
 
         def codex_step(name: str, task: str, images=()):
-            """One step with Codex: the skill and the work files in the message, its files written back, film_check's
-            findings sent until it finds nothing or the rounds end (as Claude runs film_check itself)."""
+            """One step with Codex as an agent through BIE (``film_brain.agent_step``: Navin, 19:04, "usi level par
+            leke aao"): what it asks to see, read and check is served turn after turn; it stays read-only, no shell."""
             from bie.model_gateway.live.errors import ProviderError
-            writes = film_brain.STEP_FILES[name][1]
-            messages = [{"role": "system", "content": codex_context}, film_brain.step_message(name, task, work, images)]
-            sent = set()
-            for number in range(1, film_brain.ROUNDS + 1):
-                try:
-                    with timed(summary, f"codex: {name}"):
-                        reply = brain_client.chat(model=codex_model, messages=messages)
-                except ProviderError as exc:
-                    if exc.kind == "plan_limit":
-                        raise SystemExit(f"the maker stopped at the plan's limit in step {name}: {exc}") from None
-                    raise
-                got = reply.get("usage") or {}
+
+            def chat(messages):
+                with timed(summary, f"codex: {name}"):
+                    return brain_client.chat(model=codex_model, messages=messages)
+            try:
+                turns = film_brain.agent_step(chat, codex_context, name, task, work, images, hold)
+            except ProviderError as exc:
+                if exc.kind == "plan_limit":
+                    raise SystemExit(f"the maker stopped at the plan's limit in step {name}: {exc}") from None
+                raise
+            for turn in turns:
                 for k in usage:
-                    usage[k] += int(got.get(k) or 0)
-                written, bad = film_brain.take_files(reply.get("content") or "", work, writes)
-                sent.update(written)
-                found = bad + film_brain.missing(name, work, sent) + film_brain.findings(work)
-                summary["steps"].append({"step": name, "round": number, "written": written, "found": len(found),
-                                         "reply": (reply.get("content") or "")[-300:], "usage": got})
-                if not found:
-                    break
-                messages += [{"role": "assistant", "content": reply.get("content") or ""},
-                             {"role": "user", "content": film_brain.FINDINGS.format(
-                                 round=number, rounds=film_brain.ROUNDS, found=film_brain.found_text(found))}]
+                    usage[k] += int((turn.get("usage") or {}).get(k) or 0)
+                summary["steps"].append(turn)
 
         def step(name: str, task: str, images=()):
             nonlocal session
