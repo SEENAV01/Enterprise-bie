@@ -18,6 +18,9 @@ Its parts carry his verdicts:
 
 Files:
 - `film.json`: BIE's film form, 17 shots, 48 lines. `studio_film.problems` and `dream_problems` are empty for it.
+- `pictures/`: the 15 pictures its shots show (the first frame of each grid), 1280 px JPEG, named by
+  `runs/golden-11.6.3a-film/pictures.json` on branch `blindtest-results`; added 3 December 2026 so the VM brains see the
+  look the golden asked for (they had only its form). Never used in another heading's film (D8).
 - `build-spec.json`: the spec `tools/film_build.py` built it from. Its paths point into the maker's working folder of
   that day; the pictures are on branch `blindtest-results` under `runs/vm-<job>-brain-image/images/` (grids split with
   `tools/grid_split.py`, in-between frames from `tools/film_tween.py`).

@@ -33,7 +33,11 @@ class Job(unittest.TestCase):
         self.assertEqual(cmd[2:4], [str(ROOT / "tools" / "vm_claude.py"), "film"])
         self.assertIn("--from-run", cmd)
         self.assertIn("h11-6", cmd)
-        for bad in (job(maker="codex"), job(videos="h11-6,h11-6-1"), job(from_run="")):
+        self.assertEqual(cmd[cmd.index("--brain") + 1], "claude")
+        codex = codex_vm.argv(codex_vm.validate(job(maker="codex")), Path("/tmp/out"), python="py")
+        self.assertEqual(codex[2:4], [str(ROOT / "tools" / "vm_claude.py"), "film"])     # the same stage, Codex its brain
+        self.assertEqual(codex[codex.index("--brain") + 1], "codex")
+        for bad in (job(maker="google"), job(videos="h11-6,h11-6-1"), job(from_run="")):
             bad = {k: v for k, v in bad.items() if v != ""}
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
@@ -89,10 +93,13 @@ class FilmCheck(unittest.TestCase):
         toy = film_check.picture_problems({"pictures": [
             {"id": "thylakoid", "prompt": "16:9 photoreal 3D cutaway render, like a museum science model, of a thylakoid "
                                           "membrane, simple clear shapes"},
-            {"id": "dam", "prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model of a dam"}],
+            {"id": "dam", "prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model of a dam"},
+            {"id": "dio-lab", "prompt": "16:9 photoreal museum diorama of a 1950s laboratory, two scientists at a bench "
+                                        "beside a glass-cased model of a membrane with proteins"}],
             "shots": {"S1": "thylakoid"}}, film)
         self.assertEqual(len(toy), 1)
-        self.assertIn("picture thylakoid", toy[0])                 # the dam, an analogy, keeps the museum look
+        self.assertIn("picture thylakoid", toy[0])                 # the dam, an analogy, keeps the museum look, and so
+                                                                   # does the model on the story's lab bench
         self.assertIn("structural-biology cutaway", toy[0])
         lines = [{"roman": str(n), "pins": [{"label": "c", "card": True}] if n < 13 else []} for n in range(48)]
         many = film_check.showing_problems({"shots": [{"id": "S1", "sentences": lines}]})
@@ -124,6 +131,22 @@ class FilmCheck(unittest.TestCase):
         self.assertIn("part turbine spins but is drawn at an angle", found[0])
         self.assertEqual(film_build.askew_spins(film, {"L": [{"id": "turbine", "img": part(100, 96)}]}), [])
         self.assertGreater(film_build.roundness(part(100, 96)), 0.9)
+
+    def test_a_line_that_says_paani_or_pi_names_water_and_phosphate(self):
+        # the brain test on 11.6.3c (3 December 2026): "do paani milkar ek poori O₂", "ADP + Pᵢ se ATP" were refused for
+        # not naming H2O and Pi, which pushes a maker to take water out of water splitting
+        from bie.brain import studio_film
+        q = {"teacher_lines": [{"roman": "Do paani milkar ek poori O₂ dete hain."},
+                               {"roman": "Paas mein ADP + Pᵢ se ATP banne ka teer hai."}], "script_lines": True}
+        film = {"shots": [{"id": "W", "visual": {"type": "cutaway"}, "sentences": [
+            {"roman": q["teacher_lines"][0]["roman"], "voice": "दो पानी मिलकर एक पूरी ओ टू देते हैं।",
+             "reacts": [{"inputs": [{"what": "H2O", "from": [20, 80]}], "at": [40, 70], "outputs": [{"what": "O2", "to": [40, 60]}]}]},
+            {"roman": q["teacher_lines"][1]["roman"], "voice": "पास में एडीपी और पी आई से एटीपी बनने का तीर है।",
+             "reacts": [{"inputs": [{"what": "ADP", "from": [20, 80]}, {"what": "Pi", "from": [30, 80]}], "at": [40, 70],
+                         "outputs": [{"what": "ATP", "to": [40, 60]}]}]}]}]}
+        found = [p for p in studio_film.problems(film, q) if "does not name it" in p]
+        self.assertEqual(found, [])
+        self.assertEqual(studio_film._plain("Pᵢ"), "Pi")
 
     def test_the_golden_films_hold_list_names_files_that_exist(self):
         hold = json.loads((ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "HOLD.json").read_text(encoding="utf-8"))
@@ -463,3 +486,162 @@ class AfterCf1(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CodexBrain(unittest.TestCase):
+    """Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar le aao". The same film stage with
+    Codex as the brain: read-only, no shell, no files; the skill and the work files in its message, its files taken back,
+    film_check run by BIE and its findings sent back."""
+
+    def test_the_message_holds_the_skill_its_references_the_form_and_the_golden_unless_held(self):
+        import film_brain
+        free = film_brain.context(vm_claude_film.held("h11-6-3c"))
+        for name in ("SKILL.md", "references/golden-kaise-bana.md", "references/vyakaran.md", "references/tools.md",
+                     "docs/roadmap/NIYAM.md", "studio_film.py (schema and instructions)",
+                     "bie/brain/namuna_film/11.6.3a/film.json"):
+            self.assertIn(name, free)
+        self.assertNotIn('"dive":{"x":-1', free)                         # the golden form without its empty fields
+        self.assertEqual(len(film_brain.golden_pictures(vm_claude_film.held("h11-6-3c"))), 15)
+        held = film_brain.context(vm_claude_film.held("h11-6-3a"))
+        for name in ("references/vyakaran.md", "references/golden-prompts.md", "references/golden-kaise-bana.md",
+                     "bie/brain/namuna_film/11.6.3a/film.json"):
+            self.assertNotIn(f'<file path=".claude/skills/bie-scene-planner/{name}"' if name.startswith("references")
+                             else f'<file path="{name}"', held)
+        self.assertIn("references/tools.md", held)
+        self.assertEqual(film_brain.golden_pictures(vm_claude_film.held("h11-6-3a")), [])
+
+    def test_only_the_steps_own_files_are_taken_and_json_must_parse(self):
+        import film_brain
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            reply = ("<<<FILE film.json>>>\n{\"shots\": []}\n<<<END>>>\n<<<FILE pictures.json>>>\n{oops\n<<<END>>>\n"
+                     "<<<FILE ../evil.sh>>>\nrm -rf /\n<<<END>>>\n<<<FILE placed.json>>>\n{}\n<<<END>>>\nDone.")
+            written, bad = film_brain.take_files(reply, work, film_brain.STEP_FILES["plan"][1])
+            self.assertEqual(written, ["film.json"])
+            self.assertEqual(sorted(p.name for p in work.iterdir()), ["film.json"])
+            self.assertTrue(any(b.startswith("pictures.json: not valid JSON") for b in bad))
+            self.assertTrue(any(b.startswith("placed.json: this step does not write") for b in bad))
+            self.assertEqual(len(bad), 2)                                   # a name with a path never matches a block
+            fenced = "<<<FILE pictures.json>>>\n```json\n{\"pictures\": []}\n```\n<<<END>>>"
+            self.assertEqual(film_brain.take_files(fenced, work, ["pictures.json"]), (["pictures.json"], []))
+            self.assertEqual(json.loads((work / "pictures.json").read_text()), {"pictures": []})
+
+    def test_ruled_pictures_and_frame_sheets(self):
+        import film_brain
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            pics = tmp / "pictures"
+            pics.mkdir()
+            for stem in ("lab-1", "lab-2", "lab-3", "lab-4", "dam"):
+                Image.new("RGB", (320, 180), (40, 90, 160)).save(pics / f"{stem}.png")
+            made = film_brain.rule(pics)
+            self.assertEqual(len(made), 5)
+            ruled = Image.open(pics / "ruled" / "dam.jpg").convert("RGB")
+            self.assertNotEqual(ruled.getpixel((160, 90)), (40, 90, 160))      # the 50 % lines cross in the middle
+            listed = film_brain.ruled_images(tmp, {"pictures": [{"id": "lab", "grid": True}, {"id": "dam"}]})
+            self.assertEqual([p.name for _, p in listed], ["lab-1.jpg", "lab-2.jpg", "lab-3.jpg", "lab-4.jpg", "dam.jpg"])
+            frames = tmp / "frames"
+            frames.mkdir()
+            for line in range(1, 11):
+                for k in range(8 if line == 1 else 2):
+                    Image.new("RGB", (64, 36)).save(frames / f"{line:02d}-{line * 10 + k / 2:06.1f}.jpg")
+            sheets = film_brain.sheets(frames, tmp / "sheets")
+            self.assertEqual(len(sheets), 2)                       # line 1 wraps to two rows: 11 rows, 8 a sheet
+            self.assertEqual(Image.open(sheets[0]).size, (320 * 6, (180 + 18) * 8))
+
+    def test_the_stage_with_codex_plan_findings_placement_and_review(self):
+        from unittest import mock
+        import film_brain
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = tmp / "run"
+            run_dir.mkdir()
+            (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+            (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
+            out = tmp / "out"
+            asked = []
+
+            class Brain:
+                def chat(self, *, model, messages, schema=None):
+                    first = messages[1]["content"]
+                    text = first[0]["text"]
+                    images = len(first) - 1
+                    asked.append((text.split("Step ")[1][:6] if "Step " in text else "?", len(messages), images))
+                    work = out / "work"
+                    if "Step 1 of 3" in text:
+                        self.assertIn("<file path=\"{work}/lines.md\">", text)
+                        self.assertIn("SKILL.md", messages[0]["content"])
+                        lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                        film = {"shots": [{"id": "S1", "visual": {"type": "photo", "image_prompt": "a lab"},
+                                           "sentences": [{"roman": r} for r in lines]}]}
+                        pictures = {"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}], "shots": {"S1": "lab-1"}}
+                        body = (f"<<<FILE plan.md>>>\nthe story\n<<<END>>>\n<<<FILE film.json>>>\n{json.dumps(film)}\n"
+                                f"<<<END>>>\n<<<FILE pictures.json>>>\n{json.dumps(pictures)}\n<<<END>>>\nplanned")
+                    elif "Step 2 of 3" in text:
+                        self.assertIn("<file path=\"{work}/pictures-report.json\">", text)
+                        body = ('<<<FILE flips.json>>>\n{"lines": {"S1|0": ["lab-1.png", "lab-2.png"]}}\n<<<END>>>\n'
+                                '<<<FILE placed.json>>>\n{}\n<<<END>>>\nplaced')
+                    else:
+                        self.assertIn("Step 3 of 3", text)
+                        body = "<<<FILE review.md>>>\nline 1: fine\n<<<END>>>\n<<<FILE YAADEIN_NEW.md>>>\nlearned\n<<<END>>>"
+                    return {"content": body, "usage": {"input_tokens": 100, "output_tokens": 20}}
+            brain = Brain()
+            brain.assertIn, brain.assertTrue = self.assertIn, self.assertTrue
+
+            def fake_run(cmd, **kw):
+                if cmd[0] == "ffmpeg":
+                    from PIL import Image
+                    Image.new("RGB", (64, 36)).save(cmd[-1]) if cmd[-1].endswith(".jpg") else Path(cmd[-1]).write_bytes(b"mp4")
+                    return SimpleNamespace(returncode=0, stdout="", stderr="")
+                if "film_tween.py" in " ".join(map(str, cmd)):
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({f"{cmd[4]}|{cmd[5]}": []}), stderr="")
+                self.assertNotEqual(cmd[0], "claude")                       # no Claude session in a Codex film
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            def fake_draw(prompts, folder, **kw):
+                from PIL import Image, ImageDraw
+                (folder / "images").mkdir(parents=True, exist_ok=True)
+                for p in prompts["prompts"]:
+                    im = Image.new("RGB", (1672, 941), "white")
+                    d = ImageDraw.Draw(im)
+                    for box in ((0, 0, 833, 466), (841, 0, 1672, 466), (0, 474, 833, 941), (841, 474, 1672, 941)):
+                        d.rectangle(box, fill=(90, 120, 60))
+                    im.save(folder / "images" / f"{p['id']}.png")
+                return {"status": "ok"}
+
+            def fake_build(spec):
+                page = spec.parent / "built" / "film.html"
+                page.parent.mkdir(exist_ok=True)
+                page.write_text("<html>")
+                return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+            def fake_watch(page, folder):
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "film.mp4").write_bytes(b"mp4")
+                return {"problems": [], "lines": [{"n": 1, "start": 0.0, "end": 2.0, "moving": 80}]}
+
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                      language="Hinglish", brain="codex")
+            venv = tmp / "venv" / "bin"
+            venv.mkdir(parents=True)
+            found = [["lines: line 1: the form says 'x' where the script says 'y'"], [], [], []]
+            with mock.patch.object(film_brain, "findings", side_effect=found):
+                summary = vm_claude_film.run_film(args, run=fake_run, image_run=fake_draw, build=fake_build,
+                                                  watch=fake_watch, python=str(venv / "python"),
+                                                  measure_pair=lambda a, b: {"jump": 4.0, "face": None}, brain_client=brain)
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual(summary["brain"], "codex")
+            self.assertTrue(summary["maker"].startswith("codex"))
+            # plan twice (the findings round sends its answer and the findings back), then place, then review
+            self.assertEqual([a[0] for a in asked], ["1 of 3", "1 of 3", "2 of 3", "3 of 3"])
+            self.assertEqual([a[1] for a in asked], [2, 4, 2, 2])
+            self.assertEqual(asked[0][2], 15)                                # the golden's pictures, to see its look
+            self.assertEqual(asked[2][2], 4)                                 # the grid's four frames, ruled
+            self.assertEqual(asked[3][2], 1)                                 # the frames on one sheet
+            self.assertEqual([(s["step"], s["round"]) for s in summary["steps"]],
+                             [("plan", 1), ("plan", 2), ("place", 1), ("review", 1)])
+            self.assertEqual(summary["usage"], {"input_tokens": 400, "output_tokens": 80})
+            self.assertEqual(summary["status"], "ok")
+            for name in ("plan.md", "film.json", "flips.json", "review.md", "YAADEIN_NEW.md", "film.mp4", "film.html"):
+                self.assertTrue((out / name).exists(), name)

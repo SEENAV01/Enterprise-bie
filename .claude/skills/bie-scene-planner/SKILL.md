@@ -30,12 +30,16 @@ it stood. You are an engine inside BIE: you fill BIE's own film form, BIE's code
    `docs/roadmap/STATUS.md`.
 7. `references/golden-prompts.md`: how each picture of the golden film was asked for (the look of the science, of an
    analogy and of people, spinning parts face-on). Learn the asking, never copy a prompt.
-8. `references/vyakaran.md`: the 18 kinds of line (recall, claim, question, wrong idea, story, a new term, an everyday
+8. `references/golden-kaise-bana.md`: how the golden film was made (the order of work, about seven build-watch-fix
+   rounds) and what its form shows when counted (something happens on 46 of 48 lines, cards on 9, the camera on 16,
+   one `look` for all pictures, sounds tied to what acts).
+9. `references/vyakaran.md`: the 18 kinds of line (recall, claim, question, wrong idea, story, a new term, an everyday
    example, an analogy ...), each with what the screen does and its tool, from the golden film.
-9. **The golden film of 11.6.3a** (`bie/brain/namuna_film/11.6.3a/`, BIE's own folder of golden films; Navin, 2 December 2026, 20:37: "haan yeh sahi hai yeh
-   golden namuna hai"): the form and the build spec of the whole heading, as the script writer has its gold standard.
-   Learn the way from it, never copy its lines into another heading. **Never open it, or the golden line numbers in
-   `vyakaran.md`, while you plan heading 11.6.3a itself** (a test against it): BIE holds it back there, and so do you.
+10. **The golden film of 11.6.3a** (`bie/brain/namuna_film/11.6.3a/`, BIE's own folder of golden films; Navin, 2 December 2026, 20:37: "haan yeh sahi hai yeh
+   golden namuna hai"): the form, the build spec and its 15 pictures (`pictures/`) of the whole heading, as the script
+   writer has its gold standard. Look at the pictures before you ask for yours. Learn the way from it, never copy its
+   lines or pictures into another heading. **Never open it, or the golden line numbers in `vyakaran.md`, while you plan
+   heading 11.6.3a itself** (a test against it): BIE holds it back there, and so do you.
 
 ## The one rule under the others
 
@@ -63,7 +67,7 @@ The way is chosen by the line, not by the subject (Claude's answer of 2 December
 |---|---|---|
 | people, an event, a place ("kaun, kab, kahan") | **Tareeka 1**: real-looking photo frames that change a little at a time, played through FILM's in-between frames | the lab, Mitchell, the hall, the Nobel stage |
 | a hidden process in an analogy or a story ("kaise hota hai" in everyday life) | **Tareeka 4**: a clean 3D-looking cutaway like a museum model, its parts cut out and moved by BIE (the dam's turbine turning, water flowing) | the dam, the lab-bench model |
-| molecules, membranes, organelles, a cell (the science itself) | **a structural-biology cutaway**: photoreal, each part in its true structural shape and texture, from a three-quarter oblique view, every carrier the lines name present; never a museum model or simple shapes (the VM film of 3 December made them toys) | the golden's thylakoid membrane, ATP synthase, PS II with water splitting |
+| molecules, membranes, organelles, a cell (the science itself, in a shot of its own) | **a structural-biology cutaway**: photoreal, each part in its true structural shape and texture, from a three-quarter oblique view, every carrier the lines name present; never a museum model or simple shapes (the VM film of 3 December made them toys). Only a model the story's people are thinking about, on their bench (the golden's `d-dio-lab`), may be a museum model | the golden's thylakoid membrane, ATP synthase, PS II with water splitting |
 | numbers, years, a new term, a count | **motion graphics** on the picture: big moving words, cards, counts, beads, arrows, drawn sketches | 1945 → 1960 counting, CHEMIOSMOTIC breaking in two |
 | the inside of one part | a close-up picture, then back with every label kept | ATP synthase from the top |
 
@@ -139,6 +143,13 @@ bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on
   wrong idea acted and then broken. `film_check` names a film with cards on more than a quarter of its lines.
 - **A scent or a gas** is `haze` (a soft mist from its source), not `diffuse` grains: Navin, 2 December, on white
   sparkles; the VM film of 3 December still showed sparkles because `haze` was missing from BIE's list (fixed).
+- **One `look` for the film** (the form's top-level field): the colour of every thing that comes back (each protein,
+  electrons, H⁺, the story's era), repeated in each image prompt that shows it, so a part is the same colour in every
+  picture (`golden-kaise-bana.md`).
+- **The camera** moves in on a cutaway to the thing the line names (scale 1.05-1.3, more only for one tiny thing) and
+  comes back to 1.0 when the whole picture speaks; on photos and on an analogy whose parts act it stays still.
+- **A sound for what acts**: `hum` when a part spins, `match` when something is lit, `pump` when a pump works, `water`
+  when water flows, `chime` when a proof lands; the crowd's sounds after the teacher's line.
 Then
 `studio_film.problems(film, question)` must be empty; fix your form, not the check, unless the check is wrong about
 something Navin passed (then change the check in BIE with a test and his words, as was done for a story told beat by
@@ -156,6 +167,9 @@ beat in asides).
   (the v2 film: a ball floating uphill, a hydrogen that stayed whole beside its proton, a question card cut off, all
   missed by three stills a line). Navin, 2 December: "mere batane ki bajaye tum khud video dekho". You find the faults
   first; he should not have to point them out.
+- Be the viewer Navin was: the golden took about seven build-watch-fix rounds and his 34 notes. With no notes, your
+  review is the only one before him, so hold each line against the golden (`golden-kaise-bana.md`) and against his
+  verdicts, and fix everything you can in the form before the last build.
 
 ### 8. Send it, then learn
 
@@ -175,6 +189,12 @@ command is `tools/film_check.py`. A golden film of the heading you are making is
 that describe it. In `pictures.json`, `states` gives a shot's state pictures for its `visual.steps` (the ball pushed up
 the slope), and `depth` the photos that get the 2.5D camera; both are drawn and built like the rest. If a run fails
 after your work, BIE keeps that work (`made.json`) and the next run goes on from the first unfinished step.
+Every drawn picture has a copy with a percent ruler in `pictures/ruled/` (lines every 10 %): read points off it.
+
+The same stage runs with Codex as the brain (job `maker: codex`, rule W5): Codex has no shell and no files, so BIE puts
+this skill, every reference, NIYAM, the film form and the golden film in its message, attaches the pictures (ruled) or
+the frames (on contact sheets, line by line), writes the files it sends back as `<<<FILE name>>> ... <<<END>>>` and runs
+`film_check` for it, up to four rounds a step. The steps, the skill and the checks are the same for both brains.
 
 ## Never again (each was tried and he rejected it)
 

@@ -1032,7 +1032,11 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
     return out
 
 
-PLAIN = str.maketrans("\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079\u208A\u208B\u207A\u207B", "01234567890123456789+-+-")
+PLAIN = str.maketrans("\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079\u208A\u208B\u207A\u207B\u1D62", "01234567890123456789+-+-i")
+# How a script line says a molecule of the kit in words (3 December 2026, the brain test on 11.6.3c): "do paani milkar"
+# names H2O and "ADP + Pᵢ" names Pi, as the golden film's line 2 ("electron paani se chal kar", water splitting) did
+SAID_AS = {"H2O": "paani pani water", "Pi": "phosphate", "O2": "oxygen", "H": "hydrogen", "e-": "electron electrons",
+           "H+": "proton protons"}
 
 
 def _plain(text: str) -> str:
@@ -2051,7 +2055,7 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
                 for x in (r.get("inputs") or []) + (r.get("outputs") or []):
                     what = str(x.get("what") or "")
                     if KIT["molecules"].get(what) and not _tokens(KIT["molecules"][what].get("name") or what) & spoken \
-                            and not _tokens(what) & spoken:
+                            and not _tokens(what) & spoken and not _tokens(SAID_AS.get(what, "")) & spoken:
                         out.append(f"{where}: {what} takes part in the meeting but the line does not name it; name every "
                                    "molecule as it meets")
     if len(shots) >= 4:

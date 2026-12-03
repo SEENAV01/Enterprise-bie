@@ -76,6 +76,9 @@ MAKERS = ("codex", "google", "openai", "claude")
 CLAUDE_STAGES = ("script", "copy", "chapter",   # copy: a newer locked copy of the taught chat (Navin, 27 November 2026)
                  "film")    # film: a heading's film planned and directed by Claude, built by BIE, pictures by Codex
                             # (Navin, 2 December 2026, 22:47: "yess for the claude film step"; tools/vm_claude_film.py)
+# film with maker codex (Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar le aao"): the
+# same film stage, Codex read-only as its brain, the skill in its message (tools/film_brain.py)
+FILM_MAKERS = ("claude", "codex")
 # chapter (Navin, 28 November 2026, "Option 1 chapter job ka code banaunga"): one call per heading; the job ends each call
 # "paused" with resume_at and runs again when that time comes, so other jobs run between its headings (tools/vm_claude.py)
 COPY_URL = "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/"
@@ -204,8 +207,8 @@ def validate(job: dict) -> dict:
     # film: one heading's film planned and directed by Claude with the bie-scene-planner skill, built by BIE, its
     # pictures drawn by Codex (Navin, 2 December 2026, 22:47: "yess for the claude film step")
     if out["section"] == "studio" and out.get("stage") == "film":
-        if out["maker"] != "claude":
-            raise JobError("studio film: only with maker claude (Codex films are the films stage)")
+        if out["maker"] not in FILM_MAKERS:
+            raise JobError("studio film: maker claude or codex (the same stage, skill and checks; Navin, 3 December 2026)")
         if not out.get("from_run") or not out.get("videos") or "," in str(out.get("videos")):
             raise JobError("studio film: from_run (the script run) and one film in videos")
     elif out["section"] == "studio" and out.get("resume_from"):
@@ -240,8 +243,10 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
             if job.get(name):
                 cmd += ["--" + name, str(job[name])]
         return cmd
-    if job["section"] == "studio" and job.get("maker") == "claude":
+    if job["section"] == "studio" and (job.get("maker") == "claude" or job.get("stage") == "film"):
         cmd = [python, "-B", str(ROOT / "tools" / "vm_claude.py"), job["stage"], "--out", str(out)]
+        if job.get("stage") == "film":       # the film stage's brain: Claude Code, or Codex read-only
+            cmd += ["--brain", job.get("maker") or "claude"]
         for name in ("chapter_map", "from_run", "course", "language", "videos", "resume_from"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]

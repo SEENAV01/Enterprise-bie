@@ -30,6 +30,9 @@ MOLECULAR = re.compile(r"(?i)\b(proteins?|photosystems?|atp synthase|cytochrome|
                        r"lipid|bilayer|thylakoids?|enzymes?|ribosomes?|dna|rna|atoms?|molecules?|chloroplasts?|"
                        r"mitochondri\w*|organelles?|nucleus|grana|stroma|lumen)\b")
 TOY_LOOK = re.compile(r"(?i)\b(museum|diorama|simple (clear )?shapes|toys?|miniatures?|plastic)\b")
+# A model the story's people are thinking about, on their bench, may be a museum model (the golden's d-dio-lab: a 1950s
+# lab diorama beside a glass-cased membrane model, line 12)
+STORY_MODEL = re.compile(r"(?i)\b(lab(oratory)?|bench|scientists?|desk)\b")
 CARD_SHARE = 0.25       # the golden film of 11.6.3a puts a word card on 9 of its 48 lines; the VM film on 29
 
 
@@ -68,7 +71,7 @@ def picture_problems(pictures: dict, film: dict) -> list:
         if len(str(p.get("prompt") or "")) < 40:
             out.append(f"picture {pid}: its prompt is too short to draw from")
         molecular, toy = MOLECULAR.search(str(p.get("prompt") or "")), TOY_LOOK.search(str(p.get("prompt") or ""))
-        if molecular and toy:
+        if molecular and toy and not STORY_MODEL.search(str(p.get("prompt") or "")):
             out.append(f"picture {pid}: it draws {molecular.group(0)!r} as {toy.group(0)!r}, which makes toys; draw "
                        "molecules, membranes and organelles as a photoreal structural-biology cutaway, each part in its "
                        "true structural shape and texture, from a three-quarter oblique view (keep the museum look for "
