@@ -3973,3 +3973,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - 63 minutes to the failure;
   - the fresh/cache split was not recorded then; from the next run it is.
 - **Lesson kept:** check the hands before spending the brain, and keep what the brain made whatever happens next.
+
+## Entry · the second VM film run (cf1r) and the watcher's clock (3 December 2026)
+
+- **Taught:** a brain with no chat and no golden film (the VM Claude) made a whole 48-line film of 11.6.3a through BIE's
+  skill and code, and its own review found most of what Claude and Navin had found by eye. The one big fault was in the
+  hands: on the slow VM the browser's recording ran behind the page, up to 35 s, so the MP4's pictures lagged its voice
+  and its last four lines were lost. One flash at the start cannot see a drift.
+- **Changed in BIE (IMPLEMENTED):**
+  - the page's clock painted into every frame and the recording laid out by it (`film_watch.align`);
+  - `clock` in `watch.json` (read, pictures a second, the lag the flash alone would have had); unread or choppy
+    recordings are reported;
+  - a film run can go on from a finished review and only rebuild.
+- **Measured:**
+  - cf1r: 99.8 minutes, Rs 0; 34.5 M input tokens (nearly all cache reads), 0.25 M output; review was 62% of the input;
+  - the clock on a stretched recording: 6 of 13 lines at their own time before, 13 of 13 after; calm and busy runs here:
+    99.8-99.9% of frames read, 18.8-20.9 pictures a second.
+- **Lesson kept:** a check that ties two clocks once at the start trusts that they run at the same speed; on a slow
+  machine they do not, so each frame carries its own time.
+

@@ -105,7 +105,10 @@ question.json and book.md. Read them before the step below. Run film_check as
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
-             "pictures-report.json")
+             "pictures-report.json", "review.md", "YAADEIN_NEW.md")
+# cf1r (3 December 2026): its review was done but its MP4's pictures ran up to 35 s behind the voice; a run that goes on
+# from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
+RESUMABLE = ("plan", "pictures", "place", "place again", "review")
 MADE_SCHEMA = "bie.claude-film-made/1"
 
 
@@ -148,7 +151,9 @@ def take_back(source: str, work: Path) -> list:
     for stem in made.get("pictures") or []:
         data = vm_studio.read_bytes(source, f"pictures/{stem}.jpg")
         Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{stem}.png")
-    done = [s for s in made.get("done") or [] if s in ("plan", "pictures", "place", "place again")]
+    done = [s for s in made.get("done") or [] if s in RESUMABLE]
+    if "review" in done and not (work / "review.md").exists():
+        done.remove("review")                            # a review is taken back only with its notes
     if "plan" in done and not (work / "film.json").exists():
         raise SystemExit("resume_from: the plan is marked done but its film.json is missing")
     return done
@@ -527,7 +532,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
 
         built, watched, folder = make("1")
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
-        if (folder / "film.mp4").exists():
+        if (folder / "film.mp4").exists() and "review" not in done:
             shutil.rmtree(work / "frames", ignore_errors=True)
             summary["frames"] = frames_of(folder / "film.mp4", watched, work / "frames", run)
             step("review", REVIEW.format(**fill))

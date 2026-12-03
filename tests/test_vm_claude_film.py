@@ -318,6 +318,59 @@ class AfterCf1(unittest.TestCase):
             self.assertIn("bie-scene-planner skill", tasks[0][2])                          # ... told what was done
             self.assertTrue((tmp / "out2" / "film.mp4").exists())
 
+    def test_a_run_after_a_finished_review_only_builds_and_plays_again(self):
+        # cf1r: the review was done, but the MP4's pictures ran behind its voice; going on from it spends no Claude
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = self._run_dir(tmp)
+            (tmp / "venv" / "bin").mkdir(parents=True)
+            src = tmp / "cf1r"
+            (src / "pictures").mkdir(parents=True)
+            from PIL import Image
+            Image.new("RGB", (64, 36)).save(src / "pictures" / "lab-1.jpg")
+            (src / "made.json").write_text(json.dumps({"schema": vm_claude_film.MADE_SCHEMA, "pictures": ["lab-1"],
+                                                       "done": ["plan", "pictures", "place", "review"]}))
+            (src / "film.json").write_text(json.dumps({"shots": [{"id": "S1", "visual": {"type": "photo"},
+                                                                  "sentences": [{"roman": "x"}]}]}))
+            (src / "pictures.json").write_text(json.dumps({"pictures": [{"id": "lab", "prompt": "x" * 50}],
+                                                           "shots": {"S1": "lab-1"}}))
+            (src / "pictures-report.json").write_text(json.dumps({"made": {"lab": ["lab-1.png"]}, "failed": [], "pairs": {}}))
+            (src / "review.md").write_text("line 1: fixed")
+            (src / "YAADEIN_NEW.md").write_text("- a learning")
+            calls, builds = [], []
+
+            def fake_run(cmd, **kw):
+                calls.append(cmd[0])
+                if cmd[0] == "ffmpeg":
+                    Path(cmd[-1]).write_bytes(b"m")
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            def fine_build(spec):
+                builds.append(spec)
+                page = spec.parent / "built" / "film.html"
+                page.parent.mkdir(exist_ok=True)
+                page.write_text("<html>")
+                return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+            def fake_watch(page, folder):
+                folder.mkdir(parents=True, exist_ok=True)
+                (folder / "film.mp4").write_bytes(b"mp4")
+                return {"problems": [], "lines": [{"n": 1, "start": 0.0, "end": 2.0, "moving": 80}],
+                        "clock": {"used": True, "read": 1.0, "fps": 22.0, "lag": 35.0}}
+
+            got = vm_claude_film.run_film(self._args(tmp, run_dir, resume=str(src)), run=fake_run, binary="claude",
+                                          image_run=None, build=fine_build, watch=fake_watch,
+                                          python=str(tmp / "venv" / "bin" / "python"),
+                                          measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+            self.assertIsNone(got["error"], got)
+            self.assertEqual(got["resumed"]["done"], ["plan", "pictures", "place", "review"])
+            self.assertEqual(got["steps"], [])                                   # no Claude session at all
+            self.assertNotIn("claude", calls)
+            self.assertEqual(len(builds), 1)
+            self.assertEqual((tmp / "out" / "review.md").read_text(), "line 1: fixed")
+            self.assertEqual((tmp / "out" / "YAADEIN_NEW.md").read_text(), "- a learning")
+            self.assertEqual(got["status"], "ok")
+
     def test_the_vm_maker_has_the_golden_films_hands_states_depth_and_3d(self):
         # the golden film's ball is pushed through state pictures and its photos have the 2.5D camera; the VM maker
         # names both in pictures.json, and three.js is installed once for 3D scenes
