@@ -10,7 +10,8 @@ the hands, Codex draws the pictures). The film is made the way the golden film o
 3. **Placement** (Claude): every point put where the thing is in its picture, the parts to cut, the frames each line
    plays; at most one redraw of pictures that are wrong.
 4. **Build** (BIE): FILM's in-between frames, cut parts, voice, the page (``tools/film_build.py``), the film played
-   whole and its MP4 (``tools/film_watch.py``), frames of every line.
+   whole on its own clock without playing it (``tools/film_look.py``: frames every half second and the screen checks),
+   and records an MP4 only when the job asks for one (``mp4``, ``tools/film_watch.py``).
 5. **Review** (Claude): the frames looked at like a learner, faults written down and fixed in the form; BIE builds
    again, and the result is published.
 
@@ -443,7 +444,7 @@ def placing(work: Path, brain: str) -> list:
 
 
 def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_run=None, build=None, watch=None,
-             python: str | None = None, measure_pair=None, brain_client=None) -> dict:
+             python: str | None = None, measure_pair=None, brain_client=None, look=None) -> dict:
     import vm_claude
     import vm_studio
     from bie.brain import studio_script
@@ -612,25 +613,37 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             (work / "build-report.json").write_text(json.dumps(built, ensure_ascii=False, indent=1), encoding="utf-8")
             watched = {}
             folder = work / f"watch-{rounds}"
+            # the film is looked at on its own clock, not played (tools/film_look.py; Navin, 3 December 2026, 19:33:
+            # "jaanch ka kaam ke liye video chalane ki jarurat hi na pade"): frames every half second and the screen
+            # checks in about half the film's length; an injected watcher (tests) keeps the older way
             try:
-                with timed(summary, f"watch {rounds}"):
-                    if watch is None:
-                        run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), built["page"], str(folder)],
+                with timed(summary, f"look {rounds}" if watch is None else f"watch {rounds}"):
+                    if look is not None:
+                        watched = look(Path(built["page"]), folder)
+                    elif watch is None:
+                        run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(folder)],
                             check=True, capture_output=True, text=True, timeout=7200)
-                        watched = json.loads((folder / "watch.json").read_text(encoding="utf-8"))
+                        watched = json.loads((folder / "look.json").read_text(encoding="utf-8"))
                     else:
                         watched = watch(Path(built["page"]), folder)
-            except Exception as exc:                     # no browser here: the film is built but not played
-                watched = {"error": f"the film could not be played here: {type(exc).__name__}"}
+            except Exception as exc:                     # no browser here: the film is built but not looked at
+                watched = {"error": f"the film could not be looked at here: {type(exc).__name__}"}
             (work / "watch.json").write_text(json.dumps(watched, ensure_ascii=False, indent=1), encoding="utf-8")
             return built, watched, folder
 
+        def frames_here(folder: Path) -> int:
+            """The frames of every line into work/frames: film_look's own, or taken from a recording."""
+            shutil.rmtree(work / "frames", ignore_errors=True)
+            if (folder / "frames").is_dir():
+                shutil.copytree(folder / "frames", work / "frames")
+                return len(list((work / "frames").glob("*.jpg")))
+            return frames_of(folder / "film.mp4", watched, work / "frames", run)
+
         built, watched, folder = make("1")
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
-        if (folder / "film.mp4").exists() and "review" not in done:
-            shutil.rmtree(work / "frames", ignore_errors=True)
+        if ((folder / "frames").is_dir() or (folder / "film.mp4").exists()) and "review" not in done:
             with timed(summary, "frames"):
-                summary["frames"] = frames_of(folder / "film.mp4", watched, work / "frames", run)
+                summary["frames"] = frames_here(folder)
             looked = []
             if brain == "codex":                 # a few big sheets, line by line, in place of every frame file
                 looked = [(f"frames sheet {p.stem}: every line's frames, labelled line and second", p)
@@ -642,6 +655,14 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         page = Path(str(built.get("page") or ""))
         if page.is_file():                       # the film itself: one HTML page the phone plays (since 18 November 2026)
             shutil.copyfile(page, out / "film.html")
+        if getattr(args, "mp4", False) and watch is None and look is None and page.is_file():
+            # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
+            # karna aur karna pada to mai khud convert kar lunga"): the film played and recorded once, at the end
+            with timed(summary, "watch for mp4"):
+                run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), str(page), str(folder / "rec")],
+                    check=False, capture_output=True, text=True, timeout=7200)
+            if (folder / "rec" / "film.mp4").exists():
+                shutil.copyfile(folder / "rec" / "film.mp4", folder / "film.mp4")
         if (folder / "film.mp4").exists():
             with timed(summary, "mp4"):
                 run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / "film.mp4"), "-c:v", "libx264", "-preset",
@@ -649,7 +670,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                      str(out / "film.mp4")], check=False, capture_output=True)
         problems = list(built.get("problems") or []) + list(built.get("dream_problems") or []) + \
             [f"missing picture: {m}" for m in built.get("missing") or []] + list(watched.get("problems") or [])
-        summary.update(status="ok" if not problems and (out / "film.mp4").exists() else "needs_fix", problems=problems,
+        summary.update(status="ok" if not problems and (out / "film.html").exists() else "needs_fix", problems=problems,
                        film=args.videos, played=not watched.get("error"))
         if watched.get("error"):
             summary["problems"].append(watched["error"])
