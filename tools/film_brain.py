@@ -86,7 +86,8 @@ reply, alone or with files:
                   pictures/ruled/<id>.jpg (with the percent ruler), frames/<line>-<second>.jpg; a folder name lists its
                   files. Up to {looks} images a reply.
 <<<READ path>>>   BIE puts that text file in its next message: a file of {{work}} or of BIE's repository (for example
-                  bie/brain/studio_film.py, tools/film_check.py), the first {read} characters.
+                  bie/brain/studio_film.py, tools/film_check.py), {read} characters at a time. A longer file says where
+                  it was cut; <<<READ path @N>>> gives the next {read} characters from character N.
 <<<CHECK>>>       BIE runs film_check on the files you have sent so far and shows you what it finds.
 
 Look at as much as you need before you write, and check after you write. When the step is done and film_check finds
@@ -96,6 +97,8 @@ nothing, reply <<<DONE>>> with one short line.
 SEEN = "[an image BIE showed earlier; ask again with LOOK to see it again]"
 LOOK = re.compile(r"<<<LOOK\s+([^<>\n]+?)\s*>>>")
 READ = re.compile(r"<<<READ\s+([^<>\n]+?)\s*>>>")
+AT = re.compile(r"^(.*?)\s+@\s*(\d+)$")      # READ path @N: from character N
+FRAME = re.compile(r"^(\d+)-(\d+(?:\.\d+)?)\.jpe?g$", re.I)   # frames/<line>-<second>.jpg
 FINDINGS = """BIE wrote your files and ran film_check (round {round} of {rounds}). It found:
 {found}
 Fix them in the form and send again, whole, only the files you change."""
@@ -234,12 +237,27 @@ def _inside(base: Path, rel: str) -> Path | None:
     return path if path == base.resolve() or base.resolve() in path.parents else None
 
 
+def _frame_named(path: Path) -> Path | None:
+    """A frame asked by its line and second in another spelling (test 2, 3 December 2026: Codex asked for
+    frames/25-160.0.jpg; BIE names it frames/25-0160.0.jpg): the frame of the same line at the same second."""
+    want = FRAME.match(path.name)
+    if not want or not path.parent.is_dir():
+        return None
+    for other in sorted(path.parent.iterdir()):
+        got = FRAME.match(other.name)
+        if got and int(got.group(1)) == int(want.group(1)) and abs(float(got.group(2)) - float(want.group(2))) < 1e-6:
+            return other
+    return None
+
+
 def serve(work: Path, looks=(), reads=(), hold=()) -> tuple:
     """BIE's answer to LOOK and READ: (text, [(label, image path)]). Pictures and frames only from the work folder; text
     from the work folder or the repository; nothing held back from this heading, nothing outside them."""
     lines, images = [], []
     for rel in looks:
         path = _inside(work, rel)
+        if path is not None and not path.exists():
+            path = _frame_named(path) or path
         if path is None or not path.exists():
             lines.append(f"LOOK {rel}: no such picture in {{work}}")
         elif path.is_dir():
@@ -252,6 +270,8 @@ def serve(work: Path, looks=(), reads=(), hold=()) -> tuple:
         else:
             images.append((f"{{work}}/{path.relative_to(work.resolve())}", path))
     for rel in reads:
+        at = AT.match(rel.strip())
+        rel, start = (at.group(1), int(at.group(2))) if at else (rel, 0)
         path = _inside(work, rel)
         if path is None or not path.is_file():
             path = _inside(ROOT, rel)
@@ -263,9 +283,13 @@ def serve(work: Path, looks=(), reads=(), hold=()) -> tuple:
         except (OSError, UnicodeDecodeError):
             lines.append(f"READ {rel}: not a text file")
             continue
-        if len(text) > MAX_READ:
-            text = text[:MAX_READ] + f"\n[... cut by BIE: {len(text) - MAX_READ} more characters]"
-        lines.append(f'<file path="{rel}">\n{text}\n</file>')
+        whole, start = len(text), min(start, len(text))
+        text = text[start:start + MAX_READ]
+        if start + MAX_READ < whole:
+            text += (f"\n[... cut by BIE at character {start + MAX_READ} of {whole}: ask <<<READ {rel} @{start + MAX_READ}>>> "
+                     "for the rest]")
+        where = f' from="{start}"' if start else ""
+        lines.append(f'<file path="{rel}"{where}>\n{text}\n</file>')
     if images:
         lines.append("The attached images, in order:" + "".join(f"\n{k}. {label}" for k, (label, _) in enumerate(images, 1)))
     return "\n\n".join(lines), images

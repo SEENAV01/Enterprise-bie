@@ -4025,3 +4025,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a check that waits on real time scales with the film; one that runs the film's own clock scales with
   the machine.
 
+## Entry · test 2 of Codex on 11.6.3c, job cx5 (4 December 2026)
+
+- **Taught:** with film A's plan and pictures, Codex placed and reviewed the 45 lines in 33 minutes (36 turns, 6.29 M
+  input tokens, about 1.75 lakh a turn). Its placement matched film A on most lines, better on two, worse on three; its
+  review refused to pass what it could not see rebuilt. The records showed BIE had cut film A's form at 60,000 of its
+  74,483 characters and served the same start again when Codex asked for the rest in words, and a frame asked with
+  another spelling of its second was refused.
+- **Changed in BIE (IMPLEMENTED):** `film_brain.serve`: a cut file says where and how to ask for the rest; `READ path @N`
+  serves from character N; frames are matched by line and second whatever the spelling.
+- **Measured:** the two lost READ turns and the lost LOOK turn of cx5 would now be served (tests rebuild the cases);
+  nothing else in the film stage changes (its tests pass).
+- **Lesson kept:** when a brain asks for something in words that BIE's tools do not do, the records show it; read every
+  turn's reply, not only the end.
+
