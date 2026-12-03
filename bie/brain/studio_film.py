@@ -1044,7 +1044,10 @@ PLAIN = str.maketrans("\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2
 # How a script line says a molecule of the kit in words (3 December 2026, the brain test on 11.6.3c): "do paani milkar"
 # names H2O and "ADP + Pᵢ" names Pi, as the golden film's line 2 ("electron paani se chal kar", water splitting) did
 SAID_AS = {"H2O": "paani pani water", "Pi": "phosphate", "O2": "oxygen", "H": "hydrogen", "e-": "electron electrons",
-           "H+": "proton protons"}
+           "H+": "proton protons",
+           # "½O₂" is one O atom (11.6.3c, lines 7-10: "ek paani se oxygen ka sirf ek atom"); job cf3r could not draw the
+           # atom on line 7, which says "½O₂", and drew a whole O₂ from one water instead, against lines 9-10
+           "O": "oxygen atom atoms o2"}
 
 
 def _plain(text: str) -> str:
@@ -2854,17 +2857,21 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
     """Each meeting's start, so its flash (at 45% of the meeting) comes when the line names its product, after the
     inputs are named (Navin, 21 November 2026: molecules meeting "achhe coordination ke saath"). ``delay`` is seconds
     after the sentence starts; without a product word the player keeps its own order."""
-    low, out = (roman or "").lower(), []
+    # subscripts as plain digits on both sides (one character for one, so places in the line stay the same): job cf3r,
+    # a product named O2 was never put on the word "O₂"
+    low, out = _plain(roman or "").lower(), []
     after = 0                                     # a chain's second meeting comes after its first one's product word
     for r in reacts:
         r = dict(r)
-        names = lambda xs: [str((KIT["molecules"].get(str(x.get("what"))) or {}).get("name") or x.get("what") or "").lower()
-                            for x in xs]
+        names = lambda xs: [_plain(str((KIT["molecules"].get(str(x.get("what"))) or {}).get("name") or x.get("what")
+                                       or "")).lower() for x in xs]
         ins = [low.rfind(n) for n in names(r.get("inputs") or []) if n and low.rfind(n) >= 0]
         start = max(ins + [after])
         words = names(r.get("outputs") or []) + [w.lower() for o in r.get("outputs") or [] for w in MOVER_WORDS.get(str(o.get("what")), [])]
+        # the product's word comes after the inputs' words, not on one of them ("oxygen" names the O atoms going in, so
+        # the O2 coming out waits for "O₂")
         found = [m.start() for n in words if n and len(n) > 1
-                 for m in re.finditer(re.escape(n) + r"(?! synthase)", low) if m.start() >= start]
+                 for m in re.finditer(re.escape(n) + r"(?! synthase)", low) if m.start() > start or (not ins and m.start() >= start)]
         if found and low:
             ms = max(1500, min(9000, float(r.get("ms") or 4000)))
             at = min(found) / len(low) * seconds

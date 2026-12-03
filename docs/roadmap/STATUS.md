@@ -128,6 +128,19 @@ can do chosen steps again (job field `redo`, with `resume_from`). Next: job cx3b
 cx3 with its plan and pictures kept. Tests: the Codex stage test now answers the placement in words first and must send
 film.json in a second round; `needs`, `missing` and the `redo` field have their own.
 
+## Film A's second review (job cf3r): its lessons in the skill, two of its BIE gaps in code (3 December 2026, branch `film-gaps-cf3r`)
+
+Navin, 20:21: "film to theek kar di par yeh cheejen yeh soch yeh tareeka claude vm ko de di na aur bie ko taaki agli baar
+videos agar dusri aur bhi behtar bane". Job cf3r (the VM Claude reviewing its own film A of 11.6.3c with PR #290's
+skill: 36 minutes, 229 turns) named six BIE gaps. In code (IMPLEMENTED, `tests/test_film_gaps_cf3r.py`): "½O₂" now names
+an O atom (cf3r had drawn a whole O₂ from one water); a product written with a subscript lands on its own word, after
+the inputs' word (`timed`). Found not to be in the film: the thin line after line 9's shatter came from the VM's
+recording (the page played here and `film_look` show none). Into the skill as ways of working, because changing the
+code would change the golden film's camera or needs a new carrier model: the camera follows the first event (place the
+first move where the eye should go), an aside's machine shown by its flow, a carrier kept at the far side with a `go`,
+a moving thing named by a ring sketch, region names where every camera keeps them, and a small event's close-up started
+on its line. The golden film's meetings keep their timing (checked on its real line lengths).
+
 ## The film cupboard (almaari), part 1: colours, marks, formulas, hand-drawn lines (3 December 2026, branch `almaari-1`)
 
 Navin, 3 December 2026, 12:32: "yeh hara rango ka code hua, ke pehchan, granular structure hua aur bhi kayi basic
