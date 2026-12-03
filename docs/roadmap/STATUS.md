@@ -53,6 +53,20 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## Codex's film of 11.6.3c lost its placement and review, and the fix (3 December 2026, branch `codex-steps`)
+
+Job cx3 (Codex as the film stage's brain, PR #286) ran in 49.8 minutes and planned well (film_check: 62 findings, then
+3, then 0), but answered the placement, the second placement and the review in words ("Revised points (%): PQ
+(43,47) ... film_check awaits BIE execution"; "Fix aur dobara build-watch zaroori hain") and sent no file. BIE then saw
+nothing for film_check to find and ended each step, so the film was built with no part cut, no points moved and no
+review: a fault of BIE's protocol, not of Codex's brain. Seen from the job's record only; its film has not been opened
+(the chat Claude makes its own first). Fixed: each step has files it must send (`film_brain.NEEDS`: the plan its four,
+the placement film.json and placed.json when the form has parts, the review review.md and film.json); a step that has
+not sent them gets a finding that says BIE writes only what is inside file blocks, and another round. A resumed film run
+can do chosen steps again (job field `redo`, with `resume_from`). Next: job cx3b redoes the placement and the review of
+cx3 with its plan and pictures kept. Tests: the Codex stage test now answers the placement in words first and must send
+film.json in a second round; `needs`, `missing` and the `redo` field have their own.
+
 ## The film cupboard (almaari), part 1: colours, marks, formulas, hand-drawn lines (3 December 2026, branch `almaari-1`)
 
 Navin, 3 December 2026, 12:32: "yeh hara rango ka code hua, ke pehchan, granular structure hua aur bhi kayi basic

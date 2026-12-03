@@ -484,7 +484,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             raise SystemExit("this machine cannot build and play the film: " + "; ".join(missing))
         if getattr(args, "resume_from", ""):
             done = take_back(args.resume_from, work)
-            summary["resumed"] = {"from": args.resume_from, "done": list(done)}
+            redo = [x.strip() for x in str(getattr(args, "redo", "") or "").split(",") if x.strip()]
+            if any(x not in RESUMABLE for x in redo):
+                raise SystemExit(f"redo: steps among {', '.join(RESUMABLE)}")
+            done = [x for x in done if x not in redo]   # job cx3b: the placement and the review again, the rest kept
+            summary["resumed"] = {"from": args.resume_from, "done": list(done), **({"redo": redo} if redo else {})}
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         hold = held(args.videos)
@@ -511,6 +515,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             from bie.model_gateway.live.errors import ProviderError
             writes = film_brain.STEP_FILES[name][1]
             messages = [{"role": "system", "content": codex_context}, film_brain.step_message(name, task, work, images)]
+            sent = set()
             for number in range(1, film_brain.ROUNDS + 1):
                 try:
                     with timed(summary, f"codex: {name}"):
@@ -523,7 +528,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 for k in usage:
                     usage[k] += int(got.get(k) or 0)
                 written, bad = film_brain.take_files(reply.get("content") or "", work, writes)
-                found = bad + film_brain.findings(work)
+                sent.update(written)
+                found = bad + film_brain.missing(name, work, sent) + film_brain.findings(work)
                 summary["steps"].append({"step": name, "round": number, "written": written, "found": len(found),
                                          "reply": (reply.get("content") or "")[-300:], "usage": got})
                 if not found:
