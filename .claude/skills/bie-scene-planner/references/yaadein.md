@@ -176,3 +176,22 @@ recorded (the same chat did both).
   a part that carries a molecule (`by`) gets its plate; `film_watch` names text under the subtitle; `film_check` notes
   single trips that will repeat. The skill: show it on the thing, big; arrows for directions and routes; name where a
   trip goes; above the subtitle; a picture holds what the lines point at; look for causes in the review.
+
+## 3 December 2026 · film A again (job cf3r): the VM Claude reviews its own film with the brain test's lessons
+
+- Its plan, pictures and placement kept; its second review used the new skill (36 minutes, 229 turns, 31.9 M input and
+  0.18 M output tokens) and took Navin's note on film B: the H atom formed on PQ, three green hand-drawn arrows for "hare
+  teer", orange arrows for "narangi teer", the route not taken drawn and crossed, PQ held at the inner side for lines
+  38-39, the boat's shadow cut with the boat. It found a science fault of its own: line 7 drew a whole O₂ from one water,
+  against lines 9-10 (a product drawn must agree with the next lines, not only its own label).
+- Its causes this round (now in the skill): the camera follows the line's first event, not the written zoom; a carried
+  trip sends its carrier home 0.65 s after arriving (keep it with a `go` on the next line); a picture shown again keeps
+  its names (place region names where every camera keeps them); the kit H⁺'s colour shows only in a faint trail (arrows
+  coloured `hara`/`narangi` with `hand: true` instead); icons by their real names.
+- BIE's limits it met, and what changed: "½O₂" did not name an O atom (fixed: it does); a product written with a
+  subscript (O₂) never landed on its word (fixed: subscripts read as digits, and the product waits for a word after the
+  inputs'); a thin line left after the shatter of line 9 (not in the film: the page played on this machine and looked at
+  on its clock shows none; it came from the VM's recording, which the film stage no longer needs).
+- Still missed: line 7's water breaking stays small in the whole figure (the skill now says to start the close-up on
+  that line), and line 25's next-steps arrows were question icons, not one arrow branching.
+

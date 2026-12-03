@@ -162,7 +162,9 @@ bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on
   jaise hydrogen plus aur electron ke minlne se orbit form mein h ka atom banna teer aur baaton ki sahi placements yaani
   jo extra cheej hum karte hai video ki samjh badhane liye wo achhe hai"). What a thing is or why it has its name happens on that thing, at the centre, the camera close (1.3 or
   more): the H atom forms on PQ, not under a floating word in an empty corner (film A). A small event in a big picture
-  (water breaking under PS II in the whole thylakoid) dives first, so its molecules are big enough to see.
+  (water breaking under PS II in the whole thylakoid) dives first, so its molecules are big enough to see: start the
+  close-up shot on that line, in the plan or in the review (a shot's first line can move; film A's review kept line 7 in
+  the whole figure twice).
 - **Arrows where the line has a direction or a route**: arrows the eye sees, each
   from its thing to its thing: the H⁺ going towards ATP synthase; "X ko nahi, balki Y ko" as the route not taken drawn
   dashed and crossed while the thing goes the right way; the next-steps line (aage ka naksha) as one arrow that branches
@@ -176,6 +178,16 @@ bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on
   `film_watch` names any text the subtitle covers.
 - **A picture holds what the lines point at**: ask for the primary acceptor in PS II if a line pins it (film A drew it;
   film B pinned "Primary acceptor" on empty stroma).
+- **How BIE's camera and parts behave** (the VM Claude's second review of film A, job cf3r): the camera goes, on its
+  word, to the line's first event (a move's first point at 1.2 and along it, a meeting at 1.25, an acting part up to
+  1.3) and the sentence zoom only sets the start, so put the first move's start where the eye should go and let products
+  land near their meeting. On an aside whose machine must be seen whole (water climbing over the dam wall), show the
+  work by its flow and sound rather than an act that pulls the camera in. A carried trip (`by`) sends its carrier home
+  0.65 s after it arrives: to keep it at the far side, let the trip fill its line and give the part a `go` to the same
+  place early in the next line. A pin stays where a thing was: name a thing that will move with a ring sketch and its
+  text, and fade it as it leaves. A picture shown again (`same_as`) keeps its names: put a region's name where every
+  camera of the shot keeps it inside. Big words and bead counts sit on the screen; pins, sketches, moves and meetings
+  sit on the picture and go with the camera.
 Then
 `studio_film.problems(film, question)` must be empty; fix your form, not the check, unless the check is wrong about
 something Navin passed (then change the check in BIE with a test and his words, as was done for a story told beat by
