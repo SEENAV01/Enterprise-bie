@@ -53,6 +53,18 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## The film stage's times and its HTML film (3 December 2026, branch `film-stage-times`)
+
+Navin, 3 December 2026, 07:35: "Agar ek 5 minute ki film hi 100 minute mein bnegi to ek din mein ek chapter bhi poora nhi
+hoga". cf1r's 99.8 minutes had no split by step, so where to cut was a guess. Now:
+- `summary.times` gives the minutes of each Claude step (`claude: plan`, `claude: place`, `claude: place again`,
+  `claude: review`), Codex's pictures and redraws, the pair measures, the in-between frames, each build and watch, the
+  review frames and the MP4.
+- The run publishes `film.html`, the film itself (since 18 November 2026 a BIE film is one HTML page the phone plays);
+  the MP4 stays as its copy for checks and sharing. cf1 and cf1r published only the MP4.
+- Rough whole-book estimate given to Navin (Class 11 Biology, one lane, today's speed): ~2,500 hours, 90% of it film.
+  The times of the next film run decide what is cut first.
+
 ## The second VM run of the film stage (cf1r), and the watcher's clock (3 December 2026, PR #281 merged `21af4862`; branch `film-watch-clock`)
 
 Job `cf1r-claude-film-1163a` (11.6.3a, golden held back, Navin's yes of 2 December 22:47) ran end to end in 99.8 minutes,

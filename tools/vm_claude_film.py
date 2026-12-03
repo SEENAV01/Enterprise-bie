@@ -22,6 +22,7 @@ so is a golden film of the same heading with the files that describe it (its ``H
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 import subprocess
@@ -110,6 +111,18 @@ TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.js
 # from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
 RESUMABLE = ("plan", "pictures", "place", "place again", "review")
 MADE_SCHEMA = "bie.claude-film-made/1"
+
+
+@contextlib.contextmanager
+def timed(summary: dict, name: str):
+    """Minutes of one part of the run, added to ``summary["times"]`` (Navin, 3 December 2026: "ek 5 minute ki film hi 100
+    minute mein bnegi to ek din mein ek chapter bhi poora nhi hoga"; cf1r's 99.8 minutes had no split by step)."""
+    started = time.time()
+    try:
+        yield
+    finally:
+        times = summary.setdefault("times", {})
+        times[name] = round(times.get(name, 0.0) + (time.time() - started) / 60, 2)
 
 
 def publish(work: Path, out: Path, done: list) -> dict:
@@ -457,7 +470,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 task = AGAIN_FRESH.format(**fill) + task
             cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session, hold=hold)
             try:
-                result = vm_claude.call_writer(cmd, env, run)
+                with timed(summary, f"claude: {name}"):
+                    result = vm_claude.call_writer(cmd, env, run)
             except vm_claude.Limit as stop:
                 raise SystemExit(f"the maker stopped at the plan's limit in step {name}: " + stop.text) from None
             session = str(result.get("session_id") or session)
@@ -476,9 +490,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
         if "pictures" not in done:
-            drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
-            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": measure(drawn["made"], work / "pictures",
-                                                                                         measure_pair, python)}
+            with timed(summary, "codex: pictures"):
+                drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
+            with timed(summary, "pairs measured"):
+                pairs = measure(drawn["made"], work / "pictures", measure_pair, python)
+            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": pairs}
             (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
             summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
             done.append("pictures")
@@ -493,7 +509,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         if redraw.exists() and "place again" not in done:
             again = (json.loads(redraw.read_text(encoding="utf-8")).get("pictures") or [])[:MAX_REDRAW]
             if again:
-                more = draw(again, work / "pictures", client=client, image_run=image_run)
+                with timed(summary, "codex: pictures again"):
+                    more = draw(again, work / "pictures", client=client, image_run=image_run)
                 report["made"].update(more["made"])
                 report["failed"] = sorted(set(report["failed"]) - set(more["made"]) | set(more["failed"]))
                 report["pairs"].update(measure(more["made"], work / "pictures", measure_pair, python))
@@ -507,24 +524,27 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
             pictures_now = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
             if flips.get("lines") and python:
-                tween_pairs(flips, work / "pictures", work / "tween", python, run)
+                with timed(summary, f"in-between frames {rounds}"):
+                    tween_pairs(flips, work / "pictures", work / "tween", python, run)
             spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json",
                            three=str(summary["tools"].get("three") or ""))
-            if build is None:
-                import film_build
-                built = film_build.build(spec)
-            else:
-                built = build(spec)
+            with timed(summary, f"build {rounds}"):
+                if build is None:
+                    import film_build
+                    built = film_build.build(spec)
+                else:
+                    built = build(spec)
             (work / "build-report.json").write_text(json.dumps(built, ensure_ascii=False, indent=1), encoding="utf-8")
             watched = {}
             folder = work / f"watch-{rounds}"
             try:
-                if watch is None:
-                    run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), built["page"], str(folder)],
-                        check=True, capture_output=True, text=True, timeout=7200)
-                    watched = json.loads((folder / "watch.json").read_text(encoding="utf-8"))
-                else:
-                    watched = watch(Path(built["page"]), folder)
+                with timed(summary, f"watch {rounds}"):
+                    if watch is None:
+                        run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), built["page"], str(folder)],
+                            check=True, capture_output=True, text=True, timeout=7200)
+                        watched = json.loads((folder / "watch.json").read_text(encoding="utf-8"))
+                    else:
+                        watched = watch(Path(built["page"]), folder)
             except Exception as exc:                     # no browser here: the film is built but not played
                 watched = {"error": f"the film could not be played here: {type(exc).__name__}"}
             (work / "watch.json").write_text(json.dumps(watched, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -534,15 +554,20 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
         if (folder / "film.mp4").exists() and "review" not in done:
             shutil.rmtree(work / "frames", ignore_errors=True)
-            summary["frames"] = frames_of(folder / "film.mp4", watched, work / "frames", run)
+            with timed(summary, "frames"):
+                summary["frames"] = frames_of(folder / "film.mp4", watched, work / "frames", run)
             step("review", REVIEW.format(**fill))
             done.append("review")
             built, watched, folder = make("2")
         summary.update(session_steps=len(summary["steps"]))
+        page = Path(str(built.get("page") or ""))
+        if page.is_file():                       # the film itself: one HTML page the phone plays (since 18 November 2026)
+            shutil.copyfile(page, out / "film.html")
         if (folder / "film.mp4").exists():
-            run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / "film.mp4"), "-c:v", "libx264", "-preset",
-                 "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(out / "film.mp4")],
-                check=False, capture_output=True)
+            with timed(summary, "mp4"):
+                run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / "film.mp4"), "-c:v", "libx264", "-preset",
+                     "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+                     str(out / "film.mp4")], check=False, capture_output=True)
         problems = list(built.get("problems") or []) + list(built.get("dream_problems") or []) + \
             [f"missing picture: {m}" for m in built.get("missing") or []] + list(watched.get("problems") or [])
         summary.update(status="ok" if not problems and (out / "film.mp4").exists() else "needs_fix", problems=problems,
