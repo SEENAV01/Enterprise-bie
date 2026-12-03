@@ -1,0 +1,104 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 5319,
+  "output_tokens": 1366
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "ATP ka khula sawaal",
+    "text": "11.6.2 mein non-cyclic electron flow mein electrons paani se NADP⁺ tak gaye aur ATP ke saath NADPH bana; cyclic flow mein electron P700 par lauta aur sirf ATP bana. Dono mein electron seedhe ADP tak nahi pahuncha—toh ADP + Pi se ATP banane ki energy kahan se aayi?",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Mitchell ka naya vichaar",
+    "text": "Scientists ne lambe samay tak aisa energy-rich intermediate dhoondha jo electron transport ki energy seedhe ADP ko de, par woh nahi mila. Peter Mitchell ne 1961 mein membrane se juda chemiosmotic hypothesis diya; is kaam ke liye unhe 1978 mein Chemistry ka Nobel Prize mila.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Chemiosmotic ka matlab",
+    "text": "Chemiosmotic hypothesis: ATP ka banna membrane ke aar-paar H⁺ ke movement se juda hai, electron se ADP ko seedhi energy milne se nahi. Naam samajhne ke liye chemi = chemical kaam, yahan ATP synthesis; osmotic = membrane ke aar-paar movement, yahan H⁺ ka. Hypothesis ek samjhaane wala vichaar hai jise experiments parakhte hain—11.2 wala matlab yaad rakho.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "H⁺ kaun hai",
+    "text": "Hydrogen atom se uska electron nikal jaaye toh ek proton bachta hai; isi ko H⁺ likhte hain. Plus sign uska positive charge dikhata hai.",
+    "covers": [
+     2
+    ]
+   },
+   {
+    "label": "Diffusion aur agarbatti",
+    "text": "Agarbatti ki khushboo ka zyada concentration wali jagah se kam concentration wali jagah tak failna diffusion ka example hai. Net movement zyada se kam ki taraf hota hai; ulta, concentration gradient ke khilaaf jama karne mein energy lagti hai.",
+    "covers": [
+     2
+    ]
+   },
+   {
+    "label": "Baandh aur proton gradient",
+    "text": "Gradient yaani dhalaan; proton gradient membrane ke dono taraf H⁺ concentration ka fark hai. Jaise baandh paani ke level ka fark banaye rakhta hai, thylakoid membrane lumen mein zyada aur stroma mein kam H⁺ ka fark banaye rakhti hai. Yeh fark ATP banane ke liye energy store karta hai.",
+    "covers": [
+     2
+    ]
+   },
+   {
+    "label": "Gradient ke teen causes",
+    "text": "Pehla: water splitting thylakoid ki inner side par hoti hai, isliye H⁺ lumen mein judte hain. Doosra: electron transport ke dauraan H⁺ stroma se lumen ki taraf transfer hote hain. Teesra: stroma ki taraf NADP⁺ se NADPH bante waqt H⁺ consume hote hain—iss tarah andar H⁺ badhte aur bahar ghatte hain.",
+    "covers": [
+     2
+    ]
+   },
+   {
+    "label": "ADP ko energy kaise",
+    "text": "Lumen mein jama H⁺ ATP synthase ke raaste stroma mein lautte hain, apne electrochemical gradient ke neeche. Is flow se mili energy ATP synthase ko ADP aur inorganic phosphate (Pi) jodkar ATP banane deti hai. Baandh mein paani ka flow turbine chalata hai; yahan H⁺ ka flow ATP synthesis chalata hai.",
+    "covers": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Dev",
+    "line": "Electron ADP par aaya hi nahi, toh ATP ki energy electron se aayi kaise?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Seedhe nahi aayi! Electron transport ki energy pehle H⁺ gradient banane mein lagi; phir H⁺ ka ATP synthase se lautna ATP banata hai."
+   },
+   {
+    "who": "Asha",
+    "line": "Toh membrane mein kahin se bhi H⁺ laut aayein, ATP ban jaayega?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Jaise paani turbine ko bypass kare toh usse bijli nahi milti, waise H⁺ leak hokar lautein toh gradient ghatega, par woh flow ATP synthase se ATP nahi banwayega."
+   }
+  ],
+  "remember": "Electron → H⁺ gradient → ATP synthase se H⁺ ki waapsi → ADP + Pi se ATP; electron seedhe ADP ko energy nahi deta.",
+  "check": {
+   "question": "Thylakoid membrane mein H⁺ ke liye leak khul gaya, lekin electron transport chalta raha. ATP production par sabse seedha asar kya hoga?",
+   "choices": [
+    "ATP badhega, kyunki H⁺ ko lautne ke zyada raaste milenge.",
+    "ATP ghatega, kyunki H⁺ gradient ATP synthase ko bypass karke dissipate hoga.",
+    "ATP same rahega, kyunki electrons seedhe ADP ko energy denge."
+   ],
+   "correct": 1,
+   "explanation": "Sirf electron transport chalna kaafi nahi: H⁺ gradient ka bana rehna aur H⁺ ka ATP synthase se lautna zaroori hai. Leak stored energy ko ATP synthesis se jode bina dissipate karta hai."
+  }
+ }
+}

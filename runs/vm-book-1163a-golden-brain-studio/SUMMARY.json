@@ -1,0 +1,51 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "book",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796800598,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796800598,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "book": [
+  {
+   "qid": "h11-6-3a",
+   "question": "Jab koi bhi electron ADP tak pahuncha hi nahi, toh ADP ko teesra phosphate jodne ki taakat mili kahan se?",
+   "cards": 8,
+   "picture": true,
+   "maker_rounds": 1,
+   "problems": []
+  }
+ ],
+ "sections": 1,
+ "usage": {
+  "input_tokens": 5319,
+  "output_tokens": 1366
+ },
+ "model": "gpt-6.1-sol",
+ "film_from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/golden-11.6.3a-film",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 0,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796800597,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796800597,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "minutes": 0.9
+}
