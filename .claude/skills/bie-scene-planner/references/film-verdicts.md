@@ -103,3 +103,15 @@ with their states are in `docs/roadmap/NIYAM.md`.
   wo nahi hai"; "frame dar frame golden ke sath match karoge to tumhe sab pata chalega golden mein kya kya hai aur isme
   nahi hai"; "Yeh sab khilone jaise bane aisa kyu"; "claude wale vm se golden wale paimane par video nhi bani yaani skill
   kaam nhi karti". Claude's line-by-line match and the reasons are in `yaadein.md` of the same day.
+
+## 3 December 2026 · the brain test on 11.6.3c (A = VM Claude, B = chat Claude, C = Codex), shown blind
+
+- **17:01:** "nahi naam pehale batao faisla baad mein dunga videos maine dekh li hai sath hi kuchh cheeje thi na jo adhuri
+  thi jaise diagram wala yeh kaam kisi ke pass nayi library bhi nhi thi wo bhi mention karna".
+- **17:12:** "mera maanna hai A sabse achha hai / B mein cheejen dikhane ka tarika jaise hydrogen plus aur electron ke
+  minlne se orbit form mein h ka atom banna teer aur baaton ki sahi placements yaani jo extra cheej hum karte hai video
+  ki samjh badhane liye wo achhe hai / c ne shuru ka diagram bilkul hi to basic bna diya aujar hote huye bhi b ki tulna
+  mein wo shi se cheejen place nhi kar paaya arrows icons and all".
+- **17:19:** "yaani sabit hua codex scene planner achha nhi hai shi kaha na maine aur aisa kyu hua ki wo scene planner
+  achha nhi hai / dusra A achhi hai par tum A ki kamiyan dhundhle use aur bhi perfect bana sakte ho kyuki tumne B ko kaam
+  kiya hai aur isse vm claude aur majboot hoga". The match and what changed are in `yaadein.md` of the same day.

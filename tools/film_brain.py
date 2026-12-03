@@ -223,7 +223,7 @@ def findings(work: Path) -> list:
         return [f"film_check could not read the form: {type(exc).__name__}: {str(exc)[:200]}"]
     out = []
     for key, value in result.items():
-        if isinstance(value, list):
+        if isinstance(value, list) and key != "notes":      # notes are the maker's to decide, not findings to clear
             out += [f"{key}: {v}" for v in value]
     return out
 

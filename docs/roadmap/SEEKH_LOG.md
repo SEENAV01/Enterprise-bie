@@ -3992,3 +3992,21 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a check that ties two clocks once at the start trusts that they run at the same speed; on a slow
   machine they do not, so each frame carries its own time.
 
+## Entry · the brain test on 11.6.3c: film A against film B (3 December 2026)
+
+- **Taught:** with the same skill, pictures and hands, the VM Claude's film (A) beat the chat Claude's (B) and Codex's (C)
+  in Navin's eyes, while B showed some things better (the H atom made on PQ, arrows you can see). A's review found two
+  causes that touch many lines (a short move repeats; the subtitle covers the bottom ~12 %); B's review fixed lines one at
+  a time and kept both. Codex, with no shell, could not look or check for itself.
+- **Changed in BIE (IMPLEMENTED):**
+  - a single trip to a named place (`to`) goes once, slowed to fill 60 % of its line (`studio_film.held`);
+  - a part that carries a molecule (`by`) gets its plate (`studio_film.part_requests`);
+  - `film_watch` names text under the subtitle;
+  - `film_check` notes single trips that will repeat (notes, not problems);
+  - the scene-planner skill: show it on the thing, big; arrows for directions and routes; name where a trip goes; above
+    the subtitle; a picture holds what the lines point at; look for causes in the review.
+- **Measured:**
+  - repeat notes: film A 0, film B 14, the golden 3 (flows it keeps, unchanged);
+  - film B replayed with the new watcher: 4 lines with text under the subtitle (9, 25, 38, 39);
+  - the golden film of 11.6.3a: no move changed by the new rule (checked on its real line lengths).
+- **Lesson kept:** review for causes, not only lines; a fault on many lines is a behaviour to fix once.

@@ -1,7 +1,8 @@
 """BIE's checks on a film form, for the film maker's self-check (Navin, 2 December 2026, 22:47: "yess for the claude film
 step"; `.claude/skills/bie-scene-planner`). Prints BIE's own problems with the form (`studio_film.problems` against the
 heading's question, `dream_problems` for the newer tools), the script's lines the form does not say in order, and the
-shape of the pictures file. It only reads; BIE's film stage still runs its own checks on what is handed over.
+shape of the pictures file, and notes the maker decides on (a single trip that will repeat). It only reads; BIE's film
+stage still runs its own checks on what is handed over.
 
     python3 tools/film_check.py --film film.json --question question.json [--pictures pictures.json] [--json out.json]
 
@@ -113,6 +114,36 @@ def showing_problems(film: dict) -> list:
     return []
 
 
+def line_seconds(roman: str) -> float:
+    """About how long the voice takes to say a line: 0.31 s a word and 1.4 s more (film A of 11.6.3c, 45 lines, within
+    1.1 s); the build knows the real length."""
+    return 0.307 * len(re.findall(r"\S+", roman or "")) + 1.44
+
+
+def repeat_notes(film: dict) -> list:
+    """Single trips that will repeat: a move much shorter than its line keeps going until the line ends
+    (``studio_film.held``), so one electron hopping to PQ in 2.2 s of a 5.4 s line went two or three times and read as
+    several electrons (film B of 11.6.3c). A trip that names where it goes (``to``) goes once; a flow may repeat. Notes,
+    not problems: a line may mean a flow (the golden's thought-electron sliding down the chain)."""
+    out = []
+    n = 0
+    for shot in film.get("shots") or []:
+        for sentence in shot.get("sentences") or []:
+            n += 1
+            seconds = line_seconds(sentence.get("roman") or "")
+            for move in sentence.get("moves") or []:
+                if int(move.get("count") or 1) != 1 or move.get("loop") or move.get("by") or \
+                        str(move.get("to") or "").strip() or move.get("what") in studio_film.KEEPS_COMING:
+                    continue
+                ms = max(800.0, float(move.get("ms") or 2400))
+                if studio_film._path_length(move.get("points")) > 4 and ms < 0.6 * seconds * 1000:
+                    out.append(f"line {n}: the {move.get('what')} trip ({ms / 1000:.1f} s) in a line of about "
+                               f"{seconds:.1f} s will run {max(2, round(seconds * 1000 / ms))} times and read as that "
+                               "many; if it is one trip, name where it goes in `to` (it then goes once), else leave it "
+                               "as a flow")
+    return out
+
+
 def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
     q = dict(question)
     q["chapter_terms"] = frozenset(q.get("chapter_terms") or [])
@@ -121,6 +152,7 @@ def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
     if pictures is not None:
         out["pictures"] = picture_problems(pictures, film)
     out["found"] = sum(len(v) for v in out.values() if isinstance(v, list))
+    out["notes"] = repeat_notes(film)               # read and decided by the maker; not counted in "found"
     return out
 
 

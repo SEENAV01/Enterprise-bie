@@ -158,6 +158,24 @@ bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on
   "The film cupboard". A colour or a mark is never a reason to say BIE lacks a tool.
 - **A sound for what acts**: `hum` when a part spins, `match` when something is lit, `pump` when a pump works, `water`
   when water flows, `chime` when a proof lands; the crowd's sounds after the teacher's line.
+- **Show it on the thing itself, and big** (the brain test, 3 December 2026; Navin on film B: "cheejen dikhane ka tarika
+  jaise hydrogen plus aur electron ke minlne se orbit form mein h ka atom banna teer aur baaton ki sahi placements yaani
+  jo extra cheej hum karte hai video ki samjh badhane liye wo achhe hai"). What a thing is or why it has its name happens on that thing, at the centre, the camera close (1.3 or
+  more): the H atom forms on PQ, not under a floating word in an empty corner (film A). A small event in a big picture
+  (water breaking under PS II in the whole thylakoid) dives first, so its molecules are big enough to see.
+- **Arrows where the line has a direction or a route**: arrows the eye sees, each
+  from its thing to its thing: the H⁺ going towards ATP synthase; "X ko nahi, balki Y ko" as the route not taken drawn
+  dashed and crossed while the thing goes the right way; the next-steps line (aage ka naksha) as one arrow that branches
+  into a labelled arrow for each thing to open, each on its word, beside the board. "Hare teer" are green arrows from
+  the cupboard, not faint trails. A name sits next to what it names, never on empty space.
+- **Name where a trip goes** (`to`): one electron or one H⁺ on its way names its place (`"to": "PQ"`); BIE plays it once,
+  slowed to fill the line. A move with no place keeps going until the line ends, a flow (two or three electrons where
+  the line said one: film B). `film_check` notes the trips that will repeat.
+- **Above the subtitle**: the bottom ~12 % of the screen is under the subtitle (the VM Claude found it in film A).
+  Words, made molecules, counts and names stay above y 82 of the screen; ask pictures to keep what matters above it.
+  `film_watch` names any text the subtitle covers.
+- **A picture holds what the lines point at**: ask for the primary acceptor in PS II if a line pins it (film A drew it;
+  film B pinned "Primary acceptor" on empty stroma).
 Then
 `studio_film.problems(film, question)` must be empty; fix your form, not the check, unless the check is wrong about
 something Navin passed (then change the check in BIE with a test and his words, as was done for a story told beat by
@@ -169,7 +187,11 @@ beat in asides).
   every frame pair measured again, depth, English, report). Read `build-report.json`: problems, missing pictures,
   which pairs became cuts.
 - `python tools/film_watch.py PAGE OUT_DIR` plays it whole like a learner, checks the screen four times a second (text
-  outside the frame, a part gone see-through, long still stretches) and makes the MP4 with its sound.
+  outside the frame or under the subtitle, a part gone see-through, long still stretches) and makes the MP4 with its
+  sound.
+- Look for causes, not only lines: a fault seen on many lines is BIE's behaviour or a habit of yours (film A's review
+  found two such causes, a short move that repeats and the band under the subtitle, and fixed every line they touched;
+  film B's review fixed lines one by one and kept both faults). Write the cause in `YAADEIN_NEW.md` too.
 - Then look at the film yourself: frames of every line, and big frames twice a second wherever a hand, a ball, a
   face or a cut part moves (a copy left standing behind a moving part hides in small frames). Stills miss what moves
   (the v2 film: a ball floating uphill, a hydrogen that stayed whole beside its proton, a question card cut off, all
@@ -225,6 +247,8 @@ the frames (on contact sheets, line by line), writes the files it sends back as 
 - The people speak after the teacher; bubbles stay inside the frame and fade.
 - English under every line (rule F-1); no caution line on screen (D1-06).
 - `problems` and `dream_problems` empty; `film_watch` shows 0 screen problems; you watched it whole.
+- Each identity or naming line happens on its own thing, big; each direction or route has an arrow you can see; every
+  name sits on its thing; one electron is one electron (no trip that repeats).
 
 ## Memory
 

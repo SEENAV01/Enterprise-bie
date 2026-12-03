@@ -3653,17 +3653,35 @@ def framed_acts(acts: list, states: dict, step_at: list, start: int, target: int
     return out
 
 
+KEEPS_COMING = ("light", "drop", "water")    # light keeps falling, rain and water keep flowing: these may repeat
+
+
+def _path_length(points) -> float:
+    pts = [p for p in points or [] if isinstance(p, (list, tuple)) and len(p) >= 2]
+    return sum(math.hypot(float(b[0]) - float(a[0]), float(b[1]) - float(a[1])) for a, b in zip(pts, pts[1:]))
+
+
 def held(moves: list, seconds: float) -> list:
     """A move that would end long before its sentence does keeps flowing until the sentence ends (``hold``), then fades;
     it does not stay on into the next sentence the way ``loop`` does. The Q14 review: H+ flows of about 2 seconds stopped
-    in sentences of 8 to 13 seconds, leaving a still picture."""
+    in sentences of 8 to 13 seconds, leaving a still picture.
+
+    One thing on a trip to a named place (count 1, a real path, ``to`` set, not carried, not light or water) is not a
+    flow: held, an electron going to PQ hopped two or three times and read as two or three electrons, an H+ taken by PQ as
+    three H+ (the brain test of 3 December 2026: film B's lines 11-16, 27 and 36, which the VM Claude's own review of film
+    A had found by eye). It goes once instead, slowed to 60 % of its sentence. The golden film of 11.6.3a has no such
+    trip, so it plays as before."""
     out = []
     for move in moves:
         move = dict(move)
         count = max(1, min(12, int(move.get("count") or 1)))
         ms = max(800.0, float(move.get("ms") or 2400))
         if not move.get("loop") and ms * (1 + 0.85 * (count - 1) / count) < 0.6 * seconds * 1000:
-            move["hold"] = True
+            if count == 1 and str(move.get("to") or "").strip() and move.get("what") not in KEEPS_COMING \
+                    and not move.get("by") and _path_length(move.get("points")) > 4:
+                move["ms"] = int(round(0.6 * seconds * 1000))
+            else:
+                move["hold"] = True
         out.append(move)
     return out
 
@@ -3992,8 +4010,12 @@ def part_requests(shot: dict, pointed: dict) -> list:
         if not got:
             continue
         does = {a.get("do") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("part") == part.get("id")}
+        # a part that carries a molecule (a move ``by`` it) leaves its place too: with no plate under it, the picture's
+        # own PQ stayed at home beside the carried one (film A of 11.6.3c, line 42: two PQs)
+        carries = any(m.get("by") == part.get("id") for s in shot.get("sentences") or [] for m in s.get("moves") or [])
         out.append({"id": part["id"], "inside": got.get("inside") or [], "outside": got.get("outside") or [],
-                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)), "molecule": _molecule_part(part),
+                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)) or carries,
+                    "molecule": _molecule_part(part),
                     "state": max(0, int(part.get("state") or 0))})
     return out
 

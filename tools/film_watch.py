@@ -4,7 +4,8 @@ had missed: a hydrogen that stayed whole beside its proton, a ball that floated 
 
 1. ``record``: the film page opens full screen (``#cinema``) in a headless browser (Playwright, Apache-2.0), plays from
    the start and is recorded as video; the player's events (each line's start, meetings, words, water, sounds) and a
-   check of the screen four times a second (text outside the frame, a moving part gone see-through) are kept.
+   check of the screen four times a second (text outside the frame or under the subtitle, a moving part gone see-through)
+   are kept.
 2. ``align``: the recording laid out again by the page's clock, which every frame carries in a strip at its top (job
    cf1r: on a slow machine the recording ran up to 35 s behind the page), so each picture sits at its own moment.
 3. ``check``: per line, how much of it the screen moves and its longest still stretch, from the recording (ffmpeg).
@@ -26,6 +27,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+# what the subtitle covers: a name, a big word or a sketch's text whose box meets the subtitle's own box (the brain test of
+# 3 December 2026: the VM Claude found by eye that the bottom ~12 % of a picture sits under the subtitle; film B lost its
+# OXIDATION OF WATER, its ATP's label, its wedge and three names there)
+UNDER_JS = """() => { const sub = document.getElementById('sub'); if (!sub || !(sub.textContent || '').trim()) return [];
+    const S = sub.getBoundingClientRect(); if (!S.width || !S.height) return []; const out = [];
+    document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .came,#stage .skt').forEach(e => {
+        const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        if (!r.width || cs.visibility === 'hidden' || +cs.opacity < .2) return;
+        const w = Math.min(r.right, S.right) - Math.max(r.left, S.left), h = Math.min(r.bottom, S.bottom) - Math.max(r.top, S.top);
+        if (w > 2 && h > 2 && w * h > 0.3 * r.width * r.height) out.push((e.textContent || '').trim().slice(0, 40)); });
+    return out; }"""
 STILL_S = 3.5            # a line whose screen stays still this long is reported (the v2 film: 10.6 s on line 35)
 VIEW = {"width": 1280, "height": 720}
 # The clock strip (job cf1r, 3 December 2026): on the slow studio machine the browser's recording ran behind the page's
@@ -79,7 +91,8 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
         audits, t0 = [], time.time()
         while time.time() - t0 < limit_s:
             row = tab.evaluate("""() => { const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
-                return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost}; }""")
+                return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost,
+                        under: (""" + UNDER_JS + """)()}; }""")
             audits.append(row)
             if not row["playing"] and time.time() - t0 > 5:
                 break
@@ -252,8 +265,10 @@ def check(page: Path, rec: dict) -> dict:
         rows = [r for r in rec["audits"] if a <= sec(r["t"]) < b]
         outside = sorted({x for r in rows for x in r["outside"]})
         ghost = sorted({x for r in rows for x in r["ghost"]})
+        under = sorted({x for r in rows for x in r.get("under") or [] if x and x not in outside})
         lines.append({"n": n + 1, "shot": shot.get("id"), "k": e["k"], "start": round(a, 2), "end": round(b, 2),
-                      "text": (shot["sentences"][e["k"]] or {}).get("text", ""), "outside": outside, "ghost": ghost})
+                      "text": (shot["sentences"][e["k"]] or {}).get("text", ""), "outside": outside, "ghost": ghost,
+                      "under": under})
     clock = rec.get("clock") or {}
     video = Path(rec["video"])
     if clock.get("used"):                     # the recording laid out by the page's clock: film second 0 is the play
@@ -268,6 +283,8 @@ def check(page: Path, rec: dict) -> dict:
         where = f"line {line['n']} ({line['shot']})"
         if line["outside"]:
             problems.append(f"{where}: text outside the frame: {', '.join(line['outside'])}")
+        if line["under"]:
+            problems.append(f"{where}: text under the subtitle: {', '.join(line['under'])}")
         if line["ghost"]:
             problems.append(f"{where}: a moving part went see-through: {', '.join(line['ghost'])}")
         if line["still"] >= STILL_S:
