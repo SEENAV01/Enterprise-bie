@@ -96,7 +96,8 @@ CORNERS = ("", "top-left", "top-right", "bottom-left", "bottom-right")
 # the film's open questions, sounds besides the voice, soft music by mood and the ways a shot comes in
 WORD_DOES = ("show", "split", "fly", "join", "count", "gone")
 SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text", "lens", "bubble", "shake", "sparkle",
-                "burst")
+                "burst",
+                "icon", "ring", "formula")   # the film cupboard's part 1 (bie/brain/film_almaari.py, 3 December 2026)
 VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
 SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk")
 UNSKETCH = ("shatter", "fade")
@@ -150,7 +151,7 @@ def _arr(items: dict) -> dict:
 
 
 WHAT = {"type": "string", "enum": list(ACTORS)}
-BEADS = _arr(_obj({"n": I, "label": S, "colour": {"type": "string", "enum": list(COLOURS)}}))
+BEADS = _arr(_obj({"n": I, "label": S, "colour": S}))     # a named colour or #rrggbb (film_almaari.resolve)
 SENTENCE = _obj({
     "roman": S, "voice": S,
     "pins": _arr(_obj({"label": S, "x": N, "y": N, "card": B, "bubble": B})),
@@ -159,7 +160,7 @@ SENTENCE = _obj({
     "focus": _arr(S),
     "zoom": _obj({"x": N, "y": N, "scale": N}),
     "moves": _arr(_obj({"what": {"type": "string", "enum": list(ACTORS)},
-                        "colour": {"type": "string", "enum": list(COLOURS)}, "label": S,
+                        "colour": S, "label": S,
                         "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B, "to": S, "by": S, "size": N})),
     "grows": _arr(_obj({"points": _arr(_arr(N)), "label": S, "ms": N})),
     "fuses": _arr(_obj({"x": N, "y": N, "label": S})),
@@ -177,8 +178,9 @@ SENTENCE = _obj({
     "real_time": S,
     "to_step": I,
     "words": _arr(_obj({"text": S, "do": {"type": "string", "enum": list(WORD_DOES)}, "on": S, "x": N, "y": N,
-                        "parts": _arr(S), "to": _arr(N)})),
+                        "parts": _arr(S), "to": _arr(N), "colour": S})),
     "sketch": _arr(_obj({"id": S, "kind": {"type": "string", "enum": list(SKETCH_KINDS)}, "points": _arr(_arr(N)),
+                         "colour": S, "icon": S, "hand": B, "size": N,
                          "text": S, "style": {"type": "string", "enum": list(SKETCH_STYLES)}, "on": S})),
     "unsketch": _arr(_obj({"id": S, "how": {"type": "string", "enum": list(UNSKETCH)}, "on": S})),
     "board": _obj({"add": _arr(S), "lit": S}),
@@ -469,7 +471,13 @@ with a process written inside a box instead of happening on screen):
   "arrow", "measure" (a two-headed arrow between two points: a height, a difference), "cloud" (a thought bubble over the
   box of its first two points, its tail toward the third point, the thinker), "blob" (a ghost molecule with a "?":
   something looked for and never found), "dot", "text"; style "thought" (a pale dashed idea that is not real: imagined
-  or wrong), "ink", "red", "gold", "chalk"; items with one id are one drawing. unsketch takes a drawing away on a later
+  or wrong), "ink", "red", "gold", "chalk"; colour (any colour by name, English or Hinglish such as "green", "hara",
+  "narangi", "gulabi", or "#rrggbb") draws it in that colour instead; hand true draws a line, arrow, measure, steps,
+  ring or cloud as if by hand; kind "ring" circles a thing (its centre, then a point on the ring, or a size), "icon" a
+  clean mark (icon: check, x, clock, lightbulb, lock, flame, droplet, zap, thermometer, magnet, atom, ... or sahi,
+  galat, ghadi, bulb, aag, boond, bijli; size in percent of the width), "formula" a formula or a chemical equation
+  written in TeX (text "\\ce{{2H2O -> O2 + 4H+ + 4e-}}"), drawn when the film is built; a move, a big word and a count's
+  beads take a colour the same way; items with one id are one drawing. unsketch takes a drawing away on a later
   line of its shot ("shatter": a wrong idea breaks like glass on the line that says it is wrong; "fade"). board keeps
   the film's open questions in a corner through the whole film: add them on the line that raises them; lit names the
   one the line now answers or points to. A story's people come alive in their own picture (Navin, 2 December 2026: like
@@ -2618,7 +2626,7 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
                 parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
                 sounds: dict | None = None, depths: dict | None = None, tweens: dict | None = None,
-                clips: dict | None = None, voices: dict | None = None) -> dict:
+                clips: dict | None = None, voices: dict | None = None, formulas: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
@@ -2751,9 +2759,35 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
                          if (tweens or {}).get(shot.get("id")) else {}),
                       **entering(shot)})
-    return finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
+    data = finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
                               "kit": kit_for(shots), **({"sound": sounds} if sounds else {})})
+    return with_cupboard(data, formulas)
+
+
+def with_cupboard(data: dict, formulas: dict | None = None) -> dict:
+    """The film cupboard's part of the player data (bie/brain/film_almaari.py): every colour as the player draws it
+    (the six old names kept for moving things and beads, anything else as #rrggbb), and the icons and formulas this
+    film uses, nothing more."""
+    from . import film_almaari
+    for shot in data.get("shots") or []:
+        for sentence in shot.get("sentences") or []:
+            for m in sentence.get("moves") or []:
+                if m.get("colour"):
+                    m["colour"] = film_almaari.for_player(m["colour"])
+            for key in ("groups", "then"):
+                for g in (sentence.get("count") or {}).get(key) or []:
+                    if g.get("colour"):
+                        g["colour"] = film_almaari.for_player(g["colour"])
+            for item in (sentence.get("words") or []) + (sentence.get("sketch") or []):
+                if item.get("colour"):
+                    item["colour"] = film_almaari.for_player(item["colour"], keep_legacy=False)
+                if item.get("kind") == "icon":            # "sahi", "ghadi": the icon's own name
+                    item["icon"] = film_almaari.icon_name(item.get("icon")) or item.get("icon")
+    part = film_almaari.player_part(data, formulas)
+    if part:
+        data["almaari"] = part
+    return data
 
 
 def depth_at(uri: str, layer: dict) -> float | None:
@@ -3442,6 +3476,8 @@ def dream_problems(film: dict) -> list:
                 if not str(item.get("id") or "").strip():
                     out.append(f"{where}: a sketch needs an id")
                 need = {"line": 2, "steps": 2, "arrow": 2, "measure": 2, "cloud": 2, "lens": 2, "bubble": 2}.get(kind, 1)
+                if kind == "ring" and len(points) < 2 and not item.get("size"):
+                    out.append(f"{where}: ring {item.get('id')!r} needs its centre and a point on it, or a size")
                 if kind == "bubble" and not (0 < len(str(item.get("text") or "").split()) <= 7):
                     out.append(f"{where}: a speech bubble says a few words (1 to 7) in its text")
                 if len(points) < need or any(len(q) != 2 or not all(inside(v) for v in q) for q in points):
@@ -3473,7 +3509,8 @@ def dream_problems(film: dict) -> list:
                     out.append(f"{where}: push {a.get('part')!r} names in with_part the part that pushes it")
     if lines and worded * 3 > lines:
         out.append(f"big words are on {worded} of {lines} lines; keep them for new terms and key ideas (a third at most)")
-    return out
+    from . import film_almaari                         # colours, icons, formulas and hand-drawn lines (3 December 2026)
+    return out + film_almaari.problems(film)
 
 
 def figure_problems(film: dict) -> list:
@@ -3647,9 +3684,10 @@ def kit_for(shots: list) -> dict:
 
 
 def html(data: dict, template: str) -> str:
+    from . import film_almaari
     from .studio_voice import with_player_voice
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return with_player_voice(template).replace("/*__FILM__*/null", blob, 1)
+    return film_almaari.with_libs(with_player_voice(template).replace("/*__FILM__*/null", blob, 1), data)
 
 
 UNTAUGHT = re.compile(r"^book line B(\d+) is not taught: ")

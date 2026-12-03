@@ -1,0 +1,35 @@
+{
+ "schema": "bie.almaari-licences/1",
+ "note": "Every library BIE's film cupboard (almaari) ships or runs, pinned, with its licence; Navin, 3 December 2026: 'yeh sab ki libraries bhi jod do'. A file here must match its sha256 (tests/test_almaari.py).",
+ "libraries": [
+  {
+   "name": "roughjs",
+   "version": "4.6.6",
+   "licence": "MIT",
+   "source": "https://www.npmjs.com/package/roughjs (bundled/rough.js)",
+   "file": "rough.min.js",
+   "sha256": "6853af8619532f3939b156cd16824d2e14f31e71d3df306ad5558eeafacab194",
+   "where": "inside a film page, only when the film draws a hand-drawn sketch (sketch hand: true)",
+   "copyright": "Copyright (c) 2019 Preet Shihn"
+  },
+  {
+   "name": "lucide-static",
+   "version": "1.58.0",
+   "licence": "ISC",
+   "source": "https://www.npmjs.com/package/lucide-static (icon-nodes.json, a subset)",
+   "file": "icons.json",
+   "sha256": "f64c98924179f505017a2ea67514cb4b2e4c2ad98ec08fe0f9c766ef1644fc8e",
+   "where": "inside a film page, only the icons the film uses (sketch kind icon)",
+   "copyright": "Copyright (c) 2026 Lucide Icons and Contributors"
+  },
+  {
+   "name": "mathjax-full",
+   "version": "3.2.2",
+   "licence": "Apache-2.0",
+   "source": "https://www.npmjs.com/package/mathjax-full",
+   "file": "formula.cjs (BIE's own runner; the package is installed by npm on the building machine)",
+   "where": "only while the film is built: each formula becomes an SVG drawing in the page; no MathJax code goes into the film",
+   "copyright": "Copyright (c) 2009-2023 The MathJax Consortium"
+  }
+ ]
+}

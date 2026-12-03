@@ -53,6 +53,34 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## The film cupboard (almaari), part 1: colours, marks, formulas, hand-drawn lines (3 December 2026, branch `almaari-1`)
+
+Navin, 3 December 2026, 12:32: "yeh hara rango ka code hua, ke pehchan, granular structure hua aur bhi kayi basic
+cheejen effects, tools, code, jo kahi na kahi videos mein use honge hi ... achhe se sochke yeh sab ki libraries bhi jod
+do"; 12:37-12:44 he asked what "pinned" and "only when the film needs it" mean (answered: one fixed version; BIE puts
+into a film page only what that film's form asks for, decided while the film is built); 13:03, on part 1: "Haan kar
+do". The plan has four parts: (1) colours, marks, formulas, hand-drawn lines; (2) effects and particles (PixiJS,
+tsParticles); (3) real 2D physics (Matter.js); (4) molecules (RDKit), graphs that draw themselves and maps (d3).
+Part 1, `bie/brain/film_almaari.py`, with tests (`tests/test_almaari.py`):
+- **Colours**: `colour` on a sketch, a move, a big word or a count's beads takes any colour by name, English or Hinglish
+  (40 names: hara, narangi, gulabi, peela, aasmani ...) or "#rrggbb"; the six old names keep their looks; a hex colour
+  gets its own three shades in the player. `film_almaari.problems` names a colour that is not one.
+- **Marks** (nishaan): sketch kind `icon`, 74 icons from Lucide (lucide-static 1.58.0, ISC; a subset in
+  `bie/brain/almaari/icons.json`, plain shapes only), by name or a Hinglish one (sahi, galat, ghadi, bulb, aag, bijli);
+  sketch kind `ring` round a thing.
+- **Formulas**: sketch kind `formula`, TeX with mhchem (`\ce{2H2O -> O2 + 4H+ + 4e-}`), drawn while the film is built by
+  MathJax (mathjax-full 3.2.2, Apache-2.0, installed by npm on the building machine like three.js; the film stage's
+  tools check installs it) into a self-contained SVG; a formula MathJax cannot read is a build problem, not a picture.
+- **Hand-drawn lines**: `hand: true` on a line, an arrow, a measure, steps, a ring or a cloud, drawn by rough.js
+  (4.6.6, MIT, vendored as `bie/brain/almaari/rough.min.js`), which goes into a page only when its film draws one.
+- Every library is pinned with its licence, source and sha256 in `bie/brain/almaari/LICENCES.json` (MIT and ISC texts
+  beside them); the director's instructions, the skill and `tools.md` name the new options.
+Measured: a catalogue film of the five kinds (Claude's demo, not BIE output) built with `tools/film_build.py` and
+played whole by `tools/film_watch.py` with 0 screen problems: green and pink lines, a hand-drawn arrow and ring, eight
+coloured marks, two formulas, pink moving dots, a green big word and coloured beads; its page is 1.3 MB with rough.js
+in it. 774 tests pass in the suites that touch the film form, the player and the cupboard. IMPLEMENTED; INTEGRATED when a real film uses them. The
+brain test on 11.6.3c runs on the tools as they were (`f117f11e`), so this does not touch it.
+
 ## Any brain at the same level: the VM Claude and Codex brought up to the chat Claude for the film (3 December 2026, branch `film-parity`)
 
 Navin, 3 December 2026, 10:24: "golden namuna aa gaya hai ... abhi tum jahan khade ho claude vm ko aur chatgpt vm ko bhi
