@@ -60,6 +60,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -1276,8 +1277,101 @@ def games(args, client, model, pages, out: Path, summary: dict):
                    status="ok" if rows and len(stages) == len(rows) else ("needs_fix" if stages else "failed"))
 
 
+def film_pictures(source: str, film: dict, width: int = 1200) -> dict:
+    """{shot id: picture data URI} of a film made by the new film stage: ``pictures.json``'s shots name a picture (or a
+    grid's frame) published as ``pictures/<name>.jpg``."""
+    shots = ((maybe_json(source, "pictures.json") or {}).get("shots") or {}) if source else {}
+    out = {}
+    for shot in film.get("shots") or []:
+        name = shots.get(shot.get("id"))
+        if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", name):
+            continue
+        try:
+            out[shot["id"]] = image_uri(read_bytes(source, f"pictures/{name.removesuffix('.png')}.jpg"), width)
+        except Exception:
+            continue
+    return out
+
+
+def script_points(script: dict, question: dict) -> list:
+    """The script's own points of a film that teaches no book item (11.6.3a: the old belief, Mitchell's story, H⁺,
+    diffusion and the dam prepare the heading, and the book's lines come in its later parts): each with its kind, what
+    it adds, the usual confusion and its words, so the notes still have points to cover."""
+    ids = list(dict.fromkeys(x.get("point") for x in question.get("teacher_lines") or [] if x.get("point")))
+    by_id = {p.get("id"): p for part in script.get("parts") or [] for p in part.get("points") or [] if isinstance(p, dict)}
+    out = []
+    for i in ids:
+        p = by_id.get(i)
+        if not p:
+            continue
+        text = (p.get("outside_book") or p.get("screen") or "").strip()
+        if (p.get("watch_out") or "").strip():
+            text += f" Galatfahmi: {p['watch_out'].strip()}"
+        words = "; ".join(f"{t.get('term')} = {t.get('meaning')}" for t in p.get("terms") or [] if t.get("term"))
+        if words:
+            text += f" Shabd: {words}"
+        out.append({"kind": p.get("kind") or "explain", "point": text[:700], "script_point": i})
+    return out
+
+
+def heading_book(args, client, model, out: Path, summary: dict):
+    """The Living Book of headings made by the new film stage (Navin, 3 December 2026: "golden namune ke notes living book
+    wale notes kaise honge banake dikha do"). The question is read from the chapter run's script the way the film stage
+    reads it, the book's text from the chapter map, and the film (its lines, its pinned picture, its takeaways) from
+    ``--film-from``: a film stage run's folder or the golden film's (film.json, pictures.json, pictures/)."""
+    from bie.brain import studio_book, studio_script
+    base = args.chapter_map or args.from_run
+    chapter = read_json(base, "chapter_map.json")
+    naksha = maybe_json(base, "naksha.json")
+    script = read_json(args.from_run, "script.json")
+    wanted = [v.strip() for v in (args.videos or "").split(",") if v.strip()]
+    plan = studio_script.film_questions(script, chapter, naksha, wanted=wanted or None)
+    film = (maybe_json(args.film_from, "film.json") or {}) if args.film_from else {}
+    images = film_pictures(args.film_from, film) if film else {}
+    items = chapter.get("items") or {}
+    (out / "book").mkdir(exist_ok=True)
+    sections, rows, usage, pillars = [], [], {"input_tokens": 0, "output_tokens": 0}, {}
+    for q in plan["questions"]:
+        q = dict(q, course=args.course or "")
+        heading = q.get("heading") or {}
+        pillars.setdefault(q.get("pillar"), {"id": q.get("pillar"), "title": " ".join(
+            x for x in (heading.get("section"), heading.get("title")) if x), "line": ""})
+        taught = [p.get("item_id") for p in q.get("points") or [] if p.get("item_id") in items]
+        q["source_text"] = "\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught)
+        if not q.get("points"):
+            q["points"] = script_points(script, q)
+        q["film_text"] = "\n".join(s.get("roman", "") for shot in film.get("shots") or [] for s in shot.get("sentences") or []) \
+            or "\n".join(x.get("roman", "") for x in q.get("teacher_lines") or [])
+        record = studio_book.write(client, model, q, course=args.course, language=args.language,
+                                   chapter=plan.get("chapter_title", ""), max_rounds=args.max_rounds)
+        for key in usage:
+            usage[key] += record["usage"].get(key, 0)
+        (out / "book" / f"{q['id']}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        notes = record.get("notes") if isinstance(record.get("notes"), dict) else None
+        if notes:
+            sections.append({"qid": q["id"], "notes": notes, "figures": studio_book.film_figures(film, images),
+                             "film_link": "", "game_link": ""})
+        rows.append({"qid": q["id"], "question": q.get("question"), "cards": len((notes or {}).get("cards") or []),
+                     "picture": bool(images), "maker_rounds": len(record["rounds"]), "problems": record["problems"]})
+    plan = dict(plan, pillars=list(pillars.values()), big_question="")
+    (out / "questions.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    data = studio_book.player_data(sections, plan=plan, tint=studio.subject_tint(args.course))
+    (out / "BOOK.html").write_text(studio_book.html(data, BOOK_PLAYER.read_text(encoding="utf-8")), encoding="utf-8")
+    lines = ["# Living Book", "", f"{len(sections)} / {len(rows)} headings ke notes bane (BOOK.html).", ""]
+    for row in rows:
+        lines.append(f"- **{row['qid']}** {row['question']} · {row['cards']} cards" + (" · film ki tasveer" if row["picture"] else "")
+                     + (f" · kamiyan: {len(row['problems'])}" if row["problems"] else ""))
+    (out / "BOOK.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    clean = sum(1 for r in rows if not r["problems"])
+    summary.update(book=rows, sections=len(sections), usage=usage, model=model, film_from=args.film_from or "",
+                   status="ok" if rows and clean == len(rows) else ("needs_fix" if sections else "failed"))
+
+
 def book(args, client, model, pages, out: Path, summary: dict):
     from bie.brain import studio_book
+    if getattr(args, "film_from", "") or (maybe_json(args.from_run, "questions.json") is None
+                                          and maybe_json(args.from_run, "script.json") is not None):
+        return heading_book(args, client, model, out, summary)
     plan = read_json(args.from_run, "questions.json")
     if pages:
         plan = studio.with_unit_overview(plan, pages)
@@ -1548,6 +1642,8 @@ def main(argv=None):
                         "colour line and, per film id, a note for each line number")
     parser.add_argument("--review", action="store_true", help="films: every line's frames on one review page "
                         "(bie/brain/film_review.py, where Playwright's Chromium is installed)")
+    parser.add_argument("--film-from", default="", help="book: the film of the heading in --videos, made by the new film "
+                        "stage (a film run's folder or https URL with film.json, pictures.json and pictures/)")
     parser.add_argument("--voice-from", default="", help="free: a films run (folder or https URL) whose films/<id>.html "
                         "speaks the same lines; its voice and seconds are used")
     parser.add_argument("--out", required=True)

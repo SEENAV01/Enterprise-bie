@@ -116,20 +116,29 @@ def write(client, model: str, question: dict, *, course: str = "", language: str
 
 
 def film_figures(film: dict, images: dict) -> dict:
-    """From the question's film: the first photo with its pins (at most 6), the first diagram, and the takeaway lines."""
-    photo, diagram = None, None
+    """From the question's film: its picture with pins (at most 6), the first diagram, and the takeaway lines. The
+    picture is the first photo or cutaway that has pins on its own drawing (the new film stage's cutaways, 3 December
+    2026), else the first photo; a word card or a speech bubble is not a pin on the drawing."""
+    photo, diagram, plain = None, None, None
     for shot in film.get("shots") or []:
         visual = shot.get("visual") or {}
-        if visual.get("type") == "photo" and photo is None and images.get(shot.get("id")):
+        if visual.get("type") in ("photo", "cutaway") and photo is None and images.get(shot.get("id")):
             pins, seen = [], set()
             for sentence in shot.get("sentences") or []:
                 for pin in sentence.get("pins") or []:
+                    if pin.get("card") or pin.get("bubble"):
+                        continue
                     if pin.get("label") not in seen and len(pins) < 6:
                         seen.add(pin.get("label"))
                         pins.append({"t": pin.get("label"), "x": pin.get("x"), "y": pin.get("y")})
-            photo = {"img": images[shot.get("id")], "pins": pins, "caption": shot.get("key", "")}
+            found = {"img": images[shot.get("id")], "pins": pins, "caption": shot.get("key", "")}
+            if pins:
+                photo = found
+            elif plain is None and visual.get("type") == "photo":
+                plain = found
         if visual.get("type") == "diagram" and diagram is None and visual.get("svg"):
             diagram = {"svg": visual["svg"], "caption": shot.get("key", "")}
+    photo = photo or plain
     keys = [s.get("key") for s in film.get("shots") or [] if s.get("key")]
     return {"photo": photo, "diagram": diagram, "keys": keys}
 
