@@ -577,14 +577,22 @@ class CodexBrain(unittest.TestCase):
                                            "sentences": [{"roman": r} for r in lines]}]}
                         pictures = {"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}], "shots": {"S1": "lab-1"}}
                         body = (f"<<<FILE plan.md>>>\nthe story\n<<<END>>>\n<<<FILE film.json>>>\n{json.dumps(film)}\n"
-                                f"<<<END>>>\n<<<FILE pictures.json>>>\n{json.dumps(pictures)}\n<<<END>>>\nplanned")
+                                f"<<<END>>>\n<<<FILE pictures.json>>>\n{json.dumps(pictures)}\n<<<END>>>\n"
+                                "<<<FILE english.json>>>\n{}\n<<<END>>>\nplanned")
                     elif "Step 2 of 3" in text:
                         self.assertIn("<file path=\"{work}/pictures-report.json\">", text)
-                        body = ('<<<FILE flips.json>>>\n{"lines": {"S1|0": ["lab-1.png", "lab-2.png"]}}\n<<<END>>>\n'
-                                '<<<FILE placed.json>>>\n{}\n<<<END>>>\nplaced')
+                        if len(messages) == 2:                  # the first answer in words only (job cx3)
+                            body = "Revised points: PQ (43,47). film_check awaits BIE execution."
+                        else:
+                            self.assertIn("film.json: not sent", messages[-1]["content"])
+                            film_now = (work / "film.json").read_text()
+                            body = ('<<<FILE flips.json>>>\n{"lines": {"S1|0": ["lab-1.png", "lab-2.png"]}}\n<<<END>>>\n'
+                                    f'<<<FILE film.json>>>\n{film_now}\n<<<END>>>\nplaced')
                     else:
                         self.assertIn("Step 3 of 3", text)
-                        body = "<<<FILE review.md>>>\nline 1: fine\n<<<END>>>\n<<<FILE YAADEIN_NEW.md>>>\nlearned\n<<<END>>>"
+                        film_now = (work / "film.json").read_text()
+                        body = ("<<<FILE review.md>>>\nline 1: fine\n<<<END>>>\n<<<FILE YAADEIN_NEW.md>>>\nlearned\n<<<END>>>\n"
+                                f"<<<FILE film.json>>>\n{film_now}\n<<<END>>>")
                     return {"content": body, "usage": {"input_tokens": 100, "output_tokens": 20}}
             brain = Brain()
             brain.assertIn, brain.assertTrue = self.assertIn, self.assertTrue
@@ -625,7 +633,7 @@ class CodexBrain(unittest.TestCase):
                                       language="Hinglish", brain="codex")
             venv = tmp / "venv" / "bin"
             venv.mkdir(parents=True)
-            found = [["lines: line 1: the form says 'x' where the script says 'y'"], [], [], []]
+            found = [["lines: line 1: the form says 'x' where the script says 'y'"], [], [], [], []]
             with mock.patch.object(film_brain, "findings", side_effect=found):
                 summary = vm_claude_film.run_film(args, run=fake_run, image_run=fake_draw, build=fake_build,
                                                   watch=fake_watch, python=str(venv / "python"),
@@ -634,14 +642,40 @@ class CodexBrain(unittest.TestCase):
             self.assertEqual(summary["brain"], "codex")
             self.assertTrue(summary["maker"].startswith("codex"))
             # plan twice (the findings round sends its answer and the findings back), then place, then review
-            self.assertEqual([a[0] for a in asked], ["1 of 3", "1 of 3", "2 of 3", "3 of 3"])
-            self.assertEqual([a[1] for a in asked], [2, 4, 2, 2])
+            self.assertEqual([a[0] for a in asked], ["1 of 3", "1 of 3", "2 of 3", "2 of 3", "3 of 3"])
+            self.assertEqual([a[1] for a in asked], [2, 4, 2, 4, 2])
             self.assertEqual(asked[0][2], 15)                                # the golden's pictures, to see its look
             self.assertEqual(asked[2][2], 4)                                 # the grid's four frames, ruled
-            self.assertEqual(asked[3][2], 1)                                 # the frames on one sheet
+            self.assertEqual(asked[4][2], 1)                                 # the frames on one sheet
             self.assertEqual([(s["step"], s["round"]) for s in summary["steps"]],
-                             [("plan", 1), ("plan", 2), ("place", 1), ("review", 1)])
-            self.assertEqual(summary["usage"], {"input_tokens": 400, "output_tokens": 80})
+                             [("plan", 1), ("plan", 2), ("place", 1), ("place", 2), ("review", 1)])
+            self.assertEqual(summary["usage"], {"input_tokens": 500, "output_tokens": 100})
             self.assertEqual(summary["status"], "ok")
             for name in ("plan.md", "film.json", "flips.json", "review.md", "YAADEIN_NEW.md", "film.mp4", "film.html"):
                 self.assertTrue((out / name).exists(), name)
+
+
+class CodexSteps(unittest.TestCase):
+    """Job cx3 (3 December 2026): Codex answered the placement and the review in words and sent no file."""
+
+    def test_a_step_must_send_its_files_and_placed_only_with_parts(self):
+        import film_brain
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "film.json").write_text(json.dumps({"shots": [{"id": "S1", "visual": {"type": "cutaway"}}]}))
+            self.assertEqual(film_brain.needs("place", work), ("film.json",))
+            (work / "film.json").write_text(json.dumps({"shots": [{"id": "S1", "visual": {"parts": [{"id": "pq"}]}}]}))
+            self.assertEqual(film_brain.needs("place", work), ("film.json", "placed.json"))
+            found = film_brain.missing("review", work, {"film.json"})
+            self.assertEqual(len(found), 1)
+            self.assertIn("review.md: not sent", found[0])
+            self.assertEqual(film_brain.missing("review", work, {"film.json", "review.md"}), [])
+
+    def test_redo_is_a_resumed_film_jobs_field(self):
+        good = job(maker="codex", resume_from="https://example.org/run", redo="place,review")
+        cmd = codex_vm.argv(codex_vm.validate(good), Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[cmd.index("--redo") + 1], "place,review")
+        for bad in (job(redo="place"), job(resume_from="https://example.org/run", redo="place; rm"),
+                    {**job(), "section": "studio", "stage": "script", "resume_from": "https://x.org/r", "redo": "place"}):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)

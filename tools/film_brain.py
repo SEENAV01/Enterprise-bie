@@ -47,6 +47,11 @@ STEP_FILES = {               # what each step reads from the work folder and wha
                ("review.md", "film.json", "placed.json", "flips.json", "YAADEIN_NEW.md")),
 }
 REPORT_KEYS = ("problems", "dream_problems", "missing", "cuts", "minutes", "parts", "pairs")
+# what a step must send at least once, whatever film_check says (job cx3, 3 December 2026: Codex answered the placement
+# and the review in words, "film_check awaits BIE execution", and sent no file; the film was built with no part cut and
+# no review). placed.json only when the form has parts to cut.
+NEEDS = {"plan": ("plan.md", "film.json", "pictures.json", "english.json"), "place": ("film.json", "placed.json"),
+         "place again": ("film.json", "placed.json"), "review": ("review.md", "film.json")}
 WORK = """You are the planner and director of this film. BIE runs you through Codex with no shell and no files: every file
 the step below names is in this message (inside <work-files>, each between <file> tags; "{work}" is this film's work
 folder), the skill and BIE's form are in BIE's instructions above, and the pictures or frames the step asks you to look
@@ -180,6 +185,27 @@ def take_files(reply: str, work: Path, allowed) -> tuple:
         (work / name).write_text(body.strip() + "\n", encoding="utf-8")
         written.append(name)
     return written, problems
+
+
+def needs(name: str, work: Path) -> tuple:
+    """The files step ``name`` must send: placed.json only when film.json lists parts to cut."""
+    want = NEEDS.get(name, ())
+    if "placed.json" in want:
+        try:
+            film = json.loads((work / "film.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            film = {}
+        if not any((sh.get("visual") or {}).get("parts") for sh in film.get("shots") or []):
+            want = tuple(w for w in want if w != "placed.json")
+    return want
+
+
+def missing(name: str, work: Path, sent) -> list:
+    """Findings for the files this step has not sent yet."""
+    out = [f"{f}: not sent; this step must send it whole in a <<<FILE {f}>>> block. BIE writes only what is inside "
+           "such blocks, and runs film_check and the build itself after your reply; points or fixes written as prose "
+           "are lost" for f in needs(name, work) if f not in sent]
+    return out
 
 
 def findings(work: Path) -> list:
