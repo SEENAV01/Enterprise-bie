@@ -53,20 +53,6 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
-## Looking at a film without playing it (3 December 2026, branch `film-look`)
-
-Navin, 19:04: "html par 2 se 3 minute mein yeh jaanch ho jaaye to maja aa jaaye"; 19:33: "scene planner ko pata hai kis
-frame par cheej hilni hai to seedha wahan pahuncho na yaar ... jaanch ka kaam ke liye video chalane ki jarurat hi na
-pade". The film stage played each film in a browser at its real speed and recorded it, twice (film A of 11.6.3c: 7.5
-minutes a watch and 2.4 for the frames, 17.5 of its 78 minutes). `tools/film_look.py` (IMPLEMENTED) runs the page on its
-own clock instead (Playwright's clock, paused and moved in 0.1 s jumps; each voice clip a wait of its own length; CSS
-animations set to the same film time), keeps a frame every half second and runs the screen checks at every step. On film
-A again (cf3r) here: 2.5 minutes, 601 frames, the frames side by side with the recording's the same, and the same screen
-problems (more often seen, at ten checks a second). The film stage uses it for both looks; the MP4 is made only when a
-job asks (`mp4: true`), the film being its HTML page (16:33: "karna pada to mai khud convert kar lunga"); a run's status
-is ok on its film.html. Limit: the eased follow of a pushed part and the light's glow move at ten steps a second instead
-of sixty. Tests: `tests/test_film_look.py`.
-
 ## The brain test on 11.6.3c: Navin's verdict, and A's gaps moved into BIE (3 December 2026, branch `film-seekh-ab`)
 
 Three films of 11.6.3c from the same script, skill, golden pictures and hands, shown to Navin blind: A = the VM Claude
@@ -85,6 +71,20 @@ will repeat, without counting them as problems (and the Codex brain does not tre
 on the thing itself and big; arrows for directions and routes; name where a trip goes; keep above the subtitle; a picture
 holds what the lines point at; look for causes in the review; and the VM Claude's own cf3 lessons in `yaadein.md`. Next:
 job cf3r, the VM Claude reviews film A again with this skill (resume from cf3, redo review), to show A improved by BIE.
+
+## Looking at a film without playing it (3 December 2026, branch `film-look`)
+
+Navin, 19:04: "html par 2 se 3 minute mein yeh jaanch ho jaaye to maja aa jaaye"; 19:33: "scene planner ko pata hai kis
+frame par cheej hilni hai to seedha wahan pahuncho na yaar ... jaanch ka kaam ke liye video chalane ki jarurat hi na
+pade". The film stage played each film in a browser at its real speed and recorded it, twice (film A of 11.6.3c: 7.5
+minutes a watch and 2.4 for the frames, 17.5 of its 78 minutes). `tools/film_look.py` (IMPLEMENTED) runs the page on its
+own clock instead (Playwright's clock, paused and moved in 0.1 s jumps; each voice clip a wait of its own length; CSS
+animations set to the same film time), keeps a frame every half second and runs the screen checks at every step. On film
+A again (cf3r) here: 2.5 minutes, 601 frames, the frames side by side with the recording's the same, and the same screen
+problems (more often seen, at ten checks a second). The film stage uses it for both looks; the MP4 is made only when a
+job asks (`mp4: true`), the film being its HTML page (16:33: "karna pada to mai khud convert kar lunga"); a run's status
+is ok on its film.html. Limit: the eased follow of a pushed part and the light's glow move at ten steps a second instead
+of sixty. Tests: `tests/test_film_look.py`.
 
 ## Codex's film of 11.6.3c lost its placement and review, and the fix (3 December 2026, branch `codex-steps`)
 
