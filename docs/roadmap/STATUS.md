@@ -70,6 +70,10 @@ chat Claude had and the two VM brains did not, and what changed:
   `bie/brain/namuna_film/11.6.3a/pictures/` (1280 px JPEG, 2.1 MB; held back for 11.6.3a as the folder is). The skill
   says a model on the story's bench may keep the museum look; `film_check`'s toy check now lets such a prompt pass.
 - **Points read off a ruler.** Every drawn picture gets a copy with a percent ruler (`pictures/ruled/`), for both brains.
+- **A check that refused what Navin passed.** `studio_film`'s "name every molecule as it meets" did not hear "paani" as
+  H₂O or "Pᵢ" as Pi (the golden's line 2 says "electron paani se chal kar" with water splitting). In 11.6.3c's lines 8,
+  10 and 23 it would push any maker to take water out of water splitting; `SAID_AS` and `ᵢ` in `PLAIN` fix it, with a
+  test. Found by Claude's own plan of 11.6.3c before the VM runs started, so all three brains get the same check.
 - **Codex as the film stage's brain** (rule W5). `tools/film_brain.py`: Codex runs read-only with no shell and no files
   (the lean call), so BIE puts the skill, every reference, NIYAM, the film form (schema and instructions) and the golden
   form in its message (about 280,000 characters), attaches the golden's pictures at the plan, the ruled pictures at the

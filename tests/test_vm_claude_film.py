@@ -132,6 +132,22 @@ class FilmCheck(unittest.TestCase):
         self.assertEqual(film_build.askew_spins(film, {"L": [{"id": "turbine", "img": part(100, 96)}]}), [])
         self.assertGreater(film_build.roundness(part(100, 96)), 0.9)
 
+    def test_a_line_that_says_paani_or_pi_names_water_and_phosphate(self):
+        # the brain test on 11.6.3c (3 December 2026): "do paani milkar ek poori O₂", "ADP + Pᵢ se ATP" were refused for
+        # not naming H2O and Pi, which pushes a maker to take water out of water splitting
+        from bie.brain import studio_film
+        q = {"teacher_lines": [{"roman": "Do paani milkar ek poori O₂ dete hain."},
+                               {"roman": "Paas mein ADP + Pᵢ se ATP banne ka teer hai."}], "script_lines": True}
+        film = {"shots": [{"id": "W", "visual": {"type": "cutaway"}, "sentences": [
+            {"roman": q["teacher_lines"][0]["roman"], "voice": "दो पानी मिलकर एक पूरी ओ टू देते हैं।",
+             "reacts": [{"inputs": [{"what": "H2O", "from": [20, 80]}], "at": [40, 70], "outputs": [{"what": "O2", "to": [40, 60]}]}]},
+            {"roman": q["teacher_lines"][1]["roman"], "voice": "पास में एडीपी और पी आई से एटीपी बनने का तीर है।",
+             "reacts": [{"inputs": [{"what": "ADP", "from": [20, 80]}, {"what": "Pi", "from": [30, 80]}], "at": [40, 70],
+                         "outputs": [{"what": "ATP", "to": [40, 60]}]}]}]}]}
+        found = [p for p in studio_film.problems(film, q) if "does not name it" in p]
+        self.assertEqual(found, [])
+        self.assertEqual(studio_film._plain("Pᵢ"), "Pi")
+
     def test_the_golden_films_hold_list_names_files_that_exist(self):
         hold = json.loads((ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "HOLD.json").read_text(encoding="utf-8"))
         for path in hold["paths"]:
