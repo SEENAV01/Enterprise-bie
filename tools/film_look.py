@@ -1,0 +1,177 @@
+"""Look at a BIE film without playing it (Navin, 3 December 2026, 19:33: "scene planner ko pata hai kis frame par cheej
+hilni hai to seedha wahan pahuncho na yaar dekhne ke liye ... jaanch ka kaam ke liye video chalane ki jarurat hi na pade";
+19:04: "html par 2 se 3 minute mein yeh jaanch ho jaaye to maja aa jaaye").
+
+``film_watch`` plays the film in a browser at its real speed and records it: about 7.5 minutes for a 5-minute film, twice
+in each film stage (film A of 11.6.3c: 17.5 of its 78 minutes). The film is a page that runs on its own clock, so this
+tool runs that clock itself instead (Playwright's clock: timers, animation frames and ``performance.now``), with the
+voice replaced by a wait of the voice's own length, and takes the screen every half second of film time. CSS animations
+and transitions are set to the same film time. The same screen checks run on every frame (text outside the frame or
+under the subtitle, a moving part gone see-through), and a frame that does not change for a long stretch is reported.
+
+Out: OUT_DIR/frames/<line>-<second>.jpg (the film stage's frames, named as ``vm_claude_film.frames_of`` names them) and
+OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still; and the problems), the same shape as the
+watcher's watch.json, so the review reads it the same way. No sound and no MP4: the MP4 is made only when one is wanted
+(``film_watch``).
+
+Usage: python tools/film_look.py FILM.html OUT_DIR [--every 0.5]
+"""
+from __future__ import annotations
+
+import argparse
+import io
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+VIEW = {"width": 1280, "height": 720}
+EVERY = 0.5                 # film seconds between frames (the film stage's frames are twice a second)
+STEP_MS = 100               # the clock jumps in steps this long (each step: due timers once, one animation frame), and
+                            # CSS animations are set to film time after each. Playing it frame by frame (run_for) costs
+                            # about the film's own length (0.75-1 s a film second: the player's work each frame); the
+                            # camera's moves and every timed tween land the same either way, only the eased follow of a
+                            # pushed part and the light's glow ease at 10 steps a second instead of 60
+STILL_S = 3.5               # as the watcher: a line still this long is reported
+MOVE_DIFF = 1.5             # mean grey change (0-255) between two frames that counts as movement
+
+# The voice: each clip waits its own length on the page's clock instead of playing (the line's `dur`), then the player
+# goes on exactly as after a spoken clip.
+SILENT_JS = """() => { const len = new Map();
+  F.shots.forEach(s => (s.sentences || []).forEach(t => { if (t.audio) len.set(t.audio, +t.dur || 3); }));
+  BIEVoice.play = (a, o) => { setTimeout(() => { o && o.done && o.done(); }, (len.get(a) || 3) * 1000); };
+  BIEVoice.prefetch = () => {}; window.__bieLookT0 = performance.now(); return len.size; }"""
+# CSS animations and transitions run on the browser's own time, not the page's clock: each is paused when first seen and
+# set to the film time since then
+ANIM_JS = """() => { const now = performance.now();
+  for (const a of document.getAnimations()) {
+    if (a.__bieT0 === undefined) { a.__bieT0 = now - (a.currentTime || 0); try { a.pause(); } catch (e) {} }
+    try { a.currentTime = Math.max(0, now - a.__bieT0); } catch (e) {} }
+  return document.getAnimations().length; }"""
+# one call a step: animations to film time, then the state and the screen checks
+STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
+  return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost,
+          under: (__UNDER__)()}; }"""
+
+
+def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0) -> dict:
+    """Run the film on its own clock and keep a frame every ``every`` film seconds, with the screen checks."""
+    from playwright.sync_api import sync_playwright
+    from PIL import Image, ImageChops, ImageStat
+    import film_watch
+    out = Path(out)
+    frames = out / "frames"
+    frames.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    rows, kept = [], []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        ctx = browser.new_context(viewport=VIEW)
+        tab = ctx.new_page()
+        tab.clock.install()
+        tab.goto(page.resolve().as_uri() + "#cinema")
+        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
+        tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
+        # from here the page's time moves only when this tool moves it
+        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
+        tab.evaluate(SILENT_JS)
+        tab.clock.run_for(500)
+        step_js = STEP_JS.replace("__UNDER__", film_watch.UNDER_JS)
+        tab.evaluate("() => window.BIEFilm.play()")
+        t0 = tab.evaluate("() => performance.now()")
+        film_t, next_shot = 0.0, 0.0
+        while film_t < limit_s:
+            tab.clock.fast_forward(STEP_MS)
+            row = tab.evaluate(step_js)
+            film_t = (row["t"] - t0) / 1000
+            row["film_t"] = round(film_t, 3)
+            rows.append(row)
+            if film_t + 1e-6 >= next_shot:
+                shot = tab.screenshot(type="jpeg", quality=85)
+                im = Image.open(io.BytesIO(shot)).convert("RGB")
+                kept.append((round(film_t, 2), row["shot"], row["k"], im))
+                next_shot += every
+            if not row["playing"] and film_t > 3:
+                break
+        events = tab.evaluate("() => window.BIEFilm.events")
+        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, sentences: (s.sentences || []).map(t => ({text: t.text || '', dur: +t.dur || 0}))}))")
+        ctx.close()
+        browser.close()
+    # lines: from the player's own line events, in film seconds
+    starts = []
+    for e in events:                                  # play() announces the first line twice
+        if e.get("kind") == "line" and e.get("t", 0) >= t0 - 1 and not (starts and (starts[-1]["shot"], starts[-1]["k"])
+                                                                          == (e.get("shot"), e.get("k"))):
+            starts.append(e)
+    sec = lambda t: (t - t0) / 1000
+    ends = [sec(starts[i + 1]["t"]) for i in range(len(starts) - 1)] + [film_t]
+    lines, problems = [], []
+    order = {}
+    for n, (e, end) in enumerate(zip(starts, ends), 1):
+        a = max(0.0, sec(e["t"]))
+        here = [r for r in rows if a <= r["film_t"] < end]
+        outside = sorted({x for r in here for x in r["outside"]})
+        under = sorted({x for r in here for x in r.get("under") or [] if x and x not in outside})
+        ghost = sorted({x for r in here for x in r["ghost"]})
+        shot = data[e["shot"]] if e.get("shot") is not None and e["shot"] < len(data) else {"id": "?", "sentences": []}
+        text = (shot["sentences"][e["k"]] if e["k"] < len(shot["sentences"]) else {}).get("text", "")
+        lines.append({"n": n, "shot": shot["id"], "k": e["k"], "start": round(a, 2), "end": round(end, 2), "text": text,
+                      "outside": outside, "under": under, "ghost": ghost})
+        order[n] = (a, end)
+    # frames, named <line>-<second>.jpg, and motion per line from the frames themselves
+    prev = None
+    still = {n: [0.0, 0.0] for n in order}            # (current still run, longest) per line
+    moving = {n: [0, 0] for n in order}
+    for t, _, _, im in kept:
+        n = next((k for k, (a, b) in order.items() if a <= t < b), None)
+        if n is None:
+            continue
+        im.resize((640, 360)).save(frames / f"{n:02d}-{t:06.1f}.jpg", quality=82)
+        small = im.convert("L").resize((160, 90))
+        if prev is not None:
+            diff = ImageStat.Stat(ImageChops.difference(small, prev)).mean[0]
+            moving[n][1] += 1
+            if diff >= MOVE_DIFF:
+                moving[n][0] += 1
+                still[n][0] = 0.0
+            else:
+                still[n][0] += every
+                still[n][1] = max(still[n][1], still[n][0])
+        prev = small
+    for line in lines:
+        n = line["n"]
+        line["moving"] = round(100 * moving[n][0] / max(1, moving[n][1]))
+        line["still"] = round(still[n][1], 1)
+        where = f"line {n} ({line['shot']})"
+        if line["outside"]:
+            problems.append(f"{where}: text outside the frame: {', '.join(line['outside'])}")
+        if line["under"]:
+            problems.append(f"{where}: text under the subtitle: {', '.join(line['under'])}")
+        if line["ghost"]:
+            problems.append(f"{where}: a moving part went see-through: {', '.join(line['ghost'])}")
+        if line["still"] >= STILL_S:
+            problems.append(f"{where}: the screen stays still for {line['still']} s")
+    report = {"how": "film_look: the page's own clock, no playing, no recording", "seconds": round(film_t, 2),
+              "lines": lines, "events": [dict(e, t=round(sec(e["t"]), 3)) for e in events if e.get("t", 0) >= t0],
+              "problems": problems, "frames": len(list(frames.glob("*.jpg"))),
+              "minutes": round((time.time() - started) / 60, 2)}
+    (out / "look.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("page")
+    ap.add_argument("out")
+    ap.add_argument("--every", type=float, default=EVERY)
+    args = ap.parse_args(argv)
+    report = look(Path(args.page), Path(args.out), every=args.every)
+    print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems")}, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

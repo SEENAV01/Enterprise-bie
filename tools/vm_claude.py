@@ -851,6 +851,7 @@ def main(argv=None) -> int:
     parser.add_argument("--resume-from", default="")         # stage film: a failed film run, its finished steps kept
     parser.add_argument("--brain", default="claude", choices=["claude", "codex"])   # stage film: who plans and directs
     parser.add_argument("--redo", default="")                # stage film with resume_from: finished steps done again
+    parser.add_argument("--mp4", action="store_true")         # stage film: also play and record the film as an MP4
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     if args.stage == "copy":

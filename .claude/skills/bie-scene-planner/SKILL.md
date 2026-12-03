@@ -186,9 +186,10 @@ beat in asides).
 - `python tools/film_build.py SPEC.json` builds the page (pictures, cut parts, voice, side voices, flip-books with
   every frame pair measured again, depth, English, report). Read `build-report.json`: problems, missing pictures,
   which pairs became cuts.
-- `python tools/film_watch.py PAGE OUT_DIR` plays it whole like a learner, checks the screen four times a second (text
-  outside the frame or under the subtitle, a part gone see-through, long still stretches) and makes the MP4 with its
-  sound.
+- `python tools/film_look.py PAGE OUT_DIR` looks at it whole without playing it: the page runs on its own clock, a frame
+  every half second goes to `frames/`, and the screen is checked on every step (text outside the frame or under the
+  subtitle, a part gone see-through, long still stretches); about half the film's length. `python tools/film_watch.py
+  PAGE OUT_DIR` plays and records it with its sound, only when an MP4 is wanted.
 - Look for causes, not only lines: a fault seen on many lines is BIE's behaviour or a habit of yours (film A's review
   found two such causes, a short move that repeats and the band under the subtitle, and fixed every line they touched;
   film B's review fixed lines one by one and kept both faults). Write the cause in `YAADEIN_NEW.md` too.
