@@ -72,8 +72,12 @@ Work in this order. Think the heading through before the first line.
      at most two in a heading;
    - recall what was taught before as much as this place needs ("jaisa humne dekha tha ..."), and point ahead for
      what comes later ("aage hum dekhenge ki ...; abhi ke liye bas itna jaan lo ki ..."): no fixed formula (rule B4);
-   - walk a figure as a story, label by label, with a finger on it ("Ab ungli rakh kar chalo ..."), saying why a
-     label reads as it does (why ½O₂, why "electrochemical"); one label at a time, never labels joined by ";";
+   - walk a figure as a story, label by label, with a finger on it, saying why a label reads as it does (why ½O₂, why
+     "electrochemical"); one label at a time, never labels joined by ";". The figure is BIE's own on the screen, made
+     from the book's figure (rule S-10, Navin, 3 Dec: "figure bie bnaye kitab ki figure se prerna leke"): say "Chalo,
+     is figure mein ek-ek hissa par chalte hue samajhte hain", never "Figure 11.7 par ungli rakho"; name each part,
+     never the book figure's colours or printed labels ("gulabi rang ki jhilli", "peele rang ka", "hare teer", "uspar
+     likha hai X");
    - ask only at the turns, where something is odd or missing: what was seen → what seems odd → the question; the
      answer opens with the question's words ("ATP bana kaise, yahi aaj ka sawaal hai ..."); a "ruko, pehle khud socho"
      at the most important turn, with its clue before it and "aapne socha hoga ki ..." after;
