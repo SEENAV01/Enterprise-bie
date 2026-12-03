@@ -1,0 +1,115 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-cf1r-claude-film-1163a-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ]
+ },
+ "held": [
+  "bie/brain/namuna_film/11.6.3a",
+  ".claude/skills/bie-scene-planner/references/vyakaran.md",
+  ".claude/skills/bie-scene-planner/references/plan-11.6.3a-v2.md",
+  ".claude/skills/bie-scene-planner/references/film-ki-raaye.md",
+  ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md"
+ ],
+ "pictures": {
+  "wanted": 13,
+  "made": 14,
+  "failed": [],
+  "taken_back": true
+ },
+ "first_build": {
+  "problems": [],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 4.4
+ },
+ "session_steps": 0,
+ "problems": [
+  "line 21 (H1): the screen stays still for 3.6 s",
+  "line 26 (H2): text outside the frame: membrane",
+  "line 30 (J): the screen stays still for 5.8 s",
+  "line 35 (K): the screen stays still for 4.2 s",
+  "line 38 (L): the screen stays still for 4.6 s",
+  "line 41 (L): text outside the frame: ooncha paani",
+  "line 42 (L): text outside the frame: neeche paani, ooncha paani"
+ ],
+ "film": "h11-6-3a",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "atom",
+   "chloroplast",
+   "dam",
+   "experiment-model",
+   "hall-1",
+   "hall-2",
+   "hall-3",
+   "hall-4",
+   "lab-1",
+   "lab-2",
+   "lab-3",
+   "lab-4",
+   "lab-model",
+   "membrane-model",
+   "mitchell-1",
+   "mitchell-2",
+   "mitchell-3",
+   "mitchell-4",
+   "nobel-1",
+   "nobel-2",
+   "nobel-3",
+   "nobel-4",
+   "room-1",
+   "room-2",
+   "room-3",
+   "room-4",
+   "slope-1",
+   "slope-2",
+   "slope-3",
+   "slope-4",
+   "slope-hands",
+   "slope",
+   "thylakoid"
+  ]
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 23.6
+}
