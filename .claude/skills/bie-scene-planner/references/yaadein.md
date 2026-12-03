@@ -140,3 +140,39 @@ recorded (the same chat did both).
   film carded on more than a quarter of its lines).
 - Learned: a skill that leaves out how the golden's pictures were asked for cannot reach the golden's look; match a film
   against the golden line by line before calling it close.
+
+## 3 December 2026 · the brain test on 11.6.3c: film A (VM Claude), B (chat Claude), C (Codex)
+
+- Same script, same skill, same golden pictures and ruled copies, same hands (Codex image_gen, BIE's build). Navin saw
+  the three blind. 17:12: "mera maanna hai A sabse achha hai"; B's way of showing was good ("hydrogen plus aur electron
+  ke minlne se orbit form mein h ka atom banna teer aur baaton ki sahi placements"); C "ne shuru ka diagram bilkul hi to
+  basic bna diya aujar hote huye bhi b ki tulna mein wo shi se cheejen place nhi kar paaya arrows icons and all".
+- Why C was weakest: Codex had no shell, so it never opened a picture or a frame itself and never ran a check itself;
+  it answered each step in one message, four rounds at most (its first plan had 62 findings; its first placement and
+  review came back as prose with no files; its review says "submitted edits, not verified fixes"). The VM Claude took
+  65, 14 and 125 turns for plan, place and review, looking and fixing again and again. Part of the gap is the setup,
+  part the brain; Codex stays the hands for pictures.
+- A against B, line by line (frames of both films side by side). A was better on: single trips at 60 % of the line
+  (B's electrons hopped two to four times and read as several); everything above the subtitle (B lost OXIDATION OF
+  WATER, the ATP made, the wedge's half, "Electron carrier", "Lumen", "Inner side"); terms that fly to their thing
+  (ELECTRON CARRIER to b6f, H CARRIER to PQ); the primary acceptor and reaction centre drawn in its picture and named
+  (B pinned "Primary acceptor" on empty stroma); the wrong idea of line 9 drawn from "dhyan" (B's came late and small);
+  the Z drawn over the carriers themselves (B: a separate small Z card); the boat crossing with its passenger (B's cut
+  failed: the boatman stood on the water, the boat stayed); the dam's mapping in full (Upar paani = lumen, Neeche paani
+  = stroma). B was better on: the H atom forming on PQ itself, close (A: under the floating word in an empty corner);
+  water breaking big in the close-up (A: tiny in the whole figure); arrows you can see (H⁺ towards ATP synthase, the
+  route not taken dashed and crossed in line 33, the next-steps line as one arrow branching into three labelled ones;
+  A: faint green trails, small "?" marks).
+- The deeper reason A won: its review looked for causes. It found two BIE behaviours (a short move repeats; the band
+  under the subtitle) and fixed every line they touched. My review of B fixed lines one at a time and kept both.
+- The VM Claude's own lessons from its review (its YAADEIN_NEW of cf3), kept here: a short move repeats until the line
+  ends; a carried move left the part's copy at home (no plate); the bottom ~12 % is under the subtitle; sketch items that
+  share one id are drawn as one joined line, so give each piece its own id when it must stand alone; a react's label
+  stays for the rest of the shot (leave it empty unless the shot ends there); chalk does not show on an ivory stroma; a
+  name within ~6 % of the edge runs off when the camera leans; a cut part takes its neighbour along (the boat took the
+  jetty and left its oar and shadow), so put outside points on the neighbour and inside points on all that travels; read
+  the drawn shape before planning a path (PQ's tail pointed at b6f, so a short trip down).
+- Changed in BIE (code, so no maker has to remember): a trip to a named place (`to`) goes once, slowed to fill its line;
+  a part that carries a molecule (`by`) gets its plate; `film_watch` names text under the subtitle; `film_check` notes
+  single trips that will repeat. The skill: show it on the thing, big; arrows for directions and routes; name where a
+  trip goes; above the subtitle; a picture holds what the lines point at; look for causes in the review.

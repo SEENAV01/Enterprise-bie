@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's verdict on it; Codex ka khula namuna, a film by the maker with no BIE film rules, stage `free`; the golden film of 11.6.3: Navin's screen plan reaches the director, word cards; Navin's decisions after Claude's demo: 29 November light and camera rules off, rule K1, the andar voice bug; film build part 4: the first real 11.6.3 film with every rule of parts 1 to 3, job p4, and its three fixes, then a fourth: a pin naming only the book's figure lights nothing; job p5 makes 11.6.3 again; Navin: his own voice, made to sound good, from the recording up) · 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 3 December 2026 (the brain test on 11.6.3c: Navin chose film A; A's gaps moved into BIE and the skill) · 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's verdict on it; Codex ka khula namuna, a film by the maker with no BIE film rules, stage `free`; the golden film of 11.6.3: Navin's screen plan reaches the director, word cards; Navin's decisions after Claude's demo: 29 November light and camera rules off, rule K1, the andar voice bug; film build part 4: the first real 11.6.3 film with every rule of parts 1 to 3, job p4, and its three fixes, then a fourth: a pin naming only the book's figure lights nothing; job p5 makes 11.6.3 again; Navin: his own voice, made to sound good, from the recording up) · 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -52,6 +52,25 @@ puppets, a model turning into a cartoon and 3D figurines were tried first and he
 Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 played whole: 3 lines, 0 screen
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
+
+## The brain test on 11.6.3c: Navin's verdict, and A's gaps moved into BIE (3 December 2026, branch `film-seekh-ab`)
+
+Three films of 11.6.3c from the same script, skill, golden pictures and hands, shown to Navin blind: A = the VM Claude
+(job cf3), B = the chat Claude, C = Codex (cx3 + cx3b). His verdict (17:12): "A sabse achha hai"; B's way of showing was
+good (the H atom forming in orbit, arrows and names in the right places); C's opening diagram was basic and its
+placement weaker than B's. 17:19: find A's gaps through B and make the VM Claude stronger. Claude matched A and B line by
+line (both forms, four frames a line side by side). A was better on single trips, everything above the subtitle, terms
+flying to their thing, the pictures holding what the lines point at, the boat and the dam; B on the H atom made on PQ,
+water breaking big, and visible arrows (H⁺ towards ATP synthase, the route not taken, the next-steps line as branching
+arrows). A won mainly because its review looked for causes (a short move repeats; the band under the subtitle).
+Changed (IMPLEMENTED, tests `tests/test_film_seekh_ab.py`): a single trip to a named place (`to`) goes once, slowed to
+60 % of its line, instead of repeating (`studio_film.held`; the golden film of 11.6.3a has no such trip and plays as
+before); a part that carries a molecule (`by`) gets its plate (`part_requests`); `film_watch` names text under the
+subtitle (on film B it found "aadha molecule?", "Patti", "Inner side", "Lumen"); `film_check` notes single trips that
+will repeat, without counting them as problems (and the Codex brain does not treat notes as findings). The skill: show it
+on the thing itself and big; arrows for directions and routes; name where a trip goes; keep above the subtitle; a picture
+holds what the lines point at; look for causes in the review; and the VM Claude's own cf3 lessons in `yaadein.md`. Next:
+job cf3r, the VM Claude reviews film A again with this skill (resume from cf3, redo review), to show A improved by BIE.
 
 ## Codex's film of 11.6.3c lost its placement and review, and the fix (3 December 2026, branch `codex-steps`)
 
