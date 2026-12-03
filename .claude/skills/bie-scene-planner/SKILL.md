@@ -28,9 +28,11 @@ it stood. You are an engine inside BIE: you fill BIE's own film form, BIE's code
 5. `references/yaadein.md`: this skill's running memory. Add to it after every film and every verdict.
 6. `docs/roadmap/NIYAM.md` (every rule with its state; a rule marked TAY is never asked again), `CLAUDE.md` and
    `docs/roadmap/STATUS.md`.
-7. `references/vyakaran.md`: the 18 kinds of line (recall, claim, question, wrong idea, story, a new term, an everyday
+7. `references/golden-prompts.md`: how each picture of the golden film was asked for (the look of the science, of an
+   analogy and of people, spinning parts face-on). Learn the asking, never copy a prompt.
+8. `references/vyakaran.md`: the 18 kinds of line (recall, claim, question, wrong idea, story, a new term, an everyday
    example, an analogy ...), each with what the screen does and its tool, from the golden film.
-8. **The golden film of 11.6.3a** (`bie/brain/namuna_film/11.6.3a/`, BIE's own folder of golden films; Navin, 2 December 2026, 20:37: "haan yeh sahi hai yeh
+9. **The golden film of 11.6.3a** (`bie/brain/namuna_film/11.6.3a/`, BIE's own folder of golden films; Navin, 2 December 2026, 20:37: "haan yeh sahi hai yeh
    golden namuna hai"): the form and the build spec of the whole heading, as the script writer has its gold standard.
    Learn the way from it, never copy its lines into another heading. **Never open it, or the golden line numbers in
    `vyakaran.md`, while you plan heading 11.6.3a itself** (a test against it): BIE holds it back there, and so do you.
