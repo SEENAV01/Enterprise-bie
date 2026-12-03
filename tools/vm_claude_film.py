@@ -36,6 +36,12 @@ for path in (str(ROOT), str(ROOT / "tools")):
         sys.path.insert(0, path)
 
 MAKER = "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen"
+# The same stage with Codex as the brain (Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar
+# le aao"): read-only, no shell, no files; the skill and the work files go in its message (tools/film_brain.py)
+CODEX_MAKER = ("codex (Codex on Navin's ChatGPT plan: read-only, no shell, no files; the bie-scene-planner skill in its "
+               "message, film_check run by BIE); pictures by Codex image_gen")
+CODEX_TIMEOUT = 3600.0
+BRAINS = ("claude", "codex")
 MAX_PICTURES = 20
 MAX_REDRAW = 4
 TWEEN_FRAMES = 6
@@ -70,7 +76,8 @@ PLACE = """Step 2 of 3. BIE drew your pictures into {work}/pictures/ (a grid spl
 {work}/pictures-report.json gives each grid's frame pairs: the whole-frame jump (FILM is clean below 7.5) and the face
 jump (clean below 25); a far pair plays as a cut unless you look at it closely and trust it. Pictures that could not be
 drawn are named there.
-Look at every picture (read the image files). Then, inside {work}:
+Each picture also has a copy with a percent ruler in {work}/pictures/ruled/<name>.jpg (lines every 10 %): read the points
+off it. Look at every picture (read the image files). Then, inside {work}:
 1. Put every point of film.json where the thing really is in its picture (percent of the picture): names, paths, the
    parts that move, bubbles at the speaker's mouth, marks.
 2. placed.json: {{"<shot id>": {{"parts": {{"<part id>": {{"inside": [[x, y], ...], "outside": [[x, y], ...], "box": [x0, y0,
@@ -411,15 +418,37 @@ def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
     return count
 
 
+def ruler(work: Path) -> None:
+    """Ruled copies of the drawn pictures for placing points (both brains); a failure only loses the copies."""
+    import film_brain
+    try:
+        film_brain.rule(work / "pictures")
+    except Exception:
+        pass
+
+
+def placing(work: Path, brain: str) -> list:
+    """The pictures a brain without files looks at while placing (Claude reads the files itself)."""
+    if brain == "claude":
+        return []
+    import film_brain
+    pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
+    return film_brain.ruled_images(work, pictures)
+
+
 def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_run=None, build=None, watch=None,
-             python: str | None = None, measure_pair=None) -> dict:
+             python: str | None = None, measure_pair=None, brain_client=None) -> dict:
     import vm_claude
     import vm_studio
     from bie.brain import studio_script
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     started = time.time()
-    summary = {"schema": "bie.studio-run/1", "section": "studio", "stage": "film", "status": "failed", "maker": MAKER,
+    brain = getattr(args, "brain", "") or "claude"
+    if brain not in BRAINS:
+        raise SystemExit(f"brain: one of {', '.join(BRAINS)}")
+    summary = {"schema": "bie.studio-run/1", "section": "studio", "stage": "film", "status": "failed",
+               "maker": MAKER if brain == "claude" else CODEX_MAKER, "brain": brain,
                "model": f"{vm_claude.MODEL}, effort {vm_claude.EFFORT}", "cost": {"total_inr": 0.0}, "error": None,
                "steps": []}
     work = out / "work"
@@ -457,15 +486,51 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         summary["held"] = [str(p.relative_to(ROOT)) for p in hold]
         hold_note = ("" if not hold else " The golden film of this heading and the files that describe it are held back "
                      "from you (a test): plan from the script.")
-        fill = dict(work=work, film=args.videos, title=(question.get("heading") or {}).get("title") or args.videos,
+        fill = dict(work=work if brain == "claude" else "{work}", film=args.videos, title=(question.get("heading") or {}).get("title") or args.videos,
                     n=len(question.get("teacher_lines") or []), course=args.course or "", language=args.language or "Hinglish",
                     python=sys.executable, max_pictures=MAX_PICTURES, max_redraw=MAX_REDRAW, hold=hold_note,
                     no3d=("" if not str(summary["tools"].get("three") or "missing").startswith("missing") else
                           " This machine cannot draw 3D scenes now: plan none (no visual.scene3d)."))
         session, usage = "", {"input_tokens": 0, "output_tokens": 0}
+        if brain == "codex":
+            import film_brain
+            from bie.model_gateway.live.codex_client import DEFAULT_MODEL, CodexExecClient
+            brain_client = brain_client or CodexExecClient(timeout=CODEX_TIMEOUT)
+            codex_model = getattr(args, "model", "") or DEFAULT_MODEL
+            summary["model"] = codex_model
+            codex_context = film_brain.context(hold)
 
-        def step(name: str, task: str):
+        def codex_step(name: str, task: str, images=()):
+            """One step with Codex: the skill and the work files in the message, its files written back, film_check's
+            findings sent until it finds nothing or the rounds end (as Claude runs film_check itself)."""
+            from bie.model_gateway.live.errors import ProviderError
+            writes = film_brain.STEP_FILES[name][1]
+            messages = [{"role": "system", "content": codex_context}, film_brain.step_message(name, task, work, images)]
+            for number in range(1, film_brain.ROUNDS + 1):
+                try:
+                    with timed(summary, f"codex: {name}"):
+                        reply = brain_client.chat(model=codex_model, messages=messages)
+                except ProviderError as exc:
+                    if exc.kind == "plan_limit":
+                        raise SystemExit(f"the maker stopped at the plan's limit in step {name}: {exc}") from None
+                    raise
+                got = reply.get("usage") or {}
+                for k in usage:
+                    usage[k] += int(got.get(k) or 0)
+                written, bad = film_brain.take_files(reply.get("content") or "", work, writes)
+                found = bad + film_brain.findings(work)
+                summary["steps"].append({"step": name, "round": number, "written": written, "found": len(found),
+                                         "reply": (reply.get("content") or "")[-300:], "usage": got})
+                if not found:
+                    break
+                messages += [{"role": "assistant", "content": reply.get("content") or ""},
+                             {"role": "user", "content": film_brain.FINDINGS.format(
+                                 round=number, rounds=film_brain.ROUNDS, found=film_brain.found_text(found))}]
+
+        def step(name: str, task: str, images=()):
             nonlocal session
+            if brain == "codex":
+                return codex_step(name, task, images)
             if not session and name != "plan":           # a run that goes on from an earlier one: a new session
                 task = AGAIN_FRESH.format(**fill) + task
             cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session, hold=hold)
@@ -485,8 +550,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
 
         if "plan" not in done:
-            step("plan", PLAN.format(**fill))
+            golden = [] if brain == "claude" else [(f"golden picture {p.stem} (the golden film's look; never reuse it)", p)
+                                                   for p in film_brain.golden_pictures(hold)]
+            step("plan", PLAN.format(**fill), golden)
             done.append("plan")
+        if not (work / "film.json").exists() or not (work / "pictures.json").exists():
+            raise SystemExit("the plan step wrote no film.json or pictures.json")
         pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
         if "pictures" not in done:
@@ -496,14 +565,16 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 pairs = measure(drawn["made"], work / "pictures", measure_pair, python)
             report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": pairs}
             (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+            ruler(work)
             summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
             done.append("pictures")
         else:
             report = json.loads((work / "pictures-report.json").read_text(encoding="utf-8"))
             summary["pictures"] = {"wanted": len(wanted), "made": len(report.get("made") or {}),
                                    "failed": report.get("failed") or [], "taken_back": True}
+            ruler(work)
         if "place" not in done:
-            step("place", PLACE.format(**fill))
+            step("place", PLACE.format(**fill), placing(work, brain))
             done.append("place")
         redraw = work / "redraw.json"
         if redraw.exists() and "place again" not in done:
@@ -516,7 +587,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 report["pairs"].update(measure(more["made"], work / "pictures", measure_pair, python))
                 (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
                 summary["pictures"]["redrawn"] = len(more["made"])
-                step("place again", AGAIN.format(**fill))
+                ruler(work)
+                step("place again", AGAIN.format(**fill), placing(work, brain))
             done.append("place again")
 
         def make(rounds: str):
@@ -556,7 +628,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             shutil.rmtree(work / "frames", ignore_errors=True)
             with timed(summary, "frames"):
                 summary["frames"] = frames_of(folder / "film.mp4", watched, work / "frames", run)
-            step("review", REVIEW.format(**fill))
+            looked = []
+            if brain == "codex":                 # a few big sheets, line by line, in place of every frame file
+                looked = [(f"frames sheet {p.stem}: every line's frames, labelled line and second", p)
+                          for p in film_brain.sheets(work / "frames", work / "sheets")]
+            step("review", REVIEW.format(**fill), looked)
             done.append("review")
             built, watched, folder = make("2")
         summary.update(session_steps=len(summary["steps"]))

@@ -849,6 +849,7 @@ def main(argv=None) -> int:
     parser.add_argument("--keep-from", default="")            # stage chapter: the run that holds them, when from_run does not
     parser.add_argument("--per-window", type=int, default=PER_WINDOW)
     parser.add_argument("--resume-from", default="")         # stage film: a failed film run, its finished steps kept
+    parser.add_argument("--brain", default="claude", choices=["claude", "codex"])   # stage film: who plans and directs
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     if args.stage == "copy":

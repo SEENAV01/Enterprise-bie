@@ -53,6 +53,34 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## Any brain at the same level: the VM Claude and Codex brought up to the chat Claude for the film (3 December 2026, branch `film-parity`)
+
+Navin, 3 December 2026, 10:24: "golden namuna aa gaya hai ... abhi tum jahan khade ho claude vm ko aur chatgpt vm ko bhi
+apne saman barabar le aao phir vm wala claude ek nayi heading par video banaye codex bhi banaye aur tum bhi banao ...
+bina meri aur kisi tippani ke". His card chose the heading: 11.6.3c (h11-6-3c, 45 lines, the proton gradient). What the
+chat Claude had and the two VM brains did not, and what changed:
+- **How the golden was made.** Only the chat knew it: about seven build-watch-fix rounds and Navin's 34 notes, the order
+  of work, one picture per subject. New reference `golden-kaise-bana.md` (held back for 11.6.3a itself).
+- **A line-by-line audit of the golden's 48 lines against the skill.** Every line's choice is in `vyakaran.md` (the 18
+  kinds) or `tippani-se-seekh.md` except five habits nobody had written down, now in the skill and the new reference:
+  one film `look` (the colour of every recurring thing, repeated in each prompt); the camera in on cutaways only
+  (16 lines, scale 1.05-1.3); something happening on 46 of 48 lines; molecules meeting where a line says a thing is
+  made (8 lines); a sound for what acts (hum with a spin, match, pump, chime on a proof).
+- **The golden's pictures.** Never in the repository; the VM brains had only its form. Its 15 pictures are now in
+  `bie/brain/namuna_film/11.6.3a/pictures/` (1280 px JPEG, 2.1 MB; held back for 11.6.3a as the folder is). The skill
+  says a model on the story's bench may keep the museum look; `film_check`'s toy check now lets such a prompt pass.
+- **Points read off a ruler.** Every drawn picture gets a copy with a percent ruler (`pictures/ruled/`), for both brains.
+- **Codex as the film stage's brain** (rule W5). `tools/film_brain.py`: Codex runs read-only with no shell and no files
+  (the lean call), so BIE puts the skill, every reference, NIYAM, the film form (schema and instructions) and the golden
+  form in its message (about 280,000 characters), attaches the golden's pictures at the plan, the ruled pictures at the
+  placement and the frames on contact sheets (one row a line) at the review, writes only the step's own files from its
+  reply (`<<<FILE name>>> ... <<<END>>>`, JSON checked) and runs `film_check` for it, up to four rounds a step. Job
+  `maker: codex` for `studio film` runs `tools/vm_claude.py film --brain codex`; no security change (no shell, nothing
+  written outside the work folder, the same read-only Codex call as the films stage).
+Measured: 711 tests pass in the 24 suites that touch the VM runner, the film stage and its checks (4 new for the Codex
+brain, the ruler and the sheets). Next: the VM Claude (cf3) and Codex (cx3) make 11.6.3c, then the chat Claude makes it
+here with the same steps and no notes; Navin sees the three films blind.
+
 ## Why the VM film of 11.6.3a fell short, and the fixes (3 December 2026, branch `skill-look-fixes`)
 
 Navin, 3 December 2026, 09:44, on the VM Claude's film of 11.6.3a (cf1r, rebuilt as cf1s): "golden namune ke aas paas bhi
