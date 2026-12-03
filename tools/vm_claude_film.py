@@ -255,6 +255,8 @@ def ensure_tools(python: str, run=subprocess.run) -> dict:
                 report["marker_error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
     report["parts_extras"] = vm_studio.ensure_parts_extras(python, run=lambda cmd, **kw: run(cmd, capture_output=True, **kw))
     report["three"] = ensure_three(vm_studio.env_root(python).parent / "film-tools", run)
+    from bie.brain import film_almaari                 # formulas in films (the film cupboard, 3 December 2026)
+    report["mathjax"] = film_almaari.ensure_mathjax(vm_studio.env_root(python).parent / "film-tools", run)
     for name, code in (("opencv", "import cv2; print(cv2.__version__)"),
                        ("torch", "import torch; print(torch.__version__)"),
                        ("browser", "from playwright.sync_api import sync_playwright as s; p=s().start(); "
@@ -375,7 +377,8 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
     return target
 
 
-def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str, question_file: Path, three: str = "") -> Path:
+def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str, question_file: Path, three: str = "",
+            mathjax: str = "") -> Path:
     """The build spec for ``tools/film_build.py`` from the maker's files."""
     names = {}
     for p in pictures.get("pictures") or []:
@@ -396,6 +399,8 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             "depth": [sid for sid in pictures.get("depth") or [] if sid in shots]}
     if three and not three.startswith("missing"):
         spec["three"] = three
+    if mathjax and not mathjax.startswith("missing"):
+        spec["mathjax"] = mathjax
     target = work / "spec.json"
     target.write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
     return target
@@ -605,7 +610,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 with timed(summary, f"in-between frames {rounds}"):
                     tween_pairs(flips, work / "pictures", work / "tween", python, run)
             spec = spec_of(work, film_now, pictures_now, flips, python=python, question_file=work / "question.json",
-                           three=str(summary["tools"].get("three") or ""))
+                           three=str(summary["tools"].get("three") or ""),
+                           mathjax=str(summary["tools"].get("mathjax") or ""))
             with timed(summary, f"build {rounds}"):
                 if build is None:
                     import film_build
