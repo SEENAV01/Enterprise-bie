@@ -64,6 +64,38 @@ class Serve(unittest.TestCase):
             self.assertIn(f"READ {refused}: BIE cannot give this file", text)
         self.assertNotIn("GEMINI_API_KEY", text)
 
+    def test_a_long_file_comes_in_parts_and_the_rest_is_asked_with_at(self):
+        # test 2 (job cx5, 3 December 2026): film A's form was 74,483 characters; Codex asked twice in words for the
+        # rest and got the first 60,000 again both times
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            body = "".join(f"{k:09d}\n" for k in range(13000))           # 130,000 characters
+            (work / "film.json").write_text(body)
+            first, _ = film_brain.serve(work, reads=["film.json"])
+            more = film_brain.asks(first)["reads"]                        # the cut line is itself a READ to copy
+            second, _ = film_brain.serve(work, reads=more)
+            last, _ = film_brain.serve(work, reads=["film.json @120000"])
+            past, _ = film_brain.serve(work, reads=["film.json @999999"])
+        cut = film_brain.MAX_READ
+        self.assertIn(f"cut by BIE at character {cut} of 130000", first)
+        self.assertEqual(more, [f"film.json @{cut}"])
+        self.assertIn(f'<file path="film.json" from="{cut}">\n{body[cut:cut + 30]}', second)
+        self.assertIn(f"@{2 * cut}>>>", second)
+        self.assertIn(body[-20:], last)
+        self.assertNotIn("cut by BIE", last)
+        self.assertIn('<file path="film.json" from="130000">', past)
+
+    def test_a_frame_asked_in_another_spelling_is_the_same_frame(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "frames").mkdir()
+            for name in ("25-0160.0.jpg", "25-0160.5.jpg", "26-0160.0.jpg"):
+                Image.new("RGB", (8, 8)).save(work / "frames" / name)
+            text, images = film_brain.serve(work, looks=["frames/25-160.0.jpg", "frames/25-160.5.jpg", "frames/25-161.jpg"])
+        self.assertEqual([p.name for _, p in images], ["25-0160.0.jpg", "25-0160.5.jpg"])
+        self.assertIn("LOOK frames/25-161.jpg: no such picture", text)
+
     def test_too_many_images_in_one_reply_wait_for_the_next(self):
         from PIL import Image
         with tempfile.TemporaryDirectory() as tmp:
