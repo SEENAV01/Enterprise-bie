@@ -56,7 +56,8 @@ at are attached in the order <bie-images> lists. Where the step says to write fi
 (the whole content)
 <<<END>>>
 
-and nothing else, except one short line after the last block. JSON files must be valid JSON. Where the step says to run
+and nothing else, except one short line after the last block. No ``` fences inside a block. JSON files must be valid
+JSON. Where the step says to run
 film_check, BIE runs it on what you send and replies with its findings; then send again only the files you change,
 each whole.
 
@@ -65,6 +66,7 @@ FINDINGS = """BIE wrote your files and ran film_check (round {round} of {rounds}
 {found}
 Fix them in the form and send again, whole, only the files you change."""
 BLOCK = re.compile(r"<<<FILE\s+([A-Za-z0-9_.-]+)\s*>>>\s*\n(.*?)\n?<<<END>>>", re.S)
+FENCE = re.compile(r"```[A-Za-z]*\n(.*?)\n?```", re.S)
 
 
 def file_block(path: str, text: str) -> str:
@@ -163,6 +165,9 @@ def take_files(reply: str, work: Path, allowed) -> tuple:
     """The reply's files written into ``work``: (names written, problems). Only the step's own names; JSON must parse."""
     written, problems = [], []
     for name, body in BLOCK.findall(reply or ""):
+        fenced = FENCE.fullmatch(body.strip())
+        if fenced:                                  # a block wrapped in ``` fences anyway
+            body = fenced.group(1)
         if name not in allowed:
             problems.append(f"{name}: this step does not write that file (it writes {', '.join(allowed)})")
             continue

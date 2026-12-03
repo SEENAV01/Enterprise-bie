@@ -522,6 +522,9 @@ class CodexBrain(unittest.TestCase):
             self.assertTrue(any(b.startswith("pictures.json: not valid JSON") for b in bad))
             self.assertTrue(any(b.startswith("placed.json: this step does not write") for b in bad))
             self.assertEqual(len(bad), 2)                                   # a name with a path never matches a block
+            fenced = "<<<FILE pictures.json>>>\n```json\n{\"pictures\": []}\n```\n<<<END>>>"
+            self.assertEqual(film_brain.take_files(fenced, work, ["pictures.json"]), (["pictures.json"], []))
+            self.assertEqual(json.loads((work / "pictures.json").read_text()), {"pictures": []})
 
     def test_ruled_pictures_and_frame_sheets(self):
         import film_brain
