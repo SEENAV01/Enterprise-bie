@@ -224,7 +224,8 @@ def build(spec_path: Path) -> dict:
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
     report = {"page": str(page_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
-              "problems": studio_film.problems(film, question), "dream_problems": studio_film.dream_problems(film),
+              "problems": studio_film.problems(film, question),
+              "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers),
               "missing": studio_film.missing_pictures(film, images), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
@@ -232,6 +233,46 @@ def build(spec_path: Path) -> dict:
               "page_mb": round(len(page) / 1e6, 1)}
     (out / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
+
+
+ROUND = 0.8      # a face-on wheel's cut outline is nearly round: the golden's turbine 0.94, CF1 0.88
+
+
+def roundness(img) -> float | None:
+    """How round a cut part's outline is: the ratio of its short to its long axis (1 for a circle), from the spread of
+    its opaque pixels; None when it cannot be read."""
+    import base64
+    import io
+    import numpy as np
+    from PIL import Image
+    try:
+        data = base64.b64decode(str(img).split(",", 1)[1]) if str(img).startswith("data:") else Path(img).read_bytes()
+        alpha = np.asarray(Image.open(io.BytesIO(data)).convert("RGBA"))[:, :, 3]
+    except Exception:
+        return None
+    ys, xs = np.nonzero(alpha > 128)
+    if len(xs) < 50:
+        return None
+    small, big = np.sort(np.linalg.eigvalsh(np.cov(np.vstack([xs, ys]).astype(float))))
+    return round(float(np.sqrt(small / big)), 2) if big > 0 else None
+
+
+def askew_spins(film: dict, layers: dict) -> list:
+    """A part that spins turns in the picture's plane, so it must be drawn face-on, its axle toward the camera: a wheel
+    drawn at an angle is an ellipse, and turning that ellipse is the wrong turn Navin saw in the VM film's dam
+    (3 December 2026: "baandh wali tasveer mein turbine ko galat tarike se ghumaya gaya hai")."""
+    out = []
+    for shot in film.get("shots") or []:
+        spinning = {a.get("part") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("do") == "spin"}
+        for layer in layers.get(shot.get("id")) or []:
+            if layer.get("id") not in spinning:
+                continue
+            ratio = roundness(layer.get("img"))
+            if ratio is not None and ratio < ROUND:
+                out.append(f"{shot.get('id')}: part {layer.get('id')} spins but is drawn at an angle (its outline is "
+                           f"{ratio} as wide as it is long): a turning part is drawn face-on, its axle toward the camera, "
+                           "or it turns wrongly; ask for it face-on, or let it not spin")
+    return out
 
 
 if __name__ == "__main__":

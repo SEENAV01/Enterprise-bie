@@ -22,6 +22,15 @@ if str(ROOT) not in sys.path:
 from bie.brain import studio_film  # noqa: E402
 
 PICTURE_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
+# Navin, 3 December 2026, on the VM film of 11.6.3a: "Yeh sab khilone jaise bane aisa kyu". Its pictures of proteins, a
+# membrane, an atom and a chloroplast were asked as "a museum science model ... simple clear shapes"; the golden asked
+# for "a photoreal structural-biology cutaway ... each protein in its true structural shape". The museum look stays for
+# an analogy or a story model (a dam, a lab bench).
+MOLECULAR = re.compile(r"(?i)\b(proteins?|photosystems?|atp synthase|cytochrome|ferredoxin|plastoquinone|plastocyanin|"
+                       r"lipid|bilayer|thylakoids?|enzymes?|ribosomes?|dna|rna|atoms?|molecules?|chloroplasts?|"
+                       r"mitochondri\w*|organelles?|nucleus|grana|stroma|lumen)\b")
+TOY_LOOK = re.compile(r"(?i)\b(museum|diorama|simple (clear )?shapes|toys?|miniatures?|plastic)\b")
+CARD_SHARE = 0.25       # the golden film of 11.6.3a puts a word card on 9 of its 48 lines; the VM film on 29
 
 
 def said_in_order(film: dict, question: dict) -> list:
@@ -58,6 +67,12 @@ def picture_problems(pictures: dict, film: dict) -> list:
         names.add(pid)
         if len(str(p.get("prompt") or "")) < 40:
             out.append(f"picture {pid}: its prompt is too short to draw from")
+        molecular, toy = MOLECULAR.search(str(p.get("prompt") or "")), TOY_LOOK.search(str(p.get("prompt") or ""))
+        if molecular and toy:
+            out.append(f"picture {pid}: it draws {molecular.group(0)!r} as {toy.group(0)!r}, which makes toys; draw "
+                       "molecules, membranes and organelles as a photoreal structural-biology cutaway, each part in its "
+                       "true structural shape and texture, from a three-quarter oblique view (keep the museum look for "
+                       "an analogy or a story model, such as a dam or a lab bench)")
         if p.get("grid"):
             names.update(f"{pid}-{k}" for k in (1, 2, 3, 4))
     shots = pictures.get("shots") if isinstance(pictures.get("shots"), dict) else {}
@@ -83,11 +98,23 @@ def picture_problems(pictures: dict, film: dict) -> list:
     return out
 
 
+def showing_problems(film: dict) -> list:
+    """Words on cards against things shown: the golden film of 11.6.3a puts a word card on 9 of its 48 lines and shows
+    the rest (a move, a sketch, a part acting, a bubble); the VM film put one on 29 (3 December 2026). A card is for a
+    name, a year or a new term."""
+    lines = [s for sh in film.get("shots") or [] for s in sh.get("sentences") or []]
+    carded = sum(1 for s in lines if any((p or {}).get("card") for p in s.get("pins") or []))
+    if lines and carded / len(lines) > CARD_SHARE:
+        return [f"word cards on {carded} of {len(lines)} lines (more than {round(CARD_SHARE * 100)} %): show a line's idea "
+                "in the picture (a move, a sketch, a part acting, a bubble) and keep cards for names, years and new terms"]
+    return []
+
+
 def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
     q = dict(question)
     q["chapter_terms"] = frozenset(q.get("chapter_terms") or [])
     out = {"problems": studio_film.problems(film, q), "dream_problems": studio_film.dream_problems(film),
-           "lines": said_in_order(film, question)}
+           "lines": said_in_order(film, question), "showing": showing_problems(film)}
     if pictures is not None:
         out["pictures"] = picture_problems(pictures, film)
     out["found"] = sum(len(v) for v in out.values() if isinstance(v, list))

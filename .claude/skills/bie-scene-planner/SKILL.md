@@ -60,7 +60,8 @@ The way is chosen by the line, not by the subject (Claude's answer of 2 December
 | The line is about | The way | What it looks like |
 |---|---|---|
 | people, an event, a place ("kaun, kab, kahan") | **Tareeka 1**: real-looking photo frames that change a little at a time, played through FILM's in-between frames | the lab, Mitchell, the hall, the Nobel stage |
-| a hidden process, how something works inside ("kaise hota hai") | **Tareeka 4**: a clean 3D-looking cutaway like a museum model, its parts cut out and moved by BIE (the dam's turbine turning, water flowing) | the dam, the membrane slab with ATP synthase |
+| a hidden process in an analogy or a story ("kaise hota hai" in everyday life) | **Tareeka 4**: a clean 3D-looking cutaway like a museum model, its parts cut out and moved by BIE (the dam's turbine turning, water flowing) | the dam, the lab-bench model |
+| molecules, membranes, organelles, a cell (the science itself) | **a structural-biology cutaway**: photoreal, each part in its true structural shape and texture, from a three-quarter oblique view, every carrier the lines name present; never a museum model or simple shapes (the VM film of 3 December made them toys) | the golden's thylakoid membrane, ATP synthase, PS II with water splitting |
 | numbers, years, a new term, a count | **motion graphics** on the picture: big moving words, cards, counts, beads, arrows, drawn sketches | 1945 → 1960 counting, CHEMIOSMOTIC breaking in two |
 | the inside of one part | a close-up picture, then back with every label kept | ATP synthase from the top |
 
@@ -105,8 +106,20 @@ Pictures come from Codex image jobs on the VM (ChatGPT plan, ₹0): a prompts fi
   `film_tween.face_jump` inside each face, below 25). The Nobel stage scored 3.5-6.3 and the doubting hall 4.9-5.7
   (clean); the lab that moved hands and bodies scored 8.3-23 and melted; the room's head turn scored only 4.8 for the
   whole frame but 46-59 in her face, and it melted (20:37). A head that turns needs closer frames.
-- **Models (Tareeka 4)**: "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft
-  light-grey studio background, simple clear shapes, even studio light", the thing cut open so its inside shows.
+- **Models (Tareeka 4), for an analogy or a story only**: "16:9 photoreal 3D cutaway render, like a museum science
+  diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light", the thing cut
+  open so its inside shows (the dam, the lab bench).
+- **Molecules, membranes, organelles**: never the museum words above. The golden's membrane was asked as "16:9 photoreal
+  structural-biology cutaway of one thylakoid membrane, seen from a three-quarter oblique angle slightly above, so the
+  top surface, the cut edge and the inside of the lipid bilayer are all visible ... a deep teal lipid bilayer with
+  visible lipid heads and tails ... Proteins in the membrane from left to right, each in its true structural shape and
+  its own colour" with every carrier at its place (PQ, cytochrome b6f, PC, PS I, Fd, FNR, ATP synthase). Navin, 3
+  December 2026, on the VM film's "museum model ... simple clear shapes" proteins: "Yeh sab khilone jaise bane aisa
+  kyu". `film_check` names a molecule asked in the museum look.
+- **A part that spins** (a turbine, a wheel, CF1 seen from the top) is drawn face-on, its axle toward the camera; ask
+  for it so ("a turbine with a clearly visible runner wheel, face-on"), and look at the picture: a wheel drawn at an
+  angle is an ellipse and turns wrongly ("baandh wali tasveer mein turbine ko galat tarike se ghumaya gaya hai"). BIE's
+  build names a spinning part whose outline is not round.
 - Every picture is made for this script (D8); an old picture brings its old faults (note 29).
 
 ### 6. Fill BIE's film form
@@ -116,7 +129,15 @@ The form is `studio_film`'s (read `bie/brain/studio_film.py`: `schema`, the dire
 sentence holds what happens on it: `pins` (names and word cards), `moves`, `reacts` (meetings of molecules), `acts`
 (cut parts: spin, shake, nod, swing, push), `effects`, `words` (big moving words), `sketch` / `unsketch` (drawings,
 bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on the shot `dive`, `aside`, `enter`,
-`visual` (type, image prompt, parts, steps, same_as). Time each thing on its word (`on`). Then
+`visual` (type, image prompt, parts, steps, same_as). Time each thing on its word (`on`).
+- **Show, do not card.** A word card is for a name, a year or a new term; the golden puts one on 9 of its 48 lines and
+  shows the rest (a move, a sketch, a part acting, a bubble, a voice). The VM film of 3 December put one on 29 and
+  Navin found it far from the golden. A refusal is shown on the thing itself (a still fan with a ✕ and "Dhakka nahi"),
+  an experiment as the experiment itself (thylakoids in acid at pH 4, then in pH 8 with ADP in the dark, ATP made), a
+  wrong idea acted and then broken. `film_check` names a film with cards on more than a quarter of its lines.
+- **A scent or a gas** is `haze` (a soft mist from its source), not `diffuse` grains: Navin, 2 December, on white
+  sparkles; the VM film of 3 December still showed sparkles because `haze` was missing from BIE's list (fixed).
+Then
 `studio_film.problems(film, question)` must be empty; fix your form, not the check, unless the check is wrong about
 something Navin passed (then change the check in BIE with a test and his words, as was done for a story told beat by
 beat in asides).
