@@ -80,6 +80,18 @@ played whole by `tools/film_watch.py` with 0 screen problems: green and pink lin
 coloured marks, two formulas, pink moving dots, a green big word and coloured beads; its page is 1.3 MB with rough.js
 in it. 774 tests pass in the suites that touch the film form, the player and the cupboard. IMPLEMENTED; INTEGRATED when a real film uses them. The
 brain test on 11.6.3c runs on the tools as they were (`f117f11e`), so this does not touch it.
+## BIE's own figure, never the book's (3 December 2026, branch `figure-rule`)
+
+Navin, 3 December 2026, 12:22, on 11.6.3c's first 25 lines, which read Figure 11.7 from the book ("figure par ungli
+rakho", "gulabi rang ki jhilli", "hare teer"): "video aur notes mein figure kitab ki nhi chipkegi ... yha hara rang aa
+gaya kal ko laal rang aa gaya to ... figure bie bnaye kitab ki figure se prerna leke samjhane ke liye aur bolo is figure
+mein hath rakhke chalte huye samjhate hai ... exact wording kya ho wo tum dekh lena". New rule S-10 in NIYAM (N5
+amended): the figure is BIE's own, made from the book's to explain it, in the film and the notes; the script walks "is
+figure", never the book's, and names parts, never the book figure's colours or printed labels. The writer's skill and
+Navin's words carry it, with the wording Claude chose; the scene planner says the film's figure is in its own look. The
+brain test on 11.6.3c runs on the script as it is (the same for all three brains); its figure lines are written again
+by BIE's writer after the test. Also: the brain rule added in PR #286 had taken the code W5, already used for the open
+question of real faces; it is W6.
 
 ## Any brain at the same level: the VM Claude and Codex brought up to the chat Claude for the film (3 December 2026, branch `film-parity`)
 
@@ -102,7 +114,7 @@ chat Claude had and the two VM brains did not, and what changed:
   H₂O or "Pᵢ" as Pi (the golden's line 2 says "electron paani se chal kar" with water splitting). In 11.6.3c's lines 8,
   10 and 23 it would push any maker to take water out of water splitting; `SAID_AS` and `ᵢ` in `PLAIN` fix it, with a
   test. Found by Claude's own plan of 11.6.3c before the VM runs started, so all three brains get the same check.
-- **Codex as the film stage's brain** (rule W5). `tools/film_brain.py`: Codex runs read-only with no shell and no files
+- **Codex as the film stage's brain** (rule W6). `tools/film_brain.py`: Codex runs read-only with no shell and no files
   (the lean call), so BIE puts the skill, every reference, NIYAM, the film form (schema and instructions) and the golden
   form in its message (about 280,000 characters), attaches the golden's pictures at the plan, the ruled pictures at the
   placement and the frames on contact sheets (one row a line) at the review, writes only the step's own files from its

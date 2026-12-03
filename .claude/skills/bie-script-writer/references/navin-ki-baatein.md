@@ -126,5 +126,17 @@ each entry says what it replaced. Sources: this repository's `docs/roadmap/STATU
 - **N4 exam se jod and N7 prayog ki kahani:** as the gold standard and the benchmarks do (S-8; k2's 11.2 tells the
   experiments as a detective's file). Navin: "yeh to script ke niyamo mein taya ho chuke the".
 
+## BIE's own figure (3 December 2026)
+
+- **S-10, 12:22, on 11.6.3c's figure lines ("Ab Figure 11.7 par ungli rakho", "gulabi rang ki ek band jhilli ... uspar
+  likha hai Thylakoid membrane", "peele rang ke Cytochrome B6f", "hare teer"):** "video aur notes mein figure kitab ki nhi
+  chipkegi aur yha hara rang aa gaya kal ko laal rang aa gaya to ... yeh bolna hi nahi hai ki kitab ki figure par hath
+  rakhte chalo, figure bie bnaye kitab ki figure se prerna leke samjhane ke liye aur bolo is figure mein hath rakhke
+  chalte huye samjhate hai, kuchh aisa, exact wording kya ho wo tum dekh lena". The wording Claude chose: open with
+  "Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain"; then each part by its name ("Beech mein yeh band
+  jhilli thylakoid membrane hai", "PQ se electron cytochrome b6f complex par pahunchta hai", "Lumen mein jagah-jagah H⁺
+  hain, aur teer unka aana-jaana dikhate hain"). The walk label by label stays as the gold standard does it; only the
+  book's figure, its colours and its printed labels leave the script.
+
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.

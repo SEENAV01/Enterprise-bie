@@ -127,6 +127,11 @@ Pictures come from Codex image jobs on the VM (ChatGPT plan, ₹0): a prompts fi
   angle is an ellipse and turns wrongly ("baandh wali tasveer mein turbine ko galat tarike se ghumaya gaya hai"). BIE's
   build names a spinning part whose outline is not round.
 - Every picture is made for this script (D8); an old picture brings its old faults (note 29).
+- **A figure the script walks** (a book figure read part by part) is BIE's own picture or drawing, made from the book's
+  figure to explain it, in this film's `look`; never the book's picture pasted, in the film or the notes (rule S-10,
+  Navin, 3 December 2026: "video aur notes mein figure kitab ki nhi chipkegi"). The book figure's colours do not bind
+  the film ("hara rang aa gaya kal ko laal rang aa gaya to"); an older script that still names them is matched for that
+  film and goes back to the writer.
 
 ### 6. Fill BIE's film form
 
@@ -194,7 +199,7 @@ the slope), and `depth` the photos that get the 2.5D camera; both are drawn and 
 after your work, BIE keeps that work (`made.json`) and the next run goes on from the first unfinished step.
 Every drawn picture has a copy with a percent ruler in `pictures/ruled/` (lines every 10 %): read points off it.
 
-The same stage runs with Codex as the brain (job `maker: codex`, rule W5): Codex has no shell and no files, so BIE puts
+The same stage runs with Codex as the brain (job `maker: codex`, rule W6): Codex has no shell and no files, so BIE puts
 this skill, every reference, NIYAM, the film form and the golden film in its message, attaches the pictures (ruled) or
 the frames (on contact sheets, line by line), writes the files it sends back as `<<<FILE name>>> ... <<<END>>>` and runs
 `film_check` for it, up to four rounds a step. The steps, the skill and the checks are the same for both brains.
