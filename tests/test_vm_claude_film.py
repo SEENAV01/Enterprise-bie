@@ -289,6 +289,8 @@ class AfterCf1(unittest.TestCase):
             for name in ("film.json", "pictures.json", "flips.json", "pictures-report.json", "pictures/lab-4.jpg"):
                 self.assertTrue((out / name).exists(), name)
             self.assertEqual(first["steps"][0]["split"]["cache_read_input_tokens"], 100)
+            for part in ("claude: plan", "codex: pictures", "claude: place"):      # every part of the run is timed
+                self.assertIn(part, first["times"])
             self.assertEqual(first["usage"]["input_tokens"], 2 * 103)
 
             tasks.clear()
@@ -368,6 +370,8 @@ class AfterCf1(unittest.TestCase):
             self.assertNotIn("claude", calls)
             self.assertEqual(len(builds), 1)
             self.assertEqual((tmp / "out" / "review.md").read_text(), "line 1: fixed")
+            self.assertEqual((tmp / "out" / "film.html").read_text(), "<html>")          # the film itself, not only its MP4
+            self.assertEqual(set(got["times"]), {"build 1", "watch 1", "mp4"})
             self.assertEqual((tmp / "out" / "YAADEIN_NEW.md").read_text(), "- a learning")
             self.assertEqual(got["status"], "ok")
 
