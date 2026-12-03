@@ -53,6 +53,24 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## Codex at the VM Claude's level: BIE serves its eyes and checks (3 December 2026, branch `codex-agent`)
+
+Navin, 19:04: "codex Wale faisle mein security oar meri haan hai tum use usi level par leke aao pehale dekenge scene plan
+kar sakta hai ya nhi agar nhi to ohir claude scene plan dega usko aur wo film bnayega". In the brain test Codex had one
+message a step and four film_check rounds, and never opened a picture or a frame or ran a check itself (the VM Claude
+took 65, 14 and 125 turns). Now each Codex step is an agent loop run by BIE (`film_brain.agent_step`, IMPLEMENTED, tests
+`tests/test_codex_agent.py`): Codex asks `<<<LOOK path>>>` (a picture, a ruled copy or a frame of its work folder),
+`<<<READ path>>>` (a text file of the work folder or the repository, nothing held back from the heading), `<<<CHECK>>>`
+(film_check with its notes), writes files as before and says `<<<DONE>>>`; BIE serves each, up to 30 replies a step,
+and older images leave the conversation so each turn stays small. Codex still runs read-only with no shell, so the keys,
+sign-ins and deploy key on the VM stay out of its reach: his security yes was not needed to open anything. Next: job cx4,
+Codex alone on 11.6.3c (plan, place, review); if its plan is weak, Codex gets the VM Claude's plan and does the rest.
+Also film A again (job cf3r, 3 December): the VM Claude reviewed its own film with PR #290's skill (36 minutes, 229
+turns): the H atom on PQ, green and orange arrows, the route not taken, PQ held at the inner side, a science fault of its
+own found (one water drawn as a whole O₂) and six new BIE gaps named (the camera following the first event, a carried
+part sent home, "½O₂" not naming an O atom, a line left after a shatter, names sliding off a picture shown again, O₂'s
+subscript in timing).
+
 ## The brain test on 11.6.3c: Navin's verdict, and A's gaps moved into BIE (3 December 2026, branch `film-seekh-ab`)
 
 Three films of 11.6.3c from the same script, skill, golden pictures and hands, shown to Navin blind: A = the VM Claude

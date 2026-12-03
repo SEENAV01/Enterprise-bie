@@ -584,7 +584,9 @@ class CodexBrain(unittest.TestCase):
                         if len(messages) == 2:                  # the first answer in words only (job cx3)
                             body = "Revised points: PQ (43,47). film_check awaits BIE execution."
                         else:
-                            self.assertIn("film.json: not sent", messages[-1]["content"])
+                            last = messages[-1]["content"]
+                            last = last if isinstance(last, str) else " ".join(x.get("text", "") for x in last)
+                            self.assertIn("film.json: not sent", last)
                             film_now = (work / "film.json").read_text()
                             body = ('<<<FILE flips.json>>>\n{"lines": {"S1|0": ["lab-1.png", "lab-2.png"]}}\n<<<END>>>\n'
                                     f'<<<FILE film.json>>>\n{film_now}\n<<<END>>>\nplaced')
@@ -647,7 +649,7 @@ class CodexBrain(unittest.TestCase):
             self.assertEqual(asked[0][2], 15)                                # the golden's pictures, to see its look
             self.assertEqual(asked[2][2], 4)                                 # the grid's four frames, ruled
             self.assertEqual(asked[4][2], 1)                                 # the frames on one sheet
-            self.assertEqual([(s["step"], s["round"]) for s in summary["steps"]],
+            self.assertEqual([(s["step"], s["turn"]) for s in summary["steps"]],
                              [("plan", 1), ("plan", 2), ("place", 1), ("place", 2), ("review", 1)])
             self.assertEqual(summary["usage"], {"input_tokens": 500, "output_tokens": 100})
             self.assertEqual(summary["status"], "ok")

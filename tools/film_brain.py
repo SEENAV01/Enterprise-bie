@@ -11,7 +11,9 @@ call), so this module gives it the same things in its message and takes its file
 - ``take_files``: the files of the reply (``<<<FILE name>>> ... <<<END>>>``), only the names the step writes, JSON
   checked, written into the work folder;
 - ``findings``: ``tools/film_check.py``'s findings on what was written, sent back until it finds nothing or the rounds
-  end, as Claude runs it until it finds nothing.
+  end, as Claude runs it until it finds nothing;
+- ``agent_step`` (19:04, his security yes, used without opening the machine): Codex asks to LOOK at pictures and frames,
+  READ text files and CHECK, and BIE serves each, turn after turn, up to ``TURNS`` replies a step.
 
 Two picture helpers serve both brains: ``rule`` writes a copy of each picture with a percent ruler (lines every 10 %),
 so points are read off the picture rather than guessed; ``sheets`` lays a film's frames out line by line on contact
@@ -29,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / ".claude" / "skills" / "bie-scene-planner"
 NAMUNA = ROOT / "bie" / "brain" / "namuna_film"
 NIYAM = ROOT / "docs" / "roadmap" / "NIYAM.md"
-ROUNDS = 4                    # film_check rounds inside one step (a Codex round is plan time, not rupees)
+ROUNDS = 4                    # film_check rounds of the older one-message steps (agent steps have TURNS)
 MAX_FILE = 40_000             # characters of one work file put in a message; a longer one is cut with a note
 MAX_FINDINGS = 60
 RULE_EVERY = 10               # percent between the ruler's lines
@@ -67,6 +69,33 @@ film_check, BIE runs it on what you send and replies with its findings; then sen
 each whole.
 
 """
+# Navin, 3 December 2026, 19:04: "codex Wale faisle mein security oar meri haan hai tum use usi level par leke aao". The
+# brain test showed what Codex lacked against the VM Claude: eyes and checks of its own, again and again (the VM Claude
+# took 65, 14 and 125 turns; Codex had one message a step and four rounds). BIE now serves them: Codex asks, BIE opens the
+# picture, the frame or the file and runs film_check, as often as the step needs. Codex still runs read-only with no
+# shell, so nothing on the machine (keys, sign-ins, the deploy key) is in its reach: the same eyes and checks with no new
+# opening on the VM.
+TURNS = 30                    # Codex's replies in one step, each with whatever it asked to see
+MAX_LOOKS = 10                # pictures or frames attached in one turn
+MAX_READ = 60_000             # characters of one text file served
+LOOKABLE = (".png", ".jpg", ".jpeg", ".webp")
+AGENT = """You also have BIE's eyes and checks, as the VM Claude has, for up to {turns} replies in this step. Ask in any
+reply, alone or with files:
+
+<<<LOOK path>>>   BIE attaches that picture or frame in its next message. Paths inside {{work}}: pictures/<id>.png,
+                  pictures/ruled/<id>.jpg (with the percent ruler), frames/<line>-<second>.jpg; a folder name lists its
+                  files. Up to {looks} images a reply.
+<<<READ path>>>   BIE puts that text file in its next message: a file of {{work}} or of BIE's repository (for example
+                  bie/brain/studio_film.py, tools/film_check.py), the first {read} characters.
+<<<CHECK>>>       BIE runs film_check on the files you have sent so far and shows you what it finds.
+
+Look at as much as you need before you write, and check after you write. When the step is done and film_check finds
+nothing, reply <<<DONE>>> with one short line.
+
+"""
+SEEN = "[an image BIE showed earlier; ask again with LOOK to see it again]"
+LOOK = re.compile(r"<<<LOOK\s+([^<>\n]+?)\s*>>>")
+READ = re.compile(r"<<<READ\s+([^<>\n]+?)\s*>>>")
 FINDINGS = """BIE wrote your files and ran film_check (round {round} of {rounds}). It found:
 {found}
 Fix them in the form and send again, whole, only the files you change."""
@@ -155,12 +184,14 @@ def _work_text(work: Path, name: str) -> str:
     return text
 
 
-def step_message(name: str, task: str, work: Path, images=()) -> dict:
-    """One step's user turn: the work note, the task, the work files it reads and the pictures it looks at."""
+def step_message(name: str, task: str, work: Path, images=(), agent: bool = False) -> dict:
+    """One step's user turn: the work note, the task, the work files it reads and the pictures it looks at (``agent``:
+    with BIE's eyes and checks to ask for, ``AGENT``)."""
     reads, _ = STEP_FILES[name]
     files = [file_block(f"{{work}}/{n}", _work_text(work, n)) for n in reads if (work / n).exists()]
     listing = "".join(f"\n{k}. {label}" for k, (label, _) in enumerate(images, 1))
-    text = WORK + task + "\n\n<work-files>\n" + "\n\n".join(files) + "\n</work-files>"
+    note = WORK + (AGENT.format(turns=TURNS, looks=MAX_LOOKS, read=MAX_READ) if agent else "")
+    text = note + task + "\n\n<work-files>\n" + "\n\n".join(files) + "\n</work-files>"
     if images:
         text += "\n\nThe attached images, in order:" + listing
     return {"role": "user", "content": [{"type": "text", "text": text}] + [image_part(p, 1600) for _, p in images]}
@@ -185,6 +216,127 @@ def take_files(reply: str, work: Path, allowed) -> tuple:
         (work / name).write_text(body.strip() + "\n", encoding="utf-8")
         written.append(name)
     return written, problems
+
+
+def asks(reply: str) -> dict:
+    """What a reply asks of BIE: pictures to look at, files to read, a check, and whether it says the step is done."""
+    text = reply or ""
+    return {"looks": [p.strip() for p in LOOK.findall(text)], "reads": [p.strip() for p in READ.findall(text)],
+            "check": "<<<CHECK>>>" in text, "done": "<<<DONE>>>" in text}
+
+
+def _inside(base: Path, rel: str) -> Path | None:
+    """``rel`` under ``base``, or None when it leaves it (no absolute paths, no "..", no .git)."""
+    rel = rel.strip().strip("'\"").replace("{work}/", "").replace("{work}", "")
+    if not rel or rel.startswith(("/", "~")) or ".." in Path(rel).parts or ".git" in Path(rel).parts:
+        return None
+    path = (base / rel).resolve()
+    return path if path == base.resolve() or base.resolve() in path.parents else None
+
+
+def serve(work: Path, looks=(), reads=(), hold=()) -> tuple:
+    """BIE's answer to LOOK and READ: (text, [(label, image path)]). Pictures and frames only from the work folder; text
+    from the work folder or the repository; nothing held back from this heading, nothing outside them."""
+    lines, images = [], []
+    for rel in looks:
+        path = _inside(work, rel)
+        if path is None or not path.exists():
+            lines.append(f"LOOK {rel}: no such picture in {{work}}")
+        elif path.is_dir():
+            names = sorted(p.name for p in path.iterdir() if p.suffix.lower() in LOOKABLE or p.is_dir())
+            lines.append(f"LOOK {rel}: a folder; its files ({len(names)}): " + ", ".join(names[:300]))
+        elif path.suffix.lower() not in LOOKABLE:
+            lines.append(f"LOOK {rel}: not a picture (READ it instead)")
+        elif len(images) >= MAX_LOOKS:
+            lines.append(f"LOOK {rel}: more than {MAX_LOOKS} images in one reply; ask again in the next")
+        else:
+            images.append((f"{{work}}/{path.relative_to(work.resolve())}", path))
+    for rel in reads:
+        path = _inside(work, rel)
+        if path is None or not path.is_file():
+            path = _inside(ROOT, rel)
+        if path is None or not path.is_file() or _held(path, hold) or path.suffix.lower() in LOOKABLE:
+            lines.append(f"READ {rel}: BIE cannot give this file (not found, a picture, or held back from this heading)")
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            lines.append(f"READ {rel}: not a text file")
+            continue
+        if len(text) > MAX_READ:
+            text = text[:MAX_READ] + f"\n[... cut by BIE: {len(text) - MAX_READ} more characters]"
+        lines.append(f'<file path="{rel}">\n{text}\n</file>')
+    if images:
+        lines.append("The attached images, in order:" + "".join(f"\n{k}. {label}" for k, (label, _) in enumerate(images, 1)))
+    return "\n\n".join(lines), images
+
+
+def check_text(work: Path) -> str:
+    """film_check as the VM Claude sees it from its command: the findings, then the notes it decides on."""
+    import film_check
+    found = findings(work)
+    notes = []
+    try:
+        notes = film_check.repeat_notes(json.loads((work / "film.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
+    text = "film_check found nothing." if not found else "film_check found:\n" + found_text(found)
+    if notes:
+        text += "\nNotes (yours to decide):\n" + "\n".join(f"- {n}" for n in notes[:30])
+    return text
+
+
+def thin(messages: list) -> list:
+    """The conversation with the images of every turn but the last taken out (each turn sends the whole conversation;
+    images seen earlier would be sent again every time)."""
+    last = max((i for i, m in enumerate(messages) if m.get("role") == "user"), default=-1)
+    out = []
+    for i, m in enumerate(messages):
+        if i != last and isinstance(m.get("content"), list):
+            parts = [p if p.get("type") != "image" else {"type": "text", "text": SEEN} for p in m["content"]]
+            m = dict(m, content=parts)
+        out.append(m)
+    return out
+
+
+def agent_step(chat, context_text: str, name: str, task: str, work: Path, images=(), hold=()) -> list:
+    """One film step with a brain that has no shell (Codex): its files written back, what it asks to see (LOOK), read
+    (READ) and check (CHECK) served by BIE turn after turn, until a reply asks nothing more and BIE finds nothing (the
+    step's files sent, film_check clean), or the turns end. ``chat(messages)`` returns {"content", "usage"}. Returns a
+    record of each turn."""
+    writes = STEP_FILES[name][1]
+    messages = [{"role": "system", "content": context_text}, step_message(name, task, work, images, agent=True)]
+    sent, turns = set(), []
+    for number in range(1, TURNS + 1):
+        reply = chat(thin(messages))
+        content = reply.get("content") or ""
+        written, bad = take_files(content, work, writes)
+        sent.update(written)
+        ask = asks(content)
+        served, shown = serve(work, ask["looks"], ask["reads"], hold)
+        # a reply that asks nothing more (files alone, or <<<DONE>>>) ends the step unless BIE finds something
+        finished = ask["done"] or not (ask["looks"] or ask["reads"] or ask["check"])
+        found = bad + (missing(name, work, sent) if finished else []) + (findings(work) if finished else [])
+        turns.append({"step": name, "turn": number, "written": written, "looked": len(shown), "read": len(ask["reads"]),
+                      "checked": ask["check"], "done": ask["done"], "found": len(found), "reply": content[-300:],
+                      "usage": reply.get("usage") or {}})
+        if finished and not found:
+            break
+        parts = [served] if served else []
+        if written:
+            parts.append(f"BIE wrote {', '.join(written)}.")
+        if finished:
+            parts.append("Not done yet. BIE found:\n" + found_text(found))
+        else:
+            if bad:
+                parts.append("BIE could not write:\n" + found_text(bad))
+            if ask["check"]:
+                parts.append(check_text(work))
+        parts.append(f"(Reply {number} of {TURNS} in this step.)")
+        messages += [{"role": "assistant", "content": content},
+                     {"role": "user", "content": [{"type": "text", "text": "\n\n".join(parts)}]
+                      + [image_part(path, 1600) for _, path in shown]}]
+    return turns
 
 
 def needs(name: str, work: Path) -> tuple:

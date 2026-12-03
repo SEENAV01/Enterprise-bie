@@ -222,9 +222,11 @@ after your work, BIE keeps that work (`made.json`) and the next run goes on from
 Every drawn picture has a copy with a percent ruler in `pictures/ruled/` (lines every 10 %): read points off it.
 
 The same stage runs with Codex as the brain (job `maker: codex`, rule W6): Codex has no shell and no files, so BIE puts
-this skill, every reference, NIYAM, the film form and the golden film in its message, attaches the pictures (ruled) or
-the frames (on contact sheets, line by line), writes the files it sends back as `<<<FILE name>>> ... <<<END>>>` and runs
-`film_check` for it, up to four rounds a step. The steps, the skill and the checks are the same for both brains.
+this skill, every reference, NIYAM, the film form and the golden film in its message and serves the rest turn after turn,
+up to 30 replies a step: `<<<LOOK path>>>` (a picture, a ruled copy or a frame of the work folder), `<<<READ path>>>` (a
+text file of the work folder or the repository), `<<<CHECK>>>` (film_check), files back as `<<<FILE name>>> ... <<<END>>>`,
+and `<<<DONE>>>` when film_check finds nothing (Navin, 3 December 2026, 19:04: "usi level par leke aao"). The steps, the
+skill and the checks are the same for both brains.
 
 ## Never again (each was tried and he rejected it)
 
