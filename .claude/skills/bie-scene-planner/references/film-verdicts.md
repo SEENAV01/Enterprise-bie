@@ -95,3 +95,11 @@ with their states are in `docs/roadmap/NIYAM.md`.
   the face measure, the 18 kinds of line written again from the golden film; then the plan for the VM Claude's film
   stage (his security yes), then the Codex test. On scale: "is baat ka koi raasta bhi to hona hai ki dimag yaani ai koi
   bhi ho wo bhi vaise hi kaam kare jaise tum kar paate ho" (the way lives in BIE: skill, golden, code checks, the test).
+
+## 3 December 2026 · the VM Claude's film of 11.6.3a (jobs cf1r, cf1s)
+
+- **09:44:** "Jo vm claude ne 11.6.3a film banayi hai wo golden namune ke aas paas bhi nhi hai"; "Baandh wali tasveer mein
+  turbine ko galat tarike se ghumaya gaya hai"; "Agarbatti mein haze effect nhi hai, upar pankhe par cross likha aata tha
+  wo nahi hai"; "frame dar frame golden ke sath match karoge to tumhe sab pata chalega golden mein kya kya hai aur isme
+  nahi hai"; "Yeh sab khilone jaise bane aisa kyu"; "claude wale vm se golden wale paimane par video nhi bani yaani skill
+  kaam nhi karti". Claude's line-by-line match and the reasons are in `yaadein.md` of the same day.

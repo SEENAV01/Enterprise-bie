@@ -53,6 +53,30 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## Why the VM film of 11.6.3a fell short, and the fixes (3 December 2026, branch `skill-look-fixes`)
+
+Navin, 3 December 2026, 09:44, on the VM Claude's film of 11.6.3a (cf1r, rebuilt as cf1s): "golden namune ke aas paas bhi
+nhi hai"; the dam's turbine turned the wrong way; no haze at the incense; the fan with its cross missing; "Yeh sab khilone
+jaise bane aisa kyu"; "skill kaam nhi karti?". Claude matched the two films line by line (two frames a line, and both
+film forms line by line). The gaps and their causes:
+- **Toy molecules**: the skill told every inside view to be "a museum science model ... simple clear shapes" (right for
+  the dam, an analogy); the golden's molecules were asked as "a photoreal structural-biology cutaway ... each protein in
+  its true structural shape" from an oblique view, which the skill never said. The VM film's membrane, atom, chloroplast
+  and membrane model were all asked in the museum look; the small carriers (PQ, PC, Fd, FNR) were left out.
+- **The turbine**: asked "face-on" but drawn at an angle and spun flat; nothing checked the drawn wheel.
+- **No haze**: `haze` is described in `studio_film` and played by the player, but was missing from `EFFECTS`, so the form
+  could not ask for it (the VM Claude wrote "BIE's effect list has no haze yet").
+- **Cards for showing**: word cards on 29 of 48 lines against the golden's 9; the file that teaches "show, not card"
+  (`vyakaran.md`) was among the four held back for this test.
+- Line by line besides: no water splitting at PS II; the wrong idea not acted and broken; Mitchell still; the proof
+  experiment a glowing box (the golden: thylakoids in acid, then pH 8 with ADP in the dark); an empty thought cloud.
+Fixed (seekh → BIE): `haze` in `EFFECTS`; `film_build.askew_spins` names a spinning part whose cut outline is not round
+(below 0.8; the golden's turbine 0.94, CF1 0.88); `film_check` names a picture of molecules asked in the museum look and a
+film with word cards on more than a quarter of its lines (the golden passes both); the skill separates the analogy's
+museum look from the molecule's structural-biology look (with the golden's membrane prompt), asks spinning parts
+face-on, says show-not-card with the golden's examples, and haze for a scent. Next: 11.6.3a again with the fixed skill,
+matched line by line with the golden. cf2 (11.6.3b) was already running on the old skill.
+
 ## The film stage's times and its HTML film (3 December 2026, branch `film-stage-times`)
 
 Navin, 3 December 2026, 07:35: "Agar ek 5 minute ki film hi 100 minute mein bnegi to ek din mein ek chapter bhi poora nhi

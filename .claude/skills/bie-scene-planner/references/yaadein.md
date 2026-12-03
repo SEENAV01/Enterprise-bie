@@ -124,3 +124,19 @@ recorded (the same chat did both).
 - 22:01: the hands and the ball left a copy behind when they pushed, in the golden film. The new build tool had left out
   the push frame's plate. Fixed in `film_build.kept_cut`. Learned: wherever a hand, a ball or a cut part moves, look at
   big frames every half second; small frames every 1-2 s missed a copy standing still.
+
+## 3 December 2026 · the VM film of 11.6.3a, matched line by line with the golden
+
+- The VM Claude (new session, this skill, the golden and four reference files held back) made all 48 lines in one pass
+  and one self-review (cf1r, 99.8 minutes). Navin: nowhere near the golden.
+- Matched frame by frame and form by form, the gaps: proteins as toys and the small carriers missing (this skill told
+  every inside view to be "a museum model, simple clear shapes"; the golden's molecules were "structural-biology cutaway,
+  true structural shape, oblique view"); no water splitting at PS II; the wrong idea not acted and broken; Mitchell
+  still; the proof experiment a glowing box instead of the acid bath; an empty thought cloud; no fan with "Dhakka nahi",
+  sparkles instead of haze (`haze` was missing from BIE's effects list); the turbine drawn at an angle and spun flat;
+  word cards on 29 of 48 lines against the golden's 9.
+- Changed: the skill (molecules vs analogies, spinning parts face-on, show not card, haze), BIE (`haze` allowed; the
+  build names a spinning part whose outline is not round; `film_check` names a molecule asked in the museum look and a
+  film carded on more than a quarter of its lines).
+- Learned: a skill that leaves out how the golden's pictures were asked for cannot reach the golden's look; match a film
+  against the golden line by line before calling it close.

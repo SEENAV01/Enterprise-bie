@@ -81,6 +81,50 @@ class FilmCheck(unittest.TestCase):
                                               "depth": ["S1", "S7"]}, film)
         self.assertEqual(states, ["states S1: picture 'lab-9' is not in the list", "depth S7: no picture for this shot"])
 
+    def test_toy_molecules_too_many_cards_and_haze(self):
+        # Navin, 3 December 2026, on the VM film of 11.6.3a: "Yeh sab khilone jaise bane aisa kyu"; no haze; 29 cards
+        import film_check
+        from bie.brain import studio_film
+        film = {"shots": [{"id": "S1", "visual": {"type": "cutaway"}, "sentences": [{"roman": "x"}]}]}
+        toy = film_check.picture_problems({"pictures": [
+            {"id": "thylakoid", "prompt": "16:9 photoreal 3D cutaway render, like a museum science model, of a thylakoid "
+                                          "membrane, simple clear shapes"},
+            {"id": "dam", "prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model of a dam"}],
+            "shots": {"S1": "thylakoid"}}, film)
+        self.assertEqual(len(toy), 1)
+        self.assertIn("picture thylakoid", toy[0])                 # the dam, an analogy, keeps the museum look
+        self.assertIn("structural-biology cutaway", toy[0])
+        lines = [{"roman": str(n), "pins": [{"label": "c", "card": True}] if n < 13 else []} for n in range(48)]
+        many = film_check.showing_problems({"shots": [{"id": "S1", "sentences": lines}]})
+        self.assertIn("word cards on 13 of 48 lines", many[0])
+        golden = json.loads((ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "film.json").read_text(encoding="utf-8"))
+        self.assertEqual(film_check.showing_problems(golden), [])  # the golden's 9 of 48
+        self.assertIn("haze", studio_film.EFFECTS)
+        self.assertEqual([p for p in studio_film.dream_problems(golden) if "haze" in p], [])
+
+    def test_the_build_names_a_spinning_part_drawn_at_an_angle(self):
+        # Navin: "baandh wali tasveer mein turbine ko galat tarike se ghumaya gaya hai"; the golden's turbine is 0.94 round
+        import base64
+        import io
+        import film_build
+        from PIL import Image, ImageDraw
+
+        def part(w, h):
+            im = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+            ImageDraw.Draw(im).ellipse(((120 - w) // 2, (120 - h) // 2, (120 + w) // 2, (120 + h) // 2), fill=(90, 90, 90, 255))
+            buf = io.BytesIO()
+            im.save(buf, "PNG")
+            return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+        film = {"shots": [{"id": "L", "sentences": [{"roman": "x", "acts": [{"do": "spin", "part": "turbine"},
+                                                                             {"do": "squeeze", "part": "pump"}]}]}]}
+        layers = {"L": [{"id": "turbine", "img": part(100, 50)}, {"id": "pump", "img": part(100, 40)}]}
+        found = film_build.askew_spins(film, layers)
+        self.assertEqual(len(found), 1)                            # the pump is squeezed, not spun
+        self.assertIn("part turbine spins but is drawn at an angle", found[0])
+        self.assertEqual(film_build.askew_spins(film, {"L": [{"id": "turbine", "img": part(100, 96)}]}), [])
+        self.assertGreater(film_build.roundness(part(100, 96)), 0.9)
+
     def test_the_golden_films_hold_list_names_files_that_exist(self):
         hold = json.loads((ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "HOLD.json").read_text(encoding="utf-8"))
         for path in hold["paths"]:
