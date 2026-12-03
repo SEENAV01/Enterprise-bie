@@ -21,7 +21,8 @@ The spec: {"film": "film.json", "question": "q.json", "chapter": "chapter.txt", 
 (NCERT)", "pictures": {"G1": "img/membrane.png", ...}, "states": {"G10": ["a.png", "b.png"]}, "placed": "placed.json",
 "parts_kept": ["cache/parts/<key>", ...], "cache": "cache", "tweens": ["tween_lab.json", ...], "trust": ["a|b"],
 "flips": {"P11|0": ["img/lab-1.png", ...]}, "depth": ["G9"], "english": "en.json", "three": "node_modules/three" (only
-for 3D scenes), "out": "out", "page": "film.html"}
+for 3D scenes), "mathjax": "film-tools" (the folder holding node_modules/mathjax-full; only for formulas), "out": "out",
+"page": "film.html"}
 """
 from __future__ import annotations
 
@@ -216,16 +217,23 @@ def build(spec_path: Path) -> dict:
     english_by = json.loads(_p(base, spec["english"]).read_text(encoding="utf-8")) if spec.get("english") else {}
     english = {(sh["id"], k): english_by.get(f"{sh['id']}|{k}") or english_by.get(s["roman"]) or ""
                for sh in film["shots"] for k, s in enumerate(sh["sentences"])}
+    # the film cupboard's formulas, drawn now by MathJax (the spec's "mathjax" names its folder); no MathJax code goes in
+    from bie.brain import film_almaari
+    wanted = film_almaari.formulas(film)
+    rendered = film_almaari.render_formulas(wanted, _p(base, spec["mathjax"]) if spec.get("mathjax") else "missing") \
+        if wanted else {}
+    formula_problems = [f"formula {t!r} could not be drawn: {r.get('error')}" for t, r in rendered.items()
+                        if not isinstance(r, str)]
     data = studio_film.player_data(film, images=images, audio=audio, chapter=chapter, question=question,
                                    tint=studio.subject_tint(spec.get("subject") or ""), parts=layers, steps=stepped,
                                    english=english, sounds=vm_studio.film_sounds(), depths=depths, voices=voices,
-                                   clips=clips)
+                                   clips=clips, formulas=rendered)
     page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
     report = {"page": str(page_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
               "problems": studio_film.problems(film, question),
-              "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers),
+              "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems,
               "missing": studio_film.missing_pictures(film, images), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),

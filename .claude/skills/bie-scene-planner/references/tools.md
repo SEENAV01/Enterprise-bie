@@ -25,6 +25,18 @@ something not listed, write it on the needs list and build it in BIE with a test
   - `sketch`: line, steps, arrow, measure, cloud, blob, dot, text, lens (a magnifier searching along its points),
     bubble (speech: points [mouth, centre], 1-7 words; pops in, fades after 2.8 s), shake (motion lines), sparkle,
     burst (claps); styles thought, ink, red, gold, chalk. `unsketch`: shatter, fade.
+  - **The film cupboard (almaari), part 1** (`bie/brain/film_almaari.py`, 3 December 2026): `colour` on a sketch, a
+    move, a big word or a count's beads takes any colour by name, English or Hinglish ("green"/"hara", "orange"/
+    "narangi", "pink"/"gulabi", "yellow"/"peela", "sky"/"aasmani" ... 40 names) or "#rrggbb"; a kit molecule (H⁺, ATP)
+    keeps its own colours and only its trail takes the colour. `hand: true` draws a line, arrow, measure, steps, ring
+    or cloud as if by hand (rough.js, MIT). Sketch kinds `ring` (a circle round a thing: its centre and a point on it,
+    or a `size`), `icon` (a clean mark from 74: check, x, clock, lightbulb, lock, key, eye, search, star, flame, droplet,
+    zap, sun, cloud-rain, wind, snowflake, thermometer, leaf, atom, flask-conical, microscope, magnet, battery, scale,
+    globe, ban, recycle ... or sahi, galat, sawaal, dhyan, ghadi, bulb, taala, aag, boond, bijli, chumbak, ped, lehar,
+    parmanu; `size` in percent of the width, 1-30; the list is `bie/brain/almaari/icons.json`) and `formula` (a formula
+    or a chemical equation in TeX, chemistry as `\ce{...}`: `\ce{2H2O -> O2 + 4H+ + 4e-}`, `\ce{NADP+ + H+ + 2e- ->
+    NADPH}`, `\frac{1}{2}O_2`; drawn by MathJax when the film is built, on a dark plate, white or in its colour). A film
+    page carries only the icons and formulas it uses, and rough.js only when a sketch is hand-drawn.
   - `sounds`: water, applause, murmur, match, glass, whoosh, pop, tick, chime, hum, page, pump (roll is made by the
     player for a rolling ball).
   - `voices`: the people's own words [{text, who: man | man2 | woman | woman2}], 1-6 words, in Kokoro's other Hindi

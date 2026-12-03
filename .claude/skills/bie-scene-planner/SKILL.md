@@ -153,6 +153,9 @@ bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on
   picture (`golden-kaise-bana.md`).
 - **The camera** moves in on a cutaway to the thing the line names (scale 1.05-1.3, more only for one tiny thing) and
   comes back to 1.0 when the whole picture speaks; on photos and on an analogy whose parts act it stays still.
+- **The cupboard before a new tool**: any colour (the script's "hare teer" are green arrows), a ring round a thing, a
+  clean mark (a tick, a cross, a clock, a bulb), a formula written properly, a hand-drawn arrow: `references/tools.md`,
+  "The film cupboard". A colour or a mark is never a reason to say BIE lacks a tool.
 - **A sound for what acts**: `hum` when a part spins, `match` when something is lit, `pump` when a pump works, `water`
   when water flows, `chime` when a proof lands; the crowd's sounds after the teacher's line.
 Then
