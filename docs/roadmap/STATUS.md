@@ -87,6 +87,23 @@ Rs 0, `blindtest-results:runs/vm-cf1r-claude-film-1163a-brain-studio`, status `n
 - Next: job `cf1s` goes on from cf1r (no Claude, no Codex) to rebuild and play the film on the VM with the clock; then
   Navin sees it beside the golden film.
 
+## The Living Book notes of a heading made by the new film stage (3 December 2026, branch `book-from-film`)
+
+Navin, 3 December 2026, 06:52: "golden namune ke notes living book wale notes kaise honge banake dikha do". The notes stage
+(`book`, Codex as the writer, 18 November 2026) read only the old studio films (`questions.json`, `films/<id>.json`). Now:
+- `vm_studio.heading_book`: a chapter run's script (`script.json`) gives the heading's question as the film stage reads
+  it (`studio_script.film_questions`), the chapter map gives the book's lines, and job field `film_from` (studio book,
+  one heading in `videos`) gives the film: its lines, its pictures (`pictures.json` shots, `pictures/<name>.jpg`) and its
+  takeaways. A film run's folder works as it is; the golden film of 11.6.3a is published in that shape at
+  `blindtest-results:runs/golden-11.6.3a-film` (15 pictures, its `film.json`).
+- A film that teaches no book item (11.6.3a: the recap, Mitchell's story, H⁺, diffusion and the dam prepare the heading;
+  the book's lines come in its later parts) gives the writer its script points instead (`script_points`: kind, what it
+  adds, the usual confusion, its words), so the cards still have points to cover and the coverage check still works.
+- `studio_book.film_figures`: the notes' picture is the first photo or cutaway with pins on its own drawing (word cards
+  and speech bubbles are not pins); else the first photo, as before.
+- Dry run here on the real k2 run and the golden folder (fake writer): the question of h11-6-3a, 3 script points, all
+  48 film lines and the membrane cutaway with its pins reach the notes; the coverage check names a point no card covers.
+- Next: VM job `book-1163a` (Codex writes, Rs 0) after the merge; Navin judges the notes.
 ## The first VM run of the film stage, and its fix (2 December 2026, PR #280 merged `665f8147`; branch `film-stage-resume`)
 
 Job `cf1-claude-film-1163a` (11.6.3a, golden held back) failed after 68 minutes, `blindtest-results:runs/vm-cf1-claude-film-1163a-brain-studio`:

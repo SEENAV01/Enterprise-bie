@@ -109,7 +109,7 @@ def validate(job: dict) -> dict:
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "keep", "keep_from",
-               "per_window", "plan", "voice_from", "review"}
+               "per_window", "plan", "voice_from", "review", "film_from"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -121,9 +121,12 @@ def validate(job: dict) -> dict:
     if out["maker"] not in MAKERS or out["reviewer"] not in REVIEWERS:
         raise JobError("maker or reviewer: not allowed")
     for name in ("source", "chapter_map", "from_run", "resume_from", "library", "prompts", "request", "pyqs", "keep_from", "plan",
-                 "voice_from"):
+                 "voice_from", "film_from"):
         if out.get(name) and not URL.match(str(out[name])):
             raise JobError(f"{name}: an https URL")
+    if out.get("film_from") and not (out["section"] == "studio" and out.get("stage") == "book"
+                                     and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", str(out.get("videos") or ""))):
+        raise JobError("film_from: only for studio book, with one heading in videos (the film's own heading)")
     if out["section"] == "image" and not out.get("prompts"):
         raise JobError("prompts: needed for image")
     if out["section"] == "look" and not out.get("request"):
@@ -252,7 +255,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         cmd = [python, "-B", str(ROOT / "tools" / "vm_studio.py"), "--stage", job.get("stage") or "questions",
                "--out", str(out), "--max-rounds", str(job["max_rounds"])]
         for name in ("source", "chapter_map", "from_run", "library", "pages", "course", "language", "videos", "pyqs", "look",
-                     "plan", "voice_from"):
+                     "plan", "voice_from", "film_from"):
             if job.get(name):                       # chapter_map: films from a script run (the naksha run it was written from);
                                                     # library: a picture cupboard of its own (Navin, 24 November 2026);
                                                     # plan: Navin's golden screen plan for a film (1 December 2026)
