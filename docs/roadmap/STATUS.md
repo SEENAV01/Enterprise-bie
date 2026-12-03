@@ -53,6 +53,40 @@ Measured: 556 tests pass in the studio and film suites; the test of lines 17-19 
 problems, voices and pictures in step; lines 11-19 played whole: 9 lines in 63 s, 0 screen problems, voices in step.
 Navin's verdict (18:27): "haan kahani jamti hai". Next: ways 1 and 4 together (the section above this one).
 
+## The second VM run of the film stage (cf1r), and the watcher's clock (3 December 2026, PR #281 merged `21af4862`; branch `film-watch-clock`)
+
+Job `cf1r-claude-film-1163a` (11.6.3a, golden held back, Navin's yes of 2 December 22:47) ran end to end in 99.8 minutes,
+Rs 0, `blindtest-results:runs/vm-cf1r-claude-film-1163a-brain-studio`, status `needs_fix`:
+- The VM Claude, with no chat and no golden film, made the whole film through BIE's skill and code: 17 shots for all
+  48 lines, 14 pictures by Codex (5 grids of four frames) plus 1 redraw, 8 of 8 parts cut, 8 flip-books, first build
+  `film_check` 0. Its review of all 48 lines fixed 20-odd faults and wrote a needs list for BIE (a part that leaves takes
+  its name; a hand that goes along with a push needs its own plate; a `haze` effect and a size for sketch text; the
+  camera lean ignores zoom 1.0; the watcher's frames drift).
+- Tokens (4 steps, one session): plan 5.72 M input (5.40 M cache read, 0.31 M cache write, 72 fresh), 147 k output;
+  place 6.19 M, 48 k; place again 1.28 M, 4 k; review 21.34 M, 52 k. In all 34.5 M input, almost all cache reads, and
+  0.25 M output. Its share of Navin's plan is still not measured.
+- **The fault: the MP4's pictures ran behind its voice**, 1.5 s at line 2, 9 s at line 11, 16 s at line 20 and 35 s at
+  line 44 (read from the subtitles in the MP4 with tesseract); the pictures of lines 45-48 are not in the MP4 at all. The
+  watcher tied the page's clock to the recording with one flash at the start; on the VM the recording ran slower than
+  the page. The sound is laid by the page's clock, so it was right; the pictures were not. The 8 problems the watcher
+  reported (stills of 3.6-5.2 s on lines 24, 28, 31, 34, 41; names outside on 41-43) were measured on that drifted
+  recording. This MP4 was not sent to Navin.
+- Fixed on the branch (seekh → BIE):
+  - `film_watch`: every frame carries the page's clock (a strip of 32 black or white cells over the top 8 rows, painted
+    each animation frame); `align` reads it from every recorded frame and lays the recording out again at 25 frames a
+    second, each film frame taking the recorded frame of its own moment, the strip covered with the row below
+    (`fillborders` smear). The check, the motion measure and the MP4 use it. `watch.json` gains `clock` (`read`: share
+    of readable frames, `fps`: different pictures a second, `lag`: how far the flash alone would have put a picture).
+    Under 80% readable, the old timing is kept and reported; under 10 pictures a second, a choppy film is reported.
+  - `vm_claude_film`: a run can go on from a finished review (`review.md` and `YAADEIN_NEW.md` are taken back); it then
+    only builds and plays the film again, with no Claude session.
+- Measured here (2 CPUs): a 75-second two-shot film recorded calm: clock read on 99.9% of frames, 20.9 pictures a
+  second, flash-only lag 1.4 s; with three busy processes: 99.8%, 18.8 a second, lag 1.0 s; the same recording stretched
+  by 11% like the VM's: lag 11.1 s, and the subtitles at their own times went from 6 of 13 lines (the flash) to 13 of 13
+  (the clock).
+- Next: job `cf1s` goes on from cf1r (no Claude, no Codex) to rebuild and play the film on the VM with the clock; then
+  Navin sees it beside the golden film.
+
 ## The first VM run of the film stage, and its fix (2 December 2026, PR #280 merged `665f8147`; branch `film-stage-resume`)
 
 Job `cf1-claude-film-1163a` (11.6.3a, golden held back) failed after 68 minutes, `blindtest-results:runs/vm-cf1-claude-film-1163a-brain-studio`:

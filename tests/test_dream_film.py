@@ -363,6 +363,90 @@ class Watching(unittest.TestCase):
         for words in ("text outside the frame: Neeche paani", "went see-through: gend", "stays still for 4.0 s"):
             self.assertIn(words, found)
 
+    def test_the_check_uses_the_clock_laid_recording_and_names_a_choppy_or_unread_one(self):
+        import film_watch
+        data = {"shots": [{"id": "G1", "sentences": [{"text": "Pehli line."}]}]}
+        seen = []
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "f.html"
+            page.write_text("<script>const F=" + json.dumps(data) + ";const NS='x';</script>", encoding="utf-8")
+            rec = {"video": "v.webm", "mark": 1.0, "mark_t": 1000.0, "ended": 9200.0,
+                   "events": [{"kind": "play", "t": 2000.0, "shot": 0, "k": 0},
+                              {"kind": "line", "t": 2000.0, "shot": 0, "k": 0}], "audits": [],
+                   "clock": {"used": True, "video": "laid.mp4", "read": 0.99, "fps": 7.5, "lag": 35.1}}
+            real = film_watch.motion
+            film_watch.motion = lambda video, start, spans: seen.append((str(video), start)) or [{"moving": 90, "still": 0.4}]
+            try:
+                laid = film_watch.check(page, rec)
+                rec["clock"] = {"used": False, "read": 0.4, "fps": 20.0}
+                unread = film_watch.check(page, rec)
+            finally:
+                film_watch.motion = real
+        self.assertEqual(seen, [("laid.mp4", 0.0), ("v.webm", 2.0)])
+        self.assertEqual(laid["film_start"], 0.0)
+        self.assertEqual(laid["clock"], {"used": True, "read": 0.99, "fps": 7.5, "lag": 35.1})
+        self.assertIn("choppy: 7.5 different pictures a second", " | ".join(laid["problems"]))
+        self.assertIn("clock could be read on only 40%", " | ".join(unread["problems"]))
+
+
+class TheClock(unittest.TestCase):
+    """Job cf1r, 3 December 2026: on the studio machine the recording ran behind the page (1.5 s at line 2, 35 s by line
+    44), so the MP4's pictures lagged its voice and its last four lines were cut off. Every frame now carries the page's
+    clock, and the recording is laid out again by it."""
+
+    def strip(self, ms):
+        import film_watch
+        bits = [(ms >> (film_watch.CELLS - 3 - b)) & 1 for b in range(film_watch.CELLS - 2)]
+        return bytes([255] + [255 if v else 0 for v in bits] + [0])
+
+    def test_a_frame_tells_its_millisecond_and_a_blurred_one_is_not_trusted(self):
+        import film_watch
+        self.assertEqual(film_watch.read_cells(self.strip(123456)), 123456)
+        self.assertIsNone(film_watch.read_cells(bytes([0]) + self.strip(5)[1:]))            # no white start
+        self.assertIsNone(film_watch.read_cells(self.strip(5)[:-1] + bytes([255])))         # no black end
+        self.assertIsNone(film_watch.read_cells(self.strip(5)[:4] + bytes([128]) + self.strip(5)[5:]))
+        self.assertIn("performance.now()", film_watch.CLOCK_JS)
+        self.assertIn("tab.evaluate(CLOCK_JS)", (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8"))
+
+    def test_each_film_frame_takes_the_recorded_frame_of_its_own_moment(self):
+        import film_watch
+        # the recording runs slow: each recorded frame moves the page's clock 60 ms, the film needs one every 40 ms
+        stamps = [1000 + 60 * i for i in range(10)]
+        stamps[3] = None                                       # an unreadable frame is skipped
+        chosen = film_watch.picks(stamps, 1000, 1400, fps=25)
+        self.assertEqual(len(chosen), 10)
+        self.assertEqual(chosen[:7], [0, 0, 1, 2, 2, 2, 4])     # 1080 ms -> frame 1; 1240 -> 4 (not the unread 3)
+        self.assertEqual(film_watch.picks([None, None], 0, 400), [])
+
+    def test_a_slow_recording_is_laid_out_by_its_clock_and_the_strip_is_hidden(self):
+        import subprocess
+        import film_watch
+        from PIL import Image, ImageDraw
+        w, h, cell = film_watch.VIEW["width"], film_watch.VIEW["height"], film_watch.VIEW["width"] // film_watch.CELLS
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for i in range(50):                                 # 2 s of recording that shows 1.8 s of the page
+                im = Image.new("RGB", (w, h), (i * 5, i * 5, i * 5))
+                d = ImageDraw.Draw(im)
+                for c, v in enumerate(self.strip(1000 + 36 * i)):
+                    d.rectangle((c * cell, 0, (c + 1) * cell - 1, film_watch.CLOCK_ROWS - 1), fill=(v, v, v))
+                im.save(tmp / f"f{i:03d}.png")
+            video = tmp / "rec.webm"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "25", "-i", str(tmp / "f%03d.png"), "-c:v", "libvpx",
+                            "-b:v", "4M", str(video)], check=True)
+            rec = {"video": str(video), "mark": 0.0, "mark_t": 1000.0, "ended": 1000 + 36 * 49 + 1200,
+                   "events": [{"kind": "play", "t": 1000.0}]}
+            got = film_watch.align(rec, tmp)
+            self.assertTrue(got["used"], got)
+            self.assertGreaterEqual(got["read"], 0.95)
+            self.assertAlmostEqual(got["lag"], 0.2, delta=0.05)              # what the flash alone would have missed
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", got["video"], "-vf", "scale=64:36,format=gray", "-f",
+                                  "rawvideo", "-"], capture_output=True, check=True).stdout
+            frames = [raw[k * 64 * 36:(k + 1) * 64 * 36] for k in range(len(raw) // (64 * 36))]
+            self.assertEqual(len(frames), 44)                                # 1.764 s of the page at 25 a second
+            self.assertAlmostEqual(frames[40][64 * 18 + 32], 44 * 5, delta=6)   # 1600 ms -> recorded frame 44
+            self.assertLess(abs(frames[40][32] - frames[40][64 * 18 + 32]), 8)  # the strip is covered
+
 
 class ThePlayer(unittest.TestCase):
     def test_the_player_has_the_dream_tools(self):

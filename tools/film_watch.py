@@ -5,8 +5,10 @@ had missed: a hydrogen that stayed whole beside its proton, a ball that floated 
 1. ``record``: the film page opens full screen (``#cinema``) in a headless browser (Playwright, Apache-2.0), plays from
    the start and is recorded as video; the player's events (each line's start, meetings, words, water, sounds) and a
    check of the screen four times a second (text outside the frame, a moving part gone see-through) are kept.
-2. ``check``: per line, how much of it the screen moves and its longest still stretch, from the recording (ffmpeg).
-3. ``mp4``: the recording cut to the film, with its sound (``bie.brain.film_sound``: the voice clips at their times, the
+2. ``align``: the recording laid out again by the page's clock, which every frame carries in a strip at its top (job
+   cf1r: on a slow machine the recording ran up to 35 s behind the page), so each picture sits at its own moment.
+3. ``check``: per line, how much of it the screen moves and its longest still stretch, from the recording (ffmpeg).
+4. ``mp4``: the recording cut to the film, with its sound (``bie.brain.film_sound``: the voice clips at their times, the
    events' sounds and a soft music bed by the shots' moods), as H.264 + AAC.
 
 Usage: python tools/film_watch.py FILM.html OUT_DIR [--no-mp4]. Writes OUT_DIR/watch.json and OUT_DIR/film.mp4.
@@ -26,6 +28,24 @@ sys.path.insert(0, str(ROOT))
 
 STILL_S = 3.5            # a line whose screen stays still this long is reported (the v2 film: 10.6 s on line 35)
 VIEW = {"width": 1280, "height": 720}
+# The clock strip (job cf1r, 3 December 2026): on the slow studio machine the browser's recording ran behind the page's
+# own clock, 1.5 s at line 2 and 35 s by line 44, so the MP4's pictures lagged its voice and lines 45-48 fell off its
+# end. One flash at the start cannot see that. Now every frame carries the page's clock: a strip of CELLS black or white
+# cells over the top CLOCK_ROWS rows (first cell white, last black, the 30 between the milliseconds of performance.now()),
+# painted each animation frame; the recording is then laid out again by the clock it shows, so a picture always sits at
+# its own moment, and the strip is covered by the row below it (ffmpeg fillborders, smear).
+CLOCK_ROWS, CELLS, FPS = 8, 32, 25
+MIN_READ = 0.8           # below this share of readable frames the clock is not trusted (the flash is used, reported)
+MIN_FPS = 10             # fewer different pictures a second than this is a choppy film (reported)
+CLOCK_JS = """() => { const w = window.innerWidth, n = %d, rows = %d, s = document.createElement('div'), cells = [];
+    s.id = 'bie-clock'; s.style.cssText = 'position:fixed;left:0;top:0;display:flex;pointer-events:none;z-index:2147483647';
+    for (let i = 0; i < n; i++) { const c = document.createElement('i');
+        c.style.cssText = 'display:block;height:' + rows + 'px;width:' + (w / n) + 'px;background:#000'; s.appendChild(c); cells.push(c); }
+    document.documentElement.appendChild(s);
+    const draw = () => { const v = Math.round(performance.now()) & 0x3fffffff; cells[0].style.background = '#fff';
+        for (let b = 0; b < n - 2; b++) cells[1 + b].style.background = ((v >> (n - 3 - b)) & 1) ? '#fff' : '#000';
+        requestAnimationFrame(draw); };
+    requestAnimationFrame(draw); }""" % (CELLS, CLOCK_ROWS)
 
 
 def film_data(page_text: str) -> dict:
@@ -46,6 +66,7 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
         # a big film (round four: 29 MB of pictures) is still decoding when it opens; the flash waits for every picture
         tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
         tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
+        tab.evaluate(CLOCK_JS)
         tab.wait_for_timeout(2500)
         # a white flash ties the page's clock to the video's: its first white frame is mark_t in the page, read when the
         # frame with the flash is drawn (round four: read before the paint, the clock ran 3.3 s ahead of the video and the
@@ -87,6 +108,115 @@ def flash_at(video: Path) -> float:
     return 0.0
 
 
+def read_cells(row: bytes) -> int | None:
+    """The page's millisecond on one frame's clock strip (CELLS grey levels, one per cell), or None when unreadable."""
+    if len(row) != CELLS or row[0] < 160 or row[-1] > 96:
+        return None
+    if any(64 < v < 192 for v in row[1:-1]):      # a cell between black and white: a frame caught mid-change
+        return None
+    value = 0
+    for v in row[1:-1]:
+        value = value * 2 + (1 if v >= 128 else 0)
+    return value
+
+
+def clock_of(video: Path, run=subprocess.run) -> list:
+    """Every recorded frame's page millisecond (None where the strip cannot be read), in the recording's order."""
+    raw = run(["ffmpeg", "-v", "error", "-i", str(video), "-fps_mode", "passthrough", "-vf",
+               f"crop=iw:{CLOCK_ROWS}:0:0,scale={CELLS}:1:flags=area,format=gray", "-f", "rawvideo", "-"],
+              capture_output=True, check=True).stdout
+    stamps, last = [], None
+    for i in range(len(raw) // CELLS):
+        t = read_cells(raw[i * CELLS:(i + 1) * CELLS])
+        if t is not None and last is not None and t < last:      # the clock never goes back: a misread
+            t = None
+        stamps.append(t)
+        if t is not None:
+            last = t
+    return stamps
+
+
+def picks(stamps: list, start_ms: float, end_ms: float, fps: int = FPS) -> list:
+    """For each frame of the film (fps, from start_ms to end_ms of the page's clock), the recorded frame that shows it:
+    the last one whose clock is not after that moment (the first readable one before the film's first picture)."""
+    known = [(t, i) for i, t in enumerate(stamps) if t is not None]
+    if not known:
+        return []
+    out, j = [], 0
+    for k in range(max(0, int(round((end_ms - start_ms) * fps / 1000)))):
+        moment = start_ms + k * 1000 / fps
+        while j + 1 < len(known) and known[j + 1][0] <= moment:
+            j += 1
+        out.append(known[j][1])
+    return out
+
+
+def lay_out(video: Path, chosen: list, target: Path, fps: int = FPS) -> Path:
+    """The recording laid out again: frame k of target is recorded frame chosen[k]; the clock strip is covered."""
+    w, h = VIEW["width"], VIEW["height"]
+    size = w * h * 3
+    src = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(video), "-fps_mode", "passthrough", "-vf",
+                            f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL)      # it is stopped once the film's last picture is read
+    dst = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
+                            "-r", str(fps), "-i", "-", "-vf", f"fillborders=top={CLOCK_ROWS}:mode=smear", "-c:v", "libx264",
+                            "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(target)],
+                           stdin=subprocess.PIPE)
+    at, frame = -1, b""
+    try:
+        for want in chosen:
+            while at < want:
+                got = src.stdout.read(size)
+                if len(got) < size:
+                    break
+                frame, at = got, at + 1
+            dst.stdin.write(frame)
+    finally:
+        dst.stdin.close()
+        src.kill()
+        src.stdout.close()
+        src.wait()
+        if dst.wait() != 0:
+            raise RuntimeError("ffmpeg could not write the laid-out recording")
+    return target
+
+
+def align(rec: dict, out: Path, run=subprocess.run) -> dict:
+    """Lay the recording out by the page's clock: {video (film second 0 = the play), read, fps, lag, used}. When the
+    strip cannot be read on enough frames, {used: False}, and the film keeps the flash's timing (reported)."""
+    stamps = clock_of(Path(rec["video"]), run)
+    play_t = next((e["t"] for e in rec["events"] if e["kind"] == "play"), rec["mark_t"])
+    end_t = rec["ended"] - 1200
+    inside = [t for t in stamps if t is not None and play_t <= t <= end_t]
+    span = max(1.0, (end_t - play_t) / 1000)
+    native = probe_fps(Path(rec["video"]), run)
+    first = next((i for i, t in enumerate(stamps) if t is not None and t >= play_t), None)
+    last = next((i for i in range(len(stamps) - 1, -1, -1) if stamps[i] is not None and stamps[i] <= end_t), None)
+    frames_in = (last - first + 1) if first is not None and last is not None and last >= first else 0
+    readable = sum(1 for t in stamps[first:last + 1] if t is not None) if frames_in else 0
+    report = {"read": round(readable / frames_in, 3) if frames_in else 0.0, "fps": round(len(set(inside)) / span, 1),
+              "used": False}
+    lags = [i / native - (rec["mark"] + (t - rec["mark_t"]) / 1000) for i, t in enumerate(stamps) if t is not None]
+    if lags:
+        report["lag"] = round(max(lags, key=abs), 2)      # how far the flash alone would have put this picture
+    if report["read"] < MIN_READ or not inside:
+        return report
+    chosen = picks(stamps, play_t, end_t)
+    report.update(video=str(lay_out(Path(rec["video"]), chosen, out / "laid.mp4")), used=True)
+    return report
+
+
+def probe_fps(video: Path, run=subprocess.run) -> float:
+    """The recording's own frame rate (Playwright records 25 a second; that is the answer when it cannot be read)."""
+    got = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of",
+               "csv=p=0", str(video)], capture_output=True, text=True)
+    try:
+        a, b = (got.stdout or "").strip().splitlines()[0].split("/")
+        return float(a) / float(b) if float(b) and 1 <= float(a) / float(b) <= 120 else float(FPS)
+    except (ValueError, IndexError, AttributeError):
+        return float(FPS)
+
+
 def motion(video: Path, start: float, spans: list) -> list:
     """[{moving (% of the line), still (longest still seconds)}] per [a, b] span in film seconds."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start:.3f}", "-i", str(video), "-vf",
@@ -124,7 +254,16 @@ def check(page: Path, rec: dict) -> dict:
         ghost = sorted({x for r in rows for x in r["ghost"]})
         lines.append({"n": n + 1, "shot": shot.get("id"), "k": e["k"], "start": round(a, 2), "end": round(b, 2),
                       "text": (shot["sentences"][e["k"]] or {}).get("text", ""), "outside": outside, "ghost": ghost})
-    for line, m in zip(lines, motion(Path(rec["video"]), film0, [(x["start"], x["end"]) for x in lines])):
+    clock = rec.get("clock") or {}
+    video = Path(rec["video"])
+    if clock.get("used"):                     # the recording laid out by the page's clock: film second 0 is the play
+        video, film0 = Path(clock["video"]), 0.0
+    elif clock:
+        problems.append(f"the page's clock could be read on only {round(100 * clock.get('read', 0))}% of the recorded "
+                        "frames, so the film keeps the flash's timing (its pictures may drift from its voice)")
+    if clock.get("used") and clock.get("fps", FPS) < MIN_FPS:
+        problems.append(f"the recording is choppy: {clock['fps']} different pictures a second (the machine was slow)")
+    for line, m in zip(lines, motion(video, film0, [(x["start"], x["end"]) for x in lines])):
         line.update(m)
         where = f"line {line['n']} ({line['shot']})"
         if line["outside"]:
@@ -134,8 +273,11 @@ def check(page: Path, rec: dict) -> dict:
         if line["still"] >= STILL_S:
             problems.append(f"{where}: the screen stays still for {line['still']} s")
     events = [dict(e, t=round(sec(e["t"]), 3)) for e in rec["events"] if e["kind"] != "play" and e["t"] >= play_t]
-    return {"film_start": round(film0, 3), "seconds": round(end, 2), "lines": lines, "events": events,
-            "problems": problems}
+    report = {"film_start": round(film0, 3), "seconds": round(end, 2), "lines": lines, "events": events,
+              "problems": problems}
+    if clock:
+        report["clock"] = {k: v for k, v in clock.items() if k != "video"}
+    return report
 
 
 def mp4(page: Path, rec: dict, report: dict, out: Path) -> Path:
@@ -176,7 +318,9 @@ def mp4(page: Path, rec: dict, report: dict, out: Path) -> Path:
             moods.append((shots[sh["id"]][0], shots[sh["id"]][1], sh["mood"]))
     sound = film_sound.write_wav(film_sound.track(lines, report["events"], moods, report["seconds"]), out / "sound.wav")
     target = out / "film.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{report['film_start']:.3f}", "-i", rec["video"], "-i", str(sound),
+    clock = rec.get("clock") or {}
+    video = clock["video"] if clock.get("used") else rec["video"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{report['film_start']:.3f}", "-i", video, "-i", str(sound),
                     "-t", f"{report['seconds']:.2f}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart",
                     str(target)], check=True)
@@ -192,6 +336,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     kept = a.out / "record.json"
     rec = json.loads(kept.read_text(encoding="utf-8")) if a.again and kept.exists() else record(a.page, a.out)
+    if "clock" not in rec:
+        rec["clock"] = align(rec, a.out)
     kept.write_text(json.dumps(rec), encoding="utf-8")
     report = check(a.page, rec)
     if not a.no_mp4:
