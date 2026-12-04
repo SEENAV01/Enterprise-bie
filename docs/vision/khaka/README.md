@@ -1,0 +1,52 @@
+# Khaka: the deep read of the four Class 11 books
+
+Navin, 4 December 2026, 21:59–22:12: read the Class 11 Physics, Chemistry, Geography and Biology books slowly,
+chapter by chapter, and settle what videos will be made and what they need; no limit on how much comes out; done
+patiently beside the designed work, which keeps its order.
+
+**Each khaka covers one chapter.**
+- Section by section: what the book says, how a golden film shows it, the numbers recomputed by code, traps, and the
+  book's errors.
+- For the whole chapter:
+  - reading findings (what the PDF's text layer loses);
+  - predicted faults and their checks;
+  - tools and BIE status (IMPLEMENTED / MISSING);
+  - new line kinds and families;
+  - ideas.
+
+Every number is recomputed in Python; outside facts carry sources. These are Claude's analysis, not BIE output, and
+not teaching-quality verdicts (those are Navin's). The cross-book summary is in the project doc
+`claude/naye-vishay.md` ("What chapters 9–28 added").
+
+| File | Chapter |
+| --- | --- |
+| [kebo101](kebo101.md) | Biology 11, Chapter 1, The Living World (kebo101) |
+| [kebo102](kebo102.md) | Biology 11, Chapter 2, Biological Classification (kebo102) |
+| [kebo103](kebo103.md) | Biology 11, Chapter 3, Plant Kingdom (kebo103) |
+| [kebo104](kebo104.md) | Biology 11, Chapter 4, Animal Kingdom (kebo104) |
+| [kebo105](kebo105.md) | Biology 11, Chapter 5, Morphology of Flowering Plants (kebo105) |
+| [kebo106](kebo106.md) | Biology 11, Chapter 6, Anatomy of Flowering Plants (kebo106) |
+| [kebo107](kebo107.md) | Biology 11, Chapter 7, Structural Organisation in Animals (kebo107) |
+| [kech101](kech101.md) | Chemistry 11, Unit 1, Some Basic Concepts of Chemistry (kech101) |
+| [kech102](kech102.md) | Chemistry 11, Unit 2, Structure of Atom (kech102) |
+| [kech103](kech103.md) | Chemistry 11, Unit 3, Classification of Elements and Periodicity in Properties (kech103) |
+| [kech104](kech104.md) | Chemistry 11, Unit 4, Chemical Bonding and Molecular Structure (kech104) |
+| [kech105](kech105.md) | Chemistry 11, Unit 5, Thermodynamics (kech105) |
+| [kech106](kech106.md) | Chemistry 11, Unit 6, Equilibrium (kech106) |
+| [kech201](kech201.md) | Chemistry 11, Unit 7, Redox Reactions (kech201) |
+| [kech202](kech202.md) | Chemistry 11, Unit 8, Organic Chemistry: Some Basic Principles and Techniques (kech202) |
+| [kegy101](kegy101.md) | Geography 11 (India: Physical Environment), Chapter 1, India — Location (kegy101) |
+| [kegy102](kegy102.md) | Geography 11 (India: Physical Environment), Chapter 2, Structure and Physiography (kegy102) |
+| [kegy103](kegy103.md) | Geography 11 (India: Physical Environment), Chapter 3, Drainage System (kegy103) |
+| [kegy104](kegy104.md) | Geography 11, India: Physical Environment, Chapter 4, Climate (kegy104) |
+| [kegy105](kegy105.md) | Geography 11, India: Physical Environment, Chapter 5, Natural Vegetation (kegy105) |
+| [kegy106](kegy106.md) | Geography 11, India: Physical Environment, Chapter 6, Natural Hazards and Disasters (kegy106) |
+| [kegy201](kegy201.md) | Geography 11, Fundamentals of Physical Geography, Chapter 1, Geography as a Discipline (kegy201) |
+| [keph101](keph101.md) | Physics 11, Chapter 1, Units and Measurement (keph101) |
+| [keph102](keph102.md) | Physics 11, Chapter 2, Motion in a Straight Line (keph102) |
+| [keph103](keph103.md) | Physics 11, Chapter 3, Motion in a Plane (keph103) |
+| [keph104](keph104.md) | Physics 11, Chapter 4, Laws of Motion (keph104) |
+| [keph105](keph105.md) | Physics 11, Chapter 5, Work, Energy and Power (keph105) |
+| [keph106](keph106.md) | Physics 11, Chapter 6, Systems of Particles and Rotational Motion (keph106) |
+| [keph107](keph107.md) | Physics 11, Chapter 7, Gravitation (keph107) |
+| [keph201](keph201.md) | Physics 11, Chapter 8, Mechanical Properties of Solids (keph201) |
