@@ -215,6 +215,85 @@ class StudentRun(unittest.TestCase):
         self.assertIn("padhaya, par script padhkar mila nahi", text)
 
 
+def _lines(rows):
+    """A lines index from (id, heading, text) rows; a line's point is its id up to the last dot."""
+    return {lid: {"text": text, "point": lid.rsplit(".", 1)[0], "heading": heading} for lid, heading, text in rows}
+
+
+class CodeAfterTheStudent(unittest.TestCase):
+    """Seekh from st1 (chapter 11): the student's gaps are mostly parts it dropped, and a few questions need the book."""
+
+    def test_questions_that_need_the_book_page_are_found(self):
+        for q in ("What is the answer?", "Why does the book ask this immediately after describing photosynthesis?",
+                  "Why does this question lead into the graphs?", "At what accounting scale is the following table read?",
+                  "Why does the text pause to ask about the gradient?"):
+            self.assertTrue(st.context_free(q), q)
+        for q in ("What does the page say about RuBisCO?", "How is CO₂ availability changed?", "What is the answer of "
+                  "the plant to high light?"):
+            self.assertFalse(st.context_free(q), q)
+
+    def test_the_quiz_skips_them_and_says_so(self):
+        c = chapter()
+        c["items"]["p001-i3"]["teacher_understanding"][0]["question"] = "What is the answer?"
+        skipped = []
+        q = st.quiz(c, script(), skipped=skipped)
+        self.assertNotIn("p001-i3", [x["item"] for x in q])
+        self.assertEqual([x["item"] for x in skipped], ["p001-i3"])
+        self.assertEqual(st.quiz(c, script()), q)                 # the list is optional
+
+    def test_terms_keep_acronyms_formulas_and_numbers(self):
+        self.assertEqual(st.terms("2 ATP and 2 NADPH per CO₂ fixed; RuBP is regenerated"),
+                         {"2", "atp", "nadph", "co2", "fixed", "rubp", "regenerated"})
+        self.assertNotIn("page", st.terms("The page describes"))
+
+    def test_a_gap_the_heading_says_is_in_script(self):
+        lines = _lines([("11.7.2-k4.1", "11.7.2", "Har CO₂ par is kadam mein 2 ATP aur 2 NADPH lagte hain."),
+                        ("11.7.2-k5.1", "11.7.2", "RuBP phir se banta hai; har CO₂ par ek ATP."),
+                        ("11.8-k1.1", "11.8", "C₄ paudhon mein PEP pehle CO₂ pakadta hai.")])
+        row = {"heading": "11.7.2", "missing_part": "For each CO₂ fixed, two ATP and two NADPH are used.",
+               "book_answer": ""}
+        found = st.in_script(row, lines)
+        self.assertEqual((found["code_check"], found["point"]), ("in_script", "11.7.2-k4"))
+
+    def test_a_gap_only_another_heading_holds_is_not_in_script(self):
+        lines = _lines([("11.7.2-k4.1", "11.7.2", "Calvin cycle teen kadam mein chalta hai."),
+                        ("11.8-k1.1", "11.8", "C₄ paudhon mein PEP carboxylase pehle CO₂ pakadta hai, mesophyll mein.")])
+        row = {"heading": "11.7.2", "missing_part": "PEP carboxylase fixes CO₂ first in the mesophyll.",
+               "book_answer": ""}
+        self.assertEqual(st.in_script(row, lines)["code_check"], "not_found_by_code")
+        row["heading"] = "exercises"                              # an exercise reads the whole script
+        self.assertEqual(st.in_script(row, lines)["code_check"], "in_script")
+
+    def test_hinglish_words_count_for_english_terms(self):
+        lines = _lines([("11.2-k8.1", "11.2", "Bacteria sabse zyada neeli aur laal roshni wale hisson par jama hue."),
+                        ("11.2-k9.1", "11.2", "Engelmann ne prism se roshni todi.")])
+        row = {"heading": "11.2", "missing_part": "Bacteria gathered in blue and red light.", "book_answer": ""}
+        self.assertEqual(st.in_script(row, lines)["point"], "11.2-k8")
+
+    def test_too_few_terms_tell_nothing(self):
+        lines = _lines([("11.2-k8.1", "11.2", "Bacteria jama hue.")])
+        self.assertEqual(st.in_script({"heading": "11.2", "missing_part": "the rest", "book_answer": ""},
+                                      lines)["code_check"], "unknown")
+
+    def test_the_run_marks_each_gap_counts_them_and_lists_the_skipped(self):
+        c = chapter()
+        c["items"]["p001-i4"]["teacher_understanding"][0]["question"] = "What is the answer?"
+        partly = {"grades": [{"id": "q001", "verdict": "partly", "missing_part": "Electrons move from PS II to PS I.",
+                              "lines_wrong": False, "why": "Half."}]}
+        client = FakeClient(student=[_answer_all], grade=[partly])
+        record = st.student(client, "fake", c, script(), ["11.6"])
+        self.assertEqual([x["item"] for x in record["skipped"]], ["p001-i4"])
+        gaps = [r for r in record["rows"] if r["finding"]]
+        self.assertTrue(gaps and all("code" in r for r in gaps))
+        self.assertEqual(sum(record["score"]["code_check"].values()), len(gaps))
+        text = st.student_markdown(record, title="Ch 11")
+        self.assertIn("Code ki jaanch", text)
+        self.assertIn("Bina kitaab ke samajh na aane wale sawaal", text)
+
+    def test_the_student_is_told_to_answer_every_part(self):
+        self.assertIn("answer every part", st.STUDENT_RULES)
+
+
 class Reviewer(unittest.TestCase):
     def setUp(self):
         self.lines = {k: v for k, v in st.line_index(script()).items() if v["heading"] == "11.6"}

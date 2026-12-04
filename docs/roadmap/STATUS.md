@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 4 December 2026 (padav 2a: the 10th-pass review of chapter 11's script, S-10 in the writer, jobs fx1 and fx2; padav 1 of design v2: the kinds of faults and their checks; test 2 of Codex on 11.6.3c; BIE reads long files in parts) · 3 December 2026 (the brain test on 11.6.3c: Navin chose film A; A's gaps moved into BIE and the skill) · 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's verdict on it; Codex ka khula namuna, a film by the maker with no BIE film rules, stage `free`; the golden film of 11.6.3: Navin's screen plan reaches the director, word cards; Navin's decisions after Claude's demo: 29 November light and camera rules off, rule K1, the andar voice bug; film build part 4: the first real 11.6.3 film with every rule of parts 1 to 3, job p4, and its three fixes, then a fourth: a pin naming only the book's figure lights nothing; job p5 makes 11.6.3 again; Navin: his own voice, made to sound good, from the recording up) · 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 4 December 2026 (padav 2a: the blind reviewer and the AI student on chapter 11, jobs rv1 and st1, and the code that sorts the student's gaps; the 10th-pass review of chapter 11's script, S-10 in the writer, jobs fx1 and fx2; padav 1 of design v2: the kinds of faults and their checks; test 2 of Codex on 11.6.3c; BIE reads long files in parts) · 3 December 2026 (the brain test on 11.6.3c: Navin chose film A; A's gaps moved into BIE and the skill) · 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's verdict on it; Codex ka khula namuna, a film by the maker with no BIE film rules, stage `free`; the golden film of 11.6.3: Navin's screen plan reaches the director, word cards; Navin's decisions after Claude's demo: 29 November light and camera rules off, rule K1, the andar voice bug; film build part 4: the first real 11.6.3 film with every rule of parts 1 to 3, job p4, and its three fixes, then a fourth: a pin naming only the book's figure lights nothing; job p5 makes 11.6.3 again; Navin: his own voice, made to sound good, from the recording up) · 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -79,6 +79,32 @@ review has three layers (design talk §4): BIE's code (every book item in exactl
   heading's book items and script lines, never Claude's review, and lists wrong, misleading, unclear, missing and
   wrong-outside-the-book lines, each quoting its line exactly (code checks the quote). `REVIEW.md`, `review.json`.
 Neither changes the script; both feed the review page. First runs: chapter 11's passed script (job fx3's run).
+
+First runs (4 December, PR #301 merged as `3ef5c878`; VM jobs on the ChatGPT plan, ₹0; INTEGRATED on chapter 11):
+- **rv1, the blind reviewer** (15 minutes; `blindtest-results:runs/vm-rv1-photosynthesis-ch11-reviewer-brain-studio`):
+  82 of 3,473 lines flagged (19 wrong, 45 misleading, 18 outside the book and wrong). Claude checked each against the
+  book and settled science: **21 plain errors** (pH 8 called "kam khatta", "PS I ko electron seedhe PS II se", "roshni
+  stroma tak bheji nahi ja sakti", "Hydrogen paani se electron bankar"), **42 loose or absolute lines** ("sirf",
+  "kabhi nahi"), **10 where the script follows a book word that settled science reads otherwise** (11.6's "greater
+  redox potential", 8 H⁺ of the simple model, Blackman's "minimal value", PQ as an "H carrier", the name "dark
+  reaction", the two waters of the equation), **9 too fine** for a film. Two of the 21 sit in the locked 11.6.2 and
+  11.7.2. The reviewer is useful.
+- **st1, the AI student** (18 minutes; `…/vm-st1-photosynthesis-ch11-student-brain-studio`): 177 questions, 131 right
+  (74 %), 36 partly, 4 wrong, 6 not found; the book's 13 exercises 13 right. Its real catches: 11.5's "roshni stroma tak
+  nahi" (rv1 caught it too) and 11.8's wall that lets "bahut kam" through, which the grader marked against the book's
+  "impervious" (Navin chose "bahut kam" on 4 December; settled science agrees: bundle-sheath leakiness). Of the 36
+  partly answers Claude checked 22 by hand: each one's missing part is in the script; the student answers briefly and
+  drops a part, and five questions cannot be understood without the book page ("What is the answer?").
+- Review page for Navin (artifact `KAcyCR98SKrmrzALPCspft`, "Chapter 11 dohri jaanch"): both layers with Claude's
+  classes, and taps for his decisions: whether BIE fixes the 21 errors and 42 loose lines, the book-against-science
+  lines, and the two errors in the locked headings.
+
+Seekh from st1 (branch `padav2a-triage`, IMPLEMENTED, offline tests): a question that cannot stand without the book page
+is not asked (`studio_student.context_free`, listed under `skipped`); for each gap code looks for the missing part's
+terms among the lines the student read (`in_script`: the heading's points, rare terms weigh more, English terms also by
+the script's Hinglish words), "in_script" or "not_found_by_code" (look at it) or "unknown"; STUDENT.md and SUMMARY count
+them; the student is told to answer every part of a question. Measured on st1's saved answers: 35 of 46 gaps
+in_script, the same gaps searched in another random heading 4 of 46; 5 of 177 questions skipped.
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 

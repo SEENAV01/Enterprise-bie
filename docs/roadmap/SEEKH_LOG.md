@@ -4093,3 +4093,21 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   finding about its locked facts stays as before).
 - **Lesson kept:** let the writer report what a list missed, and make the check catch it before the next list.
 
+## Entry · jobs rv1 and st1: the blind reviewer and the AI student on chapter 11 (4 December 2026)
+
+- **Taught:** a reviewer from another provider, given the book items and one heading's lines, finds real errors a
+  careful first read missed (21 plain errors in 3,473 lines, among 82 flagged). The AI student's score mostly measures
+  its own short answers: every one of 22 checked "partly" answers had its missing part in the script, and five questions
+  made from the book cannot be understood without the page. Flagged lines lean to "why" lines (21 of the 63 errors and
+  loose lines, 33 %, against 8 % of all lines) and answer lines (17 % against 7.5 %); absolute words ("sirf", "kabhi
+  nahi") are a weak sign (25 % against 15 %).
+- **Changed in BIE (IMPLEMENTED):** `studio_student.context_free` keeps such questions out (listed as skipped);
+  `studio_student.in_script` marks each student gap "in_script" (the heading's lines hold it: the student dropped it),
+  "not_found_by_code" or "unknown", with rare terms weighing more and the script's Hinglish words counting for English
+  terms; the counts go to STUDENT.md and SUMMARY; the student prompt asks for every part of a question.
+- **Measured:** rv1 15 minutes, st1 18 minutes (0.49 M input, 0.03 M output tokens), ₹0. On st1's saved answers: 35 of
+  46 gaps in_script; searched in a random other heading instead, 4 of 46 (the check tells the two apart); 5 of 177
+  questions skipped. The effect of the new prompt waits for the next student run.
+- **Lesson kept:** before reading a test's score as the script's quality, look whether the test's misses are in the
+  script; a pointer that code can check (the missing words in the lines the student read) saves a reviewer's time.
+

@@ -21,12 +21,24 @@ VISION asks of a reviewer) reads one heading's book items and its script, never 
 misleading, unclear to a 10th-pass learner, or missing, each finding on a script line, quoted exactly (code checks the
 quote).
 
+**Code after the student** (seekh from st1, 4 December 2026). Of the student's 36 "partly" answers on chapter 11, every one
+of the 22 checked by hand had its missing part in the script: the student answers briefly and drops a part, and a few
+questions made from the book make no sense without the book ("What is the answer?"). So:
+
+* ``context_free``: a question that cannot be understood without the book page is not asked; it is listed under
+  ``skipped`` with its reason;
+* ``in_script``: for every gap the student shows, code looks for the missing part's terms (English, or the Hinglish
+  words the script uses for them) in one point of the script. ``code_check`` is "in_script" (the script has it in that
+  point: the student dropped it), "not_found_by_code" (look at it: the script may lack it, or say it in other words) or
+  "unknown" (too few terms to tell). It is a pointer for the review page, never a verdict.
+
 Neither layer changes the script: both write findings for Navin's review page. The script's own checks stay BIE's code
 (``studio_script.problems``: every item in exactly one point, terms opened, the teacher's way).
 """
 from __future__ import annotations
 
 import json
+import math
 import re
 
 from . import studio_script
@@ -42,6 +54,25 @@ KINDS = ("not_taught", "not_found", "script_wrong", "unclear", "incomplete")
 REVIEW_KINDS = ("wrong", "misleading", "unclear", "missing", "outside_wrong")
 EXERCISES = "exercises"
 FIGURE_KINDS = ("diagram", "diagram_label", "caption")   # an item the book shows in a figure: the film's picture carries it
+IN_SCRIPT = 0.7       # weighted share of a gap's terms one point must hold to call it "in the script"
+CHECKED = ("incomplete", "not_found", "unclear", "script_wrong")   # findings whose missing part code looks for
+
+# a question that cannot stand without the book page in front of the learner (st1: "What is the answer?", "Why does the
+# book ask this ...", "the following table")
+CONTEXT_FREE = re.compile(r"^\W*what is the answer\W*$|\bwhy does the (?:book|text|page|author) (?:ask|pause)\b"
+                          r"|\b(?:this|that) question\b|\bthe following\b", re.I)
+
+# English words of the book's answers and the roots the script's Roman Hinglish uses for them
+HINGLISH = {
+    "blue": ("neel",), "red": ("laal",), "green": ("hara", "hare", "hari"), "yellow": ("peel",), "light": ("roshni",),
+    "sunlight": ("dhoop", "roshni"), "dark": ("andher",), "darkness": ("andher",), "water": ("paani",),
+    "leaf": ("patti", "patt"), "leave": ("patti", "patt"), "plant": ("paudh", "paudhe"), "air": ("hawa",),
+    "food": ("khana",), "heat": ("garmi",), "temperature": ("garmi", "taapmaan"), "energy": ("urja", "energy"),
+    "release": ("chhod", "nikal"), "released": ("chhod", "nikal"), "absorb": ("sokh",), "absorbed": ("sokh",),
+    "split": ("tod", "toot"), "splitting": ("tod", "toot"), "breakdown": ("toot", "tod"), "wall": ("deewa",),
+    "essential": ("zaroori",), "necessary": ("zaroori",),
+    "bubble": ("bulbul",), "sugar": ("sugar", "cheeni"), "starch": ("starch",), "gas": ("gas",),
+}
 
 # everyday words of the script's Roman Hinglish and of English that carry no idea; an answer's grounding is measured on
 # the rest
@@ -53,13 +84,19 @@ sirf tab tak toh upar usi uska uske uski wahi wala wale wali waise wahan yaani y
 about also because been from have into just like more most only other over same some such than that their them then
 there these they this those very what when where which while with would your
 """.split())
+TERM_STOP = STOP | frozenset("""
+does each part only some such other answer book page text figure shows show stated state states describe described
+given gives first second also being were have been into from that this what which when where they them their then
+than more most these those include includes including identify identified relation relationship example
+""".split())
 
 STUDENT_RULES = """You are a student of {course}. You have just watched a teacher's lessons; every line the teacher
 said is below, each with its id. Pretend you know nothing about this subject beyond class 10 except what these lines say.
 
 Answer each question below ONLY from these lines:
 - For each answer give "lines": the ids of the lines you used (1 to {max_lines}).
-- Answer in 1 to 3 short sentences, in the words of the lines themselves (Roman Hinglish as they are written).
+- Answer in 1 to 4 short sentences, in the words of the lines themselves (Roman Hinglish as they are written).
+- When a question asks for several things (a setup and its result, how and why, a list), answer every part of it.
 - If the lines do not give the answer, set "found" to false, "answer" to "" and "lines" to []. Never fill a gap from
   your own knowledge, even when you know the answer: a gap you fill hides a gap in the lessons, which is what this test
   looks for.
@@ -148,9 +185,15 @@ def _book_question(item: dict):
     return sorted(asks, key=lambda t: t.get("depth") or 9)[0]
 
 
-def quiz(chapter: dict, script: dict, wanted=None, *, exercises: bool = True) -> list:
+def context_free(question: str) -> bool:
+    """True for a question that cannot be understood without the book page ("What is the answer?")."""
+    return bool(CONTEXT_FREE.search(str(question or "")))
+
+
+def quiz(chapter: dict, script: dict, wanted=None, *, exercises: bool = True, skipped=None) -> list:
     """The student's questions: one per teachable item of the wanted headings (its book-based understanding question),
-    put with the heading whose point teaches the item (else its own heading), and the book's exercises."""
+    put with the heading whose point teaches the item (else its own heading), and the book's exercises. A question that
+    cannot stand without the book page is not asked; it goes to ``skipped`` (a list) when one is given."""
     numbers = wanted_numbers(chapter, wanted)
     items, teach = chapter.get("items") or {}, taught_by(script)
     out = []
@@ -161,6 +204,12 @@ def quiz(chapter: dict, script: dict, wanted=None, *, exercises: bool = True) ->
             item = items.get(item_id) or {}
             asked = _book_question(item)
             if not asked:
+                continue
+            if context_free(asked["question"]):
+                if skipped is not None:
+                    skipped.append({"item": item_id, "heading": heading["number"],
+                                    "question": str(asked["question"]).strip(),
+                                    "why": "cannot be understood without the book page"})
                 continue
             home = (teach.get(item_id) or [(heading["number"], "")])[0][0]
             out.append({"id": f"q{len(out) + 1:03d}", "kind": "understanding", "item": item_id,
@@ -202,6 +251,62 @@ def grounding(answer: str, cited: list) -> tuple:
     seen = set().union(*[_tokens(t) for t in cited]) if cited else set()
     loose = sorted(w for w in words if w not in seen)
     return 1 - len(loose) / len(words), loose
+
+
+def terms(text: str) -> set:
+    """The idea-carrying terms of a text: acronyms and formulas (ATP, RuBP, CO2), numbers, and words of four letters or
+    more that are not everyday words (a plural "s" dropped)."""
+    flat = str(text).translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉⁺", "0123456789+"))
+    out = set()
+    for word in re.findall(r"[A-Za-z][A-Za-z0-9+]*|\d+", flat):
+        low = word.lower().rstrip("+")
+        if word.isdigit() or sum(c.isupper() for c in word) >= 2 or any(c.isdigit() for c in word):
+            out.add(low)
+        elif len(low) >= 4 and low not in TERM_STOP:
+            out.add(low[:-1] if len(low) > 4 and low.endswith("s") else low)
+    return out
+
+
+def script_terms(lines: dict) -> dict:
+    """What ``in_script`` searches: every point's terms, text and heading, the script's vocabulary, and how many points
+    use each term (a term most points use is weak evidence)."""
+    text, home = {}, {}
+    for row in lines.values():
+        text.setdefault(row["point"], []).append(row["text"])
+        home.setdefault(row["point"], row["heading"])
+    points = {p: (set().union(*[terms(t) for t in ts]), " ".join(ts).lower(), home[p]) for p, ts in text.items()}
+    used = {}
+    for words, _, _ in points.values():
+        for t in words:
+            used[t] = used.get(t, 0) + 1
+    return {"points": points, "vocabulary": set(used), "used": used, "n": len(points)}
+
+
+def _holds(term: str, point: tuple) -> bool:
+    words, low = point[0], point[1]
+    return term in words or any(root in low for root in HINGLISH.get(term, ()))
+
+
+def in_script(row: dict, lines: dict, index=None) -> dict:
+    """Where code finds a gap's missing part (else the book's answer) among the lines the student read: the points of
+    the row's heading (the whole script for an exercise). Each term weighs by how rare it is in the script; the share is
+    of the best single point. Only terms the script could hold count (one it uses somewhere, or one with a Hinglish
+    root). "in_script" from IN_SCRIPT up, "not_found_by_code" below it, "unknown" with fewer than two terms.
+
+    Measured on st1 (chapter 11): 35 of 46 gaps in_script; the same gaps searched in another, random heading 4 of 46."""
+    index = index or script_terms(lines)
+    heading = row.get("heading")
+    points = {p: v for p, v in index["points"].items() if heading == EXERCISES or v[2] == heading}
+    asked = terms(row.get("missing_part") or row.get("book_answer") or "")
+    asked = {t for t in asked if t in index["vocabulary"] or t in HINGLISH}
+    if len(asked) < 2 or not points:
+        return {"code_check": "unknown", "point": "", "share": 0.0, "terms": sorted(asked), "held": []}
+    weight = {t: math.log((index["n"] + 1) / (index["used"].get(t, 0) + 1)) + 0.1 for t in asked}
+    best = max(sorted(points), key=lambda p: sum(w for t, w in weight.items() if _holds(t, points[p])))
+    held = sorted(t for t in asked if _holds(t, points[best]))
+    share = round(sum(weight[t] for t in held) / sum(weight.values()), 2)
+    return {"code_check": "in_script" if share >= IN_SCRIPT else "not_found_by_code", "point": best, "share": share,
+            "terms": sorted(asked), "held": held}
 
 
 def _lines_text(lines: dict, ids=None) -> str:
@@ -311,7 +416,8 @@ def student(client, model: str, chapter: dict, script: dict, wanted=None, *, cou
             log=None) -> dict:
     """The AI student over the wanted headings of a script (all, and the exercises, when none). Returns the record."""
     lines = line_index(script)
-    questions = quiz(chapter, script, wanted)
+    skipped = []
+    questions = quiz(chapter, script, wanted, skipped=skipped)
     usage = {"input_tokens": 0, "output_tokens": 0}
     answers, grades, rounds, problems = {}, {}, {}, {}
     book = book_text(chapter)
@@ -353,11 +459,13 @@ def student(client, model: str, chapter: dict, script: dict, wanted=None, *, cou
             log(f"student {_name(heading)}: {len(batch)} questions, {len(found)} found")
     rows = results(questions, answers, grades, script, lines)
     return {"schema": "bie.brain.ai-student/1", "questions": questions, "answers": answers, "grades": grades,
-            "rows": rows, "score": score(rows), "rounds": rounds, "problems": problems, "usage": usage}
+            "rows": rows, "score": score(rows), "skipped": skipped, "rounds": rounds, "problems": problems,
+            "usage": usage}
 
 
 def results(questions: list, answers: dict, grades: dict, script: dict, lines: dict) -> list:
     teach = taught_by(script)
+    index = script_terms(lines)
     out = []
     for q in questions:
         a = answers.get(q["id"]) or {"found": False, "answer": "", "lines": []}
@@ -374,6 +482,8 @@ def results(questions: list, answers: dict, grades: dict, script: dict, lines: d
                     "lines_text": [lines[c]["text"] for c in a.get("lines") or [] if c in lines],
                     "verdict": verdict, "finding": kind, "missing_part": str(g.get("missing_part") or ""),
                     "why": str(g.get("why") or "")})
+        if kind in CHECKED:
+            out[-1]["code"] = in_script(out[-1], lines, index)
     return out
 
 
@@ -386,8 +496,10 @@ def score(rows: list) -> dict:
     headings = {}
     for r in rows:
         headings.setdefault(_name(r["heading"]), []).append(r)
+    checks = [(r.get("code") or {}).get("code_check") for r in rows if r.get("code")]
     return {"chapter": count(rows), "headings": {h: count(rs) for h, rs in headings.items()},
-            "findings": {k: sum(1 for r in rows if r["finding"] == k) for k in KINDS}}
+            "findings": {k: sum(1 for r in rows if r["finding"] == k) for k in KINDS},
+            "code_check": {k: checks.count(k) for k in ("in_script", "not_found_by_code", "unknown")}}
 
 
 KIND_WORDS = {"not_taught": "kisi point ne nahi padhaya", "not_found": "padhaya, par script padhkar mila nahi",
@@ -407,6 +519,11 @@ def student_markdown(record: dict, *, title: str = "") -> str:
              "| Heading | Sawaal | Sahi | Aadha | Galat | Nahi mila |", "| --- | --- | --- | --- | --- | --- |"]
     for h, c in record["score"]["headings"].items():
         lines.append(f"| {h} | {c['questions']} | {c['right']} | {c['partly']} | {c['wrong']} | {c['missing']} |")
+    cc = record["score"].get("code_check") or {}
+    if any(cc.values()):
+        lines += ["", f"**Code ki jaanch:** {cc.get('in_script', 0)} kamiyon ki baat script ke ek point mein mili (vidyarthi "
+                  f"ne chhodi) · {cc.get('not_found_by_code', 0)} ki nahi mili (dekhni hai: shayad script mein nahi, ya "
+                  f"doosre shabdon mein) · {cc.get('unknown', 0)} par code kuch keh nahi saka."]
     lines += ["", "## Jahan seekh adhoori rahi", ""]
     for r in record["rows"]:
         if not r["finding"]:
@@ -419,7 +536,15 @@ def student_markdown(record: dict, *, title: str = "") -> str:
             lines.append(f"- Lines: {', '.join(r['lines'])}")
         if r["missing_part"] or r["why"]:
             lines.append(f"- Kyon: {' '.join(x for x in (r['why'], r['missing_part']) if x)}")
+        code = r.get("code") or {}
+        if code.get("code_check") == "in_script":
+            lines.append(f"- Code: yeh baat script ke point {code['point']} mein hai (vidyarthi ne chhodi)")
+        elif code.get("code_check") == "not_found_by_code":
+            lines.append("- Code: script ke kisi ek point mein nahi mili; dekhna hai")
         lines.append("")
+    if record.get("skipped"):
+        lines += ["## Bina kitaab ke samajh na aane wale sawaal (nahi poochhe)", ""]
+        lines += [f"- {_name(x['heading'])} ({x['item']}): {x['question']}" for x in record["skipped"]] + [""]
     if record.get("problems"):
         lines += ["## Jaanch ki dikkatein", ""] + [f"- {h}: {'; '.join(p)[:400]}" for h, p in record["problems"].items()]
     return "\n".join(lines) + "\n"
