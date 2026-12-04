@@ -30,6 +30,8 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kebo108](kebo108.md) | Biology 11, Chapter 8, Cell: The Unit of Life (kebo108) |
 | [kebo109](kebo109.md) | Biology 11, Chapter 9, Biomolecules (kebo109) |
 | [kebo110](kebo110.md) | Biology 11, Chapter 10, Cell Cycle and Cell Division (kebo110) |
+| [kebo111](kebo111.md) | Biology 11, Chapter 11, Photosynthesis in Higher Plants (kebo111) |
+| [kebo112](kebo112.md) | Biology 11, Chapter 12, Respiration in Plants (kebo112) |
 | [kech101](kech101.md) | Chemistry 11, Unit 1, Some Basic Concepts of Chemistry (kech101) |
 | [kech102](kech102.md) | Chemistry 11, Unit 2, Structure of Atom (kech102) |
 | [kech103](kech103.md) | Chemistry 11, Unit 3, Classification of Elements and Periodicity in Properties (kech103) |
@@ -49,6 +51,8 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kegy202](kegy202.md) | Geography 11, Fundamentals of Physical Geography, Chapter 2, The Origin and Evolution of the Earth (kegy202) |
 | [kegy203](kegy203.md) | Geography 11, Fundamentals of Physical Geography, Chapter 3, Interior of the Earth (kegy203) |
 | [kegy204](kegy204.md) | Geography 11, Fundamentals of Physical Geography, Chapter 4, Distribution of Oceans and Continents (kegy204) |
+| [kegy205](kegy205.md) | Geography 11, Fundamentals of Physical Geography, Chapter 5, Geomorphic Processes (kegy205) |
+| [kegy206](kegy206.md) | Geography 11, Fundamentals of Physical Geography, Chapter 6, Landforms and their Evolution (kegy206) |
 | [keph101](keph101.md) | Physics 11, Chapter 1, Units and Measurement (keph101) |
 | [keph102](keph102.md) | Physics 11, Chapter 2, Motion in a Straight Line (keph102) |
 | [keph103](keph103.md) | Physics 11, Chapter 3, Motion in a Plane (keph103) |
@@ -60,3 +64,5 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [keph202](keph202.md) | Physics 11, Chapter 9, Mechanical Properties of Fluids (keph202) |
 | [keph203](keph203.md) | Physics 11, Chapter 10, Thermal Properties of Matter (keph203) |
 | [keph204](keph204.md) | Physics 11, Chapter 11, Thermodynamics (keph204) |
+| [keph205](keph205.md) | Physics 11, Chapter 12, Kinetic Theory (keph205) |
+| [keph206](keph206.md) | Physics 11, Chapter 13, Oscillations (keph206) |
