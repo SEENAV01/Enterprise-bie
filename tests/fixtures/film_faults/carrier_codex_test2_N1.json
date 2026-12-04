@@ -1,0 +1,148 @@
+{
+ "note": "Codex test 2 of 11.6.3c (job cx5), shot N1 = lines 40-41 of the film, as its form wrote them (voice left out)",
+ "shots": [
+  {
+   "id": "N1",
+   "visual": {
+    "type": "photo",
+    "parts": [
+     {
+      "id": "naav",
+      "name": "naav",
+      "looks": "Whole wooden boat, boatman, saffron passenger, oar and water shadow; excludes left jetty.",
+      "seen": "",
+      "state": 0,
+      "whole_from": "",
+      "fill_from": [
+       0,
+       -30
+      ]
+     }
+    ]
+   },
+   "sentences": [
+    {
+     "roman": "Ise nadi ki ek naav ki tarah socho, jo is kinare se sawaari utha kar us kinare utaar deti hai.",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "points": [
+        [
+         34,
+         57
+        ],
+        [
+         48,
+         59
+        ],
+        [
+         60,
+         60
+        ],
+        [
+         69,
+         60.5
+        ]
+       ],
+       "count": 1,
+       "ms": 7000,
+       "loop": false,
+       "to": "us kinare",
+       "by": "naav",
+       "size": 1
+      }
+     ],
+     "sounds": [
+      {
+       "kind": "water",
+       "on": "nadi"
+      }
+     ],
+     "part": "concept"
+    },
+    {
+     "roman": "Is kinara hai stroma, us kinara hai lumen, aur sawaari hai H⁺.",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1
+     },
+     "pins": [
+      {
+       "label": "Is kinara = stroma",
+       "x": 15,
+       "y": 43,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Us kinara = lumen",
+       "x": 82,
+       "y": 61,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "sketch": [
+      {
+       "id": "mapleft",
+       "kind": "ring",
+       "points": [
+        [
+         17,
+         48
+        ],
+        [
+         22,
+         48
+        ]
+       ],
+       "style": "gold",
+       "on": "stroma"
+      },
+      {
+       "id": "mapright",
+       "kind": "ring",
+       "points": [
+        [
+         82,
+         55
+        ],
+        [
+         87,
+         55
+        ]
+       ],
+       "style": "gold",
+       "on": "lumen"
+      },
+      {
+       "id": "passenger",
+       "kind": "ring",
+       "points": [
+        [
+         70,
+         56
+        ],
+        [
+         74,
+         56
+        ]
+       ],
+       "text": "Sawaari = H⁺",
+       "style": "gold",
+       "on": "sawaari"
+      }
+     ],
+     "part": "concept"
+    }
+   ]
+  }
+ ]
+}

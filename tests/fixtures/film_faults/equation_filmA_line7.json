@@ -1,0 +1,104 @@
+{
+ "note": "film A of 11.6.3c (job cf3r), line 7 as its form wrote it (voice left out)",
+ "shots": [
+  {
+   "id": "F1",
+   "sentences": [
+    {
+     "roman": "PS II ke neeche H₂O se ½O₂ aur H⁺ banne ka teer hai.",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 30,
+      "y": 46,
+      "scale": 1.15
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          30,
+          56
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        21,
+        51
+       ],
+       "outputs": [
+        {
+         "what": "H+",
+         "to": [
+          26,
+          55.5
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          31,
+          53
+         ]
+        }
+       ],
+       "label": "H₂O → ½O₂ + H⁺",
+       "ms": 3000,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.5
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "teer1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "teer2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "light",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  }
+ ]
+}

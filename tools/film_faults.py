@@ -1,0 +1,369 @@
+"""The galti-suchi's detectors: faults seen in BIE's films that no check named (padav 1 of design v2, Navin's yes of
+4 December 2026, 13:28: "Haan, shuru karo").
+
+Each fault was seen in a real film and is caught here by code, so it cannot come back unseen:
+- a copy left behind: a part moves off its place and the place still shows it (Codex test 1 of 11.6.3c, line 40: the
+  passenger stayed on the water as the boat crossed; film A's first build, line 42: PQ);
+- a carrier gone back: a part that carries a rider (a move ``by`` it, rule E3) goes back to its place about two seconds
+  after the trip, while a later line of the same shot points at where it left the rider (Codex test 2, lines 40-41: the
+  boat was back at the left jetty while "Sawaari = H+" pointed at empty water);
+- words on words: two words on the screen cover each other (Codex test 1, line 19: the NADPH equation on
+  "Plastoquinone PQH2");
+- a moving thing hidden under words: something the line moves stays under a word for a second or more (Codex test 2,
+  line 38: the electron and H+ under "Inner side");
+- moves with no motion: the form moves something on a line, yet the screen hardly changes for most of it.
+
+The film checks that were already there stay where they are (text outside the frame or under the subtitle, a still
+screen, a see-through part in ``film_look``; word cards, molecules in a museum look in ``film_check``; a spin that is not
+round in ``film_build``). The functions here are pure: ``film_look`` gives them what it records on each step (boxes in
+screen pixels: [x, y, w, h]) and ``film_check`` gives them the form.
+"""
+from __future__ import annotations
+
+import math
+import re
+
+COVER = 0.30          # two words whose overlap is this share of the smaller one cover each other
+HIDDEN = 0.50         # a moving thing this much under a word is hidden by it
+HIDDEN_S = 1.0        # ... for this long in one line
+COPY_DIFF = 15.0      # change at a part's place (largest colour change, 0-255), before and after it left, below
+                      # which it is still drawn there (a copy measured 9.9; emptied places 25.9 and up)
+COPY_MIN_AREA = 900   # parts smaller than this many screen pixels are not judged (a dot's place is mostly its background)
+NEAR = 8.0            # percent of the frame: a later pin or sketch this close to a carrier's drop point points at it
+STILL_SHARE = 5       # a line whose screen moved on fewer than this percent of its frames (the golden's ball tries and
+                      # comes back in 1 s of a 10 s line, 10 %: a short move is still a move) ...
+STILL_MOVES_S = 2.5   # ... and stood still this long, while its form moves something, did not show the move
+
+
+def _area(b) -> float:
+    return max(0.0, float(b[2])) * max(0.0, float(b[3]))
+
+
+def _inter(a, b) -> float:
+    w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+    h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+    return w * h if w > 0 and h > 0 else 0.0
+
+
+def covering_words(words: list) -> list:
+    """Pairs of words that cover each other: ``words`` is [[text, x, y, w, h], ...] for one moment. A word inside the
+    same word (a label and its own box) is not a pair; empty texts are skipped."""
+    out = []
+    shown = [w for w in words if str(w[0]).strip() and _area(w[1:5]) > 0]
+    for i in range(len(shown)):
+        for j in range(i + 1, len(shown)):
+            a, b = shown[i], shown[j]
+            if str(a[0]).strip() == str(b[0]).strip():
+                continue
+            small = min(_area(a[1:5]), _area(b[1:5]))
+            if small and _inter(a[1:5], b[1:5]) / small >= COVER:
+                out.append(tuple(sorted((str(a[0]).strip()[:40], str(b[0]).strip()[:40]))))
+    return sorted(set(out))
+
+
+def _core(box, share: float = 1 / 3):
+    """The middle of a sprite's box: a moving sprite's box holds its glow and its tail, the thing itself is the middle
+    third (an electron of Codex test 2, line 38: a 125 px box, a 40 px ball)."""
+    x, y, w, h = box
+    return [x + w * (1 - share) / 2, y + h * (1 - share) / 2, w * share, h * share]
+
+
+def hidden_movers(words: list, movers: list) -> list:
+    """(word, mover) pairs where a moving thing is mostly under a word at one moment; ``movers`` is
+    [[move index, x, y, w, h], ...]."""
+    out = []
+    for m in movers:
+        box = _core(m[1:5])
+        if not _area(box):
+            continue
+        for w in words:
+            if str(w[0]).strip() and _inter(box, w[1:5]) / _area(box) >= HIDDEN:
+                out.append((str(w[0]).strip()[:40], m[0]))
+    return sorted(set(out))
+
+
+# the name of a place (a side, a bank, a region): it belongs to the place and stays there; on a moving thing it reads as
+# that thing's name (Codex test 2, lines 37-39: "Inner side" written on the electron and PQ as they arrived)
+PLACE_WORDS = re.compile(r"(?i)\b(side|lumen|stroma|matrix|bank|kinara|kinare|region|zone|space|cytoplasm|outside|inside|"
+                         r"andar|bahar|upar|neeche|north|south|east|west|uttar|dakshin|purab|paschim|ocean|sea|desert|"
+                         r"plateau|plain|valley|layer|atmosphere|crust|mantle|core)\b")
+
+
+def place_on_movers(words: list, movers: list, parts: list) -> list:
+    """Place names lying on a moving thing at one moment: a word naming a place (``PLACE_WORDS``) over the middle of a
+    moving sprite, or over a cut part away from its home. Returns the place words."""
+    things = [_core(m[1:5]) for m in movers]
+    for pid, op, now, home in parts:
+        shift = max(abs(now[0] - home[0]) / max(1.0, home[2]), abs(now[1] - home[1]) / max(1.0, home[3]))
+        if op >= 0.2 and shift >= 0.1:
+            things.append(now)
+    out = set()
+    for w in words:
+        text = str(w[0]).strip()
+        if not PLACE_WORDS.search(text):
+            continue
+        for t in things:
+            hit = _inter(t, w[1:5])
+            if hit and hit / max(1.0, min(_area(t), _area(w[1:5]))) >= COVER:
+                out.add(text[:40])
+    return sorted(out)
+
+
+def hidden_long(steps: list, step_s: float) -> list:
+    """The words that hide a moving thing (or sit on one) for ``HIDDEN_S`` or more in a row: ``steps`` is one line's
+    list of hidden_movers results (pairs) or place_on_movers results (words), one per step of ``step_s`` seconds.
+    Returns [(word, seconds)], longest first."""
+    run, best = {}, {}
+    for pairs in steps:
+        now = set(pairs)
+        for key in list(run):
+            if key not in now:
+                del run[key]
+        for key in now:
+            run[key] = run.get(key, 0.0) + step_s
+            best[key] = max(best.get(key, 0.0), run[key])
+    words = {}
+    for key, s in best.items():
+        word = key[0] if isinstance(key, tuple) else key
+        if s + 1e-6 >= HIDDEN_S:
+            words[word] = max(words.get(word, 0.0), s)
+    return sorted(((w, round(s, 1)) for w, s in words.items()), key=lambda x: -x[1])
+
+
+def moved_off(home, now, op: float) -> bool:
+    """A part has left its place: its box no longer overlaps where it lay, or it has faded away."""
+    return op < 0.2 or _inter(home, now) <= 0.1 * max(1.0, _area(home))
+
+
+def copy_diff(before, after) -> float:
+    """How much a place changed between two crops of it (PIL images): per pixel the largest change of red, green or
+    blue (0-255; in grey an orange molecule on a pink membrane barely differs from the membrane), at 64 px wide and
+    softened a little, the least over a shift of up to 3 px either way (a copy drawn a few pixels off its cut is still
+    a copy: Codex test 1, line 40, the passenger sat 2-3 px higher)."""
+    from PIL import ImageChops, ImageFilter, ImageStat
+    w = 64
+    h = max(8, round(w * before.height / max(1, before.width)))
+    soft = lambda im: im.convert("RGB").resize((w, h), resample=2).filter(ImageFilter.GaussianBlur(1.2))
+    a, b = soft(before), soft(after)
+    inner = (4, 4, w - 4, h - 4)                       # the shifted edge (offset wraps around) is never counted
+    best = 255.0
+    for dx in range(-3, 4):
+        for dy in range(-3, 4):
+            r, g, bl = ImageChops.difference(a, ImageChops.offset(b, dx, dy)).crop(inner).split()
+            best = min(best, ImageStat.Stat(ImageChops.lighter(ImageChops.lighter(r, g), bl)).mean[0])
+    return best
+
+
+def copies_left(track: list) -> list:
+    """The parts whose place still shows them after they left it. ``track`` is the kept frames in order:
+    [(image, world box, parts, shot)], parts as [[id, op, now box, home box], ...] in screen pixels. A part's place is
+    cropped on the last frame of the same shot where it lay at home, and again on each frame where it has wholly left
+    that place (its box no longer over it) or faded; the place barely changing means the part is still drawn there (a
+    plate not filled under it, a cut smaller than the thing). The camera may move between the two: each crop is the
+    place as that frame shows it. Measured on four films (4 December 2026): the passenger's copy changed 9.9; places
+    truly emptied changed 25.9 (PQ, Codex test 1) to 51.5 (the boat). Not caught yet: a faint ghost left by a part that
+    moved only part of its length (film A's first build, line 42). Returns [(part id, least change, first frame index)]."""
+    at_home, found, shot_now = {}, {}, object()
+    for index, (image, world, parts, shot) in enumerate(track):
+        if shot != shot_now:
+            at_home, shot_now = {}, shot
+        for pid, op, now, home in parts:
+            if _area(home) < COPY_MIN_AREA:
+                continue
+            box = (int(home[0]), int(home[1]), int(home[0] + home[2]), int(home[1] + home[3]))
+            if box[0] < 0 or box[1] < 0 or box[2] > image.width or box[3] > image.height:
+                continue                            # its place is partly off the screen: not judged
+            shift = max(abs(now[0] - home[0]) / max(1.0, home[2]), abs(now[1] - home[1]) / max(1.0, home[3]))
+            if shift < 0.02 and op >= 0.9:
+                at_home[pid] = image.crop(box)
+                continue
+            if not moved_off(home, now, op) or pid not in at_home:
+                continue                            # still over its place, or never seen at home in this shot
+            diff = copy_diff(at_home[pid], image.crop(box))
+            if diff < COPY_DIFF:
+                key = (shot, pid)
+                was = found.get(key)
+                found[key] = (pid, min(was[1], round(diff, 1)) if was else round(diff, 1), was[2] if was else index)
+    return sorted(found.values(), key=lambda x: x[2])
+
+
+def _points_of(sentence: dict) -> list:
+    """Where a line points on the picture: its pins and its sketches (rings, arrows, words), as (x, y, what). A move
+    that starts where the rider was let go is the rider going on (film A of 11.6.3c: PQ lets the electron go and the
+    next line takes the electron on to Cytochrome B6f), not a look at the empty spot, so moves are not counted."""
+    out = []
+    for p in sentence.get("pins") or []:
+        if isinstance(p.get("x"), (int, float)) and isinstance(p.get("y"), (int, float)):
+            out.append((float(p["x"]), float(p["y"]), str(p.get("label") or "a pin")))
+    for s in sentence.get("sketch") or []:
+        for pt in (s.get("points") or [])[:1]:
+            if isinstance(pt, (list, tuple)) and len(pt) == 2:
+                out.append((float(pt[0]), float(pt[1]), str(s.get("text") or s.get("on") or s.get("id") or "a sketch")))
+    return out
+
+
+def carrier_snaps(film: dict) -> list:
+    """Carriers that go back to their place while the story still looks at where they left the rider (rule E3 in the
+    player: the part grips, takes it along, lets it go and goes back to its place 0.65 s later, over 1.4 s). Right for
+    a pump or an enzyme that works again; wrong for a boat whose passenger the next line points at."""
+    out = []
+    n = 0
+    for shot in film.get("shots") or []:
+        sentences = shot.get("sentences") or []
+        first = n + 1
+        for i, sentence in enumerate(sentences):
+            for move in sentence.get("moves") or []:
+                by, pts = str(move.get("by") or "").strip(), move.get("points") or []
+                if not by or len(pts) < 2 or move.get("loop") or int(move.get("count") or 1) != 1:
+                    continue
+                end = pts[-1]
+                hit = None
+                for j in range(i + 1, len(sentences)):
+                    for x, y, what in _points_of(sentences[j]):
+                        if math.hypot(x - end[0], y - end[1]) <= NEAR:
+                            hit = (first + j, x, y, what)
+                            break
+                    if hit:
+                        break
+                if hit:
+                    out.append(f"line {first + i}: {by} carries the {move.get('what')} to ({end[0]:g}, {end[1]:g}) and "
+                               f"then goes back to its place on its own about 2 s later (rule E3), but line {hit[0]} "
+                               f"points at ({hit[1]:g}, {hit[2]:g}) beside that spot ({hit[3][:40]}): the picture there "
+                               f"will be empty. If {by} should stay on the far side, give it its own act go toward "
+                               f"({end[0]:g}, {end[1]:g}) instead of a move by it (a part that goes stays)")
+        n += len(sentences)
+    return out
+
+
+def moves_unseen(film: dict, lines: list) -> list:
+    """Lines whose form moves something (a move, or an act other than a glow, a stop or a crowd's nod) while the screen
+    hardly changed: ``lines`` is film_look's lines (n, moving, still)."""
+    moving_lines = set()
+    n = 0
+    for shot in film.get("shots") or []:
+        for sentence in shot.get("sentences") or []:
+            n += 1
+            acts = [a for a in sentence.get("acts") or [] if a.get("do") not in ("glow", "stop", "loose")]
+            if sentence.get("moves") or acts:
+                moving_lines.add(n)
+    out = []
+    for line in lines:
+        if line.get("n") in moving_lines and line.get("moving", 100) < STILL_SHARE and \
+                line.get("still", 0) >= STILL_MOVES_S:
+            out.append(f"line {line['n']} ({line.get('shot')}): the form moves something here, yet the screen moved on "
+                       f"only {line.get('moving')} % of its frames and stood still {line.get('still')} s")
+    return out
+
+
+# --- the counting promise: what an equation on the screen (or in the script) writes must balance --------------------
+# A written equation is a promise that nothing is made or lost: every atom and every charge on the left is on the right.
+# Film A's second build (job cf3r, 11.6.3c line 7) wrote "H₂O → ½O₂ + H⁺" on the screen: one hydrogen and a charge
+# short (the book: H₂O → ½O₂ + 2H⁺ + 2e⁻). The same promise holds in chemistry (2H₂ + O₂ → 2H₂O), in physics (a nuclear
+# equation's mass and charge numbers) and in any subject that writes a reaction, so it is checked wherever one is written.
+ELEMENTS = frozenset("""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr
+Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pt Au Hg Tl Pb Bi Po Rn Ra U Pu""".split())
+# biology's named carriers, as units: a carrier's reduced form is the unit with its hydrogens; ATP is ADP with one Pi
+# (the textbook's ADP + Pi → ATP, water left out as the book leaves it)
+UNITS = {"NADP": {"NADP": 1}, "NAD": {"NAD": 1}, "FAD": {"FAD": 1}, "ADP": {"ADP": 1}, "Pi": {"Pi": 1}, "iP": {"Pi": 1},
+         "ATP": {"ADP": 1, "Pi": 1}, "PQ": {"PQ": 1}}
+_SUB = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789" "0123456789" "+-")
+_ARROW = re.compile(r"\s*(?:->|→|⟶|—Light→|-+\[[^\]]*\]->|<=>|⇌)\s*")
+
+
+def _species(token: str):
+    """(coefficient, {unit: count}, charge) for one side's term, or None when it is not a species BIE can count."""
+    t = token.strip().translate(_SUB).replace("½", "1/2 ").replace("^", "")
+    t = re.sub(r"\[([^\]]+)\]", r"\1", t)                     # [CH₂O] is a unit of carbohydrate
+    m = re.match(r"^(\d+/\d+|\d+)?\s*(.+)$", t)
+    if not m:
+        return None
+    coef = m.group(1) or "1"
+    coef = float(coef.split("/")[0]) / float(coef.split("/")[1]) if "/" in coef else float(coef)
+    body = m.group(2).replace(" ", "")
+    if body in ("e-", "e"):
+        return coef, {}, -1
+    charge = 0
+    cm = re.search(r"(\d*)([+-])$", body)
+    if cm and body not in ("+", "-"):
+        charge = (int(cm.group(1)) if cm.group(1) else 1) * (1 if cm.group(2) == "+" else -1)
+        body = body[:cm.start()]
+    counts, i = {}, 0
+    names = sorted(UNITS, key=len, reverse=True)
+    while i < len(body):
+        unit = next((u for u in names if body.startswith(u, i)), None)
+        if unit:
+            j = i + len(unit)
+            n = re.match(r"\d+", body[j:])
+            k = int(n.group(0)) if n else 1
+            for key, v in UNITS[unit].items():
+                counts[key] = counts.get(key, 0) + v * k
+            i = j + (len(n.group(0)) if n else 0)
+            continue
+        em = re.match(r"([A-Z][a-z]?)(\d*)", body[i:])
+        if not em or em.group(1) not in ELEMENTS:
+            return None
+        counts[em.group(1)] = counts.get(em.group(1), 0) + (int(em.group(2)) if em.group(2) else 1)
+        i += len(em.group(0))
+    return (coef, counts, charge) if counts or charge else None
+
+
+def balance(text: str):
+    """For one written equation: None when it cannot be counted (a word, an unknown name), else (atoms short or extra,
+    charge left, charge right). Atoms are compared unit by unit; an empty dict means the atoms balance."""
+    t = re.sub(r"\\ce\{(.*)\}", r"\1", text.strip())
+    t = re.sub(r"->\[[^\]]*\](\[[^\]]*\])?", "->", t)
+    parts = _ARROW.split(t)
+    if len(parts) != 2:
+        return None
+    sides = []
+    for side in parts:
+        terms = [x for x in re.split(r"\s+\+\s+|\s*\+\s+(?=\d|[A-Z½\[])", side.strip()) if x.strip()]
+        got = [_species(x) for x in terms]
+        if not got or any(g is None for g in got):
+            return None
+        atoms, charge = {}, 0.0
+        for coef, counts, q in got:
+            for k, v in counts.items():
+                atoms[k] = atoms.get(k, 0) + coef * v
+            charge += coef * q
+        sides.append((atoms, charge))
+    (la, lq), (ra, rq) = sides
+    diff = {k: round(ra.get(k, 0) - la.get(k, 0), 3) for k in set(la) | set(ra) if abs(ra.get(k, 0) - la.get(k, 0)) > 1e-6}
+    return diff, round(lq, 3), round(rq, 3)
+
+
+def written_equations(sentence: dict) -> list:
+    """The equations a line writes on the screen: its formulas, and pins, sketch words and reaction labels with an arrow."""
+    out = [str(s.get("text") or "") for s in sentence.get("sketch") or [] if s.get("kind") in ("formula", "text")]
+    out += [str(p.get("label") or "") for p in sentence.get("pins") or []]
+    out += [str(r.get("label") or "") for r in sentence.get("reacts") or []]
+    return [t for t in out if _ARROW.search(t)]
+
+
+def unbalanced(text: str) -> str:
+    """'' when the equation balances or cannot be counted; else what is short, in words."""
+    got = balance(text)
+    if not got:
+        return ""
+    diff, lq, rq = got
+    if not diff and abs(lq - rq) < 1e-6:
+        return ""
+    says = []
+    for k, v in sorted(diff.items()):
+        says.append(f"{abs(v):g} {k} {'more' if v > 0 else 'fewer'} on the right")
+    if abs(lq - rq) > 1e-6:
+        says.append(f"charge {lq:+g} on the left, {rq:+g} on the right")
+    return "; ".join(says)
+
+
+def equation_faults(film: dict) -> list:
+    """Written equations that do not balance, line by line."""
+    out, n = [], 0
+    for shot in film.get("shots") or []:
+        for sentence in shot.get("sentences") or []:
+            n += 1
+            for text in written_equations(sentence):
+                why = unbalanced(text)
+                if why:
+                    out.append(f"line {n}: the screen writes {text!r}, which does not balance: {why}")
+    return out

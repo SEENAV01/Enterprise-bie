@@ -1,6 +1,6 @@
 # BIE Status
 
-Updated: 4 December 2026 (test 2 of Codex on 11.6.3c; BIE reads long files in parts) · 3 December 2026 (the brain test on 11.6.3c: Navin chose film A; A's gaps moved into BIE and the skill) · 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's verdict on it; Codex ka khula namuna, a film by the maker with no BIE film rules, stage `free`; the golden film of 11.6.3: Navin's screen plan reaches the director, word cards; Navin's decisions after Claude's demo: 29 November light and camera rules off, rule K1, the andar voice bug; film build part 4: the first real 11.6.3 film with every rule of parts 1 to 3, job p4, and its three fixes, then a fourth: a pin naming only the book's figure lights nothing; job p5 makes 11.6.3 again; Navin: his own voice, made to sound good, from the recording up) · 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
+Updated: 4 December 2026 (padav 1 of design v2: the kinds of faults and their checks; test 2 of Codex on 11.6.3c; BIE reads long files in parts) · 3 December 2026 (the brain test on 11.6.3c: Navin chose film A; A's gaps moved into BIE and the skill) · 1 December 2026 (job g1, the golden film of 11.6.3 part a, and Navin's verdict on it; Codex ka khula namuna, a film by the maker with no BIE film rules, stage `free`; the golden film of 11.6.3: Navin's screen plan reaches the director, word cards; Navin's decisions after Claude's demo: 29 November light and camera rules off, rule K1, the andar voice bug; film build part 4: the first real 11.6.3 film with every rule of parts 1 to 3, job p4, and its three fixes, then a fourth: a pin naming only the book's figure lights nothing; job p5 makes 11.6.3 again; Navin: his own voice, made to sound good, from the recording up) · 30 November 2026 (voice step 2: BIE makes and hears each chapter's own word list; IndicF5 test on Navin's voice; film build part 2d: rule E4, one joining per line and an inset of where both came from; a dub label joined by Hinglish words is said in the language; film build part 2c: rules N8, N6 and N5, the real time in a corner mark, two things on a split picture, the book's figure in a panel; part 2b: rule E1, a path ends on the place its line names; part 2a: rules A5, E8, E5, D6 and F-4 in the director; the Hindi voice says a line in one go, Hindi and English words in their own sounds; k2's 11.10.2 check closed: µlL⁻¹ read whole; English autodub of the 11.6.3 films for subtitles, job en1) · 29 November 2026 (film player built to the 29 November rules, part 1 of the film build; film rules A5, A6, E5, E6, D6, G2, C4, F1 and the camera table, English subtitles, full screen decided on Claude's demos; job k2 done) · earlier: 28 November 2026 (film rules D8, A7, E2) · 25 November 2026 (rules form, the teacher's way, padhai pehle, job s8 and its seekh) · Read this first in every new session, then show Navin the current task card.
 
 ## Now
 
@@ -13,6 +13,45 @@ Updated: 4 December 2026 (test 2 of Codex on 11.6.3c; BIE reads long files in pa
 | Next task | Navin's book PDF; first live chapter on the VM: questions → Navin's yes → films → games → book → one course folder (films, `GAME.html`, `BOOK.html`) for Navin's review; then the whole book. |
 | Canonical main | `a76003bd` (PR #147: Part F decision report) on `cec89b9d` (PR #146) … PRs #131–#145 (Phase 1 parts B–F) … on `3cd3c19e` (PR #127: Task 048 first slice) on `a14e732f` (PR #126: Task 046 Part D3, the general fixes) on `e8bc9968` (PR #125: the addendum proof's docs) on `d51a5cf3` (PR #124) on `4f612f20` (PR #123) on `3be6680f` (PR #121) on `a568edaf` (PR #120) on `866d171d` (PR #119) on `788106ba` (PR #118) on `ef77d816` (PR #117) on `7e06fa1e` (PR #115: Part D2) on `65e87a6e` (PR #114: Part D1 proof run b, the fetch rules, currency icons, the six pin) on `d6174636` (PR #113: F-18, the Section 18 sidecar race) on `18595156` (PR #112: the proof fixes) on `e998f926` (PR #111: Part D1) on `73a07941` (PR #109: the render publish step retries) on `16c1e5fe` (PR #110: the Money chapter's report); earlier: `f99b77a6` (PR #93: PR 3, the bank kit) on `f929d5a5` (PR #92: docs, the proof's numbers and the chosen video) on `d265dc90` (PR #90: the everyday words of money and the W-01 source-packet phrases; PR #91 `abeb70b0` F-16 skyfield files in the shared asset cache; PR #89 `f03c9208` plan review; PR #88 `182c9b01` page review; PR #87 `995c808b` map review; PR #86 `8612d724` render speed; PR #85 `78a9a721` PR 2 and Navin's addition; PR #81 `d7ce8388`: F-14b, Codex image calls keep the code-mode host on, Navin's yes; PR #80 `4128cbdd` F-14; PR #77 `aa8d6519` VM image and look jobs; PR #79 `2c6c2fc5` F-13c + F-11 toolbox lane; PR #78 `c4375064` F-13b; PR #74 `39e3430e` Task 046 Part A) |
 | Keys | Never the Anthropic key. GPT API key off. Gemini key (AICredits) for the checker; it may call only `google/gemini-4-argon`. GPT only through ChatGPT Pro, signed in with Codex on Navin's machine (Hostinger KVM 2, Mumbai). On the VM, from 25 October 2026, the checker is Navin's free Google AI Studio key `GEMINI_API_KEY` in `/etc/bie/bie.env` (direct route, `gemini-3.8-flash`); the AICredits key stays there unused (a job can still choose it with `routes google=aicredits`). Since 24 October a free Google AI Studio key is the GitHub secret `GEMINI_API_KEY` (Navin's choice for now, sample content only, never student data); it serves GitHub Actions runs only and wins over AICredits there: `gemini-3.8-flash` answers (smoke run 40114580580), `gemini-4-argon` gives 429 quota and `gemini-3.1-pro` 404, so a run that uses it passes `models=google=gemini-3.8-flash` |
+
+## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
+
+Navin's yes to design v2 (card, 4 December 13:28: "Haan, shuru karo") opened padav 1 (the fault tests) and padav 2. The
+first page listed the 13 faults today's four films showed (film A's first build, Codex test 1 and test 2 of 11.6.3c, the
+VM Claude's film of 11.6.3a), each with its frame. Navin, 14:23: "baat suchi mein hine ki nhi hai baat in galtiyo ko bade
+level par geralise krke in galtiyo ka type jaanke ... nayi galtiyan (kaam ka type jaanke) kya ho sakti hai ... kyuki
+drishya badal jaaega kahani badal jaaegi"; 14:33: "suchi bhi asli kaam hai par jaati pehchanke broader level par
+implement karna aur khud suchi ke liye nayi galtiyan ... bnana bhi asan ho jata hai". So (NIYAM W7): a fault is a broken
+promise; the 13 sit in nine promises (one thing one identity; the counting rule; true direction and path; names right
+and readable; said is shown on its word; true look and scale; no misconception planted; clean making; read all of it);
+each promise gets a check for any subject's film, with the subject's own rules in its kit; predicted faults (a
+chemistry equation that does not balance, a place name riding a storm) are tested before any film shows them. Page:
+artifact `Hh5rWmGhHc1Vk2BPRE548s` ("Galti ki jaatiyan").
+
+IMPLEMENTED (`tools/film_faults.py`, run by `film_look` on every step and by `film_check` on the form; tests in
+`tests/test_film_faults.py` on what was recorded from the faulty films and from the golden, in
+`tests/fixtures/film_faults/`):
+- **copies left** (promise 1): a part's place, cropped before it left and after, still showing it (largest colour change
+  under 15; Codex test 1 line 40, the passenger: 8.5-9.9; places truly emptied: 25.9 and up). Not caught yet: a faint
+  ghost of a part that moved only part of its length (film A's first build, line 42).
+- **carriers gone back** (promise 1, form): a move `by` a part (rule E3 sends it home 0.65 s later) while a later line of
+  the shot points at its drop (Codex test 2, lines 40-41); the advice is the part's own `go`, which stays.
+- **the counting rule** (promise 2, form): every equation written on the screen must balance in atoms and charge. On its
+  first run it found a fault no one had seen: film A line 7 writes "H₂O → ½O₂ + H⁺" (the book's figure 11.7 has these
+  only as labels; one H and two electrons short). The golden and both Codex films pass.
+- **words on words** (0.8 s or more), **a moving thing under a word** (1 s), **a place name on a moving thing** (promise
+  4): "Inner side" on the electron and PQ in Codex test 2 (lines 37-39, up to 7.5 s) and test 1; the NADPH formula on
+  Plastoquinone (test 1, line 19, 3.3 s); "Us kinara = lumen" on the boat (film A's first build, line 41). A molecule's
+  own tag and a word drawn under half seen are not words.
+- **moves not seen** (promise 5): the form moves something on a line and the screen moved on under 5 % of its frames.
+- `film_look --steps` keeps what each step saw, the record such tests are made from.
+
+Run on four films (film_look, here, limits as set): the golden 11.6.3a is silent on every new check; Codex test 1, 13 new findings;
+test 2, 10; film A's first build, 2. Two tests mark what the engines still owe (expected failures until built): a
+carrier that stays where it left its rider (world state engine) and a build-time check of the plate under every moving
+part (picture factory). Next in padav 1: the other promises' checks (spoken left/right/up and colours against the
+screen; walls and gates in the subject kit; the official map of India only from an approved base); padav 2a (the
+10th-pass review of chapter 11's script) has begun.
 
 ## Test 2 of Codex on 11.6.3c (job cx5): what it showed, and BIE's read of long files fixed (3-4 December 2026, branch `codex-read-rest`)
 

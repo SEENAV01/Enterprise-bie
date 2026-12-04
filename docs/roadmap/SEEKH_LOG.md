@@ -4039,3 +4039,18 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** when a brain asks for something in words that BIE's tools do not do, the records show it; read every
   turn's reply, not only the end.
 
+## Entry · padav 1: the kinds of faults (4 December 2026)
+
+- **Taught:** a list of faults catches only what was seen; the same fault comes back in a new scene, story or subject in
+  another shape (Navin: "drishya badal jaaega kahani badal jaaegi"). Grouped by the promise each breaks, the 13 faults of
+  four films sit in nine promises, and each promise predicts faults no film has shown yet.
+- **Changed in BIE (IMPLEMENTED):** `tools/film_faults.py`: copies left (from frames), carriers gone back (form), the
+  counting rule on every written equation (form), words on words, a moving thing under a word, a place name on a moving
+  thing, moves not seen (from film_look's steps); `film_look` records words, moving sprites and parts each step
+  (`--steps` keeps them); `film_check` adds the form checks.
+- **Measured:** golden 11.6.3a silent on every new check; Codex test 1, 13 findings; test 2, 10; film A's first build, 2.
+  The counting rule found a fault no one had noticed (film A line 7). Limits set from the four films, each noted in the
+  code (copy change 15; words 0.8 s; still share 5 %).
+- **Lesson kept:** compare colour, not grey (an orange molecule on a pink membrane has the same grey); a sprite's box is
+  three times its ball; a molecule's own tag is not a word; measure every limit on the golden before it rings.
+
