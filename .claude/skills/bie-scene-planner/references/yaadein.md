@@ -195,3 +195,21 @@ recorded (the same chat did both).
 - Still missed: line 7's water breaking stays small in the whole figure (the skill now says to start the close-up on
   that line), and line 25's next-steps arrows were question icons, not one arrow branching.
 
+## 4 December 2026 · Codex's two tests on 11.6.3c, and Navin's verdict (07:58)
+
+- Test 1 (cx4, Codex alone with BIE's eyes and checks, 85 minutes): most faults were BIE's code, in Navin's words (labels,
+  arrows and icons overlapping; the boat's copy with the man left behind; the dam's water shown straight, not along the
+  pump's pipe).
+- Test 2 (cx5, film A's plan and pictures; Codex placed and reviewed; 33 minutes, 36 turns, 6.29 M input tokens):
+  better than test 1 and close to film A; better on 22 (the whole sac) and 40 (the boat crosses with no copy); worse on
+  41 (the boat back at the jetty), 38 ("Inner side" on the moving molecules) and 44 (slanting water, the pipe's top out
+  of frame); film_look 5 problems against A's 8; its own review did not pass the film (BIE's reaction and pump rules
+  blocked it). In the records: Codex never read the end of film A's form (cut at 60,000 of 74,483 characters; asked
+  twice in words, served the start again): fixed in PR #295.
+- Verdict: "Test 2 test 1 se too achha hi hai magar peffect wali baat nhi hai ... scene plan sahi mile aur bade wala
+  test design achhe se ho jaaye to codex bhi ek achha film maker ban sakta hai". His aim: any brain (another VM Claude,
+  Codex, Claude or Gemini through an API) gives the visioned output, because BIE gives it everything at the start.
+- Learned: the level lives in what BIE hands a brain at the start (skill, golden, yaadein, verdicts, the decision
+  language, saanche, engines, checks), never in one session's memory; the less a brain guesses (points, timing, cuts),
+  the more alike two brains' films come out. Read every turn of a brain's records, not only the end.
+

@@ -115,3 +115,18 @@ with their states are in `docs/roadmap/NIYAM.md`.
 - **17:19:** "yaani sabit hua codex scene planner achha nhi hai shi kaha na maine aur aisa kyu hua ki wo scene planner
   achha nhi hai / dusra A achhi hai par tum A ki kamiyan dhundhle use aur bhi perfect bana sakte ho kyuki tumne B ko kaam
   kiya hai aur isse vm claude aur majboot hoga". The match and what changed are in `yaadein.md` of the same day.
+
+## 4 December 2026 · Codex's films of 11.6.3c (test 1, job cx4: Codex alone; test 2, job cx5: film A's plan, Codex placed and reviewed)
+
+- **00:53, on test 1:** "Isme jyadatar galtiyan bie ke code ki hai label arrow dhang se icons library overlap naav waali
+  galti wahi aadmi oeechhe reh gaya baandh mein paani pumo ke raaste nhu seedha dikha diya / Aur baaki galtiyan to tum
+  dhundh hi chuke ho tumhe kya lagta hai is film mein galtiyan kyu huyi codex ek achha scene planner nahi hai ya ban sakta".
+- **01:00:** "Agar test 2 karein wb to bhi codex sahi video nhi bans paayega kya"; his card: test 2 now ("Haan, abhi
+  chalao").
+- **07:58, on test 2:** "Test 2 test 1 se too achha hi hai magar peffect wali baat nhi hai ,line 22 38 40 par to galtiyan
+  aapne pakad hi li hai aur jo kuchh galtiyan bachi hi hai yaani scene plan sahi mile aur bade wala test design achhe se
+  ho jaaye to codex bhi ek achha film maker ban sakta hai". The aim: "kisi aur vm par koi aur claude ya koi aur codex ya
+  api ke through koi aur claude gemini ya codex bhi wohi visioned output de paaye ... bs use kaam dete waqt use shuru mein
+  hi wo sab kuchh mil jaaye bie ko book sonpte hi". Settled: Codex can make films once the scene plan is right and the
+  engines of the design are built; which work it takes is decided after them.
+
