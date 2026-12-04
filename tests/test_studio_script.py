@@ -1134,6 +1134,12 @@ class BieOwnFigureS10(unittest.TestCase):
         self.assertEqual([why for _, _, why, _ in found], [["printed label"], ["printed label"]])
         plain = ("Neeche likha chhota 2 batata hai ki oxygen ke do atom hain.",)
         self.assertEqual(studio_script.book_figure_lines({"points": [point("p1", "explain", ["i1"], plain)]}), [])
+        after_fx2 = ("Ab electron ka raasta ungli se pakdo: PS II se electron pehle PQ par jaata hai.",
+                     "Is reduction ko karaane wala enzyme NADP reductase hai, jo figure mein FNR likha hai.",
+                     "Ab figure ki nokdaar patti dekho; uspar High Electrochemical Potential Gradient Low likha hai.",
+                     "Dono jis dabbe mein milte hain, us par aap padhoge Fixation, yaani pakad.",
+                     "Chauthe khaane par likha hai Choose from, yaani inme se chuno.")
+        self.assertEqual(len(studio_script.book_figure_lines({"points": [point("p1", "explain", ["i1"], after_fx2)]})), 5)
         moved = studio_script.book_figure_lines({"points": [point("p1", "explain", ["i1"],
                                                                   ["Ab is line par ungli chalao, aur dekho."])]})
         self.assertEqual(moved[0][2], ["finger on the book"])

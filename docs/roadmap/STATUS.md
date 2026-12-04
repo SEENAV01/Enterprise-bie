@@ -51,8 +51,9 @@ changed, 2,732 kept word for word, no heading put back, every heading passes the
 11.6.2's old finding (its locked facts list no `uses`, the same before the job). The writer itself named what was left:
 34 figure lines that read the book's labels in words the first check missed ("rekha par likha hai Stromal lamella",
 "ungli chalao"), and two lines that clash with its fixes (11.8's ruko question, 11.9's low-light line). The S-10 check
-now flags any printed word read out in a figure walk and any finger on the book (k2: 108 lines; after fx1: 34); job fx2
-names those 36 lines on fx1's script.
+now flags any printed word read out in a figure walk and any finger on the book (k2: 113 lines with the forms fx2's writer named; after fx1: 34 of the old forms); job fx2 named those 36 lines
+on fx1's script (12 minutes, 79 turns, ₹0; 36 lines changed, none put back), and job fx3 the last 6 (5 figure lines
+the check now finds, and 11.8's "bahar nikal hi nahi paati", which no longer fits a wall that lets "bahut kam" through).
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 

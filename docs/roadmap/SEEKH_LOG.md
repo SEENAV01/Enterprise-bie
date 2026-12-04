@@ -4078,7 +4078,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Changed in BIE (IMPLEMENTED):** in a figure walk any printed word read out counts as S-10, and any finger on the book
   does (`studio_script.book_figure_lines`).
 - **Measured:** fx1 22 minutes, 190 turns, 32 M input tokens (nearly all cache), 0.08 M output, ₹0. The widened check:
-  108 lines in k2, 34 after fx1, the same lines the writer named.
+  113 lines in k2; 34 after fx1 and 5 after fx2, each time the lines the writer named.
 - **Lesson kept:** after a line job, search the new script for lines that still say what a fix took away (the old word
   elsewhere in the heading), and give them to the same writer.
 
