@@ -32,6 +32,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kebo110](kebo110.md) | Biology 11, Chapter 10, Cell Cycle and Cell Division (kebo110) |
 | [kebo111](kebo111.md) | Biology 11, Chapter 11, Photosynthesis in Higher Plants (kebo111) |
 | [kebo112](kebo112.md) | Biology 11, Chapter 12, Respiration in Plants (kebo112) |
+| [kebo113](kebo113.md) | Biology 11, Chapter 13, Plant Growth and Development (kebo113) |
 | [kech101](kech101.md) | Chemistry 11, Unit 1, Some Basic Concepts of Chemistry (kech101) |
 | [kech102](kech102.md) | Chemistry 11, Unit 2, Structure of Atom (kech102) |
 | [kech103](kech103.md) | Chemistry 11, Unit 3, Classification of Elements and Periodicity in Properties (kech103) |
@@ -53,6 +54,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kegy204](kegy204.md) | Geography 11, Fundamentals of Physical Geography, Chapter 4, Distribution of Oceans and Continents (kegy204) |
 | [kegy205](kegy205.md) | Geography 11, Fundamentals of Physical Geography, Chapter 5, Geomorphic Processes (kegy205) |
 | [kegy206](kegy206.md) | Geography 11, Fundamentals of Physical Geography, Chapter 6, Landforms and their Evolution (kegy206) |
+| [kegy207](kegy207.md) | Geography 11, Fundamentals of Physical Geography, Chapter 7, Composition and Structure of Atmosphere (kegy207) |
 | [keph101](keph101.md) | Physics 11, Chapter 1, Units and Measurement (keph101) |
 | [keph102](keph102.md) | Physics 11, Chapter 2, Motion in a Straight Line (keph102) |
 | [keph103](keph103.md) | Physics 11, Chapter 3, Motion in a Plane (keph103) |
@@ -66,3 +68,4 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [keph204](keph204.md) | Physics 11, Chapter 11, Thermodynamics (keph204) |
 | [keph205](keph205.md) | Physics 11, Chapter 12, Kinetic Theory (keph205) |
 | [keph206](keph206.md) | Physics 11, Chapter 13, Oscillations (keph206) |
+| [keph207](keph207.md) | Physics 11, Chapter 14, Waves (keph207) |

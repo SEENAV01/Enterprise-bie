@@ -116,9 +116,9 @@ Each chapter is read fully, and one khaka per chapter holds:
 - tools and BIE status;
 - line kinds.
 
-The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306, #307 and `khaka-deep-read-6`). The cross-book summary is
-in the project doc `claude/naye-vishay.md`. Done: 46 chapters (Physics 1–13, Chemistry 1–9, Geography Part I 1–6 and
-Part II 1–6, Biology 1–12). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
+The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306, #307, #308 and `khaka-deep-read-7`). The cross-book summary is
+in the project doc `claude/naye-vishay.md`. Done: 49 chapters (Physics 1–14, complete; Chemistry 1–9, complete; Geography Part I 1–6 and
+Part II 1–7, Biology 1–13). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
 ran in the old local checkout of `main` instead, and pushed its stale staged changes (85 files, mostly deletions) to
 branch `khaka-deep-read-3` as PR #305. The PR was closed at once, unmerged; the local commit was undone. The branch
 could not be deleted through this session's git proxy; it is harmless unless merged, and Navin may delete it on
