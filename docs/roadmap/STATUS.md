@@ -24,7 +24,7 @@ potential"), and eight unclear lines (a wrong reason for the name "light reactio
 electron excitation, an invented line of history in 11.7.1, an "impervious" wall said as fully closed, the book's
 "[bio]" bracket, a line about Calvin's real photo, and the book's misprints named in the recap). The film would run
 about 5¾ hours at 180 words a minute; four headings are over 22 minutes. The biggest finding: k2 was written before S-10,
-and 68 lines in 12 headings send the learner to the book's figure. Review page for Navin's verdicts (5 decisions, 11
+and 71 lines in 13 headings send the learner to the book's figure or table. Review page for Navin's verdicts (5 decisions, 11
 fixes, taps kept in the page's database): artifact `5WmjSQyFFTwyuAJmq4heKH`; the review in the project
 (`claude/review-ch11-2a.md`).
 
@@ -35,6 +35,17 @@ parts, never the book's figure, its printed labels or colours; it said "with a f
 and 11.7.2 still say "Ab Figure 11.8 dekho" (the passed 11.7.2 c3 still has 0 problems). The writer skill drops "with a
 finger on it". Waiting for Navin: his taps on the review page; whether the locked headings' figure lines change; whether
 S-10 covers the book's tables (11.9). Still to do in padav 2a: the blind second reviewer and the AI student.
+
+Navin's verdicts (taps on the page, 4 December 15:52-16:04; then, 16:06: "yaad rahe pdhaane ka andaaj bahut badhiya hai
+wo na badal jaaye khi"): every fix yes; the length decided after one heading's film; the locked 11.6.2 and 11.7.2 change
+only their figure lines; S-10 covers the book's tables (in the check and the writer's rule); 11.9 low light "Haan, par
+kam"; the recap's misprint lines go. On "70S" (NIYAM S-11): explain hidden points and knowledge beyond the book that
+serve NCERT and the exam, as a good NCERT reference book does; an unknown word is opened, not cut. Real faces may be used
+(W5 settled; the photo's licence recorded, the photo from Navin or a licensed source he names). His words became rule
+S-12: a review fix changes only the lines it names. In code: the verdict job takes verdicts on many headings at once
+(`verdicts`, each with its exact lines) and BIE's line guard (`vm_claude.guard`) puts back any heading where a line not
+named changed or moved, or that grew more than three lines for each named line. Next: one VM job (the taught chat)
+applies the review to k2's chapter 11; a page shows each changed line beside the old one.
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 

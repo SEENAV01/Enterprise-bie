@@ -229,13 +229,13 @@ MISCONCEPTION = re.compile(r"\b(log|aksar|zyadatar|bahut se|kai)\b.{0,60}\b(soch
                            r"maante|maan lete|maan baithte|lagta)\b|galat ?fa?h?e?mi|"
                            r"galat samajh|aisa nahi|asal mein|asli baat|confus|misconception", re.I)
 NEGATION = re.compile(r"\b(nahi|nahin|na|not|never|galat|stable|sthir)\b", re.I)
-# S-10 (Navin, 3 December 2026): the figure on screen is BIE's own, so the script never sends the learner to the book's
-# figure, its printed labels or its colours. Advice beside the problems, never one of them: the locked 11.6.2 and 11.7.2
+# S-10 (Navin, 3 December 2026; the book's tables too, 4 December): the figure or table on screen is BIE's own, so the
+# script never sends the learner to the book's figure or table, its printed labels or its colours. Advice beside the problems, never one of them: the locked 11.6.2 and 11.7.2
 # were written before the rule ("Ab Figure 11.8 dekho") and stay as Navin passed them until he says otherwise.
-BOOK_FIGURE = re.compile(r"(?i)\b(?:fig(?:ure)?\.?\s*\d+(?:\.\d+)*\s*[a-z]?\b|kit(?:a|aa)b\s+k[ie]\s+(?:figure|chitra|tasveer|diagram))"
+BOOK_FIGURE = re.compile(r"(?i)\b(?:fig(?:ure)?\.?\s*\d+(?:\.\d+)*\s*[a-z]?\b|table\s*\d+(?:\.\d+)+\b|kit(?:a|aa)b\s+k[ie]\s+(?:figure|chitra|tasveer|diagram))"
                          r"|\b(?:hisse|page|panne|chapter|adhyay)\s+k[ie]\s+(?:pehli|doosri|dusri|teesri|agli|pichhli|upar\s+wali|"
                          r"neeche\s+wali)\s+(?:tasveer|chitra|figure)")
-PRINTED_LABEL = re.compile(r"(?i)\b(?:us|is|iske|uske|jis|un|in|chitra\s+ke|figure\s+ke)\s*(?:par|pe|neeche|upar|mein|"
+PRINTED_LABEL = re.compile(r"(?i)\b(?:us|is|iske|uske|jis|un|in|chitra\s+ke|figure\s+ke|table\s+ke)\s*(?:par|pe|neeche|upar|mein|"
                            r"ke\s+neeche|ke\s+upar)\s+(?:\w+\s+){0,2}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:")
 FINGER = re.compile(r"(?i)\bungli\s+(?:rakh|rakho|rakhkar|rakh\s+kar|aage|neeche|upar|le\s+chalo|ghumao|curve)")
 FIGURE_COLOUR = re.compile(r"(?i)\b(?:gulabi|peel[aie]|har[aie]|laal|neel[aie]|naarangi|narangi|bhoor[aie]|kaal[aie]|baingani|"
@@ -413,7 +413,8 @@ Rules:
   facts), in the order the story needs, each named with what it shows and why ("Yeh 2n hai, kyunki is cell mein
   chromosome ke do set hain"); never send the learner to the book's figure ("Figure 11.7 dekho", "ungli rakh kar chalo",
   "uspar likha hai X") and never name the book figure's colours ("gulabi rang ki jhilli", "peela gola"): BIE draws it
-  in its own colours and writes each name as it is said. Never a bare list of labels; never describe decoration,
+  in its own colours and writes each name as it is said. A table is BIE's own too (Navin, 4 December 2026): fill it as
+  "is table", never "Table 11.1 dekho" or "ungli rakh kar columns dekho". Never a bare list of labels; never describe decoration,
   clothing or how a portrait looks.
 - The book's slips are not copied (for example NAD/NADH where the chapter means NADP/NADPH): teach the correct form.
 - A point teaches one book line (or a figure, or the few lines that tell one happening) fully and in one flow, from what
@@ -1225,7 +1226,7 @@ def book_figure_lines(part: dict) -> list:
                 why.append("book figure")
             if PRINTED_LABEL.search(text):
                 why.append("printed label")
-            if FINGER.search(text) and (walk or why or re.search(r"(?i)figure|graph|chitra|tasveer|diagram|curve", text)):
+            if FINGER.search(text) and (walk or why or re.search(r"(?i)figure|graph|chitra|tasveer|diagram|curve|table|column", text)):
                 why.append("finger on the book")
             if walk and FIGURE_COLOUR.search(text):
                 why.append("book colour")

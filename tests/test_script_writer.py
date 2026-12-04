@@ -372,6 +372,62 @@ class VmClaude(WriterBase):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(dict({"job": codex_vm.JOB_SCHEMA, "id": "c2-bad-test", "maker": "claude"}, **bad))
 
+    def test_verdicts_on_several_headings_in_one_job_keep_every_other_line(self):
+        # Navin, 4 December 2026, after the chapter review: "yaad rahe pdhaane ka andaaj bahut badhiya hai wo na badal
+        # jaaye khi" (rule S-12): the fake writer adds one line before point 1; the verdict names another line
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        named = parts()[1]["points"][0]["says"][0]
+        verdicts = json.dumps({"h11-6": {"verdict": "Navin: is line ko saaf karo, baaki sab waisa hi.", "lines": [named]}})
+        summary = self.vm_claude.script(self.args(verdicts=verdicts), binary=str(self.fake))
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        self.assertIn("pdhaane ka andaaj", task)
+        self.assertIn("- " + named, task)
+        self.assertEqual(summary["put_back"], [])
+        check = summary["guard"]["11.6"]
+        self.assertTrue(check["ok"])
+        self.assertEqual(check["added"], ["Yeh nayi line hai jo teacher ki tarah samjhati hai."])
+        self.assertEqual(check["unfixed"], [named])                 # the writer left it: reported, not put back
+        self.assertIn("11.6", summary["verdict_changes"])
+
+    def test_a_heading_whose_other_lines_changed_is_put_back(self):
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        part = copy.deepcopy(parts()[1])
+        lost = part["points"][0]["says"].pop(1)                     # a line the verdict never named goes
+        Path(self.env["FAKE_PART"]).write_text(json.dumps(part), encoding="utf-8")
+        named = parts()[1]["points"][0]["says"][0]
+        verdicts = json.dumps({"11.6": {"verdict": "Navin: sirf pehli line saaf karo, baaki waisa hi.", "lines": [named]}})
+        summary = self.vm_claude.script(self.args(verdicts=verdicts), binary=str(self.fake))
+        self.assertEqual(summary["put_back"], ["11.6"])
+        self.assertEqual(summary["guard"]["11.6"]["strayed"], [lost])
+        script = json.loads((Path(self.folder.name) / "out" / "script.json").read_text(encoding="utf-8"))
+        self.assertEqual(next(p for p in script["parts"] if p["section"] == "11.6"), parts()[1])
+
+    def test_the_line_guard(self):
+        before = {"points": [{"id": "k1", "says": ["Ek.", "Do.", "Teen."]}, {"id": "k2", "says": ["Char."]}]}
+        def after(*lines):
+            return {"points": [{"id": "k1", "says": list(lines)}]}
+        ok = self.vm_claude.guard(before, after("Ek.", "Do naya.", "Do ka matlab.", "Teen.", "Char."), ["Do."])
+        self.assertTrue(ok["ok"] and ok["lines_same"] == 3 and not ok["unfixed"])
+        self.assertEqual(self.vm_claude.guard(before, after("Ek.", "Do naya.", "Char."), ["Do."])["strayed"], ["Teen."])
+        self.assertTrue(self.vm_claude.guard(before, after("Teen.", "Ek.", "Do naya.", "Char."), ["Do."])["moved"])
+        many = self.vm_claude.guard(before, after("Ek.", "a.", "b.", "c.", "d.", "Teen.", "Char."), ["Do."])
+        self.assertTrue(many["too_many_added"] and not many["ok"])
+
+    def test_a_job_may_carry_verdicts_on_several_headings(self):
+        import codex_vm
+        job = {"job": codex_vm.JOB_SCHEMA, "id": "fx1-verdicts-test", "section": "studio", "stage": "script",
+               "maker": "claude", "from_run": "https://x/run", "chapter_map": "https://x/map"}
+        items = {"h11-2": {"verdict": "Navin: bell jar neeche se khula hota hai.", "lines": ["Yeh bartan neeche se band hota hai."]}}
+        cmd = codex_vm.argv(codex_vm.validate(dict(job, verdicts=items)), Path("/tmp/o"))
+        self.assertEqual(json.loads(cmd[cmd.index("--verdicts") + 1]), items)
+        for bad in (dict(job, verdicts={}), dict(job, verdicts={"h11-2": {"verdict": "short", "lines": ["x"]}}),
+                    dict(job, verdicts={"h11-2": {"verdict": "Navin: theek karo yeh line.", "lines": []}}),
+                    dict(job, verdicts=items, verdict="Navin: ek aur verdict yahan."),
+                    dict(job, verdicts=items, maker="codex"), dict(job, verdicts=items, from_run="")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
     def test_the_setup_script_pins_the_writer_and_never_uses_a_key(self):
         text = (ROOT / "deployment" / "codex-vm" / "bie-claude-setup").read_text(encoding="utf-8")
         self.assertIn(f'CLAUDE_VERSION="{self.vm_claude.CLAUDE_VERSION}"', text)

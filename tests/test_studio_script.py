@@ -1126,6 +1126,15 @@ class BieOwnFigureS10(unittest.TestCase):
         self.assertIn("printed label", found[2][2])
         self.assertIn("finger on the book", found[4][2])
 
+    def test_the_books_tables_too(self):
+        # Navin, 4 December 2026, on the review page: "Haan, table bhi BIE ki apni ho"
+        lines = ("Ab C₃ aur C₄ ki tulna karo, aur Table 11.1 bharo.", "Table ke upar likha hai ki Columns 2 and 3 bharo.",
+                 "Ungli rakh kar columns dekho.")
+        found = studio_script.book_figure_lines({"points": [point("p1", "plain", ["i1"], lines)]})
+        self.assertEqual([k for _, k, _, _ in found], [1, 2, 3])
+        own = ("Chalo, is table ko ek-ek row karke bharte hain.", "Pehli row mein dekhte hain ki cells kitne prakar ke hain.")
+        self.assertEqual(studio_script.book_figure_lines({"points": [point("p1", "plain", ["i1"], own)]}), [])
+
     def test_the_book_figure_colours_count_only_in_a_figure_walk(self):
         line = "Yeh naarangi andaakaar daana starch ka hai."
         self.assertEqual(studio_script.book_figure_lines({"points": [point("p1", "plain", ["i1"], [line])]}), [])

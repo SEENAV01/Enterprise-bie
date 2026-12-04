@@ -138,5 +138,21 @@ each entry says what it replaced. Sources: this repository's `docs/roadmap/STATU
   hain, aur teer unka aana-jaana dikhate hain"). The walk label by label stays as the gold standard does it; only the
   book's figure, its colours and its printed labels leave the script.
 
+## His verdicts on the review of chapter 11's script (4 December 2026)
+
+Claude read k2's chapter 11 script as a 10th-pass student; Navin tapped his verdicts on the review page (15:52-16:04)
+and wrote, 16:06: "Maine chapter 11 ki script jaanch par apne verdict update kar diye hain, yaad rahe pdhaane ka andaaj
+bahut badhiya hai wo na badal jaaye khi" (rule S-12: a review fix changes only the lines it names).
+- Every fix: yes (S-10 lines, the bell jar, the redox contradiction, the reason for the name "light reactions",
+  radioisotopic and oxygen-18, "70S", "Yaad karo" for electron excitation, the invented line of history in 11.7.1, the
+  "impervious" wall, the "[bio]" bracket).
+- On "70S" (rule S-11): "Yhi to baat hai hidden cheejen, insights, aur bahar ki cheejen bhi explain karna jo ncert ko achhe
+  se samjhane cover krne exam ke liye ... jaise pradeep biology ncert ki book par hai par extra gyan bhi bache ko mil jata
+  hai aur exam aur ncert par based bhi hoti hai poori book". An unknown word is opened, never cut.
+- Real faces (W5 settled): "Asli chehre use kar sakte ho yaar no problem in that"; Calvin's line stays.
+- Length: first one heading's film, then decide. The locked 11.6.2 and 11.7.2: only their figure lines change, the rest
+  stays locked. S-10 covers the book's tables too. 11.9, C₃'s photorespiration in low light: "Haan, par kam". The
+  recap's lines on the book's misprints go; the correct names are taught straight, the misprint stays on the review page.
+
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.

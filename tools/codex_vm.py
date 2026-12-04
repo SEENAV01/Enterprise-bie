@@ -111,7 +111,8 @@ def validate(job: dict) -> dict:
     allowed = {"job", "id", "section", "source", "chapter_map", "from_run", "resume_from", "library", "pages", "videos", "course",
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
-               "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "keep", "keep_from",
+               "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "keep",
+               "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4"}
     unknown = sorted(set(job) - allowed)
     if unknown:
@@ -190,6 +191,20 @@ def validate(job: dict) -> dict:
             raise JobError("verdict: Navin's words and what they ask, 20 to 3000 characters")
         if not out.get("from_run") or "," in str(out.get("videos") or "") or not out.get("videos"):
             raise JobError("verdict: from_run (the run he judged) and one heading in videos")
+    # verdicts: Navin's verdicts on several headings after a review of the whole chapter (4 December 2026), each with the
+    # exact lines it is about; BIE's line guard keeps every other line (rule S-12)
+    if "verdicts" in out:
+        if out["maker"] != "claude" or out.get("stage") != "script" or "verdict" in out:
+            raise JobError("verdicts: only for studio script with maker claude, not with verdict")
+        items = out["verdicts"]
+        if not isinstance(items, dict) or not 1 <= len(items) <= 40 or not out.get("from_run"):
+            raise JobError("verdicts: 1 to 40 headings of from_run (the run he judged)")
+        for key, item in items.items():
+            lines = item.get("lines") if isinstance(item, dict) else None
+            if (not isinstance(item, dict) or not isinstance(item.get("verdict"), str)
+                    or not 20 <= len(item["verdict"].strip()) <= 3000 or not isinstance(lines, list)
+                    or not 1 <= len(lines) <= 120 or not all(isinstance(x, str) and 0 < len(x.strip()) <= 600 for x in lines)):
+                raise JobError(f"verdicts: {key}: his words (20 to 3000 characters) and 1 to 120 exact lines")
     # chapter: the chapter's headings by the taught chat; keep: the headings Navin chose (from keep_from where that run
     # holds them), never rewritten; per_window: headings in one of the plan's five-hour windows
     if out["section"] == "studio" and out.get("stage") == "chapter":
@@ -262,6 +277,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         for name in ("url", "sha256", "tokens", "verdict", "keep", "keep_from", "per_window"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
+        if job.get("verdicts"):
+            cmd += ["--verdicts", json.dumps(job["verdicts"], ensure_ascii=False)]
         return cmd
     if job["section"] == "studio":
         cmd = [python, "-B", str(ROOT / "tools" / "vm_studio.py"), "--stage", job.get("stage") or "questions",
