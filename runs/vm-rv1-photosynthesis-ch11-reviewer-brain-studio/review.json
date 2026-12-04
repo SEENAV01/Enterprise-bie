@@ -1,0 +1,902 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "Opening": {
+   "findings": [
+    {
+     "line": "0-k5.9",
+     "kind": "misleading",
+     "says": "Yeh kram isliye hai, kyunki pehle khana banta hai, phir usse energy nikalti hai, aur tab jaakar paudha badhta hai.",
+     "why": "Yeh chapter order ko paudhe ki zindagi ka zaroori chronological order bana deta hai. Beej stored food se respiration aur growth shuru karta hai, photosynthesis shuru hone se pehle bhi.",
+     "book": "p001-i7",
+     "text": "Yeh kram isliye hai, kyunki pehle khana banta hai, phir usse energy nikalti hai, aur tab jaakar paudha badhta hai.",
+     "point": "0-k5"
+    },
+    {
+     "line": "0-k7.13",
+     "kind": "outside_wrong",
+     "says": "Isi tarah radioactive atom apni radiation se batata rehta hai ki woh kahan pahuncha. Prayog mein yeh itni kam maatra mein hota hai ki nuksaan nahi karta.",
+     "why": "Radioactive tracers ko kam maatra mein istemal karna unhe automatically harmless nahi banata. Risk isotope, activity aur exposure par depend karta hai; laboratory safety precautions zaroori hain.",
+     "book": "",
+     "text": "Isi tarah radioactive atom apni radiation se batata rehta hai ki woh kahan pahuncha. Prayog mein yeh itni kam maatra mein hota hai ki nuksaan nahi karta.",
+     "point": "0-k7"
+    },
+    {
+     "line": "0-k9.8",
+     "kind": "outside_wrong",
+     "says": "Ab van Helmont ki mitti ke woh 57 gram samajh aate hain. Paudhe ne mitti se zyadatar yahi thode minerals liye the.",
+     "why": "Measured soil loss ko seedhe absorbed minerals ki maatra nahi maana ja sakta. Is experiment ne yeh establish nahi kiya ki woh 57 gram zyadatar mineral uptake hi tha.",
+     "book": "",
+     "text": "Ab van Helmont ki mitti ke woh 57 gram samajh aate hain. Paudhe ne mitti se zyadatar yahi thode minerals liye the.",
+     "point": "0-k9"
+    },
+    {
+     "line": "0-k9.17",
+     "kind": "outside_wrong",
+     "says": "Sabse kaam ki baat yeh hai ki paudha C¹⁴ ko aam carbon jaisa hi istemal karta hai. Kyunki reactions proton aur electron se tay hoti hain, neutron se nahi.",
+     "why": "Tracer ke liye carbon isotopes ka chemical behaviour sufficiently similar hai, lekin neutron ka koi asar na hone ka absolute claim galat hai. Isotopic mass reaction rates ko affect kar sakta hai.",
+     "book": "",
+     "text": "Sabse kaam ki baat yeh hai ki paudha C¹⁴ ko aam carbon jaisa hi istemal karta hai. Kyunki reactions proton aur electron se tay hoti hain, neutron se nahi.",
+     "point": "0-k9"
+    },
+    {
+     "line": "0-k14.9",
+     "kind": "misleading",
+     "says": "Calvin ke niyam solar energy research ki neev mein bhi hain.",
+     "why": "Pichhli lines ke rooftop solar-panel example ke saath yeh photovoltaic technology ko Calvin ke photosynthesis principles par based dikhata hai. Photosynthesis-inspired solar-fuel research aur semiconductor solar panels ko alag karna chahiye.",
+     "book": "p002-i6",
+     "text": "Calvin ke niyam solar energy research ki neev mein bhi hain.",
+     "point": "0-k14"
+    },
+    {
+     "line": "0-k16.9",
+     "kind": "outside_wrong",
+     "says": "Kyunki organic compounds mein carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar. Carbon dioxide mein carbon ke saath ek bhi hydrogen nahi, isliye ise carbonates ki tarah inorganic gina jaata hai.",
+     "why": "C–H bond organic compound hone ki compulsory condition nahi hai; kuch organic compounds mein hydrogen hota hi nahi. CO₂ ka inorganic classification sahi hai, par diya gaya universal rule galat hai.",
+     "book": "",
+     "text": "Kyunki organic compounds mein carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar. Carbon dioxide mein carbon ke saath ek bhi hydrogen nahi, isliye ise carbonates ki tarah inorganic gina jaata hai.",
+     "point": "0-k16"
+    },
+    {
+     "line": "0-k18.4",
+     "kind": "wrong",
+     "says": "Oxygen na mile toh cells ko energy nahi milti, aur sabse pehle dimaag ki cells kaam karna band kar deti hain.",
+     "why": "Oxygen ke bina bhi glycolysis se kuch ATP banta hai. Brain ko severe oxygen shortage mein adequate ATP nahi milta; energy bilkul na milne ka claim galat hai.",
+     "book": "",
+     "text": "Oxygen na mile toh cells ko energy nahi milti, aur sabse pehle dimaag ki cells kaam karna band kar deti hain.",
+     "point": "0-k18"
+    }
+   ],
+   "summary": "Script book ke main ideas cover karti hai, lekin chronology, tracer safety, experimental inference aur kuch chemical aur physiological explanations mein corrections chahiye.",
+   "rounds": 1,
+   "lines": 231
+  },
+  "11.1": {
+   "findings": [
+    {
+     "line": "11.1-k1.6",
+     "kind": "outside_wrong",
+     "says": "Sugar ke molecule itne chhote hote hain ki sabse achhe microscope mein bhi nahi dikhte.",
+     "why": "Ordinary light microscopes cannot resolve sugar molecules, but specialised molecular-resolution microscopy can image individual molecules. Saying even the best microscopes cannot show them is too absolute.",
+     "book": "",
+     "text": "Sugar ke molecule itne chhote hote hain ki sabse achhe microscope mein bhi nahi dikhte.",
+     "point": "11.1-k1"
+    },
+    {
+     "line": "11.1-k4.4",
+     "kind": "wrong",
+     "says": "Safed ya peele hisson mein chlorophyll nahi hota. Chlorophyll sirf hare hisson mein hota hai.",
+     "why": "Yellow or other non-green leaf regions can contain chlorophyll whose appearance is masked by other pigments; this is particularly relevant to the croton example just given. Specify chlorophyll-free white regions for this experiment rather than equating every non-green region with absence of chlorophyll.",
+     "book": "p003-i11",
+     "text": "Safed ya peele hisson mein chlorophyll nahi hota. Chlorophyll sirf hare hisson mein hota hai.",
+     "point": "11.1-k4"
+    }
+   ],
+   "summary": "The book’s experiments and conclusions are covered, but two added claims overstate what leaf colour and microscopy can establish.",
+   "rounds": 1,
+   "lines": 130
+  },
+  "11.2": {
+   "findings": [
+    {
+     "line": "11.2-k11.8",
+     "kind": "misleading",
+     "says": "Ruko, pehle khud socho: yeh bacteria hawa mein kya chhodenge, aur isse paudhe ki oxygen ke baare mein kya pata chalta hai?",
+     "why": "Agli line ke sulphur wale jawaab ke saath 'hawa mein' kehna sulphur ko oxygen jaisi chhodi jaane wali gas samjhata hai. Sulphur thos roop mein jama hota hai; sulphate bhi gas nahi hai.",
+     "book": "p005-i7",
+     "text": "Ruko, pehle khud socho: yeh bacteria hawa mein kya chhodenge, aur isse paudhe ki oxygen ke baare mein kya pata chalta hai?",
+     "point": "11.2-k11"
+    },
+    {
+     "line": "11.2-k13.15",
+     "kind": "misleading",
+     "says": "Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani ki oxygen O₂ ban jaati hai, aur daayi taraf ke paani ki oxygen CO₂ se aati hai.",
+     "why": "Overall equation ki atom-counting ko actual oxygen atoms ka pakka raasta bana diya gaya hai. O₂ ka oxygen paani se aana established hai, lekin carbohydrate aur product water ke oxygen ka aisa exclusive allocation equation se prove nahi hota; reactions mein oxygen exchange bhi hota hai.",
+     "book": "p005-i10",
+     "text": "Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani ki oxygen O₂ ban jaati hai, aur daayi taraf ke paani ki oxygen CO₂ se aati hai.",
+     "point": "11.2-k13"
+    }
+   ],
+   "summary": "Script book ke lagbhag sabhi ideas sikhati hai, lekin sulphur ko hawa mein chhodne aur oxygen atoms ke exact raaste ki vyakhya misleading hai.",
+   "rounds": 1,
+   "lines": 227
+  },
+  "11.3": {
+   "findings": [
+    {
+     "line": "11.3-k6.17",
+     "kind": "misleading",
+     "says": "Chloroplast ke ribosomes 70S ke hote hain. S yaani Svedberg unit: kan ko bahut tez ghumane par woh kitni jaldi neeche baithta hai, S usi ka maap hai. Bada kan jaldi baithta hai, isliye uska S zyada hota hai.",
+     "why": "S ko sirf kan ke aakaar se jodna galat dharna deta hai. Sedimentation coefficient mass ke saath shape, density aur medium ke resistance par bhi nirbhar karta hai; S seedha size ka maap nahi hai.",
+     "book": "",
+     "text": "Chloroplast ke ribosomes 70S ke hote hain. S yaani Svedberg unit: kan ko bahut tez ghumane par woh kitni jaldi neeche baithta hai, S usi ka maap hai. Bada kan jaldi baithta hai, isliye uska S zyada hota hai.",
+     "point": "11.3-k6"
+    }
+   ],
+   "summary": "Script book ke sabhi mukhya vichaar sikhati hai; Svedberg unit ki vyakhya mein ek bhraamak saralikaran hai.",
+   "rounds": 1,
+   "lines": 186
+  },
+  "11.4": {
+   "findings": [
+    {
+     "line": "11.4-k9.3",
+     "kind": "misleading",
+     "says": "Kyunki dono graphs ki chotiyan usi ki chotiyon ke saath chalti hain.",
+     "why": "Matching blue- and red-region peaks supports chlorophyll a's role as the chief pigment, but does not establish the preceding claim that it absorbs the greatest quantity of light. Total absorption also depends on pigment abundance and illumination.",
+     "book": "p007-i9",
+     "text": "Kyunki dono graphs ki chotiyan usi ki chotiyon ke saath chalti hain.",
+     "point": "11.4-k9"
+    },
+    {
+     "line": "11.4-k12.9",
+     "kind": "misleading",
+     "says": "Wahan ki roshni pakad rahe hain baaki pigments, jo apni pakdi energy chlorophyll a ko de dete hain.",
+     "why": "This attributes photosynthesis throughout the stated 500–600 nm region to accessory pigments alone, although the plotted carotenoid absorption is nearly absent beyond 520 nm. Chlorophyll's low but nonzero absorption also contributes; accessory pigments broaden absorption rather than exclusively filling the entire green–yellow gap.",
+     "book": "p007-i11",
+     "text": "Wahan ki roshni pakad rahe hain baaki pigments, jo apni pakdi energy chlorophyll a ko de dete hain.",
+     "point": "11.4-k12"
+    },
+    {
+     "line": "11.4-k14.11",
+     "kind": "outside_wrong",
+     "says": "Kyunki kam roshni mein zyada se zyada roshni pakadne ke liye unme chlorophyll zyada banta hai. Chlorophyll b ka hissa bhi badh jaata hai.",
+     "why": "Shade leaves commonly have a higher proportion of chlorophyll b, but saying they simply contain more chlorophyll needs a measurement basis. Chlorophyll per unit mass can be higher while chlorophyll per unit leaf area can be lower than in sun leaves.",
+     "book": "",
+     "text": "Kyunki kam roshni mein zyada se zyada roshni pakadne ke liye unme chlorophyll zyada banta hai. Chlorophyll b ka hissa bhi badh jaata hai.",
+     "point": "11.4-k14"
+    },
+    {
+     "line": "11.4-k14.12",
+     "kind": "outside_wrong",
+     "says": "Dhoop wali pattiyon ko roshni ki kami nahi hoti, isliye unme chlorophyll kam aur bachaav wale peele pigments ka hissa zyada hota hai.",
+     "why": "The claim that sun leaves have less chlorophyll is not generally valid without specifying whether the comparison is per unit mass or leaf area. Thicker sun leaves can contain more chlorophyll per unit area, despite having a higher relative investment in photoprotective pigments.",
+     "book": "",
+     "text": "Dhoop wali pattiyon ko roshni ki kami nahi hoti, isliye unme chlorophyll kam aur bachaav wale peele pigments ka hissa zyada hota hai.",
+     "point": "11.4-k14"
+    }
+   ],
+   "summary": "The script covers the book thoroughly, but overstates what peak matching proves, oversimplifies green-region photosynthesis, and makes unqualified sun–shade chlorophyll comparisons.",
+   "rounds": 1,
+   "lines": 203
+  },
+  "11.5": {
+   "findings": [
+    {
+     "line": "11.5-k1.3",
+     "kind": "misleading",
+     "says": "Yaad rakhein: patti mein jitni bhi roshni pakdi jaaye, uski energy aakhir chlorophyll a tak hi pahunchti hai.",
+     "why": "Not all absorbed light energy reaches chlorophyll a: some is dissipated as heat or fluorescence. Describe energy transfer towards the reaction centre without claiming that all absorbed energy reaches it.",
+     "book": "p008-i5",
+     "text": "Yaad rakhein: patti mein jitni bhi roshni pakdi jaaye, uski energy aakhir chlorophyll a tak hi pahunchti hai.",
+     "point": "11.5-k1"
+    },
+    {
+     "line": "11.5-k1.19",
+     "kind": "wrong",
+     "says": "Roshni ki energy seedhe sugar mein isliye nahi lagti, kyunki roshni ko jama nahi kiya ja sakta. Use stroma tak bheja bhi nahi ja sakta.",
+     "why": "Light can reach the stroma. ATP and NADPH are required because carbon fixation uses chemical energy and reducing power, not because light cannot reach that compartment.",
+     "book": "p008-i3",
+     "text": "Roshni ki energy seedhe sugar mein isliye nahi lagti, kyunki roshni ko jama nahi kiya ja sakta. Use stroma tak bheja bhi nahi ja sakta.",
+     "point": "11.5-k1"
+    },
+    {
+     "line": "11.5-k3.16",
+     "kind": "misleading",
+     "says": "Isliye woh jagah kabhi khaali nahi baithti, aur roshni ka kaam lagaataar chalta rehta hai.",
+     "why": "Antennae increase the rate of excitation delivery but do not guarantee that the reaction centre is always active. Its activity also depends on illumination and whether electron donors and acceptors are ready.",
+     "book": "p008-i5",
+     "text": "Isliye woh jagah kabhi khaali nahi baithti, aur roshni ka kaam lagaataar chalta rehta hai.",
+     "point": "11.5-k3"
+    },
+    {
+     "line": "11.5-k5.15",
+     "kind": "misleading",
+     "says": "Ruko, pehle khud socho: agar reaction centre ke electron ko itni energy mil jaaye ki woh molecule mein tik hi na paaye, toh kya hoga?",
+     "why": "This presents electron transfer as an electron being forcibly ejected because it cannot remain in the molecule. Excitation instead enables transfer to a suitable nearby acceptor; it does not by itself imply ejection.",
+     "book": "p008-i6",
+     "text": "Ruko, pehle khud socho: agar reaction centre ke electron ko itni energy mil jaaye ki woh molecule mein tik hi na paaye, toh kya hoga?",
+     "point": "11.5-k5"
+    },
+    {
+     "line": "11.5-k7.5",
+     "kind": "outside_wrong",
+     "says": "Har kood mein energy ka thoda-sa hissa garmi ban jaata hai, isliye woh zyadatar aage, reaction centre ki taraf hi badhti hai.",
+     "why": "Energy transfer is not a strictly downhill sequence with heat lost at every hop. Transfer can occur between similar-energy pigments and in either direction; the pigment energy landscape and trapping at the reaction centre produce effective energy collection.",
+     "book": "",
+     "text": "Har kood mein energy ka thoda-sa hissa garmi ban jaata hai, isliye woh zyadatar aage, reaction centre ki taraf hi badhti hai.",
+     "point": "11.5-k7"
+    },
+    {
+     "line": "11.5-k8.9",
+     "kind": "wrong",
+     "says": "Reaction centre na ho, toh antenna roshni pakadta rahega, par koi electron nahi uchhlega.",
+     "why": "Absorbing light excites electrons in antenna pigments even without a reaction centre. What is lost is productive reaction-centre charge separation, not electron excitation.",
+     "book": "p008-i6",
+     "text": "Reaction centre na ho, toh antenna roshni pakadta rahega, par koi electron nahi uchhlega.",
+     "point": "11.5-k8"
+    },
+    {
+     "line": "11.5-k8.10",
+     "kind": "wrong",
+     "says": "Kyunki energy ko electron ke uchhalne mein badalne ka kaam sirf reaction centre karta hai. Pakdi hui energy bas garmi ya halki chamak ban kar nikal jaayegi.",
+     "why": "Electron excitation also occurs in light-absorbing antenna pigments. The reaction centre's distinctive function is productive electron transfer to an acceptor, not exclusive possession of the ability to excite electrons.",
+     "book": "p008-i6",
+     "text": "Kyunki energy ko electron ke uchhalne mein badalne ka kaam sirf reaction centre karta hai. Pakdi hui energy bas garmi ya halki chamak ban kar nikal jaayegi.",
+     "point": "11.5-k8"
+    },
+    {
+     "line": "11.5-k9.8",
+     "kind": "misleading",
+     "says": "Patti roshni ka kaam lagaataar isliye kar leti hai, kyunki sainkdon pigment milkar roshni batorte hain. Woh saari energy ek reaction centre ko dete hain, jo kabhi khaali nahi baithta.",
+     "why": "This repeats two false absolutes: not all absorbed energy reaches the reaction centre, and an antenna does not ensure uninterrupted reaction-centre activity.",
+     "book": "p008-i5",
+     "text": "Patti roshni ka kaam lagaataar isliye kar leti hai, kyunki sainkdon pigment milkar roshni batorte hain. Woh saari energy ek reaction centre ko dete hain, jo kabhi khaali nahi baithta.",
+     "point": "11.5-k9"
+    }
+   ],
+   "summary": "The book's main points are covered, but explanations of light access, energy transfer, electron excitation and uninterrupted reaction-centre activity introduce misconceptions.",
+   "rounds": 1,
+   "lines": 140
+  },
+  "11.6": {
+   "findings": [
+    {
+     "line": "11.6-k4.11",
+     "kind": "wrong",
+     "says": "Electron ki energy ki is oonchai ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.",
+     "why": "Redox potential electron ki energy ki seedhi maap nahi, electron lene ki pravritti ka maap hai. Z scheme mein electron energy aur reduction potential ki dishaein ulat hoti hain.",
+     "book": "p009-i1",
+     "text": "Electron ki energy ki is oonchai ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.",
+     "point": "11.6-k4"
+    },
+    {
+     "line": "11.6-k4.12",
+     "kind": "wrong",
+     "says": "Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiska redox potential jitna zyada, woh utna upar. Yahi redox potential scale hai.",
+     "why": "Yahan banaye ja rahe Z scheme mein upar high-energy electrons wale carriers ka reduction potential zyada negative hota hai. Electron ka downhill transfer aam taur par zyada positive reduction potential ki taraf hota hai, kam potential ki taraf nahi.",
+     "book": "p009-i3",
+     "text": "Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiska redox potential jitna zyada, woh utna upar. Yahi redox potential scale hai.",
+     "point": "11.6-k4"
+    },
+    {
+     "line": "11.6-k5.6",
+     "kind": "wrong",
+     "says": "Isliye ise greater redox potential wala acceptor kaha jaata hai. Yahan electron sabse zyada energy wali haalat mein hota hai, aur yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai.",
+     "why": "Greater reduction potential ka matlab electron lene ki zyada pravritti hai, electron dene ki nahi. Book ki wording ko high electron energy aur greater donating tendency ke barabar batana potential aur energy ka ulta sambandh sikhata hai.",
+     "book": "p009-i1",
+     "text": "Isliye ise greater redox potential wala acceptor kaha jaata hai. Yahan electron sabse zyada energy wali haalat mein hota hai, aur yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai.",
+     "point": "11.6-k5"
+    },
+    {
+     "line": "11.6-k7.4",
+     "kind": "misleading",
+     "says": "Ek NADP⁺ do electron aur H⁺ lekar NADPH banta hai. Hisaab poora rakhne ke liye saath mein ek H⁺ likha jaata hai.",
+     "why": "NADP⁺ + 2e⁻ + H⁺ → NADPH apne aap balanced hai; ek extra H⁺ sirf hisaab poora karne ke liye nahi jod sakte. NADPH + H⁺ wali notation samjhane ke liye reactant side par do hydrogen equivalents ka hisaab bhi dikhana chahiye.",
+     "book": "p009-i3",
+     "text": "Ek NADP⁺ do electron aur H⁺ lekar NADPH banta hai. Hisaab poora rakhne ke liye saath mein ek H⁺ likha jaata hai.",
+     "point": "11.6-k7"
+    }
+   ],
+   "summary": "Script mukhya electron pathway sikhati hai, lekin redox potential ko electron energy ke saath ulta jodti hai aur NADPH + H⁺ ka proton bookkeeping bhraamak hai.",
+   "rounds": 1,
+   "lines": 172
+  },
+  "11.6.1": {
+   "findings": [
+    {
+     "line": "11.6.1-k2.11",
+     "kind": "misleading",
+     "says": "2H⁺ ka matlab hai do hydrogen ion, aur [O] ka matlab hai oxygen ka sirf ek atom. Jab aise do atom aapas mein judte hain, tab O₂ banti hai.",
+     "why": "This turns the book’s bookkeeping symbol [O] into a mechanism involving free oxygen atoms joining. Oxygen forms through reactions within the water-splitting complex, not by releasing free oxygen atoms.",
+     "book": "p009-i22",
+     "text": "2H⁺ ka matlab hai do hydrogen ion, aur [O] ka matlab hai oxygen ka sirf ek atom. Jab aise do atom aapas mein judte hain, tab O₂ banti hai.",
+     "point": "11.6.1-k2"
+    },
+    {
+     "line": "11.6.1-k2.19",
+     "kind": "misleading",
+     "says": "Exam ke liye yeh baareek baat pakki kar lo: PS I ko electron seedhe PS II se milta hai. Par NADP⁺ tak pahunchne wala har electron asal mein paani se hi chala tha.",
+     "why": "“Seedhe” incorrectly suggests direct transfer between the photosystems. PS II supplies replacement electrons to PS I through an intervening electron-transport chain, as the script itself previously explains.",
+     "book": "p009-i22",
+     "text": "Exam ke liye yeh baareek baat pakki kar lo: PS I ko electron seedhe PS II se milta hai. Par NADP⁺ tak pahunchne wala har electron asal mein paani se hi chala tha.",
+     "point": "11.6.1-k2"
+    },
+    {
+     "line": "11.6.1-k3.11",
+     "kind": "misleading",
+     "says": "Isliye woh paas baithe paani se ek electron kheench leta hai. Paani ne diya nahi, P680 ne kheench liya.",
+     "why": "P680⁺ does not directly remove an electron from a nearby water molecule. It receives electrons through a redox-active tyrosine and the water-splitting complex, which accumulates oxidising equivalents to oxidise water; the repeated direct-pulling explanation teaches a false mechanism.",
+     "book": "p009-i24",
+     "text": "Isliye woh paas baithe paani se ek electron kheench leta hai. Paani ne diya nahi, P680 ne kheench liya.",
+     "point": "11.6.1-k3"
+    },
+    {
+     "line": "11.6.1-k6.15",
+     "kind": "outside_wrong",
+     "says": "Is complex ke beech manganese ke chaar atom hote hain, saath mein calcium aur chloride. Yahi paani ke electron sambhaal kar PS II tak pahunchate hain.",
+     "why": "The catalytic cluster contains four manganese ions, one calcium ion and bridging oxygens. Chloride is a required associated cofactor, not a central cluster component that carries electrons to PS II; the line conflates these roles.",
+     "book": "",
+     "text": "Is complex ke beech manganese ke chaar atom hote hain, saath mein calcium aur chloride. Yahi paani ke electron sambhaal kar PS II tak pahunchate hain.",
+     "point": "11.6.1-k6"
+    },
+    {
+     "line": "11.6.1-k8.2",
+     "kind": "outside_wrong",
+     "says": "Aap jo oxygen saans mein lete ho, uski lagbhag saari kabhi na kabhi kisi patti ya alga mein paani tootne se bani hai.",
+     "why": "Atmospheric oxygen also owes a major contribution to cyanobacteria, which are neither leaves nor algae in the Class 11 classification. The defensible generalisation is that atmospheric oxygen originates overwhelmingly from oxygenic photosynthesis, including cyanobacteria.",
+     "book": "",
+     "text": "Aap jo oxygen saans mein lete ho, uski lagbhag saari kabhi na kabhi kisi patti ya alga mein paani tootne se bani hai.",
+     "point": "11.6.1-k8"
+    }
+   ],
+   "summary": "The book’s main ideas are covered, but several added explanations misrepresent electron transfer, oxygen formation, the catalytic complex and atmospheric oxygen sources.",
+   "rounds": 1,
+   "lines": 134
+  },
+  "11.6.2": {
+   "findings": [
+    {
+     "line": "11.6.2-k2.18",
+     "kind": "wrong",
+     "says": "Cell yeh kaam do jagah karta hai: mitochondria mein aur chloroplast mein.",
+     "why": "Yeh ATP synthesis ki jagahon ki exhaustive list ban jaati hai, jabki glycolysis mein cytoplasm mein bhi ADP se ATP banta hai. Mitochondria aur chloroplast ko do examples batayein, ekmatra jagah nahi.",
+     "book": "p010-i1",
+     "text": "Cell yeh kaam do jagah karta hai: mitochondria mein aur chloroplast mein.",
+     "point": "11.6.2-k2"
+    },
+    {
+     "line": "11.6.2-k4.11",
+     "kind": "misleading",
+     "says": "Relay wali daud yaad hai? Yahan baton kisi ko diya hi nahi gaya. Khiladi track ka ek chakkar lagakar wahin laut aaya jahan se chala tha.",
+     "why": "Pehle analogy mein baton electron aur khiladi carriers the; cyclic flow mein bhi electron carriers ke beech transfer hota hai. Yeh line galat idea deti hai ki carriers electron pass nahi karte; farq sirf itna hai ki electron aakhir mein P700 par laut aata hai.",
+     "book": "p010-i3",
+     "text": "Relay wali daud yaad hai? Yahan baton kisi ko diya hi nahi gaya. Khiladi track ka ek chakkar lagakar wahin laut aaya jahan se chala tha.",
+     "point": "11.6.2-k4"
+    }
+   ],
+   "summary": "Script book ke mukhya points sikhati hai, lekin ATP synthesis ki locations aur cyclic electron transfer ki analogy mein do sudhaar zaroori hain.",
+   "rounds": 1,
+   "lines": 92
+  },
+  "11.6.3": {
+   "findings": [
+    {
+     "line": "11.6.3-k2.14",
+     "kind": "misleading",
+     "says": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "why": "‘Osmotic’ ka matlab kisi bhi cheez ka membrane paar karna nahi hai; osmosis specifically solvent ke movement ko kehte hain. Chemiosmosis mein proton flow hota hai, jise ordinary osmosis se alag batana chahiye.",
+     "book": "",
+     "text": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "point": "11.6.3-k2"
+    },
+    {
+     "line": "11.6.3-k8.6",
+     "kind": "misleading",
+     "says": "Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain, isliye iska naam H carrier pada.",
+     "why": "Yeh explanation learner ko lagayegi ki PQ free hydrogen atoms bana kar le jaata hai. PQ electrons se reduce hota hai aur protons bind karke PQH₂ banata hai; ismein free hydrogen atoms banne ka step nahi hota.",
+     "book": "p011-i20",
+     "text": "Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain, isliye iska naam H carrier pada.",
+     "point": "11.6.3-k8"
+    },
+    {
+     "line": "11.6.3-k11.4",
+     "kind": "outside_wrong",
+     "says": "Toh lumen mein kul aath H⁺ badh gaye.",
+     "why": "Yeh exact total cytochrome b₆f ke Q cycle ko chhod deta hai. Standard linear electron flow mein chaar electrons par transport se aath aur water splitting se chaar, yaani kul baarah H⁺ lumen mein judte hain.",
+     "book": "",
+     "text": "Toh lumen mein kul aath H⁺ badh gaye.",
+     "point": "11.6.3-k11"
+    },
+    {
+     "line": "11.6.3-k11.7",
+     "kind": "outside_wrong",
+     "says": "Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NADPH ne liye.",
+     "why": "Q cycle ko include karne par chaar electrons ke transport ke liye stroma se aath H⁺ liye jaate hain; do NADPH banne mein do aur consume hote hain. Isliye is accounting mein total das hai, chhe nahi.",
+     "book": "",
+     "text": "Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NADPH ne liye.",
+     "point": "11.6.3-k11"
+    },
+    {
+     "line": "11.6.3-k15.5",
+     "kind": "wrong",
+     "says": "Phir unhone thailiyon ko jaldi se ek kam khatte ghol mein daala, jiska pH lagbhag 8 tha. Saath mein unhone ADP aur Pᵢ bhi milaaye.",
+     "why": "pH 8 ka ghol ‘kam khatta’ nahi, alkaline hota hai. Ise basic ya alkaline kehna chahiye, taaki pH scale ka galat arth na bane.",
+     "book": "",
+     "text": "Phir unhone thailiyon ko jaldi se ek kam khatte ghol mein daala, jiska pH lagbhag 8 tha. Saath mein unhone ADP aur Pᵢ bhi milaaye.",
+     "point": "11.6.3-k15"
+    }
+   ],
+   "summary": "Book ke mukhya ideas cover hain, lekin osmosis aur H-carrier ki explanations, exact proton accounting, aur pH 8 ka varnan sudharna chahiye.",
+   "rounds": 1,
+   "lines": 247
+  },
+  "11.7": {
+   "findings": [
+    {
+     "line": "11.7-k5.6",
+     "kind": "misleading",
+     "says": "Sugar mein yahi hissa kai baar juda hota hai, isliye sugar ko (CH₂O)ₙ likhte hain.",
+     "why": "(CH₂O)ₙ atomon ka anupaat batata hai; iska matlab sugar mein CH₂O ki ikaiyaan baar-baar judi hona nahi hai. Agli glucose wali misaal bhi isi galat structural tasveer ko mazboot karti hai.",
+     "book": "p012-i9",
+     "text": "Sugar mein yahi hissa kai baar juda hota hai, isliye sugar ko (CH₂O)ₙ likhte hain.",
+     "point": "11.7-k5"
+    },
+    {
+     "line": "11.7-k6.14",
+     "kind": "outside_wrong",
+     "says": "Kuch second mein ¹⁴C ko bas pehle mod tak pahunchne ka samay milta hai, usse aage nahi.",
+     "why": "Kuch seconds mein label aage ke intermediates tak bhi pahunch sakta hai. Bahut chhote aur alag-alag labelling intervals ki tulna se PGA ko pehla stable labelled product pehchaana gaya; aage bilkul na pahunchne ka daava sahi nahi.",
+     "book": "p012-i10",
+     "text": "Kuch second mein ¹⁴C ko bas pehle mod tak pahunchne ka samay milta hai, usse aage nahi.",
+     "point": "11.7-k6"
+    },
+    {
+     "line": "11.7-k3.22",
+     "kind": "outside_wrong",
+     "says": "Bilkul cheeni mill ki tarah. Bijlighar band hote hi floor ki machines bachi hui bijli se thodi der chal kar ruk jaati hain.",
+     "why": "Aam machines supply band hone par 'bachi hui bijli' se nahi chalti rehti; iske liye battery jaise energy store ki zaroorat hogi. Analogy mein aisa store bataye bina ATP aur NADPH ke stored chemical energy hone ka galat model banta hai.",
+     "book": "",
+     "text": "Bilkul cheeni mill ki tarah. Bijlighar band hote hi floor ki machines bachi hui bijli se thodi der chal kar ruk jaati hain.",
+     "point": "11.7-k3"
+    }
+   ],
+   "summary": "Script book ke mukhya vichaar cover karti hai, lekin sugar ki rachna, radioactive labelling ki timing aur bijli ki analogy mein sudhaar chahiye.",
+   "rounds": 1,
+   "lines": 144
+  },
+  "11.7.1": {
+   "findings": [
+    {
+     "line": "11.7.1-k2.7",
+     "kind": "misleading",
+     "says": "Ab dekho, har sugar ki reedh mein ek carbon khaas hota hai. Us par oxygen double bond se, yaani do bandhanon se, juda hota hai.",
+     "why": "Yeh varnan sugar ke open-chain roop ka hai; glucose jaise sugars ke cyclic roop mein free carbonyl group nahi hota. Open-chain roop ki shart bataye bina learner har sugar ke har roop mein C=O bond maan sakta hai.",
+     "book": "p013-i4",
+     "text": "Ab dekho, har sugar ki reedh mein ek carbon khaas hota hai. Us par oxygen double bond se, yaani do bandhanon se, juda hota hai.",
+     "point": "11.7.1-k2"
+    },
+    {
+     "line": "11.7.1-k7.2",
+     "kind": "misleading",
+     "says": "Vaigyanik jaanna chahte the ki CO₂ pakadne wale molecule mein kitne carbon the. Woh molecule pakadne ke baad 3 carbon wala PGA ban jaata hai.",
+     "why": "Summary mein yeh phir ek acceptor se ek PGA banne ka galat impression deta hai. Ek RuBP aur ek CO₂ se do PGA bante hain; script ne pehle isi distinction se do-carbon acceptor wali galti sudhaari thi.",
+     "book": "p013-i3",
+     "text": "Vaigyanik jaanna chahte the ki CO₂ pakadne wale molecule mein kitne carbon the. Woh molecule pakadne ke baad 3 carbon wala PGA ban jaata hai.",
+     "point": "11.7.1-k7"
+    }
+   ],
+   "summary": "Book ke sabhi mukhya vichar covered hain, lekin sugar ke carbonyl roop aur summary mein PGA ki sankhya ko saaf karna chahiye.",
+   "rounds": 1,
+   "lines": 90
+  },
+  "11.7.2": {
+   "findings": [
+    {
+     "line": "11.7.2-k3.13",
+     "kind": "wrong",
+     "says": "Aur ise acid isliye kehte hain, kyunki CO₂ se aaya COOH group hi ise acid banata hai.",
+     "why": "Both 3-PGA molecules have a carboxyl group, but only one contains the newly fixed CO₂ carbon in that group; the other's carboxyl carbon comes from RuBP. The line incorrectly attributes their acidic group generally to incoming CO₂.",
+     "book": "p013-i10",
+     "text": "Aur ise acid isliye kehte hain, kyunki CO₂ se aaya COOH group hi ise acid banata hai.",
+     "point": "11.7.2-k3"
+    },
+    {
+     "line": "11.7.2-k6.11",
+     "kind": "misleading",
+     "says": "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the. Chakkar ne jitna carbon pakda, utna hi bahar diya.",
+     "why": "Three carbons leave as a net gain, but they are not necessarily the identical three atoms just supplied by CO₂. Newly fixed carbon mixes with carbon already in cycle intermediates and can remain in regenerated RuBP.",
+     "book": "",
+     "text": "Dhyan do, yeh teen carbon wahi hain jo teen CO₂ lekar aaye the. Chakkar ne jitna carbon pakda, utna hi bahar diya.",
+     "point": "11.7.2-k6"
+    },
+    {
+     "line": "11.7.2-k9.2",
+     "kind": "misleading",
+     "says": "CO₂ ko pakadne mein koi energy nahi lagti; carboxylation mein na ATP kharch hota hai, na NADPH.",
+     "why": "Carboxylation does not directly consume ATP or NADPH, but this does not mean fixation has no energetic cost: it uses an energy-rich acceptor whose regeneration requires ATP. Replace the absolute claim with 'no ATP or NADPH is directly consumed in this step.'",
+     "book": "p014-i17",
+     "text": "CO₂ ko pakadne mein koi energy nahi lagti; carboxylation mein na ATP kharch hota hai, na NADPH.",
+     "point": "11.7.2-k9"
+    }
+   ],
+   "summary": "The script covers the book thoroughly, but misattributes carboxyl-group origin, confuses net carbon gain with atom identity, and overstates the absence of an energy cost in carboxylation.",
+   "rounds": 1,
+   "lines": 168
+  },
+  "11.8": {
+   "findings": [
+    {
+     "line": "11.8-k9.16",
+     "kind": "misleading",
+     "says": "Mesophyll mein sugar isliye nahi ban sakti, kyunki Calvin cycle ka pehla kadam RuBisCO ke bina chal hi nahi sakta.",
+     "why": "RuBisCO ki kami se mesophyll mein Calvin cycle nahi chalti; iska matlab yeh nahi ki wahan sugar ban hi nahi sakti. Calvin cycle se mile carbohydrates ka istemal karke mesophyll bhi sugars bana sakta hai; yahi galat generalisation aage bhi dohraya gaya hai.",
+     "book": "p017-i2",
+     "text": "Mesophyll mein sugar isliye nahi ban sakti, kyunki Calvin cycle ka pehla kadam RuBisCO ke bina chal hi nahi sakta.",
+     "point": "11.8-k9"
+    },
+    {
+     "line": "11.8-k12.7",
+     "kind": "misleading",
+     "says": "Ek cell mein PEPcase isliye hai, kyunki uska kaam sirf pakadna hai. Doosre mein RuBisCO isliye, kyunki uska kaam sugar banana hai.",
+     "why": "RuBisCO bhi CO₂ fixation karta hai, seedhe sugar nahi banata; sugar formation mein Calvin cycle ke kai aur reactions lagte hain. Is bantwaare ko CO₂ ki initial fixation aur Calvin-cycle fixation ke roop mein samjhana chahiye.",
+     "book": "p017-i1",
+     "text": "Ek cell mein PEPcase isliye hai, kyunki uska kaam sirf pakadna hai. Doosre mein RuBisCO isliye, kyunki uska kaam sugar banana hai.",
+     "point": "11.8-k12"
+    },
+    {
+     "line": "11.8-k12.8",
+     "kind": "outside_wrong",
+     "says": "Agar bundle sheath mein bhi PEPcase hota, toh chhodi gayi CO₂ phir se acid mein pakdi jaati, aur Calvin cycle tak kam pahunchti.",
+     "why": "Sirf PEPcase ki maujoodgi se yeh nateeja nahi nikalta: fixation uske substrate PEP ki availability aur enzyme regulation par bhi nirbhar karti hai. Yeh enzyme distribution ka ek unsupported causal explanation deta hai.",
+     "book": "",
+     "text": "Agar bundle sheath mein bhi PEPcase hota, toh chhodi gayi CO₂ phir se acid mein pakdi jaati, aur Calvin cycle tak kam pahunchti.",
+     "point": "11.8-k12"
+    },
+    {
+     "line": "11.8-k17.7",
+     "kind": "misleading",
+     "says": "Pehli pakad isliye zaroori hai, kyunki C₄ patti mein Calvin cycle sirf andar ke band bundle sheath cells mein chalta hai. Wahan hawa ki CO₂ seedhe nahi pahunch sakti.",
+     "why": "Yeh C₄ pump ko sirf inaccessible cells tak CO₂ pahunchane ka upaay bana deta hai. Iska mukhya fayda RuBisCO ke paas CO₂ concentrate karke oxygenation aur photorespiration ko dabana hai; bundle sheath mein gas diffusion kam hota hai, bilkul asambhav nahi.",
+     "book": "p015-i12",
+     "text": "Pehli pakad isliye zaroori hai, kyunki C₄ patti mein Calvin cycle sirf andar ke band bundle sheath cells mein chalta hai. Wahan hawa ki CO₂ seedhe nahi pahunch sakti.",
+     "point": "11.8-k17"
+    }
+   ],
+   "summary": "Book ke mukhya points cover hain, lekin sugar synthesis, enzyme roles aur C₄ CO₂ pump ke uddeshya ki vyakhya mein misconceptions hain.",
+   "rounds": 1,
+   "lines": 239
+  },
+  "11.9": {
+   "findings": [
+    {
+     "line": "11.9-k3.19",
+     "kind": "outside_wrong",
+     "says": "Dono ka aakaar lagbhag ek jaisa hai, aur sire oxygen ke; isliye ek hi khaancha dono ko pakad leta hai.",
+     "why": "RuBisCO ki dual activity ko gases ke milte-julte aakaar aur oxygen wale siron se samjhana galat mechanism sikhata hai. CO₂ aur O₂ enzyme par bane activated RuBP intermediate se alternative reactions karte hain; sirf shape matching iska kaaran nahi hai.",
+     "book": "p017-i6",
+     "text": "Dono ka aakaar lagbhag ek jaisa hai, aur sire oxygen ke; isliye ek hi khaancha dono ko pakad leta hai.",
+     "point": "11.9-k3"
+    },
+    {
+     "line": "11.9-k8.7",
+     "kind": "misleading",
+     "says": "Band, moti deewaar ki wajah se yeh CO₂ bahar nahi nikal paati, aur cell ke andar badhti jaati hai.",
+     "why": "Bundle sheath gas-tight dabba nahi hai: CO₂ ka kuch leakage hota hai. Diffusion resistance leakage ko kam karti hai, jabki C₄ acids se lagataar CO₂ release uski high concentration banaye rakhta hai.",
+     "book": "p017-i10",
+     "text": "Band, moti deewaar ki wajah se yeh CO₂ bahar nahi nikal paati, aur cell ke andar badhti jaati hai.",
+     "point": "11.9-k8"
+    },
+    {
+     "line": "11.9-k8.11",
+     "kind": "wrong",
+     "says": "Ab relative concentration yaad karo: RuBisCO ke paas ab CO₂ O₂ ke mukable kahin zyada hai.",
+     "why": "C₄ mechanism CO₂:O₂ ratio badhata hai; iska matlab yeh nahi ki CO₂ ki concentration O₂ se zyada ho jaati hai. RuBisCO ki CO₂ ke liye preference ke saath badha hua ratio oxygenation ko suppress karta hai.",
+     "book": "p017-i10",
+     "text": "Ab relative concentration yaad karo: RuBisCO ke paas ab CO₂ O₂ ke mukable kahin zyada hai.",
+     "point": "11.9-k8"
+    }
+   ],
+   "summary": "Script book ki mukhya baatein sikhati hai, lekin gas recognition, bundle-sheath leakage aur CO₂:O₂ concentration ki explanation mein teen sudhaar chahiye.",
+   "rounds": 1,
+   "lines": 214
+  },
+  "11.10": {
+   "findings": [
+    {
+     "line": "11.10-k1.2",
+     "kind": "misleading",
+     "says": "Jiski matra RuBisCO ke paas zyada ho, aksar wahi us jagah par baith jaata hai.",
+     "why": "Binding depends on RuBisCO’s relative affinities as well as CO₂ and O₂ concentrations. O₂ is normally much more abundant than CO₂ even in photosynthesising C₃ leaves, so absolute abundance does not decide which reaction predominates.",
+     "book": "",
+     "text": "Jiski matra RuBisCO ke paas zyada ho, aksar wahi us jagah par baith jaata hai.",
+     "point": "11.10-k1"
+    },
+    {
+     "line": "11.10-k4.8",
+     "kind": "misleading",
+     "says": "Tez garmi mein kya hota hai, yaad karo: patti apne darwaze, stomatal pores, sikod leti hai. Tab andar CO₂ ki aamad ghat jaati hai.",
+     "why": "Heat does not automatically cause stomatal closure; adequately watered leaves can keep stomata open for evaporative cooling. Explain that heat-induced water stress can cause closure and thereby reduce CO₂ entry.",
+     "book": "p019-i3",
+     "text": "Tez garmi mein kya hota hai, yaad karo: patti apne darwaze, stomatal pores, sikod leti hai. Tab andar CO₂ ki aamad ghat jaati hai.",
+     "point": "11.10-k4"
+    },
+    {
+     "line": "11.10-k5.6",
+     "kind": "misleading",
+     "says": "Ab minimal value samjho. Har factor ki ek kam se kam zaroorat hoti hai, jiske neeche kaam chal hi nahi sakta.",
+     "why": "This introduces a fixed shutdown threshold as the basis for identifying the limiting factor. Blackman’s law concerns the factor most limiting the current rate relative to requirements, not necessarily the factor closest to a threshold below which the process stops.",
+     "book": "p019-i4",
+     "text": "Ab minimal value samjho. Har factor ki ek kam se kam zaroorat hoti hai, jiske neeche kaam chal hi nahi sakta.",
+     "point": "11.10-k5"
+    },
+    {
+     "line": "11.10-k5.9",
+     "kind": "wrong",
+     "says": "Jo factor apni is had ke sabse kareeb hai, wahi raftaar tay karta hai. Yaani jiski kami sabse zyada chubh rahi ho.",
+     "why": "Proximity to the previously defined shutdown threshold does not establish which factor limits the rate. Identify it by whether increasing its availability increases the rate while other conditions remain unchanged.",
+     "book": "p019-i4",
+     "text": "Jo factor apni is had ke sabse kareeb hai, wahi raftaar tay karta hai. Yaani jiski kami sabse zyada chubh rahi ho.",
+     "point": "11.10-k5"
+    },
+    {
+     "line": "11.10-k9.5",
+     "kind": "misleading",
+     "says": "Har pal inme se ek factor sabse peeche hota hai. Wahi raftaar ki had baandhta hai, aur wahi limiting factor kehlata hai.",
+     "why": "This makes a single limiting factor universal. The book says one factor usually dominates; factors can also co-limit the rate.",
+     "book": "p019-i3",
+     "text": "Har pal inme se ek factor sabse peeche hota hai. Wahi raftaar ki had baandhta hai, aur wahi limiting factor kehlata hai.",
+     "point": "11.10-k9"
+    }
+   ],
+   "summary": "The book’s main ideas are covered, but the script misrepresents RuBisCO competition, heat-induced stomatal closure, and aspects of limiting-factor identification.",
+   "rounds": 1,
+   "lines": 135
+  },
+  "11.10.1": {
+   "findings": [
+    {
+     "line": "11.10.1-k3.5",
+     "kind": "misleading",
+     "says": "Lamp ka rang aur gilaas ka paani wahi rakho; badlegi sirf lamp ki tezi.",
+     "why": "Wahi paani rakhne se temperature aur available CO₂ constant nahi rehte: lamp paani garam kar sakta hai aur photosynthesis dissolved CO₂ ghata sakti hai. Temperature aur CO₂ ko controlled rakhna bhi batayein, warna bulbulon ki badalti raftaar ko sirf light intensity ka asar maanna galat hoga.",
+     "book": "p019-i8",
+     "text": "Lamp ka rang aur gilaas ka paani wahi rakho; badlegi sirf lamp ki tezi.",
+     "point": "11.10.1-k3"
+    }
+   ],
+   "summary": "Book ke saare mukhya vichaar sikhaye gaye hain, lekin prayog mein temperature aur CO₂ control karna bhi zaroori hai.",
+   "rounds": 1,
+   "lines": 175
+  },
+  "11.10.2": {
+   "findings": [
+    {
+     "line": "11.10.2-k3.12",
+     "kind": "misleading",
+     "says": "Kankad na daalne wala kauva C₃ paudha hai: jitni CO₂ hawa mein, utni hi uske RuBisCO tak pahunchti hai.",
+     "why": "Absence of a C₄ concentrating mechanism does not mean CO₂ concentration at C₃ RuBisCO equals atmospheric concentration. Diffusion resistance and CO₂ consumption generally make the chloroplast concentration lower.",
+     "book": "p020-i4",
+     "text": "Kankad na daalne wala kauva C₃ paudha hai: jitni CO₂ hawa mein, utni hi uske RuBisCO tak pahunchti hai.",
+     "point": "11.10.2-k3"
+    },
+    {
+     "line": "11.10.2-k4.21",
+     "kind": "misleading",
+     "says": "Kyunki C₃ ke RuBisCO ke paas koi pump nahi; jitni CO₂ hawa mein, utni hi uske paas. Upar se O₂ bhi usi jagah ke liye muqaabla karti hai, jaisa photorespiration mein dekha tha.",
+     "why": "This repeats the incorrect implication that atmospheric and chloroplast CO₂ concentrations are equal. Say instead that C₃ plants lack the C₄ CO₂-concentrating mechanism.",
+     "book": "p020-i4",
+     "text": "Kyunki C₃ ke RuBisCO ke paas koi pump nahi; jitni CO₂ hawa mein, utni hi uske paas. Upar se O₂ bhi usi jagah ke liye muqaabla karti hai, jaisa photorespiration mein dekha tha.",
+     "point": "11.10.2-k4"
+    },
+    {
+     "line": "11.10.2-k7.9",
+     "kind": "wrong",
+     "says": "Makka C₄ hai; woh 360 ke aas-paas hi bhar chuka hai, toh use thoda hi faayda milega.",
+     "why": "In the stated comparison of 400 to 500 µlL⁻¹, maize is already above the taught saturation concentration. On this model, additional CO₂ produces no further photosynthetic-rate increase, rather than a small increase.",
+     "book": "p020-i4",
+     "text": "Makka C₄ hai; woh 360 ke aas-paas hi bhar chuka hai, toh use thoda hi faayda milega.",
+     "point": "11.10.2-k7"
+    },
+    {
+     "line": "11.10.2-k8.3",
+     "kind": "misleading",
+     "says": "Ise 0.05 percent tak badhane se CO₂ fixation tez hota hai, par isse aage ki CO₂ lambe samay mein nuksaan karti hai.",
+     "why": "The book says higher concentrations can become damaging over longer periods, not that every concentration above 0.05 percent necessarily causes damage. Preserve that qualification rather than teaching a universal damage threshold.",
+     "book": "p020-i3",
+     "text": "Ise 0.05 percent tak badhane se CO₂ fixation tez hota hai, par isse aage ki CO₂ lambe samay mein nuksaan karti hai.",
+     "point": "11.10.2-k8"
+    }
+   ],
+   "summary": "The script covers all book items, but misrepresents internal C₃ CO₂ concentration, predicts a benefit beyond C₄ saturation, and overstates the damage threshold.",
+   "rounds": 1,
+   "lines": 124
+  },
+  "11.10.3": {
+   "findings": [
+    {
+     "line": "11.10.3-k2.19",
+     "kind": "wrong",
+     "says": "Par patti apni garmi khud tay nahi kar sakti; bahar jitni garmi, patti ke andar bhi lagbhag utni.",
+     "why": "Leaves can be substantially cooler than air through transpiration or warmer through absorbed sunlight. They do not maintain a fixed temperature like humans, but their temperature is not simply the outside air temperature.",
+     "book": "",
+     "text": "Par patti apni garmi khud tay nahi kar sakti; bahar jitni garmi, patti ke andar bhi lagbhag utni.",
+     "point": "11.10.3-k2"
+    },
+    {
+     "line": "11.10.3-k4.14",
+     "kind": "misleading",
+     "says": "Aur ek purani baat bhi yaad rakho: dark reactions ka naam andhere se nahi pada.",
+     "why": "The name distinguishes reactions that do not directly require light from light reactions. Explain that distinction rather than denying the name's connection with darkness; not requiring light directly does not mean occurring only at night.",
+     "book": "p020-i7",
+     "text": "Aur ek purani baat bhi yaad rakho: dark reactions ka naam andhere se nahi pada.",
+     "point": "11.10.3-k4"
+    },
+    {
+     "line": "11.10.3-k6.4",
+     "kind": "misleading",
+     "says": "Toh aap dekh sakte ho ki gehun ki patti apni pahaadi ki choti se das degree se bhi zyada aage thi.",
+     "why": "An afternoon air temperature above 35°C does not establish the leaf's temperature or its exact distance above its photosynthetic optimum. Leaf temperature and the optimum under those growing conditions would need to be known.",
+     "book": "",
+     "text": "Toh aap dekh sakte ho ki gehun ki patti apni pahaadi ki choti se das degree se bhi zyada aage thi.",
+     "point": "11.10.3-k6"
+    },
+    {
+     "line": "11.10.3-k7.17",
+     "kind": "wrong",
+     "says": "Paudhon mein bhi yahi hota hai, bas yeh dhalna ek zindagi mein nahi, hazaaron peedhiyon mein hota hai.",
+     "why": "Evolutionary adaptation occurs across generations, but plants can also acclimate to temperature within their lifetime, shifting their photosynthetic optimum. The categorical exclusion of within-lifetime adjustment is false.",
+     "book": "p020-i9",
+     "text": "Paudhon mein bhi yahi hota hai, bas yeh dhalna ek zindagi mein nahi, hazaaron peedhiyon mein hota hai.",
+     "point": "11.10.3-k7"
+    },
+    {
+     "line": "11.10.3-k9.4",
+     "kind": "misleading",
+     "says": "Us subah gehun ki patti zyada tezi se sugar banayegi, kyunki das degree uske optimum se kam door hai.",
+     "why": "Wheat generally performs better than maize under cool conditions, but distance from the optimum alone cannot establish which has a higher rate. The shapes and heights of their temperature-response curves and other conditions also matter.",
+     "book": "p020-i8",
+     "text": "Us subah gehun ki patti zyada tezi se sugar banayegi, kyunki das degree uske optimum se kam door hai.",
+     "point": "11.10.3-k9"
+    },
+    {
+     "line": "11.10.3-k10.3",
+     "kind": "misleading",
+     "says": "Garmi badhne par enzymes pehle tez hote hain, phir choti ke baad unki banawat bigadti hai aur kaam girta hai.",
+     "why": "This makes structural damage the necessary cause of declining activity immediately above the optimum. Photosynthesis can decline through reversible changes, increased photorespiration and other limitations before enzymes undergo structural damage.",
+     "book": "p020-i7",
+     "text": "Garmi badhne par enzymes pehle tez hote hain, phir choti ke baad unki banawat bigadti hai aur kaam girta hai.",
+     "point": "11.10.3-k10"
+    },
+    {
+     "line": "11.10.3-k10.11",
+     "kind": "outside_wrong",
+     "says": "Isliye 2022 ki garmi gehun ke liye bhaari padi, par makke ke liye nahi.",
+     "why": "Being C₄ does not establish that maize escaped damage in a particular heatwave. Heat can impair maize reproduction and yield, especially with water stress; the general temperature comparison cannot justify this historical conclusion.",
+     "book": "",
+     "text": "Isliye 2022 ki garmi gehun ke liye bhaari padi, par makke ke liye nahi.",
+     "point": "11.10.3-k10"
+    }
+   ],
+   "summary": "All book points are covered, but several explanations overstate temperature effects, adaptation and what can be inferred about crop performance.",
+   "rounds": 1,
+   "lines": 144
+  },
+  "11.10.4": {
+   "findings": [
+    {
+     "line": "11.10.4-k1.9",
+     "kind": "misleading",
+     "says": "Matlab paani thoda kam pad bhi jaaye, tab bhi sugar ke liye zaroori paani to patti mein rahega hi.",
+     "why": "Photosynthesis mein paani ka chhota hissa kharch hona yeh guarantee nahi karta ki water stress mein patti mein zaroori paani hamesha rahega. Book ka zor indirect effects ke zyada hone par hai, direct limitation ke asambhav hone par nahi.",
+     "book": "p020-i11",
+     "text": "Matlab paani thoda kam pad bhi jaaye, tab bhi sugar ke liye zaroori paani to patti mein rahega hi.",
+     "point": "11.10.4-k1"
+    },
+    {
+     "line": "11.10.4-k3.13",
+     "kind": "misleading",
+     "says": "Darwaza band hua toh paani ka udna ruka, par wahi darwaza CO₂ ka bhi tha. Ab bahar hawa mein CO₂ bhari ho, tab bhi woh andar nahi aa paati.",
+     "why": "Stomatal closure transpiration ko ghatata hai, poori tarah rokta nahi; cuticle se bhi paani nikalta hai. CO₂ availability bhi ghatati hai—use har sthiti mein bilkul shoonya pravesh kehna galat absolute tasveer deta hai.",
+     "book": "p020-i11",
+     "text": "Darwaza band hua toh paani ka udna ruka, par wahi darwaza CO₂ ka bhi tha. Ab bahar hawa mein CO₂ bhari ho, tab bhi woh andar nahi aa paati.",
+     "point": "11.10.4-k3"
+    },
+    {
+     "line": "11.10.4-k3.22",
+     "kind": "wrong",
+     "says": "Wilt hone par pattiyon ki metabolic activity bhi ghat jaati hai. Wajah yeh hai ki cell ki har reaction paani mein ghuli cheezon ke beech hi chalti hai.",
+     "why": "Har cellular reaction paani mein ghule reactants ke beech nahi hoti; kai reactions membranes mein embedded molecules ke beech hoti hain. Water stress cellular hydration aur enzyme function ko prabhavit karta hai, par diya gaya universal explanation galat hai.",
+     "book": "p020-i11",
+     "text": "Wilt hone par pattiyon ki metabolic activity bhi ghat jaati hai. Wajah yeh hai ki cell ki har reaction paani mein ghuli cheezon ke beech hi chalti hai.",
+     "point": "11.10.4-k3"
+    },
+    {
+     "line": "11.10.4-k5.6",
+     "kind": "misleading",
+     "says": "Nahi, sugar ke liye paani kam nahi padega, kyunki dedh litre bhi tees millilitre se pachaas guna zyada hai.",
+     "why": "Total absorbed water ko reaction ki water requirement se compare karke leaf water sufficiency tay nahi ki ja sakti. Transpiration demand, water transport aur tissue hydration bhi maayne rakhte hain; yeh ginti diye gaye nateeje ko siddh nahi karti.",
+     "book": "p020-i11",
+     "text": "Nahi, sugar ke liye paani kam nahi padega, kyunki dedh litre bhi tees millilitre se pachaas guna zyada hai.",
+     "point": "11.10.4-k5"
+    },
+    {
+     "line": "11.10.4-k6.10",
+     "kind": "outside_wrong",
+     "says": "Aur C₃ paudhe ke stomata band hon, toh patti mein O₂ badhti hai aur photorespiration bhi badh jaata hai. Garmi aur sookha milkar use dohri maar dete hain.",
+     "why": "Stomatal closure ka zaroori parinaam absolute O₂ concentration badhna nahi hai. CO₂ ghatne se O₂ ke muqaable CO₂ ki availability kam hoti hai, jo RuBisCO ki oxygenation ko favour karti hai; severe stress mein photorespiration ki absolute rate bhi zaroori nahi badhe.",
+     "book": "",
+     "text": "Aur C₃ paudhe ke stomata band hon, toh patti mein O₂ badhti hai aur photorespiration bhi badh jaata hai. Garmi aur sookha milkar use dohri maar dete hain.",
+     "point": "11.10.4-k6"
+    },
+    {
+     "line": "11.10.4-k7.5",
+     "kind": "wrong",
+     "says": "Bahar hawa ki CO₂ kitni bhi ho, band stomata ke peeche patti ke andar ki CO₂ kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai.",
+     "why": "Water stress mein stomatal closure aksar partial hota hai, aur elevated external CO₂ remaining conductance ke through CO₂ supply badha sakti hai. Severe stress mein metabolic limitations bhi ho sakti hain, isliye CO₂ ko hamesha ekmatra limiting factor aur enrichment ko befaayda batana galat hai.",
+     "book": "p020-i11",
+     "text": "Bahar hawa ki CO₂ kitni bhi ho, band stomata ke peeche patti ke andar ki CO₂ kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai.",
+     "point": "11.10.4-k7"
+    }
+   ],
+   "summary": "Book ke sabhi mukhya points sikhaye gaye hain, lekin water sufficiency, stomatal closure aur CO₂ limitation par absolute daave aur kuch added explanations sudhaarne chahiye.",
+   "rounds": 1,
+   "lines": 103
+  },
+  "Recap": {
+   "findings": [
+    {
+     "line": "recap-k9.13",
+     "kind": "misleading",
+     "says": "Isiliye makka aur ganna jaise C₄ paudhe gine-chune bundle sheath cells ke saath bhi bahut zyada maal banate hain.",
+     "why": "“Gine-chune” suggests that C₄ leaves have very few bundle sheath cells. Their Kranz anatomy instead provides prominent bundle sheaths around closely spaced vascular bundles; high productivity is not an achievement despite a scarcity of these cells.",
+     "book": "p021-i12",
+     "text": "Isiliye makka aur ganna jaise C₄ paudhe gine-chune bundle sheath cells ke saath bhi bahut zyada maal banate hain.",
+     "point": "recap-k9"
+    },
+    {
+     "line": "recap-k11.5",
+     "kind": "misleading",
+     "says": "Aur carbon-14 pehle PGA mein, phir sugar aur starch mein milega. Carbon CO₂ se RuBisCO ke raaste sugar tak jaata hai.",
+     "why": "The experiment specifies only a plant, not a C₃ plant. In C₄ plants, labelled carbon first enters OAA through initial mesophyll fixation, rather than first entering PGA through RuBisCO; specify a C₃ plant.",
+     "book": "p021-i12",
+     "text": "Aur carbon-14 pehle PGA mein, phir sugar aur starch mein milega. Carbon CO₂ se RuBisCO ke raaste sugar tak jaata hai.",
+     "point": "recap-k11"
+    },
+    {
+     "line": "recap-k12.11",
+     "kind": "misleading",
+     "says": "Ped ki lakdi, patton aur phal ka wazan zyadatar hawa ki CO₂ se aaya, aur thoda paani ke hydrogen se.",
+     "why": "This needs to specify dry organic biomass. Fresh leaves and fruits can contain mostly water, so their total weight cannot generally be attributed mostly to atmospheric CO₂.",
+     "book": "",
+     "text": "Ped ki lakdi, patton aur phal ka wazan zyadatar hawa ki CO₂ se aaya, aur thoda paani ke hydrogen se.",
+     "point": "recap-k12"
+    },
+    {
+     "line": "recap-k12.12",
+     "kind": "wrong",
+     "says": "Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBisCO ne pakda. Hydrogen paani se electron bankar NADPH ke raaste aaya.",
+     "why": "Hydrogen does not turn into electrons: electrons and protons are distinct, and NADPH supplies reducing power. Also, sugar oxygen cannot all be assigned exclusively to CO₂ because oxygen exchanges with water during the reactions.",
+     "book": "",
+     "text": "Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBisCO ne pakda. Hydrogen paani se electron bankar NADPH ke raaste aaya.",
+     "point": "recap-k12"
+    }
+   ],
+   "summary": "The recap covers the book items, but introduces misconceptions about C₄ anatomy, isotope tracing, biomass weight, and the origins of sugar’s atoms.",
+   "rounds": 1,
+   "lines": 175
+  }
+ },
+ "counts": {
+  "wrong": 19,
+  "misleading": 45,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 18
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 225777,
+  "output_tokens": 12974
+ }
+}
