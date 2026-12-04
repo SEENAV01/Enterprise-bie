@@ -1,0 +1,203 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 5014126,
+  "output_tokens": 8069
+ },
+ "turns": 23,
+ "writer_reply": "Teeno headings mein sirf batayi gayi chhe line badli hain. BIE ki jaanch teeno par 0 kami dikhati hai.\n\n- 11.6.3: 287 sentences, 0 problems left\n- 11.8: 293 sentences, 0 problems left\n- 11.9: 222 sentences, 0 problems left",
+ "notional_usd": 3572.1709682249593,
+ "guard": {
+  "11.6.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Ab electron ke raaste par chalte hain: PS II se electron pehle PQ par jaata hai.",
+    "Is reduction ko karaane wala enzyme NADP reductase hai, yaani wahi FNR jo electron ke raaste ke aakhir mein tha.",
+    "Ab is figure ki nokdaar patti dekho; yeh electrochemical potential gradient dikhati hai, yaani H⁺ ki dhalaan."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 244
+  },
+  "11.8": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Ab band deewaar ka fayda dekho: andar aayi CO₂ bahut kam hi bahar nikal paati hai, isliye wahin jama hoti jaati hai.",
+    "Dono jis dabbe mein milte hain, woh Fixation hai, yaani pakad."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 237
+  },
+  "11.9": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Chauthe khaane ka naam Choose from hai, yaani inme se chuno; isme har line ke vikalp diye hain."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 213
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.6.3",
+  "11.8",
+  "11.9"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3473,
+  "words": 61945,
+  "minutes": 476,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1236,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 254
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.6.3": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last two jobs: the figure or table on the screen is BIE's own and BIE writes each name on it as it is said, so never read out the book's printed labels (\"figure mein FNR likha hai\", \"uspar ... likha hai\", \"us par aap padhoge\", \"khaane par likha hai\") and never put a finger on it (\"ungli se pakdo\"): name the part itself, with what it shows, in the same order and voice. These are the lines your last job named.",
+  "11.8": "(Impervious) As you said, this line no longer fits a wall that lets \"bahut kam\" gas through (the book's word is impervious, Navin's fix): make it say that very little CO₂ gets out, so it gathers there, keeping its point. Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last two jobs: the figure or table on the screen is BIE's own and BIE writes each name on it as it is said, so never read out the book's printed labels (\"figure mein FNR likha hai\", \"uspar ... likha hai\", \"us par aap padhoge\", \"khaane par likha hai\") and never put a finger on it (\"ungli se pakdo\"): name the part itself, with what it shows, in the same order and voice. These are the lines your last job named.",
+  "11.9": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last two jobs: the figure or table on the screen is BIE's own and BIE writes each name on it as it is said, so never read out the book's printed labels (\"figure mein FNR likha hai\", \"uspar ... likha hai\", \"us par aap padhoge\", \"khaane par likha hai\") and never put a finger on it (\"ungli se pakdo\"): name the part itself, with what it shows, in the same order and voice. These are the lines your last job named."
+ },
+ "verdict_changes": {
+  "11.6.3": {
+   "points_changed": [
+    {
+     "id": "11.6.3-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab electron ka raasta ungli se pakdo: PS II se electron pehle PQ par jaata hai."
+     ],
+     "lines_added": [
+      "Ab electron ke raaste par chalte hain: PS II se electron pehle PQ par jaata hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.6.3-k9",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Is reduction ko karaane wala enzyme NADP reductase hai, jo figure mein FNR likha hai."
+     ],
+     "lines_added": [
+      "Is reduction ko karaane wala enzyme NADP reductase hai, yaani wahi FNR jo electron ke raaste ke aakhir mein tha."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.6.3-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab figure ki nokdaar patti dekho; uspar High Electrochemical Potential Gradient Low likha hai."
+     ],
+     "lines_added": [
+      "Ab is figure ki nokdaar patti dekho; yeh electrochemical potential gradient dikhati hai, yaani H⁺ ki dhalaan."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 16,
+   "fields_changed": []
+  },
+  "11.8": {
+   "points_changed": [
+    {
+     "id": "11.8-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab band deewaar ka fayda dekho: andar aayi CO₂ bahar nikal hi nahi paati, isliye wahin jama hoti jaati hai."
+     ],
+     "lines_added": [
+      "Ab band deewaar ka fayda dekho: andar aayi CO₂ bahut kam hi bahar nikal paati hai, isliye wahin jama hoti jaati hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.8-k14",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Dono jis dabbe mein milte hain, us par aap padhoge Fixation, yaani pakad."
+     ],
+     "lines_added": [
+      "Dono jis dabbe mein milte hain, woh Fixation hai, yaani pakad."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 15,
+   "fields_changed": []
+  },
+  "11.9": {
+   "points_changed": [
+    {
+     "id": "11.9-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Chauthe khaane par likha hai Choose from, yaani inme se chuno."
+     ],
+     "lines_added": [
+      "Chauthe khaane ka naam Choose from hai, yaani inme se chuno; isme har line ke vikalp diye hain."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 2.1
+}
