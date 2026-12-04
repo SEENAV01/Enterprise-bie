@@ -64,6 +64,22 @@ new figure lines: `benchmark-11.7.2.json` (7 lines) and `benchmark-11.6.2.json` 
 fixture `photosynthesis-11.7.2-fx2.json.gz` holds 11.7.2 as he passed it now (the c3 fixture keeps 27 November's). Next
 by his decision on length: one heading's film from this script, then decide.
 
+The review's next layers (4 December, night; branch `padav2a-student`; IMPLEMENTED, offline tests only). Navin's 10th-pass
+review has three layers (design talk §4): BIE's code (every book item in exactly one point, terms opened: already
+`studio_script.problems`; the class 9-10 word list is still missing), the AI student, real students (he has none). New
+`bie/brain/studio_student.py`, two VM studio stages on a script run (`--from-run`, the naksha run as `--chapter-map`):
+- `student`: a fresh Codex call reads only the heading's script lines (the whole script for the book's exercises),
+  never the book, and answers one book-based understanding question per teachable item (Section 1's own, with its
+  answer), each answer with the ids of the lines it used ("11.6.3-k4.2"); "not found" instead of filling a gap from what
+  an AI already knows. Code sends back any answer whose words are not in its cited lines (under half). A second call,
+  which sees the book's answer and never the script, grades it right, partly or wrong, and says whether the lines
+  themselves are false. Each miss names its kind (not taught, taught but not found, script wrong, unclear, incomplete)
+  and the point that teaches the item. `STUDENT.md`, `student.json`; the score in SUMMARY.
+- `reviewer`: the blind second reviewer, another provider than the writer (Codex on the ChatGPT plan), reads one
+  heading's book items and script lines, never Claude's review, and lists wrong, misleading, unclear, missing and
+  wrong-outside-the-book lines, each quoting its line exactly (code checks the quote). `REVIEW.md`, `review.json`.
+Neither changes the script; both feed the review page. First runs: chapter 11's passed script (job fx3's run).
+
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 
 Navin's yes to design v2 (card, 4 December 13:28: "Haan, shuru karo") opened padav 1 (the fault tests) and padav 2. The

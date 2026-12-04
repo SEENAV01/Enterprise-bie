@@ -62,7 +62,9 @@ STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq
                  "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
                  "free",       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
                  "scenes",     # the scene planner: each line's screen and way of showing (Navin, 1 December 2026)
-                 "film")       # one heading's film by the Claude maker, built by BIE (Navin, 2 December 2026, 22:47)
+                 "film",       # one heading's film by the Claude maker, built by BIE (Navin, 2 December 2026, 22:47)
+                 "student",    # the AI student: reads only a script run's script, answers the book's questions (padav 2a)
+                 "reviewer")   # the blind second reviewer of a script run, heading by heading (design v2, padav 2a)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
@@ -157,7 +159,8 @@ def validate(job: dict) -> dict:
         raise JobError("source: needed for understand and chain")
     if out["section"] == "studio" and out.get("stage", "questions") == "questions" and not out.get("source"):
         raise JobError("source: needed for studio questions")
-    if out["section"] == "studio" and out.get("stage") in ("naksha", "script", "films", "games", "book", "dub") and not out.get("from_run"):
+    if out["section"] == "studio" and out.get("stage") in ("naksha", "script", "films", "games", "book", "dub", "student",
+                                                            "reviewer") and not out.get("from_run"):
         raise JobError(f"from_run: needed for studio {out.get('stage')} (the earlier run: questions Navin said yes to, or films)")
     if out["section"] == "studio" and out.get("stage") == "dub" and not out.get("language"):
         raise JobError("language: needed for studio dub (the target codes, for example 'ta te ml mr en')")

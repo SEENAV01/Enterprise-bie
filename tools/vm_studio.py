@@ -54,6 +54,16 @@ Stage ``book`` (``bie.brain.studio_book``): the Living Book. Per question the ma
 cover every point), a class moment with Asha, Dev and the Teacher, a "yaad rakho" line and a check question; code adds
 the film's picture with its pins, its diagram and its takeaway lines. ``BOOK.html`` is the chapter's notes for a phone
 browser, linking each question to ``films/<qid>.html`` and ``GAME.html#<qid>`` of the same course folder.
+
+    python -B tools/vm_studio.py --stage student --from-run <script run> --chapter-map <naksha run> --out <folder> [--videos h11-6-3]
+    python -B tools/vm_studio.py --stage reviewer --from-run <script run> --chapter-map <naksha run> --out <folder> [--videos h11-6-3]
+
+Stages ``student`` and ``reviewer`` (``bie.brain.studio_student``, design v2 padav 2a, 4 December 2026): the 10th-pass
+review's layers after BIE's code checks. The AI student reads only the script, answers one book question per teachable
+item and the book's exercises, cites its lines (code sends back answers whose words are not in them), and a grader that
+sees the book's answer judges each one (``STUDENT.md``, ``student.json``); the blind reviewer reads each heading's book
+items and script, never Claude's review, and lists wrong, misleading, unclear and missing lines, each quoted exactly
+(``REVIEW.md``, ``review.json``).
 """
 from __future__ import annotations
 
@@ -72,7 +82,9 @@ from bie.brain import studio  # noqa: E402
 
 STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub",
           "free",   # Codex ka khula namuna (Navin, 1 December 2026): tools/vm_free_film.py, no BIE film rules
-          "scenes")   # the scene planner (Navin, 1 December 2026): bie/brain/dikhana.py, a plan.json for the films stage
+          "scenes",   # the scene planner (Navin, 1 December 2026): bie/brain/dikhana.py, a plan.json for the films stage
+          "student",  # the AI student (design v2, padav 2a): bie/brain/studio_student.py, STUDENT.md
+          "reviewer")  # the blind second reviewer of a script (design v2, padav 2a): REVIEW.md
 # Pictures one film may ask the image service for: its shots' pictures first, then a big change's state pictures (rule
 # E2) and the redraw of a speck-sized part, only from what the later shots leave (job p4, 30 November 2026: 11.6.3f drew
 # 5 state pictures in s4 and s5 under the old limit of 12, and s8 to s10 were left as black screens).
@@ -1547,6 +1559,37 @@ def pyq(args, client, model, pages, out: Path, summary: dict, *, voice_maker=Non
                    status="ok" if rows and not any(r["problems"] for r in rows) else ("needs_fix" if any(not r.get("failed") for r in rows) else "failed"))
 
 
+def review_layers(args, client, model, out: Path, summary: dict):
+    """Stages ``student`` and ``reviewer`` (design v2, padav 2a, the 10th-pass review after BIE's code checks): a script
+    run's script (``--from-run``) and the chapter map it was written from (``--chapter-map``, else the script run), over
+    the headings in ``--videos`` (all when none; the student then also takes the book's exercises)."""
+    from bie.brain import studio_student
+    script = read_json(args.from_run, "script.json")
+    chapter = read_json(args.chapter_map or args.from_run, "chapter_map.json")
+    wanted = [v.strip() for v in (args.videos or "").split(",") if v.strip()]
+    title = script.get("chapter_title") or args.course or ""
+    rounds = max(1, min(3, args.max_rounds))
+
+    def log(message):
+        print(message, flush=True)
+
+    if args.stage == "student":
+        record = studio_student.student(client, model, chapter, script, wanted, course=args.course, max_rounds=rounds,
+                                        log=log)
+        (out / "student.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out / "STUDENT.md").write_text(studio_student.student_markdown(record, title=title), encoding="utf-8")
+        summary.update(score=record["score"]["chapter"], findings=record["score"]["findings"],
+                       headings=record["score"]["headings"])
+    else:
+        record = studio_student.review(client, model, chapter, script, wanted, course=args.course, max_rounds=rounds,
+                                       log=log)
+        (out / "review.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out / "REVIEW.md").write_text(studio_student.review_markdown(record, title=title), encoding="utf-8")
+        summary.update(counts=record["counts"], headings=len(record["headings"]))
+    summary.update(problems=record["problems"], usage=record["usage"], model=model,
+                   status="ok" if not record["problems"] else "needs_fix")
+
+
 def run(args, *, client=None, load=None, voice_maker=None, read=None) -> dict:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -1568,8 +1611,11 @@ def run(args, *, client=None, load=None, voice_maker=None, read=None) -> dict:
         if args.source:
             source_hash, page_count, pages = load((read or read_pdf)(args.source), args.pages or None, with_images=False)
             summary.update(source_sha256=source_hash, page_count=page_count, pages_read=[p.number for p in pages])
-        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free", "scenes"):
-            if args.stage == "free":
+        if args.stage in ("naksha", "script", "films", "games", "book", "pyq", "dub", "free", "scenes", "student",
+                          "reviewer"):
+            if args.stage in ("student", "reviewer"):
+                review_layers(args, client, model, out, summary)
+            elif args.stage == "free":
                 import vm_free_film
                 vm_free_film.run(args, client, model, out, summary)
             elif args.stage == "scenes":
@@ -1658,7 +1704,8 @@ def main(argv=None):
         parser.error("--source is needed for questions")
     if args.stage == "pyq" and not (args.source and args.pyqs):
         parser.error("--source and --pyqs are needed for pyq")
-    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free", "scenes") and not args.from_run:
+    if args.stage in ("naksha", "script", "films", "games", "book", "dub", "free", "scenes", "student",
+                      "reviewer") and not args.from_run:
         parser.error(f"--from-run is needed for {args.stage}")
     summary = run(args)
     print(json.dumps({k: summary.get(k) for k in ("status", "questions", "coverage", "voice", "error")}, ensure_ascii=False))

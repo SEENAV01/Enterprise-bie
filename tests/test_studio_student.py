@@ -1,0 +1,292 @@
+"""The AI student and the blind second reviewer (design v2, padav 2a; ``bie/brain/studio_student.py``)."""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+from bie.brain import studio_student as st  # noqa: E402
+from tests.test_studio_naksha import chapter  # noqa: E402
+from tests.test_studio_script import parts  # noqa: E402
+
+
+def script():
+    return {"chapter_title": "11. Photosynthesis", "parts": parts()}
+
+
+class FakeClient:
+    """Answers the student, the grader and the reviewer by the system prompt; ``student`` and ``grade`` are lists of
+    replies (dicts) given in turn, ``review`` one reply for every heading."""
+
+    def __init__(self, student=(), grade=(), review=None):
+        self.student, self.grade, self.review = list(student), list(grade), review
+        self.calls = []
+
+    def chat(self, *, model, messages, schema=None):
+        system = messages[0]["content"]
+        self.calls.append({"system": system[:40], "user": messages[1]["content"], "turns": len(messages)})
+        if "just watched" in system:
+            reply = self.student.pop(0) if self.student else {"answers": []}
+            asked = json.loads(messages[1]["content"].split("The questions:\n", 1)[1])
+            if callable(reply):
+                reply = reply(asked, messages)
+        elif "grading" in system:
+            reply = self.grade.pop(0) if self.grade else {"grades": []}
+            if callable(reply):
+                reply = reply(messages)
+        else:
+            reply = self.review(messages) if callable(self.review) else (self.review or {"findings": [], "summary": ""})
+        return {"content": json.dumps(reply, ensure_ascii=False), "usage": {"input_tokens": 10, "output_tokens": 5}}
+
+
+class Index(unittest.TestCase):
+    def test_every_line_gets_an_id_of_its_point_and_place(self):
+        lines = st.line_index(script())
+        self.assertEqual(lines["11.6-k1.3"]["text"], "Electrons PS II se PS I ki taraf move karte hain, ek line mein.")
+        self.assertEqual(lines["11.6-k1.3"]["heading"], "11.6")
+        self.assertEqual(lines["11.6-k1.3"]["point"], "11.6-k1")
+
+    def test_items_map_to_the_points_that_teach_them(self):
+        self.assertEqual(st.taught_by(script())["p001-i3"], [("11.6", "11.6-k1")])
+
+
+class Quiz(unittest.TestCase):
+    def test_one_book_question_per_item_and_the_exercises(self):
+        q = st.quiz(chapter(), script())
+        items = [x["item"] for x in q if x["kind"] == "understanding"]
+        self.assertIn("p001-i3", items)
+        self.assertEqual(len(items), len(set(items)))
+        self.assertEqual([x["item"] for x in q if x["kind"] == "exercise"], ["p002-i4"])
+        first = next(x for x in q if x["item"] == "p001-i3")
+        self.assertEqual((first["heading"], first["taught"], first["answer"]), ("11.6", True, "Because."))
+        label = next(x for x in q if x["item"] == "p002-i5")
+        self.assertEqual(label["item_kind"], "diagram")
+
+    def test_only_book_based_questions_are_asked(self):
+        c = chapter()
+        c["items"]["p001-i3"]["teacher_understanding"][0]["basis"] = "outside"
+        self.assertNotIn("p001-i3", [x["item"] for x in st.quiz(c, script())])
+
+    def test_an_item_no_point_teaches_stays_with_its_heading_and_is_marked(self):
+        s = script()
+        for part in s["parts"]:
+            for p in part["points"]:
+                p["teaches"] = [i for i in p.get("teaches") or [] if i != "p001-i4"]
+        row = next(x for x in st.quiz(chapter(), s) if x["item"] == "p001-i4")
+        self.assertEqual((row["heading"], row["taught"]), ("11.6", False))
+
+    def test_wanted_headings_by_number_or_film_id_and_no_exercises(self):
+        for wanted in (["11.6"], ["h11-6"]):
+            q = st.quiz(chapter(), script(), wanted)
+            self.assertEqual({x["book_heading"] for x in q}, {"11.6"})
+            self.assertFalse([x for x in q if x["kind"] == "exercise"])
+
+
+class StudentChecks(unittest.TestCase):
+    def setUp(self):
+        self.lines = st.line_index(script())
+        self.q = [{"id": "q001"}, {"id": "q002"}]
+
+    def test_every_question_once(self):
+        found = st.student_problems({"answers": [{"id": "q001", "found": False, "answer": "", "lines": []}]},
+                                    self.q, self.lines)
+        self.assertTrue(any("no answer for q002" in p for p in found))
+
+    def test_found_needs_lines_and_not_found_needs_empty(self):
+        found = st.student_problems({"answers": [
+            {"id": "q001", "found": True, "answer": "Electrons move.", "lines": []},
+            {"id": "q002", "found": False, "answer": "something", "lines": []}]}, self.q, self.lines)
+        self.assertTrue(any(p.startswith("q001: found is true") for p in found))
+        self.assertTrue(any(p.startswith("q002: found is false") for p in found))
+
+    def test_cited_lines_must_exist(self):
+        found = st.student_problems({"answers": [
+            {"id": "q001", "found": True, "answer": "Electrons PS II se PS I", "lines": ["11.6-k1.99"]},
+            {"id": "q002", "found": False, "answer": "", "lines": []}]}, self.q, self.lines)
+        self.assertTrue(any("11.6-k1.99 are not ids" in p for p in found))
+
+    def test_an_answer_from_its_own_knowledge_is_sent_back(self):
+        found = st.student_problems({"answers": [
+            {"id": "q001", "found": True, "answer": "Plastocyanin carries electrons through cytochrome complex.",
+             "lines": ["11.6-k1.3"]},
+            {"id": "q002", "found": False, "answer": "", "lines": []}]}, self.q, self.lines)
+        self.assertTrue(any(p.startswith("q001: these words of your answer are not in the lines") for p in found))
+
+    def test_an_answer_in_the_lines_words_passes(self):
+        found = st.student_problems({"answers": [
+            {"id": "q001", "found": True, "answer": "Electrons PS II se PS I ki taraf move karte hain.",
+             "lines": ["11.6-k1.3"]},
+            {"id": "q002", "found": False, "answer": "", "lines": []}]}, self.q, self.lines)
+        self.assertEqual(found, [])
+
+    def test_grounding_share(self):
+        share, loose = st.grounding("Electrons move towards photosystem quickly", ["Electrons move karte hain"])
+        self.assertLess(share, st.GROUNDED)
+        self.assertIn("photosystem", loose)
+        self.assertEqual(st.grounding("Haan", [])[0], 1.0)       # too short to measure
+
+
+class Kinds(unittest.TestCase):
+    def test_each_result_makes_its_finding(self):
+        q = {"taught": True}
+        self.assertEqual(st.kind_of(q, {"found": False}, {}), "not_found")
+        self.assertEqual(st.kind_of({"taught": False}, {"found": False}, {}), "not_taught")
+        self.assertEqual(st.kind_of(q, {"found": True}, {"verdict": "wrong", "lines_wrong": True}), "script_wrong")
+        self.assertEqual(st.kind_of(q, {"found": True}, {"verdict": "wrong", "lines_wrong": False}), "unclear")
+        self.assertEqual(st.kind_of(q, {"found": True}, {"verdict": "partly"}), "incomplete")
+        self.assertEqual(st.kind_of(q, {"found": True}, {"verdict": "right"}), "")
+
+
+def _answer_all(asked, messages):
+    """The student: the PS II question from line 11.6-k1.3, everything else not found."""
+    out = []
+    for a in asked:
+        if a["question"] == "Why?" and "11.6-k1.3" in messages[1]["content"] and not out:
+            out.append({"id": a["id"], "found": True, "answer": "Electrons PS II se PS I ki taraf move karte hain.",
+                        "lines": ["11.6-k1.3"]})
+        else:
+            out.append({"id": a["id"], "found": False, "answer": "", "lines": []})
+    return {"answers": out}
+
+
+class StudentRun(unittest.TestCase):
+    def test_a_loose_answer_goes_back_once_then_the_grader_judges(self):
+        loose = {"answers": None}
+
+        def first(asked, messages):
+            reply = _answer_all(asked, messages)
+            reply["answers"][0]["answer"] = "Plastocyanin carries electrons through cytochrome complex."
+            loose["answers"] = reply
+            return reply
+
+        client = FakeClient(student=[first, _answer_all],
+                            grade=[lambda m: {"grades": [{"id": json.loads(m[1]["content"].split("\n", 1)[1])[0]["id"],
+                                                          "verdict": "wrong", "missing_part": "the cause",
+                                                          "lines_wrong": False, "why": "no reason given"}]}])
+        record = st.student(client, "fake", chapter(), script(), ["11.6"], course="Class 11 Biology")
+        self.assertEqual(record["rounds"]["11.6"], 2)
+        rows = {r["id"]: r for r in record["rows"]}
+        found = [r for r in rows.values() if r["lines"]]
+        self.assertEqual(len(found), 1)
+        self.assertEqual((found[0]["verdict"], found[0]["finding"]), ("wrong", "unclear"))
+        self.assertEqual(found[0]["points"], ["11.6-k1"])
+        missing = [r for r in rows.values() if not r["lines"]]
+        self.assertTrue(missing and all(r["verdict"] == "missing" and r["finding"] == "not_found" for r in missing))
+        self.assertEqual(record["score"]["chapter"]["wrong"], 1)
+        self.assertEqual(record["problems"], {})
+
+    def test_the_student_sees_only_its_headings_lines_and_never_the_book(self):
+        client = FakeClient(student=[_answer_all], grade=[{"grades": []}, {"grades": []}])
+        st.student(client, "fake", chapter(), script(), ["11.6"])
+        shown = client.calls[0]["user"]
+        self.assertIn("11.6-k1.3", shown)
+        self.assertNotIn("11.6.1-k2", shown)
+        self.assertNotIn("Electrons move from PS II to PS I.", shown)      # the book item's own words
+
+    def test_the_exercises_see_the_whole_script_and_the_grader_the_book(self):
+        def exercise(asked, messages):
+            return {"answers": [{"id": a["id"], "found": True, "answer": "Electrons PS II se PS I ki taraf move karte hain.",
+                                 "lines": ["11.6-k1.3"]} if a["question"].startswith("1. Explain") else
+                                {"id": a["id"], "found": False, "answer": "", "lines": []} for a in asked]}
+
+        replies = [exercise] * 6
+        grades = [lambda m: {"grades": [{"id": r["id"], "verdict": "partly", "missing_part": "", "lines_wrong": False,
+                                         "why": ""} for r in json.loads(m[1]["content"].split("\n", 1)[1]
+                                                                         .split("\n\nThe book's text")[0])]}] * 6
+        client = FakeClient(student=replies, grade=grades)
+        record = st.student(client, "fake", chapter(), script())
+        ex = next(r for r in record["rows"] if r["kind"] == "exercise")
+        self.assertEqual((ex["verdict"], ex["finding"]), ("partly", "incomplete"))
+        grader = [c for c in client.calls if c["system"].startswith("You are a strict")]
+        self.assertTrue(any("The book's text" in c["user"] for c in grader))
+        self.assertIn("Exercises", record["score"]["headings"])
+
+    def test_the_markdown_names_each_gap_with_its_point(self):
+        client = FakeClient(student=[_answer_all], grade=[{"grades": []}])
+        record = st.student(client, "fake", chapter(), script(), ["11.6"])
+        text = st.student_markdown(record, title="Ch 11")
+        self.assertIn("AI vidyarthi · Ch 11", text)
+        self.assertIn("padhaya, par script padhkar mila nahi", text)
+
+
+class Reviewer(unittest.TestCase):
+    def setUp(self):
+        self.lines = {k: v for k, v in st.line_index(script()).items() if v["heading"] == "11.6"}
+        self.ids = {"p001-i3", "p001-i4"}
+
+    def test_a_finding_quotes_its_line_exactly(self):
+        bad = st.review_problems({"findings": [{"line": "11.6-k1.3", "kind": "wrong", "says": "Electrons go to PS III",
+                                                "why": "x", "book": ""}], "summary": ""}, self.lines, self.ids)
+        self.assertTrue(any("must copy the words of line 11.6-k1.3" in p for p in bad))
+        good = st.review_problems({"findings": [{"line": "11.6-k1.3", "kind": "misleading",
+                                                 "says": "PS II se PS I ki taraf move karte hain", "why": "x",
+                                                 "book": "p001-i3"}], "summary": ""}, self.lines, self.ids)
+        self.assertEqual(good, [])
+
+    def test_line_ids_kinds_and_book_ids_are_checked(self):
+        bad = st.review_problems({"findings": [{"line": "9-k1.1", "kind": "taste", "says": "", "why": "",
+                                                "book": "p999-i1"}], "summary": ""}, self.lines, self.ids)
+        text = " ".join(bad)
+        for part in ("not an id of the heading's lines", "kind must be one of", "say why", "p999-i1 is not an item id"):
+            self.assertIn(part, text)
+
+    def test_a_missing_idea_needs_no_quote(self):
+        ok = st.review_problems({"findings": [{"line": "11.6-k1.4", "kind": "missing", "says": "", "why": "x",
+                                               "book": "p001-i4"}], "summary": ""}, self.lines, self.ids)
+        self.assertEqual(ok, [])
+
+    def test_the_reviewer_sees_book_items_and_lines_per_heading(self):
+        def answer(messages):
+            if "Heading 11.6:" in messages[1]["content"]:
+                return {"findings": [{"line": "11.6-k1.3", "kind": "unclear", "says": "ek line mein",
+                                      "why": "a line of what?", "book": ""}], "summary": "one unclear line"}
+            return {"findings": [], "summary": "fine"}
+
+        client = FakeClient(review=answer)
+        record = st.review(client, "fake", chapter(), script(), ["11.6", "11.6.1"])
+        self.assertEqual(record["counts"]["unclear"], 1)
+        self.assertEqual(record["headings"]["11.6"]["findings"][0]["point"], "11.6-k1")
+        self.assertIn("Electrons move from PS II to PS I.", client.calls[0]["user"])
+        text = st.review_markdown(record, title="Ch 11")
+        self.assertIn("10th wala nahi samjhega", text)
+
+
+class Jobs(unittest.TestCase):
+    def test_the_job_needs_a_script_run(self):
+        import codex_vm
+        base = {"job": codex_vm.JOB_SCHEMA, "id": "st1-ch11", "section": "studio", "stage": "student"}
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(dict(base))
+        ok = codex_vm.validate(dict(base, from_run="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/x/runs/a",
+                                    chapter_map="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/x/runs/b"))
+        self.assertEqual(ok["stage"], "student")
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(dict(base, stage="reviewer", maker="claude",
+                                   from_run="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/x/runs/a"))
+
+    def test_the_studio_stage_writes_its_page(self):
+        import vm_studio
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / "run"
+            run.mkdir()
+            (run / "script.json").write_text(json.dumps(script()), encoding="utf-8")
+            (run / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+            out = Path(tmp) / "out"
+            for stage, page in (("student", "STUDENT.md"), ("reviewer", "REVIEW.md")):
+                args = vm_studio.argparse.Namespace(stage=stage, from_run=str(run), chapter_map="", videos="h11-6",
+                                                    course="Class 11", out=str(out / stage), source="", pages="",
+                                                    max_rounds=2, model="", language="Hinglish")
+                summary = vm_studio.run(args, client=FakeClient(student=[_answer_all], grade=[{"grades": []}]))
+                self.assertIsNone(summary["error"], summary)
+                self.assertTrue((out / stage / page).exists())
+            self.assertIn("score", json.loads((out / "student" / "SUMMARY.json").read_text(encoding="utf-8")))
+
+
+if __name__ == "__main__":
+    unittest.main()
