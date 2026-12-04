@@ -28,6 +28,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kebo106](kebo106.md) | Biology 11, Chapter 6, Anatomy of Flowering Plants (kebo106) |
 | [kebo107](kebo107.md) | Biology 11, Chapter 7, Structural Organisation in Animals (kebo107) |
 | [kebo108](kebo108.md) | Biology 11, Chapter 8, Cell: The Unit of Life (kebo108) |
+| [kebo109](kebo109.md) | Biology 11, Chapter 9, Biomolecules (kebo109) |
 | [kech101](kech101.md) | Chemistry 11, Unit 1, Some Basic Concepts of Chemistry (kech101) |
 | [kech102](kech102.md) | Chemistry 11, Unit 2, Structure of Atom (kech102) |
 | [kech103](kech103.md) | Chemistry 11, Unit 3, Classification of Elements and Periodicity in Properties (kech103) |
@@ -45,6 +46,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kegy106](kegy106.md) | Geography 11, India: Physical Environment, Chapter 6, Natural Hazards and Disasters (kegy106) |
 | [kegy201](kegy201.md) | Geography 11, Fundamentals of Physical Geography, Chapter 1, Geography as a Discipline (kegy201) |
 | [kegy202](kegy202.md) | Geography 11, Fundamentals of Physical Geography, Chapter 2, The Origin and Evolution of the Earth (kegy202) |
+| [kegy203](kegy203.md) | Geography 11, Fundamentals of Physical Geography, Chapter 3, Interior of the Earth (kegy203) |
 | [keph101](keph101.md) | Physics 11, Chapter 1, Units and Measurement (keph101) |
 | [keph102](keph102.md) | Physics 11, Chapter 2, Motion in a Straight Line (keph102) |
 | [keph103](keph103.md) | Physics 11, Chapter 3, Motion in a Plane (keph103) |

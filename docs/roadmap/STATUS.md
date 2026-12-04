@@ -117,8 +117,13 @@ Each chapter is read fully, and one khaka per chapter holds:
 - line kinds.
 
 The khakas are in `docs/vision/khaka/` (PR #303, merged as `29dbfc37`, and the next docs PR). The cross-book summary is
-in the project doc `claude/naye-vishay.md`. Done: 34 chapters (Physics 1–9, Chemistry 1–9, Geography Part I 1–6 and
-Part II 1–2, Biology 1–8). The reading has shown that BIE needs, before any script:
+in the project doc `claude/naye-vishay.md`. Done: 36 chapters (Physics 1–9, Chemistry 1–9, Geography Part I 1–6 and
+Part II 1–3, Biology 1–9). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
+ran in the old local checkout of `main` instead, and pushed its stale staged changes (85 files, mostly deletions) to
+branch `khaka-deep-read-3` as PR #305. The PR was closed at once, unmerged; the local commit was undone. The branch
+could not be deleted through this session's git proxy; it is harmless unless merged, and Navin may delete it on
+GitHub. The disk was freed (merged worktrees removed). Every docs PR now checks the worktree's top level before
+committing. The reading has shown that BIE needs, before any script:
 - a page word-count guard with OCR (Gravitation and Organic Chemistry are mostly outlined text);
 - a font-map damage detector (Chemistry 7 and 9 lose letters and the digit 4);
 - an equation balance checker (it found two unbalanced equations printed in Chemistry 7);
