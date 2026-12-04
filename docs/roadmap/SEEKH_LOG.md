@@ -4054,3 +4054,18 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** compare colour, not grey (an orange molecule on a pink membrane has the same grey); a sprite's box is
   three times its ball; a molecule's own tag is not a word; measure every limit on the golden before it rings.
 
+## Entry · padav 2a: chapter 11's script read as a 10th-pass student (4 December 2026)
+
+- **Taught:** BIE's chapter 11 script is sound in science (one slip, one contradiction in 19 headings) but was written
+  before S-10, and 68 of its lines send the learner to the book's figure; the writer's own rule still told it to walk the
+  figure "with a finger on it". Most outside-book facts were already recorded as extra facts; a few small ones were not.
+- **Changed in BIE (IMPLEMENTED):** the writer's figure rule says S-10 (tables too); `studio_script.book_figure_lines`
+  reports such lines in the counts and the self-check, as advice; the verdict job takes verdicts on many headings with
+  their exact lines, and a line guard puts back a heading where any other line changed (S-12, Navin: "pdhaane ka andaaj
+  ... na badal jaaye").
+- **Measured:** 74 lines in 13 headings of k2's chapter 11 (66 found by the first count, plus a section-picture line,
+  three more printed-label lines and 11.9's three table lines); the passed 11.7.2 c3 still has 0 problems; script and job
+  tests pass.
+- **Lesson kept:** a rule changed in NIYAM and the skill is not changed until the writer's own prompt says it too; read
+  the prompt text when a rule moves. A fix to a script the owner likes is a line job, checked line by line by code.
+

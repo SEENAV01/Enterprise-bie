@@ -103,6 +103,32 @@ exactly as it is. The chapter is in {work}/chapter_map.json; the teaching plan's
 that file exists.
 """
 
+# Navin's verdicts on several headings after a review of the whole chapter (4 December 2026, the 10th-pass review of
+# chapter 11): one job applies them all, and BIE's line guard (rule S-12, "yaad rahe pdhaane ka andaaj bahut badhiya hai
+# wo na badal jaaye khi") puts back any heading where a line the verdict did not name changed.
+VERDICTS = """Navin gave his verdicts on these headings as they stand in {work}/script.json (you wrote them in an earlier job, and
+he chose them after a review of the whole chapter). He likes how they teach: "yaad rahe pdhaane ka andaaj bahut badhiya
+hai wo na badal jaaye khi". For each heading: its verdict, then the exact lines it is about.
+
+{items}
+
+Apply each verdict to its heading in {work}/script.json and to nothing else: replace, reword or remove only the lines
+listed for it, in the same place and the same voice (a listed line may become up to {grow} lines when the fix needs it;
+the facts, uses and screen of a point whose lines change may follow its new lines). Keep every other line, point and
+field word for word; every other heading stays exactly as it is. BIE checks this line by line after you: a heading where
+any line that is not listed changed is put back as it was, unfixed. The chapter is in {work}/chapter_map.json; the
+teaching plan's ideas are in {work}/naksha.json when that file exists.
+"""
+GROW = 3                            # lines a named line may become when its fix needs them (S-12)
+# One more turn of the same writer when the guard finds lines it was not asked to change: it puts them back and keeps
+# its fixes; a heading that still fails is put back whole.
+RESTORE = """BIE's line guard found lines you were not asked to change in {work}/script.json. Put each one back word for word, in
+its place, and keep your fixes of the listed lines:
+
+{items}
+
+Change nothing else. Reply with one line per heading."""
+
 TASK = """Use the bie-script-writer skill: read .claude/skills/bie-script-writer/SKILL.md and the files it names before you
 write. Course: {course}. Language: {language}.
 
@@ -273,6 +299,30 @@ def changes(before: dict, after: dict) -> dict:
             "fields_changed": fields}
 
 
+def said(part: dict) -> list:
+    """A heading's spoken lines, in order."""
+    return [str(line) for p in (part or {}).get("points") or [] if isinstance(p, dict) for line in p.get("says") or []]
+
+
+def guard(before: dict, after: dict, named: list, grow: int = GROW) -> dict:
+    """Rule S-12 (Navin, 4 December 2026): a review fix changes only the lines it names. Every other spoken line of the
+    heading must still be there, word for word and in its order, and the fix may add at most ``grow`` lines for each named
+    line. ``strayed``: lines not named that changed or went; ``moved``: kept lines out of their order; ``added``: new
+    lines; ``unfixed``: named lines still there word for word (the writer left them; reported, not put back)."""
+    from collections import Counter
+    names = Counter(str(x).strip() for x in named if str(x).strip())
+    old, new = said(before), said(after)
+    keep = [line for line in old if line.strip() not in names]
+    strayed = list((Counter(keep) - Counter(new)).elements())
+    added = list((Counter(new) - Counter(old)).elements())
+    rest = iter(new)
+    in_order = all(any(line == other for other in rest) for line in keep if line not in strayed)
+    unfixed = [line for line in names if any(line == other.strip() for other in new)]
+    too_many = len(added) > grow * max(1, sum(names.values()))
+    return {"ok": not strayed and in_order and not too_many, "strayed": strayed, "moved": not in_order,
+            "added": added, "too_many_added": too_many, "unfixed": unfixed, "lines_same": len(keep) - len(strayed)}
+
+
 class Limit(Exception):
     """The plan's session or weekly limit stopped the writer; ``reset`` is when it opens again (epoch seconds) and
     ``session`` the chat that stopped, to go on in it."""
@@ -432,7 +482,16 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         verdict = (getattr(args, "verdict", "") or "").strip()
         if verdict and (len(wanted) != 1 or not any(p.get("section") == wanted[0] for p in so_far.get("parts") or [])):
             raise SystemExit("verdict: one heading, written in the run it judges (from_run)")
-        job = (VERDICT if verdict else WRITE).format(headings=", ".join(wanted), work=work, verdict=verdict)
+        verdicts = read_verdicts(getattr(args, "verdicts", "") or "", chapter, so_far)
+        if verdicts:
+            if verdict:
+                raise SystemExit("verdicts: not together with verdict")
+            wanted = [h["number"] for h in studio_script.headings(chapter) if h["number"] in verdicts]
+            items = "\n\n".join(f"### Heading {name_of(number)}\nVerdict: {verdicts[number]['verdict'].strip()}\nLines:\n"
+                                 + "\n".join("- " + line for line in verdicts[number]["lines"]) for number in wanted)
+            job = VERDICTS.format(work=work, items=items, grow=GROW)
+        else:
+            job = (VERDICT if verdict else WRITE).format(headings=", ".join(wanted), work=work, verdict=verdict)
         task = (TAUGHT if base else "") + TASK.format(course=args.course or "", language=args.language or "Hinglish",
                                                       job=job, work=work, python=sys.executable)
         model = model_of(env)
@@ -446,11 +505,32 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         summary.update(usage=usage_of(result), turns=result.get("num_turns"),
                        writer_reply=str(result.get("result") or "")[-1500:], notional_usd=result.get("total_cost_usd"))
         written = json.loads((work / "script.json").read_text(encoding="utf-8"))
+        if verdicts:
+            stray = strays(so_far, written, verdicts)
+            if stray and result.get("session_id"):
+                again = command(RESTORE.format(work=work, items=stray), work, binary=binary,
+                                base=str(result["session_id"]), model=model, env=env, fork=False)
+                try:
+                    more = call_writer(again, env, run)
+                    summary["restore_turn"] = {"usage": usage_of(more), "reply": str(more.get("result") or "")[-600:]}
+                    written = json.loads((work / "script.json").read_text(encoding="utf-8"))
+                except Limit as stop:
+                    summary["restore_turn"] = {"error": "the plan's limit: " + stop.text}
+                except Exception as exc:                # the guard below still puts back what stays wrong
+                    summary["restore_turn"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+            written, summary["guard"], summary["put_back"] = guarded(so_far, written, verdicts)
+            (work / "script.json").write_text(studio_script.dump(written), encoding="utf-8")
         rounds, problems = bie_checks(written.get("parts") or [], chapter, wanted)
         parts = write_outputs(out, work, chapter, written.get("chapter_title") or title, written.get("parts") or [],
                               rounds, problems, summary["usage"])
         summary.update(status="ok" if not problems else "needs_fix", rewritten=wanted, problems=problems,
                        script=studio_script.counts(chapter, parts))
+        if verdicts:
+            summary["verdicts"] = {name_of(n): verdicts[n]["verdict"] for n in wanted}
+            summary["verdict_changes"] = {
+                name_of(n): changes(next(p for p in so_far["parts"] if p.get("section") == n),
+                                    next((p for p in written.get("parts") or [] if p.get("section") == n), {}))
+                for n in wanted}
         if verdict:
             before = next(p for p in so_far["parts"] if p.get("section") == wanted[0])
             after = next((p for p in written.get("parts") or [] if p.get("section") == wanted[0]), {})
@@ -468,6 +548,71 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
     summary["minutes"] = round((time.time() - started) / 60, 1)
     (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return summary
+
+
+def read_verdicts(text: str, chapter: dict, so_far: dict) -> dict:
+    """``--verdicts``: JSON {heading (number or film id): {"verdict": Navin's words and what they ask, "lines": the exact
+    lines it is about}} as {heading number: item}; every heading must be in the run it judges."""
+    if not text.strip():
+        return {}
+    try:
+        raw = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"verdicts: not JSON ({exc.msg})") from None
+    if not isinstance(raw, dict) or not raw:
+        raise SystemExit("verdicts: an object of headings")
+    have = {p.get("section") for p in so_far.get("parts") or []}
+    out = {}
+    for key, item in raw.items():
+        found = headings_of(str(key), chapter) if str(key).strip() else []
+        if len(found) != 1 or found[0] not in have:
+            raise SystemExit(f"verdicts: {key!r} is not one heading written in the run it judges (from_run)")
+        if (not isinstance(item, dict) or not isinstance(item.get("verdict"), str) or not item["verdict"].strip()
+                or not isinstance(item.get("lines"), list) or not item["lines"]
+                or not all(isinstance(x, str) and x.strip() for x in item["lines"])):
+            raise SystemExit(f"verdicts: {key!r} needs its verdict and the lines it is about")
+        out[found[0]] = {"verdict": item["verdict"], "lines": [x.strip() for x in item["lines"]]}
+    return out
+
+
+def strays(before: dict, written: dict, verdicts: dict) -> str:
+    """What the guard would put back, as the writer's next task: per heading, the lines not named that changed or went."""
+    old = {p.get("section"): p for p in before.get("parts") or []}
+    new = {p.get("section"): p for p in written.get("parts") or []}
+    out = []
+    for number, part in old.items():
+        now = new.get(number)
+        if number in verdicts and now is not None:
+            check = guard(part, now, verdicts[number]["lines"])
+            if not check["ok"]:
+                why = [f"- {line}" for line in check["strayed"]]
+                if check["moved"]:
+                    why.append("- (lines you kept are out of their order: put them back in their order)")
+                if check["too_many_added"]:
+                    why.append(f"- (you added {len(check['added'])} lines: at most {GROW} for each listed line)")
+                out.append(f"### Heading {name_of(number)}\n" + "\n".join(why))
+        elif now is not None and now != part:
+            out.append(f"### Heading {name_of(number)}\n- (this heading had no verdict: put it back exactly as it was)")
+    return "\n\n".join(out)
+
+
+def guarded(before: dict, written: dict, verdicts: dict) -> tuple:
+    """The written script with S-12 kept: a heading with a verdict whose guard fails, and any heading without one that
+    changed, is put back as it was. (script, {heading: guard}, [headings put back])."""
+    old = {p.get("section"): p for p in before.get("parts") or []}
+    new = {p.get("section"): p for p in written.get("parts") or []}
+    report, back, parts = {}, [], []
+    for number, part in old.items():
+        now = new.get(number)
+        if number in verdicts:
+            report[name_of(number)] = check = guard(part, now or {}, verdicts[number]["lines"])
+            keep = now if now is not None and check["ok"] else part
+        else:
+            keep = part
+        if keep is part and now is not None and now != part:
+            back.append(name_of(number))
+        parts.append(keep)
+    return dict(written, parts=parts), report, back
 
 
 IDENTITY = ("from_run", "chapter_map", "keep_from", "keep", "videos", "course", "language")
@@ -853,6 +998,7 @@ def main(argv=None) -> int:
     parser.add_argument("--sha256", default="")
     parser.add_argument("--tokens", default="0")
     parser.add_argument("--verdict", default="")              # stage script: Navin's verdict on one heading of from_run
+    parser.add_argument("--verdicts", default="")             # stage script: his verdicts on several headings (JSON, S-12)
     parser.add_argument("--keep", default="")                 # stage chapter: the headings Navin chose, never rewritten
     parser.add_argument("--keep-from", default="")            # stage chapter: the run that holds them, when from_run does not
     parser.add_argument("--per-window", type=int, default=PER_WINDOW)

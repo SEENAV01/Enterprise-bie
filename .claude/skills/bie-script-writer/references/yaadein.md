@@ -196,3 +196,14 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   is (it was in the chat only and was lost when the chat was shortened: never written to a file); the skill was made
   before the golden film (it must now carry the golden); whether the Codex test still holds now that there is one build
   tool; whether the skill is for the scene plan only or for making the film too.
+
+## 4 December 2026 · chapter 11 (k2) reviewed as a 10th-pass student; Navin's verdicts
+
+- Navin likes k2's way of teaching ("pdhaane ka andaaj bahut badhiya hai"); a fix must change only the line it is about,
+  never the flow around it.
+- A word the learner does not know is opened, not cut ("70S"); insights and knowledge beyond the book that serve NCERT
+  and the exam are welcome, as in a good NCERT reference book (his words in navin-ki-baatein.md).
+- The script walks BIE's own figure and table: "is figure", "is table"; never "Figure 11.2 dekho", "Table 11.1 bharo",
+  "ungli rakh kar", the book's colours or "uspar likha hai". The self-check lists such lines.
+- The book's misprints are not named to the learner; teach the correct form and leave the slip to the review page.
+

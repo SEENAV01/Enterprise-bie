@@ -53,7 +53,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     earlier = [p for p in script.get("parts") or [] if p.get("section") in order[:n]]
     later = [t for h in heads[n + 1:] for t, _ in studio_script.first_terms(h) if studio_script._technical(t)]
     out = {"heading": number, "problems": studio_script.problems(part, heads[n], chapter, earlier, later),
-           "voice": voice(part)}
+           "voice": voice(part),
+           "book_figure": [{"point": pid, "line": k, "why": why, "says": text}
+                           for pid, k, why, text in studio_script.book_figure_lines(part)]}
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -84,6 +86,11 @@ def main(argv=None) -> int:
     print(f"{len(result['problems'])} problems (advice to weigh; fix by rewording, not adding):")
     for line in result["problems"]:
         print(" -", line)
+    if result["book_figure"]:
+        print(f"{len(result['book_figure'])} lines send the learner to the book's figure (rule S-10: walk BIE's own figure "
+              "as \"is figure\", name the parts, never the book's colours or printed labels):")
+        for row in result["book_figure"]:
+            print(f" - {row['point']} line {row['line']} ({', '.join(row['why'])}): {row['says']}")
     if args.json:
         Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0

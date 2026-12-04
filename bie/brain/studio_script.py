@@ -229,6 +229,19 @@ MISCONCEPTION = re.compile(r"\b(log|aksar|zyadatar|bahut se|kai)\b.{0,60}\b(soch
                            r"maante|maan lete|maan baithte|lagta)\b|galat ?fa?h?e?mi|"
                            r"galat samajh|aisa nahi|asal mein|asli baat|confus|misconception", re.I)
 NEGATION = re.compile(r"\b(nahi|nahin|na|not|never|galat|stable|sthir)\b", re.I)
+# S-10 (Navin, 3 December 2026; the book's tables too, 4 December): the figure or table on screen is BIE's own, so the
+# script never sends the learner to the book's figure or table, its printed labels or its colours. Advice beside the problems, never one of them: the locked 11.6.2 and 11.7.2
+# were written before the rule ("Ab Figure 11.8 dekho") and stay as Navin passed them until he says otherwise.
+BOOK_FIGURE = re.compile(r"(?i)\b(?:fig(?:ure)?\.?\s*\d+(?:\.\d+)*\s*[a-z]?\b|table\s*\d+(?:\.\d+)+\b|kit(?:a|aa)b\s+k[ie]\s+(?:figure|chitra|tasveer|diagram))"
+                         r"|\b(?:hisse|page|panne|chapter|adhyay)\s+k[ie]\s+(?:pehli|doosri|dusri|teesri|agli|pichhli|upar\s+wali|"
+                         r"neeche\s+wali)\s+(?:tasveer|chitra|figure)")
+PRINTED_LABEL = re.compile(r"(?i)\b(?:us|is|iske|uske|jis|un|in|chitra\s+ke|figure\s+ke|table\s+ke)\s*(?:par|pe|neeche|upar|mein|"
+                           r"ke\s+neeche|ke\s+upar)\s+(?:\w+\s+){0,2}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:"
+                           r"|\b(?:paas|taraf|kinare)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b")
+FINGER = re.compile(r"(?i)\bungli\s+(?:rakh|rakho|rakhkar|rakh\s+kar|aage|neeche|upar|le\s+chalo|ghumao|curve)")
+FIGURE_COLOUR = re.compile(r"(?i)\b(?:gulabi|peel[aie]|har[aie]|laal|neel[aie]|naarangi|narangi|bhoor[aie]|kaal[aie]|baingani|"
+                           r"safed)(?:[\s,-]+\w+){0,2}?[\s,-]+(?:rang|teer|tir|gola|gole|daana|dabba|box|oval|rekha|bindu|"
+                           r"boond|patti|line|curve|zigzag)\b")
 # slips the four teachers made that BIE must never make (the teacher study): (name, pattern, flagged only when the
 # sentence has no negation, the correct form)
 TRAPS = (
@@ -396,9 +409,14 @@ Rules:
   answer; the game turns it into a task later.
 - A cycle or pathway is counted in matter as well as energy: what goes in, what comes out, what is made again
   (carbon by carbon), worked through as a count said in everyday words ("chhe CO₂ andar aaye, ek sugar bani").
-- A figure is walked as a story with a finger on it: every teaching label (its label facts), in the order the story
-  needs, each with what it shows and why it is written so ("Wahan 2n likha hai, kyunki is cell mein chromosome ke do set
-  hain"); never a bare list of labels; never describe decoration, clothing or how a portrait looks.
+- A figure is BIE's own, drawn from the book's figure to explain it (Navin, 3 December 2026, rule S-10), and is walked
+  as "is figure" ("Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain"): every teaching part (its label
+  facts), in the order the story needs, each named with what it shows and why ("Yeh 2n hai, kyunki is cell mein
+  chromosome ke do set hain"); never send the learner to the book's figure ("Figure 11.7 dekho", "ungli rakh kar chalo",
+  "uspar likha hai X") and never name the book figure's colours ("gulabi rang ki jhilli", "peela gola"): BIE draws it
+  in its own colours and writes each name as it is said. A table is BIE's own too (Navin, 4 December 2026): fill it as
+  "is table", never "Table 11.1 dekho" or "ungli rakh kar columns dekho". Never a bare list of labels; never describe decoration,
+  clothing or how a portrait looks.
 - The book's slips are not copied (for example NAD/NADH where the chapter means NADP/NADPH): teach the correct form.
 - A point teaches one book line (or a figure, or the few lines that tell one happening) fully and in one flow, from what
   the learner knows to the book's fact, as long as the teaching needs (at most {max_sentences} lines); the book's next line
@@ -1192,6 +1210,32 @@ def teacher_problems(answer: dict, heading: dict, chapter: dict, points: list) -
     return out
 
 
+def book_figure_lines(part: dict) -> list:
+    """S-10 advice on one heading: [(point id, line number from 1, reasons, line)] for every spoken line that sends the
+    learner to the book's figure ("Ab Figure 11.2 dekho", "is hisse ki pehli tasveer"), reads its printed labels
+    ("uspar likha hai X"), puts a finger on it, or, in a figure walk, names its colours ("naarangi andaakaar daana").
+    Reported beside the problems (the run's counts and the writer's self-check), never a reason to write again."""
+    out = []
+    for p in (part or {}).get("points") or []:
+        if not isinstance(p, dict):
+            continue
+        walk = p.get("kind") == "figure"
+        for k, line in enumerate(p.get("says") or [], 1):
+            text = str(line)
+            why = []
+            if BOOK_FIGURE.search(text):
+                why.append("book figure")
+            if PRINTED_LABEL.search(text):
+                why.append("printed label")
+            if FINGER.search(text) and (walk or why or re.search(r"(?i)figure|graph|chitra|tasveer|diagram|curve|table|column", text)):
+                why.append("finger on the book")
+            if walk and FIGURE_COLOUR.search(text):
+                why.append("book colour")
+            if why:
+                out.append((p.get("id") or "", k, why, text))
+    return out
+
+
 def problems(answer, heading: dict, chapter: dict, earlier: list, later_terms: list, ideas: dict | None = None,
              open_exercises: list | None = None) -> list:
     """What this heading's part gets wrong, in words the maker can act on. ``earlier``: the parts already written;
@@ -1700,7 +1744,8 @@ def counts(chapter: dict, parts: list) -> dict:
                          if str(r).strip().lower() == "galat"),
             "misaal": sum(1 for part in parts if (part.get("misaal") or "").strip()),
             "bolchaal": sum(1 for s in lines if bolchaal(s, vocabulary(chapter)[1])),
-            "unopened": _unopened_count(chapter, parts)}
+            "unopened": _unopened_count(chapter, parts),
+            "book_figure": sum(len(book_figure_lines(part)) for part in parts)}
 
 
 def _unopened_count(chapter: dict, parts: list) -> int:
