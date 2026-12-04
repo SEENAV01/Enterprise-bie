@@ -1,0 +1,503 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 12527168,
+  "output_tokens": 23579
+ },
+ "turns": 79,
+ "writer_reply": "ed, so the sentence counts are the same as before.\n\n- 11.3: 277 sentences, 0 problems\n- 11.4: 226 sentences, 0 problems\n- 11.5: 196 sentences, 0 problems\n- 11.6: 210 sentences, 0 problems\n- 11.6.2 (locked, only the 2 figure lines changed): 140 sentences, 1 problem. BIE's check says facts f1–f45 are not used by any point. This was there before this job; I did not touch the locked heading's other fields.\n- 11.6.3: 287 sentences, 0 problems\n- 11.7.2 (locked, only the 4 figure lines changed): 185 sentences, 0 problems\n- 11.8: 293 sentences, 0 problems. The \"ruko\" question now says \"gas ko aar-paar bahut kam jaane deti hai, uske andar itni CO₂ pahunchegi kaise?\"\n- 11.9: 222 sentences, 0 problems. The line now says \"Isliye tab C₃ mein photorespiration hota toh hai, par kam.\"\n- 11.10.1: 198 sentences, 0 problems\n\nSome lines still point at the book or its labels. They were not on the list, so I left them alone. BIE's check does not catch them; they are written in `YAADEIN_NEW.md` for your next list:\n- **11.6.3:** \"Ab electron ka raasta ungli se pakdo …\"\n- **11.8:** \"… us par aap padhoge Fixation, yaani pakad.\"\n- **11.3 and 11.10.1:** lines about labels and their lines (\"Har label se ek patli rekha …\", \"kul aath label hain\", \"kisi line par koi number ya unit nahi likhi\"). These may be fine, since they describe BIE's own figure.\n\n11.8 also has a line saying CO₂ \"bahar nikal hi nahi paati\". That no longer quite fits a wall that lets \"bahut kam\" gas through, and changing it is your call.",
+ "notional_usd": 3574.2509074249588,
+ "guard": {
+  "11.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Uske theek andar ki parat inner membrane hai, yaani andar ki jhilli. Dono milkar chloroplast ka do parat wala gher banati hain.",
+    "In dheron ko jodne wali yeh patli patti stromal lamella hai. Yahan ek hi patti hai, isliye ekvachan lamella; aisi kai pattiyon ko lamellae kehte hain.",
+    "Inke chaaron taraf ki yeh jagah stroma hai. Chitra mein yeh khaali dikhti hai, par asal mein gaadhe dravya se bhari hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 183
+  },
+  "11.4": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Ab kaagaz par neeche se upar chalo: sabse neeche peela-hara rang hai, yeh chlorophyll b hai.",
+    "Graph mein teen lines hain, aur har line ek alag pigment ki hai; har line ke paas ek teer uske pigment ka naam batata hai.",
+    "Ab is line ko baayein se daayein padho, aur dekho: neele hisse mein yeh oonchi hai.",
+    "Is graph mein do lines hain.",
+    "Doosri line ka naam Absorption hai; yeh sirf chlorophyll a ka absorption spectrum hai, saare pigments ka nahi."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 198
+  },
+  "11.5": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Zigzag jahan khatam hota hai, wahan ek khaas chlorophyll a molecule baitha hai; yahi reaction centre hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 139
+  },
+  "11.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Upar baayein ka bracket Photosystem II ko gherta hai, aur daayein ka doosra bracket Photosystem I ko.",
+    "Is acceptor se electron aakhir mein ek mudi hui teer par NADP⁺ tak jaata hai. Yahi teer NADPH par khatam hoti hai.",
+    "Ab PS II ke neeche dekho: yeh H₂O hai, aur usse ek teer 2e⁻ + 2H⁺ + [O] tak jaata hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 169
+  },
+  "11.6.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Sabse upar ka bracket Photosystem I ka hai. Matlab is figure mein sirf PS I ka kaam dikhaya gaya hai; ise kahin-kahin PSI bhi likha milta hai.",
+    "Neeche yeh Chlorophyll P 700 hai. Yeh PS I ka reaction centre hai, jo lagbhag 700 nm ki roshni pakadta hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 90
+  },
+  "11.6.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Jhilli ke andar ki yeh jagah lumen hai; yahan H⁺ zyada hain, yaani high H⁺.",
+    "Jhilli ke bahar stroma hai; yahan H⁺ kam hain, yaani low H⁺.",
+    "Neeche ek machine hai jiska naam ATP synthase hai. Iske do hisse hain, CF₀ aur CF₁, aur paas mein ADP + Pᵢ se ATP banne ka teer hai.",
+    "Baayein neeche ek nokdaar patti High se Low ki taraf jaati hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 243
+  },
+  "11.7.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Upar dekho, yeh Atmosphere hai, yaani hawa; wahan se teer isliye aata hai, kyunki CO₂ hawa se hi patti mein aata hai.",
+    "Yeh teer CO₂ + H₂O ko pehle dabbe, 1 Carboxylation, mein le jaata hai.",
+    "Upar ka dabba Ribulose-1,5-bisphosphate hai; yeh RuBP ka poora naam hai.",
+    "Bahar jaata teer ADP + Pᵢ + NADP⁺ ka hai; kharch hone ke baad ATP aur NADPH ke yahi bache roop hain."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 164
+  },
+  "11.8": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Ruko, pehle khud socho: jis cell ki deewaar gas ko aar-paar bahut kam jaane deti hai, uske andar itni CO₂ pahunchegi kaise?",
+    "Dekho, upar wala cell mesophyll cell hai.",
+    "Uski bahar wali mazboot parat cell wall hai.",
+    "Uske theek andar ki patli seema plasma membrane hai; in dono ko kabhi ulta mat samajhna.",
+    "Teer ke neeche HCO₃⁻ hai. CO₂ cell ke paani mein ghul kar bicarbonate ban jaati hai, jise HCO₃⁻ likhte hain.",
+    "Uske saath Phosphoenol-pyruvate hai; yeh wahi PEP hai.",
+    "Decarboxylation se do teer nikalte hain. Ek teer CO₂ ka hai, jo upar ki taraf jaata hai.",
+    "Woh teer Fixation by Calvin cycle tak pahunchta hai; yahan RuBisCO is CO₂ ko doosri baar pakadta hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 231
+  },
+  "11.9": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Isliye tab C₃ mein photorespiration hota toh hai, par kam."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 213
+  },
+  "11.10.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Neeche ki letti line light intensity hai, aur uska teer daayein ki taraf hai. Daayein chalo, toh roshni tez hoti jaati hai.",
+    "Baayein ki khadi line rate of photosynthesis hai, aur uska teer upar ki taraf hai. Upar chalo, toh raftaar zyada.",
+    "Aur daayein, jahan curve bilkul sapaat ho gayi, woh hissa C hai.",
+    "Ab us bindu ko dekho jahan plateau shuru hota hai; wahan se ek dashed line seedhi neeche jaati hai; neeche ka woh bindu D hai.",
+    "Aur plateau se ek dashed line seedhi baayein jaakar khadi line ko chhooti hai; woh bindu E hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 170
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.3",
+  "11.4",
+  "11.5",
+  "11.6",
+  "11.6.2",
+  "11.6.3",
+  "11.7.2",
+  "11.8",
+  "11.9",
+  "11.10.1"
+ ],
+ "problems": {
+  "11.6.2": [
+   "facts f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45 are used by no point: teach each fact (list it in a point's uses)"
+  ]
+ },
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3473,
+  "words": 61930,
+  "minutes": 476,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1236,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 254
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.3": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.4": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.5": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.6": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.6.2": "Navin locked this heading; his verdict (4 December): change only its figure lines below by S-10, every other line stays as he passed it. Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.6.3": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.7.2": "Navin locked this heading; his verdict (4 December): change only its figure lines below by S-10, every other line stays as he passed it. Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.8": "(Ruko question) Your last job made the wall let \"bahut kam\" gas through (the book's word is impervious); the \"ruko, pehle khud socho\" question still says \"jaane hi nahi deti\": make it match, keeping the question and its turn. Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book.",
+  "11.9": "(Table, low light) Your last job wrote \"C₃ mein haan, par kam\" (Navin's choice); the next line still says \"kabhi-kabhi hi hota hai\": make it say the same (it happens, but little), keeping its reason.",
+  "11.10.1": "Rule S-10 (Navin, 3 December 2026; tables too, 4 December), as in your last job: the figure, graph or table on the screen is BIE's own, drawn from the book's, and BIE writes each name on it as it is said. So never read out the book's printed labels (\"... par likha hai X\", \"wahan likha hai D\", \"naam likhe hain\") and never put a finger on it (\"ungli rakh kar chalo\", \"ungli chalao\", \"ungli se pakdo\"): name the part itself (\"yeh stroma hai\", \"yeh mod B hai\") with what it shows and why, in the same order and voice. These are the lines your last job named as still pointing at the book."
+ },
+ "verdict_changes": {
+  "11.3": {
+   "points_changed": [
+    {
+     "id": "11.3-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Uske theek andar likha hai Inner membrane, yaani andar ki jhilli. Dono milkar chloroplast ka do parat wala gher banati hain.",
+      "In dheron ko jodti patli rekha par likha hai Stromal lamella. Yahan ek hi patti dikhayi gayi hai, isliye ekvachan lamella likha hai.",
+      "Inke chaaron taraf ki jagah par likha hai Stroma. Chitra mein yeh khaali dikhti hai, par asal mein gaadhe dravya se bhari hai."
+     ],
+     "lines_added": [
+      "Uske theek andar ki parat inner membrane hai, yaani andar ki jhilli. Dono milkar chloroplast ka do parat wala gher banati hain.",
+      "In dheron ko jodne wali yeh patli patti stromal lamella hai. Yahan ek hi patti hai, isliye ekvachan lamella; aisi kai pattiyon ko lamellae kehte hain.",
+      "Inke chaaron taraf ki yeh jagah stroma hai. Chitra mein yeh khaali dikhti hai, par asal mein gaadhe dravya se bhari hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 11,
+   "fields_changed": []
+  },
+  "11.4": {
+   "points_changed": [
+    {
+     "id": "11.4-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab ungli rakh kar neeche se upar chalo: sabse neeche peela-hara rang hai, yeh chlorophyll b hai."
+     ],
+     "lines_added": [
+      "Ab kaagaz par neeche se upar chalo: sabse neeche peela-hara rang hai, yeh chlorophyll b hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.4-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Graph mein teen lines hain, aur har line par ek teer se pigment ka naam likha hai."
+     ],
+     "lines_added": [
+      "Graph mein teen lines hain, aur har line ek alag pigment ki hai; har line ke paas ek teer uske pigment ka naam batata hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.4-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab is line par ungli chalao, aur dekho: neele hisse mein yeh oonchi hai."
+     ],
+     "lines_added": [
+      "Ab is line ko baayein se daayein padho, aur dekho: neele hisse mein yeh oonchi hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.4-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ek kone mein dono lines ke naam likhe hain.",
+      "Doosri line ke saamne likha hai Absorption; yeh sirf chlorophyll a ka absorption spectrum hai, saare pigments ka nahi."
+     ],
+     "lines_added": [
+      "Is graph mein do lines hain.",
+      "Doosri line ka naam Absorption hai; yeh sirf chlorophyll a ka absorption spectrum hai, saare pigments ka nahi."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 11,
+   "fields_changed": []
+  },
+  "11.5": {
+   "points_changed": [
+    {
+     "id": "11.5-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Zigzag jahan khatam hota hai, wahan likha hai Reaction centre; yeh woh ek khaas chlorophyll a molecule hai."
+     ],
+     "lines_added": [
+      "Zigzag jahan khatam hota hai, wahan ek khaas chlorophyll a molecule baitha hai; yahi reaction centre hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 8,
+   "fields_changed": []
+  },
+  "11.6": {
+   "points_changed": [
+    {
+     "id": "11.6-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Upar baayein ek bracket par likha hai Photosystem II, aur daayein doosre bracket par Photosystem I.",
+      "Is acceptor se electron aakhir mein ek mudi hui teer par NADP⁺ tak jaata hai. Usi teer par likha hai NADPH.",
+      "Ab PS II ke neeche dekho: wahan likha hai H₂O, aur usse ek teer 2e⁻ + 2H⁺ + [O] tak jaata hai."
+     ],
+     "lines_added": [
+      "Upar baayein ka bracket Photosystem II ko gherta hai, aur daayein ka doosra bracket Photosystem I ko.",
+      "Is acceptor se electron aakhir mein ek mudi hui teer par NADP⁺ tak jaata hai. Yahi teer NADPH par khatam hoti hai.",
+      "Ab PS II ke neeche dekho: yeh H₂O hai, aur usse ek teer 2e⁻ + 2H⁺ + [O] tak jaata hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": []
+  },
+  "11.6.2": {
+   "points_changed": [
+    {
+     "id": "11.6.2-k4",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Sabse upar bracket mein likha hai Photosystem I. Matlab is figure mein sirf PS I ka kaam dikhaya gaya hai; ise kahin-kahin PSI bhi likha milta hai.",
+      "Neeche likha hai Chlorophyll P 700. Yeh PS I ka reaction centre hai, jo lagbhag 700 nm ki roshni pakadta hai."
+     ],
+     "lines_added": [
+      "Sabse upar ka bracket Photosystem I ka hai. Matlab is figure mein sirf PS I ka kaam dikhaya gaya hai; ise kahin-kahin PSI bhi likha milta hai.",
+      "Neeche yeh Chlorophyll P 700 hai. Yeh PS I ka reaction centre hai, jo lagbhag 700 nm ki roshni pakadta hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 6,
+   "fields_changed": []
+  },
+  "11.6.3": {
+   "points_changed": [
+    {
+     "id": "11.6.3-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Jhilli ke andar ki jagah par likha hai Lumen (high H⁺), yaani andar H⁺ zyada hain.",
+      "Jhilli ke bahar likha hai Stroma (low H⁺), yaani bahar H⁺ kam hain.",
+      "Neeche ek machine hai jiska naam ATP synthase hai. Iske do hisse CF₀ aur CF₁ likhe hain, aur paas mein ADP + Pᵢ se ATP banne ka teer hai.",
+      "Baayein neeche ek nokdaar patti par High se Low likha hai."
+     ],
+     "lines_added": [
+      "Jhilli ke andar ki yeh jagah lumen hai; yahan H⁺ zyada hain, yaani high H⁺.",
+      "Jhilli ke bahar stroma hai; yahan H⁺ kam hain, yaani low H⁺.",
+      "Neeche ek machine hai jiska naam ATP synthase hai. Iske do hisse hain, CF₀ aur CF₁, aur paas mein ADP + Pᵢ se ATP banne ka teer hai.",
+      "Baayein neeche ek nokdaar patti High se Low ki taraf jaati hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 18,
+   "fields_changed": []
+  },
+  "11.7.2": {
+   "points_changed": [
+    {
+     "id": "11.7.2-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Upar dekho, likha hai Atmosphere, yaani hawa; wahan se teer isliye aata hai, kyunki CO₂ hawa se hi patti mein aata hai.",
+      "Us teer par likha hai CO₂ + H₂O, jo pehle dabbe, 1 Carboxylation, mein jaate hain.",
+      "Upar ke dabbe mein likha hai Ribulose-1,5-bisphosphate; yeh RuBP ka poora naam hai.",
+      "Bahar jaate teer par likha hai ADP + Pᵢ + NADP⁺; kharch hone ke baad ATP aur NADPH ke yahi bache roop hain."
+     ],
+     "lines_added": [
+      "Upar dekho, yeh Atmosphere hai, yaani hawa; wahan se teer isliye aata hai, kyunki CO₂ hawa se hi patti mein aata hai.",
+      "Yeh teer CO₂ + H₂O ko pehle dabbe, 1 Carboxylation, mein le jaata hai.",
+      "Upar ka dabba Ribulose-1,5-bisphosphate hai; yeh RuBP ka poora naam hai.",
+      "Bahar jaata teer ADP + Pᵢ + NADP⁺ ka hai; kharch hone ke baad ATP aur NADPH ke yahi bache roop hain."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": []
+  },
+  "11.8": {
+   "points_changed": [
+    {
+     "id": "11.8-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ruko, pehle khud socho: jis cell ki deewaar gas ko aar-paar jaane hi nahi deti, uske andar CO₂ pahunchegi kaise?"
+     ],
+     "lines_added": [
+      "Ruko, pehle khud socho: jis cell ki deewaar gas ko aar-paar bahut kam jaane deti hai, uske andar itni CO₂ pahunchegi kaise?"
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.8-k14",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Dekho, upar wale cell par likha hai Mesophyll cell.",
+      "Uski bahar wali mazboot parat par likha hai Cell wall.",
+      "Uske theek andar ki patli seema par likha hai Plasma membrane; in dono ko kabhi ulta mat samajhna.",
+      "Teer ke neeche likha hai HCO₃⁻. CO₂ cell ke paani mein ghul kar bicarbonate ban jaati hai, jise HCO₃⁻ likhte hain.",
+      "Uske saath likha hai Phosphoenol-pyruvate; yeh wahi PEP hai.",
+      "Decarboxylation se do teer nikalte hain. Ek par likha hai CO₂, jo upar ki taraf jaata hai.",
+      "Woh teer pahunchta hai jahan likha hai Fixation by Calvin cycle; yahan RuBisCO is CO₂ ko doosri baar pakadta hai."
+     ],
+     "lines_added": [
+      "Dekho, upar wala cell mesophyll cell hai.",
+      "Uski bahar wali mazboot parat cell wall hai.",
+      "Uske theek andar ki patli seema plasma membrane hai; in dono ko kabhi ulta mat samajhna.",
+      "Teer ke neeche HCO₃⁻ hai. CO₂ cell ke paani mein ghul kar bicarbonate ban jaati hai, jise HCO₃⁻ likhte hain.",
+      "Uske saath Phosphoenol-pyruvate hai; yeh wahi PEP hai.",
+      "Decarboxylation se do teer nikalte hain. Ek teer CO₂ ka hai, jo upar ki taraf jaata hai.",
+      "Woh teer Fixation by Calvin cycle tak pahunchta hai; yahan RuBisCO is CO₂ ko doosri baar pakadta hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 15,
+   "fields_changed": []
+  },
+  "11.9": {
+   "points_changed": [
+    {
+     "id": "11.9-k13",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Isliye tab C₃ mein bhi photorespiration kabhi-kabhi hi hota hai."
+     ],
+     "lines_added": [
+      "Isliye tab C₃ mein photorespiration hota toh hai, par kam."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": []
+  },
+  "11.10.1": {
+   "points_changed": [
+    {
+     "id": "11.10.1-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Neeche ki letti line par likha hai Light intensity, aur uska teer daayein ki taraf hai. Daayein chalo, toh roshni tez hoti jaati hai.",
+      "Baayein ki khadi line par likha hai Rate of photosynthesis, aur uska teer upar ki taraf hai. Upar chalo, toh raftaar zyada.",
+      "Aur daayein, jahan curve bilkul sapaat ho gayi, wahan likha hai C.",
+      "Ab us bindu ko dekho jahan plateau shuru hota hai; wahan se ek dashed line seedhi neeche jaati hai, aur neeche likha hai D.",
+      "Aur plateau se ek dashed line seedhi baayein jaakar khadi line ko chhooti hai; wahan likha hai E."
+     ],
+     "lines_added": [
+      "Neeche ki letti line light intensity hai, aur uska teer daayein ki taraf hai. Daayein chalo, toh roshni tez hoti jaati hai.",
+      "Baayein ki khadi line rate of photosynthesis hai, aur uska teer upar ki taraf hai. Upar chalo, toh raftaar zyada.",
+      "Aur daayein, jahan curve bilkul sapaat ho gayi, woh hissa C hai.",
+      "Ab us bindu ko dekho jahan plateau shuru hota hai; wahan se ek dashed line seedhi neeche jaati hai; neeche ka woh bindu D hai.",
+      "Aur plateau se ek dashed line seedhi baayein jaakar khadi line ko chhooti hai; woh bindu E hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 5.3
+}
