@@ -36,6 +36,9 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kebo114](kebo114.md) | Biology 11, Chapter 14, Breathing and Exchange of Gases (kebo114) |
 | [kebo115](kebo115.md) | Biology 11, Chapter 15, Body Fluids and Circulation (kebo115) |
 | [kebo116](kebo116.md) | Biology 11, Chapter 16, Excretory Products and their Elimination (kebo116) |
+| [kebo117](kebo117.md) | Biology 11, Chapter 17, Locomotion and Movement (kebo117) |
+| [kebo118](kebo118.md) | Biology 11, Chapter 18, Neural Control and Coordination (kebo118) |
+| [kebo119](kebo119.md) | Biology 11, Chapter 19, Chemical Coordination and Integration (kebo119) |
 | [kech101](kech101.md) | Chemistry 11, Unit 1, Some Basic Concepts of Chemistry (kech101) |
 | [kech102](kech102.md) | Chemistry 11, Unit 2, Structure of Atom (kech102) |
 | [kech103](kech103.md) | Chemistry 11, Unit 3, Classification of Elements and Periodicity in Properties (kech103) |
@@ -61,6 +64,10 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kegy208](kegy208.md) | Geography 11, Fundamentals of Physical Geography, Chapter 8, Solar Radiation, Heat Balance and Temperature (kegy208) |
 | [kegy209](kegy209.md) | Geography 11, Fundamentals of Physical Geography, Chapter 9, Atmospheric Circulation and Weather Systems (kegy209) |
 | [kegy210](kegy210.md) | Geography 11, Fundamentals of Physical Geography, Chapter 10, Water in the Atmosphere (kegy210) |
+| [kegy211](kegy211.md) | Geography 11, Fundamentals of Physical Geography, Chapter 11, World Climate and Climate Change (kegy211) |
+| [kegy212](kegy212.md) | Geography 11, Fundamentals of Physical Geography, Chapter 12, Water (Oceans) (kegy212) |
+| [kegy213](kegy213.md) | Geography 11, Fundamentals of Physical Geography, Chapter 13, Movements of Ocean Water (kegy213) |
+| [kegy214](kegy214.md) | Geography 11, Fundamentals of Physical Geography, Chapter 14, Biodiversity and Conservation (kegy214) |
 | [keph101](keph101.md) | Physics 11, Chapter 1, Units and Measurement (keph101) |
 | [keph102](keph102.md) | Physics 11, Chapter 2, Motion in a Straight Line (keph102) |
 | [keph103](keph103.md) | Physics 11, Chapter 3, Motion in a Plane (keph103) |

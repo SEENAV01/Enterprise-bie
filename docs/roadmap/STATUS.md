@@ -116,9 +116,9 @@ Each chapter is read fully, and one khaka per chapter holds:
 - tools and BIE status;
 - line kinds.
 
-The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306–#309 and `khaka-deep-read-8`). The cross-book summary is
-in the project doc `claude/naye-vishay.md`. Done: 55 chapters (Physics 1–14, complete; Chemistry 1–9, complete; Geography Part I 1–6 and
-Part II 1–10, Biology 1–16). Biology 15's PDF is missing from the downloaded set (read from its saved text only). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
+The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306–#310 and `khaka-deep-read-9`). The cross-book summary is
+in the project doc `claude/naye-vishay.md`. Done: all 62 chapters of the four books (Physics 1–14; Chemistry 1–9; Geography Part I
+1–6 and Part II 1–14; Biology 1–19). Biology 15's PDF is missing from the downloaded set (read from its saved text only). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
 ran in the old local checkout of `main` instead, and pushed its stale staged changes (85 files, mostly deletions) to
 branch `khaka-deep-read-3` as PR #305. The PR was closed at once, unmerged; the local commit was undone. The branch
 could not be deleted through this session's git proxy; it is harmless unless merged, and Navin may delete it on
@@ -135,6 +135,12 @@ committing. The reading has shown that BIE needs, before any script:
   of Australia are errors that a catalogue and a plate-boundary dataset would not make).
 - a dimensional checker and a model-derived ledger (Physics 12 prints Cv = (3/2)RT and γ = (9/7)R; Biology 12's
   "38 ATP" should come out of stated assumptions, not be typed).
+- an exam-term register (where NCERT's exam answer and current science differ: erythropoietin from "JG cells",
+  "meromyosin" monomers, lactic acid and fatigue; the script keeps the exam word and shows the correct picture);
+- a concept-coverage check (Biology 19 never says "feedback"; rationalised chapters' Summaries and exercises ask
+  about removed sections) and a sensitive-language register (outdated medical terms);
+- a dated-facts and attribution register read at build time (Geography 14: IUCN categories, CBD Parties,
+  megadiverse countries, hotspots credited to IUCN instead of Myers and Conservation International).
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 
