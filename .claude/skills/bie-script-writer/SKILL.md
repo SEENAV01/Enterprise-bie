@@ -72,7 +72,7 @@ Work in this order. Think the heading through before the first line.
      at most two in a heading;
    - recall what was taught before as much as this place needs ("jaisa humne dekha tha ..."), and point ahead for
      what comes later ("aage hum dekhenge ki ...; abhi ke liye bas itna jaan lo ki ..."): no fixed formula (rule B4);
-   - walk a figure as a story, label by label, with a finger on it, saying why a label reads as it does (why ½O₂, why
+   - walk a figure as a story, label by label, saying why a label reads as it does (why ½O₂, why
      "electrochemical"); one label at a time, never labels joined by ";". The figure is BIE's own on the screen, made
      from the book's figure (rule S-10, Navin, 3 Dec: "figure bie bnaye kitab ki figure se prerna leke"): say "Chalo,
      is figure mein ek-ek hissa par chalte hue samajhte hain", never "Figure 11.7 par ungli rakho"; name each part,
@@ -96,7 +96,8 @@ Work in this order. Think the heading through before the first line.
 ## Self-check before handing a heading over
 
 1. Run BIE's checks: `python3 tools/script_writer_check.py --script <script.json> --chapter <chapter_map.json>
-   --heading <number>` (BIE's own `studio_script.problems`, the voice measures, and sentences per fact).
+   --heading <number>` (BIE's own `studio_script.problems`, the voice measures, sentences per fact, and the lines that
+   send the learner to the book's figure, rule S-10).
 2. Treat each finding as advice to weigh, not an order. Fix what helps the child, and fix by replacing or rewording,
    not by adding lines. If a finding would harm the flow (a book word that a later heading opens, a count the place
    does not need), keep your line and write why in the point's `outside_book` or the record.
