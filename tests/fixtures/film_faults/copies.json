@@ -1,0 +1,16 @@
+{
+ "cases": [
+  {
+   "before": "copy_passenger_home.png",
+   "after": "copy_passenger_left.png",
+   "copy": true,
+   "note": "Codex test 1 of 11.6.3c, line 40: the passenger's place after it crossed still shows the passenger"
+  },
+  {
+   "before": "copy_boat_home.png",
+   "after": "copy_boat_left.png",
+   "copy": false,
+   "note": "the same film and line: the boat's place after it crossed shows water (its plate), not the boat"
+  }
+ ]
+}

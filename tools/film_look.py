@@ -8,13 +8,20 @@ tool runs that clock itself instead (Playwright's clock: timers, animation frame
 voice replaced by a wait of the voice's own length, and takes the screen every half second of film time. CSS animations
 and transitions are set to the same film time. The same screen checks run on every frame (text outside the frame or
 under the subtitle, a moving part gone see-through), and a frame that does not change for a long stretch is reported.
+The galti-suchi's detectors (``film_faults``, 4 December 2026) run on what each step records: words covering words, a
+moving thing hidden under a word, a place's name sitting on a moving thing, a part's place still showing it after it
+left (a copy left behind), and a line whose form moves something while the screen hardly changes.
 
 Out: OUT_DIR/frames/<line>-<second>.jpg (the film stage's frames, named as ``vm_claude_film.frames_of`` names them) and
-OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still; and the problems), the same shape as the
+OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still, covering, hidden, places, copies; and the
+problems), the same shape as the
 watcher's watch.json, so the review reads it the same way. No sound and no MP4: the MP4 is made only when one is wanted
 (``film_watch``).
 
-Usage: python tools/film_look.py FILM.html OUT_DIR [--every 0.5]
+With --steps, OUT_DIR/steps.json keeps what each step saw (words, moving things, parts, in screen pixels), line by line:
+the record a detector's test is made from.
+
+Usage: python tools/film_look.py FILM.html OUT_DIR [--every 0.5] [--steps]
 """
 from __future__ import annotations
 
@@ -51,16 +58,46 @@ ANIM_JS = """() => { const now = performance.now();
     if (a.__bieT0 === undefined) { a.__bieT0 = now - (a.currentTime || 0); try { a.pause(); } catch (e) {} }
     try { a.currentTime = Math.max(0, now - a.__bieT0); } catch (e) {} }
   return document.getAnimations().length; }"""
+# what the galti-suchi's detectors need from the screen, in screen pixels [x, y, w, h]: the words shown (pins, arrow
+# labels, big words, the question card, the drawn scene's words of two or more letters, formulas; a word drawn faint,
+# under half seen, is the scene's background), the moving things (each move's sprites; the letters drawn on a sprite or
+# a molecule, the + of an H+, its "ATP" tag, are the thing's own, not words), and each cut part's
+# box now and where it lies at home (its box less its own shift, the shift being a share of the world's box)
+SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)];
+  const shown = e => { let o = 1; for (let x = e; x && x.id !== 'stage'; x = x.parentElement) { const cs = getComputedStyle(x);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false; o *= +cs.opacity; } return o >= .5; };
+  const sprites = [];
+  (typeof actors !== 'undefined' ? actors : []).forEach(a => { if (a.kind === 'move' && a.items) sprites.push(...a.items); });
+  const words = [];
+  document.querySelectorAll('#stage .pin,#stage .flab,#stage .bigw,#stage .qcard,#stage svg text,#stage g.skformula').forEach(e => {
+    const r = e.getBoundingClientRect(), f = e.classList.contains('skformula'), t = f ? 'formula' : (e.textContent || '').trim();
+    if (t.length < 2 || !r.width || !r.height || !shown(e) || e.closest('[data-mol]') || sprites.some(g => g.contains(e))) return;
+    words.push([t.slice(0, 40)].concat(R(r))); });
+  const movers = [];
+  (typeof actors !== 'undefined' ? actors : []).forEach((a, i) => { if (a.kind !== 'move' || !a.items) return;
+    a.items.forEach(g => { if (+(g.style.opacity || 0) < .5) return; const r = g.getBoundingClientRect();
+      if (r.width) movers.push([i].concat(R(r))); }); });
+  const w = document.getElementById('world'), W = w ? w.getBoundingClientRect() : {left: 0, top: 0, width: 1, height: 1};
+  const ps = [];
+  Object.values(typeof parts !== 'undefined' ? parts : {}).forEach(P => { const b = P.el && P.el.querySelector('.pb');
+    if (!b) return; const r = b.getBoundingClientRect(), n = P.now || {};
+    const dx = ((+n.tx || 0) + (+n.jx || 0)) / 100 * W.width, dy = ((+n.ty || 0) + (+n.jy || 0)) / 100 * W.height;
+    ps.push([P.id, n.op == null ? 1 : +n.op, R(r), [Math.round(r.left - dx), Math.round(r.top - dy), Math.round(r.width),
+             Math.round(r.height)]]); });
+  return {words, movers, parts: ps, world: R(W)}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
   return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost,
-          under: (__UNDER__)()}; }"""
+          under: (__UNDER__)(), see: (""" + SEE_JS + """)()}; }"""
+COVER_S = 0.8               # two words covering each other this long in a line are reported: real collisions lasted 0.9
+                            # to 7.8 s; the golden's question card met a fading map word for 0.6 s (line 7)
 
 
-def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0) -> dict:
+def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, steps: bool = False) -> dict:
     """Run the film on its own clock and keep a frame every ``every`` film seconds, with the screen checks."""
     from playwright.sync_api import sync_playwright
     from PIL import Image, ImageChops, ImageStat
+    import film_faults
     import film_watch
     out = Path(out)
     frames = out / "frames"
@@ -92,12 +129,14 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0) -
             if film_t + 1e-6 >= next_shot:
                 shot = tab.screenshot(type="jpeg", quality=85)
                 im = Image.open(io.BytesIO(shot)).convert("RGB")
-                kept.append((round(film_t, 2), row["shot"], row["k"], im))
+                kept.append((round(film_t, 2), row["shot"], row["k"], im, row.get("see") or {}))
                 next_shot += every
             if not row["playing"] and film_t > 3:
                 break
         events = tab.evaluate("() => window.BIEFilm.events")
-        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, sentences: (s.sentences || []).map(t => ({text: t.text || '', dur: +t.dur || 0}))}))")
+        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, sentences: (s.sentences || []).map(t => ({text: t.text || '', "
+                            "dur: +t.dur || 0, moves: (t.moves || []).map(m => ({what: m.what || ''})), "
+                            "acts: (t.acts || []).map(a => ({do: a.do || ''}))}))}))")
         ctx.close()
         browser.close()
     # lines: from the player's own line events, in film seconds
@@ -125,7 +164,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0) -
     prev = None
     still = {n: [0.0, 0.0] for n in order}            # (current still run, longest) per line
     moving = {n: [0, 0] for n in order}
-    for t, _, _, im in kept:
+    for t, _, _, im, _ in kept:
         n = next((k for k, (a, b) in order.items() if a <= t < b), None)
         if n is None:
             continue
@@ -141,10 +180,43 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0) -
                 still[n][0] += every
                 still[n][1] = max(still[n][1], still[n][0])
         prev = small
+    # the galti-suchi's detectors (film_faults)
+    step_s = STEP_MS / 1000
+    for line in lines:
+        a, end = order[line["n"]]
+        here = [r.get("see") or {} for r in rows if a <= r["film_t"] < end]
+        runs, best = {}, {}
+        for see in here:
+            now = set(film_faults.covering_words(see.get("words") or []))
+            runs = {k: runs.get(k, 0.0) + step_s for k in now}
+            for k, v in runs.items():
+                best[k] = max(best.get(k, 0.0), v)
+        line["covering"] = [list(k) for k, v in sorted(best.items()) if v + 1e-6 >= COVER_S]
+        line["hidden"] = [list(x) for x in film_faults.hidden_long(
+            [film_faults.hidden_movers(see.get("words") or [], see.get("movers") or []) for see in here], step_s)]
+        line["places"] = [list(x) for x in film_faults.hidden_long(
+            [film_faults.place_on_movers(see.get("words") or [], see.get("movers") or [], see.get("parts") or [])
+             for see in here], step_s)]
+        line["copies"] = []
+    # a copy left behind: over the whole film, shot by shot (a part leaves on one line and was at home on the one before)
+    track = [(im, see.get("world") or [0, 0, 0, 0], see.get("parts") or [], shot) for t, shot, _, im, see in kept]
+    for pid, diff, index in film_faults.copies_left(track):
+        t = kept[index][0]
+        n = next((k for k, (a, b) in order.items() if a <= t < b), None)
+        if n is not None:
+            lines[n - 1]["copies"].append([pid, diff])
+    unseen_of = {}
+    for line in lines:
+        line["moving"] = round(100 * moving[line["n"]][0] / max(1, moving[line["n"]][1]))
+        line["still"] = round(still[line["n"]][1], 1)
+    # the form's lines in the order they played (a line is its shot's k-th sentence)
+    played_film = {"shots": [{"id": e.get("shot"), "sentences": [
+        (data[e["shot"]]["sentences"][e["k"]] if e.get("shot") is not None and e["shot"] < len(data)
+         and e["k"] < len(data[e["shot"]]["sentences"]) else {})]} for e in starts]}
+    for text in film_faults.moves_unseen(played_film, lines):
+        unseen_of.setdefault(int(text.split()[1]), []).append(text)
     for line in lines:
         n = line["n"]
-        line["moving"] = round(100 * moving[n][0] / max(1, moving[n][1]))
-        line["still"] = round(still[n][1], 1)
         where = f"line {n} ({line['shot']})"
         if line["outside"]:
             problems.append(f"{where}: text outside the frame: {', '.join(line['outside'])}")
@@ -154,11 +226,24 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0) -
             problems.append(f"{where}: a moving part went see-through: {', '.join(line['ghost'])}")
         if line["still"] >= STILL_S:
             problems.append(f"{where}: the screen stays still for {line['still']} s")
+        for a, b in line["covering"]:
+            problems.append(f"{where}: words cover each other: {a} / {b}")
+        for word, s in line["hidden"]:
+            problems.append(f"{where}: a moving thing stays hidden under '{word}' for {s} s")
+        for word, s in line["places"]:
+            problems.append(f"{where}: the place name '{word}' sits on a moving thing for {s} s")
+        for pid, diff in line["copies"]:
+            problems.append(f"{where}: a copy of part {pid} is left at its place after it moved (change {diff})")
+        problems += unseen_of.get(n, [])
     report = {"how": "film_look: the page's own clock, no playing, no recording", "seconds": round(film_t, 2),
               "lines": lines, "events": [dict(e, t=round(sec(e["t"]), 3)) for e in events if e.get("t", 0) >= t0],
               "problems": problems, "frames": len(list(frames.glob("*.jpg"))),
               "minutes": round((time.time() - started) / 60, 2)}
     (out / "look.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    if steps:
+        kept_steps = {line["n"]: [{"t": r["film_t"], "see": r.get("see") or {}} for r in rows
+                                  if order[line["n"]][0] <= r["film_t"] < order[line["n"]][1]] for line in lines}
+        (out / "steps.json").write_text(json.dumps(kept_steps, ensure_ascii=False), encoding="utf-8")
     return report
 
 
@@ -167,8 +252,9 @@ def main(argv=None) -> int:
     ap.add_argument("page")
     ap.add_argument("out")
     ap.add_argument("--every", type=float, default=EVERY)
+    ap.add_argument("--steps", action="store_true", help="keep what each step saw in OUT_DIR/steps.json")
     args = ap.parse_args(argv)
-    report = look(Path(args.page), Path(args.out), every=args.every)
+    report = look(Path(args.page), Path(args.out), every=args.every, steps=args.steps)
     print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems")}, ensure_ascii=False, indent=1))
     return 0
 

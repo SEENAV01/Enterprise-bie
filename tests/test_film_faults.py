@@ -1,0 +1,266 @@
+"""The galti-suchi's detectors, by the promise each fault breaks (padav 1 of design v2; Navin, 4 December 2026, 13:28:
+"Haan, shuru karo"; 14:23: "in galtiyo ka type jaanke ... nayi galtiyan kya ho sakti hai"; 14:33: "suchi bhi asli kaam
+hai par jaati pehchanke broader level par implement karna").
+
+A fault is a broken promise of the film. Each detector checks one promise, so it catches the fault in a new scene, story
+or subject too. Each is tested three ways:
+- on what was recorded from the faulty film (boxes, crops and forms from ``tools/film_look.py`` and the films' own
+  forms, kept in ``tests/fixtures/film_faults/``): it must name the fault;
+- on the golden film of 11.6.3a (its form in ``bie/brain/namuna_film/11.6.3a/film.json``, and what ``film_look``
+  recorded on its built page): it must stay silent;
+- on made-up cases, including faults from other subjects that no film has shown yet (a chemistry equation that does
+  not balance, a place name in geography riding a moving storm).
+The films' records are evidence of the faults; none goes into ``tests/fixtures/passed_outputs/``.
+"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+
+import film_faults  # noqa: E402
+
+FIX = ROOT / "tests" / "fixtures" / "film_faults"
+GOLDEN = ROOT / "bie" / "brain" / "namuna_film" / "11.6.3a" / "film.json"
+
+
+def recorded(name: str) -> dict:
+    if name.endswith(".gz"):
+        import gzip
+        return json.loads(gzip.decompress((FIX / name).read_bytes()).decode("utf-8"))
+    return json.loads((FIX / name).read_text(encoding="utf-8"))
+
+
+def unrolled(runs: list) -> list:
+    """A recorded line's steps, stored as [count, what was seen] runs."""
+    return [seen for count, seen in runs for _ in range(count)]
+
+
+class OneThingOneIdentity(unittest.TestCase):
+    """Promise 1. Codex test 1 of 11.6.3c, line 40: as the boat crossed, the passenger stayed on the water; Codex test
+    2, lines 40-41: the boat went back to the jetty on its own while the next line pointed at where it had left."""
+
+    def track(self, before, after, op=1.0):
+        home = [100, 100, 80, 60]
+        return [(before, [0, 0, 1280, 720], [["boat", 1.0, home, home]], "S"),
+                (after, [0, 0, 1280, 720], [["boat", op, [400, 100, 80, 60], home]], "S")]
+
+    def test_a_place_that_still_shows_the_part_is_a_copy(self):
+        from PIL import Image
+        frame = Image.new("RGB", (640, 360), (40, 90, 120))
+        frame.paste((180, 120, 60), (100, 100, 180, 160))
+        self.assertEqual([x[0] for x in film_faults.copies_left(self.track(frame, frame.copy()))], ["boat"])
+
+    def test_an_emptied_place_is_not(self):
+        from PIL import Image
+        before = Image.new("RGB", (640, 360), (40, 90, 120))
+        before.paste((180, 120, 60), (100, 100, 180, 160))
+        after = Image.new("RGB", (640, 360), (40, 90, 120))
+        self.assertEqual(film_faults.copies_left(self.track(before, after)), [])
+
+    def test_orange_on_pink_is_a_change_though_its_grey_is_the_same(self):
+        from PIL import Image
+        before = Image.new("RGB", (64, 32), (230, 150, 150))         # a pink membrane
+        before.paste((235, 150, 40), (16, 8, 48, 24))                 # an orange molecule of about the same grey
+        after = Image.new("RGB", (64, 32), (230, 150, 150))
+        self.assertGreater(film_faults.copy_diff(before, after), film_faults.COPY_DIFF)
+
+    def test_a_part_never_seen_at_home_in_this_shot_is_not_judged(self):
+        from PIL import Image
+        frame = Image.new("RGB", (640, 360), (40, 90, 120))
+        self.assertEqual(film_faults.copies_left(self.track(frame, frame)[1:]), [])
+        other_shot = self.track(frame, frame)
+        other_shot[1] = other_shot[1][:3] + ("T",)
+        self.assertEqual(film_faults.copies_left(other_shot), [])
+
+    def test_the_recorded_crops(self):
+        from PIL import Image
+        for case in recorded("copies.json")["cases"]:
+            diff = film_faults.copy_diff(Image.open(FIX / case["before"]), Image.open(FIX / case["after"]))
+            if case["copy"]:
+                self.assertLess(diff, film_faults.COPY_DIFF, case["note"])
+            else:
+                self.assertGreater(diff, film_faults.COPY_DIFF, case["note"])
+
+    def test_a_carrier_gone_back_while_the_next_line_points_at_its_drop(self):
+        found = film_faults.carrier_snaps(recorded("carrier_codex_test2_N1.json"))
+        self.assertEqual(len(found), 1)
+        self.assertIn("naav carries the dot", found[0])
+        self.assertIn("Sawaari", found[0])
+        self.assertIn("act go toward", found[0])                     # what the maker can do today
+
+    def test_a_rider_that_goes_on_from_its_drop_is_not(self):
+        # film A of 11.6.3c: PQ lets the electron go; the next line takes the electron on to Cytochrome B6f
+        form = {"shots": [{"id": "P1", "sentences": [
+            {"roman": "a", "moves": [{"what": "e-", "points": [[30, 40], [39.5, 57.5]], "by": "pq", "count": 1}]},
+            {"roman": "b", "moves": [{"what": "e-", "points": [[39.5, 57.5], [66, 58]], "count": 1}],
+             "pins": [{"label": "Cytochrome B6f", "x": 66, "y": 50}]}]}]}
+        self.assertEqual(film_faults.carrier_snaps(form), [])
+
+    def test_a_look_in_another_shot_is_not(self):
+        form = {"shots": [
+            {"id": "A", "sentences": [{"roman": "a", "moves": [{"what": "dot", "points": [[10, 10], [70, 60]],
+                                                                "by": "naav", "count": 1}]}]},
+            {"id": "B", "sentences": [{"roman": "b", "pins": [{"label": "x", "x": 70, "y": 60}]}]}]}
+        self.assertEqual(film_faults.carrier_snaps(form), [])
+
+    def test_the_golden_form_keeps_the_promise(self):
+        self.assertEqual(film_faults.carrier_snaps(json.loads(GOLDEN.read_text(encoding="utf-8"))), [])
+
+
+class TheCountingRule(unittest.TestCase):
+    """Promise 2. Film A of 11.6.3c (job cf3r), line 7, wrote "H₂O → ½O₂ + H⁺" on the screen: found by this check the
+    day it was written (4 December 2026); no one had seen it."""
+
+    def test_the_faulty_line_is_named(self):
+        found = film_faults.equation_faults(recorded("equation_filmA_line7.json"))
+        self.assertEqual(len(found), 1)
+        self.assertIn("H fewer on the right", found[0])
+        self.assertIn("charge +0 on the left, +1 on the right", found[0])
+
+    def test_the_books_equations_balance(self):
+        for text in ("6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂", "CO₂ + H₂O → [CH₂O] + O₂", r"\ce{2H2O -> O2 + 4H+ + 4e-}",
+                     r"\ce{H2O -> 1/2 O2 + 2H+ + 2e-}", r"\ce{NADP+ + H+ + 2e- -> NADPH}", r"\ce{PQ + 2e- + 2H+ -> PQH2}",
+                     "ADP + Pi → ATP", "O + O → O₂", "2H₂A + CO₂ —Light→ 2A + CH₂O + H₂O"):
+            self.assertEqual(film_faults.unbalanced(text), "", text)
+
+    def test_other_subjects_faults_that_no_film_has_shown_yet(self):
+        self.assertIn("O fewer", film_faults.unbalanced("2H₂ + O₂ → H₂O"))                     # chemistry
+        self.assertIn("charge", film_faults.unbalanced("Fe → Fe²⁺ + e⁻"))                      # an ion's charge
+        self.assertIn("Cl", film_faults.unbalanced("Na + Cl₂ → NaCl"))
+        self.assertEqual(film_faults.unbalanced("2Na + Cl₂ → 2NaCl"), "")
+
+    def test_words_and_unknown_names_are_not_judged(self):
+        for text in ("Diffusion = zyada se kam", "Light → chemical energy", "RuBP + CO₂ → 2 PGA"):
+            self.assertEqual(film_faults.unbalanced(text), "", text)
+
+    def test_the_golden_and_the_codex_forms_keep_the_promise(self):
+        self.assertEqual(film_faults.equation_faults(json.loads(GOLDEN.read_text(encoding="utf-8"))), [])
+
+
+class NamesRightAndReadable(unittest.TestCase):
+    """Promise 4. Codex test 1, line 19: the NADPH formula lay on "Plastoquinone"; Codex test 2, lines 37-39: the place
+    name "Inner side" sat on the electron and PQ as they arrived."""
+
+    def test_two_words_that_cover_each_other_are_named(self):
+        words = [["NADPH", 100, 100, 200, 40], ["Plastoquinone", 150, 110, 120, 30], ["Lumen", 600, 400, 80, 24]]
+        self.assertEqual(film_faults.covering_words(words), [("NADPH", "Plastoquinone")])
+
+    def test_words_that_only_touch_or_are_the_same_word_are_not(self):
+        words = [["AB", 0, 0, 100, 20], ["BC", 95, 0, 100, 20], ["CD", 0, 300, 50, 20], ["CD", 5, 302, 50, 20]]
+        self.assertEqual(film_faults.covering_words(words), [])
+
+    def test_a_moving_thing_under_a_word_for_a_second(self):
+        word = ["Lumen", 100, 100, 120, 30]
+        under = [film_faults.hidden_movers([word], [[0, 115, 85, 60, 60]]) for _ in range(12)]   # its middle in the word
+        self.assertEqual(film_faults.hidden_long(under, 0.1), [("Lumen", 1.2)])
+        passing = [film_faults.hidden_movers([word], [[0, 20 + 15 * i, 85, 60, 60]]) for i in range(12)]
+        self.assertEqual(film_faults.hidden_long(passing, 0.1), [])
+
+    def test_a_place_name_on_a_moving_thing(self):
+        words = [["Inner side", 490, 421, 158, 39]]
+        electron = [[14, 520, 360, 120, 120]]                        # its middle third lies on the words
+        steps = [film_faults.place_on_movers(words, electron, []) for _ in range(15)]
+        self.assertEqual(film_faults.hidden_long(steps, 0.1), [("Inner side", 1.5)])
+        moved_pq = [["pq", 1, [480, 400, 400, 140], [380, 300, 400, 140]]]
+        self.assertEqual(film_faults.place_on_movers(words, [], moved_pq), ["Inner side"])
+        # a thing's own name on it is its label, not a place name
+        self.assertEqual(film_faults.place_on_movers([["Plastoquinone", 490, 421, 158, 39]], electron, moved_pq), [])
+        # geography: the name of a sea under a storm that crosses it (no film yet)
+        self.assertEqual(film_faults.place_on_movers([["Arabian Sea", 100, 100, 200, 40]], [[3, 90, 60, 150, 150]], []),
+                         ["Arabian Sea"])
+
+    def test_the_recorded_faulty_lines(self):
+        import film_look
+        bad = recorded("words_codex.json")
+        for case in bad["cases"]:
+            steps = unrolled(case["steps"])
+            if case["check"] == "covering":
+                run, best = 0.0, 0.0
+                for s in steps:
+                    run = run + bad["step_s"] if film_faults.covering_words(s["words"]) else 0.0
+                    best = max(best, run)
+                self.assertGreaterEqual(best, film_look.COVER_S, case["note"])
+            else:
+                runs = [film_faults.place_on_movers(s["words"], s["movers"], s["parts"]) for s in steps]
+                self.assertTrue(film_faults.hidden_long(runs, bad["step_s"]), case["note"])
+
+    def test_the_golden_film_keeps_the_promise(self):
+        import film_look
+        good = recorded("words_golden.json.gz")
+        for n, runs in good["lines"].items():
+            steps = unrolled(runs)
+            covering, best = {}, 0.0
+            for s in steps:
+                now = set(film_faults.covering_words(s["words"]))
+                covering = {k: covering.get(k, 0.0) + good["step_s"] for k in now}
+                best = max([best] + list(covering.values()))
+            self.assertLess(best, film_look.COVER_S, f"golden line {n}: words cover each other")
+            places = [film_faults.place_on_movers(s["words"], s["movers"], s["parts"]) for s in steps]
+            self.assertEqual(film_faults.hidden_long(places, good["step_s"]), [], f"golden line {n}")
+            hidden = [film_faults.hidden_movers(s["words"], s["movers"]) for s in steps]
+            self.assertEqual(film_faults.hidden_long(hidden, good["step_s"]), [], f"golden line {n}")
+
+
+class SaidIsShown(unittest.TestCase):
+    """Promise 5: a line whose form moves something while the screen hardly changes did not show the move."""
+
+    def test_a_line_that_moves_in_the_form_but_not_on_the_screen_is_named(self):
+        form = {"shots": [{"id": "S", "sentences": [
+            {"roman": "a", "acts": [{"part": "boat", "do": "go", "toward": [80, 60]}]},
+            {"roman": "b", "pins": [{"label": "x", "x": 1, "y": 1}]},
+            {"roman": "c", "acts": [{"part": "boat", "do": "glow"}]}]}]}
+        lines = [{"n": 1, "shot": "S", "moving": 0, "still": 4.0}, {"n": 2, "shot": "S", "moving": 0, "still": 5.0},
+                 {"n": 3, "shot": "S", "moving": 0, "still": 5.0}]
+        found = film_faults.moves_unseen(form, lines)
+        self.assertEqual(len(found), 1)                              # a pin line may stand still; a glow is a glow
+        self.assertTrue(found[0].startswith("line 1 (S)"))
+        # the golden's line 35: the ball tries and comes back in 1 s of a 10 s line (10 % of its frames moved)
+        self.assertEqual(film_faults.moves_unseen(form, [{"n": 1, "shot": "S", "moving": 10, "still": 9.5}]), [])
+
+    def test_a_line_that_moves_is_not(self):
+        form = {"shots": [{"id": "S", "sentences": [{"roman": "a", "moves": [{"what": "e-", "points": [[1, 1], [9, 9]]}]}]}]}
+        self.assertEqual(film_faults.moves_unseen(form, [{"n": 1, "shot": "S", "moving": 60, "still": 0.5}]), [])
+
+
+class TheChecksRunWhereFilmsAreMade(unittest.TestCase):
+    def test_film_look_records_what_the_checks_need_and_reports_them(self):
+        import film_look
+        for hook in ("#stage .pin", "g.skformula", "[data-mol]", "a.kind !== 'move'", "querySelector('.pb')", "o >= .5"):
+            self.assertIn(hook, film_look.SEE_JS)
+        self.assertIn("see: (", film_look.STEP_JS)
+        source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
+        for name in ("covering_words", "hidden_movers", "place_on_movers", "hidden_long", "copies_left", "moves_unseen"):
+            self.assertIn(f"film_faults.{name}", source)
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for hook in ("let parts={}", "actors.push({kind:'move'", ".part .pb{position:absolute}", "outer.dataset.mol=name",
+                     "P.el.style.transform"):
+            self.assertIn(hook, player)                                  # what SEE_JS relies on
+
+    def test_film_check_runs_the_form_checks(self):
+        import film_check
+        source = (ROOT / "tools" / "film_check.py").read_text(encoding="utf-8")
+        self.assertIn("film_faults.carrier_snaps(film)", source)
+        self.assertIn("film_faults.equation_faults(film)", source)
+        self.assertTrue(callable(film_check.check))
+
+
+class WhatTheEnginesStillOwe(unittest.TestCase):
+    """The checks name these faults today; the engines of design v2 are to make them impossible. Each test fails until
+    its engine exists (then it passes, and its marker comes off)."""
+
+    @unittest.expectedFailure
+    def test_a_carrier_can_stay_where_it_left_its_rider(self):
+        # world state engine: a thing stays where the story left it unless an act moves it
+        self.assertIn("ac.stay", (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8"))
+
+    @unittest.expectedFailure
+    def test_the_build_checks_the_plate_under_every_moving_part(self):
+        # picture factory: a plate not filled under a part that moves is found when the film is built, not watched
+        self.assertIn("plate_left", (ROOT / "tools" / "film_build.py").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

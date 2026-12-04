@@ -1,7 +1,9 @@
 """BIE's checks on a film form, for the film maker's self-check (Navin, 2 December 2026, 22:47: "yess for the claude film
 step"; `.claude/skills/bie-scene-planner`). Prints BIE's own problems with the form (`studio_film.problems` against the
-heading's question, `dream_problems` for the newer tools), the script's lines the form does not say in order, and the
-shape of the pictures file, and notes the maker decides on (a single trip that will repeat). It only reads; BIE's film
+heading's question, `dream_problems` for the newer tools), the script's lines the form does not say in order, the
+galti-suchi's faults a form already shows (``film_faults.carrier_snaps``: a carrier that goes back while a later line
+points at where it left its rider; ``film_faults.equation_faults``: an equation written on the screen that does not
+balance), and the shape of the pictures file, and notes the maker decides on (a single trip that will repeat). It only reads; BIE's film
 stage still runs its own checks on what is handed over.
 
     python3 tools/film_check.py --film film.json --question question.json [--pictures pictures.json] [--json out.json]
@@ -21,6 +23,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from bie.brain import studio_film  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+import film_faults  # noqa: E402
 
 PICTURE_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 # Navin, 3 December 2026, on the VM film of 11.6.3a: "Yeh sab khilone jaise bane aisa kyu". Its pictures of proteins, a
@@ -148,7 +152,9 @@ def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
     q = dict(question)
     q["chapter_terms"] = frozenset(q.get("chapter_terms") or [])
     out = {"problems": studio_film.problems(film, q), "dream_problems": studio_film.dream_problems(film),
-           "lines": said_in_order(film, question), "showing": showing_problems(film)}
+           "lines": said_in_order(film, question), "showing": showing_problems(film),
+           # the galti-suchi (4 December 2026): promises a form already shows broken
+           "faults": film_faults.carrier_snaps(film) + film_faults.equation_faults(film)}
     if pictures is not None:
         out["pictures"] = picture_problems(pictures, film)
     out["found"] = sum(len(v) for v in out.values() if isinstance(v, list))
