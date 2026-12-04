@@ -27,6 +27,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kebo105](kebo105.md) | Biology 11, Chapter 5, Morphology of Flowering Plants (kebo105) |
 | [kebo106](kebo106.md) | Biology 11, Chapter 6, Anatomy of Flowering Plants (kebo106) |
 | [kebo107](kebo107.md) | Biology 11, Chapter 7, Structural Organisation in Animals (kebo107) |
+| [kebo108](kebo108.md) | Biology 11, Chapter 8, Cell: The Unit of Life (kebo108) |
 | [kech101](kech101.md) | Chemistry 11, Unit 1, Some Basic Concepts of Chemistry (kech101) |
 | [kech102](kech102.md) | Chemistry 11, Unit 2, Structure of Atom (kech102) |
 | [kech103](kech103.md) | Chemistry 11, Unit 3, Classification of Elements and Periodicity in Properties (kech103) |
@@ -35,6 +36,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kech106](kech106.md) | Chemistry 11, Unit 6, Equilibrium (kech106) |
 | [kech201](kech201.md) | Chemistry 11, Unit 7, Redox Reactions (kech201) |
 | [kech202](kech202.md) | Chemistry 11, Unit 8, Organic Chemistry: Some Basic Principles and Techniques (kech202) |
+| [kech203](kech203.md) | Chemistry 11, Unit 9, Hydrocarbons (kech203) |
 | [kegy101](kegy101.md) | Geography 11 (India: Physical Environment), Chapter 1, India — Location (kegy101) |
 | [kegy102](kegy102.md) | Geography 11 (India: Physical Environment), Chapter 2, Structure and Physiography (kegy102) |
 | [kegy103](kegy103.md) | Geography 11 (India: Physical Environment), Chapter 3, Drainage System (kegy103) |
@@ -42,6 +44,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kegy105](kegy105.md) | Geography 11, India: Physical Environment, Chapter 5, Natural Vegetation (kegy105) |
 | [kegy106](kegy106.md) | Geography 11, India: Physical Environment, Chapter 6, Natural Hazards and Disasters (kegy106) |
 | [kegy201](kegy201.md) | Geography 11, Fundamentals of Physical Geography, Chapter 1, Geography as a Discipline (kegy201) |
+| [kegy202](kegy202.md) | Geography 11, Fundamentals of Physical Geography, Chapter 2, The Origin and Evolution of the Earth (kegy202) |
 | [keph101](keph101.md) | Physics 11, Chapter 1, Units and Measurement (keph101) |
 | [keph102](keph102.md) | Physics 11, Chapter 2, Motion in a Straight Line (keph102) |
 | [keph103](keph103.md) | Physics 11, Chapter 3, Motion in a Plane (keph103) |
@@ -50,3 +53,4 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [keph106](keph106.md) | Physics 11, Chapter 6, Systems of Particles and Rotational Motion (keph106) |
 | [keph107](keph107.md) | Physics 11, Chapter 7, Gravitation (keph107) |
 | [keph201](keph201.md) | Physics 11, Chapter 8, Mechanical Properties of Solids (keph201) |
+| [keph202](keph202.md) | Physics 11, Chapter 9, Mechanical Properties of Fluids (keph202) |
