@@ -769,3 +769,13 @@ class WriterCopy(WriterBase):
         with self.assertRaises(codex_vm.JobError):                                   # url belongs to the copy job only
             codex_vm.validate({"job": codex_vm.JOB_SCHEMA, "id": "c9-bad", "section": "studio", "stage": "script",
                                "maker": "claude", "from_run": "https://x/r", "url": codex_vm.COPY_URL + "a"})
+
+
+class SelfCheckS10(unittest.TestCase):
+    def test_the_self_check_lists_the_book_figure_lines(self):
+        now = copy.deepcopy(parts())
+        now[1]["points"][0]["says"].append("Ab Figure 11.5 dekho; uspar likha hai PS I.")
+        result = script_writer_check.check({"parts": now}, chapter(), "11.6")
+        self.assertEqual(len(result["book_figure"]), 1)
+        self.assertEqual(result["book_figure"][0]["why"], ["book figure", "printed label"])
+        self.assertNotIn("Figure 11.5", " ".join(result["problems"]))           # advice, never a problem

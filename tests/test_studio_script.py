@@ -743,7 +743,7 @@ class PadhaiPehle(unittest.TestCase):
         ch = chapter()
         rules = studio_script.messages(ch, studio_script.headings(ch)[1], [], course=ch["course"])[0]["content"]
         for words in ("PADHAI PEHLE", "terms hi kha jaane ka", "no rule of voice, length or repetition is ever a reason",
-                      "A book word is never dropped", "a base the learner has lost", "walked as a story with a finger",
+                      "A book word is never dropped", "a base the learner has lost", "never send the learner to the book's figure",
                       "today's question (aaj ka sawaal, rule A4)", "\"misaal\": the heading's one running picture"):
             self.assertIn(words, rules)
 
@@ -1100,3 +1100,55 @@ class BridgeAndB3(unittest.TestCase):
         self.assertEqual(lines[-1], "Electron ki kami kaun bharta hai, yeh aage hum dekhenge.")
         self.assertNotIn(bridge, lines)
 
+
+
+class BieOwnFigureS10(unittest.TestCase):
+    """Navin, 3 December 2026 (rule S-10): the figure is BIE's own, walked as "is figure"; the script never sends the
+    learner to the book's figure, its printed labels or its colours. The check is advice beside the problems (the run's
+    counts and the writer's self-check), because the locked 11.7.2 still says "Ab Figure 11.8 dekho"."""
+
+    SENT = ("Ab Figure 11.2 dekho; isme chloroplast bana hai.",
+            "Is hisse ki pehli tasveer dhyaan se dekho.",
+            "Khadi line par likha hai: absorption.",
+            "Chitra ke neeche iska naam likha hai: Priestley's experiment.",
+            "Ab ungli curve par rakho aur shuru se chalo.",
+            "Figure 11.5 mein PS II ke neeche likha tha: H₂O.")
+    OWN = ("Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain.",
+           "Yeh 2n hai, kyunki is cell mein chromosome ke do set hain.",
+           "Yeh jhilli thylakoid ki membrane hai, aur iske andar lumen hai.",
+           "Patti hari isliye dikhti hai kyunki hari roshni laut aati hai.")
+
+    def test_lines_that_send_the_learner_to_the_book_are_found(self):
+        part = {"points": [point("p1", "plain", ["i1"], self.SENT)]}
+        found = studio_script.book_figure_lines(part)
+        self.assertEqual([k for _, k, _, _ in found], [1, 2, 3, 4, 5, 6])
+        self.assertIn("book figure", found[0][2])
+        self.assertIn("printed label", found[2][2])
+        self.assertIn("finger on the book", found[4][2])
+
+    def test_the_book_figure_colours_count_only_in_a_figure_walk(self):
+        line = "Yeh naarangi andaakaar daana starch ka hai."
+        self.assertEqual(studio_script.book_figure_lines({"points": [point("p1", "plain", ["i1"], [line])]}), [])
+        found = studio_script.book_figure_lines({"points": [point("p1", "figure", ["i1"], [line])]})
+        self.assertEqual(found[0][2], ["book colour"])
+
+    def test_bies_own_figure_walk_is_left_alone(self):
+        for kind in ("figure", "plain"):
+            self.assertEqual(studio_script.book_figure_lines({"points": [point("p1", kind, ["i1"], self.OWN)]}), [], kind)
+
+    def test_it_is_advice_beside_the_problems_and_counted(self):
+        import gzip
+        path = Path(__file__).resolve().parent / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-c3.json.gz"
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            kept = json.load(f)
+        part = next(p for p in kept["script"]["parts"] if p["section"] == kept["section"])
+        advice = studio_script.book_figure_lines(part)
+        self.assertTrue(any("Figure 11.8" in text for _, _, _, text in advice))     # the locked heading still has them
+        counted = studio_script.counts(kept["chapter_map"], [part])
+        self.assertEqual(counted["book_figure"], len(advice))
+
+    def test_the_writer_is_told_the_rule(self):
+        rules = studio_script.RULES
+        self.assertIn("S-10", rules)
+        self.assertIn("is figure", rules)
+        self.assertNotIn("Wahan 2n likha hai", rules)
