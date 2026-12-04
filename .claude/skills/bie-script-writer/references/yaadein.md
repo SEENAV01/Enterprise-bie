@@ -207,3 +207,12 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   "ungli rakh kar", the book's colours or "uspar likha hai". The self-check lists such lines.
 - The book's misprints are not named to the learner; teach the correct form and leave the slip to the review page.
 
+## 4 December 2026 · Chapter 11, the review applied (jobs fx1-fx3) and Navin's verdict (18:41)
+
+- The taught chat changed 135 named lines in three line jobs and kept 2,690 word for word; BIE's guard put nothing back.
+  Each job's writer named what the list had missed (labels read without "us/is", "ungli chalao", an old line that a fix
+  made wrong elsewhere in the heading); the next list came from that. "Sab ke liye sahi h".
+- A figure walk without the book: "yeh stroma hai", "yeh mod B hai", "Is figure ka naam hai ...", "Chalo, is figure mein
+  ek-ek hissa par chalte hue samajhte hain". A word opened for S-11: "S yaani Svedberg unit ... bacteria ke ribosomes
+  bhi 70S".
+

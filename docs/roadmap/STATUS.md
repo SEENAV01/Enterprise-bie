@@ -55,6 +55,15 @@ now flags any printed word read out in a figure walk and any finger on the book 
 on fx1's script (12 minutes, 79 turns, ₹0; 36 lines changed, none put back), and job fx3 the last 6 (5 figure lines
 the check now finds, and 11.8's "bahar nikal hi nahi paati", which no longer fits a wall that lets "bahut kam" through).
 
+Job fx3 (8 minutes, 23 turns, ₹0): 6 lines changed, none put back; the S-10 check finds no line left (k2: 113; now 0).
+Over the three jobs: 135 lines changed in 16 headings, 2,690 kept word for word, 43 minutes, ₹0. The before/after page
+(artifact `2JyJYr31xnuP2nsbyLMfoX`, every changed line beside the old one, a tap per heading). Navin, 4 December 18:41:
+"Sab ke liye sahi h": the fixes of all 16 headings are passed, and chapter 11's script is the one job fx3 left
+(`blindtest-results:runs/vm-fx3-photosynthesis-ch11-review-brain-studio`). The locked headings keep their lock with the
+new figure lines: `benchmark-11.7.2.json` (7 lines) and `benchmark-11.6.2.json` (10 lines) carry them, and the passed
+fixture `photosynthesis-11.7.2-fx2.json.gz` holds 11.7.2 as he passed it now (the c3 fixture keeps 27 November's). Next
+by his decision on length: one heading's film from this script, then decide.
+
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 
 Navin's yes to design v2 (card, 4 December 13:28: "Haan, shuru karo") opened padav 1 (the fault tests) and padav 2. The

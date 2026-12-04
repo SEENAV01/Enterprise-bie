@@ -26,7 +26,7 @@ over `STATUS.md`, the writer's `navin-ki-baatein.md`, an artifact page and memor
 | B1 | The teacher's way: not a translation of the NCERT line; how a well-read teacher who knows the whole book explains it (start from the known, plain words before the term, a picture, the "kyon") ("bilkul yahi tha") | TAY | Claude's CF₁ example, 25 Nov |
 | S-2 | Padhai pehle: nothing of the book dropped; every line taught and every word known; word count is not the measure; English is kept low only in everyday words, the book's terms stay and are opened | TAY | Navin, 25 Nov |
 | S-3 | The gold standard: Claude's 11.6.3 c2–c3 ("bilkul passed hai meri taraf se"); a rule that sends it back changes, the gold does not | TAY | Navin, 25–26 Nov |
-| S-4 | Benchmarks for a whole heading: 11.7.2 (job c3 fixed in c6) and 11.6.2 (Claude's, fixed in c7); learn the way, never copy, never open while that heading is written | TAY | "Haan, pakka karo", 27 Nov |
+| S-4 | Benchmarks for a whole heading: 11.7.2 (job c3 fixed in c6) and 11.6.2 (Claude's, fixed in c7); learn the way, never copy, never open while that heading is written; since 4 Dec their figure lines walk BIE's own figure (S-10, jobs fx1-fx2; "Sirf figure wali lines badlo, baaki lock rahe", then "Sab ke liye sahi h") | TAY | "Haan, pakka karo", 27 Nov |
 | S-5 | No fixed rules per class or level; one gold sample per level and Navin's verdict on it set the way | TAY | Navin, 26 Nov |
 | S-6 | The writer is the taught chat's locked copy on the VM, not a new session from the skill | TAY | Navin, 26 Nov |
 | S-7 | No per-heading packet, no `--needs` for the writer | TAY | Navin, 27 Nov ("khi usse kuchh negative effect na ho jaaye") |
