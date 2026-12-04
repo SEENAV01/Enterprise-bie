@@ -1579,6 +1579,7 @@ def review_layers(args, client, model, out: Path, summary: dict):
         (out / "student.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
         (out / "STUDENT.md").write_text(studio_student.student_markdown(record, title=title), encoding="utf-8")
         summary.update(score=record["score"]["chapter"], findings=record["score"]["findings"],
+                       code_check=record["score"].get("code_check"), skipped=len(record.get("skipped") or []),
                        headings=record["score"]["headings"])
     else:
         record = studio_student.review(client, model, chapter, script, wanted, course=args.course, max_rounds=rounds,
