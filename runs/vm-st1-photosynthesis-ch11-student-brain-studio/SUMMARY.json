@@ -1,0 +1,256 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "student",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 12,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796890140,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 12,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796890140,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "score": {
+  "right": 131,
+  "partly": 36,
+  "wrong": 4,
+  "missing": 6,
+  "ungraded": 0,
+  "questions": 177,
+  "right_percent": 74
+ },
+ "findings": {
+  "not_taught": 0,
+  "not_found": 6,
+  "script_wrong": 2,
+  "unclear": 2,
+  "incomplete": 36
+ },
+ "headings": {
+  "Opening": {
+   "right": 13,
+   "partly": 2,
+   "wrong": 0,
+   "missing": 1,
+   "ungraded": 0,
+   "questions": 16,
+   "right_percent": 81
+  },
+  "11.1": {
+   "right": 2,
+   "partly": 2,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 4,
+   "right_percent": 50
+  },
+  "11.2": {
+   "right": 8,
+   "partly": 10,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 18,
+   "right_percent": 44
+  },
+  "11.3": {
+   "right": 6,
+   "partly": 1,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 7,
+   "right_percent": 86
+  },
+  "11.4": {
+   "right": 8,
+   "partly": 2,
+   "wrong": 0,
+   "missing": 3,
+   "ungraded": 0,
+   "questions": 13,
+   "right_percent": 62
+  },
+  "11.5": {
+   "right": 2,
+   "partly": 2,
+   "wrong": 1,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 5,
+   "right_percent": 40
+  },
+  "11.6": {
+   "right": 4,
+   "partly": 1,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 5,
+   "right_percent": 80
+  },
+  "11.6.1": {
+   "right": 5,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 5,
+   "right_percent": 100
+  },
+  "11.6.2": {
+   "right": 2,
+   "partly": 3,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 5,
+   "right_percent": 40
+  },
+  "11.6.3": {
+   "right": 10,
+   "partly": 2,
+   "wrong": 1,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 13,
+   "right_percent": 77
+  },
+  "11.7": {
+   "right": 6,
+   "partly": 1,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 7,
+   "right_percent": 86
+  },
+  "11.7.1": {
+   "right": 3,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 3,
+   "right_percent": 100
+  },
+  "11.7.2": {
+   "right": 6,
+   "partly": 3,
+   "wrong": 0,
+   "missing": 2,
+   "ungraded": 0,
+   "questions": 11,
+   "right_percent": 55
+  },
+  "11.8": {
+   "right": 13,
+   "partly": 2,
+   "wrong": 1,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 16,
+   "right_percent": 81
+  },
+  "11.9": {
+   "right": 5,
+   "partly": 4,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 9,
+   "right_percent": 56
+  },
+  "11.10": {
+   "right": 4,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 4,
+   "right_percent": 100
+  },
+  "11.10.1": {
+   "right": 4,
+   "partly": 0,
+   "wrong": 1,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 5,
+   "right_percent": 80
+  },
+  "11.10.2": {
+   "right": 3,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 3,
+   "right_percent": 100
+  },
+  "11.10.3": {
+   "right": 3,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 3,
+   "right_percent": 100
+  },
+  "11.10.4": {
+   "right": 1,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 1,
+   "right_percent": 100
+  },
+  "Recap": {
+   "right": 10,
+   "partly": 1,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 11,
+   "right_percent": 91
+  },
+  "Exercises": {
+   "right": 13,
+   "partly": 0,
+   "wrong": 0,
+   "missing": 0,
+   "ungraded": 0,
+   "questions": 13,
+   "right_percent": 100
+  }
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 486656,
+  "output_tokens": 25636
+ },
+ "model": "gpt-6.1-sol",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 12,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1796890140,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 12,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796890140,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "minutes": 12.4
+}
