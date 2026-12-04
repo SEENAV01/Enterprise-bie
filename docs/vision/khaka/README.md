@@ -34,6 +34,7 @@ not teaching-quality verdicts (those are Navin's). The cross-book summary is in 
 | [kech105](kech105.md) | Chemistry 11, Unit 5, Thermodynamics (kech105) |
 | [kech106](kech106.md) | Chemistry 11, Unit 6, Equilibrium (kech106) |
 | [kech201](kech201.md) | Chemistry 11, Unit 7, Redox Reactions (kech201) |
+| [kech202](kech202.md) | Chemistry 11, Unit 8, Organic Chemistry: Some Basic Principles and Techniques (kech202) |
 | [kegy101](kegy101.md) | Geography 11 (India: Physical Environment), Chapter 1, India — Location (kegy101) |
 | [kegy102](kegy102.md) | Geography 11 (India: Physical Environment), Chapter 2, Structure and Physiography (kegy102) |
 | [kegy103](kegy103.md) | Geography 11 (India: Physical Environment), Chapter 3, Drainage System (kegy103) |
