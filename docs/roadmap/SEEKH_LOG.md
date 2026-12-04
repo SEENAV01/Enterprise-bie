@@ -4063,8 +4063,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   reports such lines in the counts and the self-check, as advice; the verdict job takes verdicts on many headings with
   their exact lines, and a line guard puts back a heading where any other line changed (S-12, Navin: "pdhaane ka andaaj
   ... na badal jaaye").
-- **Measured:** 71 lines in 13 headings of k2's chapter 11 (66 found by the first count, plus a section-picture line,
-  one more printed-label line and 11.9's three table lines); the passed 11.7.2 c3 still has 0 problems; script and job
+- **Measured:** 74 lines in 13 headings of k2's chapter 11 (66 found by the first count, plus a section-picture line,
+  three more printed-label lines and 11.9's three table lines); the passed 11.7.2 c3 still has 0 problems; script and job
   tests pass.
 - **Lesson kept:** a rule changed in NIYAM and the skill is not changed until the writer's own prompt says it too; read
   the prompt text when a rule moves. A fix to a script the owner likes is a line job, checked line by line by code.

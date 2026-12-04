@@ -1112,7 +1112,8 @@ class BieOwnFigureS10(unittest.TestCase):
             "Khadi line par likha hai: absorption.",
             "Chitra ke neeche iska naam likha hai: Priestley's experiment.",
             "Ab ungli curve par rakho aur shuru se chalo.",
-            "Figure 11.5 mein PS II ke neeche likha tha: H₂O.")
+            "Figure 11.5 mein PS II ke neeche likha tha: H₂O.",
+            "Baayein taraf likha hai Photon, aur woh pigment par aata hai.")
     OWN = ("Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain.",
            "Yeh 2n hai, kyunki is cell mein chromosome ke do set hain.",
            "Yeh jhilli thylakoid ki membrane hai, aur iske andar lumen hai.",
@@ -1121,7 +1122,7 @@ class BieOwnFigureS10(unittest.TestCase):
     def test_lines_that_send_the_learner_to_the_book_are_found(self):
         part = {"points": [point("p1", "plain", ["i1"], self.SENT)]}
         found = studio_script.book_figure_lines(part)
-        self.assertEqual([k for _, k, _, _ in found], [1, 2, 3, 4, 5, 6])
+        self.assertEqual([k for _, k, _, _ in found], [1, 2, 3, 4, 5, 6, 7])
         self.assertIn("book figure", found[0][2])
         self.assertIn("printed label", found[2][2])
         self.assertIn("finger on the book", found[4][2])

@@ -236,7 +236,8 @@ BOOK_FIGURE = re.compile(r"(?i)\b(?:fig(?:ure)?\.?\s*\d+(?:\.\d+)*\s*[a-z]?\b|ta
                          r"|\b(?:hisse|page|panne|chapter|adhyay)\s+k[ie]\s+(?:pehli|doosri|dusri|teesri|agli|pichhli|upar\s+wali|"
                          r"neeche\s+wali)\s+(?:tasveer|chitra|figure)")
 PRINTED_LABEL = re.compile(r"(?i)\b(?:us|is|iske|uske|jis|un|in|chitra\s+ke|figure\s+ke|table\s+ke)\s*(?:par|pe|neeche|upar|mein|"
-                           r"ke\s+neeche|ke\s+upar)\s+(?:\w+\s+){0,2}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:")
+                           r"ke\s+neeche|ke\s+upar)\s+(?:\w+\s+){0,2}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:"
+                           r"|\b(?:paas|taraf|kinare)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b")
 FINGER = re.compile(r"(?i)\bungli\s+(?:rakh|rakho|rakhkar|rakh\s+kar|aage|neeche|upar|le\s+chalo|ghumao|curve)")
 FIGURE_COLOUR = re.compile(r"(?i)\b(?:gulabi|peel[aie]|har[aie]|laal|neel[aie]|naarangi|narangi|bhoor[aie]|kaal[aie]|baingani|"
                            r"safed)(?:[\s,-]+\w+){0,2}?[\s,-]+(?:rang|teer|tir|gola|gole|daana|dabba|box|oval|rekha|bindu|"

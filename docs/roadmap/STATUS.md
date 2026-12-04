@@ -24,7 +24,7 @@ potential"), and eight unclear lines (a wrong reason for the name "light reactio
 electron excitation, an invented line of history in 11.7.1, an "impervious" wall said as fully closed, the book's
 "[bio]" bracket, a line about Calvin's real photo, and the book's misprints named in the recap). The film would run
 about 5¾ hours at 180 words a minute; four headings are over 22 minutes. The biggest finding: k2 was written before S-10,
-and 71 lines in 13 headings send the learner to the book's figure or table. Review page for Navin's verdicts (5 decisions, 11
+and 74 lines in 13 headings send the learner to the book's figure or table. Review page for Navin's verdicts (5 decisions, 11
 fixes, taps kept in the page's database): artifact `5WmjSQyFFTwyuAJmq4heKH`; the review in the project
 (`claude/review-ch11-2a.md`).
 
