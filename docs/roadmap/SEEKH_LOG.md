@@ -4069,3 +4069,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a rule changed in NIYAM and the skill is not changed until the writer's own prompt says it too; read
   the prompt text when a rule moves. A fix to a script the owner likes is a line job, checked line by line by code.
 
+## Entry · job fx1: Navin's verdicts applied line by line (4 December 2026)
+
+- **Taught:** the taught chat changed only the named lines and kept the voice (93 lines changed, 2,732 kept word for
+  word, nothing put back), and it named on its own what BIE's list had missed: figure lines that read the book's labels
+  without "us/is" ("rekha par likha hai ...", "wahan likha hai D"), fingers that "chalao" or "se pakdo", and two old lines
+  that its fixes made inconsistent. A list of lines is only as good as the check that makes it.
+- **Changed in BIE (IMPLEMENTED):** in a figure walk any printed word read out counts as S-10, and any finger on the book
+  does (`studio_script.book_figure_lines`).
+- **Measured:** fx1 22 minutes, 190 turns, 32 M input tokens (nearly all cache), 0.08 M output, ₹0. The widened check:
+  113 lines in k2; 34 after fx1 and 5 after fx2, each time the lines the writer named.
+- **Lesson kept:** after a line job, search the new script for lines that still say what a fix took away (the old word
+  elsewhere in the heading), and give them to the same writer.
+

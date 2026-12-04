@@ -236,9 +236,14 @@ BOOK_FIGURE = re.compile(r"(?i)\b(?:fig(?:ure)?\.?\s*\d+(?:\.\d+)*\s*[a-z]?\b|ta
                          r"|\b(?:hisse|page|panne|chapter|adhyay)\s+k[ie]\s+(?:pehli|doosri|dusri|teesri|agli|pichhli|upar\s+wali|"
                          r"neeche\s+wali)\s+(?:tasveer|chitra|figure)")
 PRINTED_LABEL = re.compile(r"(?i)\b(?:us|is|iske|uske|jis|un|in|chitra\s+ke|figure\s+ke|table\s+ke)\s*(?:par|pe|neeche|upar|mein|"
-                           r"ke\s+neeche|ke\s+upar)\s+(?:\w+\s+){0,2}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:"
-                           r"|\b(?:paas|taraf|kinare)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b")
-FINGER = re.compile(r"(?i)\bungli\s+(?:rakh|rakho|rakhkar|rakh\s+kar|aage|neeche|upar|le\s+chalo|ghumao|curve)")
+                           r"ke\s+neeche|ke\s+upar)\s+(?:\S+\s+){0,6}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:"
+                           r"|\b(?:paas|taraf|kinare)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
+                           r"|\bfigure\s+mein\s+(?:\S+\s+){0,4}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
+                           r"|\b(?:khaane|column|row|dabbe|rekha)\s+(?:ke\s+)?(?:par|mein|upar|neeche)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
+                           r"|\bpar\s+(?:aap\s+)?padh(?:oge|enge|ogi)\b")
+FINGER = re.compile(r"(?i)\bungli\s+(?:se\s+)?(?:rakh|rakho|rakhkar|rakh\s+kar|aage|neeche|upar|le\s+chal|ghuma|curve|chala|paka?d|phira)")
+# in a figure walk any printed word read out is the book's label ("rekha par likha hai Stromal lamella", "neeche likha hai D")
+WRITTEN = re.compile(r"(?i)\blikh(?:a|i|e)\s+(?:hai|hain|tha|thi|the|hua|hui|hue)\b|\blikhe\s+hain\b")
 FIGURE_COLOUR = re.compile(r"(?i)\b(?:gulabi|peel[aie]|har[aie]|laal|neel[aie]|naarangi|narangi|bhoor[aie]|kaal[aie]|baingani|"
                            r"safed)(?:[\s,-]+\w+){0,2}?[\s,-]+(?:rang|teer|tir|gola|gole|daana|dabba|box|oval|rekha|bindu|"
                            r"boond|patti|line|curve|zigzag)\b")
@@ -1227,7 +1232,9 @@ def book_figure_lines(part: dict) -> list:
                 why.append("book figure")
             if PRINTED_LABEL.search(text):
                 why.append("printed label")
-            if FINGER.search(text) and (walk or why or re.search(r"(?i)figure|graph|chitra|tasveer|diagram|curve|table|column", text)):
+            if walk and "printed label" not in why and WRITTEN.search(text):
+                why.append("printed label")
+            if FINGER.search(text):
                 why.append("finger on the book")
             if walk and FIGURE_COLOUR.search(text):
                 why.append("book colour")
