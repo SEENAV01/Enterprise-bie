@@ -116,9 +116,9 @@ Each chapter is read fully, and one khaka per chapter holds:
 - tools and BIE status;
 - line kinds.
 
-The khakas are in `docs/vision/khaka/` (PR #303, merged as `29dbfc37`, and the next docs PR). The cross-book summary is
-in the project doc `claude/naye-vishay.md`. Done: 36 chapters (Physics 1–9, Chemistry 1–9, Geography Part I 1–6 and
-Part II 1–3, Biology 1–9). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
+The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306 and `khaka-deep-read-5`). The cross-book summary is
+in the project doc `claude/naye-vishay.md`. Done: 40 chapters (Physics 1–11, Chemistry 1–9, Geography Part I 1–6 and
+Part II 1–4, Biology 1–10). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
 ran in the old local checkout of `main` instead, and pushed its stale staged changes (85 files, mostly deletions) to
 branch `khaka-deep-read-3` as PR #305. The PR was closed at once, unmerged; the local commit was undone. The branch
 could not be deleted through this session's git proxy; it is harmless unless merged, and Navin may delete it on
@@ -130,6 +130,9 @@ committing. The reading has shown that BIE needs, before any script:
 - answer-key recomputation (six disagreements in Physics 8);
 - a cross-reference check (renumbering leftovers in every Part 2 chapter);
 - a cross-chapter claims store (frog circulation; the E° sign against Biology 11's "greater redox potential").
+- a formula register (Physics 11 prints Eqs. 11.5–11.11 without their Δ, and "ln" as "In");
+- maps drawn from data (Geography Part II, Chapter 4: deep earthquakes along the Himalaya and a spreading ridge east
+  of Australia are errors that a catalogue and a plate-boundary dataset would not make).
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 
