@@ -24,7 +24,10 @@ found 5 problems (Cytochrome B6f outside the frame on lines 23-25, labels under 
 size limit, the pump-must-carry rule, a move size). Line by line against film A (frames from film_look, side by side):
 better on 22-24 (the whole thylakoid sac in view) and on 40 (the boat crosses with no copy left behind); worse on 41
 (the boat back at the jetty, "sawaari" named on the far bank, not on the passenger), 37-39 ("Inner side" written on
-the moving molecules) and 44 (the pipe's top out of frame, water slanting out of the pump). Navin's verdict pending.
+the moving molecules) and 44 (the pipe's top out of frame, water slanting out of the pump). Navin, 4 December 07:58:
+"Test 2 test 1 se too achha hi hai magar peffect wali baat nhi hai ... scene plan sahi mile aur bade wala test design
+achhe se ho jaaye to codex bhi ek achha film maker ban sakta hai"; his aim: any brain on any VM or API reaches the same
+level from what BIE gives it at the start. Which work Codex takes is decided after the design's engines.
 
 BIE fault found in the records: film A's form is 74,483 characters and BIE served 60,000 of a file; Codex asked twice in
 words for the rest (place turns 3 and 8) and was given the first 60,000 again, so it never read the end of the form it
