@@ -99,12 +99,32 @@ First runs (4 December, PR #301 merged as `3ef5c878`; VM jobs on the ChatGPT pla
   classes, and taps for his decisions: whether BIE fixes the 21 errors and 42 loose lines, the book-against-science
   lines, and the two errors in the locked headings.
 
-Seekh from st1 (branch `padav2a-triage`, IMPLEMENTED, offline tests): a question that cannot stand without the book page
+Seekh from st1 (PR #302, merged as `1fcb9cb0` on green CI; IMPLEMENTED, offline tests; its live effect waits for the next student run): a question that cannot stand without the book page
 is not asked (`studio_student.context_free`, listed under `skipped`); for each gap code looks for the missing part's
 terms among the lines the student read (`in_script`: the heading's points, rare terms weigh more, English terms also by
 the script's Hinglish words), "in_script" or "not_found_by_code" (look at it) or "unknown"; STUDENT.md and SUMMARY count
 them; the student is told to answer every part of a question. Measured on st1's saved answers: 35 of 46 gaps
 in_script, the same gaps searched in another random heading 4 of 46; 5 of 177 questions skipped.
+
+## Deep read of the Class 11 books (Navin, 4 December 2026, 21:59–22:12; alongside the designed work)
+
+Each chapter is read fully, and one khaka per chapter holds:
+- the golden film per section;
+- numbers recomputed in Python;
+- book errors and reading losses;
+- predicted faults and their checks;
+- tools and BIE status;
+- line kinds.
+
+The khakas are in `docs/vision/khaka/` (PR #303, merged as `29dbfc37`, and the next docs PR). The cross-book summary is
+in the project doc `claude/naye-vishay.md`. Done: 34 chapters (Physics 1–9, Chemistry 1–9, Geography Part I 1–6 and
+Part II 1–2, Biology 1–8). The reading has shown that BIE needs, before any script:
+- a page word-count guard with OCR (Gravitation and Organic Chemistry are mostly outlined text);
+- a font-map damage detector (Chemistry 7 and 9 lose letters and the digit 4);
+- an equation balance checker (it found two unbalanced equations printed in Chemistry 7);
+- answer-key recomputation (six disagreements in Physics 8);
+- a cross-reference check (renumbering leftovers in every Part 2 chapter);
+- a cross-chapter claims store (frog circulation; the E° sign against Biology 11's "greater redox potential").
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 
