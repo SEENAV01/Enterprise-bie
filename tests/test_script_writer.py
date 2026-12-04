@@ -161,6 +161,9 @@ if task.startswith("Teen chhote jawab do"):                     # the copy's tes
                       "result": "(1) 11.6.3 ka c2-c3; Navin: bilkul passed (2) B8: film script ki lines hubahu (3) Navin ki",
                       "usage": {"input_tokens": 10, "cache_read_input_tokens": int(os.environ.get("FAKE_COPY_TOKENS", "300000"))}}))
     sys.exit(0)
+if task.startswith("BIE's line guard found"):                   # the restore turn: this fake changes nothing
+    print(json.dumps({"type": "result", "is_error": False, "result": "11.6: put back", "session_id": "s1", "usage": {}}))
+    sys.exit(0)
 work = re.search(r"(\S+)/script\.json(?: in place| \(you wrote)", task).group(1)
 chapter_heading = re.search(r"this copy writes heading (.+?) only", task)
 if chapter_heading:                                              # a chapter job: one heading per call
@@ -400,6 +403,10 @@ class VmClaude(WriterBase):
         summary = self.vm_claude.script(self.args(verdicts=verdicts), binary=str(self.fake))
         self.assertEqual(summary["put_back"], ["11.6"])
         self.assertEqual(summary["guard"]["11.6"]["strayed"], [lost])
+        restore = self.call()                                       # one more turn of the same writer, to put it back
+        self.assertEqual(restore["args"][restore["args"].index("--resume") + 1], "s1")
+        self.assertNotIn("--fork-session", restore["args"])
+        self.assertIn("- " + lost, restore["args"][restore["args"].index("-p") + 1])
         script = json.loads((Path(self.folder.name) / "out" / "script.json").read_text(encoding="utf-8"))
         self.assertEqual(next(p for p in script["parts"] if p["section"] == "11.6"), parts()[1])
 

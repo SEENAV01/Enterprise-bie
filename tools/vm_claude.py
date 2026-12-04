@@ -120,6 +120,14 @@ any line that is not listed changed is put back as it was, unfixed. The chapter 
 teaching plan's ideas are in {work}/naksha.json when that file exists.
 """
 GROW = 3                            # lines a named line may become when its fix needs them (S-12)
+# One more turn of the same writer when the guard finds lines it was not asked to change: it puts them back and keeps
+# its fixes; a heading that still fails is put back whole.
+RESTORE = """BIE's line guard found lines you were not asked to change in {work}/script.json. Put each one back word for word, in
+its place, and keep your fixes of the listed lines:
+
+{items}
+
+Change nothing else. Reply with one line per heading."""
 
 TASK = """Use the bie-script-writer skill: read .claude/skills/bie-script-writer/SKILL.md and the files it names before you
 write. Course: {course}. Language: {language}.
@@ -498,6 +506,18 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
                        writer_reply=str(result.get("result") or "")[-1500:], notional_usd=result.get("total_cost_usd"))
         written = json.loads((work / "script.json").read_text(encoding="utf-8"))
         if verdicts:
+            stray = strays(so_far, written, verdicts)
+            if stray and result.get("session_id"):
+                again = command(RESTORE.format(work=work, items=stray), work, binary=binary,
+                                base=str(result["session_id"]), model=model, env=env, fork=False)
+                try:
+                    more = call_writer(again, env, run)
+                    summary["restore_turn"] = {"usage": usage_of(more), "reply": str(more.get("result") or "")[-600:]}
+                    written = json.loads((work / "script.json").read_text(encoding="utf-8"))
+                except Limit as stop:
+                    summary["restore_turn"] = {"error": "the plan's limit: " + stop.text}
+                except Exception as exc:                # the guard below still puts back what stays wrong
+                    summary["restore_turn"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
             written, summary["guard"], summary["put_back"] = guarded(so_far, written, verdicts)
             (work / "script.json").write_text(studio_script.dump(written), encoding="utf-8")
         rounds, problems = bie_checks(written.get("parts") or [], chapter, wanted)
@@ -553,6 +573,27 @@ def read_verdicts(text: str, chapter: dict, so_far: dict) -> dict:
             raise SystemExit(f"verdicts: {key!r} needs its verdict and the lines it is about")
         out[found[0]] = {"verdict": item["verdict"], "lines": [x.strip() for x in item["lines"]]}
     return out
+
+
+def strays(before: dict, written: dict, verdicts: dict) -> str:
+    """What the guard would put back, as the writer's next task: per heading, the lines not named that changed or went."""
+    old = {p.get("section"): p for p in before.get("parts") or []}
+    new = {p.get("section"): p for p in written.get("parts") or []}
+    out = []
+    for number, part in old.items():
+        now = new.get(number)
+        if number in verdicts and now is not None:
+            check = guard(part, now, verdicts[number]["lines"])
+            if not check["ok"]:
+                why = [f"- {line}" for line in check["strayed"]]
+                if check["moved"]:
+                    why.append("- (lines you kept are out of their order: put them back in their order)")
+                if check["too_many_added"]:
+                    why.append(f"- (you added {len(check['added'])} lines: at most {GROW} for each listed line)")
+                out.append(f"### Heading {name_of(number)}\n" + "\n".join(why))
+        elif now is not None and now != part:
+            out.append(f"### Heading {name_of(number)}\n- (this heading had no verdict: put it back exactly as it was)")
+    return "\n\n".join(out)
 
 
 def guarded(before: dict, written: dict, verdicts: dict) -> tuple:
