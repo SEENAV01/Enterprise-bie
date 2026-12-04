@@ -45,23 +45,11 @@ DEFAULT_TIMEOUT = 1800.0
 SUFFIX = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp"}
 ANSWER_RULES = ("Answer from this message and the attached images only. Do not run commands, read or write files, "
                 "or browse. Reply with one JSON object that matches the required schema, nothing else.")
-# A call without a schema asks for plain text (the script's step 1): its prompt must not end on the JSON line above.
-# The fresh-Claude test of 26 November 2026 found every step-1 prompt ending on it, under LEAN_INSTRUCTIONS_TEXT; job
-# s12's 11.6.3 then sent its lesson as JSON, and only PR #222 could read it.
-ANSWER_RULES_TEXT = ("Answer from this message and the attached images only. Do not run commands, read or write files, "
-                     "or browse. Reply with exactly what the task asks for, in the form it gives (plain text when it asks "
-                     "for text), nothing else.")
 LEAN_INSTRUCTIONS = ("You are the model engine behind BIE (Book Intelligence Engine), run by BIE through Codex with no "
                      "person watching. Each message holds BIE's instructions, one task, sometimes your earlier answer "
                      "with findings to fix, and the attached page images. Work only from that message and the images: "
                      "no commands, files, browsing, questions or other agents. Take the time the task needs, then reply "
                      "with exactly one JSON object that matches the output schema, and nothing else.")
-# A call without an output schema asks for plain text (BIE's script, step 1: the lesson as the teacher speaks it, 26
-# November 2026): the JSON-only line above made Codex answer that step with JSON too, so the step never ran (job s10).
-LEAN_INSTRUCTIONS_TEXT = LEAN_INSTRUCTIONS.replace(
-    "reply with exactly one JSON object that matches the output schema, and nothing else.",
-    "reply with exactly what the task asks for, in the form it gives (plain text when it asks for text), and nothing "
-    "else.")
 # Codex 0.162.1 (pinned in deployment/codex-vm/setup.sh). A request captured offline against a local stand-in server
 # carried about 12,200 tokens of Codex's own instructions, tools and agent texts (o200k tokenizer); with these settings
 # about 3,800 remain (the few Codex always sends). Every name was checked against that version: an unknown setting or
@@ -113,9 +101,8 @@ def classify(text: str) -> str:
     return "provider_unavailable"
 
 
-def build_prompt(messages, plain: bool = False) -> tuple[str, list]:
-    """(prompt text, [image parts in order]) for one Codex run; tags keep instructions, task and remakes apart. ``plain``:
-    the call has no output schema, so the closing rule asks for the task's own form (plain text), not JSON."""
+def build_prompt(messages) -> tuple[str, list]:
+    """(prompt text, [image parts in order]) for one Codex run; tags keep instructions, task and remakes apart."""
     system, conversation = split_messages(messages, provider="codex")
     blocks, images = [], []
     if system:
@@ -135,7 +122,7 @@ def build_prompt(messages, plain: bool = False) -> tuple[str, list]:
             blocks.append("<bie-findings>\n" + text + "\n</bie-findings>")
     if images:
         blocks.append(f"<bie-images>{len(images)} image(s) are attached in the order the task mentions them.</bie-images>")
-    blocks.append(ANSWER_RULES_TEXT if plain else ANSWER_RULES)
+    blocks.append(ANSWER_RULES)
     return "\n\n".join(blocks), images
 
 
@@ -262,7 +249,7 @@ class CodexExecClient:
         return self.chat(model=model, messages=messages, schema=schema)
 
     def chat(self, *, model, messages, schema=None):
-        prompt, images = build_prompt(messages, plain=schema is None)
+        prompt, images = build_prompt(messages)
         strict = schema is not None and strict_ready(schema)
         if schema is not None and not strict:
             # The schema is free-form, so it cannot go to the provider (strict mode would 400 the whole request);
@@ -279,7 +266,7 @@ class CodexExecClient:
                 cmd += ["-c", f'model_reasoning_effort="{self.reasoning_effort}"']
             if self.lean:
                 instructions = folder / "instructions.md"
-                instructions.write_text(LEAN_INSTRUCTIONS if schema is not None else LEAN_INSTRUCTIONS_TEXT, encoding="utf-8")
+                instructions.write_text(LEAN_INSTRUCTIONS, encoding="utf-8")
                 cmd += ["--strict-config", "-c", f"model_instructions_file={json.dumps(str(instructions))}"]
                 for setting in LEAN_SETTINGS:
                     cmd += ["-c", setting]
@@ -322,12 +309,10 @@ class CodexExecClient:
     def home(self) -> Path:
         return Path(self.codex_home or os.environ.get("CODEX_HOME") or Path.home() / ".codex")
 
-    def generate_image(self, prompt: str, out: Path, *, model: str | None = None, reference: Path | None = None) -> dict:
+    def generate_image(self, prompt: str, out: Path, *, model: str | None = None) -> dict:
         """One picture from Codex's built-in ``image_gen`` tool through the ChatGPT plan, saved to ``out`` (its suffix
         follows the image's format). Returns where Codex put it, the seconds, the usage and the event types seen. The run
-        is read-only and starts in an empty folder; only the image tool is on. ``reference``: a picture attached to the
-        call, so the new one is an edit of it (a state of the same picture: job g1, 1 December 2026, drew a football's
-        next state as a rugby ball in another place)."""
+        is read-only and starts in an empty folder; only the image tool is on."""
         images_dir = self.home() / "generated_images"
         before = {p: p.stat().st_mtime for p in images_dir.rglob("*") if p.is_file()} if images_dir.exists() else {}
         with tempfile.TemporaryDirectory(prefix="bie-codex-image-") as folder:
@@ -344,15 +329,10 @@ class CodexExecClient:
                 cmd += ["-c", setting]
             for feature in IMAGE_FEATURES_OFF:
                 cmd += ["--disable", feature]
-            if reference is not None and Path(reference).is_file():
-                cmd += ["--image", str(reference)]
             cmd += ["--", "-"]
             started = self._clock()
             try:
-                edit = (" Edit the attached picture: keep it the same picture (the same objects, the same place, framing, "
-                        "light and colours) and change only what this description says." if reference is not None
-                        and Path(reference).is_file() else "")
-                message = f"{IMAGE_SKILL}{edit} <bie-image-prompt>\n{prompt}\n</bie-image-prompt>"
+                message = f"{IMAGE_SKILL} <bie-image-prompt>\n{prompt}\n</bie-image-prompt>"
                 done = self._run(cmd, input=message, capture_output=True,
                                  text=True, timeout=self.timeout, env=self.child_env())
             except FileNotFoundError:

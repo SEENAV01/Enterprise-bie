@@ -10,7 +10,6 @@
 .stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#081014}
 .world{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity}
 .world img{width:100%;height:100%;object-fit:cover;display:block}
-.world img.stepimg{position:absolute;inset:0;opacity:0;transition:opacity .5s}
 .world .svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f7f4ec}
 .world .svg svg{width:100%;height:100%}
 .svg .lit{filter:drop-shadow(0 0 6px #e8a93a)}
@@ -26,14 +25,6 @@
 .spot{position:absolute;inset:0;pointer-events:none;opacity:0}
 .pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.62rem,1.3vw,.9rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
 .pin.new{background:var(--gold);color:#17140a;border-color:var(--gold)}
-/* G2 (Navin, 29 November 2026): after its line a structure's name stays as small white letters right on the structure, in
-   its short form, with no box, line or ring ("khali gola rakhne ka bhi koi fayda nahi") */
-.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.6rem,1.15vw,.86rem);
-  text-shadow:0 0 3px rgba(5,14,18,.95),0 0 7px rgba(5,14,18,.85),0 0 12px rgba(5,14,18,.6);animation:none}
-.lead.oldl,.dot.oldd{opacity:0!important}
-/* a word card (Navin, 1 December 2026: words stuck on empty places stayed on the picture): no ring or line, near the
-   top, gone with its line */
-.pin.word{background:rgba(10,22,26,.88);border:1px solid var(--gold);color:#ffe7ad;font-size:clamp(.74rem,1.6vw,1.1rem);padding:4px 13px;border-radius:8px}
 .pin.math{font-size:clamp(.8rem,2.2vw,1.35rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
 .dot{fill:none;stroke:var(--gold);stroke-width:.35}.lead{stroke:rgba(255,248,225,.9);stroke-width:.18}
 .ar{fill:none;stroke:var(--gold);stroke-width:.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s ease-out forwards}
@@ -54,13 +45,6 @@
 @keyframes inn{from{opacity:0}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes rain{to{background-position:-14px 60px}}
 @keyframes rise{0%{transform:translateY(40%);opacity:0}25%{opacity:.95}100%{transform:translateY(-110%);opacity:0}}
 @keyframes glow{50%{transform:scale(1.3)}}
-/* E2: spreading and a rising level as events (Navin, 28 November 2026, demo c2 the lake rising) */
-.spread{position:absolute;pointer-events:none}.spread::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,70,.42),rgba(255,176,70,0));animation:spreadfog 3.4s ease-out both}
-.spread i{position:absolute;left:50%;top:50%;width:.8vw;height:.8vw;margin:-.4vw;border-radius:50%;background:#ffc861;box-shadow:0 0 0 1px rgba(60,30,0,.35),0 0 .6vw #ffb84d;animation:spreadout 3.4s cubic-bezier(.2,.7,.3,1) both}
-@keyframes spreadout{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--dx),var(--dy));opacity:.55}}
-@keyframes spreadfog{from{transform:scale(.1);opacity:0}30%{opacity:1}to{transform:scale(1);opacity:.8}}
-.level{position:absolute;overflow:hidden;pointer-events:none}.level i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(to top,rgba(60,140,200,.55),rgba(120,190,235,.35));border-top:2px solid rgba(220,240,255,.8);animation:levelup 3.6s ease-in-out forwards}
-@keyframes levelup{to{height:100%}}
 .spin{position:absolute;aspect-ratio:1;border-radius:50%;border:.25vw dashed rgba(255,226,160,.85);transform:translate(-50%,-50%);animation:inn .6s both}
 .spin i{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite}.spin i::after{content:'';position:absolute;top:-6%;left:44%;width:12%;height:12%;border-radius:50%;background:#ffe9a8;box-shadow:0 0 10px #ffd27a}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -69,77 +53,15 @@
    where it was in the picture, over a plate where the picture is filled in under it, so it can turn, open, close, slide */
 .part{position:absolute;inset:0;pointer-events:none;will-change:transform,opacity}
 .part .pb{position:absolute}.part .pb img{width:100%;height:100%;display:block}
-.part .pb.mouth{pointer-events:none}
 .part .sheen{position:absolute;inset:0;overflow:hidden;mix-blend-mode:overlay;-webkit-mask-size:100% 100%;mask-size:100% 100%;opacity:0;transition:opacity .4s}
 .part .sheen i{position:absolute;top:0;bottom:0;left:0;width:200%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0,rgba(255,255,255,.5) 3%,rgba(0,0,0,.45) 6%)}
-.part.p-spin .sheen{opacity:1}.part.p-spin .sheen i{animation:roll .45s linear infinite}
-/* a wheel that faces the camera turns for real; a rod seen from the side rolls its sheen (Navin, 24 November 2026, on the
-   remade 11.6.3b: "photorealistic hisse abhi bhi nahi hilte": the turbine's sheen rolled, its wheel never turned) */
-.part.p-wheel .pb{animation:spin 2.2s linear infinite}.part.p-wheel .sheen{opacity:0}
-/* a part seen from the side (a turbine runner, a stalk) turns about its upright line: BIE drew its turn as a strip of frames
-   (bie/brain/part_spin.py) and the strip runs while it spins; on r2 of 11.6.3b (24 November 2026) the turbine's blades
-   had not moved by a pixel */
-.part .roll{position:absolute;inset:0;overflow:hidden;opacity:0}.part .pb .roll img{position:absolute;left:0;top:0;height:100%;max-width:none;animation-play-state:paused}
-/* E2: a part that opens or closes bends its own pixels; its frames (closed, rest, open) replace the stiff cut */
-.part .bend{position:absolute;overflow:hidden}.part .bend img{position:absolute;left:0;top:0;height:100%;max-width:none}
-.part.p-bend .pb>img{opacity:0}
-.part.p-roll .roll{opacity:1}.part.p-roll .roll img{animation-play-state:running}.part.p-roll .pb>img,.part.p-roll .sheen{opacity:0}
-@keyframes rollframes{to{transform:translateX(-100%)}}
-.part.p-glow .pb,.part.p-glow .bend{filter:brightness(1.3) drop-shadow(0 0 .8vw rgba(255,220,140,.95))}
+.part.p-spin .sheen{opacity:1}.part.p-spin .sheen i{animation:roll .7s linear infinite}
+.part.p-glow .pb{filter:brightness(1.3) drop-shadow(0 0 .8vw rgba(255,220,140,.95))}
 @keyframes roll{to{transform:translateX(-3%)}}
 .rider{position:absolute;width:2.2%;aspect-ratio:1;margin:-1.1% 0 0 -1.1%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe9f1 55%,#8aa3b5);box-shadow:0 0 6px rgba(255,255,255,.8);color:#33475a;font:800 clamp(7px,1vw,12px)/1 system-ui;display:flex;align-items:center;justify-content:center;opacity:0}
 .pring{fill:none;stroke:#ff8a5c;stroke-width:.4}
 .bond{position:absolute;width:7%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle,rgba(255,246,200,.95) 0,rgba(255,200,90,.6) 35%,transparent 70%);pointer-events:none}
 .world.ghost{pointer-events:none}
-/* Navin, 24 November 2026, on r3 of 11.6.3b: a living world (the cutaway redrawn in thin columns lifted by a slow wave),
-   the question on the screen with a "?" at the part it asks about, and the path of places the camera has gone inside */
-.world canvas.alive{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.qcard{position:absolute;left:50%;top:3.5%;transform:translateX(-50%);max-width:84%;width:max-content;display:flex;gap:.6em;align-items:center;background:rgba(8,26,33,.92);color:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:.45em .9em;font-weight:650;font-size:clamp(.7rem,1.55vw,1.05rem);line-height:1.3;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:qin .5s both;pointer-events:none;transition:opacity .6s,transform .6s}
-.qcard b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#17140a;display:grid;place-items:center;font-weight:800}
-.qcard.gone{animation:qout .55s both}
-/* H3: a question the learner thinks about first waits three seconds; a small clock runs out beside it */
-.qclock{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:conic-gradient(var(--gold) var(--a,0deg),rgba(255,255,255,.18) 0);
-  -webkit-mask:radial-gradient(circle,transparent 45%,#000 47%);mask:radial-gradient(circle,transparent 45%,#000 47%)}
-@keyframes qout{to{opacity:0;transform:translate(-50%,-14px)}}
-@keyframes qin{from{opacity:0;transform:translate(-50%,-12px)}}
-.qmark{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3.4vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(232,185,72,.95);color:#17140a;font-weight:900;font-size:clamp(.8rem,1.9vw,1.3rem);animation:qpulse 1.3s ease-out infinite,inn .4s both;pointer-events:none}
-@keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(232,185,72,.75)}70%{box-shadow:0 0 0 14px rgba(232,185,72,0)}100%{box-shadow:0 0 0 0 rgba(232,185,72,0)}}
-/* the real time of a process shown slower or faster than it is (N8, 29 November 2026): a small corner mark */
-.when{position:absolute;right:1.6%;top:3%;padding:.3em .75em;border-radius:8px;background:rgba(8,26,33,.78);color:#ffe2a8;font-size:clamp(.56rem,1.05vw,.8rem);font-weight:600;opacity:0;transition:opacity .45s;pointer-events:none;max-width:40%}
-.when.on{opacity:1}
-/* N6: two things compared on one split picture; N5: the book's figure, drawn by BIE, in a panel (29 November 2026) */
-.world .split{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid rgba(255,236,190,.85);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
-.world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
-.tbl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
-.tbl b{color:#ffd27a}
-/* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
-.came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
-.came.on{opacity:1}
-/* N8 for history and economics: a thin band of the film's years, a mark on the year the line says */
-.years{position:absolute;left:34%;right:4%;bottom:4.5%;height:1.2em;color:#ffe2a8;font-size:clamp(.5rem,.9vw,.72rem);font-weight:600;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}
-.years::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,226,168,.6);box-shadow:0 1px 3px rgba(0,0,0,.6)}
-.years .a,.years .b{position:absolute;top:-1.15em;opacity:.8}.years .a{left:0}.years .b{right:0}
-.years i{position:absolute;top:50%;left:0;width:.7em;height:.7em;margin:-.3em 0 0 -.35em;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px #ffd27a;opacity:0;transition:left 1.2s ease,opacity .4s}
-.years.on i{opacity:1}.years i b{position:absolute;bottom:1.1em;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff3d6}
-.came .row{display:flex;align-items:center;gap:.7em;white-space:nowrap}
-.came .row b{color:#ffd27a;min-width:2.2em}
-.came .rd{position:relative;display:flex;align-items:center;gap:1.1em;padding:0 .1em .6em}
-.came .rd::after{content:'';position:absolute;left:0;right:0;bottom:.18em;border-top:1px dashed rgba(255,236,190,.55)}
-.came .rd span{position:relative}.came .rd span+span::before{content:'\203a';position:absolute;left:-.8em;color:rgba(255,236,190,.75)}
-.came .rd i{position:absolute;bottom:.18em;left:0;width:.5em;height:.5em;margin:0 0 -.25em -.25em;border-radius:50%;background:#ffd27a;box-shadow:0 0 6px #ffd27a;animation:came 1.8s ease-in-out 2 both}
-@keyframes came{from{left:0}to{left:100%}}
-/* a small inset in a corner the picture leaves empty (Navin, 1 December 2026: "baandh ne poora picture dhak liya") */
-.fig.corner{top:auto;bottom:auto;right:auto;left:auto;width:21%;height:auto}.fig.corner .fs{aspect-ratio:16/10;flex:none}
-.fig.corner img{width:100%;height:100%;object-fit:cover;display:block}
-.fig.c-top-left{left:1.6%;top:6%}.fig.c-top-right{right:1.6%;top:6%}.fig.c-bottom-left{left:1.6%;bottom:16%}.fig.c-bottom-right{right:1.6%;bottom:16%}
-.pin.bubble{background:#fffdf6;color:#1d1a12;border:2px solid #1d1a12;border-radius:16px;font-size:clamp(.72rem,1.5vw,1.05rem);padding:6px 14px;font-weight:700;white-space:normal;max-width:34%}
-canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
-.fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
-.fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
-.path{position:absolute;left:1.6%;bottom:3%;display:flex;gap:.35em;align-items:center;padding:.3em .75em;border-radius:999px;background:rgba(8,26,33,.74);color:#cfdadc;font-size:clamp(.56rem,1.1vw,.82rem);font-weight:600;pointer-events:none;animation:inn .6s both}
-.path i{font-style:normal;opacity:.6}.path b{color:var(--gold)}.path b.new{animation:pathnew 1.4s .3s both}
-@keyframes pathnew{from{opacity:0;transform:translateX(-8px)}}
 .mtag{transition:opacity .25s}
 .vnote{margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--gold);color:#17140a;font-weight:700;font-size:.92rem}
 .band{border-top:1px solid var(--gold);margin-top:8px;padding:10px 4px 4px}
@@ -150,64 +72,13 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ctl .play{background:var(--gold);color:#17140a;border-color:var(--gold);font-weight:700}
 .bar{flex:1;min-width:120px;height:8px;border-radius:4px;background:#1d3238;cursor:pointer;position:relative;overflow:hidden}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:4px}
-/* full screen (Navin, 29 November 2026: "phone par landscape mode mein ya tab par full screen honi chahiye"): the picture
-   as large as the screen allows, the subtitle in a dark band over its foot, the controls small at the top */
-.film:fullscreen{max-width:none;width:100vw;height:100vh;padding:0;margin:0;background:#000;display:flex;align-items:center;justify-content:center}
-.film:fullscreen .top,.film:fullscreen .vnote{display:none}
-.film:fullscreen .stage{width:min(100vw,calc(100vh*16/9));border-radius:0}
-.film:fullscreen .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:3vh 4vw 2.2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
-.film:fullscreen .key{display:none}.film:fullscreen .sub{min-height:0;margin:0;text-align:center;font-size:clamp(.9rem,2.6vh,1.35rem)}
-.film:fullscreen .ctl{position:absolute;top:1.2vh;left:1.2vw;right:1.2vw;margin:0;opacity:.55;transition:opacity .3s}
-.film:fullscreen .ctl:hover,.film:fullscreen .ctl:focus-within{opacity:1}
-/* while the film plays the controls go after a moment and a touch brings them back; the place tag moves to the top so
-   the subtitle band never covers it */
-.film.calm:fullscreen .ctl{opacity:0;pointer-events:none}
-.film:fullscreen .path{bottom:auto;top:9%}
-.film:fullscreen .came{top:18%}
-.full{margin-left:auto}
-@media (orientation:landscape) and (max-height:540px){
-  .film{max-width:none;padding:0;min-height:100dvh;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
-  .top,.vnote{display:none}.stage{width:min(100vw,calc(100dvh*16/9));border-radius:0}
-  .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:2.5vh 4vw 2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
-  .key{display:none}.sub{min-height:0;margin:0;text-align:center}
-  .ctl{position:absolute;top:1vh;left:1vw;right:1vw;margin:0;opacity:.6;transition:opacity .3s}
-  .film.calm .ctl{opacity:0;pointer-events:none}.path{bottom:auto;top:11%}.came{top:20%}.years{bottom:15%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* the dream film's tools (Navin, 2 December 2026): big moving words, sketches, the question board, the ball's shadow, cinema */
-.bigw{position:absolute;transform:translate(-50%,-50%) scale(var(--k,1));font-weight:850;letter-spacing:.04em;color:#fff;white-space:nowrap;
-  font-size:clamp(1rem,4.6vw,3.2rem);text-shadow:0 3px 14px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8);pointer-events:none;z-index:6;
-  transition:left 1s cubic-bezier(.3,.7,.2,1),top 1s cubic-bezier(.3,.7,.2,1),transform 1s cubic-bezier(.3,.7,.2,1),opacity .6s;animation:bwin .55s both}
-.bigw.gold{color:var(--gold)}.bigw.gone{opacity:0}
-@keyframes bwin{from{opacity:0;transform:translate(-50%,-50%) scale(calc(var(--k,1)*1.12));filter:blur(6px)}to{opacity:1;filter:none}}
-.board{position:absolute;right:1.6%;bottom:12%;display:grid;gap:.25em;background:rgba(8,24,30,.78);border:1px solid rgba(232,194,106,.55);border-radius:10px;
-  padding:.4em .7em;font-size:clamp(.55rem,1.15vw,.85rem);font-weight:650;color:#e9f1ee;z-index:5;pointer-events:none;animation:inn .5s both}
-.board span{display:flex;gap:.45em;align-items:center;transition:color .5s,text-shadow .5s}.board span::before{content:'?';color:var(--gold);font-weight:900}
-.board span.lit{color:var(--gold);text-shadow:0 0 10px rgba(232,194,106,.9)}
-.sk{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.42}
-.sk.thought{stroke:#8a5a1c;stroke-width:.5;stroke-dasharray:1.1 .8;opacity:.95;filter:drop-shadow(0 0 .25px #fff8e6)}.sk.ink{stroke:#ffffff}.sk.red{stroke:#ff6a55;stroke-width:.55}.sk.gold{stroke:#f2c75c}
-.sk.chalk{stroke:#f4f1e6;stroke-width:.5;opacity:.9}
-.bubf{fill:#fffdf6;stroke:#2a2a2a;stroke-width:.3}.bubh{stroke:#fffdf6;stroke-width:.5}.bubt{font-size:2.15px;font-weight:800;fill:#1f1f1f}
-.bub{animation:bubin .45s cubic-bezier(.3,1.6,.5,1) both}@keyframes bubin{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
-.emn{animation:emn .32s ease-in-out infinite alternate}@keyframes emn{from{opacity:.25}to{opacity:1}}
-.spk{fill:#fff3c4;filter:drop-shadow(0 0 .5px #ffd75a);animation:spk 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes spk{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
-.bst{opacity:0;animation:bst .5s ease-out 3 both}@keyframes bst{0%{opacity:0}30%{opacity:1}100%{opacity:0}}.skt{font-size:2.1px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.35px}
-.skt.thought{fill:#7a4c14;stroke:rgba(255,248,230,.85)}.skfill{fill:rgba(240,220,180,.12)}.skdraw{animation:skd 1.2s ease-out both}
-@keyframes skd{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-canvas.deep,canvas.clipc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.part.p-ball{filter:drop-shadow(0 .55vw .35vw rgba(0,0,0,.45))}
-.film.cinema{max-width:none;padding:0;width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
-.film.cinema .top,.film.cinema .ctl,.film.cinema .vnote,.film.cinema .key{display:none}
-.film.cinema .stage{width:min(100vw,177.78vh);border-radius:0}
-.film.cinema .band{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;pointer-events:none;z-index:9;background:none;border:0}
-.film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:2.6vh;line-height:1.35;color:#fff}
 </style></head>
 <body><div class="film">
 <div class="top"><span class="mark" id="mark">BIE</span><span class="sc" id="sc"></span></div>
-<div class="stage" id="stage"><div class="world" id="world"></div><div class="spot" id="spot"></div><svg class="ssvg" id="ssvg" viewBox="0 0 100 56.25" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div><div class="when" id="when"></div></div>
+<div class="stage" id="stage"><div class="world" id="world"></div><div class="spot" id="spot"></div><svg class="ssvg" id="ssvg" viewBox="0 0 100 56.25" preserveAspectRatio="none"></svg><div class="labels" id="labels"></div></div>
 <div class="band"><div class="key" id="key"></div><div class="sub" id="sub"></div></div>
-<div class="ctl"><button class="play" id="play">&#9654; Film chalaiye</button><button id="again">&#8634; Shuru se</button><div class="bar" id="bar" role="progressbar" aria-label="Film kitni chal chuki hai"><i id="barfill"></i></div><button class="full" id="full" aria-label="Poori screen">&#x26F6; Poori screen</button></div>
+<div class="ctl"><button class="play" id="play">&#9654; Film chalaiye</button><button id="again">&#8634; Shuru se</button><div class="bar" id="bar" role="progressbar" aria-label="Film kitni chal chuki hai"><i id="barfill"></i></div></div>
 <div class="vnote" id="vnote" hidden>Awaaz band hai: tablet ki awaaz/volume dekhiye, ya file ko Chrome mein kholiye. Film captions ke saath chal rahi hai.</div>
 </div>
 <script>/*__VOICE__*/</script>
@@ -240,54 +111,20 @@ function sv(t,attrs,parent){const e=document.createElementNS(NS,t);for(const k i
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 
 // --- camera: screen = o + (p - o) * s, so the picture always fills the frame ---------------------------------------------
-// the camera leans in, at most CAM_MAX, and the light points: Navin, 24 November 2026, 19:21, on r4: "jiski baat ho rahi
-// sirf use dikhane ke chakkar mein bahut kuchh screen ka hissa chhup jata hai, isme sudhar karo" (a dive is apart: it goes
-// inside). ``lit`` is the light on the part the camera leans to, full on any lean
-const CAM_MAX=1.3,SOFT=1.1;   // SOFT: the camera's turn on a road or a process (rule F1, Navin, 29 November 2026)
-// Navin, 1 December 2026: the 29 November light and camera rules are off unless the film says camera29; the camera of
-// 24 November leans in up to CAM_MAX and the light sits gently on its point
-const CAM29=typeof F!=='undefined'&&!!F.camera29,TURN=CAM29?SOFT:CAM_MAX;
-const cam={ox:50,oy:50,s:1,lit:0,from:null,to:null,t0:0,ms:1600,fade:1,tx:0,ty:0,litAt:null,litK:0,lx:null,ly:null};
-function camTo(x,y,s,ms){cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
+const cam={ox:50,oy:50,s:1,from:null,to:null,t0:0,ms:1600,fade:1};
+function camTo(x,y,s,ms){cam.from={ox:cam.ox,oy:cam.oy,s:cam.s};cam.to={ox:x,oy:y,s:s};cam.t0=performance.now();cam.ms=reduced?1:ms;}
 function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
-    cam.s=cam.from.s+(cam.to.s-cam.from.s)*t;cam.lit=cam.from.lit+(cam.to.lit-cam.from.lit)*t;if(t>=1)cam.to=null;}
-  // as the camera turns it brings the part towards the middle (60% of the way at a full turn), never so far that the
-  // picture's edge shows (29 November 2026: a part at the edge stayed at the edge and half its light fell off); a dive
-  // (a scale past CAM_MAX, or under 1) goes through its point as before
-  const f=CAM29&&cam.s>1.0001&&cam.s<=CAM_MAX+1e-6?Math.min(1,(cam.s-1)/(SOFT-1)):0,cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v));
-  cam.tx=cl((50-cam.ox)*.6*f,cam.ox*(cam.s-1),(100-cam.ox)*(1-cam.s));cam.ty=cl((50-cam.oy)*.6*f,cam.oy*(cam.s-1),(100-cam.oy)*(1-cam.s));
-  if(f===0){cam.tx=0;cam.ty=0;}
-  const w=$('world');w.style.transformOrigin=cam.ox+'% '+cam.oy+'%';
-  w.style.transform=(cam.tx||cam.ty?'translate('+cam.tx.toFixed(3)+'%,'+cam.ty.toFixed(3)+'%) ':'')+'scale('+cam.s.toFixed(4)+')';w.style.opacity=cam.fade;
-  // the light glides to the place the voice names now and fades in and out by itself, apart from the camera (F1)
-  if(cam.litAt){const c=toScreen(cam.litAt.x,cam.litAt.y);if(cam.lx==null||!(cam.litK>.02)){cam.lx=c[0];cam.ly=c[1];}
-    cam.lx+=(c[0]-cam.lx)*.09;cam.ly+=(c[1]-cam.ly)*.09;cam.litK+=(1-cam.litK)*.07;}else cam.litK*=.93;
+    cam.s=cam.from.s+(cam.to.s-cam.from.s)*t;if(t>=1)cam.to=null;}
+  const w=$('world');w.style.transformOrigin=cam.ox+'% '+cam.oy+'%';w.style.transform='scale('+cam.s.toFixed(4)+')';w.style.opacity=cam.fade;
   spotlight();}
-// light in the right place: as the camera leans to a part, the rest of the picture dims around it (Navin, 23 November
+// light in the right place: as the camera closes in on a part, the rest of the picture dims around it (Navin, 23 November
 // 2026: "zoom sahi jagah, roshni sahi jagah"; the ATP synthase demo he passed dimmed all but the beta in its close-up).
-// The zoom point stays where it is on screen, so the light is centred there; the light, not a close zoom, points.
+// The zoom point stays where it is on screen, so the light is centred there.
 let spotKey='';
-// a strong light on the part the line names (rule F1, Navin, 29 November 2026, "3 tez roshni"): small and clear on any
-// picture (the old light, centred on the zoom point and gentle on light pictures, was hardly seen)
-function spotlight(){if(cam.litMany)return spotMany();if(!CAM29)return oldSpot();const k=Math.max(0,Math.min(1,cam.litK||0))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+(cam.lx||0).toFixed(1)+' '+(cam.ly||0).toFixed(1);
-  if(key===spotKey)return;spotKey=key;const e=$('spot');if(e.style.maskImage||e.style.webkitMaskImage){e.style.maskImage='';e.style.webkitMaskImage='';}
-  e.style.opacity=(k*.85).toFixed(3);
-  const dark=.5;
-  if(k>0)e.style.background='radial-gradient(ellipse 21% 30% at '+cam.lx.toFixed(1)+'% '+cam.ly.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
-// the light of 24 November: as the camera leans to a part, the rest dims around the camera's point, gently on a light
-// picture (Navin, 23 November 2026: "zoom sahi jagah, roshni sahi jagah")
-function oldSpot(){const k=Math.max(0,Math.min(1,cam.lit))*(cam.fade>=.98?1:0),key='o'+k.toFixed(2)+' '+cam.ox.toFixed(1)+' '+cam.oy.toFixed(1);
-  if(key===spotKey)return;spotKey=key;const e=$('spot');if(e.style.maskImage||e.style.webkitMaskImage){e.style.maskImage='';e.style.webkitMaskImage='';}
-  // gentle (Navin on job g1, 1 December 2026: "roshni bhi aise hi kaam kar rahi hai": the old .62 greyed light pictures
-  // and the story scenes); a drawn diagram keeps all its light
-  const sh=F.shots[si]||{},dark=sh.type==='diagram'?0:(sh.light!=null&&sh.light>.55?.12:.2);e.style.opacity=(k*.85).toFixed(3);
-  if(k>0)e.style.background='radial-gradient(ellipse 40% 52% at '+cam.ox.toFixed(1)+'% '+cam.oy.toFixed(1)+'%,rgba(4,10,12,0) 55%,rgba(4,10,12,'+dark+') 100%)';}
-// N6: the same part on both halves lit together; the dark stays only where every light's mask is dark
-function spotMany(){const e=$('spot'),pts=cam.litMany.map(p=>toScreen(p.x,p.y)),key='m'+pts.map(c=>c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
-  if(key===spotKey)return;spotKey=key;e.style.opacity='.85';e.style.background='rgba(4,10,12,.5)';
-  const m=pts.map(c=>'radial-gradient(ellipse 15% 24% at '+c[0].toFixed(1)+'% '+c[1].toFixed(1)+'%,transparent 55%,#000 100%)').join(',');
-  e.style.webkitMaskImage=m;e.style.maskImage=m;e.style.webkitMaskComposite=pts.map(()=>'source-in').join(',');e.style.maskComposite=pts.map(()=>'intersect').join(',');}
-function toScreen(x,y){return[cam.ox+(x-cam.ox)*cam.s+(cam.tx||0),cam.oy+(y-cam.oy)*cam.s+(cam.ty||0)];}   // percent of the frame
+function spotlight(){const k=Math.max(0,Math.min(1,(cam.s-1.15)/.35))*(cam.fade>=.98?1:0),key=k.toFixed(2)+' '+cam.ox.toFixed(1)+' '+cam.oy.toFixed(1);
+  if(key===spotKey)return;spotKey=key;const e=$('spot');e.style.opacity=(k*.85).toFixed(3);
+  if(k>0)e.style.background='radial-gradient(ellipse 34% 46% at '+cam.ox.toFixed(1)+'% '+cam.oy.toFixed(1)+'%,rgba(4,10,12,0) 52%,rgba(4,10,12,.62) 100%)';}
+function toScreen(x,y){return[cam.ox+(x-cam.ox)*cam.s,cam.oy+(y-cam.oy)*cam.s];}   // percent of the frame
 
 // --- world layers -------------------------------------------------------------------------------------------------------
 let wsvg=null,fxBox=null,texts=[],lastCut=0;
@@ -297,38 +134,7 @@ function worldLayers(){wsvg=sv('svg',{class:'wsvg',viewBox:'0 0 100 56.25',prese
   Object.keys(KIT.elements).forEach(k=>{const c=KIT.elements[k],g=sv('radialGradient',{id:'e-'+k,cx:'35%',cy:'30%',r:'75%'},defs);
     sv('stop',{offset:'0',['stop-color']:c[0]},g);sv('stop',{offset:'.5',['stop-color']:c[1]},g);sv('stop',{offset:'1',['stop-color']:c[2]},g);});
   const f=sv('filter',{id:'halo',x:'-1',y:'-1',width:'3',height:'3'},defs);sv('feGaussianBlur',{stdDeviation:'.6'},f);
-  fxBox=el('div','fx');$('world').appendChild(fxBox);fxc=el('canvas','fxc');$('world').appendChild(fxc);fields=[];}
-// DIFFUSION AND SMOKE (Navin's passed incense demo, 29 November 2026; his verdict of 1 December): grains of a scent born at
-// the source wander at random (a smooth random walk, bouncing off the space's walls), thick near the source, even at last;
-// smoke rises from the source, curling and thinning. Coordinates in percent of the picture; the grains keep wandering
-// through the shot's later lines when the same diffuse comes again.
-let fxc=null,fields=[];
-function addField(f,born){const key=f.type+':'+[f.x0,f.y0,f.x1,f.y1].join(',');const old=fields.find(q=>q.key===key);if(old){old.seen=born;return;}
-  fields.push({key,type:f.type,sx:+f.x0,sy:+f.y0,bx0:Math.min(f.x0,f.x1),bx1:Math.max(f.x0,f.x1),by0:Math.min(f.y0,f.y1),by1:Math.max(f.y0,f.y1),
-    top:+f.y1,sway:Math.abs(f.x1-f.x0),born,seen:born,last:born,g:[],w:[],seed:7});}
-function rnd(F){F.seed=(F.seed*16807)%2147483647;return F.seed/2147483647;}
-function gauss(F){return Math.sqrt(-2*Math.log(rnd(F)+1e-9))*Math.cos(6.2832*rnd(F));}
-function fieldsStep(now){if(!fxc||!fields.length)return;const W=fxc.clientWidth,H=fxc.clientHeight;if(!W||!H)return;
-  const dpr=Math.min(2,window.devicePixelRatio||1);if(fxc.width!==Math.round(W*dpr)){fxc.width=Math.round(W*dpr);fxc.height=Math.round(H*dpr);}
-  const c=fxc.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
-  for(const F of fields){const dt=Math.min(.05,(now-F.last)/1000);F.last=now;const age=(now-F.born)/1000;if(age<0)continue;
-    const X=x=>x/100*W,Y=y=>y/100*H;
-    if(F.type==='diffuse'){if(F.g.length<420&&!reduced){const n=age<3?6:2;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.8,y:F.sy-1+gauss(F)*.7,vx:gauss(F)*2,vy:gauss(F)*2-1.5,b:now});}
-      for(const q of F.g){q.vx=q.vx*.95+gauss(F)*2.6;q.vy=q.vy*.95+gauss(F)*2.6*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;
-        if(q.x<F.bx0){q.x=2*F.bx0-q.x;q.vx*=-1;}if(q.x>F.bx1){q.x=2*F.bx1-q.x;q.vx*=-1;}if(q.y<F.by0){q.y=2*F.by0-q.y;q.vy*=-1;}if(q.y>F.by1){q.y=2*F.by1-q.y;q.vy*=-1;}
-        const a=Math.min(1,(now-q.b)/500)*.62;c.fillStyle='rgba(255,236,190,'+(a*.35).toFixed(3)+')';c.beginPath();c.arc(X(q.x),Y(q.y),W*.0042,0,6.2832);c.fill();
-        c.fillStyle='rgba(255,250,232,'+a.toFixed(3)+')';c.beginPath();c.arc(X(q.x),Y(q.y),W*.0016,0,6.2832);c.fill();}}
-    else if(F.type==='haze'){if(F.g.length<320&&!reduced){const n=age<5?5:1;for(let i=0;i<n;i++)F.g.push({x:F.sx+gauss(F)*.6,y:F.sy-1+gauss(F)*.5,vx:gauss(F)*4+3,vy:gauss(F)*3-2,b:now});}
-      for(const q of F.g){q.vx=q.vx*.97+gauss(F)*3.4;q.vy=q.vy*.97+gauss(F)*3.4*(H/W*1.6);q.x+=q.vx*dt;q.y+=q.vy*dt;
-        if(q.x<F.bx0){q.x=2*F.bx0-q.x;q.vx*=-1;}if(q.x>F.bx1){q.x=2*F.bx1-q.x;q.vx*=-1;}if(q.y<F.by0){q.y=2*F.by0-q.y;q.vy*=-1;}if(q.y>F.by1){q.y=2*F.by1-q.y;q.vy*=-1;}
-        const a=Math.min(1,(now-q.b)/1400)*.05,gr=c.createRadialGradient(X(q.x),Y(q.y),0,X(q.x),Y(q.y),W*.055);
-        gr.addColorStop(0,'rgba(206,170,245,'+a.toFixed(3)+')');gr.addColorStop(1,'rgba(206,170,245,0)');c.fillStyle=gr;c.beginPath();c.arc(X(q.x),Y(q.y),W*.055,0,6.2832);c.fill();}}
-    else if(F.type==='smoke'){if(!reduced&&rnd(F)<.9)F.w.push({b:now,ph:rnd(F)*6.28,dx:gauss(F)*.3});F.w=F.w.filter(q=>now-q.b<2800);
-      const rise=Math.max(4,F.sy-F.top);
-      for(const q of F.w){const a=(now-q.b)/1000,u=a/2.8,x=F.sx+q.dx+(F.sway/2.5)*Math.sin(a*2.2+q.ph)*u+F.sway*.25*u*Math.sin(q.ph),y=F.sy-rise*(u*.8+u*u*.2);
-        c.fillStyle='rgba(235,232,226,'+(.16*Math.pow(1-u,1.3)).toFixed(3)+')';c.beginPath();c.arc(X(x),Y(y),W*(.003+.012*u),0,6.2832);c.fill();}
-      const gl=c.createRadialGradient(X(F.sx),Y(F.sy),0,X(F.sx),Y(F.sy),W*.012);gl.addColorStop(0,'rgba(255,150,60,.95)');gl.addColorStop(1,'rgba(255,120,40,0)');
-      c.fillStyle=gl;c.beginPath();c.arc(X(F.sx),Y(F.sy),W*.012*(1+.15*Math.sin(now/140)),0,6.2832);c.fill();}}}
+  fxBox=el('div','fx');$('world').appendChild(fxBox);}
 // a copy of the diagram that shows only its words, above the sprites; ids move to data-oid so ids stay unique
 function textLayer(){const base=$('world').querySelector('.svg.base');if(!base)return;const t=base.cloneNode(true);t.className='svg tl';
   t.querySelectorAll('[id]').forEach(e=>{e.dataset.oid=e.id;e.removeAttribute('id');});$('world').appendChild(t);texts=[...t.querySelectorAll('text')];}
@@ -359,7 +165,6 @@ function molecule(name,parent){const spec=KIT.molecules[name],E=KIT.elements;con
     else if(k==='r'){const pts=[];for(let i=0;i<q[5];i++){const an=(q[6]+i*360/q[5])*Math.PI/180;pts.push((q[2]+q[4]*Math.cos(an)).toFixed(3)+','+(q[3]+q[4]*Math.sin(an)).toFixed(3));}
       sv('polygon',{points:pts.join(' '),fill:'url(#e-'+q[1]+')',stroke:(E[q[1]]||['#fff'])[0],'stroke-width':.08},inner);low=Math.max(low,q[3]+q[4]);}
     else if(k==='g')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:(E[q[4]]||['#fff'])[0],opacity:.5,filter:'url(#halo)'},inner);
-    else if(k==='o')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:'none',stroke:'#bfe6ff','stroke-width':.07,'stroke-dasharray':'.18 .12',opacity:.9},inner);
     else if(k==='t')sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':.62,'font-weight':800,fill:'#1a1206'},inner).textContent=q[1];}
   if(spec.tag){const fs=Math.max(1.2,10.5/unitPx()),w=spec.tag.length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
     sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:'rgba(255,255,255,.35)','stroke-width':.08},tg);
@@ -391,25 +196,11 @@ let actors=[];      // live animations of the current shot: {kind, ...}
 // the thing itself travels its route with a short tail that fades at once; no line stays on the picture (Navin, 23
 // November 2026: "Cheez khud chale")
 const TAIL=[.035,.07,.105];
-function addStream(m,born,until){const path=spline(m.points||[]);
-  const body=sv('path',{d:path.d,fill:'none',stroke:'#3d8fc8','stroke-width':1.5,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0},wsvg);
-  const shine=sv('path',{d:path.d,fill:'none',stroke:'#dff4ff','stroke-width':.55,'stroke-linecap':'round','stroke-dasharray':'1.1 2.2',opacity:0},wsvg);
-  const foam=sv('path',{d:path.d,fill:'none',stroke:'#ffffff','stroke-width':.25,'stroke-linecap':'round','stroke-dasharray':'.3 3.1',opacity:0},wsvg);
-  actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
-function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
+function addMove(m,born,until){const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
-    const g=pri(sprite(m.what,m.colour,wsvg),1);sized(g,m.size);g.style.opacity=0;items.push(g);}
-  const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
-  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what],by,phase:0});if(by)actors[actors.length-1].until=0;
-  if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
-// E3 (Navin, 29 November 2026): "pakdo, le jao, chhodo", one move for a carrier, an enzyme, a bank or a charge: the part
-// grips the thing where its path starts, goes along with it, lets it go at the end and goes back to its place
-function carrierStep(ac,t,now){const P=ac.by;if(t<0)return;const u=Math.min(1,t/ac.ms),p0=ac.path.at(0),p=ac.path.at(ease(u)*.98+u*.02);
-  if(ac.phase===0){ac.phase=1;if(P.bend)bendTo(P.bend,0,now,500,false);else squash(P,now,null,.9,600);pressure([p0[0],p0[1]/.5625],now+200);}
-  if(ac.phase===1){P.to=null;P.now.tx=p[0]-p0[0];P.now.ty=(p[1]-p0[1])/.5625;
-    if(u>=1){ac.phase=2;if(P.bend)bendTo(P.bend,P.bend.n-1,now,500,false);else squash(P,now,null,1.06,500);
-      const my=token;setTimeout(()=>{if(my!==token||!parts[P.id])return;if(P.bend)bendTo(P.bend,P.bend.rest,performance.now(),600,false);
-        P.from=Object.assign({},P.now);P.to=Object.assign({},P.now,{tx:0,ty:0});P.t0=performance.now();P.ms=reduced?1:1400;},650);}}}
+    const g=pri(sprite(m.what,m.colour,wsvg),1);g.style.opacity=0;items.push(g);}
+  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what]});
+  if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600);}}
 // a molecule that carries its own name tag needs no second label of the same name (11.6.2a in Navin's voice, 23 November
 // 2026: ATP, NADPH and O₂ each on screen twice, a tag under the molecule and a pin at the end of its move)
 const SUBS={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁺':'+','⁻':'-'};
@@ -426,15 +217,10 @@ function addFuse(f,born){const x=f.x,y=f.y*.5625;const a=sprite('cell','gold',ws
 const W=(x,y)=>[x,y*.5625];
 function place(g,x,y,sc,op){g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${sc.toFixed(3)})`);g.style.opacity=op.toFixed(3);}
 function addReact(r,born){const at=W(r.at[0],r.at[1]),ms=Math.max(1500,Math.min(9000,r.ms||4000));
-  const ins=(r.inputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),from:W(x.from[0],x.from[1]),what:x.what}));
-  const outs=(r.outputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),to:W(x.to[0],x.to[1]),what:x.what}));[...ins,...outs].forEach(o=>{o.g.style.opacity=0;sized(o.g,r.size);});
-  // a product that a later meeting takes is the same thing: its resting copy goes as it flies in (Claude's fresh gold film
-  // of 11.6.3a, line 27: the hydrogen stayed whole while its proton appeared beside it)
-  for(const ac of actors)if(ac.kind==='react')for(const o of ac.outs)for(const x of ins)
-    if(o.what===x.what&&!o.goneAt&&Math.hypot(o.to[0]-x.from[0],o.to[1]-x.from[1])<5){o.goneAt=born;x.taken=true;break;}
-  dreamEvent('pop',{at:born+ms*.45});
+  const ins=(r.inputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),from:W(x.from[0],x.from[1])}));
+  const outs=(r.outputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),to:W(x.to[0],x.to[1]),what:x.what}));[...ins,...outs].forEach(o=>o.g.style.opacity=0);
   const ring=sv('circle',{cx:at[0],cy:at[1],r:.5,fill:'none',stroke:'#ffe9a8','stroke-width':.45,opacity:0},wsvg);
-  actors.push({kind:'react',at,ins,outs,ring,ms,loop:!!r.loop,born,leave:r.leave>0?r.leave*1000:0});
+  actors.push({kind:'react',at,ins,outs,ring,ms,loop:!!r.loop,born});
   if(r.label)addLabel(r.label,r.at[0],Math.max(5,r.at[1]-12),'pin math',born+ms*.45);}
 // a product that a later sentence moves on from where it was made is the same molecule: the resting copy hides when the
 // move starts (the first living film showed two ATPs for a moment)
@@ -447,8 +233,7 @@ function stepReact(ac,t,now){const period=ac.ms+1200;if(t<0)return;const tt=ac.l
   const v=(u-.45)/.25;ac.ring.setAttribute('r',(.5+Math.max(0,v)*6).toFixed(2));ac.ring.setAttribute('opacity',v>0&&v<1?(1-v).toFixed(2):0);
   ac.outs.forEach((o,i)=>{if(o.goneAt&&now>=o.goneAt){o.g.style.opacity=0;return;}const n=ac.outs.length,off=(i-(n-1)/2)*3,grow=Math.min(1,Math.max(0,(u-.5)/.08)),e=ease(Math.min(1,Math.max(0,(u-.6)/.4)));
     const sx=ac.at[0]+off,x=sx+(o.to[0]-sx)*e,y=ac.at[1]+(o.to[1]-ac.at[1])*e+(u>1?Math.sin(now/350+i)*.2:0);
-    let fade=ac.loop&&tt>ac.ms?Math.max(0,1-(tt-ac.ms)/900):1;if(ac.leave&&!ac.loop&&t>ac.ms+ac.leave)fade=Math.max(0,1-(t-ac.ms-ac.leave)/700);
-    place(o.g,x,y,.3+.7*grow,u<.5?0:fade);});}
+    const fade=ac.loop&&tt>ac.ms?Math.max(0,1-(tt-ac.ms)/900):1;place(o.g,x,y,.3+.7*grow,u<.5?0:fade);});}
 // cycles: carriers go round a loop of stations; at each station a carrier becomes the next molecule, takes what
 // flies in (CO2, ATP, NADPH) and gives what flies away (ADP, NADP+, a G3P that leaves to make sugar)
 function addCycle(c,born){const cx=c.x,cy=c.y*.5625,rx=c.rx,ry=c.ry*.5625,ms=Math.max(6000,Math.min(30000,c.ms||14000));
@@ -483,90 +268,15 @@ function stepCycle(ac,t,now){if(t<0||!ac.st.length)return;
 let parts={},riders=[];
 const POSE={open:{d:2.8,s:1.06,r:7},loose:{d:0,s:1,r:0},tight:{d:-1.7,s:.92,r:-3}};
 const REST=()=>({tx:0,ty:0,jx:0,jy:0,jr:0,rot:0,s:1,op:1});
-// a part pressed gives and springs back: squashed fast, held, then back with a small overshoot (squeeze, suck, stick)
-function squash(P,t0,T,k,ms){let sx=1+(1-k)*.5,sy=k;if(T){const dx=(T[0]-P.c[0])*16,dy=(T[1]-P.c[1])*9;if(Math.abs(dx)>Math.abs(dy)){sx=k;sy=1+(1-k)*.5;}}
-  P.pulse={t0,ms,sx,sy};}
-// --- the living world (Navin, 24 November 2026, on r3 of 11.6.3b: "thoda hilti lage na jaise ek living organism ke andar
-// cells wagarh aise hilti hai jaise jeeti jaagti ho"): a cutaway is redrawn in thin columns, each lifted by a slow,
-// irregular wave (long waves move most, as a real membrane flickers under the microscope); the parts cut from it ride the
-// same wave and sway a little on their own, since nothing in a cell ever stands still
-const ALIVE_A=.009,WAVES=[[1.1,.8,.55],[2.3,-1.3,.3],[4.1,2,.15]].map(([k,w,a],i)=>({k,w,a,p:i*2.1+.7}));let alive=null;
-function lift(u,t){let s=0;for(const o of WAVES)s+=o.a*Math.sin(o.k*6.2832*u+o.w*t+o.p);return s;}
-function aliveLayer(s){alive=null;if(!s.alive||reduced||s.type==='diagram')return;const im=$('world').querySelector(':scope>img');if(!im)return;
-  im.classList.add('base');const cv=el('canvas','alive');im.after(cv);alive={im,cv,ctx:cv.getContext('2d'),last:0};}
-function aliveStep(now){const A=alive;if(!A||now-A.last<33)return;A.last=now;const W=$('world'),im=A.im;if(!im.complete||!im.naturalWidth)return;
-  const r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);if(!w||!h)return;
-  if(A.cv.width!==w||A.cv.height!==h){A.cv.width=w;A.cv.height=h;}im.style.opacity=0;
-  const t=now/1000,iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(w/iw,h/ih),sx0=(iw-w/sc)/2,sy0=(ih-h/sc)/2,st=Math.max(3,Math.round(3*r)),pad=h*ALIVE_A*1.7;
-  A.ctx.clearRect(0,0,w,h);for(let x=0;x<w;x+=st)A.ctx.drawImage(im,sx0+x/sc,sy0,st/sc,h/sc,x,-pad+lift(x/w,t)*ALIVE_A*h,st+1,h+2*pad);
-  for(const id in parts){const P=parts[id];P.el.style.translate='0px '+(lift(P.c[0]/100,t)*ALIVE_A*W.clientHeight).toFixed(2)+'px';
-    P.el.style.rotate=(.45*Math.sin(t*1.7+P.c[0])+.25*Math.sin(t*2.9+P.c[1])).toFixed(2)+'deg';}}
-function pulseNow(P,now){const q=P.pulse;if(!q)return[1,1];const u=(now-q.t0)/q.ms;if(u<0)return[1,1];if(u>=1){P.pulse=null;return[1,1];}
-  const e=u<.25?ease(u/.25):u<.55?1:(1-(u-.55)/.45)*Math.cos((u-.55)/.45*Math.PI*1.5);return[1+(q.sx-1)*e,1+(q.sy-1)*e];}
 function partEl(p){const d=el('div','part');d.dataset.part=p.id;const b=el('div','pb');
   b.style.left=p.box[0]+'%';b.style.top=p.box[1]+'%';b.style.width=(p.box[2]-p.box[0])+'%';b.style.height=(p.box[3]-p.box[1])+'%';
   const im=el('img');im.alt='';im.src=p.img;b.appendChild(im);const sh=el('div','sheen');sh.style.maskImage=sh.style.webkitMaskImage='url("'+p.img+'")';
-  sh.appendChild(el('i'));b.appendChild(sh);const roll=rollEl(p.spin);if(roll)b.appendChild(roll);d.appendChild(b);
-  const bend=bendEl(p.bend);if(bend){d.appendChild(bend.el);d.classList.add('p-bend');}
-  const c=p.centre||[(p.box[0]+p.box[2])/2,(p.box[1]+p.box[3])/2];
-  d.style.transformOrigin=c[0]+'% '+c[1]+'%';d.dataset.state=p.state||0;parts[p.id]={z:p.z==null?null:p.z,id:p.id,name:p.name||'',seen:p.seen||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};return d;}
-// E2: the bent frames of a part that opens or closes, side by side; k is the frame shown (rest at first)
-function bendEl(b){if(!b||!b.frames||!(b.n>1)||!b.box)return null;const e=el('div','bend'),im=el('img');im.alt='';im.src=b.frames;
-  e.style.left=b.box[0]+'%';e.style.top=b.box[1]+'%';e.style.width=(b.box[2]-b.box[0])+'%';e.style.height=(b.box[3]-b.box[1])+'%';
-  im.style.width=(b.n*100)+'%';e.appendChild(im);const B={el:e,im,n:b.n,rest:b.rest||0,k:b.rest||0,from:0,to:null,t0:0,ms:1};bendShow(B);return B;}
-function bendShow(B){B.im.style.transform='translateX('+(-Math.round(B.k)*100/B.n).toFixed(4)+'%)';}
-function bendTo(B,k,now,ms,instant){if(instant){B.k=k;B.to=null;bendShow(B);return;}B.from=B.k;B.to=k;B.t0=now;B.ms=reduced?1:ms;}
-function bendStep(B,now){if(!B||B.to==null)return;const u=ease((now-B.t0)/B.ms);B.k=B.from+(B.to-B.from)*u;bendShow(B);if(u>=1)B.to=null;}
-// one blade's pitch of the turn, frame by frame, at about 120 degrees a second
-function rollEl(s){if(!s||!s.frames||!(s.n>1))return null;const r=el('div','roll'),im=el('img');im.alt='';im.src=s.frames;
-  im.style.width=(s.n*100)+'%';im.style.animationName='rollframes';im.style.animationTimingFunction='steps('+s.n+')';
-  im.style.animationDuration=Math.max(.35,Math.min(1.2,(+s.pitch||60)/120)).toFixed(2)+'s';im.style.animationIterationCount='infinite';
-  r.appendChild(im);return r;}
-function drawPart(P,now){const n=P.now,chew=now<P.chew?1+.018*Math.sin((P.chew-now)/70):1,[px,py]=pulseNow(P,now);
-  const dz=deep&&P.z!=null?P.z-.45:0,dx=-dz*(deep?deep.o[0]:0)*100,dy=-dz*(deep?deep.o[1]:0)*100;
-  P.el.style.transform=`translate(${(n.tx+n.jx+dx).toFixed(3)}%,${(n.ty+n.jy+dy).toFixed(3)}%) rotate(${(n.rot+n.jr).toFixed(2)}deg) scale(${(n.s*chew*px).toFixed(4)},${(n.s*chew*py).toFixed(4)})`;
+  sh.appendChild(el('i'));b.appendChild(sh);d.appendChild(b);const c=p.centre||[(p.box[0]+p.box[2])/2,(p.box[1]+p.box[3])/2];
+  d.style.transformOrigin=c[0]+'% '+c[1]+'%';parts[p.id]={id:p.id,el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[]};return d;}
+function drawPart(P,now){const n=P.now,chew=now<P.chew?1+.018*Math.sin((P.chew-now)/70):1;
+  P.el.style.transform=`translate(${(n.tx+n.jx).toFixed(3)}%,${(n.ty+n.jy).toFixed(3)}%) rotate(${(n.rot+n.jr).toFixed(2)}deg) scale(${(n.s*chew).toFixed(4)})`;
   P.el.style.opacity=n.op.toFixed(3);}
-let follow=null;   // the camera stays on a part that travels (the ball pushed up the slope, Navin's dream film)
-function followStep(now){if(!follow)return;if(now>follow.until||!parts[follow.P.id]){follow=null;return;}if(follow.start&&now<follow.start)return;
-  const P=follow.P,x=P.c[0]+P.now.tx,y=P.c[1]+P.now.ty;cam.to=null;cam.ox+=(x-cam.ox)*.18;cam.oy+=(y-cam.oy)*.18;cam.s+=((follow.s||1.5)-cam.s)*.12;}
-
-// 2.5D (Navin, 2 December 2026: "2.5 d camera kyu nahi bana"): a photo with its depth map (tools/film_depth.py) is drawn
-// through WebGL, each pixel moved by its depth, so near things sway more than far ones as the camera drifts and leans;
-// its frames cross-fade inside the same layer, and cut parts move with the depth at their centre
-let deep=null;
-function deepLayer(s){deep=null;if(!s.depth||!s.depth.length||reduced||s.type!=='photo')return;const W=$('world'),base=W.querySelector(':scope>img');if(!base)return;
-  const cv=el('canvas','deep');let gl=null;try{gl=cv.getContext('webgl',{premultipliedAlpha:false,preserveDrawingBuffer:true});}catch(e){}if(!gl)return;
-  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;};
-  const v=sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}');
-  const f=sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D a,b,da,db;uniform vec2 o;uniform float m;'+
-    'vec4 look(sampler2D t,sampler2D d){float z=texture2D(d,v).r;return texture2D(t,clamp(v+(z-.45)*o,.001,.999));}'+
-    'void main(){gl_FragColor=mix(look(a,da),look(b,db),m);}');
-  if(!v||!f)return;const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
-  gl.useProgram(pr);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const imgs=[base].concat([...W.querySelectorAll(':scope>img.stepimg')]),tex=[],dtex=[];let ready=0;
-  const up=(im,list,i)=>{const t=gl.createTexture();list[i]=t;const go=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
-      [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));ready++;};
-    if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go,{once:true});};
-  imgs.forEach((im,i)=>{up(im,tex,i);const d=new Image();d.src=s.depth[Math.min(i,s.depth.length-1)];up(d,dtex,i);});
-  base.after(cv);deep={cv,gl,pr,imgs,tex,dtex,need:imgs.length*2,from:0,to:0,t0:0,o:[0,0],u:{}};
-  ['a','b','da','db','o','m'].forEach(k=>deep.u[k]=gl.getUniformLocation(pr,k));}
-function deepTo(k,now){if(!deep)return;deep.from=deep.to;deep.to=Math.max(0,Math.min(deep.imgs.length-1,k));deep.t0=now?performance.now()-600:performance.now();}
-function deepStep(now){const D=deep;if(!D||D.need>0&&D.tex.length<D.imgs.length)return;const gl=D.gl;const W=$('world');
-  const r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);if(!w||!h)return;
-  if(D.cv.width!==w||D.cv.height!==h){D.cv.width=w;D.cv.height=h;}gl.viewport(0,0,w,h);
-  const t=now/1000,lean=(cam.ox-50)/50,leanY=(cam.oy-50)/50;D.o=[.011*Math.sin(t*.32)+.006*lean,.005*Math.sin(t*.23+1)+.004*leanY];
-  const m=Math.max(0,Math.min(1,(now-D.t0)/500));
-  [[D.tex[D.from],0],[D.tex[D.to],1],[D.dtex[D.from],2],[D.dtex[D.to],3]].forEach(([tx,i])=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx);});
-  gl.uniform1i(D.u.a,0);gl.uniform1i(D.u.b,1);gl.uniform1i(D.u.da,2);gl.uniform1i(D.u.db,3);gl.uniform2f(D.u.o,D.o[0],D.o[1]);gl.uniform1f(D.u.m,m);
-  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);D.imgs.forEach(im=>im.style.visibility='hidden');}
-function wiggle(P,now){const W=P.wig;if(!W)return;const u=(now-W.t0)/W.ms;if(u>=1){P.now.jy=0;P.now.jr=0;P.now.jx=0;P.wig=null;return;}if(u<0)return;
-  const env=Math.sin(Math.PI*u),h=P.box[3]-P.box[1];
-  if(W.kind==='nod'){P.now.jy=h*.035*env*Math.sin(u*Math.PI*4);P.now.jr=2.2*env*Math.sin(u*Math.PI*4);}
-  else if(W.kind==='swing'){P.now.jx=0;P.now.jy=0;P.now.jr=-W.deg*(.5-.5*Math.cos(u*Math.PI*4));}
-  else{P.now.jr=5*env*Math.sin(u*Math.PI*5);P.now.jx=h*.012*env*Math.sin(u*Math.PI*5);}}
-function partsStep(now){for(const id in parts){const P=parts[id];bendStep(P.bend,now);wiggle(P,now);if(P.to){const r=Math.max(0,Math.min(1,(now-P.t0)/P.ms)),
-      u=P.ez==='fall'?r*r:P.ez==='climb'?1-(1-r)*(1-r):ease(r);
+function partsStep(now){for(const id in parts){const P=parts[id];if(P.to){const u=ease((now-P.t0)/P.ms);
     for(const k in P.to)P.now[k]=P.from[k]+(P.to[k]-P.from[k])*u;if(u>=1)P.to=null;}drawPart(P,now);}}
 // the jaw moves along the line from the point it closes onto (toward) to its own centre: open moves away, tight moves in
 function jaw(P,T,q){if(!T)return{jx:0,jy:0};const vx=P.c[0]-T[0],vy=(P.c[1]-T[1])*.5625,l=Math.hypot(vx,vy)||1;
@@ -574,89 +284,22 @@ function jaw(P,T,q){if(!T)return{jx:0,jy:0};const vx=P.c[0]-T[0],vy=(P.c[1]-T[1]
 // a jaw closes onto a point at its own edge; a point beyond the part (a lid told to close onto its box, 11.6.1 on the VM,
 // 23 November 2026: the jaw pulsed where it lay and the box never closed) is reached by travelling there, then pressing
 const REACH=3;
-// a part about as wide as it is tall (on screen) is a wheel or a head facing us: it turns in the picture's plane
-function wheelLike(P){const w=(P.box[2]-P.box[0])*16,h=(P.box[3]-P.box[1])*9,r=w/Math.max(1e-6,h);return r>.62&&r<1.6;}
-// a jaw moves in proportion to its part, so a big part's change is seen (a 19% wide CF1 head moved 1.7% and looked still)
-function jawScale(P){const size=Math.max(P.box[2]-P.box[0],(P.box[3]-P.box[1])*.5625);return Math.max(1,Math.min(2.4,size/10));}
 function beyondReach(P,T){const b=P.box,x=T[0]-P.now.tx,y=T[1]-P.now.ty;
   return x<b[0]-REACH||x>b[2]+REACH||y<b[1]-REACH||y>b[3]+REACH;}
 function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,to=Object.assign({},n),T=a.toward&&a.toward.length===2?a.toward:null;let ms=1200;
-  // the part is named on screen as the voice names it (its act starts on its name)
-  if(!instant&&P.name&&a.named!==false&&a.do!=='stop'&&a.do!=='loose')addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now);
-  if(a.do==='squeeze'){if(!instant){squash(P,now,T,.8,1500);pressure(P.c,now+150);P.chew=now+1500;}return;}
-  if(a.do==='stretch'){if(!instant)squash(P,now,T,1.28,2000);return;}   // E2: like a spring, toward T, and back
-  if(a.do==='suck'&&T){if(!instant)suction(P,T,a.rider,now);return;}
-  if(a.do==='carry'&&T){if(!instant)carry(P,T,a.rider,now);return;}
-  if(a.do==='grab'&&T){a=Object.assign({},a,{do:'tight'});P.jawT=T;if(a.rider)holdAt(T,a.rider,now,instant,P);}
-  if(a.do==='spin'){P.el.classList.add('p-spin');if(P.roll)P.el.classList.add('p-roll');else if(wheelLike(P))P.el.classList.add('p-wheel');
-    addRiders(P,a.rider);return;}
-  if(a.do==='stop'){P.el.classList.remove('p-spin','p-wheel','p-roll');P.riders.forEach(r=>r.el.remove());riders=riders.filter(r=>r.P!==P);P.riders=[];return;}
-  if(a.do==='nod'||a.do==='shake'){if(!instant&&!reduced){P.wig={kind:a.do,t0:now,ms:a.do==='nod'?1500:2100};P.el.style.transformOrigin=P.c[0]+'% '+P.box[3]+'%';}return;}
-  if(a.do==='swing'){if(!instant&&!reduced){P.wig={kind:'swing',t0:now,ms:3200,deg:+a.turns||20};P.el.style.transformOrigin=(T?T[0]:P.c[0])+'% '+(T?T[1]:P.box[3])+'%';}return;}
+  if(a.do==='spin'){P.el.classList.add('p-spin');addRiders(P,a.rider);return;}
+  if(a.do==='stop'){P.el.classList.remove('p-spin');P.riders.forEach(r=>r.el.remove());riders=riders.filter(r=>r.P!==P);P.riders=[];return;}
   if(a.do==='glow'){if(!instant){P.el.classList.add('p-glow');const my=token;setTimeout(()=>{if(my===token)P.el.classList.remove('p-glow');},1800);}return;}
   if(a.do==='turn'){to.rot=n.rot+(+a.turns||0);ms=1500;}
   else if(a.do==='tight'&&T&&beyondReach(P,T)){P.jawT=T;to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];to.jx=0;to.jy=0;to.jr=0;to.s=.97;ms=1500;
     if(!instant){pressure(T,now+1250);P.chew=now+1500+1100;}}
-  else if(POSE[a.do]&&P.bend){const B=P.bend,k=a.do==='open'?B.n-1:a.do==='tight'?0:B.rest;bendTo(B,k,now,1100,instant);
-    if(a.do==='tight'&&!instant){pressure(T||P.c,now+450);P.chew=now+1100+1300;}return;}
-  else if(POSE[a.do]){if(T)P.jawT=T;const k=jawScale(P),q0=POSE[a.do],q={d:q0.d*k,s:1+(q0.s-1)*Math.min(1.6,k),r:q0.r*Math.min(1.6,k)},
-    j=jaw(P,P.jawT,q);to.jx=j.jx;to.jy=j.jy;to.jr=q.r;to.s=q.s;ms=1100;
+  else if(POSE[a.do]){if(T)P.jawT=T;const q=POSE[a.do],j=jaw(P,P.jawT,q);to.jx=j.jx;to.jy=j.jy;to.jr=q.r;to.s=q.s;ms=1100;
     if(a.do==='tight'&&!instant){pressure(P.c,now+450);P.chew=now+1100+1300;}}
-  else if(a.do==='stick'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=1500;if(!instant){bond(T,now+1350);squash(P,now+1350,T,.88,700);}}
+  else if(a.do==='stick'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=1500;if(!instant)bond(T,now+1350);}
   else if(a.do==='leave'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];to.op=0;ms=1800;}
   else if(a.do==='arrive'&&T){n.tx=T[0]-P.c[0];n.ty=T[1]-P.c[1];n.op=0;to.tx=0;to.ty=0;to.op=1;ms=1600;}
-  else if(a.do==='go'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=1900;}
-  else if(a.do==='push'&&T){to.tx=T[0]-P.c[0];to.ty=T[1]-P.c[1];ms=2400;}
-  else if(a.do==='try'&&T){to.tx=(T[0]-P.c[0])*.3;to.ty=(T[1]-P.c[1])*.3;ms=1300;
-    if(!instant){const my=token;setTimeout(()=>{if(my===token&&parts[P.id])doAct({part:P.id,do:'back',named:false,follow:a.follow},performance.now(),false);},ms+250);}}
-  else if(a.do==='back'){to.tx=0;to.ty=0;ms=1500;}
   else return;
-  if(['go','push','try','back'].includes(a.do)&&!instant)dreamEvent('roll',{at:now,ms});
-  if(['go','arrive','leave','push','try','back'].includes(a.do)&&P.seen==='front'&&wheelLike(P)){P.el.classList.add('p-ball');   // a ball rolls: one turn per length of its rim
-    const dx=(to.tx-n.tx)*16,dy=(to.ty-n.ty)*9,r=Math.max(.5,(P.box[2]-P.box[0])*16/2);to.rot=n.rot+Math.hypot(dx,dy)/r*57.3*(dx>=0?1:-1);
-    P.ez=dy>0?'fall':dy<0?'climb':null;ms=Math.max(ms,1300+Math.hypot(dx,dy)*1.2);}
-  else P.ez=null;
-  if(a.do==='push')P.ez='climb';
-  if(instant){P.now=to;P.to=null;return;}P.from=Object.assign({},P.now);P.to=to;P.t0=now;P.ms=reduced?1:ms;
-  // the part that pushes goes along, the same way at the same pace (the hands stay on the ball)
-  const R=a.with&&parts[a.with];if(R&&a.do==='push'){R.from=Object.assign({},R.now);R.to=Object.assign({},R.now,{tx:R.now.tx+(to.tx-n.tx),ty:R.now.ty+(to.ty-n.ty)});
-    R.t0=now;R.ms=P.ms;R.ez=P.ez;R.follows=P.id;}
-  if(a.follow&&!reduced){const zs=a.do==='push'?2.0:1.5,lead=a.do==='push'?500:0;follow={P,start:now+lead,until:now+lead+P.ms+600,s:zs};
-    if(lead){camTo(P.c[0]+n.tx,P.c[1]+n.ty,zs,lead-50);P.t0+=lead;if(R&&a.do==='push')R.t0+=lead;}}}
-// a point just outside the part, beyond T as seen from the part's centre (where a pulled or gripped molecule comes from)
-function outside(P,T,d){const vx=(T[0]-P.c[0])*16,vy=(T[1]-P.c[1])*9,l=Math.hypot(vx,vy);const ux=l>.5?vx/l:0,uy=l>.5?vy/l:-1;
-  return[Math.max(2,Math.min(98,T[0]+ux*d)),Math.max(2,Math.min(98,T[1]+uy*d*16/9))];}
-// suction: the opening pulls the molecule in (three come, faster as they near it, and vanish into it), the part breathes in
-// and rings close on the opening
-function suction(P,T,what,now){squash(P,now,null,.93,1500);pressure(T,now+100);
-  if(what){const o=outside(P,T,9),m=[(o[0]+T[0])/2+(o[1]-T[1])*.25,(o[1]+T[1])/2-(o[0]-T[0])*.25];
-    addMove({what,points:[o,m,T],count:3,ms:1500,colour:'gold',label:''},now,0);}}
-// a grip: the molecule comes to the closing site and stays held there, nudged as the part presses
-function holdAt(T,what,now,instant,P){const o=outside(P,T,7);if(!instant)addMove({what,points:[o,T],count:1,ms:900,colour:'gold',label:''},now,0);
-  const g=pri(sprite(what,'gold',wsvg),1);g.setAttribute('transform',`translate(${T[0]} ${T[1]*.5625})`);g.style.opacity=0;actors.push({kind:'held',g,T,born:instant?now-1000:now+850});}
-// carry: a pump grips the molecule on its near side, holds it, squeezes it through and lets it go on its far side at T,
-// where it drifts off; twice, as a pump keeps working (Navin, 24 November 2026: "proton pump jeeta jaagta sath mein aisa
-// lage jaise proton ko pakdke lumen mein chhod rha ho")
-function carry(P,T,what,now){let dx=T[0]-P.c[0],dy=T[1]-P.c[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;what=what||'H+';
-  const hw=(P.box[2]-P.box[0])/2,hh=(P.box[3]-P.box[1])/2,k=Math.min(Math.abs(dx)>.01?hw/Math.abs(dx):1e9,Math.abs(dy)>.01?hh/Math.abs(dy):1e9);
-  const at=(x,y)=>[Math.max(2,Math.min(98,x)),Math.max(2,Math.min(98,y))],E=at(P.c[0]-dx*k*.85,P.c[1]-dy*k*.85),
-    O=at(E[0]-dx*7,E[1]-dy*7),X=at(P.c[0]+dx*k*.85,P.c[1]+dy*k*.85),G=at(T[0]+dx*4,T[1]+dy*4),my=token;
-  const later=(ms,f)=>setTimeout(()=>{if(my===token)f(performance.now());},ms);
-  for(let r=0;r<2;r++){const t0=now+r*2900;
-    addMove({what,points:[O,E],count:1,ms:900,colour:'gold',label:''},t0,0);
-    const g=pri(sprite(what,'gold',wsvg),1);g.style.opacity=0;actors.push({kind:'held',g,T:E,born:t0+880,until:t0+1380});
-    later(r*2900+850,n=>{squash(P,n,O,.97,700);mouth(P,E,n,700);pressure(E,n);});
-    addMove({what,points:[E,P.c,X,T,G],count:1,ms:1500,colour:'gold',label:''},t0+1380,0);
-    later(r*2900+1950,n=>{squash(P,n,T,.98,550);mouth(P,X,n,550);});}}
-// the pump's mouth gulps, not its whole body (Navin on job p4, 1 December 2026: "protein poora na phoole, sirf munh hile"):
-// a copy of the part's pixels round the opening, laid over it, swells and settles while the body only stirs
-function mouth(P,at,now,ms){if(reduced)return;const b=P.el.querySelector('.pb');if(!b)return;const src=b.querySelector('img');if(!src)return;
-  const bx=P.box,w=bx[2]-bx[0]||1,h=bx[3]-bx[1]||1,rx=Math.max(0,Math.min(100,(at[0]-bx[0])/w*100)),ry=Math.max(0,Math.min(100,(at[1]-bx[1])/h*100));
-  const m=el('div','pb mouth');m.style.left=b.style.left;m.style.top=b.style.top;m.style.width=b.style.width;m.style.height=b.style.height;
-  const im=el('img');im.alt='';im.src=src.src;m.appendChild(im);m.style.clipPath=`circle(22% at ${rx.toFixed(1)}% ${ry.toFixed(1)}%)`;
-  m.style.transformOrigin=`${rx.toFixed(1)}% ${ry.toFixed(1)}%`;P.el.appendChild(m);
-  const a=m.animate([{transform:'scale(1)'},{transform:'scale(1.16)',offset:.3},{transform:'scale(1.05)',offset:.6},{transform:'scale(1.1)',offset:.8},
-    {transform:'scale(1)'}],{duration:ms,easing:'ease-in-out'});a.onfinish=()=>m.remove();}
+  if(instant){P.now=to;P.to=null;return;}P.from=Object.assign({},P.now);P.to=to;P.t0=now;P.ms=reduced?1:ms;}
 // riders go round with a spinning part seen from the side: across the front (x = centre + half width x sin), hidden behind
 function addRiders(P,what){if(!what||P.riders.length)return;const label=what==='H+'?'H\u207a':what;
   for(let i=0;i<3;i++){const r=el('div','rider',label);P.el.appendChild(r);const o={el:r,P,phase:i/3*Math.PI*2};P.riders.push(o);riders.push(o);}}
@@ -668,23 +311,16 @@ function pressure(T,born){const x=T[0],y=T[1]*.5625,rings=[0,1,2].map(()=>{const
   actors.push({kind:'press',rings,born});}
 function bond(T,born){const b=el('div','bond');b.style.left=T[0]+'%';b.style.top=T[1]+'%';fxBox.appendChild(b);actors.push({kind:'bond',b,born});}
 // a jump into the middle of a shot first puts every part where the earlier sentences left it
-function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (s.sentences[j]||{}).acts||[])doAct(a,performance.now(),true);
-  let st=0;for(let j=0;j<k;j++){const v=(s.sentences[j]||{}).to_step;if(v>=0)st=v;}   // a jump into the shot keeps its state
-  if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
-    requestAnimationFrame(()=>m.style.transition='');});}framedParts();}
+function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (s.sentences[j]||{}).acts||[])doAct(a,performance.now(),true);}
 
-function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
+function tick(now){camStep(now);edgeCut(now);partsStep(now);ridersStep(now);
   for(const ac of actors){const t=now-ac.born;
-    if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
+    if(ac.kind==='move'){ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
         if(!rep&&ac.until){if(u<Math.max(1,Math.ceil((ac.until-ac.born-i*ac.gap)/ac.ms)))rep=true;else{hide();return;}}
         if(rep)u=u%1;else if(u>1){g.style.opacity=u>1.15?0:1-(u-1)/.15;u=1;}
-        // a molecule never glides on a rail: it wanders a little as it goes, knocked about on every side (Navin, 24 November
-        // 2026: cells, proteins and enzymes as they really move)
-        const p=ac.path.at(ease(u)*.98+u*.02);const wob=Math.sin(now/180+i)*.25,jx=reduced?0:.42*Math.sin(now/97+i*1.7)+.22*Math.sin(now/41+i*4.3),
-          jy=reduced?wob*.4:.3*Math.sin(now/83+i*2.9)+.16*Math.sin(now/37+i*1.1);
-        if(ac.mol){g.setAttribute('transform',`translate(${(p[0]+jx).toFixed(2)} ${(p[1]+jy).toFixed(2)})`);g.firstChild.setAttribute('transform',`rotate(${(Math.sin(now/420+i)*9).toFixed(1)})`);}
-        else g.setAttribute('transform',`translate(${(p[0]+jx).toFixed(2)} ${(p[1]+jy).toFixed(2)}) rotate(${ac.rot?(p[2]*57.3).toFixed(1):((now/30+i*40)%360).toFixed(0)})`);
+        const p=ac.path.at(ease(u)*.98+u*.02);const wob=Math.sin(now/180+i)*.25;if(ac.mol){g.setAttribute('transform',`translate(${p[0].toFixed(2)} ${(p[1]+wob*.4).toFixed(2)})`);g.firstChild.setAttribute('transform',`rotate(${(Math.sin(now/420+i)*9).toFixed(1)})`);}
+        else g.setAttribute('transform',`translate(${p[0].toFixed(2)} ${(p[1]+wob*.4).toFixed(2)}) rotate(${ac.rot?(p[2]*57.3).toFixed(1):((now/30+i*40)%360).toFixed(0)})`);
         if(u<1||rep)g.style.opacity=Math.min(1,u*8,(1-u)*8+(rep?0:1));if(ac.dim)g.style.opacity=(parseFloat(g.style.opacity)||0)*.3;
         const seen=parseFloat(g.style.opacity)||0;(ac.tails[i]||[]).forEach((c,j)=>{const v=u-TAIL[j];if(v<0||v>=1||u>=1&&!rep){c.style.opacity=0;return;}
           const q=ac.path.at(ease(v)*.98+v*.02);c.setAttribute('cx',q[0].toFixed(2));c.setAttribute('cy',(q[1]+wob*.4).toFixed(2));c.style.opacity=(seen*(.45-j*.13)).toFixed(3);});});}
@@ -694,15 +330,8 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       const v=Math.max(0,(t-1000)/900);ac.a.style.opacity=ac.b.style.opacity=u<1?1:0;ac.made.style.opacity=u<1?0:1;ac.made.setAttribute('transform',`translate(${ac.x} ${ac.y}) scale(${(1.25+.08*Math.sin(now/240)).toFixed(2)})`);
       ac.ring.setAttribute('r',(.5+v*6).toFixed(2));ac.ring.setAttribute('opacity',v>0&&v<1?(1-v).toFixed(2):0);}
     else if(ac.kind==='react')stepReact(ac,t,now);
-    else if(ac.kind==='stream'){const grow=Math.max(0,Math.min(1,t/ac.ms)),gone=!ac.loop&&ac.until&&now>ac.until+800?Math.max(0,1-(now-ac.until-800)/700):1,
-        op=t<0?0:gone,L=ac.path.total||100,flow=-(now-ac.born)/1000*L*.55;
-      [ac.body,ac.shine,ac.foam].forEach((e,j)=>{e.style.opacity=(op*[.62,.85,.8][j]).toFixed(3);});
-      ac.body.setAttribute('stroke-dasharray',(L*grow).toFixed(2)+' '+L.toFixed(2));
-      ac.shine.setAttribute('stroke-dashoffset',flow.toFixed(2));ac.foam.setAttribute('stroke-dashoffset',(flow*1.4).toFixed(2));
-      if(grow<1){ac.shine.style.opacity=ac.foam.style.opacity=(op*grow).toFixed(3);}}
     else if(ac.kind==='cycle')stepCycle(ac,t,now);
     else if(ac.kind==='act'){if(!ac.done&&t>=0){ac.done=true;doAct(ac.a,now);}}
-    else if(ac.kind==='held'){ac.g.style.opacity=t<0||(ac.until&&now>ac.until)?0:1;if(t>=0)ac.g.setAttribute('transform',`translate(${ac.T[0]} ${(ac.T[1]*.5625+Math.sin(now/260)*.12).toFixed(3)})`);}
     else if(ac.kind==='press')ac.rings.forEach((c,i)=>{const u=(t-i*230)/900;if(u<0||u>1){c.style.opacity=0;return;}
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
@@ -714,36 +343,23 @@ requestAnimationFrame(tick);
 let labels=[],labelRound=0;
 // one name, one label: the same name close by is the same label (a pin and a wheel's station both saying 'Carboxylation'),
 // and the same name said again in a later sentence moves the label there (the first Calvin heading film, 23 November 2026)
-function addLabel(text,x,y,cls,showAt,o){o=o||{};const same=labels.find(l=>l.text===text&&Math.hypot(l.x-x,l.y-y)<12);if(same){labels.forEach(l=>l.box.classList.remove('new'));same.box.classList.remove('old');same.box.textContent=same.text;same.box.style.transform='';same.lead.classList.remove('oldl');same.dot.classList.remove('oldd');same.box.classList.add('new');same.k=labelRound;return same;}
+function addLabel(text,x,y,cls,showAt){const same=labels.find(l=>l.text===text&&Math.hypot(l.x-x,l.y-y)<12);if(same){labels.forEach(l=>l.box.classList.remove('new'));same.box.classList.add('new');return;}
   labels.filter(l=>l.text===text&&l.k!==labelRound).forEach(l=>{l.box.remove();l.dot.remove();l.lead.remove();});labels=labels.filter(l=>l.box.isConnected);
   const b=el('div',cls,text);b.style.opacity=0;$('labels').appendChild(b);
   const dot=sv('ellipse',{class:'dot',rx:1.6,ry:1.6},$('ssvg')),lead=sv('line',{class:'lead'},$('ssvg'));dot.style.opacity=lead.style.opacity=0;
-  labels.forEach(l=>l.box.classList.remove('new'));const made={box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),word:/word/.test(cls),k:labelRound,short:o.short||'',moving:!!o.moving};labels.push(made);
+  labels.forEach(l=>l.box.classList.remove('new'));labels.push({box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),k:labelRound});
   for(const l of labels.filter(l=>!l.math&&l.k<labelRound)){if(labels.length<=MAX_LABELS)break;dropLabel(l);}
-  labels=labels.filter(l=>l.box.isConnected);return made;}
-// the picture names what the voice says now, as it says it; an earlier line's labels stay on the shot, quieter, so the
-// picture builds up like a diagram, at most MAX_LABELS at once (the oldest leave first). Navin, 23 November 2026, on 11.6.2a:
-// thirteen labels stood on one line ("khichdi"), so labels left after the next line, five at most; Navin, 24 November 2026,
-// on r2 of 11.6.3b: "labelling bahut jyada kam ho gayi hai ... itni use karo ki baat clear ho jaaye script ke bolne ke sath"
-const MAX_LABELS=40;   // no limit of 8 since 29 November 2026 (G2): the earlier names keep small letters on their structures
-// a name of a thing that moves (light, water, an ion, an electron) leaves after its line; places and structures stay
-const MOVER={light:['roshni','light','prakash','photon'],'e-':['electron','e-','e⁻','electrons'],'H+':['h⁺','h+','proton','protons','h ion'],
-  H2O:['paani','pani','h₂o','h2o','water'],O2:['o₂','o2','oxygen'],CO2:['co₂','co2']};
-function moverName(what,label){const l=plain(label).toLowerCase();return l===plain(what).toLowerCase()||(MOVER[what]||[]).includes(l);}
+  labels=labels.filter(l=>l.box.isConnected);}
+// the picture names what the voice says now: a line's labels stay through the next line and then leave (a name said again
+// comes back), at most MAX_LABELS at once; a wheel's name and a reaction stay (Navin, 23 November 2026, on 11.6.2a: "steps
+// clear na dikhe ... to kya khichdi pakti hai": thirteen labels stood on the last line of one shot)
+const MAX_LABELS=5;
 function dropLabel(l){l.box.remove();l.dot.remove();l.lead.remove();}
-function retireLabels(){labels.forEach(l=>{if(!l.math&&l.k<labelRound){if(l.moving){dropLabel(l);l.gone=true;return;}
-    l.box.classList.remove('new');l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});
-  labels=labels.filter(l=>!l.gone);}
-// a label whose place the camera has left (a question's push-in, a closer look) waits off the screen and comes back with
-// the place; r4m of 11.6.3b (24 November 2026) showed three labels squeezed on the bottom edge, their lines pointing out
-function placeLabels(){const now=performance.now();for(const l of labels){const [sx,sy]=l.word?[l.x,l.y]:toScreen(l.x,l.y);   // a word card stays put on the screen
-const y=sy*.5625;
-    const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&inView;
+function retireLabels(){labels.filter(l=>!l.math&&l.k<labelRound-1).forEach(dropLabel);labels=labels.filter(l=>l.box.isConnected);}
+function placeLabels(){const now=performance.now();for(const l of labels){const on=now>=l.showAt&&cam.fade>=.98&&cam.s>=.98;const [sx,sy]=toScreen(l.x,l.y);const y=sy*.5625;
     const right=sx<62,lx=right?sx+5:sx-5,ly=Math.max(3,Math.min(53,y-4));
-    if(l.math||l.word){l.box.style.left=sx+'%';l.box.style.top=(sy/1)+'%';l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
-    else if(l.box.classList.contains('old')){l.box.style.left=sx+'%';l.box.style.right='';l.box.style.top=sy+'%';
-      l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
-    else{l.box.style.transform='';l.dot.setAttribute('cx',sx);l.dot.setAttribute('cy',y);l.lead.setAttribute('x1',sx);l.lead.setAttribute('y1',y);l.lead.setAttribute('x2',lx);l.lead.setAttribute('y2',ly);
+    if(l.math){l.box.style.left=sx+'%';l.box.style.top=(sy/1)+'%';l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
+    else{l.dot.setAttribute('cx',sx);l.dot.setAttribute('cy',y);l.lead.setAttribute('x1',sx);l.lead.setAttribute('y1',y);l.lead.setAttribute('x2',lx);l.lead.setAttribute('y2',ly);
       l.box.style.top=(ly/56.25*100)+'%';if(right){l.box.style.left=lx+'%';l.box.style.right='';}else{l.box.style.right=(100-lx)+'%';l.box.style.left='';}
       l.dot.style.opacity=l.lead.style.opacity=on?1:0;}
     l.box.style.opacity=on?1:0;l.dy=0;}
@@ -752,15 +368,10 @@ const y=sy*.5625;
   // "6 H2O" pin sat on "Water-hisaab"); a few passes, so a label pushed onto another moves on past it.
   const H=$('stage').getBoundingClientRect().height||1,shown=labels.filter(l=>l.box.style.opacity==='1'&&!l.math),
     fixed=labels.filter(l=>l.box.style.opacity==='1'&&l.math);
-  // a word card also keeps off the drawn scene's own words and the question card (job g1, 11.6.3a line 13: "Molecule
-  // nahi mila" sat on the scene's "e- → ? → ADP")
-  const scene=[...$('world').querySelectorAll('svg text')].filter(e=>{const h=e.closest('[data-from]');return !(h&&h.style.opacity==='0');})
-    .map(e=>e.getBoundingClientRect()).concat([...$('stage').querySelectorAll('.qcard')].map(e=>e.getBoundingClientRect())).filter(r=>r.width>0);
   for(let i=0;i<shown.length;i++){for(let pass=0;pass<4;pass++){const a=shown[i].box.getBoundingClientRect();
-      const b=[...fixed.map(l=>l.box.getBoundingClientRect()),...[...$('stage').querySelectorAll('.step')].map(e=>e.getBoundingClientRect()),
-               ...(shown[i].word?scene:[]),...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
+      const b=[...fixed,...shown.slice(0,i)].map(l=>l.box.getBoundingClientRect())
         .find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
-      if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
+      if(!b)break;const push=(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
       shown[i].box.style.top=top+'%';shown[i].lead.setAttribute('y2',top*.5625);}}}
 
 // --- arrows and effects (world space: they zoom with the picture) ----------------------------------------------------------
@@ -782,165 +393,48 @@ function countAdd(c){if(!c||!(c.groups||[]).length)return;const box=el('div','be
   // a new count written where an earlier one stands takes its place, as a teacher wipes that part of the board
   const top=c.y==null?86:c.y;fxBox.querySelectorAll('.beads').forEach(o=>{if(Math.abs((parseFloat(o.style.top)||86)-top)<12)o.remove();});
   beadRow(c.groups,box);if((c.then||[]).length){const t=el('span','then');t.appendChild(el('span','','='));beadRow(c.then,t);box.appendChild(t);}fxBox.appendChild(box);fitBeads(box);}
-function fxAdd(arrows,effects,now){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],p[1]*.5625]);let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' L'+P[i][0]+' '+P[i][1];
-    // an arrow grows as the voice says its label (Navin, 1 December 2026: the branches of "ATP kaise banta" each on its word)
-    const wait=(a.at>0&&!reduced?a.at:0).toFixed(2)+'s';
-    const ln=sv('path',{d,class:'ar',pathLength:'100'},wsvg);ln.style.animationDelay=wait;const e=P[P.length-1],f=P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]);
-    const h=sv('path',{class:'ah',d:`M${e[0]+Math.cos(g)*2} ${e[1]+Math.sin(g)*2} L${e[0]+Math.cos(g+2.5)*2} ${e[1]+Math.sin(g+2.5)*2} L${e[0]+Math.cos(g-2.5)*2} ${e[1]+Math.sin(g-2.5)*2}Z`},wsvg);h.style.fill='#e8c26a';h.style.animation='inn .3s '+(1+(a.at>0&&!reduced?a.at:0)).toFixed(2)+'s both';
-    if(a.label){const m=a.points[Math.floor(a.points.length/2)];const lb=el('div','flab',a.label);lb.style.left=m[0]+'%';lb.style.top=m[1]+'%';lb.style.animationDelay=wait;fxBox.appendChild(lb);}});
-  effects.forEach(f=>{if(f.type==='diffuse'||f.type==='smoke'||f.type==='haze'){addField(f,now||performance.now());return;}
-    if(f.type==='spin')dreamEvent('hum',{at:now});if(f.type==='glow')dreamEvent('chime',{at:now});const e=el('div',f.type);e.style.left=f.x0+'%';e.style.top=f.y0+'%';e.style.width=Math.max(2,f.x1-f.x0)+'%';e.style.height=Math.max(2,f.y1-f.y0)+'%';
+function fxAdd(arrows,effects){arrows.forEach(a=>{const P=a.points.map(p=>[p[0],p[1]*.5625]);let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' L'+P[i][0]+' '+P[i][1];
+    sv('path',{d,class:'ar',pathLength:'100'},wsvg);const e=P[P.length-1],f=P[P.length-2],g=Math.atan2(e[1]-f[1],e[0]-f[0]);
+    const h=sv('path',{class:'ah',d:`M${e[0]+Math.cos(g)*2} ${e[1]+Math.sin(g)*2} L${e[0]+Math.cos(g+2.5)*2} ${e[1]+Math.sin(g+2.5)*2} L${e[0]+Math.cos(g-2.5)*2} ${e[1]+Math.sin(g-2.5)*2}Z`},wsvg);h.style.fill='#e8c26a';h.style.animation='inn .3s 1s both';
+    if(a.label){const m=a.points[Math.floor(a.points.length/2)];const lb=el('div','flab',a.label);lb.style.left=m[0]+'%';lb.style.top=m[1]+'%';fxBox.appendChild(lb);}});
+  effects.forEach(f=>{const e=el('div',f.type);e.style.left=f.x0+'%';e.style.top=f.y0+'%';e.style.width=Math.max(2,f.x1-f.x0)+'%';e.style.height=Math.max(2,f.y1-f.y0)+'%';
     if(f.type==='spin'){e.style.left=((f.x0+f.x1)/2)+'%';e.style.top=((f.y0+f.y1)/2)+'%';e.style.width=Math.max(4,Math.min(f.x1-f.x0,(f.y1-f.y0)*.5625))+'%';e.style.height='';e.appendChild(el('i'));}
-    if(f.type==='spread')for(let i=0;i<26;i++){const ii=el('i'),an=i*2.39996,r=10+(i*37%39);ii.style.setProperty('--dx',(Math.cos(an)*r)+'cqw');
-      ii.style.setProperty('--dy',(Math.sin(an)*r)+'cqh');ii.style.animationDelay=(i%7*.14)+'s';e.appendChild(ii);}
-    if(f.type==='spread')e.style.containerType='size';
-    if(f.type==='level')e.appendChild(el('i'));
     if(f.type==='rise')for(let i=0;i<12;i++){const ii=el('i');ii.style.left=(4+i*8)+'%';ii.style.animationDelay=(i*.37%2.6)+'s';e.appendChild(ii);}fxBox.appendChild(e);});}
 
 // --- shots and sentences -------------------------------------------------------------------------------------------------
-// the names made on a picture, remembered when the film leaves it, so a return to the same picture (after a close-up,
-// rule A6, Navin, 29 November 2026) brings them back as small names on their structures
-const seen={};let lastBuilt=-1;function pictureKey(s){return s&&s.img?s.img.length+':'+s.img.slice(-48):(s&&s.svg?'svg:'+s.svg.length:'');}
-function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!labels.length)return;
-  seen[key]=labels.filter(l=>!l.math&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y}));}
-function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
-  if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
-function clearShot(){clip=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
-function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forEach(e=>e.remove());
-  if(s.split&&s.split.left){const w=$('world');w.appendChild(el('div','split'));
-    [[s.split.left,25],[s.split.right,75]].forEach(([n,x])=>{const c=el('div','side');c.textContent=n;c.style.left=x+'%';w.appendChild(c);});}
-  if(s.figure&&(s.figure.svg||s.figure.img)){const f=el('div','fig'+(s.figure.corner?' corner c-'+s.figure.corner:'')),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';
-    if(s.figure.img){const im=el('img');im.alt='';im.src=s.figure.img;b.appendChild(im);}else b.innerHTML=s.figure.svg;
-    f.appendChild(t);f.appendChild(b);$('stage').appendChild(f);}}
-function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
-  [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
-  $('stage').appendChild(t);}
-// E4 (Navin, 29 November 2026): just before a joining, where each input came from; it goes a moment after the flash
-const TAGS={'H+':'H\u207a','e-':'e\u207b'};
-function tagOf(w){const m=KIT.molecules[w];return TAGS[w]||(m&&m.tag)||w;}
-function cameInset(t){const o=$('stage').querySelector('.came');if(o)o.remove();
-  const r=(t.reacts||[]).find(r=>(r.inputs||[]).length>1&&(r.inputs||[]).some(x=>x.came||(x.road||[]).length>1));if(!r)return;
-  const box=el('div','came');(r.inputs||[]).filter(x=>x.came||(x.road||[]).length>1).forEach(x=>{const row=el('div','row');row.appendChild(el('b','',tagOf(x.what)));
-    if((x.road||[]).length>1){const rd=el('span','rd');x.road.forEach(n=>rd.appendChild(el('span','',n)));rd.appendChild(el('i'));row.appendChild(rd);}
-    else row.appendChild(el('span','',x.came||''));box.appendChild(row);});
-  $('stage').appendChild(box);requestAnimationFrame(()=>box.classList.add('on'));
-  const my=token,ms=Math.max(1500,Math.min(9000,r.ms||4000)),flash=300+(r.delay!=null?r.delay*1000:0)+ms*.45;
-  setTimeout(()=>{if(my===token)box.classList.remove('on');},flash+1400);}
-// N8 (history and economics): the band of the film's years; the mark goes to the year the line says and stays there
-function yearsStep(t){if(!F.years)return;let e=$('stage').querySelector('.years');
-  if(!e){e=el('div','years');e.appendChild(el('span','a',String(F.years[0])));e.appendChild(el('span','b',String(F.years[1])));
-    const m=el('i');m.appendChild(el('b'));e.appendChild(m);$('stage').appendChild(e);}
-  if(t.year){const a=F.years[0],z=F.years[1],m=e.querySelector('i');m.style.left=((t.year-a)/Math.max(1,z-a)*100).toFixed(1)+'%';
-    m.querySelector('b').textContent=t.year;e.classList.add('on');}}
-// E2's big change of shape: one picture per state over the shot's own, gone through one by one on the line's word
-let stepAt=0;
-// E2: each state comes as the line names it (times, seconds after the line starts; null keeps the 520 ms beat)
-function stepTo(target,startMs,times){const imgs=[...$('world').querySelectorAll(':scope>img.stepimg')];if(!imgs.length)return;const my=token;
-  let from=stepAt,at=0,j=0;const dir=target>stepAt?1:-1;
-  while(from!==target){from+=target>from?1:-1;const w=times&&times[j]!=null?times[j]*1000:null;
-    at=j===0?(w!=null?w:startMs):Math.max(at+520,w!=null?w:at+520);const to=from;
-    const tw=(F.shots[si].tweens||[])[dir>0?to-1:to];
-    const show=()=>{if(my!==token)return;stepAt=to;imgs.forEach((m,q)=>m.style.opacity=q+1<=stepAt?1:0);imgs.forEach(m=>m.style.transition='none');deepTo(stepAt,true);framedParts();};
-    setTimeout(()=>{if(my!==token)return;if(tw&&tw.length&&!reduced)flip(dir>0?tw:tw.slice().reverse(),TWEEN_FPS,false,show);else show();},reduced?0:at);j++;}}
-// the frames between two story frames (tools/film_tween.py, FILM) and a line's own clip (a 3D scene, tools/film_3d.py) play
-// on a canvas over the picture, under the cut parts and labels; an overlay clip (a 3D person over a photo) keeps the photo
-const TWEEN_FPS=24;let clip=null;
-// a line's clip sits over the picture but under the cut parts and the drawing layer (sketches, moves, arrows), so what
-// is drawn on a moving story stays seen (round four: a thought cloud and a red line were hidden under the clip)
-function clipCanvas(){let c=$('world').querySelector('canvas.clipc');if(!c){c=el('canvas','clipc');const first=$('world').querySelector('.part, svg.wsvg');
-    first?$('world').insertBefore(c,first):$('world').appendChild(c);}return c;}
-function flip(frames,fps,overlay,done,hold,order){const my=token,c=clipCanvas(),ims0=frames.map(u=>{const m=new Image();m.src=u;return m;}),ims=order&&order.length?order.map(i=>ims0[Math.max(0,Math.min(ims0.length-1,i))]):ims0;clip={c,ims,fps,overlay,t0:performance.now(),my,done,hold:!!hold};}
-function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;return;}const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
-  if(C.c.width!==w||C.c.height!==h){C.c.width=w;C.c.height=h;}const k=Math.max(0,Math.floor((now-C.t0)/1000*C.fps)),ctx=C.c.getContext('2d');
-  if(k>=C.ims.length){if(!C.hold){ctx.clearRect(0,0,w,h);clip=null;if(C.done)C.done();}else{const m=C.ims[C.ims.length-1];if(m.complete&&m.naturalWidth){ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}}return;}
-  const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
-// a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
-function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
-function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside?'none':'';}follow=null;
+function clearShot(){actors=[];labels=[];texts=[];parts={};riders=[];$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+function build(i){const s=F.shots[i];clearShot();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
-  (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
-  (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});framedParts();
-  aliveLayer(s);deepLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
-// where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
-// November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
-function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
-  const p=s.path.length>4?['\u2026',...s.path.slice(-3)]:s.path;   // the last three places, after a long way in
-  p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);}
-// the old picture that zooms or fades away keeps the frame its clip was showing (a story's last photo frame, not its
-// first: the blend of 2 December 2026 dived out of Mitchell bent over his microscope after he had raised his hand)
-function freezeClip(old,ghost){const c=old.querySelector('canvas.clipc'),im=ghost.querySelector(':scope>img');if(!c||!c.width||!im)return;
-  try{im.src=c.toDataURL('image/jpeg',.88);ghost.querySelectorAll('img.stepimg').forEach(m=>m.remove());}catch(e){}}
-function show(i,k,viaDive){const s=F.shots[i];
-  // going inside: the camera first goes onto the dive point of the picture we are in, then through it (Navin, 24 November
-  // 2026: "kisi part ke molecular level par jaane ka effect yaani zoom in jaise patte ke andar karte the")
-  if(viaDive===true&&s.dive&&!reduced&&$('world').childNodes.length){const my=++token;camTo(s.dive.x,s.dive.y,2,750);
-    setTimeout(()=>{if(my===token)show(i,k,'in');},780);return;}
-  const my=++token;si=i;ki=0;
+  (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});
+  worldLayers();if(s.type==='diagram')textLayer();$('key').textContent=s.key||'';$('sc').textContent=s.title||'';}
+function show(i,k,viaDive){const my=++token;const s=F.shots[i];si=i;ki=0;
   // the next picture opens inside the dive point while the old picture zooms past and fades (one world, no slide cut);
   // a shot without a dive cross-fades
-  if(viaDive&&!reduced&&s.enter&&!s.dive&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
-    ghost.querySelectorAll('canvas').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');$('stage').insertBefore(ghost,s.enter==='from_line'?old:old.nextSibling);
-    build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=s.enter==='from_line'?1:0;
-    enterShot(s,ghost,$('world'),my,()=>{});setTimeout(()=>{if(my===token)sentence(k||0);},350);return;}
-  if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
-    ghost.querySelectorAll('canvas.alive,canvas.deep').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
+  if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');
     $('stage').insertBefore(ghost,old);const g0={ox:cam.ox,oy:cam.oy,s:cam.s},d=s.dive||{x:50,y:50},deep=!!s.dive,ms=deep?1600:900;
-    build(i);setPath(s,deep);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
+    build(i);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
     // the new picture opens as a soft round lens inside the point; the old picture keeps filling the frame around it. The lens
     // stays inside the picture's own edges until the picture fills the frame (at 78% of the move), so its rectangle never shows
     // (the first living film showed a box growing), then opens to the corners
     const lens=r=>{const m=r>=140?'':`radial-gradient(ellipse at 50% 50%,#000 ${r}%,transparent ${r+25}%)`;w.style.maskImage=w.style.webkitMaskImage=m;};
     const step=now=>{if(my!==token){ghost.remove();lens(999);return;}const u=Math.min(1,(now-t0)/ms),e=ease(u);
-      ghost.style.transformOrigin=(g0.ox+(d.x-g0.ox)*e)+'% '+(g0.oy+(d.y-g0.oy)*e)+'%';ghost.style.transform='scale('+(g0.s*(1+(deep?5:0)*e)).toFixed(3)+')';if(deep)ghost.style.filter='blur('+(e*4).toFixed(1)+'px)';
+      ghost.style.transformOrigin=(g0.ox+(d.x-g0.ox)*e)+'% '+(g0.oy+(d.y-g0.oy)*e)+'%';ghost.style.transform='scale('+(g0.s*(1+(deep?5:0)*e)).toFixed(3)+')';
       ghost.style.opacity=(deep?1-Math.max(0,(u-.85)/.15):1-e).toFixed(3);cam.fade=Math.min(1,e*(deep?3:1.5));
       if(deep)lens(u<.78?18+ease(u/.78)*22:40+(u-.78)/.22*105);
       if(u<1)requestAnimationFrame(step);else{ghost.remove();cam.fade=1;lens(999);}};
     requestAnimationFrame(step);setTimeout(()=>{if(my===token)sentence(k||0);},deep?ms:200);return;}
-  build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=1;partsReplay(k||0);sentence(k||0);}
-// the question on the screen while it is asked, the camera on the part it asks about (BIE times it: track) with a "?"
-// there (Navin, 24 November 2026: "question screen par aaye aur question par screen ke kis hisse par baat ho rhi aur
-// question mein kya baat ho rhi wo thoda sa mehsoos ho"); it stays through the second after it is asked (the line's
-// ``after``) and goes as the answer starts (19:21: "ek second ke liye pause ho sawal bolne ke baad, phir gayab ho jaaye")
-let ask=null;
-function askGone(){if(!ask)return;const c=ask.card;ask=null;c.classList.add('gone');setTimeout(()=>c.remove(),reduced?0:600);}
-// the think question's own voice ends with THINK_TAIL s of silence (studio_voice.THINK_PAUSE); its clock runs the whole 3 s wait
-const THINK_TAIL=.9;
-function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
-  if(fxBox)fxBox.querySelectorAll('.qmark').forEach(m=>m.remove());if(!t.ask||!t.ask.q)return;askGone();
-  const c=el('div','qcard');c.appendChild(el('b','','?'));c.appendChild(el('span','',t.ask.q));$('stage').appendChild(c);ask={card:c,si,k};
-  if(t.think){const clock=el('i','qclock');c.appendChild(clock);const t0=performance.now()+Math.max(0,(t.dur||3)-THINK_TAIL)*1000,span=Math.max(1,(t.after||2.1)+THINK_TAIL)*1000,my=token;
-    const run=now=>{if(my!==token||!clock.isConnected)return;const u=Math.max(0,Math.min(1,(now-t0)/span));clock.style.setProperty('--a',(u*360).toFixed(1)+'deg');if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
-  if(t.ask.x!=null&&fxBox){const m=el('div','qmark','?');m.style.left=t.ask.x+'%';m.style.top=Math.max(5,t.ask.y-8)+'%';fxBox.appendChild(m);}}
-function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
-  // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
-  $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
-  {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
-  cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400,t.step_at);
-  // N5: the book's figure only on its own lines; a diagram's later things (data-from) come in on their line (job g1)
-  {const fl=s.figure&&s.figure.lines;document.querySelectorAll('#stage>.fig').forEach(f=>{f.style.display=!fl||fl.indexOf(k)>=0?'':'none';});
-   document.querySelectorAll('#world [data-from]').forEach(e=>{const on=k+1>=(+e.getAttribute('data-from')||1);e.style.transition='opacity .6s';e.style.opacity=on?'':'0';});}
-  // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
-  // keeps of its own track only the turn back to the whole picture
-  const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
-    if(!(p.at>0))go();else setTimeout(go,p.at*1000);});}
-  const zm=t.zoom||{},tr=L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
-  if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700);
-  // the camera goes close to what the voice names now and follows a thing that travels (Navin, 24 November 2026: "zoom
-  // effects camera angles ka behtreen use krke taaki user ka dhyan script ke sath bandh jaaye"); BIE times it to the words
-  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001)cam.litAt=null;camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200);}},Math.max(0,(c.at||0)*1000)));}
+  build(i);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.fade=1;partsReplay(k||0);sentence(k||0);}
+function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();$('sub').textContent=t.text;const now=performance.now();bar(si,k,playing);
+  const zm=t.zoom||{};camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(2.2,Math.max(1,zm.scale||1)),1700);
   // a new step: what earlier steps sent moving goes quiet too, so the new step's flow is the one that glows (F1)
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
-  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':p.b?'pin new bubble':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m||p.b)}));fxAdd(t.arrows||[],t.effects||[],now);
+  (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,'pin new',now+(p.at!=null?p.at*1000:0)));fxAdd(t.arrows||[],t.effects||[]);
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
-  {let c=0;(t.acts||[]).forEach((a,i)=>{const crowd=a.do==='nod'||a.do==='shake'||a.do==='swing';
-    actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:crowd?300+(c++)*280:400+i*1400),done:false});});}
-  // what the line names lights in the picture's drawing and in the book figure's panel (N5)
-  const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
-  (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
-  dreamLine(t,now);
+  (t.acts||[]).forEach((a,i)=>actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:400+i*1400),done:false}));
+  const w=$('world');w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'));(t.focus||[]).forEach(id=>{const q=CSS.escape(id);w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit'));});
   if(playing)speak(t);}
 function speak(t){clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my===token)next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}
@@ -948,146 +442,10 @@ function speak(t){clearTimeout(timer);const my=token;const later=ms=>{timer=setT
   const s=F.shots[si],n=s.sentences[ki+1]||((F.shots[si+1]||{}).sentences||[])[0];if(n)BIEVoice.prefetch(n.audio);}
 function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}stop();}
 BIEVoice.onState=v=>{$('vnote').hidden=v!=='blocked';};
-// full screen and a phone held sideways: the controls fade 2.5 s after the last touch while the film plays
-let calmT=null;
-function wake(){const r=document.querySelector('.film');if(!r)return;r.classList.remove('calm');clearTimeout(calmT);
-  if(playing)calmT=setTimeout(()=>{if(playing)r.classList.add('calm');},2500);}
-['pointerdown','pointermove','keydown'].forEach(e=>document.addEventListener(e,wake,{passive:true}));
-function stop(){playing=false;clearTimeout(timer);BIEVoice.stop();BIESound.stop();freezeBar();$('play').innerHTML='&#9654; Film chalaiye';wake();}
-$('play').onclick=()=>{BIEVoice.unlock();BIESound.up();if(playing){stop();return;}playing=true;BIESound.event({kind:'line',shot:si,dur:(F.shots[si].sentences[ki]||{}).dur||3});$('play').innerHTML='&#10074;&#10074; Rokiye';bar(si,ki,true);wake();speak(F.shots[si].sentences[ki]);};
+function stop(){playing=false;clearTimeout(timer);BIEVoice.stop();freezeBar();$('play').innerHTML='&#9654; Film chalaiye';}
+$('play').onclick=()=>{BIEVoice.unlock();if(playing){stop();return;}playing=true;$('play').innerHTML='&#10074;&#10074; Rokiye';bar(si,ki,true);speak(F.shots[si].sentences[ki]);};
 $('again').onclick=()=>{stop();show(0,0);};
-// full screen (29 November 2026): the button; a phone or tablet turned sideways goes full screen with the next touch (a
-// browser opens full screen only on a tap) and holds landscape where it can; iPhone Safari has no page full screen, so
-// there the sideways layout fills the page
-function fullOn(){const r=document.querySelector('.film'),go=r.requestFullscreen||r.webkitRequestFullscreen;if(!go||document.fullscreenElement)return;
-  try{const p=go.call(r);if(p&&p.then)p.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}}).catch(()=>{});}catch(e){}}
-$('full').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();return;}fullOn();};
-const sideways=matchMedia('(orientation: landscape) and (max-height: 540px)');
-document.addEventListener('touchend',()=>{if(sideways.matches)fullOn();},{passive:true});
-
-// --- the dream film's tools (Navin, 2 December 2026, 07:24: "jo dream video tumne sochi hai vo banao wo bhi dekh lun") ---
-// events: what the film did and when, for its sound track and its checks (tools/film_watch.py reads them)
-const events=[];function dreamEvent(kind,o){const e=Object.assign({kind,t:performance.now(),shot:si,k:ki},o||{});events.push(e);if(playing)BIESound.event(e);}
-// sounds and music made by BIE's code (bie/brain/film_sound.py) ride in the page; Web Audio plays them, the music softer
-// while the voice speaks; a page without them, or a viewer that blocks sound, stays silent beside the voice
-const BIESound=(()=>{const S=(typeof F!=='undefined'&&F&&F.sound)||null,EV={pop:'pop',glass:'glass',whoosh:'whoosh',chime:'chime',hum:'hum',water:'water',page:'page',roll:'roll'};
-  let ctx=null,bus=null,mus=null,musG=null,cur='',last={};const bufs=new Map();
-  function up(){if(!S)return false;try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;ctx=new C();bus=ctx.createGain();bus.gain.value=.5;bus.connect(ctx.destination);
-        musG=ctx.createGain();musG.gain.value=0;musG.connect(ctx.destination);}if(ctx.state==='suspended')ctx.resume();return true;}catch(e){return false;}}
-  function buf(uri){if(!bufs.has(uri)){const b64=uri.slice(uri.indexOf(',')+1),bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
-      bufs.set(uri,new Promise((ok,no)=>{try{const q=ctx.decodeAudioData(a.buffer,ok,no);if(q&&q.then)q.then(ok,no);}catch(e){no(e);}}));}return bufs.get(uri);}
-  function play(kind,ms,soft){const uri=S&&S.clips&&S.clips[kind];if(!uri||!up())return;const now=performance.now();if(last[kind]>now-350)return;last[kind]=now;
-    buf(uri).then(b=>{const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;g.gain.value=soft?.45:.9;src.connect(g);g.connect(bus);
-      const t=ctx.currentTime;if(ms>b.duration*1000+200){src.loop=true;g.gain.setValueAtTime(g.gain.value,t+ms/1000-.6);g.gain.linearRampToValueAtTime(0,t+ms/1000);src.start(t);src.stop(t+ms/1000+.05);}
-      else src.start(t);}).catch(()=>{});}
-  function mood(m){if(!S||!S.music||m===cur||!up())return;cur=m;const t=ctx.currentTime;if(mus){const old=mus;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(0,t,.4);setTimeout(()=>{try{old.stop();}catch(e){}},1500);mus=null;}
-    const uri=m&&S.music[m];if(!uri)return;buf(uri).then(b=>{if(cur!==m)return;const src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.connect(musG);src.start();mus=src;
-      musG.gain.setTargetAtTime(.16,ctx.currentTime+.3,.8);}).catch(()=>{});}
-  function duck(sec){if(!musG||!ctx)return;const t=ctx.currentTime;musG.gain.cancelScheduledValues(t);musG.gain.setTargetAtTime(.07,t,.15);musG.gain.setTargetAtTime(.16,t+Math.max(.5,sec),.5);}
-  function event(e){if(!S)return;if(e.kind==='line'){mood((F.shots[e.shot]||{}).mood||'');duck(e.dur||3);return;}
-    const k=e.kind==='sound'?e.what:EV[e.kind];if(!k)return;const lasting={water:e.ms||4000,hum:4000,roll:e.ms||1500,applause:3000,murmur:3400,pump:3000,tick:3000};
-    const at=e.at?Math.max(0,e.at-performance.now()):0;setTimeout(()=>{if(playing)play(k,lasting[k]||0,e.soft);},at);}
-  function stop(){if(!ctx)return;try{musG.gain.setTargetAtTime(0,ctx.currentTime,.2);}catch(e){}cur='';}
-  return {event,stop,up};})();
-function sized(g,k){if(!(k>0)||Math.abs(k-1)<.01)return g;const c=g.querySelector('g[transform*="scale("]');if(!c)return g;
-  const m=/scale\(([\d.]+)\)/.exec(c.getAttribute('transform')||'');c.setAttribute('transform','scale('+((m?+m[1]:1)*Math.min(2.5,k)).toFixed(3)+')');return g;}
-function later(at,f){const my=token,ms=Math.max(0,(at||0)*1000);setTimeout(()=>{if(my===token)f(performance.now());},reduced?0:ms);}
-function wordsBox(){let b=$('stage').querySelector('.words');if(!b){b=el('div','words');$('stage').appendChild(b);}return b;}
-function wordEl(text){return [...wordsBox().children].find(e=>e.dataset.t===text&&!e.classList.contains('gone'));}
-function bigWord(text,x,y,k,cls){const e=el('div','bigw'+(cls?' '+cls:''),text);e.dataset.t=text;e.style.left=x+'%';e.style.top=y+'%';e.style.setProperty('--k',k||Math.min(1,13/Math.max(1,text.length)));wordsBox().appendChild(e);return e;}
-function wordDo(w){const t=String(w.text||'');
-  if(w.do==='show'){bigWord(t,w.x,w.y,1);dreamEvent('whoosh');}
-  else if(w.do==='gone'){const e=wordEl(t);if(e){e.classList.add('gone');setTimeout(()=>e.remove(),700);}}
-  else if(w.do==='split'){const e=wordEl(t),x=e?parseFloat(e.style.left):w.x,y=e?parseFloat(e.style.top):w.y,n=(w.parts||[]).length;if(e)e.remove();
-    const ps=(w.parts||[]).map((q,i)=>bigWord(q,x+(i-(n-1)/2)*Math.max(8,q.length*1.6),y,1,i%2?'gold':''));dreamEvent('glass',{soft:1});
-    requestAnimationFrame(()=>requestAnimationFrame(()=>ps.forEach((e,i)=>{e.style.left=(x+(i-(n-1)/2)*Math.max(30,(w.parts[i]||'').length*5))+'%';})));}
-  else if(w.do==='fly'){const e=wordEl(t);if(!e)return;e.style.left=w.to[0]+'%';e.style.top=w.to[1]+'%';e.style.setProperty('--k',.55);dreamEvent('whoosh');}
-  else if(w.do==='join'){const xs=(w.parts||[]).map(wordEl).filter(Boolean);xs.forEach(e=>{e.style.left=w.x+'%';e.style.top=w.y+'%';e.style.opacity=0;});
-    setTimeout(()=>{xs.forEach(e=>e.remove());bigWord(t,w.x,w.y,1,'gold');},700);dreamEvent('whoosh');}
-  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],e=bigWord(String(a),w.x,w.y,.9,'gold'),t0=performance.now(),ms=2600,my=token;
-    const run=now=>{if(my!==token||!e.isConnected)return;const u=Math.min(1,(now-t0)/ms);e.textContent=String(Math.round(a+(z-a)*u));
-      if(Math.floor(u*8)!==e._b){e._b=Math.floor(u*8);dreamEvent('page');}if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}}
-// sketches: simple lines drawn on the picture as the voice says them (a thought, a staircase, a height); one id, one drawing
-const SK=W;
-function skPath(d,cls,parent){const q=sv('path',{d,class:'sk '+cls+' skdraw',pathLength:'100'},parent);q.style.strokeDasharray=cls==='thought'?'':'100';return q;}
-function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
-  if(!g){g=sv('g',{class:'skg'},wsvg);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
-  const L=pts=>'M'+pts.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join(' L');
-  if(it.kind==='line')skPath(L(P),st,g);
-  else if(it.kind==='steps'){let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' H'+P[i][0]+' V'+P[i][1];skPath(d,st,g);}
-  else if(it.kind==='arrow'||it.kind==='measure'){skPath(L(P),st,g);const head=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0]),r=1.5;
-      skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g);};
-    head(P[P.length-1],P[P.length-2]||P[0]);if(it.kind==='measure'){head(P[0],P[1]);const tk=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;
-      skPath(`M${e[0]+Math.cos(a)*1.4} ${e[1]+Math.sin(a)*1.4} L${e[0]-Math.cos(a)*1.4} ${e[1]-Math.sin(a)*1.4}`,st,g);};tk(P[0],P[1]);tk(P[1],P[0]);}}
-  else if(it.kind==='cloud'){const x0=Math.min(P[0][0],P[1][0]),x1=Math.max(P[0][0],P[1][0]),y0=Math.min(P[0][1],P[1][1]),y1=Math.max(P[0][1],P[1][1]),cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2,ry=(y1-y0)/2;
-    let d='';const n=9;for(let i=0;i<=n;i++){const a=i/n*Math.PI*2,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);if(!i)d='M'+x.toFixed(2)+' '+y.toFixed(2);
-      else{const am=(i-.5)/n*Math.PI*2,bx=cx+rx*1.22*Math.cos(am),by=cy+ry*1.3*Math.sin(am);d+=` Q${bx.toFixed(2)} ${by.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)}`;}}
-    sv('path',{d,class:'skfill'},g);skPath(d+'Z',st,g);if(P[2]){const tx=P[2][0],ty=P[2][1],bx=cx+(tx-cx)*.55,by=y1+(ty-y1)*.35;
-      [[bx,by,1.1],[cx+(tx-cx)*.78,y1+(ty-y1)*.68,.7]].forEach(([x,y,r])=>sv('circle',{cx:x,cy:y,r,class:'sk '+st},g));}}
-  else if(it.kind==='blob'){const [x,y]=P[0];[[-1.3,.3,1.5],[1.1,-.4,1.3],[0,1.2,1.1]].forEach(([dx,dy,r])=>sv('circle',{cx:x+dx,cy:y+dy,r,class:'sk thought'},g));
-    const q=sv('text',{x,y:y+1,'text-anchor':'middle',class:'skt thought'},g);q.textContent='?';}
-  else if(it.kind==='lens'){const lg=sv('g',{class:'lens'},g);sv('circle',{cx:0,cy:0,r:3.2,fill:'rgba(255,255,255,.14)',class:'sk ink'},lg);
-    sv('line',{x1:2.3,y1:2.3,x2:5.4,y2:5.4,class:'sk ink',style:'stroke-width:.9'},lg);const t0=performance.now(),my=token,n=P.length;
-    lg.setAttribute('transform',`translate(${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)})`);
-    const go=now=>{if(my!==token||!lg.isConnected)return;const u=((now-t0)/2600)%1,f=u*(n-1),i=Math.min(n-2,Math.floor(f)),e=ease(f-i),a=P[i],b=P[i+1]||P[i];
-      lg.setAttribute('transform',`translate(${(a[0]+(b[0]-a[0])*e).toFixed(2)} ${(a[1]+(b[1]-a[1])*e).toFixed(2)})`);requestAnimationFrame(go);};requestAnimationFrame(go);}
-  else if(it.kind==='bubble'&&P.length>1){const [mx,my]=P[0],[bx,by]=P[1],txt=String(it.text||''),w=Math.max(6,txt.length*1.05+2.4),h=4.2;
-    const bg=sv('g',{class:'bub'},g);bg.style.transformOrigin=bx+'px '+by+'px';
-    const ax=Math.max(bx-w/2+1.2,Math.min(bx+w/2-1.2,mx)),ay=by+(my>by?h/2:-h/2),side=my>by?1:-1;
-    sv('path',{d:`M${ax-1.1} ${ay} L${mx} ${my} L${ax+1.1} ${ay} Z`,class:'bubf'},bg);sv('rect',{x:bx-w/2,y:by-h/2,width:w,height:h,rx:1.6,class:'bubf'},bg);
-    sv('path',{d:`M${ax-1.1} ${ay-side*.05} L${ax+1.1} ${ay-side*.05}`,class:'bubh'},bg);
-    const q=sv('text',{x:bx,y:by+.75,'text-anchor':'middle',class:'bubt'},bg);q.textContent=txt;
-    const tk=token;setTimeout(()=>{if(tk!==token||!bg.isConnected)return;bg.style.transition='opacity .45s';bg.style.opacity='0';setTimeout(()=>bg.remove(),500);},2800);return;}
-  else if(it.kind==='shake'){const [x,y]=P[0],sg=sv('g',{class:'emn'},g);[[-1,1],[1,1]].forEach(([s1])=>{[0,1].forEach(j=>{const r=2.2+j*1.1;
-      sv('path',{d:`M${x+s1*r} ${y-1.4} Q${x+s1*(r+.9)} ${y} ${x+s1*r} ${y+1.4}`,class:'sk '+st,style:'stroke-width:.38'},sg);});});return;}
-  else if(it.kind==='sparkle'){P.forEach(([x,y],i)=>{[[0,0,1],[2.2,-1.6,.6],[-1.8,1.2,.5],[1.4,1.8,.45]].forEach(([dx,dy,k],j)=>{
-      const st2=sv('path',{d:`M${x+dx} ${y+dy-1.3*k} L${x+dx+.3*k} ${y+dy-.3*k} L${x+dx+1.3*k} ${y+dy} L${x+dx+.3*k} ${y+dy+.3*k} L${x+dx} ${y+dy+1.3*k} L${x+dx-.3*k} ${y+dy+.3*k} L${x+dx-1.3*k} ${y+dy} L${x+dx-.3*k} ${y+dy-.3*k} Z`,class:'spk'},g);
-      st2.style.animationDelay=((i*4+j)*0.23).toFixed(2)+'s';});});return;}
-  else if(it.kind==='burst'){P.forEach(([x,y],i)=>{const bg=sv('g',{class:'bst'},g);bg.style.animationDelay=(i*.18).toFixed(2)+'s';
-      for(let j=0;j<6;j++){const a=j/6*Math.PI*2;sv('line',{x1:x+Math.cos(a)*1,y1:y+Math.sin(a)*1,x2:x+Math.cos(a)*2.2,y2:y+Math.sin(a)*2.2,class:'sk '+st,style:'stroke-width:.35'},bg);}});return;}
-  else if(it.kind==='dot')sv('circle',{cx:P[0][0],cy:P[0][1],r:.9,fill:st==='red'?'#ff6a55':st==='gold'?'#f2c75c':'#fff',class:'skdraw'},g);
-  if(it.text){const mid=it.kind==='measure'||it.kind==='line',a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
-    const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);q.textContent=it.text;}
-  if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}
-// a wrong idea breaks like glass: copies of the drawing in wedges fall apart and fade (or the drawing fades)
-function unsketchDo(it){if(!wsvg)return;const g=wsvg.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');if(!g)return;
-  if(it.how==='fade'||reduced){g.style.transition='opacity 1.2s';g.style.opacity=0;setTimeout(()=>g.remove(),1300);return;}
-  let b;try{b=g.getBBox();}catch(e){b={x:0,y:0,width:100,height:56};}const cx=b.x+b.width/2,cy=b.y+b.height/2,R=Math.hypot(b.width,b.height),n=7,defs=wsvg.querySelector('defs')||sv('defs',{},wsvg);
-  dreamEvent('glass');const crack=sv('path',{d:`M${b.x} ${cy} L${cx-R*.15} ${cy-b.height*.2} L${cx} ${cy+b.height*.15} L${cx+R*.18} ${cy-b.height*.25} L${b.x+b.width} ${cy+b.height*.1}`,class:'sk red'},wsvg);
-  setTimeout(()=>{crack.remove();for(let i=0;i<n;i++){const a0=i/n*Math.PI*2+.3,a1=(i+1)/n*Math.PI*2+.3,id='shard'+(++shardN),cp=sv('clipPath',{id},defs);
-      sv('path',{d:`M${cx} ${cy} L${cx+Math.cos(a0)*R} ${cy+Math.sin(a0)*R} L${cx+Math.cos(a1)*R} ${cy+Math.sin(a1)*R}Z`},cp);
-      const c=g.cloneNode(true);c.removeAttribute('data-id');c.setAttribute('clip-path','url(#'+id+')');wsvg.appendChild(c);const am=(a0+a1)/2,dx=Math.cos(am)*6,dy=Math.sin(am)*4+9;
-      c.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${(i%2?1:-1)*(10+i*4)}deg)`,opacity:0}],
-        {duration:1100,easing:'cubic-bezier(.4,0,.8,.6)',fill:'forwards'}).onfinish=()=>c.remove();}
-    g.remove();},380);}
-let shardN=0;
-// the board: the film's open questions in a corner, through the whole film; the one the line points to glows
-function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).length){e=el('div','board');$('stage').appendChild(e);}if(!e)return;e.style.display=(F.shots[si]||{}).aside?'none':'';
-  (b.add||[]).forEach(q=>{if(![...e.children].some(c=>c.textContent===q))e.appendChild(el('span','',q));});
-  [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&c.textContent===b.lit));if(b.lit)dreamEvent('chime',{soft:1});}
-function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
-  if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
-  (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='bubble')dreamEvent('pop');}));
-  (t.unsketch||[]).forEach(it=>later(it.at,()=>unsketchDo(it)));if(t.board)later(.2,()=>boardDo(t.board));
-  (t.sounds||[]).forEach(q=>later(q.at,()=>dreamEvent('sound',{what:q.kind})));
-  (t.voices||[]).forEach((q,i)=>later(q.at,()=>{dreamEvent('say',{i,text:q.text});if(q.audio){try{const a=new Audio(q.audio);a.volume=.85;a.play().catch(()=>{});}catch(e){}}}));
-  (t.moves||[]).forEach(m=>{if(m.what==='water')dreamEvent('water',{at:now+(m.at!=null?m.at*1000:300),ms:(t.dur||3)*1000});});}
-// how a shot comes in: out of a thin line (a drawn line becoming the real membrane), the old picture shrinking into a point
-// of the new one (the camera leaving the membrane for the whole chloroplast), or the old picture turning a quarter round
-function enterShot(s,ghost,w,my,done){const at=s.enter_at||{x:50,y:50},t0=performance.now(),ms=s.enter==='from_line'?1400:1700;
-  dreamEvent(s.enter==='zoom_out'?'whoosh':'whoosh',{soft:1});
-  if(s.enter==='zoom_out'){cam.to=null;cam.ox=at.x;cam.oy=at.y;cam.s=3.2;camTo(50,50,1,ms);}
-  const step=now=>{if(my!==token){ghost.remove();w.style.clipPath='';return;}const u=Math.min(1,(now-t0)/ms),e=ease(u);
-    if(s.enter==='from_line'){const top=at.y*(1-e),bot=(100-at.y)*(1-e);w.style.clipPath=`inset(${top.toFixed(2)}% 0 ${bot.toFixed(2)}% 0)`;cam.fade=1;ghost.style.opacity=(1-Math.max(0,(u-.6)/.4)).toFixed(3);}
-    else if(s.enter==='zoom_out'){ghost.style.transformOrigin=at.x+'% '+at.y+'%';ghost.style.transform='scale('+(1-.72*e).toFixed(3)+')';ghost.style.opacity=(1-e*e).toFixed(3);cam.fade=Math.min(1,e*1.6);}
-    else{ghost.style.transformOrigin='50% 50%';ghost.style.transform='rotate('+(90*e).toFixed(2)+'deg) scale('+(1-.35*e).toFixed(3)+')';ghost.style.opacity=(1-e).toFixed(3);cam.fade=e;}
-    if(u<1)requestAnimationFrame(step);else{ghost.remove();w.style.clipPath='';cam.fade=1;done();}};requestAnimationFrame(step);}
-if(/cinema/.test(location.hash))document.querySelector('.film').classList.add('cinema');
-window.BIEFilm={events,play:()=>{stop();dreamEvent('play');show(0,0);if(!playing)$('play').click();},
-  audit:()=>{const S=$('stage').getBoundingClientRect(),out=[],ghost=[];
-    document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .board,#stage .came').forEach(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
-      if(!r.width||cs.visibility==='hidden'||+cs.opacity<.2)return;if(r.left<S.left-2||r.top<S.top-2||r.right>S.right+2||r.bottom>S.bottom+2)out.push((e.textContent||'').slice(0,40));});
-    Object.values(parts).forEach(P=>{if(P.to&&P.to.op>=.99&&(P.from||{}).op>=.99&&+getComputedStyle(P.el).opacity<.9&&P.el.style.visibility!=='hidden')ghost.push(P.id);});return{outside:out,ghost};},state:()=>({shot:si,sentence:ki,playing,camera:{ox:cam.ox,oy:cam.oy,s:cam.s},actors:actors.map(a=>a.kind),labels:labels.length,voice:BIEVoice.state,words:texts.length,cut:texts.filter(t=>t.classList.contains('cut')).length,
-  ask:ask?ask.card.textContent:'',path:($('stage').querySelector('.path')||{}).textContent||'',alive:!!alive,parts:Object.values(parts).map(P=>Object.assign({id:P.id,spin:P.el.classList.contains('p-spin'),roll:P.el.classList.contains('p-roll'),riders:P.riders.length},P.now)),go:(i,k)=>{stop();show(i,k);}})};
+window.BIEFilm={state:()=>({shot:si,sentence:ki,playing,camera:{ox:cam.ox,oy:cam.oy,s:cam.s},actors:actors.map(a=>a.kind),labels:labels.length,voice:BIEVoice.state,words:texts.length,cut:texts.filter(t=>t.classList.contains('cut')).length,
+  parts:Object.values(parts).map(P=>Object.assign({id:P.id,spin:P.el.classList.contains('p-spin'),riders:P.riders.length},P.now)),go:(i,k)=>{stop();show(i,k);}})};
 show(0,0);
 </script></body></html>

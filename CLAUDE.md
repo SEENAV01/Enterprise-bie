@@ -7,7 +7,6 @@ Read this file first, then:
 3. `docs/roadmap/ROADMAP.md` — phases, gates and the task list from Task 037 onward.
 4. `docs/bie/BIE_MASTER_SPEC.md` and `docs/bie/ARCHITECTURE.md` — the original engineering constitution.
 5. `docs/vision/AGREEMENT_2026-11-03.md` — the agreed understanding of 3 November 2026 (after Claude's Money v2 demo): parametric saanche, the three-layer showing system, the teaching book per subject, the plan to 22 November. Newer than the files above where they differ.
-6. `docs/roadmap/NIYAM.md` — every rule of the script and the film in one place, with its state (decided or still open), how it was decided and Navin's words. Read it before asking Navin anything about a rule; a decided rule is not asked again.
 
 ## The owner
 
@@ -35,17 +34,6 @@ Book → LLM → Remotion shortcut.
 - There is no AUDIO stage in the pipeline, and VIDEO_CODE → COMPILE → RENDER → QA and the GAME stages are not wired after Scene IR.
 - Phase 1 (from 21 October 2026) builds BIE into an AI tailored to Navin's vision, section by section, judged as one whole system; read the Vision Spec section "Agreed on 21 October 2026" and the ROADMAP section "Agreed on 22 October 2026" (BIE is the system between Navin and AI; the five points; Tasks 043–052) before any BIE work.
 - Claude builds BIE; lesson content (scripts, scenes, videos, games, notes) is made only by BIE, never by hand.
-- **Claude as BIE's script writer (Navin, 26 November 2026: "tumhe hi script writing ke kaam mein baitha deta hun vm ke
-  raaste se"; "mujhe hubahu tumhare jaisi script chahiye").** The chapter script (and later the understanding and the
-  plan before it) is written by Claude Code on the VM, signed in with Navin's own Claude plan (`sudo bie-claude-setup`),
-  never with an Anthropic API key: jobs with `"maker": "claude"` run `tools/vm_claude.py`, which works through the
-  skill `.claude/skills/bie-script-writer` (Navin's words, the gold standard's way, the self-check
-  `tools/script_writer_check.py`) and BIE's own format and checks. Films, pictures, voice, games and notes stay with BIE
-  and Codex. A script Claude writes outside that route (in a chat) is a labelled demo, not BIE output. The writer's
-  new memory comes back as `YAADEIN_NEW.md` in its run folder and is folded into the skill by a reviewed PR. The writer
-  is the chat Navin taught (his correction of 26 November), on the VM as a locked copy of its own file (27 November,
-  "Raasta 1"): Claude refreshes it after his verdicts with a `studio` job of stage `copy`, which keeps every earlier
-  copy and installs the new one only when it passes its test; the chat's words never go into the repository unlocked.
 
 ## How work is done
 
@@ -69,12 +57,6 @@ Book → LLM → Remotion shortcut.
   wait on it is finished first; a reversible decision left unanswered proceeds on the recommended option and the report
   says so; money (budget, paid routes), security-sensitive changes and quality verdicts always wait for his answer; a
   message he sends mid-task is read into the running task, and only "ruko" stops it.
-- **The gold-standard script (Navin, 26 Nov 2026).** In his words: "ab hmare paas gold standard namuna script hai to wo
-  sabhi niyam jo pdhane se script se jude hai uske hisab se taya hone chahiye". The 11.6.3 rewrite he passed
-  (`bie/brain/namuna/script_11.6.3.json`) is the gold standard for the teaching script: every script rule is set by it,
-  a rule that would send it back is changed (never the namuna), and `tests/test_studio_script.py` (KahaniPehle) fails
-  if any script check rejects it.
-- **One list of rules (29 Nov 2026).** Every decision on a script or film rule goes into `docs/roadmap/NIYAM.md` in the same PR that records it in `docs/roadmap/STATUS.md`, with the date and Navin's words. Before asking him about a rule, check that file.
 - **Caution lines stay off the screen (Navin, 30 Oct 2026).** Caution and fact-check lines ("मान लीजिए", "illustrative",
   "the source does not say") are background checks: they live in the records and the review pages, never on the learner's
   screen (rule D1-06 in `bie/brain/rulebook/visual_verbs.json`).

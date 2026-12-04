@@ -78,14 +78,11 @@ def measures(film: dict) -> dict:
     lines = [s for _, _, s in _lines(film)]
     n = max(1, len(lines))
     moved_camera = 0
-    # since 29 November 2026 the camera turns at most to studio_film.SOFT (1.1x, rule F1), so a change of scale counts
-    # from half of that turn, as in steady_camera (it counted from 0.15 when the camera went to 1.3x)
-    turn = studio_film.SCALE_STEP
     for shot in film.get("shots") or []:
         last = (50.0, 50.0, 1.0)
         for zoom in studio_film.steady_camera(shot.get("sentences") or []):
             now = (zoom["x"], zoom["y"], zoom["scale"])
-            if abs(now[2] - last[2]) >= turn - 1e-9 or (now[2] > 1 and math.hypot(now[0] - last[0], now[1] - last[1]) >= 5):
+            if abs(now[2] - last[2]) >= 0.15 or (now[2] > 1 and math.hypot(now[0] - last[0], now[1] - last[1]) >= 5):
                 moved_camera += 1
             last = now
     words = [len(_roman(s).split()) for s in lines] or [0]
@@ -154,8 +151,6 @@ def forms(film: dict) -> list:
                         _where(shot, two_sides_at))
             for act in sentence.get("acts") or []:
                 words = {"turn": "ghoomta hai", "spin": "ghoomta rehta hai", "open": "khulta hai", "tight": "kasta hai",
-                         "squeeze": "dabta hai", "suck": "andar kheenchta hai", "grab": "pakad leta hai",
-                         "carry": "pakadkar us paar chhodta hai",
                          "stick": "judta hai", "leave": "chhoot jaata hai", "arrive": "aata hai", "glow": "chamakta hai"}
                 if act.get("do") in words:
                     add("hissa_hile", "process", "[hissa] usi pal [kaam] jab line kahe",

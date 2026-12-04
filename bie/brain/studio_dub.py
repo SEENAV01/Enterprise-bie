@@ -113,12 +113,9 @@ def labels(film: dict) -> list:
 
 
 def technical(text: str, known=frozenset()) -> bool:
-    """A label that stays English: it has a short form or formula, or every word of it is a word of the English chapter.
-    A label that joins its terms with Hinglish words ("NADP⁺ se NADPH", "ATP nahi") is said in the language, its short
-    forms kept: kept whole, it forced "se" into the English line that the English check then refused (job en1, 30 November
-    2026: three lines of the 11.6.3 films could never pass)."""
+    """A label that stays English: it has a short form or formula, or every word of it is a word of the English chapter."""
     words = LATIN_WORD.findall(text or "")
-    if not words or any(w.casefold() in HINGLISH for w in words):
+    if not words:
         return False
     if any(is_term(w) for w in words):
         return True

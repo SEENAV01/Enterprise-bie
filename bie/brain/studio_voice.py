@@ -52,10 +52,6 @@ THINK_PAUSE = 0.90        # after a question the learner is asked to think about
 CLAUSE_PAUSE = 0.22       # a short breath at ";", ":" and "—" inside a statement (one long flow sounded like a paragraph)
 QUESTION_SPEED = 0.97     # a question is asked a little slower than the answer is told (0.92 at the old pace 0.95)
 CLAUSE = re.compile(r"\s*(?:;|:|—|–)\s*")
-# Navin, 30 November 2026: the cut pieces sounded broken ("vakya toota toota sa ho jata hai"): the Hindi voice says a
-# statement in one go (``bolna``), and the breath at ",", ";" and ":" is lengthened inside the silence Kokoro itself
-# leaves there, never cut into the sound
-LINE_BREATH = 0.15
 THINK = re.compile(r"\b(?:ruko|rukiye|ruk kar|socho|sochiye|sochie|sochein|sochen|soch kar|andaza|andaaza|anuman|guess|"
                    r"think|predict)\b|(?:रुको|रुकिए|रुकिये|रुककर|सोचो|सोचिए|सोचिये|सोचें|सोचकर|अंदाज़ा|अंदाजा|अनुमान)", re.I)
 # Navin's Q14 verdict (21 November 2026): "aayiye jaante hai ... thoda ruko, pehle yaad kijiye bolo": every sentence of a
@@ -72,13 +68,6 @@ CONVERT_TAU = 0.3         # OpenVoice's strength of the tone change (its default
 REVEAL_PAUSE = 1.0        # before a new idea inside a shot ("Ab dekhte hain ...") and, with the picture's own move, a new shot
 REVEAL_EVERY = 30.0       # seconds of film between two long pauses at most once (teachers: one or two a minute)
 SHOT_WAIT = {"dive": 1.6, "fade": 0.2}   # how long the player itself waits before a new shot's first line (studio_player)
-# a film's question stays on the screen after it is asked, then goes, and the answer starts (Navin, 24 November 2026,
-# 19:21: "sawal puchha jaaye, screen par dikhe, ek second ke liye pause ho sawal bolne ke baad, phir gayab ho jaaye");
-# two seconds since 29 November 2026 (rule C4: demos of one and two seconds on 11.6.3 d-s7, "2 second"). A question the
-# learner is asked to think about first ("Ruko, pehle khud socho: ...?", rule H3) waits three seconds, with a "?" and a
-# small clock on the screen. The question's own pause in its voice counts towards it.
-ASK_PAUSE = 2.0
-THINK_ASK_PAUSE = 3.0
 NEW_IDEA = re.compile(r"^(?:ab\s+(?:dekh|jaan|samajh|samjh|baat|chal|aage|agl|is\b|yeh\b|ye\b)|aaiye|aayiye|chaliye|"
                       r"to\s+ab\b|next\b|now\s+(?:let|we)|let'?s\b)"
                       r"|^(?:अब\s+(?:देख|जान|समझ|बात|चल|आगे|अगल|इस|यह|ये)|आइए|आइये|आईए|चलिए|चलिये|तो\s+अब)", re.I)
@@ -119,9 +108,7 @@ SAID = {"PSII": ("पी एस टू", "P S two"), "PSI": ("पी एस व�
         "PS I": ("पी एस वन", "P S one"), "RuBisCO": ("रूबिस्को", "rubisco"), "RuBisCo": ("रूबिस्को", "rubisco"),
         "Rubisco": ("रूबिस्को", "rubisco"), "RUBISCO": ("रूबिस्को", "rubisco"), "P680": ("पी सिक्स एटी", "P six eighty"),
         "P700": ("पी सेवन हंड्रेड", "P seven hundred"), "NEET": ("नीट", "NEET"), "Pi": ("पी आई", "P i"),
-        "PEPcase": ("पेप केस", "pep case"), "PEPCase": ("पेप केस", "pep case"),
-        # ferredoxin's short form ran together as "एफ्टी" / "epti" (voice tests, 30 November 2026)
-        "Fd": ("एफ़ डी", "F d")}
+        "PEPcase": ("पेप केस", "pep case"), "PEPCase": ("पेप केस", "pep case")}
 FORMULA_WORD = re.compile(r"(?:फ़ॉर्मूला|फार्मूला|फ़ार्मूला|फॉर्मूला|formula)\s*$", re.I)
 DEVANAGARI_FORMULA = {"सीओ₂": "CO2", "सीओ2": "CO2", "सीओ टू": "CO2", "सीओटू": "CO2", "एच₂ओ": "H2O", "ओ₂": "O2",
                       "सी₃": "C3", "सी₄": "C4"}
@@ -137,7 +124,6 @@ DEVANAGARI_LETTER = re.compile(r"[ऀ-ॿ]")
 # was said "en em", "25°C" lost its degree, "360 µL/L" was "micro L slash L", "3 × 6" and an arrow were dropped and "~"
 # was "tilde"). "+", "=" and "%" it already says as plus, barabar and pratishat.
 UNITS = ((r"[µμu][Ll]\s?/\s?[Ll]", "माइक्रोलीटर प्रति लीटर", "microlitres per litre"),
-         (r"[µμ][Ll]\s?L⁻¹", "माइक्रोलीटर प्रति लीटर", "microlitres per litre"),        # the book's µlL⁻¹ (11.10.2)
          (r"°\s?C|ºC|℃", "डिग्री सेल्सियस", "degrees Celsius"), (r"°\s?F", "डिग्री फ़ारेनहाइट", "degrees Fahrenheit"),
          (r"°|º", "डिग्री", "degrees"), (r"nm", "नैनोमीटर", "nanometres"), (r"[µμ]m", "माइक्रोमीटर", "micrometres"),
          (r"mm", "मिलीमीटर", "millimetres"), (r"cm", "सेंटीमीटर", "centimetres"), (r"km", "किलोमीटर", "kilometres"),
@@ -148,8 +134,7 @@ SIGNS = ((re.compile(r"(?<=\d)\s?:\s?(?=\d)"), " अनुपात ", " to "), 
          (re.compile(r"\s*(?:→|⟶|->|⇒|➝)\s*"), " से ", " gives "),
          (re.compile(r"(?:≈|~|∼)\s*(?=\d)"), "लगभग ", "about "),
          (re.compile(r"\s*×\s*"), " गुणा ", " times "), (re.compile(r"\s*÷\s*"), " भाग ", " divided by "),
-         (re.compile(r"\s*±\s*"), " प्लस माइनस ", " plus or minus "),
-         (re.compile(r"(?<![A-Za-z])e⁻"), "इलेक्ट्रॉन", "electrons"))                       # 4 e⁻, the book's electrons
+         (re.compile(r"\s*±\s*"), " प्लस माइनस ", " plus or minus "))
 # Devanagari spellings Kokoro says better (A6; Navin's yes, 22 November 2026): the same word as the film maker writes it,
 # respelled so the vowel or sound comes out as a teacher says it (phonemizer: "थायलाकोइड" ends "koːɪɖ", "थायलाकॉइड" ends
 # "kɔɪɖ" as in thylakoid; "फियो" starts with an aspirated p, "फ़ियो" with f). The screen keeps the maker's spelling.
@@ -159,10 +144,7 @@ SPELLING = (("थाइलाकोइड", "थायलाकॉइड"), ("�
             ("फियोफ़ाइटिन", "फ़ियोफ़ाइटिन"), ("फेओफाइटिन", "फ़ियोफ़ाइटिन"), ("फ़ेओफ़ाइटिन", "फ़ियोफ़ाइटिन"),
             ("फैरेडॉक्सिन", "फ़ेरेडॉक्सिन"), ("फेरेडॉक्सिन", "फ़ेरेडॉक्सिन"), ("फेरेडोक्सिन", "फ़ेरेडॉक्सिन"),
             ("केमिओस्मोसिस", "केमिऑस्मोसिस"), ("कीमिओस्मोसिस", "केमिऑस्मोसिस"), ("ज़ैंथोफिल", "ज़ैंथोफ़िल"),
-            ("जैंथोफिल", "ज़ैंथोफ़िल"), ("ऑक्सैलोएसिटिक", "ऑक्ज़ैलोएसिटिक"), ("ऑक्सालोएसिटिक", "ऑक्ज़ैलोएसिटिक"),
-            # CF₀ and CF₁ written as one word were heard as "safe" (Navin, 25 November 2026, on Claude's voice test: "cf0 ko
-            # safe bolna chhod diya jaaye to shi bola hai"); the letters said apart are heard as C F (Whisper, same day)
-            ("सीएफ़", "सी एफ़"), ("सीएफ", "सी एफ़"))
+            ("जैंथोफिल", "ज़ैंथोफ़िल"), ("ऑक्सैलोएसिटिक", "ऑक्ज़ैलोएसिटिक"), ("ऑक्सालोएसिटिक", "ऑक्ज़ैलोएसिटिक"))
 # what the voice may still meet once ``spoken`` has said a line: letters and marks of any script, digits, spaces, and the
 # signs the engine says or pauses on. Anything else (a leftover arrow, slash, star, superscript ...) is skipped or misread.
 SAYABLE = set(".,;:!?'\"()[]-–—।॥…‘’“”+=%")
@@ -255,15 +237,14 @@ def _clause_pause(bit: str) -> float:
     return INVITE_PAUSE if INVITE.search(bit) and len(bit.split()) <= INVITE_WORDS else CLAUSE_PAUSE
 
 
-def parts(text: str, whole: bool = False) -> list:
+def parts(text: str) -> list:
     """The pieces a line is spoken in, with the silence after each: a question on its own with QUESTION_PAUSE after it;
     a statement in one flow, with a short breath (CLAUSE_PAUSE) at ";", ":" and "—"; every sentence on its own, with
     SENTENCE_PAUSE after its full stop (INVITE_PAUSE after an invitation: "Aaiye jaante hain." or "Aaiye jaante hain;").
     A question the learner is asked to think about first ("Ruko, pehle khud socho: ...?") gets THINK_PAUSE.
     "Band membrane kyun chahiye? Iska seedha sa jawab hai: jamav." -> [("Band membrane kyun chahiye?", 0.30),
     ("Iska seedha sa jawab hai", 0.22), ("jamav.", 0.0)]. A line that ends with its question keeps the question's pause
-    at its end; ``gaps`` then adds what makes ASK_PAUSE after it. ``whole``: a statement's clauses stay together (the
-    engine says the sentence in one go and breathes at its marks; Navin, 30 November 2026)."""
+    at its end; ``gaps`` then adds nothing after it."""
     out = []
     for piece in [p.strip() for p in re.split(r"(?<=\?)\s*", (text or "").strip()) if p.strip()]:
         if piece.endswith("?"):
@@ -271,7 +252,7 @@ def parts(text: str, whole: bool = False) -> list:
             continue
         sentences = [x.strip() for x in SENTENCE_END.split(piece) if x.strip()]
         for n, sentence in enumerate(sentences):
-            bits = [sentence] if whole else [b.strip() for b in CLAUSE.split(sentence) if b.strip()]
+            bits = [b.strip() for b in CLAUSE.split(sentence) if b.strip()]
             out.extend((b, _clause_pause(b)) for b in bits[:-1])
             last = n == len(sentences) - 1
             out.append((bits[-1], 0.0 if last else (INVITE_PAUSE if INVITE.search(sentence) else SENTENCE_PAUSE)))
@@ -296,17 +277,10 @@ def speed(part: str, base: float | None = None) -> float:
     return round(base * QUESTION_SPEED / SPEED, 3) if part.endswith("?") else base
 
 
-def think_question(text: str) -> bool:
-    """A question the learner is asked to think about first (rule H3): its last question names thinking ("Ruko, pehle
-    khud socho: ...?")."""
-    text = (text or "").strip()
-    return text.endswith("?") and bool(THINK.search(text.rsplit("?", 1)[0].split("?")[-1] + "?"))
-
-
 def gaps(lines: list) -> list:
     """The silence after each line of a film before the next line starts (the player's ``after``), from the lines in
     order: [{"text": the voice line, "dur": seconds, "shot_start": the first line of a shot, "dive": that shot opens by a
-    dive}]. After a question, what makes ASK_PAUSE with the pause at the end of its own voice; before a new shot, what makes about a
+    dive}]. After a question nothing more (its pause is at the end of its own voice); before a new shot, what makes about a
     second with the shot's own wait (SHOT_WAIT), never less than a full stop's pause; before a new idea inside a shot
     ("Ab dekhte hain ...", "Aaiye ..."), REVEAL_PAUSE, but at most once in REVEAL_EVERY seconds; else SENTENCE_PAUSE."""
     out, since = [], REVEAL_EVERY                        # the film's opening counts as a long pause
@@ -318,10 +292,7 @@ def gaps(lines: list) -> list:
             out.append(0.0)
             continue
         if text.endswith("?"):
-            if think_question(text):
-                gap = round(max(0.0, THINK_ASK_PAUSE - THINK_PAUSE), 2)
-            else:
-                gap = round(max(0.0, ASK_PAUSE - QUESTION_PAUSE), 2)
+            gap = 0.0
             if THINK.search(text):                       # a think question's pause is a long one too
                 since = 0.0
         elif nxt.get("shot_start"):
@@ -355,18 +326,10 @@ class KokoroEngine:
                 Path(tmp.name).replace(target)
         self.engine = Kokoro(str(path / "kokoro-v1.0.onnx"), str(path / "voices-v1.0.bin"))
         self.label = f"kokoro {self.voice}"
-        # the Hindi voice says a sentence in one go, every word in its own sound (``bolna``); English as before
-        self.whole_lines = self.lang == "hi"
-        self.words = {}                     # a chapter's own {word: devanagari} list, when the film step has one
 
     def speak(self, text: str, pace: float):
         import numpy as np
-        if self.whole_lines:
-            from bie.brain import bolna
-            said = bolna.phonemes(text, self.engine.tokenizer.phonemize, self.words)
-            made, rate = self.engine.create(said, voice=self.voice, speed=pace, is_phonemes=True, clause_pause=LINE_BREATH)
-        else:
-            made, rate = self.engine.create(text, voice=self.voice, speed=pace, lang=self.lang)
+        made, rate = self.engine.create(text, voice=self.voice, speed=pace, lang=self.lang)
         return np.asarray(made, dtype="float32"), rate
 
 
@@ -515,7 +478,7 @@ class Voice:
         import numpy as np
         chunks, rate = [], 24000
         base = getattr(self, "pace", None) or pace()
-        for part, pause in parts(spoken(text, self.language), whole=bool(getattr(self.engine, "whole_lines", False))):
+        for part, pause in parts(spoken(text, self.language)):
             made, rate = self.engine.speak(part, speed(part, base))
             chunks.append(made)
             if pause:
@@ -525,22 +488,6 @@ class Voice:
             samples, rate = self.tone.convert(samples, rate, self.engine.label,
                                               lambda: self.engine.speak(TONE_SAMPLE.get(self.language, TONE_SAMPLE["en"]), SPEED))
         return samples, rate
-
-
-SIDE_VOICES = {"man": "hm_omega", "man2": "hm_psi", "woman": "hf_beta", "woman2": "hf_alpha"}   # Kokoro's Hindi voices
-_SIDE = {}
-
-
-def side_say(text: str, who: str, *, fetch: bool = False, path: Path | None = None) -> dict:
-    """A few words said aloud by a person in a story ("Nahi!", "Bravo!"), in one of Kokoro's Hindi voices, a little
-    faster than the teacher; {"uri", "dur"} like ``Voice.say`` (Navin, 2 December 2026: sounds and dialogue that make a
-    2D story lively)."""
-    if "engine" not in _SIDE:
-        _SIDE["engine"] = KokoroEngine("hi", "female", fetch=fetch, path=path)
-    engine = _SIDE["engine"]
-    engine.voice = SIDE_VOICES[who]
-    samples, rate = engine.speak(text, 1.08)
-    return clip(samples, rate)
 
 
 def clip(samples, rate: int) -> dict:

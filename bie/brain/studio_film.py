@@ -43,7 +43,6 @@ from __future__ import annotations
 import json
 import math
 import re
-import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
@@ -56,8 +55,8 @@ N = {"type": "number"}
 S = {"type": "string"}
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 SHOTS = {"long": (5, 12), "short": (2, 5)}
-EFFECTS = ("rise", "rain", "glow", "spin", "spread", "level", "diffuse", "smoke")
-SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark", "water")
+EFFECTS = ("rise", "rain", "glow", "spin")
+SPRITES = ("pollen", "cell", "dot", "drop", "molecule", "light", "spark")
 KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
@@ -66,42 +65,14 @@ COLOURS = ("gold", "green", "blue", "red", "white", "purple")
 VISUALS = ("photo", "cutaway", "diagram")
 # what a sentence does to a part cut out of its AI picture (Navin, 23 November 2026, routeS: "pressure moving rotating khulna
 # band hona jaise nigalna pakdna kisi jagah par chipkana"); bie/brain/picture_parts.py cuts the parts, the player moves them
-# Navin, 24 November 2026, on the r2 remake of 11.6.3b: "hilte huye lage jaise compress hone suction effect koi chij suck
-# krne ka pakde ka chipakne ka effect": squeeze (pressed, it gives), suck (its opening pulls a molecule in), grab (it closes
-# on a molecule and holds it); Navin, 24 November 2026, on r3: "proton pump jeeta jaagta ... aisa lage jaise proton ko
-# pakadke lumen mein chhod rha ho": carry (it grips a molecule on its near side and lets it go on the far side, at toward)
-DOES = ("push", "try", "back", "nod", "shake", "swing", "turn", "spin", "stop", "open", "loose", "tight", "squeeze", "suck", "grab", "carry", "stick", "leave", "arrive",
-        "glow", "stretch", "go")
-TOWARD = ("open", "tight", "suck", "grab", "carry", "stick", "leave", "arrive", "stretch", "go", "push", "try", "swing")   # acts that need a point: where it closes,
-#                                                                                   pulls, lets go or goes
-SEEN = ("side", "front", "")   # how a part that turns is seen (job p4, 1 December 2026: the CF0 ring and the stalk, seen from
-#                               the side, were turned in the picture's plane because the turn was guessed from their pixels)
-RIDES = ("spin", "suck", "grab", "carry")   # acts that take a molecule: riding on a spinning part, pulled in, held, carried
-UNCOVERS = ("turn", "open", "tight", "grab", "stick", "leave", "arrive", "go", "push", "try", "nod", "shake", "swing")   # acts that uncover what lay under the part (a plate)
+DOES = ("turn", "spin", "stop", "open", "loose", "tight", "stick", "leave", "arrive", "glow")
+TOWARD = ("open", "tight", "stick", "leave", "arrive")      # acts that need a point: where the part closes, slides or goes
+UNCOVERS = ("turn", "open", "tight", "stick", "leave", "arrive")   # acts that uncover what lay under the part (a plate)
 MAX_PARTS = 6                 # parts cut from one picture
 MAX_ACTS = 3                  # acts in one sentence: one thing at a time
-CROWD_ACTS = ("nod", "shake", "swing")   # people in a picture reacting together (Navin, 2 December 2026: the hall shakes its
-#                                    heads, the stage claps): one reaction of many people counts as one thing
-PICTURE_PINS = 8              # different pins on one picture (6 until Navin, 24 November 2026: "labelling bahut kam")
 ZOOM_MAX = 2.2
 I = {"type": "integer"}
 B = {"type": "boolean"}
-# where a small inset sits (Navin, 1 December 2026, 21:10: "baandh ne poora picture dhak liya"): "" is the book figure's
-# panel on the right; a corner is a small inset, about a fifth of the frame, that never covers what the line shows
-CORNERS = ("", "top-left", "top-right", "bottom-left", "bottom-right")
-# the dream film's tools (Navin, 2 December 2026, 07:24: "jo dream video tumne sochi hai vo banao wo bhi dekh lun"):
-# big moving words for a new term, simple sketches on the picture (a thought, a staircase, a height), a corner board of
-# the film's open questions, sounds besides the voice, soft music by mood and the ways a shot comes in
-WORD_DOES = ("show", "split", "fly", "join", "count", "gone")
-SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text", "lens", "bubble", "shake", "sparkle",
-                "burst")
-VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
-SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk")
-UNSKETCH = ("shatter", "fade")
-SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
-ENTERS = ("", "from_line", "zoom_out", "turn")
-MOODS = ("", "calm", "mystery", "warm", "bright", "tense")
-MAX_SIZE = 2.5                # a react's or a move's molecules at most this many times their size
 SVG_BANNED = re.compile(r"(?i)<\s*(script|foreignObject|iframe|image|use|style)\b|\son[a-z]+\s*=|javascript:|href\s*=")
 MAX_SVG = 60000
 WORD = re.compile(r"[A-Za-zऀ-ॿ]{3,}")
@@ -109,8 +80,6 @@ MAX_KINDS = 5                 # different molecules on screen at once (the Q14 e
 MAX_SHOT_CHARS = 560          # roman per shot, about 40 seconds of voice (the Q14 review: two shots of 54 s on one picture)
 PIN_GAP = 8                   # percent between two pins of one sentence (the Q14 review: thylakoid and lumen stacked)
 TEACHER_MATCH = 0.7           # share of a teacher's line's words the film's sentence keeps (spelling slips fixed)
-ADDED_WORDS = 2               # words a script film's sentence may not add to its script line (one is a spelling slip
-                              # fixed; Navin, 26 November 2026, B8: "koi chhut nahi", the film says the lines as written)
 # the teacher study (four Chapter 11 teachers, 22 November 2026; Navin's yes to F1, F2 and F3, judged on a BIE video):
 PROCESS_FROM = 3              # a question with this many process points tells the process step by step on one picture (F1)
 STEPS_FROM = 3                # numbered steps that make a shot a process built on one picture
@@ -151,58 +120,35 @@ WHAT = {"type": "string", "enum": list(ACTORS)}
 BEADS = _arr(_obj({"n": I, "label": S, "colour": {"type": "string", "enum": list(COLOURS)}}))
 SENTENCE = _obj({
     "roman": S, "voice": S,
-    "pins": _arr(_obj({"label": S, "x": N, "y": N, "card": B, "bubble": B})),
+    "pins": _arr(_obj({"label": S, "x": N, "y": N})),
     "arrows": _arr(_obj({"points": _arr(_arr(N)), "label": S})),
     "effects": _arr(_obj({"type": {"type": "string", "enum": list(EFFECTS)}, "x0": N, "x1": N, "y0": N, "y1": N})),
     "focus": _arr(S),
     "zoom": _obj({"x": N, "y": N, "scale": N}),
     "moves": _arr(_obj({"what": {"type": "string", "enum": list(ACTORS)},
                         "colour": {"type": "string", "enum": list(COLOURS)}, "label": S,
-                        "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B, "to": S, "by": S, "size": N})),
+                        "points": _arr(_arr(N)), "count": I, "ms": N, "loop": B})),
     "grows": _arr(_obj({"points": _arr(_arr(N)), "label": S, "ms": N})),
     "fuses": _arr(_obj({"x": N, "y": N, "label": S})),
-    "reacts": _arr(_obj({"inputs": _arr(_obj({"what": WHAT, "from": _arr(N), "came": S, "road": _arr(S)})), "at": _arr(N),
-                         "outputs": _arr(_obj({"what": WHAT, "to": _arr(N)})), "label": S, "ms": N, "loop": B,
-                         "leave": N, "size": N})),
+    "reacts": _arr(_obj({"inputs": _arr(_obj({"what": WHAT, "from": _arr(N)})), "at": _arr(N),
+                         "outputs": _arr(_obj({"what": WHAT, "to": _arr(N)})), "label": S, "ms": N, "loop": B})),
     "cycles": _arr(_obj({"x": N, "y": N, "rx": N, "ry": N, "label": S, "carriers": I, "ms": N,
                          "stations": _arr(_obj({"at": N, "label": S, "becomes": WHAT, "takes": _arr(WHAT),
                                                 "gives": _arr(WHAT)}))})),
     "acts": _arr(_obj({"part": S, "do": {"type": "string", "enum": list(DOES)}, "toward": _arr(N), "turns": N,
-                       "rider": {"type": "string", "enum": [""] + list(ACTORS)}, "with_part": S, "follow": B})),
+                       "rider": {"type": "string", "enum": [""] + list(ACTORS)}})),
     "step": I,
     "count": _obj({"x": N, "y": N, "groups": BEADS, "then": BEADS}),
     "teaches": _arr(I), "beyond": S, "part": {"type": "string", "enum": list(PARTS)},
-    "real_time": S,
-    "to_step": I,
-    "words": _arr(_obj({"text": S, "do": {"type": "string", "enum": list(WORD_DOES)}, "on": S, "x": N, "y": N,
-                        "parts": _arr(S), "to": _arr(N)})),
-    "sketch": _arr(_obj({"id": S, "kind": {"type": "string", "enum": list(SKETCH_KINDS)}, "points": _arr(_arr(N)),
-                         "text": S, "style": {"type": "string", "enum": list(SKETCH_STYLES)}, "on": S})),
-    "unsketch": _arr(_obj({"id": S, "how": {"type": "string", "enum": list(UNSKETCH)}, "on": S})),
-    "board": _obj({"add": _arr(S), "lit": S}),
-    "sounds": _arr(_obj({"kind": {"type": "string", "enum": list(SOUNDS)}, "on": S})),
-    "voices": _arr(_obj({"text": S, "who": {"type": "string", "enum": list(VOICE_WHO)}, "on": S})),
 })
 SCHEMA = _obj({
     "title": S, "look": S,
     "shots": _arr(_obj({
         "id": S, "title": S, "key": S, "covers": _arr({"type": "integer"}),
         "visual": _obj({"type": {"type": "string", "enum": list(VISUALS)}, "image_prompt": S, "svg": S, "library": S,
-                        "same_as": S, "turn": I, "scene3d": S,
-                        "parts": _arr(_obj({"id": S, "name": S, "looks": S,
-                                            "seen": {"type": "string", "enum": list(SEEN)}, "state": I,
-                                            "whole_from": S, "fill_from": _arr(N)})),
-                        "steps": _arr(S)}),
+                        "parts": _arr(_obj({"id": S, "name": S, "looks": S}))}),
         "dive": _obj({"x": N, "y": N}),
-        "place": S,
         "aside": B,
-        "split": _obj({"left": S, "right": S}),
-        "table": _arr(_obj({"left": S, "right": S})),
-        "figure": _obj({"svg": S, "title": S, "on": _arr(I), "shot": S,
-                        "corner": {"type": "string", "enum": list(CORNERS)}}),
-        "enter": {"type": "string", "enum": list(ENTERS)},
-        "enter_at": _obj({"x": N, "y": N}),
-        "mood": {"type": "string", "enum": list(MOODS)},
         "sentences": _arr(SENTENCE),
     })),
 })
@@ -220,7 +166,8 @@ with a process written inside a box instead of happening on screen):
   the colour of every structure that is seen in more than one picture (for example "ATP synthase: violet head, amber
   channel"), and each image_prompt draws that structure in those colours (a part that changed colour between shots
   read as a different thing). BIE adds a structure's colours only to the pictures whose image_prompt names it, so a
-  structure appears only on the pictures at its own scale. {look_rule}
+  structure appears only on the pictures at its own scale. The pictures are glossy (Navin, 23 November 2026): never
+  write matte, non-reflective or a muted sheen into the look or an image_prompt.
 - REAL PLACES, LIVING PROCESSES. Places and processes are shown on AI pictures (photo or cutaway) that look like the real
   structure as electron micrographs and structural models show it (for a chloroplast: stacked thylakoid discs, the fluid
   stroma between them, membranes with depth; a protein in its known shape, such as ATP synthase: a ring in the membrane, a
@@ -265,16 +212,7 @@ with a process written inside a box instead of happening on screen):
   catalytic site opening and closing, a channel opening, an enzyme gripping and joining molecules), BIE cuts the parts
   that move out of the AI picture and moves them while the narration says so. visual.parts lists them ([] when nothing
   in the picture moves): id (short, a-z and _), name (what the narration calls the part, spoken in every sentence that
-  acts on it), looks (how it looks in this picture, so it can be found: colour, shape, place), seen (for a part that
-  turns or spins: "side" when the picture shows it from the side, so it turns about its own up-down line, as a ring of
-  CF0 in a membrane, a stalk, a drum or a turbine runner seen edge-on; "front" when its face looks at the viewer, so it
-  turns in the picture's plane, as a wheel seen face-on or CF1 seen from the top; "" for a part that does not turn),
-  state (0 for the picture as drawn; n for a part that moves in the picture of the n-th of visual.steps: in a story told
-  in frames, Mitchell's hand pushing forward in his "no" frame, a magnifier coming to an eye; Navin, 1 December 2026:
-  "mai umeed kar rha tha tum cheejon ko hila paaoge vaigyanik wali story mein"; the part is seen only in its frame). A
-  part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, a hand, a ball, one molecule), named by
-  what it is; never a group of things or a job ("teeno kaam", "ghoomna" are not parts: job p4 cut half a membrane with
-  four proteins as "teeno kaam"). The image_prompt draws
+  acts on it), looks (how it looks in this picture, so it can be found: colour, shape, place). The image_prompt draws
   every listed part in its own colour, opaque and fully in view, not hidden behind another part, with the opening drawn
   where something opens and room around a part that moves, and as real and detailed as the rest of the picture (its true
   structure and surface, never a simplified or toy shape: Navin on the first parts film, 23 November 2026, "ekdum
@@ -283,30 +221,15 @@ with a process written inside a box instead of happening on screen):
   said: turn (the part turns about its centre by turns degrees, -360 to 360: -120 for one step of the stalk seen from
   above), spin (a part seen from the side keeps turning until stop or the shot ends; rider: a molecule riding on it, such
   as H+ on the ring, or ""), stop, open (the site opens away from toward), loose (back to rest), tight (it closes onto
-  toward with pressure: where a bond is pressed together), squeeze (the part is pressed and gives: it squashes, holds a
-  moment and springs back, as a catalytic lobe pressed by the turning stalk), suck (the part's opening at toward pulls the
-  rider in: a channel drawing H+ in), grab (the part closes on the rider at toward and holds it: a site gripping ADP),
-  carry (the part grips the rider on its near side, squeezes it through and lets it go at toward on its far side: a
-  proton pump taking H+ from the stroma into the lumen), stick (the part slides to toward and joins there, squashing a little on contact, with a glow at the joint: Pi joining
-  ADP), leave (the part drifts to toward and is gone: ATP released), arrive (the part comes in from toward to its place),
-  glow (the part lights up while it is named), stretch (the part stretches like a spring toward toward and springs back:
-  rule E2, Navin, 28 November 2026), go (the part moves to toward and stays there: a hand pushing a ball up a slope). A
-  round part seen face-on (seen "front": a ball, a wheel) that moves (go, arrive, leave) rolls as it goes, faster and
-  faster going down and slower going up, as a real ball does (Navin's passed ball demo, 29 November 2026). toward is [x, y] in percent for open,
-  tight, suck, grab, carry, stick, leave, arrive, stretch and go, else []; turns is 0 except for turn; rider (a molecule) is given for suck, grab and carry, may be
-  given for spin, and is "" otherwise. Use the act that shows what the line says the part does to the thing, so the
-  learner sees the press, the pull or the grip (Navin, 24 November 2026: "compress hone, suction, pakadne, chipakne ka
-  effect"). A pump or carrier that moves something across a membrane is a listed part of its picture and carries it
-  (carry) in the line that says so, so the learner sees it take hold and let go (Navin, 24 November 2026: "proton pump
-  jeeta jaagta ... jaise proton ko pakadke lumen mein chhod rha ho"); that thing is not also sent through it as a move.
-  At most {max_parts} parts on a picture and {max_acts} acts in a sentence; every listed part is acted on. A molecule
-  that is not in the picture still comes as a move or a react. BIE keeps the living world moving by itself (membranes
-  ripple slowly, the proteins in them sway with them, molecules wander a little as they travel); write nothing for it.
+  toward with pressure: where a bond is pressed together), stick (the part slides to toward and joins there, with a glow
+  at the joint: Pi joining ADP), leave (the part drifts to toward and is gone: ATP released), arrive (the part comes in
+  from toward to its place), glow (the part lights up while it is named). toward is [x, y] in percent for open, tight,
+  stick, leave and arrive, else []; turns is 0 except for turn; rider is "" except for spin. At most {max_parts} parts on
+  a picture and {max_acts} acts in a sentence; every listed part is acted on. A molecule that is not in the picture still
+  comes as a move or a react.
 - MOLECULES MEETING (Navin, 21 November 2026: "achhe coordination ke saath, khichdi si na pake"). Where molecules meet
   (ADP + Pi → ATP at CF1's catalytic head; CO2 + RuBP → 3-PGA at Rubisco), show one meeting at a time: one react per
-  sentence, or one chain (a second react whose input is the first one's product: water breaking into two H atoms and an
-  O atom, then one H atom losing its electron and leaving a proton, Navin's note of 1 December 2026, each on its own
-  word); every molecule that flies in or comes out is named in that sentence; the inputs come from where they really
+  sentence; every molecule that flies in or comes out is named in that sentence; the inputs come from where they really
   are and meet on the enzyme's site in the picture; besides the meeting, at most one other flow moves in that sentence.
   BIE times the flash to the moment the sentence names the product.
 - ONE THING AT A TIME. At most {kinds} different molecules on screen at once (a swarm of one kind, such as many H+, counts
@@ -326,11 +249,7 @@ with a process written inside a box instead of happening on screen):
   - A question and its answer are told apart: the question is asked, then a bridge opens the answer. Not "Proton
     gradient mein itni dilchaspi kyun—kyunki iske ghatne se energy milti hai" but "Par pehle, proton gradient mein itni
     dilchaspi kyun? Iski wajah jaan lete hain: aisa isliye hai kyunki iske ghatne se ATP banane ki energy milti hai."
-    Every question after the film's opening one starts by saying that a question comes, in his words (Navin, 24
-    November 2026; not in a film made from the chapter's script, which says its lines as written): "Ab sawaal uthta
-    hai ki ...?", "Ab aap poochhenge ki ...?", "Ab aapke man mein sawaal utha hoga ki ...?", "Ek sawaal ab bhi banta hai
-    ki ...?"; vary them. BIE writes
-    the question on the screen and takes the camera to the part it asks about, so the question names that part; his
+    His question openers: "ek sawaal ab bhi banta hai ki ...", "Ab sawaal banta hai ...", "Aakhir ... kyun?"; his
     answer openers: "Iska seedha sa jawab hai ...", "Aisa isliye hai kyunki ...", "Isme kaam aata hai ...", "Dekhiye,
     hota kya hai: ...".
   - In voice every question ends with ? and its answer starts a new sentence, so the voice pauses and the question sounds
@@ -378,65 +297,35 @@ with a process written inside a box instead of happening on screen):
   A photo shows the real thing where it is, at its real size, in natural light (a real dam and its turbine, never a
   teaching model, a toy or a glossy render of them).
   No picture draws loose molecules, ions or a crowd of them (BIE moves a few over it): never "proton population",
-  "dense H⁺" or "many tokens"; write that the space is left clear. Nor does a picture draw a checklist, a panel, an
-  inset, a small picture inside the picture or empty boxes for what BIE draws over it (counts, lists, labels, insets):
-  leave that space clear too; BIE lays an inset over the picture when one is needed (rule D6, 29 November 2026).
+  "dense H⁺" or "many tokens"; write that the space is left clear. Nor does a picture draw a checklist, a panel or
+  empty boxes for what BIE draws over it (counts, lists, labels): leave that space clear too.
   visual.type "diagram": you draw it as one SVG illustration in the style of BIE's Pollen Lab (a calm background colour,
   gradients and soft shading, rounded natural shapes, depth, short labels with leader lines; at least one gradient and at
   least 12 drawn shapes; viewBox; no script, no images, no style element; give every part you will light up an id);
-  image_prompt is "". Use diagram for graphs, cycles, flow charts and comparisons. A thing the narration brings later in
-  the shot (a board of experiments, a medal, ✓ marks, a speech bubble, a new person, a crossed-out idea) carries
-  data-from="n", n being the shot's line number from which it is seen (1 = the shot's first line); it is hidden before
-  that line, so the story is told in its order and never shown whole from its first line (job g1, 1 December 2026: the
-  crowd's ✓ board and Mitchell's medal stood on the screen while the line said nobody believed him).
+  image_prompt is "". Use diagram for graphs, cycles, flow charts and comparisons.
   visual.type "cutaway": an AI picture drawn as a transparent scientific cutaway or cross-section (glossy cells, soft
   volumetric light, depth, a calm dark background), for the inside of things a camera cannot see: the inside of a leaf,
   a chloroplast, an ovule, a root, a membrane and its proteins. image_prompt describes it fully like a photo prompt (what
   is where; BIE adds how it is rendered); svg is "".
-  visual.same_as (rule D8, one picture per place): the id of an EARLIER photo or cutaway shot of this film whose picture
-  this shot shows again (the same place seen again after another shot); BIE does not draw it twice, so every structure,
-  colour and position stays the same (job g1: one membrane came back as four different pictures). Its image_prompt then
-  copies the earlier one. Else "".
 - dive: {{"x": 0-100, "y": 0-100}} when this shot is a close-up INSIDE a point of the previous picture (the camera dives
   into that point, then this shot opens); {{"x": -1, "y": -1}} otherwise (and always for the first shot).
-- place: what this shot's picture shows, as the narration calls it, 1 to 4 words ("Thylakoid", "ATP synthase", "CF₁ ka
-  catalytic hissa", "Baandh"). GOING INSIDE (Navin, 24 November 2026: "kisi part ke molecular level par jaane ka effect
-  yaani zoom in jaise patte ke andar karte the"): a dive goes one level deeper, into a part the previous picture shows
-  (the organelle, its membrane, a protein, the protein's own site), and its picture shows that part big. BIE takes the
-  camera onto the dive point first, then through it, and shows the path of places in a corner (Thylakoid › ATP synthase
-  › CF₁), so the learner knows where they now are. A closer look at the same place is the camera's zoom on the same
-  picture, not a new shot: a diving shot's place is a new place inside the one before.
 - Every sentence says what appears WHILE it is spoken ("dikhaya = bola"): pins (a short label at x,y in percent of the
   picture, 3 to 97; the label's words must be spoken in that sentence), arrows (2 to 4 points in percent, a short label or
   ""), effects (rise for rising air or heat, rain, glow; a box x0,x1,y0,y1 in percent), focus (ids of SVG parts to light up;
-  [] for photos) and zoom {zoom_rule}
+  [] for photos) and zoom (x, y in percent and scale 1.0 to 2.2: where the camera moves for this sentence; 1.0 shows the
+  whole picture, 1.6 to 2.2 goes close to one part, as a camera pushes in from the whole flower to the anther).
 - Motion, as in the approved Pollen-to-seed film: whatever travels in the story is SHOWN travelling while it is spoken.
-  moves: things sent along a path over the picture: what (pollen, cell, dot, drop, molecule, light, spark, water, or a molecule
+  moves: things sent along a path over the picture: what (pollen, cell, dot, drop, molecule, light, spark, or a molecule
   from BIE's kit: {molecules}), colour (gold,
   green, blue, red, white, purple), label (1 to 3 spoken words, or ""), points (2 to 6 [x, y] in percent, the path in
-  order), count (1 to 12 copies, one after another), ms (how long one trip takes, 800 to 8000), loop (keep moving
-  until the shot ends) and to (where the path ends, in the words the line names that place, such as "lumen" or "PQ",
-  "" when the line names no end; the path's last point sits on that place's pin: Navin, 29 November 2026, rule E1,
-  "the path ends where the line says"), and by ("" or the id of a part of this picture that carries it: rule E3 below).
-  water is a stream of flowing water along the path (down a pipe, out of a dam, up a pumped pipe), not drops: the
-  water itself flowing (Navin, 1 December 2026: "kya paani baha").
-  PAKDO, LE JAO, CHHODO (Navin, 29 November 2026, rule E3: one general move for every subject, a carrier, an enzyme, a
-  bank, a charge): when the line says a part takes a thing somewhere (PQ carries H+ across, a bank carries money, a
-  carrier protein takes glucose in), that move's by names the part (one of visual.parts, count 1, no loop); BIE makes
-  the part grip the thing at the path's start, travel with it along the path and let it go at its end, then go back
-  to its place. A route or a flow (protons through a channel, electrons from carrier to carrier, water, sugar)
+  order), count (1 to 12 copies, one after another), ms (how long one trip takes, 800 to 8000) and loop (keep moving
+  until the shot ends). A route or a flow (protons through a channel, electrons from carrier to carrier, water, sugar)
   is shown by the thing itself travelling on it (moves), never by a line drawn along the route (Navin, 23 November
   2026: "Cheez khud chale"). grows: only something that really grows (a pollen tube, a root tip), a living line along
   points (2 to 8), label, ms (1000 to 8000), in a sentence that says it grows. fuses: two parts become one at x, y, with label ("n + n → 2n", "glucose").
   reacts: a reaction seen happening: inputs (1 to 3, each what + from [x, y]) fly to "at" [x, y], a flash, and the outputs
   (1 to 3, each what + to [x, y]) appear there and travel to where they go, where they stay; label is the spoken equation
   ("CO2 + RuBP → 3-PGA") or ""; ms 1500 to 9000; loop true repeats it while the shot lasts (a steady process).
-  ONE JOINING PER LINE, AND WHERE BOTH CAME FROM (Navin, 29 November 2026, rule E4): a line shows at most one joining (a
-  react with two or more inputs, a fuse or a stick). Just before the joining BIE lays a small inset of where each input
-  came from, as a very short road where it can (a dot travelling "paani › PS II › lumen"), else one line ("Calvin cycle
-  se wapas"). BIE fills it from the film itself when an earlier line moved, made or gave that molecule; for an input
-  the film never shows arriving, write came (where it came from, a few words in the line's language in Roman script,
-  such as "hawa se, stomata ke raaste") or road (2 to 4 short place names of its way here); otherwise "" and [].
   cycles: a process that goes round (the Calvin cycle): an oval track at x, y with rx, ry (percent of width and of height,
   8 to 40; the whole oval inside the picture), carriers (1 to 4 molecules riding it), ms (one lap, 6000 to 30000), label (the
   cycle's spoken name or ""), and 2 to 5 stations: at (degrees, 0 = right, 90 = bottom, clockwise), label (spoken in this
@@ -445,163 +334,18 @@ with a process written inside a box instead of happening on screen):
   (becomes 3-PGA, takes CO2), 90 "reduction" (becomes G3P, takes ATP and NADPH, gives ADP, NADP+ and G3P), 200
   "regeneration" (becomes RuBP, takes ATP, gives ADP).
   effects can also be spin (a turning rotor, such as the central stalk of ATP synthase; the box is where it turns).
-  BREAKING AND SPREADING AS EVENTS (Navin, 28 November 2026, rule E2: "tootna aur failna"): something that breaks
-  apart is a react with it as the one input and its pieces as the outputs, each going where it really goes (two H2O
-  breaking at PS II: 4 e- into PS II, 4 H+ into the lumen, O2 out, with a count when the line says the numbers);
-  something that spreads out from a place (a scent, a dye, heat) is the effect spread, its box the area it fills; a
-  level that rises (a lake, a filling vessel) is the effect level, its box the space it fills from the bottom up.
-  DIFFUSION AND SMOKE (Navin's passed incense demo, 29 November 2026; his verdict of 1 December: the scent must spread
-  as it really does): diffuse is grains of a scent, a dye or a gas wandering at random from a source and filling a
-  space, thick near the source and thin far away, and even at last; x0, y0 is the source and x1, y1 the far corner of
-  the space it fills (x1 may be left of x0, y1 above y0); the grains keep wandering through the shot's later lines
-  when the same diffuse comes again. smoke is wisps rising from a source at x0, y0 (an incense tip, a fire), curling
-  and thinning up to the height y1, x1 - x0 its sway. haze is a scent or a gas seen as a soft coloured mist, not
-  grains (Navin, 2 December 2026, on the v2 film's white sparkles): thick near its source x0, y0, thinning toward the
-  far corner x1, y1, spreading to every side and even at last; a room where a learner should feel a smell arrive.
-  WORDS, SKETCHES, A BOARD AND SOUND (Navin, 2 December 2026: "jo dream video tumne sochi hai vo banao"): words are
-  big moving words for a NEW TERM or a key idea, never on every line: do "show" puts text at x, y (the screen, 0-100);
-  "split" breaks the shown word text into its parts (CHEMIOSMOTIC into CHEMI and OSMOTIC); "fly" sends the shown word
-  text to "to" [x, y], the place it names, smaller; "join" brings parts back as one text at x, y; "count" counts from
-  parts[0] to parts[1] (years passing); "gone" takes text away. on is the word of the line on which it happens ("" for
-  the line's start). sketch draws simple lines on the picture: kind "line", "steps" (a staircase through the points),
-  "arrow", "measure" (a two-headed arrow between two points: a height, a difference), "cloud" (a thought bubble over the
-  box of its first two points, its tail toward the third point, the thinker), "blob" (a ghost molecule with a "?":
-  something looked for and never found), "dot", "text"; style "thought" (a pale dashed idea that is not real: imagined
-  or wrong), "ink", "red", "gold", "chalk"; items with one id are one drawing. unsketch takes a drawing away on a later
-  line of its shot ("shatter": a wrong idea breaks like glass on the line that says it is wrong; "fade"). board keeps
-  the film's open questions in a corner through the whole film: add them on the line that raises them; lit names the
-  one the line now answers or points to. A story's people come alive in their own picture (Navin, 2 December 2026: like
-  the dam, the people in a 2D picture move): cut a person's head, or an arm with what it holds, as a part; shake or nod
-  heads (several people reacting together count as one act), swing an arm about its shoulder (toward = the shoulder,
-  turns = how far it lifts, in degrees); a sketch of kind bubble is a speech bubble (points: the speaker's mouth, then
-  the bubble's middle; text: a few words), shake draws motion lines beside a moving head, sparkle twinkles on a
-  shining thing, burst marks a clap or a sudden thing; voices are words people in the story say aloud in their own
-  voice (text, who: man, man2, woman or woman2), short; BIE plays them after the teacher finishes the line, one after
-  another, never over her voice, and a bubble with the same text pops up with its voice.
-  sounds are what the learner hears besides the voice (kind, on); flowing water,
-  a turning wheel, a meeting of molecules, a shattering sketch and big words have their own sound by themselves. A
-  shot's mood sets its soft music. enter is how the shot comes in: "from_line" (the new picture opens out of a thin line
-  at enter_at.y: a line drawn in a thought becoming the real membrane), "zoom_out" (the old picture shrinks into
-  enter_at on the new one: the camera leaving a membrane to see the whole chloroplast), "turn" (the old picture turns a
-  quarter round into the new one), "" a soft cut; enter_at is (-1, -1) when not needed. visual.turn 90 shows the
-  same_as picture turned a quarter round clockwise (a membrane standing like a dam wall, its lumen on the left); 0
-  otherwise. A story told in photo frames moves smoothly from one frame to the next by itself (BIE draws the frames in
-  between), so keep the frames close: the same people, the same camera, one small change of pose each. visual.scene3d
-  (Navin, 2 December 2026: try 3D people inside a photo and a story told in 3D) is "" or a JSON text that BIE renders
-  in 3D: {{"set": "hall" (a 1960s lecture room built by code), "lab" (a 1950s laboratory bench with glassware), "mlab"
-  (a small lab bench with a microscope), "beakers" (a bench with an acid beaker and a dark box) or "none" (the people
-  alone, over this shot's photo), "benches": [{{"x", "z", "w"}}], "people": [{{"id", "model":
-  man_suit|man_shirt|woman_dress|woman_casual, "x", "z", "rot" (radians), "height" (metres), "hold": ""|medal|magnifier,
-  "freeze": seconds (a still pose of its animation)}}], "lines": {{"<sentence number from 1>": {{"camera": [{{"t", "pos":
-  [x,y,z], "at": [x,y,z]}}], "acts": {{"<person id>": {{"anim": Sitting|Clapping|Idle|Standing, "head":
-  ""|shake|nod|up|turn|down, "arm": ""|raise (the right hand up, "nahi")|lift (a held lens brought up), "at": seconds into
-  the line it starts}}}}}}}}}}. A sketch of kind lens is a magnifier that searches along its points through
-  the line (something looked for and not found). Acts on a round part on the ground (a ball): push takes it to toward with the part named in with_part
-  going along (the hands that push it), try rolls it a little toward toward and lets it roll back by itself, back rolls
-  it home; follow true keeps the camera on it as it goes. A part half hidden in its frame (the ball under the hands)
-  names in whole_from the part cut whole in another frame of the shot (the ball alone), so it rolls whole under the
-  hands ("" otherwise); a big part on grass, sky or a wall names in fill_from an offset [dx, dy] (percent) to a
-  clean place of the same picture that is copied under it when it moves away ([] for the filler's guess). nod and shake move a person's head a little about the neck (a story told in photo frames: the
-  hall shakes its heads, then nods), the head being its own part of that frame. A react's outputs stay where they went unless leave is more
-  than 0 (they go that many seconds after they arrive), so molecules never pile up; size (1 normal, up to 2.5) makes a
-  react's or a move's molecules bigger where the learner must see one electron or one proton.
-  A BIG CHANGE OF SHAPE (rule E2: a hand closing into a fist, a bud opening, a cell pinching in two): bending a cut
-  part cannot show it, so visual.steps lists 3 to 5 short states of the picture's subject in order, the first being
-  the picture as drawn ("hand open", "fingers half closed", "a tight fist"), and each line that changes it sets to_step
-  to the state it reaches (-1 on every other line); BIE draws one picture per state and plays through them on the
-  line's word. [] and -1 when nothing changes shape.
   Use [] when nothing moves in that sentence. EVERY shot moves in at least one sentence, and in a long film at least half
   of all sentences move (moves, grows, fuses, reacts or cycles).
-- TWO THINGS COMPARED (Navin, 29 November 2026, rule N6): when the line compares two things (cyclic and non-cyclic,
-  C3 and C4 plants), the shot's one picture is split down the middle: its image_prompt draws the left half and the right
-  half in the same frame, scale, angle and colours, one thing in each; split.left and split.right name them as the line
-  does (both "" on every other shot). Each difference the line names is pinned on both halves in that line (the same
-  part, once on the left at x below 50 and once on the right at x above 50), and BIE lights both together. table lists
-  the differences said in the shot, a few words per side (at most 6 rows; [] on every other shot); BIE shows it at the
-  shot's end for the recap and the notes.
-- THE BOOK'S FIGURE (Navin, 29 November 2026, rule N5): where the script walks the book's figure or recaps it, the
-  shot may carry figure.svg: BIE's own clean 2D drawing of that figure in the book's layout with its labels (an SVG
-  like a diagram: viewBox, shapes with ids, short labels), and figure.title (such as "Figure 11.7"). BIE shows it in a
-  panel on the right for that shot, so the photo leaves its right third clear; a part the line names lights in the
-  panel too (its id in focus). No line speaks about the panel. figure.svg is "" on every other shot.
-  The same panel is BIE's INSET (rule X1, the review of 1 December 2026): beside an everyday photo, a small drawing of
-  the science it maps (the membrane with H+ high on one side beside the dam), or an energy slope beside a membrane (the
-  side with more H+ drawn high, the side with fewer low); figure.title names it in a few words. figure.on lists the
-  shot's line numbers (1 = its first line) on which the panel shows; [] lets BIE show the book's figure on the lines that
-  name it, else on the shot's last line. figure.corner puts an inset small in a corner of the frame ("top-left",
-  "top-right", "bottom-left", "bottom-right"; "" is the book figure's panel on the right), in a corner the picture leaves
-  empty, so it never covers what the line shows (Navin, 1 December 2026: "baandh ne poora picture dhak liya"); figure.shot
-  is the id of an earlier photo or cutaway shot whose picture the inset shows (the dam beside the membrane), with svg
-  "", else "".
-- THE REAL TIME (Navin, 29 November 2026, rule N8): when a line shows a process far slower or faster than it really
-  happens (an electron's leap shown over seconds, a plant's growth over weeks shown in a minute), real_time is the real
-  time in a few Hinglish words ("1 second ka hazaarvan hissa", "kai hafte"), only when the real time is known and the gap
-  could mislead; "" otherwise and on most lines. BIE shows it in a small corner mark ("Asli mein: ..."); the line's
-  words stay as they are.
-- At most 3 pins per sentence and at most {picture_pins} on a picture overall; labels of 1 to 3 words; two pins of one sentence are
+- At most 3 pins per sentence and at most 6 on a picture overall; labels of 1 to 3 words; two pins of one sentence are
   at least {pin_gap} percent apart (a part inside another, such as the lumen inside a thylakoid, is pinned in its own
-  inner space). The picture names what the voice names, as it is said (Navin, 24 November 2026: "labelling itni use karo
-  ki baat clear ho jaaye script ke bolne ke sath"): every structure, compartment or part a line speaks of gets its name
-  in that line, as a pin, a move's label or the act of a listed part (BIE names a part as it acts); a name already on the
-  picture is not pinned again.
-- A WORD IS A CARD, NOT A PIN (Navin, 1 December 2026: words stuck on empty places, "Vaigyanik", "1978 Nobel Prize",
-  "Inter = beech", stayed on the picture): a pin with card false names a part, place or thing that is in the picture,
-  at that thing, and its small name stays on it (rule G2); a term, a name, a year or a meaning that is not a thing in the
-  picture ("Peter Mitchell · 1961", "Chemi = chemical kaam", "Diffusion") is a pin with card true: BIE shows it as a small
-  card near the top while its line is spoken and takes it away after the line (x, y are not used). Never pin a word on an
-  empty place. A pin with bubble true is what a person in the picture says, in a speech bubble at x, y (their mouth),
-  for its line only (Navin's note 14: "uske muh ke paas se hi ek dialogue box mein"); card false with it.
+  inner space).
 
 Answer with the JSON object only."""
 
 PROBLEMS_PROMPT = "BIE's code checked the film and found these problems. Send the whole corrected JSON again:\n- "
 
 
-# what the maker is told about the pictures' look (the look itself is written into each picture prompt by image_prompt)
-LOOK_RULES = {
-    "glossy": "The pictures are glossy (Navin, 23 November 2026): never write matte, non-reflective or a muted sheen into "
-              "the look or an image_prompt.",
-    "mixed": "The pictures use Navin's hybrid look (22 November 2026): close-ups of proteins and molecular machinery are "
-             "drawn like structural-biology figures with a light controlled sheen, and whole structures (a leaf, a cell, a "
-             "chloroplast) matte in soft controlled light; BIE writes the look into every picture, so never write glossy, "
-             "shiny or plastic, nor a light or render style, into the look or an image_prompt.",
-    "asli": "The pictures show the inside of the chloroplast as electron micrographs show it (Navin, 24 November 2026): thin, "
-            "curving membranes stacked into grana and crowded with proteins, and a granular stroma; BIE writes the look into "
-            "every picture, so never write glossy, shiny or plastic, nor a light or render style, into the look or an "
-            "image_prompt. The picture is busy, so the structure the narration talks about is drawn large, in front and "
-            "clearly separate from the crowded membrane around it.",
-    "asli_mixed": "Close-ups of proteins and molecular machinery are drawn clean like structural-biology figures with a light "
-                  "controlled sheen, and every other picture shows the inside of the chloroplast as electron micrographs "
-                  "show it: thin, curving membranes stacked into grana and crowded with proteins, and a granular stroma "
-                  "(Navin, 24 November 2026); BIE writes the look into every picture, so never write glossy, shiny or "
-                  "plastic, nor a light or render style, into the look or an image_prompt. In the busy pictures the "
-                  "structure the narration talks about is drawn large, in front and clearly separate.",
-}
-
-
-def look_rule(look: str | None) -> str:
-    look = look or FILM_STYLE
-    return LOOK_RULES.get(look) or (f"The pictures are drawn in BIE's {look.replace('_', ' ')} look, which BIE writes into "
-                                    "every picture: never write glossy, matte or a render style into the look or an image_prompt.")
-
-
-ZOOM_RULE_29NOV = """(x, y in percent and scale 1.0 to 1.1: where the camera turns for this sentence; 1.0 shows the
-  whole picture, 1.1 turns slightly towards one part while the whole picture stays in view; BIE puts a strong light on
-  the part the line names, so the light points, not a zoom. A road or a process told step by step: 1.1 towards each
-  named part; two parts far apart or a comparison: 1.0; one part's own inner working is a close-up picture of its own
-  (a shot that dives in), never a closer zoom)."""
-# the camera of 24 November (Navin, 1 December 2026: the 29 November light and camera rules are off)
-ZOOM_RULE_OLD = """(x, y in percent and scale 1.0 to 1.3: where the camera moves for this sentence; 1.0 shows the
-  whole picture, 1.2 to 1.3 leans towards one part while the rest stays in view, and BIE lights that part and dims the
-  rest; BIE never goes closer than 1.3, so nothing the learner needs is cut off the screen; one part's own inner working
-  is a close-up picture of its own, a shot that dives in)."""
-
-
-def zoom_rule() -> str:
-    return ZOOM_RULE_29NOV if CAMERA_RULES_29NOV else ZOOM_RULE_OLD
-
-
-def messages(question: dict, *, course: str, language: str, chapter: str = "", look: str | None = None) -> list:
+def messages(question: dict, *, course: str, language: str, chapter: str = "") -> list:
     length = (question.get("film") or {}).get("length", "long")
     low, high = SHOTS.get(length, SHOTS["long"])
     points = "\n".join(f"{i}. ({p.get('kind')}) {p.get('point')}" for i, p in enumerate(question.get("points") or []))
@@ -614,8 +358,7 @@ def messages(question: dict, *, course: str, language: str, chapter: str = "", l
                                                               kinds=MAX_KINDS, shot_chars=MAX_SHOT_CHARS,
                                                               pin_gap=PIN_GAP, step_sentences=STEP_SHOT_SENTENCES,
                                                               step_chars=STEP_SHOT_CHARS, beads=BEADS_MAX,
-                                                              max_parts=MAX_PARTS, max_acts=MAX_ACTS, picture_pins=PICTURE_PINS,
-                                                              look_rule=look_rule(look), zoom_rule=zoom_rule())
+                                                              max_parts=MAX_PARTS, max_acts=MAX_ACTS)
              + _aatma_part(course)},
             {"role": "user", "content": user + _overview_part(question) + _naksha_part(question) + _teacher_part(question)
              + _library_part(question)}]
@@ -694,9 +437,7 @@ TEACHER_PART = """
 THE TEACHER'S SCRIPT. Navin, the teacher, rewrote the narration of the earlier film of this question (its JSON is below).
 Make the film again with HIS lines as the narration: the film's sentences are his lines, every one, in his order, and
 nothing else is spoken. Keep his words; fix only spelling slips and broken spacing from typing on a tablet ("dekhte hsi"
-is "dekhte hain"); his questions after the opening one get a question opener in front of his words ("Ab sawaal uthta
-hai ki ...?", "Ab aap poochhenge ki ...?"; Navin, 24 November 2026). A NOTE under a line is his instruction to you, never
-words to speak: follow it. Write each line's voice
+is "dekhte hain"). A NOTE under a line is his instruction to you, never words to speak: follow it. Write each line's voice
 in Devanagari, ending every question with ? and starting its answer as a new sentence. You may regroup his lines into
 more shots (a long shot becomes a closer look) and change the pictures, their layout, the pins and the motion so that every
 rule here holds; set teaches, beyond and part for his lines as for your own.
@@ -729,39 +470,6 @@ def _library_part(question: dict) -> str:
                      + (f"\n  labelled places: " + ", ".join(f"{p.get('label')} ({p.get('x')},{p.get('y')})" for p in e.get("places") or [])
                         if e.get("places") else "") for e in entries)
     return LIBRARY_PART.format(entries=text)
-
-
-def missing_pictures(film: dict, images: dict) -> list:
-    """The shots that need a picture (photo, cutaway) and have none in ``images``: each would play as a black screen with
-    only its labels (11.6.2's gulel shot, film f3, 28 November 2026)."""
-    return [s.get("id") for s in (film or {}).get("shots") or []
-            if (s.get("visual") or {}).get("type") in ("photo", "cutaway") and not images.get(s.get("id"))]
-
-
-def same_as_problems(film: dict) -> list:
-    """Rule D8: a shot that shows an earlier picture again names an earlier photo or cutaway shot of this film, and is a
-    photo or cutaway itself."""
-    out, earlier = [], {}
-    for number, shot in enumerate((film or {}).get("shots") or [], 1):
-        sid = shot.get("id") or f"shot {number}"
-        visual = shot.get("visual") or {}
-        same = str(visual.get("same_as") or "").strip()
-        if same:
-            if same not in earlier:
-                out.append(f"{sid}: same_as {same!r} is not an earlier shot of this film")
-            elif earlier[same] not in ("photo", "cutaway"):
-                out.append(f"{sid}: same_as {same!r} is a {earlier[same]}, not a picture")
-            elif visual.get("type") not in ("photo", "cutaway"):
-                out.append(f"{sid}: a shot that shows an earlier picture again is a photo or cutaway")
-        earlier[shot.get("id")] = visual.get("type")
-    return out
-
-
-def drawn_elsewhere(shot: dict) -> bool:
-    """The shot's picture is not drawn from its own image_prompt: a kept picture (``library``) or an earlier shot's
-    (``same_as``)."""
-    visual = shot.get("visual") or {}
-    return bool(str(visual.get("library") or "").strip() or str(visual.get("same_as") or "").strip())
 
 
 def library_problems(film: dict, question: dict) -> list:
@@ -805,40 +513,14 @@ SCRIPT_PART = """
 
 THE CHAPTER'S SCRIPT. BIE wrote the whole chapter's script first (Navin, 22 November 2026: "script wo poora gyan hai jo
 hume bache ko dena hai"); this film tells one heading of it. The film's sentences are the script's lines below, every
-one, in their order, and nothing else is spoken (Navin, 26 November 2026: "koi chhut nahi"): keep their words and their
-voice ("dekho", "socho" stay), fixing only a spelling slip, and leave no word out. Add nothing to a line: no answer
-opener ("Iska seedha sa jawab hai ..."), no question opener ("Ab sawaal uthta hai ki ...", "Ab aap poochhenge ki ..."),
-no invitation, no bridge between shots, no question of your own and no recap of your own: the film opens on the
-script's first line and ends on its last. The rules above on the opening question, openers, invitations, bridges and the
-closing recap are for films without a script; here the script's own lines do that work.
-A PICTURE STAYS AS LONG AS ITS PLACE IS TALKED ABOUT (Navin, 29 November 2026, rule A5: "agar script ki baat ek tasveer se
-ho rahi hai puri to mai jabardasti beech mein kyu tasveer badlun"): there is no count of lines or characters per picture;
-a picture stays while the script speaks of the same place or mechanism, and a new picture comes only when the script
-moves to a new place, a closer look or its own everyday picture. EVERY LINE BRINGS SOMETHING NEW on it, only what the
-line says: a label, a move, an act of a part, or a camera move (zoom). THINGS MOVE ONLY WHEN THE LINE SPEAKS OF MOVING OR
-CHANGING (rule E8): a line that explains, names or compares keeps the picture alive with labels and the camera, never with
-a move it does not speak of; the rules above that every shot and half of the sentences move are for films without a
-script. ONE EVENT PER LINE (rule E5): a line shows the one event it tells, with every molecule of it, and never two
-separate events at once.
-WHAT THE SCRIPT SAYS IS SEEN HAPPENING (Navin, 1 December 2026: "script jo bol rahi hai wo hota dikhe jahan ho sake ...
-kriya hoti dikhe, internal details mechanism saaf dikhayi de"): wherever a line tells an action of the physical world,
-the screen shows that action happening on the very thing that does it, while the line says it: a part grips or grabs
-(acts grab, carry), presses or squeezes (squeeze, tight), turns or spins (turn, spin), opens or closes (open, loose),
-sticks two things together (stick), pulls in (suck), stretches (stretch); a thing moves along its way (moves, with by when
-a part carries it); something breaks or two things join (reacts); a big change of shape goes through its states (steps).
-A label, a light or a camera move never stands in for an action the line tells. The inner mechanism is shown plainly:
-when a line opens up a structure and tells how its parts work, the film goes into a close-up picture of that structure
-(a shot that dives in, its parts cut so they can act) and shows each part doing what the line says. For ATP synthase:
-H⁺ go into CF₀ one after another and make it turn; the stalk turns with it; seen from the top, the head CF₁ opens and
-closes; open, it takes ADP and Pi in; closing, it presses them together into ATP; opening again, it lets ATP go (the top
-view of CF₁ opening and closing and gripping ADP and Pi passed as a demo on 28 November 2026).
-Where the script asks, the film asks. The screen shows what each line says while it is said (Navin, 26 November 2026: "jo script keh rahi hai wo hi visuals ke
-madhyam se samajh mein aaye"): the picture, its pins and its motion follow the line, and nothing is shown that the line
-does not speak of. A NOTE under a line is the script's instruction for the screen (the point's kind and what the screen
-shows), never words to speak: follow it. A line of kind analogy is said on an aside shot (its own everyday picture); the
-lines of a process are told on one picture, step by step. Write each line's voice in Devanagari, ending every question
-with ? and starting its answer as a new sentence. Group the lines into shots so that every rule here holds; set teaches,
-beyond and part for every line.
+one, in their order, and nothing else is spoken; keep their words and their voice ("dekho", "socho" stay: Navin, 23
+November 2026, "Tum wali chalegi"), fixing only a spelling slip. One change is yours: where most answers open alike
+("Dekho, ..."), open some of them with another teacher's opener ("Iska seedha sa jawab hai ...", "Aisa isliye hai kyunki
+...", "Hota yeh hai ki ..."), so that no opener starts more than half the answers. A NOTE under a line is the
+script's instruction for the screen (the point's kind and what the screen shows), never words to speak: follow it. A line
+of kind analogy is said on an aside shot (its own everyday picture); the lines of a process are told on one picture,
+step by step. Write each line's voice in Devanagari, ending every question with ? and starting its answer as a new
+sentence. Group the lines into shots so that every rule here holds; set teaches, beyond and part for every line.
 
 The script's lines:
 {lines}"""
@@ -851,35 +533,8 @@ def _teacher_part(question: dict) -> str:
     text = "\n".join(f"L{n}: {line.get('roman', '').strip()}" + (f"\n    NOTE: {line['note'].strip()}" if (line.get("note") or "").strip()
                                                                    else "") for n, line in enumerate(lines, 1))
     if question.get("script_lines"):
-        return SCRIPT_PART.format(lines=text) + golden_part(question)
+        return SCRIPT_PART.format(lines=text)
     return TEACHER_PART.format(lines=text, film=json.dumps(question.get("earlier_film") or {}, ensure_ascii=False))
-
-
-GOLDEN_PART = """
-THE SCENE PLAN (Navin, 1 December 2026): this film follows a scene plan written before it (Navin's golden plan, or BIE's
-scene planner with its book of ways). Each line's NOTE carries its GOLDEN PLAN: its shot, its way of showing and exactly
-what the screen shows on that line. Follow it before any other rule above where they differ, and keep the facts exact
-(only what is true in the subject; a structure the line needs is in the picture, such as ATP synthase wherever ATP is
-made). What Navin wants, in his words: "script jo achhi bani hai use dikhaya bhi waise hi behtareen tarike se jana
-chahiye ... usme hone wali ghatnayein, cheejen, kriya, processes, physics process jitne jeevant tarike se dikha sako
-dikhao, but without making mistakes and precision".
-Shots: each plan shot (G1, G2, ...) is a shot with that id (a second shot made from one plan shot adds a letter: G3b); a
-plan shot that is "the same picture as G1" sets visual.same_as to "G1", so the place is never drawn twice (rule D8).
-A story line (people, history, a thought, an argument) is a real-looking photo of the people where the plan says photo
-(generic figures, never a real person's face; a name card carries the name), one scene in one picture while its moment
-lasts, a later change in it told as a step of the same picture; a drawn scene only where the plan says diagram, and then
-a rich illustration whose later things carry data-from (Navin on job g1: the flat 2D figures were taken "itna
-seriously" where he wanted the scene itself). An analogy's photo may carry a small inset of the science it maps. Every
-line moves or changes what its words tell; nothing important is left as a label. {brief}"""
-
-
-def golden_part(question: dict) -> str:
-    golden = question.get("golden") or {}
-    if not golden:
-        return ""
-    brief = str(golden.get("brief") or "").strip()
-    look = str(golden.get("look") or "").strip()
-    return GOLDEN_PART.format(brief=(brief + (f"\nThe colours of this heading (every part of it keeps them): {look}" if look else "")))
 
 
 def _book_part(question: dict) -> str:
@@ -972,9 +627,6 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
             out.append(f"{where}: a move's ms is 800 to 8000")
         if move.get("label") and not _tokens(move["label"]) & spoken:
             out.append(f"{where}: move label {move['label']!r} is not spoken in this sentence (dikhaya = bola)")
-        by = str(move.get("by") or "").strip()
-        if by and (int(move.get("count") or 1) != 1 or move.get("loop")):
-            out.append(f"{where}: a move carried by {by!r} is one trip (count 1, no loop) (rule E3)")
     if sentence.get("grows") and not GROWING.search(_plain(sentence.get("roman") or "")):
         out.append(f"{where}: a growing line shows a route here, but nothing grows in this line; show the moving thing "
                    "itself travelling on the route (moves), with no line (Navin, 23 November 2026: \"Cheez khud chale\")")
@@ -1067,20 +719,9 @@ def problems(film, question: dict) -> list:
     length = (question.get("film") or {}).get("length", "long")
     low, high = SHOTS.get(length, SHOTS["long"])
     shots = film.get("shots") or []
-    if question.get("script_lines"):              # Navin, 1 December 2026, 15:06: "agar har vakya ek screen par nhi
-        # dikhaya ja sakta to us vakya ke liye alag se shot bane": a script film's shots follow its subjects
-        high = max(high, -(-sum(len(s.get("sentences") or []) for s in shots) // 3))
-        # a story told beat by beat in asides, one line to a picture (the scientists' story of 11.6.3a, lines 11-19,
-        # which Navin passed on 2 December 2026: "haan kahani jamti hai", "achha bana hai blend"): each one-line aside
-        # beside another aside is a screen of its own, so it does not count against the film's three lines a shot
-        side = [bool(s.get("aside")) for s in shots]
-        high += sum(1 for i, s in enumerate(shots) if side[i] and len(s.get("sentences") or []) == 1
-                    and ((i > 0 and side[i - 1]) or (i + 1 < len(shots) and side[i + 1])))
     if not low <= len(shots) <= high:
         out.append(f"there are {len(shots)} shots; this {length} film needs {low} to {high}")
     covered, moving_shots, diagrams, cuts, moving, total = set(), set(), 0, 0, 0, 0
-    scripted = bool(question.get("script_lines"))
-    golden = bool(question.get("golden"))             # Navin's golden film: his screen plan decides shots and cuts
     for number, shot in enumerate(shots, 1):
         sid = shot.get("id") or f"shot {number}"
         covered.update(shot.get("covers") or [])
@@ -1089,8 +730,7 @@ def problems(film, question: dict) -> list:
             out.append(f"{sid}: key (the takeaway line) is missing")
         ids = set()
         if visual.get("type") in ("photo", "cutaway"):
-            # a story told in 3D draws its own picture (tools/film_3d.py); it needs no image_prompt
-            if len((visual.get("image_prompt") or "").strip()) < 60 and not drawn_in_3d(visual):
+            if len((visual.get("image_prompt") or "").strip()) < 60:
                 out.append(f"{sid}: image_prompt needs a full description (at least 60 characters)")
         elif visual.get("type") == "diagram":
             diagrams += 1
@@ -1098,8 +738,6 @@ def problems(film, question: dict) -> list:
             ids = svg_ids(visual.get("svg") or "")
         else:
             out.append(f"{sid}: visual.type must be photo, cutaway or diagram")
-        if ((shot.get("figure") or {}).get("svg") or "").strip():          # N5: the book figure's parts light by id too
-            ids = ids | svg_ids(shot["figure"]["svg"])
         dive = shot.get("dive") or {"x": -1, "y": -1}
         if not (dive.get("x") == -1 and dive.get("y") == -1) and not (0 <= float(dive.get("x", -5)) <= 100
                                                                     and 0 <= float(dive.get("y", -5)) <= 100):
@@ -1112,9 +750,7 @@ def problems(film, question: dict) -> list:
         sentences = shot.get("sentences") or []
         stepped = stepped_shot(shot)
         most = STEP_SHOT_SENTENCES if stepped else 6
-        if scripted and not sentences:
-            out.append(f"{sid}: no sentences")
-        elif not scripted and not 2 <= len(sentences) <= most:
+        if not 2 <= len(sentences) <= most:
             out.append(f"{sid}: {len(sentences)} sentences; write 2 to {most}")
         labels = set()
         for k, sentence in enumerate(sentences, 1):
@@ -1128,7 +764,7 @@ def problems(film, question: dict) -> list:
             pins = sentence.get("pins") or []
             if len(pins) > 3:
                 out.append(f"{where}: {len(pins)} pins; at most 3 per sentence")
-            marks = [p for p in pins if not p.get("card")] + [{"label": m.get("label"), "x": (m.get("points") or [[None]])[-1][0],
+            marks = pins + [{"label": m.get("label"), "x": (m.get("points") or [[None]])[-1][0],
                              "y": (m.get("points") or [[None, None]])[-1][-1]}
                             for m in sentence.get("moves") or [] if (m.get("label") or "").strip()]
             for a, b in ((a, b) for i, a in enumerate(marks) for b in marks[i + 1:]):
@@ -1140,10 +776,6 @@ def problems(film, question: dict) -> list:
                     out.append(f"{where}: labels {a.get('label')!r} and {b.get('label')!r} are {apart:.0f}% apart, on top of each "
                                f"other; keep two labels (pins, and the end of a labelled move) at least {PIN_GAP}% apart")
             for pin in pins:
-                if pin.get("card"):                        # a word card: not a place on the picture
-                    if not _tokens(pin.get("label")) & spoken:
-                        out.append(f"{where}: card {pin.get('label')!r} is not spoken in this sentence (dikhaya = bola)")
-                    continue
                 labels.add(pin.get("label"))
                 if not (3 <= float(pin.get("x", -1)) <= 97 and 3 <= float(pin.get("y", -1)) <= 97):
                     out.append(f"{where}: pin {pin.get('label')!r} is outside 3..97")
@@ -1167,29 +799,29 @@ def problems(film, question: dict) -> list:
                 moving += 1
             if SOURCE_WORDS.search(roman) or SOURCE_WORDS.search(voice):
                 out.append(f"{where}: names the source; remove it")
-        if len(labels) > PICTURE_PINS:
-            out.append(f"{sid}: {len(labels)} different pins on one picture; at most {PICTURE_PINS}")
+        if len(labels) > 6:
+            out.append(f"{sid}: {len(labels)} different pins on one picture; at most 6")
         chars = sum(len((sentence.get("roman") or "").strip()) for sentence in sentences)
         most_chars = STEP_SHOT_CHARS if stepped else MAX_SHOT_CHARS
-        if chars > most_chars and not scripted:            # A5: a script film has no count per picture
+        if chars > most_chars:
             out.append(f"{sid}: {chars} characters of narration (about {chars * 0.078:.0f} seconds) on one picture; at most "
                        f"{most_chars}: split it into two shots, the second a closer look")
     still = [shot.get("id") or f"shot {n}" for n, shot in enumerate(shots, 1)
              if (shot.get("id") or f"shot {n}") not in moving_shots]
-    if shots and still and not scripted:                   # E8: a script film moves only where its line moves
+    if shots and still:
         out.append(f"nothing moves in {', '.join(still)}: every shot shows its process happening (moves, grows, fuses, "
                    "reacts or cycles); show what travels travelling")
-    if length == "long" and total and moving * 2 < total and not scripted:
+    if length == "long" and total and moving * 2 < total:
         out.append(f"only {moving} of {total} sentences move; in a long film at least half move (a still picture with a "
                    "voice over it is a slide)")
-    if cuts > 1 and not golden:
+    if cuts > 1:
         out.append(f"{cuts} shots cut instead of diving; the film is one world: every shot after the first dives into a "
                    "point of the picture before it (at most one cut)")
-    if diagrams > 1 and not golden:                    # a golden plan may draw 2D story scenes as diagrams
+    if diagrams > 1:
         out.append(f"{diagrams} diagram shots; at most one, for a comparison or a graph: show places and processes on AI "
                    "pictures (photo or cutaway)")
     opening = ((shots[0].get("sentences") or [{}])[0].get("roman") or "") if shots else ""
-    if shots and "?" not in opening and not question.get("script_lines"):     # a script film opens on its own first line (B8)
+    if shots and "?" not in opening:
         out.append("the film's first sentence must be the question that opens it (a learner's curiosity, ending with ?)")
     if not (film.get("look") or "").strip() or len(film.get("look", "").strip()) < 20:
         out.append("look is missing: one line of art direction every picture shares (palette, light, material, camera)")
@@ -1198,377 +830,10 @@ def problems(film, question: dict) -> list:
     if missing_points:
         out.append("no shot covers the question's points " + ", ".join(map(str, missing_points)))
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
-            + ([] if golden else overlay_problems(film)) + _aatma_problems(film) + time_problems(film)
-            + compare_problems(film) + step_problems(film) + figure_problems(film) + dream_problems(film)
-            + (path_end_problems(film) + joining_problems(film) if scripted else [])
-            # Navin's golden film (1 December 2026): the checks that stopped good showing in job p4 are off for a film made
-            # to Navin's own screen plan: D6's no-inset (above), A5's something-new on every line (words were pinned on
-            # empty places to pass it), E8's no move the line does not speak of, and E2's naming line that may only glow
-            + (still_line_problems(film) + unspoken_move_problems(film) + naming_act_problems(film)
-               if scripted and not golden else []))
+            + overlay_problems(film) + _aatma_problems(film))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
-            + teacher_problems(film, question) + plan_problems(film, question) + library_problems(film, question)
-            + same_as_problems(film)
-            + mechanism_problems(film, question)
-            + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
-
-
-SHOWS = ("pins", "arrows", "moves", "grows", "fuses", "reacts", "cycles", "acts", "effects", "focus")
-# a line that speaks of moving or changing, in Hinglish or English (rule E8)
-MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)|aa(?:ta|te|ti|ya|ye|kar|yega)|pahunch\w*|chal\w*|"
-                          r"daud\w*|bah\w*|ghoom\w*|laut\w*|nikal\w*|chhod\w*|chhoot\w*|utha\w*|tair\w*|fail\w*|phail\w*|gir\w*|"
-                          r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
-                          r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
-                          r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*)\b")
-
-
-PATH_END_GAP = 12.0            # percent: how far a path may end from the pin of the place its line takes it to (E1)
-
-
-JOINING_ACTS = ("stick",)
-
-
-def joinings(sentence: dict) -> int:
-    """How many joinings a line shows: a react with two or more inputs, a fuse, a part that sticks (rule E4)."""
-    return (sum(len(r.get("inputs") or []) >= 2 for r in sentence.get("reacts") or [])
-            + len(sentence.get("fuses") or [])
-            + sum(a.get("do") in JOINING_ACTS for a in sentence.get("acts") or []))
-
-
-def _tag(what: str) -> str:
-    spec = KIT["molecules"].get(str(what)) or {}
-    return str(spec.get("tag") or spec.get("name") or what or "")
-
-
-def _road_of(move: dict, pins: list) -> list:
-    """The places a move passed, in order: the pin nearest each point of its path (within 12% of the frame), then its
-    ``to``; at most four stops (the first, the last and two between)."""
-    stops = []
-    for point in move.get("points") or []:
-        try:
-            px, py = float(point[0]), float(point[1])
-        except (TypeError, ValueError, IndexError):
-            continue
-        near = min(((abs(px - x) ** 2 + abs(py - y) ** 2) ** 0.5, label) for label, x, y in pins) if pins else None
-        name = short_name(near[1]) or near[1] if near else ""
-        if near and near[0] <= PATH_END_GAP and (not stops or stops[-1] != name):
-            stops.append(name)
-    to = str(move.get("to") or "").strip()
-    if to and (not stops or _tokens(stops[-1]).isdisjoint(_tokens(to))):
-        stops.append(to)
-    if len(stops) > 4:
-        stops = [stops[0]] + stops[1:-1][:2] + [stops[-1]]
-    return stops
-
-
-def came_from(shots: list, *, fill: bool = True) -> list:
-    """Rule E4 (Navin, 29 November 2026): before a joining, an inset shows where each input came from, as a very short
-    road where possible, else a line. What the shot itself showed is used first (another shot's picture is another
-    place, and a recall line elsewhere is not this molecule's road): an earlier move of the same molecule gives its road
-    (the pins it passed, then its ``to``), a reaction that made it gives "ADP + Pi › ATP", a cycle station that gave it
-    gives "<cycle> se". The director's own ``came`` or ``road`` stays as written. Only the kit's molecules have an origin
-    (a generic "molecule" has none to tell). Fills the inputs in place when ``fill``; returns the inputs that still have
-    no origin, as "<shot> sentence <k>: <what>"."""
-    missing = []
-    for number, shot in enumerate(shots or [], 1):
-        sid = shot.get("id") or f"shot {number}"
-        pins, history = [], []
-        for k, t in enumerate(shot.get("sentences") or [], 1):
-            for pin in t.get("pins") or []:
-                try:
-                    pins.append((str(pin.get("t") or pin.get("label") or ""), float(pin["x"]), float(pin["y"])))
-                except (KeyError, TypeError, ValueError):
-                    continue
-            for react in t.get("reacts") or []:
-                inputs = react.get("inputs") or []
-                if len(inputs) < 2:
-                    continue
-                for x in inputs:
-                    road = [str(r).strip() for r in x.get("road") or [] if str(r).strip()]
-                    if x.get("what") not in KIT["molecules"] or str(x.get("came") or "").strip() or len(road) >= 2:
-                        continue
-                    found = next((h for h in reversed(history) if h[0] == x.get("what")), None)
-                    if not found:
-                        missing.append(f"{sid} sentence {k}: {x.get('what')}")
-                    elif fill:
-                        x["came"], x["road"] = found[1], list(found[2])
-            for move in t.get("moves") or []:
-                road = _road_of(move, pins)
-                if len(road) >= 2:
-                    history.append((move.get("what"), "", road))
-                elif road and len(road[0].split()) <= 3:
-                    history.append((move.get("what"), f"{road[0]} se", []))
-            for react in t.get("reacts") or []:
-                made = " + ".join(_tag(x.get("what")) for x in react.get("inputs") or [])
-                for o in react.get("outputs") or []:
-                    if made:
-                        history.append((o.get("what"), "", [made, _tag(o.get("what"))]))
-            for cycle in t.get("cycles") or []:
-                name = str(cycle.get("label") or "").strip()
-                for station in cycle.get("stations") or []:
-                    for gave in station.get("gives") or []:
-                        if name:
-                            history.append((gave, f"{name} se", []))
-    return missing
-
-
-def step_problems(film: dict) -> list:
-    """E2's big change of shape: steps are 3 to 5 short states, and a line's to_step names one of them (else -1)."""
-    out = []
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        sid = shot.get("id") or f"shot {number}"
-        states = [str(x) for x in (shot.get("visual") or {}).get("steps") or []]
-        # two states are enough when the second is a frame for its moving parts, not a change of shape (the dream
-        # film's slope: the ball alone, then the hands on it that push it up)
-        framed = any(isinstance(q, dict) and int(q.get("state") or 0) > 0 for q in (shot.get("visual") or {}).get("parts") or [])
-        if states and (not (2 if framed else 3) <= len(states) <= 5 or any(not x.strip() or len(x) > 80 for x in states)):
-            out.append(f"{sid}: steps are 3 to 5 short states of the picture's subject, the first as drawn (rule E2)")
-        if states and (shot.get("visual") or {}).get("type") not in ("photo", "cutaway"):
-            out.append(f"{sid}: steps are pictures drawn by the image model (photo or cutaway)")
-        for k, sentence in enumerate(shot.get("sentences") or [], 1):
-            to = sentence.get("to_step")
-            if to is None or to == -1:
-                continue
-            if not states or not isinstance(to, int) or not 0 <= to < len(states):
-                out.append(f"{sid} sentence {k}: to_step {to!r} is not one of this picture's steps (or -1)")
-    return out
-
-
-def joining_problems(film: dict) -> list:
-    """Rule E4: one joining per line, and every input of a joining has a known origin (from the film, or the director's
-    ``came`` or ``road``); a came is a few words and a road 2 to 4 short places."""
-    import copy
-    out = []
-    for where, shot, sentence in _sentences(film):
-        n = joinings(sentence)
-        if n > 1:
-            out.append(f"{where}: {n} joinings in one line (a meeting, a fuse or a stick each); one joining per line (rule E4)")
-        for react in sentence.get("reacts") or []:
-            for x in react.get("inputs") or []:
-                road = [str(r) for r in x.get("road") or []]
-                if len(str(x.get("came") or "")) > 40 or (road and (not 2 <= len(road) <= 4 or any(len(r) > 24 for r in road))):
-                    out.append(f"{where}: {x.get('what')}'s came is a few words (at most 40 characters) and its road 2 to 4 "
-                               "short place names (rule E4)")
-    for gap in came_from(copy.deepcopy(film.get("shots") or []), fill=False):
-        out.append(f"{gap} joins here but the film never shows where it came from; give that input came (a few words) or "
-                   "road (rule E4)")
-    return out
-
-
-def path_end_problems(film: dict) -> list:
-    """Rule E1 (Navin, 29 November 2026): a moving thing's path ends at the part the line names. The director names that
-    place in the move's ``to``; the line must say it, and when the place is pinned on the picture (in this line or an
-    earlier one of the shot) the path's last point must sit on its pin. Otherwise the film names the fault."""
-    out = []
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        sid = shot.get("id") or f"shot {number}"
-        pinned = []
-        for k, sentence in enumerate(shot.get("sentences") or [], 1):
-            for pin in sentence.get("pins") or []:
-                if pin.get("card"):                   # a word card stands near the top, not on a place (its x, y unused)
-                    continue
-                try:
-                    pinned.append((_tokens(pin.get("label")), float(pin["x"]), float(pin["y"]), str(pin.get("label") or "")))
-                except (KeyError, TypeError, ValueError):
-                    continue
-            spoken = _tokens(sentence.get("roman")) | _tokens(sentence.get("voice"))
-            for move in sentence.get("moves") or []:
-                to = str(move.get("to") or "").strip()
-                points = move.get("points") or []
-                if not to or move.get("loop") or len(points) < 2:
-                    continue
-                words = _tokens(to)
-                if words and not words & spoken:
-                    out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} ends at {to!r}, which the line does not "
-                               "say; to is the place the line itself names (rule E1)")
-                    continue
-                places = [p for p in pinned if p[0] & words]          # the pin of the place the move goes to
-                if not places:
-                    continue
-                label, x, y = places[-1][3], places[-1][1], places[-1][2]
-                end = points[-1]
-                gap = ((float(end[0]) - x) ** 2 + (float(end[1]) - y) ** 2) ** 0.5
-                if gap > PATH_END_GAP:
-                    out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} goes to {to!r} but its path ends at "
-                               f"{float(end[0]):.0f}, {float(end[1]):.0f}, {gap:.0f}% from the {label!r} pin at {x:.0f}, {y:.0f}; "
-                               "end the path on that pin (rule E1)")
-    return out
-
-
-def unspoken_move_problems(film: dict) -> list:
-    """Rule E8 (Navin, 29 November 2026): things move only when the line speaks of moving or changing. A move whose thing
-    the line never names, in a line with no word of moving, is a move the line does not speak of; the director removes it
-    (the light, labels and camera keep the picture alive). A script film cannot change its line (B8)."""
-    out = []
-    for where, shot, sentence in _sentences(film):
-        roman = sentence.get("roman") or ""
-        if MOVING_WORDS.search(roman):
-            continue
-        for move in word_times(sentence, roman, 6.0)["moves"]:
-            if move.get("at") is None:
-                out.append(f"{where}: {move.get('what') or 'a thing'} moves but the line neither names it nor speaks of moving "
-                           "(rule E8); remove the move: the light, labels and camera keep the picture alive")
-    return out
-
-
-
-
-
-# what a part does to a thing, said in the line (Navin, 23 and 24 November 2026: "pressure, moving, rotating, khulna band
-# hona jaise nigalna pakdna, kisi jagah par chipkana"; "compress hone, suction, pakadne, chipakne ka effect")
-ACTING_WORDS = re.compile(r"(?i)\b(?:pakad\w*|dab\w*|kas(?:ta|te|ti|kar|a|e|i)\b|khul\w*|khol\w*|band\s+(?:ho|kar)\w*|chipak\w*|"
-                          r"nigal\w*|kheench\w*|khinch\w*|ghuma\w*|sikud\w*|phool\w*|daba\w*|ras\w*|"
-                          r"press\w*|grip\w*|squeez\w*|rotat\w*|turn\w*|spin\w*|open\w*|clos\w*|bind\w*|attach\w*|"
-                          r"grab\w*|hold\w*|suck\w*|pull\w*|push\w*|ruk\w*|tham\w*|stop\w*|dheel\w*|loos\w*)")
-
-
-DOES_WORK = re.compile(r"(?i)\bkaam\b.*\bkar(?:ta|te|ti|ega|enge|egi)\b")     # "yeh kaam PQ ke saath karti hai": the act said
-
-
-def naming_act_problems(film: dict) -> list:
-    """Rule E2 (Navin, 28 November 2026): a line that only names or defines a part lights it and does not move it (the
-    11.6.2c review: a line defining the reductase squeezed it). A part's act other than glow needs a line that speaks of
-    moving, changing or acting on something; otherwise the act is a glow."""
-    out = []
-    for where, shot, sentence in _sentences(film):
-        roman = sentence.get("roman") or ""
-        if MOVING_WORDS.search(roman) or ACTING_WORDS.search(roman) or DOES_WORK.search(roman):
-            continue
-        for act in sentence.get("acts") or []:
-            if act.get("do") and act.get("do") != "glow":
-                out.append(f"{where}: the line only names {act.get('part') or 'a part'} and does not say it acts; light it "
-                           f"(glow) instead of {act.get('do')} (rule E2)")
-    return out
-
-
-def still_line_problems(film: dict) -> list:
-    """Rule A5 (Navin, 29 November 2026): a picture may stay for many lines, so every line brings something new on it: a
-    label, an arrow, a move, a part's act, an effect, a count, a camera turn, or a part already on the picture that the
-    line names (BIE lights it). A line that brings none of these leaves the learner looking at the same still picture."""
-    out = []
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        sid = shot.get("id") or f"shot {number}"
-        names, last_zoom = set(), None
-        for part in (shot.get("visual") or {}).get("parts") or []:
-            names |= _tokens(part.get("name"))
-        for k, sentence in enumerate(shot.get("sentences") or [], 1):
-            spoken = _tokens(sentence.get("roman")) | _tokens(sentence.get("voice"))
-            zoom = sentence.get("zoom") or {}
-            here = (round(float(zoom.get("x", 50)), 1), round(float(zoom.get("y", 50)), 1), round(float(zoom.get("scale", 1)), 2))
-            new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
-                   or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
-            if k > 1 and not new:
-                out.append(f"{sid} sentence {k}: nothing new on the picture while it is said; give it what the line speaks of "
-                           "(a label, a move, a part's act, a camera turn) or let it name a part already on the picture, "
-                           "which BIE lights")
-            for pin in sentence.get("pins") or []:
-                names |= _tokens(pin.get("label"))
-            for move in sentence.get("moves") or []:
-                names |= _tokens(move.get("label"))
-            last_zoom = here
-    return out
-
-
-# --- Navin, 24 November 2026, on r3 of 11.6.3b (the hybrid look passed): questions said as questions and shown on the
-# screen, a pump that grips and lets go, and dives that go inside. Films made before these rules (their shots have no
-# "place", such as the passed Q14 of 21 November 2026) keep the rules they were passed under.
-def newer_rules(film: dict) -> bool:
-    shots = film.get("shots") or []
-    return bool(shots) and all(isinstance(s, dict) and "place" in s for s in shots)
-
-
-ASKING = re.compile(r"(?i)\b(sawaa?l\w*|savaa?l\w*|prashn\w*|prashan\w*|poochh\w*|puchh\w*|pooch\w*)\b|\bman mein\b")
-
-
-def question_problems(film: dict, question: dict | None = None) -> list:
-    """Every question after the film's opening one starts by saying that a question comes (Navin, 24 November 2026:
-    "prashan ab sawal uthta hai, ya ab aap puchhenge, ya ab aapke man mein sawal utha hoga, jaise vakyo se shuru ho").
-    Not in a film made from the chapter's script: it says the script's lines as written (Navin, 26 November 2026, B8)."""
-    if not newer_rules(film) or (question or {}).get("script_lines"):
-        return []
-    out, first = [], True
-    for where, shot, sentence in _sentences(film):
-        roman = (sentence.get("roman") or "").strip()
-        if first or sentence.get("part") == "hook":
-            first = False
-            continue
-        if ASKING.search(" ".join(roman.split()[:6])) and not roman.endswith("?") and QUESTION_WORD.search(roman):
-            out.append(f"{where}: the line says a question comes but does not end with ?; end the question with ? in roman "
-                       f"and voice, so it is shown on the screen and the voice pauses: \"{roman[:70]}\"")
-        if roman.endswith("?") and not ASKING.search(" ".join(roman.split()[:9])):
-            out.append(f"{where}: a question in the film starts by saying a question comes (\"Ab sawaal uthta hai ki ...?\", "
-                       f"\"Ab aap poochhenge ki ...?\", \"Ab aapke man mein sawaal utha hoga ki ...?\"), in roman and voice: "
-                       f"\"{roman[:70]}\"")
-    return out
-
-
-PUMPING = re.compile(r"(?i)\b(pump\w*|carriers?|transporters?)\b[^.?!;]{0,60}?\b(le ja\w*|bhej\w*|pahunch\w*|accumulat\w*|"
-                     r"pakad\w*|chhod\w*|daal\w*|across|andar|paar|into|moves?|carr(y|ies))\b")
-PUMP_NAME = re.compile(r"(?i)\b(pump\w*|cytochrome\w*|b[6₆] ?f|carriers?|transporters?)")
-NEGATION = re.compile(r"(?i)\b(nahi|nahin|na|bina|without|not|no)\b")
-
-
-def carry_problems(film: dict) -> list:
-    """A pump that moves something across a membrane is seen gripping it and letting it go (Navin, 24 November 2026:
-    "proton pump jeeta jaagta sath mein aisa lage jaise proton ko pakdke lumen mein chhod rha ho"): a cutaway line whose
-    moving thing passes a pinned pump, or (when no pump is pinned) that says a pump moves what travels in it, carries it
-    (act carry on the pump)."""
-    if not newer_rules(film):
-        return []
-    out = []
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        visual = shot.get("visual") or {}
-        if visual.get("type") != "cutaway":
-            continue
-        marks = [(p.get("label") or "", p.get("x"), p.get("y")) for s in shot.get("sentences") or []
-                 for p in s.get("pins") or [] if isinstance(p, dict) and PUMP_NAME.search(p.get("label") or "")]
-        for k, sentence in enumerate(shot.get("sentences") or [], 1):
-            if any(a.get("do") == "carry" for a in sentence.get("acts") or []):
-                continue
-            roman = sentence.get("roman") or ""
-            paths = [p for m in sentence.get("moves") or [] for p in m.get("points") or [] if _point(p)]
-            if not paths:
-                continue
-            near = any(math.hypot(float(x) - p[0], float(y) - p[1]) < 10 for _, x, y in marks
-                       if isinstance(x, (int, float)) and isinstance(y, (int, float)) for p in paths)
-            said = not marks and PUMPING.search(roman) and not NEGATION.search(roman)   # no pump pinned: what the line says
-            if near or said:
-                out.append(f"{shot.get('id') or f'shot {number}'} sentence {k}: a pump moves what travels here; list the pump "
-                           "as a part of this picture and show it carrying the thing across (carry: rider = what it moves, "
-                           "toward = where it lets go on the far side), instead of a move through it")
-    return out
-
-
-def place_problems(film: dict) -> list:
-    """Every shot names its place, and a dive goes inside something new that the picture before shows (Navin, 24
-    November 2026: "kisi part ke molecular level par jaane ka effect yaani zoom in jaise patte ke andar karte the"; r3's
-    five shots in a row were each a "closer look" at the same membrane, so going inside was never felt)."""
-    if not newer_rules(film):
-        return []
-    out, shots = [], film.get("shots") or []
-    for number, shot in enumerate(shots, 1):
-        sid = shot.get("id") or f"shot {number}"
-        place = str(shot.get("place") or "").strip()
-        if not place or len(place.split()) > 5 or len(place) > 40:
-            out.append(f"{sid}: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")")
-            continue
-        dive = shot.get("dive") or {}
-        if number == 1 or dive.get("x", -1) == -1:
-            continue
-        before = shots[number - 2]
-        if _plain(place).lower() == _plain(str(before.get("place") or "")).lower():
-            out.append(f"{sid}: dives into {place!r} from a picture of the same place; a dive goes inside something new, and a "
-                       "closer look at the same place is a zoom on the same picture")
-            continue
-        seen = " ".join([str(before.get("place") or ""), (before.get("visual") or {}).get("image_prompt") or ""]
-                        + [f"{p.get('name') or ''} {p.get('looks') or ''}" for p in (before.get("visual") or {}).get("parts") or []
-                           if isinstance(p, dict)]
-                        + [f"{s.get('roman') or ''} " + " ".join(str(p.get("label") or "") for p in s.get("pins") or [])
-                           for s in before.get("sentences") or []])
-        if not (_tokens(place) - {"ka", "ki", "ke"}) & _tokens(seen):
-            out.append(f"{sid}: dives into {place!r}, which the picture before does not show; a dive goes into a part that "
-                       "picture shows")
-    return out
+            + teacher_problems(film, question) + library_problems(film, question) + mechanism_problems(film, question)
+            + teaching_problems(film, question))
 
 
 def _turning_on(shot: dict, k: int) -> bool:
@@ -1590,19 +855,6 @@ TOUCHING = re.compile(r"\b(khul\w*|band ho\w*|band kar\w*|kas\w*|dab\w*|dabaa?v|
 
 def _point(value) -> bool:
     return isinstance(value, list) and len(value) == 2 and all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in value)
-
-
-# a part named as a job or a group is not one real thing (job p4, 1 December 2026: "teeno kaam" cut half a membrane with
-# four proteins; the review's task A4 turns the director's rule into a code check)
-NOT_ONE_THING = re.compile(r"(?i)(?<![a-z])(kaam|kaamon|process(es)?|prakriya|movement|motion|rotation|flow|reaction|"
-                           r"teeno|teenon|dono|donon|saare|sab|sabhi|group|groups|all|both|"
-                           r"ghoom(na|ta|te|ti)|ghum(na|ta|te|ti)|khul(na|ta|te|ti)|jod(na|ta|te)|tod(na|ta|te)|"
-                           r"chal(na|ta|te)|pakad(na|ta|te)|chhod(na|ta|te)|daud(na|ta|te))(?![a-z])")
-
-
-# a line that speaks of a part by a word pointing back ("Use dhakelne mein zor lagti hai": use = the cheez of the line
-# before, 11.6.3a lines 36-37) names it, when an earlier line of the same shot said its name
-REFERS_BACK = re.compile(r"(?i)\b(use|usse|usko|ise|isse|isko|inhe|unhe|woh|wo|yeh|ye|it|them)\b")
 
 
 def parts_problems(film: dict) -> list:
@@ -1629,29 +881,19 @@ def parts_problems(film: dict) -> list:
                 out.append(f"{sid}: part id {pid!r} must be short, unique, a-z, digits and _")
             seen.add(pid)
             names[pid] = str(part.get("name") or "")
-            job = NOT_ONE_THING.search(f"{pid.replace('_', ' ')} {part.get('name') or ''}")
-            if job:
-                out.append(f"{sid}: part {pid!r} ({part.get('name')}) is named as a job or a group ({job.group(0)!r}); a part is "
-                           "ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is")
             if len((part.get("looks") or "").strip()) < 8:
                 out.append(f"{sid}: part {pid!r} needs looks: how it looks in this picture (colour, shape, place)")
             if not (_content_words(f"{part.get('name') or ''} {part.get('looks') or ''}") & prompt):
                 out.append(f"{sid}: part {pid!r} ({part.get('name')}) is not drawn by the image_prompt; describe it there as "
                            "its own clearly separate shape")
-        carriers = {str(m.get("by") or "") for s in sentences for m in s.get("moves") or []} - {""}
-        carriers |= {str(a.get("with_part") or "") for a in acted} - {""}     # the hands that go along with a push
         for pid in names:
-            if not any(a.get("part") == pid for a in acted) and pid not in carriers:
+            if not any(a.get("part") == pid for a in acted):
                 out.append(f"{sid}: part {pid!r} is listed but nothing happens to it; act on it or leave it out")
-        for pid in sorted(carriers - set(names)):
-            out.append(f"{sid}: a move is carried by {pid!r}, which this shot's visual.parts does not list (rule E3)")
         for k, sentence in enumerate(sentences, 1):
             where = f"{sid} sentence {k}"
             acts = sentence.get("acts") or []
-            crowd = [a for a in acts if a.get("do") in CROWD_ACTS]
-            if len(acts) - len(crowd) + (1 if crowd else 0) > MAX_ACTS or len(crowd) > MAX_PARTS:
-                out.append(f"{where}: {len(acts)} acts in one sentence; at most {MAX_ACTS}, one thing at a time (people "
-                           f"nodding, shaking or swinging together count as one, up to {MAX_PARTS})")
+            if len(acts) > MAX_ACTS:
+                out.append(f"{where}: {len(acts)} acts in one sentence; at most {MAX_ACTS}, one thing at a time")
             spoken = _spoken_words(f"{sentence.get('roman') or ''} {sentence.get('voice') or ''}")
             for act in acts:
                 pid, do = act.get("part"), act.get("do")
@@ -1667,21 +909,13 @@ def parts_problems(film: dict) -> list:
                 if do not in TOWARD and toward:
                     out.append(f"{where}: {do} on {pid!r} takes no toward; write []")
                 turns = act.get("turns") or 0
-                if do == "swing" and not (isinstance(turns, (int, float)) and 5 <= abs(turns) <= 90):
-                    out.append(f"{where}: swing on {pid!r} needs turns in degrees, 5 to 90 (how far the arm lifts)")
                 if do == "turn" and not (isinstance(turns, (int, float)) and 5 <= abs(turns) <= 360):
                     out.append(f"{where}: turn on {pid!r} needs turns in degrees, 5 to 360 either way (-120 for one step)")
-                if do not in ("turn", "swing") and turns:
+                if do != "turn" and turns:
                     out.append(f"{where}: {do} on {pid!r} takes turns 0")
-                if do in ("suck", "grab", "carry") and not act.get("rider"):
-                    what = {"suck": "pulls in", "grab": "holds", "carry": "carries across"}[do]
-                    out.append(f"{where}: {do} on {pid!r} needs rider: the molecule it {what}")
-                if act.get("rider") and do not in RIDES:
-                    out.append(f"{where}: only {', '.join(RIDES)} take a rider; {do} on {pid!r} has rider \"\"")
-                if do not in ("stop", "loose") and not shot.get("aside") and not (_spoken_words(names[pid]) & spoken) \
-                        and not (REFERS_BACK.search(sentence.get("roman") or "") and any(
-                            _spoken_words(names[pid]) & _spoken_words(f"{s.get('roman') or ''} {s.get('voice') or ''}")
-                            for s in sentences[:k - 1])):
+                if act.get("rider") and do != "spin":
+                    out.append(f"{where}: only spin takes a rider; {do} on {pid!r} has rider \"\"")
+                if do not in ("stop", "loose") and not (_spoken_words(names[pid]) & spoken):
                     out.append(f"{where}: part {names[pid]!r} {do}s here but the line does not name it (dikhaya = bola)")
             if parts and TOUCHING.search(sentence.get("roman") or "") and not acts and not moves(sentence) \
                     and sentence.get("part") not in ("hook", "recap"):
@@ -1786,21 +1020,14 @@ def teaching_problems(film: dict, question: dict) -> list:
                                "show the count with beads (count) while it is said")
         if shot.get("aside"):
             visual = shot.get("visual") or {}
-            # an aside is a photo of the analogy's own thing; a cutaway of it only when its inside is the lesson (the dam's
-            # two water levels, an experiment's beakers: Navin, 2 December 2026, "10 mein se 10", as a chosen tool, never
-            # a rule that replaces the photos)
-            if visual.get("type") != "photo" and not (visual.get("type") == "cutaway" and CUTAWAY_INSIDE.search(
-                    visual.get("image_prompt") or "")):
+            if visual.get("type") != "photo":
                 out.append(f"{sid}: an aside is an everyday picture, a photo of the analogy's own thing")
             pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
-            if not any(MAPPING.search(label) for label in pins) and not question.get("golden"):   # the plan says what it shows
+            if not any(MAPPING.search(label) for label in pins):
                 out.append(f"{sid}: the aside maps the analogy in a pin (\"baandh = membrane\")")
-            # an aside cuts in from the film's world and back; inside a story told in asides, one aside may dive into the
-            # next (the scientists' thought into the model of what they searched for: Navin's blend, 2 December 2026)
-            inside = number > 1 and bool(shots[number - 2].get("aside"))
-            if (shot.get("dive") or {}).get("x", -1) != -1 and not inside:
+            if (shot.get("dive") or {}).get("x", -1) != -1:
                 out.append(f"{sid}: an aside cuts in (dive -1, -1); it is outside the film's world")
-            if number < len(shots) and (shots[number].get("dive") or {}).get("x", -1) != -1 and not shots[number].get("aside"):
+            if number < len(shots) and (shots[number].get("dive") or {}).get("x", -1) != -1:
                 out.append(f"{shots[number].get('id') or f'shot {number + 1}'}: after an aside the film cuts back to its "
                            "world (dive -1, -1)")
     process = sum(1 for point in question.get("points") or [] if isinstance(point, dict) and point.get("kind") == "process")
@@ -1817,7 +1044,7 @@ def teaching_problems(film: dict, question: dict) -> list:
         for point, placed in on_aside.items():
             if not any(placed):
                 out.append(f"the script's analogy {point} is not on its own picture; say it on an aside shot")
-    if not lines:                                    # his own lines and the script's lines are said as written (B8)
+    if not (lines and not question.get("script_lines")):               # Navin's own lines are his call
         spoken = [s for _where, _shot, sentence in _sentences(film)
                   for s in SENTENCE_END.split(sentence.get("roman") or "") if s.strip()]
         habit = opener_habit(spoken)
@@ -1843,17 +1070,6 @@ def _asked_then(roman: str):
     for before, after in zip(pieces, pieces[1:]):
         if after.strip() and QUESTION_WORD.search(" ".join(before.split()[-6:])):
             yield before, after
-
-
-def added_words(line: str, said: str) -> list:
-    """The words of the film's sentence that its script line does not have, in the sentence's order (an opener put in
-    front, "Ab sawaal uthta hai ki ...", is three or four of them)."""
-    have, out = _tokens(line), []
-    for w in re.findall(r"[A-Za-z][A-Za-z0-9]*|[\u0900-\u097F]{3,}", _plain(said)):
-        low = w.lower()
-        if (len(low) >= 3 or low not in SHORT_STOP) and _stem(low) not in have and w not in out:
-            out.append(w)
-    return out
 
 
 def teacher_problems(film: dict, question: dict) -> list:
@@ -1899,73 +1115,6 @@ def teacher_problems(film: dict, question: dict) -> list:
                 start = " ".join((line.get("roman") or "").split()[:6])
                 out.append(f"{where} is not the teacher's line L{n} (\"{start} ...\"; {kept:.0%} of his words kept): keep "
                            "his words, fixing only spelling slips")
-            elif question.get("script_lines"):      # the script's line as written, nothing put in front (B8)
-                added = added_words(line.get("roman") or "", sentence.get("roman") or "")
-                if len(added) >= ADDED_WORDS:
-                    out.append(f"{where} adds words the script's line L{n} does not say ({' '.join(added[:6])}): say the "
-                               "line as written, with no opener, question opener or bridge in front of it")
-    return out
-
-
-PLANNED_WAY = re.compile(r"\bWAY ([a-z]+)\b")
-PLANNED_RELATION = re.compile(r"\bRELATION ([a-z_]+):")
-CROSS = re.compile(r"[\u2715\u2716\u274c\u2717]|\b(?:nahi|nahin|galat|wrong|not)\b", re.I)
-
-
-def _does_something(sentence: dict) -> bool:
-    return bool(sentence.get("reacts") or sentence.get("moves") or sentence.get("acts") or sentence.get("fuses")
-                or sentence.get("grows") or sentence.get("cycles") or sentence.get("effects"))
-
-
-def _crowd(sentence: dict) -> bool:
-    return any(int(m.get("count") or 1) >= 6 or m.get("loop") for m in sentence.get("moves") or [])
-
-
-def _on_figure(shot: dict, k: int) -> bool:
-    figure = shot.get("figure") or {}
-    return bool(str(figure.get("svg") or "").strip()) and (not figure.get("on") or k in figure.get("on"))
-
-
-# what each way of the book needs to be seen on its line (A7, the review of 1 December 2026: the director follows the
-# scene plan line by line, checked by code; Navin on g1: "baaki kucch cheejen to tumne hi final kar di")
-WAY_NEEDS = {
-    "ghatna": (lambda shot, s, k: _does_something(s), "the event happens on its line (reacts, moves, acts or effects)"),
-    "mechanism": (lambda shot, s, k: bool(s.get("acts") or s.get("reacts") or s.get("to_step") or (shot.get("visual") or {}).get("steps")),
-                  "the machine works on its line (acts on its parts, a step picture, or reacts at the site)"),
-    "kahani": (lambda shot, s, k: (shot.get("visual") or {}).get("type") in ("photo", "diagram"),
-               "a story is told on a picture of the people (photo, or a rich illustration), not on a cutaway"),
-    "misaal": (lambda shot, s, k: (shot.get("visual") or {}).get("type") == "photo",
-               "an everyday example is shown on its own real photo"),
-    "bheed": (lambda shot, s, k: _crowd(s) or bool(s.get("count")),
-              "a crowd is many molecules moving in their place (a move with count 6 or more, or loop), or a spoken count"),
-    "urja": (lambda shot, s, k: bool(s.get("pins") or s.get("moves") or s.get("effects") or s.get("acts")) or _on_figure(shot, k),
-             "the high and the low are shown (cards by them, a move from high to low, or the inset)"),
-    "tulna": (lambda shot, s, k: bool(shot.get("split") or shot.get("table")), "a comparison is shown side by side (split or table)"),
-    "naam": (lambda shot, s, k: bool(s.get("pins") or s.get("focus")), "the name is pinned on its thing (pins or focus)"),
-}
-
-
-def plan_problems(film: dict, question: dict) -> list:
-    """The scene plan's way (and a refusal) on each line is seen in the film: each line's NOTE carries its ``WAY <id>``
-    and maybe ``RELATION reject:`` from BIE's scene planner (``bie/brain/dikhana.py``); the film's sentences are the
-    script's lines in order."""
-    lines = question.get("teacher_lines") or []
-    if not lines:
-        return []
-    out = []
-    for n, (line, (where, shot, sentence)) in enumerate(zip(lines, _sentences(film)), 1):
-        note = str(line.get("note") or "")
-        k = int(where.rsplit(" ", 1)[-1]) if where.rsplit(" ", 1)[-1].isdigit() else 0
-        way = PLANNED_WAY.search(note)
-        need = WAY_NEEDS.get(way.group(1)) if way else None
-        if need and not need[0](shot, sentence, k):
-            out.append(f"{where} (line {n}): the scene plan shows this line by the way {way.group(1)!r}: {need[1]}")
-        relation = PLANNED_RELATION.search(note)
-        if relation and relation.group(1) == "reject":
-            labels = " ".join(str(p.get("label") or "") for p in sentence.get("pins") or [])
-            if not CROSS.search(labels):
-                out.append(f"{where} (line {n}): the plan says this line refuses something: a card with \u2715 on the thing "
-                           "refused, on this line")
     return out
 
 
@@ -1978,34 +1127,6 @@ AGAIN = re.compile(r"\bregenerat\w*|\b(?:dobara|phir se)\s+(?:\w+\s+){0,2}?(?:ba
 EVERYDAY = re.compile(r"\b(jaise|jaisa|jaisi|samajhiye|samjhiye|misaal|ki tarah|baandh|dam|motor|battery|turbine|conveyor)\b", re.I)
 
 
-def chained(reacts: list) -> bool:
-    """Two meetings that are one event in steps (Navin, 1 December 2026: "paani ko todkar do hydrogen bane ek oxygen,
-    phir hydrogen se electron nikalke apne raaste par jaata aur proton bachta"): exactly two reacts, the second taking
-    one of the first one's products."""
-    if len(reacts) != 2:
-        return False
-    made = {str(o.get("what")) for o in reacts[0].get("outputs") or []}
-    return any(str(i.get("what")) in made for i in reacts[1].get("inputs") or [])
-
-
-ROUND_TRIP_GAP = 6.0          # percent: a path that ends this close to where it began has gone round
-
-
-def round_trip(move: dict) -> bool:
-    """A thing that goes round on the picture and comes back to where it started (Navin, 1 December 2026, 18:13: "cycle
-    wale raaste mein electron ghum kar wahi aa rha hai"): its path has 3 or more points and ends within ROUND_TRIP_GAP of
-    its start. Such a move shows a line's "ghoom kar" (the cyclic electron in 11.6.3a, line 4, was asked for a turning
-    machine part)."""
-    points = [p for p in move.get("points") or [] if isinstance(p, (list, tuple)) and len(p) == 2]
-    if len(points) < 3:
-        return False
-    try:
-        (x0, y0), (x1, y1) = (float(v) for v in points[0]), (float(v) for v in points[-1])
-    except (TypeError, ValueError):
-        return False
-    return ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5 <= ROUND_TRIP_GAP
-
-
 def mechanism_problems(film: dict, question: dict | None = None) -> list:
     """Navin's choice after comparing every Q14 film (21 November 2026): the whole mechanism shown (a turning machine
     turns, a returning process is a wheel), molecules meeting one at a time and named as they meet, a question before
@@ -2014,10 +1135,6 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
     count is the script's to keep, not the film's."""
     out, shots = [], film.get("shots") or []
     asked = 0
-    # a film told in the chapter's script or the teacher's own lines asks where those lines ask: r4 of 11.6.3b (24
-    # November 2026) spent two rounds and ended "needs_fix" because a question demanded per mechanism shot could not be
-    # added without breaking "the film's sentences are the script's lines, every one"
-    lined = bool((question or {}).get("teacher_lines"))
     for number, shot in enumerate(shots, 1):
         sid = shot.get("id") or f"shot {number}"
         sentences = shot.get("sentences") or []
@@ -2026,26 +1143,25 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
                          or s.get("acts")) and s.get("part") != "recap" for s in sentences)
         has_question = any("?" in (s.get("voice") or "") for s in sentences)
         asked += has_question
-        if mechanism and not has_question and not lined:
+        if mechanism and not has_question:
             out.append(f"{sid}: a mechanism is shown here but no question is asked before it; ask one (it ends with ? in "
                        "voice) so the voice pauses before the answer")
         for k, s in enumerate(sentences, 1):
             where, roman = f"{sid} sentence {k}", s.get("roman") or ""
             if TURNING.search(roman) and not s.get("cycles") and not any(e.get("type") == "spin" for e in s.get("effects") or []) \
-                    and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k) \
-                    and not any(round_trip(m) for m in s.get("moves") or []):
+                    and not any(a.get("do") in ("turn", "spin") for a in s.get("acts") or []) and not _turning_on(shot, k):
                 out.append(f"{where}: the line says something turns ({TURNING.search(roman).group(0)!r}); show it turning: "
                            "the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram")
             if AGAIN.search(roman) and not has_wheel:
                 out.append(f"{where}: the line says something is made again; show the return as a wheel (cycles) in this shot")
             reacts = s.get("reacts") or []
-            if len(reacts) > 1 and not chained(reacts):
+            if len(reacts) > 1:
                 out.append(f"{where}: {len(reacts)} meetings in one sentence; one meeting at a time")
             if reacts and len(s.get("moves") or []) > 1:
                 out.append(f"{where}: a meeting and {len(s.get('moves'))} other flows in one sentence; besides the meeting, "
                            "at most one flow moves")
             spoken = _tokens(roman) | _tokens(s.get("voice") or "")
-            for r in ([] if (question or {}).get("golden") else reacts):   # a script line names what it names (B8)
+            for r in reacts:
                 for x in (r.get("inputs") or []) + (r.get("outputs") or []):
                     what = str(x.get("what") or "")
                     if KIT["molecules"].get(what) and not _tokens(KIT["molecules"][what].get("name") or what) & spoken \
@@ -2053,7 +1169,7 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
                         out.append(f"{where}: {what} takes part in the meeting but the line does not name it; name every "
                                    "molecule as it meets")
     if len(shots) >= 4:
-        if asked * 2 < len(shots) and not lined:
+        if asked * 2 < len(shots):
             out.append(f"questions in {asked} of {len(shots)} shots; ask in at least half of them, as a teacher does")
         pictures = sum(1 if shot.get("aside") else sum(bool(EVERYDAY.search(s.get("roman") or "")) for s in shot.get("sentences") or [])
                        for shot in shots)
@@ -2143,9 +1259,7 @@ def book_problems(film: dict, question: dict) -> list:
         said = claims.get(line["n"])
         words = _content_words(line["text"])
         if not said:
-            # taught by an earlier part of the same heading (job p4: 11.6.3b spent its 5 rounds on part a's line)
-            if not taught_elsewhere(line["text"], question.get("earlier_parts") or []):
-                out.append(f"book line B{line['n']} is not taught: {line['text'][:160]}")
+            out.append(f"book line B{line['n']} is not taught: {line['text'][:160]}")
         # a follow-up line with no key word of its own ("If yes, which one?", Photosynthesis q08, 21 November 2026) is
         # taught by the sentence that lists it; asking for its key words could never be met and spent 3 extra rounds
         elif words and not words & _spoken_words(" ".join(said)):
@@ -2246,8 +1360,8 @@ def screen_problems(film: dict, question: dict) -> list:
 
 
 def write(client, model: str, question: dict, *, course: str = "", language: str = "Hinglish", chapter: str = "",
-          max_rounds: int = 3, look: str | None = None) -> dict:
-    convo = messages(question, course=course, language=language, chapter=chapter, look=look)
+          max_rounds: int = 3) -> dict:
+    convo = messages(question, course=course, language=language, chapter=chapter)
     rounds, usage, film, found = [], {"input_tokens": 0, "output_tokens": 0}, None, ["no answer yet"]
     for number in range(1, max_rounds + 1):
         try:
@@ -2313,41 +1427,21 @@ CUTAWAY_STYLES = {
     # deke achha kiya ja sakta hai"
     "close_up": (" Rendered like a structural-biology figure made from real atomic structures (cryo-EM and PDB models in a "
                  "physically based renderer): each protein a smooth atomic-surface model with its real shape and a light, "
-                 "controlled satin sheen (never glossy plastic, never gritty or sandpaper-rough), the membrane as a real "
-                 "lipid bilayer with visible thickness (two layers of densely packed lipid heads with their tails between "
-                 "them, seen at the cut edge, a living, flexible sheet that curves and ripples a little along its length, "
-                 "its lipid heads slightly uneven, never a ruler-straight row of identical beads, each protein sitting "
-                 "through it at its true depth), soft "
-                 "neutral studio light with ambient occlusion, photographic depth of "
+                 "controlled satin sheen (never glossy plastic, never gritty or sandpaper-rough), the membrane as densely "
+                 "packed lipid heads and tails, soft neutral studio light with ambient occlusion, photographic depth of "
                  "field, colours as tints on the real shapes. No glow, no volumetric light rays, whatever the words above "
                  "say about light. 16:9 landscape." + NO_MARKS),
     "overview": (" Realistic scientific render of the whole structure at this scale, not a cartoon: natural textures, true "
                  "relative sizes, soft natural light with ambient occlusion, a light controlled satin sheen on membranes "
-                 "and envelopes (never glassy or plastic, no sparkle), every membrane with its real thickness (a double "
-                 "layer where it is cut) and curving naturally like living tissue, never ruler-straight, gentle depth of "
-                 "field, muted natural colours. Draw "
+                 "and envelopes (never glassy or plastic, no sparkle), gentle depth of field, muted natural colours. Draw "
                  "no individual proteins or molecules at this scale unless the words above name them. No glow, no "
                  "volumetric light rays, whatever the words above say about light. 16:9 landscape." + NO_MARKS),
-    # Navin, 24 November 2026, 14:41, after the real electron micrographs of thylakoids and stroma: "Iska alag se pehale yha
-    # banwake dekhenge"; the trial pictures (VM job a1-asli-thylakoid-stroma) were drawn with these words, and he chose
-    # to see r4 of 11.6.3b in this look, in "asli_mixed" (protein close-ups as close_up, the rest asli) and in "mixed"
-    "asli": (" Rendered as the real inside of a chloroplast looks in electron micrographs and cryo-electron tomograms, given "
-             "soft natural colour: thylakoid membranes are thin double-layered sheets that bend, curve and ripple, stacked "
-             "like coins into grana and joined by thin unstacked stroma lamellae, never a thick band and never "
-             "ruler-straight; where proteins are seen, the membrane is crowded with protein complexes packed side by side "
-             "like cobblestones, each with its real atomic-surface shape and a light satin sheen, with little bare lipid "
-             "between them; the stroma is a dense, finely granular, slightly cloudy fluid whose grain is a soft, "
-             "out-of-focus texture of tiny ribosome-sized specks belonging to the fluid itself, with an occasional dark "
-             "round plastoglobule or pale starch grain, never an empty smooth background. Soft controlled light with "
-             "ambient occlusion, gentle depth of field, muted natural colours. No glow, no volumetric light rays, whatever "
-             "the words above say about light. 16:9 landscape." + NO_MARKS),
 }
 # the films' cutaways: "mixed" draws a close-up of proteins and molecular machinery as "close_up" and a whole-structure
 # view as "overview"; "glossy" brings back the look the films had until 22 November 2026
 # Navin, 23 November 2026, after the first heading film: "Is baar matte with controlled roshni nhi pehale wale chamakdaar
-# tarike se hi banao video" (his 22 November choice was open ended); Navin, 24 November 2026, after r3 of 11.6.3b in the
-# hybrid look: "Behtar laga achha bana hai", so the hybrid look is the films' look again
-FILM_STYLE = "mixed"
+# tarike se hi banao video" (his 22 November choice was open ended)
+FILM_STYLE = "glossy"
 # the parts that move are solid, so they can be cut and so the mechanism reads (Navin, 23 November 2026, on routes A and B:
 # "kuchh jyada hi transparent hai ... bahut hi transparent beta aur na dikhne wali dandi"): whatever the cutaway style
 # says about transparency, these parts are opaque and fully in view; "solid, separate, clean edge" made toy shapes (the
@@ -2368,16 +1462,6 @@ def style_for(shot: dict) -> str:
     if NO_MACHINERY.search(prompt):
         return "overview"
     return "close_up" if MACHINERY.search(prompt) else "overview"
-
-
-CLOSE = re.compile(r"(?i)\b(close[- ]?ups?|closer|magnified|enlarged|zoom(ed)? in|macro)\b")
-
-
-def close_view(shot: dict) -> bool:
-    """A picture that shows proteins or molecular machinery from close by (Navin's "asli_mixed" look, 24 November 2026:
-    these stay as clean as the hybrid's close-ups; grana, a thylakoid, the stroma and wide membrane views are drawn asli)."""
-    prompt = (shot.get("visual") or {}).get("image_prompt", "")
-    return bool(CLOSE.search(prompt) and MACHINERY.search(prompt) and not NO_MACHINERY.search(prompt))
 
 
 COLOUR_WORDS = {"amber", "black", "blue", "bright", "brown", "copper", "cool", "dark", "deep", "emerald", "glow", "glowing",
@@ -2453,14 +1537,9 @@ PHOTO_MODEL = re.compile(r"(?i)(?<!ball-and-stick )(?<!space-filling )(?<!3d )(?
                          r"(?<!everyday )(?<!mental )\b(models?|miniatures?|toys?|dioramas?|replicas?)\b")
 
 
-# a crowd word that sits on a structure ("curved crowded membrane", "packed proteins", "dense stroma") is about the
-# structure, not loose molecules: the asli look asks for exactly that, and r4a lost a round to "Retain curved crowded
-# membrane and clear ion approach space below" (24 November 2026)
-_ON_STRUCTURE = (r"(?!\s+([\w-]+\s+){0,2}(membranes?|stroma|proteins?|protein\s+complexes|complexes|lipids?|grana|"
-                 r"surfaces?|textures?|thylakoids?|interiors?|cytoplasm|matrix|bilayers?|sheets?|stacks?)\b)")
-_SWARM = rf"(population|populations|dense|densely|sparse|crowd|crowded|many|packed|swarm|swarms)\b{_ON_STRUCTURE}"
+_SWARM = r"(population|populations|dense|densely|sparse|crowd|crowded|many|packed|swarm|swarms)"
 _LOOSE = r"(protons?|h\+|h⁺|ions?|electrons?|molecules?|particles?|tokens?)"
-CROWD = re.compile(rf"(?i)\b{_LOOSE}(?=[^.;,]{{0,30}}\b{_SWARM})|\b{_SWARM}(?=[^.;,]{{0,30}}{_LOOSE}(?![a-z]))")
+CROWD = re.compile(rf"(?i)\b{_LOOSE}(?=[^.;,]{{0,30}}\b{_SWARM}\b)|\b{_SWARM}\b(?=[^.;,]{{0,30}}{_LOOSE}(?![a-z]))")
 
 
 def crowd_problems(film: dict) -> list:
@@ -2469,8 +1548,6 @@ def crowd_problems(film: dict) -> list:
     khichdi of the two (23 November 2026)."""
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
-        if drawn_elsewhere(shot):
-            continue                          # a kept or earlier picture is already made and was chosen; its words stay
         prompt = (shot.get("visual") or {}).get("image_prompt") or ""
         found = CROWD.search(prompt)
         if found:
@@ -2480,8 +1557,7 @@ def crowd_problems(film: dict) -> list:
     return out
 
 
-OVERLAY_ASK = re.compile(r"(?i)\b(check-?lists?|(two|three|four|five|six)-item|list panels?|ui panels?|empty (bars|boxes|slots)|"
-                         r"insets?|picture[- ]in[- ]picture)\b")
+OVERLAY_ASK = re.compile(r"(?i)\b(check-?lists?|(two|three|four|five|six)-item|list panels?|ui panels?|empty (bars|boxes|slots))\b")
 
 
 def overlay_problems(film: dict) -> list:
@@ -2490,14 +1566,8 @@ def overlay_problems(film: dict) -> list:
     both looks (look test, 23 November 2026)."""
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
-        if drawn_elsewhere(shot):
-            continue                          # a kept or earlier picture is already made and was chosen; its words stay
         found = OVERLAY_ASK.search((shot.get("visual") or {}).get("image_prompt") or "")
-        if found and re.match(r"(?i)insets?|picture", found.group(0)):
-            # r4 of 11.6.3b (24 November 2026): two pictures carried a small picture of another place in a corner
-            out.append(f"{shot.get('id') or f'shot {number}'}: the image_prompt asks for a {found.group(0)!r}; a picture shows "
-                       "one place, with no small picture of another place in it (BIE shows the path of places in a corner)")
-        elif found:
+        if found:
             out.append(f"{shot.get('id') or f'shot {number}'}: the image_prompt asks the picture for a {found.group(0)!r}; BIE "
                        "draws counts and lists over the picture, so write only that the space is left clear")
     return out
@@ -2515,74 +1585,13 @@ def photo_problems(film: dict) -> list:
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
         visual = shot.get("visual") or {}
-        if visual.get("type") != "photo" or drawn_elsewhere(shot):
+        if visual.get("type") != "photo":
             continue
         found = PHOTO_MODEL.search(visual.get("image_prompt") or "")
         if found:
             out.append(f"{shot.get('id') or f'shot {number}'}: the photo asks for a {found.group(0)!r}; a photo shows the real "
                        "thing where it is, at its real size (a real dam and its turbine, not a model of them)")
     return out
-
-
-def _where_in(point) -> str:
-    x, y = float(point[0]), float(point[1])
-    across = "left" if x < 34 else "right" if x > 66 else "centre"
-    down = "upper" if y < 34 else "lower" if y > 66 else ""
-    return f"{down} {across}".strip() if down or across != "centre" else "centre"
-
-
-CARRIERS = re.compile(r"(?i)\b(channels?|pores?|pumps?|cf ?[0₀]|transmembrane|proteins?|complex(es)?|atp synthase|"
-                      r"cytochromes?|photosystems?|ps ?ii?\b|carriers?|transporters?|ring|stalk|gates?)\b")
-
-
-def route_clause(shot: dict) -> str:
-    """The passages the shot's moving things go through a structure by, for its picture: each drawn as a real channel,
-    open from entrance to exit (Navin, 24 November 2026, on r2 of 11.6.3b: "flow hone ke raaste ka structure sa bankar
-    jaise glossy wale mein H+ ke liye bnaya hai"; 7-h11's picture had drawn the H+ channel through the membrane, and the H+
-    visibly went through it). Only a route that passes a carrier (a channel, pump, protein or complex pinned near its
-    middle) gets a passage: on r3 (24 November 2026) routes through the open stroma and lumen were drawn as invented tubes
-    and ribbons between the proteins, which no cell has. Written by code from the film's own moves; "" when none."""
-    visual = shot.get("visual") or {}
-    if visual.get("type") != "cutaway":
-        return ""
-    marks = [(p.get("name") or p.get("label") or "", p.get("x"), p.get("y")) for p in visual.get("parts") or []
-             if isinstance(p, dict) and p.get("x") is not None]
-    marks += [(p.get("label") or "", p.get("x"), p.get("y")) for s in shot.get("sentences") or [] for p in s.get("pins") or []
-              if isinstance(p, dict) and p.get("x") is not None]
-    marks = [m for m in marks if CARRIERS.search(m[0] or "")]
-    routes, seen = [], set()
-    for sentence in shot.get("sentences") or []:
-        for move in sentence.get("moves") or []:
-            points = [p for p in move.get("points") or [] if _point(p)]
-            what = str(move.get("label") or move.get("what") or "").strip()
-            if len(points) < 2 or not what:
-                continue
-            middle = points[len(points) // 2]
-            near = [(math.hypot(float(x) - middle[0], float(y) - middle[1]), name) for name, x, y in marks
-                    if name and not _spoken_words(name) <= _spoken_words(what)]     # not the mover's own name
-            if not near or min(near)[0] >= 14:
-                continue
-            through = min(near)[1]
-            key = _plain(through).lower()                # one passage per structure (H⁺, "proton", "proton flow")
-            if key in seen:
-                continue
-            seen.add(key)
-            routes.append(f"the channel through the {through} that {what} pass through, from the {_where_in(points[0])} "
-                          f"to the {_where_in(points[-1])}")
-    if not routes:
-        return ""
-    return (" Draw each passage a moving thing takes through a structure as a real open channel in that structure, from its "
-            "entrance to its exit and in clear view, empty of the travellers (BIE moves them over the picture): "
-            + "; ".join(routes[:3]) + ". Things that move through open fluid (the stroma, the lumen) need no passage: draw "
-            "no tube, pipe or ribbon between the structures.")
-
-
-def step_prompt(shot: dict, look: str, style, k: int) -> str:
-    """The prompt of a big change of shape's state k (rule E2): the shot's own picture, only its subject in that state."""
-    states = (shot.get("visual") or {}).get("steps") or []
-    return (image_prompt(shot, look, style) + f" THE SAME PICTURE, same framing, light, colours and background, with only "
-            f"one change: the subject is now in this state: {states[k]} (state {k + 1} of {len(states)}, after "
-            f"{states[k - 1] if k else 'none'}).")
 
 
 def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
@@ -2593,8 +1602,6 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
     style = style or FILM_STYLE
     if style == "mixed":
         style = style_for(shot)
-    elif style == "asli_mixed":
-        style = "close_up" if close_view(shot) else "asli"
     suffix = CUTAWAY_STYLES.get(style, CUTAWAY_SUFFIX) if visual.get("type") == "cutaway" else IMAGE_SUFFIX
     prompt = visual.get("image_prompt", "").strip()
     shared = look_for(prompt, look, aside=bool(shot.get("aside")))
@@ -2606,22 +1613,17 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
     moving = acted_parts(shot)
     if moving:                               # parts BIE cuts out and moves are solid (routeS, 23 November 2026)
         suffix = SOLID_PARTS.format(parts="; ".join(f"{p.get('name')} ({p.get('looks')})" for p in moving)) + suffix
-    return prompt + shared + route_clause(shot) + suffix
+    return prompt + shared + suffix
 
 
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
-                parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
-                sounds: dict | None = None, depths: dict | None = None, tweens: dict | None = None,
-                clips: dict | None = None, voices: dict | None = None) -> dict:
+                parts: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
-    them, and an act on a part that was not cut is left out. ``english`` ({(shot id, k): line}) is the English of each
-    line from BIE's autodub, shown under the film while the voice stays Hinglish (Navin, 29 November 2026: "neeche jo
-    subtitles likhe aa rahe hai wo english mein ho")."""
+    them, and an act on a part that was not cut is left out."""
     from .studio_voice import gaps
     shots, lines = [], []
-    steps = steps or {}         # E2: {shot id: [picture data URI per state]}, the first the shot's own picture
     for shot in film.get("shots") or []:
         dive = shot.get("dive") or {}
         for k, sentence in enumerate(shot.get("sentences") or []):
@@ -2629,39 +1631,13 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             lines.append({"text": sentence.get("voice") or sentence.get("roman") or "", "dur": clip.get("dur") or 0,
                           "shot_start": k == 0 and bool(lines), "dive": dive.get("x", -1) != -1})
     after = iter(gaps(lines))
-    path = None
     for shot in film.get("shots") or []:
         visual = shot.get("visual") or {}
-        # the path of places the camera has gone inside (Thylakoid › ATP synthase › CF₁): a dive adds its place, a cut
-        # starts again, an analogy's own picture has none (Navin, 24 November 2026: "taaki pata lage ki hum is cheej ke
-        # molecular level par jaa rahe hai")
-        place = str(shot.get("place") or "").strip()
-        diving = (shot.get("dive") or {}).get("x", -1) != -1
-        path = None if (shot.get("aside") or not place) else (path + [place] if diving and path else [place])
         layers = [dict(p) for p in (parts or {}).get(shot.get("id")) or [] if p.get("img") and p.get("box")]
         cut = {p.get("id") for p in layers}
         names = {p.get("id"): p.get("name") or "" for p in visual.get("parts") or [] if isinstance(p, dict)}
-        seen_as = {p.get("id"): str(p.get("seen") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
-        whole = {p.get("id"): str(p.get("whole_from") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
-        cuts = {layer.get("id"): layer for layer in layers}
-        for layer in layers:                 # a half-hidden part takes the pixels of the same thing cut whole (the dream film)
-            src = cuts.get(whole.get(layer.get("id")))
-            if src and src is not layer:
-                layer.update(whole_layer(layer, src))
-        layers.sort(key=lambda layer: not whole.get(layer.get("id")))   # ... and lies under the parts that hide it
-        maps = list((depths or {}).get(shot.get("id")) or [])   # 2.5D: a depth map per frame (tools/film_depth.py)
-        for layer in layers:
-            z = depth_at(maps[min(int(layer.get("state") or 0), len(maps) - 1)] if maps else "", layer)
-            if z is not None:
-                layer["z"] = z
-        for layer in layers:                 # a part is named on screen as the voice names it (Navin, 24 November 2026)
-            layer["name"] = names.get(layer.get("id"), "")
-            if seen_as.get(layer.get("id")):  # a round part seen face-on (a ball, a wheel) rolls when it moves
-                layer["seen"] = seen_as[layer.get("id")]
         sentences = []
         camera = steady_camera(shot.get("sentences") or [])
-        state = 0                            # E2: the picture's state as the shot goes on (its line's to_step)
-        part_states = {p.get("id"): int(p.get("state") or 0) for p in visual.get("parts") or [] if isinstance(p, dict)}
         for k, sentence in enumerate(shot.get("sentences") or []):
             clip = audio.get((shot.get("id"), k)) or {}
             text = sentence.get("roman", "")
@@ -2669,7 +1645,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             sentences.append({"text": text, "audio": clip.get("uri", ""),
                               "dur": clip.get("dur") or max(2.5, 0.075 * len(text)),
                               "pins": said["pins"],
-                              "arrows": said["arrows"], "effects": sentence.get("effects") or [],
+                              "arrows": sentence.get("arrows") or [], "effects": sentence.get("effects") or [],
                               "focus": sentence.get("focus") or [], "zoom": camera[k],
                               "moves": held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "grows": sentence.get("grows") or [],
@@ -2677,137 +1653,21 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "reacts": timed(sentence.get("reacts") or [], text, clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "cycles": sentence.get("cycles") or [],
                               "step": _int(sentence.get("step")), "count": sentence.get("count") or {},
-                              "real_time": str(sentence.get("real_time") or ""),
-                              "to_step": sentence["to_step"] if isinstance(sentence.get("to_step"), int)
-                              and steps.get(shot.get("id")) else -1,
                               "acts": act_times([{"part": a.get("part"), "do": a.get("do"), "toward": a.get("toward") or [],
-                                                  "turns": a.get("turns") or 0, "rider": a.get("rider") or "",
-                                                  **({"with": a["with_part"]} if a.get("with_part") in cut else {}),
-                                                  **({"follow": True} if a.get("follow") else {})}
+                                                  "turns": a.get("turns") or 0, "rider": a.get("rider") or ""}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
-            seconds = sentences[-1]["dur"]
-            for field in ("words", "sketch", "unsketch", "sounds", "voices"):
-                if sentence.get(field):
-                    sentences[-1][field] = on_times(sentence[field], text, seconds)
-            if sentences[-1].get("voices"):          # a person in the story says a word aloud, in their own voice
-                sentences[-1]["voices"] = [dict(v, audio=(voices or {}).get((shot.get("id"), k, i), {}).get("uri", ""),
-                                                dur=float((voices or {}).get((shot.get("id"), k, i), {}).get("dur") or 1.0))
-                                           for i, v in enumerate(sentences[-1]["voices"])]
-                sentences[-1]["voices"] = [v for v in sentences[-1]["voices"] if v["audio"]]
-                if not sentences[-1]["voices"]:
-                    del sentences[-1]["voices"]
-            made = (clips or {}).get((shot.get("id"), k))           # a 3D clip of this line (tools/film_3d.py)
-            if made and made.get("frames"):
-                sentences[-1]["clip"] = {"frames": list(made["frames"]), "fps": made.get("fps", 12),
-                                         "overlay": bool(made.get("overlay")), "at": made.get("at", 0),
-                                         **({"order": [int(i) for i in made["order"]]} if made.get("order") else {})}
-            board = sentence.get("board") or {}
-            if board.get("add") or str(board.get("lit") or "").strip():
-                sentences[-1]["board"] = {"add": [str(q) for q in board.get("add") or [] if str(q).strip()],
-                                          "lit": str(board.get("lit") or "")}
-            if sentences[-1]["to_step"] >= 0:
-                sentences[-1]["step_at"] = step_times(list(visual.get("steps") or []), state, sentences[-1]["to_step"],
-                                                      text, sentences[-1]["dur"])
-                sentences[-1]["acts"] = framed_acts(sentences[-1]["acts"], part_states, sentences[-1]["step_at"], state,
-                                                    sentences[-1]["to_step"])
-                state = sentences[-1]["to_step"]
-            if text.rstrip().endswith("?"):  # the question is on the screen while it is asked (Navin, 24 November 2026)
-                sentences[-1]["ask"] = dict({"q": ask_card(text)}, **(question_subject(text, shot, layers) or {}))
-            sentences[-1]["track"] = camera_track(sentences[-1], layers,
-                                                  last=k == len(shot.get("sentences") or []) - 1,
-                                                  question=text.rstrip().endswith("?"))
             gap = next(after, 0.0)
             if clip.get("uri"):
                 sentences[-1]["after"] = gap
-            english_line = (english or {}).get((shot.get("id"), k))
-            if english_line:
-                sentences[-1]["en"] = english_line
         dive = shot.get("dive") or {}
         shots.append({"id": shot.get("id"), "title": shot.get("title"), "key": shot.get("key"),
-                      "light": lightness(images.get(shot.get("id"), "")),
                       "type": visual.get("type"), "img": images.get(shot.get("id"), ""),
                       "dive": dive if dive.get("x", -1) != -1 else None,
-                      "place": place, "path": list(path) if path else None,
-                      # the living world moves by itself: a membrane ripples, its proteins sway (Navin, 24 November 2026:
-                      # "thoda hilti lage na jaise ek living organism ke andar cells wagarh aise hilti hai")
-                      "alive": visual.get("type") == "cutaway" and not shot.get("aside"),   # a dam's cutaway in an
-                      # analogy is not a living thing (Claude's dream film, 2 December 2026)
                       "svg": visual.get("svg", "") if visual.get("type") == "diagram" else "", "sentences": sentences,
-                      "parts": layers,
-                      "steps": list(steps.get(shot.get("id")) or []),
-                      # N6 and N5 (29 November 2026): two things side by side, and the book's figure in a panel
-                      "split": dict(shot.get("split") or {}) if (shot.get("split") or {}).get("left") else None,
-                      "table": list(shot.get("table") or []),
-                      "figure": inset_of(shot, images),
-                      **({"aside": True} if shot.get("aside") else {}),   # the board of open questions hides on a story
-                      **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
-                      **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
-                         if (tweens or {}).get(shot.get("id")) else {}),
-                      **entering(shot)})
-    return finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
-                              "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
-                              "kit": kit_for(shots), **({"sound": sounds} if sounds else {})})
-
-
-def depth_at(uri: str, layer: dict) -> float | None:
-    """The depth (0 far, 1 near) of a depth map's data URI at a part's centre, for the 2.5D camera; None without one."""
-    if not uri or not str(uri).startswith("data:image"):
-        return None
-    try:
-        import base64
-        import io
-        from PIL import Image
-        image = Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1]))).convert("L")
-        c = layer.get("centre") or [(layer["box"][0] + layer["box"][2]) / 2, (layer["box"][1] + layer["box"][3]) / 2]
-        x = min(image.width - 1, max(0, round(c[0] / 100 * image.width)))
-        y = min(image.height - 1, max(0, round(c[1] / 100 * image.height)))
-        return round(image.getpixel((x, y)) / 255, 3)
-    except Exception:
-        return None
-
-
-def whole_layer(layer: dict, src: dict) -> dict:
-    """The pixels of ``src`` (the same thing cut whole in another frame) in ``layer``'s place: centred where the
-    half-hidden part is, as wide as it, as tall as the whole cut's shape makes it (a 16:9 picture)."""
-    b, s = layer["box"], src["box"]
-    sw, sh = max(1e-6, (s[2] - s[0]) * 16), max(1e-6, (s[3] - s[1]) * 9)
-    w = b[2] - b[0]
-    h = w * 16 / 9 / (sw / sh)
-    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-    return {"img": src["img"], "box": [round(cx - w / 2, 3), round(cy - h / 2, 3), round(cx + w / 2, 3), round(cy + h / 2, 3)],
-            "centre": [round(cx, 3), round(cy, 3)]}
-
-
-def joined(parts: list, *, qid: str, question: str, title: str = "") -> dict:
-    """One heading's whole film from the player data of its parts, in order (Navin, 26 November 2026: "har heading ki ek
-    poori film"): the parts are written one by one (at most studio_script.FILM_LINES lines each, so every line is kept),
-    then played as one film, every shot id made unique with its part's id."""
-    shots = []
-    for data in parts:
-        for shot in data.get("shots") or []:
-            shots.append(dict(shot, id=f"{data.get('qid') or 'part'}-{shot.get('id')}"))
-    first = parts[0] if parts else {}
-    return {"title": title or question, "question": question, "qid": qid, "chapter": first.get("chapter", ""),
-            "tint": first.get("tint", "#2c6e87"), "shots": shots, "kit": kit_for(shots),
-            "parts": [data.get("qid") for data in parts]}
-
-
-def lightness(uri: str) -> float | None:
-    """How light a picture is, 0 (black) to 1 (white), from its data URI; None when it cannot be read. The spotlight dims
-    the rest of a close-up; on r3's cream, matte pictures (24 November 2026) its dark edge turned the background a muddy
-    grey, so a light picture is dimmed gently."""
-    if not uri or not str(uri).startswith("data:image"):
-        return None
-    try:
-        import base64
-        import io
-        from PIL import Image, ImageStat
-        image = Image.open(io.BytesIO(base64.b64decode(uri.split(",", 1)[1]))).convert("L")
-        image.thumbnail((64, 64))
-        return round(ImageStat.Stat(image).mean[0] / 255, 2)
-    except Exception:
-        return None
+                      "parts": layers})
+    return {"title": film.get("title") or question.get("question"), "question": question.get("question"),
+            "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots, "kit": kit_for(shots)}
 
 
 def timed(reacts: list, roman: str, seconds: float) -> list:
@@ -2815,688 +1675,43 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
     inputs are named (Navin, 21 November 2026: molecules meeting "achhe coordination ke saath"). ``delay`` is seconds
     after the sentence starts; without a product word the player keeps its own order."""
     low, out = (roman or "").lower(), []
-    after = 0                                     # a chain's second meeting comes after its first one's product word
     for r in reacts:
         r = dict(r)
         names = lambda xs: [str((KIT["molecules"].get(str(x.get("what"))) or {}).get("name") or x.get("what") or "").lower()
                             for x in xs]
         ins = [low.rfind(n) for n in names(r.get("inputs") or []) if n and low.rfind(n) >= 0]
-        start = max(ins + [after])
-        words = names(r.get("outputs") or []) + [w.lower() for o in r.get("outputs") or [] for w in MOVER_WORDS.get(str(o.get("what")), [])]
-        found = [m.start() for n in words if n and len(n) > 1
+        start = max(ins) if ins else 0
+        found = [m.start() for n in names(r.get("outputs") or []) if n
                  for m in re.finditer(re.escape(n) + r"(?! synthase)", low) if m.start() >= start]
         if found and low:
             ms = max(1500, min(9000, float(r.get("ms") or 4000)))
             at = min(found) / len(low) * seconds
             r["delay"] = round(max(0.3, min(at - 0.45 * ms / 1000, seconds - 0.6 * ms / 1000)), 2)
-            after = min(found) + 1 if chained(reacts) else after
         out.append(r)
     return out
-
-
-# the closest the camera goes inside a picture: Navin, 24 November 2026, 19:21, on r4: "jiski baat ho rahi sirf use dikhane
-# ke chakkar mein bahut kuchh screen ka hissa chhup jata hai, isme sudhar karo"; the camera leans in, the light points (a
-# dive into the next place is apart from this: it goes inside)
-CAM_MAX = 1.3
-# the camera's turn on a road or a process told step by step (Navin, 29 November 2026, rule F1 and the director's table:
-# "halka sa zoom just like adjusting camera angle"; demo f1d "paas hai halka zoom aur roshni wali"); going closer is for one
-# part's inner working, through a close-up picture (a dive), never a closer zoom of the same picture
-SOFT = 1.1
-# Navin, 1 December 2026, after job p4 ("roshni zoom ke latest niyam bhi hata do jo tab chal rahe the unhe hi chalne do"):
-# the light and camera rules of 29 November (F1's light on each named place, the 1.1x turn, the director's table, F2's
-# slight turn) are switched off and the camera of 24 November runs again: it leans in up to CAM_MAX on what acts,
-# travels or meets, and the player's light sits gently on the camera's point. The code stays for a later choice.
-CAMERA_RULES_29NOV = False
-CAM_TURN = SOFT if CAMERA_RULES_29NOV else CAM_MAX
-
-
-def cam_turn() -> float:
-    """How far the camera leans outside a dive, read when it is used (the switch above can be turned in a test)."""
-    return SOFT if CAMERA_RULES_29NOV else CAM_MAX
 
 
 def _zoom(z: dict) -> tuple:
     z = z or {}
     return (50.0 if z.get("x") is None else float(z["x"]), 50.0 if z.get("y") is None else float(z["y"]),
-            max(1.0, min(cam_turn(), float(z.get("scale") or 1))))
-
-
-SCALE_STEP = round((SOFT - 1) / 2, 4) if CAMERA_RULES_29NOV else 0.15   # the least change of zoom that is a camera move
+            max(1.0, min(2.2, float(z.get("scale") or 1))))
 
 
 def steady_camera(sentences: list) -> list:
     """Each sentence's camera (zoom), held still unless the line brings something new to look at. Navin, 23 November
     2026, on the two 11.6.3b films: the first, whose camera moved on 22 of 39 lines and stayed on a step while it was
     told, explained the mechanism better than the second (28 of 39). A question keeps the camera still; a line with nothing new (no pin, move, meeting, act, step or lit part) keeps the camera of the line before; a
-    change smaller than 5% of the frame or SCALE_STEP of zoom is no change (0.15 when the camera went to 1.3x; half the
-    1.1x turn since rule F1 of 29 November 2026)."""
+    change smaller than 5% of the frame or 0.15 of zoom is no change."""
     out, last = [], (50.0, 50.0, 1.0)
     for sentence in sentences:
         want = _zoom(sentence.get("zoom"))
-        # a line that draws something new (a lens searching, a thought, a big word) brings something to look at too
-        new = any(sentence.get(k) for k in ("pins", "moves", "reacts", "acts", "focus", "cycles", "fuses", "sketch",
-                                             "words")) or sentence.get("step")
+        new = any(sentence.get(k) for k in ("pins", "moves", "reacts", "acts", "focus", "cycles", "fuses")) or sentence.get("step")
         question = (sentence.get("roman") or "").rstrip().endswith("?")
-        small = abs(want[2] - last[2]) < SCALE_STEP - 1e-9 and (want[2] <= 1.0 or math.hypot(want[0] - last[0], want[1] - last[1]) < 5)
+        small = abs(want[2] - last[2]) < 0.15 and (want[2] <= 1.0 or math.hypot(want[0] - last[0], want[1] - last[1]) < 5)
         keep = last if (question or not new or small) else want
         out.append({"x": keep[0], "y": keep[1], "scale": keep[2]})
         last = keep
     return out
-
-
-# how close the camera goes to what the voice names now, to a thing that travels, a meeting and what a question asks
-# about: 24 November's values, or 29 November's 1.1x turn while CAMERA_RULES_29NOV is on
-TRACK_MIN = 1.05 if CAMERA_RULES_29NOV else 1.12
-TRACK_MAX = SOFT if CAMERA_RULES_29NOV else CAM_MAX
-FOLLOW_SCALE = SOFT if CAMERA_RULES_29NOV else 1.2
-REACT_SCALE = SOFT if CAMERA_RULES_29NOV else 1.25
-ASK_SCALE = SOFT if CAMERA_RULES_29NOV else 1.2
-
-
-def ask_card(roman: str) -> str:
-    """A question as the screen shows it: the words after its opener ("Ab sawaal uthta hai ki CF₁ ki shape kaise badalti
-    hai?" shows "CF₁ ki shape kaise badalti hai?")."""
-    text = " ".join((roman or "").split())
-    found = re.match(r"^(.{0,90}?)(?:\bki\b|:)\s+(.+\?)$", text)
-    if found and ASKING.search(found.group(1)):
-        text = found.group(2)
-    return text[:1].upper() + text[1:]
-
-
-def _named_at(name: str, low: str):
-    """Where in a plain, lower-case line ``name`` is first said, or None."""
-    best = None
-    for token in re.findall(r"[a-z0-9+\-]+", _plain(str(name or "")).lower()):
-        if (len(token) < 3 and not re.search(r"[0-9+]", token)) or token in SHORT_STOP or token in STOP:
-            continue
-        stem = token[:5] if len(token) > 5 and token.isalpha() else token
-        found = re.search((r"(?<![a-z0-9])" + re.escape(stem)) if stem[0].isalnum() else re.escape(stem), low)
-        if found and (best is None or found.start() < best):
-            best = found.start()
-    return best
-
-
-def question_subject(roman: str, shot: dict, layers: list) -> dict | None:
-    """The point of the picture a question asks about, for the camera, the light and the "?" mark: the first part or pinned
-    structure it names, or, when it names none, the first travelling thing it names (the middle of its way). None when it
-    names nothing on the picture."""
-    low = _plain(roman or "").lower()
-    found = []
-    for layer in layers:
-        box = layer.get("box")
-        at = _named_at(layer.get("name") or "", low)
-        if box and at is not None:
-            size = max(box[2] - box[0], (box[3] - box[1]) * 0.5625, 1.0)
-            found.append((0, at, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2,
-                          max(1.0 if CAMERA_RULES_29NOV else 1.1, min(ASK_SCALE, 40 / size))))
-    for sentence in shot.get("sentences") or []:
-        for pin in sentence.get("pins") or []:
-            at = _named_at(pin.get("label") or "", low) if isinstance(pin, dict) and not figure_name_pin(pin) \
-                and not pin.get("card") else None
-            if at is not None and _point([pin.get("x"), pin.get("y")]):
-                found.append((0, at, float(pin["x"]), float(pin["y"]), ASK_SCALE))
-        for move in sentence.get("moves") or []:
-            points = [p for p in move.get("points") or [] if _point(p)]
-            at = _named_at(move.get("label") or move.get("what") or "", low)
-            if points and at is not None:
-                middle = points[len(points) // 2]
-                found.append((1, at, float(middle[0]), float(middle[1]), 1.15))
-    if not found:
-        return None
-    _, _, x, y, scale = min(found, key=lambda f: (f[0], f[1]))
-    return {"x": round(x, 1), "y": round(y, 1), "scale": round(scale, 2)}
-
-
-def camera_track(sentence: dict, layers: list, *, last: bool = False, question: bool = False) -> list:
-    """Where the camera goes inside a sentence, timed to the words (Navin, 24 November 2026, on r2 of 11.6.3b: "zoom
-    effects camera angles ka behtreen use krke taaki user ka dhyan script ke sath bandh jaaye"). As the voice names the
-    first thing that happens (a part acting, a thing setting off, a meeting), the camera goes close to it; a thing that
-    travels is followed to where it goes; the shot's last line ends on the whole picture, so the learner sees the step in
-    its place. A question takes the camera, as it is asked, to the part it asks about and holds there (Navin, 24 November
-    2026: "question par screen ke kis hisse par baat ho rhi ... wo thoda sa mehsoos ho camera effects ... se"); one that
-    names no part keeps the camera still. At most three moves come in one line. Each move: at (seconds), x, y (percent),
-    scale, ms."""
-    if question:
-        ask = sentence.get("ask") or {}
-        if ask.get("x") is None:
-            return []
-        return [{"at": 0.15, "x": round(float(ask["x"]), 1), "y": round(float(ask["y"]), 1),
-                 "scale": round(min(CAM_TURN, float(ask.get("scale") or ASK_SCALE)), 2), "ms": 1300}]
-    dur = float(sentence.get("dur") or 0) or 3.0
-    boxes = {p.get("id"): p.get("box") for p in layers if p.get("box")}
-    events = []
-    for act in sentence.get("acts") or []:
-        box = boxes.get(act.get("part"))
-        if not box or act.get("do") in ("stop", "loose"):
-            continue
-        size = max(box[2] - box[0], (box[3] - box[1]) * 0.5625, 1.0)
-        if 40 / size < TRACK_MIN:            # a part that already fills much of the frame is seen without a push in (r3:
-            continue                         # a 57% wide CF1 lobe at 1.35 cut the head and its labels off the screen)
-        events.append((float(act.get("at") or 0.4), [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2],
-                       min(TRACK_MAX, 40 / size), None))
-    for move in sentence.get("moves") or []:
-        points = [p for p in move.get("points") or [] if _point(p)]
-        if len(points) >= 2:
-            events.append((float(move.get("at") if move.get("at") is not None else 0.3), list(points[0]), FOLLOW_SCALE,
-                           (list(points[-1]), max(1.0, min(4.0, float(move.get("ms") or 3000) / 1000)))))
-    for react in sentence.get("reacts") or []:
-        if _point(react.get("at")):
-            events.append((float(react.get("delay") or 0.3), list(react["at"]), REACT_SCALE, None))
-    events.sort(key=lambda e: e[0])
-    track = []
-    if events:
-        at, point, scale, follow = events[0]
-        at = max(0.0, min(at - 0.3, dur - 1.0))
-        track.append({"at": round(at, 2), "x": round(point[0], 1), "y": round(point[1], 1), "scale": round(scale, 2),
-                      "ms": 1100})
-        if follow and math.hypot(follow[0][0] - point[0], follow[0][1] - point[1]) > 8:
-            track.append({"at": round(min(at + 0.6 * follow[1], dur - 0.8), 2), "x": round(follow[0][0], 1),
-                          "y": round(follow[0][1], 1), "scale": round(scale, 2), "ms": round(follow[1] * 900)})
-    if last:
-        track.append({"at": round(max((track[-1]["at"] + 1.4) if track else 0.0, dur - 1.6), 2), "x": 50.0, "y": 50.0,
-                      "scale": 1.0, "ms": 1400})
-    return track[:3]
-
-
-FAR = 25.0             # two named places this far apart (percent of the frame width) are not lit one by one
-TOGETHER = 0.8         # ... when the voice names them within this many seconds of each other
-
-
-def short_name(label: str) -> str:
-    """A name's short form, for the small letters it keeps on its structure after its line (rule G2, Navin, 29 November
-    2026): a short form beside its own spelling-out ("PQ plastoquinone" -> "PQ", "Fd ferredoxin" -> "Fd", "cytochrome
-    b6f" stays as it is); anything else stays whole. The maker may give its own (``short``)."""
-    words = str(label or "").split()
-    if len(words) == 2:
-        a, b = words[0].rstrip(":,;"), words[1].strip(":,;()")
-        def abbr(w):
-            return 1 < len(w) <= 5 and any(c.isupper() or c.isdigit() for c in w)
-        if abbr(a) and b.isalpha() and b.islower() and len(b) >= 4 and b[0].lower() == a[0].lower():
-            return a
-    return str(label or "").strip()
-
-
-MOVERS = {"light": {"roshni", "light", "prakash", "photon"}, "e-": {"electron", "electrons", "e-", "e⁻"},
-          "H+": {"h⁺", "h+", "proton", "protons"}, "H2O": {"paani", "pani", "h₂o", "h2o", "water"}, "O2": {"o₂", "o2", "oxygen"},
-          "CO2": {"co₂", "co2"}}
-
-
-def mover_name(what, label) -> bool:
-    """A label that is only the travelling thing's own name (or no name): it leaves after its line (rule G2)."""
-    low = str(label or "").strip().lower()
-    return not low or low == str(what or "").lower() or low in MOVERS.get(str(what or ""), set())
-
-
-def light_track(sentence: dict, layers: list) -> tuple:
-    """Where the strong light goes inside a sentence, timed to the words (rule F1, Navin, 29 November 2026: the light on
-    the part the line names, gliding to the next part as the voice names it; the camera only turns slightly towards
-    it). The places a line names: its pins (at their word), its acting parts (the part's middle), where a travelling
-    thing goes (rule F2: to its next stop) and a meeting's point; a question's light is on what it asks about. Returns
-    (lights, wide): wide is True when the line names two places far apart at once (a comparison or two far parts:
-    the director's table keeps the whole picture and no light)."""
-    dur = float(sentence.get("dur") or 0) or 3.0
-    named = []
-    ask = sentence.get("ask") or {}
-    if ask.get("x") is not None:
-        named.append((0.15, float(ask["x"]), float(ask["y"])))
-    for pin in sentence.get("pins") or []:
-        if _point([pin.get("x"), pin.get("y")]):
-            named.append((float(pin.get("at") or 0.0), float(pin["x"]), float(pin["y"])))
-    boxes = {p.get("id"): p.get("box") for p in layers or [] if p.get("box")}
-    for act in sentence.get("acts") or []:
-        box = boxes.get(act.get("part"))
-        if box and act.get("do") not in ("stop", "loose"):
-            named.append((float(act.get("at") or 0.4), (box[0] + box[2]) / 2, (box[1] + box[3]) / 2))
-    places = bool(named)
-    for move in sentence.get("moves") or []:
-        # a travelling thing lights where it goes when its time is known and it is the line's only news, or when its
-        # label names that place ("PQ plastoquinone" at the end of an electron's way); a thing's own name (roshni,
-        # paani, H+) does not take the light from the places the line names
-        points = [p for p in move.get("points") or [] if _point(p)]
-        if len(points) < 2 or move.get("at") is None or (places and mover_name(move.get("what"), move.get("label"))):
-            continue
-        at = float(move["at"])
-        named.append((at + 0.5 * max(0.8, float(move.get("ms") or 2000) / 1000), float(points[-1][0]), float(points[-1][1])))
-    for react in sentence.get("reacts") or []:
-        if _point(react.get("at")):
-            named.append((float(react.get("delay") or 0.3), float(react["at"][0]), float(react["at"][1])))
-    named.sort()
-    for a, b in zip(named, named[1:]):
-        if b[0] - a[0] <= TOGETHER and math.hypot(b[1] - a[1], (b[2] - a[2]) * 0.5625) > FAR:
-            return [], True
-    lights = []
-    for at, x, y in named:
-        at = max(0.0, min(at, dur - 0.4))
-        if lights and math.hypot(x - lights[-1]["x"], (y - lights[-1]["y"]) * 0.5625) < 4:
-            continue
-        lights.append({"at": round(at, 2), "x": round(x, 1), "y": round(y, 1)})
-    return lights[:8], False
-
-
-# a pin that names only the book's figure ("Figure 11.7", "Fig. 11.7", "चित्र 11.7") points at no part of the picture: in job
-# p4 (11.6.3c, shot "figure") it lit an empty spot at the top and dimmed the whole diagram while the line said "Figure 11.7
-# par ungli rakho"; the shot's title carries the figure's name, so the player leaves such a pin out
-FIGURE_NAME = re.compile(r"(?i)^\s*(?:fig(?:ure)?\.?|chitra|चित्र)\s*\d+(?:\.\d+)*\s*[a-z]?\s*$")
-
-
-def figure_name_pin(pin) -> bool:
-    return isinstance(pin, dict) and bool(FIGURE_NAME.match(str(pin.get("t") or pin.get("label") or "")))
-
-
-# a line that says a time span brings its own corner mark (N8): "ek second ke hazaarven hisse mein", "kai hafte"
-TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|bees|sau|hazaar|lakh|karod|kuch|kai|aadha|aadhe)"
-                       r"\s+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
-                       r"hafton|mahina|mahine|mahinon|saal|saalon|varsh|millisecond|milliseconds|microsecond|nanosecond|"
-                       r"picosecond)\w*(?:\s+(?:ke|ka|ki)\s+\w+\s+hisse)?")
-
-
-def time_mark(sentence: dict) -> str:
-    """The corner mark of a line (N8): the director's real_time, else the time span the line itself says; "" else."""
-    given = str(sentence.get("real_time") or "").strip()
-    if given:
-        return given[:60]
-    found = TIME_SAID.search(sentence.get("text") or sentence.get("roman") or "")
-    return found.group(0).strip() if found else ""
-
-
-# N8's timeline band (Navin, 29 November 2026: "history and economics get a thin timeline band of years"): the subjects
-# come from the same table that colours a course (``studio.SUBJECT_TINTS``), so a re-wrapped film knows its own
-TIMELINE_TINTS = frozenset(tint for pattern, tint in studio_terms.SUBJECT_TINTS if re.search(r"histor|econom", pattern))
-YEAR = re.compile(r"(?<![\d.,₹$])(1[0-9]{3}|20[0-9]{2})(?![\d.,%])(?!\s*(?:rupa|rs\b|crore|karo[dr]|lakh|hazaa?r|thousand|"
-                  r"million|billion|log\b|logon|people|km|kilo|kg|ton|metre|meter|feet|gaon|gaanv))", re.I)
-
-
-def timeline(data: dict) -> None:
-    """N8 for history and economics: each line that says a year carries ``year`` (its first), and a film whose lines say
-    two or more different years carries ``years`` [first, last] for the player's thin band of years. Money and counts
-    are not years ("2000 rupaye", "1500 log"). Other subjects get no band."""
-    if data.get("tint") not in TIMELINE_TINTS:
-        return
-    said, lines = [], []
-    for shot in data.get("shots") or []:
-        for t in shot.get("sentences") or []:
-            found = [int(y) for y in YEAR.findall(t.get("text") or "")]
-            if found:
-                lines.append((t, found[0]))
-                said += found
-    if len(set(said)) >= 2:
-        data["years"] = [min(said), max(said)]
-        for t, year in lines:
-            t["year"] = year
-
-
-def compare_problems(film: dict) -> list:
-    """N6 and N5: a split names both halves and draws them; its table is short and only on a split shot; a figure panel is a
-    real SVG drawing."""
-    out = []
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        sid = shot.get("id") or f"shot {number}"
-        split = shot.get("split") or {}
-        left, right = str(split.get("left") or "").strip(), str(split.get("right") or "").strip()
-        if bool(left) != bool(right):
-            out.append(f"{sid}: a split names both halves (split.left and split.right), or neither")
-        if left and right:
-            prompt = (shot.get("visual") or {}).get("image_prompt") or ""
-            if not (re.search(r"(?i)\bleft\b", prompt) and re.search(r"(?i)\bright\b", prompt)):
-                out.append(f"{sid}: a split shot's image_prompt draws the left half ({left}) and the right half ({right}) in the "
-                           "same frame")
-        table = shot.get("table") or []
-        if table and not (left and right):
-            out.append(f"{sid}: a table of differences belongs to a split shot")
-        if len(table) > 6 or any(len(str(r.get("left") or "")) > 48 or len(str(r.get("right") or "")) > 48 for r in table):
-            out.append(f"{sid}: a table has at most 6 rows of a few words per side")
-        figure = (shot.get("figure") or {}).get("svg") or ""
-        if figure.strip():
-            out += [f"{sid} figure: {p}" for p in svg_problems(figure)]
-    return out
-
-
-def time_problems(film: dict) -> list:
-    """A real_time is a short time span (a number or a time word), never a sentence (N8)."""
-    out = []
-    for where, shot, sentence in _sentences(film):
-        given = str(sentence.get("real_time") or "").strip()
-        if given and (len(given) > 48 or not re.search(r"\d|second|minute|ghant|din|haft|mahin|saal|varsh|hissa", given, re.I)):
-            out.append(f"{where}: real_time is a short time span such as \"1 second ka hazaarvan hissa\" or \"kai hafte\" "
-                       "(at most 48 characters), or \"\"")
-    return out
-
-
-CARD_Y, CARD_STEP = 12.0, 8.0   # where a line's word cards stand (percent of the frame's height), one under another
-
-
-def finish_for_player(data: dict) -> dict:
-    """The decided rules laid on a film's player data (a new film's, or an old film's re-wrapped): the camera leans at
-    most CAM_TURN outside a dive; while CAMERA_RULES_29NOV is on (off since 1 December 2026), each line's light track or
-    the whole picture and no light for two far places named at once (F1, the director's table); each pin's short form
-    (G2); a think question flagged for the player's "?" and small clock (H3); and the silences after each line with the
-    question pauses of C4 and H3."""
-    from .studio_voice import gaps, think_question
-    came_from(data.get("shots") or [])                 # E4: where each input of a joining came from
-    timeline(data)                                      # N8: the band of years, for history and economics
-    lines, turn = [], cam_turn()
-    if CAMERA_RULES_29NOV:
-        data["camera29"] = True                         # the player's 1.1x turn and its light on each named place
-    else:
-        data.pop("camera29", None)
-    for shot in data.get("shots") or []:
-        layers = shot.get("parts") or []
-        for k, t in enumerate(shot.get("sentences") or []):
-            zm = dict(t.get("zoom") or {})
-            if zm:
-                zm["scale"] = round(max(1.0, min(turn, float(zm.get("scale") or 1))), 2)
-                t["zoom"] = zm
-            t["track"] = [dict(c, scale=round(max(1.0, min(turn, float(c.get("scale") or 1))), 2))
-                          for c in t.get("track") or []]
-            if any(figure_name_pin(p) for p in t.get("pins") or []):
-                t["pins"] = [p for p in t["pins"] if not figure_name_pin(p)]
-            cards = [p for p in t.get("pins") or [] if p.get("w")]
-            for n, card in enumerate(cards):              # a word card sits near the top, one under another
-                card["x"], card["y"] = 50.0, CARD_Y + CARD_STEP * n
-            places = dict(t, pins=[p for p in t.get("pins") or [] if not p.get("w")])
-            lights, wide = light_track(places, layers) if CAMERA_RULES_29NOV else ([], False)
-            t["lights"] = lights
-            if (shot.get("split") or {}).get("left"):          # N6: what the line names lights on both halves together
-                both = [{"x": float(p["x"]), "y": float(p["y"])} for p in t.get("pins") or [] if "x" in p and "y" in p]
-                if both:
-                    t["both"], t["lights"], wide = both[:6], [], False
-            if wide:
-                t["zoom"] = {"x": 50.0, "y": 50.0, "scale": 1.0}
-                t["track"] = [c for c in t["track"] if float(c.get("scale") or 1) <= 1.0]
-            for pin in t.get("pins") or []:
-                short = pin.get("s") or short_name(pin.get("t") or "")
-                if short and short != pin.get("t"):
-                    pin["s"] = short
-                if not pin.get("w") and molecule_name(pin.get("t") or ""):
-                    pin["m"] = 1                         # a molecule's name leaves with its line (job g1: "ADP" stayed 5 lines)
-            for move in t.get("moves") or []:
-                short = move.get("ls") or short_name(move.get("label") or "")
-                if move.get("label") and short != move.get("label"):
-                    move["ls"] = short
-            if think_question(t.get("text") or ""):
-                t["think"] = True
-            when = time_mark(t)
-            if when:
-                t["when"] = when
-            lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
-                              "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))
-    for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
-        if t.get("audio"):
-            t["after"] = gap
-    for shot in data.get("shots") or []:                # the people's own words come after the teacher's line, one after
-        for t in shot.get("sentences") or []:          # another, each with its bubble, never over her voice (Navin,
-            if not t.get("voices"):                     # 2 December 2026: "vakya khatam hone par yeh sounds honi chahiye")
-                continue
-            at = float(t.get("dur") or 0) + 0.25
-            for v in t["voices"]:
-                v["at"] = round(at, 2)
-                for item in t.get("sketch") or []:
-                    if item.get("kind") == "bubble" and str(item.get("text") or "").strip() == str(v.get("text") or "").strip():
-                        item["at"] = v["at"]
-                at += float(v.get("dur") or 1.0) + 0.2
-            t["after"] = round(max(float(t.get("after") or 0), at - float(t.get("dur") or 0) + 0.35), 2)
-            for q in t.get("sounds") or []:             # the crowd's murmur or applause comes with its words
-                if q.get("kind") in ("murmur", "applause"):
-                    q["at"] = round(max(0.0, t["voices"][0]["at"] - 0.3), 2)
-            for item in t.get("sketch") or []:          # and its claps and motion lines
-                if item.get("kind") in ("burst", "shake"):
-                    item["at"] = round(max(0.0, t["voices"][0]["at"] - 0.3), 2)
-    for shot in data.get("shots") or []:                # N5: the book's figure for a while, not over the whole shot
-        if isinstance(shot.get("figure"), dict):
-            shot["figure"]["lines"] = figure_lines(shot)
-    return data
-
-
-def molecule_name(label: str) -> bool:
-    """A pin that names a molecule or an ion (ADP, H⁺, NADPH), not a structure: it leaves after its line (G2's moving
-    things), so a molecule that has gone on does not leave its name on an empty place."""
-    key = re.sub(r"[\s₀-₉⁰-⁹⁺⁻+\-\u2212]", "", unicodedata.normalize("NFKC", str(label or ""))).lower()
-    if not key:
-        return False
-    names = {re.sub(r"[\s+\-]", "", m).lower() for m in MOLECULES}
-    names |= {re.sub(r"[\s+\-]", "", str((KIT["molecules"].get(m) or {}).get("name") or "")).lower() for m in MOLECULES}
-    names |= {"proton", "protons", "electron", "electrons", "h", "e"}
-    return key in names - {""}
-
-
-FIGURE_WORD = re.compile(r"(?i)(?<![a-z])(?:fig(?:ure)?\.?|chitra|चित्र|naksh[ae])(?![a-z])")
-
-
-def inset_of(shot: dict, images: dict):
-    """The shot's figure for the player: the book figure's panel, or a small inset in a corner (figure.corner) showing an
-    SVG or an earlier shot's picture (figure.shot: the dam beside the membrane, Navin, 1 December 2026); None when it
-    has neither."""
-    figure = dict(shot.get("figure") or {})
-    picture = images.get(str(figure.get("shot") or "").strip()) if figure.get("shot") else None
-    if picture:
-        figure["img"] = picture
-    if not (figure.get("svg") or "").strip() and not picture:
-        return None
-    figure.pop("shot", None)
-    return figure
-
-
-def on_times(items: list, roman: str, seconds: float) -> list:
-    """Each word, sketch, unsketch or sound of a sentence happens as the voice says its ``on`` word (``at``, seconds);
-    one without an on word, or whose word the line never says, comes as the line starts."""
-    out = []
-    for item in items or []:
-        item = dict(item)
-        on = str(item.get("on") or "").strip()
-        at = said_at([on], roman, seconds) if on else None
-        item["at"] = at if at is not None else 0.3
-        out.append(item)
-    return out
-
-
-def entering(shot: dict) -> dict:
-    """The shot's way in, its point and its mood for the player (only what is set)."""
-    out, enter, at = {}, str(shot.get("enter") or ""), shot.get("enter_at") or {}
-    if enter in ENTERS[1:]:
-        out["enter"] = enter
-        if isinstance(at.get("x"), (int, float)) and 0 <= at["x"] <= 100 and isinstance(at.get("y"), (int, float)) \
-                and 0 <= at["y"] <= 100:
-            out["enter_at"] = {"x": at["x"], "y": at["y"]}
-    if str(shot.get("mood") or "") in MOODS[1:]:
-        out["mood"] = shot["mood"]
-    return out
-
-
-SCENE_MODELS = ("man_suit", "man_shirt", "woman_dress", "woman_casual")
-SCENE_ANIMS = ("Sitting", "Clapping", "Idle", "Standing", "Walk")
-SCENE_HEADS = ("", "shake", "nod", "up", "turn", "down")
-SCENE_ARMS = ("", "raise", "lift")               # the right arm raised palm forward ("nahi"), or brought up (a lens held up)
-SCENE_SETS = ("hall", "lab", "mlab", "beakers", "none")
-SCENE_HOLDS = ("", "medal", "magnifier")
-
-
-def drawn_in_3d(visual: dict) -> bool:
-    """A shot whose picture is a 3D scene with its own set (a story told in 3D), not a photo with people over it."""
-    try:
-        return json.loads(str(visual.get("scene3d") or "") or "{}").get("set") in SCENE_SETS[:-1]   # any set but "none"
-    except (ValueError, AttributeError):
-        return False
-
-
-def scene3d_problems(sid: str, text: str) -> list:
-    """A shot's 3D scene (visual.scene3d) as BIE can render it: its set, its people and each line's camera and acts."""
-    try:
-        scene = json.loads(text)
-    except ValueError:
-        return [f"{sid}: visual.scene3d is not JSON"]
-    if not isinstance(scene, dict):
-        return [f"{sid}: visual.scene3d is a JSON object"]
-    out, ids = [], set()
-    if scene.get("set") not in SCENE_SETS:
-        out.append(f"{sid}: scene3d set is one of {', '.join(SCENE_SETS)}")
-    for person in scene.get("people") or []:
-        ids.add(str(person.get("id") or ""))
-        if person.get("model") not in SCENE_MODELS:
-            out.append(f"{sid}: scene3d person {person.get('id')!r} model is one of {', '.join(SCENE_MODELS)}")
-        if person.get("hold", "") not in SCENE_HOLDS:
-            out.append(f"{sid}: scene3d person {person.get('id')!r} holds one of {', '.join(h for h in SCENE_HOLDS if h)}")
-        if not all(isinstance(person.get(k), (int, float)) for k in ("x", "z")):
-            out.append(f"{sid}: scene3d person {person.get('id')!r} needs x and z")
-    if not scene.get("people"):
-        out.append(f"{sid}: scene3d has no people")
-    for key, line in (scene.get("lines") or {}).items():
-        if not str(key).isdigit():
-            out.append(f"{sid}: scene3d lines are keyed by the sentence number from 1")
-        for pid, act in ((line or {}).get("acts") or {}).items():
-            if pid not in ids:
-                out.append(f"{sid}: scene3d line {key} acts on {pid!r}, who is not in the scene")
-            if act.get("anim", "Idle") not in SCENE_ANIMS or act.get("head", "") not in SCENE_HEADS:
-                out.append(f"{sid}: scene3d line {key}: anim is one of {', '.join(SCENE_ANIMS)} and head one of "
-                           f"{', '.join(h or '\'\'' for h in SCENE_HEADS)}")
-            if act.get("arm", "") not in SCENE_ARMS:
-                out.append(f"{sid}: scene3d line {key}: arm is raise or lift")
-            if not isinstance(act.get("at", 0), (int, float)) or act.get("at", 0) < 0:
-                out.append(f"{sid}: scene3d line {key}: an act's at is the seconds into the line it starts")
-        for cam in (line or {}).get("camera") or []:
-            if not (len(cam.get("pos") or []) == 3 and len(cam.get("at") or []) == 3):
-                out.append(f"{sid}: scene3d line {key}: each camera key has pos and at as [x, y, z]")
-    return out
-
-
-def scene_segments(shot: dict, seconds: dict, fps: int = 12) -> list:
-    """The render segments of a shot's 3D scene, one per sentence with an entry in its lines, each as long as the
-    sentence's voice (``seconds``: {sentence index from 0: seconds}); tools/film_3d.py renders them."""
-    scene = json.loads(str((shot.get("visual") or {}).get("scene3d") or "{}") or "{}")
-    out = []
-    for key, line in sorted((scene.get("lines") or {}).items(), key=lambda kv: int(kv[0])):
-        k = int(key) - 1
-        if k not in seconds:
-            continue
-        people = []
-        for person in scene.get("people") or []:
-            act = ((line or {}).get("acts") or {}).get(person.get("id")) or {}
-            people.append(dict(person, anim=act.get("anim", person.get("anim", "Idle")), phase=person.get("phase", 0),
-                               acts=[{"t": act.get("at", 0), "anim": act.get("anim", person.get("anim", "Idle")),
-                                      "head": act.get("head", ""), "arm": act.get("arm", ""), "yaw": act.get("yaw", 0.6),
-                                      "dur": seconds[k] + 1 - act.get("at", 0)}]))
-        out.append({"id": f"{shot.get('id')}-{k}", "k": k, "seconds": seconds[k] + 0.5, "fps": fps,
-                    "overlay": scene.get("set") == "none",
-                    "scene": {key2: scene[key2] for key2 in ("set", "benches", "desk", "marks", "background", "sun", "fov",
-                                                             "exposure", "shadow", "ground", "cut_below", "bench_z",
-                                                             "scope_x") if key2 in scene}
-                    | {"people": people, "camera": (line or {}).get("camera") or scene.get("camera") or []}})
-    return out
-
-
-CUTAWAY_INSIDE = re.compile(r"(?i)\b(cutaway|cut open|cut in half|cross[- ]section|museum (?:science )?model)\b")
-
-
-def dream_problems(film: dict) -> list:
-    """The dream tools used as their rules say: words, sketches, unsketches, sounds, enter, mood, a turned picture, the
-    ball's acts, sizes and leaving outputs (Navin, 2 December 2026)."""
-    out, lines, worded = [], 0, 0
-    inside = lambda v: isinstance(v, (int, float)) and 0 <= v <= 100
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        sid, drawn = shot.get("id") or f"shot {number}", set()
-        visual = shot.get("visual") or {}
-        if str(visual.get("scene3d") or "").strip():
-            out += scene3d_problems(sid, str(visual["scene3d"]))
-        if (visual.get("turn") or 0) not in (0, 90):
-            out.append(f"{sid}: visual.turn is 0 or 90")
-        if visual.get("turn") and not str(visual.get("same_as") or "").strip():
-            out.append(f"{sid}: visual.turn turns an earlier picture, so same_as names it")
-        enter, at = str(shot.get("enter") or ""), shot.get("enter_at") or {}
-        if enter not in ENTERS:
-            out.append(f"{sid}: enter must be one of {', '.join(repr(e) for e in ENTERS)}")
-        elif enter in ("from_line", "zoom_out") and not (inside(at.get("x")) and inside(at.get("y"))):
-            out.append(f"{sid}: enter {enter!r} needs enter_at inside the picture (0-100)")
-        if str(shot.get("mood") or "") not in MOODS:
-            out.append(f"{sid}: mood must be one of {', '.join(repr(m) for m in MOODS)}")
-        for k, sentence in enumerate(shot.get("sentences") or [], 1):
-            where, lines = f"{sid} sentence {k}", lines + 1
-            words = sentence.get("words") or []
-            worded += bool(words)
-            for w in words:
-                do = w.get("do")
-                if do not in WORD_DOES:
-                    out.append(f"{where}: a word's do must be one of {', '.join(WORD_DOES)}")
-                if not str(w.get("text") or "").strip() and do != "count":
-                    out.append(f"{where}: a word needs its text")
-                if do == "split" and len([q for q in w.get("parts") or [] if str(q).strip()]) < 2:
-                    out.append(f"{where}: split {w.get('text')!r} needs at least two parts")
-                if do == "fly" and not (len(w.get("to") or []) == 2 and all(inside(v) for v in w["to"])):
-                    out.append(f"{where}: fly {w.get('text')!r} needs to [x, y] inside the screen")
-                if do == "count":
-                    try:
-                        float((w.get("parts") or [])[0]), float((w.get("parts") or [])[1])
-                    except (IndexError, TypeError, ValueError):
-                        out.append(f"{where}: count needs parts [from, to] as two numbers")
-                if do in ("show", "join", "count") and not (inside(w.get("x")) and inside(w.get("y"))):
-                    out.append(f"{where}: {do} {w.get('text')!r} needs x, y inside the screen")
-            for item in sentence.get("sketch") or []:
-                kind, points = item.get("kind"), item.get("points") or []
-                if kind not in SKETCH_KINDS or item.get("style") not in SKETCH_STYLES:
-                    out.append(f"{where}: a sketch's kind is one of {', '.join(SKETCH_KINDS)} and its style one of "
-                               f"{', '.join(SKETCH_STYLES)}")
-                if not str(item.get("id") or "").strip():
-                    out.append(f"{where}: a sketch needs an id")
-                need = {"line": 2, "steps": 2, "arrow": 2, "measure": 2, "cloud": 2, "lens": 2, "bubble": 2}.get(kind, 1)
-                if kind == "bubble" and not (0 < len(str(item.get("text") or "").split()) <= 7):
-                    out.append(f"{where}: a speech bubble says a few words (1 to 7) in its text")
-                if len(points) < need or any(len(q) != 2 or not all(inside(v) for v in q) for q in points):
-                    out.append(f"{where}: sketch {item.get('id')!r} ({kind}) needs {need}+ points inside the picture")
-                if kind == "text" and not str(item.get("text") or "").strip():
-                    out.append(f"{where}: sketch {item.get('id')!r} is text without its text")
-                drawn.add(str(item.get("id") or ""))
-            for item in sentence.get("unsketch") or []:
-                if str(item.get("id") or "") not in drawn:
-                    out.append(f"{where}: unsketch {item.get('id')!r} is not a sketch drawn earlier in this shot")
-                if item.get("how") not in UNSKETCH:
-                    out.append(f"{where}: unsketch is shatter or fade")
-            for sound in sentence.get("sounds") or []:
-                if sound.get("kind") not in SOUNDS:
-                    out.append(f"{where}: a sound is one of {', '.join(SOUNDS)}")
-            for said in sentence.get("voices") or []:
-                if said.get("who") not in VOICE_WHO or not (0 < len(str(said.get("text") or "").split()) <= 6):
-                    out.append(f"{where}: a voice is who ({', '.join(VOICE_WHO)}) saying a few words (1 to 6)")
-            for key in ("moves", "reacts"):
-                for m in sentence.get(key) or []:
-                    size = m.get("size") or 0
-                    if size and not 0.5 <= size <= MAX_SIZE:
-                        out.append(f"{where}: a {key[:-1]}'s size is 1 to {MAX_SIZE}")
-            for r in sentence.get("reacts") or []:
-                if (r.get("leave") or 0) < 0:
-                    out.append(f"{where}: a react's leave is 0 or more seconds")
-            for a in sentence.get("acts") or []:
-                if a.get("do") == "push" and not str(a.get("with_part") or "").strip():
-                    out.append(f"{where}: push {a.get('part')!r} names in with_part the part that pushes it")
-    if lines and worded * 3 > lines:
-        out.append(f"big words are on {worded} of {lines} lines; keep them for new terms and key ideas (a third at most)")
-    return out
-
-
-def figure_problems(film: dict) -> list:
-    """An inset's picture is an earlier photo or cutaway shot of the same film, and its corner one of CORNERS."""
-    out, earlier = [], set()
-    for number, shot in enumerate(film.get("shots") or [], 1):
-        sid, figure = shot.get("id") or f"shot {number}", shot.get("figure") or {}
-        wanted = str(figure.get("shot") or "").strip()
-        if wanted and wanted not in earlier:
-            out.append(f"{sid}: figure.shot {wanted!r} is not an earlier photo or cutaway shot of this film")
-        if str(figure.get("corner") or "") not in CORNERS:
-            out.append(f"{sid}: figure.corner must be one of {', '.join(repr(c) for c in CORNERS)}")
-        if (shot.get("visual") or {}).get("type") in ("photo", "cutaway"):
-            earlier.add(str(shot.get("id") or ""))
-    return out
-
-
-def figure_lines(shot: dict) -> list:
-    """The lines on which the book's figure panel shows (N5: "kuchh der ke liye side pan par ya recap mein"): the lines
-    that name the figure, else the shot's last line only (job g1, 1 December 2026: the panel covered a third of the
-    picture for four lines and hid the electron's road to FNR)."""
-    sentences = shot.get("sentences") or []
-    # X1: an inset shows on the lines the director gave it (figure.on, 1 = the shot's first line)
-    chosen = sorted({int(n) - 1 for n in (shot.get("figure") or {}).get("on") or []
-                     if isinstance(n, (int, float)) and 1 <= int(n) <= len(sentences)})
-    if chosen:
-        return chosen
-    named = [k for k, t in enumerate(sentences) if FIGURE_WORD.search(t.get("text") or t.get("roman") or "")]
-    return named or ([len(sentences) - 1] if sentences else [])
 
 
 def said_at(names: list, roman: str, seconds: float) -> float | None:
@@ -3519,36 +1734,12 @@ def said_at(names: list, roman: str, seconds: float) -> float | None:
     return round(max(0.3, min(min(found) / len(low) * seconds - 0.2, seconds - 1.5)), 2)
 
 
-# the words a line uses for a thing that moves (rule F-4, 29 November 2026: a move without its word started with its line;
-# 29 of the 168 moves of the 11.6.3 films had no word: "e-" was never found in "electron", a drop never in "paani")
-MOVER_WORDS = {"e-": ["electron"], "H+": ["proton", "hydrogen ion", "H+"], "H": ["hydrogen"], "O": ["oxygen"],
-               "water": ["paani", "pani", "water", "dhaara"], "H2O": ["paani", "pani", "water", "H2O"],
-               "O2": ["oxygen", "O2"], "CO2": ["CO2", "carbon dioxide"], "Pi": ["phosphate", "Pi"],
-               "NADP+": ["NADP"], "glucose": ["glucose", "sugar", "shakkar"], "G3P": ["G3P", "triose", "sugar"],
-               "drop": ["paani", "pani", "boond", "water", "jal"], "spark": ["bijli", "energy", "urja", "current", "turbine"],
-               "light": ["roshni", "light", "photon", "prakash", "dhoop"], "pollen": ["pollen", "paraag"],
-               "cell": ["cell", "koshika"]}
-
-
-def step_times(states: list, start: int, target: int, roman: str, seconds: float) -> list:
-    """E2's change of shape plays as the line names it (Claude's gold film of 11.6.3a, 1 December 2026: the scientists'
-    faces changed 0.4 s into every line, before the voice said what changed): for each state passed on the way from
-    ``start`` to ``target``, the second at which the line first says a word of that state's own description
-    (visual.steps), else None, and the player keeps its own beat for it."""
-    out, j = [], start
-    while j != target:
-        j += 1 if target > j else -1
-        out.append(said_at([states[j]], roman, seconds) if 0 <= j < len(states) else None)
-    return out
-
-
 def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     """Each pin and each move of a sentence starts as the voice says its name (``at``, seconds); one the line never
     names keeps the player's own start."""
     pins, moves = [], []
     for pin in sentence.get("pins") or []:
-        pin = {"t": pin["label"], "x": pin["x"], "y": pin["y"], **({"w": 1} if pin.get("card") else {}),
-               **({"b": 1} if pin.get("bubble") and not pin.get("card") else {})}
+        pin = {"t": pin["label"], "x": pin["x"], "y": pin["y"]}
         at = said_at([pin["t"]], roman, seconds)
         if at is not None:
             pin["at"] = at
@@ -3556,19 +1747,11 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     for move in sentence.get("moves") or []:
         move = dict(move)
         what = str(move.get("what") or "")
-        at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what]
-                     + MOVER_WORDS.get(what, []), roman, seconds)
+        at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what], roman, seconds)
         if at is not None:
             move["at"] = at
         moves.append(move)
-    arrows = []
-    for arrow in sentence.get("arrows") or []:
-        arrow = dict(arrow)
-        at = said_at([arrow.get("label") or ""], roman, seconds) if (arrow.get("label") or "").strip() else None
-        if at is not None:
-            arrow["at"] = at
-        arrows.append(arrow)
-    return {"pins": pins, "moves": moves, "arrows": arrows}
+    return {"pins": pins, "moves": moves}
 
 
 def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
@@ -3586,26 +1769,7 @@ def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
             cursor = min(found) + 1
         at = min(max(0.3, guess, last + 1.2), max(0.3, seconds - 1.6))
         act["at"] = round(at, 2)
-        act["named"] = bool(found)                # the player names a part on screen only when the line says its name
         last = at
-        out.append(act)
-    return out
-
-
-def framed_acts(acts: list, states: dict, step_at: list, start: int, target: int) -> list:
-    """An act on a part of a story frame (its state) that the line does not name comes just after that frame appears
-    (Claude's fresh gold film of 11.6.3a: Mitchell's hand pushed before his "no" frame was on the screen)."""
-    if not step_at:
-        return acts
-    times, j = {}, start
-    for k, at in enumerate(step_at):
-        j += 1 if target > j else -1
-        times[j] = at if at is not None else 0.4 + 0.52 * k
-    out = []
-    for act in acts:
-        state = states.get(act.get("part")) or 0
-        if state in times and not act.get("named"):
-            act = dict(act, at=round(max(float(act.get("at") or 0), times[state] + 0.6), 2))
         out.append(act)
     return out
 
@@ -3644,45 +1808,6 @@ def html(data: dict, template: str) -> str:
     from .studio_voice import with_player_voice
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return with_player_voice(template).replace("/*__FILM__*/null", blob, 1)
-
-
-UNTAUGHT = re.compile(r"^book line B(\d+) is not taught: ")
-
-
-def taught_elsewhere(line_text: str, films: list) -> dict | None:
-    """A book line that one part of a heading's film leaves untaught, found in another part of the same heading (job p4,
-    30 November 2026: 11.6.3b was refused 5 rounds for "The chemiosmotic hypothesis has been put forward to explain the
-    mechanism", which part a teaches). A sentence there must speak at least two of the line's key words (one, for a line
-    of one) and at least half of its long ones (8 letters or more: the specific words). ``films`` is [(film id, film)].
-    Returns {"qid", "roman"} or None."""
-    words = _content_words(line_text)
-    if not words:
-        return None
-    long = {w for w in words if len(w) >= 8}
-    for qid, film in films:
-        for _where, _shot, sentence in _sentences(film if isinstance(film, dict) else {}):
-            said = words & _spoken_words(sentence.get("roman") or "")
-            if len(said) >= min(2, len(words)) and len(said & long) * 2 >= len(long):
-                return {"qid": qid, "roman": sentence.get("roman") or ""}
-    return None
-
-
-def heading_lines(parts: list) -> dict:
-    """The book lines each part of one heading's film does not teach (no sentence lists them in ``teaches``) but another
-    part of the heading does (``taught_elsewhere``). ``parts`` is [(film id, film, book lines)]; returns
-    {film id: [{"line", "text", "qid", "roman"}]}."""
-    out = {}
-    for qid, film, lines in parts:
-        claimed = {n for _w, _s, sentence in _sentences(film if isinstance(film, dict) else {})
-                   for n in sentence.get("teaches") or [] if isinstance(n, int)}
-        others = [(o, f) for o, f, _l in parts if o != qid]
-        for n, line in enumerate(lines or [], 1):
-            if n in claimed:
-                continue
-            found = taught_elsewhere(line.get("text") or "", others)
-            if found:
-                out.setdefault(qid, []).append(dict(found, line=n, text=line.get("text") or ""))
-    return out
 
 
 def coverage(film: dict, question: dict) -> dict:
@@ -3786,17 +1911,14 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
     """Every point drawn over this shot's picture, as {id, what, said, points, set}; ``set`` writes corrected points back."""
     items = []
 
-    def add(iid, what, said, points, setter, miss=None):
-        items.append({"id": iid, "what": what, "said": said, "points": [list(map(float, p)) for p in points], "set": setter,
-                      **({"miss": miss} if miss else {})})
+    def add(iid, what, said, points, setter):
+        items.append({"id": iid, "what": what, "said": said, "points": [list(map(float, p)) for p in points], "set": setter})
 
     for k, s in enumerate(shot.get("sentences") or []):
         said = s.get("roman") or ""
         for j, p in enumerate(s.get("pins") or []):
-            # a label whose thing the picture does not show becomes a word card, never a ring on an empty place (review
-            # task A3, Navin's note on g1: words stuck on empty places)
             add(f"s{k}.pin{j}", f"label '{p.get('label')}'", said, [[p.get("x", 50), p.get("y", 50)]],
-                lambda pts, p=p: p.update(x=pts[0][0], y=pts[0][1]), miss=lambda p=p: p.update(card=True))
+                lambda pts, p=p: p.update(x=pts[0][0], y=pts[0][1]))
         for j, a in enumerate(s.get("arrows") or []):
             add(f"s{k}.arrow{j}", f"arrow {a.get('label') or ''}".strip(), said, a.get("points") or [],
                 lambda pts, a=a: a.update(points=pts))
@@ -3835,10 +1957,6 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
             if a.get("do") in TOWARD and _point(a.get("toward")):
                 where = {"open": "the point the part opens away from (the centre it closes onto)",
                          "tight": "the point the part closes onto", "stick": "the point the part slides to and joins",
-                         "suck": "the part's opening that pulls the molecule in",
-                         "grab": "the point where the part closes on the molecule it holds",
-                         "carry": "where the part lets the molecule go, just past its far side (the side the molecule "
-                                  "is carried to, such as the lumen below a proton pump)",
                          "leave": "where the part goes as it leaves", "arrive": "where the part comes in from"}[a["do"]]
                 add(f"s{k}.act{j}", f"{where}: part '{names.get(a.get('part'), a.get('part'))}'", said, [a["toward"]],
                     lambda pts, a=a: a.update(toward=pts[0]))
@@ -3848,7 +1966,7 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
                 lambda pts, z=z: z.update(x=pts[0][0], y=pts[0][1]))
     dive = (next_shot or {}).get("dive") or {}
     if next_shot and dive.get("x", -1) != -1:
-        what = f"the point the next shot dives into: {next_shot.get('place') or next_shot.get('title') or ''}: " + \
+        what = f"the point the next shot dives into: {next_shot.get('title') or ''}: " + \
                ((next_shot.get("visual") or {}).get("image_prompt") or "")[:220]
         add("dive", what, "", [[dive.get("x", 50), dive.get("y", 50)]], lambda pts, d=dive: d.update(x=pts[0][0], y=pts[0][1]))
     return items
@@ -3857,25 +1975,19 @@ def place_items(shot: dict, next_shot: dict | None = None) -> list:
 def acted_parts(shot: dict) -> list:
     """The parts of this shot's picture that some sentence acts on: the ones worth cutting."""
     acted = {a.get("part") for s in shot.get("sentences") or [] for a in s.get("acts") or []}
-    acted |= {m.get("by") for s in shot.get("sentences") or [] for m in s.get("moves") or [] if m.get("by")}   # E3 carriers
-    acted |= {a.get("with_part") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("with_part")}
     if (shot.get("visual") or {}).get("type") not in ("photo", "cutaway"):
         return []
     return [p for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("id") in acted]
 
 
-def place_messages(items: list, image_part: dict, parts: list = (), earlier: list = ()) -> list:
-    listed = [{k: v for k, v in it.items() if k not in ("set", "miss")} for it in items]
+def place_messages(items: list, image_part: dict, parts: list = ()) -> list:
+    listed = [{k: v for k, v in it.items() if k != "set"} for it in items]
     text = ("The picture is attached. The items BIE will draw over it, with the points BIE guessed:\n"
             + json.dumps(listed, ensure_ascii=False))
     if parts:
         text += ("\nThe parts BIE will cut out and move:\n"
                  + json.dumps([{"id": p.get("id"), "name": p.get("name"), "looks": p.get("looks")} for p in parts],
                               ensure_ascii=False))
-    if earlier:
-        text += ("\nAn earlier picture of this film showed parts of the same name; where they were and how they looked "
-                 "there (a guide to finding them, not their place here: point at what THIS picture shows):\n"
-                 + json.dumps(list(earlier), ensure_ascii=False))
     return [{"role": "system", "content": PLACE_INSTRUCTIONS},
             {"role": "user", "content": [{"type": "text", "text": text}, image_part]}]
 
@@ -3905,8 +2017,6 @@ def apply_places(items: list, answer) -> dict:
             moved += 1
         if got.get("visible") is False:
             missing.append(it["what"])
-            if it.get("miss"):
-                it["miss"]()
     return {"items": len(items), "moved": moved, "refused": refused, "missing": missing}
 
 
@@ -3949,20 +2059,19 @@ def part_requests(shot: dict, pointed: dict) -> list:
             continue
         does = {a.get("do") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("part") == part.get("id")}
         out.append({"id": part["id"], "inside": got.get("inside") or [], "outside": got.get("outside") or [],
-                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)), "molecule": _molecule_part(part),
-                    "state": max(0, int(part.get("state") or 0))})
+                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)), "molecule": _molecule_part(part)})
     return out
 
 
-def place(client, model: str, shot: dict, next_shot: dict | None, image_part: dict, earlier: list = ()) -> dict:
-    """One vision call: move this shot's points onto its picture, and point at the parts to cut (``earlier``: where parts
-    of the same name sat in an earlier picture, rule I2). A failed call keeps the maker's points (and cuts no part)."""
+def place(client, model: str, shot: dict, next_shot: dict | None, image_part: dict) -> dict:
+    """One vision call: move this shot's points onto its picture, and point at the parts to cut. A failed call keeps the
+    maker's points (and cuts no part)."""
     items = place_items(shot, next_shot)
     parts = acted_parts(shot)
     if not items and not parts:
         return {"items": 0, "moved": 0, "refused": 0, "missing": [], "usage": {}}
     try:
-        reply = client.chat(model=model, messages=place_messages(items, image_part, parts, earlier), schema=PLACE_SCHEMA)
+        reply = client.chat(model=model, messages=place_messages(items, image_part, parts), schema=PLACE_SCHEMA)
         answer = parse(reply.get("content", ""))
         result = apply_places(items, answer)
         if parts:
@@ -3973,62 +2082,9 @@ def place(client, model: str, shot: dict, next_shot: dict | None, image_part: di
     return result
 
 
-def _part_key(part: dict) -> str:
-    return " ".join(sorted(_tokens(part.get("name") or part.get("id") or "")))
-
-
-def earlier_parts(film: dict, shot: dict, placed: dict) -> list:
-    """Rule I2 (Navin, 29 November 2026): for a new picture of the same kind, the record tells how to cut, never pastes
-    old pixels. For each part this shot will cut, the same-named part of the latest earlier picture the checker pointed
-    at: its name, looks and box there, for the placement call to read as a guide."""
-    wanted = {_part_key(p): p for p in acted_parts(shot)}
-    out, seen = [], set()
-    for other in reversed((film.get("shots") or [])[:(film.get("shots") or []).index(shot)] if shot in (film.get("shots") or []) else []):
-        pointed = ((placed or {}).get(other.get("id")) or {}).get("parts") or {}
-        for part in acted_parts(other):
-            key = _part_key(part)
-            got = pointed.get(part.get("id"))
-            if key in wanted and key not in seen and got and got.get("box"):
-                seen.add(key)
-                out.append({"id": wanted[key].get("id"), "name": part.get("name"), "looks there": part.get("looks"),
-                            "box there": got["box"], "picture": other.get("id")})
-    return out
-
-
-def parts_record(film: dict, placed: dict, report: dict) -> list:
-    """Rule I2: a record of every picture's cut parts: what each is, where it sat, how it moves (turns on a cylinder,
-    bends at a hinge, or the stiff jaw) and what it does in which line; one entry per picture with parts."""
-    out = []
-    for shot in film.get("shots") or []:
-        parts = acted_parts(shot)
-        if not parts:
-            continue
-        sid = shot.get("id")
-        pointed = ((placed or {}).get(sid) or {}).get("parts") or {}
-        rows = []
-        for part in parts:
-            pid = part.get("id")
-            cut = ((report or {}).get("parts") or {}).get(f"{sid}.{pid}") or {}
-            does = [{"line": k, "do": a.get("do"), "toward": a.get("toward") or []}
-                    for k, s in enumerate(shot.get("sentences") or [], 1) for a in s.get("acts") or [] if a.get("part") == pid]
-            does += [{"line": k, "do": "carries", "what": m.get("what")}
-                     for k, s in enumerate(shot.get("sentences") or [], 1) for m in s.get("moves") or [] if m.get("by") == pid]
-            how = cut.get("turns") and f"turns ({cut['turns']})" or ("bends at its hinge" if cut.get("bends") else "stiff")
-            rows.append({"id": pid, "name": part.get("name"), "looks": part.get("looks"),
-                         "box": cut.get("box") or (pointed.get(pid) or {}).get("box") or [],
-                         "area": cut.get("area"), "cut": bool(cut) and not cut.get("problems"),
-                         "moves": how, "does": does})
-        out.append({"picture": sid, "parts": rows})
-    return out
-
-
 ACT_WORDS = {"turn": "ghoomta hai", "spin": "ghoomta rehta hai", "stop": "rukta hai", "open": "khulta hai",
-             "loose": "dheela hota hai", "tight": "kasta hai (dabaav)", "squeeze": "dabta hai (sikudta, phir lautta)",
-             "suck": "molecule ko andar kheenchta hai", "grab": "molecule ko pakad leta hai",
-             "carry": "molecule ko pakadkar us paar chhodta hai",
-             "stick": "khisak kar judta hai (jod par chamak)",
-             "leave": "bahar nikal jaata hai", "arrive": "andar aata hai", "glow": "chamakta hai",
-             "stretch": "spring jaisa khinchta hai, phir lautta hai"}
+             "loose": "dheela hota hai", "tight": "kasta hai (dabaav)", "stick": "khisak kar judta hai (jod par chamak)",
+             "leave": "bahar nikal jaata hai", "arrive": "andar aata hai", "glow": "chamakta hai"}
 
 
 def acts_page(film: dict, report: dict | None = None, *, question: dict | None = None, chapter: str = "") -> str:
