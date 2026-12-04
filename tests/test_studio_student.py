@@ -65,6 +65,8 @@ class Quiz(unittest.TestCase):
         self.assertEqual([x["item"] for x in q if x["kind"] == "exercise"], ["p002-i4"])
         first = next(x for x in q if x["item"] == "p001-i3")
         self.assertEqual((first["heading"], first["taught"], first["answer"]), ("11.6", True, "Because."))
+        label = next(x for x in q if x["item"] == "p002-i5")
+        self.assertEqual(label["item_kind"], "diagram")
 
     def test_only_book_based_questions_are_asked(self):
         c = chapter()

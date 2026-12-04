@@ -41,6 +41,7 @@ VERDICTS = ("right", "partly", "wrong")
 KINDS = ("not_taught", "not_found", "script_wrong", "unclear", "incomplete")
 REVIEW_KINDS = ("wrong", "misleading", "unclear", "missing", "outside_wrong")
 EXERCISES = "exercises"
+FIGURE_KINDS = ("diagram", "diagram_label", "caption")   # an item the book shows in a figure: the film's picture carries it
 
 # everyday words of the script's Roman Hinglish and of English that carry no idea; an answer's grounding is measured on
 # the rest
@@ -163,7 +164,7 @@ def quiz(chapter: dict, script: dict, wanted=None, *, exercises: bool = True) ->
                 continue
             home = (teach.get(item_id) or [(heading["number"], "")])[0][0]
             out.append({"id": f"q{len(out) + 1:03d}", "kind": "understanding", "item": item_id,
-                        "book_heading": heading["number"], "heading": home, "taught": item_id in teach,
+                        "item_kind": str(item.get("kind") or ""), "book_heading": heading["number"], "heading": home, "taught": item_id in teach,
                         "question": str(asked["question"]).strip(), "answer": str(asked["answer"]).strip(),
                         "item_text": str(item.get("content") or "")[:800]})
     if exercises and not wanted:
@@ -171,7 +172,8 @@ def quiz(chapter: dict, script: dict, wanted=None, *, exercises: bool = True) ->
             item = items.get(item_id) or {}
             text = str(item.get("content") or "").strip()
             if text:
-                out.append({"id": f"q{len(out) + 1:03d}", "kind": "exercise", "item": item_id, "book_heading": EXERCISES,
+                out.append({"id": f"q{len(out) + 1:03d}", "kind": "exercise", "item": item_id, "item_kind": "question",
+                            "book_heading": EXERCISES,
                             "heading": EXERCISES, "taught": True, "question": text, "answer": "", "item_text": text})
     return out
 
@@ -366,6 +368,7 @@ def results(questions: list, answers: dict, grades: dict, script: dict, lines: d
             kind = kind_of(q, a, g)
             verdict = "missing" if not a.get("found") else g.get("verdict")
         out.append({"id": q["id"], "kind": q["kind"], "heading": q["heading"], "item": q["item"],
+                    "figure": q.get("item_kind") in FIGURE_KINDS,
                     "points": [p for _, p in teach.get(q["item"]) or []], "question": q["question"],
                     "book_answer": q["answer"], "student_answer": a.get("answer", ""), "lines": a.get("lines") or [],
                     "lines_text": [lines[c]["text"] for c in a.get("lines") or [] if c in lines],
@@ -408,7 +411,8 @@ def student_markdown(record: dict, *, title: str = "") -> str:
     for r in record["rows"]:
         if not r["finding"]:
             continue
-        lines += [f"**{r['id']} · {_name(r['heading'])} · {KIND_WORDS[r['finding']]}** ({r['item']}; point "
+        lines += [f"**{r['id']} · {_name(r['heading'])} · {KIND_WORDS[r['finding']]}"
+                  f"{' · figure ki baat (film ki tasveer bhi dikhayegi)' if r.get('figure') else ''}** ({r['item']}; point "
                   f"{', '.join(r['points']) or '-'})", "", f"- Sawaal: {r['question']}",
                   f"- Kitab: {r['book_answer'] or '(exercise)'}", f"- Vidyarthi: {r['student_answer'] or '(nahi mila)'}"]
         if r["lines"]:
