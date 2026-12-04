@@ -4082,3 +4082,14 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** after a line job, search the new script for lines that still say what a fix took away (the old word
   elsewhere in the heading), and give them to the same writer.
 
+## Entry · jobs fx2 and fx3, and Navin's verdict on the fixes (4 December 2026)
+
+- **Taught:** three short line jobs closed the review (135 lines, 43 minutes, ₹0) because each writer named what was
+  left and BIE turned it into a check before the next list; the owner passed all 16 headings ("Sab ke liye sahi h").
+- **Changed in BIE (IMPLEMENTED):** the S-10 check catches "ungli se pakdo", "figure mein ... likha hai", "us par aap
+  padhoge" and a table's "khaane par likha hai"; the benchmarks of 11.6.2 and 11.7.2 carry their new figure lines; a new
+  passed fixture holds 11.7.2 as passed on 4 December.
+- **Measured:** S-10 lines in chapter 11: 113 → 34 → 5 → 0; BIE's checks 0 problems on every changed heading (11.6.2's old
+  finding about its locked facts stays as before).
+- **Lesson kept:** let the writer report what a list missed, and make the check catch it before the next list.
+

@@ -118,12 +118,19 @@ class PassedScripts(unittest.TestCase):
         import gzip
         bench = json.loads((ROOT / ".claude" / "skills" / "bie-script-writer" / "references" / "benchmark-11.7.2.json")
                            .read_text(encoding="utf-8"))
-        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-c3.json.gz",
+        # the heading as Navin last passed it: c3 fixed in c6 (27 November), its figure lines by S-10 in fx2 (4 December)
+        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-fx2.json.gz",
                        "rt", encoding="utf-8") as f:
             kept = json.load(f)
         part = next(p for p in kept["script"]["parts"] if p["section"] == "11.7.2")
         self.assertEqual([[line["says"] for line in p["lines"]] for p in bench["points"]],
                          [p["says"] for p in part["points"]])
+        self.assertEqual(studio_script.book_figure_lines(part), [])               # S-10: no line sends to the book
+        with gzip.open(ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts" / "photosynthesis-11.7.2-c3.json.gz",
+                       "rt", encoding="utf-8") as f:
+            first = next(p for p in json.load(f)["script"]["parts"] if p["section"] == "11.7.2")
+        old, new = ([x for p in h["points"] for x in p["says"]] for h in (first, part))
+        self.assertEqual(sum(a != b for a, b in zip(old, new)), 7)              # only the seven figure lines changed
         self.assertEqual(bench["withheld_for"]["section"], "11.7.2")
         self.assertIn("never copy", bench["made_by"])
         words = (ROOT / ".claude" / "skills" / "bie-script-writer" / "references" / "navin-ki-baatein.md").read_text()

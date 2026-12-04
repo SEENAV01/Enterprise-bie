@@ -153,6 +153,8 @@ bahut badhiya hai wo na badal jaaye khi" (rule S-12: a review fix changes only t
 - Length: first one heading's film, then decide. The locked 11.6.2 and 11.7.2: only their figure lines change, the rest
   stays locked. S-10 covers the book's tables too. 11.9, C₃'s photorespiration in low light: "Haan, par kam". The
   recap's lines on the book's misprints go; the correct names are taught straight, the misprint stays on the review page.
+- **18:41, on the before/after page of jobs fx1-fx3** (135 lines changed, 2,690 kept word for word): "Sab ke liye
+  sahi h". The locked 11.6.2 and 11.7.2 keep their lock with their new figure lines (the benchmarks carry them).
 
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.

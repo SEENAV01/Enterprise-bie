@@ -1,6 +1,6 @@
 {
  "what": "A golden namuna for a whole heading: 11.6.2 (Chapter 11, Photosynthesis in Higher Plants), all its points, with the facts it teaches.",
- "verdict": "Navin, 27 November 2026: \"Script yeh bhi bahut badhiya bani thi yeh bhi ek golden namune layak hai of course with the changes described in c3 like wo ant shuru ki baat exam ki baareeki wali baat\"; on the fixed heading: \"Haan, pakka karo\".",
+ "verdict": "Navin, 27 November 2026: \"Script yeh bhi bahut badhiya bani thi yeh bhi ek golden namune layak hai of course with the changes described in c3 like wo ant shuru ki baat exam ki baareeki wali baat\"; on the fixed heading: \"Haan, pakka karo\". 4 December 2026 (rule S-10): \"Sirf figure wali lines badlo, baaki lock rahe\"; on the result: \"Sab ke liye sahi h\". Ten figure lines now walk BIE's own figure; every other line is as he passed it.",
  "made_by": "Claude's demo of 26 November (learning track, written in the planning chat), its start, one exam point and its end added by the taught chat's copy on the VM in job c7 from Navin's verdict. Learn the way from it (relay daud, the charged battery, Figure 11.6 walked label by label, the 680 nm wrong idea, the open question into 11.6.3); never copy its words, pictures or examples, and never open it while 11.6.2 of this book is written. Its points carry no \"uses\" (written before that field) and its bridge is empty: BIE's checks name both; the teaching is what is passed.",
  "withheld_for": {
   "source_sha256": "e2dbdb1ec7793daa87101e8264dfe039f7d277ad6153b904ec078d65ed1adbc8",
@@ -465,7 +465,7 @@
    "lines": [
     {
      "role": "known",
-     "says": "Ab Figure 11.5 wali Z scheme yaad karo, jo hum pehle padh chuke hain."
+     "says": "Ab Z scheme yaad karo, jo hum pehle padh chuke hain."
     },
     {
      "role": "known",
@@ -535,23 +535,23 @@
    "lines": [
     {
      "role": "link",
-     "says": "Ab Figure 11.6 dekho. Yahan ek bilkul alag raasta hai."
+     "says": "Chalo, ab is figure mein ek-ek hissa par chalte hue samajhte hain. Yahan ek bilkul alag raasta hai."
     },
     {
      "role": "fact",
-     "says": "Sabse upar bracket mein likha hai Photosystem I. Matlab is figure mein sirf PS I ka kaam dikhaya gaya hai; ise kahin-kahin PSI bhi likha milta hai."
+     "says": "Sabse upar ka bracket Photosystem I ka hai. Matlab is figure mein sirf PS I ka kaam dikhaya gaya hai; ise kahin-kahin PSI bhi likha milta hai."
     },
     {
      "role": "fact",
-     "says": "Neeche likha hai Chlorophyll P 700. Yeh PS I ka reaction centre hai, jo lagbhag 700 nm ki roshni pakadta hai."
+     "says": "Neeche yeh Chlorophyll P 700 hai. Yeh PS I ka reaction centre hai, jo lagbhag 700 nm ki roshni pakadta hai."
     },
     {
      "role": "fact",
-     "says": "Peeli dashed teer par Light likha hai. Roshni seedhe P 700 par padti hai."
+     "says": "Dashed teer roshni ka hai, yaani Light. Roshni seedhe P 700 par padti hai."
     },
     {
      "role": "plain",
-     "says": "Roshni padte hi P 700 ka electron energy lekar uchhalta hai. Ungli rakho: gulabi teer seedhe upar e⁻ acceptor tak jaata hai."
+     "says": "Roshni padte hi P 700 ka electron energy lekar uchhalta hai. Electron ka teer seedhe upar e⁻ acceptor tak jaata hai."
     },
     {
      "role": "term",
@@ -559,15 +559,15 @@
     },
     {
      "role": "fact",
-     "says": "Ab acceptor se ek mudi hui gulabi teer neeche Electron transport system tak aati hai. Yeh carriers ki wahi kadi hai."
+     "says": "Ab acceptor se ek mudi hui teer neeche Electron transport system tak aati hai. Yeh carriers ki wahi kadi hai."
     },
     {
      "role": "ask",
-     "says": "Ab ungli aage le chalo. Is kadi ke baad gulabi teer kahan jaati hai?"
+     "says": "Ab aage chalo: is kadi ke baad yeh teer kahan jaati hai?"
     },
     {
      "role": "answer",
-     "says": "Is kadi ke baad gulabi teer wapas P 700 par hi pahunchti hai, wahin jahan se electron chala tha."
+     "says": "Is kadi ke baad yeh teer wapas P 700 par hi pahunchti hai, wahin jahan se electron chala tha."
     },
     {
      "role": "term",
@@ -579,7 +579,7 @@
     },
     {
      "role": "fact",
-     "says": "Ab kadi ke paas ek kaali mudi teer dekho: ADP + Pi se ATP. Yaani is chakkar ke saath ATP banta hai."
+     "says": "Ab kadi ke paas ek aur mudi teer dekho: ADP + Pi se ATP. Yaani is chakkar ke saath ATP banta hai."
     },
     {
      "role": "term",

@@ -1,12 +1,12 @@
 {
  "what": "The golden benchmark for a whole heading written by BIE's writer: 11.7.2 The Calvin Cycle (Chapter 11, Photosynthesis in Higher Plants), all thirteen points, with the facts each line teaches.",
- "verdict": "Navin, 27 November 2026: \"Bilkul c3 hi meri choice thi ... uske teacher ka bolne ka tarika\"; \"C3 is our golden benchmark after rectifying recap ke sath yaad rakhein ant mein shuru ka sawal aur khula chhodo\"; on the fixed heading: \"Haan, pakka karo\".",
+ "verdict": "Navin, 27 November 2026: \"Bilkul c3 hi meri choice thi ... uske teacher ka bolne ka tarika\"; \"C3 is our golden benchmark after rectifying recap ke sath yaad rakhein ant mein shuru ka sawal aur khula chhodo\"; on the fixed heading: \"Haan, pakka karo\". 4 December 2026 (rule S-10, BIE's own figure): \"Sirf figure wali lines badlo, baaki lock rahe\"; on the result: \"Sab ke liye sahi h\". Seven figure lines now walk BIE's own figure; every other line is as he passed it.",
  "made_by": "BIE output: job c3 by the taught chat's copy on the VM, its start and end fixed by the same copy in job c6 from Navin's verdict. Learn the way from it (the puzzle, one running picture that carries the count, \"ruko, pehle khud socho\" at the real turn, every why); never copy its words, pictures or examples, and never open it while 11.7.2 of this book is written.",
  "withheld_for": {
   "source_sha256": "e2dbdb1ec7793daa87101e8264dfe039f7d277ad6153b904ec078d65ed1adbc8",
   "section": "11.7.2"
  },
- "kept_in": "tests/fixtures/passed_outputs/scripts/photosynthesis-11.7.2-c3.json.gz (with the chapter map it was checked against)",
+ "kept_in": "tests/fixtures/passed_outputs/scripts/photosynthesis-11.7.2-fx2.json.gz (with the chapter map it was checked against; the c3 fixture keeps the version of 27 November)",
  "chapter": "11. Photosynthesis in Higher Plants",
  "section": "11.7.2",
  "title": "The Calvin Cycle",
@@ -902,19 +902,19 @@
    "lines": [
     {
      "role": "link",
-     "says": "Ab Figure 11.8 dekho; isme yahi poora chakkar ek gol raaste ki tarah bana hai."
+     "says": "Chalo, ab is figure mein ek-ek hissa par chalte hue samajhte hain; isme yahi poora chakkar ek gol raaste ki tarah bana hai."
     },
     {
      "role": "fact",
-     "says": "Upar dekho, likha hai Atmosphere, yaani hawa; wahan se teer isliye aata hai, kyunki CO₂ hawa se hi patti mein aata hai."
+     "says": "Upar dekho, yeh Atmosphere hai, yaani hawa; wahan se teer isliye aata hai, kyunki CO₂ hawa se hi patti mein aata hai."
     },
     {
      "role": "fact",
-     "says": "Us teer par likha hai CO₂ + H₂O, jo pehle dabbe, 1 Carboxylation, mein jaate hain."
+     "says": "Yeh teer CO₂ + H₂O ko pehle dabbe, 1 Carboxylation, mein le jaata hai."
     },
     {
      "role": "fact",
-     "says": "Upar ke dabbe mein likha hai Ribulose-1,5-bisphosphate; yeh RuBP ka poora naam hai."
+     "says": "Upar ka dabba Ribulose-1,5-bisphosphate hai; yeh RuBP ka poora naam hai."
     },
     {
      "role": "why",
@@ -926,11 +926,11 @@
     },
     {
      "role": "fact",
-     "says": "Ab ungli aage le chalo: dabba hai 2 Reduction, aur isme andar aate teer par likha hai ATP + NADPH."
+     "says": "Ab aage chalo: doosra padaav hai 2 Reduction, aur isme ATP + NADPH andar aate hain."
     },
     {
      "role": "fact",
-     "says": "Bahar jaate teer par likha hai ADP + Pᵢ + NADP⁺; kharch hone ke baad ATP aur NADPH ke yahi bache roop hain."
+     "says": "Bahar jaata teer ADP + Pᵢ + NADP⁺ ka hai; kharch hone ke baad ATP aur NADPH ke yahi bache roop hain."
     },
     {
      "role": "fact",
@@ -950,7 +950,7 @@
     },
     {
      "role": "plain",
-     "says": "Figure ke neeche likha hai ki reduction mein carbohydrate, photochemically made ATP aur NADPH ke kharche par banta hai."
+     "says": "Is figure ki sabse zaroori baat yeh hai ki reduction mein carbohydrate, photochemically made ATP aur NADPH ke kharche par banta hai."
     },
     {
      "role": "plain",
