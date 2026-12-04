@@ -1127,6 +1127,17 @@ class BieOwnFigureS10(unittest.TestCase):
         self.assertIn("printed label", found[2][2])
         self.assertIn("finger on the book", found[4][2])
 
+    def test_a_printed_word_read_out_in_a_figure_walk(self):
+        # job fx1 (4 December 2026): the writer named the lines BIE's first check missed ("rekha par likha hai ...")
+        lines = ("Inke chaaron taraf ki jagah par likha hai Stroma.", "Ek kone mein dono lines ke naam likhe hain.")
+        found = studio_script.book_figure_lines({"points": [point("p1", "figure", ["i1"], lines)]})
+        self.assertEqual([why for _, _, why, _ in found], [["printed label"], ["printed label"]])
+        plain = ("Neeche likha chhota 2 batata hai ki oxygen ke do atom hain.",)
+        self.assertEqual(studio_script.book_figure_lines({"points": [point("p1", "explain", ["i1"], plain)]}), [])
+        moved = studio_script.book_figure_lines({"points": [point("p1", "explain", ["i1"],
+                                                                  ["Ab is line par ungli chalao, aur dekho."])]})
+        self.assertEqual(moved[0][2], ["finger on the book"])
+
     def test_the_books_tables_too(self):
         # Navin, 4 December 2026, on the review page: "Haan, table bhi BIE ki apni ho"
         lines = ("Ab C₃ aur C₄ ki tulna karo, aur Table 11.1 bharo.", "Table ke upar likha hai ki Columns 2 and 3 bharo.",
