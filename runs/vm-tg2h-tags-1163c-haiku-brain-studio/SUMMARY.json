@@ -1,0 +1,37 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer tagging lines with the sawaal-suchi",
+ "model": "haiku, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 14,
+   "usage": {
+    "input_tokens": 1446263,
+    "output_tokens": 140599
+   },
+   "minutes": 9.1,
+   "problems": 0,
+   "reply": "I put line 45 in the cutaway because the screen note puts the pump in its corner.\n- **Line 35** is asked by action: PQ reaches for H⁺ on the lumen side and falls back. No card.\n- **Layout** follows the screen notes' words. The \"neeche ATP synthase\" line may not match the membrane's real orientation."
+  }
+ ],
+ "film": "h11-6-3c",
+ "held": [
+  "bie/brain/namuna_tags/11.6.3c.json"
+ ],
+ "problems": [],
+ "rounds": 1,
+ "lines": 45,
+ "usage": {
+  "input_tokens": 1446263,
+  "output_tokens": 140599
+ },
+ "minutes": 9.2
+}
