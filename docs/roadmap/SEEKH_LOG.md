@@ -4154,3 +4154,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a test against one golden film measures closeness to one good film, not right and wrong; read every
   difference with the golden's frame before calling it a fault, and turn a repeated golden habit (questions asked by
   action, a flow behind a world) into a list question or a code rule, never into a note for one line.
+
+## Entry · job tg2: the second blind tag test, 11.6.3c against film A, with tg1's lessons (5 December 2026)
+
+- **Taught:** the lessons moved from one heading to the next: the writer asked its question by an action with no card,
+  named a background flow in 4 of 5 worlds unasked by any line, showed every "banta hai" line being made, and wrote
+  "dekhna" with the exact thing ("PQ + 2e⁻ + 2H⁺ = PQH₂"). Where it differed from film A it was mostly richer (a line's
+  own action where film A had only big words or a card), so a lower kriya match can mean a livelier film, not a worse one.
+- **Changed in BIE:** nothing new; this run measures PRs #317 and #318.
+- **Measured:** tg2 10.3 minutes, one round, 0 problems, ₹0. By code 33 of 45 lines (73 %) against tg1's 29 of 48 (60 %,
+  the same measure); with Claude's look 44 of 45 against 42 of 48; writer slips 1 against 3; list gaps 0 against 3.
+- **Lesson kept:** test a lesson on a heading it was not learned on, against a film made by someone else, before
+  calling it learned.
