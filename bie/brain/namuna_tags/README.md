@@ -10,3 +10,4 @@ A writer of the same heading never reads its own file (stage `tags`, `tools/vm_c
 | File | Heading | Made from | By |
 |---|---|---|---|
 | `11.6.3c.json` | 11.6.3c, chemiosmotic hypothesis: the electron's path and PQ carrying H⁺ (45 lines) | Film A, the VM Claude's film (job cf3 and its second review cf3r), passed by Navin on 4 December 2026 (10:46; repeated 5 December) | Claude, each line tagged with what that film shows; `sawaal.compare` agrees with the film on all 45 lines (trip, change, kriya family, kaam) |
+| `11.6.3a.json` | 11.6.3a, why ATP is made at a membrane: the old wrong idea, Mitchell's story, diffusion, the dam and the proton gradient (48 lines) | The golden film of 11.6.3a, Navin's golden namuna (passed 2 December 2026, 20:37 and 22:47) | Claude, each line tagged with what the golden shows; `sawaal.compare` agrees with it on all 48 lines, and its worlds name their background flow on all 10 lines that have one |

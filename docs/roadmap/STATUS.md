@@ -61,7 +61,11 @@ the golden keeps the dam's water flowing behind its lines, and no question asked
 VM film of 3 December had missed: the fan with its cross (line 32) and haze at the incense (line 31). Page "Andhi tag
 jaanch 11.6.3a" for Navin. What it taught is in the sawaal-suchi 1.2, `sawaal.check` (a line that says something is made
 here shows the making), the stage's task (four lessons) and `compare` (branch `tg1-seekh-1205`); `docs/roadmap/SEEKH_LOG.md`
-has the entry. Next in padav 2: the chhaya, then the next blind heading.
+has the entry. Navin, 20:56, "haan karo": the next blind heading is 11.6.3c (job tg2), its film A held back and the golden's
+tags as the example: `bie/brain/namuna_tags/11.6.3a.json`, the golden film's 48 lines tagged by Claude (`compare` agrees
+with the golden on all 48; its worlds name the background flow on all 10 lines that have one). `film_did` now also reads
+big moving words as a sign of a claim ("APNE AAP NAHI"), which moves tg1 from 27 to 29 lines by code (the same 42 right
+with Claude's look). Next in padav 2: tg2, then the chhaya.
 
 Also recorded here: job fx11 (5 December, 15:44, his option B for the Q cycle lines of 11.6.3: the extra science hung on
 the book's own Figure 11.7 arrow at cytochrome b₆f, said once; 9 minutes; the changed line passed both tests), and NIYAM
