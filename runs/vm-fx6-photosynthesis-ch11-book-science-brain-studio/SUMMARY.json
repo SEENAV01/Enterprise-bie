@@ -1,0 +1,367 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 15512293,
+  "output_tokens": 30379
+ },
+ "turns": 60,
+ "writer_reply": " glycolysis mein.\n- **11.6.3:** 291 sentences, 0 problems.\n  - H carrier ki line ab kehti hai ki woh hydrogen atom ke dono hisse saath dhota hai. Alag hydrogen atom banta hai, aisa ab nahi kehti.\n  - H⁺ ki ginti (8 aur 6) ab \"is model ke hisaab se\" hai, aur ek nayi line Q cycle batati hai.\n- **11.9:** 223 sentences, 0 problems. Line 9 \"CO₂ ki pehli pakad ke hisaab se\" hui. Nayi line: thoda PEPcase har paudhe mein doosre kaamon ke liye hota hai.\n- **11.10:** 191 sentences, 0 problems. Minimal value ab chalu/band wali had nahi hai. Jo factor apni zaroorat se sabse zyada kam pad raha hai wahi raftaar tay karta hai, aur usi ko badhane se raftaar badhti hai.\n- **11.10.3:** 168 sentences, 0 problems. \"Dark reactions\" ka naam parampara se pada hai, kyunki yeh seedhe roshni se nahi chalti, iska matlab andhera nahi hai.\n\n**Verdict se ek farq:** 11.6.3 mein aapne \"kitaab ke is model mein\" kaha tha. BIE ki jaanch har us line ko pakadti hai jo kitaab ka naam le, isliye maine \"is model ke hisaab se\" likha. \"Kitaab\" shabd bolna ho to sirf do lines mein ek shabd wapas aayega.\n\n**Jo nahi badla, kyunki list mein nahi tha:** in jagahon par purana arth abhi bhi hai.\n- 11.2 ke answer aur watch_out field.\n- Teen terms ke matlab: redox potential, H carrier aur minimal value.\n- 11.10 mein theek ki gayi line ke theek baad wali line (\"Kaam bas chal sake… minimal value kehte hain\"). Usmein abhi bhi chalu/band wali had ki halki jhalak hai.\n\nYeh sab YAADEIN_NEW.md mein agle review ke liye likh diya hai.",
+ "notional_usd": 3575.191411424959,
+ "guard": {
+  "11.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Samikaran ke hisaab se baaki baarah hydrogen CO₂ ke chhe oxygen ke saath judkar chhe naye paani bana dete hain.",
+    "Aur samikaran ke hisaab se CO₂ ke baaki chhe oxygen glucose mein gine jaate hain.",
+    "Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani ki oxygen O₂ ban jaati hai, aur daayi taraf ke paani ki oxygen samikaran ke hisaab se CO₂ ki ginti mein aati hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 224
+  },
+  "11.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Molecule electron kitni aasaani se deta ya leta hai, is baat ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.",
+    "Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiske electron mein jitni zyada energy, woh utna upar. Upar wale ka redox potential zyada negative hota hai. Yahi redox potential scale hai.",
+    "Isliye ise greater redox potential wala acceptor kaha jaata hai; greater yaani scale par sabse upar.",
+    "Iska redox potential sabse zyada negative hai, aur yahan electron sabse zyada energy wali haalat mein hota hai. Isliye yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 169
+  },
+  "11.6.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Cell yeh kaam do badi jagah karta hai: mitochondria mein aur chloroplast mein.",
+    "Thoda ATP cytoplasm mein bhi banta hai, glycolysis mein, jise humne chapter ki shuruaat mein dekha tha."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 91
+  },
+  "11.6.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Hydrogen atom ke do hi hisse hote hain: ek proton, yaani H⁺, aur ek electron. H carrier yeh dono hisse saath dhota hai, isliye iska naam H carrier pada.",
+    "Toh is model ke hisaab se lumen mein kul aath H⁺ badh gaye.",
+    "Asal mein Cytochrome B6f ek aur chakkar chalata hai, jise Q cycle kehte hain; usse lumen mein isse bhi zyada H⁺ pahunchte hain. Exam ke liye yahi model wala hisaab yaad rakho.",
+    "Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar PQ ne uthaye, aur do NADPH ne liye. Q cycle ke saath asal mein yahan se bhi zyada H⁺ jaate hain."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 244
+  },
+  "11.9": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Nauvi line PEPcase ki maujoodgi poochhti hai, CO₂ ki pehli pakad ke hisaab se: aap C₃ ke liye No likhoge, aur C₄ ke liye Yes.",
+    "Thoda PEPcase toh har paudhe mein doosre kaamon ke liye hota hai, par C₃ mein CO₂ ki pehli pakad woh nahi karta."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 213
+  },
+  "11.10": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Ab minimal value samjho. Har factor ki apni ek zaroorat hoti hai; kisi factor ki maatra us zaroorat se jitni kam, kaam utna dheema.",
+    "Jo factor apni zaroorat ke hisaab se sabse kam pad raha hai, yaani jiski kami sabse zyada chubh rahi ho, wahi raftaar tay karta hai. Usi ko badhane se raftaar badhti hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 133
+  },
+  "11.10.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Aur ek purani baat bhi yaad rakho: inka naam dark reactions bas parampara se pada, kyunki yeh seedhe roshni se nahi chalti; iska matlab andhera nahi."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 142
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.2",
+  "11.6",
+  "11.6.2",
+  "11.6.3",
+  "11.9",
+  "11.10",
+  "11.10.3"
+ ],
+ "problems": {
+  "11.6.2": [
+   "facts f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45 are used by no point: teach each fact (list it in a point's uses)"
+  ]
+ },
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3479,
+  "words": 62729,
+  "minutes": 483,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1236,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 254
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.2": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Baaki baarah hydrogen CO₂ ke chhe oxygen ke saath judkar chh…\": Kitaab ka samikaran (6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂) yeh dikhane ke liye hai ki nikalne wali O₂ paani se aati hai (kitaab: 'proved using radio isotope techniques'). Atomon ka yeh bantwaara samikaran ka hisaab-kitaab hai, har atom ka pakka raasta nahi (cell mein oxygen paani ke saath adla-badli bhi karti hai). 'Samikaran ke hisaab se' jaisa chhota jod do. (2) \"Aur CO₂ ke baaki chhe oxygen glucose mein chale jaate hain.…\": Upar wali baat: 'samikaran ke hisaab se' CO₂ ke baaki chhe oxygen glucose mein gine jaate hain. (3) \"Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani…\": O₂ paani se aati hai, yeh pakka hai, rakho. Daayi taraf ke paani ki oxygen ko CO₂ se jodna samikaran ka hisaab hai; isi tarah kaho, chhota.",
+  "11.6": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Electron ki energy ki is oonchai ke maap ko redox potential …\": Kitaab ka figure 11.5 (Z scheme) carriers ko 'redox potential scale' par rakhta hai: electron PS II se 'uphill' acceptor tak, phir 'downhill' chain mein. Figure ka matlab: jo upar hai, uske electron mein zyada energy hai. Vigyan: scale par upar wale ka redox potential zyada negative hota hai (electron dene ki taaqat zyada). Is line mein redox potential ko figure ke is matlab se jodo: woh maap jo batata hai ki molecule electron kitni aasaani se deta ya leta hai. (2) \"Ab saare molecules ko is maap ke hisaab se upar-neeche ek li…\": Figure mein upar wahi hai jiske electron mein zyada energy hai, yaani jiska redox potential zyada negative hai. 'Jiska redox potential jitna zyada, woh utna upar' ulta hai; ise figure ke hisaab se sahi karo. (3) \"Isliye ise greater redox potential wala acceptor kaha jaata …\": Kitaab ka shabd 'greater redox potential' wala acceptor rakho (exam ke liye). Uska matlab figure ke hisaab se samjhao: yeh acceptor graph mein sabse upar hai, yahan electron sabse zyada energy par hai, aur iska potential sabse zyada negative hai, isliye yeh electron aage dene ko taiyaar rehta hai. 'Greater' ko 'zyada positive' mat banao.",
+  "11.6.2": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Cell yeh kaam do jagah karta hai: mitochondria mein aur chlo…\": Kitaab: 'ATP is synthesised by cells (in mitochondria and chloroplasts)'. Yeh do badi jagah rakho; saath mein sahi karo ki thoda ATP cytoplasm mein bhi banta hai (glycolysis, jo opening mein aa chuka hai). (Locked heading; Navin ka faisla: jo baat kitaab ke context aur vigyan dono mein sahi ho.)",
+  "11.6.3": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain…\": Kitaab PQ ko 'H carrier' kehti hai, jo stroma se proton uthata hai aur electron ke saath le jaata hai; yeh naam rakho. Par carrier ke andar aazaad hydrogen atom nahi banta; PQ do electron aur do H⁺ lekar PQH₂ ban jaata hai. Isi tarah kaho, chhota. (2) \"Toh lumen mein kul aath H⁺ badh gaye.…\": Yeh ginti kitaab ke figure 11.8 aur list (b) ke model se hai (har electron ke saath PQ ek proton le jaata hai); 'kitaab ke is model mein' aath. Asal mein cytochrome b₆f ka ek aur chakkar (Q cycle) isse zyada H⁺ lumen mein bhejta hai. Yeh ek chhoti line mein jodo; exam ke liye kitaab ka model hi rahe. (3) \"Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NA…\": Upar wali baat: 'is model mein' stroma se chhe H⁺ kam hue; asal mein Q cycle ke saath zyada. Chhota.",
+  "11.9": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Nauvi line PEPcase ki maujoodgi poochhti hai: aap C₃ ke liye…\": Kitaab ki table ka sawaal 'Does the plant have PEP Case?' (Yes/No/Not always) C₃ aur C₄ ki CO₂ ki pehli pakad ke sandarbh mein hai; isliye C₃ ke liye No, C₄ ke liye Yes likhte hain. Saath mein sahi karo: thoda PEPcase har paudhe mein doosre kaamon ke liye hota hai, par C₃ mein CO₂ ki pehli pakad woh nahi karta.",
+  "11.10": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Ab minimal value samjho. Har factor ki ek kam se kam zaroora…\": Kitaab (Blackman): rate us factor se tay hota hai jo 'nearest to its minimal value' hai, aur jiski maatra badalne par process seedhe badalti hai. 'Kam se kam zaroorat jiske neeche kaam chal hi nahi sakta' ko on/off had mat banao; minimal value ko 'zaroorat ke hisaab se sabse kam pad raha factor' ki tarah samjhao. (2) \"Jo factor apni is had ke sabse kareeb hai, wahi raftaar tay …\": Upar wali baat ke saath: jo factor apni zaroorat ke hisaab se sabse kam pad raha hai, wahi raftaar tay karta hai, aur usi ko badhane se raftaar badhti hai.",
+  "11.10.3": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Aur ek purani baat bhi yaad rakho: dark reactions ka naam an…\": Kitaab: inhe 'by convention' dark reactions kehte hain, kyunki yeh seedhe roshni se nahi chalti, par roshni ki banayi ATP aur NADPH par nirbhar hain; iska matlab yeh nahi ki yeh andhere mein chalti hain (kitaab: 'misnomer'). 'Naam andhere se nahi pada' galat hai; naam isi parampara se pada. Isi tarah kaho."
+ },
+ "verdict_changes": {
+  "11.2": {
+   "points_changed": [
+    {
+     "id": "11.2-k13",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Baaki baarah hydrogen CO₂ ke chhe oxygen ke saath judkar chhe naye paani bana dete hain.",
+      "Aur CO₂ ke baaki chhe oxygen glucose mein chale jaate hain.",
+      "Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani ki oxygen O₂ ban jaati hai, aur daayi taraf ke paani ki oxygen CO₂ se aati hai."
+     ],
+     "lines_added": [
+      "Samikaran ke hisaab se baaki baarah hydrogen CO₂ ke chhe oxygen ke saath judkar chhe naye paani bana dete hain.",
+      "Aur samikaran ke hisaab se CO₂ ke baaki chhe oxygen glucose mein gine jaate hain.",
+      "Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani ki oxygen O₂ ban jaati hai, aur daayi taraf ke paani ki oxygen samikaran ke hisaab se CO₂ ki ginti mein aati hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.6": {
+   "points_changed": [
+    {
+     "id": "11.6-k4",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Electron ki energy ki is oonchai ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.",
+      "Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiska redox potential jitna zyada, woh utna upar. Yahi redox potential scale hai."
+     ],
+     "lines_added": [
+      "Molecule electron kitni aasaani se deta ya leta hai, is baat ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.",
+      "Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiske electron mein jitni zyada energy, woh utna upar. Upar wale ka redox potential zyada negative hota hai. Yahi redox potential scale hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.6-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Isliye ise greater redox potential wala acceptor kaha jaata hai. Yahan electron sabse zyada energy wali haalat mein hota hai, aur yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai."
+     ],
+     "lines_added": [
+      "Isliye ise greater redox potential wala acceptor kaha jaata hai; greater yaani scale par sabse upar.",
+      "Iska redox potential sabse zyada negative hai, aur yahan electron sabse zyada energy wali haalat mein hota hai. Isliye yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.6.2": {
+   "points_changed": [
+    {
+     "id": "11.6.2-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Cell yeh kaam do jagah karta hai: mitochondria mein aur chloroplast mein."
+     ],
+     "lines_added": [
+      "Cell yeh kaam do badi jagah karta hai: mitochondria mein aur chloroplast mein.",
+      "Thoda ATP cytoplasm mein bhi banta hai, glycolysis mein, jise humne chapter ki shuruaat mein dekha tha."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 6,
+   "fields_changed": []
+  },
+  "11.6.3": {
+   "points_changed": [
+    {
+     "id": "11.6.3-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain, isliye iska naam H carrier pada."
+     ],
+     "lines_added": [
+      "Hydrogen atom ke do hi hisse hote hain: ek proton, yaani H⁺, aur ek electron. H carrier yeh dono hisse saath dhota hai, isliye iska naam H carrier pada."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.6.3-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Toh lumen mein kul aath H⁺ badh gaye.",
+      "Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NADPH ne liye."
+     ],
+     "lines_added": [
+      "Toh is model ke hisaab se lumen mein kul aath H⁺ badh gaye.",
+      "Asal mein Cytochrome B6f ek aur chakkar chalata hai, jise Q cycle kehte hain; usse lumen mein isse bhi zyada H⁺ pahunchte hain. Exam ke liye yahi model wala hisaab yaad rakho.",
+      "Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar PQ ne uthaye, aur do NADPH ne liye. Q cycle ke saath asal mein yahan se bhi zyada H⁺ jaate hain."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 17,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.9": {
+   "points_changed": [
+    {
+     "id": "11.9-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Nauvi line PEPcase ki maujoodgi poochhti hai: aap C₃ ke liye No likhoge, aur C₄ ke liye Yes."
+     ],
+     "lines_added": [
+      "Nauvi line PEPcase ki maujoodgi poochhti hai, CO₂ ki pehli pakad ke hisaab se: aap C₃ ke liye No likhoge, aur C₄ ke liye Yes.",
+      "Thoda PEPcase toh har paudhe mein doosre kaamon ke liye hota hai, par C₃ mein CO₂ ki pehli pakad woh nahi karta."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.10": {
+   "points_changed": [
+    {
+     "id": "11.10-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab minimal value samjho. Har factor ki ek kam se kam zaroorat hoti hai, jiske neeche kaam chal hi nahi sakta.",
+      "Jo factor apni is had ke sabse kareeb hai, wahi raftaar tay karta hai. Yaani jiski kami sabse zyada chubh rahi ho."
+     ],
+     "lines_added": [
+      "Ab minimal value samjho. Har factor ki apni ek zaroorat hoti hai; kisi factor ki maatra us zaroorat se jitni kam, kaam utna dheema.",
+      "Jo factor apni zaroorat ke hisaab se sabse kam pad raha hai, yaani jiski kami sabse zyada chubh rahi ho, wahi raftaar tay karta hai. Usi ko badhane se raftaar badhti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 8,
+   "fields_changed": []
+  },
+  "11.10.3": {
+   "points_changed": [
+    {
+     "id": "11.10.3-k4",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aur ek purani baat bhi yaad rakho: dark reactions ka naam andhere se nahi pada."
+     ],
+     "lines_added": [
+      "Aur ek purani baat bhi yaad rakho: inka naam dark reactions bas parampara se pada, kyunki yeh seedhe roshni se nahi chalti; iska matlab andhera nahi."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 6.9
+}
