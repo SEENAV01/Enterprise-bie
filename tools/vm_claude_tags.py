@@ -76,14 +76,16 @@ def held(film_id: str) -> list:
     return paths
 
 
-def command(task: str, work: Path, *, binary: str, env: dict, session: str = "", hold=()) -> list:
+def command(task: str, work: Path, *, binary: str, env: dict, session: str = "", hold=(), model: str = "",
+            effort: str = "") -> list:
     """The Claude Code call: read the repository and the work folder, write and edit only in the work folder, no command;
-    the machine's secrets and the held paths refused."""
+    the machine's secrets and the held paths refused. ``model`` and ``effort`` default to the script writer's."""
     import vm_claude
     refused = vm_claude.refused(env)
     for path in hold:
         refused += [f"Read(/{path}/**)", f"Read(/{path})"]
-    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", vm_claude.EFFORT, "--output-format", "json",
+    cmd = [binary, "-p", task, "--model", model or vm_claude.MODEL, "--effort", effort or vm_claude.EFFORT,
+           "--output-format", "json",
            "--permission-mode", "dontAsk", "--add-dir", str(work),
            "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
            f"Edit(/{work}/**)", "--disallowedTools", *refused]
@@ -124,8 +126,10 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     started = time.time()
+    model = getattr(args, "writer_model", "") or vm_claude.MODEL
+    effort = getattr(args, "effort", "") or vm_claude.EFFORT
     summary = {"schema": "bie.studio-run/1", "section": "studio", "stage": "tags", "status": "failed", "maker": MAKER,
-               "model": f"{vm_claude.MODEL}, effort {vm_claude.EFFORT}", "cost": {"total_inr": 0.0}, "error": None,
+               "model": f"{model}, effort {effort}", "cost": {"total_inr": 0.0}, "error": None,
                "steps": [], "film": args.videos}
     work = out / "work"
     usage = {"input_tokens": 0, "output_tokens": 0}
@@ -158,7 +162,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         for round_no in range(MAX_ROUNDS + 1):
             task = TASK.format(**fill) if round_no == 0 else AGAIN.format(work=work, problems="\n".join(
                 f"- {p}" for p in problems[:80]))
-            cmd = command(task, work, binary=binary, env=env, session=session, hold=hold)
+            cmd = command(task, work, binary=binary, env=env, session=session, hold=hold, model=model, effort=effort)
             step_started = time.time()
             try:
                 result = vm_claude.call_writer(cmd, env, run)

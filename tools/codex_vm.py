@@ -71,6 +71,10 @@ STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
 # BIE_HOME/private/voice/<job id>/ and only numbers (seconds, characters, durations.json) are published.
 REFERENCES = ("default", "navin")
+# stage tags may name the writer's model and effort (Navin, 6 December 2026, 01:33: "sasti jaanch kar lete hai tg2 ko
+# halke model par dobara chala kar"): a Claude Code alias and an effort level, nothing else
+WRITER_MODELS = ("opus", "sonnet", "haiku")
+EFFORTS = ("low", "medium", "high", "xhigh", "max")
 FRESH_ENV = "BIE_VM_FRESH"         # set on the one re-run of a poll after the checkout moved to a newer main
 MAKERS = ("codex", "google", "openai", "claude")
 # "claude" (Navin, 26 November 2026: "tumhe hi script writing ke kaam mein baitha deta hun vm ke raaste se"): the chapter
@@ -118,7 +122,7 @@ def validate(job: dict) -> dict:
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "keep",
                "keep_from",
-               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4"}
+               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "writer_model", "effort"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -229,6 +233,12 @@ def validate(job: dict) -> dict:
     # pictures drawn by Codex (Navin, 2 December 2026, 22:47: "yess for the claude film step")
     if out["section"] == "studio" and out.get("stage") == "tags" and (out["maker"] != "claude" or not out.get("videos")):
         raise JobError("studio tags: maker claude and one heading in videos (for example h11-6-3a)")
+    if ("writer_model" in out or "effort" in out) and not (out["section"] == "studio" and out.get("stage") == "tags"):
+        raise JobError("writer_model and effort: only for studio tags")
+    if "writer_model" in out and out["writer_model"] not in WRITER_MODELS:
+        raise JobError("writer_model: one of " + ", ".join(WRITER_MODELS))
+    if "effort" in out and out["effort"] not in EFFORTS:
+        raise JobError("effort: one of " + ", ".join(EFFORTS))
     if out["section"] == "studio" and out.get("stage") == "film":
         if out["maker"] not in FILM_MAKERS:
             raise JobError("studio film: maker claude or codex (the same stage, skill and checks; Navin, 3 December 2026)")
@@ -282,6 +292,10 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
             cmd.append("--fresh")
         if job.get("mp4") is True and job.get("stage") == "film":    # the film recorded as an MP4 too (asked for)
             cmd.append("--mp4")
+        if job.get("stage") == "tags":       # the tag writer's model and effort, when the job names them
+            for name in ("writer_model", "effort"):
+                if job.get(name):
+                    cmd += ["--" + name.replace("_", "-"), str(job[name])]
         for name in ("url", "sha256", "tokens", "verdict", "keep", "keep_from", "per_window"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
