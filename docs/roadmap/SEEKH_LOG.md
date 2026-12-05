@@ -4111,3 +4111,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** before reading a test's score as the script's quality, look whether the test's misses are in the
   script; a pointer that code can check (the missing words in the lines the student read) saves a reviewer's time.
 
+## Entry · jobs fx4-fx10, rv2 and rv3: chapter 11 fixed on Navin's two tests, then passed (5 December 2026)
+
+- **Taught:** a claim fixed in one line usually lives on in other lines (most of rv2's 16 real points were "saari
+  energy", "gine-chune", "har pal ek hi factor" or "(CH₂O)ₙ chhe baar juda" left elsewhere); a reviewer that sees one
+  heading misjudges a line another heading completes, and can be wrong on facts (rv3 on Hatch and Slack); a true fact
+  added by a fix can turn a teacher's line into a note (the CO₂ line with NOAA, 424.68 ppm and a ppm definition); a
+  book's word must never be explained into a new meaning ("greater redox potential yaani scale par sabse upar"); a
+  figure that changes every year (atmospheric CO₂) needs today's value beside the book's, and no reviewer caught it.
+- **Changed in BIE:** rules S-13 (two tests for every changed line), S-14 (book word plus science, fitted to the figure)
+  and S-15 (the blind reviewer off unless Navin asks) in NIYAM and the writer's references; the benchmarks of 11.6.2 and
+  11.7.2 and the passed fixture `photosynthesis-11.7.2-fx10`. No code change yet: the sibling-line check ran as a trial
+  script.
+- **Measured:** seven line jobs, 115 named lines, 93.4 minutes on the VM (reviews 23.7 more), ₹0; the guard put nothing back. Real errors
+  per round 52 → 16 → 9. Claude's check: 100 of 102 changes passed on the first job, 2 were fixed in the next. Voice, fx3
+  against the final script: 3,370 of 3,483 lines word for word (97 %); "ruko, pehle khud socho" 23 and 23; questions 284 and 284; "yaad rakhein" 74 and 75; 17.8 and 18.0 words a line; every misaal and the order kept. Trial sibling check on fx3 → fx4: 7 of 13 known leftovers among 39 candidates,
+  and 2 lines that both reviewers and Claude had missed.
+- **Missed and fixed:** fx8's report said 11.7.2-k3 had 26 lines (BIE allows 24); Claude read a truncated print of the
+  report and missed it; the passed-output test caught it before merge, and fx10 joined the lines back. Read every
+  problem a run reports in full before calling it clean.
+- **Lesson kept:** before a fix job goes out, search the whole script for every claim it fixes; read a reviewer's point
+  with its neighbours, the book item and a source before taking it; measure the voice (questions, "ruko", "yaad
+  rakhein", words a line) before and after; stop the reviewer when the owner says.

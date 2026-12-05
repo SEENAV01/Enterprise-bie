@@ -216,3 +216,77 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   ek-ek hissa par chalte hue samajhte hain". A word opened for S-11: "S yaani Svedberg unit ... bacteria ke ribosomes
   bhi 70S".
 
+
+## 2026-12-04 · Chapter 11 (fx3) read by the blind reviewer and the AI student (jobs rv1, st1)
+
+- A reviewer from another provider (Codex), given each heading's book items and lines, flagged 82 of 3,473 lines; after
+  Claude's check 21 are plain errors that Navin's passed script still had, for example: pH 8 called "kam khatta" (it is
+  basic), "PS I ko electron seedhe PS II se milta hai" (through the carriers), "roshni stroma tak bheji nahi ja sakti"
+  (the real reason: the sugar enzymes need chemical energy), "Hydrogen paani se electron bankar NADPH ke raaste aaya"
+  (electrons and H⁺), "ATP do jagah banta hai" (the cytoplasm too), "RuBisCO sugar banata hai" (it fixes CO₂).
+- Where errors sit: in "why" lines (a third of the errors and loose lines, against 8 % of all lines) and in the
+  answers to the teacher's own questions. A writer should check a "kyunki" line and an answer line twice: the cause must
+  be the true cause, not a neat-sounding one.
+- Loose words ("sirf", "kabhi nahi", "har", "seedhe") are a weak sign alone, but 42 lines were wrong only because of one.
+  Say "khaas taur par", "zyadatar", "is model mein" where the book's own examples or settled science allow exceptions.
+- Book against science (Navin's verdict pending): when a book word clashes with settled science (11.6's "greater redox
+  potential"), say the book's word as a name for the exam and teach the science; never explain the word into a wrong
+  meaning.
+- The AI student scored 131 of 177; nearly all its "partly" answers had the missing part in the script. Its score is not
+  the script's score until the gaps are checked against the lines (BIE now does this in code).
+
+## 2026-12-05 · The review's own classes checked again, and Navin's test for every fix (07:39-08:30)
+
+- Navin: "kya yeh jaanch ho chuki hai ki tum sahi ho". Two reviewers agreeing (Codex flagged, Claude confirmed) was not
+  proof. Checked again with the neighbouring lines, the book items and sources: 10 plain errors (not 21), 42 loose or
+  incomplete lines, 9 lines need no change, 1 follows the book (11.6.2's "ATP in mitochondria and chloroplasts" is the
+  book's own parenthesis), and 1 was ours: "osmotic yaani membrane ke aar-paar jaana" is Peter Mitchell's own meaning of
+  "osmotic" (group translocation across the membrane, Nobel lecture). "RuBisCO sugar banata hai" is loose, not an error.
+- Learned: read a flagged line with the lines around it and the script's own definitions (11.5 defines "uchhalna" as an
+  electron going up to a higher level, which makes "antenna mein electron nahi uchhlega" wrong); check a word's history
+  before calling it wrong; where no source is found, soften the line instead of calling it an error.
+- His test for every fix and every changed line, in his words: "kitab ke context mein kya wo baat sahi hai, dusra kya wo
+  factually sahi baat hai ya nahi kya scientifically sahi baat hai, aur yhi cheej badli huyi lines ke liye hai". For the
+  locked 11.7.2 error: "jo baat kitab ke context aur scientifically factually sahi baat hai wo chuno". Job fx4 applies
+  the 52 lines with this test; every changed line is checked again on both counts.
+
+## 2026-12-05 · Chapter 11 fixed in four line jobs (fx4-fx7), the second blind review (rv2), and Navin's verdict on book against science (08:20-10:00)
+
+- fx4 (52 named lines), fx5 (31), fx6 (14) and fx7 (4) changed only the lines they named; BIE's guard put nothing back.
+  Claude checked every changed line on Navin's two tests: all passed except two of fx4's, which fx5 then fixed (11.4's
+  green light, where carotenoids absorb only to about 520 nm and chlorophyll itself takes the rest weakly; 11.8's
+  circular "why", RuBisCO is in the bundle sheath because the Calvin cycle runs there and the other way round).
+- The blind reviewer again (rv2, 12 minutes, ₹0) raised 60 points: 16 held, 25 were old points already judged, 14 were
+  too fine, read out of context, or the book's own words. Most of the 16 were a claim fixed in one line and left in
+  another ("saari energy", "gine-chune bundle sheath cells", "har pal ek hi factor", "(CH₂O)ₙ = chhe baar juda").
+  Claude's own trial code then found four more the reviewer and Claude had both missed. Learned: when a claim is fixed,
+  search the whole script for the same claim before the job goes out; this is code work, not a reviewer's.
+- A dated figure no reviewer caught: "aaj ki hawa mein CO₂ 300 se 400". NOAA: 424.68 ppm in August 2026 (about 0.042 %).
+  Give the book's number for the exam and today's number with its date and source.
+- Navin asked whether the reviewer judges a line alone: it reads a whole heading and that heading's book items, never
+  other headings or Claude's review, and it does sometimes judge a line that its neighbours complete. So no reviewer
+  point is applied without checking the lines around it, the book item it cites and a source.
+- Book against science, his card (09:35): "Option 1 par kitab ki lines ke context mein aur figure jo samjhana chah rahi
+  hai us context mein fit baithakar". Keep the book's word or exam answer and add the right science, fitted to what the
+  book's figure shows. For example, 11.6: "greater redox potential wala acceptor; greater yaani scale par sabse upar.
+  Iska redox potential sabse zyada negative hai"; 11.6.3: "is model ke hisaab se aath H⁺ ... asal mein Q cycle se zyada;
+  exam ke liye model wala hisaab"; 11.9: "C₃ ke liye No, CO₂ ki pehli pakad ke hisaab se; thoda PEPcase har paudhe mein".
+
+## 2026-12-05 · The teaching voice before everything; the blind reviewer turned off (10:15-10:40)
+
+- Navin (10:15): "tumhara padhane ka dhanga tareeka nhi badlna hai kahi script se uski aatma hi chali jaaye". Measured
+  fx3 (his passed script) against fx8: 97 % of lines word for word; "ruko, pehle khud socho" 23 and 23, questions 284 and
+  284, "yaad rakhein" 74 and 75, 17.8 and 18.0 words a line; every misaal and the order kept. The risk sat in a few
+  fixed lines that grew into notes (the CO₂ line with NOAA, 424.68 ppm and a definition of ppm). Learned: a fix that
+  adds a true fact can still sound like a textbook; say it the way the teacher would ("aaj yeh lagbhag 0.042 percent
+  hai") and keep the line short.
+- Navin (10:22): "yeh andha reviewer hatao yaar mai passed huye script ke andaj se samjhota nhi kar sakta badi mushkil se
+  wo andaj seekhaya hai jisse mushkil se mushkil baat bhi asani se samjh aa jaati hai ... jab jis chapter par mai
+  bolunga aage tab ise le aayenge jaise physics ka kaam kiya ya chemistry ka ... aur phir hata denge". NIYAM S-15: no
+  blind reviewer after fx8 unless he asks, for that chapter only. Real errors per round had fallen 52 → 16 → 9.
+- fx8 (9 lines from rv3) passed both of his tests. Its biggest lessons: never explain a book's word into a new meaning
+  ("greater yaani scale par sabse upar" was wrong; say the book's name, then what the figure shows and what science
+  says); "bond energy" is the energy to break a bond, so never say energy is stored in bonds and released by breaking
+  them; "organic yaani carbon wala" would make CO₂ organic.
+- Navin (10:02) on film A: the VM Claude's film A of 11.6.3c is passed; Claude had said otherwise without reading the
+  record. Now first in `scene-planner/film-verdicts.md` and in NIYAM section 4.
