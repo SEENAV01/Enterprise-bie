@@ -1,0 +1,177 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 3899390,
+  "output_tokens": 11923
+ },
+ "turns": 18,
+ "writer_reply": "- 11.5: 196 sentences, 0 problems left. Two lines changed: \"saari energy\" is now \"zyadatar energy\".\n- 11.6: 213 sentences, 0 problems left. One line changed: the recap now says \"zyadatar energy\".\n- 11.9: 223 sentences, 0 problems left. One line changed: \"Gine-chune\" is gone, and the answer now opens with the question's words: \"Sirf bundle sheath cells ke bharose, aur 2 ATP zyada dekar bhi, itni tez badhat isliye hoti hai, kyunki …\".\n\nNo other line was touched. The 11.9 answer line is now about 30 words, longer than before, because it repeats the question.\n\nIn 11.5, two unspoken record fields still say \"saari energy\": the `answer` of point 11.5-k4 and the heading's `misaal`. The job allowed only the listed lines plus facts, uses and screen, so I left them; a later job can align them. This and what I learned are in `YAADEIN_NEW.md`.",
+ "notional_usd": 3572.023611824959,
+ "guard": {
+  "11.5": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Chamakta bindu woh ek khaas chlorophyll a molecule hai, jahan zyadatar energy aakar milti hai.",
+    "Yahi hamare aatishi sheeshe ka chamakta bindu hai, jahan antenna ki zyadatar energy aakar milti hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 138
+  },
+  "11.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Pichhli film mein humne dekha ki har photosystem ke sainkdon pigment milkar roshni batorte hain. Unki zyadatar energy ek hi jagah pahunchti hai: reaction centre par."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 172
+  },
+  "11.9": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Sirf bundle sheath cells ke bharose, aur 2 ATP zyada dekar bhi, itni tez badhat isliye hoti hai, kyunki un cells ka RuBisCO lagbhag kabhi O₂ par samay nahi gavaata."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 214
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.5",
+  "11.6",
+  "11.9"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3479,
+  "words": 62737,
+  "minutes": 483,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1236,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 254
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.5": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Chamakta bindu woh ek khaas chlorophyll a molecule hai, jaha…\": Isi heading ki badli line ('Woh apni zyadatar energy ek reaction centre ko dete hain') jaisa: 'saari energy' pakka hai, kuch energy garmi ya chamak ban kar nikalti hai. 'Zyadatar energy' kaho; aatishi sheeshe ki tasveer wahi rahe. (2) \"Yahi hamare aatishi sheeshe ka chamakta bindu hai, jahan ant…\": Upar wali baat: antenna ki zyadatar energy yahan aakar milti hai.",
+  "11.6": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Pichhli film mein humne dekha ki har photosystem ke sainkdon…\": Pichhli heading (11.5) ki badli lines jaisa: sainkdon pigment roshni batorte hain, aur unki zyadatar energy ek hi jagah, reaction centre par, pahunchti hai.",
+  "11.9": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Gine-chune cells ke bharose itni tez badhat isliye hoti hai,…\": Pichhli line ka sawaal ab 'gine-chune' nahi kehta (C₄ patti mein bundle sheath cells bade hain aur nas ke chaaron taraf ghera banate hain, kitaab). Jawab se bhi 'gine-chune' hatao, aur use naye sawaal se jodo: Calvin cycle sirf bundle sheath mein chalne par bhi aur 2 ATP zyada kharch karke bhi tez badhat isliye hoti hai, kyunki un cells ka RuBisCO lagbhag kabhi O₂ par samay nahi gavaata."
+ },
+ "verdict_changes": {
+  "11.5": {
+   "points_changed": [
+    {
+     "id": "11.5-k4",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Chamakta bindu woh ek khaas chlorophyll a molecule hai, jahan saari energy aakar milti hai."
+     ],
+     "lines_added": [
+      "Chamakta bindu woh ek khaas chlorophyll a molecule hai, jahan zyadatar energy aakar milti hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.5-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yahi hamare aatishi sheeshe ka chamakta bindu hai, jahan antenna ki saari energy aakar milti hai."
+     ],
+     "lines_added": [
+      "Yahi hamare aatishi sheeshe ka chamakta bindu hai, jahan antenna ki zyadatar energy aakar milti hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 7,
+   "fields_changed": []
+  },
+  "11.6": {
+   "points_changed": [
+    {
+     "id": "11.6-k1",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Pichhli film mein humne dekha ki har photosystem ke sainkdon pigment milkar roshni batorte hain. Unki saari energy ek hi jagah pahunchti hai: reaction centre par."
+     ],
+     "lines_added": [
+      "Pichhli film mein humne dekha ki har photosystem ke sainkdon pigment milkar roshni batorte hain. Unki zyadatar energy ek hi jagah pahunchti hai: reaction centre par."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": []
+  },
+  "11.9": {
+   "points_changed": [
+    {
+     "id": "11.9-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Gine-chune cells ke bharose itni tez badhat isliye hoti hai, kyunki un cells ka RuBisCO lagbhag kabhi O₂ par samay nahi gavaata."
+     ],
+     "lines_added": [
+      "Sirf bundle sheath cells ke bharose, aur 2 ATP zyada dekar bhi, itni tez badhat isliye hoti hai, kyunki un cells ka RuBisCO lagbhag kabhi O₂ par samay nahi gavaata."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 2.5
+}
