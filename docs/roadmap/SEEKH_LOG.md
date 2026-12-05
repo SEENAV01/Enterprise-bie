@@ -4166,3 +4166,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the same measure); with Claude's look 44 of 45 against 42 of 48; writer slips 1 against 3; list gaps 0 against 3.
 - **Lesson kept:** test a lesson on a heading it was not learned on, against a film made by someone else, before
   calling it learned.
+
+## Entry · jobs tg2s and tg2h: the same tag test on sonnet and haiku (6 December 2026)
+
+- **Taught:** a lighter writer can carry the sawaal-suchi: sonnet tagged 11.6.3c as well as opus did (44 of 45 right with
+  Claude's look, one slip of the same kind as opus's) in about half the time and tokens. The code measure can rank a
+  weaker writer first: haiku agreed with film A on the most lines (36 of 45), partly because it moves nothing on lines
+  where film A also moves nothing, but 27 of its 45 "dekhna" lean on labels and big words, the slide-like film Navin
+  warned of on 5 December.
+- **Changed in BIE:** PR #320, a tag job may name `writer_model` and `effort`. Next: a check that sees a "dekhna" leaning
+  on labels where the line itself does something (not built yet).
+- **Measured:** writer minutes opus 10.3, sonnet 5.7, haiku 9.2; tokens in/out 1.0 M/70 k, 0.57 M/55 k, 1.45 M/141 k; by
+  code 33, 32, 36 of 45; with Claude's look 44, 44, 41; label-leaning "dekhna" 4, 0, 27; ₹0 each; one run per model.
+- **Lesson kept:** read the notes, not only the agreement count, before ranking writers; a measure built on what moves
+  cannot see a film that only names things.

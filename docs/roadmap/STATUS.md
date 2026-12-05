@@ -75,9 +75,18 @@ asked by an action, no card; 4 of 5 worlds named their background flow; every "b
 "Andhi tag jaanch 11.6.3c" for Navin. Navin, 6 December, 01:33, after hearing that a new session with only BIE's
 material made these tags: "isse yeh bhi confirm ho jaaata hai ki agar sab kuchh sahi se ho jaaye to dimag badalne se
 dikkat nhi aati ... sasti jaanch kar lete hai tg2 ko halke model par dobara chala kar dekh lete hain". A tag job may now
-name the writer's model and effort (`writer_model`: opus, sonnet or haiku; `effort`); jobs tg2s (sonnet) and tg2h
-(haiku) tag 11.6.3c again at the same effort, to compare time and agreement with tg2's opus. Next in padav 2: the chhaya
-(Navin's expectations first).
+name the writer's model and effort (`writer_model`: opus, sonnet or haiku; `effort`; PR #320); jobs tg2s (sonnet) and
+tg2h (haiku) tagged 11.6.3c again at effort xhigh, everything else as tg2 (results
+`blindtest-results:runs/vm-tg2s-tags-1163c-brain-studio` and `…/vm-tg2h-tags-1163c-brain-studio`). All three ok in one
+round with 0 problems, ₹0. Writer minutes: opus 10.3, sonnet 5.7, haiku 9.2. Tokens (input / output): opus 1.0 M / 70 k,
+sonnet 0.57 M / 55 k, haiku 1.45 M / 141 k. Against film A by code: opus 33, sonnet 32, haiku 36 of 45 lines in full; with
+Claude's look at the lines the code marked different: opus 44 (slip: line 43), sonnet 44 (slip: line 12, H⁺ comes to PQ
+in "dekhna" with no raasta), haiku 41 (slips: lines 8, 12, 43 the same kind; line 42 counts H⁺ with no trip). The code
+measure misses haiku's weakness: 27 of its 45 "dekhna" lean on labels or big words (opus 4, sonnet 0), its notes are
+shorter (12.9 words against 17.3 and 16.3), it shows line 33's "electron carrier ko nahi, balki H carrier ko" with no
+crossed path, misses jawab (line 36) and misaal (line 41), and puts the membrane cutaway at koshika scale. One run per
+model, so luck is not ruled out. Sonnet matched opus at about half the time and tokens; the model for stage tags is
+Navin's choice (asked 6 December). Next in padav 2: the chhaya (Navin's expectations first).
 
 Also recorded here: job fx11 (5 December, 15:44, his option B for the Q cycle lines of 11.6.3: the extra science hung on
 the book's own Figure 11.7 arrow at cytochrome b₆f, said once; 9 minutes; the changed line passed both tests), and NIYAM
