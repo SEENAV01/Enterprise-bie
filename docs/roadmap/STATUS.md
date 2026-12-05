@@ -116,7 +116,7 @@ Each chapter is read fully, and one khaka per chapter holds:
 - tools and BIE status;
 - line kinds.
 
-The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306–#310 and `khaka-deep-read-9`). The cross-book summary is
+The khakas are in `docs/vision/khaka/` (PRs #303, #304, #306–#311 and `khaka-jaanch`). The cross-book summary is
 in the project doc `claude/naye-vishay.md`. Done: all 62 chapters of the four books (Physics 1–14; Chemistry 1–9; Geography Part I
 1–6 and Part II 1–14; Biology 1–19). Biology 15's PDF is missing from the downloaded set (read from its saved text only). **Incident (4 December, night):** the disk filled while a worktree was being made for a khaka PR. The next commands
 ran in the old local checkout of `main` instead, and pushed its stale staged changes (85 files, mostly deletions) to
@@ -141,6 +141,15 @@ committing. The reading has shown that BIE needs, before any script:
   about removed sections) and a sensitive-language register (outdated medical terms);
 - a dated-facts and attribution register read at build time (Geography 14: IUCN categories, CBD Parties,
   megadiverse countries, hotspots credited to IUCN instead of Myers and Conservation International).
+
+**Checked again (5 December 2026, 06:23, Navin: "dekho yeh books ncert ki hai inke mistakes niklna bahut mushkil hai to khi hum hi
+galti na kar rahe ho verify kar lena").** All 307 claims in the khakas that the book is wrong were checked again: on the page
+image wherever a symbol or number decides it (41 claims), the science recomputed or sourced. Result: 84 real errors, 118 small
+slips (stale numbers, typos), 30 dated facts, 7 where sources differ, 50 simplifications that are not errors, 14 differences too
+small to call errors, and 4 of ours (the text layer dropped "±" twice and turned "38.64" into "38..64"; the orbital-figure claim
+was wrong). Register: `docs/vision/khaka/JAANCH.md`; khakas corrected in 31 places; review page: artifact
+`FK9X2w9iMApswWsAtr1bne`. New need before any script: no symbol or number error is called a book error until the page image
+confirms it, and a claim about a figure is made only from the figure image.
 
 ## Padav 1 of design v2: the kinds of faults, and their checks (4 December 2026, branch `padav1-galti-suchi`)
 

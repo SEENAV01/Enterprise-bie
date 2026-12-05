@@ -72,7 +72,9 @@ A golden film must:
 - **Book content:** sunspots ("when the number of sunspots increase, **cooler** and wetter weather … A decrease in sunspot
   numbers is associated with **warm** and drier conditions. Yet, these findings are not statistically significant"),
   Milankovitch cycles, volcanic aerosols ("the recent Pinatoba and El Cion volcanic eruptions"), and greenhouse gases.
-- **Error:** more sunspots go with a slightly **brighter** sun (higher total solar irradiance), not a cooler earth; the
+- **A hypothesis the book itself hedges (checked 5 December 2026; not a plain error):** the book gives it as the view
+  of "some meteorologists" and says the findings are not statistically significant. Current science: more sunspots go
+  with a slightly **brighter** sun (higher total solar irradiance), not a cooler earth; the
   Maunder Minimum (very few sunspots, about 1645–1715) fell within the cold Little Ice Age. The book's direction is
   reversed, and Exercise 2(iv) ("What type of climatic conditions would prevail if the sun spots increase?") rests on it.
   The script says the solar effect is small and that more sunspots mean slightly more sunlight.
@@ -89,7 +91,7 @@ A golden film must:
   to adjust to changes in sources to sinks is **20–50 years**"; rising "about 0.5 per cent annually"; doubling CO₂ in
   models; CFCs and the ozone hole; the Kyoto Protocol (1997; in force 2005; 141 nations; 35 industrialised countries to cut
   5 % below 1990 by 2012); sea-level rise.
-- **Cross-chapter contradiction:** water vapour is the **most abundant** greenhouse gas (up to 4 %, Chapter 10) and the
+- **Loose statement:** water vapour is the **most abundant** greenhouse gas (up to 4 %, Chapter 10) and the
   largest contributor to the natural greenhouse effect; it is missing from the list, and "the largest concentration of
   GHGs … is carbon dioxide" is wrong. The script explains that water vapour responds to temperature while CO₂ drives the
   change.

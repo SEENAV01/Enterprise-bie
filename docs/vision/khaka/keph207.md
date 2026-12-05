@@ -68,7 +68,7 @@ A golden film must:
   x = 30 cm, t = 20 s = **4.96 ≈ 5 mm** ✓); the string by dimensional analysis, v = √(T/µ); Example 14.3 (**93 m/s** ✓);
   sound: v = √(B/ρ); a bar: v = √(Y/ρ); Table 14.1; Newton's formula v = √(P/ρ) and Example 14.4 (**280 m/s**, 15 %
   low ✓); Laplace's correction v = √(γP/ρ) = **331 m/s** ✓.
-- **Reasoning error:** for a solid bar, "the **lateral expansion of the bar is negligible** and we may consider it to be
+- **Loose reasoning (the result is right):** for a solid bar, "the **lateral expansion of the bar is negligible** and we may consider it to be
   only under longitudinal strain. In that case, the relevant modulus of elasticity is Young's modulus". It is the other
   way round: Young's modulus applies to a thin bar because its sides are **free** to contract and expand (only the
   stress along the bar is non-zero). If lateral expansion were prevented, the stiffer modulus B + 4G/3 would apply
@@ -101,7 +101,7 @@ A golden film must:
 - **Wrong reflected wave in the body (the Summary has it right):** Eqs. 14.35–14.36 write the reflected wave as
   "a sin (kx – ω t + π)" and "a sin (kx – ω t + 0)", which travel in the **same** direction as the incident wave. The
   Summary (point 14) writes −a sin(kx + ωt) and a sin(kx + ωt), travelling back. The script uses the Summary's form.
-- **Within-chapter contradiction:** the body says of a standing wave, "There is **no phase difference** between
+- **Loose wording (Point to Ponder 5 says it right):** the body says of a standing wave, "There is **no phase difference** between
   oscillations of different elements … The string as a whole vibrates in phase". Elements in **adjacent loops** move in
   **opposite** phase (sin kx changes sign at each node). Point to Ponder 5 states it correctly ("all particles between
   two nodes have the same phase"). The film shows neighbouring loops moving opposite ways.

@@ -95,7 +95,7 @@ A golden film must:
 ### 11.5 First law
 - **Book content:** ∆Q = ∆U + ∆W with ∆W done **by** the system; ∆U path-independent, ∆Q and ∆W path-dependent;
   W = P∆V at constant pressure; water to steam at 1 atm: ∆Q = 2256 J, ∆W = 169.2 J, ∆U = **2086.8 J** ✓.
-- **Small slip:** the line prints ∆W = 1.013 × 10⁵ × (**1671** × 10⁻⁶) = 169.2 J. With 1671 cm³ it is 169.3 J;
+- **Rounding (0.1 J; not an error):** the line prints ∆W = 1.013 × 10⁵ × (**1671** × 10⁻⁶) = 169.2 J. With 1671 cm³ it is 169.3 J;
   169.2 J comes from (1671 − 1) = 1670 cm³, which is what P(Vg − Vl) means. The expression should show 1670.
 - 1671 cm³ for 1 g of steam at 100 °C ✓ (steam tables give about 1673 cm³; an ideal gas would give 1700 cm³).
 - **Sign convention across subjects:** physics writes ∆U = ∆Q − ∆W (work by the system); Chemistry 5 writes ∆U =

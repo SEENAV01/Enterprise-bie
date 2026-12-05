@@ -60,11 +60,11 @@ A golden film must:
 - **Book content:** pressure gradients; inspiration by the diaphragm and external intercostals; expiration by relaxation;
   abdominal muscles for forced breathing; 12–16 breaths a minute; the spirometer; TV about 500 mL (6–8 L per minute),
   IRV 2500–3000 mL, ERV 1000–1100 mL, RV 1100–1200 mL; IC, EC, FRC, VC, TLC.
-- **Direction error:** "contraction of diaphragm which increases the volume of thoracic chamber in the **antero-posterior
-  axis**", and the external intercostals "causing an increase in the volume … in the **dorso-ventral axis**". In a
-  standing human, antero-posterior and dorso-ventral are the **same** (front to back) axis, so the two sentences claim
-  one axis for both muscles. The diaphragm moves down and enlarges the chest **vertically** (top to bottom); the ribs
-  and sternum lifting enlarge it front to back (and side to side). The film shows the diaphragm piston moving down.
+- **Not an error (checked 5 December 2026; an earlier claim here is withdrawn):** the book says the diaphragm enlarges
+  the chest in the "antero-posterior axis" and the external intercostals in the "dorso-ventral axis". In comparative
+  anatomy, antero-posterior runs head to tail and dorso-ventral back to belly, so both statements are right. The
+  script uses the human words: the diaphragm moves down and enlarges the chest top to bottom; the ribs and sternum
+  lifting enlarge it front to back and side to side. The film shows the diaphragm piston moving down.
 - **Recomputed:** 500 mL × 12–16 = **6–8 L per minute** ✓; FRC = ERV + RV = **2.1–2.3 L** (Exercise 2); tidal volume per
   hour = **360–480 L** (Exercise 14).
 - **Golden film:**
@@ -101,7 +101,7 @@ A golden film must:
 - **Book content:** the respiratory rhythm centre (medulla); the pneumotaxic centre (pons); a chemosensitive area
   responding to CO₂ and H⁺; receptors in the aortic arch and carotid artery "also can recognise changes in CO₂ and H⁺";
   "The role of oxygen in the regulation of respiratory rhythm is quite insignificant."
-- **Overstatement with a contradiction:** the carotid and aortic bodies are the body's **oxygen** sensors; when pO₂
+- **Simplification:** the carotid and aortic bodies are the body's **oxygen** sensors; when pO₂
   falls far enough (as at altitude), they drive breathing harder. Exercise 9 ("What happens to the respiratory process
   in a man going up a hill?") needs exactly this response. The script should say "aam halaat mein CO₂ hi mukhya hai; par
   O₂ bahut kam ho jaaye (pahaad par) to carotid bodies saans badhaati hain".

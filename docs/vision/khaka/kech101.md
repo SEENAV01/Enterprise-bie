@@ -184,11 +184,11 @@ Part 3 is the heart of all of chemistry: one balanced equation read at four scal
     - The physics book does not teach this convention; it sends ambiguous integers to scientific notation.
     - The number engine must handle a trailing point, and the reading stage must keep it.
   - **The book's own scientific-notation examples break the significant-figure rules taught on the next page:**
-    - 5.6 × 6.9 → 3.864 × 10¹⁴ (should be 3.9 × 10¹⁴);
+    - 5.6 × 6.9 → 3.864 × 10¹⁴ (the example is about scientific notation, not significant figures, so the book need not round; not an error, checked 5 December 2026);
     - 6.65 × 10⁴ + 8.95 × 10³ = 7.545 × 10⁴ (decimal-place rule: 7.54 × 10⁴);
     - 2.5 × 10⁻² − 0.48 × 10⁻² = 2.02 × 10⁻² (→ 2.0 × 10⁻²).
     A golden film either shows only the exponent rule and says "kitne ank rakhne hain, woh agle hisse mein", or rounds and says why. It never shows 3.864 as a final answer.
-  - "38..64" is a book typo. "+1 in the last digit" should be ±1.
+  - (Withdrawn on 5 December 2026: the page image shows "38.64" and "±1"; "38..64" and "+1" were text-layer losses, not book typos.)
   - Counted numbers (2 balls) are exact.
 
 ### 1.5 Laws of chemical combination

@@ -259,7 +259,7 @@ For every phylum the golden film uses the same **phylum card**:
   - Examples: *Balanoglossus*, *Saccoglossus*.
 - **Signature animation:** the acorn worm's three parts; a burrow in sand; the stomochord shown against a true notochord (where it sits, why it is "similar but not the same").
 - **Line kind:** **reclassification story** (NEW: "pehle chordate maana, ab nahi", with the reason).
-- **Book contradiction:** **Table 4.1 says non-chordates have no gill slits, but hemichordates (classed as non-chordates) breathe through gills, through pharyngeal gill slits** (extra knowledge, sourced). The table's row is an over-generalisation. Say "zyadatar non-chordates mein gill slits nahi; hemichordates apvaad hain"; the review page notes it.
+- **Over-generalisation (not a plain error; checked 5 December 2026):** **Table 4.1 says non-chordates have no gill slits, but hemichordates (classed as non-chordates) breathe through gills, through pharyngeal gill slits** (extra knowledge, sourced). The table's row is an over-generalisation. Say "zyadatar non-chordates mein gill slits nahi; hemichordates apvaad hain"; the review page notes it.
 
 #### Chordata
 - **Book content:**

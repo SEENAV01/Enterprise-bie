@@ -33,7 +33,7 @@ A golden film must:
   **friction** occurring between the dynamic water and the sea floor"; "when the depth of water is **less than half the
   wavelength** of the wave, the wave **breaks**"; the largest waves in the open ocean; ripples to whitecaps; swell from
   far away; crest, trough, height, amplitude, period, wavelength, speed (knots), frequency.
-- **Physics errors:**
+- **Simplified physics (checked 5 December 2026):**
   - Waves slow near the shore because **wave speed depends on depth** in shallow water (about √(g h)), not mainly because
     of friction. Friction plays a smaller part.
   - A wave starts to **feel the bottom** (and to slow and steepen) when the depth falls below about half its wavelength;

@@ -147,7 +147,7 @@ A golden film must:
 ### 7.10 Energy of an orbiting satellite
 - **Book content:** K = GMm/2r, V = −GMm/r, E = −GMm/2r; a bound orbit has negative energy; Example 7.8 (moving a 400 kg satellite from 2R_E to 4R_E).
 - **Recomputed Example 7.8:**
-  - ΔE = GMm/8R_E = gR_E m/8 = 9.81 × 6.37 × 10⁶ × 400/8 = **3.12 × 10⁹ J**; the book prints 3.13 × 10⁹ J.
+  - ΔE = GMm/8R_E = gR_E m/8 = 9.81 × 6.37 × 10⁶ × 400/8 = **3.12 × 10⁹ J**; the book prints 3.13 × 10⁹ J (a rounding difference, not an error).
   - ΔV = 2ΔE = **6.25 × 10⁹ J** ✓ (the book prints 6.25 × 10⁹).
   - So the book's two numbers are inconsistent with each other (2 × 3.13 = 6.26). A small rounding slip that S-12 flags.
   - ΔK = −3.12 × 10⁹ J: **the higher orbit is slower**, a good "ulti baat" line.

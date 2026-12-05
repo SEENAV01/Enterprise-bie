@@ -409,9 +409,9 @@ The films must make **invisible energy flows visible**:
 - **Vastu-kosh:** a G(ξ) valley with a ball; a log ladder; sealed tubes with N₂O₄ and NO₂ colour (licensed or rendered accurately); the ozone molecule.
 - **Code computes:**
   - ∆G⦵ ↔ K conversions;
-  - **Problem 5.12: 163,229 J/mol** (computed; the book says 163000);
+  - **Problem 5.12: 163,229 J/mol** (computed; the book says 163000, a rounding, not an error);
   - **Problem 5.13: log K = 2.384, K = 241.8**;
-  - **Problem 5.14: Kp = 1.333; log Kp = 0.1249 (the book prints 0.1239)**;
+  - **Problem 5.14: Kp = 1.333; log Kp = 0.1249 (the book prints 0.1239, a tiny slip)**;
   - G(ξ) curves.
 - **Book error (number and unit):**
   - **Problem 5.14's answer "−763.8 kJ mol⁻¹" is wrong by a factor of about 1000 and in value.** ∆_rG⦵ = −RT ln Kp = −8.314 × 333 × ln 1.333 = **−796.5 J/mol ≈ −0.80 kJ/mol** (computed).

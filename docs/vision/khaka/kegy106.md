@@ -346,7 +346,7 @@ This chapter is the clearest case for **the sensitive-content rule** and **the s
 
 ### Glossary (whole book)
 - **Clashes with earlier chapters:**
-  - **"Jet Stream: a very strong and steady westerly wind"**, yet Chapter 4 teaches the **easterly jet** (15°N) that triggers the monsoon burst. The glossary contradicts the book.
+  - **A simplification, not an error (checked 5 December 2026): "Jet Stream: a very strong and steady westerly wind"**; jet streams are mainly westerly, and yet Chapter 4 teaches the **easterly jet** (15°N) that triggers the monsoon burst. The glossary contradicts the book.
   - **"Depression: … found mainly in temperate regions … synonym for temperate cyclones"**, yet Chapter 4 speaks of **cyclonic depressions from the Andaman Sea** (tropical). The glossary contradicts the book's own usage (and IMD's).
   - **"Climate: … usually at least 30 years"** while Chapter 4 says climate change "may be noted after 50 years or even more". Different statements, but the film keeps them consistent (WMO normals are 30 years).
   - **"Biosphere Reserve: … every plant and animal size is to be protected"** ("size" is a typo for species?).
