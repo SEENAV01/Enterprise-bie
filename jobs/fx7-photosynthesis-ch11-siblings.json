@@ -1,0 +1,34 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx7-photosynthesis-ch11-siblings",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx6-photosynthesis-ch11-book-science-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "Navin, 5 December 2026: every changed line must be right in the book's context and factually and scientifically right. fx7 fixes four lines that still carry a claim fixed elsewhere ('saari energy' in 11.5 and 11.6, 'gine-chune cells' in 11.9), found by Claude's new sibling-line check after fx5. BIE's line guard keeps every other line (rule S-12).",
+ "verdicts": {
+  "h11-5": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Chamakta bindu woh ek khaas chlorophyll a molecule hai, jaha…\": Isi heading ki badli line ('Woh apni zyadatar energy ek reaction centre ko dete hain') jaisa: 'saari energy' pakka hai, kuch energy garmi ya chamak ban kar nikalti hai. 'Zyadatar energy' kaho; aatishi sheeshe ki tasveer wahi rahe. (2) \"Yahi hamare aatishi sheeshe ka chamakta bindu hai, jahan ant…\": Upar wali baat: antenna ki zyadatar energy yahan aakar milti hai.",
+   "lines": [
+    "Chamakta bindu woh ek khaas chlorophyll a molecule hai, jahan saari energy aakar milti hai.",
+    "Yahi hamare aatishi sheeshe ka chamakta bindu hai, jahan antenna ki saari energy aakar milti hai."
+   ]
+  },
+  "h11-6": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Pichhli film mein humne dekha ki har photosystem ke sainkdon…\": Pichhli heading (11.5) ki badli lines jaisa: sainkdon pigment roshni batorte hain, aur unki zyadatar energy ek hi jagah, reaction centre par, pahunchti hai.",
+   "lines": [
+    "Pichhli film mein humne dekha ki har photosystem ke sainkdon pigment milkar roshni batorte hain. Unki saari energy ek hi jagah pahunchti hai: reaction centre par."
+   ]
+  },
+  "h11-9": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Gine-chune cells ke bharose itni tez badhat isliye hoti hai,…\": Pichhli line ka sawaal ab 'gine-chune' nahi kehta (C₄ patti mein bundle sheath cells bade hain aur nas ke chaaron taraf ghera banate hain, kitaab). Jawab se bhi 'gine-chune' hatao, aur use naye sawaal se jodo: Calvin cycle sirf bundle sheath mein chalne par bhi aur 2 ATP zyada kharch karke bhi tez badhat isliye hoti hai, kyunki un cells ka RuBisCO lagbhag kabhi O₂ par samay nahi gavaata.",
+   "lines": [
+    "Gine-chune cells ke bharose itni tez badhat isliye hoti hai, kyunki un cells ka RuBisCO lagbhag kabhi O₂ par samay nahi gavaata."
+   ]
+  }
+ }
+}
