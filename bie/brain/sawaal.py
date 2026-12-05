@@ -5,7 +5,8 @@ padav 2; Navin, 5 December 2026: "kya dikhana hai perfect ... ai ka andaja compl
 A heading's tags (schema ``bie.line-tags/1``) hold three things the writer answers and nothing BIE's code can work out:
 
 * ``vastu_kosh``: every thing the heading shows, once: its name, real shape, colour, moving parts, world, scale, real size;
-* ``duniya``: every picture world, once: its scale, its places, where things sit, and how a misaal maps to the science;
+* ``duniya``: every picture world, once: its scale, its places, where things sit, how a misaal maps to the science, and
+  what keeps moving behind its lines (``peeche_chalti``: H⁺ across the membrane, water in the dam; empty if nothing);
 * ``lines``: per teacher line ``n`` (1-based), ``kaam`` (one or two), ``shape``, ``duniya``, ``cheezein`` (1-4 names from the
   vastu-kosh), ``kriya`` with ``shabd`` (the line's own word it happens on), ``raasta`` ("A → B", when something goes),
   ``badlaav`` (the state after, when something forms, breaks, is counted or stops) and ``dekhna`` (what the learner must see).
@@ -26,9 +27,13 @@ SCHEMA = "bie.line-tags/1"
 MOVING = ("aana-jaana", "le jaana")
 LIGHT = ("dikhna", "bas dikhana", "chamakna")
 MAX_DEKHNA_WORDS = 30
+MAKING = re.compile(r"(?i)\bban(?:ta|ti|te) (?:hai|hain)\b")         # "NADPH bhi banta hai": something is made here
+NOT_NOW = re.compile(r"(?i)\b(?:kaise|kahan|kis|kyun|kya|dekhenge|aage)\b|\?")  # a question or a look ahead
 MIN_TRIP = 3.0          # a move shorter than this (screen percent) is a nudge in place, not a trip
 TRIP_ACTS = ("push", "go", "carry", "arrive", "back", "try")     # a part that itself goes somewhere
 CARD_KAAM = ("sawaal", "yaad", "daava", "ishaara", "naya shabd", "matlab")   # what a written card can carry
+CHANGE_KRIYA = ("khulna-band", "pakadna-chhodna", "roop badalna")   # acts that leave a thing in a new state (a spin,
+                                                                   # a push or a glow does not)
 
 # BIE's film actions in the sawaal-suchi's kriya words (studio_film.DOES, EFFECTS, WORD_DOES, SKETCH_KINDS)
 ACT_KRIYA = {"spin": "ghoomna", "turn": "ghoomna", "swing": "ghoomna", "open": "khulna-band", "loose": "khulna-band",
@@ -143,6 +148,9 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
             problems.append(f"{where}: kriya {verb} needs raasta (from → to)")
         if trip and ("→" not in trip or not all(part.strip() for part in trip.split("→"))):
             problems.append(f"{where}: raasta must read 'from → to', got {trip!r}")
+        if verb in LIGHT and MAKING.search(text) and not NOT_NOW.search(text):
+            problems.append(f"{where}: the line says something is made ('banta'); show it being made (judna, roop "
+                            f"badalna or tootna), not kriya {verb}")
         if not str(row.get("dekhna") or "").strip():
             problems.append(f"{where}: dekhna empty (what the learner must see)")
         elif _words(row.get("dekhna")) > MAX_DEKHNA_WORDS:
@@ -171,11 +179,15 @@ def _timed_unsketch(sentence: dict) -> list:
     return [u for u in sentence.get("unsketch") or [] if u.get("on") or u.get("how") == "shatter"]
 
 
-def film_did(sentence: dict) -> dict:
+def film_did(sentence: dict, background=()) -> dict:
     """One film sentence read into the sawaal-suchi's words: the kriya it shows, whether something made a trip or changed,
-    and the signs of a line's kaam (a card, big words, people's voices, a thought broken, a lens)."""
+    and the signs of a line's kaam (a card, big words, people's voices, a thought broken, a lens). ``background`` names
+    things whose looping flow runs on under the lines of one world (H⁺ across the membrane, water in the dam): their
+    flow is the world's, not this line's trip, and is reported apart."""
     kriya, kaam = set(), set()
-    trips = [m for m in sentence.get("moves") or [] if _trip(m)]
+    behind = sorted({m.get("what") for m in sentence.get("moves") or []
+                     if m.get("loop") and m.get("what") in background and _trip(m)})
+    trips = [m for m in sentence.get("moves") or [] if _trip(m) and not (m.get("loop") and m.get("what") in background)]
     for move in trips:
         kriya.add("le jaana" if move.get("by") else "aana-jaana")
     trips += [a for a in sentence.get("acts") or [] if a.get("do") in TRIP_ACTS]
@@ -226,14 +238,13 @@ def film_did(sentence: dict) -> dict:
             any(s.get("kind") == "cloud" and s.get("style") == "thought" for s in sketches):
         kaam.add("galatfahmi")
     changed = bool(sentence.get("fuses") or sentence.get("reacts") or sentence.get("cycles") or sentence.get("grows")
-                   or groups or any(a.get("do") in ACT_KRIYA and ACT_KRIYA[a["do"]] not in ("bas dikhana", "chamakna")
-                                    for a in sentence.get("acts") or [])
+                   or groups or any(ACT_KRIYA.get(a.get("do")) in CHANGE_KRIYA for a in sentence.get("acts") or [])
                    or any(e.get("type") in ("rise", "level", "spread", "diffuse") for e in sentence.get("effects") or [])
                    or "roop badalna" in kriya or any(u.get("how") == "shatter" for u in gone))
     on = sorted({_plain(x.get("on")) for key in ("sketch", "unsketch", "words", "voices", "sounds")
                  for x in sentence.get(key) or [] if _plain(x.get("on"))})
     return {"kriya": sorted(kriya), "trip": bool(trips), "change": changed, "card": card, "big_words": bool(big),
-            "kaam_signs": sorted(kaam), "on": on}
+            "kaam_signs": sorted(kaam), "on": on, "background": behind}
 
 
 def film_sentences(film: dict) -> list:
@@ -250,28 +261,43 @@ def family(verb: str) -> str:
 def compare(tags: dict, film: dict) -> dict:
     """A writer's tags beside a made film, line by line, and how often they agree on each question the film can answer:
     a trip (raasta), a change (badlaav), the kriya (exactly, or in the same family: going, or light and labels), the
-    kaam where the film shows a sign of it, a card on a "sawaal" line (reported, not counted), and the worlds (lines in one film picture in one
-    world). A line agrees when trip, change, kriya family and kaam (where signed) all agree."""
+    kaam where the film shows a sign of it, a card on a "sawaal" line and a world's background flow (both reported, not
+    counted), and the worlds (lines in one film picture in one world). A line agrees when trip, change, kriya family
+    and kaam (where signed) all agree."""
     sentences = film_sentences(film)
     rows_by_n = {row.get("n"): row for row in tags.get("lines") or []}
-    rows, tally = [], {k: [0, 0] for k in ("raasta", "badlaav", "kriya", "kriya_family", "kaam", "card", "duniya", "line")}
+    worlds = {str(w.get("naam") or ""): w for w in tags.get("duniya") or []}
+    rows, tally = [], {k: [0, 0] for k in ("raasta", "badlaav", "kriya", "kriya_family", "kaam", "card", "duniya",
+                                           "background", "line")}
+    loops = [{m.get("what") for m in s.get("moves") or [] if m.get("loop") and _trip(m)} for s in sentences]
     for n, sentence in enumerate(sentences, 1):
-        did = film_did(sentence)
+        i = n - 1
+        near = set()
+        for j in (i - 1, i + 1):            # a flow that runs on into a neighbouring line of the same picture
+            if 0 <= j < len(sentences) and sentences[j]["_shot"] == sentence["_shot"]:
+                near |= loops[j]
+        did = film_did(sentence, background=loops[i] & near)
         row = rows_by_n.get(n) or {}
         kaam = row.get("kaam") or []
         kaam = [kaam] if isinstance(kaam, str) else kaam
         verb = row.get("kriya") or ""
+        spreads = verb == "failna" and "failna" in did["kriya"]      # a spread carries its own from → to
+        flowing = bool(did["background"]) and not did["trip"]         # only the world's flow moves: a raasta is optional
+        shown = set(did["kriya"]) | (set(MOVING) if did["background"] else set())
         got = {
-            "raasta": bool(str(row.get("raasta") or "").strip()) == did["trip"],
+            "raasta": spreads or flowing or bool(str(row.get("raasta") or "").strip()) == did["trip"],
             "badlaav": bool(str(row.get("badlaav") or "").strip()) == did["change"],
-            "kriya": verb in did["kriya"],
-            "kriya_family": family(verb) in {family(v) for v in did["kriya"]},
+            "kriya": verb in shown,
+            "kriya_family": family(verb) in {family(v) for v in shown},
         }
         if did["kaam_signs"]:
             got["kaam"] = bool(set(kaam) & set(did["kaam_signs"]))
         if "sawaal" in kaam:                # BIE's rule "a sawaal line gets a card": did the film give one?
             got["card"] = did["card"]
+        if did["background"]:               # the writer named this world's background flow (reported, not counted)
+            got["background"] = bool(str((worlds.get(str(row.get("duniya") or "")) or {}).get("peeche_chalti") or "").strip())
         got["line"] = got["raasta"] and got["badlaav"] and got["kriya_family"] and got.get("kaam", True)
+        got = {k: got[k] for k in tally if k in got}
         for key, ok in got.items():
             tally[key][0] += int(ok)
             tally[key][1] += 1
