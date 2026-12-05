@@ -1,0 +1,43 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer tagging lines with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 11,
+   "usage": {
+    "input_tokens": 632159,
+    "output_tokens": 72550
+   },
+   "minutes": 10.2,
+   "problems": 0,
+   "reply": "astu-kosh;\n- every `shabd` is in its own line;\n- every moving line has a `raasta`;\n- every `dekhna` is under 30 words.\n\nThe file has not been through BIE's real check or a JSON parse yet, so run `sawaal.check` before using it.\n\nI did not open the golden film of 11.6.3a or the files that describe it."
+  }
+ ],
+ "film": "h11-6-3a",
+ "held": [
+  "bie/brain/namuna_film/11.6.3a",
+  ".claude/skills/bie-scene-planner/references/vyakaran.md",
+  ".claude/skills/bie-scene-planner/references/plan-11.6.3a-v2.md",
+  ".claude/skills/bie-scene-planner/references/film-ki-raaye.md",
+  ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md",
+  ".claude/skills/bie-scene-planner/references/golden-prompts.md",
+  ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md"
+ ],
+ "problems": [],
+ "rounds": 1,
+ "lines": 48,
+ "usage": {
+  "input_tokens": 632159,
+  "output_tokens": 72550
+ },
+ "minutes": 10.2
+}
