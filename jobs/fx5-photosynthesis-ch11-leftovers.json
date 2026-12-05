@@ -1,0 +1,106 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx5-photosynthesis-ch11-leftovers",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx4-photosynthesis-ch11-recheck-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "Navin, 5 December 2026: every changed line must be right in the book's context and factually and scientifically right. fx5 fixes what was left after fx4: the same errors in lines fx4 was not told about (named by fx4's writer and found by Claude), the dated CO₂ figure (NOAA, August 2026), two points from Claude's line-by-line check of fx4, and the blind reviewer rv2's valid findings. BIE's line guard keeps every other line (rule S-12).",
+ "verdicts": {
+  "h11-6": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Bracket wala [O] yaani oxygen ka ek atom; aise do atom milka…\": [O] hisaab ka chinh hai, aazaad oxygen atom nahi; asal mein aazaad O atom aapas mein nahi judte. 11.6.1 ki line ('[O] hisaab ka ek chinh hai: ek paani ke hisse ki oxygen … do paani ke molecule tootne par unki oxygen se ek O₂ banti hai') se mel khaata chhota roop do; poori baat 11.6.1 mein aati hai. (2) \"NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen l…\": NADPH thylakoid membrane ki stroma wali taraf hi banta hai; woh kahin aur se stroma 'tak' nahi jaata. Kaho ki yeh electron aur hydrogen lekar stroma mein hi milta hai, jahan sugar banti hai.",
+   "lines": [
+    "Bracket wala [O] yaani oxygen ka ek atom; aise do atom milkar O₂ gas banti hai.",
+    "NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen lekar stroma tak jaata hai, jahan sugar banti hai."
+   ]
+  },
+  "h11-4": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Wahan ki roshni zyadatar baaki pigments pakad rahe hain, jo …\": Kitaab ki baat rakho (accessory pigments roshni pakad kar energy chlorophyll a ko dete hain), par 'zyadatar' sahi nahi: carotenoids lagbhag 520 nm tak hi sokhte hain; 500–600 nm ki baaki hari roshni ka bada hissa chlorophyll khud halka-halka pakadta hai, kyunki patti mein roshni kai cells se guzarti hai. Dono baatein saral shabdon mein kaho; line chhoti rahe. (2) \"Aur patti roshni aise pakadti hai: kai pigment milkar alag-a…\": 'Saari energy' wahi galti hai jo 11.5 mein theek ki gayi ('zyadatar energy'); kuch energy garmi ya chamak ban kar nikalti hai, aur script khud bachaav wali garmi batati hai. 'Zyadatar' kaho.",
+   "lines": [
+    "Wahan ki roshni zyadatar baaki pigments pakad rahe hain, jo apni pakdi energy chlorophyll a ko de dete hain.",
+    "Aur patti roshni aise pakadti hai: kai pigment milkar alag-alag roshni pakadte hain, aur saari energy chlorophyll a tak pahunchti hai."
+   ]
+  },
+  "h11-8": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Ek cell mein PEPcase isliye hai, kyunki wahan ka kaam hawa k…\": 'Kyun' ka jawab gol na ho (RuBisCO wahan kyunki Calvin cycle wahan, aur Calvin cycle wahan kyunki RuBisCO wahan). Asli kaaran: PEPcase mesophyll mein, jahan hawa ki CO₂ sabse pehle pahunchti hai; RuBisCO band deewaar wale bundle sheath mein, jahan acid se chhodi CO₂ jama hoti hai, taaki RuBisCO carboxylase ki tarah kaam kare (kitaab 11.9: 'increases the concentration of CO₂ at the enzyme site … RuBisCO functions as a carboxylase minimising the oxygenase activity'). Isi heading ki aage wali line (photorespiration lagbhag ruk jaata hai) se takraaye nahi; chaaho to yahan sirf ishaara do. (2) \"Calvin cycle bundle sheath mein isliye chalta hai, kyunki us…\": Upar wali line ke saath milkar gol tark khatam karo; 'RuBisCO bas pehla kadam karta hai; sugar poora chakkar milkar banata hai' wali sahi baat rakh sakte ho. (3) \"Matlab C₄ patti mein sugar banane wale cells gine-chune hain…\": 'Gine-chune' galat tasveer hai. Kitaab: bundle sheath cells 'particularly large' hain aur nas ke chaaron taraf 'several layers' bhi bana sakte hain; C₄ patti mein nasein paas-paas hoti hain. Recap ki nayi line jaisa kaho: sugar banane wala kaam nas ke chaaron taraf ke ghere (bundle sheath) mein hota hai, mesophyll mein nahi. (4) \"Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke a…\": 11.9 ki badli line jaisa: band deewaar CO₂ ko poora nahi rokti, bahut kam nikalne deti hai (kitaab 'impervious' kehti hai, asal mein thodi CO₂ nikalti hai). Kaho: isliye woh bahar bahut kam ja paati hai, aur wahin jama hoti hai.",
+   "lines": [
+    "Ek cell mein PEPcase isliye hai, kyunki wahan ka kaam hawa ki CO₂ ko pakadna hai. Doosre mein RuBisCO isliye, kyunki wahan Calvin cycle chalta hai.",
+    "Calvin cycle bundle sheath mein isliye chalta hai, kyunki uske pehle kadam ka enzyme RuBisCO wahin hai. RuBisCO bas CO₂ ko pakadne ka pehla kadam karta hai; sugar poora chakkar milkar banata hai.",
+    "Matlab C₄ patti mein sugar banane wale cells gine-chune hain: sirf nas ke chaaron taraf ka ghera.",
+    "Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke andar chhoot rahi hai. Isliye woh bahar nahi ja paati, aur wahin jama hoti hai."
+   ]
+  },
+  "h11-9": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Pichhli baar humne dekha tha ki C₄ patti mein Calvin cycle s…\": 'Gine-chune' hatao (wajah upar 11.8 wali). Baat yeh rahe: C₄ patti mein Calvin cycle sirf bundle sheath cells mein chalta hai. (2) \"Toh sirf gine-chune cells ke bharose paudha itni tez badhat …\": Sawaal galat neev par na ho. Poochho: Calvin cycle sirf bundle sheath mein chalne par bhi, aur 2 ATP zyada kharch karke bhi, C₄ paudha itni tez badhat kaise kar leta hai? (3) \"Isliye uske gine-chune cells bhi zyada maal banate hain, upa…\": 'Gine-chune' hatao; baat wahi rahe: isliye uske bundle sheath cells zyada maal banate hain, upaj achhi hoti hai, aur garmi bhi sahi jaati hai. (4) \"Patti ke andar ghule protein ka lagbhag aadha hissa akele Ru…\": Aadha hissa C₃ pattiyon ke liye hai; C₄ pattiyon mein RuBisCO ka hissa kaafi kam hota hai. 'C₃ patti mein' jodo, ya 'kai pattiyon mein' kaho.",
+   "lines": [
+    "Pichhli baar humne dekha tha ki C₄ patti mein Calvin cycle sirf gine-chune bundle sheath cells mein chalta hai.",
+    "Toh sirf gine-chune cells ke bharose paudha itni tez badhat kaise kar leta hai?",
+    "Isliye uske gine-chune cells bhi zyada maal banate hain, upaj achhi hoti hai, aur garmi bhi sahi jaati hai.",
+    "Patti ke andar ghule protein ka lagbhag aadha hissa akele RuBisCO ka hota hai."
+   ]
+  },
+  "h11-10-2": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 p…\": Kitaab ki sankhya (0.03 se 0.04 percent) exam ke liye rakho, aur aaj ki sahi sankhya bhi do: NOAA ke mutabik August 2026 mein hawa ki CO₂ lagbhag 424.68 ppm thi, yaani lagbhag 0.042 percent. Agli line ('aaj 0.04 ke aas-paas hai') se mel rahe. (2) \"Ab batao, aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath …\": 'Aaj ki hawa ke 300 se 400' purana hai; aaj lagbhag 425 µlL⁻¹ (August 2026, NOAA). Sawaal aaj ki sankhya se poochho. (3) \"Aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhne par…\": Aaj ki hawa lagbhag 425 µlL⁻¹: C₄ ke 360 se upar (bhara hua), C₃ ke 450 se abhi neeche. Nateeja wahi rahe. (4) \"Hawa mein CO₂ bahut kam hai, 0.03 se 0.04 percent, isliye wo…\": Recap mein bhi kitaab ki sankhya ke saath aaj ki sankhya (lagbhag 0.042 percent, August 2026) do, chhote mein. (5) \"Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se…\": Kitaab: 'beyond this the levels can become damaging over longer periods' ('can', pakka nahi). Vigyan: greenhouse mein tamatar jaise paudhon ko lagbhag 800 se 1,300 ppm (0.08 se 0.13 percent) CO₂ dekar zyada upaj li jaati hai, aur 'higher than recommended levels can cause necrosis of old tomato and cucumber leaves' (Ontario OMAFRA). Toh kaho: 0.05 percent se aage zyada CO₂ hamesha achhi nahi; bahut zyada CO₂ lambe samay tak rahe toh nuksaan kar sakti hai. Isi heading ki greenhouse wali line se takraaye nahi. (6) \"Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain us…\": '2 ATP' har CO₂ par lagne wale zyada ATP hain, poore pump ka kul kharcha nahi. Kaho: jo har CO₂ ke liye 2 ATP zyada lagakar RuBisCO ke paas CO₂ jama karta hai. Heading ki misaal (plan) mein bhi '(jitni CO₂ hawa mein, utni hi RuBisCO tak)' ab galat hai; use '(CO₂ jama karne wala koi pump nahi)' karo, agar misaal badalna mumkin ho.",
+   "lines": [
+    "Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 percent ke beech.",
+    "Ab batao, aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhein, toh kya dikhta hai?",
+    "Aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhne par C₄ lagbhag bhara dikhta hai, par C₃ abhi kaafi khaali.",
+    "Hawa mein CO₂ bahut kam hai, 0.03 se 0.04 percent, isliye woh photosynthesis ka major limiting factor hai.",
+    "Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se aage ki matra lambe samay tak rahe, toh paudhe ko nuksaan karne lagti hai.",
+    "Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain uska apna CO₂ pump, jo 2 ATP lagakar RuBisCO ke paas CO₂ jama karta hai."
+   ]
+  },
+  "h11-10-3": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Yaani ek hi garmi gehun ke liye bhaari thi, aur makke ke liy…\": Yeh wahi daava hai jo hataayi gayi line mein tha (2022 ki garmi makke ke liye theek); garmi makke ke phool aur daane ko bhi nuksaan kar sakti hai, khaaskar paani ki kami ke saath. Baat sirf patti ki raftaar tak rakho: 35 degree gehun ki patti ke liye bhaari hai, par makke ki patti ke optimum ke paas. (2) \"Makke ki pahaadi to 30 degree ke aas-paas chadhti hai; das d…\": '30 degree ke aas-paas chadhti hai' se lagta hai ki raftaar 30 par badhna shuru hoti hai. Script ne makke ka optimum 30 se 40 degree bataya hai; kaho ki makke ki pahaadi ki choti 30 se 40 degree par hai, aur das degree par woh talhati mein hai.",
+   "lines": [
+    "Yaani ek hi garmi gehun ke liye bhaari thi, aur makke ke liye theek.",
+    "Makke ki pahaadi to 30 degree ke aas-paas chadhti hai; das degree par woh pahaadi ki talhati mein hi khada hai."
+   ]
+  },
+  "h11-10-4": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Toh jab sugar banane bhar ka paani patti mein bacha hi rehta…\": 'Bacha hi rehta hai' pakka hai; upar ki badli line ('seedhi kami kam hi hoti hai') jaisa naram karo, sawaal wahi rahe. (2) \"Nahi, tamatar ko badhi hui CO₂ ka faayda nahi milega, kyunki…\": 'Faayda nahi milega' pakka hai: stomata poori tarah band hon to faayda bahut kam, par aadhe band hon to bahar ki zyada CO₂ se andar thodi CO₂ badh sakti hai. Kaho: bahut kam faayda milega, kyunki paani ki kami se uske stomata zyadatar band hain. (3) \"Bahar hawa ki CO₂ kitni bhi ho, zyadatar band stomata ke pee…\": 'Kitni bhi ho' pakka hai: bahar CO₂ badhane se band hote stomata ke peeche bhi andar ki CO₂ thodi badhti hai. Kaho: bahar CO₂ badha bhi do, toh zyadatar band stomata ke peeche andar ki CO₂ kam hi rehti hai; ab yahi andar ki CO₂ limiting factor hai. (Badli hui line; ab 'zyadatar' galat jagah hai, ise saaf karo.)",
+   "lines": [
+    "Toh jab sugar banane bhar ka paani patti mein bacha hi rehta hai, phir paani ki kami uska kaam rokti kaise hai?",
+    "Nahi, tamatar ko badhi hui CO₂ ka faayda nahi milega, kyunki water stress mein uske stomata band hain.",
+    "Bahar hawa ki CO₂ kitni bhi ho, zyadatar band stomata ke peeche patti ke andar ki CO₂ kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai."
+   ]
+  },
+  "h0": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Matlab hamari har saans ke peeche hare paudhon ka kaam hai.…\": Pichhli line arabon saalon ki oxygen ki baat karti hai; shuru ki oxygen cyanobacteria ne banayi, aur aaj bhi algae aur cyanobacteria bada hissa dete hain. Is chapter ki badli line (11.6.1: 'patti, alga ya cyanobacteria') se mel rakho: hare paudhe, algae aur cyanobacteria. (2) \"Mitti se toh bas thode minerals aate hain, jaise khane mein …\": 'Bas thode minerals' se lagta hai ki mitti paani nahi deti; jad mitti se paani bhi leti hai. Kaho: mitti se paani ke alawa bas thode minerals aate hain, jaise khane mein namak.",
+   "lines": [
+    "Matlab hamari har saans ke peeche hare paudhon ka kaam hai.",
+    "Mitti se toh bas thode minerals aate hain, jaise khane mein namak."
+   ]
+  },
+  "h11-7": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Glucose mein yeh chhe baar juda hai, isliye glucose (CH₂O)₆ …\": 11.7 ki badli line jaisa: (CH₂O)ₙ atomon ka anupaat batata hai; glucose chhe CH₂O tukdon ko jod kar nahi bana. Kaho: glucose ke atom CH₂O ke chhe guna anupaat mein hain, isliye (CH₂O)₆, yaani C₆H₁₂O₆. Agli line (n teen bhi, chhe bhi) se mel rahe. (2) \"Ab ¹⁴C par lauto. Kuch second wale prayog mein PGA ke teen c…\": 'Sirf ek carbon' pakka hai; badli line kehti hai ki kuch second mein ¹⁴C thoda aage bhi ja sakta hai. Kaho: kuch second wale prayog mein lagbhag saara nishaan PGA ke ek hi carbon par mila.",
+   "lines": [
+    "Glucose mein yeh chhe baar juda hai, isliye glucose (CH₂O)₆ hai, yaani C₆H₁₂O₆.",
+    "Ab ¹⁴C par lauto. Kuch second wale prayog mein PGA ke teen carbon mein se nishaan sirf ek carbon par mila."
+   ]
+  },
+  "h11-7-2": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Yeh poore chakkar ka sabse zaroori, yaani most crucial, kada…\": Kitaab: carboxylation Calvin cycle ka 'most crucial step' hai, yeh rakho. Par 'yahin hawa ka carbon pehli baar jeevit duniya mein aata hai' C₄ paudhon par sahi nahi (unme pehli pakad PEPcase karta hai, jaisa script 11.8 mein batati hai). Kaho: Calvin cycle mein CO₂ yahin pehli baar kisi molecule mein judti hai; C₃ paudhon mein yahi hawa ke carbon ki pehli pakad hai. (Locked heading; Navin ka faisla: jo baat kitaab ke context aur vigyan dono mein sahi ho.)",
+   "lines": [
+    "Yeh poore chakkar ka sabse zaroori, yaani most crucial, kadam hai. Kyunki yahin hawa ka carbon pehli baar jeevit duniya mein aata hai."
+   ]
+  },
+  "h11-10-1": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Par har pal inme se ek hi factor raftaar ki had baandhta hai…\": 11.10 ki badli line ('Aam taur par inme se ek factor sabse peeche hota hai') jaisa naram karo; kabhi do factor saath mein bhi had baandhte hain. 'Har pal ek hi' hatao. (2) \"E khadi line par plateau wali raftaar hai, yaani is patti ki…\": Kitaab: E ke baad roshni limiting nahi, doosre factor limiting hain. Toh E is patti ki hamesha ki sabse oonchi raftaar nahi, sirf is graph ki haalat (baaki factor jaise the) mein sabse oonchi; CO₂ ya temperature badhe to plateau upar ja sakta hai. Isi tarah kaho, chhota.",
+   "lines": [
+    "Par har pal inme se ek hi factor raftaar ki had baandhta hai: jo apni minimal value ke sabse paas ho.",
+    "E khadi line par plateau wali raftaar hai, yaani is patti ki sabse oonchi raftaar."
+   ]
+  },
+  "hrecap": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono…\": 'Calvin cycle hi lautata hai' pakka hai; chloroplast mein khaali NADP⁺ aur ADP zyadatar Calvin cycle lautata hai, kuch aur reactions bhi. 'Zyadatar' kaho; agli lines ka nateeja wahi rahe.",
+   "lines": [
+    "Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono Calvin cycle hi lautata hai."
+   ]
+  }
+ }
+}
