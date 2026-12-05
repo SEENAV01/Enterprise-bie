@@ -1,0 +1,37 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer tagging lines with the sawaal-suchi",
+ "model": "sonnet, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 15,
+   "usage": {
+    "input_tokens": 574747,
+    "output_tokens": 55436
+   },
+   "minutes": 5.7,
+   "problems": 0,
+   "reply": "test is not fully blind:** I did not open the held-back files. The permitted `SKILL.md` does mention this heading's passed film, including the water close-up on line 7, the primary acceptor in PS II and the H atom forming on PQ. Take that into account when scoring those lines and the ones near them."
+  }
+ ],
+ "film": "h11-6-3c",
+ "held": [
+  "bie/brain/namuna_tags/11.6.3c.json"
+ ],
+ "problems": [],
+ "rounds": 1,
+ "lines": 45,
+ "usage": {
+  "input_tokens": 574747,
+  "output_tokens": 55436
+ },
+ "minutes": 5.7
+}
