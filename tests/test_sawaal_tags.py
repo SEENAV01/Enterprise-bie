@@ -46,6 +46,15 @@ class Lists(unittest.TestCase):
                          ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "dekhna zaroori"])
         self.assertNotIn("golden", sawaal.LISTS_PATH.read_text(encoding="utf-8").lower())   # a writer under test reads it
 
+    def test_what_the_first_blind_test_taught_the_lists(self):
+        # job tg1, 5 December 2026: the golden asked its questions by an action (Pᵢ tries and falls back, the ball tries
+        # the slope), never by a card; ten golden lines kept H⁺ or the dam's water flowing behind them
+        lists = sawaal.load()
+        ask = [k for k in lists["kaam"] if k["naam"] == "sawaal"][0]["code"]
+        self.assertIn("chaal", ask)
+        self.assertFalse(ask.startswith("card"))
+        self.assertIn("peeche chalti cheez", [f["khana"] for f in lists["duniya"]])
+
 
 class Check(unittest.TestCase):
     def test_good_tags_pass_and_every_break_is_named(self):
@@ -63,6 +72,20 @@ class Check(unittest.TestCase):
         short = tiny_tags(lines)
         short["lines"] = short["lines"][:1]
         self.assertIn("lines missing: [2]", sawaal.check(short, lines))
+
+    def test_a_line_that_says_something_is_made_shows_the_making(self):
+        lines = ["Is raaste mein ATP ke saath NADPH bhi banta hai.", "Aage hum dekhenge ki ATP kis tareeke se banta hai."]
+        tags = tiny_tags(["x", "y"])
+        tags["vastu_kosh"].append(dict(tags["vastu_kosh"][1], naam="NADPH"))
+        tags["lines"] = [dict(n=1, kaam=["daava"], shape="ek baat", duniya="Membrane", cheezein=["NADPH"], kriya="dikhna",
+                              shabd="NADPH", raasta="", badlaav="", dekhna="NADPH dikhe"),
+                         dict(n=2, kaam=["ishaara"], shape="ek baat", duniya="Membrane", cheezein=["NADPH"], kriya="dikhna",
+                              shabd="Aage", raasta="", badlaav="", dekhna="khula sawaal")]
+        found = sawaal.check(tags, lines)
+        self.assertEqual(len(found), 1)                          # the look ahead of line 2 makes nothing yet
+        self.assertIn("line 1: the line says something is made", found[0])
+        tags["lines"][0].update(kriya="judna", badlaav="NADP⁺ aur H⁺ judkar NADPH")
+        self.assertEqual(sawaal.check(tags, lines), [])
 
     def test_the_example_of_film_a_passes_the_check(self):
         tags = json.loads(NAMUNA.read_text(encoding="utf-8"))
@@ -87,6 +110,24 @@ class FilmDid(unittest.TestCase):
         self.assertIn("sawaal", card["kaam_signs"])
         counted = sawaal.film_did({"roman": "x", "count": {"groups": [{"n": 2, "label": "H⁺"}]}})
         self.assertEqual((counted["kriya"], counted["change"]), (["ginna"], True))
+
+    def test_a_worlds_background_flow_is_not_a_lines_trip(self):
+        flow = {"what": "H+", "points": [[5, 84], [95, 85]], "loop": True}
+        film = {"shots": [{"id": "S1", "place": "Membrane", "visual": {"type": "cutaway"}, "sentences": [
+            {"roman": "Ise chemiosmotic kehte hain.", "moves": [flow], "words": [{"text": "CHEMIOSMOTIC", "do": "show"}]},
+            {"roman": "Ab is shabd ko todo.", "moves": [flow], "words": [{"text": "CHEMI", "do": "split"}]}]}]}
+        lines = [s["roman"] for s in film["shots"][0]["sentences"]]
+        tags = tiny_tags(lines)
+        for row, word in zip(tags["lines"], ("chemiosmotic", "shabd")):
+            row.update(kaam=["naya shabd"], kriya="dikhna", shabd=word, raasta="", badlaav="", cheezein=["H⁺"])
+        result = sawaal.compare(tags, film)
+        self.assertEqual(result["score"]["line"]["percent"], 100.0)         # the big words are the lines' own action
+        self.assertEqual(result["lines"][0]["film"]["background"], ["H+"])
+        self.assertEqual(result["score"]["background"]["agree"], 0)          # the writer did not name the flow
+        tags["duniya"][0]["peeche_chalti"] = "H⁺ membrane ke aar-paar behte rahein"
+        self.assertEqual(sawaal.compare(tags, film)["score"]["background"]["percent"], 100.0)
+        spun = sawaal.film_did({"roman": "x", "acts": [{"part": "cf1", "do": "spin"}, {"part": "gend", "do": "push"}]})
+        self.assertFalse(spun["change"])                                    # a spin or a push leaves no new state
 
     def test_tags_compared_with_a_film_line_by_line(self):
         lines = ["PQ H⁺ ko stroma se lumen tak le jaata hai.", "Socho, yeh H⁺ kahan se aaya?"]

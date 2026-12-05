@@ -1,7 +1,7 @@
 {
  "schema": "bie.sawaal-suchi/1",
- "version": "1.1",
- "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026.",
+ "version": "1.2",
+ "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026. Draft 1.2 (after the blind tag test tg1): a question is asked by an action before a card; each world names what keeps moving behind its lines.",
  "kaam": [
   {
    "naam": "samjhaana",
@@ -21,7 +21,7 @@
   {
    "naam": "sawaal",
    "pehchaan": "sawaal, 'socho', 'ruko, pehle khud socho' (role ask; vyakaran 4)",
-   "code": "card + 2 s ruk (C4), 'pehle khud socho' par 3 s, ? aur ghadi (H3); peeche sawaal kyun utha"
+   "code": "2 s ruk (C4), 'pehle khud socho' par 3 s; sawaal tasveer mein kisi chaal se poochha jaaye (koshish karke lautna, khaali jagah chamakna); card tabhi jab tasveer khud na pooch sake; peeche sawaal kyun utha"
   },
   {
    "naam": "jawab",
@@ -337,6 +337,10 @@
   {
    "khana": "misaal ka mel",
    "jawab": "misaal wali duniya ho to: misaal ka kaunsa hissa science ki kaunsi cheez"
+  },
+  {
+   "khana": "peeche chalti cheez",
+   "jawab": "is duniya mein har line ke peeche kya chalta rehta hai aur kis raaste (jaise membrane ke aar-paar H⁺, baandh mein paani); kuch na chale to khaali"
   }
  ],
  "vastu_kosh": [
@@ -350,8 +354,8 @@
  ],
  "code_khud": [
   {
-   "cheez": "card aur ruk",
-   "kahan_se": "kaam = sawaal"
+   "cheez": "ruk, aur card jab chaal sawaal na pooch sake",
+   "kahan_se": "kaam = sawaal; card sirf jab line ki kriya \"bas dikhana\" ho"
   },
   {
    "cheez": "bade chalte shabd",

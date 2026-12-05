@@ -4133,3 +4133,24 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** before a fix job goes out, search the whole script for every claim it fixes; read a reviewer's point
   with its neighbours, the book item and a source before taking it; measure the voice (questions, "ruko", "yaad
   rakhein", words a line) before and after; stop the reviewer when the owner says.
+
+## Entry · job tg1: the first blind tag test, 11.6.3a against its golden film (5 December 2026)
+
+- **Taught:** a writer that never saw the golden tags most lines the way the golden film shows them (27 of 48 in full by
+  code; 15 of the other 21 another right way), so the sawaal-suchi carries "what to show" from one heading to another.
+  Where it differed, three causes were the lists': the golden asks its questions by an action (Pᵢ tries ADP and falls
+  back, the ball tries the slope), never by the card the list ordered; and the golden keeps something flowing behind a
+  world's lines (H⁺ across the membrane on 10 lines, the dam's water) that no question asked for. Three were the
+  writer's: a route shown standing still, a "banta hai" line tagged as a look, and an experiment named only as "kadam".
+  A first measure also misread the film: a background flow, a spin and a push are not a line's trip or change.
+- **Changed in BIE:** sawaal-suchi 1.2 (sawaal: a pause, the question by an action, a card only when the picture cannot
+  ask; a world's "peeche chalti cheez"); `sawaal.check` flags a line that says something is made here with a looking
+  kriya; `sawaal.compare` leaves out a world's background flow and reports it apart, counts only a new state as a change,
+  lets a spread carry its own path; the stage's task gives the writer the four lessons; film A's example names its
+  worlds' background flow (none) and drops one arrival from badlaav.
+- **Measured:** tg1 10.2 minutes, one round, 0 check problems, ₹0. Agreement with the golden by code: 18 of 48 lines (37.5
+  %) by the first measure, 27 of 48 (56.2 %) by the corrected one; with Claude's look at the frames, 42 of 48 right, 3
+  writer misses, 3 list gaps. Film A's own example against film A: 45 of 45.
+- **Lesson kept:** a test against one golden film measures closeness to one good film, not right and wrong; read every
+  difference with the golden's frame before calling it a fault, and turn a repeated golden habit (questions asked by
+  action, a flow behind a world) into a list question or a code rule, never into a note for one line.
