@@ -169,6 +169,26 @@ class Stage(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--videos") + 1], "h11-6-3a")
         self.assertNotIn("--brain", cmd)
 
+    def test_a_tag_job_may_name_a_lighter_writer(self):
+        # Navin, 6 December 2026, 01:33: "sasti jaanch kar lete hai tg2 ko halke model par dobara chala kar"
+        good = {"job": codex_vm.JOB_SCHEMA, "id": "tg2s-tags-1163c", "section": "studio", "stage": "tags",
+                "maker": "claude", "from_run": "https://example.org/run", "videos": "h11-6-3c", "writer_model": "sonnet",
+                "effort": "high"}
+        cmd = codex_vm.argv(codex_vm.validate(good), Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[cmd.index("--writer-model") + 1], "sonnet")
+        self.assertEqual(cmd[cmd.index("--effort") + 1], "high")
+        for bad in (dict(good, writer_model="gpt"), dict(good, effort="huge"),
+                    dict(good, stage="script", videos="")):
+            bad = {k: v for k, v in bad.items() if v != ""}
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+        env = {"CLAUDE_CONFIG_DIR": "/var/lib/bie/claude", "BIE_HOME": "/var/lib/bie"}
+        light = vm_claude_tags.command("task", Path("/w"), binary="claude", env=env, model="haiku", effort="medium")
+        self.assertEqual(light[light.index("--model") + 1:light.index("--model") + 2], ["haiku"])
+        self.assertEqual(light[light.index("--effort") + 1], "medium")
+        usual = vm_claude_tags.command("task", Path("/w"), binary="claude", env=env)
+        self.assertEqual(usual[usual.index("--model") + 1], "opus")             # the script writer's, when not named
+
     def test_the_writer_may_not_run_anything_and_never_sees_the_golden_or_its_own_example(self):
         env = {"CLAUDE_CONFIG_DIR": "/var/lib/bie/claude", "BIE_HOME": "/var/lib/bie"}
         work = Path("/var/lib/bie/out/work")

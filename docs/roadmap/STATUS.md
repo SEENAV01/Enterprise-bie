@@ -72,7 +72,12 @@ full (73 %, against tg1's 29 of 48, 60 %); with Claude's look at film A's frames
 often livelier than film A: H⁺ joining PQ into PQH₂, the Z scheme settling into the membrane, carriers that carry), 1
 writer slip (line 43, a trip in "dekhna" with no raasta), no gap in the lists. The lessons held: its question (line 35)
 asked by an action, no card; 4 of 5 worlds named their background flow; every "banta hai" line shown being made. Page
-"Andhi tag jaanch 11.6.3c" for Navin. Next in padav 2: the chhaya.
+"Andhi tag jaanch 11.6.3c" for Navin. Navin, 6 December, 01:33, after hearing that a new session with only BIE's
+material made these tags: "isse yeh bhi confirm ho jaaata hai ki agar sab kuchh sahi se ho jaaye to dimag badalne se
+dikkat nhi aati ... sasti jaanch kar lete hai tg2 ko halke model par dobara chala kar dekh lete hain". A tag job may now
+name the writer's model and effort (`writer_model`: opus, sonnet or haiku; `effort`); jobs tg2s (sonnet) and tg2h
+(haiku) tag 11.6.3c again at the same effort, to compare time and agreement with tg2's opus. Next in padav 2: the chhaya
+(Navin's expectations first).
 
 Also recorded here: job fx11 (5 December, 15:44, his option B for the Q cycle lines of 11.6.3: the extra science hung on
 the book's own Figure 11.7 arrow at cytochrome b₆f, said once; 9 minutes; the changed line passed both tests), and NIYAM
