@@ -316,7 +316,7 @@ A golden film must:
 | Pressure melting as the reason skating works | Misconception register (premelting and frictional heating) |
 | "Dark clothes make the body radiate more" | Misconception register (colour ≠ infrared emissivity) |
 | 273.16 K called exact today | Dated-facts register (SI 2019) |
-| Sun's surface at 6060 K; the lamp "= 60 W" | Recompute every worked number in code |
+| A worked number whose constant is not named (Sun 6060 K needs b = 2.88 × 10⁻³) | Recompute every worked number in code |
 | "Eqs. (10.15) and (10.16)", "Table 10.5" for conductivities | Cross-reference check |
 | Exercise 10.20 answered 9 min by the exact law | Method check: the answer's method named; exact and approximate both computed |
 | Two values of Lf or of s(water) narrated as "the" value | Constants register (one sourced value; per-exercise given data marked) |

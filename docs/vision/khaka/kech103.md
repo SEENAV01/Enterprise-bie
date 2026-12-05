@@ -384,7 +384,7 @@ Answers by code where computable:
 | Systematic names misspelt | Name generator with elision rules (it found 3 book misprints) |
 | An orbital-box explanation that contradicts Hund or Pauli | The rule-driven filling engine (Chemistry 2) |
 | Ion sizes not to scale (F⁻ drawn smaller than F) | Sizes from data; ratio check |
-| "Isoelectronic" taught with the footnote's wrong meaning | Glossary per chapter: the text's meaning; the footnote clash logged |
+| "Isoelectronic" used in two senses (atoms and ions; molecules, as IUPAC) | Glossary per chapter: say which sense |
 | Dangerous demos suggested as activities (Na in water, Cl₂O₇) | A safety rule in the writer: show, never suggest trying hazardous reactions |
 
 ## Tools and BIE status
