@@ -1,0 +1,357 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 11630704,
+  "output_tokens": 31755
+ },
+ "turns": 62,
+ "writer_reply": "* 141 sentences, 1 problem. The check says facts f1–f45 aren't used by any point. I changed no `uses` in 11.6.2, so this most likely came with the locked heading, not from this job. I couldn't run the check on the copy from before the edits, so I can't confirm that.\n- **11.7.2:** 188 sentences, 1 problem. Point k3 now has 26 lines, and the check allows 24. That's because I split the one line into three short ones, as the verdict allows. Kept as one line, it would be about 40 words.\n- **11.9:** 223 sentences, 0 problems.\n- **recap:** 225 sentences, 0 problems.\n\nOne wording differs from the verdict. On 11.6, \"Kitaab ise … kehti hai\" was flagged by the check for naming the book. It now reads \"Is acceptor ka naam hai greater redox potential wala acceptor, aur is figure mein yeh sabse upar baitha hai.\"\n\nThings the list didn't name, which I left alone:\n- **Recap line:** \"… aur poori kadi jam ho jaati hai\" now sounds too strong next to the new \"lagbhag tham jaati hai\". For the next list I suggest \"kadi lagbhag jam ho jaati hai\".\n- **Old wording in fields I wasn't allowed to change:**\n  - the opening's `outside_book` still gives the \"no hydrogen\" reason;\n  - 11.7.2's term \"stable organic intermediate\" still means \"carbon wala\";\n  - 11.6.2's term \"bond energy\" still means \"chemical bonds mein band energy\".\n- **Facts I did update:** f68 (weed-killer) and f16 (organic), because they belong to points whose lines changed.\n\nAll of this is also written in `YAADEIN_NEW.md` in the run folder.",
+ "notional_usd": 3574.341511624958,
+ "guard": {
+  "\"\" (the opening)": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Dekho, organic compounds mein aam taur par carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar.",
+    "Par CO₂ aur carbonates jaise kuch carbon wale compounds purani reet se inorganic hi gine jaate hain; hydrogen ka na hona iski wajah nahi."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 230
+  },
+  "11.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Is acceptor ka naam hai greater redox potential wala acceptor, aur is figure mein yeh sabse upar baitha hai.",
+    "Un dawaiyon se kharpatwar mein sugar banna ruk jaata hai, aur pakdi hui roshni ki energy aage nahi ja paati.",
+    "Wahi ruki hui energy patti mein nuksaan karne wale oxygen ke roop banati hai, jo membrane ko jala dete hain. Isliye paudha roshni mein khada rehkar bhi mar jaata hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 171
+  },
+  "11.6.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Roshni ne har electron ko do baar upar uthaya, bilkul roller coaster ki gaadi ki tarah. Aakhir mein NADP⁺ aise do electron aur ek H⁺ lekar NADPH bana."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 133
+  },
+  "11.6.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Molecule mein atom aapas mein bandhanon se jude hote hain, jinhe chemical bonds kehte hain. Kuch molecules mein atomon ki is jamavat mein bhi aise hi energy band rehti hai, jo unke reaction mein nikal kar kaam aati hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 92
+  },
+  "11.7.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Stable yaani tikau, jo turant na toote.",
+    "Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi.",
+    "Intermediate yaani beech ka padaav, aakhri manzil nahi."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 167
+  },
+  "11.9": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "CO₂ ki kami se paudhe ka naya carbon judna ghatta hai, pakda hua carbon nikal jaata hai, aur ATP bhi kharch hota hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 214
+  },
+  "recap": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, aur lagbhag yahi hota hai.",
+    "Woh bahut dheemi padkar lagbhag tham jaati hai; bas cyclic jaise kuch raaste thoda chalte rehte hain.",
+    "Sugar ka carbon CO₂ se aaya, jise RuBisCO ne pakda; aur samikaran ke hisaab se uski oxygen bhi CO₂ ki ginti mein aati hai.",
+    "Hydrogen paani se aaya: paani ne electron aur H⁺ diye, jo NADPH ke raaste sugar tak pahunche."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 173
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "",
+  "11.6",
+  "11.6.1",
+  "11.6.2",
+  "11.7.2",
+  "11.9",
+  "recap"
+ ],
+ "problems": {
+  "11.6.2": [
+   "facts f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45 are used by no point: teach each fact (list it in a point's uses)"
+  ],
+  "11.7.2": [
+   "11.7.2-k3: 26 lines; a point teaches one book line in at most 24: start the next point where the book's next line starts"
+  ]
+ },
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3485,
+  "words": 62839,
+  "minutes": 483,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1236,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 254
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "\"\" (the opening)": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Kyunki organic compounds mein aam taur par carbon hydrogen s…\": 'Isliye' galat niyam sikhata hai: hydrogen na hona inorganic hone ka niyam nahi (CCl₄ jaise kuch organic compounds mein hydrogen nahi hota). Do baatein alag rakho: organic compounds mein aam taur par carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar; aur CO₂, carbonates jaise kuch carbon yaugik parampara se inorganic gine jaate hain.",
+  "11.6": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Isliye ise greater redox potential wala acceptor kaha jaata …\": Kitaab ka naam 'greater redox potential wala acceptor' exam ke liye rakho, par 'greater' ka arth mat samjhao ('greater yaani scale par sabse upar' hatao): vigyan mein greater redox (reduction) potential ka matlab zyada positive hota hai. Figure ke hisaab se seedhe kaho: kitaab ise greater redox potential wala acceptor kehti hai, aur figure mein yeh sabse upar baitha hai. Agli line (iska redox potential sabse zyada negative, electron sabse zyada energy par) waisi rahe. Koi 'kitaab galat hai' jaisi line nahi (D1-06). (2) \"Isliye un dawaiyon se kharpatwar ka paudha roshni mein khada…\": Aise weed-killer (jaise PS II ki kadi rokne wale) se paudha sirf bhookh se nahi marta: roshni ki pakdi energy aage na ja paane se patti mein nuksaan karne wale oxygen ke roop bante hain, jo membrane ko jala dete hain. Saral shabdon mein kaho: sugar banna rukta hai, aur ruki hui roshni ki energy patti ko hi nuksaan pahunchati hai; isliye paudha roshni mein khada rehkar bhi mar jaata hai.",
+  "11.6.1": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Roshni ne ek hi electron ko do baar upar uthaya, bilkul roll…\": Ek electron se NADPH nahi banta; NADP⁺ ko do electron aur ek H⁺ chahiye (11.6 yahi batata hai). Roller coaster ki misaal rakho, par kaho ki roshni ne har electron ko do baar upar uthaya, aur aakhir mein NADP⁺ aise do electron lekar NADPH bana.",
+  "11.6.2": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Molecule mein atom aapas mein bandhanon se jude hote hain, j…\": Vigyan mein 'bond energy' ka arth hai bond todne mein lagne wali energy; bond todne se energy nikalti nahi, lagti hai. Isliye 'in bonds mein energy band rehti hai; ise bond energy kehte hain' galat arth sikhata hai. Gulel ki misaal rakho, par kaho: atom aapas mein chemical bonds se jude hote hain, aur ATP jaise molecule mein atomon ki is jamavat mein energy band rehti hai, jo ATP ke reaction mein nikal kar kaam aati hai. 'Bond energy' shabd ki vyakhya mat do. Agli line (ATP apne chemical bonds mein energy lekar chalta hai) kitaab ki bhasha hai, waisi rahe. (Locked heading; Navin ka faisla: kitaab ke context aur vigyan dono mein sahi.)",
+  "11.7.2": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Stable yaani tikau, jo turant na toote; organic yaani carbon…\": 'Organic yaani carbon wala' galat hai aur opening se takraata hai (CO₂ mein carbon hai, par woh inorganic hai). Kaho: organic yaani jeevon wala carbon yaugik, jisme carbon aam taur par doosre carbon aur hydrogen se juda ho; CO₂ jaisa inorganic nahi. Stable aur intermediate wale arth waise hi rahen. (Locked heading; Navin ka faisla: jo baat kitaab ke context aur vigyan dono mein sahi ho.)",
+  "11.9": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"CO₂ ki kami se paudhe ka naya carbon judna rukta hai, pakda …\": Kitaab: 'CO₂ fixation is decreased'; 'rukta' pakka hai. Kaho: naya carbon judna ghatta hai, pakda hua carbon nikal jaata hai, aur ATP bhi kharch hota hai. Sawaal ka jawab isi kram mein rahe.",
+  "recap": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBi…\": 11.2 ki badli lines jaisa: sugar ka carbon CO₂ se aaya (pakka); uski oxygen ko 'samikaran ke hisaab se CO₂ ki ginti mein' kaho, kyunki cell mein oxygen paani ke saath adla-badli bhi karti hai. Hydrogen wala hissa waisa hi rahe. (2) \"Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, au…\": Agli badli line ('zyadatar Calvin cycle hi lautata hai') jaisa: light reaction poori tarah nahi rukti; woh jaldi bahut dheemi padkar lagbhag ruk jaati hai (cyclic jaise kuch raaste thoda chalte rehte hain). 'Bilkul yahi hota hai' ko 'lagbhag yahi hota hai' jaisa karo."
+ },
+ "verdict_changes": {
+  "\"\" (the opening)": {
+   "points_changed": [
+    {
+     "id": "0-k16",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Kyunki organic compounds mein aam taur par carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar. Carbon dioxide mein carbon ke saath ek bhi hydrogen nahi, isliye ise carbonates ki tarah inorganic gina jaata hai."
+     ],
+     "lines_added": [
+      "Dekho, organic compounds mein aam taur par carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar.",
+      "Par CO₂ aur carbonates jaise kuch carbon wale compounds purani reet se inorganic hi gine jaate hain; hydrogen ka na hona iski wajah nahi."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 19,
+   "fields_changed": []
+  },
+  "11.6": {
+   "points_changed": [
+    {
+     "id": "11.6-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Isliye ise greater redox potential wala acceptor kaha jaata hai; greater yaani scale par sabse upar."
+     ],
+     "lines_added": [
+      "Is acceptor ka naam hai greater redox potential wala acceptor, aur is figure mein yeh sabse upar baitha hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.6-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Isliye un dawaiyon se kharpatwar ka paudha roshni mein khada rehkar bhi bhookha mar jaata hai."
+     ],
+     "lines_added": [
+      "Un dawaiyon se kharpatwar mein sugar banna ruk jaata hai, aur pakdi hui roshni ki energy aage nahi ja paati.",
+      "Wahi ruki hui energy patti mein nuksaan karne wale oxygen ke roop banati hai, jo membrane ko jala dete hain. Isliye paudha roshni mein khada rehkar bhi mar jaata hai."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.6.1": {
+   "points_changed": [
+    {
+     "id": "11.6.1-k1",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Roshni ne ek hi electron ko do baar upar uthaya, bilkul roller coaster ki gaadi ki tarah. Aakhir mein NADP⁺ use lekar NADPH ban gaya."
+     ],
+     "lines_added": [
+      "Roshni ne har electron ko do baar upar uthaya, bilkul roller coaster ki gaadi ki tarah. Aakhir mein NADP⁺ aise do electron aur ek H⁺ lekar NADPH bana."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 8,
+   "fields_changed": []
+  },
+  "11.6.2": {
+   "points_changed": [
+    {
+     "id": "11.6.2-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Molecule mein atom aapas mein bandhanon se jude hote hain, jinhe chemical bonds kehte hain. In bonds mein bhi aise hi energy band rehti hai; ise bond energy kehte hain."
+     ],
+     "lines_added": [
+      "Molecule mein atom aapas mein bandhanon se jude hote hain, jinhe chemical bonds kehte hain. Kuch molecules mein atomon ki is jamavat mein bhi aise hi energy band rehti hai, jo unke reaction mein nikal kar kaam aati hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 6,
+   "fields_changed": []
+  },
+  "11.7.2": {
+   "points_changed": [
+    {
+     "id": "11.7.2-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Stable yaani tikau, jo turant na toote; organic yaani carbon wala; intermediate yaani beech ka padaav, aakhri manzil nahi."
+     ],
+     "lines_added": [
+      "Stable yaani tikau, jo turant na toote.",
+      "Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi.",
+      "Intermediate yaani beech ka padaav, aakhri manzil nahi."
+     ],
+     "fields": [
+      "roles"
+     ]
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.9": {
+   "points_changed": [
+    {
+     "id": "11.9-k14",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "CO₂ ki kami se paudhe ka naya carbon judna rukta hai, pakda hua carbon nikal jaata hai, aur ATP bhi kharch hota hai."
+     ],
+     "lines_added": [
+      "CO₂ ki kami se paudhe ka naya carbon judna ghatta hai, pakda hua carbon nikal jaata hai, aur ATP bhi kharch hota hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": []
+  },
+  "recap": {
+   "points_changed": [
+    {
+     "id": "recap-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, aur bilkul yahi hota hai."
+     ],
+     "lines_added": [
+      "Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, aur lagbhag yahi hota hai.",
+      "Woh bahut dheemi padkar lagbhag tham jaati hai; bas cyclic jaise kuch raaste thoda chalte rehte hain."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "recap-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBisCO ne pakda. Hydrogen paani se aaya: paani ne electron aur H⁺ diye, jo NADPH ke raaste sugar tak pahunche."
+     ],
+     "lines_added": [
+      "Sugar ka carbon CO₂ se aaya, jise RuBisCO ne pakda; aur samikaran ke hisaab se uski oxygen bhi CO₂ ki ginti mein aati hai.",
+      "Hydrogen paani se aaya: paani ne electron aur H⁺ diye, jo NADPH ke raaste sugar tak pahunche."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 6.3
+}
