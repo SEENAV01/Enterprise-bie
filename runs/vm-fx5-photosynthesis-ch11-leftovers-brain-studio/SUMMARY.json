@@ -1,0 +1,688 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 30064417,
+  "output_tokens": 58957
+ },
+ "turns": 149,
+ "writer_reply": "teeno theek kiye:**\n  - 11.7.2 aur 11.10.2 mein ek line jodne se point 25 lines ka ho gaya, jabki had 24 hai. Dono jagah sudhaar usi line ke andar likha.\n  - 11.10.2 mein \"kitaab ke hisaab se\" bolna kitaab ka naam lena maana gaya. Ab kitaab ki sankhya apne shabdon mein hai: \"0.03 se 0.04 percent… exam mein yahi sankhya likhna\".\n  - 11.10.2 mein ek jawab sawaal ke shabdon se shuru nahi ho raha tha. Sawaal phir se likha taaki \"aaj ki hawa ke lagbhag 425…\" dono mein rahe.\n- **Sirf ek line nahi badli:** kuch sudhaar ek line se do-teen lines ban gaye (11.4, 11.8). Unke saath roles, facts aur screen bhi badle. 11.10.2 ka misaal bhi badla, jaisa verdict ne kaha tha.\n- **Skill se alag chala:** skill kehti hai kitaab se bahar ki baat point ke `outside_book` mein likho, par job ka niyam tha ki baaki fields shabd-dar-shabd rahein. Maine job ka niyam maana: `outside_book` aur `answer` fields nahi chhuye, yeh farq YAADEIN_NEW.md mein likha hai.\n- **Jo lines list mein nahi thi par purana galat roop rakhti hain** (inhe chhua nahi; poori soochi YAADEIN_NEW.md mein hai):\n  - 11.9 ka jawab abhi bhi \"Gine-chune cells ke bharose…\" se shuru hota hai. Ab woh naye sawaal ke shabd nahi dohraata.\n  - 11.8 mein \"itne kam cells\" wali do lines.\n  - 11.7 mein \"kitni baar juda hai\", aur 11.7.1 mein \"¹⁴C sirf ek carbon par\".\n  - 11.10.4 ka `goal` field abhi bhi \"bacha hi rehta hai\" kehta hai.\n\nYAADEIN_NEW.md mein har heading ka badlaav, jaanch se seekhi baatein aur agli soochi ke liye yeh lines likhi hain.",
+ "notional_usd": 3579.1075380249567,
+ "guard": {
+  "\"\" (the opening)": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Matlab hamari har saans ke peeche hare paudhon, algae aur cyanobacteria ka kaam hai.",
+    "Mitti se paani ke alawa bas thode minerals aate hain, jaise khane mein namak."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 229
+  },
+  "11.4": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Wahan ki roshni do taraf se pakdi jaati hai. Ek, chlorophyll khud use halka-halka pakadta hai, kyunki patti mein roshni kai cells se guzarti hai.",
+    "Do, kuch roshni baaki pigments pakadte hain, jo apni pakdi energy chlorophyll a ko de dete hain.",
+    "Aur patti roshni aise pakadti hai: kai pigment milkar alag-alag roshni pakadte hain, aur zyadatar energy chlorophyll a tak pahunchti hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 201
+  },
+  "11.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen lekar stroma mein hi milta hai, jahan sugar banti hai.",
+    "Bracket wala [O] hisaab ka ek chinh hai: ek paani ke hisse ki oxygen. Do paani ke molecule tootne par unki oxygen se ek O₂ gas banti hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 170
+  },
+  "11.7": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Glucose ke atom CH₂O ke chhe guna anupaat mein hain, isliye use (CH₂O)₆ likhte hain, yaani C₆H₁₂O₆.",
+    "Ab ¹⁴C par lauto. Kuch second wale prayog mein PGA ke teen carbon mein se lagbhag saara nishaan ek hi carbon par mila."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 142
+  },
+  "11.7.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Yeh poore chakkar ka sabse zaroori, yaani most crucial, kadam hai. Kyunki Calvin cycle mein CO₂ yahin pehli baar kisi molecule mein judti hai; C₃ paudhon mein yahi hawa ke carbon ki pehli pakad hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 167
+  },
+  "11.8": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke andar chhoot rahi hai. Isliye woh bahar bahut kam ja paati hai, aur wahin jama hoti hai.",
+    "Ek cell mein PEPcase isliye hai, kyunki hawa ki CO₂ patti ke andar sabse pehle mesophyll tak hi pahunchti hai, aur wahan use pakadna hai.",
+    "Doosre mein RuBisCO isliye, kyunki band deewaar wale bundle sheath mein hi acid se chhodi CO₂ jama hoti hai. Wahan RuBisCO ko CO₂ jodne ke liye bharpoor CO₂ milti hai; iska poora fayda thodi der mein dekhenge.",
+    "RuBisCO bas CO₂ ko pakadne ka pehla kadam karta hai; sugar poora chakkar milkar banata hai.",
+    "Matlab C₄ patti mein sugar banane wala kaam nas ke chaaron taraf ke ghere, yaani bundle sheath, mein hota hai; mesophyll ke cells yeh kaam nahi karte."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 236
+  },
+  "11.9": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "C₃ patti ke andar ghule protein ka lagbhag aadha hissa akele RuBisCO ka hota hai.",
+    "Pichhli baar humne dekha tha ki C₄ patti mein Calvin cycle sirf bundle sheath cells mein chalta hai.",
+    "Toh Calvin cycle sirf bundle sheath mein chalne par bhi, aur 2 ATP zyada kharch karke bhi, C₄ paudha itni tez badhat kaise kar leta hai?",
+    "Isliye uske bundle sheath cells zyada maal banate hain, upaj achhi hoti hai, aur garmi bhi sahi jaati hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 210
+  },
+  "11.10.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Par aam taur par inme se ek factor raftaar ki had baandhta hai: jo apni minimal value ke sabse paas ho. Kabhi-kabhi do factor saath mein bhi rokte hain.",
+    "E khadi line par plateau wali raftaar hai, yaani baaki factor jaise hain, unme is patti ki sabse oonchi raftaar. CO₂ ya temperature badhe, toh plateau aur upar ja sakta hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 173
+  },
+  "11.10.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 percent ke beech, aur exam mein yahi sankhya likhna. Aaj ki sahi sankhya bhi jaan lo: NOAA naam ki sanstha ke mutabik August 2026 mein yeh lagbhag 424.68 ppm, yaani lagbhag 0.042 percent thi. ppm yaani das lakh hisson mein kitne hisse.",
+    "Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se aage, bahut zyada CO₂ lambe samay tak rahe, toh paudhe ko nuksaan kar sakti hai.",
+    "Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain uska apna CO₂ pump, jo har CO₂ ke liye 2 ATP zyada lagakar RuBisCO ke paas CO₂ jama karta hai.",
+    "Aaj ki hawa ki CO₂ lagbhag 424.68 ppm hai, aur hawa ke liye ppm aur µlL⁻¹ ek hi naap hain; toh yeh lagbhag 425 µlL⁻¹ hui. Ab batao, aaj ki hawa ke lagbhag 425 ko 360 aur 450 ke saath rakhein, toh kya dikhta hai?",
+    "Aaj ki hawa ke lagbhag 425 ko 360 aur 450 ke saath rakhne par C₄ lagbhag bhara dikhta hai, kyunki 425 uske 360 se upar hai. Par C₃ abhi bhara nahi, kyunki 425 uske 450 se abhi neeche hai.",
+    "Hawa mein CO₂ bahut kam hai: 0.03 se 0.04 percent, aur aaj lagbhag 0.042 percent (August 2026). Isliye woh photosynthesis ka major limiting factor hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 118
+  },
+  "11.10.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Yaani 35 degree gehun ki patti ke liye bhaari tha, par makke ki patti ke optimum ke paas.",
+    "Makke ki pahaadi ki choti to 30 se 40 degree par hai; das degree par woh pahaadi ki talhati mein hi khada hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 141
+  },
+  "11.10.4": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Toh jab sugar banane bhar ka paani patti mein aksar bacha rehta hai, phir paani ki kami uska kaam rokti kaise hai?",
+    "Nahi, tamatar ko badhi hui CO₂ ka bahut kam faayda milega, kyunki water stress mein uske stomata zyadatar band hain.",
+    "Bahar CO₂ badha bhi do, toh zyadatar band stomata ke peeche patti ke andar ki CO₂ thodi hi badhti hai, aur kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 100
+  },
+  "recap": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono zyadatar Calvin cycle hi lautata hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 174
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "",
+  "11.4",
+  "11.6",
+  "11.7",
+  "11.7.2",
+  "11.8",
+  "11.9",
+  "11.10.1",
+  "11.10.2",
+  "11.10.3",
+  "11.10.4",
+  "recap"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3475,
+  "words": 62548,
+  "minutes": 481,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1236,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 254
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "\"\" (the opening)": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Matlab hamari har saans ke peeche hare paudhon ka kaam hai.…\": Pichhli line arabon saalon ki oxygen ki baat karti hai; shuru ki oxygen cyanobacteria ne banayi, aur aaj bhi algae aur cyanobacteria bada hissa dete hain. Is chapter ki badli line (11.6.1: 'patti, alga ya cyanobacteria') se mel rakho: hare paudhe, algae aur cyanobacteria. (2) \"Mitti se toh bas thode minerals aate hain, jaise khane mein …\": 'Bas thode minerals' se lagta hai ki mitti paani nahi deti; jad mitti se paani bhi leti hai. Kaho: mitti se paani ke alawa bas thode minerals aate hain, jaise khane mein namak.",
+  "11.4": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Wahan ki roshni zyadatar baaki pigments pakad rahe hain, jo …\": Kitaab ki baat rakho (accessory pigments roshni pakad kar energy chlorophyll a ko dete hain), par 'zyadatar' sahi nahi: carotenoids lagbhag 520 nm tak hi sokhte hain; 500–600 nm ki baaki hari roshni ka bada hissa chlorophyll khud halka-halka pakadta hai, kyunki patti mein roshni kai cells se guzarti hai. Dono baatein saral shabdon mein kaho; line chhoti rahe. (2) \"Aur patti roshni aise pakadti hai: kai pigment milkar alag-a…\": 'Saari energy' wahi galti hai jo 11.5 mein theek ki gayi ('zyadatar energy'); kuch energy garmi ya chamak ban kar nikalti hai, aur script khud bachaav wali garmi batati hai. 'Zyadatar' kaho.",
+  "11.6": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Bracket wala [O] yaani oxygen ka ek atom; aise do atom milka…\": [O] hisaab ka chinh hai, aazaad oxygen atom nahi; asal mein aazaad O atom aapas mein nahi judte. 11.6.1 ki line ('[O] hisaab ka ek chinh hai: ek paani ke hisse ki oxygen … do paani ke molecule tootne par unki oxygen se ek O₂ banti hai') se mel khaata chhota roop do; poori baat 11.6.1 mein aati hai. (2) \"NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen l…\": NADPH thylakoid membrane ki stroma wali taraf hi banta hai; woh kahin aur se stroma 'tak' nahi jaata. Kaho ki yeh electron aur hydrogen lekar stroma mein hi milta hai, jahan sugar banti hai.",
+  "11.7": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Glucose mein yeh chhe baar juda hai, isliye glucose (CH₂O)₆ …\": 11.7 ki badli line jaisa: (CH₂O)ₙ atomon ka anupaat batata hai; glucose chhe CH₂O tukdon ko jod kar nahi bana. Kaho: glucose ke atom CH₂O ke chhe guna anupaat mein hain, isliye (CH₂O)₆, yaani C₆H₁₂O₆. Agli line (n teen bhi, chhe bhi) se mel rahe. (2) \"Ab ¹⁴C par lauto. Kuch second wale prayog mein PGA ke teen c…\": 'Sirf ek carbon' pakka hai; badli line kehti hai ki kuch second mein ¹⁴C thoda aage bhi ja sakta hai. Kaho: kuch second wale prayog mein lagbhag saara nishaan PGA ke ek hi carbon par mila.",
+  "11.7.2": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Yeh poore chakkar ka sabse zaroori, yaani most crucial, kada…\": Kitaab: carboxylation Calvin cycle ka 'most crucial step' hai, yeh rakho. Par 'yahin hawa ka carbon pehli baar jeevit duniya mein aata hai' C₄ paudhon par sahi nahi (unme pehli pakad PEPcase karta hai, jaisa script 11.8 mein batati hai). Kaho: Calvin cycle mein CO₂ yahin pehli baar kisi molecule mein judti hai; C₃ paudhon mein yahi hawa ke carbon ki pehli pakad hai. (Locked heading; Navin ka faisla: jo baat kitaab ke context aur vigyan dono mein sahi ho.)",
+  "11.8": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Ek cell mein PEPcase isliye hai, kyunki wahan ka kaam hawa k…\": 'Kyun' ka jawab gol na ho (RuBisCO wahan kyunki Calvin cycle wahan, aur Calvin cycle wahan kyunki RuBisCO wahan). Asli kaaran: PEPcase mesophyll mein, jahan hawa ki CO₂ sabse pehle pahunchti hai; RuBisCO band deewaar wale bundle sheath mein, jahan acid se chhodi CO₂ jama hoti hai, taaki RuBisCO carboxylase ki tarah kaam kare (kitaab 11.9: 'increases the concentration of CO₂ at the enzyme site … RuBisCO functions as a carboxylase minimising the oxygenase activity'). Isi heading ki aage wali line (photorespiration lagbhag ruk jaata hai) se takraaye nahi; chaaho to yahan sirf ishaara do. (2) \"Calvin cycle bundle sheath mein isliye chalta hai, kyunki us…\": Upar wali line ke saath milkar gol tark khatam karo; 'RuBisCO bas pehla kadam karta hai; sugar poora chakkar milkar banata hai' wali sahi baat rakh sakte ho. (3) \"Matlab C₄ patti mein sugar banane wale cells gine-chune hain…\": 'Gine-chune' galat tasveer hai. Kitaab: bundle sheath cells 'particularly large' hain aur nas ke chaaron taraf 'several layers' bhi bana sakte hain; C₄ patti mein nasein paas-paas hoti hain. Recap ki nayi line jaisa kaho: sugar banane wala kaam nas ke chaaron taraf ke ghere (bundle sheath) mein hota hai, mesophyll mein nahi. (4) \"Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke a…\": 11.9 ki badli line jaisa: band deewaar CO₂ ko poora nahi rokti, bahut kam nikalne deti hai (kitaab 'impervious' kehti hai, asal mein thodi CO₂ nikalti hai). Kaho: isliye woh bahar bahut kam ja paati hai, aur wahin jama hoti hai.",
+  "11.9": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Pichhli baar humne dekha tha ki C₄ patti mein Calvin cycle s…\": 'Gine-chune' hatao (wajah upar 11.8 wali). Baat yeh rahe: C₄ patti mein Calvin cycle sirf bundle sheath cells mein chalta hai. (2) \"Toh sirf gine-chune cells ke bharose paudha itni tez badhat …\": Sawaal galat neev par na ho. Poochho: Calvin cycle sirf bundle sheath mein chalne par bhi, aur 2 ATP zyada kharch karke bhi, C₄ paudha itni tez badhat kaise kar leta hai? (3) \"Isliye uske gine-chune cells bhi zyada maal banate hain, upa…\": 'Gine-chune' hatao; baat wahi rahe: isliye uske bundle sheath cells zyada maal banate hain, upaj achhi hoti hai, aur garmi bhi sahi jaati hai. (4) \"Patti ke andar ghule protein ka lagbhag aadha hissa akele Ru…\": Aadha hissa C₃ pattiyon ke liye hai; C₄ pattiyon mein RuBisCO ka hissa kaafi kam hota hai. 'C₃ patti mein' jodo, ya 'kai pattiyon mein' kaho.",
+  "11.10.1": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Par har pal inme se ek hi factor raftaar ki had baandhta hai…\": 11.10 ki badli line ('Aam taur par inme se ek factor sabse peeche hota hai') jaisa naram karo; kabhi do factor saath mein bhi had baandhte hain. 'Har pal ek hi' hatao. (2) \"E khadi line par plateau wali raftaar hai, yaani is patti ki…\": Kitaab: E ke baad roshni limiting nahi, doosre factor limiting hain. Toh E is patti ki hamesha ki sabse oonchi raftaar nahi, sirf is graph ki haalat (baaki factor jaise the) mein sabse oonchi; CO₂ ya temperature badhe to plateau upar ja sakta hai. Isi tarah kaho, chhota.",
+  "11.10.2": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 p…\": Kitaab ki sankhya (0.03 se 0.04 percent) exam ke liye rakho, aur aaj ki sahi sankhya bhi do: NOAA ke mutabik August 2026 mein hawa ki CO₂ lagbhag 424.68 ppm thi, yaani lagbhag 0.042 percent. Agli line ('aaj 0.04 ke aas-paas hai') se mel rahe. (2) \"Ab batao, aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath …\": 'Aaj ki hawa ke 300 se 400' purana hai; aaj lagbhag 425 µlL⁻¹ (August 2026, NOAA). Sawaal aaj ki sankhya se poochho. (3) \"Aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhne par…\": Aaj ki hawa lagbhag 425 µlL⁻¹: C₄ ke 360 se upar (bhara hua), C₃ ke 450 se abhi neeche. Nateeja wahi rahe. (4) \"Hawa mein CO₂ bahut kam hai, 0.03 se 0.04 percent, isliye wo…\": Recap mein bhi kitaab ki sankhya ke saath aaj ki sankhya (lagbhag 0.042 percent, August 2026) do, chhote mein. (5) \"Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se…\": Kitaab: 'beyond this the levels can become damaging over longer periods' ('can', pakka nahi). Vigyan: greenhouse mein tamatar jaise paudhon ko lagbhag 800 se 1,300 ppm (0.08 se 0.13 percent) CO₂ dekar zyada upaj li jaati hai, aur 'higher than recommended levels can cause necrosis of old tomato and cucumber leaves' (Ontario OMAFRA). Toh kaho: 0.05 percent se aage zyada CO₂ hamesha achhi nahi; bahut zyada CO₂ lambe samay tak rahe toh nuksaan kar sakti hai. Isi heading ki greenhouse wali line se takraaye nahi. (6) \"Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain us…\": '2 ATP' har CO₂ par lagne wale zyada ATP hain, poore pump ka kul kharcha nahi. Kaho: jo har CO₂ ke liye 2 ATP zyada lagakar RuBisCO ke paas CO₂ jama karta hai. Heading ki misaal (plan) mein bhi '(jitni CO₂ hawa mein, utni hi RuBisCO tak)' ab galat hai; use '(CO₂ jama karne wala koi pump nahi)' karo, agar misaal badalna mumkin ho.",
+  "11.10.3": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Yaani ek hi garmi gehun ke liye bhaari thi, aur makke ke liy…\": Yeh wahi daava hai jo hataayi gayi line mein tha (2022 ki garmi makke ke liye theek); garmi makke ke phool aur daane ko bhi nuksaan kar sakti hai, khaaskar paani ki kami ke saath. Baat sirf patti ki raftaar tak rakho: 35 degree gehun ki patti ke liye bhaari hai, par makke ki patti ke optimum ke paas. (2) \"Makke ki pahaadi to 30 degree ke aas-paas chadhti hai; das d…\": '30 degree ke aas-paas chadhti hai' se lagta hai ki raftaar 30 par badhna shuru hoti hai. Script ne makke ka optimum 30 se 40 degree bataya hai; kaho ki makke ki pahaadi ki choti 30 se 40 degree par hai, aur das degree par woh talhati mein hai.",
+  "11.10.4": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Toh jab sugar banane bhar ka paani patti mein bacha hi rehta…\": 'Bacha hi rehta hai' pakka hai; upar ki badli line ('seedhi kami kam hi hoti hai') jaisa naram karo, sawaal wahi rahe. (2) \"Nahi, tamatar ko badhi hui CO₂ ka faayda nahi milega, kyunki…\": 'Faayda nahi milega' pakka hai: stomata poori tarah band hon to faayda bahut kam, par aadhe band hon to bahar ki zyada CO₂ se andar thodi CO₂ badh sakti hai. Kaho: bahut kam faayda milega, kyunki paani ki kami se uske stomata zyadatar band hain. (3) \"Bahar hawa ki CO₂ kitni bhi ho, zyadatar band stomata ke pee…\": 'Kitni bhi ho' pakka hai: bahar CO₂ badhane se band hote stomata ke peeche bhi andar ki CO₂ thodi badhti hai. Kaho: bahar CO₂ badha bhi do, toh zyadatar band stomata ke peeche andar ki CO₂ kam hi rehti hai; ab yahi andar ki CO₂ limiting factor hai. (Badli hui line; ab 'zyadatar' galat jagah hai, ise saaf karo.)",
+  "recap": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi. Har line ki baat: (1) \"Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono…\": 'Calvin cycle hi lautata hai' pakka hai; chloroplast mein khaali NADP⁺ aur ADP zyadatar Calvin cycle lautata hai, kuch aur reactions bhi. 'Zyadatar' kaho; agli lines ka nateeja wahi rahe."
+ },
+ "verdict_changes": {
+  "\"\" (the opening)": {
+   "points_changed": [
+    {
+     "id": "0-k18",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Matlab hamari har saans ke peeche hare paudhon ka kaam hai."
+     ],
+     "lines_added": [
+      "Matlab hamari har saans ke peeche hare paudhon, algae aur cyanobacteria ka kaam hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "0-k20",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Mitti se toh bas thode minerals aate hain, jaise khane mein namak."
+     ],
+     "lines_added": [
+      "Mitti se paani ke alawa bas thode minerals aate hain, jaise khane mein namak."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 18,
+   "fields_changed": []
+  },
+  "11.4": {
+   "points_changed": [
+    {
+     "id": "11.4-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Wahan ki roshni zyadatar baaki pigments pakad rahe hain, jo apni pakdi energy chlorophyll a ko de dete hain."
+     ],
+     "lines_added": [
+      "Wahan ki roshni do taraf se pakdi jaati hai. Ek, chlorophyll khud use halka-halka pakadta hai, kyunki patti mein roshni kai cells se guzarti hai.",
+      "Do, kuch roshni baaki pigments pakadte hain, jo apni pakdi energy chlorophyll a ko de dete hain."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "11.4-k15",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aur patti roshni aise pakadti hai: kai pigment milkar alag-alag roshni pakadte hain, aur saari energy chlorophyll a tak pahunchti hai."
+     ],
+     "lines_added": [
+      "Aur patti roshni aise pakadti hai: kai pigment milkar alag-alag roshni pakadte hain, aur zyadatar energy chlorophyll a tak pahunchti hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": []
+  },
+  "11.6": {
+   "points_changed": [
+    {
+     "id": "11.6-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen lekar stroma tak jaata hai, jahan sugar banti hai."
+     ],
+     "lines_added": [
+      "NADPH ko aap pehle se jaante ho: yeh electron aur hydrogen lekar stroma mein hi milta hai, jahan sugar banti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.6-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Bracket wala [O] yaani oxygen ka ek atom; aise do atom milkar O₂ gas banti hai."
+     ],
+     "lines_added": [
+      "Bracket wala [O] hisaab ka ek chinh hai: ek paani ke hisse ki oxygen. Do paani ke molecule tootne par unki oxygen se ek O₂ gas banti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.7": {
+   "points_changed": [
+    {
+     "id": "11.7-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Glucose mein yeh chhe baar juda hai, isliye glucose (CH₂O)₆ hai, yaani C₆H₁₂O₆."
+     ],
+     "lines_added": [
+      "Glucose ke atom CH₂O ke chhe guna anupaat mein hain, isliye use (CH₂O)₆ likhte hain, yaani C₆H₁₂O₆."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.7-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab ¹⁴C par lauto. Kuch second wale prayog mein PGA ke teen carbon mein se nishaan sirf ek carbon par mila."
+     ],
+     "lines_added": [
+      "Ab ¹⁴C par lauto. Kuch second wale prayog mein PGA ke teen carbon mein se lagbhag saara nishaan ek hi carbon par mila."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 7,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.7.2": {
+   "points_changed": [
+    {
+     "id": "11.7.2-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yeh poore chakkar ka sabse zaroori, yaani most crucial, kadam hai. Kyunki yahin hawa ka carbon pehli baar jeevit duniya mein aata hai."
+     ],
+     "lines_added": [
+      "Yeh poore chakkar ka sabse zaroori, yaani most crucial, kadam hai. Kyunki Calvin cycle mein CO₂ yahin pehli baar kisi molecule mein judti hai; C₃ paudhon mein yahi hawa ke carbon ki pehli pakad hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": []
+  },
+  "11.8": {
+   "points_changed": [
+    {
+     "id": "11.8-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke andar chhoot rahi hai. Isliye woh bahar nahi ja paati, aur wahin jama hoti hai."
+     ],
+     "lines_added": [
+      "Gaur karo, yeh CO₂ ussi band deewaar wale bundle sheath ke andar chhoot rahi hai. Isliye woh bahar bahut kam ja paati hai, aur wahin jama hoti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.8-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ek cell mein PEPcase isliye hai, kyunki wahan ka kaam hawa ki CO₂ ko pakadna hai. Doosre mein RuBisCO isliye, kyunki wahan Calvin cycle chalta hai.",
+      "Calvin cycle bundle sheath mein isliye chalta hai, kyunki uske pehle kadam ka enzyme RuBisCO wahin hai. RuBisCO bas CO₂ ko pakadne ka pehla kadam karta hai; sugar poora chakkar milkar banata hai."
+     ],
+     "lines_added": [
+      "Ek cell mein PEPcase isliye hai, kyunki hawa ki CO₂ patti ke andar sabse pehle mesophyll tak hi pahunchti hai, aur wahan use pakadna hai.",
+      "Doosre mein RuBisCO isliye, kyunki band deewaar wale bundle sheath mein hi acid se chhodi CO₂ jama hoti hai. Wahan RuBisCO ko CO₂ jodne ke liye bharpoor CO₂ milti hai; iska poora fayda thodi der mein dekhenge.",
+      "RuBisCO bas CO₂ ko pakadne ka pehla kadam karta hai; sugar poora chakkar milkar banata hai."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "11.8-k13",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Matlab C₄ patti mein sugar banane wale cells gine-chune hain: sirf nas ke chaaron taraf ka ghera."
+     ],
+     "lines_added": [
+      "Matlab C₄ patti mein sugar banane wala kaam nas ke chaaron taraf ke ghere, yaani bundle sheath, mein hota hai; mesophyll ke cells yeh kaam nahi karte."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 14,
+   "fields_changed": []
+  },
+  "11.9": {
+   "points_changed": [
+    {
+     "id": "11.9-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Patti ke andar ghule protein ka lagbhag aadha hissa akele RuBisCO ka hota hai."
+     ],
+     "lines_added": [
+      "C₃ patti ke andar ghule protein ka lagbhag aadha hissa akele RuBisCO ka hota hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.9-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Pichhli baar humne dekha tha ki C₄ patti mein Calvin cycle sirf gine-chune bundle sheath cells mein chalta hai.",
+      "Toh sirf gine-chune cells ke bharose paudha itni tez badhat kaise kar leta hai?"
+     ],
+     "lines_added": [
+      "Pichhli baar humne dekha tha ki C₄ patti mein Calvin cycle sirf bundle sheath cells mein chalta hai.",
+      "Toh Calvin cycle sirf bundle sheath mein chalne par bhi, aur 2 ATP zyada kharch karke bhi, C₄ paudha itni tez badhat kaise kar leta hai?"
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.9-k14",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Isliye uske gine-chune cells bhi zyada maal banate hain, upaj achhi hoti hai, aur garmi bhi sahi jaati hai."
+     ],
+     "lines_added": [
+      "Isliye uske bundle sheath cells zyada maal banate hain, upaj achhi hoti hai, aur garmi bhi sahi jaati hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 11,
+   "fields_changed": [
+    "facts"
+   ]
+  },
+  "11.10.1": {
+   "points_changed": [
+    {
+     "id": "11.10.1-k1",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Par har pal inme se ek hi factor raftaar ki had baandhta hai: jo apni minimal value ke sabse paas ho."
+     ],
+     "lines_added": [
+      "Par aam taur par inme se ek factor raftaar ki had baandhta hai: jo apni minimal value ke sabse paas ho. Kabhi-kabhi do factor saath mein bhi rokte hain."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.10.1-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "E khadi line par plateau wali raftaar hai, yaani is patti ki sabse oonchi raftaar."
+     ],
+     "lines_added": [
+      "E khadi line par plateau wali raftaar hai, yaani baaki factor jaise hain, unme is patti ki sabse oonchi raftaar. CO₂ ya temperature badhe, toh plateau aur upar ja sakta hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": []
+  },
+  "11.10.2": {
+   "points_changed": [
+    {
+     "id": "11.10.2-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 percent ke beech.",
+      "Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se aage ki matra lambe samay tak rahe, toh paudhe ko nuksaan karne lagti hai."
+     ],
+     "lines_added": [
+      "Hawa mein CO₂ ki concentration bahut kam hai: 0.03 se 0.04 percent ke beech, aur exam mein yahi sankhya likhna. Aaj ki sahi sankhya bhi jaan lo: NOAA naam ki sanstha ke mutabik August 2026 mein yeh lagbhag 424.68 ppm, yaani lagbhag 0.042 percent thi. ppm yaani das lakh hisson mein kitne hisse.",
+      "Isse bhi zyada CO₂ hamesha achhi nahi rehti. 0.05 percent se aage, bahut zyada CO₂ lambe samay tak rahe, toh paudhe ko nuksaan kar sakti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.10.2-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain uska apna CO₂ pump, jo 2 ATP lagakar RuBisCO ke paas CO₂ jama karta hai."
+     ],
+     "lines_added": [
+      "Kahani wala chalaak kauva C₄ paudha hai. Uske kankad hain uska apna CO₂ pump, jo har CO₂ ke liye 2 ATP zyada lagakar RuBisCO ke paas CO₂ jama karta hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.10.2-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab batao, aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhein, toh kya dikhta hai?",
+      "Aaj ki hawa ke 300 se 400 ko 360 aur 450 ke saath rakhne par C₄ lagbhag bhara dikhta hai, par C₃ abhi kaafi khaali."
+     ],
+     "lines_added": [
+      "Aaj ki hawa ki CO₂ lagbhag 424.68 ppm hai, aur hawa ke liye ppm aur µlL⁻¹ ek hi naap hain; toh yeh lagbhag 425 µlL⁻¹ hui. Ab batao, aaj ki hawa ke lagbhag 425 ko 360 aur 450 ke saath rakhein, toh kya dikhta hai?",
+      "Aaj ki hawa ke lagbhag 425 ko 360 aur 450 ke saath rakhne par C₄ lagbhag bhara dikhta hai, kyunki 425 uske 360 se upar hai. Par C₃ abhi bhara nahi, kyunki 425 uske 450 se abhi neeche hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "11.10.2-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Hawa mein CO₂ bahut kam hai, 0.03 se 0.04 percent, isliye woh photosynthesis ka major limiting factor hai."
+     ],
+     "lines_added": [
+      "Hawa mein CO₂ bahut kam hai: 0.03 se 0.04 percent, aur aaj lagbhag 0.042 percent (August 2026). Isliye woh photosynthesis ka major limiting factor hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 4,
+   "fields_changed": [
+    "misaal"
+   ]
+  },
+  "11.10.3": {
+   "points_changed": [
+    {
+     "id": "11.10.3-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yaani ek hi garmi gehun ke liye bhaari thi, aur makke ke liye theek."
+     ],
+     "lines_added": [
+      "Yaani 35 degree gehun ki patti ke liye bhaari tha, par makke ki patti ke optimum ke paas."
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.10.3-k9",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Makke ki pahaadi to 30 degree ke aas-paas chadhti hai; das degree par woh pahaadi ki talhati mein hi khada hai."
+     ],
+     "lines_added": [
+      "Makke ki pahaadi ki choti to 30 se 40 degree par hai; das degree par woh pahaadi ki talhati mein hi khada hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 8,
+   "fields_changed": []
+  },
+  "11.10.4": {
+   "points_changed": [
+    {
+     "id": "11.10.4-k1",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Toh jab sugar banane bhar ka paani patti mein bacha hi rehta hai, phir paani ki kami uska kaam rokti kaise hai?"
+     ],
+     "lines_added": [
+      "Toh jab sugar banane bhar ka paani patti mein aksar bacha rehta hai, phir paani ki kami uska kaam rokti kaise hai?"
+     ],
+     "fields": []
+    },
+    {
+     "id": "11.10.4-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Nahi, tamatar ko badhi hui CO₂ ka faayda nahi milega, kyunki water stress mein uske stomata band hain.",
+      "Bahar hawa ki CO₂ kitni bhi ho, zyadatar band stomata ke peeche patti ke andar ki CO₂ kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai."
+     ],
+     "lines_added": [
+      "Nahi, tamatar ko badhi hui CO₂ ka bahut kam faayda milega, kyunki water stress mein uske stomata zyadatar band hain.",
+      "Bahar CO₂ badha bhi do, toh zyadatar band stomata ke peeche patti ke andar ki CO₂ thodi hi badhti hai, aur kam hi rehti hai. Ab yahi andar ki CO₂ limiting factor hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 6,
+   "fields_changed": []
+  },
+  "recap": {
+   "points_changed": [
+    {
+     "id": "recap-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono Calvin cycle hi lautata hai."
+     ],
+     "lines_added": [
+      "Light reaction ko khaali NADP⁺ aur ADP chahiye, aur yeh dono zyadatar Calvin cycle hi lautata hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 11,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 13.0
+}
