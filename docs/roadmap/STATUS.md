@@ -98,6 +98,15 @@ First runs (4 December, PR #301 merged as `3ef5c878`; VM jobs on the ChatGPT pla
 - Review page for Navin (artifact `KAcyCR98SKrmrzALPCspft`, "Chapter 11 dohri jaanch"): both layers with Claude's
   classes, and taps for his decisions: whether BIE fixes the 21 errors and 42 loose lines, the book-against-science
   lines, and the two errors in the locked headings.
+- **Re-check of Claude's classes (5 December 2026, 07:39, Navin: "kya yeh jaanch ho chuki hai ki tum sahi ho").** The 63 lines
+  (21 errors, 42 loose) were checked again against the script's neighbouring lines, the book items and sources. Now: **10 plain
+  errors**, **42 loose or incomplete** lines (9 came down from errors; "gine-chune bundle sheath cells" went up to an error), **9
+  need no change** (simplifications that are fine, or the book's own wording), **1 follows the book** (11.6.2's "ATP in
+  mitochondria and chloroplasts" is the book's parenthesis; Navin's locked-heading decision), and **1 was ours**: 11.6.3's
+  "osmotic yaani membrane ke aar-paar jaana" matches Peter Mitchell's own use of "osmotic" (group translocation across the
+  membrane, Nobel lecture), so the reviewer and Claude were both wrong there. The review page now shows the re-check and its
+  decisions read "10 galtiyan aur 42 dheeli lines" and "11.7.2 ki galti". Seekh: two reviewers agreeing is not proof; a class
+  that changes a line needs the neighbouring lines and a source.
 
 Seekh from st1 (PR #302, merged as `1fcb9cb0` on green CI; IMPLEMENTED, offline tests; its live effect waits for the next student run): a question that cannot stand without the book page
 is not asked (`studio_student.context_free`, listed under `skipped`); for each gap code looks for the missing part's
