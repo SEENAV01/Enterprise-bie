@@ -1,0 +1,106 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 3416841,
+  "output_tokens": 2998
+ },
+ "turns": 11,
+ "writer_reply": "11.7.2: 188 vakya, 0 kamiyan bachi. Point 11.7.2-k3 ki teen lines (Stable…, Organic…, Intermediate…) shabd badle bina phir se ek line ban gayin. Ab yeh point 24 lines ka hai, 26 ka nahi. Baaki har line aur har heading waisi hi hai.",
+ "notional_usd": 3571.6255650249586,
+ "guard": {
+  "11.7.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Stable yaani tikau, jo turant na toote. Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi. Intermediate yaani beech ka padaav, aakhri manzil nahi."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 167
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.7.2"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3483,
+  "words": 62803,
+  "minutes": 483,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1237,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 255
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.7.2": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Stable yaani tikau, jo turant na toote.…\": BIE ki jaanch: point 11.7.2-k3 mein ab 26 lines hain, jabki ek point mein zyada se zyada 24 (MAX_SENTENCES). Yeh teen lines (Stable yaani ..., Organic yaani ..., Intermediate yaani ...) fx8 mein ek line se teen bani thi. Inhe phir se ek hi line mein jodo, shabd bilkul wahi rahen (Navin ne yahi lines pass ki hain): 'Stable yaani tikau, jo turant na toote. Organic yaani ... inorganic nahi. Intermediate yaani beech ka padaav, aakhri manzil nahi.' Isse point 24 lines ka ho jaayega. Koi aur line nahi badlegi. (2) \"Organic yaani jeevon mein banne wala carbon compound, jisme …\": Upar wali line ke saath jodo (shabd wahi). (3) \"Intermediate yaani beech ka padaav, aakhri manzil nahi.…\": Upar wali line ke saath jodo (shabd wahi)."
+ },
+ "verdict_changes": {
+  "11.7.2": {
+   "points_changed": [
+    {
+     "id": "11.7.2-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Stable yaani tikau, jo turant na toote.",
+      "Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi.",
+      "Intermediate yaani beech ka padaav, aakhri manzil nahi."
+     ],
+     "lines_added": [
+      "Stable yaani tikau, jo turant na toote. Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi. Intermediate yaani beech ka padaav, aakhri manzil nahi."
+     ],
+     "fields": [
+      "roles"
+     ]
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 1.2
+}
