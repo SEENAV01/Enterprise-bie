@@ -230,8 +230,8 @@ def film_did(sentence: dict, background=()) -> dict:
     if card:
         kaam.update(CARD_KAAM)
     big = [w for w in words if w.get("do") in ("show", "split", "fly", "join")]
-    if big:
-        kaam.update({"naya shabd", "matlab"})
+    if big:                                 # a new term, its meaning, or a claim said big ("APNE AAP NAHI")
+        kaam.update({"naya shabd", "matlab", "daava"})
     if sentence.get("voices") or any(s.get("kind") == "bubble" for s in sketches):
         kaam.add("kahani")
     if any(u.get("how") == "shatter" for u in gone) or \

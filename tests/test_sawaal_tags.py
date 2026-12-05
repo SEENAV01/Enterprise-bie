@@ -92,6 +92,16 @@ class Check(unittest.TestCase):
         self.assertEqual(len(tags["lines"]), 45)
         self.assertEqual(sawaal.check(tags, [row["says"] for row in tags["lines"]]), [])
 
+    def test_the_example_of_the_golden_film_passes_the_check_and_is_held_from_its_own_heading(self):
+        golden = sawaal.NAMUNA_TAGS / "11.6.3a.json"
+        tags = json.loads(golden.read_text(encoding="utf-8"))
+        self.assertEqual(len(tags["lines"]), 48)
+        self.assertEqual(sawaal.check(tags, [row["says"] for row in tags["lines"]]), [])
+        self.assertIn(golden, vm_claude_tags.held("h11-6-3a"))
+        self.assertNotIn(golden, vm_claude_tags.held("h11-6-3c"))      # for 11.6.3c it is the level to learn
+        flows = [w["naam"] for w in tags["duniya"] if w.get("peeche_chalti")]
+        self.assertIn("Baandh", flows)
+
 
 class FilmDid(unittest.TestCase):
     def test_a_film_sentence_in_the_lists_words(self):
