@@ -1,0 +1,59 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx8-photosynthesis-ch11-final",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx7-photosynthesis-ch11-siblings-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "Navin, 5 December 2026: every changed line must be right in the book's context and factually and scientifically right; book words kept for the exam with the science beside them (his card). fx8 is the last line job on chapter 11 before his verdict: nine lines from the third blind review (rv3) that Claude found to be real after checking each against the lines around it, the book items and sources. BIE's line guard keeps every other line (rule S-12).",
+ "verdicts": {
+  "h0": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Kyunki organic compounds mein aam taur par carbon hydrogen s…\": 'Isliye' galat niyam sikhata hai: hydrogen na hona inorganic hone ka niyam nahi (CCl₄ jaise kuch organic compounds mein hydrogen nahi hota). Do baatein alag rakho: organic compounds mein aam taur par carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar; aur CO₂, carbonates jaise kuch carbon yaugik parampara se inorganic gine jaate hain.",
+   "lines": [
+    "Kyunki organic compounds mein aam taur par carbon hydrogen se juda hota hai, aksar carbon ki kadi bana kar. Carbon dioxide mein carbon ke saath ek bhi hydrogen nahi, isliye ise carbonates ki tarah inorganic gina jaata hai."
+   ]
+  },
+  "h11-6": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Isliye ise greater redox potential wala acceptor kaha jaata …\": Kitaab ka naam 'greater redox potential wala acceptor' exam ke liye rakho, par 'greater' ka arth mat samjhao ('greater yaani scale par sabse upar' hatao): vigyan mein greater redox (reduction) potential ka matlab zyada positive hota hai. Figure ke hisaab se seedhe kaho: kitaab ise greater redox potential wala acceptor kehti hai, aur figure mein yeh sabse upar baitha hai. Agli line (iska redox potential sabse zyada negative, electron sabse zyada energy par) waisi rahe. Koi 'kitaab galat hai' jaisi line nahi (D1-06). (2) \"Isliye un dawaiyon se kharpatwar ka paudha roshni mein khada…\": Aise weed-killer (jaise PS II ki kadi rokne wale) se paudha sirf bhookh se nahi marta: roshni ki pakdi energy aage na ja paane se patti mein nuksaan karne wale oxygen ke roop bante hain, jo membrane ko jala dete hain. Saral shabdon mein kaho: sugar banna rukta hai, aur ruki hui roshni ki energy patti ko hi nuksaan pahunchati hai; isliye paudha roshni mein khada rehkar bhi mar jaata hai.",
+   "lines": [
+    "Isliye ise greater redox potential wala acceptor kaha jaata hai; greater yaani scale par sabse upar.",
+    "Isliye un dawaiyon se kharpatwar ka paudha roshni mein khada rehkar bhi bhookha mar jaata hai."
+   ]
+  },
+  "hrecap": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBi…\": 11.2 ki badli lines jaisa: sugar ka carbon CO₂ se aaya (pakka); uski oxygen ko 'samikaran ke hisaab se CO₂ ki ginti mein' kaho, kyunki cell mein oxygen paani ke saath adla-badli bhi karti hai. Hydrogen wala hissa waisa hi rahe. (2) \"Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, au…\": Agli badli line ('zyadatar Calvin cycle hi lautata hai') jaisa: light reaction poori tarah nahi rukti; woh jaldi bahut dheemi padkar lagbhag ruk jaati hai (cyclic jaise kuch raaste thoda chalte rehte hain). 'Bilkul yahi hota hai' ko 'lagbhag yahi hota hai' jaisa karo.",
+   "lines": [
+    "Sugar ka carbon aur uski oxygen, dono CO₂ se aaye, jise RuBisCO ne pakda. Hydrogen paani se aaya: paani ne electron aur H⁺ diye, jo NADPH ke raaste sugar tak pahunche.",
+    "Aapne socha hoga ki light reaction bhi jaldi ruk jaayegi, aur bilkul yahi hota hai."
+   ]
+  },
+  "h11-6-1": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Roshni ne ek hi electron ko do baar upar uthaya, bilkul roll…\": Ek electron se NADPH nahi banta; NADP⁺ ko do electron aur ek H⁺ chahiye (11.6 yahi batata hai). Roller coaster ki misaal rakho, par kaho ki roshni ne har electron ko do baar upar uthaya, aur aakhir mein NADP⁺ aise do electron lekar NADPH bana.",
+   "lines": [
+    "Roshni ne ek hi electron ko do baar upar uthaya, bilkul roller coaster ki gaadi ki tarah. Aakhir mein NADP⁺ use lekar NADPH ban gaya."
+   ]
+  },
+  "h11-7-2": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Stable yaani tikau, jo turant na toote; organic yaani carbon…\": 'Organic yaani carbon wala' galat hai aur opening se takraata hai (CO₂ mein carbon hai, par woh inorganic hai). Kaho: organic yaani jeevon wala carbon yaugik, jisme carbon aam taur par doosre carbon aur hydrogen se juda ho; CO₂ jaisa inorganic nahi. Stable aur intermediate wale arth waise hi rahen. (Locked heading; Navin ka faisla: jo baat kitaab ke context aur vigyan dono mein sahi ho.)",
+   "lines": [
+    "Stable yaani tikau, jo turant na toote; organic yaani carbon wala; intermediate yaani beech ka padaav, aakhri manzil nahi."
+   ]
+  },
+  "h11-9": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"CO₂ ki kami se paudhe ka naya carbon judna rukta hai, pakda …\": Kitaab: 'CO₂ fixation is decreased'; 'rukta' pakka hai. Kaho: naya carbon judna ghatta hai, pakda hua carbon nikal jaata hai, aur ATP bhi kharch hota hai. Sawaal ka jawab isi kram mein rahe.",
+   "lines": [
+    "CO₂ ki kami se paudhe ka naya carbon judna rukta hai, pakda hua carbon nikal jaata hai, aur ATP bhi kharch hota hai."
+   ]
+  },
+  "h11-6-2": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Molecule mein atom aapas mein bandhanon se jude hote hain, j…\": Vigyan mein 'bond energy' ka arth hai bond todne mein lagne wali energy; bond todne se energy nikalti nahi, lagti hai. Isliye 'in bonds mein energy band rehti hai; ise bond energy kehte hain' galat arth sikhata hai. Gulel ki misaal rakho, par kaho: atom aapas mein chemical bonds se jude hote hain, aur ATP jaise molecule mein atomon ki is jamavat mein energy band rehti hai, jo ATP ke reaction mein nikal kar kaam aati hai. 'Bond energy' shabd ki vyakhya mat do. Agli line (ATP apne chemical bonds mein energy lekar chalta hai) kitaab ki bhasha hai, waisi rahe. (Locked heading; Navin ka faisla: kitaab ke context aur vigyan dono mein sahi.)",
+   "lines": [
+    "Molecule mein atom aapas mein bandhanon se jude hote hain, jinhe chemical bonds kehte hain. In bonds mein bhi aise hi energy band rehti hai; ise bond energy kehte hain."
+   ]
+  }
+ }
+}
