@@ -64,7 +64,8 @@ STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq
                  "scenes",     # the scene planner: each line's screen and way of showing (Navin, 1 December 2026)
                  "film",       # one heading's film by the Claude maker, built by BIE (Navin, 2 December 2026, 22:47)
                  "student",    # the AI student: reads only a script run's script, answers the book's questions (padav 2a)
-                 "reviewer")   # the blind second reviewer of a script run, heading by heading (design v2, padav 2a)
+                 "reviewer",   # the blind second reviewer of a script run, heading by heading (design v2, padav 2a)
+                 "tags")       # the writer tags a heading's lines with the sawaal-suchi (design v2, padav 2; 5 December 2026)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
@@ -76,8 +77,10 @@ MAKERS = ("codex", "google", "openai", "claude")
 # script written by Claude Code on this machine with Navin's Claude plan and the bie-script-writer skill
 # (tools/vm_claude.py); only for studio script so far
 CLAUDE_STAGES = ("script", "copy", "chapter",   # copy: a newer locked copy of the taught chat (Navin, 27 November 2026)
-                 "film")    # film: a heading's film planned and directed by Claude, built by BIE, pictures by Codex
+                 "film",    # film: a heading's film planned and directed by Claude, built by BIE, pictures by Codex
                             # (Navin, 2 December 2026, 22:47: "yess for the claude film step"; tools/vm_claude_film.py)
+                 "tags")    # tags: every line of one heading tagged with the sawaal-suchi; no command, BIE checks
+                            # (Navin, 5 December 2026, 18:34: "Shuru karo"; tools/vm_claude_tags.py)
 # film with maker codex (Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar le aao"): the
 # same film stage, Codex read-only as its brain, the skill in its message (tools/film_brain.py)
 FILM_MAKERS = ("claude", "codex")
@@ -160,7 +163,7 @@ def validate(job: dict) -> dict:
     if out["section"] == "studio" and out.get("stage", "questions") == "questions" and not out.get("source"):
         raise JobError("source: needed for studio questions")
     if out["section"] == "studio" and out.get("stage") in ("naksha", "script", "films", "games", "book", "dub", "student",
-                                                            "reviewer") and not out.get("from_run"):
+                                                            "reviewer", "tags") and not out.get("from_run"):
         raise JobError(f"from_run: needed for studio {out.get('stage')} (the earlier run: questions Navin said yes to, or films)")
     if out["section"] == "studio" and out.get("stage") == "dub" and not out.get("language"):
         raise JobError("language: needed for studio dub (the target codes, for example 'ta te ml mr en')")
@@ -224,6 +227,8 @@ def validate(job: dict) -> dict:
         raise JobError("keep, keep_from and per_window: only for studio chapter")
     # film: one heading's film planned and directed by Claude with the bie-scene-planner skill, built by BIE, its
     # pictures drawn by Codex (Navin, 2 December 2026, 22:47: "yess for the claude film step")
+    if out["section"] == "studio" and out.get("stage") == "tags" and (out["maker"] != "claude" or not out.get("videos")):
+        raise JobError("studio tags: maker claude and one heading in videos (for example h11-6-3a)")
     if out["section"] == "studio" and out.get("stage") == "film":
         if out["maker"] not in FILM_MAKERS:
             raise JobError("studio film: maker claude or codex (the same stage, skill and checks; Navin, 3 December 2026)")
