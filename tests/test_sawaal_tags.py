@@ -1,0 +1,178 @@
+"""The sawaal-suchi and stage tags (design v2, padav 2; Navin, 5 December 2026, 18:34: "Shuru karo"): the closed lists,
+a heading's tags checked against them, a film read back into the same words, a writer's tags compared with a film, and
+the stage that has BIE's writer tag a heading with its golden held back. Offline: Claude is a stand-in."""
+import argparse
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+
+import codex_vm  # noqa: E402
+import vm_claude_tags  # noqa: E402
+from bie.brain import sawaal  # noqa: E402
+from tests.test_vm_claude_film import chapter, parts  # noqa: E402
+
+NAMUNA = sawaal.NAMUNA_TAGS / "11.6.3c.json"
+
+
+def tiny_tags(lines):
+    return {"schema": sawaal.SCHEMA, "film": "h1",
+            "vastu_kosh": [{"naam": "PQ", "asli_shakal": "chhalla aur poonch", "rang": "amber", "hilte_hisse": "tairta hai",
+                            "duniya": "Membrane", "scale": "anu", "asli_naap": "1 nm"},
+                           {"naam": "H⁺", "asli_shakal": "proton", "rang": "sunehra", "hilte_hisse": "chalta hai",
+                            "duniya": "Membrane", "scale": "kan", "asli_naap": "bahut chhota"}],
+            "duniya": [{"naam": "Membrane", "scale": "anu", "jagahen": ["stroma", "lumen"],
+                        "cheezon_ki_jagah": "upar stroma, neeche lumen", "misaal_ka_mel": ""}],
+            "lines": [{"n": 1, "kaam": ["daava"], "shape": "kram", "duniya": "Membrane", "cheezein": ["PQ", "H⁺"],
+                       "kriya": "le jaana", "shabd": "le jaata", "raasta": "stroma → lumen", "badlaav": "",
+                       "dekhna": "PQ H⁺ ko stroma se lumen le jaaye"},
+                      {"n": 2, "kaam": "sawaal", "shape": "ek baat", "duniya": "Membrane", "cheezein": ["H⁺"],
+                       "kriya": "bas dikhana", "shabd": "kahan", "raasta": "", "badlaav": "",
+                       "dekhna": "lumen mein H⁺, sawaal khula"}][:len(lines)]}
+
+
+class Lists(unittest.TestCase):
+    def test_the_lists_are_closed_named_and_hold_no_golden_answer(self):
+        lists = sawaal.load()
+        self.assertEqual([len(sawaal.names(lists, k)) for k in ("kaam", "shape", "scale", "kriya")], [16, 15, 10, 17])
+        for name in ("exam", "dhoondhna"):              # Claude's decisions of 5 December, 16:43, Navin delegated
+            self.assertIn(name, sawaal.names(lists, "kaam") + sawaal.names(lists, "kriya"))
+        self.assertTrue(any("asli naap" in f for f in lists["vastu_kosh"]))
+        self.assertEqual([f["khana"] for f in lists["line"]],
+                         ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "dekhna zaroori"])
+        self.assertNotIn("golden", sawaal.LISTS_PATH.read_text(encoding="utf-8").lower())   # a writer under test reads it
+
+
+class Check(unittest.TestCase):
+    def test_good_tags_pass_and_every_break_is_named(self):
+        lines = ["PQ H⁺ ko stroma se lumen tak le jaata hai.", "Socho, yeh H⁺ kahan se aaya?"]
+        self.assertEqual(sawaal.check(tiny_tags(lines), lines), [])
+        bad = tiny_tags(lines)
+        bad["lines"][0].update(kaam=["padhana"], shabd="udta", raasta="", cheezein=["NADPH"])
+        bad["lines"][1]["kriya"] = "aana-jaana"
+        bad["vastu_kosh"][0]["scale"] = "bahut chhota"
+        found = "\n".join(sawaal.check(bad, lines))
+        for part in ("line 1: kaam", "line 1: shabd 'udta' is not in the line", "line 1: kriya le jaana needs raasta",
+                     "line 1: 'NADPH' is not in the vastu-kosh", "line 2: kriya aana-jaana needs raasta",
+                     "vastu_kosh PQ: scale"):
+            self.assertIn(part, found)
+        short = tiny_tags(lines)
+        short["lines"] = short["lines"][:1]
+        self.assertIn("lines missing: [2]", sawaal.check(short, lines))
+
+    def test_the_example_of_film_a_passes_the_check(self):
+        tags = json.loads(NAMUNA.read_text(encoding="utf-8"))
+        self.assertEqual(len(tags["lines"]), 45)
+        self.assertEqual(sawaal.check(tags, [row["says"] for row in tags["lines"]]), [])
+
+
+class FilmDid(unittest.TestCase):
+    def test_a_film_sentence_in_the_lists_words(self):
+        drift = {"roman": "x", "moves": [{"what": "H+", "points": [[50, 50], [55, 52], [50, 50]], "loop": True}]}
+        self.assertFalse(sawaal.film_did(drift)["trip"])                    # H⁺ drifting in the lumen goes nowhere
+        flow = {"roman": "x", "moves": [{"what": "H+", "points": [[33, 14], [37, 51]], "loop": True}]}
+        self.assertTrue(sawaal.film_did(flow)["trip"])                      # a flow along the book's arrow
+        carried = sawaal.film_did({"roman": "x", "moves": [{"what": "H+", "points": [[39, 44], [42, 54]], "by": "pq"}]})
+        self.assertEqual(carried["kriya"], ["le jaana"])
+        broken = sawaal.film_did({"roman": "Par aisa nahi hai.", "unsketch": [{"id": "g", "how": "shatter", "on": "nahi"}]})
+        self.assertEqual((broken["kriya"], broken["change"], broken["kaam_signs"]), (["tootna"], True, ["galatfahmi"]))
+        cleared = sawaal.film_did({"roman": "x", "unsketch": [{"id": "g", "how": "fade", "on": ""}]})
+        self.assertEqual((cleared["kriya"], cleared["change"]), (["bas dikhana"], False))   # only clears the screen
+        card = sawaal.film_did({"roman": "x", "pins": [{"label": "Do raaste", "card": True}]})
+        self.assertTrue(card["card"])
+        self.assertIn("sawaal", card["kaam_signs"])
+        counted = sawaal.film_did({"roman": "x", "count": {"groups": [{"n": 2, "label": "H⁺"}]}})
+        self.assertEqual((counted["kriya"], counted["change"]), (["ginna"], True))
+
+    def test_tags_compared_with_a_film_line_by_line(self):
+        lines = ["PQ H⁺ ko stroma se lumen tak le jaata hai.", "Socho, yeh H⁺ kahan se aaya?"]
+        film = {"shots": [{"id": "S1", "place": "Membrane", "visual": {"type": "cutaway"}, "sentences": [
+            {"roman": lines[0], "moves": [{"what": "H+", "points": [[40, 10], [42, 60]], "by": "pq"}]},
+            {"roman": lines[1], "pins": [{"label": "Kahan se?", "card": True}]}]}]}
+        result = sawaal.compare(tiny_tags(lines), film)
+        self.assertEqual(result["score"]["line"]["percent"], 100.0)
+        self.assertEqual(result["score"]["card"], {"agree": 1, "of": 1, "percent": 100.0})
+        self.assertEqual(result["score"]["duniya"]["percent"], 100.0)
+        moved = tiny_tags(lines)
+        moved["lines"][0].update(kriya="dikhna", raasta="")
+        worse = sawaal.compare(moved, film)
+        self.assertEqual(worse["score"]["line"]["agree"], 1)
+        self.assertFalse(worse["lines"][0]["agree"]["raasta"])
+
+
+class Stage(unittest.TestCase):
+    def test_the_job_form(self):
+        good = {"job": codex_vm.JOB_SCHEMA, "id": "tg1-tags-1163a", "section": "studio", "stage": "tags",
+                "maker": "claude", "from_run": "https://example.org/run", "videos": "h11-6-3a"}
+        self.assertEqual(codex_vm.validate(good)["stage"], "tags")
+        for bad in (dict(good, maker="codex"), {k: v for k, v in good.items() if k != "videos"},
+                    {k: v for k, v in good.items() if k != "from_run"}):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+        cmd = codex_vm.argv(codex_vm.validate(good), Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[2:4], [str(ROOT / "tools" / "vm_claude.py"), "tags"])
+        self.assertEqual(cmd[cmd.index("--videos") + 1], "h11-6-3a")
+        self.assertNotIn("--brain", cmd)
+
+    def test_the_writer_may_not_run_anything_and_never_sees_the_golden_or_its_own_example(self):
+        env = {"CLAUDE_CONFIG_DIR": "/var/lib/bie/claude", "BIE_HOME": "/var/lib/bie"}
+        work = Path("/var/lib/bie/out/work")
+        hold = vm_claude_tags.held("h11-6-3a")
+        cmd = vm_claude_tags.command("task", work, binary="claude", env=env, hold=hold)
+        allowed = cmd[cmd.index("--allowedTools") + 1:cmd.index("--disallowedTools")]
+        self.assertFalse([a for a in allowed if a.startswith("Bash")])
+        self.assertIn(f"Write(/{work}/**)", allowed)
+        refused = cmd[cmd.index("--disallowedTools") + 1:]
+        for secret in ("/var/lib/bie/claude", "/var/lib/bie/codex", "/var/lib/bie/deploy_key", "/etc", "/root"):
+            self.assertIn(f"Read(/{secret}/**)", refused)
+        self.assertIn(f"Read(/{ROOT / 'bie' / 'brain' / 'namuna_film' / '11.6.3a'}/**)", refused)
+        self.assertIn(f"Read(/{ROOT / '.claude/skills/bie-scene-planner/references/vyakaran.md'})", refused)
+        self.assertNotIn(f"Read(/{NAMUNA})", refused)                    # another heading's example: the level to learn
+        self.assertIn(f"Read(/{NAMUNA})", sum((["Read(/%s)" % p] for p in vm_claude_tags.held("h11-6-3c")), []))
+
+    def test_the_stage_checks_the_writers_tags_and_gives_the_problems_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = tmp / "run"
+            run_dir.mkdir()
+            (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+            (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
+            out = tmp / "out"
+            calls = []
+
+            def fake_run(cmd, **kw):
+                task, work = cmd[2], out / "work"
+                calls.append(task)
+                lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text(encoding="utf-8").splitlines()
+                         if l[:1].isdigit()]
+                tags = {"schema": sawaal.SCHEMA, "film": "h11-6", "vastu_kosh": [
+                    {"naam": "Patta", "asli_shakal": "hara patta", "rang": "hara", "hilte_hisse": "nahi", "duniya": "Bagicha",
+                     "scale": "sharir", "asli_naap": "10 cm"}],
+                    "duniya": [{"naam": "Bagicha", "scale": "roz", "jagahen": ["ped"], "cheezon_ki_jagah": "beech mein ped",
+                                "misaal_ka_mel": ""}],
+                    "lines": [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
+                               "kriya": "bas dikhana", "shabd": text.split()[0], "raasta": "", "badlaav": "",
+                               "dekhna": "patta dikhe"} for n, text in enumerate(lines, 1)]}
+                if len(calls) == 1:
+                    tags["lines"][0]["kaam"] = ["padhana"]          # the first answer breaks the list once
+                (work / "tags.json").write_text(json.dumps(tags, ensure_ascii=False), encoding="utf-8")
+                return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s1",
+                                                                            "num_turns": 3}), stderr="")
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET")
+            summary = vm_claude_tags.run_tags(args, run=fake_run, binary="claude")
+            self.assertEqual(summary["status"], "ok", summary.get("error"))
+            self.assertEqual(summary["rounds"], 2)
+            self.assertIn("bie/brain/sawaal_suchi.json", calls[0])
+            self.assertIn("line 1: kaam", calls[1])
+            self.assertTrue((out / "tags.json").exists() and (out / "lines.md").exists())
+            self.assertFalse((out / "work").exists())
+            saved = json.loads((out / "SUMMARY.json").read_text(encoding="utf-8"))
+            self.assertEqual((saved["stage"], saved["problems"]), ("tags", []))
+
+
+if __name__ == "__main__":
+    unittest.main()

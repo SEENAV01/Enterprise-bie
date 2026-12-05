@@ -1,0 +1,405 @@
+{
+ "schema": "bie.sawaal-suchi/1",
+ "version": "1.1",
+ "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026.",
+ "kaam": [
+  {
+   "naam": "samjhaana",
+   "pehchaan": "seedhi samjhaai ka ek kadam (role plain)",
+   "code": "line ki kriya hi dikhe; koi card nahi"
+  },
+  {
+   "naam": "yaad",
+   "pehchaan": "pichhli baat ya film ki yaad (role known; vyakaran 1)",
+   "code": "tez, chhota dohraav; jo bana woh apni jagah aakar chala jaaye"
+  },
+  {
+   "naam": "daava",
+   "pehchaan": "pakki baat jo yaad rakhni hai (role fact; vyakaran 2)",
+   "code": "daava likh kar nahi, dikha kar; 'kabhi nahi' par ✕"
+  },
+  {
+   "naam": "sawaal",
+   "pehchaan": "sawaal, 'socho', 'ruko, pehle khud socho' (role ask; vyakaran 4)",
+   "code": "card + 2 s ruk (C4), 'pehle khud socho' par 3 s, ? aur ghadi (H3); peeche sawaal kyun utha"
+  },
+  {
+   "naam": "jawab",
+   "pehchaan": "sawaal ka jawab, sawaal ke shabdon se khulta (role answer)",
+   "code": "card hatta hai; jawab ki kriya usi shabd par"
+  },
+  {
+   "naam": "kyun",
+   "pehchaan": "kaaran (role why)",
+   "code": "kaaran aur nateeja ek ke baad ek, teer se juda"
+  },
+  {
+   "naam": "naya shabd",
+   "pehchaan": "naya term, '... kehte hain' (role term; vyakaran 12)",
+   "code": "bade chalte shabd: dikhe, tukde, har tukda apne kaam par ude, phir jude"
+  },
+  {
+   "naam": "matlab",
+   "pehchaan": "'yaani', 'matlab': arth apni jagah par (vyakaran 13)",
+   "code": "shabd apni jagah par ude jahan woh kaam ho raha hai; cheez na ho to chhota card"
+  },
+  {
+   "naam": "galatfahmi",
+   "pehchaan": "'aksar hum sochte hain ... par aisa nahi' (role galat; vyakaran 5)",
+   "code": "galat baat halki 'soch' style mein bane, inkaar ke shabd par laal ✕ se toote"
+  },
+  {
+   "naam": "misaal",
+   "pehchaan": "roz ki misaal ya upma ki machine (role picture; vyakaran 16, 17)",
+   "code": "asli jaisi tasveer, asli physics; machine ke hisse chalen; phir science ke saath mel"
+  },
+  {
+   "naam": "kahani",
+   "pehchaan": "log, unki soch, kahi baat, bheed (vyakaran 6, 8, 9, 10)",
+   "code": "Tareeka 1: photo frames thode-thode badlen; soch ka badal, bulbule, unki aawaaz teacher ki line ke baad"
+  },
+  {
+   "naam": "prayog",
+   "pehchaan": "prayog ya demo (vyakaran 11)",
+   "code": "prayog ke kadam line par, cutaway mein; nateeje par ✓"
+  },
+  {
+   "naam": "kareeb se",
+   "pehchaan": "kisi kan ya cheez ko paas se pehchaanna (vyakaran 14)",
+   "code": "close-up tasveer, cheez badi; ghatnaayein ek ke baad ek, har ek apne shabd par"
+  },
+  {
+   "naam": "niyam",
+   "pehchaan": "aam niyam, topic par lagu (vyakaran 15)",
+   "code": "niyam topic ki apni tasveer par hota dikhe"
+  },
+  {
+   "naam": "ishaara",
+   "pehchaan": "aage ka naksha, pul, aakhri khula sawaal (role link; vyakaran 3, 18)",
+   "code": "khaali jagah par shaakhon wala teer; aakhir mein camera bahar, sawaal khula"
+  },
+  {
+   "naam": "exam",
+   "pehchaan": "'exam mein ...' wali salah (chapter 11 mein 38 lines)",
+   "code": "chhota exam-nishaan line ke saath; baat wahi teacher ki zubaan mein"
+  }
+ ],
+ "shape": [
+  {
+   "naam": "kram",
+   "pehchaan": "ek ke baad ek kadam, ya kisi cheez ka safar",
+   "code": "raasta engine: cheez khud chale, har kadam apne shabd par (F-0c, E1)"
+  },
+  {
+   "naam": "chakkar",
+   "pehchaan": "jo ghoom kar shuru par laut aaye (Calvin cycle, pani ka chakkar)",
+   "code": "cycle engine: stations gol, shuruaat ki cheez wapas"
+  },
+  {
+   "naam": "kaaran-nateeja",
+   "pehchaan": "A isliye B (sirf kram nahi, kaaran)",
+   "code": "pehle kaaran, phir nateeja, beech mein teer"
+  },
+  {
+   "naam": "tulna",
+   "pehchaan": "do ya zyada cheezon ka farq",
+   "code": "split screen, dono taraf ek hi frame, farq ek saath chamke, aakhir mein farq ki table (N6)"
+  },
+  {
+   "naam": "banawat",
+   "pehchaan": "kisi cheez ke hisse, cross-section",
+   "code": "label wali tasveer, hissa-hissa chalna (S-10 figure walk), close-up"
+  },
+  {
+   "naam": "badlaav",
+   "pehchaan": "A se B ban jaana, roop badalna",
+   "code": "lagbhag 5 kadam ki tasveerein ya morph (E2)"
+  },
+  {
+   "naam": "ginti",
+   "pehchaan": "ginti, hisaab, barabari (atom, H⁺, carbon, energy, paisa)",
+   "code": "moti ya bar counter, pehle aur baad ka mel (E6), samikaran barabar (counting rule)"
+  },
+  {
+   "naam": "graph",
+   "pehchaan": "maatra jo badalti hai: graph, curve, chart, scale",
+   "code": "graph engine: curve khud bane, bindu apne shabd par"
+  },
+  {
+   "naam": "naksha",
+   "pehchaan": "jagah ya naksha: kahan kya, kahan se kahan",
+   "code": "map engine: naksha, raasta naksha par, bharat ka naksha sirf approved base se"
+  },
+  {
+   "naam": "samay",
+   "pehchaan": "samay-rekha, itihaas, deep time, saal bhar",
+   "code": "timeline patti, saal ka counter, time-lapse (N8)"
+  },
+  {
+   "naam": "teer-bal",
+   "pehchaan": "vector, bal, disha (physics)",
+   "code": "teer engine: sir-poonch, jodna, ghatak"
+  },
+  {
+   "naam": "lehar-kiran",
+   "pehchaan": "lehar, kiran, kshetra, orbital",
+   "code": "wave/ray/field engine"
+  },
+  {
+   "naam": "sutra",
+   "pehchaan": "niyam ya samikaran likhna/padhna",
+   "code": "formula renderer (TeX), samikaran par counting rule"
+  },
+  {
+   "naam": "varg",
+   "pehchaan": "vargikaran, ped, sets, key",
+   "code": "table ya ped, ek-ek shaakha apne shabd par"
+  },
+  {
+   "naam": "ek baat",
+   "pehchaan": "ek akeli cheez ya baat, koi dhancha nahi",
+   "code": "line ki kriya ya roshni; zabardasti chaal nahi (E8)"
+  }
+ ],
+ "scale": [
+  {
+   "naam": "kan",
+   "pehchaan": "atom, electron, proton",
+   "look": "structural cutaway, asli shakal, kan bada (close-up)"
+  },
+  {
+   "naam": "anu",
+   "pehchaan": "molecule, protein, ion",
+   "look": "structural-biology cutaway, har protein apni asli shakal mein, oblique view"
+  },
+  {
+   "naam": "koshika",
+   "pehchaan": "koshika, organelle, membrane",
+   "look": "cutaway: membrane, chloroplast, upar-neeche ki jagah"
+  },
+  {
+   "naam": "sharir",
+   "pehchaan": "ang, tissue, poora jeev",
+   "look": "photo-real ya anatomy cutaway"
+  },
+  {
+   "naam": "roz",
+   "pehchaan": "roz ki duniya, log, cheezein haath ke paimane par",
+   "look": "asli jaisi photo (Tareeka 1), log Tareeka 4 model mein hil sakte"
+  },
+  {
+   "naam": "lab",
+   "pehchaan": "prayogshala, upkaran",
+   "look": "prayog ka cutaway, kadam-dar-kadam"
+  },
+  {
+   "naam": "bhoo",
+   "pehchaan": "bhoo-drishya, nadi, pahaad, ilaaka",
+   "look": "relief/DEM drishya, cross-section"
+  },
+  {
+   "naam": "dharti",
+   "pehchaan": "poori dharti, plates, mausam ke belt",
+   "look": "globe, plates, saal bhar ka loop"
+  },
+  {
+   "naam": "antariksh",
+   "pehchaan": "grah, taare",
+   "look": "space drishya"
+  },
+  {
+   "naam": "abstract",
+   "pehchaan": "sirf sankhya, graph, diagram",
+   "look": "BIE ka apna diagram ya graph (N5)"
+  }
+ ],
+ "kriya": [
+  {
+   "naam": "aana-jaana",
+   "bie": "moves (what, points, to)"
+  },
+  {
+   "naam": "le jaana",
+   "bie": "moves by a carrier (E3)"
+  },
+  {
+   "naam": "judna",
+   "bie": "reacts / fuses (E4)"
+  },
+  {
+   "naam": "tootna",
+   "bie": "reacts split, unsketch shatter"
+  },
+  {
+   "naam": "ghoomna",
+   "bie": "acts spin/turn, effect spin (face-on)"
+  },
+  {
+   "naam": "khulna-band",
+   "bie": "acts open/tight"
+  },
+  {
+   "naam": "pakadna-chhodna",
+   "bie": "acts grab/leave/carry"
+  },
+  {
+   "naam": "bharna-khaali",
+   "bie": "effect level, rise"
+  },
+  {
+   "naam": "failna",
+   "bie": "effects spread/diffuse/smoke/haze"
+  },
+  {
+   "naam": "chamakna",
+   "bie": "effect glow, light (focus)"
+  },
+  {
+   "naam": "dikhna",
+   "bie": "pins, words show, enter"
+  },
+  {
+   "naam": "mitna",
+   "bie": "words gone, unsketch fade/shatter"
+  },
+  {
+   "naam": "roop badalna",
+   "bie": "visual steps / morph (E2)"
+  },
+  {
+   "naam": "ginna",
+   "bie": "count beads"
+  },
+  {
+   "naam": "naapna",
+   "bie": "sketch measure"
+  },
+  {
+   "naam": "dhoondhna",
+   "bie": "magnifier sketch moves over the place"
+  },
+  {
+   "naam": "bas dikhana",
+   "bie": "no motion: light or label only (E8)"
+  }
+ ],
+ "line": [
+  {
+   "khana": "kaam",
+   "kab": "hamesha",
+   "jawab": "KAAM se ek (do tak)"
+  },
+  {
+   "khana": "shape",
+   "kab": "hamesha",
+   "jawab": "SHAPE se ek"
+  },
+  {
+   "khana": "duniya",
+   "kab": "hamesha",
+   "jawab": "heading ki duniyaon mein se ek naam (wahi ya nayi)"
+  },
+  {
+   "khana": "cheezein",
+   "kab": "hamesha",
+   "jawab": "vastu-kosh ke 1-4 naam"
+  },
+  {
+   "khana": "kriya + shabd",
+   "kab": "hamesha",
+   "jawab": "KRIYA se ek, aur line ka woh shabd jis par ho"
+  },
+  {
+   "khana": "raasta",
+   "kab": "jab kuch kahin jaaye ya beh kar chale",
+   "jawab": "kahan se → kahan (duniya ki jagahen)"
+  },
+  {
+   "khana": "badlaav",
+   "kab": "jab kuch bane, toote, gina jaaye ya roop badle (sirf kahin pahunchna raasta mein aata hai)",
+   "jawab": "baad ki haalat: X ab Y; ginti; kya bana ya toota"
+  },
+  {
+   "khana": "dekhna zaroori",
+   "kab": "hamesha, ek chhota vaakya",
+   "jawab": "jaanch ke liye: bachche ko kya dikhna hi chahiye"
+  }
+ ],
+ "duniya": [
+  {
+   "khana": "scale",
+   "jawab": "SCALE se ek"
+  },
+  {
+   "khana": "cheezon ki jagah",
+   "jawab": "vastu-kosh ki cheezein kahan baithi (baayein-daayein, upar-neeche)"
+  },
+  {
+   "khana": "misaal ka mel",
+   "jawab": "misaal wali duniya ho to: misaal ka kaunsa hissa science ki kaunsi cheez"
+  }
+ ],
+ "vastu_kosh": [
+  "naam",
+  "asli shakal",
+  "rang (ek rang-chaabi, N2)",
+  "hilne wale hisse aur kaise (ghoomna saamne se, khulna, mudna)",
+  "kis duniya mein",
+  "scale",
+  "asli naap (scale bar aur tulna ke liye)"
+ ],
+ "code_khud": [
+  {
+   "cheez": "card aur ruk",
+   "kahan_se": "kaam = sawaal"
+  },
+  {
+   "cheez": "bade chalte shabd",
+   "kahan_se": "kaam = naya shabd / matlab"
+  },
+  {
+   "cheez": "toot-ta ✕",
+   "kahan_se": "kaam = galatfahmi, inkaar ka shabd"
+  },
+  {
+   "cheez": "card naye chinh par",
+   "kahan_se": "kaam = naya shabd aur shabd chinh/formula ho (H⁺, CO₂): bade shabd nahi, card"
+  },
+  {
+   "cheez": "bulbule aur aawaazein",
+   "kahan_se": "kaam = kahani + kisi ki kahi baat"
+  },
+  {
+   "cheez": "kitaab ki figure ka ishaara",
+   "kahan_se": "point ke 'teaches' item ki kism figure ho"
+  },
+  {
+   "cheez": "asli samay ka nishaan (N8)",
+   "kahan_se": "line mein samay ka shabd"
+  },
+  {
+   "cheez": "split screen",
+   "kahan_se": "shape = tulna"
+  },
+  {
+   "cheez": "counter",
+   "kahan_se": "shape = ginti"
+  },
+  {
+   "cheez": "timeline patti",
+   "kahan_se": "shape = samay"
+  },
+  {
+   "cheez": "tasveer ka look",
+   "kahan_se": "scale + kaam (kahani → photo, misaal → model, anu → structural)"
+  },
+  {
+   "cheez": "camera",
+   "kahan_se": "kaam + shape (kareeb se → close-up; ishaara → bahar)"
+  },
+  {
+   "cheez": "aawaaz/sound",
+   "kahan_se": "kriya (paani → paani ki aawaaz, bheed → taaliyan)"
+  }
+ ]
+}
