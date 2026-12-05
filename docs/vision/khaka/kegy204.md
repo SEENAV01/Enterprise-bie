@@ -207,7 +207,7 @@ A golden film must:
 | "1,000-fathom line" for Bullard's fit | Science-timeline and fact register (500 fathoms; 1964/1965) |
 | "Lemurs occur in India, Madagascar and Africa" | Fact register; species ranges from a biodiversity source |
 | "Ghana's gold came from Brazil; no source rock in Ghana" | Fact register (Birimian lode gold) |
-| "Six landmasses" with five listed | Count check: a stated number against the list beside it |
+| A stated count against the list beside it (here "six" is right with India) | Count check |
 | Deep earthquakes along the Himalaya | Earthquake map drawn from the USGS catalogue with depths |
 | A spreading ridge east of Australia | Plate boundaries drawn from a dataset (PB2002) |
 | "Oldest continental rocks 3,200 million years" | Dated-facts register (about 4,000 million years) |

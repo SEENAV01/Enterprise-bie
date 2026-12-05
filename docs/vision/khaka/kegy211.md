@@ -146,7 +146,7 @@ A golden film must:
 | Al Aziziyah 58 °C as the world record | Dated-facts register (WMO 2012: Death Valley 56.7 °C) |
 | 1998 as the warmest year; 0.6 °C of warming | Dated-facts register with yearly refresh (WMO) |
 | Kyoto as the current framework; no Paris | Dated-facts register (treaties with dates) |
-| More sunspots → cooler | Fact register (more sunspots, slightly brighter sun) |
+| A hedged hypothesis (more sunspots → cooler) taught as fact | Fact register (more sunspots, slightly brighter sun) |
 | CO₂ the largest GHG concentration; no water vapour | Cross-chapter claims store (Chapter 10) |
 | CO₂ adjusts in 20–50 years | Fact register (IPCC: centuries to millennia) |
 | Cambrian–Silurian "500–300 Ma" and "warm" | Timeline register (geological periods with dates) |

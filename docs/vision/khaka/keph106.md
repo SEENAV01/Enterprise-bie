@@ -432,7 +432,7 @@ A golden film must:
 | CM shown at the centroid for unequal masses | CM computed |
 | "Couple = torque" wording | A term rule |
 | The plane-mirror reflection error copied | A fact check; the paragraph flagged |
-| The flywheel effect misattributed | A fact note |
+| The flywheel effect worded loosely | A fact note |
 | Exploding-projectile CM continuing after ground contact | A simulation rule: stop the CM parabola claim at the first impact |
 | "Arms in, KE conserved" | Computed KE shown alongside L |
 | Rolling taught as book content though removed | A coverage note: rolling only as extra picture |
