@@ -1,0 +1,112 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 4229523,
+  "output_tokens": 9688
+ },
+ "turns": 17,
+ "writer_reply": "11.6.3: 291 sentences, 0 problems left.\n\n- Is heading mein do lines badli hain, aur kuch nahi. Baaki saari lines aur headings shabd-dar-shabd waisi hain.\n- **Pehli line:** ab do chhoti lines ban gayi. Pehli kehti hai ki figure mein Cytochrome B6f ke paas lumen ki taraf H⁺ ka teer hai. Doosri kehti hai ki asal mein lumen mein aath se zyada H⁺ jaate hain, par exam mein aath wala hisaab likhna hai. \"Q cycle\" naam hat gaya.\n- **Doosri line:** stroma wali line se \"Q cycle ke saath zyada\" wala aakhri hissa hata diya.\n- **Saath mein:** is point ki screen aur fact f67 bhi nayi lines ke hisaab se badal diye.\n- **Navin ke shabdon se do farq:**\n  - Unka \"Exam mein kitaab wala aath ka hisaab hi likhna\" BIE ki jaanch ne roka, kyunki line mein kitaab ka naam tha. Ab line hai \"Exam mein yahi aath wala hisaab likhna\". Matlab wahi hai.\n  - Unke shabdon mein \"b₆f\" tha. Maine \"B6f\" rakha, jaisa baaki heading mein likha hai. Yeh vigyan ki sahi spelling (b₆f) nahi hai. Kitaab ki figure ka label (jaisa Navin ne likha) aur baaki heading isi tarah likhte hain, isliye film mein ek hi tarah bola jaayega.\n- Dono farq YAADEIN_NEW.md mein likh diye hain.",
+ "notional_usd": 3572.7181250249587,
+ "guard": {
+  "11.6.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Is figure mein Cytochrome B6f ke paas bhi lumen ki taraf H⁺ ka ek teer hai.",
+    "Asal mein B6f par ek aur chakkar chalta hai, isliye lumen mein aath se bhi zyada H⁺ pahunchte hain. Exam mein yahi aath wala hisaab likhna.",
+    "Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar PQ ne uthaye, aur do NADPH ne liye."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 246
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.6.3"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3484,
+  "words": 62800,
+  "minutes": 483,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1237,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 255
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.6.3": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Asal mein Cytochrome B6f ek aur chakkar chalata hai, jise Q …\": Navin (5 December 2026, 15:44), Q cycle par: 'B theek lagti hai'. Yeh line kitaab ki figure se jodo aur naya naam (Q cycle) hatao, ek hi jagah: 'Is figure mein Cytochrome b₆f ke paas bhi lumen ki taraf H⁺ ka ek teer hai. Asal mein b₆f par ek aur chakkar chalta hai, isliye lumen mein aath se bhi zyada H⁺ pahunchte hain. Exam mein kitaab wala aath ka hisaab hi likhna.' (Kitaab ki Figure 11.7 mein 'Cytochrome B6f' ke paas lumen ki taraf proton ka teer hai.) Teacher ki zubaan, inhi shabdon ke kareeb. Point ka screen bhi isi hisaab se: 'Q cycle' wale tag hatao, b₆f ke teer par 'asal mein aath se zyada' jaisa chhota ishaara. (2) \"Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar …\": Navin ka 'B': yahi baat line 5 mein ek baar aa gayi, isliye is line ka aakhri hissa ('Q cycle ke saath asal mein yahan se bhi zyada H⁺ jaate hain.') hatao. Baaki line shabd-dar-shabd waisi rahe: 'Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar PQ ne uthaye, aur do NADPH ne liye.'"
+ },
+ "verdict_changes": {
+  "11.6.3": {
+   "points_changed": [
+    {
+     "id": "11.6.3-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Asal mein Cytochrome B6f ek aur chakkar chalata hai, jise Q cycle kehte hain; usse lumen mein isse bhi zyada H⁺ pahunchte hain. Exam ke liye yahi model wala hisaab yaad rakho.",
+      "Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar PQ ne uthaye, aur do NADPH ne liye. Q cycle ke saath asal mein yahan se bhi zyada H⁺ jaate hain."
+     ],
+     "lines_added": [
+      "Is figure mein Cytochrome B6f ke paas bhi lumen ki taraf H⁺ ka ek teer hai.",
+      "Asal mein B6f par ek aur chakkar chalta hai, isliye lumen mein aath se bhi zyada H⁺ pahunchte hain. Exam mein yahi aath wala hisaab likhna.",
+      "Stroma se kul chhe H⁺ kam hue, is model ke hisaab se: chaar PQ ne uthaye, aur do NADPH ne liye."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 18,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 2.5
+}
