@@ -45,13 +45,18 @@ Write {work}/tags.json (schema "bie.line-tags/1", "film": "{film}"), the same sh
 1. "vastu_kosh": every thing this heading shows, once: naam, asli_shakal (its true shape), rang (one colour key for the
    heading), hilte_hisse (what moves and how: a spinning part is seen face-on), duniya, scale, asli_naap (its real size);
 2. "duniya": every picture world, once: naam, scale, jagahen (the places things go between), cheezon_ki_jagah (where
-   things sit), misaal_ka_mel (for a misaal world: which part stands for which thing of the science; else "");
+   things sit), misaal_ka_mel (for a misaal world: which part stands for which thing of the science; else ""),
+   peeche_chalti (what keeps moving behind every line of this world and along which path, for example H⁺ flowing
+   across the membrane or the dam's water; else "");
 3. "lines": for every line n = 1 .. {n}: kaam (one or two), shape, duniya, cheezein (1-4 vastu-kosh names), kriya, shabd
    (the line's own word the kriya happens on, as written in the line), raasta ("from → to", when something goes; else ""),
    badlaav (the state after, when something forms, breaks, is counted or changes shape; else ""), dekhna (one short
    sentence: what the learner must see).
 Only names from the lists; answer what the line itself does, the way a teacher would show it to a learner of this course
-({course}). When the file is written, reply DONE."""
+({course}). Learned from the first blind test (tg1): a route is shown by the thing going along it; a line that says
+something is made shows it being made; a question is asked by an action in the picture when it can be (a thing tries
+and falls back), a card only when it cannot; "dekhna" names exactly what is seen (which experiment, which result).
+When the file is written, reply DONE."""
 
 AGAIN = """BIE checked {work}/tags.json against the sawaal-suchi and found these problems:
 {problems}
