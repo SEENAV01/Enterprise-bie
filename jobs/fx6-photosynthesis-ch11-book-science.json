@@ -1,0 +1,64 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx6-photosynthesis-ch11-book-science",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx5-photosynthesis-ch11-leftovers-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "Navin, 5 December 2026 (decision card on the lines that repeat the book's words where science differs): option 1, keep the book's word or exam answer and add the right science, 'kitab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Every changed line must be right in the book's context and factually and scientifically right. BIE's line guard keeps every other line (rule S-12).",
+ "verdicts": {
+  "h11-2": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Baaki baarah hydrogen CO₂ ke chhe oxygen ke saath judkar chh…\": Kitaab ka samikaran (6CO₂ + 12H₂O → C₆H₁₂O₆ + 6H₂O + 6O₂) yeh dikhane ke liye hai ki nikalne wali O₂ paani se aati hai (kitaab: 'proved using radio isotope techniques'). Atomon ka yeh bantwaara samikaran ka hisaab-kitaab hai, har atom ka pakka raasta nahi (cell mein oxygen paani ke saath adla-badli bhi karti hai). 'Samikaran ke hisaab se' jaisa chhota jod do. (2) \"Aur CO₂ ke baaki chhe oxygen glucose mein chale jaate hain.…\": Upar wali baat: 'samikaran ke hisaab se' CO₂ ke baaki chhe oxygen glucose mein gine jaate hain. (3) \"Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani…\": O₂ paani se aati hai, yeh pakka hai, rakho. Daayi taraf ke paani ki oxygen ko CO₂ se jodna samikaran ka hisaab hai; isi tarah kaho, chhota.",
+   "lines": [
+    "Baaki baarah hydrogen CO₂ ke chhe oxygen ke saath judkar chhe naye paani bana dete hain.",
+    "Aur CO₂ ke baaki chhe oxygen glucose mein chale jaate hain.",
+    "Toh dono taraf ka paani alag paani hai. Baayi taraf ke paani ki oxygen O₂ ban jaati hai, aur daayi taraf ke paani ki oxygen CO₂ se aati hai."
+   ]
+  },
+  "h11-6": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Electron ki energy ki is oonchai ke maap ko redox potential …\": Kitaab ka figure 11.5 (Z scheme) carriers ko 'redox potential scale' par rakhta hai: electron PS II se 'uphill' acceptor tak, phir 'downhill' chain mein. Figure ka matlab: jo upar hai, uske electron mein zyada energy hai. Vigyan: scale par upar wale ka redox potential zyada negative hota hai (electron dene ki taaqat zyada). Is line mein redox potential ko figure ke is matlab se jodo: woh maap jo batata hai ki molecule electron kitni aasaani se deta ya leta hai. (2) \"Ab saare molecules ko is maap ke hisaab se upar-neeche ek li…\": Figure mein upar wahi hai jiske electron mein zyada energy hai, yaani jiska redox potential zyada negative hai. 'Jiska redox potential jitna zyada, woh utna upar' ulta hai; ise figure ke hisaab se sahi karo. (3) \"Isliye ise greater redox potential wala acceptor kaha jaata …\": Kitaab ka shabd 'greater redox potential' wala acceptor rakho (exam ke liye). Uska matlab figure ke hisaab se samjhao: yeh acceptor graph mein sabse upar hai, yahan electron sabse zyada energy par hai, aur iska potential sabse zyada negative hai, isliye yeh electron aage dene ko taiyaar rehta hai. 'Greater' ko 'zyada positive' mat banao.",
+   "lines": [
+    "Electron ki energy ki is oonchai ke maap ko redox potential kehte hain; redox yaani reduction aur oxidation, dono milkar.",
+    "Ab saare molecules ko is maap ke hisaab se upar-neeche ek line mein khada karo: jiska redox potential jitna zyada, woh utna upar. Yahi redox potential scale hai.",
+    "Isliye ise greater redox potential wala acceptor kaha jaata hai. Yahan electron sabse zyada energy wali haalat mein hota hai, aur yeh acceptor use aage dene ko sabse zyada taiyaar rehta hai."
+   ]
+  },
+  "h11-6-2": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Cell yeh kaam do jagah karta hai: mitochondria mein aur chlo…\": Kitaab: 'ATP is synthesised by cells (in mitochondria and chloroplasts)'. Yeh do badi jagah rakho; saath mein sahi karo ki thoda ATP cytoplasm mein bhi banta hai (glycolysis, jo opening mein aa chuka hai). (Locked heading; Navin ka faisla: jo baat kitaab ke context aur vigyan dono mein sahi ho.)",
+   "lines": [
+    "Cell yeh kaam do jagah karta hai: mitochondria mein aur chloroplast mein."
+   ]
+  },
+  "h11-6-3": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain…\": Kitaab PQ ko 'H carrier' kehti hai, jo stroma se proton uthata hai aur electron ke saath le jaata hai; yeh naam rakho. Par carrier ke andar aazaad hydrogen atom nahi banta; PQ do electron aur do H⁺ lekar PQH₂ ban jaata hai. Isi tarah kaho, chhota. (2) \"Toh lumen mein kul aath H⁺ badh gaye.…\": Yeh ginti kitaab ke figure 11.8 aur list (b) ke model se hai (har electron ke saath PQ ek proton le jaata hai); 'kitaab ke is model mein' aath. Asal mein cytochrome b₆f ka ek aur chakkar (Q cycle) isse zyada H⁺ lumen mein bhejta hai. Yeh ek chhoti line mein jodo; exam ke liye kitaab ka model hi rahe. (3) \"Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NA…\": Upar wali baat: 'is model mein' stroma se chhe H⁺ kam hue; asal mein Q cycle ke saath zyada. Chhota.",
+   "lines": [
+    "Electron aur H⁺ milkar ek poora hydrogen atom ban jaate hain, isliye iska naam H carrier pada.",
+    "Toh lumen mein kul aath H⁺ badh gaye.",
+    "Stroma se kul chhe H⁺ kam hue: chaar PQ ne uthaye, aur do NADPH ne liye."
+   ]
+  },
+  "h11-9": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Nauvi line PEPcase ki maujoodgi poochhti hai: aap C₃ ke liye…\": Kitaab ki table ka sawaal 'Does the plant have PEP Case?' (Yes/No/Not always) C₃ aur C₄ ki CO₂ ki pehli pakad ke sandarbh mein hai; isliye C₃ ke liye No, C₄ ke liye Yes likhte hain. Saath mein sahi karo: thoda PEPcase har paudhe mein doosre kaamon ke liye hota hai, par C₃ mein CO₂ ki pehli pakad woh nahi karta.",
+   "lines": [
+    "Nauvi line PEPcase ki maujoodgi poochhti hai: aap C₃ ke liye No likhoge, aur C₄ ke liye Yes."
+   ]
+  },
+  "h11-10": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Ab minimal value samjho. Har factor ki ek kam se kam zaroora…\": Kitaab (Blackman): rate us factor se tay hota hai jo 'nearest to its minimal value' hai, aur jiski maatra badalne par process seedhe badalti hai. 'Kam se kam zaroorat jiske neeche kaam chal hi nahi sakta' ko on/off had mat banao; minimal value ko 'zaroorat ke hisaab se sabse kam pad raha factor' ki tarah samjhao. (2) \"Jo factor apni is had ke sabse kareeb hai, wahi raftaar tay …\": Upar wali baat ke saath: jo factor apni zaroorat ke hisaab se sabse kam pad raha hai, wahi raftaar tay karta hai, aur usi ko badhane se raftaar badhti hai.",
+   "lines": [
+    "Ab minimal value samjho. Har factor ki ek kam se kam zaroorat hoti hai, jiske neeche kaam chal hi nahi sakta.",
+    "Jo factor apni is had ke sabse kareeb hai, wahi raftaar tay karta hai. Yaani jiski kami sabse zyada chubh rahi ho."
+   ]
+  },
+  "h11-10-3": {
+   "verdict": "Navin (5 December 2026), kitaab aur vigyan ke takraav wali lines par: kitaab ka shabd ya exam ka jawab wahi rahe, aur saath mein sahi vigyan bhi aaye; dono 'kitaab ki lines ke context mein aur figure jo samjhana chah rahi hai us context mein fit baithakar'. Har badli line do shartom par sahi ho: (1) kitaab ke context mein, (2) factually aur scientifically. Sujhaav ya saavdhaani wali line ('kitaab galat hai', 'source nahi kehta') screen par nahi (rule D1-06): sahi baat seedhe sikhao. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Aur ek purani baat bhi yaad rakho: dark reactions ka naam an…\": Kitaab: inhe 'by convention' dark reactions kehte hain, kyunki yeh seedhe roshni se nahi chalti, par roshni ki banayi ATP aur NADPH par nirbhar hain; iska matlab yeh nahi ki yeh andhere mein chalti hain (kitaab: 'misnomer'). 'Naam andhere se nahi pada' galat hai; naam isi parampara se pada. Isi tarah kaho.",
+   "lines": [
+    "Aur ek purani baat bhi yaad rakho: dark reactions ka naam andhere se nahi pada."
+   ]
+  }
+ }
+}
