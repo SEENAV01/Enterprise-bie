@@ -554,7 +554,7 @@ Every numeric problem is code-solvable. This chapter is where **an equilibrium s
   - 6.34: **[CH₄] = 0.0585 M**.
   - 6.35: "**CO**" should read **CO₃²⁻** (reading).
   - 6.43: uses Ka values that clash with Table 6.6 (HF 6.8 × 10⁻⁴; HCN 4.8 × 10⁻⁹).
-  - 6.65: **neutral pH = 6.78 at 310 K** (contradicts the text's claim).
+  - 6.65: **neutral pH = 6.78 at 310 K** (the text's pH 7 is for 298 K, so there is no contradiction).
   - 6.67 and 6.73: **need Table 6.9 (an image), unreadable in the text**, so a reading gap.
   - 6.68: **ratio 92**.
   - 6.69: Q = 1 × 10⁻⁹ < 7.4 × 10⁻⁸, **no precipitate**.

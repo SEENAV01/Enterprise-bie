@@ -270,7 +270,7 @@ This chapter also shows the **book contradicting itself and its own previous uni
 - **Traps:**
   - **Data sources disagree** (radius scales, EN scales). The film uses the book's numbers when the book has them and never mixes sources in one comparison.
   - **"Pauling … in 1922" is a book error.** Pauling's electronegativity scale was published in 1932. The film says "1932" (S-11); the review page notes it.
-  - **The footnote's definition of "isoelectronic species"** ("same number of atoms, same number of valence electrons and same structure") is the definition of *isostructural/isosteric* species and contradicts the text and exercises (same number of electrons). The film teaches the text's meaning; the review page notes the clash.
+  - **Two senses of "isoelectronic" (checked 5 December 2026; an earlier claim here is withdrawn):** the footnote ("same number of atoms, same number of valence electrons and same structure") matches the IUPAC Gold Book definition for molecular entities; the text and exercises use the other common sense (ions and atoms with the same number of electrons). Not an error; the film says which sense it uses.
   - **"Electron affinity is defined as absolute zero"** is garbled; it means defined *at* absolute zero.
   - The sign of electron gain enthalpy against electron affinity: opposite conventions (a footnote). Exams ask which is "more negative".
   - Ionisation enthalpy is always positive; electron gain enthalpy can be either.

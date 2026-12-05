@@ -140,7 +140,7 @@ The 2023 rationalised book has dropped topics that NEET and JEE still test: accu
 - **Code computes:** error propagation (an uncertainties-style library, or own exact code).
 - **Traps:**
   - Percentage errors add for products even when the quantity is divided.
-  - The book prints "163.62 cm2 + 1.6%", where + should be ±.
+  - (Withdrawn on 5 December 2026: the page image shows "± 1.6%"; the "+" was a text-layer loss.)
 
 ### 1.4 Dimensions
 - **How a golden film shows it:**

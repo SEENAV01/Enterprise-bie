@@ -221,9 +221,9 @@ A golden film must:
   - Stefan–Boltzmann law with σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴; emissivity;
   - the tungsten lamp; the human body (**66.4 W** ✓, against 120 W produced at rest); arctic clothing with a
     metallic layer.
-- **Numbers to correct or qualify in radiation:**
-  - **Sun:** 2.9 × 10⁻³ / 4753 Å = **6101 K** (6097 K with b = 2.898 × 10⁻³); the book prints **6060 K**. The
-    script uses the computed value.
+- **Numbers in radiation (checked 5 December 2026: not errors):**
+  - **Sun:** 2.9 × 10⁻³ / 4753 Å = **6101 K** (6097 K with b = 2.898 × 10⁻³); the book prints **6060 K**, which is what
+    b = 2.88 × 10⁻³ m K gives. The script uses one constant and the value it gives.
   - **Tungsten lamp:** 0.3 × 10⁻⁴ × 0.4 × 5.67 × 10⁻⁸ × 3000⁴ = **55 W**; the book prints "= 60 W". With one
     significant figure in the area, "about 60 W" is defensible, but "=" is not.
 - **Colour is not emissivity.** "Black bodies absorb and emit radiant energy better than bodies of lighter colours"
@@ -250,7 +250,7 @@ A golden film must:
     gives 41.96 s).
 - **Cross-reference error (checked on the page image):** "From Eqs. (10.15) and (10.16) we have −ms dT2/dt = …".
   Equations 10.15 and 10.16 are Wien's and Stefan's laws; the derivation combines **(10.19) and (10.20)**.
-- **Contradiction within the section:** "The above activity shows that a hot body loses heat to its surroundings **in
+- **Loose wording:** "The above activity shows that a hot body loses heat to its surroundings **in
   the form of heat radiation**", but a few paragraphs later: "the rate of cooling, due to **conduction, convection,
   and radiation combined**, is proportional to the difference in temperature". Water in a calorimeter cools mostly by
   convection and evaporation. The script uses the second statement.

@@ -108,7 +108,9 @@ A golden film must:
   - chemiosmosis: protons in the lumen from water splitting, from the H-carrier (plastoquinone), and removed from the
     stroma by NADP reductase; CF0 and CF1 of ATP synthase.
 - **Errors and qualifiers:**
-  - "electrons … transferred to another accepter molecule that has a **greater redox potential**". This is the claim
+  - (Checked 5 December 2026: a question of convention rather than a plain error. The book uses "redox potential" like
+    an energy height; with the E° sign convention the top acceptor is more negative. Navin decides on chapter 11.)
+    "electrons … transferred to another accepter molecule that has a **greater redox potential**". This is the claim
     already flagged against Chemistry Unit 7, where a more negative E° means a stronger reducing agent: PS I's
     excited electron goes to a carrier with a **more negative** (lower) redox potential, which is why it can reduce
     NADP⁺. The script must say "zyada urja wala (zyada negative potential)". Cross-subject claims store.

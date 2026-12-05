@@ -54,7 +54,7 @@ A golden film must:
   - Dalton's atomic theory (laws of definite and multiple proportions); Gay-Lussac; Avogadro;
   - sizes: an atom about 1 Å; solids about 2 Å apart; gases tens of ångströms; mean free path thousands of ångströms;
   - atoms, nuclei, quarks, perhaps strings.
-- **Date error (sourced):** "Boyle discovered the law named after him in **1661**". Britannica gives **1662**
+- **Date differs between sources:** "Boyle discovered the law named after him in **1661**". Britannica gives **1662** (some histories give 1661, for Towneley and Power's experiments)
   ([Boyle's law](https://www.britannica.com/science/Boyles-law)).
 - **Dates to state as uncertain:**
   - "Kanada (Sixth century B.C.)": scholarly dates for Kaṇāda vary widely (from about the 6th to the 2nd century BCE);
@@ -109,7 +109,7 @@ A golden film must:
   10²³ mol⁻¹.
 - **Examples recomputed:**
   - 12.5: argon and chlorine: KE ratio **1 : 1**; vrms ratio √(70.9/39.9) = **1.33** ✓.
-  - 12.6: UF₆ with ²³⁵U and ²³⁸U: √(352/349) = **1.0043**, a difference of **0.43 %** (the book prints 1.0044 and
+  - 12.6: UF₆ with ²³⁵U and ²³⁸U: √(352/349) = **1.0043**, a difference of **0.43 %** (rounding, not an error: the book prints 1.0044 and
     0.44 %). The enrichment note (porous barriers, repeated stages) describes gaseous diffusion; most enrichment
     today uses gas centrifuges. The script can add one line.
   - 12.7: a ball off a moving bat returns at 2V + u ✓; the piston analogy for compression heating ✓. Part (d) names

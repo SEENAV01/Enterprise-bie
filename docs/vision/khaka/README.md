@@ -18,6 +18,11 @@ Every number is recomputed in Python; outside facts carry sources. These are Cla
 not teaching-quality verdicts (those are Navin's). The cross-book summary is in the project doc
 `claude/naye-vishay.md` ("What chapters 9–28 added").
 
+**Checked again on 5 December 2026** (Navin: "khi hum hi galti na kar rahe ho verify kar lena"): all 307 "the book is wrong"
+claims, on the page images where a symbol or number decides it. 84 are real errors, 118 small slips, 30 dated facts, 7 where
+sources differ; 50 were simplifications and 14 too small to call errors; 4 were ours (text-layer losses and one wrong reading
+of a figure). The register is [JAANCH.md](JAANCH.md); the khakas were corrected in 31 places.
+
 | File | Chapter |
 | --- | --- |
 | [kebo101](kebo101.md) | Biology 11, Chapter 1, The Living World (kebo101) |

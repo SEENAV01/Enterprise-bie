@@ -30,7 +30,7 @@ A golden film must:
   CO₂ transparent to sunlight and opaque to terrestrial radiation; CO₂ rising from fossil fuels; ozone between 10 and
   50 km absorbing UV ✓; water vapour up to 4 % in the humid tropics and under 1 % in deserts and polar regions ✓;
   dust and sea salt as condensation nuclei ✓.
-- **Science error (sourced):** "oxygen will be **almost in negligible quantity at the height of 120 km**". Above about
+- **Simplification (checked 5 December 2026; the exam answer stays 120 km):** "oxygen will be **almost in negligible quantity at the height of 120 km**". Above about
   90 km the gases stop being well mixed and separate by weight; molecular oxygen splits into atoms, and **atomic oxygen
   becomes a dominant constituent above about 200 km** ([Thermosphere](https://en.wikipedia.org/wiki/Thermosphere)).
   Oxygen is not negligible at 120 km. Exercise 1(iv) ("Oxygen gas is in negligible quantity at the height of …
@@ -64,7 +64,7 @@ A golden film must:
   the thermosphere". The thermosphere is a temperature layer; the ionosphere is the ionised region, defined by charged
   particles and overlapping the upper mesosphere and the thermosphere. Fig. 7.1 labels the thermosphere correctly. The
   script describes the thermosphere as the layer and the ionosphere as the charged region within it.
-- **Etymology slip:** "The temperature here is nearly constant, and hence, it is called the tropopause." "Pause" marks
+- **Loose etymology:** "The temperature here is nearly constant, and hence, it is called the tropopause." "Pause" marks
   where the trend in temperature stops (the boundary), not a constant temperature as such. Minor.
 - **Golden film:**
   - **Climbing through the sky:** a balloon rising with a thermometer; the temperature-altitude curve drawn from the

@@ -242,7 +242,7 @@ A golden film here needs three things BIE does not have yet:
   - **"KE of the ejected electron is proportional to frequency"** (the book's words) is wrong: KE = h(ν − ν₀) is *linear*, not proportional. The film says "frequency badhne par seedhi rekha mein badhti hai, ν₀ se shuru hokar", or it plants a misconception.
   - Intensity changes the number of electrons, not their speed.
   - Violet bends most.
-  - Visible light is 4.0–7.5 × 10¹⁴ Hz, not "around 10¹⁵ Hz". The book uses both.
+  - Visible light is 4.0–7.5 × 10¹⁴ Hz; the book's "around 10¹⁵ Hz" is an order of magnitude, which is fine (not an error). (Checked again on 5 December 2026.)
   - Equations 2.7, 2.8 and 2.9 (Einstein, Balmer, Rydberg) are **lost in the text extraction** (images), and so are most problem answers (219.3 m; 1.724 × 10⁶ m⁻¹ and 5.172 × 10¹⁴ Hz). They are rebuilt by code and checked on the page image.
 
 ### 2.4 Bohr's model
@@ -414,12 +414,10 @@ A golden film here needs three things BIE does not have yet:
   - exchange counts nC2 per spin set;
   - exercise answers (isoelectronic sets, ion configurations, impossible quantum-number sets).
 - **Traps:**
-  - **Orbitals drawn wrong:**
-    - p lobes as two touching balloons with no nodal plane;
-    - dz² without its ring;
-    - d_x²−y² drawn between the axes (it lies on them) against d_xy (between the axes);
-    - 2s drawn identical to 1s (no node).
-    Only computed shapes.
+  - **Orbital figures (checked on the page images on 5 December 2026; an earlier claim here is withdrawn):**
+    Fig. 2.15's d_z² has its ring, d_x²−y²'s lobes lie on the axes, Fig. 2.13(a)'s 2s dot plot shows its node, and
+    Fig. 2.14's p lobes meeting at the nucleus is the standard drawing. The film still draws orbitals from computed
+    wavefunctions.
   - **Orbit ≠ orbital** (the book's box). No electron "path" lines in the quantum part of the film.
   - Shell K, L, M, N against subshell s, p, d, f.
   - 4s fills before 3d but is lost first in ions (extra knowledge, needed later for transition-metal ions).

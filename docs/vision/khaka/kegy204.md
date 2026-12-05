@@ -60,7 +60,7 @@ A golden film must:
 - **Book error (sourced):** "The match was tried at **1,000-fathom line**." Bullard, Everett and Smith fitted the
   margins at the **500-fathom line (about 900 m)** (presented at the Royal Society in 1964, published 1965;
   [commentary, Phil. Trans. R. Soc. A](https://pmc.ncbi.nlm.nih.gov/articles/PMC4360082/)).
-- **Book error (sourced):** "The observations that **Lemurs occur in India, Madagascar and Africa** …". Living
+- **Historical framing, not a plain error (checked 5 December 2026; in the 19th century lorises were grouped with lemurs):** "The observations that **Lemurs occur in India, Madagascar and Africa** …". Living
   lemurs are found only on Madagascar (and the Comoros)
   ([Britannica, lemur](https://www.britannica.com/animal/lemur-primate-suborder)). India and Africa have their
   relatives, lorises and galagos. The old "Lemuria" idea rested on fossil and relative distributions. The script
@@ -71,10 +71,9 @@ A golden film must:
   [Ashanti deposit study, JCU](https://researchonline.jcu.edu.au/27272/)). The "gold from Brazil" story should not
   be told as fact. Matching Brazil–West Africa geology is better shown with the 2,000-million-year cratons, which the
   book also gives.
-- **Counting error:** the Gondwana system "is known to have its counterparts in **six** different landmasses of the
-  Southern Hemisphere", but the list has five (Africa, Falkland Islands, Madagascar, Antarctica, Australia). With
-  India it makes six, but India is not in the Southern Hemisphere today. The script should say "India ke alawa paanch
-  jagah".
+- **Counting (not an error; checked 5 December 2026):** the Gondwana system "is known to have its counterparts in
+  **six** different landmasses of the Southern Hemisphere": Africa, Falkland Islands, Madagascar, Antarctica, Australia
+  and India, which was in the Southern Hemisphere then. The script can say "India aur paanch aur jagah".
 - **Name and date gaps:**
   - "Antonio Pellegrini" is Antonio **Snider-Pellegrini**, whose map came in **1858**.
   - Ortelius is called "a Dutch map maker"; he was Flemish (Antwerp). These go to the science-timeline register.

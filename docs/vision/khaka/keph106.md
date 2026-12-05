@@ -313,7 +313,7 @@ A golden film must:
   - equivalent ring;
   - engine flywheel with crankshaft (generic).
 - **Code computes:** I from point masses (Σmr²) and from formulas; α = τ/I; k; flywheel speed smoothing (ODE with pulsed torque).
-- **Book slip:** **the flywheel "resists sudden increase or decrease of the speed of the vehicle … a smooth ride for the passengers"** misplaces the effect. A flywheel smooths the **engine's** rotation between power strokes, not the vehicle's speed changes (brakes and gears do that). The film says "engine ka ghoomna samaan rakhta hai"; the review page notes it.
+- **Loose wording (not an error; checked 5 December 2026):** **the flywheel "resists sudden increase or decrease of the speed of the vehicle … a smooth ride for the passengers"** misplaces the effect. A flywheel smooths the **engine's** rotation between power strokes, not the vehicle's speed changes (brakes and gears do that). The film says "engine ka ghoomna samaan rakhta hai"; the review page notes it.
 - **Traps:**
   - **I is not a fixed property of a body; it depends on the axis.**
   - **The rotational KE ½Iω² is not extra energy beyond ½Mv²**; for a body rotating about a fixed axis through its CM, it is the KE.
