@@ -4,6 +4,12 @@ Newest at the bottom. Each entry: the date and time (IST), what he saw, his word
 entries differ, the later one stands. His notes on single shots of the p4 film are in `tippani-se-seekh.md`; the rules
 with their states are in `docs/roadmap/NIYAM.md`.
 
+**Passed films so far (read this first):**
+- **Golden namuna:** the full 48-line film of 11.6.3a, made in the chat (2 December, 20:37 and 22:47).
+- **Film A of 11.6.3c, made by the VM Claude** (jobs cf3, then its own second review cf3r): best of A, B and C (3 December,
+  17:12), fixed after its gaps were found (20:21), passed (4 December, 10:46; repeated 5 December, 10:02: "maine kitni
+  baar btaun"). Never again report that no VM Claude film has passed.
+
 ## Before December (rules that still stand)
 
 - **18-23 Nov:** the picture speaks with the narration (F-0a); glossy pictures (F-0b); a route is shown by the thing
@@ -115,6 +121,9 @@ with their states are in `docs/roadmap/NIYAM.md`.
 - **17:19:** "yaani sabit hua codex scene planner achha nhi hai shi kaha na maine aur aisa kyu hua ki wo scene planner
   achha nhi hai / dusra A achhi hai par tum A ki kamiyan dhundhle use aur bhi perfect bana sakte ho kyuki tumne B ko kaam
   kiya hai aur isse vm claude aur majboot hoga". The match and what changed are in `yaadein.md` of the same day.
+- **20:21, after film A's second review (job cf3r, the VM Claude reviewing its own film with the new skill):** "film to
+  theek kar di par yeh cheejen yeh soch yeh tareeka claude vm ko de di na aur bie ko taaki agli baar videos agar dusri
+  aur bhi behtar bane". Film A, fixed, is accepted; its lessons went into the skill and BIE (branch `film-gaps-cf3r`).
 
 ## 4 December 2026 · Codex's films of 11.6.3c (test 1, job cx4: Codex alone; test 2, job cx5: film A's plan, Codex placed and reviewed)
 
@@ -129,4 +138,15 @@ with their states are in `docs/roadmap/NIYAM.md`.
   api ke through koi aur claude gemini ya codex bhi wohi visioned output de paaye ... bs use kaam dete waqt use shuru mein
   hi wo sab kuchh mil jaaye bie ko book sonpte hi". Settled: Codex can make films once the scene plan is right and the
   engines of the design are built; which work it takes is decided after them.
+- **10:46, in the design talk, on film A:** "Scene plan A mein kamiyan dhundhle theek akrne ke baad to wo perfect hi ho
+  gayi wo sab lagbhag perfect ke kareeb hi thi". Settled: film A of 11.6.3c (VM Claude, cf3 + cf3r) is passed. What
+  design v2 still has to give is that quality the first time, by itself, fast; that is not a verdict on film A.
 
+## 5 December 2026
+
+- **10:02:** "Vm claude ki ek film jab A B C MEIN SE CHUNNE KO PAAS kiya tha wo pass huyi thi jisme kuchh sudhar krke
+  finally wo paas ki thi maine kitni baar btaun". Claude had told him that no VM Claude film had reached the golden's
+  level; that was wrong and against this file's own entries. Film A of 11.6.3c is passed; the list at the top of this
+  file now says so first. Same message: "kaam ko complex nhi banana uljhana nhi hai ... neat and clean tarike se poori
+  process follow honi chahiye maksad tak pahunchne ki tumhe poora pata hona cahiye ki kis order mein har micro step ke
+  sath maksad tak pahunchna hai" (the order is design v2's padav).

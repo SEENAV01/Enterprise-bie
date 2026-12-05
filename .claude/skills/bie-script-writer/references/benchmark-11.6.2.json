@@ -1,6 +1,6 @@
 {
  "what": "A golden namuna for a whole heading: 11.6.2 (Chapter 11, Photosynthesis in Higher Plants), all its points, with the facts it teaches.",
- "verdict": "Navin, 27 November 2026: \"Script yeh bhi bahut badhiya bani thi yeh bhi ek golden namune layak hai of course with the changes described in c3 like wo ant shuru ki baat exam ki baareeki wali baat\"; on the fixed heading: \"Haan, pakka karo\". 4 December 2026 (rule S-10): \"Sirf figure wali lines badlo, baaki lock rahe\"; on the result: \"Sab ke liye sahi h\". Ten figure lines now walk BIE's own figure; every other line is as he passed it.",
+ "verdict": "Navin, 27 November 2026: \"Script yeh bhi bahut badhiya bani thi yeh bhi ek golden namune layak hai of course with the changes described in c3 like wo ant shuru ki baat exam ki baareeki wali baat\"; on the fixed heading: \"Haan, pakka karo\". 4 December 2026 (rule S-10): \"Sirf figure wali lines badlo, baaki lock rahe\"; on the result: \"Sab ke liye sahi h\". Ten figure lines now walk BIE's own figure; every other line is as he passed it. 5 December 2026, his two tests for every changed line (NIYAM S-13) and book against science (S-14): the relay now passes the baton from hand to hand before it comes back; the cytoplasm's ATP is said beside the book's \"mitochondria and chloroplasts\"; energy is held in the atoms' arrangement in place of a wrong \"bond energy\". Then, for the chapter: \"Pass, 2 lines teacher jaisi karke\".",
  "made_by": "Claude's demo of 26 November (learning track, written in the planning chat), its start, one exam point and its end added by the taught chat's copy on the VM in job c7 from Navin's verdict. Learn the way from it (relay daud, the charged battery, Figure 11.6 walked label by label, the 680 nm wrong idea, the open question into 11.6.3); never copy its words, pictures or examples, and never open it while 11.6.2 of this book is written. Its points carry no \"uses\" (written before that field) and its bridge is empty: BIE's checks name both; the teaching is what is passed.",
  "withheld_for": {
   "source_sha256": "e2dbdb1ec7793daa87101e8264dfe039f7d277ad6153b904ec078d65ed1adbc8",
@@ -407,7 +407,7 @@
     },
     {
      "role": "term",
-     "says": "Molecule mein atom aapas mein bandhanon se jude hote hain, jinhe chemical bonds kehte hain. In bonds mein bhi aise hi energy band rehti hai; ise bond energy kehte hain."
+     "says": "Molecule mein atom aapas mein bandhanon se jude hote hain, jinhe chemical bonds kehte hain. Kuch molecules mein atomon ki is jamavat mein bhi aise hi energy band rehti hai, jo unke reaction mein nikal kar kaam aati hai."
     },
     {
      "role": "fact",
@@ -439,7 +439,11 @@
     },
     {
      "role": "fact",
-     "says": "Cell yeh kaam do jagah karta hai: mitochondria mein aur chloroplast mein."
+     "says": "Cell yeh kaam do badi jagah karta hai: mitochondria mein aur chloroplast mein."
+    },
+    {
+     "role": "link",
+     "says": "Thoda ATP cytoplasm mein bhi banta hai, glycolysis mein, jise humne chapter ki shuruaat mein dekha tha."
     },
     {
      "role": "link",
@@ -575,7 +579,7 @@
     },
     {
      "role": "picture",
-     "says": "Relay wali daud yaad hai? Yahan baton kisi ko diya hi nahi gaya. Khiladi track ka ek chakkar lagakar wahin laut aaya jahan se chala tha."
+     "says": "Relay wali daud yaad hai? Yahan bhi baton khiladiyon ke haath badalta hai, par aakhri khiladi use finish line tak nahi le jaata. Baton gol track par ghoom kar wapas usi pehle khiladi ke haath mein aa jaata hai, jahan se chala tha."
     },
     {
      "role": "fact",

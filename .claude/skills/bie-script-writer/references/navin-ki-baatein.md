@@ -156,5 +156,20 @@ bahut badhiya hai wo na badal jaaye khi" (rule S-12: a review fix changes only t
 - **18:41, on the before/after page of jobs fx1-fx3** (135 lines changed, 2,690 kept word for word): "Sab ke liye
   sahi h". The locked 11.6.2 and 11.7.2 keep their lock with their new figure lines (the benchmarks carry them).
 
+
+## His test for every fix, book against science, the voice, the reviewer (5 December 2026)
+
+- Every changed line (NIYAM S-13): "kitab ke context mein kya wo baat sahi hai, dusra kya wo factually sahi baat hai ya
+  nahi kya scientifically sahi baat hai, aur yhi cheej badli huyi lines ke liye hai". For a locked heading's error: "jo
+  baat kitab ke context aur scientifically factually sahi baat hai wo chuno".
+- Book against science (S-14): "Option 1 par kitab ki lines ke context mein aur figure jo samjhana chah rahi hai us
+  context mein fit baithakar". The book's word or exam answer stays; the right science is said beside it; the book's
+  word is never explained into a wrong meaning.
+- The voice first: "tumhara padhane ka dhanga tareeka nhi badlna hai kahi script se uski aatma hi chali jaaye". A true
+  fact added by a fix is said the way the teacher would say it, short (his card: "Pass, 2 lines teacher jaisi karke").
+- The blind reviewer is off (S-15): "yeh andha reviewer hatao yaar mai passed huye script ke andaj se samjhota nhi kar
+  sakta badi mushkil se wo andaj seekhaya hai jisse mushkil se mushkil baat bhi asani se samjh aa jaati hai ... jab jis
+  chapter par mai bolunga aage tab ise le aayenge jaise physics ka kaam kiya ya chemistry ka ... aur phir hata denge".
+
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.
