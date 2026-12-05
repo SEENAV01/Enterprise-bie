@@ -1,0 +1,13 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx7-photosynthesis-ch11-siblings-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_rounds": 2,
+ "max_inr": 1,
+ "id": "rv3-photosynthesis-ch11-reviewer",
+ "stage": "reviewer",
+ "note": "Blind second reviewer on chapter 11's script after fix jobs fx4-fx7 (Navin, 5 Dec 2026: every changed line right in the book's context and factually/scientifically right); Claude triages its points on the changed lines and any plain error. It never sees Claude's review or earlier reviewers' findings."
+}
