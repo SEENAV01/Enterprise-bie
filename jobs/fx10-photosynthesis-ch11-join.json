@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx10-photosynthesis-ch11-join",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx9-photosynthesis-ch11-voice-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "BIE's script check after fx8: point 11.7.2-k3 has 26 lines, above the 24 a point may hold (studio_script.MAX_SENTENCES). fx10 joins fx8's three definition lines back into one line, every word as Navin passed it ('Pass, 2 lines teacher jaisi karke', 5 December 2026), so the passed heading passes BIE's checks and can be kept as a passed output. BIE's line guard keeps every other line (rule S-12).",
+ "verdicts": {
+  "h11-7-2": {
+   "verdict": "Navin (5 December 2026): har badli hui line do baaton par sahi ho: (1) kitaab ke context mein sahi ho, (2) factually aur scientifically sahi ho. Sirf neeche di gayi lines badlo; baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz aur kram wahi; lines chhoti rahen. Har line ki baat: (1) \"Stable yaani tikau, jo turant na toote.…\": BIE ki jaanch: point 11.7.2-k3 mein ab 26 lines hain, jabki ek point mein zyada se zyada 24 (MAX_SENTENCES). Yeh teen lines (Stable yaani ..., Organic yaani ..., Intermediate yaani ...) fx8 mein ek line se teen bani thi. Inhe phir se ek hi line mein jodo, shabd bilkul wahi rahen (Navin ne yahi lines pass ki hain): 'Stable yaani tikau, jo turant na toote. Organic yaani ... inorganic nahi. Intermediate yaani beech ka padaav, aakhri manzil nahi.' Isse point 24 lines ka ho jaayega. Koi aur line nahi badlegi. (2) \"Organic yaani jeevon mein banne wala carbon compound, jisme …\": Upar wali line ke saath jodo (shabd wahi). (3) \"Intermediate yaani beech ka padaav, aakhri manzil nahi.…\": Upar wali line ke saath jodo (shabd wahi).",
+   "lines": [
+    "Stable yaani tikau, jo turant na toote.",
+    "Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi.",
+    "Intermediate yaani beech ka padaav, aakhri manzil nahi."
+   ]
+  }
+ }
+}
