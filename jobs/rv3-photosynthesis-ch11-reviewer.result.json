@@ -1,0 +1,25 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "finished_at": 1796445555.2484782,
+ "job": "rv3-photosynthesis-ch11-reviewer",
+ "map_status": null,
+ "minutes": 11.8,
+ "plan_usage_after": {
+  "rateLimitResetCredits.availableCount": 1,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1796890140,
+  "rateLimits.primary.usedPercent": 13,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796890140,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 13,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "quality": null,
+ "results": "blindtest-results:runs/vm-rv3-photosynthesis-ch11-reviewer-brain-studio",
+ "started_at": 1796444847.9878635,
+ "status": "ok",
+ "stop_reason": null
+}
