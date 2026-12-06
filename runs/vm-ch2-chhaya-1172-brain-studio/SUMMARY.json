@@ -1,0 +1,84 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 11,
+   "usage": {
+    "input_tokens": 1838177,
+    "output_tokens": 128788
+   },
+   "minutes": 17.9,
+   "problems": 1,
+   "reply": "ein 42, 31, 36, 38 aur 41 lines hain. `naya` teen jagah likha hai, sab 2e mein: line 4 (energy ki dhalaan ka saancha), aur lines 10 aur 11 (tarazu ka saancha). JSON aur naamon ki apni jaanch main chala nahi paaya, kyunki shell ki permission nahi mili. Isliye BIE ka checker hi pehli asli jaanch hoga."
+  },
+  {
+   "round": 1,
+   "turns": 2,
+   "usage": {
+    "input_tokens": 396165,
+    "output_tokens": 767
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": "`roop badalna` (it was `dikhna`), on the shabd \"banta\".\n- **badlaav:** says the yellow 3-PGA becomes the magenta triose phosphate.\n- **dekhna:** first the 3-PGA is shown turning into triose phosphate, then the big words 'TRIOSE PHOSPHATE' break apart and each piece flies to its own place, as before."
+  }
+ ],
+ "film": "h11-7-2",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 188,
+  "happening": 143,
+  "happening_percent": 76.1,
+  "still": 45,
+  "trips": 75,
+  "changes": 100,
+  "worlds": 16,
+  "worlds_flowing": 7,
+  "asks": 18,
+  "asks_by_action": 18,
+  "misaal": 15,
+  "kahani": 4,
+  "prayog": 1,
+  "kriya": {
+   "aana-jaana": 56,
+   "chamakna": 28,
+   "ginna": 24,
+   "judna": 22,
+   "dikhna": 17,
+   "roop badalna": 16,
+   "bharna-khaali": 7,
+   "pakadna-chhodna": 6,
+   "tootna": 5,
+   "dhoondhna": 3,
+   "khulna-band": 2,
+   "le jaana": 2
+  },
+  "naye": 3
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 188,
+ "films": [
+  "h11-7-2a",
+  "h11-7-2b",
+  "h11-7-2c",
+  "h11-7-2d",
+  "h11-7-2e"
+ ],
+ "usage": {
+  "input_tokens": 2234342,
+  "output_tokens": 129555
+ },
+ "minutes": 18.1
+}
