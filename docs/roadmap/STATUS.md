@@ -81,12 +81,16 @@ tg2h (haiku) tagged 11.6.3c again at effort xhigh, everything else as tg2 (resul
 round with 0 problems, ₹0. Writer minutes: opus 10.3, sonnet 5.7, haiku 9.2. Tokens (input / output): opus 1.0 M / 70 k,
 sonnet 0.57 M / 55 k, haiku 1.45 M / 141 k. Against film A by code: opus 33, sonnet 32, haiku 36 of 45 lines in full; with
 Claude's look at the lines the code marked different: opus 44 (slip: line 43), sonnet 44 (slip: line 12, H⁺ comes to PQ
-in "dekhna" with no raasta), haiku 41 (slips: lines 8, 12, 43 the same kind; line 42 counts H⁺ with no trip). The code
-measure misses haiku's weakness: 27 of its 45 "dekhna" lean on labels or big words (opus 4, sonnet 0), its notes are
-shorter (12.9 words against 17.3 and 16.3), it shows line 33's "electron carrier ko nahi, balki H carrier ko" with no
-crossed path, misses jawab (line 36) and misaal (line 41), and puts the membrane cutaway at koshika scale. One run per
-model, so luck is not ruled out. Sonnet matched opus at about half the time and tokens; the model for stage tags is
-Navin's choice (asked 6 December). Next in padav 2: the chhaya (Navin's expectations first).
+in "dekhna" with no raasta), haiku 42 (slips: lines 8 and 12 the same kind; line 42 counts H⁺ with no trip; corrected
+6 December from 41: its line 43 shows the joining without the arrival, another right way, not a slip). Reading every
+line, haiku has three misses the code does not compare: line 33's "electron carrier ko nahi, balki H carrier ko" shown
+with no crossed path, no jawab on line 36, no misaal on line 41; it also puts the membrane cutaway at koshika scale, and
+its notes are shorter (12.9 words against 17.3 and 16.3). Notes that only name things with nothing going or changing:
+opus 9, sonnet 4, haiku 16 of 45 (film A's tags 8 of 45, the golden's 10 of 48). Corrected 6 December: the first report
+said 4, 0 and 27 "leaning on labels", a count of the word "label" that missed opus's "naam"; haiku names more than the
+passed films, but not by that much. One run per model, so luck is not ruled out. Sonnet matched opus at about half the time and tokens. Navin, 6 December (card): "Sonnet ko ek aur
+heading par jaancho". Jobs tg1s (sonnet) and tg1o (opus) tag 11.6.3a against its golden on today's sawaal-suchi, task and
+examples, both on the same setup (tg1 ran on the older task, so it is not the opus side of the pair). Next in padav 2: the chhaya (Navin's expectations first).
 
 Also recorded here: job fx11 (5 December, 15:44, his option B for the Q cycle lines of 11.6.3: the extra science hung on
 the book's own Figure 11.7 arrow at cytochrome b₆f, said once; 9 minutes; the changed line passed both tests), and NIYAM

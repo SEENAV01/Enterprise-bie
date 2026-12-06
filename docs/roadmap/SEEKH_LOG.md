@@ -4172,11 +4172,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Taught:** a lighter writer can carry the sawaal-suchi: sonnet tagged 11.6.3c as well as opus did (44 of 45 right with
   Claude's look, one slip of the same kind as opus's) in about half the time and tokens. The code measure can rank a
   weaker writer first: haiku agreed with film A on the most lines (36 of 45), partly because it moves nothing on lines
-  where film A also moves nothing, but 27 of its 45 "dekhna" lean on labels and big words, the slide-like film Navin
-  warned of on 5 December.
-- **Changed in BIE:** PR #320, a tag job may name `writer_model` and `effort`. Next: a check that sees a "dekhna" leaning
-  on labels where the line itself does something (not built yet).
+  where film A also moves nothing, but with Claude's look it is right on 42 against 44, and it misses three things the
+  code does not compare (line 33's contrast, jawab on 36, misaal on 41). It names more and shows less: 16 of 45 notes
+  only name things with nothing going or changing (opus 9, sonnet 4; film A's tags 8 of 45, the golden's 10 of 48).
+- **Changed in BIE:** PR #320, a tag job may name `writer_model` and `effort`. Tried and not built: a check for the slip
+  all three made ("dekhna" says a thing comes, raasta empty); a word list for "comes" also fires on labels that come
+  ("naam aaye", "aakar FNR par baithe") and on a passed film's line (11.6.3a line 27), about one right hit for each wrong
+  one, so it would push the writer to write false routes.
 - **Measured:** writer minutes opus 10.3, sonnet 5.7, haiku 9.2; tokens in/out 1.0 M/70 k, 0.57 M/55 k, 1.45 M/141 k; by
-  code 33, 32, 36 of 45; with Claude's look 44, 44, 41; label-leaning "dekhna" 4, 0, 27; ₹0 each; one run per model.
-- **Lesson kept:** read the notes, not only the agreement count, before ranking writers; a measure built on what moves
-  cannot see a film that only names things.
+  code 33, 32, 36 of 45; with Claude's look 44, 44, 42; naming-only notes 9, 4, 16; ₹0 each; one run per model.
+  Corrected 6 December: the first report gave "label-leaning" notes as 4, 0, 27 and haiku 41 with Claude's look; the
+  27 counted only the word "label" (opus writes "naam"), and haiku's line 43 is another right way, not a slip.
+- **Lesson kept:** read the notes, not only the agreement count, before ranking writers; and before reporting a count
+  of words, check that each writer uses the same words for the same thing.
