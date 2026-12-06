@@ -1,0 +1,44 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer tagging lines with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 11,
+   "usage": {
+    "input_tokens": 747149,
+    "output_tokens": 76514
+   },
+   "minutes": 11.7,
+   "problems": 0,
+   "reply": "the lists, the counts are right, every line that moves has a route, every `shabd` is in its line, every `dekhna` is under 30 words, and the \"banta hai\" rule holds. Running `sawaal.check` once on the VM would confirm it.\n\nI did not open `namuna_tags/11.6.3a.json`, which is this heading's golden file."
+  }
+ ],
+ "film": "h11-6-3a",
+ "held": [
+  "bie/brain/namuna_film/11.6.3a",
+  ".claude/skills/bie-scene-planner/references/vyakaran.md",
+  ".claude/skills/bie-scene-planner/references/plan-11.6.3a-v2.md",
+  ".claude/skills/bie-scene-planner/references/film-ki-raaye.md",
+  ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md",
+  ".claude/skills/bie-scene-planner/references/golden-prompts.md",
+  ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md",
+  "bie/brain/namuna_tags/11.6.3a.json"
+ ],
+ "problems": [],
+ "rounds": 1,
+ "lines": 48,
+ "usage": {
+  "input_tokens": 747149,
+  "output_tokens": 76514
+ },
+ "minutes": 11.8
+}
