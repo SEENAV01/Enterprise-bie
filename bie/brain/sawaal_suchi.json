@@ -1,7 +1,7 @@
 {
  "schema": "bie.sawaal-suchi/1",
- "version": "1.2",
- "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026. Draft 1.2 (after the blind tag test tg1): a question is asked by an action before a card; each world names what keeps moving behind its lines.",
+ "version": "1.3",
+ "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026. Draft 1.2 (after the blind tag test tg1): a question is asked by an action before a card; each world names what keeps moving behind its lines. Draft 1.3 (Navin, 6 December 2026, the chhaya: \"Hamesha Script ki aatma ... Agar script ka koi visual aaj ke saanchon mein fit nahi hota, toh script nahi badlegi, BIE ko uske liye naya saancha ya tareeka seekhna hoga\"): a line whose showing fits no name of the lists keeps the nearest names and says in 'naya' what new saancha it needs.",
  "kaam": [
   {
    "naam": "samjhaana",
@@ -323,6 +323,11 @@
    "khana": "dekhna zaroori",
    "kab": "hamesha, ek chhota vaakya",
    "jawab": "jaanch ke liye: bachche ko kya dikhna hi chahiye"
+  },
+  {
+   "khana": "naya",
+   "kab": "sirf jab line ka dikhana kisi list ke naam mein theek na baithe",
+   "jawab": "sabse paas wale naam chuno, aur yahan likho kaunsa naya saancha ya tareeka chahiye (script nahi badalti)"
   }
  ],
  "duniya": [

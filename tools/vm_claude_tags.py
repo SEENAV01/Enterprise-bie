@@ -1,16 +1,20 @@
-"""Stage ``tags`` of the Claude maker: BIE's writer tags every teacher line of one heading with the sawaal-suchi (design v2,
-padav 2: the blind tag test, Navin's yes of 5 December 2026, 18:34, "Shuru karo").
+"""Stage ``tags`` of the Claude maker: the chhaya. BIE's writer answers the sawaal-suchi for every teacher line of a heading,
+after the script and without changing it (design v2, padav 2, route B; the blind tag tests from Navin's yes of 5 December
+2026, 18:34, "Shuru karo"; the chhaya of a whole heading from his words of 6 December 2026, 09:26).
 
-The writer (Claude Code on this machine, a new session) gets the heading's teacher lines, the book items they teach, the
-sawaal-suchi (``bie/brain/sawaal_suchi.json``) and the example tags of other headings (``bie/brain/namuna_tags/``), and
-writes ``tags.json``: the heading's vastu-kosh, its picture worlds and one answer set per line. BIE checks the answers
-against the lists (``bie.brain.sawaal.check``) and gives the problems back, at most ``MAX_ROUNDS`` times.
+``videos`` names one film (``h11-6-3a``), a heading (``h11-7-2``: all its films) or films joined by commas. The writer
+(Claude Code on this machine, a new session, NIYAM TG-1: opus, effort xhigh) gets everything in one message: the
+sawaal-suchi in short, an example chhaya of another heading (a passed film's lines, tagged), the book items and the
+teacher lines of every film. It writes the heading's things and worlds once (``kosh.json``) and one lines file per film
+(``lines-<film>.json``). BIE joins them into each film's tags (``bie.brain.chhaya``), checks them against the lists and
+gives the problems back, at most ``MAX_ROUNDS`` times, and publishes each film's tags, the chhaya bundle and its rough
+storyboard (``tools/chhaya_board.py``).
 
-What it may do is less than the script stage: read the repository and its work folder, write only in the work folder, and
-no command at all (BIE runs the check). This machine's sign-ins, keys, the chat copy, ``/etc`` and ``/root`` are refused,
-and so are the golden film of the same heading with the files that describe it (its ``HOLD.json``) and example tags of
-the same heading (Navin, 5 December 2026, 18:27: the golden of the heading under test is held back, a passed film of
-another heading shows the level).
+Navin, 6 December 2026: "Chhaya extra bojh na bane balki aage ka poora time aur tokens bachaye". So the writer reads no
+file: what it needs is in the message, its tools are writing and editing in its work folder and reading back what it
+wrote. This machine's sign-ins, keys, the chat copy, ``/etc`` and ``/root`` are refused, and so are the golden film of a
+film of the heading with the files that describe it (its ``HOLD.json``) and the example tags of the same heading (Navin,
+5 December 2026, 18:27).
 """
 from __future__ import annotations
 
@@ -26,45 +30,71 @@ if str(ROOT) not in sys.path:
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
-MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer tagging lines with the sawaal-suchi"
+MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
-PUBLISH = ("tags.json", "lines.md", "check.json")
+PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html")
+EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
-TASK = """You are BIE's writer. For heading {title} ({film}, {n} teacher lines) tag every teacher line with BIE's sawaal-suchi,
-so that BIE's code, not a guess, decides what the film shows.
+TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
+BIE's sawaal-suchi, so that BIE's code, not a guess, decides what the film shows (and later finds old pictures, catches
+faults before the film is made, and leaves the film maker nothing to guess).
 
-Read first:
-- bie/brain/sawaal_suchi.json: the closed lists (kaam, shape, scale, kriya) with what BIE's code does for each name, the
-  line fields, the world fields, the vastu-kosh fields, and what code works out by itself (never tag those);
-- bie/brain/sawaal.py: how BIE checks your tags (``check``);
-- the example tags of another heading in bie/brain/namuna_tags/ (a passed film's lines, tagged): learn the way, never copy;
-- {work}/lines.md: the teacher lines, numbered, each with the script's kind and screen note; {work}/book.md: the book items.
-You may read .claude/skills/bie-scene-planner/SKILL.md for BIE's way of showing.{hold}
+The script is final. Never change, drop or join a line. When a line's showing fits no name of the lists, keep the nearest
+names and write in "naya" what new saancha or way of showing it needs (the script never bends to the lists).
+Everything you need is in this message: do not look for other files. BIE checks what you write and tells you any problem.
 
-Write {work}/tags.json (schema "bie.line-tags/1", "film": "{film}"), the same shape as the example:
-1. "vastu_kosh": every thing this heading shows, once: naam, asli_shakal (its true shape), rang (one colour key for the
-   heading), hilte_hisse (what moves and how: a spinning part is seen face-on), duniya, scale, asli_naap (its real size);
-2. "duniya": every picture world, once: naam, scale, jagahen (the places things go between), cheezon_ki_jagah (where
-   things sit), misaal_ka_mel (for a misaal world: which part stands for which thing of the science; else ""),
-   peeche_chalti (what keeps moving behind every line of this world and along which path, for example H⁺ flowing
-   across the membrane or the dam's water; else "");
-3. "lines": for every line n = 1 .. {n}: kaam (one or two), shape, duniya, cheezein (1-4 vastu-kosh names), kriya, shabd
-   (the line's own word the kriya happens on, as written in the line), raasta ("from → to", when something goes; else ""),
-   badlaav (the state after, when something forms, breaks, is counted or changes shape; else ""), dekhna (one short
-   sentence: what the learner must see).
-Only names from the lists; answer what the line itself does, the way a teacher would show it to a learner of this course
-({course}). Learned from the first blind test (tg1): a route is shown by the thing going along it; a line that says
-something is made shows it being made; a question is asked by an action in the picture when it can be (a thing tries
-and falls back), a card only when it cannot; "dekhna" names exactly what is seen (which experiment, which result).
-When the file is written, reply DONE."""
+{lists}
 
-AGAIN = """BIE checked {work}/tags.json against the sawaal-suchi and found these problems:
+Learned from the blind tests: a route is shown by the thing going along it (a line about two routes shows something
+travelling them); a line that says something is made shows it being made; a question is asked by an action in the picture
+when it can be (a thing tries and falls back), a card only when it cannot; every world names what keeps moving behind its
+lines (peeche_chalti) when something does; "dekhna" names exactly what is seen (which experiment, which result); a thing
+going round a path is aana-jaana with its raasta, ghoomna is a spin in place.
+
+EXAMPLE: the chhaya of another heading ({example_name}, a passed film, tagged line by line). Learn the way, never copy:
+{example}
+
+BOOK ITEMS this heading teaches:
+{book}
+
+TEACHER LINES ({n} in all; n starts at 1 in each film):
+{lines}
+
+WRITE in {work}:
+1. kosh.json: {{"schema": "bie.chhaya-kosh/1", "heading": "{heading}", "vastu_kosh": [...], "duniya": [...]}}: every
+   thing and every picture world of the whole heading, once (the same thing keeps one name and one colour in every film);
+2. then, film by film, one file each: {files}; each {{"schema": "bie.chhaya-lines/1", "film": "<film>", "lines": [...]}}
+   with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, dekhna,
+   and naya only when needed.
+When every file is written, reply DONE."""
+
+AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
 {problems}
-Fix every one in {work}/tags.json (change only what a problem names) and reply DONE."""
+Fix every one in the file it names (kosh.json for vastu_kosh and duniya, lines-<film>.json for a film's line; change only
+what a problem names) and reply DONE."""
+
+
+def brief_lists(lists: dict) -> str:
+    """The sawaal-suchi in short: every closed list with what each name is and what BIE's code does with it, the fields,
+    and what code works out itself."""
+    out = []
+    for key, what, does in (("kaam", "pehchaan", "code"), ("shape", "pehchaan", "code"), ("scale", "pehchaan", "look"),
+                            ("kriya", "bie", "")):
+        rows = [f"  {e['naam']}: {e.get(what, '')}" + (f" | BIE: {e[does]}" if does and e.get(does) else "")
+                for e in lists.get(key) or []]
+        out.append(f"{key.upper()} (only these names):\n" + "\n".join(rows))
+    out.append("LINE FIELDS:\n" + "\n".join(f"  {f['khana']} ({f['kab']}): {f['jawab']}" for f in lists.get("line") or []))
+    out.append("WORLD FIELDS (duniya: naam, scale, jagahen, cheezon_ki_jagah, misaal_ka_mel, peeche_chalti):\n" +
+               "\n".join(f"  {f['khana']}: {f['jawab']}" for f in lists.get("duniya") or []))
+    out.append("VASTU-KOSH FIELDS (naam, asli_shakal, rang, hilte_hisse, duniya, scale, asli_naap): " +
+               "; ".join(lists.get("vastu_kosh") or []))
+    out.append("BIE'S CODE WORKS THESE OUT ITSELF (never tag them):\n" +
+               "\n".join(f"  {c['cheez']}: from {c['kahan_se']}" for c in lists.get("code_khud") or []))
+    return "\n\n".join(out)
 
 
 def held(film_id: str) -> list:
-    """The repository paths a tagger of this heading may not read: its golden film with the files that describe it, and
+    """The repository paths a tagger of this film may not read: its golden film with the files that describe it, and
     example tags of the same heading."""
     import vm_claude_film
     from bie.brain import sawaal
@@ -76,10 +106,22 @@ def held(film_id: str) -> list:
     return paths
 
 
+def example_for(hold: list) -> tuple:
+    """(name, text) of the example chhaya the writer learns from: the golden's, unless it is held from this heading."""
+    from bie.brain import sawaal
+    held_paths = {Path(p) for p in hold}
+    for name in EXAMPLES:
+        path = sawaal.NAMUNA_TAGS / f"{name}.json"
+        if path.exists() and path not in held_paths:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return name, json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return "", "(none)"
+
+
 def command(task: str, work: Path, *, binary: str, env: dict, session: str = "", hold=(), model: str = "",
             effort: str = "") -> list:
-    """The Claude Code call: read the repository and the work folder, write and edit only in the work folder, no command;
-    the machine's secrets and the held paths refused. ``model`` and ``effort`` default to the script writer's."""
+    """The Claude Code call: write, edit and read back only in the work folder, no command and no other file; the
+    machine's secrets and the held paths refused. ``model`` and ``effort`` default to the script writer's (TG-1)."""
     import vm_claude
     refused = vm_claude.refused(env)
     for path in hold:
@@ -87,11 +129,15 @@ def command(task: str, work: Path, *, binary: str, env: dict, session: str = "",
     cmd = [binary, "-p", task, "--model", model or vm_claude.MODEL, "--effort", effort or vm_claude.EFFORT,
            "--output-format", "json",
            "--permission-mode", "dontAsk", "--add-dir", str(work),
-           "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
-           f"Edit(/{work}/**)", "--disallowedTools", *refused]
+           "--allowedTools", f"Read(/{work}/**)", f"Write(/{work}/**)", f"Edit(/{work}/**)",
+           "--disallowedTools", *refused]
     if session:
         cmd += ["--resume", session]
     return cmd
+
+
+def line_texts(question: dict) -> list:
+    return [line if isinstance(line, str) else line.get("roman") or "" for line in question.get("teacher_lines") or []]
 
 
 def lines_md(question: dict) -> str:
@@ -103,25 +149,43 @@ def lines_md(question: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def line_texts(question: dict) -> list:
-    return [line if isinstance(line, str) else line.get("roman") or "" for line in question.get("teacher_lines") or []]
+def film_id_of(question: dict) -> str:
+    return str(question.get("film_id") or question.get("id") or "")
 
 
-def read_tags(work: Path) -> tuple:
-    path = work / "tags.json"
+def heading_lines(questions: list) -> str:
+    """Every film's teacher lines with its screen notes, film by film."""
+    return "\n".join(f"== {film_id_of(q)}: {(q.get('heading') or {}).get('title') or ''} ({len(line_texts(q))} lines) ==\n"
+                     + lines_md(q) for q in questions)
+
+
+def read_json(path: Path, label: str) -> tuple:
     if not path.exists():
-        return None, ["tags.json was not written"]
+        return None, [f"{label} was not written"]
     try:
         return json.loads(path.read_text(encoding="utf-8")), []
     except json.JSONDecodeError as exc:
-        return None, [f"tags.json is not JSON: {exc}"]
+        return None, [f"{label} is not JSON: {exc}"]
+
+
+def read_chhaya(work: Path, films: list) -> tuple:
+    """(kosh, {film: lines file}, problems reading them)."""
+    kosh, problems = read_json(work / "kosh.json", "kosh.json")
+    parts = {}
+    for film in films:
+        part, more = read_json(work / f"lines-{film}.json", f"lines-{film}.json")
+        problems += more
+        if part is not None:
+            parts[film] = part
+    return kosh, parts, problems
 
 
 def run_tags(args, *, run=None, binary: str = "") -> dict:
     import subprocess
     import vm_claude
     import vm_studio
-    from bie.brain import sawaal, studio_script
+    import chhaya_board
+    from bie.brain import chhaya, sawaal, studio_script
     run = run or subprocess.run
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -138,27 +202,38 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         chapter = vm_studio.read_json(base, "chapter_map.json")
         naksha = vm_studio.maybe_json(base, "naksha.json")
         script = vm_studio.read_json(args.from_run, "script.json")
-        films = studio_script.film_questions(script, chapter, naksha, wanted=[args.videos])["questions"]
-        if len(films) != 1:
-            raise SystemExit(f"videos: {args.videos!r} names {len(films)} headings; one is needed")
-        question = films[0]
+        wanted = [w.strip() for w in str(args.videos or "").split(",") if w.strip()]
+        questions = studio_script.film_questions(script, chapter, naksha, wanted=wanted)["questions"]
+        if not questions:
+            raise SystemExit(f"videos: {args.videos!r} names no film of this script")
+        films = [film_id_of(q) for q in questions]
+        texts = {film_id_of(q): line_texts(q) for q in questions}
         items = chapter.get("items") or {}
-        taught = [p.get("item_id") for p in question.get("points") or [] if p.get("item_id") in items] or \
-            [i for i, item in items.items() if item.get("ncert_section") == (question.get("heading") or {}).get("section")
-             and item.get("content")]
+        taught = []
+        for q in questions:
+            ids = [p.get("item_id") for p in q.get("points") or [] if p.get("item_id") in items] or \
+                [i for i, item in items.items() if item.get("ncert_section") == (q.get("heading") or {}).get("section")
+                 and item.get("content")]
+            taught += [i for i in ids if i not in taught]
+        heading = (questions[0].get("heading") or {})
         work.mkdir(exist_ok=True)
-        (work / "lines.md").write_text(lines_md(question), encoding="utf-8")
-        (work / "book.md").write_text("\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught), encoding="utf-8")
-        texts = line_texts(question)
-        hold = held(args.videos)
+        (work / "lines.md").write_text(heading_lines(questions), encoding="utf-8")
+        hold = []
+        for film in films:
+            hold += [p for p in held(film) if p not in hold]
         summary["held"] = [str(Path(p).relative_to(ROOT)) for p in hold]
-        hold_note = ("" if not hold else "\nThe golden film of this heading and the files that describe it are held back "
-                     "from you (a test): do not look for them; tag from the script.")
-        fill = dict(work=work, film=args.videos, title=(question.get("heading") or {}).get("title") or args.videos,
-                    n=len(texts), course=args.course or "", hold=hold_note)
+        example_name, example = example_for(hold)
+        summary["example"] = example_name
+        n_all = sum(len(t) for t in texts.values())
+        fill = dict(work=work, title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
+                    films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,
+                    lists=brief_lists(sawaal.load()), example_name=example_name, example=example,
+                    book="\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught) or "(none)",
+                    lines=heading_lines(questions), files=", ".join(f"lines-{f}.json" for f in films))
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         session, problems = "", []
+        kosh, parts = None, {}
         for round_no in range(MAX_ROUNDS + 1):
             task = TASK.format(**fill) if round_no == 0 else AGAIN.format(work=work, problems="\n".join(
                 f"- {p}" for p in problems[:80]))
@@ -172,9 +247,9 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             got = vm_claude.usage_of(result)
             for k in usage:
                 usage[k] += got[k]
-            tags, problems = read_tags(work)
-            if tags is not None:
-                problems = sawaal.check(tags, texts)
+            kosh, parts, problems = read_chhaya(work, films)
+            if kosh is not None:
+                problems += chhaya.check_heading(kosh, parts, texts)
             summary["steps"].append({"round": round_no, "turns": result.get("num_turns"), "usage": got,
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
@@ -182,17 +257,37 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 break
         (work / "check.json").write_text(json.dumps({"problems": problems}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
+        if kosh is not None:
+            tags_by_film = chhaya.films(kosh, parts)
+            for film, tags in tags_by_film.items():
+                (out / f"tags-{film}.json").write_text(json.dumps(tags, ensure_ascii=False, indent=1), encoding="utf-8")
+            if len(films) == 1 and films[0] in tags_by_film:
+                (work / "tags.json").write_text(json.dumps(tags_by_film[films[0]], ensure_ascii=False, indent=1),
+                                                encoding="utf-8")
+            bundle = {"schema": "bie.chhaya/1", "heading": fill["heading"], "title": fill["title"],
+                      "films": {f: {"title": (q.get("heading") or {}).get("title") or "", "lines": texts[f],
+                                    "tags": tags_by_film[f]} for f, q in zip(films, questions) if f in tags_by_film},
+                      "problems": problems, "jaan": chhaya.jaan(list(tags_by_film.values())),
+                      "almaari": chhaya.almaari(kosh), "naye": chhaya.naye(tags_by_film)}
+            (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
+            summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
-                       lines=len(texts))
+                       lines=n_all, films=films)
     except SystemExit as exc:
         summary["error"] = str(exc)
     except Exception as exc:                        # the runner publishes the folder either way; the error says why
         summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    summary["usage"] = usage
+    summary["minutes"] = round((time.time() - started) / 60, 1)
+    try:
+        if (work / "chhaya.json").exists():
+            bundle = json.loads((work / "chhaya.json").read_text(encoding="utf-8"))
+            (work / "board.html").write_text(chhaya_board.page(bundle, summary), encoding="utf-8")
+    except Exception as exc:                        # the storyboard is a view; its failure is reported, not fatal
+        summary["board_error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
     for name in PUBLISH:
         if (work / name).exists():
             shutil.copy(work / name, out / name)
-    summary["usage"] = usage
     shutil.rmtree(work, ignore_errors=True)
-    summary["minutes"] = round((time.time() - started) / 60, 1)
     (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     return summary
