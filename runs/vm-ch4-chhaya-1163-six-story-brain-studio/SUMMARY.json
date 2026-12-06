@@ -1,0 +1,99 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 12,
+   "usage": {
+    "input_tokens": 1317727,
+    "output_tokens": 257877
+   },
+   "minutes": 33.4,
+   "problems": 3,
+   "reply": "right\") shows Jagendorf's 1966 acid-bath experiment being done, with its ✓, even though film f teaches it in full later.\n- **Film f, line 46** (the experiment as Mitchell's clearest win) is set in Mitchell's 1961 room: Jagendorf's result arrives on his blackboard next to his hypothesis and gets a ✓."
+  },
+  {
+   "round": 1,
+   "turns": 6,
+   "usage": {
+    "input_tokens": 602903,
+    "output_tokens": 1363
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": " → NADP⁺; PS I → P700`. Both routes now run from one place to another, and neither ends at ADP.\n- **h11-6-3d line 23:** `7 → 14`. This is the wrong idea: the pointer moves toward a higher pH.\n- **h11-6-3d line 24:** `7 → 0 (bahut khatta)`. This is the right answer: the pointer moves toward a low pH."
+  }
+ ],
+ "film": "h11-6-3a,h11-6-3b,h11-6-3d,h11-6-3e,h11-6-3f,h11-6-3g",
+ "held": [
+  "bie/brain/namuna_film/11.6.3a",
+  ".claude/skills/bie-scene-planner/references/vyakaran.md",
+  ".claude/skills/bie-scene-planner/references/plan-11.6.3a-v2.md",
+  ".claude/skills/bie-scene-planner/references/film-ki-raaye.md",
+  ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md",
+  ".claude/skills/bie-scene-planner/references/golden-prompts.md",
+  ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md",
+  "bie/brain/namuna_tags/11.6.3a.json"
+ ],
+ "example": "11.6.3c",
+ "jaan": {
+  "lines": 242,
+  "happening": 162,
+  "happening_percent": 66.9,
+  "still": 80,
+  "trips": 94,
+  "changes": 85,
+  "worlds": 32,
+  "worlds_flowing": 10,
+  "asks": 16,
+  "asks_by_action": 13,
+  "misaal": 23,
+  "kahani": 11,
+  "prayog": 8,
+  "kriya": {
+   "aana-jaana": 76,
+   "dikhna": 52,
+   "chamakna": 24,
+   "judna": 15,
+   "bharna-khaali": 13,
+   "ginna": 13,
+   "tootna": 10,
+   "failna": 6,
+   "le jaana": 6,
+   "roop badalna": 6,
+   "bas dikhana": 5,
+   "mitna": 5,
+   "khulna-band": 3,
+   "pakadna-chhodna": 3,
+   "dhoondhna": 2,
+   "ghoomna": 2,
+   "naapna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 242,
+ "films": [
+  "h11-6-3a",
+  "h11-6-3b",
+  "h11-6-3d",
+  "h11-6-3e",
+  "h11-6-3f",
+  "h11-6-3g"
+ ],
+ "usage": {
+  "input_tokens": 1920630,
+  "output_tokens": 259240
+ },
+ "minutes": 33.7
+}
