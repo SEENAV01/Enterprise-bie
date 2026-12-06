@@ -90,7 +90,17 @@ opus 9, sonnet 4, haiku 16 of 45 (film A's tags 8 of 45, the golden's 10 of 48).
 said 4, 0 and 27 "leaning on labels", a count of the word "label" that missed opus's "naam"; haiku names more than the
 passed films, but not by that much. One run per model, so luck is not ruled out. Sonnet matched opus at about half the time and tokens. Navin, 6 December (card): "Sonnet ko ek aur
 heading par jaancho". Jobs tg1s (sonnet) and tg1o (opus) tag 11.6.3a against its golden on today's sawaal-suchi, task and
-examples, both on the same setup (tg1 ran on the older task, so it is not the opus side of the pair). Next in padav 2: the chhaya (Navin's expectations first).
+examples, both on the same setup (tg1 ran on the older task, so it is not the opus side of the pair). Results
+`blindtest-results:runs/vm-tg1s-tags-1163a-sonnet-brain-studio` and `…/vm-tg1o-tags-1163a-opus-brain-studio`: both ok in
+one round with 0 problems, ₹0. Writer minutes: opus 11.8, sonnet 6.3. Tokens (input / output): opus 0.75 M / 77 k, sonnet
+0.70 M / 61 k (nearly equal this time). Against the golden by code: opus 30, sonnet 25 of 48 lines in full (tg1's opus on
+the older task 29). With Claude's look at the lines the code marked different: opus 47 of 48, sonnet 45 of 48. Both miss
+line 1 (the two routes shown standing, not travelled: tg1's lesson did not hold on this line). Sonnet also tags line 4's
+electron going round with ghoomna, which BIE's lists read as a spin in place, and its dam world has ripples behind the
+lines where the golden keeps the water flowing (line 38); opus named the golden's background flow in the membrane, the
+room and the dam, sonnet only in the room. Over the two headings: opus 91 of 93 right in 22.1 writer minutes, sonnet 89
+of 93 in 12.0. The model for stage tags is Navin's choice (asked 6 December). Next in padav 2: the chhaya (Navin's
+expectations first).
 
 Also recorded here: job fx11 (5 December, 15:44, his option B for the Q cycle lines of 11.6.3: the extra science hung on
 the book's own Figure 11.7 arrow at cytochrome b₆f, said once; 9 minutes; the changed line passed both tests), and NIYAM
