@@ -4242,3 +4242,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   needs the same six films written again).
 - **Lesson kept:** when a writer carries many films, its saving shows in how many worlds it makes, not in its lines;
   count the worlds of a story against the golden's scenes.
+
+## Entry · job ch4: the story lesson measured on the same six films (6 December 2026)
+
+- **Taught:** the lesson of PR #326 works. Same six films of 11.6.3, script, writer and example as ch3; only the
+  writer's task changed. In 11.6.3a, Mitchell's story (lines 11-21) moves through five worlds instead of one (the old lab,
+  Mitchell's room 1961, a hall that doubts him, Jagendorf's lab 1966, the Nobel stage 1978; golden 7 scenes), and line 18
+  ("later experiments proved him right") shows Jagendorf's bags moved from pH 4 to pH 8 and ATP made, with its ✓. The
+  film has 14 worlds, 4 flowing, exactly as many as the golden (ch3 8 and 2). The lines also came out fuller across the
+  whole run ("dekhna" 80 characters against 74; lines under 60 characters 41 against 67). One new slip: line 36 ("a
+  thing does not go from less to more on its own") became a ✕ on an arrow, where ch3 and the golden show the thing trying
+  and not going. Seen once, so it is watched, not yet a rule.
+- **Changed in BIE:** nothing new; this run measures the change of PR #326.
+- **Measured:** 11.6.3a by code 29 of 48 lines agree with the golden film (ch3 29, tg1o 30); jaan 31 of 48 (golden 29);
+  of the 8 lines where ch4 and ch3 differ, ch4 reads 4 better (5, 7, 18, 39), 1 worse (36), 3 only name a tag
+  differently (19, 27, 31). Whole run: worlds 32 (ch3 23), 10 flowing (ch3 9); jaan 67% (same); prayog 8 (ch3 6);
+  almaari 10 code, 11 painted, 47 new; no new saancha. Writer 33.4 minutes (job 40.0); tokens 1.92 M in (+26%) and
+  259 k out (+11%); 2 rounds; ₹0. The extra tokens buy the extra worlds; time is about the same.
+- **Lesson kept:** a lesson that names the real places of a story (lab, room, hall, experiment, prize) brings back the
+  scenes a many-film writer drops; measure it by worlds against the golden, not by lines that agree.
