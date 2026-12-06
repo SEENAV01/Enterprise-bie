@@ -99,8 +99,8 @@ line 1 (the two routes shown standing, not travelled: tg1's lesson did not hold 
 electron going round with ghoomna, which BIE's lists read as a spin in place, and its dam world has ripples behind the
 lines where the golden keeps the water flowing (line 38); opus named the golden's background flow in the membrane, the
 room and the dam, sonnet only in the room. Over the two headings: opus 91 of 93 right in 22.1 writer minutes, sonnet 89
-of 93 in 12.0. The model for stage tags is Navin's choice (asked 6 December). Next in padav 2: the chhaya (Navin's
-expectations first).
+of 93 in 12.0. Navin, 6 December (card): "Opus hi rakho"; stage tags stays on opus, effort xhigh (NIYAM TG-1; the
+job field `writer_model` stays for tests). Next in padav 2: the chhaya (Navin's expectations first).
 
 Also recorded here: job fx11 (5 December, 15:44, his option B for the Q cycle lines of 11.6.3: the extra science hung on
 the book's own Figure 11.7 arrow at cytochrome b₆f, said once; 9 minutes; the changed line passed both tests), and NIYAM

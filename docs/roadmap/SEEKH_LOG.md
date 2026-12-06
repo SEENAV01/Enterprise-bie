@@ -4199,5 +4199,6 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** writer minutes opus 11.8, sonnet 6.3; tokens in/out 0.75 M/77 k, 0.70 M/61 k; by code 30 and 25 of 48;
   with Claude's look 47 and 45; ₹0 each. Over 11.6.3c and 11.6.3a: opus 91 of 93 in 22.1 minutes, sonnet 89 of 93 in
   12.0.
+- **Decided:** Navin, 6 December (card), "Opus hi rakho": stage tags stays on opus (NIYAM TG-1).
 - **Lesson kept:** a lighter model's saving shows first in time and last in the background life of a film; judge a
   writer on its worlds' background flows, not only on its lines.
