@@ -106,7 +106,7 @@ def held(film_id: str) -> list:
     paths = list(vm_claude_film.held(film_id))
     name = vm_claude_film.golden_of(film_id) or (film_id[1:].replace("-", ".") if film_id.startswith("h") else film_id)
     own = sawaal.NAMUNA_TAGS / f"{name}.json"
-    if own.exists():
+    if own.exists() and own.resolve() not in {p.resolve() for p in paths}:   # the film stage holds it too (golden film)
         paths.append(own)
     return paths
 

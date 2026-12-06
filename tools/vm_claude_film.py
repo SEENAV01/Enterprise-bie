@@ -15,6 +15,9 @@ the hands, Codex draws the pictures). The film is made the way the golden film o
 5. **Review** (Claude): the frames looked at like a learner, faults written down and fixed in the form; BIE builds
    again, and the result is published.
 
+With a chhaya (job field ``chhaya``, a stage ``tags`` run; padav 3, 7 December 2026) step 1 makes the film from it: the
+showing of every line is decided there, so the plan holds only the lines changed from it, and why.
+
 Claude starts a new session with the ``bie-scene-planner`` skill (Navin's yes of 22:47 to Claude's suggestion: the skill,
 not the 27 November chat copy, which knows no film work); the later steps go on in that session. What it may do is what
 the script stage allows plus one read-only command: read the repository and its work folder, write only in the work
@@ -50,18 +53,42 @@ TWEEN_FRAMES = 6
 FILM_EXTRAS = ("opencv-python-headless==4.10.0.84", "playwright==1.49.1")   # Apache-2.0 both; pinned
 NAMUNA = ROOT / "bie" / "brain" / "namuna_film"
 
-PLAN = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-planner/SKILL.md and the files it names before you
+PLAN_HEAD = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-planner/SKILL.md and the files it names before you
 plan.{hold} Course: {course}. Language: {language}.
 
 This job makes the film of {film} ({title}). Its script lines, in order, are in {work}/lines.md ({n} lines); the
 heading's question and points are in {work}/question.json and the book's text for them in {work}/book.md. You are the
 planner and the director: BIE's code
 draws the pictures (through Codex), cuts the parts, speaks the lines, builds and plays the film from what you write.
+"""
 
+PLAN_STORY = """
 Step 1 of 3. Write, all inside {work}:
 1. plan.md: the whole heading as a story first, then every line: its kind (references/vyakaran.md), Screen, Shabd,
    Auzaar, Kyon.
-2. film.json: BIE's film form (bie/brain/studio_film.py) for all {n} lines, its sentences the script's lines word for
+"""
+
+# The film made from its chhaya (Navin, 6 December 2026, 09:26: the chhaya should be the engines' blueprint and end the
+# 70-80 minute scene plan; 7 December, 04:22: Claude decides the way, he judges the finished film): the showing is
+# decided in chhaya.json, so the plan holds only where the film departs from it, and why (data for BIE's code later).
+PLAN_CHHAYA = """
+{work}/chhaya.json is this film's chhaya, written by BIE's writer with the script and checked by BIE: for every line (n
+as in lines.md) its job (kaam), the shape of its idea, its picture world (duniya), the things in it (cheezein), the
+action (kriya) on its word (shabd), the route (raasta) of what goes, what has changed after it (badlaav) and what the
+learner must see (dekhna); each world (duniya) with its scale, its places, where its things sit, how a misaal maps and
+what keeps moving behind its lines (peeche_chalti); each thing (vastu_kosh) with its true shape, colour, moving parts
+and scale. The showing is decided there: do not plan it again. Each world is a picture (a story world a grid of story
+frames) drawn once and brought back when its lines come back; a line's dekhna happens on its shabd; a thing keeps its
+name and colour in every shot. Take from the skill what the chhaya does not say: the way of each world (Tareeka 1 or 4,
+a structural cutaway), the look of every picture, the people's moves, bubbles and sounds, the film form.
+
+Step 1 of 3. Write, all inside {work}:
+1. plan.md, short: only the lines whose showing you change from the chhaya, each with what you show and why (a line
+   the chhaya leaves still where the script says something happens, a world that cannot be drawn as written, a science
+   fault). No story retold, no line the chhaya already answers; "none" when there is none.
+"""
+
+PLAN_FORM = """2. film.json: BIE's film form (bie/brain/studio_film.py) for all {n} lines, its sentences the script's lines word for
    word and in order.
 3. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}. Prompts as the skill says: no text in a picture, generic
@@ -73,6 +100,19 @@ Step 1 of 3. Write, all inside {work}:
 Run, until it finds nothing:
 {python} tools/film_check.py --film {work}/film.json --question {work}/question.json --pictures {work}/pictures.json
 Reply in one line: the shots, the pictures and the problems left."""
+
+PLAN = PLAN_HEAD + PLAN_STORY + PLAN_FORM
+
+
+def plan_task(fill: dict, chhaya: bool) -> str:
+    """Step 1's message: the scene plan from the script, or, with a chhaya, the film from it (only the changes planned)."""
+    if not chhaya:
+        return PLAN.format(**fill)
+    task = PLAN_HEAD + PLAN_CHHAYA + PLAN_FORM
+    return task.format(**fill).replace("Reply in one line: the shots, the pictures and the problems left.",
+                                       "Reply in one line: the shots, the pictures, the lines changed from the chhaya and "
+                                       "the problems left.")
+
 
 PLACE = """Step 2 of 3. BIE drew your pictures into {work}/pictures/ (a grid split into <id>-1.png .. <id>-4.png).
 {work}/pictures-report.json gives each grid's frame pairs: the whole-frame jump (FILM is clean below 7.5) and the face
@@ -105,7 +145,8 @@ AGAIN_FRESH = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-
 Course: {course}. Language: {language}. This job goes on with the film of {film} ({title}) that an earlier session
 planned and placed; its work is in {work}: plan.md, film.json, pictures.json, placed.json, flips.json, english.json, the
 pictures in pictures/ and their pairs in pictures-report.json; the script's lines are in lines.md, the heading in
-question.json and book.md. Read them before the step below. Run film_check as
+question.json and book.md, and the film's chhaya in chhaya.json when it was made from one. Read them before the step
+below. Run film_check as
 {python} tools/film_check.py --film {work}/film.json --question {work}/question.json --pictures {work}/pictures.json
 
 """
@@ -113,9 +154,9 @@ question.json and book.md. Read them before the step below. Run film_check as
 # What a run publishes of the maker's work, whatever happens (cf1 on 2 December 2026 lost 63 minutes of planning, drawing
 # and placing to one error at the build), and what a later run takes back from it (``resume_from``).
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
-           "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md")
+           "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
-             "pictures-report.json", "review.md", "YAADEIN_NEW.md")
+             "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json")
 # cf1r (3 December 2026): its review was done but its MP4's pictures ran up to 35 s behind the voice; a run that goes on
 # from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
 RESUMABLE = ("plan", "pictures", "place", "place again", "review")
@@ -200,7 +241,9 @@ def golden_of(film_id: str) -> str:
 
 
 def held(film_id: str) -> list:
-    """The repository paths a maker of this film may not read: its golden film and the files that describe it."""
+    """The repository paths a maker of this film may not read: its golden film, the files that describe it, and the
+    golden's own chhaya (``bie/brain/namuna_tags``, read from the golden film line by line: it would tell a maker of
+    the same film what the golden shows)."""
     name = golden_of(film_id)
     if not name:
         return []
@@ -209,7 +252,39 @@ def held(film_id: str) -> list:
     hold = folder / "HOLD.json"
     if hold.exists():
         paths += [ROOT / p for p in json.loads(hold.read_text(encoding="utf-8")).get("paths") or []]
+    tags = ROOT / "bie" / "brain" / "namuna_tags" / f"{name}.json"
+    if tags.exists():
+        paths.append(tags)
     return paths
+
+
+CHHAYA_FIELDS = ("n", "kaam", "shape", "duniya", "cheezein", "kriya", "shabd", "raasta", "badlaav", "dekhna", "naya")
+
+
+def chhaya_for(source: str, film_id: str, n_lines: int) -> dict:
+    """The film's chhaya from a stage ``tags`` run (``tags-<film>.json``, or ``tags.json`` of a one-film run): every
+    line's answers, and only the worlds and things those lines use (the heading's kosh holds every film's). Refused
+    when it is not this film's or its lines are not the script's lines one by one (Navin, 6 December 2026: the chhaya
+    is the engines' blueprint, so the film maker should not guess what it already says)."""
+    import vm_studio
+    from bie.brain import sawaal
+    try:
+        tags = vm_studio.read_json(source, f"tags-{film_id}.json")
+    except Exception:
+        tags = vm_studio.read_json(source, "tags.json")
+    if not isinstance(tags, dict) or tags.get("schema") != sawaal.SCHEMA:
+        raise SystemExit(f"chhaya: no {sawaal.SCHEMA} for {film_id} there")
+    if tags.get("film") and tags["film"] != film_id:
+        raise SystemExit(f"chhaya: it is the chhaya of {tags['film']}, not of {film_id}")
+    lines = [line for line in tags.get("lines") or [] if isinstance(line, dict)]
+    if [line.get("n") for line in lines] != list(range(1, n_lines + 1)):
+        raise SystemExit(f"chhaya: its lines are not the script's {n_lines} lines in order")
+    worlds = {line.get("duniya") for line in lines}
+    things = {name for line in lines for name in line.get("cheezein") or []}
+    return {"schema": sawaal.SCHEMA, "film": film_id, "heading": tags.get("heading") or "",
+            "duniya": [w for w in tags.get("duniya") or [] if isinstance(w, dict) and w.get("naam") in worlds],
+            "vastu_kosh": [t for t in tags.get("vastu_kosh") or [] if isinstance(t, dict) and t.get("naam") in things],
+            "lines": [{k: line[k] for k in CHHAYA_FIELDS if k in line} for line in lines]}
 
 
 def command(task: str, work: Path, *, binary: str, python: str, env: dict, session: str = "", hold=()) -> list:
@@ -479,6 +554,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         (work / "book.md").write_text("\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught), encoding="utf-8")
         (work / "chapter.txt").write_text(script.get("chapter_title") or (chapter.get("map") or {}).get("chapter_title", ""),
                                           encoding="utf-8")
+        chhaya_from = str(getattr(args, "chhaya", "") or "")
+        if chhaya_from:                                  # the film from its chhaya (a stage tags run): checked first
+            shadow = chhaya_for(chhaya_from, args.videos, len(question.get("teacher_lines") or []))
+            (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
+            summary["chhaya"] = {"from": chhaya_from, "lines": len(shadow["lines"]), "worlds": len(shadow["duniya"]),
+                                 "things": len(shadow["vastu_kosh"])}
         python = python if python is not None else (vm_studio.parts_python() or "")
         summary["tools"] = ensure_tools(python, run) if python else {"error": "no parts environment"}
         missing = not_ready(summary["tools"])
@@ -555,7 +636,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         if "plan" not in done:
             golden = [] if brain == "claude" else [(f"golden picture {p.stem} (the golden film's look; never reuse it)", p)
                                                    for p in film_brain.golden_pictures(hold)]
-            step("plan", PLAN.format(**fill), golden)
+            step("plan", plan_task(fill, bool(chhaya_from)), golden)
             done.append("plan")
         if not (work / "film.json").exists() or not (work / "pictures.json").exists():
             raise SystemExit("the plan step wrote no film.json or pictures.json")

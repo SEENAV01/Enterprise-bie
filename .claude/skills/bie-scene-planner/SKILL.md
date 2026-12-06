@@ -233,6 +233,7 @@ that describe it. In `pictures.json`, `states` gives a shot's state pictures for
 the slope), and `depth` the photos that get the 2.5D camera; both are drawn and built like the rest. If a run fails
 after your work, BIE keeps that work (`made.json`) and the next run goes on from the first unfinished step.
 Every drawn picture has a copy with a percent ruler in `pictures/ruled/` (lines every 10 %): read points off it.
+When the job names a chhaya (job field `chhaya`, a stage `tags` run), its `chhaya.json` is in your work folder: the showing of every line is decided there (world, things, action on its word, route, change, what is seen), so step 1 plans only the lines you change from it, with why, in a short `plan.md`; the ways, looks, people and film form still come from this skill.
 
 The same stage runs with Codex as the brain (job `maker: codex`, rule W6): Codex has no shell and no files, so BIE puts
 this skill, every reference, NIYAM, the film form and the golden film in its message and serves the rest turn after turn,
