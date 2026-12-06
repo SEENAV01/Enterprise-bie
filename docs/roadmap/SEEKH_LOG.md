@@ -4220,3 +4220,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   / 44 new; ₹0 each.
 - **Lesson kept:** to cut a writer's time, cut what it has to write, not only what it has to read; a heading written in
   one session writes its things and worlds once.
+
+## Entry · job ch3: six films of 11.6.3 at once, set beside the golden (6 December 2026)
+
+- **Taught:** a correction to the entry above first. Measured on the files, a line of the 11.7.2 chhaya is not shorter
+  than a line written alone ("dekhna" 87 characters in both, 2.7 things a line against 2.2). The saving per line came
+  from three places: the things and worlds written once for the heading (63 things and 16 worlds for 188 lines), the
+  teacher's line no longer copied into the tags (code joins it), and less thinking per line. Job ch3 then tested the
+  thinking on a heading with a golden: six films (242 lines) in one session, same writer and example as tg1o. 11.6.3a
+  kept its lines (29 of 48 agree with the golden film by code, tg1o alone 30; of the 9 lines where they differ, ch3 reads
+  4 better, tg1o 2, 3 only name the kriya differently) but lost scenes: Mitchell's story (lines 11-21) became one world
+  (golden 7 scenes, tg1o 5), and "later experiments proved him right" became photo frames where tg1o showed the
+  experiment; film f of the same run teaches that experiment in 11 lines, which may be why.
+- **Changed in BIE:** the writer's task (`tools/vm_claude_tags.py`) has "Learned from writing many films at once": a
+  story's places and moments are each their own world, never one world for the whole story; a line saying experiments
+  proved something shows the experiment and what came out, even when a later film teaches it in full; every line as
+  full as when one film is written alone. Test: the lesson is in the writer's message.
+- **Measured:** writer 32.2 minutes (job 39.0) for 242 lines, 8.0 s a line; tokens 1.52 M in, 234 k out (6.3 k + 0.97 k
+  a line; tg1o 15.6 k + 1.59 k; ch2 11.9 k + 0.69 k); 2 rounds (2 problems caught by BIE's check); jaan 67%, 9 of 23
+  worlds flowing; almaari 8 code, 13 painted, 44 new; no new saancha; ₹0. The lesson's effect is not measured yet (it
+  needs the same six films written again).
+- **Lesson kept:** when a writer carries many films, its saving shows in how many worlds it makes, not in its lines;
+  count the worlds of a story against the golden's scenes.
