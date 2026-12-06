@@ -9,7 +9,9 @@ A heading's tags (schema ``bie.line-tags/1``) hold three things the writer answe
   what keeps moving behind its lines (``peeche_chalti``: H⁺ across the membrane, water in the dam; empty if nothing);
 * ``lines``: per teacher line ``n`` (1-based), ``kaam`` (one or two), ``shape``, ``duniya``, ``cheezein`` (1-4 names from the
   vastu-kosh), ``kriya`` with ``shabd`` (the line's own word it happens on), ``raasta`` ("A → B", when something goes),
-  ``badlaav`` (the state after, when something forms, breaks, is counted or stops) and ``dekhna`` (what the learner must see).
+  ``badlaav`` (the state after, when something forms, breaks, is counted or stops) and ``dekhna`` (what the learner must see);
+  only when no name of the lists fits its showing, ``naya`` (the new saancha the line needs: the script never changes for
+  the lists, BIE learns the new way; Navin, 6 December 2026).
 
 ``check`` lists every way a heading's tags break the lists. ``film_did`` reads one film sentence into the same words
 (was there a card, big words, a trip, a change; which kriya), and ``compare`` sets a writer's tags beside a film line by
@@ -155,6 +157,11 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
             problems.append(f"{where}: dekhna empty (what the learner must see)")
         elif _words(row.get("dekhna")) > MAX_DEKHNA_WORDS:
             problems.append(f"{where}: dekhna longer than {MAX_DEKHNA_WORDS} words")
+        new = row.get("naya")
+        if new is not None and not isinstance(new, str):
+            problems.append(f"{where}: naya must be a sentence (the new saancha the line needs) or left out")
+        elif _words(new) > MAX_DEKHNA_WORDS:
+            problems.append(f"{where}: naya longer than {MAX_DEKHNA_WORDS} words")
     return problems
 
 

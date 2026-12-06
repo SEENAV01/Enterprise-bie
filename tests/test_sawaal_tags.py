@@ -43,7 +43,8 @@ class Lists(unittest.TestCase):
             self.assertIn(name, sawaal.names(lists, "kaam") + sawaal.names(lists, "kriya"))
         self.assertTrue(any("asli naap" in f for f in lists["vastu_kosh"]))
         self.assertEqual([f["khana"] for f in lists["line"]],
-                         ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "dekhna zaroori"])
+                         ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "dekhna zaroori",
+                          "naya"])
         self.assertNotIn("golden", sawaal.LISTS_PATH.read_text(encoding="utf-8").lower())   # a writer under test reads it
 
     def test_what_the_first_blind_test_taught_the_lists(self):
@@ -86,6 +87,17 @@ class Check(unittest.TestCase):
         self.assertIn("line 1: the line says something is made", found[0])
         tags["lines"][0].update(kriya="judna", badlaav="NADP⁺ aur H⁺ judkar NADPH")
         self.assertEqual(sawaal.check(tags, lines), [])
+
+    def test_a_line_that_fits_no_list_name_asks_for_a_new_saancha_and_the_script_stays(self):
+        # Navin, 6 December 2026: "script nahi badlegi, BIE ko uske liye naya saancha ya tareeka seekhna hoga"
+        lines = ["PQ H⁺ ko le jaata hai", "H⁺ kahan jaata hai?"]
+        tags = tiny_tags(lines)
+        tags["lines"][0]["naya"] = "membrane ke andar tairne ka saancha"
+        self.assertEqual(sawaal.check(tags, lines), [])
+        tags["lines"][0]["naya"] = ["list"]
+        self.assertTrue(any("naya must be a sentence" in p for p in sawaal.check(tags, lines)))
+        tags["lines"][0]["naya"] = "bahut " * 31
+        self.assertTrue(any("naya longer" in p for p in sawaal.check(tags, lines)))
 
     def test_the_example_of_film_a_passes_the_check(self):
         tags = json.loads(NAMUNA.read_text(encoding="utf-8"))
@@ -205,7 +217,8 @@ class Stage(unittest.TestCase):
         self.assertNotIn(f"Read(/{NAMUNA})", refused)                    # another heading's example: the level to learn
         self.assertIn(f"Read(/{NAMUNA})", sum((["Read(/%s)" % p] for p in vm_claude_tags.held("h11-6-3c")), []))
 
-    def test_the_stage_checks_the_writers_tags_and_gives_the_problems_back(self):
+    def test_the_stage_checks_the_writers_chhaya_and_gives_the_problems_back(self):
+        # Navin, 6 December 2026: everything in one message, the heading's things once, one lines file per film
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             run_dir = tmp / "run"
@@ -213,37 +226,56 @@ class Stage(unittest.TestCase):
             (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
             (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
             out = tmp / "out"
-            calls = []
+            calls, cmds = [], []
 
             def fake_run(cmd, **kw):
                 task, work = cmd[2], out / "work"
                 calls.append(task)
-                lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text(encoding="utf-8").splitlines()
-                         if l[:1].isdigit()]
-                tags = {"schema": sawaal.SCHEMA, "film": "h11-6", "vastu_kosh": [
+                cmds.append(cmd)
+                films, lines, film = {}, [], None
+                for row in (work / "lines.md").read_text(encoding="utf-8").splitlines():
+                    if row.startswith("== "):
+                        film = row[3:].split(":", 1)[0]
+                        films[film] = []
+                    elif row[:1].isdigit():
+                        films[film].append(row.split(". ", 1)[1])
+                kosh = {"schema": "bie.chhaya-kosh/1", "heading": "11.6", "vastu_kosh": [
                     {"naam": "Patta", "asli_shakal": "hara patta", "rang": "hara", "hilte_hisse": "nahi", "duniya": "Bagicha",
                      "scale": "sharir", "asli_naap": "10 cm"}],
                     "duniya": [{"naam": "Bagicha", "scale": "roz", "jagahen": ["ped"], "cheezon_ki_jagah": "beech mein ped",
-                                "misaal_ka_mel": ""}],
-                    "lines": [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
-                               "kriya": "bas dikhana", "shabd": text.split()[0], "raasta": "", "badlaav": "",
-                               "dekhna": "patta dikhe"} for n, text in enumerate(lines, 1)]}
-                if len(calls) == 1:
-                    tags["lines"][0]["kaam"] = ["padhana"]          # the first answer breaks the list once
-                (work / "tags.json").write_text(json.dumps(tags, ensure_ascii=False), encoding="utf-8")
+                                "misaal_ka_mel": "", "peeche_chalti": ""}]}
+                (work / "kosh.json").write_text(json.dumps(kosh, ensure_ascii=False), encoding="utf-8")
+                for fid, texts in films.items():
+                    rows = [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
+                             "kriya": "bas dikhana", "shabd": text.split()[0], "raasta": "", "badlaav": "",
+                             "dekhna": "patta dikhe"} for n, text in enumerate(texts, 1)]
+                    if len(calls) == 1:
+                        rows[0]["kaam"] = ["padhana"]          # the first answer breaks the list once
+                    if len(calls) == 2:
+                        rows[0]["naya"] = "patte ki naso mein paani chadhne ka naya saancha"
+                    (work / f"lines-{fid}.json").write_text(json.dumps({"schema": "bie.chhaya-lines/1", "film": fid,
+                                                                        "lines": rows}, ensure_ascii=False), encoding="utf-8")
                 return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s1",
                                                                             "num_turns": 3}), stderr="")
             args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET")
             summary = vm_claude_tags.run_tags(args, run=fake_run, binary="claude")
             self.assertEqual(summary["status"], "ok", summary.get("error"))
             self.assertEqual(summary["rounds"], 2)
-            self.assertIn("bie/brain/sawaal_suchi.json", calls[0])
-            self.assertIn("line 1: kaam", calls[1])
-            self.assertTrue((out / "tags.json").exists() and (out / "lines.md").exists())
+            self.assertIn("samjhaana", calls[0])                          # the lists are in the message
+            self.assertIn("do not look for other files", calls[0])
+            self.assertIn("11.6.3a", summary["example"])                  # the golden's chhaya is the example
+            self.assertIn("kaam must be one or two", calls[1])
+            allowed = cmds[0][cmds[0].index("--allowedTools") + 1:cmds[0].index("--disallowedTools")]
+            self.assertFalse([a for a in allowed if a.startswith(("Read(/" + str(ROOT) + "/**", "Glob", "Grep", "Bash"))])
+            for name in ("tags.json", "lines.md", "chhaya.json", "board.html", "tags-h11-6.json"):
+                self.assertTrue((out / name).exists(), name)
             self.assertFalse((out / "work").exists())
             saved = json.loads((out / "SUMMARY.json").read_text(encoding="utf-8"))
-            self.assertEqual((saved["stage"], saved["problems"]), ("tags", []))
-
+            self.assertEqual((saved["stage"], saved["problems"], saved["films"]), ("tags", [], ["h11-6"]))
+            self.assertIn("happening", saved["jaan"])
+            board = (out / "board.html").read_text(encoding="utf-8")
+            self.assertIn("<svg", board)
+            self.assertIn("patta dikhe", board)
 
 if __name__ == "__main__":
     unittest.main()
