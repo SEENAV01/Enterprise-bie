@@ -263,6 +263,10 @@ class Stage(unittest.TestCase):
             self.assertEqual(summary["rounds"], 2)
             self.assertIn("samjhaana", calls[0])                          # the lists are in the message
             self.assertIn("do not look for other files", calls[0])
+            # job ch3 (6 December 2026): six films at once put Mitchell's story in one world and showed "the experiments
+            # proved him right" as photo frames; the lesson is in the message
+            self.assertIn("never one world for the whole story", calls[0])
+            self.assertIn("shows that experiment being done", calls[0])
             self.assertIn("11.6.3a", summary["example"])                  # the golden's chhaya is the example
             self.assertIn("kaam must be one or two", calls[1])
             allowed = cmds[0][cmds[0].index("--allowedTools") + 1:cmds[0].index("--disallowedTools")]

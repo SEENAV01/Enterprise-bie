@@ -51,6 +51,11 @@ when it can be (a thing tries and falls back), a card only when it cannot; every
 lines (peeche_chalti) when something does; "dekhna" names exactly what is seen (which experiment, which result); a thing
 going round a path is aana-jaana with its raasta, ghoomna is a spin in place.
 
+Learned from writing many films at once: a story moves through its own places and moments (the old lab, the scientist's
+room, a hall that doubts him, the experiment, the prize): each is its own world, never one world for the whole story; and
+a line saying that experiments proved something shows that experiment being done and what came out, even when a later
+film of the heading teaches it in full. Keep every line as full as when one film is written alone.
+
 EXAMPLE: the chhaya of another heading ({example_name}, a passed film, tagged line by line). Learn the way, never copy:
 {example}
 
