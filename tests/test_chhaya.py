@@ -142,6 +142,24 @@ class Board(unittest.TestCase):
         ids = re.findall(r'id="([^"]+)"', trip + still + make)
         self.assertEqual(len(ids), len(set(ids)))                            # ids never clash on one page
 
+    def test_the_cost_sits_at_the_top_with_the_time_and_tokens_of_one_line(self):
+        page = chhaya_board.page(self.bundle(), {"minutes": 3.0, "usage": {"input_tokens": 30000, "output_tokens": 600}},
+                                 {"label": "11.6.3a Opus (purana tareeka)", "minutes": 11.8, "input": 747149,
+                                  "output": 76514, "lines": 48})
+        self.assertLess(page.index("Samay aur token"), page.index('<article class="cell"'))   # read before the frames
+        self.assertIn("<td>Yeh chhaya</td><td>3</td><td>3.0 min</td><td>60.0 s</td>", page)
+        self.assertIn("<td>14.8 s</td>", page)                                                # 11.8 min over 48 lines
+        self.assertIn("<td>10.0 + 0.20 hazaar</td>", page)
+
+    def test_four_things_in_a_row_keep_their_labels_apart(self):
+        things = {n: {"naam": n, "asli_shakal": "gola", "rang": "hara"} for n in
+                  ("RuBP", "CO₂", "Carbon moti", "Chhe carbon ka molecule")}
+        row = dict(ROW_STILL, cheezein=list(things), kriya="judna")
+        svg = chhaya_board.frame(row, {"naam": "Stroma", "scale": "anu"}, things, "t9")
+        ys = set(re.findall(r'<text x="\d+" y="(12[0-9]|14[0-9])"', svg))
+        self.assertEqual(ys, {"124", "140"})                                                  # two label rows
+        self.assertIn("Chhe carbon ka…", svg)                                                # each label has two gaps of room
+
     def test_the_passed_examples_draw_whole(self):
         for path in (GOLDEN, FILM_A):
             tags = json.loads(path.read_text(encoding="utf-8"))

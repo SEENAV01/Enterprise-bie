@@ -189,16 +189,19 @@ def frame(row: dict, world: dict, things: dict, uid: str) -> str:
                          f'calcMode="linear" path="{path}"/></g>')
             focus = (pts[0][0], pts[0][1])
         rest = [n for n in others if n not in at_station][:3]
-        for i, n in enumerate(rest):
-            x = W - 40 - i * 64
+        for i, n in enumerate(rest):                # three across the top, 80 apart; a label stays inside its own 80
+            x = W - 40 - i * 80
             parts.append(f'<g transform="translate({x} 20) scale(.6)">{shape(kind(things[n]), colour(things[n]), line)}</g>')
-            parts.append(label(x, 44, short(n, 12), ink, ground, 11, 500))
+            parts.append(label(x, 44, short(n, 10), ink, ground, 11, 500))
     else:
         k = len(solid)
         xs = [W / 2] if k == 1 else [52 + i * ((W - 104) / (k - 1)) for i in range(k)]
-        for x, n in zip(xs, solid):
+        two_rows = k >= 4                             # neighbours' labels sit on two rows, so each has twice the room
+        room = (W - 104) / (k - 1) * (2 if two_rows else 1) if k > 1 else W
+        chars = max(6, min(16, int(room / 7)))
+        for i, (x, n) in enumerate(zip(xs, solid)):
             parts.append(f'<g transform="translate({x:.0f} 88)">{shape(kind(things[n]), colour(things[n]), line)}</g>')
-            parts.append(label(x, 124, short(n, 16), ink, ground))
+            parts.append(label(x, 124 + (16 if two_rows and i % 2 else 0), short(n, chars), ink, ground))
         if solid:
             focus = (xs[0], 88)
     parts.append(mark(verb, focus, solid, ink, ground, uid))
@@ -323,17 +326,18 @@ def page(bundle: dict, summary: dict | None = None, reference: dict | None = Non
     usage = summary.get("usage") or {}
     lines = j["lines"] or 1
     cost = ""
+
+    def cost_row(name, n, minutes, tin, tout):
+        n = n or 1
+        return (f'<tr><td>{esc(name)}</td><td>{n}</td><td>{float(minutes or 0):.1f} min</td>'
+                f'<td>{60 * float(minutes or 0) / n:.1f} s</td><td>{tin / 1e5:.1f} lakh</td><td>{tout / 1e3:.0f} hazaar</td>'
+                f'<td>{tin / n / 1e3:.1f} + {tout / n / 1e3:.2f} hazaar</td></tr>')
     if summary:
-        cost = (f'<tr><td>Is chhaya ({lines} lines)</td><td>{summary.get("minutes", "?")} min</td>'
-                f'<td>{usage.get("input_tokens", 0) / 1e5:.1f} lakh / {usage.get("output_tokens", 0) / 1e3:.0f} hazaar</td>'
-                f'<td>{60 * float(summary.get("minutes") or 0) / lines:.1f} s</td>'
-                f'<td>{(usage.get("input_tokens", 0) + usage.get("output_tokens", 0)) / lines / 1e3:.1f} hazaar</td></tr>')
+        cost = cost_row("Yeh chhaya", j["lines"], summary.get("minutes"), usage.get("input_tokens", 0),
+                        usage.get("output_tokens", 0))
     if reference:
-        rl = reference.get("lines") or 1
-        cost += (f'<tr><td>{esc(reference.get("label"))}</td><td>{reference.get("minutes")} min</td>'
-                 f'<td>{reference.get("input", 0) / 1e5:.1f} lakh / {reference.get("output", 0) / 1e3:.0f} hazaar</td>'
-                 f'<td>{60 * float(reference.get("minutes") or 0) / rl:.1f} s</td>'
-                 f'<td>{(reference.get("input", 0) + reference.get("output", 0)) / rl / 1e3:.1f} hazaar</td></tr>')
+        cost += cost_row(reference.get("label") or "", reference.get("lines"), reference.get("minutes"),
+                         reference.get("input", 0), reference.get("output", 0))
     sections = "".join(
         f'<section class="film"><h2>{esc(fid)} <span>{esc(f.get("title") or "")} · {len(f["tags"].get("lines") or [])} lines'
         f'</span></h2><div class="grid">{cells(f["tags"], f.get("lines") or [], i)}</div></section>'
@@ -364,7 +368,7 @@ def page(bundle: dict, summary: dict | None = None, reference: dict | None = Non
             .replace("{{SHELF_COUNTS}}", esc(f"{len(code)} cheezein BIE code se banata hai, {len(painted)} ki tasveer "
                                              f"pehle bani hai, {len(new_things)} nayi"))
             .replace("{{SHELF}}", shelf_rows).replace("{{ASKED}}", asked_rows).replace("{{CHECK}}", check_rows)
-            .replace("{{COST}}", cost or '<tr><td colspan="5">Samay ka hisaab is run mein nahi</td></tr>')
+            .replace("{{COST}}", cost or '<tr><td colspan="7">Samay ka hisaab is run mein nahi</td></tr>')
             .replace("{{SECTIONS}}", sections).replace("{{DATA}}", json.dumps(data)))
 
 
@@ -421,7 +425,9 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chip{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:2px 9px}
 .chip.verb{border-color:var(--mo)}
 .new{background:color-mix(in srgb,var(--mo) 14%,transparent);font-size:14px;font-weight:600;padding:8px 12px!important}
-.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cost{margin-top:22px}
+.cost h3{font-size:18px;margin:0}
 .lists h3{font-size:18px;margin:0 0 6px}
 .lists ul{list-style:none;margin:0;padding:0;font-size:14px}
 .lists li{padding:6px 0;border-bottom:1px solid var(--rule);display:grid;gap:2px}
@@ -441,6 +447,7 @@ details{margin-top:6px}
 <div class="counts"><div><b>{{FILMS}}</b><span>films</span></div><div><b>{{LINES}}</b><span>lines</span></div><div><b>{{PROBLEMS}}</b><span>code ki galti</span></div><div><b>{{NAYE}}</b><span>naye saanche</span></div></div></div>
 <p class="finding">{{FINDING}}</p>
 <div class="meters">{{METERS}}</div>
+<div class="cost"><h3>Samay aur token</h3><div class="scroll"><table><thead><tr><th></th><th>Lines</th><th>Samay</th><th>Har line</th><th>Token andar</th><th>Token bahar</th><th>Token har line</th></tr></thead><tbody>{{COST}}</tbody></table></div><p class="mnote">Samay: BIE ke writer ka likhne ka samay (VM ki taiyari alag). Token andar mein woh bhi hai jo AI har baari dobara padhta hai.</p></div>
 <div class="key"><span><i style="background:var(--mo)"></i>yeh chhaya</span><span><i style="background:var(--gold)"></i>golden 11.6.3a</span><span><i style="background:var(--mo);height:2px"></i>narangi: jo chalta hai, uska raasta</span><span><i style="background:var(--fl);height:2px"></i>neela: peeche chalti cheez</span><span>✦ badlaav (baad ki haalat)</span></div>
 <div class="tools"><button id="all" aria-pressed="true">Sab lines</button><button id="still" aria-pressed="false">Sirf jinmein kuch nahi hilta</button><button id="naya" aria-pressed="false">Naya saancha</button><button id="pause" aria-pressed="false">Chalna roko</button></div>
 </div></header>
@@ -448,7 +455,6 @@ details{margin-top:6px}
 <footer class="band"><div class="wrap lists">
 <div><h3>Almaari</h3><p class="mnote">{{SHELF_COUNTS}}. Pehle bani tasveer niyam D8 se sirf seekhne ke liye hai, copy nahi.</p><details><summary>Har cheez</summary><ul>{{SHELF}}</ul></details></div>
 <div><h3>Naye saanche</h3><ul>{{ASKED}}</ul><h3 style="margin-top:18px">BIE ki jaanch</h3><ul>{{CHECK}}</ul></div>
-<div><h3>Samay aur token</h3><div class="scroll"><table><thead><tr><th></th><th>Samay</th><th>Token (andar / bahar)</th><th>Har line</th><th>Token har line</th></tr></thead><tbody>{{COST}}</tbody></table></div></div>
 </div></footer>
 <script>
 {
