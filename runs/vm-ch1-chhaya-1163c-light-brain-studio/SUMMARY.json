@@ -1,0 +1,68 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 4,
+   "usage": {
+    "input_tokens": 394827,
+    "output_tokens": 65223
+   },
+   "minutes": 9.6,
+   "problems": 0,
+   "reply": "DONE"
+  }
+ ],
+ "film": "h11-6-3c",
+ "held": [
+  "bie/brain/namuna_tags/11.6.3c.json"
+ ],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 45,
+  "happening": 31,
+  "happening_percent": 68.9,
+  "still": 14,
+  "trips": 21,
+  "changes": 14,
+  "worlds": 5,
+  "worlds_flowing": 4,
+  "asks": 1,
+  "asks_by_action": 1,
+  "misaal": 4,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 11,
+   "dikhna": 9,
+   "le jaana": 6,
+   "chamakna": 5,
+   "judna": 5,
+   "pakadna-chhodna": 3,
+   "ginna": 2,
+   "roop badalna": 2,
+   "tootna": 2
+  },
+  "naye": 2
+ },
+ "problems": [],
+ "rounds": 1,
+ "lines": 45,
+ "films": [
+  "h11-6-3c"
+ ],
+ "usage": {
+  "input_tokens": 394827,
+  "output_tokens": 65223
+ },
+ "minutes": 9.6
+}
