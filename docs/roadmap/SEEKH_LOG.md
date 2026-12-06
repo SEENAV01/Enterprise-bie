@@ -4202,3 +4202,21 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Decided:** Navin, 6 December (card), "Opus hi rakho": stage tags stays on opus (NIYAM TG-1).
 - **Lesson kept:** a lighter model's saving shows first in time and last in the background life of a film; judge a
   writer on its worlds' background flows, not only on its lines.
+
+## Entry · jobs ch1 and ch2: the lighter chhaya stage on 11.6.3c, and the chhaya of 11.7.2 (6 December 2026)
+
+- **Taught:** giving the writer everything in one message, with no file reads, cut what it reads but hardly what it
+  writes: on 11.6.3c tokens in fell from 1.02 M to 0.39 M while writer time went only from 10.3 to 9.6 minutes, and
+  agreement with film A stayed where tg2's was (33 of 45 by code; the 3 lines that differ from tg2 are right readings).
+  Writing a whole heading in one session (one kosh for five films) cut what is written per line too: 0.69 k tokens out
+  per line on 11.7.2 against 1.45-1.59 k for one film, and 5.8 s per line against 14.8 s. Whether less writing per line
+  keeps the quality on a heading with no golden is Navin's verdict on the board. The life meter counts what the chhaya
+  says, not how well it shows: 11.7.2 reads 76% happening (golden 60%), and 24 of its lines are counts.
+- **Changed in BIE:** PR #324 (the chhaya of a heading, `bie/brain/chhaya.py`; the lighter stage `tags`; the storyboard
+  `tools/chhaya_board.py`; sawaal-suchi 1.3 `naya`). From the first real board (branch `chhaya-board-2`): labels of four
+  things in a row on two rows, three things above a route 80 apart, and the time-and-token table at the top, whole.
+- **Measured:** ch1 9.6 minutes, 0.39 M/65 k tokens, 4 turns, 1 round, 33 of 45 by code; ch2 18.1 minutes (job 23.9),
+  2.23 M/130 k tokens, 2 rounds (1 problem caught by BIE's check), 188 lines, 3 new saanche, almaari 15 code / 4 painted
+  / 44 new; ₹0 each.
+- **Lesson kept:** to cut a writer's time, cut what it has to write, not only what it has to read; a heading written in
+  one session writes its things and worlds once.
