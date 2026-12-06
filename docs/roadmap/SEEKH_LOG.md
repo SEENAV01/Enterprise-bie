@@ -4185,3 +4185,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   27 counted only the word "label" (opus writes "naam"), and haiku's line 43 is another right way, not a slip.
 - **Lesson kept:** read the notes, not only the agreement count, before ranking writers; and before reporting a count
   of words, check that each writer uses the same words for the same thing.
+
+## Entry · jobs tg1s and tg1o: sonnet and opus on 11.6.3a, the same setup (6 December 2026)
+
+- **Taught:** on a second heading sonnet stayed close to opus but not level: 45 of 48 right against 47 with Claude's
+  look. What it missed is the golden's life behind the lines: its dam has ripples where the golden's water keeps flowing,
+  and its membrane H⁺ float in place where opus has them crossing; opus named the golden's background flow in three
+  worlds, sonnet in one. Today's task lifted opus on this heading from tg1's 42 to 47 (same golden, older task), but the
+  tg1 lesson "a route is shown by the thing going along it" did not hold on line 1 for either model.
+- **Changed in BIE:** nothing; this run measures PR #320 on another heading. Seen once, not built: sonnet used ghoomna
+  (spin in place) for an electron going round a path; a check "ghoomna with a raasta" fires on no other line of the eight
+  tag files, but a finding seen once is not yet a repeated one.
+- **Measured:** writer minutes opus 11.8, sonnet 6.3; tokens in/out 0.75 M/77 k, 0.70 M/61 k; by code 30 and 25 of 48;
+  with Claude's look 47 and 45; ₹0 each. Over 11.6.3c and 11.6.3a: opus 91 of 93 in 22.1 minutes, sonnet 89 of 93 in
+  12.0.
+- **Decided:** Navin, 6 December (card), "Opus hi rakho": stage tags stays on opus (NIYAM TG-1).
+- **Lesson kept:** a lighter model's saving shows first in time and last in the background life of a film; judge a
+  writer on its worlds' background flows, not only on its lines.
