@@ -1,0 +1,99 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 12,
+   "usage": {
+    "input_tokens": 1172566,
+    "output_tokens": 233406
+   },
+   "minutes": 32.0,
+   "problems": 2,
+   "reply": "halane ki ijazat nahi mili, isliye maine files padh kar ya script se nahi jaanchi. JSON sahi hai ya nahi, aur har film mein lines ki ginti theek hai ya nahi, yeh BIE ka check batayega.\n- **`naya` khaali hai:** kisi line mein `naya` nahi likha, kyunki har line list ke kisi naam mein theek baith gayi."
+  },
+  {
+   "round": 1,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 346498,
+    "output_tokens": 801
+   },
+   "minutes": 0.2,
+   "problems": 0,
+   "reply": "*h11-6-3e, line 14:** shabd ab `ruka rahe, ya jab woh neeche bahe` hai, jo line mein ekdum isi tarah likha hai.\n- **h11-6-3g, line 1:** shabd ab `andar bharo` hai. Line mein bharna aur bahar bahna, dono hain, par shabd ek hi lagatar tukda hona chahiye, isliye pehla hissa rakha.\n\nAur kuch nahi badla."
+  }
+ ],
+ "film": "h11-6-3a,h11-6-3b,h11-6-3d,h11-6-3e,h11-6-3f,h11-6-3g",
+ "held": [
+  "bie/brain/namuna_film/11.6.3a",
+  ".claude/skills/bie-scene-planner/references/vyakaran.md",
+  ".claude/skills/bie-scene-planner/references/plan-11.6.3a-v2.md",
+  ".claude/skills/bie-scene-planner/references/film-ki-raaye.md",
+  ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md",
+  ".claude/skills/bie-scene-planner/references/golden-prompts.md",
+  ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md",
+  "bie/brain/namuna_tags/11.6.3a.json"
+ ],
+ "example": "11.6.3c",
+ "jaan": {
+  "lines": 242,
+  "happening": 162,
+  "happening_percent": 66.9,
+  "still": 80,
+  "trips": 92,
+  "changes": 90,
+  "worlds": 23,
+  "worlds_flowing": 9,
+  "asks": 16,
+  "asks_by_action": 13,
+  "misaal": 21,
+  "kahani": 11,
+  "prayog": 6,
+  "kriya": {
+   "aana-jaana": 69,
+   "dikhna": 57,
+   "chamakna": 21,
+   "judna": 19,
+   "bharna-khaali": 17,
+   "ginna": 14,
+   "tootna": 8,
+   "roop badalna": 7,
+   "le jaana": 6,
+   "failna": 5,
+   "dhoondhna": 4,
+   "mitna": 4,
+   "bas dikhana": 3,
+   "khulna-band": 3,
+   "ghoomna": 2,
+   "naapna": 2,
+   "pakadna-chhodna": 1
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 242,
+ "films": [
+  "h11-6-3a",
+  "h11-6-3b",
+  "h11-6-3d",
+  "h11-6-3e",
+  "h11-6-3f",
+  "h11-6-3g"
+ ],
+ "usage": {
+  "input_tokens": 1519064,
+  "output_tokens": 234207
+ },
+ "minutes": 32.2
+}
