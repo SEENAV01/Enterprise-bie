@@ -484,6 +484,117 @@ class AfterCf1(unittest.TestCase):
             codex_vm.validate(job(stage="script", resume_from="https://example.org/failed"))
 
 
+class FromChhaya(unittest.TestCase):
+    """The film made from its chhaya (Navin, 6 December 2026, 09:26: the chhaya as the engines' blueprint, ending the
+    70-80 minute scene plan; 7 December, 04:22: he judges the finished film, Claude decides the way)."""
+
+    def _script_run(self, tmp):
+        from bie.brain import studio_script
+        run_dir = tmp / "run"
+        run_dir.mkdir()
+        script = {"chapter_title": "T", "parts": parts()}
+        (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+        (run_dir / "script.json").write_text(json.dumps(script), encoding="utf-8")
+        film = studio_script.film_questions(script, chapter(), None, wanted=["h11-6"])["questions"][0]
+        return run_dir, len(film["teacher_lines"])
+
+    def _tags_run(self, tmp, n, film="h11-6", name="tags-h11-6.json", lines=None):
+        tags_dir = tmp / "tags"
+        tags_dir.mkdir(exist_ok=True)
+        lines = lines if lines is not None else [
+            {"n": i, "kaam": ["dava"], "shape": "kram", "duniya": "Baandh" if i % 2 else "Membrane",
+             "cheezein": ["Paani"] if i % 2 else ["ATP synthase"], "kriya": "aana-jaana", "shabd": "x",
+             "raasta": "upar → neeche", "badlaav": "", "dekhna": "paani neeche bahe", "kahin": "dropped"}
+            for i in range(1, n + 1)]
+        tags = {"schema": "bie.line-tags/1", "film": film, "heading": "11.6",
+                "duniya": [{"naam": "Baandh", "scale": "roz"}, {"naam": "Membrane", "scale": "koshika"},
+                           {"naam": "Nobel manch", "scale": "itihaas"}],
+                "vastu_kosh": [{"naam": "Paani", "rang": "neela"}, {"naam": "ATP synthase", "rang": "baingani"},
+                               {"naam": "Medal", "rang": "sunehra"}],
+                "lines": lines}
+        (tags_dir / name).write_text(json.dumps(tags, ensure_ascii=False), encoding="utf-8")
+        return tags_dir
+
+    def test_a_chhaya_is_a_film_jobs_https_field_passed_to_the_stage(self):
+        out = codex_vm.validate(job(chhaya="https://example.org/tags-run"))
+        cmd = codex_vm.argv(out, Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[cmd.index("--chhaya") + 1], "https://example.org/tags-run")
+        for bad in (job(chhaya="file:///etc/passwd"), job(stage="tags", chhaya="https://example.org/tags-run")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
+    def test_the_golden_chhaya_is_held_from_a_maker_of_its_own_film_once(self):
+        import vm_claude_tags
+        own = ROOT / "bie" / "brain" / "namuna_tags" / "11.6.3a.json"
+        self.assertIn(own, vm_claude_film.held("h11-6-3a"))
+        tagger = [p.resolve() for p in vm_claude_tags.held("h11-6-3a")]
+        self.assertEqual(tagger.count(own.resolve()), 1)
+
+    def test_only_this_films_chhaya_with_the_scripts_lines_in_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            shadow = vm_claude_film.chhaya_for(str(self._tags_run(tmp, 4)), "h11-6", 4)
+            self.assertEqual([w["naam"] for w in shadow["duniya"]], ["Baandh", "Membrane"])     # only the worlds used
+            self.assertEqual([t["naam"] for t in shadow["vastu_kosh"]], ["Paani", "ATP synthase"])
+            self.assertNotIn("kahin", shadow["lines"][0])                    # only the chhaya's own answers
+            for bad in (dict(n=5), dict(film="h11-7"), dict(lines=[{"n": 2}, {"n": 1}, {"n": 3}, {"n": 4}])):
+                with tempfile.TemporaryDirectory() as other:
+                    run = self._tags_run(Path(other), 4, film=bad.get("film", "h11-6"), lines=bad.get("lines"))
+                    with self.assertRaises(SystemExit):
+                        vm_claude_film.chhaya_for(str(run), "h11-6", bad.get("n", 4))
+        with tempfile.TemporaryDirectory() as other:
+            one = self._tags_run(Path(other), 4, name="tags.json")                # a one-film run's tags.json
+            self.assertEqual(len(vm_claude_film.chhaya_for(str(one), "h11-6", 4)["lines"]), 4)
+
+    def test_the_plan_step_follows_the_chhaya_and_plans_only_its_changes(self):
+        fill = dict(work="/w", film="h11-6", title="T", n=3, course="NEET", language="Hinglish", python="py",
+                    max_pictures=20, max_redraw=4, hold="", no3d="")
+        story = vm_claude_film.plan_task(fill, False)
+        shadow = vm_claude_film.plan_task(fill, True)
+        self.assertIn("the whole heading as a story first", story)
+        self.assertNotIn("chhaya", story)
+        self.assertIn("/w/chhaya.json", shadow)
+        self.assertIn("do not plan it again", shadow)
+        self.assertNotIn("the whole heading as a story first", shadow)
+        self.assertIn("lines changed from the chhaya", shadow)
+        for part in ("2. film.json", "3. pictures.json", "4. english.json", "tools/film_check.py"):
+            self.assertIn(part, shadow)                                       # the same film form and check
+
+    def test_the_stage_writes_and_publishes_the_chhaya_and_plans_from_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir, n = self._script_run(tmp)
+            tags_dir = self._tags_run(tmp, n)
+            out = tmp / "out"
+            tasks = []
+
+            def fake_run(cmd, **kw):
+                if cmd[0] == "claude":
+                    tasks.append(cmd[2])
+                    work = out / "work"
+                    shadow = json.loads((work / "chhaya.json").read_text(encoding="utf-8"))
+                    self.assertEqual(len(shadow["lines"]), n)
+                    lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                    (work / "plan.md").write_text("none")
+                    (work / "film.json").write_text(json.dumps({"shots": [{"id": "S1", "visual": {"type": "photo"},
+                                                                           "sentences": [{"roman": r} for r in lines]}]}))
+                    (work / "pictures.json").write_text(json.dumps({"pictures": [], "shots": {}}))
+                    raise SystemExit("stop after the plan")                   # the rest of the stage is tested above
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            venv = tmp / "venv" / "bin"
+            venv.mkdir(parents=True)
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                      language="Hinglish", chhaya=str(tags_dir))
+            summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", python=str(venv / "python"))
+            self.assertEqual(len(tasks), 1)
+            self.assertIn("chhaya.json", tasks[0])
+            self.assertIn("do not plan it again", tasks[0])
+            self.assertEqual(summary["chhaya"], {"from": str(tags_dir), "lines": n, "worlds": 2, "things": 2})
+            self.assertTrue((out / "chhaya.json").exists())                   # published with the maker's work
+            self.assertTrue((out / "plan.md").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
 
