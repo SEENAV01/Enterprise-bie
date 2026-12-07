@@ -762,3 +762,35 @@ class TheCfFiveSImtihaan(unittest.TestCase):
         word = [x for x in s[0]["sketch"] if x.get("text") == "OSMOTIC"][0]["points"][0]
         self.assertEqual(word[1], 54.0)                     # still on the membrane
         self.assertGreaterEqual(abs(word[0] - 63), 16)      # beside the road through it
+
+
+class TheCfFiveRImtihaan(unittest.TestCase):
+    """cf5r's review asked as questions of today's code (padav 5): the rules its questions still found missing."""
+
+    def test_a_thing_with_a_place_but_no_part_goes_its_road_as_a_drop(self):
+        lab = {"at": {"Thylakoid ki thailiyan": [40, 70], "Khatta ghol (pH 4)": [24, 74], "Kam khatta ghol (pH 8)": [54, 74]}}
+        s, report = written([{"n": 1, "duniya": "J", "kaam": ["kahani"], "kriya": "aana-jaana",
+                              "cheezein": ["Thylakoid ki thailiyan", "Khatta ghol (pH 4)"],
+                              "raasta": "khatta ghol (pH 4) → kam khatta ghol (pH 8)", "dekhna": "thailiyan ghol mein daali jaayein"}],
+                            {"J": lab}, vastu=[{"naam": "Thylakoid ki thailiyan", "rang": "hara"}])
+        self.assertEqual([(m["what"], m["colour"], m["points"][0]) for m in s[0]["moves"]], [("drop", "green", [40.0, 70.0])])
+        self.assertEqual(report["gaps"], [])
+
+    def test_water_flowing_past_a_cut_turbine_turns_it(self):
+        dam = {"at": {"upar ka paani": [30, 62], "neeche ka paani": [66, 75]},
+               "paths": {"upar ka paani → neeche ka paani": [[30, 62], [43, 70], [56, 70], [66, 75]]},
+               "parts": [{"id": "turbine", "name": "turbine", "box": [52, 66, 60, 74]}]}
+        s, _ = written([{"n": 1, "duniya": "D", "kriya": "aana-jaana", "cheezein": ["Baandh ka paani"],
+                         "raasta": "upar ka paani → neeche ka paani", "dekhna": "deewaar ke upar se ek dhaara neeche ko lapke"}],
+                       {"D": dam})
+        self.assertEqual([(a["part"], a["do"]) for a in s[0]["acts"]], [("turbine", "spin")])
+
+    def test_a_looked_for_thing_never_found_is_crossed_as_it_fades(self):
+        lab = {"at": {"Beech wala molecule": [51, 20], "Purane vaigyanik": [52, 62]}}
+        rows = [{"n": 1, "duniya": "L", "kaam": ["kahani"], "cheezein": ["Beech wala molecule"],
+                 "dekhna": "soch mein electron aur ADP ke beech dhundhla molecule"},
+                {"n": 2, "duniya": "L", "kaam": ["kahani"], "kriya": "mitna", "shabd": "mila hi nahi",
+                 "cheezein": ["Beech wala molecule", "Purane vaigyanik"], "badlaav": "beech wala molecule mit gaya"}]
+        s, _ = written(rows, {"L": lab}, texts={1: "Woh molecule dhoondhte rahe.", 2: "Par aisa koi molecule mila hi nahi."})
+        self.assertEqual([(x.get("icon"), x["points"][0], x["on"]) for x in s[1]["sketch"] if x["kind"] == "icon"],
+                         [("x", [51.0, 20.0], "nahi")])

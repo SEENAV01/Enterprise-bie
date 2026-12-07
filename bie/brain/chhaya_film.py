@@ -793,6 +793,13 @@ class Writer:
                                   "follow": do == "push"})
             return
         if not who:
+            # nothing the kit can move and no cut part, but the first thing of the line has a place in the picture: a
+            # drop of its colour goes its road from there (job cf5r's review: the sacs as green drops, tube → acid → base)
+            first = next((c for c in row.get("cheezein") or [] if self.find(world, c)), "")
+            if first and stretches:
+                who, grain = first, "drop"
+                pushed_from = list(self.find(world, first)[0])
+        if not who:
             self.gaps.append(f"line {row.get('n')}: aana-jaana, but none of {row.get('cheezein')} is a thing BIE can move")
             return
         what = "drop" if grain == "drop" else "dot" if grain else actor(who)
@@ -845,6 +852,17 @@ class Writer:
                 s["moves"].append({"what": actor(target), "colour": COLOUR.get(actor(target), "gold"),
                                    "label": target if spoken(text, target) else "", "points": [t, [t[0] + 0.5, t[1]]],
                                    "count": 1, "ms": round(min(8000.0, line_ms)), "loop": False, "to": "", "by": "", "size": 1.4})
+        if what in ("water", "H2O", "drop") or grain:
+            # what flows past a wheel the picture cuts turns it (Navin, 1 December: "kya turbine ghuma"; jobs cf5r's and
+            # cf5s's reviews, L41)
+            road = [p for m in s["moves"] for p in m["points"]]
+            for p in world.get("parts") or []:
+                b = p.get("box") or []
+                if len(b) == 4 and re.search(r"(?i)\b(turbine|pahiya|chakki|wheel|pankha)\b", str(p.get("name") or p.get("id"))) and \
+                        any(math.hypot(q[0] - (b[0] + b[2]) / 2, q[1] - (b[1] + b[3]) / 2) < 10 for q in self._samples(road)) and \
+                        not any(a.get("part") == p["id"] for a in s["acts"]):
+                    s["acts"].append({"part": p["id"], "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "",
+                                      "follow": False})
         light = next((c for c in row.get("cheezein") or [] if actor(c) == "light"), "")
         if light and actor(who) != "light" and re.search(rf"\b{re.escape(norm(light).split()[-1])}\s+(pad|gir)\w*", dek):
             # "roshni pade": the light falls on what takes it, a short fall of its own; the electron runs the roads
@@ -1144,6 +1162,10 @@ class Writer:
         ghost = self.ghosts.pop((here, norm(thing)), None)
         if ghost:
             s["unsketch"].append({"id": ghost, "how": "fade", "on": word})
+            said_no = on_word(self.text(row), "nahi")
+            if said_no and at and not any(x.get("text") == "✕" for x in s["sketch"]):
+                # never found: crossed on "nahi" as it fades (jobs cf5r's, cf5s's and cf5t's reviews, L13)
+                s["sketch"].append(sk(f"cross{n}", "text", [[_clip(at[0][0]), _clip(at[0][1])]], "red", said_no, "✕"))
             return
         p = part_of(world, thing)
         if p and p.get("box") and self.shot_id in self.flipped:
@@ -1162,6 +1184,10 @@ class Writer:
             sid = f"mit{n}"
             s["sketch"].append(sk(sid, "blob", at[:1], "thought", ""))
             s["unsketch"].append({"id": sid, "how": "fade", "on": word})
+            said_no = on_word(self.text(row), "nahi")
+            if said_no and not any(x.get("text") == "✕" for x in s["sketch"]):
+                # never found: crossed on "nahi" as it fades (jobs cf5r's, cf5s's and cf5t's reviews, L13)
+                s["sketch"].append(sk(f"cross{n}", "text", [[_clip(at[0][0]), _clip(at[0][1])]], "red", said_no, "✕"))
             return
         self.gaps.append(f"line {n}: mitna, but the map of {row.get('duniya')!r} has no {thing!r}")
 

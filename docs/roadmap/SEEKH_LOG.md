@@ -4397,3 +4397,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   The four left need naksha cf5's maps do not have (painted ADP, face voices, the turbine part). Five fixes contradict
   cf5t's reviewer on the same line (kism takraar, not scored): two AI reviews of the same film disagree on what is
   right, which is Navin's point about AI review not being one standard.
+- **Kadam 1d, cf5r's review as questions:** 44 questions, 41 scored, 3 takraar. Three more rules from them. Against
+  `main`'s code: cf5t 0/33, cf5s 6/36, cf5r 18/41 (22 %); after kadam 1: 33/33, 33/36, 41/41 (97 %). 145 tests pass,
+  planned-film problems unchanged (1 on each run, the chhaya's own "model" word), gaps 1 → 0 on cf5r. In-sample: the
+  same three reviews made the rules; a new heading is the out-of-sample measure.

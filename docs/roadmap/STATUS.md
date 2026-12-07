@@ -56,7 +56,13 @@ sound on an electron, a drop from its part, a push from its pusher, no spreading
 off the top edge, no name pinned twice, the slope on "fark", a board's arrow on the board, a reverse arrow from the
 less side, a ✓ by the word that flew to the paper, a crowd on its own side, a word on a membrane off the crossing
 road) it answers 32 of 36, and cf5t's stays 33 of 33. The four left need the picture's naksha that cf5's maps lack
-(the painted ADP, two face voices, the turbine as a cut part): kadam 2. Next: cf5r's review as questions, then check 1.
+(the painted ADP, two face voices, the turbine as a cut part): kadam 2. Kadam 1d: cf5r's review as 44 questions
+(41 scored, 3 takraar); with three more rules (a thing with a place but no part goes its road as a drop, water past a
+cut turbine turns it, a looked-for thing never found is crossed as it fades) code answers 41 of 41, cf5s 33 of 36,
+cf5t 33 of 33. Against `main`'s code the same questions: cf5t 0 of 33, cf5s 6 of 36, cf5r 18 of 41 (24 of 110, 22 %);
+now 107 of 110 (97 %). Check 1 (18 of cf5t's 33, as many on cf5r and cf5s) is met. Caution: the rules came from these
+three reviews of one heading; the measures that decide are a heading code has not seen and kadam 3's run with no review.
+Next: kadam 2, the naksha (faces with their voices, painted things, cut wheels, clear space) for every picture.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

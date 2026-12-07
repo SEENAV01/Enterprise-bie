@@ -1,0 +1,833 @@
+{
+ "schema": "bie.imtihaan/1",
+ "run": "cf5r",
+ "heading": "11.6.3a",
+ "source": "the reviewer's review.md of job cf5r (form by code, cf5's maps), 7 December 2026; kism takraar marks a fix that contradicts another run's reviewer (not scored)",
+ "questions": [
+  {
+   "id": "cf5r-L2",
+   "line": 2,
+   "kism": "niyam",
+   "why": "same path fault; 'paani' and 'NADP⁺' said but nothing named; the water sound on an electron is gone",
+   "checks": [
+    {
+     "kind": "sound",
+     "not": [
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L3",
+   "line": 3,
+   "kism": "geometry",
+   "why": "ATP rose at the bottom, its tag under the subtitle; NADP⁺ comes 'stroma se' (was 'paani se')",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "moves"
+     ],
+     "of": [
+      [
+       0,
+       76,
+       100,
+       100
+      ]
+     ],
+     "need": false
+    },
+    {
+     "kind": "came",
+     "not": [
+      "paani"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L4",
+   "line": 4,
+   "kism": "niyam",
+   "why": "corner inset said 'ADP paani se, Pi paani se' (wrong science); ATP made under the subtitle; now 'stroma se', ATP stays for L5-6",
+   "checks": [
+    {
+     "kind": "came",
+     "not": [
+      "paani"
+     ]
+    },
+    {
+     "kind": "kept",
+     "thing": "ATP"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L5",
+   "line": 5,
+   "kism": "niyam",
+   "why": "a straight electron flew diagonally across the whole picture; the ✕ was tiny at the frame's edge on the ADP itself; now a dashed thought-arrow P700 → ADP and a red ✕ on it",
+   "checks": [
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": [
+      "at:P700",
+      "at:ADP"
+     ],
+     "within": 6,
+     "not_on": [
+      "at:ADP"
+     ],
+     "away": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L6",
+   "line": 6,
+   "kism": "naksha",
+   "why": "'ATP' pin on an empty ring; kahan/kaise arrows pointed left into PS I; now one arrow from the ATP into the empty right side",
+   "checks": [
+    {
+     "kind": "path_clear",
+     "what": [
+      "arrow"
+     ],
+     "only": [
+      "kadi",
+      "PS I",
+      "PS II",
+      "P700"
+     ],
+     "away": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L7",
+   "line": 7,
+   "kism": "niyam",
+   "why": "7.5 s still; the painted Pᵢ never moved, a tiny kit Pᵢ copy appeared late",
+   "checks": [
+    {
+     "kind": "alive",
+     "events": 1
+    },
+    {
+     "kind": "no_move",
+     "thing": "Pi",
+     "unless_size": 2
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L8",
+   "line": 8,
+   "kism": "geometry",
+   "why": "text cut off at the top when the camera moved: 'purani galatfahmi' moved down",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "text"
+     ],
+     "of": [
+      [
+       0,
+       0,
+       100,
+       8
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L9",
+   "line": 9,
+   "kism": "takraar",
+   "why": "the electron flew into ADP; now it walks down on top of the five carriers and its energy goes to ADP as a dashed thought-arrow (cf5t's reviewer kept the electron walking into ADP)",
+   "checks": [
+    {
+     "kind": "move_ends_off",
+     "thing": "e-",
+     "of": "at:ADP",
+     "by": 8
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L10",
+   "line": 10,
+   "kism": "niyam",
+   "why": "✕ small at ADP's foot; now the arrow shatters on 'nahi' and a red ✕ on the broken route",
+   "checks": [
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "sketch:teer8",
+     "within": 6
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L11",
+   "line": 11,
+   "kism": "niyam",
+   "why": "thought cloud cut off at the top; its tail dots on the molecule; moved, tail to a head",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "cloud"
+     ],
+     "of": [
+      [
+       0,
+       0,
+       100,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L12",
+   "line": 12,
+   "kism": "naksha",
+   "why": "the lens slid up over the middle scientist's face",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "lens"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L13",
+   "line": 13,
+   "kism": "niyam",
+   "why": "molecule 'left' in place (a copy); its name label covered the cloud's text; now no part act, a red ✕ on the imagined molecule, the lens fades",
+   "checks": [
+    {
+     "kind": "no_act"
+    },
+    {
+     "kind": "has",
+     "sketch": "icon",
+     "icon": "x"
+    },
+    {
+     "kind": "unsketch",
+     "sketch": "lens"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L14",
+   "line": 14,
+   "kism": "naksha",
+   "why": "no 1961 and no name; 'Aha!' bubble on his chin; now a card 'Peter Mitchell · 1961' and the bubble beside his head",
+   "checks": [
+    {
+     "kind": "named",
+     "words": [
+      "1961",
+      "Mitchell"
+     ]
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "bubble"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L15",
+   "line": 15,
+   "kism": "naksha",
+   "why": "bubble over his face; tiny ✕ and a stray '?'; now a big red ✕ on the chalk molecule on 'nahi'",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "bubble"
+     ],
+     "of": [
+      "faces"
+     ]
+    },
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "at:Beech wala molecule",
+     "within": 6
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L16",
+   "line": 16,
+   "kism": "naksha",
+   "why": "gold arrow from the table model across his chest to an empty board patch; now chalk 'ATP' on the board and a chalk arrow from the drawn membrane up to it",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "arrow"
+     ],
+     "of": [
+      "faces"
+     ]
+    },
+    {
+     "kind": "on_drawn",
+     "what": [
+      "arrow"
+     ],
+     "within": 6
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L17",
+   "line": 17,
+   "kism": "naksha",
+   "why": "'Nahi!' covered the woman's face, 'Aisa kaise?' the front man's mouth; bubbles moved to the wall and curtain",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "bubble"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L18",
+   "line": 18,
+   "kism": "niyam",
+   "why": "tube moved straight to pH 8, skipping the acid; its copy stayed in the rack; ✓ floating in the air; now drops tube → acid → base, ✓ on 'sahi'",
+   "checks": [
+    {
+     "kind": "no_act"
+    },
+    {
+     "kind": "any_of",
+     "checks": [
+      {
+       "kind": "move_from",
+       "thing": "drop",
+       "from": "part:tube",
+       "within": 8
+      },
+      {
+       "kind": "move_from",
+       "thing": "drop",
+       "from": "at:test tube",
+       "within": 8
+      }
+     ]
+    },
+    {
+     "kind": "on_word",
+     "sketch": "icon:check",
+     "word": "sahi"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L19",
+   "line": 19,
+   "kism": "naksha",
+   "why": "no 1978, no 'Nobel Prize'; 'Chemistry' pin on empty backdrop; bubbles on guests' faces",
+   "checks": [
+    {
+     "kind": "named",
+     "words": [
+      "1978"
+     ]
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "bubble"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L21",
+   "line": 21,
+   "kism": "naksha",
+   "why": "✓ floating beside his head; now on the board with a flask on 'prayog'",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "icon:check"
+     ],
+     "of": [
+      "faces"
+     ]
+    },
+    {
+     "kind": "on_word",
+     "sketch": "icon:check",
+     "word": "parakhte"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L22",
+   "line": 22,
+   "kism": "naksha",
+   "why": "CHEMI and OSMOTIC overlapped on the membrane top; camera wandered after the flow; word shown and split at the top",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "at:CF₁ ka sir@6",
+      "at:ATP synthase@6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L23",
+   "line": 23,
+   "kism": "niyam",
+   "why": "CHEMI ended at the stalk, not the head; the flow was given again; now 'CHEMI' written on the picture above CF₁",
+   "checks": [
+    {
+     "kind": "no_loop"
+    },
+    {
+     "kind": "named",
+     "words": [
+      "CHEMI"
+     ]
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "text"
+     ],
+     "of": [
+      "at:CF₁ ka sir@4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L24",
+   "line": 24,
+   "kism": "niyam",
+   "why": "OSMOTIC on CF₀ over the crossing H⁺; duplicate flow; the single H⁺ path ended inside the head; now 'OSMOTIC' written on the membrane, one H⁺",
+   "checks": [
+    {
+     "kind": "no_loop"
+    },
+    {
+     "kind": "named",
+     "words": [
+      "OSMOTIC"
+     ]
+    },
+    {
+     "kind": "trip",
+     "thing": "H+"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L25",
+   "line": 25,
+   "kism": "niyam",
+   "why": "joined word over CF₁; ATP on top of the head; words join at the top left",
+   "checks": [
+    {
+     "kind": "no_loop"
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "at:CF₁ ka sir@6",
+      "at:ATP synthase@6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L26",
+   "line": 26,
+   "kism": "niyam",
+   "why": "duplicate flow; flow removed (the first one lives on)",
+   "checks": [
+    {
+     "kind": "no_loop"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L27",
+   "line": 27,
+   "kism": "niyam",
+   "why": "the electron left twice (painted in the flip, then a kit electron again); kit electron removed; ring on the lone proton",
+   "checks": [
+    {
+     "kind": "no_move",
+     "thing": "e-"
+    },
+    {
+     "kind": "alive",
+     "events": 1
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L28",
+   "line": 28,
+   "kism": "takraar",
+   "why": "'positive charge' pinned on empty space below the proton; now a gold '+' and 'positive charge' pinned on it (cf5s's and cf5t's reviewers took the pins away and wrote on the proton)",
+   "checks": [
+    {
+     "kind": "named",
+     "words": [
+      "positive charge"
+     ]
+    },
+    {
+     "kind": "has",
+     "sketch": "icon",
+     "icon": "plus"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L30",
+   "line": 30,
+   "kism": "niyam",
+   "why": "the incense smoked and the haze spread before it was lit (L31); only the rule's arrow",
+   "checks": [
+    {
+     "kind": "no_effect",
+     "type": "smoke"
+    },
+    {
+     "kind": "no_move",
+     "thing": "dot"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L31",
+   "line": 31,
+   "kism": "niyam",
+   "why": "smoke from the tip; haze from the tip; match sound on 'jalao'",
+   "checks": [
+    {
+     "kind": "has_effect",
+     "type": "smoke"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L32",
+   "line": 32,
+   "kism": "niyam",
+   "why": "✕ on the incense tip; now a hand icon mid-room on 'dhakke', red ✕ on it",
+   "checks": [
+    {
+     "kind": "has_any",
+     "sketch": [
+      "icon"
+     ]
+    },
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "icon:wind|hand",
+     "within": 4
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L33",
+   "line": 33,
+   "kism": "takraar",
+   "why": "old arrow stayed under DIFFUSION; arrow redrawn on 'Zyada' (cf5t's reviewer called a redraw a repeat)",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "arrow"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L34",
+   "line": 34,
+   "kism": "geometry",
+   "why": "the old arrow stayed under DIFFUSION; DIFFUSION shows in clear space",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "text"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L36",
+   "line": 36,
+   "kism": "niyam",
+   "why": "✕ on the incense, not on the reverse arrow",
+   "checks": [
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "sketch:teer35",
+     "within": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L37",
+   "line": 37,
+   "kism": "naksha",
+   "why": "no push; ENERGY flew to a screen spot; now her forearm swung as the scent dots are pushed back, ENERGY by her hand",
+   "checks": [
+    {
+     "kind": "any_of",
+     "checks": [
+      {
+       "kind": "move_from",
+       "thing": "dot",
+       "from": "part:haath",
+       "within": 10
+      },
+      {
+       "kind": "move_from",
+       "thing": "dot",
+       "from": "at:Haath",
+       "within": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L38",
+   "line": 38,
+   "kism": "niyam",
+   "why": "water flowed through the turbine from the start; whole dam, no flow",
+   "checks": [
+    {
+     "kind": "no_loop"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L39",
+   "line": 39,
+   "kism": "niyam",
+   "why": "water flowing on 'ooncha ruka'; still water and a level line at the high surface on 'ooncha'",
+   "checks": [
+    {
+     "kind": "no_loop"
+    },
+    {
+     "kind": "on_word",
+     "word": "ooncha"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L40",
+   "line": 40,
+   "kism": "niyam",
+   "why": "camera went to the high side; low level line and a 'fark' measure between the two levels on 'neeche'",
+   "checks": [
+    {
+     "kind": "on_word",
+     "word": "neeche"
+    },
+    {
+     "kind": "has",
+     "sketch": "measure"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L41",
+   "line": 41,
+   "kism": "naksha",
+   "why": "two streams, turbine still; now one stream (lives on), the turbine cut and spun",
+   "checks": [
+    {
+     "kind": "act",
+     "part": "turbine",
+     "do": "spin"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L42",
+   "line": 42,
+   "kism": "niyam",
+   "why": "no water went up the pipe (Navin's cx4 note); only the meter spun; water climbs the pipe, pump sound",
+   "checks": [
+    {
+     "kind": "trip",
+     "thing": "water"
+    },
+    {
+     "kind": "sound",
+     "has": "pump"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L43",
+   "line": 43,
+   "kism": "niyam",
+   "why": "slope from inside the reservoir; 'dhalaan' (the next line's word) shown here; now 'zyada' and 'kam' on the two waters",
+   "checks": [
+    {
+     "kind": "on_word",
+     "word": "zyada"
+    },
+    {
+     "kind": "on_word",
+     "word": "kam"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L44",
+   "line": 44,
+   "kism": "niyam",
+   "why": "4 s still; a red slope along the ridge on 'dhalaan'",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "line",
+     "word": "dhalaan"
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L45",
+   "line": 45,
+   "kism": "niyam",
+   "why": "'bahut vs thode' not visible; pins 'Bahut saare H⁺' and 'Thode-se H⁺'",
+   "checks": [
+    {
+     "kind": "named",
+     "words": [
+      "bahut",
+      "thode"
+     ]
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "moves"
+     ],
+     "of": [
+      "band"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L46",
+   "line": 46,
+   "kism": "samajh",
+   "why": "a red line from the stroma down into the membrane, meaning nothing; now a measure across the membrane, PROTON GRADIENT clear of CF₁",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "measure"
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "at:CF₁ ka sir@6",
+      "at:ATP synthase@6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L47",
+   "line": 47,
+   "kism": "niyam",
+   "why": "one H⁺ to the membrane; now H⁺ rush up at three places and stop",
+   "checks": [
+    {
+     "kind": "size",
+     "thing": "H+",
+     "min": 1.5,
+     "or_count": 3
+    }
+   ]
+  },
+  {
+   "id": "cf5r-L48",
+   "line": 48,
+   "kism": "niyam",
+   "why": "the lens only on the envelope; now the lens searches envelope, grana and the single disc; '?' stays",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "lens"
+    }
+   ]
+  }
+ ]
+}

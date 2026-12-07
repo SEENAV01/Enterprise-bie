@@ -16,8 +16,10 @@ FIX = ROOT / "tests" / "fixtures" / "imtihaan"
 # answers all 33).
 CODE_FLOOR = 33
 # cf5s's review (the same heading, cf5's poorer maps: no painted things, no face voices, no turbine part): the form rules
-# answer 32 of its 36 scored questions; the four left need the picture's naksha (padav 5, kadam 2).
-CF5S_FLOOR = 32
+# answer 33 of its 36 scored questions; the three left need the picture's naksha (padav 5, kadam 2).
+CF5S_FLOOR = 33
+# cf5r's review (cf5's maps as its own review left them, with the dam's turbine cut): 41 of 41.
+CF5R_FLOOR = 41
 
 
 def run_inputs(run: str) -> dict:
@@ -80,6 +82,22 @@ class TheCfFiveS(unittest.TestCase):
         self.assertGreaterEqual(res["score"][0], CF5S_FLOOR, res["failed"])
         # the questions where cf5s's reviewer contradicts cf5t's: the code follows cf5t's, so it answers none of them
         self.assertEqual(res["by_kism"]["takraar"], [0, 5])
+
+
+class TheCfFiveR(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = run_inputs("cf5r")
+        cls.questions = imtihaan.load("cf5r")["questions"]
+
+    def test_the_reviewed_form_answers_every_question(self):
+        res = imtihaan.ask(self.data["reviewed"], self.data["maps"], self.questions)
+        self.assertEqual(res["score"], [41, 41], res["failed"])
+        self.assertEqual(res["by_kism"]["takraar"], [3, 3])
+
+    def test_the_code_form_never_falls_below_its_floor(self):
+        res = imtihaan.ask(code_form(self.data), self.data["maps"], self.questions)
+        self.assertGreaterEqual(res["score"][0], CF5R_FLOOR, res["failed"])
 
 
 def one_line(sentence: dict, place: str = "p") -> dict:

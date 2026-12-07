@@ -557,6 +557,25 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         bad = [x for x in s.get("sketch") or [] if x.get("kind") == "text" and (x.get("text") or "").lower() == c["text"].lower()]
         return not bad, f"'{c['text']}' written" if bad else "not written"
 
+    if kind == "named":                      # a word stands on screen, written or pinned (the two sides' names)
+        words = [(x.get("text") or "") for x in s.get("sketch") or [] if x.get("kind") == "text"] + \
+                [(p.get("label") or "") for p in s.get("pins") or []]
+        missing = [w for w in c["words"] if not any(w.lower() in x.lower() for x in words)]
+        return not missing, f"not named: {missing}" if missing else "named"
+
+    if kind == "no_loop":                    # no second background flow given on this line (the first lives on)
+        loops = [m for m in s.get("moves") or [] if m.get("loop") and (not c.get("thing") or m.get("what") == c["thing"])]
+        return not loops, f"a {loops[0].get('what')} flow given again" if loops else "no flow given again"
+
+    if kind == "no_act":                     # no cut part moves (a flip-book's painted twin would stay behind)
+        bad = [a for a in s.get("acts") or [] if a.get("do") not in ("glow",)]
+        return not bad, f"{bad[0].get('part')} {bad[0].get('do')}" if bad else "no part moves"
+
+    if kind == "came":                       # where a meeting's input came from, in the corner inset
+        got = [i.get("came") for r in s.get("reacts") or [] for i in r.get("inputs") or []]
+        bad = [g for g in got if any(w in (g or "") for w in c.get("not") or [])]
+        return bool(got) and not bad, f"came {got}"
+
     if kind == "has_any":
         got = [x for x in s.get("sketch") or [] if x.get("kind") in c["sketch"]]
         return bool(got), f"a {got[0]['kind']}" if got else f"none of {c['sketch']}"
