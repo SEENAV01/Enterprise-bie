@@ -457,6 +457,68 @@ class ThePlayer(unittest.TestCase):
             self.assertIn(needed, PLAYER)
 
 
+class NamedWhereItGoes(unittest.TestCase):
+    """Job cf4, 7 December 2026, line 27: the proton went out of the hydrogen atom's cloud (act ``go``) and its name,
+    written where it started, stayed on the empty cloud through line 28. A part that goes away is now named where it
+    goes, as it arrives, and its name leaves with the line; every other act keeps the name at the part."""
+
+    def test_a_going_part_is_named_at_its_goal_for_this_line_only(self):
+        start = PLAYER.index("function doAct(")
+        body = PLAYER[start:PLAYER.index("if(a.do==='squeeze')", start)]
+        self.assertIn("if(a.do==='go'&&T)addLabel(P.name,T[0],", body)
+        self.assertIn("now+1900,{moving:true})", body)                   # as it gets there; dropped at the next line
+        self.assertIn("else addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now)", body)
+
+
+class IconPlace(unittest.TestCase):
+    """Job cf4, 7 December 2026 (the maker's review, C1): an icon flashed huge at the top-left while it popped in, then
+    sat about 110 px right of and below its place (line 5's ✕ in the corner, line 21's flask over CHEMIOSMOTIC). The
+    pop's CSS transform replaced the icon's SVG transform attribute while it ran, and its centre origin shifted the
+    attribute afterwards. The place now sits on an outer group and the pop runs on an inner one."""
+
+    def test_the_pop_runs_on_an_inner_group(self):
+        start = PLAYER.index("if(it.kind==='icon')")
+        icon = PLAYER[start:PLAYER.index("return;}", start)]
+        self.assertIn("transform:`translate(", icon)
+        self.assertIn("ip=sv('g',{},ig)", icon)
+        self.assertIn("skPop(ip)", icon)
+        self.assertNotIn("skPop(ig)", icon)
+
+    def test_an_icon_lands_on_its_point_while_and_after_it_pops(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed")
+        film = {"shots": [shot()], "almaari": {"icons": {"probe": '<path d="M4 4 L20 20 M20 4 L4 20"/>'}}}
+        page_html = studio_film.html(film, PLAYER)               # the page as the film stage builds it
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "film.html"
+            path.write_text(page_html, encoding="utf-8")
+            try:
+                with sync_playwright() as play:
+                    browser = play.chromium.launch()
+                    tab = browser.new_page(viewport={"width": 1280, "height": 720})
+                    tab.goto(path.as_uri())
+                    seen = tab.evaluate("""async () => {
+                        if (!wsvg) worldLayers();
+                        sketchDo({id: 'p', kind: 'icon', icon: 'probe', points: [[70, 40]], size: 5});
+                        const g = document.querySelector('g.skg[data-id="p"]'), out = [];
+                        for (const ms of [60, 150, 600]) {
+                          await new Promise(r => setTimeout(r, ms));
+                          const r = g.getBoundingClientRect(), v = document.getElementById('world').getBoundingClientRect();
+                          out.push([r.left + r.width / 2 - (v.left + .7 * v.width), r.top + r.height / 2 - (v.top + .4 * v.height),
+                                    r.width / v.width]);
+                        }
+                        return out; }""")
+                    browser.close()
+            except Exception as exc:                      # no browser here
+                self.skipTest(f"no browser: {type(exc).__name__}")
+        for dx, dy, width in seen:
+            self.assertLess(abs(dx), 2)                   # before the fix: 626 px left during the pop, 113 px right after
+            self.assertLess(abs(dy), 2)
+            self.assertLess(width, 0.06)                  # about 5 % of the width, never the flash of 13-14 %
+
+
 if __name__ == "__main__":
     unittest.main()
 
