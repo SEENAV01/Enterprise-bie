@@ -15,6 +15,9 @@ FIX = ROOT / "tests" / "fixtures" / "imtihaan"
 # code answer one more of the reviewer's fixes raises it in the same change (padav 5, check 1 wanted 18 of 33; kadam 1b
 # answers all 33).
 CODE_FLOOR = 33
+# cf5s's review (the same heading, cf5's poorer maps: no painted things, no face voices, no turbine part): the form rules
+# answer 32 of its 36 scored questions; the four left need the picture's naksha (padav 5, kadam 2).
+CF5S_FLOOR = 32
 
 
 def run_inputs(run: str) -> dict:
@@ -39,6 +42,10 @@ class TheQuestions(unittest.TestCase):
             if q["kism"] != "map":
                 self.assertTrue(q["checks"], q["id"])
         self.assertEqual(sum(q["kism"] != "map" for q in data["questions"]), 33)
+        cf5s = imtihaan.load("cf5s")["questions"]
+        self.assertEqual(len({q["id"] for q in cf5s}), len(cf5s))
+        self.assertEqual(sum(q["kism"] in imtihaan.SCORED for q in cf5s), 36)
+        self.assertEqual(sum(q["kism"] == "takraar" for q in cf5s), 5)     # where the two reviewers disagree
 
 
 class TheCfFiveT(unittest.TestCase):
@@ -55,6 +62,24 @@ class TheCfFiveT(unittest.TestCase):
         res = imtihaan.ask(code_form(self.data), self.data["maps"], self.questions)
         self.assertGreaterEqual(res["score"][0], CODE_FLOOR, res["failed"])
         self.assertEqual(res["score"][1], 33)
+
+
+class TheCfFiveS(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data = run_inputs("cf5s")
+        cls.questions = imtihaan.load("cf5s")["questions"]
+
+    def test_the_reviewed_form_answers_every_question(self):
+        res = imtihaan.ask(self.data["reviewed"], self.data["maps"], self.questions)
+        self.assertEqual(res["score"], [36, 36], res["failed"])
+        self.assertEqual(res["by_kism"]["takraar"], [5, 5])
+
+    def test_the_code_form_never_falls_below_its_floor(self):
+        res = imtihaan.ask(code_form(self.data), self.data["maps"], self.questions)
+        self.assertGreaterEqual(res["score"][0], CF5S_FLOOR, res["failed"])
+        # the questions where cf5s's reviewer contradicts cf5t's: the code follows cf5t's, so it answers none of them
+        self.assertEqual(res["by_kism"]["takraar"], [0, 5])
 
 
 def one_line(sentence: dict, place: str = "p") -> dict:

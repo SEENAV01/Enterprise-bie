@@ -48,7 +48,15 @@ Kadam 1a IMPLEMENTED (branch `imtihaan-1`): `bie/brain/imtihaan.py` asks a run's
 answers 33 of 33; BIE's code form from the same inputs (`tests/fixtures/imtihaan/cf5t.json.gz`) answers 0 of 33, the
 floor in `tests/test_imtihaan.py` that only goes up. Kadam 1b IMPLEMENTED (branch `kadam1b`): `chhaya_film` rules from cf5t's review (SEEKH_LOG entry "padav 5, kadam
 1"): the code form now answers 33 of cf5t's 33 scored questions (from 0), planned-film problems 1 → 1, gaps 0, the
-golden chhaya still 48/48. Next: cf5r's and cf5s's reviews as questions (the same heading, other maps), then check 1.
+golden chhaya still 48/48. Kadam 1c (same branch): cf5s's review as 41 questions (`imtihaan_sawaal/cf5s.json`;
+36 scored, 5 marked takraar where cf5s's reviewer contradicts cf5t's on the same line: L9 the electron into ADP, L10
+the ✕ on ADP or on the broken arrow, L26 a sparkle on the H⁺, L33 the arrow redrawn, L43 the "dhalaan" label). Today's
+code before kadam 1c answered 16 of the 36; with the rules cf5s's questions found missing (the pump's sound, no water
+sound on an electron, a drop from its part, a push from its pusher, no spreading before the incense is lit, a cloud
+off the top edge, no name pinned twice, the slope on "fark", a board's arrow on the board, a reverse arrow from the
+less side, a ✓ by the word that flew to the paper, a crowd on its own side, a word on a membrane off the crossing
+road) it answers 32 of 36, and cf5t's stays 33 of 33. The four left need the picture's naksha that cf5's maps lack
+(the painted ADP, two face voices, the turbine as a cut part): kadam 2. Next: cf5r's review as questions, then check 1.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

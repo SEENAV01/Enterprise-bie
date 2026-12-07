@@ -4392,3 +4392,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   maps) are the next measure, then a heading code has not seen.
 - **Lesson kept:** turn a reviewer's fixes into questions first; the score then says what code still leaves to the
   review, and a rule counts only when the score moves.
+- **Kadam 1c, cf5s's review as questions:** 41 questions, 36 scored. Code before kadam 1c: 16 of 36 (the cf5t rules
+  carried over to other maps for about half); after 13 more rules from cf5s's questions: 32 of 36, cf5t still 33 of 33.
+  The four left need naksha cf5's maps do not have (painted ADP, face voices, the turbine part). Five fixes contradict
+  cf5t's reviewer on the same line (kism takraar, not scored): two AI reviews of the same film disagree on what is
+  right, which is Navin's point about AI review not being one standard.
