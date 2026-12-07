@@ -42,7 +42,11 @@ The plan (Claude Doc "BIE: bina review ki film ka plan"), ₹0, one VM run:
   blind A/B (TG-4).
 - Then 3-4 chapters of biology, then one quite different subject (Navin's choice), each measured by TG-5's four numbers.
 
-Next: Kadam 1.
+Kadam 1a IMPLEMENTED (branch `imtihaan-1`): `bie/brain/imtihaan.py` asks a run's questions of any film form offline;
+`bie/brain/imtihaan_sawaal/cf5t.json` is cf5t's review as 35 questions in the reviewer's words (33 scored: 18 niyam,
+12 naksha, 2 geometry, 1 samajh; 2 map fixes not scored, since the run keeps only the reviewed map). The reviewed form
+answers 33 of 33; BIE's code form from the same inputs (`tests/fixtures/imtihaan/cf5t.json.gz`) answers 0 of 33, the
+floor in `tests/test_imtihaan.py` that only goes up. Next: kadam 1b, the form rules, toward check 1's 18.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 
