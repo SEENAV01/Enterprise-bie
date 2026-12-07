@@ -4315,3 +4315,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   resumed.
 - **Lesson kept:** test code's writer on a chhaya it was not built on before calling it done; a maker's step-1 notes on
   code's form are a code review worth reading line by line.
+
+## Entry · job cf5r: cf5 resumed, the review that undid the saving (7 December 2026)
+
+- **Taught:** code's form reached the build and the film was made (needs_fix, like cf4), but the review step took 32.2
+  minutes and 204 turns (cf4: 9.1 and 63). With cf5's first run, the film took about 105.6 minutes and 40.6 M / 363 k
+  tokens against cf4's 79.7 minutes and 36.4 M / 304 k. A form written in under a second is worth little if it carries
+  faults a reviewer must fix line by line: the reviewer named five causes that each touched many lines (bubbles the
+  wrong way round, a background flow given on every line, cut parts moving on flip-book shots, screen words left
+  beside things the camera moved past, made things under the subtitle) and science in the corner inset ("ADP paani
+  se"). The saving of padav 4 is real only when the review is small.
+- **Changed in BIE:** `chhaya_film` (branch `cf5-review-seekh`): bubbles [mouth, body] off faces; a flow once a shot and
+  only from its start; no moving cut part on a flip-book shot (✕ or a drop instead; `write(..., flips=)`, given by
+  `code_form`); words that land on a thing written on the picture; `came` never a molecule, "stroma se" for ADP, Pᵢ,
+  NADP⁺ with no space in the world; made things above the subtitle; an unsaid product's meeting slowed; year cards
+  with a spoken name; bharna-khaali along its raasta. `sawaal.compare` reads a once-given flow as running on. Tests:
+  `TheCfFiveReview` (7 cases, each failing on the code before).
+- **Measured:** on cf5's own inputs the golden chhaya stays at 0 planned-film problems and 48/48; the effect on the
+  review is measured by the next resume of cf5 (same pictures and maps as cf5r, only the code differs).
+- **Lesson kept:** read the reviewer's "causes first" as a list of code faults; a form is only as cheap as its review.

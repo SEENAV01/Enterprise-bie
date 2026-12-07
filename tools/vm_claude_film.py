@@ -583,8 +583,9 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
     voices = json.loads((work / "voices.json").read_text(encoding="utf-8")) if (work / "voices.json").exists() else {}
     lines = [{"roman": str(x.get("roman") or ""), "voice": str(voices.get(str(x.get("roman") or "")) or "")}
              for x in question.get("teacher_lines") or []]
+    flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
-                                     look=str(maps.get("look") or ""))
+                                     look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {})
     drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
     prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in drawn.get("pictures") or []}
     worlds = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}

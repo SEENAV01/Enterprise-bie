@@ -53,6 +53,8 @@ SAID = re.compile(r"(?i)\b(?:kaha|bole|boli|bola)\s+ki\s+(.+?)[.?!]*$")
 AREA = re.compile(r"\b(stroma|lumen|ghol|bahar|andar|upar|neeche|kamra|hawa|cytoplasm|matrix|pani|paani)\b")
 # what a product is always made of, when a line only says it was made ("sirf ATP bana")
 MADE_OF = {"ATP": ("ADP", "Pᵢ"), "NADPH": ("NADP⁺",), "glucose": ("CO2",)}
+# what joins on the stroma side of the thylakoid in the light reactions (the corner inset's "came", E4)
+STROMA_SIDE = {"ADP", "Pi", "NADP+"}
 # a question on the screen, in any case ("'kahan?' aur 'kaise?'": job cf5's chhaya wrote them in small letters)
 QUESTION = re.compile(r"(?i)\b(kis|kya|kaise|kahan|kyon|kyun|kab|kaun)\b")
 # a raasta place that is no place of the picture: out of it, away from the thing ("electron ka badal → bahar")
@@ -117,6 +119,17 @@ def find_loose(world: dict, phrase) -> list:
     """A place named in running words ("upar ke paani", "blackboard par membrane", "Mitchell ke vichaar wale kagaz"):
     the words after the last postposition, with "ke" read as "ka", then the phrase's first words, longest first."""
     text = POSTPOSITION.split(" " + str(phrase or "").strip() + " ")[-1].strip()
+    keyed = {norm(k): v for k, v in (world.get("at") or {}).items()}
+    for name in (text, re.sub(r"(?i)\bke\b", "ka", text)):
+        if norm(name) in keyed:
+            return points_of(keyed[norm(name)])
+    tail = re.search(r"(?i)\b(?:ka|ke|ki)\s+(\w+)$", text)
+    if tail:
+        # "ATP synthase ke sir": the one place that is somebody's "sir" (CF₁ ka sir), not ATP synthase's middle (job
+        # cf5s's local look: CHEMI was written on the stalk, beside the screen word OSMOTIC)
+        ends = [k for k in keyed if re.search(rf"\b(?:ka|ke|ki)\s+{re.escape(tail.group(1).lower())}$", k)]
+        if len(ends) == 1:
+            return points_of(keyed[ends[0]])
     for name in (text, re.sub(r"(?i)\bke\b", "ka", text)):
         got = find(world, name)
         if got:
@@ -298,8 +311,14 @@ class Writer:
     PART_DOES = (("ghoom", "spin"), ("kas", "squeeze"), ("khul", "open"), ("band ho", "tight"), ("pakad", "grab"),
                  ("chhod", "leave"))
 
-    def __init__(self, chhaya: dict, maps: dict, lines: list):
+    def __init__(self, chhaya: dict, maps: dict, lines: list, flips: dict = None):
         self.chhaya, self.lines = chhaya, lines
+        # shots that play a flip-book: every frame paints the parts in, so a cut part that moves leaves its painted twin
+        # behind (job cf5r's review: the lab's molecule, Jagendorf's tube); there things go as marks or kit drops
+        flips = flips or {}
+        flips = flips.get("lines") if isinstance(flips.get("lines"), dict) else flips     # flips.json: {"lines": {...}}
+        self.flipped = {str(k).split("|")[0] for k, v in flips.items() if v and isinstance(v, list)}
+        self.shot_id = ""
         self.worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
         self.duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
         self.vastu = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}
@@ -309,6 +328,7 @@ class Writer:
         self.thoughts: dict = {}           # a world's drawn wrong ideas, broken on their denial (kaam galatfahmi)
         self.ghosts: dict = {}             # a faint imagined thing drawn on a world, by its name, till it vanishes (mitna)
         self.arrows: dict = {}             # a world's last teer, which a later line can take away ("ulta teer mite")
+        self.written: dict = {}            # a word written on its thing (flown there), by the word, for a later join
         self.faint: set = set()            # (world, thing) a dekhna called faint or imagined: BIE draws it, no cut part
         self.last_zoom = dict(FIRST_ZOOM)
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
@@ -417,8 +437,19 @@ class Writer:
                 if inner:
                     shot["enter"], shot["enter_at"] = "zoom_out", {"x": round(inner[0]), "y": round(inner[1])}
             self.fading, self.on_screen, self.shot_pins = [], [], []   # a new picture starts clean
+            self.flowing = False                                     # and its flow is not given yet
+            self.word_xy = {}                                        # where each screen word stands now
+            self.shot_id = sid
             for row in run["rows"]:
                 shot["sentences"].append(self.sentence(row, w, d))
+            if sid in self.flipped:
+                for k, x in enumerate(shot["sentences"]):
+                    still = [a for a in x["acts"] if a.get("do") == "glow"]
+                    for a in x["acts"]:
+                        if a.get("do") != "glow":
+                            self.gaps.append(f"{sid} line {k + 1}: part {a.get('part')!r} would {a.get('do')} on a "
+                                             "flip-book shot (its painted twin stays); left out")
+                    x["acts"] = still
             self.unused_parts(shot)
             if any(x.get("to_step", -1) >= 0 for x in shot["sentences"]) and not first:
                 shot["visual"]["steps"] = [str(x) for x in w.get("states") or []]
@@ -497,7 +528,9 @@ class Writer:
         word = on_word(text, row.get("shabd") or "") or on_word(text, text.split(" ")[0])
         self.background(s, row, world, duniya)
         # what moves, joins or breaks: the line's kriya on its own word (E1, E4)
-        if kriya in ("aana-jaana", "le jaana"):
+        if kriya in ("aana-jaana", "le jaana") or (kriya == "bharna-khaali" and str(row.get("raasta") or "").strip()):
+            # bharna-khaali with a raasta: what fills goes its road (job cf5r's review, line 42: no water went up the
+            # pump's pipe, only the meter spun)
             self.journey(s, row, world, kaam, text)
         elif kriya == "judna":
             self.joining(s, row, world, text)
@@ -548,7 +581,7 @@ class Writer:
         if own and s["reacts"]:
             s["moves"] = [m for m in s["moves"] if not (m.get("loop") and m["what"] in own)]
         self.shot_pins += s["pins"]
-        self.clear_words(s)
+        self.clear_words(s, world)
         s["zoom"] = self.camera(s, row, world, kaam)
         return s
 
@@ -583,10 +616,30 @@ class Writer:
         start = re.search(r"line\s*(\d+)", said)
         if start and int(row.get("n") or 0) < int(start.group(1)):
             return
+        if not self.flow_begun(row, said):
+            return
+        if getattr(self, "flowing", False):
+            return          # given once a shot: the player keeps a shot's actors to its end, so a flow given on every line
+            # stacked (job cf5r's review: four H⁺ flows on S10, six water streams on S13, the camera chasing each)
         what = flow.get("what") or "H+"
         s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "",
                            "points": thin(points_of(flow["points"])), "count": 7, "ms": 7000, "loop": True, "to": "",
                            "by": "", "size": 0})
+        self.flowing = True
+
+    def flow_begun(self, row: dict, said: str) -> bool:
+        """Whether a world's flow has begun by this line: "agarbatti jalne ke baad" waits for the line that lights it,
+        "jab gate khula ho" for the first line where something goes (job cf5r's review: the incense smoked before it
+        was lit, the dam's water ran through the turbine from the first line)."""
+        here = norm(row.get("duniya"))
+        earlier = [r for r in self.rows if norm(r.get("duniya")) == here and int(r.get("n") or 0) <= int(row.get("n") or 0)]
+        after = re.search(r"(?i)\b(\w+?)(?:ne|na)\s+ke\s+baad\b", said)
+        if after:
+            stem = after.group(1)
+            return any(re.search(rf"(?i)\b{re.escape(stem)}\w*", str(r.get("dekhna") or "")) for r in earlier)
+        if re.match(r"(?i)\s*jab\b", said):
+            return any(str(r.get("kriya") or "") in ("aana-jaana", "le jaana", "bharna-khaali", "failna") for r in earlier)
+        return True
 
     def journey(self, s: dict, row: dict, world: dict, kaam: list, text: str) -> None:
         """aana-jaana / le jaana: the thing goes along its raasta once, each stretch its own trip; ``to`` names the place
@@ -623,11 +676,17 @@ class Writer:
                         re.search(r"(?i)dhakel", str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")):
                     self.need("parts", c)            # a thing that is not a kit molecule moves as a cut part
         parts = [part_of(world, c) for c in row.get("cheezein") or [] if part_of(world, c)]
-        own = part_of(world, who) if who and not grain else {}
+        own = part_of(world, who) if who and not grain and self.shot_id not in self.flipped else {}
         if own and own.get("box"):
             # the picture paints the thing that goes and the map cut it: the painted one goes, not a small kit copy over
             # it (job cf5's notes on L7: "the picture draws Pᵢ apart ... cut part try, or the kit Pᵢ")
             parts, who = [own] + [p for p in parts if p is not own], ""
+        if parts and not who and self.shot_id in self.flipped:
+            # a flip-book shot: the cut part cannot move without leaving its twin, so a small drop of its colour goes
+            # its road for it (job cf5r's review: Jagendorf's sacs as green drops, tube → acid → base)
+            who = next((c for c in row.get("cheezein") or [] if part_of(world, c) is parts[0]), parts[0].get("name") or "")
+            grain = "drop"
+            parts = []
         if parts and not who:
             goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
             back = any(st["back"] for st in stretches)
@@ -641,7 +700,7 @@ class Writer:
         if not who:
             self.gaps.append(f"line {row.get('n')}: aana-jaana, but none of {row.get('cheezein')} is a thing BIE can move")
             return
-        what = "dot" if grain else actor(who)
+        what = "drop" if grain == "drop" else "dot" if grain else actor(who)
         colour = colour_of(self.vastu.get(norm(who)) or {}) if grain else COLOUR.get(what, "gold")
         line_ms = seconds(text) * 1000
         gate = None
@@ -664,7 +723,7 @@ class Writer:
             end = re.sub(r"\s*\([^)]*\)\s*$", "", end) if back else end
             ms = max(1400.0, (0.45 if "yaad" in kaam else 0.8) * line_ms / max(1, len(stretches)))
             count = 2 if back and "sawaal" in kaam else 1
-            if grain:
+            if grain and grain != "drop":
                 count = 3 if re.search(r"\b(virl\w*|virale|thode|kuch)\b", dek) else 6
             to = end if end and not back and spoken(text, bare(end)) else ""
             if count == 1 and not to and ms < 0.6 * line_ms:
@@ -694,10 +753,14 @@ class Writer:
                                    "points": [[_clip(h[0] + 6, 1, 99), 2.0], [_clip(h[0], 1, 99), _clip(h[1] - 3, 1, 99)]],
                                    "count": 1, "ms": 1400, "loop": False, "to": "", "by": "", "size": 0})
 
-    def came(self, world: dict, row: dict, point: list) -> str:
-        """Where a joining thing came from, in a few words: the world's nearest place ("stroma se") (E4)."""
-        places = (self.duniya.get(norm(row.get("duniya"))) or {}).get("jagahen") or []
+    def came(self, world: dict, row: dict, point: list, what: str = "") -> str:
+        """Where a joining thing came from, in a few words: the world's nearest space ("stroma se") (E4). A place that is
+        itself a molecule is no space (job cf5r's review: the inset said "ADP paani se, Pᵢ paani se", teaching that ADP
+        comes from water); with no space in the world, the light reactions' own: ADP, Pᵢ and NADP⁺ come from the stroma."""
+        places = [p for p in (self.duniya.get(norm(row.get("duniya"))) or {}).get("jagahen") or [] if not actor(p)]
         areas = [p for p in places if AREA.search(norm(p))]          # a molecule comes from a space, not a protein
+        if not areas and what in STROMA_SIDE:
+            return "stroma se"
         places = areas or places
         best, dist = "", 1e9
         for name in places:
@@ -725,6 +788,12 @@ class Writer:
             self.meeting(s, row, world, made, inputs, quiet)
 
     def site(self, row: dict, world: dict, made: str) -> list:
+        """Where a thing is made, kept above the subtitle with room for its tag (job cf5r's review: ATP made at y 72-78
+        put its tag under the subtitle)."""
+        at = self._site(row, world, made)
+        return [at[0], min(float(at[1]), 72.0)] if at else at
+
+    def _site(self, row: dict, world: dict, made: str) -> list:
         """Where a thing is made: ATP at CF₁'s head (or ATP synthase), else the raasta's start, else the thing's own
         place, else among the line's things."""
         here = norm(row.get("duniya"))
@@ -743,6 +812,7 @@ class Writer:
     def appears(self, s: dict, row: dict, world: dict, made: str) -> None:
         """A thing made in passing comes up where it is made, rising a little, once: one flow, not a second meeting."""
         at = (self.find(world, made) or [self.site(row, world, made)])[0]
+        at = [at[0], min(float(at[1]), 72.0)]
         s["moves"].append({"what": actor(made), "colour": COLOUR.get(actor(made), "gold"), "label": "",
                            "points": [[_clip(at[0]), _clip(at[1] + 6)], [_clip(at[0]), _clip(at[1])]], "count": 1,
                            "ms": round(max(1600.0, 0.62 * seconds(self.text(row)) * 1000)), "loop": False, "to": "",
@@ -755,15 +825,19 @@ class Writer:
         for k, name in enumerate(inputs):
             from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
             from_at = [_clip(from_at[0]), _clip(from_at[1])]
-            ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at), "road": []})
+            ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at, actor(name)), "road": []})
         if not ins:
             if not quiet:
                 self.gaps.append(f"line {row.get('n')}: judna into {made!r}, but nothing it is made from is a kit thing")
             return
         out_to = (self.find(world, made) or [[site[0] + 10, site[1] - 12]])[0]
+        text = self.text(row)
+        # a meeting is timed by its product's word; a line that never says it starts the meeting at once, so it goes
+        # slowly and the product comes late in the line (job cf5r's review, line 18)
+        ms = 3200 if spoken(text, made) else round(min(8000.0, max(3200.0, 0.7 * seconds(text) * 1000)))
         s["reacts"].append({"inputs": ins, "at": [_clip(site[0]), _clip(site[1])],
-                            "outputs": [{"what": actor(made), "to": [_clip(out_to[0]), _clip(out_to[1])]}],
-                            "label": "", "ms": 3200, "loop": False, "leave": 0.5 if "yaad" in self.kaam(row) else 2.0,
+                            "outputs": [{"what": actor(made), "to": [_clip(out_to[0]), _clip(out_to[1], 4, 78)]}],
+                            "label": "", "ms": ms, "loop": False, "leave": 0.5 if "yaad" in self.kaam(row) else 2.0,
                             "size": 0})
 
     def recipes(self, row: dict) -> list:
@@ -928,6 +1002,13 @@ class Writer:
             s["unsketch"].append({"id": ghost, "how": "fade", "on": word})
             return
         p = part_of(world, thing)
+        if p and p.get("box") and self.shot_id in self.flipped:
+            # a flip-book shot: a cut part that left would leave its twin, so the gone thing is crossed out instead
+            b = p["box"]
+            if not any(x["text"] == "✕" for x in s["sketch"]):
+                s["sketch"].append(sk(f"cross{n}", "text", [[_clip((b[0] + b[2]) / 2), _clip((b[1] + b[3]) / 2)]], "red",
+                                      word, "✕"))
+            return
         if p and p.get("box"):
             b = p["box"]
             s["acts"].append({"part": p["id"], "do": "leave", "toward": [_clip((b[0] + b[2]) / 2), _clip((b[1] + b[3]) / 2)],
@@ -1025,7 +1106,7 @@ class Writer:
                 people = self.people(world)
                 who = people[(n + k) % len(people)] if people else {"mouth": [50, 30]}
                 mouth = who["mouth"]
-                s["sketch"].append(sk(f"bol{n}-{k}", "bubble", [[_clip(mouth[0]), _clip(mouth[1] - 12, 4, 90)], mouth],
+                s["sketch"].append(sk(f"bol{n}-{k}", "bubble", [list(mouth), self.bubble_at(mouth, world, s, t)],
                                       "ink", "", t))
                 if "aawaaz" in dek.lower():
                     s["voices"].append({"text": t, "who": ("man", "woman", "man2", "woman2")[len(s["voices"]) % 4], "on": ""})
@@ -1060,6 +1141,19 @@ class Writer:
         if "galatfahmi" in kaam and "soch" in dek.lower() and not any(x["id"].startswith("galat") for x in s["sketch"]) and \
                 str(row.get("kriya")) != "tootna":
             self.thought(s, "", row, world, word)
+        year = re.search(r"\b(1[5-9]\d\d|20\d\d)\s+ka\s+nishaan", dek)
+        if year and not any(p.get("card") for p in s["pins"]):
+            # "1961 ka nishaan; ... naam ka label": a card with the year and a spoken name, since a year in digits alone
+            # is not what the voice says (job cf5r's review: lines 14 and 19 had no year and no name)
+            persons = {k for k, v in self.vastu.items() if re.search(r"\b(sir|bol)", norm(v.get("hilte_hisse"))) or re.search(
+                r"\b(insaan|vaigyanik|aadmi|aurat|ladk\w*|log|scientist|bachch\w*)", norm(v.get("asli_shakal")) + " " +
+                norm(v.get("asli_naap")))}
+            who = next((c for c in row.get("cheezein") or [] if norm(c) in persons and spoken(text, c)), "")
+            said = next((q["text"] for q in quoted(dek) if spoken(text, q["text"])), "")
+            label = f"{who} · {year.group(1)}" if who else (f"{year.group(1)} · {said}" if said else "")
+            if label:
+                s["pins"].append({"label": label, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
+                s["pins"] = [p for p in s["pins"] if p.get("card") or norm(p["label"]) not in (norm(who), norm(said))]
         if "kahani" in kaam and "soch ka badal" in dek.lower():
             self.cloud(s, row, world, word, dek)
         elif re.search(r"(?i)\bteer\b", QUOTED.sub("", dek)) and not any(x["kind"] == "arrow" for x in s["sketch"]) \
@@ -1151,9 +1245,27 @@ class Writer:
         for k, line in enumerate([l for l in lines if l][:2]):
             who = people[-1 - k] if len(people) > k else {"mouth": [60 - 30 * k, 40]}
             m = who["mouth"]
-            s["sketch"].append(sk(f"bol{row.get('n')}-{k}", "bubble", [[_clip(m[0] + (8 if m[0] < 50 else -8)), _clip(m[1] - 12)], m],
+            s["sketch"].append(sk(f"bol{row.get('n')}-{k}", "bubble", [list(m), self.bubble_at(m, world, s, line)],
                                   "ink", "", line))
             s["voices"].append({"text": line, "who": ("man", "woman2", "man2", "woman")[k % 4], "on": ""})
+
+    def bubble_at(self, mouth: list, world: dict, s: dict, text: str) -> list:
+        """Where a speech bubble's body goes: the player reads a bubble as [mouth, body] (the golden: [[77, 38], [85, 9]]),
+        so the body sits in clear space above and beside the head, off every face and earlier bubble of the line (job
+        cf5r's review: code wrote [above the mouth, mouth], every body landed on the speaker's face)."""
+        half = max(3.0, len(text) * 0.55 + 1.2)
+        faces = [p.get("face") for p in world.get("people") or [] if p.get("face")]
+        taken = [x["points"][1] for x in s["sketch"] if x["kind"] == "bubble" and len(x.get("points") or []) > 1]
+
+        def clear(c):
+            return all(abs(c[0] - f[0]) > half + 4 or abs(c[1] - f[1]) > 7 for f in faces) and \
+                all(abs(c[0] - b[0]) > half * 2 or abs(c[1] - b[1]) > 6 for b in taken)
+        way = 1 if mouth[0] < 60 else -1
+        for dx, dy in ((12, -16), (-12, -16), (16, -24), (-16, -24), (0, -28), (20, -8), (-20, -8)):
+            c = [round(_clip(mouth[0] + way * dx, half + 2, 98 - half), 1), round(_clip(mouth[1] + dy, 5, 80), 1)]
+            if clear(c):
+                return c
+        return [round(_clip(mouth[0] + way * 12, half + 2, 98 - half), 1), round(_clip(mouth[1] - 16, 5, 80), 1)]
 
     def label(self, s: dict, t: str, q: dict, row: dict, world: dict, text: str, k: int, end: int = -1) -> None:
         """A label stands at the thing it names, or at the side the dekhna says ("ek taraf ... doosri taraf ..."); a pair
@@ -1324,27 +1436,27 @@ class Writer:
             shown = [w for w in self.on_screen if isinstance(w, str)]
             parts_on = [p for w in self.on_screen if isinstance(w, tuple) for p in w]
             when = on_word(s["roman"], part) or word
-            if part not in shown and part not in parts_on and not (split and part in split.groups()[1:]):
-                holder = next((w for w in shown if part in w.split()), None)
-                if holder:      # a word of a phrase on screen ("CHEMIOSMOTIC HYPOTHESIS"): the phrase parts, the word flies
-                    s["words"].append({"text": holder, "do": "split", "on": when, "x": 50, "y": 14,
-                                       "parts": holder.split(), "to": [], "colour": ""})
-                    keep |= {holder}
-                    left.append(tuple(holder.split()))
-                else:           # a word not yet on screen comes up, then flies ("shabd 'ENERGY' ud kar haath par baithe")
-                    s["words"].append({"text": part, "do": "show", "on": when, "x": 50, "y": 36, "parts": [], "to": [],
-                                       "colour": ""})
-                later = [w for w in words[[x.lower() for x in words].index(when.lower()) + 1:] if len(w) >= 3
-                         and w.lower() != when.lower()] if when.lower() in [x.lower() for x in words] else []
-                when = later[-1] if later else word      # it flies on a later word of the line than the one it came on
-            s["words"].append({"text": part, "do": "fly", "on": when, "x": 50, "y": 14,
-                               "parts": [], "to": [_clip(at[0], 8, 92), _clip(at[1], 8, 72)], "colour": ""})
-            keep |= {part}
+            # it is written on its thing, on the picture: a screen word left beside the thing drifts off it when the
+            # camera moves (job cf5r's review: CHEMI and OSMOTIC beside CF₁ and CF₀ on lines 23-25, ENERGY in mid-air)
+            holder = next((w for w in shown if part in w.split() and w != part), None)
+            if holder:          # a word of a phrase on screen ("CHEMIOSMOTIC HYPOTHESIS"): the phrase parts first
+                s["words"].append({"text": holder, "do": "split", "on": when, "x": 50, "y": 14,
+                                   "parts": holder.split(), "to": [], "colour": ""})
+                keep |= {holder}
+                left.append(tuple(holder.split()))
+            if holder or part in shown or part in parts_on or (split and part in split.groups()[1:]):
+                s["words"].append({"text": part, "do": "gone", "on": when, "x": 50, "y": 14, "parts": [], "to": [],
+                                   "colour": ""})
+            sid = f"likh{row.get('n')}-{re.sub(r'[^a-z]', '', part.lower())[:10]}"
+            s["sketch"].append(sk(sid, "text", [[_clip(at[0], 8, 92), _clip(at[1] - 4, 6, 78)]], "gold", when, part))
+            self.written[part] = sid
         split_parts = [p for w in self.on_screen if isinstance(w, tuple) for p in w]
         if join:            # "'CHEMI' aur 'OSMOTIC' jud kar ek shabd": the parts come together into the whole word
             a, b = join.group(1), join.group(2)
             s["words"].append({"text": a + b, "do": "join", "on": on_word(s["roman"], a + b) or word, "x": 50, "y": 14,
                                "parts": [a, b], "to": [], "colour": ""})
+            s["unsketch"] += [{"id": self.written.pop(x), "how": "fade", "on": on_word(s["roman"], a + b) or word}
+                              for x in (a, b) if x in self.written]
             self.on_screen = [w for w in self.on_screen if not (isinstance(w, tuple) and a in w)]
         elif new and split_parts and not split:          # a new word while a split's parts are on screen: they join into it
             for w in new:
@@ -1360,7 +1472,7 @@ class Writer:
         else:
             self.on_screen = on
 
-    def clear_words(self, s: dict) -> None:
+    def clear_words(self, s: dict, world: dict = None) -> None:
         """A big word stands clear of the names on the picture and of the line's own written words: at the middle, else
         at the top, else low (job cf5's look: GRADIENT over "Baandh ki deewaar", PROTON GRADIENT over "dhalaan")."""
         taken = [(p["x"], p["y"]) for p in self.shot_pins if not p.get("card")] + \
@@ -1374,6 +1486,35 @@ class Writer:
                 return any(abs(x - w["x"]) < half + 4 and abs(yy - y) < 13 for x, yy in taken)
             if hits(w["y"]):
                 w["y"] = next((y for y in (14, 36, 60) if not hits(y)), w["y"])
+        spots = getattr(self, "word_xy", {})
+        for w in s["words"]:
+            if w["do"] in ("show", "join"):
+                spots[w["text"]] = (w["x"], w["y"])
+            elif w["do"] == "split":
+                x, y = spots.pop(w["text"], (w["x"], w["y"]))
+                n = len(w["parts"])
+                for i, q in enumerate(w["parts"]):
+                    spots[q] = (x + (i - (n - 1) / 2) * max(30, len(q) * 5), y)
+            elif w["do"] == "gone":
+                spots.pop(w["text"], None)
+        self.word_xy = spots
+        pins = [(p["x"], p["y"]) for p in self.shot_pins if not p.get("card")]
+        for x in s["sketch"]:
+            if not (x["id"].startswith("likh") and x["kind"] == "text"):
+                continue
+            # a word written on its thing stays clear of the screen words and the names (job cf5s's local look: CHEMI
+            # written under the screen word OSMOTIC, HYPOTHESIS over Peter Mitchell's name)
+            half = max(4.0, 1.4 * len(x["text"]))
+            others = [xy for k, xy in spots.items() if k != x["text"]] + pins
+            people = [p["face"] for p in (world or {}).get("people") or [] if p.get("face")]
+            px, py = x["points"][0]
+            for dx, dy in ((0, 0), (0, 8), (0, -8), (0, 14), (0, -14), (18, 0), (-18, 0), (18, -10), (-18, -10), (0, 20),
+                           (26, 0), (-26, 0), (32, 10), (-32, 10)):
+                cx, cy = _clip(px + dx, 8, 92), _clip(py + dy, 6, 78)
+                if all(abs(cx - ox) > half + 6 or abs(cy - oy) > 8 for ox, oy in others) and \
+                        all(abs(cx - fx) > half + 6 or cy < fy - 8 for fx, fy in people):   # never on a person
+                    x["points"] = [[cx, cy]]
+                    break
 
     # -- the camera -----------------------------------------------------------------------------------------------------
     def camera(self, s: dict, row: dict, world: dict, kaam: list) -> dict:
@@ -1404,9 +1545,10 @@ class Writer:
         return z
 
 
-def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "") -> tuple:
-    """The film form for a chhaya on its maps, and a report: the gaps code could not fill, per line."""
-    w = Writer(chhaya, maps, lines)
+def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None) -> tuple:
+    """The film form for a chhaya on its maps (and the flip-books placed on its pictures, ``"S7|0": [frames]``), and a
+    report: the gaps code could not fill, per line."""
+    w = Writer(chhaya, maps, lines, flips)
     shots = w.shots()
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
