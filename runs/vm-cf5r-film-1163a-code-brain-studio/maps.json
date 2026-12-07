@@ -1,0 +1,267 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Do raaste (pichhli film)": {
+   "picture": "doraaste",
+   "type": "cutaway",
+   "at": {
+    "Paani": [8, 73],
+    "paani": [8, 73],
+    "PS II": [17, 62],
+    "Electron": [21, 51],
+    "Roshni": [12, 25],
+    "kadi": [[23, 17], [31, 32], [40, 46]],
+    "PS I": [52, 64],
+    "P700": [52, 58],
+    "NADP⁺": [85, 20],
+    "NADPH": [88, 36],
+    "ATP": [72, 46],
+    "Fd": [62, 23],
+    "FNR": [72, 22],
+    "ADP": [86, 69],
+    "ADP ka kona": [86, 69],
+    "zyada": [70, 68],
+    "zyada wali taraf": [70, 68],
+    "kam": [88, 50],
+    "kam wali taraf": [88, 50]
+   }
+  },
+  "ADP, paas se": {
+   "picture": "adp",
+   "type": "cutaway",
+   "at": {
+    "ADP": [40, 50],
+    "Pᵢ": [87, 27],
+    "teesre phosphate ki khaali jagah": [72, 50],
+    "ADP ki khaali jagah": [72, 50]
+   },
+   "parts": [
+    {"id": "pi", "name": "phosphate (Pᵢ)", "seen": "",
+     "looks": "one free phosphate: a yellow phosphorus atom with four red oxygen atoms, floating alone at the upper right",
+     "box": [79, 14, 94.5, 41.5], "inside": [[86.5, 28], [87, 19], [82, 27], [86, 36]],
+     "outside": [[76, 28], [96, 28], [86.5, 10], [86.5, 46], [72, 51]]}
+   ],
+   "from": {"world": "Do raaste (pichhli film)", "at": [86, 69]}
+  },
+  "Electron ki seedhi aur ADP": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "ADP": [83, 75],
+    "Electron": [11, 18],
+    "Electron carriers ki kadi": [[11, 30], [25, 44], [39, 51], [52, 60], [65, 68]],
+    "kadi ka ooncha sira": [11, 30],
+    "kadi ka neecha sira": [65, 68],
+    "zyada": [14, 15],
+    "zyada wali taraf": [14, 15],
+    "kam": [80, 66],
+    "kam wali taraf": [80, 66]
+   }
+  },
+  "Purani prayogshala": {
+   "picture": "lab50-1",
+   "type": "photo",
+   "at": {
+    "Purane vaigyanik": [52, 62],
+    "Beech wala molecule": [51, 20],
+    "Electron": [30, 8],
+    "ADP": [72, 8],
+    "lambi mez": [50, 76],
+    "kitaabon ki almaari": [8, 40],
+    "khidki": [94, 25]
+   },
+   "people": [
+    {"face": [36, 42], "mouth": [35, 47]},
+    {"face": [52, 40], "mouth": [52, 46]},
+    {"face": [72, 43], "mouth": [72, 48]}
+   ]
+  },
+  "Mitchell ka kamra, 1961": {
+   "picture": "mitchell-1",
+   "type": "photo",
+   "at": {
+    "Peter Mitchell": [52, 45],
+    "Beech wala molecule": [12, 24],
+    "Thylakoid membrane": [76, 69],
+    "ATP": [38, 22],
+    "blackboard": [24, 35],
+    "mez": [80, 76],
+    "khidki": [94, 30]
+   },
+   "people": [
+    {"face": [53, 22], "mouth": [52, 28]}
+   ]
+  },
+  "Shak karta hall": {
+   "picture": "hall-1",
+   "type": "photo",
+   "at": {
+    "Peter Mitchell": [14, 52],
+    "Shak karte vaigyanik": [70, 46],
+    "manch": [22, 76],
+    "parda": [20, 22],
+    "kursiyon ki qataarein": [82, 22]
+   },
+   "people": [
+    {"face": [49, 63], "mouth": [49, 68]},
+    {"face": [67, 62], "mouth": [66, 67]},
+    {"face": [58, 40], "mouth": [58, 45]},
+    {"face": [74, 38], "mouth": [74, 43]}
+   ]
+  },
+  "Jagendorf ki prayogshala, 1966": {
+   "picture": "jagendorf-1",
+   "type": "photo",
+   "at": {
+    "Khatta ghol (pH 4)": [24, 74],
+    "Kam khatta ghol (pH 8)": [54, 74],
+    "Thylakoid ki thailiyan": [40, 70],
+    "test tube": [40, 70],
+    "ATP": [87, 53],
+    "ATP naapne ki mez": [88, 66]
+   },
+   "people": [
+    {"face": [43, 33], "mouth": [43, 40]}
+   ]
+  },
+  "Nobel samaroh, 1978": {
+   "picture": "nobel-1",
+   "type": "photo",
+   "at": {
+    "Peter Mitchell": [50, 45],
+    "Nobel medal": [51, 67],
+    "Chemistry": [28, 22],
+    "manch": [40, 64],
+    "darshak": [12, 70]
+   },
+   "people": [
+    {"face": [26, 71], "mouth": [27, 74]},
+    {"face": [91, 70], "mouth": [88, 74]}
+   ]
+  },
+  "Membrane ka tukda": {
+   "picture": "membrane",
+   "type": "cutaway",
+   "at": {
+    "Thylakoid membrane": [24, 58],
+    "ATP synthase": [64, 47],
+    "CF₁ ka sir": [64, 30],
+    "ADP": [44, 24],
+    "Pᵢ": [48, 34],
+    "ATP": [82, 26],
+    "H⁺": [40, 74],
+    "upar ki taraf (kam H⁺)": [74, 38],
+    "neeche ki taraf (zyada H⁺)": [57, 78],
+    "membrane": [63, 58],
+    "membrane tak": [44, 67],
+    "zyada wali taraf": [22, 76],
+    "zyada": [12, 72],
+    "kam wali taraf": [30, 20],
+    "kam": [22, 14],
+    "Baandh ka paani": [8, 76]
+   },
+   "flow": {"what": "H+", "points": [[8, 78], [16, 71], [24, 78], [32, 71], [40, 78], [50, 71]]}
+  },
+  "Hydrogen atom": {
+   "picture": "hatom-1",
+   "type": "cutaway",
+   "at": {
+    "Hydrogen atom": [37, 51],
+    "H⁺": [37, 51],
+    "proton (beech)": [37, 51],
+    "Electron": [45, 41]
+   }
+  },
+  "Agarbatti wala kamra": {
+   "picture": "kamra",
+   "type": "cutaway",
+   "at": {
+    "Agarbatti": [16, 62],
+    "Khushboo": [16, 47],
+    "Haath": [72, 59],
+    "zyada": [18, 44],
+    "zyada wali taraf": [18, 44],
+    "kam": [64, 22],
+    "kam wali taraf": [64, 22],
+    "baayein kona": [12, 60],
+    "kamre ka beech": [45, 50],
+    "daayein kona": [90, 22]
+   },
+   "boxes": {"dhuan": [15, 30, 20, 52], "poora kamra": [8, 8, 92, 78]},
+   "parts": [
+    {"id": "haath", "name": "Haath", "seen": "",
+     "looks": "the seated woman's left forearm and open hand, palm up, reaching out toward the incense corner",
+     "box": [69.5, 52, 77.8, 62], "inside": [[72, 59], [74.2, 57.3], [75.8, 55]],
+     "outside": [[78.5, 59], [76.5, 62.5], [80, 61.5], [77.5, 47], [70, 64]]}
+   ]
+  },
+  "Baandh": {
+   "picture": "baandh",
+   "type": "cutaway",
+   "at": {
+    "Baandh ka paani": [20, 52],
+    "Baandh ki deewaar": [49, 45],
+    "deewaar": [49, 45],
+    "Bijli ka meter": [80, 41],
+    "Pump": [75, 56],
+    "pump": [75, 56],
+    "deewaar ke peeche upar ka paani": [22, 40],
+    "neeche ka paani": [74, 74],
+    "gate aur nali": [43, 70],
+    "turbine": [56, 70],
+    "bijli ghar": [93, 57],
+    "zyada": [32, 63],
+    "zyada wali taraf": [32, 63],
+    "kam": [62, 30],
+    "kam wali taraf": [62, 30]
+   },
+   "paths": {
+    "neeche ka paani → pump → deewaar ke peeche upar ka paani": [[67.5, 77], [67.5, 57], [66, 52], [55, 21], [38, 16.5], [35.5, 30]],
+    "deewaar ke peeche upar ka paani → neeche ka paani": [[30, 62], [43, 70], [56, 70], [66, 75]]
+   },
+   "parts": [
+    {"id": "meter", "name": "Bijli ka meter", "seen": "front",
+     "looks": "a round white electricity meter dial with a black needle and a round silver disc, seen face-on",
+     "box": [76.5, 34.5, 83, 48], "inside": [[79.5, 40], [80.5, 44], [78, 37]],
+     "outside": [[75, 41], [84.5, 41], [80, 51], [80, 32]]},
+    {"id": "turbine", "name": "turbine", "seen": "front",
+     "looks": "the small turbine's round runner wheel with curved blades, seen face-on in its housing at the tunnel's outlet",
+     "box": [52.4, 63.8, 59.4, 76.4], "inside": [[55.9, 70], [54.5, 68], [57.3, 72], [55.9, 66.5]],
+     "outside": [[51, 70], [61, 70], [55.9, 79], [55.9, 61], [46, 72]]}
+   ],
+   "flow": {"what": "water", "points": [[34, 66], [43, 71], [56, 71], [66, 75], [78, 75]]}
+  },
+  "Pahaad ki dhalaan": {
+   "picture": "pahaad",
+   "type": "photo",
+   "at": {
+    "Pahaad": [22, 40],
+    "choti": [20, 13],
+    "dhalaan": [52, 45],
+    "ghaati": [74, 76],
+    "zyada": [20, 16],
+    "zyada wali taraf": [20, 16],
+    "kam": [84, 72],
+    "kam wali taraf": [84, 72]
+   }
+  },
+  "Chloroplast": {
+   "picture": "chloroplast",
+   "type": "cutaway",
+   "at": {
+    "Chloroplast": [16, 30],
+    "bahari do membrane": [10, 50],
+    "stroma": [22, 50],
+    "thylakoid ke dhher": [70, 40],
+    "thylakoid": [55, 60],
+    "ek thylakoid": [55, 60],
+    "Thylakoid membrane": [47, 63],
+    "Membrane ka tukda": [57, 58],
+    "zyada": [56, 61],
+    "zyada wali taraf": [56, 61],
+    "kam": [26, 44],
+    "kam wali taraf": [20, 56]
+   }
+  }
+ }
+}

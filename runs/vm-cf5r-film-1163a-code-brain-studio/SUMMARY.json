@@ -1,0 +1,229 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "review",
+   "reply": "review.md likha, film.json/placed.json/maps.json theek kiye (bubbles chehron se hataye, flip wale shots par copy chhodne wale parts hataye, H⁺/paani ke dohraye flows aur bhatakta camera theek kiya, \"ADP paani se\" jaisi galat science, ATP ko subtitle ke upar, Jagendorf ka pH 4→pH 8 prayog, pump se paani ka pipe mein chadhna, turbine ka ghoomna jode); film_check mein ab 39 ki jagah sirf 25 findings bache hain, sab chhaya ke chunaav wali qism ke, jo chhod diye; BIE ke code ki bubble wali ulti galti aur baaki seekh YAADEIN_NEW.md mein hain — nayi film abhi build karke dekhi nahi gayi.",
+   "turns": 204,
+   "usage": {
+    "input_tokens": 30024395,
+    "output_tokens": 208482
+   },
+   "split": {
+    "input_tokens": 208,
+    "cache_read_input_tokens": 29517734,
+    "cache_creation_input_tokens": 506453,
+    "output_tokens": 208482
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ch4-chhaya-1163-six-story-brain-studio",
+  "lines": 48,
+  "worlds": 14,
+  "things": 31
+ },
+ "form": {
+  "by": "code",
+  "shots": 16,
+  "worlds": 14,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 27
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-cf5-film-1163a-code-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "held": [
+  "bie/brain/namuna_film/11.6.3a",
+  ".claude/skills/bie-scene-planner/references/vyakaran.md",
+  ".claude/skills/bie-scene-planner/references/plan-11.6.3a-v2.md",
+  ".claude/skills/bie-scene-planner/references/film-ki-raaye.md",
+  ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md",
+  ".claude/skills/bie-scene-planner/references/golden-prompts.md",
+  ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md",
+  "bie/brain/namuna_tags/11.6.3a.json"
+ ],
+ "pictures": {
+  "wanted": 14,
+  "made": 14,
+  "failed": [],
+  "taken_back": true
+ },
+ "times": {
+  "code: form": 0.0,
+  "in-between frames 1": 8.57,
+  "build 1": 2.25,
+  "look 1": 2.49,
+  "frames": 0.0,
+  "claude: review": 32.21,
+  "in-between frames 2": 7.67,
+  "build 2": 0.8,
+  "look 2": 2.32,
+  "watch for mp4": 7.77,
+  "mp4": 0.66
+ },
+ "first_build": {
+  "problems": [
+   "4 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "S5: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S1 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S10 sentence 1: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S10 sentence 2: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S13 sentence 6: water moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 1: the line only names tube and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S1 sentence 3: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 4: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 4: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 1: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 4: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 4: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S5: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S6: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S7: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S8: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S9: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S12: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S13: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [
+   "hall-1|hall-4",
+   "lab50-2|lab50-3",
+   "mitchell-1|mitchell-2",
+   "nobel-1|nobel-2"
+  ],
+  "minutes": 4.4
+ },
+ "frames": 617,
+ "session_steps": 1,
+ "problems": [
+  "3 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+  "S5: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S1 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S7 sentence 1: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S10 sentence 1: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 3: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 4: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 4: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 1: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 4: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 4: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S5: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S6: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S7: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S8: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S9: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S12: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S13: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "line 5 (S1): text outside the frame: Paani",
+  "line 6 (S1): text outside the frame: Paani",
+  "line 7 (S2): words cover each other: ?Toh socho: jab koi bhi electron ADP tak / phosphate (Pᵢ)",
+  "line 12 (S4): the screen stays still for 3.5 s",
+  "line 14 (S5): the screen stays still for 4.0 s",
+  "line 17 (S6): the screen stays still for 4.0 s",
+  "line 21 (S9): the screen stays still for 6.5 s",
+  "line 27 (S11): the screen stays still for 5.5 s",
+  "line 28 (S11): the screen stays still for 6.0 s",
+  "line 30 (S12): the screen stays still for 6.5 s",
+  "line 31 (S12): the screen stays still for 7.5 s",
+  "line 36 (S12): text under the subtitle: ?",
+  "line 37 (S12): text under the subtitle: ?",
+  "line 38 (S13): the screen stays still for 5.0 s",
+  "line 43 (S13): the screen stays still for 3.5 s",
+  "line 43 (S13): words cover each other: Baandh ki deewaar / GRADIENT",
+  "line 44 (S14): the screen stays still for 4.0 s",
+  "line 46 (S15): text outside the frame: Bahut saare H⁺"
+ ],
+ "film": "h11-6-3a",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "adp",
+   "baandh",
+   "chloroplast",
+   "doraaste",
+   "hall-1",
+   "hall-2",
+   "hall-3",
+   "hall-4",
+   "hatom-1",
+   "hatom-2",
+   "hatom-3",
+   "hatom-4",
+   "jagendorf-1",
+   "jagendorf-2",
+   "jagendorf-3",
+   "jagendorf-4",
+   "kamra",
+   "lab50-1",
+   "lab50-2",
+   "lab50-3",
+   "lab50-4",
+   "membrane",
+   "mitchell-1",
+   "mitchell-2",
+   "mitchell-3",
+   "mitchell-4",
+   "nobel-1",
+   "nobel-2",
+   "nobel-3",
+   "nobel-4",
+   "pahaad",
+   "seedhi"
+  ]
+ },
+ "usage": {
+  "input_tokens": 30024395,
+  "output_tokens": 208482
+ },
+ "minutes": 65.4
+}
