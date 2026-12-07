@@ -4305,7 +4305,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   One golden chhaya is not enough to test a writer: every chhaya written by another hand is a new test.
 - **Changed in BIE:** `vm_claude_film.flip_names` (a frame without its extension is its picture); `chhaya_film`: the
   rules listed in STATUS (padav 4, cf5); `code_form` gives each shot the prompt its picture was drawn from. Tests:
-  `tests/test_chhaya_film.py` class `TheCfFiveChhaya` (12 cases from cf5's lines), `tests/test_vm_claude_film.py`
+  `tests/test_chhaya_film.py` class `TheCfFiveChhaya` (15 cases from cf5's lines and its local look), `tests/test_vm_claude_film.py`
   `FlipNames`.
 - **Measured:** on cf5's own chhaya, maps and voices: gaps 8 → 0, planned-film problems 2 → 1, repeat notes 3 → 0, no
   equation faults; strict findings 17 → 26, each added one of a kind the golden film has (ADP and Pᵢ meeting in lines
