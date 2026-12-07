@@ -63,8 +63,32 @@ form in under a second (8 gaps, 16 shots); 10.6 M tokens in and 155 k out so far
 243 k). The stop: the maker wrote its flip-book frames without ".png" ("lab50-1"), every in-between pair failed and the
 pair check stopped the build. Fixed (branch `flip-names`): `vm_claude_film.flip_names` reads a frame without its
 extension as its picture and leaves out a frame with no picture; the place step's message gives an example name.
-Next: cf5 resumed from its finished steps (plan, pictures, place), so code writes the form again and the film is built,
-looked at, reviewed and recorded.
+
+cf5's plan step also read code's form of ch4's chhaya line by line (`plan.md`) and found what the golden chhaya could
+not show: science faults (L3 ATP + NADP⁺ → NADPH; L4 and L25 e⁻ or H⁺ "joined" into ATP; L24 H⁺ through the lipid; L27
+the whole atom flying out; L18 ATP carried before it was made; L1 light running the Z; L7 ADP flying) and readings
+(questions in small letters, a thought arrow drawn zyada → kam, an empty thought cloud, `mitna` with no table, the
+writer's "beech se toot kar" and "ud kar" not read, a reverse arrow drawn forward, a scent asked as a cut part, a slope
+into the subtitles, a magnifier read as the membrane turning, the raasta places missing from the needs). Each is now a
+rule of `chhaya_film` (same branch): the mover is what the dekhna says goes (not where it goes or comes from, never what
+the line makes, never light when something else runs), recipes from every clause of the badlaav, two things made in one
+line are one meeting and one coming up, H⁺ crosses a membrane only through ATP synthase or CF₀, "bahar" goes out of the
+picture's thing, "(koshish, phir wapas)" tries and comes back, light falls on the photosystems, a scent moves as a few
+dots, a teer runs between the ends the dekhna or raasta names (a "soch" teer is a thought and breaks with it), clouds
+say the writer's "X se Y tak", `mitna` takes away a teer, fades a faint thing or lets a cut part leave (✕ first on
+"kaat"), split / fly / join read the writer's own phrases (a word not on screen comes up and flies on a later word; a
+word of a phrase on screen parts it), questions in any case branch from their thing, "'?' khula rahe" stays, "'...'
+likha aaye" is a label, a slope runs between its named waters and stays above the subtitles, a one-time trip lasts most
+of its line (film_check's repeat notes), and the needs name every raasta place. `code_form` now gives each shot the
+prompt its picture was drawn from, so BIE's prompt checks read what is on the screen. Measured on cf5's own chhaya,
+maps and voices: gaps 8 → 0, planned-film problems 2 → 1 (S5's photo asks for Mitchell's tabletop membrane model, a
+story prop that the analogy rule reads as a model), equation faults 0, repeat notes 3 → 0; the strict findings rose 17 →
+26, every added one of a kind the golden film shows too (ADP and Pᵢ in a meeting the line names only as "ATP banta
+hai", now that ATP is made from them; two electrons running roads the line names as "do raaste"); the golden chhaya still
+writes 0 planned-film problems and reads back 48/48, and its form moved toward the golden film on lines 1, 3, 4 and 5
+(light falls and the electron runs; ATP comes up on line 3). A local build of cf5's form on its own pictures passes
+(13 flip-books). Next: cf5 resumed from its finished steps (plan, pictures, place), so code writes the form again and
+the film is built, looked at, reviewed and recorded.
 
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 

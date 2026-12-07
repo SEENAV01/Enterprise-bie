@@ -51,6 +51,21 @@ REACTIONS = ((re.compile(r"(?i)\b(nobel|prize|samman|puraskar|inaam)\b"), ("Badh
              (re.compile(r"(?i)\b(nahi maani|nahi maana|inkaar)\b"), ("Nahi!", "Aisa kaise?"), "murmur"))
 SAID = re.compile(r"(?i)\b(?:kaha|bole|boli|bola)\s+ki\s+(.+?)[.?!]*$")
 AREA = re.compile(r"\b(stroma|lumen|ghol|bahar|andar|upar|neeche|kamra|hawa|cytoplasm|matrix|pani|paani)\b")
+# what a product is always made of, when a line only says it was made ("sirf ATP bana")
+MADE_OF = {"ATP": ("ADP", "Pᵢ"), "NADPH": ("NADP⁺",), "glucose": ("CO2",)}
+# a question on the screen, in any case ("'kahan?' aur 'kaise?'": job cf5's chhaya wrote them in small letters)
+QUESTION = re.compile(r"(?i)\b(kis|kya|kaise|kahan|kyon|kyun|kab|kaun)\b")
+# a raasta place that is no place of the picture: out of it, away from the thing ("electron ka badal → bahar")
+OUTWARD = re.compile(r"(?i)^(bahar|baahar|bahar ki taraf|door|door tak)$")
+# what light falls on in the light reactions (the light falls on the photosystems; the electron runs the roads)
+LIGHT_TAKERS = re.compile(r"(?i)\b(ps ?i{1,2}|photosystem\w*|p ?680|p ?700)\b")
+# a thing made of grains BIE draws as a few dots ("dhuaan jaisi halki lehrein aur chhote kan")
+GRAINS = re.compile(r"(?i)\bkan\b")
+RANG = (("baingani", "purple"), ("lavender", "purple"), ("neel", "blue"), ("laal", "red"), ("hara", "green"),
+        ("safed", "white"), ("sunehr", "gold"), ("peel", "gold"))
+# "X se Y tak": the two ends a teer, a thought or a slope runs between
+FROM_TO = re.compile(r"(?i)\b([\w⁺₁₀ᵢ'+-]+(?:\s+[\w⁺₁₀ᵢ'+-]+){0,3}?)\s+se\s+([\w⁺₁₀ᵢ'+-]+(?:\s+[\w⁺₁₀ᵢ'+-]+){0,3}?)\s+tak\b")
+POSTPOSITION = re.compile(r"(?i)\s+(?:par|pe|mein|ko|ke paas|ke upar|ke neeche|ki taraf)\s+")
 ASIDE_SCALES = ("roz", "lab")          # a story, an everyday example or an analogy is an aside from the science world
 CARD_AT, CARD_Y = 50, 12
 FIRST_ZOOM = {"x": 50, "y": 50, "scale": 1.0}
@@ -96,6 +111,29 @@ def find(world: dict, name) -> list:
     if near:
         return points_of(keyed[max(near, key=len)])
     return []
+
+
+def find_loose(world: dict, phrase) -> list:
+    """A place named in running words ("upar ke paani", "blackboard par membrane", "Mitchell ke vichaar wale kagaz"):
+    the words after the last postposition, with "ke" read as "ka", then the phrase's first words, longest first."""
+    text = POSTPOSITION.split(" " + str(phrase or "").strip() + " ")[-1].strip()
+    for name in (text, re.sub(r"(?i)\bke\b", "ka", text)):
+        got = find(world, name)
+        if got:
+            return got
+    words = re.sub(r"(?i)\bke\b", "ka", text).split()
+    for k in range(len(words) - 1, 0, -1):
+        if words[k - 1].lower() in ("ka", "ki", "ke") or len(" ".join(words[:k])) < 3:
+            continue
+        got = find(world, " ".join(words[:k]))
+        if got:
+            return got
+    return []
+
+
+def colour_of(vastu: dict, default: str = "gold") -> str:
+    said = norm(vastu.get("rang"))
+    return next((c for w, c in RANG if w in said), default)
 
 
 def centre(points: list) -> list:
@@ -146,34 +184,75 @@ def route(world: dict, raasta: str) -> list:
     out = []
     for stretch in [s.strip() for s in re.split(r"[;|]", raasta or "") if s.strip()]:
         if norm(stretch) in paths:
-            out.append({"points": points_of(paths[norm(stretch)]), "missing": [], "back": False, "names": []})
+            out.append({"points": points_of(paths[norm(stretch)]), "missing": [], "back": False, "names": [], "by": []})
             continue
-        names = [n.strip() for n in re.split(r"→|->", stretch) if n.strip()]
-        pts, missing, back = [], [], False
+        names = [n.strip() for n in re.split(r"→|->", re.sub(r"^[\w ]{1,16}:\s*", "", stretch)) if n.strip()]
+        pts, missing, back, by = [], [], False, []
         for n in names:
             plain = re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", n).strip()
             back = back or bool(re.search(r"(?i)\bwapas\b", n))
             found = find(world, plain) if plain else []
+            if not found and OUTWARD.match(plain) and pts:
+                # out of the picture's thing: on from the last place, away from the middle of the map's places
+                anchor = centre([p for v in (world.get("at") or {}).values() for p in points_of(v)])
+                dx, dy = pts[-1][0] - anchor[0], pts[-1][1] - anchor[1]
+                d = math.hypot(dx, dy) or 1.0
+                dx, dy = (dx, dy) if d > 1 else (1.0, -1.0)
+                found = [[_clip(pts[-1][0] + 35 * dx / max(d, 1.0), 3, 97), _clip(pts[-1][1] + 35 * dy / max(d, 1.0), 3, 82)]]
             if found:
                 pts += found
+                by.append((plain, found))
             elif plain:
                 missing.append(plain)
             if not plain and pts:           # "→ wapas": back to where it started
                 pts.append(list(pts[0]))
-        if back and pts and pts[-1] != pts[0] and len(names) >= 2 and not find(world, re.sub(r"(?i)\bwapas\b", "", names[-1]).strip()):
+        tried = re.search(r"(?i)\(([^)]*\b(?:koshish|wapas)\b[^)]*)\)", names[-1]) if names else None
+        if tried and len(pts) >= 2:
+            # "baayein kona (koshish, phir wapas)": it tries for the place, does not reach it, and comes back
+            if re.search(r"(?i)\bkoshish\b", tried.group(1)):
+                a, b = pts[-2], pts[-1]
+                pts[-1] = [round(a[0] + 0.7 * (b[0] - a[0]), 1), round(a[1] + 0.7 * (b[1] - a[1]), 1)]
+            if re.search(r"(?i)\bwapas\b", tried.group(1)) and pts[-1] != pts[0]:
+                pts.append(list(pts[0]))
+        elif back and pts and pts[-1] != pts[0] and len(names) >= 2 and not find(world, re.sub(r"(?i)\bwapas\b", "", names[-1]).strip()):
             pts.append(list(pts[0]))
-        out.append({"points": pts, "missing": missing, "back": back, "names": names})
+        out.append({"points": pts, "missing": missing, "back": back, "names": names, "by": by})
     return out
 
 
-def mover(line: dict, vastu: dict) -> str:
-    """The thing a line moves: a kit thing the dekhna says slides or runs ("chingari us par fisle"), else the first of
-    its cheezein the kit can draw whose vastu-kosh line says it moves by itself, else the first the kit can draw."""
-    said = re.search(r"(?i)\b(chingari|electron|proton)\b[^;]{0,24}\b(fisle|fisal\w*|chale|chal\w*|daude|ude)\b",
-                     str(line.get("dekhna") or ""))
-    if said and actor(said.group(1)) and not any(actor(c) == actor(said.group(1)) for c in line.get("cheezein") or []):
-        return said.group(1)
-    kit = [c for c in line.get("cheezein") or [] if actor(c)]
+GOES = re.compile(r"(?i)\b(nikal\w*|chal\w*|ja\w*|ud\w*|ghoom\w*|laut\w*|lout\w*|fisal\w*|fisle|beh\w*|gir\w*|badh\w*|"
+                  r"uchhal\w*|daud\w*|guzar\w*|guzre|aa(?:ye|ta|te|ti|kar)\w*|pahunch\w*|utar\w*|utr\w*|chadh\w*)\b")
+# a name followed by one of these is where a thing goes or comes from, not the thing that goes ("ADP mein jaaye",
+# "hydrogen atom se ... electron nikal")
+PLACE_WORD = re.compile(r"(?i)^\s*(mein|tak|se|par|ki taraf|ki or|ke paas|ke andar|ke beech)\b")
+
+
+def mover(line: dict, vastu: dict, made=()) -> str:
+    """The thing a line moves. First the one its dekhna says goes ("hydrogen atom se neela electron nikal kar bahar
+    chala jaaye": the electron, not the atom; "Pᵢ ... badhe": Pᵢ, not ADP; "chingari us par fisle"), a word of a thing
+    of the line meaning that thing ("paani" of "Baandh ka paani" is the dam's water); then a thing whose vastu-kosh line
+    says it moves by itself; never a thing the line makes (job cf5's notes: ATP carried from pH 4 to pH 8 before it was
+    made, light running the Z, ADP flying to its own empty place, the atom flying out)."""
+    made = {actor(m) for m in made}
+    dek = norm(line.get("dekhna"))
+    names = [(c, w) for c in line.get("cheezein") or [] if actor(c) and actor(c) not in made
+             for w in {norm(c), bare(c), norm(c).split()[-1]} if len(w) >= 2]
+    names += [(k, k) for k in ACTORS if len(k) >= 3 and ACTORS[k] not in made and
+              not any(actor(c) == ACTORS[k] for c in line.get("cheezein") or [])]
+    found = []
+    for c, w in names:
+        for m in re.finditer(r"(?<![\w⁺])" + re.escape(w) + r"(?![\w⁺])", dek):
+            if PLACE_WORD.match(dek[m.end():m.end() + 12]):
+                continue
+            go = GOES.search(re.split(r"[;,]", dek[m.end():m.end() + 60])[0])   # its own clause: "chingari pump tak, ..."
+            if go:
+                found.append((m.start(), c))
+    # light that falls is not what runs the road when something else goes ("roshni gire, electron dono raaston par
+    # chale"; job cf5's notes: light ran the Z instead of the electron); it falls on its own (journey)
+    runs = sorted(f for f in found if ACTORS.get(norm(f[1])) != "light" and actor(f[1]) != "light") or sorted(found)
+    if runs:
+        return runs[0][1]
+    kit = [c for c in line.get("cheezein") or [] if actor(c) and actor(c) not in made]
     for c in kit:
         if MOVES_ITSELF.search(str((vastu.get(norm(c)) or {}).get("hilte_hisse") or "")):
             return c
@@ -227,7 +306,10 @@ class Writer:
         self.rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
         self.gaps: list = []
         self.here, self.wants = "", {}     # the world being written, and what each world's map must give
-        self.thoughts: dict = {}           # a world's drawn wrong idea, broken on its denial (kaam galatfahmi)
+        self.thoughts: dict = {}           # a world's drawn wrong ideas, broken on their denial (kaam galatfahmi)
+        self.ghosts: dict = {}             # a faint imagined thing drawn on a world, by its name, till it vanishes (mitna)
+        self.arrows: dict = {}             # a world's last teer, which a later line can take away ("ulta teer mite")
+        self.faint: set = set()            # (world, thing) a dekhna called faint or imagined: BIE draws it, no cut part
         self.last_zoom = dict(FIRST_ZOOM)
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
         self.on_screen: list = []          # the shot's big words still on screen, and the parts a split left
@@ -248,7 +330,7 @@ class Writer:
         want = self.wants.setdefault(self.here, {"names": [], "people": False, "parts": [], "levels": False,
                                                  "air": False, "flow": "", "dive_from": "", "turn_after": ""})
         if isinstance(want[what], list):
-            if value and value not in want[what]:
+            if value and norm(value) not in [norm(v) for v in want[what]]:
                 want[what].append(value)
         else:
             want[what] = value
@@ -261,6 +343,30 @@ class Writer:
     def find(self, world: dict, name) -> list:
         self.need("names", str(name or "").strip())
         return find(world, name)
+
+    def find_loose(self, world: dict, phrase) -> list:
+        got = find_loose(world, phrase)
+        self.need("names", re.sub(r"(?i)\bke\b", "ka", POSTPOSITION.split(" " + str(phrase or "").strip() + " ")[-1].strip()))
+        return got
+
+    def route(self, world: dict, raasta) -> list:
+        """``route``, with each place the raasta names recorded as a need of the world's map (job cf5's notes: the
+        needs missed PS II, the kadi, the room's corners and the dam's waters)."""
+        for stretch in re.split(r"[;|]", str(raasta or "")):
+            for name in re.split(r"→|->", re.sub(r"^[\w ]{1,16}:\s*", "", stretch.strip())):
+                plain = re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", name).strip()
+                plain = re.sub(r"\s*\((?:koshish|phir|wapas|[ ,])*\)\s*$", "", plain).strip()
+                if plain and not OUTWARD.match(plain):
+                    self.need("names", plain)
+        return route(world, raasta or "")
+
+    def from_to(self, world: dict, text: str):
+        """The two ends "X se Y tak" names in a dekhna, as points of the picture, or None."""
+        m = FROM_TO.search(text or "")
+        if not m:
+            return None
+        a, b = self.find_loose(world, m.group(1)), self.find_loose(world, m.group(2))
+        return (a[0], b[0], m.group(1), m.group(2)) if a and b else None
 
     # -- shots ------------------------------------------------------------------------------------------------------
     def shots(self) -> list:
@@ -405,11 +511,14 @@ class Writer:
             self.searching(s, row, world, word)
         elif kriya == "naapna":
             self.measuring(s, row, world, word)
+        elif kriya == "mitna":
+            self.vanishing(s, row, world, word)
         elif kriya == "chamakna":
             for c, ps in self.places(row, world):
                 if ps:
                     s["sketch"].append(sk(f"chamak{n}", "sparkle", ps[:1], "gold", word))
                     break
+        self.ghost(s, row, world, word)
         self.change(s, row, world, text, word, kriya)
         if "chamak" in norm(row.get("dekhna")) and not any(x["kind"] == "sparkle" for x in s["sketch"]):
             # a thing that shines gets the sparkle on it ("medal chamke"); a person's idea shines by the head
@@ -481,11 +590,32 @@ class Writer:
     def journey(self, s: dict, row: dict, world: dict, kaam: list, text: str) -> None:
         """aana-jaana / le jaana: the thing goes along its raasta once, each stretch its own trip; ``to`` names the place
         only when the line says it (E1); a cut part of the picture goes as an act (push, try)."""
-        who = mover(row, self.vastu)
-        stretches = route(world, row.get("raasta") or "")
+        who = mover(row, self.vastu, made=[m for m, _ in self.recipes(row)])
+        stretches = self.route(world, row.get("raasta") or "")
         for st in stretches:
             for m in st["missing"]:
                 self.gaps.append(f"line {row.get('n')}: the map of {row.get('duniya')!r} has no place {m!r}")
+        dek = norm(row.get("dekhna"))
+        grain = ""
+        if not who:
+            # a scent's or a dust's grains go as a few dots, never as a cut part (job cf5: "a scent has no edge to cut")
+            grain = next((c for c in row.get("cheezein") or [] if GRAINS.search(
+                str((self.vastu.get(norm(c)) or {}).get("asli_shakal") or "") + " " + str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or ""))), "")
+            who = grain
+        for c in (row.get("cheezein") or []) if who else []:
+            # a thing the dekhna says pushes a moving thing ("haath ... khushboo ko ... dhakele") is a cut part, nudged
+            # toward the goal (a cut part pushing a cut part is the push act's with_part, below)
+            last = norm(c).split()[-1] if norm(c) else ""
+            if c != who and last and re.search(r"(?<!\w)" + re.escape(last) + r"(?!\w)[^;]{0,48}\bdhakel", dek):
+                self.need("parts", c)
+                p = part_of(world, c)
+                goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
+                if p and goal and p.get("box"):
+                    cx, cy = (p["box"][0] + p["box"][2]) / 2, (p["box"][1] + p["box"][3]) / 2
+                    d = math.hypot(goal[0] - cx, goal[1] - cy) or 1.0
+                    s["acts"].append({"part": p["id"], "do": "try", "toward": [_clip(cx + 8 * (goal[0] - cx) / d),
+                                                                                _clip(cy + 8 * (goal[1] - cy) / d)],
+                                      "turns": 0, "rider": "", "with_part": "", "follow": False})
         if not who:
             for c in row.get("cheezein") or []:
                 if MOVES_ITSELF.search(str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")) or \
@@ -505,18 +635,39 @@ class Writer:
         if not who:
             self.gaps.append(f"line {row.get('n')}: aana-jaana, but none of {row.get('cheezein')} is a thing BIE can move")
             return
-        what = actor(who)
+        what = "dot" if grain else actor(who)
+        colour = colour_of(self.vastu.get(norm(who)) or {}) if grain else COLOUR.get(what, "gold")
         line_ms = seconds(text) * 1000
+        gate = None
+        if what == "H+":
+            # H⁺ crosses a membrane only through its channel, never through the lipid (job cf5's notes: the book's
+            # "transmembrane channel of the CF₀")
+            gate = next((p for k in ("CF₀", "CF0", "ATP synthase") for p in find(world, k)[:1]), None)
+        first = len(s["moves"])
         for st in stretches:
-            pts = thin([[_clip(p[0], 1, 99), _clip(p[1], 1, 99)] for p in st["points"]])
-            if len(pts) < 2:
-                continue
+            raw = st["points"]
+            if gate:
+                for k, (name, found) in enumerate(st.get("by") or []):
+                    if 0 < k < len(st["by"]) - 1 and "membrane" in norm(name) and not norm(name).endswith("tak"):
+                        raw = [list(gate) if p in found else p for p in raw]
+            pts = thin([[_clip(p[0], 1, 99), _clip(p[1], 1, 99)] for p in raw])
+            if len(pts) < 2 or all(p == pts[0] for p in pts):
+                continue                                 # nowhere to go ("PS I → wapas PS I" on a map with nothing between)
             back = st["back"] or (len(pts) >= 3 and pts[0] == pts[-1])
             end = re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", st["names"][-1]).strip() if st["names"] else ""
+            end = re.sub(r"\s*\([^)]*\)\s*$", "", end) if back else end
             ms = max(1400.0, (0.45 if "yaad" in kaam else 0.8) * line_ms / max(1, len(stretches)))
-            s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "", "points": pts,
-                               "count": 2 if back and "sawaal" in kaam else 1, "ms": round(ms), "loop": False,
-                               "to": end if end and not back and spoken(text, end) else "", "by": "",
+            count = 2 if back and "sawaal" in kaam else 1
+            if grain:
+                count = 3 if re.search(r"\b(virl\w*|virale|thode|kuch)\b", dek) else 6
+            to = end if end and not back and spoken(text, bare(end)) else ""
+            if count == 1 and not to and ms < 0.6 * line_ms:
+                # one trip lasts most of its line, so it goes once and is not read as several (film_check's repeat
+                # notes: job cf5's two 1.4 s electrons in a 5.4 s line would each have run four times)
+                ms = 0.62 * line_ms
+            s["moves"].append({"what": what, "colour": colour, "label": "", "points": pts,
+                               "count": count, "ms": round(ms), "loop": False,
+                               "to": to, "by": "",
                                "size": 1.8 if what == "e-" else 0})
             target = next((n for n in st["names"][1:-1] if actor(re.sub(r"(?i)\bwapas\b", "", n).strip())), "") if back else ""
             if target and self.find(world, target):
@@ -524,6 +675,18 @@ class Writer:
                 s["moves"].append({"what": actor(target), "colour": COLOUR.get(actor(target), "gold"),
                                    "label": target if spoken(text, target) else "", "points": [t, [t[0] + 0.5, t[1]]],
                                    "count": 1, "ms": round(min(8000.0, line_ms)), "loop": False, "to": "", "by": "", "size": 1.4})
+        light = next((c for c in row.get("cheezein") or [] if actor(c) == "light"), "")
+        if light and actor(who) != "light" and re.search(rf"\b{re.escape(norm(light).split()[-1])}\s+(pad|gir)\w*", dek):
+            # "roshni pade": the light falls on what takes it, a short fall of its own; the electron runs the roads
+            hit = []
+            for st in stretches:
+                for name, found in st.get("by") or []:
+                    if LIGHT_TAKERS.search(name) and found and all(math.hypot(found[0][0] - h[0], found[0][1] - h[1]) > 8 for h in hit):
+                        hit.append(found[0])
+            for k, h in enumerate(hit[:2]):
+                s["moves"].insert(first + k, {"what": "light", "colour": "gold", "label": "",
+                                   "points": [[_clip(h[0] + 6, 1, 99), 2.0], [_clip(h[0], 1, 99), _clip(h[1] - 3, 1, 99)]],
+                                   "count": 1, "ms": 1400, "loop": False, "to": "", "by": "", "size": 0})
 
     def came(self, world: dict, row: dict, point: list) -> str:
         """Where a joining thing came from, in a few words: the world's nearest place ("stroma se") (E4)."""
@@ -539,24 +702,49 @@ class Writer:
         return f"{bare(best)} se" if best else "ghol se"
 
     def joining(self, s: dict, row: dict, world: dict, text: str, quiet: bool = False) -> None:
-        """judna: the things the badlaav names join into what it makes, where the line's raasta or cheezein put it."""
-        made, inputs = self.recipe(row)
-        if not made:
+        """judna: the things the badlaav names join into what it makes, one meeting for each thing made."""
+        got = self.recipes(row)
+        if not got:
             if not quiet:
                 self.gaps.append(f"line {row.get('n')}: judna, but its badlaav names nothing made ({row.get('badlaav')!r})")
             return
-        site = None
+        chained = len(got) == 2 and any(actor(i) == actor(got[0][0]) for i in got[1][1])
+        if len(got) > 1 and not chained:
+            # two things made in one line ("pehle ATP bane, phir NADP⁺ judkar NADPH bane"): one meeting at a time, so
+            # the earlier ones come up where they are made and the last is the line's meeting
+            for made, _ in got[:-1]:
+                self.appears(s, row, world, made)
+            got = got[-1:]
+        for made, inputs in got:
+            self.meeting(s, row, world, made, inputs, quiet)
+
+    def site(self, row: dict, world: dict, made: str) -> list:
+        """Where a thing is made: ATP at CF₁'s head (or ATP synthase), else the raasta's start, else the thing's own
+        place, else among the line's things."""
+        here = norm(row.get("duniya"))
+        if made in ("ATP",) and any(norm(r.get("duniya")) == here and "atp synthase" in norm(c)
+                                    for r in self.rows for c in r.get("cheezein") or []):
+            self.need("names", "CF₁ ka sir")          # where ATP synthase makes ATP: its head, in the stroma
         for k in ("CF₁ ka sir", "ATP synthase"):
-            if made in ("ATP",) and self.find(world, k):
-                site = self.find(world, k)[0]
-                break
-        if site is None:
-            for st in route(world, row.get("raasta") or ""):
-                if st["points"]:
-                    site = st["points"][0]
-                    break
-        site = site or (self.find(world, made) or [None])[0] or \
+            if made in ("ATP",) and find(world, k):
+                return find(world, k)[0]
+        for st in self.route(world, row.get("raasta") or ""):
+            if st["points"]:
+                return st["points"][0]
+        return (self.find(world, made) or [None])[0] or \
             centre([p for c in row.get("cheezein") or [] for p in self.find(world, c)])
+
+    def appears(self, s: dict, row: dict, world: dict, made: str) -> None:
+        """A thing made in passing comes up where it is made, rising a little, once: one flow, not a second meeting."""
+        at = (self.find(world, made) or [self.site(row, world, made)])[0]
+        s["moves"].append({"what": actor(made), "colour": COLOUR.get(actor(made), "gold"), "label": "",
+                           "points": [[_clip(at[0]), _clip(at[1] + 6)], [_clip(at[0]), _clip(at[1])]], "count": 1,
+                           "ms": round(max(1600.0, 0.62 * seconds(self.text(row)) * 1000)), "loop": False, "to": "",
+                           "by": "", "size": 0})
+
+    def meeting(self, s: dict, row: dict, world: dict, made: str, inputs: list, quiet: bool) -> None:
+        """One meeting: the inputs come from where they are (or near the site) and make the product at its site."""
+        site = self.site(row, world, made)
         ins = []
         for k, name in enumerate(inputs):
             from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
@@ -572,15 +760,26 @@ class Writer:
                             "label": "", "ms": 3200, "loop": False, "leave": 0.5 if "yaad" in self.kaam(row) else 2.0,
                             "size": 0})
 
+    def recipes(self, row: dict) -> list:
+        """What a badlaav says is made, and from what, clause by clause: "ADP aur Pᵢ judkar ATP", "NADP⁺ se NADPH bana",
+        and a product named alone ("sirf ATP bana") from what it is always made of (MADE_OF). Nothing is guessed from the
+        line's other things (job cf5's notes: "ATP + NADP⁺ → NADPH", "e⁻ → ATP", "H⁺ → ATP")."""
+        out = []
+        for clause in re.split(r"[,;]", str(row.get("badlaav") or "")):
+            m = self.RECIPE.search(clause.strip())
+            if m and actor(m.group("made")):
+                inputs = [x.strip() for x in (m.group("a"), m.group("b")) if x and actor(x.strip())]
+                out.append((m.group("made"), inputs or list(MADE_OF.get(actor(m.group("made")), ()))))
+                continue
+            alone = re.search(r"([\w⁺₁₀ᵢ+-]+)\s+ban(?:a|e|i|ta|te|ti)\b", clause)
+            if alone and actor(alone.group(1)) in MADE_OF and not re.search(r"(?i)\bnahi\b", clause):
+                out.append((alone.group(1), list(MADE_OF[actor(alone.group(1))])))
+        return out
+
     def recipe(self, row: dict) -> tuple:
-        """What a badlaav says is made, and from what: "ADP aur Pᵢ judkar ATP", "NADP⁺ se NADPH bana"."""
-        text = str(row.get("badlaav") or "").split(",")[0].split(";")[0]
-        m = self.RECIPE.search(text)
-        if m and actor(m.group("made")):
-            inputs = [x.strip() for x in (m.group("a"), m.group("b")) if x and actor(x.strip())]
-            return m.group("made"), inputs
-        kit = [c for c in row.get("cheezein") or [] if actor(c)]
-        return (kit[-1], kit[:-1]) if len(kit) >= 2 else ("", [])
+        """The first of ``recipes`` (what is made, and from what), or ("", [])."""
+        got = self.recipes(row)
+        return got[0] if got else ("", [])
 
     def breaking(self, s: dict, row: dict, world: dict, text: str, word: str, quiet: bool = False) -> None:
         """tootna: a wrong idea drawn earlier breaks on its word (kaam galatfahmi); a thought said in the line itself is
@@ -588,8 +787,10 @@ class Writer:
         n = row.get("n")
         thought = self.thoughts.pop(norm(row.get("duniya")), None)
         if thought:
-            s["unsketch"].append({"id": thought, "how": "shatter", "on": word})
+            s["unsketch"] += [{"id": t, "how": "shatter", "on": word} for t in thought]
             return
+        if self.SPLIT.search(str(row.get("dekhna") or "")):
+            return                                           # a word that breaks in two: word_life() splits it
         dek = norm(row.get("dekhna"))
         broken = re.match(r"\s*(.+?)\s+toot", norm(row.get("badlaav")))
         ghost = self.find(world, broken.group(1)) if broken else []
@@ -658,11 +859,16 @@ class Writer:
     def part_act(self, s: dict, row: dict, world: dict, do: str, required: bool) -> None:
         """A cut part acts as the line or its dekhna says: "turbine ghoome" spins, "pump kase" squeezes."""
         dek = norm(row.get("dekhna"))
+
+        def tool_does(name: str) -> bool:
+            # "magnifier uski membranes par ghoome": the magnifier turns, not the membrane (job cf5's notes)
+            at = dek.find(name)
+            return at >= 0 and bool(re.search(r"\b(magnifier|camera|lens|kaanch)\b", re.split(r"[;,]", dek[:at])[-1]))
         for c in row.get("cheezein") or []:
             if actor(c):
                 continue                             # a kit molecule is drawn by BIE, never cut from the picture
             after = dek.split(norm(c).split()[-1], 1)[1][:24] if norm(c) and norm(c).split()[-1] in dek else ""
-            if do or any(w in after for w, _ in self.PART_DOES):
+            if (do or any(w in after for w, _ in self.PART_DOES)) and not (not do and tool_does(norm(c).split()[-1])):
                 self.need("parts", c)                # a thing the line turns, squeezes or opens is a cut part
         for c in list(row.get("cheezein") or []) + [p.get("name") for p in world.get("parts") or []]:
             p = part_of(world, c)
@@ -673,12 +879,84 @@ class Writer:
                 near = dek.split(norm(p.get("name")), 1)[1][:24] if norm(p.get("name")) in dek else \
                     (dek.split("sir", 1)[1][:16] if "sir " in dek and p.get("seen") == "side" else "")
                 how = next((d for w, d in self.PART_DOES if w in near), "")
+                if how and norm(p.get("name")) in dek and tool_does(norm(p.get("name"))):
+                    how = ""
             if how:
                 s["acts"].append({"part": p["id"], "do": how, "toward": [], "turns": 0,
                                   "rider": "", "with_part": "", "follow": False})
                 return
         if required:
             self.gaps.append(f"line {row.get('n')}: ghoomna, but no cut part of {row.get('cheezein')} in the map")
+
+    def thing_in(self, row: dict, said: str) -> str:
+        """The line's thing a badlaav or dekhna is about: the first whose name (or its last word) the words hold."""
+        said = norm(said)
+        for c in row.get("cheezein") or []:
+            for w in (norm(c), bare(c), re.sub(r"\bwala\b", "wale", norm(c))):
+                if w and re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", said):
+                    return c
+        return ""
+
+    def vanishing(self, s: dict, row: dict, world: dict, word: str) -> None:
+        """mitna: a thing goes away on its word. A teer drawn before is taken away; a faint thing drawn before fades; a
+        thing of the picture is a cut part that leaves where it stands; else it is drawn faint and fades. "kaat kar"
+        crosses it first (job cf5: L13 the hazy molecule never vanished, L15 the chalk one was never crossed)."""
+        n, here = row.get("n"), norm(row.get("duniya"))
+        said, dek = norm(row.get("badlaav")), norm(row.get("dekhna"))
+        if re.search(r"\bteer\b", said) or re.search(r"\bteer\b[^;]{0,30}\bmit", dek):
+            arrow = self.arrows.pop(here, None)
+            if arrow:
+                s["unsketch"].append({"id": arrow, "how": "fade", "on": word})
+                return
+        thing = self.thing_in(row, said) or self.thing_in(row, dek)
+        if not thing:
+            self.gaps.append(f"line {n}: mitna, but its badlaav names none of {row.get('cheezein')}")
+            return
+        if (here, norm(thing)) not in self.faint:
+            self.need("parts", thing)                # a thing of the picture that vanishes is a cut part
+        at = self.find(world, thing)
+        if re.search(r"\bkaa?t\b|\bkaat", said + " " + dek) and at:
+            s["sketch"].append(sk(f"cross{n}", "text", [[_clip(at[0][0]), _clip(at[0][1] + 2)]], "red", word, "✕"))
+        ghost = self.ghosts.pop((here, norm(thing)), None)
+        if ghost:
+            s["unsketch"].append({"id": ghost, "how": "fade", "on": word})
+            return
+        p = part_of(world, thing)
+        if p and p.get("box"):
+            b = p["box"]
+            s["acts"].append({"part": p["id"], "do": "leave", "toward": [_clip((b[0] + b[2]) / 2), _clip((b[1] + b[3]) / 2)],
+                              "turns": 0, "rider": "", "with_part": "", "follow": False})
+            return
+        if at:
+            sid = f"mit{n}"
+            s["sketch"].append(sk(sid, "blob", at[:1], "thought", ""))
+            s["unsketch"].append({"id": sid, "how": "fade", "on": word})
+            return
+        self.gaps.append(f"line {n}: mitna, but the map of {row.get('duniya')!r} has no {thing!r}")
+
+    def ghost(self, s: dict, row: dict, world: dict, word: str) -> None:
+        """A faint, imagined thing in the dekhna ("soch mein electron aur ADP ke beech dhundhla molecule") is drawn faint
+        where it stands, or between the two things it is between, and stays till a line takes it away; a thing cut from
+        the picture is already there."""
+        dek = norm(row.get("dekhna"))
+        m = re.search(r"\b(?:dhundhl\w*|khayali)\s+([\w⁺]+)", dek)
+        if not m or re.search(r"\b(toot|mit)", norm(row.get("badlaav"))) or str(row.get("kriya")) in ("mitna", "tootna"):
+            return
+        thing = next((c for c in row.get("cheezein") or [] if m.group(1) in norm(c).split()), "")
+        here = norm(row.get("duniya"))
+        if thing:
+            self.faint.add((here, norm(thing)))
+        if not thing or (here, norm(thing)) in self.ghosts or part_of(world, thing):
+            return
+        at = self.find(world, thing)
+        between = re.search(r"([\w⁺+-]+)\s+aur\s+([\w⁺+-]+)\s+ke\s+beech", dek)
+        if not at and between:
+            a, b = self.find(world, between.group(1)), self.find(world, between.group(2))
+            at = [[(a[0][0] + b[0][0]) / 2, (a[0][1] + b[0][1]) / 2]] if a and b else []
+        if at:
+            sid = f"dhundh{row.get('n')}"
+            s["sketch"].append(sk(sid, "blob", at[:1], "thought", word))
+            self.ghosts[(here, norm(thing))] = sid
 
     def searching(self, s: dict, row: dict, world: dict, word: str) -> None:
         pts = [p for _, ps in self.places(row, world) for p in ps] or [[50, 50]]
@@ -705,12 +983,14 @@ class Writer:
         placed = [p for _, ps in self.places(row, world) for p in ps]
         words = quoted(dek)
         last = ""
-        told = [m.span() for pattern in (self.SPLIT, self.FLY) for m in pattern.finditer(dek)]
+        told = [m.span() for pattern in (self.SPLIT, self.FLY, self.JOIN) for m in pattern.finditer(dek)]
         for k, q in enumerate(words):
             t, kind = q["text"], q["kind"]
             after = dek[q["at"]:q["at"] + len(t) + 40].lower()
             if re.match(r"[\"“”']\s+par\b", dek[q["end"] - 1:q["end"] + 6]) and spoken(text, t):
                 continue                                  # '"nahi" par toote': the moment, not screen words
+            if re.match(r"[\"“”']\s+wal[aie]\s+(teer|lakeer|badal)", dek[q["end"] - 1:q["end"] + 16]):
+                continue                                  # "'soch' wala teer": how the arrow is drawn, not words on it
             between = dek[words[k - 1]["end"]:q["at"]] if k else ""
             if not kind and last in ("label", "pair") and ";" not in between:
                 kind = "label" if last == "label" else "pair2"                            # 'ek taraf "Bahut saare H⁺", doosri taraf "Thode-se"'
@@ -722,8 +1002,8 @@ class Writer:
                     s["pins"].append({"label": t, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
                 else:
                     self.gaps.append(f"line {n}: card {t!r} is not said in the line (dikhaya = bola)")
-            elif re.search(r"\b(Kis|Kya|Kaise|Kahan)\b", t) and kind in ("", "teer"):
-                self.forward(s, row, world, word, [w["text"] for w in words if re.search(r"\b(Kis|Kya|Kaise|Kahan)\b", w["text"])])
+            elif QUESTION.search(t) and kind in ("", "teer"):
+                self.forward(s, row, world, word, [w["text"] for w in words if QUESTION.search(w["text"])])
                 break
             elif any(a <= q["at"] < b for a, b in told):
                 continue                                  # a word split or flown: word_life() reads these
@@ -731,7 +1011,7 @@ class Writer:
                 s["words"].append({"text": t, "do": "show", "on": on_word(text, t) or word, "x": 50,
                                    "y": 14 if world.get("type") == "photo" or world.get("levels") else 36, "parts": [],
                                    "to": [], "colour": ""})
-            elif kind == "label" or "label" in after:
+            elif kind == "label" or "label" in after or re.match(r"[\"“”']\s+likh", dek[q["end"] - 1:q["end"] + 8]):
                 self.label(s, t, q, row, world, text, k)
             elif kind in ("pair", "pair2"):
                 self.label(s, t, q, row, world, text, k, end=0 if kind == "pair" else 1)
@@ -744,11 +1024,7 @@ class Writer:
                 if "aawaaz" in dek.lower():
                     s["voices"].append({"text": t, "who": ("man", "woman", "man2", "woman2")[len(s["voices"]) % 4], "on": ""})
             elif kind == "teer":
-                a, b = (self.find(world, "zyada") or self.find(world, "zyada wali taraf") or [[20, 50]])[0], \
-                    (self.find(world, "kam") or self.find(world, "kam wali taraf") or [[75, 30]])[0]
-                s["sketch"].append(sk(f"teer{n}", "arrow", [a, b], "gold", word, hand=True))
-                s["sketch"].append(sk(f"teer{n}", "text", [[_clip((a[0] + b[0]) / 2), _clip(min(a[1], b[1]) - 5)]],
-                                      "gold", word, t))
+                self.teer(s, row, world, word, t, dek)
             elif t.startswith(("✓", "✕")):
                 at = centre(placed) if placed else [50, 30]
                 s["sketch"].append(sk(f"nishaan{n}", "text", [[_clip(at[0]), _clip(at[1] - 12)]],
@@ -764,18 +1040,25 @@ class Writer:
                 self.never(s, row, world, word, t)
             elif "galatfahmi" in kaam:
                 self.thought(s, t, row, world, word)
-            elif re.search(r"\b(Kis|Kya|Kaise|Kahan)\b", t):
-                self.forward(s, row, world, word, [w["text"] for w in words if re.search(r"\b(Kis|Kya|Kaise|Kahan)\b", w["text"])])
+            elif QUESTION.search(t):
+                self.forward(s, row, world, word, [w["text"] for w in words if QUESTION.search(w["text"])])
                 break
+            elif t.strip() == "?":
+                # an open question left standing ("'?' khula rahe"): a question mark by the line's thing, kept
+                at = next((ps[0] for _, ps in self.places(row, world) if ps), [50, 30])
+                s["sketch"].append(sk(f"khula{n}", "text", [[_clip(at[0] + 6), _clip(at[1] - 10)]], "gold", word, "?"))
             else:
                 self.gaps.append(f"line {n}: screen words {t!r}: no table says how to show them")
         if "✕" in QUOTED.sub("", dek) and not any(x.get("style") == "red" for x in s["sketch"]):
             self.cross(s, row, world, word, dek)
-        if "galatfahmi" in kaam and "soch" in dek.lower() and norm(row.get("duniya")) not in self.thoughts and \
+        if "galatfahmi" in kaam and "soch" in dek.lower() and not any(x["id"].startswith("galat") for x in s["sketch"]) and \
                 str(row.get("kriya")) != "tootna":
             self.thought(s, "", row, world, word)
         if "kahani" in kaam and "soch ka badal" in dek.lower():
             self.cloud(s, row, world, word, dek)
+        elif re.search(r"(?i)\bteer\b", QUOTED.sub("", dek)) and not any(x["kind"] == "arrow" for x in s["sketch"]) \
+                and FROM_TO.search(dek) and str(row.get("kriya")) not in ("tootna", "mitna"):
+            self.teer(s, row, world, word, "", dek)
         if "✓" in dek and not any("✓" in str(x.get("text")) for x in s["sketch"]):
             at = centre(placed) if placed else [50, 30]
             s["sketch"].append(sk(f"sahi{n}", "text", [[_clip(at[0] + 10), _clip(at[1] - 14)]], "gold", word, "✓"))
@@ -794,13 +1077,21 @@ class Writer:
         the slope between them and "beech mein teer" an arrow from more to less."""
         low = norm(text + " " + dek)
         if "lakeer" in low and "dhalaan" in low and str(row.get("raasta") or "").strip():
-            pts = [p for st in route(world, row.get("raasta")) for p in st["points"]]
+            pts = [p for st in self.route(world, row.get("raasta")) for p in st["points"]]
             if len(pts) >= 2:                          # the slope drawn along the line's own raasta
                 sid = f"dhal{row.get('n')}"
                 s["sketch"] += [sk(sid, "line", [pts[0], pts[-1]], "red", word, hand=True),
                                 sk(sid, "text", [[_clip((pts[0][0] + pts[-1][0]) / 2 + 4),
                                                   _clip((pts[0][1] + pts[-1][1]) / 2 - 4)]], "ink", word, "dhalaan")]
                 return
+        ends = self.from_to(world, dek) if "lakeer" in low and "dhalaan" in low else None
+        if ends:                                       # "upar ke paani se neeche ke paani tak dhalaan jaisi lakeer"
+            a, b = [_clip(ends[0][0], 2, 98), _clip(ends[0][1], 6, 80)], [_clip(ends[1][0], 2, 98), _clip(ends[1][1], 6, 80)]
+            sid = f"dhal{row.get('n')}"
+            s["sketch"] += [sk(sid, "line", [a, b], "red", word, hand=True),
+                            sk(sid, "text", [[_clip((a[0] + b[0]) / 2 + 4), _clip((a[1] + b[1]) / 2 - 4, 6, 80)]], "ink", word,
+                               "dhalaan")]
+            return
         if not re.search(r"\b(zyada|kam|bahut saare|thode|dhalaan)\b", low):
             return
         many = (self.find(world, "zyada wali taraf") or self.find(world, "zyada") or [None])[0]
@@ -817,7 +1108,8 @@ class Writer:
         if "dhalaan ki lakeer" in low or "lakeer" in low and "dhalaan" in low:
             # a slope runs down from the side with more to the side with less (the golden's line 46: high on the
             # left, low on the right), never level
-            top, bottom = [_clip(many[0] - 12, 2, 98), _clip(many[1] - 33, 4, 90)], [_clip(few[0] + 14, 2, 98), _clip(few[1] + 40, 4, 92)]
+            # its ends stay on the picture, clear of the subtitle band (job cf5's notes: the dam's slope ran into it)
+            top, bottom = [_clip(many[0] - 12, 2, 98), _clip(many[1] - 33, 6, 80)], [_clip(few[0] + 14, 2, 98), _clip(few[1] + 40, 6, 80)]
             mid = [(top[0] + bottom[0]) / 2, (top[1] + bottom[1]) / 2]
             sid = f"dhal{row.get('n')}"
             s["sketch"] += [sk(sid, "line", [top, bottom], "red", word, hand=True),
@@ -893,38 +1185,99 @@ class Writer:
         """A pointer forward (ishaara, vyakaran 3): a branching arrow on empty space, each branch a question; the
         questions stay on the board."""
         sid = f"naksha{row.get('n')}"
-        s["sketch"].append(sk(sid, "arrow", [[6, 24], [20, 24]], "gold", word))
+        dek = norm(row.get("dekhna"))
+        # it starts at the thing the dekhna starts it from ("ATP ke nishaan se khaali jagah ki taraf teer"), else at the left
+        start = next((ps[0] for c, ps in self.places(row, world) if ps and norm(c) and re.search(
+            r"(?<!\w)" + re.escape(norm(c).split()[-1]) + r"(?!\w)[^;]{0,48}\bteer", dek)), None)
+        if start is None:
+            x0, y0, way = 6.0, 24.0, 1
+        else:
+            way = 1 if start[0] < 60 else -1
+            x0, y0 = _clip(start[0] + 4 * way, 4, 96), _clip(start[1], 16, 60)
+        x1 = _clip(x0 + 14 * way, 4, 96)
+        s["sketch"].append(sk(sid, "arrow", [[x0, y0], [x1, y0]], "gold", word))
         for k, q in enumerate(questions[:3]):
-            y = 16 + 14 * k
-            s["sketch"].append(sk(sid, "arrow", [[20, 24], [32, y]], "gold", word))
-            s["sketch"].append(sk(sid, "text", [[42, y]], "gold", word, q))
+            y = _clip(y0 - 8 + 14 * k, 6, 80)
+            s["sketch"].append(sk(sid, "arrow", [[x1, y0], [_clip(x1 + 12 * way, 4, 96), y]], "gold", word))
+            s["sketch"].append(sk(sid, "text", [[_clip(x1 + 22 * way, 8, 92), y]], "gold", word, q))
         s["board"]["add"] += questions[:3]
+
+    def teer(self, s: dict, row: dict, world: dict, word: str, t: str, dek: str) -> None:
+        """An arrow the dekhna asks for, between the ends it names: zyada → kam when its words say so ("teer 'zyada →
+        kam'"), else along the line's raasta ("ulte teer par '?'": the raasta already runs the reverse way), else "X se Y
+        tak", else the line's first and last things; a "soch" or "halka" teer is a thought, broken when the idea is
+        (job cf5: L8's thought arrow was drawn zyada → kam, L35's reverse arrow the forward way)."""
+        n, low = row.get("n"), norm(dek)
+        here = norm(row.get("duniya"))
+        sid = f"teer{n}"
+        thought = bool(re.search(r"\bsoch\b[^;]{0,14}\bteer|\bhalk[aie]\b[^;]{0,24}\bteer", low))
+        a = b = None
+        if re.search(r"(?i)\b(zyada|kam)\b", t):
+            a, b = (self.find(world, "zyada") or self.find(world, "zyada wali taraf") or [[20, 50]])[0], \
+                (self.find(world, "kam") or self.find(world, "kam wali taraf") or [[75, 30]])[0]
+        if a is None and str(row.get("raasta") or "").strip():
+            pts = next((st["points"] for st in self.route(world, row.get("raasta")) if len(st["points"]) >= 2), [])
+            if pts:
+                a = pts[0]
+                b = max(pts, key=lambda p: math.hypot(p[0] - a[0], p[1] - a[1]))
+        if a is None:
+            ends = self.from_to(world, dek)
+            if ends:
+                a, b = ends[0], ends[1]
+        if a is None:
+            placed = [ps[0] for _, ps in self.places(row, world) if ps]
+            if len(placed) >= 2:
+                a, b = placed[0], placed[-1]
+        if a is None and re.search(r"\b(zyada|kam)\b", low):
+            many, few = (self.find(world, "zyada") or [None])[0], (self.find(world, "kam") or [None])[0]
+            if many and few:
+                a, b = many, few
+        if a is None or b is None:
+            self.gaps.append(f"line {n}: teer {t!r}, but no two ends for it in the map of {row.get('duniya')!r}")
+            return
+        if re.search(r"\bult[aei]\b", low) and re.search(r"(?i)\b(zyada|kam)\b", t) and not str(row.get("raasta") or "").strip():
+            a, b = b, a                                # "ulta teer" between more and less: from less to more
+        a, b = [_clip(a[0]), _clip(a[1], 4, 82)], [_clip(b[0]), _clip(b[1], 4, 82)]
+        style = "thought" if thought else "gold"
+        s["sketch"].append(sk(sid, "arrow", [a, b], style, word, hand=True))
+        if t:
+            s["sketch"].append(sk(sid, "text", [[_clip((a[0] + b[0]) / 2), _clip(min(a[1], b[1]) - 5)]], style, word, t))
+        self.arrows[here] = sid
+        if thought:
+            self.thoughts.setdefault(here, []).append(sid)
 
     def thought(self, s: dict, t: str, row: dict, world: dict, word: str) -> None:
         """A wrong idea drawn faint, as people think it (kaam galatfahmi): steps along the raasta the line names."""
-        for st in route(world, row.get("raasta") or ""):
-            for name in st["names"]:
-                self.need("names", re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", name).strip())
-        pts = [p for st in route(world, row.get("raasta") or "") for p in st["points"]]
+        pts = [p for st in self.route(world, row.get("raasta") or "") for p in st["points"]]
         sid = f"galat{row.get('n')}"
         if len(pts) < 2:
             if not world.get("at"):                  # writing with no maps (needs): the thought still waits for its break
-                self.thoughts[norm(row.get("duniya"))] = sid
+                self.thoughts.setdefault(norm(row.get("duniya")), []).append(sid)
             return
         s["sketch"].append(sk(sid, "steps", thin(pts), "thought", word, hand=True))
         if t:
             s["sketch"].append(sk(sid, "text", [[_clip(pts[0][0] + 4), _clip(pts[0][1] - 8)]], "thought", word, t))
-        self.thoughts[norm(row.get("duniya"))] = sid
+        self.thoughts.setdefault(norm(row.get("duniya")), []).append(sid)
 
     def cloud(self, s: dict, row: dict, world: dict, word: str, dek: str) -> None:
         people = self.people(world) or [{"face": [50, 30]}]
         face = people[len(people) // 2]["face"]
         inside = re.search(r"\(([^)]+)\)", dek)
+        said = inside.group(1) if inside else ""
+        if not said:
+            # "soch ka badal: electron se ADP tak seedha teer" -> "electron → ADP", in the writer's own words: a thought,
+            # not an equation BIE would balance (job cf5: an empty cloud is a gap, Navin, 3 December)
+            after = re.search(r"(?i)soch ka badal\s*:?\s*([^;]+)", dek)
+            ends = FROM_TO.search(after.group(1)) if after else None
+            if ends:
+                said = f"{ends.group(1).strip()} → {ends.group(2).strip()}"
         sid = f"soch{row.get('n')}"
         s["sketch"].append(sk(sid, "cloud", [[_clip(face[0] - 20, 1, 99), 1], [_clip(face[0] + 20, 1, 99), 15],
                                              [face[0], _clip(face[1] - 8, 1, 99)]], "thought", word))
-        if inside:
-            s["sketch"].append(sk(sid, "text", [[face[0], 8]], "thought", word, inside.group(1)))
+        if said:
+            s["sketch"].append(sk(sid, "text", [[face[0], 8]], "thought", word, said))
+        else:
+            self.gaps.append(f"line {row.get('n')}: a thought cloud with nothing in it")
 
     def cross(self, s: dict, row: dict, world: dict, word: str, dek: str) -> None:
         """A ✕ on the thing the dekhna puts it on ("band pankhe par ✕")."""
@@ -932,18 +1285,21 @@ class Writer:
                       None) or next((ps[0] for _, ps in self.places(row, world) if ps), [50, 40])
         s["sketch"].append(sk(f"cross{row.get('n')}", "text", [[_clip(target[0]), _clip(target[1] + 2)]], "red", word, "✕"))
 
-    SPLIT = re.compile(r"[\"“”']([^\"“”']+)[\"“”']\s+do tukdon mein toot\w*:?\s*[\"“”']([^\"“”']+)[\"“”']\s+aur\s+"
-                       r"[\"“”']([^\"“”']+)[\"“”']")
-    FLY = re.compile(r"[\"“”']([^\"“”']+)[\"“”']\s+ude\s+(.+?)\s+par\b")
+    SPLIT = re.compile(r"[\"“”']([^\"“”']+)[\"“”']\s+(?:do tukdon mein|do hisson mein|beech se)\s+toot\w*(?:\s+kar)?:?\s*"
+                       r"[\"“”']([^\"“”']+)[\"“”']\s+aur\s+[\"“”']([^\"“”']+)[\"“”']")
+    FLY = re.compile(r"[\"“”']([^\"“”']+)[\"“”']\s+(?:ude|ud\s*kar|ud\s*ke|ud\s*jaaye)\s+(.+?)\s+par\b")
+    JOIN = re.compile(r"[\"“”']([^\"“”']+)[\"“”']\s+aur\s+[\"“”']([^\"“”']+)[\"“”']\s+jud\s*kar")
 
     def word_life(self, s: dict, row: dict, world: dict, word: str) -> None:
         """Big words on a shot (vyakaran 12, 13): a word shown stays until the next line, which takes it away unless it
         splits it ("CHEMIOSMOTIC" do tukdon mein toote: "CHEMI" aur "OSMOTIC"), flies a part to where its meaning happens
         ("CHEMI" ude CF₁ ke sir par) or joins the parts into a new word (the golden's lines 20-26)."""
         dek = str(row.get("dekhna") or "")
-        split, fly = self.SPLIT.search(dek), self.FLY.search(dek)
+        split, fly, join = self.SPLIT.search(dek), self.FLY.search(dek), self.JOIN.search(dek)
         new = [w for w in s["words"] if w["do"] == "show"]
-        keep = set()
+        keep, left = set(), []
+        words = re.findall(r"[\w⁺₁₀ᵢ'-]+", s["roman"])
+        last = words[-1] if words else word
         if split:
             whole, a, b = split.group(1), split.group(2), split.group(3)
             if whole not in self.on_screen:
@@ -953,13 +1309,34 @@ class Writer:
                                "colour": ""})
             keep |= {whole}
         if fly:
-            part, place = fly.group(1), re.sub(r"\bke\s+", "ka ", fly.group(2))
-            at = (self.find(world, place) or self.find(world, fly.group(2)) or [[50, 30]])[0]
-            s["words"].append({"text": part, "do": "fly", "on": on_word(s["roman"], part) or word, "x": 50, "y": 14,
+            part, place = fly.group(1), fly.group(2)
+            at = (self.find_loose(world, place) or [[50, 30]])[0]
+            shown = [w for w in self.on_screen if isinstance(w, str)]
+            parts_on = [p for w in self.on_screen if isinstance(w, tuple) for p in w]
+            when = on_word(s["roman"], part) or word
+            if part not in shown and part not in parts_on and not (split and part in split.groups()[1:]):
+                holder = next((w for w in shown if part in w.split()), None)
+                if holder:      # a word of a phrase on screen ("CHEMIOSMOTIC HYPOTHESIS"): the phrase parts, the word flies
+                    s["words"].append({"text": holder, "do": "split", "on": when, "x": 50, "y": 14,
+                                       "parts": holder.split(), "to": [], "colour": ""})
+                    keep |= {holder}
+                    left.append(tuple(holder.split()))
+                else:           # a word not yet on screen comes up, then flies ("shabd 'ENERGY' ud kar haath par baithe")
+                    s["words"].append({"text": part, "do": "show", "on": when, "x": 50, "y": 36, "parts": [], "to": [],
+                                       "colour": ""})
+                later = [w for w in words[[x.lower() for x in words].index(when.lower()) + 1:] if len(w) >= 3
+                         and w.lower() != when.lower()] if when.lower() in [x.lower() for x in words] else []
+                when = later[-1] if later else word      # it flies on a later word of the line than the one it came on
+            s["words"].append({"text": part, "do": "fly", "on": when, "x": 50, "y": 14,
                                "parts": [], "to": [_clip(at[0], 8, 92), _clip(at[1], 8, 72)], "colour": ""})
             keep |= {part}
         split_parts = [p for w in self.on_screen if isinstance(w, tuple) for p in w]
-        if new and split_parts and not split:          # a new word while a split's parts are on screen: they join into it
+        if join:            # "'CHEMI' aur 'OSMOTIC' jud kar ek shabd": the parts come together into the whole word
+            a, b = join.group(1), join.group(2)
+            s["words"].append({"text": a + b, "do": "join", "on": on_word(s["roman"], a + b) or word, "x": 50, "y": 14,
+                               "parts": [a, b], "to": [], "colour": ""})
+            self.on_screen = [w for w in self.on_screen if not (isinstance(w, tuple) and a in w)]
+        elif new and split_parts and not split:          # a new word while a split's parts are on screen: they join into it
             for w in new:
                 w.update(do="join", parts=list(split_parts))
         gone = [t for t in self.on_screen if isinstance(t, str) and t not in keep]
@@ -969,7 +1346,7 @@ class Writer:
         if split:
             self.on_screen = [(split.group(2), split.group(3))] + [t for t in on if t != split.group(1)]
         elif fly:
-            self.on_screen = [t for t in self.on_screen if isinstance(t, tuple)] + on
+            self.on_screen = [t for t in self.on_screen if isinstance(t, tuple)] + left + on
         else:
             self.on_screen = on
 

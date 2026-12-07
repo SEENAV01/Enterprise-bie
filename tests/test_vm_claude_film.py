@@ -611,6 +611,18 @@ class FlipNames(unittest.TestCase):
             self.assertEqual(got["lines"], {"S4|0": ["lab-1.png", "lab-2.png"]})   # job cf5: every frame without .png
             self.assertEqual(got["trust"], ["lab-1|lab-2"])
 
+    def test_a_grid_frame_shot_carries_its_grids_prompt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "maps.json").write_text(json.dumps({"worlds": {"Lab": {"picture": "lab-2", "type": "photo", "at": {}}}}))
+            (work / "pictures.json").write_text(json.dumps({"pictures": [{"id": "lab", "grid": True, "prompt": "four frames"}]}))
+            shadow = {"duniya": [{"naam": "Lab", "scale": "lab"}], "vastu_kosh": [],
+                      "lines": [{"n": 1, "kaam": ["kahani"], "shape": "kram", "duniya": "Lab", "cheezein": [], "kriya": "dikhna",
+                                 "shabd": "", "raasta": "", "badlaav": "", "dekhna": ""}]}
+            vm_claude_film.code_form(work, shadow, {"teacher_lines": [{"roman": "Ek prayogshala thi."}]})
+            film = json.loads((work / "film.json").read_text(encoding="utf-8"))
+            self.assertEqual(film["shots"][0]["visual"]["image_prompt"], "four frames")   # job cf5: not code's own prompt
+
 
 class CodeForm(ChhayaRuns, unittest.TestCase):
     """Padav 4 (7 December 2026): with form "code" BIE's code writes the film form from the chhaya and the maker's maps
@@ -715,6 +727,8 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             first = seen["form"]["shots"][0]["sentences"][0]
             self.assertEqual(first["moves"][0]["points"], [[20.0, 30.0], [80.0, 80.0]])   # upar → neeche on the map
             self.assertEqual(seen["report"]["missing_voices"], 0)
+            prompts = {sh["place"]: sh["visual"]["image_prompt"] for sh in seen["form"]["shots"] if not sh["visual"]["same_as"]}
+            self.assertEqual(prompts, {"Baandh": "x" * 50, "Membrane": "y" * 50})   # the prompts the pictures were drawn from
             self.assertIn("code: form", summary["times"])
             self.assertEqual(summary["form"]["by"], "code")
             self.assertIn("BIE's code wrote film.json", tasks[-1])          # the review is told what not to fight

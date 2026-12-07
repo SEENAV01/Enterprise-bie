@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -584,6 +585,16 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
              for x in question.get("teacher_lines") or []]
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""))
+    drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+    prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in drawn.get("pictures") or []}
+    worlds = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}
+    for shot in film["shots"]:
+        # the shot's prompt is the one its picture was drawn from (a grid's frame "lab-2" from the grid "lab"), so BIE's
+        # prompt checks read what is on the screen (job cf5: code's own chhaya prompt was checked, not the drawn one)
+        picture = str((worlds.get(chhaya_film.norm(shot["place"])) or {}).get("picture") or "")
+        said = prompts.get(picture) or prompts.get(re.sub(r"-\d+$", "", picture))
+        if said:
+            shot["visual"]["image_prompt"] = said
     (work / "film.json").write_text(json.dumps(film, ensure_ascii=False, indent=1), encoding="utf-8")
     placed = {}
     for shot in film["shots"]:

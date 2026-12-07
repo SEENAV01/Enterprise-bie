@@ -158,5 +158,162 @@ class TheParts(unittest.TestCase):
         self.assertEqual(film["shots"][0]["sentences"][0]["moves"], [])
 
 
+def written(rows, worlds, vastu=(), texts=None):
+    """A small chhaya through ``write``: its rows (n, duniya, kaam, kriya, cheezein, raasta, badlaav, dekhna), the maps of
+    its worlds and its vastu-kosh; returns the sentences in order and the report."""
+    names = []
+    for r in rows:
+        if r["duniya"] not in names:
+            names.append(r["duniya"])
+    full = [dict({"kaam": ["samjhaana"], "shape": "kram", "kriya": "dikhna", "shabd": "", "raasta": "", "badlaav": "",
+                  "dekhna": "", "cheezein": []}, **r) for r in rows]
+    chhaya = {"duniya": [{"naam": d, "scale": "anu"} for d in names], "vastu_kosh": list(vastu), "lines": full}
+    lines = [{"roman": (texts or {}).get(r["n"], r.get("says", "Dekho yeh hota hai."))} for r in full]
+    film, report = chhaya_film.write(chhaya, {"worlds": worlds}, lines)
+    return [s for sh in film["shots"] for s in sh["sentences"]], report
+
+
+class TheCfFiveChhaya(unittest.TestCase):
+    """What job cf5's own VM maker found when it read code's form of another chhaya (ch4's tags of 11.6.3a, 7 December
+    2026): science faults and readings the golden chhaya could not show, each now a rule of code."""
+    Z = {"at": {"paani": [8, 73], "PS II": [17, 62], "kadi": [[23, 17], [31, 32], [40, 46]], "PS I": [52, 64],
+                "P700": [52, 58], "NADP⁺": [85, 20], "NADPH": [88, 36], "ATP": [70, 72], "ADP": [86, 69]}}
+
+    def test_light_falls_on_the_photosystems_and_the_electron_runs_the_roads(self):
+        s, _ = written([{"n": 1, "duniya": "Z", "kriya": "aana-jaana", "cheezein": ["Roshni", "Electron", "ATP"],
+                         "raasta": "seedha: paani → PS II → kadi → PS I → NADP⁺; gol: PS I → kadi → P700",
+                         "dekhna": "roshni pade, ek electron seedhe raaste par aur ek gol raaste par tez chale"}], {"Z": self.Z})
+        self.assertEqual([m["what"] for m in s[0]["moves"]], ["light", "light", "e-", "e-"])
+        self.assertEqual(s[0]["moves"][0]["points"][-1], [17.0, 59.0])            # onto PS II, from above
+        self.assertEqual(s[0]["moves"][2]["points"][0], [8.0, 73.0])              # the stretch's label is no place
+
+    def test_two_things_made_in_one_line_are_one_meeting_and_one_coming_up(self):
+        s, _ = written([{"n": 1, "duniya": "Z", "kriya": "judna", "cheezein": ["ATP", "NADP⁺", "NADPH"],
+                         "badlaav": "seedhe raaste ke aakhir mein ATP bana, NADP⁺ judkar NADPH bana"}], {"Z": self.Z})
+        self.assertEqual([([i["what"] for i in r["inputs"]], [o["what"] for o in r["outputs"]]) for r in s[0]["reacts"]],
+                         [(["NADP+"], ["NADPH"])])                                # never ATP + NADP⁺ → NADPH
+        self.assertEqual([m["what"] for m in s[0]["moves"]], ["ATP"])
+
+    def test_the_mover_is_what_goes_not_where_it_goes_or_comes_from(self):
+        seedhi = {"at": {"Electron": [11, 18], "kadi ka ooncha sira": [11, 30], "kadi ka neecha sira": [65, 68], "ADP": [83, 75]}}
+        s, _ = written([{"n": 1, "duniya": "S", "kriya": "aana-jaana", "cheezein": ["Electron", "ADP"],
+                         "raasta": "kadi ka ooncha sira → kadi ka neecha sira → ADP (soch mein)",
+                         "dekhna": "electron seedhi par neeche utre aur uski chamak seedhe ADP mein jaaye"}], {"S": seedhi})
+        self.assertEqual(s[0]["moves"][0]["what"], "e-")
+        atom = {"at": {"Hydrogen atom": [37, 51], "H⁺": [37, 51], "Electron": [45, 41]}}
+        s, report = written([{"n": 1, "duniya": "H", "kriya": "aana-jaana", "cheezein": ["Hydrogen atom", "Electron", "H⁺"],
+                              "raasta": "electron ka badal → bahar",
+                              "dekhna": "hydrogen atom se neela electron nikal kar bahar chala jaaye"}], {"H": atom})
+        move = s[0]["moves"][0]
+        self.assertEqual(move["what"], "e-")
+        self.assertGreater(move["points"][-1][0], 60)                            # "bahar": out, away from the atom
+        self.assertLess(move["points"][-1][1], 20)
+        self.assertEqual(report["gaps"], [])
+
+    def test_h_plus_crosses_a_membrane_only_through_its_channel(self):
+        m = {"at": {"neeche ki taraf": [57, 78], "membrane": [40, 58], "upar ki taraf": [74, 38], "ATP synthase": [64, 47],
+                    "H⁺": [40, 74]}}
+        s, _ = written([{"n": 1, "duniya": "M", "kriya": "aana-jaana", "cheezein": ["H⁺"],
+                         "raasta": "neeche ki taraf → membrane → upar ki taraf", "dekhna": "ek H⁺ membrane ke aar-paar jaaye"}],
+                       {"M": m})
+        self.assertEqual(s[0]["moves"][0]["points"], [[57.0, 78.0], [64.0, 47.0], [74.0, 38.0]])
+
+    def test_a_thought_arrow_breaks_with_the_wrong_idea(self):
+        seedhi = {"at": {"Electron": [11, 18], "ADP": [83, 75]}}
+        s, _ = written([{"n": 1, "duniya": "S", "kaam": ["ishaara"], "cheezein": ["Electron", "ADP"],
+                         "dekhna": "electron se ADP tak halka 'soch' wala teer ubhre, us par nishaan 'purani galatfahmi'"},
+                        {"n": 2, "duniya": "S", "kaam": ["galatfahmi"], "kriya": "tootna", "cheezein": ["Electron", "ADP"],
+                         "badlaav": "electron se ADP wala teer toota", "dekhna": "teer 'nahi' par laal ✕ se toote"}],
+                       {"S": seedhi}, texts={1: "Pehle ek purani galatfahmi todni padegi.", 2: "Par aisa nahi hai."})
+        arrow = [x for x in s[0]["sketch"] if x["kind"] == "arrow"][0]
+        self.assertEqual((arrow["points"], arrow["style"]), ([[11.0, 18.0], [83.0, 75.0]], "thought"))
+        self.assertIn("purani galatfahmi", [x["text"] for x in s[0]["sketch"]])
+        self.assertIn({"id": "teer1", "how": "shatter", "on": s[1]["unsketch"][0]["on"]}, s[1]["unsketch"])
+
+    def test_questions_in_small_letters_branch_from_the_thing(self):
+        s, report = written([{"n": 1, "duniya": "Z", "kaam": ["ishaara"], "cheezein": ["ATP"],
+                              "dekhna": "ATP ke nishaan se khaali jagah ki taraf teer, do shaakhein: 'kahan?' aur 'kaise?'"}],
+                            {"Z": self.Z})
+        self.assertEqual([x["text"] for x in s[0]["sketch"] if x["kind"] == "text"], ["kahan?", "kaise?"])
+        self.assertEqual(s[0]["board"]["add"], ["kahan?", "kaise?"])
+        self.assertEqual(report["gaps"], [])
+
+    def test_a_reverse_arrow_follows_the_lines_own_raasta(self):
+        room = {"at": {"zyada": [18, 44], "kam": [64, 22], "baayein kona": [12, 60], "daayein kona": [90, 22]}}
+        vastu = [{"naam": "Khushboo", "asli_shakal": "dhuaan jaisi halki lehrein aur chhote kan", "rang": "halka baingani-safed",
+                  "hilte_hisse": "kone se poore kamre mein failti"}]
+        s, report = written([{"n": 1, "duniya": "R", "kaam": ["sawaal"], "kriya": "aana-jaana", "cheezein": ["Khushboo"],
+                              "raasta": "daayein kona → baayein kona (koshish, phir wapas)",
+                              "dekhna": "daayein ke virale kan ulti disha mein ghane kone ki taraf badhein aur wapas laut aayein; "
+                                        "ulte teer par '?'"}], {"R": room}, vastu)
+        move = s[0]["moves"][0]
+        self.assertEqual((move["what"], move["colour"], move["count"]), ("dot", "purple", 3))   # grains, not a cut part
+        self.assertEqual(move["points"][0], move["points"][-1])                                    # it comes back
+        self.assertGreater(move["points"][1][0], 12)                                               # and never got there
+        arrow = [x for x in s[0]["sketch"] if x["kind"] == "arrow"][0]
+        self.assertEqual(arrow["points"][0], [90.0, 22.0])                                         # from less to more
+        self.assertEqual(report["gaps"], [])
+        need = chhaya_film.needs({"duniya": [{"naam": "R"}], "vastu_kosh": vastu,
+                                  "lines": [dict(r, kaam=["sawaal"], shape="kram", shabd="") for r in
+                                            [{"n": 1, "duniya": "R", "kriya": "aana-jaana", "cheezein": ["Khushboo"],
+                                              "raasta": "daayein kona → baayein kona (koshish, phir wapas)", "badlaav": "",
+                                              "dekhna": "virale kan badhein"}]]}, [{"roman": "x"}])
+        want = need.get("worlds", need)["R"]
+        self.assertEqual(want["parts"], [])
+        self.assertTrue({"daayein kona", "baayein kona"} <= set(want["names"]))
+
+    def test_a_thing_vanishes_on_its_word(self):
+        lab = {"at": {"Beech wala molecule": [51, 20]}, "parts": [{"id": "molecule", "name": "Beech wala molecule",
+                                                                    "box": [42, 8, 58, 31]}]}
+        s, _ = written([{"n": 1, "duniya": "L", "kriya": "mitna", "cheezein": ["Beech wala molecule"],
+                         "badlaav": "beech wala molecule haath aate hi mit gaya"}], {"L": lab})
+        self.assertEqual([(a["part"], a["do"], a["toward"]) for a in s[0]["acts"]], [("molecule", "leave", [50.0, 19.5])])
+        board = {"at": {"Beech wala molecule": [12, 24]}}
+        s, _ = written([{"n": 1, "duniya": "B", "kriya": "mitna", "cheezein": ["Beech wala molecule"],
+                         "badlaav": "blackboard par bana beech wala molecule kat kar mita"}], {"B": board})
+        self.assertEqual([(x["kind"], x["text"]) for x in s[0]["sketch"]], [("text", "✕"), ("blob", "")])
+        self.assertEqual(s[0]["unsketch"][0]["how"], "fade")
+
+    def test_a_cloud_says_the_idea_it_holds(self):
+        lab = {"at": {"Electron": [30, 8], "ADP": [72, 8]}, "people": [{"face": [52, 40], "mouth": [52, 46]}]}
+        s, report = written([{"n": 1, "duniya": "L", "kaam": ["kahani"], "cheezein": ["Electron", "ADP"],
+                              "dekhna": "vaigyanik, unke upar soch ka badal: electron se ADP tak seedha teer"}], {"L": lab})
+        self.assertIn("electron → ADP", [x["text"] for x in s[0]["sketch"]])     # words, not an equation to balance
+        self.assertFalse([x for x in s[0]["sketch"] if x["kind"] == "arrow"])
+
+    def test_words_break_fly_and_join_in_the_writers_own_phrases(self):
+        m = {"at": {"ATP synthase": [64, 47], "membrane": [63, 58], "haath": [72, 59]}}
+        s, report = written([
+            {"n": 1, "duniya": "M", "kaam": ["naya shabd"], "kriya": "tootna",
+             "dekhna": "membrane ke upar bade shabd 'CHEMIOSMOTIC' beech se toot kar 'CHEMI' aur 'OSMOTIC' ban jaayein"},
+            {"n": 2, "duniya": "M", "dekhna": "'CHEMI' ud kar ATP synthase ke sir par baithe"},
+            {"n": 3, "duniya": "M", "dekhna": "'OSMOTIC' ud kar membrane par baithe"},
+            {"n": 4, "duniya": "M", "dekhna": "'CHEMI' aur 'OSMOTIC' jud kar ek shabd"},
+            {"n": 5, "duniya": "M", "dekhna": "shabd 'ENERGY' ud kar haath par baithe"}], {"M": m},
+            texts={1: "Ab chemiosmotic shabd ko todo.", 2: "Chemi yaani chemical kaam.", 3: "Osmotic yaani aar-paar jaana.",
+                   4: "Naam hi bata deta hai.", 5: "Use dhakelne mein zor, yaani energy, lagti hai."})
+        self.assertEqual([(w["text"], w["do"]) for w in s[0]["words"]], [("CHEMIOSMOTIC", "show"), ("CHEMIOSMOTIC", "split")])
+        self.assertEqual([(w["text"], w["do"], w["to"]) for w in s[1]["words"]], [("CHEMI", "fly", [64.0, 47.0])])
+        self.assertEqual([(w["text"], w["do"]) for w in s[2]["words"]], [("OSMOTIC", "fly")])
+        self.assertEqual([(w["text"], w["do"], w["parts"]) for w in s[3]["words"]], [("CHEMIOSMOTIC", "join", ["CHEMI", "OSMOTIC"])])
+        energy = [(w["do"], w["on"]) for w in s[4]["words"] if w["text"] == "ENERGY"]
+        self.assertEqual(energy, [("show", "energy"), ("fly", "hai")])              # comes up, then flies on a later word
+        self.assertEqual(report["gaps"], [])
+
+    def test_a_slope_runs_between_the_named_waters_above_the_subtitles(self):
+        dam = {"at": {"deewaar ke peeche upar ka paani": [22, 40], "neeche ka paani": [74, 86]}}
+        s, _ = written([{"n": 1, "duniya": "D", "kaam": ["naya shabd"],
+                         "dekhna": "upar ke paani se neeche ke paani tak dhalaan jaisi lakeer bane"}], {"D": dam})
+        line = [x for x in s[0]["sketch"] if x["kind"] == "line"][0]
+        self.assertEqual(line["points"], [[22.0, 40.0], [74.0, 80.0]])
+
+    def test_a_magnifier_turning_over_a_thing_does_not_cut_the_thing(self):
+        need = chhaya_film.needs({"duniya": [{"naam": "C"}], "vastu_kosh": [],
+                                  "lines": [{"n": 1, "kaam": ["ishaara"], "shape": "kram", "duniya": "C", "kriya": "dhoondhna",
+                                             "shabd": "", "raasta": "", "badlaav": "", "cheezein": ["Thylakoid membrane"],
+                                             "dekhna": "magnifier uski membranes par ghoome, '?' khula rahe"}]}, [{"roman": "x"}])
+        self.assertEqual(need.get("worlds", need)["C"]["parts"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
