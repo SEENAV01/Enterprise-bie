@@ -111,9 +111,24 @@ a molecule is no place a molecule came from (the inset had said "ADP paani se"),
 and NADP⁺ come "stroma se"; what is made stays above the subtitle; a meeting whose product the line never says goes
 slowly so the product comes late; a year's mark is a card with a spoken name ("Peter Mitchell · 1961"); bharna-khaali
 with a raasta sends what fills along it (no water had gone up the pump's pipe). The readback (`sawaal.compare`) reads a
-flow given once as running on under the shot's next lines. The golden chhaya: 0 planned-film problems, 48/48. Next: cf5
-resumed again from its first run's steps (same pictures and maps as cf5r), so only the code differs, and the review's
-turns and minutes are set beside cf5r's.
+flow given once as running on under the shot's next lines. The golden chhaya: 0 planned-film problems, 48/48.
+
+**cf5s, cf5 resumed again (PR #332 merged, `6cda7f78`; same pictures and maps as cf5r, only the code differs):** the
+review took 28.7 minutes (cf5r 32.2) but 247 turns (cf5r 204), 32.4 M tokens in (30.0 M) and 141 k out (208 k): the
+code's fixes changed what the reviewer fixed, not how much it worked. It still went line by line through 48 lines
+and found new causes (a kit molecule starting on its painted copy, ✕ and ✓ drawn small and white, a flip-book of the
+atom's states plus a kit electron, bubble voices not matching the faces, smoke before the incense was lit, words on
+heads and proteins). Its second look reported 44 still lines and 0 % motion from line 1 while its MP4 moved (14
+lines still ≥ 3.5 s by the same tool as the golden's 12 and cf5r's 17): the look failed, not the film, and its 80
+listed problems are mostly that. Changed (branch `film-speed`): the run looks again once when a look's page did not
+move (`frozen`), and if it froze twice it does not count the still-screen checks; in-between frames already drawn for
+an unchanged pair are reused (cf5s drew all its pairs twice, 8.5 + 8.2 minutes); `chhaya_film`: ✕ and ✓ are BIE's
+icons (red x, green check); a line whose flip-book plays its shot's states carries no kit move; no smoke before the line
+that lights its source; and three fields of the map, asked of the place step: `painted` (molecules the picture paints:
+a meeting's inputs then fly in from a clear place, never off the painted copy), `clear` (empty places, the first
+choice for a big word when the middle is taken) and a face's `voice` (a bubble speaks in it). The golden chhaya: 0
+planned-film problems, 48/48. Next: cf5 resumed from its first run with the place step redone (so the maps carry the
+new fields), the review's turns and minutes set beside cf5s's and cf5r's.
 
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 

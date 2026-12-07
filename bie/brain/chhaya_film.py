@@ -283,6 +283,25 @@ def _clip(v: float, lo: float = 4.0, hi: float = 96.0) -> float:
     return round(max(lo, min(hi, v)), 1)
 
 
+def voice_of(person: dict, k: int, turns: tuple = ("man", "woman", "man2", "woman2")) -> str:
+    """A bubble's voice: the one the map gives the face under it ("voice": "woman"), else the next in turn (job cf5s's
+    review: "Nahi!" from the woman in a man's voice, L17 and L19)."""
+    said = str((person or {}).get("voice") or "")
+    return said if said in ("man", "woman", "man2", "woman2") else turns[k % len(turns)]
+
+
+def marks(s: dict) -> None:
+    """✕ and ✓ drawn as BIE's icons (a red x, a green check) where a line judges a thing: as text they rendered small and
+    white (job cf5s's review: lines 5, 10, 13, 18, 21, 32, 36)."""
+    for x in s["sketch"]:
+        if x["kind"] == "text" and x.get("text") in ("✕", "✓"):
+            judged = x.pop("text")
+            x.update(kind="icon", icon="x" if judged == "✕" else "check", style="red" if judged == "✕" else "gold",
+                     size=6 if judged == "✕" else 5, text="")
+            if judged == "✓":
+                x["colour"] = "green"
+
+
 def sk(sid: str, kind: str, points: list, style: str = "ink", on: str = "", text: str = "", hand: bool = False) -> dict:
     """One sketch with only the keys it uses (a sketch's size, colour and icon are left to the player)."""
     out = {"id": sid, "kind": kind, "points": [[round(p[0], 1), round(p[1], 1)] for p in points], "text": text,
@@ -311,13 +330,18 @@ class Writer:
     PART_DOES = (("ghoom", "spin"), ("kas", "squeeze"), ("khul", "open"), ("band ho", "tight"), ("pakad", "grab"),
                  ("chhod", "leave"))
 
-    def __init__(self, chhaya: dict, maps: dict, lines: list, flips: dict = None):
+    def __init__(self, chhaya: dict, maps: dict, lines: list, flips: dict = None, states: dict = None):
         self.chhaya, self.lines = chhaya, lines
         # shots that play a flip-book: every frame paints the parts in, so a cut part that moves leaves its painted twin
         # behind (job cf5r's review: the lab's molecule, Jagendorf's tube); there things go as marks or kit drops
         flips = flips or {}
         flips = flips.get("lines") if isinstance(flips.get("lines"), dict) else flips     # flips.json: {"lines": {...}}
         self.flipped = {str(k).split("|")[0] for k, v in flips.items() if v and isinstance(v, list)}
+        # a line whose flip-book plays its shot's process states (cloud → electron going → proton alone) shows the
+        # change itself: a kit move of it on top doubles it (job cf5s's review: two electrons left one hydrogen, L27)
+        states = {str(k): {str(x).rsplit(".", 1)[0] for x in v} for k, v in (states or {}).items() if isinstance(v, list)}
+        self.process_lines = {str(k) for k, v in flips.items() if isinstance(v, list) and len(v) >= 2 and
+                              {str(x).rsplit(".", 1)[0] for x in v} <= states.get(str(k).split("|")[0], set())}
         self.shot_id = ""
         self.worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
         self.duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
@@ -442,6 +466,9 @@ class Writer:
             self.shot_id = sid
             for row in run["rows"]:
                 shot["sentences"].append(self.sentence(row, w, d))
+            for k, x in enumerate(shot["sentences"]):
+                if f"{sid}|{k}" in self.process_lines and any(not m["loop"] for m in x["moves"]):
+                    x["moves"] = [m for m in x["moves"] if m["loop"]]
             if sid in self.flipped:
                 for k, x in enumerate(shot["sentences"]):
                     still = [a for a in x["acts"] if a.get("do") == "glow"]
@@ -582,6 +609,7 @@ class Writer:
             s["moves"] = [m for m in s["moves"] if not (m.get("loop") and m["what"] in own)]
         self.shot_pins += s["pins"]
         self.clear_words(s, world)
+        marks(s)
         s["zoom"] = self.camera(s, row, world, kaam)
         return s
 
@@ -822,8 +850,15 @@ class Writer:
         """One meeting: the inputs come from where they are (or near the site) and make the product at its site."""
         site = self.site(row, world, made)
         ins = []
+        painted = {norm(x) for x in world.get("painted") or []}
+        clear = [p for p in (world.get("clear") or []) if isinstance(p, list) and len(p) == 2]
         for k, name in enumerate(inputs):
-            from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
+            if norm(name) in painted or actor(name) in {actor(x) for x in painted}:
+                # the picture paints it: it flies in from empty space, never off its painted copy, which would stay
+                # behind as a second one (job cf5s's review: kit ADP over the painted ADP, two Pᵢ beside the painted one)
+                from_at = clear[k % len(clear)] if clear else [site[0] - 14 + 14 * k, max(6.0, site[1] - 24)]
+            else:
+                from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
             from_at = [_clip(from_at[0]), _clip(from_at[1])]
             ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at, actor(name)), "road": []})
         if not ins:
@@ -927,9 +962,11 @@ class Writer:
         """failna: smoke at the source and a haze through the space it fills (the room's air box)."""
         self.need("air")
         boxes = world.get("boxes") or {}
+        said = str((self.duniya.get(norm(row.get("duniya"))) or {}).get("peeche_chalti") or "")
+        lit = self.flow_begun(row, said)     # "agarbatti jalne ke baad": no smoke before the line that lights it
         for name, kind in (("dhuan", "smoke"), ("poora kamra", "haze")):
             b = boxes.get(name)
-            if b:
+            if b and (lit or kind != "smoke"):
                 s["effects"].append({"type": kind, "x0": b[0], "x1": b[2], "y0": b[3], "y1": b[1]})
         src = next((ps for _, ps in self.places(row, world) if ps), [])
         if not s["effects"] and src:
@@ -1109,7 +1146,7 @@ class Writer:
                 s["sketch"].append(sk(f"bol{n}-{k}", "bubble", [list(mouth), self.bubble_at(mouth, world, s, t)],
                                       "ink", "", t))
                 if "aawaaz" in dek.lower():
-                    s["voices"].append({"text": t, "who": ("man", "woman", "man2", "woman2")[len(s["voices"]) % 4], "on": ""})
+                    s["voices"].append({"text": t, "who": voice_of(who, len(s["voices"])), "on": ""})
             elif kind == "teer":
                 self.teer(s, row, world, word, t, dek)
             elif t.startswith(("✓", "✕")):
@@ -1247,7 +1284,7 @@ class Writer:
             m = who["mouth"]
             s["sketch"].append(sk(f"bol{row.get('n')}-{k}", "bubble", [list(m), self.bubble_at(m, world, s, line)],
                                   "ink", "", line))
-            s["voices"].append({"text": line, "who": ("man", "woman2", "man2", "woman")[k % 4], "on": ""})
+            s["voices"].append({"text": line, "who": voice_of(who, k, ("man", "woman2", "man2", "woman")), "on": ""})
 
     def bubble_at(self, mouth: list, world: dict, s: dict, text: str) -> list:
         """Where a speech bubble's body goes: the player reads a bubble as [mouth, body] (the golden: [[77, 38], [85, 9]]),
@@ -1484,6 +1521,15 @@ class Writer:
 
             def hits(y):
                 return any(abs(x - w["x"]) < half + 4 and abs(yy - y) < 13 for x, yy in taken)
+            spots_free = [p for p in ((world or {}).get("clear") or []) if isinstance(p, list) and len(p) == 2]
+            if spots_free and w["do"] == "show" and hits(w["y"]):
+                # the map's empty places first (job cf5s's review: CHEMIOSMOTIC over CF₁, HYPOTHESIS over a head)
+                for p in spots_free:
+                    w0 = dict(w)
+                    w["x"], w["y"] = _clip(p[0], half + 2, 98 - half), _clip(p[1], 5, 80)
+                    if not hits(w["y"]):
+                        break
+                    w.update(x=w0["x"], y=w0["y"])
             if hits(w["y"]):
                 w["y"] = next((y for y in (14, 36, 60) if not hits(y)), w["y"])
         spots = getattr(self, "word_xy", {})
@@ -1545,10 +1591,11 @@ class Writer:
         return z
 
 
-def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None) -> tuple:
+def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,
+          states: dict = None) -> tuple:
     """The film form for a chhaya on its maps (and the flip-books placed on its pictures, ``"S7|0": [frames]``), and a
     report: the gaps code could not fill, per line."""
-    w = Writer(chhaya, maps, lines, flips)
+    w = Writer(chhaya, maps, lines, flips, states)
     shots = w.shots()
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "

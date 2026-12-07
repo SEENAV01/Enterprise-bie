@@ -272,7 +272,7 @@ class TheCfFiveChhaya(unittest.TestCase):
         board = {"at": {"Beech wala molecule": [12, 24]}}
         s, _ = written([{"n": 1, "duniya": "B", "kriya": "mitna", "cheezein": ["Beech wala molecule"],
                          "badlaav": "blackboard par bana beech wala molecule kat kar mita"}], {"B": board})
-        self.assertEqual([(x["kind"], x["text"]) for x in s[0]["sketch"]], [("text", "✕"), ("blob", "")])
+        self.assertEqual([(x["kind"], x.get("icon")) for x in s[0]["sketch"]], [("icon", "x"), ("blob", None)])
         self.assertEqual(s[0]["unsketch"][0]["how"], "fade")
 
     def test_a_cloud_says_the_idea_it_holds(self):
@@ -384,7 +384,7 @@ class TheCfFiveReview(unittest.TestCase):
                              {"n": 2, "duniya": "L", "kriya": "aana-jaana", "cheezein": ["Test tube"],
                               "raasta": "test tube → kam khatta ghol", "dekhna": "test tube kam khatte ghol mein jaaye"}],
                             {"L": lab}, vastu, flips={"lines": {"S1|0": ["lab-1", "lab-2"]}, "trust": []})
-        self.assertEqual((s[0]["acts"], [x["text"] for x in s[0]["sketch"]]), ([], ["✕"]))      # crossed, not left
+        self.assertEqual((s[0]["acts"], [x.get("icon") for x in s[0]["sketch"]]), ([], ["x"]))  # crossed, not left
         self.assertEqual((s[1]["acts"], [(m["what"], m["colour"]) for m in s[1]["moves"]]), ([], [("drop", "green")]))
 
     def test_a_molecule_is_no_place_a_molecule_came_from(self):
@@ -422,12 +422,66 @@ class TheCfFiveReview(unittest.TestCase):
                        texts={1: "Chemi yaani chemical kaam."})
         self.assertEqual([x["points"] for x in s[0]["sketch"] if x["text"] == "CHEMI"], [[[64.0, 26.0]]])   # on CF₁'s head
 
+    def test_judging_marks_are_icons_red_x_and_green_check(self):
+        lab = {"at": {"ADP": [80, 40], "ATP": [70, 30]}}
+        s, _ = written([{"n": 1, "duniya": "L", "cheezein": ["ADP", "ATP"], "dekhna": "ADP par ✕, ATP ke paas ✓"}],
+                       {"L": lab}, texts={1: "ADP nahi, ATP sahi."})
+        got = sorted((x["icon"], x["style"], x.get("colour", "")) for x in s[0]["sketch"] if x["kind"] == "icon")
+        self.assertEqual(got, [("check", "gold", "green"), ("x", "red", "")])
+        self.assertFalse([x for x in s[0]["sketch"] if x.get("text") in ("✕", "✓")])
+
     def test_what_fills_goes_its_road(self):
         dam = {"at": {"neeche ka paani": [80, 76], "pump": [88, 60], "upar ka paani": [20, 40]}}
         s, _ = written([{"n": 1, "duniya": "D", "kriya": "bharna-khaali", "cheezein": ["Baandh ka paani"],
                          "raasta": "neeche ka paani → pump → upar ka paani", "badlaav": "upar ka paani badha",
                          "dekhna": "pump chale, paani neeche se pipe mein upar chadh kar bhare"}], {"D": dam})
         self.assertEqual([m["what"] for m in s[0]["moves"]], ["water"])
+
+
+class TheCfFiveSReview(unittest.TestCase):
+    """What job cf5s's reviewer still fixed by hand (247 turns, 28.7 minutes), each now code or a field of the map."""
+
+    def test_a_painted_input_flies_in_from_a_clear_place_not_off_its_painted_copy(self):
+        z = {"at": {"ADP": [80, 70], "Pᵢ": [86, 74], "CF₁ ka sir": [70, 40]}, "painted": ["ADP", "Pᵢ"],
+             "clear": [[60, 20], [92, 30]]}
+        s, _ = written([{"n": 1, "duniya": "Z", "kriya": "judna", "cheezein": ["ADP", "Pᵢ", "ATP"],
+                         "badlaav": "sirf ATP bana"}], {"Z": z})
+        self.assertEqual([i["from"] for i in s[0]["reacts"][0]["inputs"]], [[60.0, 20.0], [92.0, 30.0]])
+
+    def test_a_bubble_speaks_in_the_voice_the_map_gives_its_face(self):
+        hall = {"at": {"log": [50, 60]}, "people": [{"face": [30, 30], "mouth": [30, 36], "voice": "woman"}]}
+        s, _ = written([{"n": 1, "duniya": "H", "kaam": ["kahani"], "cheezein": ["log"],
+                         "dekhna": "hall mein ek aurat bole 'Nahi!' (aawaaz ke saath)"}], {"H": hall},
+                       texts={1: "Kuch logon ne kaha nahi."})
+        self.assertEqual([v["who"] for v in s[0]["voices"]], ["woman"])
+
+    def test_a_big_word_takes_the_maps_clear_place_when_the_middle_is_taken(self):
+        m = {"at": {"ATP synthase": [50, 40]}, "clear": [[28, 22]]}
+        s, _ = written([{"n": 1, "duniya": "M", "kaam": ["naya shabd"], "cheezein": ["ATP synthase"],
+                         "dekhna": "ATP synthase par label 'ATP synthase'; bade shabd 'CHEMIOSMOTIC'"}], {"M": m},
+                       texts={1: "Yeh ATP synthase hai, aur yeh hai chemiosmotic."})
+        word = [w for w in s[0]["words"] if w["text"] == "CHEMIOSMOTIC"][0]
+        self.assertEqual((word["x"], word["y"]), (28, 22))
+
+    def test_a_flip_book_of_the_shots_states_carries_the_change_alone(self):
+        atom = {"at": {"Hydrogen atom": [37, 51], "Electron": [45, 41]}}
+        rows = [{"n": 1, "duniya": "H", "kriya": "aana-jaana", "cheezein": ["Hydrogen atom", "Electron"],
+                 "raasta": "Electron → bahar", "dekhna": "electron nikal kar bahar jaaye"}]
+        s, _ = written(rows, {"H": atom}, flips={"lines": {"S1|0": ["hatom-1.png", "hatom-2.png"]}})
+        self.assertEqual([m["what"] for m in s[0]["moves"]], ["e-"])   # story frames (only heads move): the move stays
+        film, _ = chhaya_film.write({"duniya": [{"naam": "H", "scale": "anu"}], "vastu_kosh": [],
+                                     "lines": [dict({"kaam": [], "shape": "kram", "shabd": "", "badlaav": ""}, **rows[0])]},
+                                    {"worlds": {"H": atom}}, [{"roman": "Electron bahar chala jaata hai."}],
+                                    flips={"lines": {"S1|0": ["hatom-1.png", "hatom-2.png"]}},
+                                    states={"S1": ["hatom-1", "hatom-2"]})
+        self.assertEqual(film["shots"][0]["sentences"][0]["moves"], [])          # frames of its states: no kit copy
+
+    def test_no_smoke_before_the_line_that_lights_it(self):
+        room = {"at": {"agarbatti": [16, 52]}, "boxes": {"dhuan": [12, 20, 20, 50], "poora kamra": [10, 10, 90, 80]}}
+        rows = [{"n": 1, "duniya": "K", "kriya": "failna", "cheezein": ["Khushboo"], "dekhna": "khushboo faile"},
+                {"n": 2, "duniya": "K", "kriya": "failna", "cheezein": ["Khushboo"], "dekhna": "agarbatti jale, khushboo faile"}]
+        s, _ = written(rows, {"K": room}, duniya={"K": {"peeche_chalti": "agarbatti jalne ke baad khushboo failti rehti"}})
+        self.assertEqual([[e["type"] for e in x["effects"]] for x in s], [["haze"], ["smoke", "haze"]])
 
 
 if __name__ == "__main__":
