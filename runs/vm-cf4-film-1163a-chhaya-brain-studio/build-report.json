@@ -1,0 +1,60 @@
+{
+ "page": "/var/lib/bie/runs/cf4-film-1163a-chhaya/work/built/film.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 3,
+  "cut": 3,
+  "problems": []
+ },
+ "side_voices": 5,
+ "flip_books": 10,
+ "jumps": {
+  "purani-lab-2|purani-lab-3": {
+   "jump": 5.77,
+   "face": 9.9,
+   "how": "film"
+  },
+  "purani-lab-3|purani-lab-4": {
+   "jump": 8.01,
+   "face": 11.2,
+   "how": "cut"
+  },
+  "mitchell-kamra-1|mitchell-kamra-2": {
+   "jump": 4.16,
+   "face": 30.6,
+   "how": "cut"
+  },
+  "shak-hall-1|shak-hall-2": {
+   "jump": 4.54,
+   "face": 20.3,
+   "how": "film"
+  },
+  "shak-hall-2|shak-hall-4": {
+   "jump": 6.27,
+   "face": 29.9,
+   "how": "cut"
+  },
+  "nobel-1|nobel-2": {
+   "jump": 3.2,
+   "face": 28.4,
+   "how": "cut"
+  },
+  "nobel-2|nobel-3": {
+   "jump": 3.89,
+   "face": 23.5,
+   "how": "film"
+  }
+ },
+ "cuts": [
+  "mitchell-kamra-1|mitchell-kamra-2",
+  "nobel-1|nobel-2",
+  "purani-lab-3|purani-lab-4",
+  "shak-hall-2|shak-hall-4"
+ ],
+ "minutes": 4.4,
+ "page_mb": 6.6
+}
