@@ -1,0 +1,609 @@
+{
+ "schema": "bie.imtihaan/1",
+ "run": "cf5t",
+ "heading": "11.6.3a",
+ "source": "the reviewer's review.md of job cf5t (form by code), 7 December 2026",
+ "questions": [
+  {
+   "id": "cf5t-L3",
+   "line": 3,
+   "kism": "map",
+   "why": "ATP rose out of PS I's top (59, 44). Now at (70, 44), in the clear space right of PS I. maps.json: ATP (70, 44)",
+   "checks": []
+  },
+  {
+   "id": "cf5t-L4",
+   "line": 4,
+   "kism": "niyam",
+   "why": "ATP made at (70, 44) and stays (leave 0), so L5 and L6 have an ATP to point at; before, L6's ATP pin ringed empty space",
+   "checks": [
+    {
+     "kind": "kept",
+     "thing": "ATP"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L5",
+   "line": 5,
+   "kism": "niyam",
+   "why": "✕ on the half-hidden ADP at the end of the line. Now the claim is drawn: a red line from P700's side to ADP, crossed in the middle",
+   "checks": [
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": [
+      "at:P700",
+      "at:ADP"
+     ],
+     "within": 6,
+     "not_on": [
+      "at:ADP"
+     ],
+     "away": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L6",
+   "line": 6,
+   "kism": "naksha",
+   "why": "the branching arrow pointed left onto PC/PS I (as if PC were the answer); redrawn from the ATP into the empty right side: kahan? and kaise? clear of NADP⁺ and ADP",
+   "checks": [
+    {
+     "kind": "path_clear",
+     "what": [
+      "arrow"
+     ],
+     "only": [
+      "kadi",
+      "PS I",
+      "PS II",
+      "P700"
+     ],
+     "away": 5
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "text"
+     ],
+     "of": [
+      "at:NADP⁺@5",
+      "at:ADP@5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L7",
+   "line": 7,
+   "kism": "niyam",
+   "why": "the screen stood still 9 s. Added a gold ring round the empty third place and a sparkle; the kit Pᵢ is bigger (size 2)",
+   "checks": [
+    {
+     "kind": "alive",
+     "events": 2
+    },
+    {
+     "kind": "size",
+     "thing": "Pi",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L9",
+   "line": 9,
+   "kism": "niyam",
+   "why": "a second wrong-idea drawing (a big dashed staircase) covered the carriers on top of L8's arrow; removed",
+   "checks": [
+    {
+     "kind": "no_sketch",
+     "sketch": "steps"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L10",
+   "line": 10,
+   "kism": "niyam",
+   "why": "✕ now on the broken arrow, not on ADP",
+   "checks": [
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "sketch:teer8",
+     "within": 6,
+     "not_on": [
+      "at:ADP"
+     ],
+     "away": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L11",
+   "line": 11,
+   "kism": "naksha",
+   "why": "the thought cloud's tail bubbles sat on the faint molecule; the cloud moved to the upper left, its tail to the middle scientist's head",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "cloud"
+     ],
+     "of": [
+      "part:molecule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L12",
+   "line": 12,
+   "kism": "naksha",
+   "why": "the magnifier sat on the middle scientist's face all line",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "lens"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L13",
+   "line": 13,
+   "kism": "niyam",
+   "why": "the magnifier fades on 'mila' as the ✕ lands on the molecule",
+   "checks": [
+    {
+     "kind": "unsketch",
+     "sketch": "lens"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L16",
+   "line": 16,
+   "kism": "niyam",
+   "why": "the arrow from the chalk membrane pointed at an empty patch; 'ATP' now written in chalk at its head",
+   "checks": [
+    {
+     "kind": "on_drawn",
+     "what": [
+      "arrow"
+     ],
+     "within": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L18",
+   "line": 18,
+   "kism": "naksha",
+   "why": "the ✓ came on 'prayogon' on the man's arm, before ATP was made; now beside the instrument on 'sahi'",
+   "checks": [
+    {
+     "kind": "on_word",
+     "sketch": "icon:check",
+     "word": "sahi"
+    },
+    {
+     "kind": "near",
+     "what": [
+      "icon:check"
+     ],
+     "to": "at:ATP",
+     "within": 18
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "icon:check"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L20",
+   "line": 20,
+   "kism": "naksha",
+   "why": "big words up to y 7, above his head; pin removed (its ring sat on his chest)",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "faces"
+     ]
+    },
+    {
+     "kind": "no_pin"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L21",
+   "line": 21,
+   "kism": "naksha",
+   "why": "the flask and ✓ beside 'HYPOTHESIS' on the papers, not on his shoulder",
+   "checks": [
+    {
+     "kind": "near",
+     "what": [
+      "icon:check"
+     ],
+     "to": "text:HYPOTHESIS",
+     "within": 13
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "icon:check"
+     ],
+     "of": [
+      "faces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L22",
+   "line": 22,
+   "kism": "naksha",
+   "why": "CHEMIOSMOTIC shown and split in the clear stroma at the upper left, not over CF₁",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "at:CF₁ ka sir@6",
+      "at:ATP synthase@6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L23",
+   "line": 23,
+   "kism": "naksha",
+   "why": "CHEMI written on the top of CF₁'s head, not under the ADP + Pᵢ meeting",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "text"
+     ],
+     "of": [
+      "at:CF₁ ka sir@4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L24",
+   "line": 24,
+   "kism": "niyam",
+   "why": "a single trip that looks like the background flow: one big H⁺ (size 2) crosses through CF₀ within the line",
+   "checks": [
+    {
+     "kind": "size",
+     "thing": "H+",
+     "min": 2
+    },
+    {
+     "kind": "trip",
+     "thing": "H+"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L25",
+   "line": 25,
+   "kism": "niyam",
+   "why": "one big H⁺ crosses on 'aar-paar', then ATP at the head; CHEMI + OSMOTIC join in the clear stroma, off the ADP's start",
+   "checks": [
+    {
+     "kind": "size",
+     "thing": "H+",
+     "min": 2
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "at:CF₁ ka sir@6",
+      "at:ATP synthase@6",
+      "at:ADP@6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L26",
+   "line": 26,
+   "kism": "niyam",
+   "why": "a sparkle on empty lumen. Now one big H⁺ comes up to the membrane and a ring marks it",
+   "checks": [
+    {
+     "kind": "on_drawn",
+     "what": [
+      "sparkle",
+      "ring"
+     ],
+     "within": 4
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L27",
+   "line": 27,
+   "kism": "niyam",
+   "why": "a ring round the bare proton on 'proton' (the screen stood still 4 s)",
+   "checks": [
+    {
+     "kind": "alive",
+     "events": 1
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L28",
+   "line": 28,
+   "kism": "naksha",
+   "why": "L28's 'H⁺' and 'positive charge' rings pointed at nothing; things are written on the thing instead",
+   "checks": [
+    {
+     "kind": "no_pin"
+    },
+    {
+     "kind": "near",
+     "what": [
+      "text"
+     ],
+     "to": "at:proton (beech)",
+     "within": 14
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L31",
+   "line": 31,
+   "kism": "map",
+   "why": "the incense's lit tip floated left of and above the stick: smoke source moved onto the tip (maps.json 'dhuan' box too)",
+   "checks": []
+  },
+  {
+   "id": "cf5t-L32",
+   "line": 32,
+   "kism": "niyam",
+   "why": "the ✕ landed right above 'zyada → kam', so the screen read 'spreading ✕'; now a wind mark crossed in red on 'nahi'",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "icon",
+     "icon": "wind"
+    },
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "icon:wind|hand",
+     "within": 4
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L33",
+   "line": 33,
+   "kism": "niyam",
+   "why": "a repeat of L30's arrow; now six scent grains drift from the incense corner to the far side",
+   "checks": [
+    {
+     "kind": "new"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L34",
+   "line": 34,
+   "kism": "geometry",
+   "why": "DIFFUSION over 'zyada → kam'; moved up to y 15",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "text"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L35",
+   "line": 35,
+   "kism": "naksha",
+   "why": "'?' next to the middle of the reverse arrow",
+   "checks": [
+    {
+     "kind": "near",
+     "what": [
+      "text"
+     ],
+     "to": "mid:sketch:teer35",
+     "within": 6
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L36",
+   "line": 36,
+   "kism": "niyam",
+   "why": "✕ on the reverse arrow, which fades on 'jaati'",
+   "checks": [
+    {
+     "kind": "mark_on",
+     "what": [
+      "icon:x"
+     ],
+     "on": "sketch:teer35",
+     "within": 5
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L37",
+   "line": 37,
+   "kism": "naksha",
+   "why": "the grains started above her head; now they leave from her hand back to the incense corner",
+   "checks": [
+    {
+     "kind": "move_from",
+     "thing": "dot",
+     "from": "part:haath",
+     "within": 8
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L39",
+   "line": 39,
+   "kism": "niyam",
+   "why": "gold level line on the high water on 'ooncha' (the same two pins again, nothing new)",
+   "checks": [
+    {
+     "kind": "on_word",
+     "word": "ooncha"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L40",
+   "line": 40,
+   "kism": "niyam",
+   "why": "level line on the low water and a measure between the two",
+   "checks": [
+    {
+     "kind": "on_word",
+     "word": "neeche"
+    },
+    {
+     "kind": "alive",
+     "events": 2
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L43",
+   "line": 43,
+   "kism": "niyam",
+   "why": "'zyada' and 'kam' written on the two waters on their words, the slope drawn on 'fark'",
+   "checks": [
+    {
+     "kind": "on_word",
+     "word": "zyada"
+    },
+    {
+     "kind": "on_word",
+     "word": "kam"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L44",
+   "line": 44,
+   "kism": "naksha",
+   "why": "a red line along the ridge, DHALAAN written in the sky beside it",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "line",
+     "word": "dhalaan"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L45",
+   "line": 45,
+   "kism": "geometry",
+   "why": "the crowd of H⁺ ran into the subtitle band; moved up. 'bahut saare H⁺' and 'thode-se' written where they are",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "moves"
+     ],
+     "of": [
+      "band"
+     ]
+    },
+    {
+     "kind": "on_word",
+     "word": "bahut"
+    },
+    {
+     "kind": "on_word",
+     "word": "thode"
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L46",
+   "line": 46,
+   "kism": "samajh",
+   "why": "the slope line crossed the membrane from stroma to lumen (a slope inside the lipid); now a measure from the crowded side to the sparse side, PROTON GRADIENT at the top left",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "measure"
+    },
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "at:CF₁ ka sir@6",
+      "at:ATP synthase@6"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cf5t-L47",
+   "line": 47,
+   "kism": "niyam",
+   "why": "one slow small H⁺ could not be seen; now three rush up to the membrane and stop there",
+   "checks": [
+    {
+     "kind": "size",
+     "thing": "H+",
+     "min": 1.5,
+     "or_count": 3
+    }
+   ]
+  }
+ ]
+}
