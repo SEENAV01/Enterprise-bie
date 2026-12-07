@@ -13,8 +13,9 @@ Questions live in ``bie/brain/imtihaan_sawaal/<run>.json`` (schema ``bie.imtihaa
 
 ``kism`` is what the code needs to answer it: ``niyam`` (a form rule from the chhaya), ``naksha`` (where things are in
 the picture: faces, painted things, clear space), ``geometry`` (the frame alone: the subtitle band, words over words),
-``samajh`` (a science judgement) or ``map`` (the fix was a wrong point in the world map; not scored, since the run keeps
-only the reviewed map). Every coordinate is a percent of the frame, x from the left, y from the top.
+``samajh`` (a science judgement), ``map`` (the fix was a wrong point in the world map; not scored, since the run keeps
+only the reviewed map) or ``takraar`` (a fix that contradicts another run's reviewer on the same line; not scored, and
+counted as the reviewers' own disagreement). Every coordinate is a percent of the frame, x from the left, y from the top.
 """
 from __future__ import annotations
 
@@ -218,6 +219,9 @@ def _elements(film: dict, n: int, what: list[str]) -> list[dict]:
             out += [w for w in s.get("words") or [] if w.get("do") != "gone"]
         elif name == "moves":
             out += [{"kind": "path", "points": m.get("points") or [], "text": m.get("what")} for m in s.get("moves") or []]
+        elif name == "crowd":                                   # a side's crowd: a looping many (count 8 or more)
+            out += [{"kind": "path", "points": m.get("points") or [], "text": m.get("what")} for m in s.get("moves") or []
+                    if m.get("loop") and int(m.get("count") or 1) >= 8]
         elif name == "pins":
             out += list(s.get("pins") or [])
         elif name.startswith("icon:"):
@@ -458,13 +462,13 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
         if not moved:
             return False, f"no single {c['thing']} trip"
-        ok = all(float(m.get("size") or 0) >= float(c["min"]) or int(m.get("count") or 1) >= int(c.get("or_count", 99))
-                 for m in moved)
-        return ok, f"size {moved[0].get('size')}"
+        many = sum(int(m.get("count") or 1) for m in moved) >= int(c.get("or_count", 99))   # several, side by side
+        ok = many or all(float(m.get("size") or 0) >= float(c["min"]) for m in moved)
+        return ok, f"size {moved[0].get('size')}, {len(moved)} trip(s)"
 
-    if kind == "trip":                       # a single trip of the thing, ending within the line (to set)
+    if kind == "trip":                       # the thing goes once (one run), not as a repeating stream like the flow
         moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
-        ok = bool(moved) and all(m.get("to") for m in moved)
+        ok = bool(moved) and all(int(m.get("count") or 1) == 1 for m in moved)
         return ok, "one trip" if ok else "no single trip within the line"
 
     if kind == "new":                        # the line does not only redraw what an earlier line of the shot drew
@@ -491,8 +495,90 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
                and (not c.get("word") or (x.get("on") or "").lower().startswith(c["word"].lower()))]
         return bool(got), f"a {c['sketch']} is drawn" if got else f"no {c.get('icon') or c['sketch']}" + (f" on '{c['word']}'" if c.get("word") else "")
 
+    if kind == "any_of":                     # one of several ways the reviewer's fix may be met
+        notes = [check(film, maps, n, sub) for sub in c.get("checks") or []]
+        ok = any(r[0] for r in notes)
+        return ok, "met" if ok else "; ".join(r[1] for r in notes)
+
     if kind == "no_pin":                     # nothing pinned on this line (things written on the thing instead)
         return not s.get("pins"), "no pin" if not s.get("pins") else f"pin {s['pins'][0].get('label')}"
+
+    if kind == "no_repeat_pin":              # no name pinned again that the line before already pinned
+        prev = rows[n - 2][2] if n > 1 and rows[n - 2][1] is shot else {}
+        old = {p.get("label") for p in prev.get("pins") or []}
+        again = [p.get("label") for p in s.get("pins") or [] if p.get("label") in old and not p.get("card")]
+        return not again, f"pinned again: {again}" if again else "nothing pinned again"
+
+    if kind == "sound":                      # the line's sounds: one it must have, ones it must not
+        kinds = [x.get("kind") for x in s.get("sounds") or []]
+        if c.get("has") and c["has"] not in kinds:
+            return False, f"no {c['has']} sound ({kinds})"
+        bad = [k for k in kinds if k in (c.get("not") or [])]
+        return not bad, f"a {bad[0]} sound" if bad else "sounds fit"
+
+    if kind == "inputs_off":                 # a meeting's inputs do not start on a painted copy of themselves
+        regions = _regions(film, maps, n, c["of"], [])
+        for r in s.get("reacts") or []:
+            for i in r.get("inputs") or []:
+                p = _pt(i.get("from"))
+                if p and any(rg[0] == "circle" and math.hypot(p[0] - rg[1][0][0], p[1] - rg[1][0][1]) < float(c.get("by", 5))
+                             for rg in regions):
+                    return False, f"{i.get('what')} starts on {c['of']} at {p}"
+        return True, "the inputs come from clear space"
+
+    if kind == "no_move":                    # no single trip of this thing on the line (a flip-book carries it)
+        moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")
+                 and float(m.get("size") or 0) < float(c.get("unless_size", 99))]
+        return not moved, f"a {c['thing']} moves" if moved else f"no small {c['thing']} trip"
+
+    if kind == "move_ends_off":              # the thing's trip stops short of a place (the electron never reaches ADP)
+        moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
+        target = _point(film, maps, n, c["of"])
+        bad = [m for m in moved if target and math.hypot(m["points"][-1][0] - target[0][0], m["points"][-1][1] - target[0][1]) < float(c.get("by", 8))]
+        return not bad, f"{c['thing']} reaches {c['of']}" if bad else "stops short"
+
+    if kind == "voices":                     # each spoken bubble in a voice that fits its face
+        got = [v.get("who") for v in s.get("voices") or []]
+        want = c["who"]
+        ok = len(got) >= len(want) and all(g in w for g, w in zip(got, want))
+        return ok, f"voices {got}"
+
+    if kind in ("no_effect", "has_effect"):
+        types = [e.get("type") for e in s.get("effects") or []]
+        has = c["type"] in types
+        return (not has, f"a {c['type']} effect" if has else f"no {c['type']}") if kind == "no_effect" else \
+            (has, f"{c['type']} shown" if has else f"no {c['type']}")
+
+    if kind == "act":                        # a cut part acts
+        ok = any(a.get("part") == c["part"] and (not c.get("do") or a.get("do") == c["do"]) for a in s.get("acts") or [])
+        return ok, f"{c['part']} {c.get('do', '')}" if ok else f"no act of {c['part']}"
+
+    if kind == "no_text":                    # a word that belongs to another line is not written here
+        bad = [x for x in s.get("sketch") or [] if x.get("kind") == "text" and (x.get("text") or "").lower() == c["text"].lower()]
+        return not bad, f"'{c['text']}' written" if bad else "not written"
+
+    if kind == "named":                      # a word stands on screen, written or pinned (the two sides' names)
+        words = [(x.get("text") or "") for x in s.get("sketch") or [] if x.get("kind") == "text"] + \
+                [(p.get("label") or "") for p in s.get("pins") or []]
+        missing = [w for w in c["words"] if not any(w.lower() in x.lower() for x in words)]
+        return not missing, f"not named: {missing}" if missing else "named"
+
+    if kind == "no_loop":                    # no second background flow given on this line (the first lives on)
+        loops = [m for m in s.get("moves") or [] if m.get("loop") and (not c.get("thing") or m.get("what") == c["thing"])]
+        return not loops, f"a {loops[0].get('what')} flow given again" if loops else "no flow given again"
+
+    if kind == "no_act":                     # no cut part moves (a flip-book's painted twin would stay behind)
+        bad = [a for a in s.get("acts") or [] if a.get("do") not in ("glow",)]
+        return not bad, f"{bad[0].get('part')} {bad[0].get('do')}" if bad else "no part moves"
+
+    if kind == "came":                       # where a meeting's input came from, in the corner inset
+        got = [i.get("came") for r in s.get("reacts") or [] for i in r.get("inputs") or []]
+        bad = [g for g in got if any(w in (g or "") for w in c.get("not") or [])]
+        return bool(got) and not bad, f"came {got}"
+
+    if kind == "has_any":
+        got = [x for x in s.get("sketch") or [] if x.get("kind") in c["sketch"]]
+        return bool(got), f"a {got[0]['kind']}" if got else f"none of {c['sketch']}"
 
     return False, f"unknown check {kind}"
 
