@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -151,7 +152,7 @@ every 10 %): read the points off it. Look at every picture (read the image files
    "points": [[x, y], ...]}} when a flow is named; "from": {{"world": "<dive_from>", "at": [x, y]}}, the point in that
    world's picture where this world is, when dive_from is named; "turned": {{"after": ["<turn_after>"], "turn": 90,
    "at": {{...}}}} only when the picture is to be turned to line up with that analogy (its places after the turn).
-2. flips.json: {{"lines": {{"<shot id>|<line index in the shot, from 0>": ["<frame file name>", ...]}}, "trust": ["<stem a>|<stem b>"]}}
+2. flips.json: {{"lines": {{"<shot id>|<line index in the shot, from 0>": ["<frame file name, such as lab-2.png>", ...]}}, "trust": ["<stem a>|<stem b>"]}}
    for the lines whose photo frames move; trust only a pair you looked at closely.
 3. redraw.json, only if a picture is wrong for its world: {{"pictures": [{{"id", "prompt", "grid"}}]}}, at most
    {max_redraw}; BIE draws them once and you map again.
@@ -194,7 +195,7 @@ off it. Look at every picture (read the image files). Then, inside {work}:
    parts that move, bubbles at the speaker's mouth, marks.
 2. placed.json: {{"<shot id>": {{"parts": {{"<part id>": {{"inside": [[x, y], ...], "outside": [[x, y], ...], "box": [x0, y0,
    x1, y1]}}}}}}}} for each shot whose cut parts act.
-3. flips.json: {{"lines": {{"<shot id>|<line index in the shot, from 0>": ["<frame file name>", ...]}}, "trust": ["<stem a>|<stem b>"]}}
+3. flips.json: {{"lines": {{"<shot id>|<line index in the shot, from 0>": ["<frame file name, such as lab-2.png>", ...]}}, "trust": ["<stem a>|<stem b>"]}}
    for the lines whose photo frames move; trust only a pair you looked at closely.
 4. redraw.json, only if a picture is wrong for its line: {{"pictures": [{{"id", "prompt", "grid"}}]}}, at most
    {max_redraw}; BIE draws them once and you place again.
@@ -505,6 +506,23 @@ def measure(made: dict, folder: Path, measure_pair=None, python: str = "") -> di
     return out
 
 
+def flip_names(flips: dict, folder: Path) -> dict:
+    """A flip-book's frames as the files they are: a frame written without its extension ("lab50-1" for lab50-1.png)
+    is the drawn picture of that name, and a frame with no picture is left out (job cf5, 7 December 2026: every frame
+    written without ".png", every in-between pair failed and the build stopped)."""
+    lines = {}
+    for key, frames in (flips.get("lines") or {}).items():
+        kept = []
+        for name in frames or []:
+            name = str(name)
+            found = next((n for n in (name, name + ".png", name + ".jpg") if (folder / n).is_file()), "")
+            if found:
+                kept.append(found)
+        if kept:
+            lines[key] = kept
+    return dict(flips, lines=lines)
+
+
 def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subprocess.run) -> Path:
     """FILM's in-between frames for every pair the flip-books play (in the parts environment), listed in tween.json."""
     pairs = []
@@ -567,6 +585,16 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
              for x in question.get("teacher_lines") or []]
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""))
+    drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+    prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in drawn.get("pictures") or []}
+    worlds = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}
+    for shot in film["shots"]:
+        # the shot's prompt is the one its picture was drawn from (a grid's frame "lab-2" from the grid "lab"), so BIE's
+        # prompt checks read what is on the screen (job cf5: code's own chhaya prompt was checked, not the drawn one)
+        picture = str((worlds.get(chhaya_film.norm(shot["place"])) or {}).get("picture") or "")
+        said = prompts.get(picture) or prompts.get(re.sub(r"-\d+$", "", picture))
+        if said:
+            shot["visual"]["image_prompt"] = said
     (work / "film.json").write_text(json.dumps(film, ensure_ascii=False, indent=1), encoding="utf-8")
     placed = {}
     for shot in film["shots"]:
@@ -800,6 +828,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         def make(rounds: str):
             film_now = json.loads((work / "film.json").read_text(encoding="utf-8"))
             flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
+            flips = flip_names(flips, work / "pictures")
             pictures_now = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
             if flips.get("lines") and python:
                 with timed(summary, f"in-between frames {rounds}"):

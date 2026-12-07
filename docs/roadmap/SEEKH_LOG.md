@@ -4291,3 +4291,27 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** read NIYAM before naming a rule break; measure both films with the same tool; look at four frames of a
   line before calling it a fault. And: the time of the film stage is in writing the form, so the chhaya saves time only
   when code writes the form from it.
+
+## Entry · job cf5: the film of 11.6.3a with its form written by code (7 December 2026)
+
+- **Taught:** with code writing the form, the maker's plan step fell to 17.9 minutes, 45 turns and 117 k output tokens
+  (cf4 28.7 minutes, 70 turns, 180 k) and the place step to 5.6 minutes (cf4 8.2); up to the first build the stage had
+  used 10.6 M tokens in and 155 k out (cf4 at the same point 22.0 M and 243 k). Code wrote the form in under a second.
+  The run stopped at its first build: the maker named its flip-book frames without ".png". And the maker, reading
+  code's form of a chhaya that is not the golden (ch4's tags), found faults the golden test could not show: eight science
+  faults (molecules joined into ATP that never are, H⁺ through the lipid, the atom flying out, light running the Z, ATP
+  carried before it was made) and twelve readings code got wrong (lower-case questions, the writer's own phrases for
+  splitting and flying, a thought arrow drawn as zyada → kam, an empty cloud, `mitna` unread, a scent cut as a part).
+  One golden chhaya is not enough to test a writer: every chhaya written by another hand is a new test.
+- **Changed in BIE:** `vm_claude_film.flip_names` (a frame without its extension is its picture); `chhaya_film`: the
+  rules listed in STATUS (padav 4, cf5); `code_form` gives each shot the prompt its picture was drawn from. Tests:
+  `tests/test_chhaya_film.py` class `TheCfFiveChhaya` (15 cases from cf5's lines and its local look), `tests/test_vm_claude_film.py`
+  `FlipNames`.
+- **Measured:** on cf5's own chhaya, maps and voices: gaps 8 → 0, planned-film problems 2 → 1, repeat notes 3 → 0, no
+  equation faults; strict findings 17 → 26, each added one of a kind the golden film has (ADP and Pᵢ meeting in lines
+  that say only "ATP banta hai"). The golden chhaya: 0 planned-film problems and 48/48 as before; its form changed on
+  lines 1, 3, 4, 5 (toward the golden film: the light falls and the electron runs; ATP comes up) and 30, 46 (ends kept
+  above the subtitles). A local build of cf5's form on cf5's pictures passes. The film itself is measured when cf5 is
+  resumed.
+- **Lesson kept:** test code's writer on a chhaya it was not built on before calling it done; a maker's step-1 notes on
+  code's form are a code review worth reading line by line.
