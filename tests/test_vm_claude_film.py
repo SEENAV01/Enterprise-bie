@@ -600,6 +600,18 @@ class FromChhaya(ChhayaRuns, unittest.TestCase):
 
 
 
+class FlipNames(unittest.TestCase):
+    def test_a_frame_named_without_its_extension_is_its_picture_and_a_missing_one_is_left_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("lab-1.png", "lab-2.png"):
+                (folder / name).write_bytes(b"x")
+            got = vm_claude_film.flip_names({"lines": {"S4|0": ["lab-1", "lab-2.png", "lab-9"], "S4|1": ["gone"]},
+                                             "trust": ["lab-1|lab-2"]}, folder)
+            self.assertEqual(got["lines"], {"S4|0": ["lab-1.png", "lab-2.png"]})   # job cf5: every frame without .png
+            self.assertEqual(got["trust"], ["lab-1|lab-2"])
+
+
 class CodeForm(ChhayaRuns, unittest.TestCase):
     """Padav 4 (7 December 2026): with form "code" BIE's code writes the film form from the chhaya and the maker's maps
     (bie/brain/chhaya_film.py); the maker writes only the pictures, the English, the voices and, looking at the drawn

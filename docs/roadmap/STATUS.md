@@ -56,8 +56,15 @@ writes `maps.json` and `flips.json`; then code writes `film.json` and `placed.js
 wrong, not the findings the golden film shows too (a flow behind a line, an unnamed molecule in a meeting, more than one
 cut, no analogy pin). Without `form` the stage is unchanged.
 
-Next: job cf5, the film of 11.6.3a from ch4's chhaya with `form` "code", the golden held back, its time and tokens per
-step set beside cf4 (79.4 minutes of steps, plan 28.7, 36.4 M in and 304 k out) and its frames beside the golden film.
+Job cf5 (7 December, `blindtest-results:runs/vm-cf5-film-1163a-code-brain-studio`), the film of 11.6.3a from ch4's
+chhaya with `form` "code", golden held back: failed at the first build after 40.2 minutes. Up to there: plan step 17.9
+minutes, 45 turns, 117 k output tokens (cf4 28.7 minutes, 70 turns, 180 k); place 5.6 minutes (cf4 8.2); code wrote the
+form in under a second (8 gaps, 16 shots); 10.6 M tokens in and 155 k out so far (cf4 up to the same point 22.0 M and
+243 k). The stop: the maker wrote its flip-book frames without ".png" ("lab50-1"), every in-between pair failed and the
+pair check stopped the build. Fixed (branch `flip-names`): `vm_claude_film.flip_names` reads a frame without its
+extension as its picture and leaves out a frame with no picture; the place step's message gives an example name.
+Next: cf5 resumed from its finished steps (plan, pictures, place), so code writes the form again and the film is built,
+looked at, reviewed and recorded.
 
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 
