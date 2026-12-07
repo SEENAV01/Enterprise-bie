@@ -307,6 +307,32 @@ class TheCfFiveChhaya(unittest.TestCase):
         line = [x for x in s[0]["sketch"] if x["kind"] == "line"][0]
         self.assertEqual(line["points"], [[22.0, 40.0], [74.0, 80.0]])
 
+    def test_what_crowds_is_what_the_words_say_is_many(self):
+        m = {"at": {"zyada": [20, 70], "kam": [70, 25], "Baandh ka paani": [8, 76], "H⁺": [40, 74]}}
+        s, _ = written([{"n": 1, "duniya": "M", "kaam": ["misaal"], "kriya": "roop badalna",
+                         "cheezein": ["Baandh ka paani", "H⁺", "Thylakoid membrane"],
+                         "dekhna": "baandh ka paani morph hokar H⁺ ban jaaye: neeche bahut H⁺, upar thode"}], {"M": m},
+                       texts={1: "Membrane ke ek taraf bahut saare H⁺, aur doosri taraf thode-se."})
+        self.assertEqual({(x["what"], x["count"]) for x in s[0]["moves"]}, {("H+", 12), ("H+", 3)})   # never the water
+
+    def test_a_big_word_stands_clear_of_the_names_and_the_lines_words(self):
+        m = {"at": {"zyada": [12, 36], "kam": [60, 10]}}
+        s, _ = written([{"n": 1, "duniya": "M", "kaam": ["naya shabd"],
+                         "dekhna": "dhalaan ki lakeer aur bade shabd 'PROTON GRADIENT'"}], {"M": m},
+                       texts={1: "Is fark ko proton gradient kehte hain, yaani protons ki dhalaan."})
+        label = [x for x in s[0]["sketch"] if x["text"] == "dhalaan"][0]["points"][0]
+        word = s[0]["words"][0]
+        self.assertFalse(abs(word["y"] - label[1]) < 13 and abs(word["x"] - label[0]) < 28, (word, label))
+
+    def test_a_painted_thing_the_map_cut_goes_itself_not_a_kit_copy(self):
+        adp = {"at": {"ADP": [40, 50], "Pᵢ": [87, 27], "ADP ki khaali jagah": [72, 50]},
+               "parts": [{"id": "pi", "name": "Pᵢ", "box": [82, 20, 92, 34]}]}
+        s, _ = written([{"n": 1, "duniya": "A", "kaam": ["sawaal"], "kriya": "aana-jaana", "cheezein": ["ADP", "Pᵢ"],
+                         "raasta": "Pᵢ → ADP ki khaali jagah → wapas",
+                         "dekhna": "Pᵢ ADP ki teesri khaali jagah ki taraf badhe aur wapas uchhal jaaye"}], {"A": adp})
+        self.assertEqual(s[0]["moves"], [])
+        self.assertEqual([(a["part"], a["do"]) for a in s[0]["acts"]], [("pi", "try")])
+
     def test_a_magnifier_turning_over_a_thing_does_not_cut_the_thing(self):
         need = chhaya_film.needs({"duniya": [{"naam": "C"}], "vastu_kosh": [],
                                   "lines": [{"n": 1, "kaam": ["ishaara"], "shape": "kram", "duniya": "C", "kriya": "dhoondhna",

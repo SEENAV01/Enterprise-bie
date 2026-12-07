@@ -548,6 +548,7 @@ class Writer:
         if own and s["reacts"]:
             s["moves"] = [m for m in s["moves"] if not (m.get("loop") and m["what"] in own)]
         self.shot_pins += s["pins"]
+        self.clear_words(s)
         s["zoom"] = self.camera(s, row, world, kaam)
         return s
 
@@ -622,6 +623,11 @@ class Writer:
                         re.search(r"(?i)dhakel", str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")):
                     self.need("parts", c)            # a thing that is not a kit molecule moves as a cut part
         parts = [part_of(world, c) for c in row.get("cheezein") or [] if part_of(world, c)]
+        own = part_of(world, who) if who and not grain else {}
+        if own and own.get("box"):
+            # the picture paints the thing that goes and the map cut it: the painted one goes, not a small kit copy over
+            # it (job cf5's notes on L7: "the picture draws Pᵢ apart ... cut part try, or the kit Pᵢ")
+            parts, who = [own] + [p for p in parts if p is not own], ""
         if parts and not who:
             goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
             back = any(st["back"] for st in stretches)
@@ -1098,7 +1104,11 @@ class Writer:
         few = (self.find(world, "kam wali taraf") or self.find(world, "kam") or [None])[0]
         if many is None or few is None:
             return
-        thing = next((actor(c) for c in row.get("cheezein") or [] if actor(c)), "")
+        # the thing that crowds is the one the words say is many ("neeche bahut H⁺"), not the first of the line (job cf5:
+        # the dam's water crowded the membrane on line 45, where the water had just turned into H⁺)
+        said = [c for c in row.get("cheezein") or [] if actor(c) and re.search(
+            r"\b(bahut|bahut saare|zyada|thode|thode-se)\s+" + re.escape(norm(c)) + r"(?![\w+])", low)]
+        thing = next((actor(c) for c in said + list(row.get("cheezein") or []) if actor(c)), "")
         if thing and re.search(r"\bbahut saare\b", low) and re.search(r"\bthode", low):
             for at, count in ((many, 12), (few, 3)):
                 loop = [[_clip(at[0] - 9), _clip(at[1] - 12)], [_clip(at[0] + 7), _clip(at[1] - 4)],
@@ -1349,6 +1359,21 @@ class Writer:
             self.on_screen = [t for t in self.on_screen if isinstance(t, tuple)] + left + on
         else:
             self.on_screen = on
+
+    def clear_words(self, s: dict) -> None:
+        """A big word stands clear of the names on the picture and of the line's own written words: at the middle, else
+        at the top, else low (job cf5's look: GRADIENT over "Baandh ki deewaar", PROTON GRADIENT over "dhalaan")."""
+        taken = [(p["x"], p["y"]) for p in self.shot_pins if not p.get("card")] + \
+                [tuple(x["points"][0]) for x in s["sketch"] if x["kind"] in ("text", "bubble") and x.get("points")]
+        for w in s["words"]:
+            if w["do"] not in ("show", "join"):
+                continue
+            half = max(8.0, 1.6 * len(w["text"]))          # about half the word's width, in percent
+
+            def hits(y):
+                return any(abs(x - w["x"]) < half + 4 and abs(yy - y) < 13 for x, yy in taken)
+            if hits(w["y"]):
+                w["y"] = next((y for y in (14, 36, 60) if not hits(y)), w["y"])
 
     # -- the camera -----------------------------------------------------------------------------------------------------
     def camera(self, s: dict, row: dict, world: dict, kaam: list) -> dict:

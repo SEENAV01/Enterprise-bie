@@ -79,7 +79,10 @@ say the writer's "X se Y tak", `mitna` takes away a teer, fades a faint thing or
 "kaat"), split / fly / join read the writer's own phrases (a word not on screen comes up and flies on a later word; a
 word of a phrase on screen parts it), questions in any case branch from their thing, "'?' khula rahe" stays, "'...'
 likha aaye" is a label, a slope runs between its named waters and stays above the subtitles, a one-time trip lasts most
-of its line (film_check's repeat notes), and the needs name every raasta place. `code_form` now gives each shot the
+of its line (film_check's repeat notes), and the needs name every raasta place; from a local build and look of the
+form on cf5's own pictures: the thing the words call many crowds (line 45 had crowded the dam's water), a big word
+stands clear of the names and written words on the picture, and a mover the map cut from its picture goes as that
+part, not as a small kit copy over it. `code_form` now gives each shot the
 prompt its picture was drawn from, so BIE's prompt checks read what is on the screen. Measured on cf5's own chhaya,
 maps and voices: gaps 8 → 0, planned-film problems 2 → 1 (S5's photo asks for Mitchell's tabletop membrane model, a
 story prop that the analogy rule reads as a model), equation faults 0, repeat notes 3 → 0; the strict findings rose 17 →
