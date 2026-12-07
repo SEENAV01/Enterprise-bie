@@ -484,9 +484,8 @@ class AfterCf1(unittest.TestCase):
             codex_vm.validate(job(stage="script", resume_from="https://example.org/failed"))
 
 
-class FromChhaya(unittest.TestCase):
-    """The film made from its chhaya (Navin, 6 December 2026, 09:26: the chhaya as the engines' blueprint, ending the
-    70-80 minute scene plan; 7 December, 04:22: he judges the finished film, Claude decides the way)."""
+class ChhayaRuns:
+    """A script run and a stage tags run, made up for the film-from-chhaya tests."""
 
     def _script_run(self, tmp):
         from bie.brain import studio_script
@@ -514,6 +513,11 @@ class FromChhaya(unittest.TestCase):
                 "lines": lines}
         (tags_dir / name).write_text(json.dumps(tags, ensure_ascii=False), encoding="utf-8")
         return tags_dir
+
+
+class FromChhaya(ChhayaRuns, unittest.TestCase):
+    """The film made from its chhaya (Navin, 6 December 2026, 09:26: the chhaya as the engines' blueprint, ending the
+    70-80 minute scene plan; 7 December, 04:22: he judges the finished film, Claude decides the way)."""
 
     def test_a_chhaya_is_a_film_jobs_https_field_passed_to_the_stage(self):
         out = codex_vm.validate(job(chhaya="https://example.org/tags-run"))
@@ -594,6 +598,116 @@ class FromChhaya(unittest.TestCase):
             self.assertTrue((out / "chhaya.json").exists())                   # published with the maker's work
             self.assertTrue((out / "plan.md").exists())
 
+
+
+class CodeForm(ChhayaRuns, unittest.TestCase):
+    """Padav 4 (7 December 2026): with form "code" BIE's code writes the film form from the chhaya and the maker's maps
+    (bie/brain/chhaya_film.py); the maker writes only the pictures, the English, the voices and, looking at the drawn
+    pictures, the maps (job cf4: the 28.7-minute plan step was the form itself)."""
+
+    def test_the_job_field_needs_a_chhaya_and_claude(self):
+        out = codex_vm.validate(job(chhaya="https://example.org/tags-run", form="code"))
+        cmd = codex_vm.argv(out, Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[cmd.index("--form") + 1], "code")
+        for bad in (job(form="code"), job(chhaya="https://example.org/tags-run", form="ai"),
+                    job(chhaya="https://example.org/tags-run", form="code", maker="codex")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
+    def test_the_plan_step_writes_no_form(self):
+        fill = dict(work="/w", film="h11-6", title="T", n=3, course="NEET", language="Hinglish", python="py",
+                    max_pictures=20, max_redraw=4, hold="", no3d="")
+        task = vm_claude_film.plan_task(fill, True, "code")
+        self.assertIn("you do not write film.json", task)
+        for part in ("/w/shots.json", "/w/needs.json", "2. pictures.json", "3. english.json", "4. voices.json"):
+            self.assertIn(part, task)
+        self.assertNotIn("2. film.json", task)
+        self.assertNotIn("film_check", task)
+        self.assertEqual(vm_claude_film.plan_task(fill, True), vm_claude_film.plan_task(fill, True, ""))  # unchanged
+        for text in (vm_claude_film.PLACE_CODE, vm_claude_film.AGAIN_CODE):
+            self.assertIn("maps.json", text)
+            self.assertNotIn("film.json", text)
+
+    def test_the_stage_maps_then_code_writes_the_form(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir, n = self._script_run(tmp)
+            tags_dir = self._tags_run(tmp, n)
+            out = tmp / "out"
+            tasks, seen = [], {}
+
+            def fake_run(cmd, **kw):
+                if cmd[0] == "claude":
+                    task, work = cmd[2], out / "work"
+                    tasks.append(task)
+                    if "Step 1 of 3" in task:
+                        shots = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+                        needs = json.loads((work / "needs.json").read_text(encoding="utf-8"))
+                        seen["needs"] = needs
+                        self.assertFalse((work / "film.json").exists())
+                        lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                        (work / "plan.md").write_text("none")
+                        pics = {"pictures": [{"id": "dam", "prompt": "x" * 50, "grid": False},
+                                             {"id": "membrane", "prompt": "y" * 50, "grid": False}],
+                                "shots": {sh["id"]: ("dam" if sh["world"] == "Baandh" else "membrane")
+                                          for sh in shots if not sh["same_as"]}}
+                        (work / "pictures.json").write_text(json.dumps(pics))
+                        (work / "english.json").write_text(json.dumps({l: "E" for l in lines}))
+                        (work / "voices.json").write_text(json.dumps({l: "देवनागरी" for l in lines}, ensure_ascii=False))
+                    elif "Step 2 of 3" in task:
+                        maps = {"schema": "bie.world-map/1", "worlds": {
+                            "Baandh": {"picture": "dam", "type": "cutaway", "at": {"upar": [20, 30], "neeche": [80, 80],
+                                                                                   "Paani": [20, 30]}},
+                            "Membrane": {"picture": "membrane", "type": "cutaway",
+                                         "at": {"upar": [50, 20], "neeche": [50, 80], "ATP synthase": [60, 50]}}}}
+                        (work / "maps.json").write_text(json.dumps(maps))
+                    elif "Step 3 of 3" in task:
+                        seen["form"] = json.loads((work / "film.json").read_text(encoding="utf-8"))
+                        seen["report"] = json.loads((work / "form-report.json").read_text(encoding="utf-8"))
+                        (work / "review.md").write_text("fine")
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
+                                           "usage": {"input_tokens": 1, "output_tokens": 1}}), stderr="")
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            def fake_draw(prompts, folder, **kw):
+                from PIL import Image
+                (folder / "images").mkdir(parents=True, exist_ok=True)
+                for p in prompts["prompts"]:
+                    Image.new("RGB", (1600, 900), (90, 120, 60)).save(folder / "images" / f"{p['id']}.png")
+                return {"status": "ok"}
+
+            def fake_build(spec):
+                page = spec.parent / "built" / "film.html"
+                page.parent.mkdir(exist_ok=True)
+                page.write_text("<html>")
+                return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+            def fake_look(page, folder):
+                from PIL import Image
+                (folder / "frames").mkdir(parents=True, exist_ok=True)
+                Image.new("RGB", (64, 36)).save(folder / "frames" / "01-0000.5.jpg")
+                return {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80}]}
+
+            venv = tmp / "venv" / "bin"
+            venv.mkdir(parents=True)
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                      language="Hinglish", chhaya=str(tags_dir), form="code")
+            summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
+                                              look=fake_look, python=str(venv / "python"),
+                                              measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+            self.assertIsNone(summary["error"], summary)
+            self.assertEqual(sorted(seen["needs"]), ["Baandh", "Membrane"])
+            said = [x["roman"] for sh in seen["form"]["shots"] for x in sh["sentences"]]
+            self.assertEqual(len(said), n)                                    # every line, by code
+            self.assertTrue(all(x["voice"] == "देवनागरी" for sh in seen["form"]["shots"] for x in sh["sentences"]))
+            first = seen["form"]["shots"][0]["sentences"][0]
+            self.assertEqual(first["moves"][0]["points"], [[20.0, 30.0], [80.0, 80.0]])   # upar → neeche on the map
+            self.assertEqual(seen["report"]["missing_voices"], 0)
+            self.assertIn("code: form", summary["times"])
+            self.assertEqual(summary["form"]["by"], "code")
+            self.assertIn("BIE's code wrote film.json", tasks[-1])          # the review is told what not to fight
+            for name in ("maps.json", "voices.json", "shots.json", "needs.json", "form-report.json", "film.json"):
+                self.assertTrue((out / name).exists(), name)
 
 if __name__ == "__main__":
     unittest.main()

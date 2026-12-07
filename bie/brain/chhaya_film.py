@@ -217,7 +217,7 @@ class Writer:
 
     RECIPE = re.compile(r"(?i)^(?P<a>.+?)\s+(?:aur\s+(?P<b>.+?)\s+)?(?:judkar|jud kar|se)\s+(?P<made>[\w⁺₁₀ᵢ+-]+)")
     PART_DOES = (("ghoom", "spin"), ("kas", "squeeze"), ("khul", "open"), ("band ho", "tight"), ("pakad", "grab"),
-                 ("chhod", "leave"), ("chamak", "glow"))
+                 ("chhod", "leave"))
 
     def __init__(self, chhaya: dict, maps: dict, lines: list):
         self.chhaya, self.lines = chhaya, lines
@@ -226,6 +226,7 @@ class Writer:
         self.vastu = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}
         self.rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
         self.gaps: list = []
+        self.here, self.wants = "", {}     # the world being written, and what each world's map must give
         self.thoughts: dict = {}           # a world's drawn wrong idea, broken on its denial (kaam galatfahmi)
         self.last_zoom = dict(FIRST_ZOOM)
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
@@ -235,11 +236,31 @@ class Writer:
         self.use_n = int(uses[-1].get("n") or 0) if uses else 0
 
     def world(self, name) -> dict:
+        self.here = str(name or "")
         w = self.worlds.get(norm(name))
         if w is None:
             self.gaps.append(f"world {name!r}: no map")
             return {"at": {}}
         return w
+
+    def need(self, what: str, value=True) -> None:
+        """What this world's map must give, recorded as the form is written (``needs``)."""
+        want = self.wants.setdefault(self.here, {"names": [], "people": False, "parts": [], "levels": False,
+                                                 "air": False, "flow": "", "dive_from": "", "turn_after": ""})
+        if isinstance(want[what], list):
+            if value and value not in want[what]:
+                want[what].append(value)
+        else:
+            want[what] = value
+
+    def people(self, world: dict) -> list:
+        """The people of a story's picture (face and mouth), recorded as a need of its map."""
+        self.need("people")
+        return list(world.get("people") or [])
+
+    def find(self, world: dict, name) -> list:
+        self.need("names", str(name or "").strip())
+        return find(world, name)
 
     # -- shots ------------------------------------------------------------------------------------------------------
     def shots(self) -> list:
@@ -261,6 +282,11 @@ class Writer:
             dive = {"x": -1, "y": -1}
             came = w.get("from") or {}
             aside = str(d.get("scale")) in ASIDE_SCALES
+            base = re.sub(r"(?i)\s*(paas se|kareeb se|ka model|ke andar|andar)\s*$", "", run["world"]).strip()
+            if i and prev is not None and base != run["world"] and self.inside(base, prev["world"]):
+                self.need("dive_from", prev["world"])        # a closer look at a thing of the world before
+            if first and prev is not None and str((self.duniya.get(norm(prev["world"])) or {}).get("misaal_ka_mel") or ""):
+                self.need("turn_after", prev["world"])       # back from an analogy: turned to line up with it?
             if i and prev is not None and came and norm(came.get("world")) == norm(prev["world"]):
                 dive = {"x": float(came["at"][0]), "y": float(came["at"][1])}
                 aside = aside or prev["aside"]
@@ -281,7 +307,7 @@ class Writer:
                     "dive": dive, "enter": "", "mood": "", "sentences": []}
             if i == len(runs) - 1 and any("ishaara" in self.kaam(r) for r in run["rows"]) and prev is not None:
                 # the open question at the end: the camera comes out to the larger thing (vyakaran 18)
-                inner = next((p for k in (prev["world"], "thylakoid") for p in find(w, k)), None)
+                inner = next((p for k in (prev["world"], "thylakoid") for p in self.find(w, k)), None)
                 if inner:
                     shot["enter"], shot["enter_at"] = "zoom_out", {"x": round(inner[0]), "y": round(inner[1])}
             self.fading, self.on_screen, self.shot_pins = [], [], []   # a new picture starts clean
@@ -293,6 +319,15 @@ class Writer:
             out.append(shot)
             prev = dict(run, aside=aside)
         return out
+
+    def inside(self, base: str, other: str) -> bool:
+        """Whether a thing (the base of a closer world's name: "Mitchell" of "Mitchell ka model") is in another world:
+        in its name, its places or its lines' things."""
+        d = self.duniya.get(norm(other)) or {}
+        things = [other] + list(d.get("jagahen") or []) + [c for r in self.rows if norm(r.get("duniya")) == norm(other)
+                                                           for c in r.get("cheezein") or []]
+        b = bare(base)
+        return bool(b) and any(b in bare(t) or bare(t) in b for t in things if len(bare(t)) >= 3)
 
     def unused_parts(self, shot: dict) -> None:
         """A cut part nothing acts on is not cut (BIE's parts rule): it stays in the picture."""
@@ -340,7 +375,7 @@ class Writer:
         return "concept"
 
     def places(self, row: dict, world: dict) -> list:
-        return [(c, find(world, c)) for c in row.get("cheezein") or []]
+        return [(c, self.find(world, c)) for c in row.get("cheezein") or []]
 
     # -- one line -----------------------------------------------------------------------------------------------------
     def sentence(self, row: dict, world: dict, duniya: dict) -> dict:
@@ -377,11 +412,16 @@ class Writer:
                     break
         self.change(s, row, world, text, word, kriya)
         if "chamak" in norm(row.get("dekhna")) and not any(x["kind"] == "sparkle" for x in s["sketch"]):
-            shine = next((ps[0] for c, ps in self.places(row, world) if ps and norm(c).split()[-1] in norm(row.get("dekhna"))
-                          and not (world.get("people") and norm(c) in ("peter mitchell",))), None)
-            if shine is None and world.get("people"):
-                face = world["people"][0]["face"]
-                shine = [_clip(face[0] + 18), _clip(face[1] - 12)]
+            # a thing that shines gets the sparkle on it ("medal chamke"); a person's idea shines by the head
+            persons = {k for k, v in self.vastu.items() if re.search(r"\b(sir|bol)", norm(v.get("hilte_hisse")))}
+            dek = norm(row.get("dekhna"))
+            shine = next((ps[0] for c, ps in self.places(row, world)
+                          if ps and norm(c) not in persons and norm(c).split()[-1] in dek), None)
+            if shine is None and any(norm(c) in persons for c in row.get("cheezein") or []):
+                people = self.people(world)
+                if people:
+                    face = people[0]["face"]
+                    shine = [_clip(face[0] + 18), _clip(face[1] - 12)]
             if shine:
                 s["sketch"].append(sk(f"chamak{n}", "sparkle", [shine], "gold", word))
         self.part_act(s, row, world, "", required=False)     # a part the dekhna says acts ("uska sir ghoome")
@@ -426,6 +466,8 @@ class Writer:
         """What keeps moving behind a world's lines (peeche_chalti): the map's flow, from the line it names on."""
         flow = world.get("flow") or {}
         said = str(duniya.get("peeche_chalti") or "")
+        if said:
+            self.need("flow", said)
         if not flow or not said:
             return
         start = re.search(r"line\s*(\d+)", said)
@@ -444,6 +486,11 @@ class Writer:
         for st in stretches:
             for m in st["missing"]:
                 self.gaps.append(f"line {row.get('n')}: the map of {row.get('duniya')!r} has no place {m!r}")
+        if not who:
+            for c in row.get("cheezein") or []:
+                if MOVES_ITSELF.search(str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")) or \
+                        re.search(r"(?i)dhakel", str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")):
+                    self.need("parts", c)            # a thing that is not a kit molecule moves as a cut part
         parts = [part_of(world, c) for c in row.get("cheezein") or [] if part_of(world, c)]
         if parts and not who:
             goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
@@ -472,8 +519,8 @@ class Writer:
                                "to": end if end and not back and spoken(text, end) else "", "by": "",
                                "size": 1.8 if what == "e-" else 0})
             target = next((n for n in st["names"][1:-1] if actor(re.sub(r"(?i)\bwapas\b", "", n).strip())), "") if back else ""
-            if target and find(world, target):
-                t = find(world, target)[0]
+            if target and self.find(world, target):
+                t = self.find(world, target)[0]
                 s["moves"].append({"what": actor(target), "colour": COLOUR.get(actor(target), "gold"),
                                    "label": target if spoken(text, target) else "", "points": [t, [t[0] + 0.5, t[1]]],
                                    "count": 1, "ms": round(min(8000.0, line_ms)), "loop": False, "to": "", "by": "", "size": 1.4})
@@ -485,7 +532,7 @@ class Writer:
         places = areas or places
         best, dist = "", 1e9
         for name in places:
-            for p in find(world, name):
+            for p in self.find(world, name):
                 d = math.hypot(p[0] - point[0], p[1] - point[1])
                 if d < dist:
                     best, dist = name, d
@@ -500,26 +547,26 @@ class Writer:
             return
         site = None
         for k in ("CF₁ ka sir", "ATP synthase"):
-            if made in ("ATP",) and find(world, k):
-                site = find(world, k)[0]
+            if made in ("ATP",) and self.find(world, k):
+                site = self.find(world, k)[0]
                 break
         if site is None:
             for st in route(world, row.get("raasta") or ""):
                 if st["points"]:
                     site = st["points"][0]
                     break
-        site = site or (find(world, made) or [None])[0] or \
-            centre([p for c in row.get("cheezein") or [] for p in find(world, c)])
+        site = site or (self.find(world, made) or [None])[0] or \
+            centre([p for c in row.get("cheezein") or [] for p in self.find(world, c)])
         ins = []
         for k, name in enumerate(inputs):
-            from_at = (find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
+            from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
             from_at = [_clip(from_at[0]), _clip(from_at[1])]
             ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at), "road": []})
         if not ins:
             if not quiet:
                 self.gaps.append(f"line {row.get('n')}: judna into {made!r}, but nothing it is made from is a kit thing")
             return
-        out_to = (find(world, made) or [[site[0] + 10, site[1] - 12]])[0]
+        out_to = (self.find(world, made) or [[site[0] + 10, site[1] - 12]])[0]
         s["reacts"].append({"inputs": ins, "at": [_clip(site[0]), _clip(site[1])],
                             "outputs": [{"what": actor(made), "to": [_clip(out_to[0]), _clip(out_to[1])]}],
                             "label": "", "ms": 3200, "loop": False, "leave": 0.5 if "yaad" in self.kaam(row) else 2.0,
@@ -545,7 +592,7 @@ class Writer:
             return
         dek = norm(row.get("dekhna"))
         broken = re.match(r"\s*(.+?)\s+toot", norm(row.get("badlaav")))
-        ghost = find(world, broken.group(1)) if broken else []
+        ghost = self.find(world, broken.group(1)) if broken else []
         if ghost and "khayal" in norm(broken.group(1)):        # an imagined thing drawn faint where it is looked for
             sid = f"khayal{n}"
             s["sketch"] += [sk(sid, "blob", ghost[:1], "thought", word),
@@ -555,16 +602,16 @@ class Writer:
         came_out = re.search(r"toot\w*,?\s+(.+?)\s+nikl", norm(row.get("badlaav")))
         if came_out and actor(came_out.group(1)) and re.search(r"\bpaani\b", norm(row.get("badlaav"))):
             # "paani toota, electron nikla": in a recall the water gives its electron (the golden's line 2)
-            at = (find(world, "paani") or [[24, 80]])[0]
-            site = (find(world, "PS II") or [at])[0]
+            at = (self.find(world, "paani") or [[24, 80]])[0]
+            site = (self.find(world, "PS II") or [at])[0]
             s["reacts"].append({"inputs": [{"what": "H2O", "from": [_clip(at[0]), _clip(at[1])], "came": "", "road": []}],
                                 "at": [_clip(site[0]), _clip((at[1] + site[1]) / 2)],
                                 "outputs": [{"what": actor(came_out.group(1)), "to": [_clip(site[0]), _clip(site[1])]}],
                                 "label": "", "ms": 2400, "loop": False, "leave": 0.5, "size": 1.8})
             return
         if "paani toot" in dek or "paani toot" in norm(row.get("badlaav")) or "h2o" in dek:
-            at = (find(world, "paani") or [[34, 80]])[0]
-            h = (find(world, "hydrogen atom") or [[at[0] - 4, at[1] - 20]])[0]
+            at = (self.find(world, "paani") or [[34, 80]])[0]
+            h = (self.find(world, "hydrogen atom") or [[at[0] - 4, at[1] - 20]])[0]
             close = str((self.duniya.get(norm(row.get("duniya"))) or {}).get("scale")) == "kan"
             size, leave = (2.2, 0) if close else (0, 0.5 if "yaad" in self.kaam(row) else 0)
             mirror = [_clip(2 * at[0] - h[0] + 8), _clip(h[1])]
@@ -575,7 +622,7 @@ class Writer:
                                 "label": "", "ms": 3000, "loop": False, "leave": leave, "size": size})
             if re.search(r"electron nikl", norm(row.get("badlaav"))) and re.search(r"proton bach", norm(row.get("badlaav"))):
                 # one H then loses its electron and the proton stays: the H⁺ the next line names
-                plus = (find(world, "H⁺") or [[h[0] - 2, h[1] + 7]])[0]
+                plus = (self.find(world, "H⁺") or [[h[0] - 2, h[1] + 7]])[0]
                 s["reacts"].append({"inputs": [{"what": "H", "from": [_clip(h[0]), _clip(h[1])], "came": "", "road": []}],
                                     "at": [_clip(h[0]), _clip(h[1])],
                                     "outputs": [{"what": "e-", "to": [_clip(h[0] + 5), _clip(h[1] - 24)]},
@@ -583,7 +630,7 @@ class Writer:
                                     "label": "", "ms": 2600, "loop": False, "leave": 0, "size": size or 1.8})
             return
         if "soch" in dek or "khayal" in dek or "galatfahmi" in self.kaam(row):
-            people = world.get("people") or [{"face": [50, 30]}]
+            people = self.people(world) or [{"face": [50, 30]}]
             face = people[0]["face"]
             sid = f"soch{n}"
             x0, x1 = (_clip(face[0] + 14, 1, 70), _clip(face[0] + 44, 30, 99)) if face[0] < 60 else \
@@ -597,6 +644,7 @@ class Writer:
 
     def spreading(self, s: dict, row: dict, world: dict) -> None:
         """failna: smoke at the source and a haze through the space it fills (the room's air box)."""
+        self.need("air")
         boxes = world.get("boxes") or {}
         for name, kind in (("dhuan", "smoke"), ("poora kamra", "haze")):
             b = boxes.get(name)
@@ -610,6 +658,12 @@ class Writer:
     def part_act(self, s: dict, row: dict, world: dict, do: str, required: bool) -> None:
         """A cut part acts as the line or its dekhna says: "turbine ghoome" spins, "pump kase" squeezes."""
         dek = norm(row.get("dekhna"))
+        for c in row.get("cheezein") or []:
+            if actor(c):
+                continue                             # a kit molecule is drawn by BIE, never cut from the picture
+            after = dek.split(norm(c).split()[-1], 1)[1][:24] if norm(c) and norm(c).split()[-1] in dek else ""
+            if do or any(w in after for w, _ in self.PART_DOES):
+                self.need("parts", c)                # a thing the line turns, squeezes or opens is a cut part
         for c in list(row.get("cheezein") or []) + [p.get("name") for p in world.get("parts") or []]:
             p = part_of(world, c)
             if not p or any(a.get("part") == p["id"] for a in s["acts"]):
@@ -636,6 +690,7 @@ class Writer:
                                "parts": [years.group(1), years.group(2)], "to": [], "colour": ""})
 
     def measuring(self, s: dict, row: dict, world: dict, word: str) -> None:
+        self.need("levels")
         levels = world.get("levels") or {}
         if len(levels) >= 2:
             (_, ya), (_, yb) = list(levels.items())[:2]
@@ -648,7 +703,6 @@ class Writer:
         dek = str(row.get("dekhna") or "")
         n = int(row.get("n") or 0)
         placed = [p for _, ps in self.places(row, world) for p in ps]
-        people = world.get("people") or []
         words = quoted(dek)
         last = ""
         told = [m.span() for pattern in (self.SPLIT, self.FLY) for m in pattern.finditer(dek)]
@@ -682,6 +736,7 @@ class Writer:
             elif kind in ("pair", "pair2"):
                 self.label(s, t, q, row, world, text, k, end=0 if kind == "pair" else 1)
             elif kind in ("bubble", "bole"):
+                people = self.people(world)
                 who = people[(n + k) % len(people)] if people else {"mouth": [50, 30]}
                 mouth = who["mouth"]
                 s["sketch"].append(sk(f"bol{n}-{k}", "bubble", [[_clip(mouth[0]), _clip(mouth[1] - 12, 4, 90)], mouth],
@@ -689,8 +744,8 @@ class Writer:
                 if "aawaaz" in dek.lower():
                     s["voices"].append({"text": t, "who": ("man", "woman", "man2", "woman2")[len(s["voices"]) % 4], "on": ""})
             elif kind == "teer":
-                a, b = (find(world, "zyada") or find(world, "zyada wali taraf") or [[20, 50]])[0], \
-                    (find(world, "kam") or find(world, "kam wali taraf") or [[75, 30]])[0]
+                a, b = (self.find(world, "zyada") or self.find(world, "zyada wali taraf") or [[20, 50]])[0], \
+                    (self.find(world, "kam") or self.find(world, "kam wali taraf") or [[75, 30]])[0]
                 s["sketch"].append(sk(f"teer{n}", "arrow", [a, b], "gold", word, hand=True))
                 s["sketch"].append(sk(f"teer{n}", "text", [[_clip((a[0] + b[0]) / 2), _clip(min(a[1], b[1]) - 5)]],
                                       "gold", word, t))
@@ -746,8 +801,10 @@ class Writer:
                                 sk(sid, "text", [[_clip((pts[0][0] + pts[-1][0]) / 2 + 4),
                                                   _clip((pts[0][1] + pts[-1][1]) / 2 - 4)]], "ink", word, "dhalaan")]
                 return
-        many = (find(world, "zyada wali taraf") or find(world, "zyada") or [None])[0]
-        few = (find(world, "kam wali taraf") or find(world, "kam") or [None])[0]
+        if not re.search(r"\b(zyada|kam|bahut saare|thode|dhalaan)\b", low):
+            return
+        many = (self.find(world, "zyada wali taraf") or self.find(world, "zyada") or [None])[0]
+        few = (self.find(world, "kam wali taraf") or self.find(world, "kam") or [None])[0]
         if many is None or few is None:
             return
         thing = next((actor(c) for c in row.get("cheezein") or [] if actor(c)), "")
@@ -776,7 +833,7 @@ class Writer:
         a prize or a crowd's doubt, with their voices after the teacher's line."""
         if any(x.get("kind") == "bubble" for x in s["sketch"]):
             return
-        people = world.get("people") or []
+        people = self.people(world) or []
         said = SAID.search(text)
         lines = []
         if said:
@@ -803,13 +860,13 @@ class Writer:
         if not spoken(text, t):
             self.gaps.append(f"line {row.get('n')}: label {t!r} is not said in the line")
             return
-        at = (find(world, t) or [None])[0]
+        at = (self.find(world, t) or [None])[0]
         levels = list((world.get("levels") or {}).values())
         if at is None and end >= 0 and len(levels) >= 2:
             at = [24 if end == 0 else 80, levels[end] + (6 if end == 0 else -4)]
         if at is None and ("ek taraf" in before[-24:] or "doosri taraf" in before[-24:] or "doosri" in before[-12:]):
             other = "doosri" in before[-24:]
-            side = (find(world, "kam wali taraf" if other else "zyada wali taraf") or [[80 if other else 16, 8]])[0]
+            side = (self.find(world, "kam wali taraf" if other else "zyada wali taraf") or [[80 if other else 16, 8]])[0]
             at = [side[0], 8]
         if at is None:
             at = next((ps[0] for _, ps in self.places(row, world) if ps), [20 + 55 * (k % 2), 40])
@@ -845,17 +902,22 @@ class Writer:
 
     def thought(self, s: dict, t: str, row: dict, world: dict, word: str) -> None:
         """A wrong idea drawn faint, as people think it (kaam galatfahmi): steps along the raasta the line names."""
+        for st in route(world, row.get("raasta") or ""):
+            for name in st["names"]:
+                self.need("names", re.sub(r"(?i)\(soch mein\)|\bwapas\b", "", name).strip())
         pts = [p for st in route(world, row.get("raasta") or "") for p in st["points"]]
-        if len(pts) < 2:
-            return
         sid = f"galat{row.get('n')}"
+        if len(pts) < 2:
+            if not world.get("at"):                  # writing with no maps (needs): the thought still waits for its break
+                self.thoughts[norm(row.get("duniya"))] = sid
+            return
         s["sketch"].append(sk(sid, "steps", thin(pts), "thought", word, hand=True))
         if t:
             s["sketch"].append(sk(sid, "text", [[_clip(pts[0][0] + 4), _clip(pts[0][1] - 8)]], "thought", word, t))
         self.thoughts[norm(row.get("duniya"))] = sid
 
     def cloud(self, s: dict, row: dict, world: dict, word: str, dek: str) -> None:
-        people = world.get("people") or [{"face": [50, 30]}]
+        people = self.people(world) or [{"face": [50, 30]}]
         face = people[len(people) // 2]["face"]
         inside = re.search(r"\(([^)]+)\)", dek)
         sid = f"soch{row.get('n')}"
@@ -892,7 +954,7 @@ class Writer:
             keep |= {whole}
         if fly:
             part, place = fly.group(1), re.sub(r"\bke\s+", "ka ", fly.group(2))
-            at = (find(world, place) or find(world, fly.group(2)) or [[50, 30]])[0]
+            at = (self.find(world, place) or self.find(world, fly.group(2)) or [[50, 30]])[0]
             s["words"].append({"text": part, "do": "fly", "on": on_word(s["roman"], part) or word, "x": 50, "y": 14,
                                "parts": [], "to": [_clip(at[0], 8, 92), _clip(at[1], 8, 72)], "colour": ""})
             keep |= {part}
@@ -948,3 +1010,23 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
             "everyday places, soft natural light"), "shots": shots}
     return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots)}
+
+
+def needs(chhaya: dict, lines: list) -> dict:
+    """What the film's pictures must hold before code can write its form: the shots (id, world, lines) and, per world,
+    what its map must give (``names`` to place, its ``people``, cut ``parts``, water ``levels``, the ``air`` a smell
+    fills, a ``flow`` behind its lines, the world it is a closer look into, ``dive_from``, and the analogy it may turn
+    to line up with, ``turn_after``). Worked out by writing the form once with no maps and recording every lookup."""
+    w = Writer(chhaya, {"worlds": {}}, lines)
+    shots = w.shots()
+    outline = [{"id": sh["id"], "world": sh["place"], "same_as": sh["visual"]["same_as"],
+                "lines": [int(r) for r in range(0)] or [w.rows.index(r) + 1 for r in w.rows
+                                                         if norm(r.get("duniya")) == norm(sh["place"])
+                                                         and w.text(r) in [x["roman"] for x in sh["sentences"]]]}
+               for sh in shots]
+    wants = {}
+    for name, want in w.wants.items():
+        want = dict(want, names=sorted({x for x in want["names"] if x}, key=str.lower))
+        wants[name] = want
+    return {"shots": outline, "worlds": wants}
+

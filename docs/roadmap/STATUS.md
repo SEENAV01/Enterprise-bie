@@ -45,9 +45,19 @@ state picture are made on the VM, not in this build); line 18 lacks the golden's
 "Agarbatti" name and lines 39-40 the water-level lines (none asked for by the chhaya); line 47's "membrane chamke"
 gets a small sparkle where the golden lights the whole membrane.
 
-Not yet: maps for new pictures (the place step to write them as it looks at each picture), the film stage using the code
-form (so the plan step writes only the pictures, the English and the voice lines), and a VM run that measures time,
-tokens and the film beside the golden.
+Also IMPLEMENTED (tests in `tests/test_vm_claude_film.py`, class `CodeForm`, and `tests/test_chhaya_film.py`, class
+`TheNeeds`): the film stage's job field `form` "code" (with `chhaya`, maker Claude). Before the plan, code writes
+`shots.json` (the shots as code makes them) and `needs.json` (`chhaya_film.needs`: per world the names its map must
+place, its people, the parts that act, water levels, the air a smell fills, its flow, the world it is a closer look
+into and the analogy it may turn to line up with, recorded by writing the form once with no maps). Step 1 writes only
+`pictures.json`, `english.json` and `voices.json` (each line in Devanagari); step 2, looking at the drawn pictures,
+writes `maps.json` and `flips.json`; then code writes `film.json` and `placed.json` (`code_form`, minutes in
+`times["code: form"]`, gaps and BIE's checks in `form-report.json`), and the review changes only what the frames show
+wrong, not the findings the golden film shows too (a flow behind a line, an unnamed molecule in a meeting, more than one
+cut, no analogy pin). Without `form` the stage is unchanged.
+
+Next: job cf5, the film of 11.6.3a from ch4's chhaya with `form` "code", the golden held back, its time and tokens per
+step set beside cf4 (79.4 minutes of steps, plan 28.7, 36.4 M in and 304 k out) and its frames beside the golden film.
 
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 

@@ -89,6 +89,30 @@ class TheGoldenTest(unittest.TestCase):
         self.assertTrue(all(a != b for a, b in zip(zooms, zooms[1:])))
 
 
+class TheNeeds(unittest.TestCase):
+    """What each picture must hold before code can write the form, recorded by writing it once with no maps."""
+
+    def test_the_golden_chhaya_asks_its_maps_for_what_its_form_uses(self):
+        _, chhaya, _, lines = golden()
+        needs = chhaya_film.needs(chhaya, lines)
+        self.assertEqual(len(needs["shots"]), 17)
+        self.assertEqual(needs["shots"][0]["lines"], list(range(1, 11)))
+        worlds = needs["worlds"]
+        for name in ("PS II", "NADP⁺", "kadi ki seedhi", "stroma (upar)"):
+            self.assertIn(name, worlds["Thylakoid membrane"]["names"])
+        self.assertTrue(worlds["Prayogshala"]["people"])
+        self.assertFalse(worlds["Thylakoid membrane"]["people"])
+        self.assertTrue(worlds["Baandh"]["levels"])
+        self.assertEqual(sorted(worlds["Baandh"]["parts"]), ["Pump", "Turbine"])
+        self.assertTrue(worlds["Agarbatti wala kamra"]["air"])
+        self.assertEqual(sorted(worlds["Dhalaan"]["parts"]), ["Gend", "Haath"])          # the slope itself is no part
+        self.assertEqual(worlds["Prayogshala ka model"]["dive_from"], "Prayogshala")
+        self.assertEqual(worlds["Mitchell ka model"]["dive_from"], "Peter Mitchell ka kamra")
+        self.assertEqual(worlds["ATP synthase paas se"]["dive_from"], "")                # after the story: a cut
+        self.assertEqual(worlds["Thylakoid membrane"]["turn_after"], "Baandh")
+        self.assertIn("lines 20-22", worlds["ATP synthase paas se"]["flow"])
+
+
 class TheParts(unittest.TestCase):
     WORLD = {"at": {"PS II": [15, 60], "electron kadi": [[28, 59], [36, 60]], "PS I (P 700)": [57, 58], "NADP⁺": [72, 40]}}
 
