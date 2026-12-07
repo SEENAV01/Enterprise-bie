@@ -1,0 +1,100 @@
+{
+ "page": "/var/lib/bie/runs/cf5s-film-1163a-code/work/built/film.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "4 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+  "S5: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S1 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S7 sentence 1: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S10 sentence 1: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 3: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 4: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 4: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 1: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 4: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 4: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S5: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S6: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S7: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S8: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S9: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S12: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S13: the aside maps the analogy in a pin (\"baandh = membrane\")"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 3,
+  "cut": 3,
+  "problems": []
+ },
+ "side_voices": 6,
+ "flip_books": 13,
+ "jumps": {
+  "lab50-2|lab50-3": {
+   "jump": 6.57,
+   "face": 45.0,
+   "how": "cut"
+  },
+  "mitchell-1|mitchell-2": {
+   "jump": 3.91,
+   "face": 44.7,
+   "how": "cut"
+  },
+  "hall-1|hall-4": {
+   "jump": 7.71,
+   "face": 43.7,
+   "how": "cut"
+  },
+  "jagendorf-1|jagendorf-2": {
+   "jump": 2.0,
+   "face": 12.0,
+   "how": "film"
+  },
+  "jagendorf-2|jagendorf-3": {
+   "jump": 3.02,
+   "face": 13.1,
+   "how": "film"
+  },
+  "jagendorf-3|jagendorf-4": {
+   "jump": 2.15,
+   "face": 8.3,
+   "how": "film"
+  },
+  "nobel-1|nobel-2": {
+   "jump": 3.76,
+   "face": 35.2,
+   "how": "cut"
+  },
+  "hatom-1|hatom-2": {
+   "jump": 4.78,
+   "face": null,
+   "how": "film"
+  },
+  "hatom-2|hatom-3": {
+   "jump": 3.0,
+   "face": null,
+   "how": "film"
+  },
+  "hatom-3|hatom-4": {
+   "jump": 1.3,
+   "face": null,
+   "how": "film"
+  }
+ },
+ "cuts": [
+  "hall-1|hall-4",
+  "lab50-2|lab50-3",
+  "mitchell-1|mitchell-2",
+  "nobel-1|nobel-2"
+ ],
+ "minutes": 4.4,
+ "page_mb": 6.3
+}
