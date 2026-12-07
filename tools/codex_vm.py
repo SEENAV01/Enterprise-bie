@@ -122,7 +122,8 @@ def validate(job: dict) -> dict:
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "keep",
                "keep_from",
-               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "writer_model", "effort", "chhaya"}
+               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "writer_model", "effort", "chhaya",
+               "form"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -248,6 +249,8 @@ def validate(job: dict) -> dict:
         raise JobError("resume_from: in the studio only for stage film (a failed film run, its finished steps kept)")
     if out.get("chhaya") and not (out["section"] == "studio" and out.get("stage") == "film"):
         raise JobError("chhaya: only for studio film, a stage tags run whose chhaya the film is made from")
+    if out.get("form") and not (out.get("form") == "code" and out.get("chhaya") and out.get("maker", "claude") == "claude"):
+        raise JobError("form: \"code\", only with chhaya and maker claude (BIE's code writes the film form from it)")
     if "mp4" in out and (not isinstance(out["mp4"], bool) or not (out["section"] == "studio" and out.get("stage") == "film")):
         raise JobError("mp4: true or false, only for studio film (the film is its HTML page; an MP4 only when asked)")
     if out.get("redo") and not (out["section"] == "studio" and out.get("stage") == "film" and out.get("resume_from")
@@ -287,7 +290,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         cmd = [python, "-B", str(ROOT / "tools" / "vm_claude.py"), job["stage"], "--out", str(out)]
         if job.get("stage") == "film":       # the film stage's brain: Claude Code, or Codex read-only
             cmd += ["--brain", job.get("maker") or "claude"]
-        for name in ("chapter_map", "from_run", "course", "language", "videos", "resume_from", "redo", "chhaya"):
+        for name in ("chapter_map", "from_run", "course", "language", "videos", "resume_from", "redo", "chhaya", "form"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("fresh"):

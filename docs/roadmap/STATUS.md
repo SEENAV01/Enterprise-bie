@@ -14,6 +14,51 @@ Updated: 7 December 2026 (padav 3: job cf4, the film of 11.6.3a made from its ch
 | Canonical main | `a76003bd` (PR #147: Part F decision report) on `cec89b9d` (PR #146) … PRs #131–#145 (Phase 1 parts B–F) … on `3cd3c19e` (PR #127: Task 048 first slice) on `a14e732f` (PR #126: Task 046 Part D3, the general fixes) on `e8bc9968` (PR #125: the addendum proof's docs) on `d51a5cf3` (PR #124) on `4f612f20` (PR #123) on `3be6680f` (PR #121) on `a568edaf` (PR #120) on `866d171d` (PR #119) on `788106ba` (PR #118) on `ef77d816` (PR #117) on `7e06fa1e` (PR #115: Part D2) on `65e87a6e` (PR #114: Part D1 proof run b, the fetch rules, currency icons, the six pin) on `d6174636` (PR #113: F-18, the Section 18 sidecar race) on `18595156` (PR #112: the proof fixes) on `e998f926` (PR #111: Part D1) on `73a07941` (PR #109: the render publish step retries) on `16c1e5fe` (PR #110: the Money chapter's report); earlier: `f99b77a6` (PR #93: PR 3, the bank kit) on `f929d5a5` (PR #92: docs, the proof's numbers and the chosen video) on `d265dc90` (PR #90: the everyday words of money and the W-01 source-packet phrases; PR #91 `abeb70b0` F-16 skyfield files in the shared asset cache; PR #89 `f03c9208` plan review; PR #88 `182c9b01` page review; PR #87 `995c808b` map review; PR #86 `8612d724` render speed; PR #85 `78a9a721` PR 2 and Navin's addition; PR #81 `d7ce8388`: F-14b, Codex image calls keep the code-mode host on, Navin's yes; PR #80 `4128cbdd` F-14; PR #77 `aa8d6519` VM image and look jobs; PR #79 `2c6c2fc5` F-13c + F-11 toolbox lane; PR #78 `c4375064` F-13b; PR #74 `39e3430e` Task 046 Part A) |
 | Keys | Never the Anthropic key. GPT API key off. Gemini key (AICredits) for the checker; it may call only `google/gemini-4-argon`. GPT only through ChatGPT Pro, signed in with Codex on Navin's machine (Hostinger KVM 2, Mumbai). On the VM, from 25 October 2026, the checker is Navin's free Google AI Studio key `GEMINI_API_KEY` in `/etc/bie/bie.env` (direct route, `gemini-3.8-flash`); the AICredits key stays there unused (a job can still choose it with `routes google=aicredits`). Since 24 October a free Google AI Studio key is the GitHub secret `GEMINI_API_KEY` (Navin's choice for now, sample content only, never student data); it serves GitHub Actions runs only and wins over AICredits there: `gemini-3.8-flash` answers (smoke run 40114580580), `gemini-4-argon` gives 429 quota and `gemini-3.1-pro` 404, so a run that uses it passes `models=google=gemini-3.8-flash` |
 
+## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
+
+Job cf4 showed that an AI film maker given the chhaya still spends its 28.7-minute plan step writing the film form
+(every place, timing and effect) and passing BIE's checks. The sawaal-suchi's `code` columns already say what each kaam,
+shape and kriya shows; `bie/brain/chhaya_film.py` is that code.
+
+IMPLEMENTED (tests in `tests/test_chhaya_film.py`):
+- `chhaya_film.write(chhaya, maps, lines)`: BIE's film form from a chhaya and the maps of its pictures (schema
+  `bie.world-map/1`: per world its picture and where each place and thing of the chhaya sits, its people's faces and
+  mouths, cut parts, background flow, a room's air and a dam's water levels, and how a picture turns to line up with an
+  analogy). Shots from runs of a world (a world seen again reuses its picture; a closer world dives; a story's model is
+  part of the story's aside; the open question at the end comes out with zoom_out); per line the kriya (a trip along the
+  raasta, a joining or breaking from the badlaav, a spread, a spin, a search, a measure), the writer's quoted screen
+  words (cards, big words that show, split, fly and join, labels, bubbles, crosses, ticks, a pointer forward), a story's
+  people (what the line says someone said, or the golden's few words for a new idea, a prize or a crowd's doubt, with
+  their voices), sides with more and less and the slope between them, sounds, and a camera that never holds still from
+  line to line. What the tables cannot give is reported as a gap, never guessed.
+- `bie/brain/namuna_film/11.6.3a/maps.json`: the maps of the golden film's 15 pictures, read by Claude on a percent grid
+  (held back with that folder).
+
+Measured on the golden: the golden chhaya on these maps gives in 0.1 s a form of 17 shots and 48 lines with no gaps,
+which BIE's checks pass under the rules the golden film passes (0 problems), which reads back into the golden chhaya on
+all 48 lines, and which carries the golden's 9 cards. Built here with the golden's pictures and looked at frame by frame
+beside the golden film (two frames a line): most lines show what the golden shows in the same places (the electron's
+roads, ADP waiting while Pᵢ tries, the wrong idea drawn and broken, the scientists' cloud and bubbles, the model's
+head turning as ATP forms, CHEMI and OSMOTIC splitting and flying, the dam's slope, the membrane turned with many H⁺ on
+one side). Still different: the photo frames, the ball and the hands do not move here (flip-books, cut parts and the
+state picture are made on the VM, not in this build); line 18 lacks the golden's two beaker labels, line 31 the
+"Agarbatti" name and lines 39-40 the water-level lines (none asked for by the chhaya); line 47's "membrane chamke"
+gets a small sparkle where the golden lights the whole membrane.
+
+Also IMPLEMENTED (tests in `tests/test_vm_claude_film.py`, class `CodeForm`, and `tests/test_chhaya_film.py`, class
+`TheNeeds`): the film stage's job field `form` "code" (with `chhaya`, maker Claude). Before the plan, code writes
+`shots.json` (the shots as code makes them) and `needs.json` (`chhaya_film.needs`: per world the names its map must
+place, its people, the parts that act, water levels, the air a smell fills, its flow, the world it is a closer look
+into and the analogy it may turn to line up with, recorded by writing the form once with no maps). Step 1 writes only
+`pictures.json`, `english.json` and `voices.json` (each line in Devanagari); step 2, looking at the drawn pictures,
+writes `maps.json` and `flips.json`; then code writes `film.json` and `placed.json` (`code_form`, minutes in
+`times["code: form"]`, gaps and BIE's checks in `form-report.json`), and the review changes only what the frames show
+wrong, not the findings the golden film shows too (a flow behind a line, an unnamed molecule in a meeting, more than one
+cut, no analogy pin). Without `form` the stage is unchanged.
+
+Next: job cf5, the film of 11.6.3a from ch4's chhaya with `form` "code", the golden held back, its time and tokens per
+step set beside cf4 (79.4 minutes of steps, plan 28.7, 36.4 M in and 304 k out) and its frames beside the golden film.
+
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 
 Navin, 7 December, 04:22, asked for his verdict on the 11.7.2 storyboard: "mujhe nhi pata isko dekhkar mai jaan ka

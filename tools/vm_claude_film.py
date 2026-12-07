@@ -104,8 +104,78 @@ Reply in one line: the shots, the pictures and the problems left."""
 PLAN = PLAN_HEAD + PLAN_STORY + PLAN_FORM
 
 
-def plan_task(fill: dict, chhaya: bool) -> str:
-    """Step 1's message: the scene plan from the script, or, with a chhaya, the film from it (only the changes planned)."""
+# Padav 4 (7 December 2026): with form "code" BIE's code writes the film form from the chhaya (bie/brain/chhaya_film.py);
+# job cf4 had shown the maker's 28.7-minute plan step was the form itself. The maker writes only what code cannot: the
+# pictures, the English and the narrator's Devanagari, and then, looking at the drawn pictures, where everything is.
+PLAN_CHHAYA_CODE = """
+{work}/chhaya.json is this film's chhaya, written by BIE's writer with the script and checked by BIE: for every line (n
+as in lines.md) its job (kaam), the shape of its idea, its picture world (duniya), the things in it (cheezein), the
+action (kriya) on its word (shabd), the route (raasta) of what goes, what has changed after it (badlaav) and what the
+learner must see (dekhna); each world with its scale, its places, where its things sit, how a misaal maps and what
+keeps moving behind its lines; each thing with its true shape, colour, moving parts and scale. BIE's code writes the
+film's form from it: you do not write film.json. {work}/shots.json lists the shots as code makes them (id, world, the
+lines it holds, same_as when a world comes back) and {work}/needs.json, per world, what its picture must hold: the
+names to place, whether its people are needed (faces and mouths for bubbles), the parts that act, water levels, the air
+a smell fills, what flows behind its lines, the world it is a closer look into (dive_from) and the analogy it may turn
+to line up with (turn_after). Take from the skill the way of each world (Tareeka 1 or 4, a structural cutaway, a real
+photograph), the look of every picture and its people.
+
+Step 1 of 3. Write, all inside {work}:
+1. plan.md, short: the lines the chhaya gets wrong (a science fault, a world that cannot be drawn as written), each
+   with why, for the review and for BIE's writer; "none" when there is none.
+"""
+PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
+   or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as.
+   Prompts as the skill says (no text in a picture, generic people, a grid of four story frames where only heads move a
+   little), and each prompt says where every name of its world in needs.json sits, in percent of the picture, each
+   clearly apart and in view (a hidden name cannot be shown). At most {max_pictures} pictures. "states" and "depth" as
+   the skill says, when a shot needs them.{no3d}
+3. english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line (the
+   subtitle under the film, rule F-1).
+4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line.
+Reply in one line: the pictures and the lines you noted.
+"""
+PLACE_CODE = """Step 2 of 3. BIE drew your pictures into {work}/pictures/ (a grid split into <id>-1.png .. <id>-4.png).
+{work}/pictures-report.json gives each grid's frame pairs: the whole-frame jump (FILM is clean below 7.5) and the face
+jump (clean below 25); a far pair plays as a cut unless you look at it closely and trust it. Pictures that could not be
+drawn are named there. Each picture also has a copy with a percent ruler in {work}/pictures/ruled/<name>.jpg (lines
+every 10 %): read the points off it. Look at every picture (read the image files). Then, inside {work}:
+1. maps.json, where everything really is, for BIE's code to write the film from: {{"schema": "bie.world-map/1", "worlds":
+   {{"<world, as in needs.json>": {{"picture": "<picture id>", "type": "photo" or "cutaway", "at": {{"<name>": [x, y]}},
+   ...}}}}}}. For every world of needs.json: "at" for each of its names that is in the picture (a stretch, such as a
+   chain of carriers, as a list of points in order; a name not in the picture is left out, BIE reports it); "people":
+   [{{"face": [x, y], "mouth": [x, y]}}] when people is true; "parts": [{{"id", "name", "seen": "front", "side" or "",
+   "looks", "box": [x0, y0, x1, y1], "inside": [[x, y], ...], "outside": [[x, y], ...]}}] for each needed part that is
+   in the picture; "levels": {{"<name>": y}} for two water levels when levels is true; "boxes": {{"<source>": [x0, y0, x1,
+   y1], "<the space it fills>": [x0, y0, x1, y1]}} when air is true; "flow": {{"what": "<H+, e-, water, light ...>",
+   "points": [[x, y], ...]}} when a flow is named; "from": {{"world": "<dive_from>", "at": [x, y]}}, the point in that
+   world's picture where this world is, when dive_from is named; "turned": {{"after": ["<turn_after>"], "turn": 90,
+   "at": {{...}}}} only when the picture is to be turned to line up with that analogy (its places after the turn).
+2. flips.json: {{"lines": {{"<shot id>|<line index in the shot, from 0>": ["<frame file name>", ...]}}, "trust": ["<stem a>|<stem b>"]}}
+   for the lines whose photo frames move; trust only a pair you looked at closely.
+3. redraw.json, only if a picture is wrong for its world: {{"pictures": [{{"id", "prompt", "grid"}}]}}, at most
+   {max_redraw}; BIE draws them once and you map again.
+Reply in one line.
+"""
+# the golden film of 11.6.3a passes BIE's checks only as a planned film (studio_film.problems with question["golden"]):
+# a background flow under a line that does not name it (E8), a molecule in a meeting the line does not name, more than
+# one cut, no analogy pin. A form code wrote from a checked chhaya shows the same on purpose; job cf4's maker changed eight
+# of the chhaya's lines to satisfy them. The review changes what the frames show wrong, not those.
+REVIEW_CODE = """BIE's code wrote film.json from the chhaya and your maps ({work}/form-report.json: its gaps and BIE's checks). Change
+only what the frames show wrong for a learner, or a gap you can fill from the chhaya; a finding of film_check that the
+golden film shows too (a flow behind a line that does not name it, a molecule in a meeting the line does not name, more
+than one cut, no analogy pin) is the chhaya's choice, not a fault: leave it. If a point is wrong, correct maps.json too.
+"""
+AGAIN_CODE = """BIE drew the pictures of redraw.json again into {work}/pictures/ (see {work}/pictures-report.json). Look at them and
+map again as in step 2 (maps.json, flips.json); no further redraw. Reply in one line.
+"""
+
+
+def plan_task(fill: dict, chhaya: bool, form: str = "") -> str:
+    """Step 1's message: the scene plan from the script, or, with a chhaya, the film from it (only the changes planned);
+    with form "code", only the pictures, the English and the voices (code writes the form)."""
+    if chhaya and form == "code":
+        return (PLAN_HEAD + PLAN_CHHAYA_CODE + PLAN_FORM_CODE).format(**fill)
     if not chhaya:
         return PLAN.format(**fill)
     task = PLAN_HEAD + PLAN_CHHAYA + PLAN_FORM
@@ -154,9 +224,11 @@ below. Run film_check as
 # What a run publishes of the maker's work, whatever happens (cf1 on 2 December 2026 lost 63 minutes of planning, drawing
 # and placing to one error at the build), and what a later run takes back from it (``resume_from``).
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
-           "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json")
+           "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
+           "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
-             "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json")
+             "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
+             "voices.json", "form-report.json")
 # cf1r (3 December 2026): its review was done but its MP4's pictures ran up to 35 s behind the voice; a run that goes on
 # from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
 RESUMABLE = ("plan", "pictures", "place", "place again", "review")
@@ -483,6 +555,38 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
     return target
 
 
+def code_form(work: Path, shadow: dict, question: dict) -> dict:
+    """Padav 4: film.json written by BIE's code (``chhaya_film.write``) from the chhaya and the maker's maps, with the
+    narrator's Devanagari from voices.json; placed.json from the maps' parts that act; the report keeps the gaps and
+    BIE's checks on the form."""
+    from bie.brain import chhaya_film
+    import film_check
+    maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {"worlds": {}}
+    voices = json.loads((work / "voices.json").read_text(encoding="utf-8")) if (work / "voices.json").exists() else {}
+    lines = [{"roman": str(x.get("roman") or ""), "voice": str(voices.get(str(x.get("roman") or "")) or "")}
+             for x in question.get("teacher_lines") or []]
+    film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
+                                     look=str(maps.get("look") or ""))
+    (work / "film.json").write_text(json.dumps(film, ensure_ascii=False, indent=1), encoding="utf-8")
+    placed = {}
+    for shot in film["shots"]:
+        world = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}.get(chhaya_film.norm(shot["place"]))
+        acting = {p["id"] for p in shot["visual"].get("parts") or []}
+        for part in (world or {}).get("parts") or []:
+            if part.get("id") in acting and part.get("box"):
+                where = {k: part[k] for k in ("inside", "outside", "box") if part.get(k)}
+                placed.setdefault(shot["id"], {"parts": {}})["parts"][part["id"]] = where
+    if placed:
+        (work / "placed.json").write_text(json.dumps(placed, ensure_ascii=False, indent=1), encoding="utf-8")
+    checked = film_check.check(film, question,
+                               json.loads((work / "pictures.json").read_text(encoding="utf-8"))
+                               if (work / "pictures.json").exists() else None)
+    report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
+                  checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
+    (work / "form-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
     """Frames of every line from the film's MP4: one a second, two a second on lines that move; 640 px wide."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -555,11 +659,21 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         (work / "chapter.txt").write_text(script.get("chapter_title") or (chapter.get("map") or {}).get("chapter_title", ""),
                                           encoding="utf-8")
         chhaya_from = str(getattr(args, "chhaya", "") or "")
+        form = str(getattr(args, "form", "") or "")
+        if form and (form != "code" or not chhaya_from or brain != "claude"):
+            raise SystemExit("form: \"code\" only, for a film made from its chhaya with Claude as the maker")
         if chhaya_from:                                  # the film from its chhaya (a stage tags run): checked first
             shadow = chhaya_for(chhaya_from, args.videos, len(question.get("teacher_lines") or []))
             (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             summary["chhaya"] = {"from": chhaya_from, "lines": len(shadow["lines"]), "worlds": len(shadow["duniya"]),
                                  "things": len(shadow["vastu_kosh"])}
+        if form == "code":                               # what code needs from the pictures, before they are planned
+            from bie.brain import chhaya_film
+            outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
+                                                 for x in question.get("teacher_lines") or []])
+            (work / "shots.json").write_text(json.dumps(outline["shots"], ensure_ascii=False, indent=1), encoding="utf-8")
+            (work / "needs.json").write_text(json.dumps(outline["worlds"], ensure_ascii=False, indent=1), encoding="utf-8")
+            summary["form"] = {"by": "code", "shots": len(outline["shots"]), "worlds": len(outline["worlds"])}
         python = python if python is not None else (vm_studio.parts_python() or "")
         summary["tools"] = ensure_tools(python, run) if python else {"error": "no parts environment"}
         missing = not_ready(summary["tools"])
@@ -636,9 +750,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         if "plan" not in done:
             golden = [] if brain == "claude" else [(f"golden picture {p.stem} (the golden film's look; never reuse it)", p)
                                                    for p in film_brain.golden_pictures(hold)]
-            step("plan", plan_task(fill, bool(chhaya_from)), golden)
+            step("plan", plan_task(fill, bool(chhaya_from), form), golden)
             done.append("plan")
-        if not (work / "film.json").exists() or not (work / "pictures.json").exists():
+        if form == "code":
+            if not (work / "pictures.json").exists():
+                raise SystemExit("the plan step wrote no pictures.json")
+        elif not (work / "film.json").exists() or not (work / "pictures.json").exists():
             raise SystemExit("the plan step wrote no film.json or pictures.json")
         pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
@@ -658,7 +775,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                    "failed": report.get("failed") or [], "taken_back": True}
             ruler(work)
         if "place" not in done:
-            step("place", PLACE.format(**fill), placing(work, brain))
+            step("place", (PLACE_CODE if form == "code" else PLACE).format(**fill), placing(work, brain))
             done.append("place")
         redraw = work / "redraw.json"
         if redraw.exists() and "place again" not in done:
@@ -672,8 +789,13 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
                 summary["pictures"]["redrawn"] = len(more["made"])
                 ruler(work)
-                step("place again", AGAIN.format(**fill), placing(work, brain))
+                step("place again", (AGAIN_CODE if form == "code" else AGAIN).format(**fill), placing(work, brain))
             done.append("place again")
+        if form == "code" and "review" not in done:     # code writes the form from the chhaya and the maps
+            with timed(summary, "code: form"):
+                written = code_form(work, shadow, question)
+            summary["form"].update(gaps=len(written["gaps"]), missing_voices=written["missing_voices"],
+                                   checks=sum(len(v) for v in written["checks"].values()))
 
         def make(rounds: str):
             film_now = json.loads((work / "film.json").read_text(encoding="utf-8"))
@@ -729,7 +851,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if brain == "codex":                 # a few big sheets, line by line, in place of every frame file
                 looked = [(f"frames sheet {p.stem}: every line's frames, labelled line and second", p)
                           for p in film_brain.sheets(work / "frames", work / "sheets")]
-            step("review", REVIEW.format(**fill), looked)
+            step("review", REVIEW.format(**fill) + (REVIEW_CODE.format(**fill) if form == "code" else ""), looked)
             done.append("review")
             built, watched, folder = make("2")
         summary.update(session_steps=len(summary["steps"]))
