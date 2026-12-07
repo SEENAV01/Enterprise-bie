@@ -1,0 +1,15 @@
+{
+ "cost_inr": 0.0,
+ "error": "CalledProcessError: Command '['/var/lib/bie/voice-venv/bin/python', '/var/lib/bie/repo/tools/film_tween.py', '--check', '/var/lib/bie/runs/cf5-film-1163a-code/work/tween.json', '/var/lib/bie/runs/cf5-film-1163a-code/work']' returned non-zero exit status 1.",
+ "exit_code": 1,
+ "finished_at": 1796617714.0465086,
+ "job": "cf5-film-1163a-code",
+ "map_status": null,
+ "minutes": 46.2,
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-cf5-film-1163a-code-brain-studio",
+ "started_at": 1796614939.1630604,
+ "status": "failed",
+ "stop_reason": null
+}
