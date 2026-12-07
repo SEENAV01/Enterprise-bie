@@ -462,9 +462,9 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
                  for m in moved)
         return ok, f"size {moved[0].get('size')}"
 
-    if kind == "trip":                       # a single trip of the thing, ending within the line (to set)
+    if kind == "trip":                       # the thing goes once (one run), not as a repeating stream like the flow
         moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
-        ok = bool(moved) and all(m.get("to") for m in moved)
+        ok = bool(moved) and all(int(m.get("count") or 1) == 1 for m in moved)
         return ok, "one trip" if ok else "no single trip within the line"
 
     if kind == "new":                        # the line does not only redraw what an earlier line of the shot drew

@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "imtihaan"
 
 # The share of cf5t's scored questions BIE's own code form passes today. It only ever goes up: a rule that makes the
-# code answer one more of the reviewer's fixes raises it in the same change (padav 5, check 1 wants 18 of 33).
-CODE_FLOOR = 0
+# code answer one more of the reviewer's fixes raises it in the same change (padav 5, check 1 wanted 18 of 33; kadam 1b
+# answers all 33).
+CODE_FLOOR = 33
 
 
 def run_inputs(run: str) -> dict:

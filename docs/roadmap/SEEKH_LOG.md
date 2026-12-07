@@ -4365,3 +4365,30 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on the MP4, 11 still lines (golden 12). The film path about 93 minutes (cf4 79.7).
 - **Lesson kept:** test a guard on the real artefact it guards, not only on a shape I wrote; and count the AI minutes of
   the whole path, not of the step I changed.
+
+## Entry · padav 5, kadam 1: the reviewer's fixes as an imtihaan, and code that answers them (7 December 2026)
+
+- **Taught:** cf5t's review was counted fix by fix (35: 18 form rules, 12 that need to know what is where in the
+  picture, 2 of plain geometry, 1 science judgement, 2 wrong map points). The same faults come back run after run
+  (something on a face in cf5r 5 times, cf5s 5, cf5t 2; something in the subtitle band in all three; the ✕ of L5, L10,
+  L32 and L36 misplaced in cf5r and cf5t), so each is a rule written once. Much of the "what is where" was already in
+  the maps (faces, cut parts' boxes, painted things, clear places); code was not using it.
+- **Changed in BIE:** `bie/brain/imtihaan.py` and `imtihaan_sawaal/cf5t.json` (the questions, PR #336). `chhaya_film`
+  (branch `kadam1b`): a made thing stays for the lines that name it; one of a thing the picture shows many of goes
+  big; a kit thing that must shine comes up and is ringed; the place the words say shines gets the sparkle; a still
+  line rings what is left; one wrong idea at a time; a ✕ sits on the arrow it breaks, on a small mark it names (the
+  almaari's icon in clear space) or between a road and the thing it never touches; a magnifier searches where it is
+  told, rises between the faces and fades on the next line's word; an arrow to an unpainted thing writes its name; an
+  arrow already drawn is not redrawn and grains on a road drift; a water's level gets its line and two levels their
+  measure; the two sides' words written once a shot; more below and less above is measured, not sloped; a spoken
+  slope is drawn; big words keep off faces, kit things, meeting sites and written words, and split where they stand;
+  a ✓ stands by what it judges on the word that says right; a label on a thing is written by it; no pin on a person;
+  a forward arrow goes to the emptier side; a cloud keeps off a faint part; what a hand pushes leaves from the hand.
+  Tests: `TheCfFiveTReview` (21 cases); the imtihaan floor in `tests/test_imtihaan.py` raised to 33.
+- **Measured:** cf5t's imtihaan, BIE's code form from the same inputs: 0 → 33 of 33 (niyam 18/18, naksha 12/12,
+  geometry 2/2, samajh 1/1). Planned-film problems 1 → 1 (S5's "model" word, the chhaya's own), gaps 0 → 0, the golden
+  chhaya still 48/48 with 0 problems; 103 tests across the film modules pass. IMPLEMENTED: no run has used it yet.
+  Caution: the rules were written while reading cf5t's questions; cf5r's and cf5s's reviews (the same heading, other
+  maps) are the next measure, then a heading code has not seen.
+- **Lesson kept:** turn a reviewer's fixes into questions first; the score then says what code still leaves to the
+  review, and a rule counts only when the score moves.
