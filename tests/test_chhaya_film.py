@@ -296,7 +296,8 @@ class TheCfFiveChhaya(unittest.TestCase):
         self.assertEqual([(w["text"], w["do"]) for w in s[0]["words"]], [("CHEMIOSMOTIC", "show"), ("CHEMIOSMOTIC", "split")])
         # a word that lands on a thing is written on the picture there, and the screen word goes (job cf5r's review)
         self.assertEqual([(w["text"], w["do"]) for w in s[1]["words"]], [("CHEMI", "gone")])
-        self.assertEqual([(x["kind"], x["text"], x["points"]) for x in s[1]["sketch"]], [("text", "CHEMI", [[64.0, 43.0]])])
+        # at ATP synthase, moved down clear of the screen word OSMOTIC that still stands at (67.5, 36)
+        self.assertEqual([(x["kind"], x["text"], x["points"]) for x in s[1]["sketch"]], [("text", "CHEMI", [[64.0, 51.0]])])
         self.assertEqual([(w["text"], w["do"]) for w in s[2]["words"]], [("OSMOTIC", "gone")])
         self.assertEqual([(w["text"], w["do"], w["parts"]) for w in s[3]["words"]], [("CHEMIOSMOTIC", "join", ["CHEMI", "OSMOTIC"])])
         self.assertEqual({u["id"] for u in s[3]["unsketch"]}, {"likh2-chemi", "likh3-osmotic"})   # the written parts go
@@ -408,6 +409,18 @@ class TheCfFiveReview(unittest.TestCase):
                          "dekhna": "1961 ka nishaan; kamre mein Peter Mitchell, naam ka label"}], {"R": room}, vastu,
                        texts={1: "Phir 1961 mein Peter Mitchell naam ke ek vaigyanik ne nayi baat kahi."})
         self.assertIn({"label": "Peter Mitchell · 1961", "x": 50, "y": 12, "card": True, "bubble": False}, s[0]["pins"])
+
+    def test_a_word_written_on_a_thing_keeps_off_people_and_takes_the_unique_head(self):
+        room = {"at": {"Peter Mitchell": [52, 45]}, "people": [{"face": [53, 22], "mouth": [52, 28]}]}
+        s, _ = written([{"n": 1, "duniya": "R", "kaam": ["naya shabd"], "dekhna": "bade shabd 'HYPOTHESIS'"},
+                        {"n": 2, "duniya": "R", "dekhna": "shabd 'HYPOTHESIS' ud kar Mitchell ke vichaar wale kagaz par baithe"}],
+                       {"R": room}, texts={1: "Isse hypothesis kehte hain.", 2: "Hypothesis yaani samjhaane wala vichaar."})
+        at = [x["points"][0] for x in s[1]["sketch"] if x["text"] == "HYPOTHESIS"][0]
+        self.assertGreater(abs(at[0] - 53), 20)                           # beside him, never on him
+        m = {"at": {"ATP synthase": [64, 47], "CF₁ ka sir": [64, 30]}}
+        s, _ = written([{"n": 1, "duniya": "M", "dekhna": "'CHEMI' ud kar ATP synthase ke sir par baithe"}], {"M": m},
+                       texts={1: "Chemi yaani chemical kaam."})
+        self.assertEqual([x["points"] for x in s[0]["sketch"] if x["text"] == "CHEMI"], [[[64.0, 26.0]]])   # on CF₁'s head
 
     def test_what_fills_goes_its_road(self):
         dam = {"at": {"neeche ka paani": [80, 76], "pump": [88, 60], "upar ka paani": [20, 40]}}

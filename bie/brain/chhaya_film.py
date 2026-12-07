@@ -119,6 +119,17 @@ def find_loose(world: dict, phrase) -> list:
     """A place named in running words ("upar ke paani", "blackboard par membrane", "Mitchell ke vichaar wale kagaz"):
     the words after the last postposition, with "ke" read as "ka", then the phrase's first words, longest first."""
     text = POSTPOSITION.split(" " + str(phrase or "").strip() + " ")[-1].strip()
+    keyed = {norm(k): v for k, v in (world.get("at") or {}).items()}
+    for name in (text, re.sub(r"(?i)\bke\b", "ka", text)):
+        if norm(name) in keyed:
+            return points_of(keyed[norm(name)])
+    tail = re.search(r"(?i)\b(?:ka|ke|ki)\s+(\w+)$", text)
+    if tail:
+        # "ATP synthase ke sir": the one place that is somebody's "sir" (CF₁ ka sir), not ATP synthase's middle (job
+        # cf5s's local look: CHEMI was written on the stalk, beside the screen word OSMOTIC)
+        ends = [k for k in keyed if re.search(rf"\b(?:ka|ke|ki)\s+{re.escape(tail.group(1).lower())}$", k)]
+        if len(ends) == 1:
+            return points_of(keyed[ends[0]])
     for name in (text, re.sub(r"(?i)\bke\b", "ka", text)):
         got = find(world, name)
         if got:
@@ -427,6 +438,7 @@ class Writer:
                     shot["enter"], shot["enter_at"] = "zoom_out", {"x": round(inner[0]), "y": round(inner[1])}
             self.fading, self.on_screen, self.shot_pins = [], [], []   # a new picture starts clean
             self.flowing = False                                     # and its flow is not given yet
+            self.word_xy = {}                                        # where each screen word stands now
             self.shot_id = sid
             for row in run["rows"]:
                 shot["sentences"].append(self.sentence(row, w, d))
@@ -569,7 +581,7 @@ class Writer:
         if own and s["reacts"]:
             s["moves"] = [m for m in s["moves"] if not (m.get("loop") and m["what"] in own)]
         self.shot_pins += s["pins"]
-        self.clear_words(s)
+        self.clear_words(s, world)
         s["zoom"] = self.camera(s, row, world, kaam)
         return s
 
@@ -1460,7 +1472,7 @@ class Writer:
         else:
             self.on_screen = on
 
-    def clear_words(self, s: dict) -> None:
+    def clear_words(self, s: dict, world: dict = None) -> None:
         """A big word stands clear of the names on the picture and of the line's own written words: at the middle, else
         at the top, else low (job cf5's look: GRADIENT over "Baandh ki deewaar", PROTON GRADIENT over "dhalaan")."""
         taken = [(p["x"], p["y"]) for p in self.shot_pins if not p.get("card")] + \
@@ -1474,6 +1486,35 @@ class Writer:
                 return any(abs(x - w["x"]) < half + 4 and abs(yy - y) < 13 for x, yy in taken)
             if hits(w["y"]):
                 w["y"] = next((y for y in (14, 36, 60) if not hits(y)), w["y"])
+        spots = getattr(self, "word_xy", {})
+        for w in s["words"]:
+            if w["do"] in ("show", "join"):
+                spots[w["text"]] = (w["x"], w["y"])
+            elif w["do"] == "split":
+                x, y = spots.pop(w["text"], (w["x"], w["y"]))
+                n = len(w["parts"])
+                for i, q in enumerate(w["parts"]):
+                    spots[q] = (x + (i - (n - 1) / 2) * max(30, len(q) * 5), y)
+            elif w["do"] == "gone":
+                spots.pop(w["text"], None)
+        self.word_xy = spots
+        pins = [(p["x"], p["y"]) for p in self.shot_pins if not p.get("card")]
+        for x in s["sketch"]:
+            if not (x["id"].startswith("likh") and x["kind"] == "text"):
+                continue
+            # a word written on its thing stays clear of the screen words and the names (job cf5s's local look: CHEMI
+            # written under the screen word OSMOTIC, HYPOTHESIS over Peter Mitchell's name)
+            half = max(4.0, 1.4 * len(x["text"]))
+            others = [xy for k, xy in spots.items() if k != x["text"]] + pins
+            people = [p["face"] for p in (world or {}).get("people") or [] if p.get("face")]
+            px, py = x["points"][0]
+            for dx, dy in ((0, 0), (0, 8), (0, -8), (0, 14), (0, -14), (18, 0), (-18, 0), (18, -10), (-18, -10), (0, 20),
+                           (26, 0), (-26, 0), (32, 10), (-32, 10)):
+                cx, cy = _clip(px + dx, 8, 92), _clip(py + dy, 6, 78)
+                if all(abs(cx - ox) > half + 6 or abs(cy - oy) > 8 for ox, oy in others) and \
+                        all(abs(cx - fx) > half + 6 or cy < fy - 8 for fx, fy in people):   # never on a person
+                    x["points"] = [[cx, cy]]
+                    break
 
     # -- the camera -----------------------------------------------------------------------------------------------------
     def camera(self, s: dict, row: dict, world: dict, kaam: list) -> dict:

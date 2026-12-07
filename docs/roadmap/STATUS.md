@@ -104,7 +104,9 @@ world's background flow is given once a shot (the player keeps a shot's actors t
 line stacked: four H⁺ flows on S10, six water streams on S13) and waits for its start ("agarbatti jalne ke baad", "jab
 gate khula ho"); on a shot that plays a flip-book no cut part moves (every frame paints it in, so its twin stayed): a
 vanishing thing is crossed out, a moving one goes as a drop of its colour; a word that lands on a thing is written on
-the picture there (a screen word drifted off its thing when the camera moved), and a join takes the written parts away;
+the picture there (a screen word drifted off its thing when the camera moved), on the one place its words name ("ATP
+synthase ke sir" is CF₁ ka sir) and clear of the screen words, the names and the people (a local look had CHEMI under
+OSMOTIC and HYPOTHESIS on Mitchell), and a join takes the written parts away;
 a molecule is no place a molecule came from (the inset had said "ADP paani se"), and with no space in the world ADP, Pᵢ
 and NADP⁺ come "stroma se"; what is made stays above the subtitle; a meeting whose product the line never says goes
 slowly so the product comes late; a year's mark is a card with a spoken name ("Peter Mitchell · 1961"); bharna-khaali
