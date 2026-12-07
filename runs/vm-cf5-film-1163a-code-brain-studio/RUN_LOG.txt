@@ -1,0 +1,3 @@
+{"status": "ok", "stop_reason": null, "error": null, "made": 14}
+{"status": "ok", "stop_reason": null, "error": null, "made": 1}
+{"status": "failed", "error": "CalledProcessError: Command '['/var/lib/bie/voice-venv/bin/python', '/var/lib/bie/repo/tools/film_tween.py', '--check', '/var/lib/bie/runs/cf5-film-1163a-code/work/tween.json', '/var/lib/bie/runs/cf5-film-1163a-code/work']' returned non-zero exit status 1.", "minutes": 40.2, "problems": null}
