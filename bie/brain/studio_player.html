@@ -590,8 +590,12 @@ function jawScale(P){const size=Math.max(P.box[2]-P.box[0],(P.box[3]-P.box[1])*.
 function beyondReach(P,T){const b=P.box,x=T[0]-P.now.tx,y=T[1]-P.now.ty;
   return x<b[0]-REACH||x>b[2]+REACH||y<b[1]-REACH||y>b[3]+REACH;}
 function doAct(a,now,instant){const P=parts[a.part];if(!P)return;const n=P.now,to=Object.assign({},n),T=a.toward&&a.toward.length===2?a.toward:null;let ms=1200;
-  // the part is named on screen as the voice names it (its act starts on its name)
-  if(!instant&&P.name&&a.named!==false&&a.do!=='stop'&&a.do!=='loose')addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now);
+  // the part is named on screen as the voice names it (its act starts on its name); a part that goes away is named where
+  // it goes, as it gets there (a go takes 1.9 s), and only for this line: named at the start, its name stayed on the
+  // empty place it left (job cf4, line 27: "proton" on the electron cloud after the proton had gone)
+  if(!instant&&P.name&&a.named!==false&&a.do!=='stop'&&a.do!=='loose'){
+    if(a.do==='go'&&T)addLabel(P.name,T[0],Math.max(4,T[1]-(P.box[3]-P.box[1])/2-1),'pin new',now+1900,{moving:true});
+    else addLabel(P.name,P.c[0],Math.max(4,P.box[1]-1),'pin new',now);}
   if(a.do==='squeeze'){if(!instant){squash(P,now,T,.8,1500);pressure(P.c,now+150);P.chew=now+1500;}return;}
   if(a.do==='stretch'){if(!instant)squash(P,now,T,1.28,2000);return;}   // E2: like a spring, toward T, and back
   if(a.do==='suck'&&T){if(!instant)suction(P,T,a.rider,now);return;}
@@ -1032,9 +1036,12 @@ function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'
   if(!g){g=sv('g',{class:'skg'},wsvg);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   if(it.kind==='icon'){const m=(AL.icons||{})[it.icon];if(!m)return;const s=+it.size||5,[x,y]=P[0],ig=sv('g',{class:'skicon',
-      transform:`translate(${(x-s/2).toFixed(2)} ${(y-s/2).toFixed(2)}) scale(${(s/24).toFixed(4)})`},g);ig.innerHTML=m;
+      transform:`translate(${(x-s/2).toFixed(2)} ${(y-s/2).toFixed(2)}) scale(${(s/24).toFixed(4)})`},g);
+    // the place stays on the outer group and the pop runs on an inner one: a CSS transform replaces an SVG transform
+    // attribute while it runs, and the pop's centre origin would shift the attribute's place afterwards (job cf4, C1)
+    const ip=sv('g',{},ig);ip.innerHTML=m;
     ig.setAttribute('style',`fill:none;stroke:${it.colour||SKCOL[st]||'#fff'};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .6px rgba(0,0,0,.85))`);
-    skPop(ig);dreamEvent('pop',{soft:1});return;}
+    skPop(ip);dreamEvent('pop',{soft:1});return;}
   if(it.kind==='formula'){const svgText=(AL.formulas||{})[it.text];if(!svgText)return;const doc=new DOMParser().parseFromString(svgText,'image/svg+xml'),n=document.importNode(doc.documentElement,true),
       vb=(n.getAttribute('viewBox')||'0 0 1000 1000').split(/[ ,]+/).map(Number),em=3.2,w=+it.size||Math.min(80,vb[2]/1000*em),h=w*vb[3]/vb[2],[x,y]=P[0];
     const fg=sv('g',{class:'skformula'},g);sv('rect',{x:x-w/2-1.1,y:y-h/2-.8,width:w+2.2,height:h+1.6,rx:1,fill:'rgba(8,24,30,.74)',stroke:'rgba(232,194,106,.55)','stroke-width':.18},fg);

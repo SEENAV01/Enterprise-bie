@@ -4261,3 +4261,33 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   259 k out (+11%); 2 rounds; ₹0. The extra tokens buy the extra worlds; time is about the same.
 - **Lesson kept:** a lesson that names the real places of a story (lab, room, hall, experiment, prize) brings back the
   scenes a many-film writer drops; measure it by worlds against the golden, not by lines that agree.
+
+## Entry · job cf4: the film of 11.6.3a made from its chhaya (7 December 2026)
+
+- **Taught:** giving the AI film maker the chhaya does not cut its time or tokens. The maker kept the chhaya's worlds (46
+  of 47 world joins) and listed the lines it changed and why in `plan.md`, but the plan step still took 28.7 minutes, 70
+  turns and 180 k output tokens (cf2 24.7 minutes and 146 k; cf1r 51 turns and 147 k), and the whole stage 85.4 minutes
+  with 36.4 M tokens in and 304 k out (cf1r 34.5 M and 251 k). Its time goes into writing the film form (every place,
+  timing and effect) and passing BIE's checks, which the chhaya does not do for it: that is code's work (padav 4).
+  Quality: by code 29 of 48 lines agree with the golden chhaya (old film 25), cards on 5 lines (golden 9, old 29); frame
+  by frame it is not ready to show (the opening's abstract picture, lines 27-28 reversed, labels cut at the edge, an
+  empty room, 22 still lines against the golden's 12 measured the same way). The code agreement said lines 1, 5 and 6
+  agree with their chhaya; the frames show they teach worse than the golden: agreement is not quality. The maker's own
+  review found five faults of BIE's player (icons misplaced, kit molecules drawn big, effects that stay for the whole
+  shot, the question board over the scene's corner, a pin's ring on its point).
+- **Changed in BIE:** `studio_player.html`: an icon's place sits on an outer group and its pop on an inner one (the pop's
+  CSS transform had replaced the place while it ran, and its centre origin shifted it after); a part that goes away
+  (`go`) is named where it goes, as it arrives, for that line only (its name had stayed on the empty place it left).
+  Tests: `tests/test_dream_film.py` classes `IconPlace` (one in a browser) and `NamedWhereItGoes`.
+- **Measured:** an icon at (70 %, 40 %): before, 626 px off during the pop and 113 px off after; now 0 px both times (the
+  browser test fails on the old player). cf4's own form rebuilt with the old and the new player and looked at with
+  `film_look`: line 27's name now stands by the proton where it arrives and is gone on line 28; the screen problems are
+  the same 27 (one more still line, 46, at the 3.5 s edge). `film_look` itself varies from run to run: the old page
+  looked at twice differs on lines 4, 20 and 46 (line 20 still 5.5 s, then 2.5 s), so a still line at the edge is not a
+  finding by itself (a fix for the tool is open). The golden film uses no icons and no `go` acts, so it is unchanged.
+- **My own slips (corrected to Navin within the hour):** I called the N8 time mark ("Asli mein: kuch minute", approved
+  29 November) a D1-06 break, compared stillness from two different tools (the golden's from the recording watcher,
+  cf4's from `film_look`), and called a ✕ being drawn and a chalk membrane leftovers.
+- **Lesson kept:** read NIYAM before naming a rule break; measure both films with the same tool; look at four frames of a
+  line before calling it a fault. And: the time of the film stage is in writing the form, so the chhaya saves time only
+  when code writes the form from it.
