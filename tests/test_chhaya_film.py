@@ -158,7 +158,7 @@ class TheParts(unittest.TestCase):
         self.assertEqual(film["shots"][0]["sentences"][0]["moves"], [])
 
 
-def written(rows, worlds, vastu=(), texts=None):
+def written(rows, worlds, vastu=(), texts=None, duniya=None, flips=None):
     """A small chhaya through ``write``: its rows (n, duniya, kaam, kriya, cheezein, raasta, badlaav, dekhna), the maps of
     its worlds and its vastu-kosh; returns the sentences in order and the report."""
     names = []
@@ -167,9 +167,10 @@ def written(rows, worlds, vastu=(), texts=None):
             names.append(r["duniya"])
     full = [dict({"kaam": ["samjhaana"], "shape": "kram", "kriya": "dikhna", "shabd": "", "raasta": "", "badlaav": "",
                   "dekhna": "", "cheezein": []}, **r) for r in rows]
-    chhaya = {"duniya": [{"naam": d, "scale": "anu"} for d in names], "vastu_kosh": list(vastu), "lines": full}
+    chhaya = {"duniya": [dict({"naam": d, "scale": "anu"}, **(duniya or {}).get(d, {})) for d in names],
+              "vastu_kosh": list(vastu), "lines": full}
     lines = [{"roman": (texts or {}).get(r["n"], r.get("says", "Dekho yeh hota hai."))} for r in full]
-    film, report = chhaya_film.write(chhaya, {"worlds": worlds}, lines)
+    film, report = chhaya_film.write(chhaya, {"worlds": worlds}, lines, flips=flips)
     return [s for sh in film["shots"] for s in sh["sentences"]], report
 
 
@@ -293,11 +294,14 @@ class TheCfFiveChhaya(unittest.TestCase):
             texts={1: "Ab chemiosmotic shabd ko todo.", 2: "Chemi yaani chemical kaam.", 3: "Osmotic yaani aar-paar jaana.",
                    4: "Naam hi bata deta hai.", 5: "Use dhakelne mein zor, yaani energy, lagti hai."})
         self.assertEqual([(w["text"], w["do"]) for w in s[0]["words"]], [("CHEMIOSMOTIC", "show"), ("CHEMIOSMOTIC", "split")])
-        self.assertEqual([(w["text"], w["do"], w["to"]) for w in s[1]["words"]], [("CHEMI", "fly", [64.0, 47.0])])
-        self.assertEqual([(w["text"], w["do"]) for w in s[2]["words"]], [("OSMOTIC", "fly")])
+        # a word that lands on a thing is written on the picture there, and the screen word goes (job cf5r's review)
+        self.assertEqual([(w["text"], w["do"]) for w in s[1]["words"]], [("CHEMI", "gone")])
+        self.assertEqual([(x["kind"], x["text"], x["points"]) for x in s[1]["sketch"]], [("text", "CHEMI", [[64.0, 43.0]])])
+        self.assertEqual([(w["text"], w["do"]) for w in s[2]["words"]], [("OSMOTIC", "gone")])
         self.assertEqual([(w["text"], w["do"], w["parts"]) for w in s[3]["words"]], [("CHEMIOSMOTIC", "join", ["CHEMI", "OSMOTIC"])])
-        energy = [(w["do"], w["on"]) for w in s[4]["words"] if w["text"] == "ENERGY"]
-        self.assertEqual(energy, [("show", "energy"), ("fly", "hai")])              # comes up, then flies on a later word
+        self.assertEqual({u["id"] for u in s[3]["unsketch"]}, {"likh2-chemi", "likh3-osmotic"})   # the written parts go
+        self.assertEqual([w["text"] for w in s[4]["words"] if w["text"] == "ENERGY"], [])   # never on the screen
+        self.assertEqual([(x["text"], x["points"]) for x in s[4]["sketch"]], [("ENERGY", [[72.0, 55.0]])])
         self.assertEqual(report["gaps"], [])
 
     def test_a_slope_runs_between_the_named_waters_above_the_subtitles(self):
@@ -339,6 +343,78 @@ class TheCfFiveChhaya(unittest.TestCase):
                                              "shabd": "", "raasta": "", "badlaav": "", "cheezein": ["Thylakoid membrane"],
                                              "dekhna": "magnifier uski membranes par ghoome, '?' khula rahe"}]}, [{"roman": "x"}])
         self.assertEqual(need.get("worlds", need)["C"]["parts"], [])
+
+
+class TheCfFiveReview(unittest.TestCase):
+    """What job cf5r's reviewer fixed by hand in code's form, 204 turns and 32 minutes (7 December 2026), each now code."""
+
+    def test_a_bubble_is_mouth_then_body_in_clear_space(self):
+        room = {"at": {"Peter Mitchell": [50, 55]}, "people": [{"face": [50, 30], "mouth": [50, 36]}]}
+        s, _ = written([{"n": 1, "duniya": "R", "kaam": ["kahani"], "cheezein": ["Peter Mitchell"],
+                         "dekhna": "Mitchell bole 'Aha!'"}], {"R": room}, texts={1: "Mitchell ne kaha aha."})
+        bubble = [x for x in s[0]["sketch"] if x["kind"] == "bubble"][0]
+        mouth, body = bubble["points"]
+        self.assertEqual(mouth, [50, 36])                               # the player reads [mouth, body] (the golden)
+        self.assertLess(body[1], mouth[1])
+        self.assertFalse(abs(body[0] - 50) < 6 and abs(body[1] - 30) < 7)   # never on the face
+
+    def test_a_worlds_flow_is_given_once_and_waits_for_its_start(self):
+        dam = {"at": {"upar ka paani": [20, 40], "neeche ka paani": [80, 70]}, "flow": {"what": "water",
+                                                                                     "points": [[20, 40], [80, 70]]}}
+        rows = [{"n": 1, "duniya": "D", "dekhna": "poora baandh"},
+                {"n": 2, "duniya": "D", "kriya": "aana-jaana", "cheezein": ["Baandh ka paani"],
+                 "raasta": "upar ka paani → neeche ka paani", "dekhna": "paani neeche behe"},
+                {"n": 3, "duniya": "D", "dekhna": "turbine ghoome"}]
+        s, _ = written(rows, {"D": dam}, duniya={"D": {"peeche_chalti": "jab gate khula ho, upar ka paani neeche behta rehta"}})
+        self.assertEqual([sum(1 for m in x["moves"] if m["loop"]) for x in s], [0, 1, 0])
+        room = {"at": {"agarbatti": [16, 52], "kamra": [50, 40]}, "flow": {"what": "dot", "points": [[16, 52], [60, 30]]}}
+        s, _ = written([{"n": 1, "duniya": "K", "dekhna": "kamre mein agarbatti"},
+                        {"n": 2, "duniya": "K", "dekhna": "kone mein agarbatti jale"}], {"K": room},
+                       duniya={"K": {"peeche_chalti": "agarbatti jalne ke baad khushboo kamre mein failti rehti"}})
+        self.assertEqual([sum(1 for m in x["moves"] if m["loop"]) for x in s], [0, 1])
+
+    def test_a_flip_book_shot_moves_no_cut_part(self):
+        lab = {"at": {"Beech wala molecule": [51, 20], "test tube": [30, 60], "kam khatta ghol": [70, 60]},
+               "parts": [{"id": "molecule", "name": "Beech wala molecule", "box": [42, 8, 58, 31]},
+                         {"id": "tube", "name": "Test tube", "box": [26, 50, 34, 70]}]}
+        vastu = [{"naam": "Test tube", "rang": "hara ghol"}]
+        s, report = written([{"n": 1, "duniya": "L", "kriya": "mitna", "cheezein": ["Beech wala molecule"],
+                              "badlaav": "beech wala molecule mit gaya"},
+                             {"n": 2, "duniya": "L", "kriya": "aana-jaana", "cheezein": ["Test tube"],
+                              "raasta": "test tube → kam khatta ghol", "dekhna": "test tube kam khatte ghol mein jaaye"}],
+                            {"L": lab}, vastu, flips={"lines": {"S1|0": ["lab-1", "lab-2"]}, "trust": []})
+        self.assertEqual((s[0]["acts"], [x["text"] for x in s[0]["sketch"]]), ([], ["✕"]))      # crossed, not left
+        self.assertEqual((s[1]["acts"], [(m["what"], m["colour"]) for m in s[1]["moves"]]), ([], [("drop", "green")]))
+
+    def test_a_molecule_is_no_place_a_molecule_came_from(self):
+        z = {"at": {"paani": [8, 73], "ADP": [80, 40], "Pᵢ": [86, 46], "CF₁ ka sir": [70, 30]}}
+        s, _ = written([{"n": 1, "duniya": "Z", "kriya": "judna", "cheezein": ["ADP", "Pᵢ", "ATP"],
+                         "badlaav": "sirf ATP bana"}], {"Z": z}, duniya={"Z": {"jagahen": ["paani", "PS II"]}})
+        self.assertEqual({i["came"] for i in s[0]["reacts"][0]["inputs"]}, {"stroma se"})       # never "paani se"
+
+    def test_what_is_made_stays_above_the_subtitle_and_comes_late_when_unsaid(self):
+        z = {"at": {"ADP": [80, 70], "Pᵢ": [86, 76], "ATP": [72, 78]}}
+        s, _ = written([{"n": 1, "duniya": "Z", "kriya": "judna", "cheezein": ["ADP", "Pᵢ", "ATP"],
+                         "badlaav": "ADP aur Pᵢ judkar ATP bana"}], {"Z": z},
+                       texts={1: "Baad ke prayogon ne Mitchell ko bilkul sahi saabit kiya tha."})
+        r = s[0]["reacts"][0]
+        self.assertLessEqual(r["at"][1], 72)
+        self.assertGreater(r["ms"], 3200)                                 # the line never says ATP
+
+    def test_a_years_mark_is_a_card_with_a_spoken_name(self):
+        room = {"at": {"Peter Mitchell": [50, 55]}}
+        vastu = [{"naam": "Peter Mitchell", "asli_shakal": "1960s ka British vaigyanik, chashma", "hilte_hisse": "likhte"}]
+        s, _ = written([{"n": 1, "duniya": "R", "kaam": ["kahani"], "cheezein": ["Peter Mitchell"],
+                         "dekhna": "1961 ka nishaan; kamre mein Peter Mitchell, naam ka label"}], {"R": room}, vastu,
+                       texts={1: "Phir 1961 mein Peter Mitchell naam ke ek vaigyanik ne nayi baat kahi."})
+        self.assertIn({"label": "Peter Mitchell · 1961", "x": 50, "y": 12, "card": True, "bubble": False}, s[0]["pins"])
+
+    def test_what_fills_goes_its_road(self):
+        dam = {"at": {"neeche ka paani": [80, 76], "pump": [88, 60], "upar ka paani": [20, 40]}}
+        s, _ = written([{"n": 1, "duniya": "D", "kriya": "bharna-khaali", "cheezein": ["Baandh ka paani"],
+                         "raasta": "neeche ka paani → pump → upar ka paani", "badlaav": "upar ka paani badha",
+                         "dekhna": "pump chale, paani neeche se pipe mein upar chadh kar bhare"}], {"D": dam})
+        self.assertEqual([m["what"] for m in s[0]["moves"]], ["water"])
 
 
 if __name__ == "__main__":

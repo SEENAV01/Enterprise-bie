@@ -90,8 +90,28 @@ story prop that the analogy rule reads as a model), equation faults 0, repeat no
 hai", now that ATP is made from them; two electrons running roads the line names as "do raaste"); the golden chhaya still
 writes 0 planned-film problems and reads back 48/48, and its form moved toward the golden film on lines 1, 3, 4 and 5
 (light falls and the electron runs; ATP comes up on line 3). A local build of cf5's form on its own pictures passes
-(13 flip-books). Next: cf5 resumed from its finished steps (plan, pictures, place), so code writes the form again and
-the film is built, looked at, reviewed and recorded.
+(13 flip-books).
+
+**cf5r, cf5 resumed (PR #331 merged, `97ebe0c9`; job `cf5r-film-1163a-code`, results
+`blindtest-results:runs/vm-cf5r-film-1163a-code-brain-studio`):** the film was built, reviewed and recorded, status
+needs_fix like cf4, in 72.3 minutes. Measured beside cf4, the whole of cf5 (its first run to the stop plus the resume)
+took about 105.6 minutes and 40.6 M tokens in, 363 k out, against cf4's 79.7 minutes, 36.4 M and 304 k: the plan step
+fell from 28.7 to 17.9 minutes but the review rose from 9.1 minutes and 63 turns to 32.2 minutes and 204 turns. The
+reviewer fixed by hand faults of code's form that touched many lines; padav 4 saves nothing until those are code. Its
+`review.md` names them, and each is now a rule (branch `cf5-review-seekh`): a speech bubble is [mouth, body] as the
+player reads it (code wrote it the other way round, every body on the speaker's face), in clear space off every face; a
+world's background flow is given once a shot (the player keeps a shot's actors to its end, so a flow given on every
+line stacked: four H⁺ flows on S10, six water streams on S13) and waits for its start ("agarbatti jalne ke baad", "jab
+gate khula ho"); on a shot that plays a flip-book no cut part moves (every frame paints it in, so its twin stayed): a
+vanishing thing is crossed out, a moving one goes as a drop of its colour; a word that lands on a thing is written on
+the picture there (a screen word drifted off its thing when the camera moved), and a join takes the written parts away;
+a molecule is no place a molecule came from (the inset had said "ADP paani se"), and with no space in the world ADP, Pᵢ
+and NADP⁺ come "stroma se"; what is made stays above the subtitle; a meeting whose product the line never says goes
+slowly so the product comes late; a year's mark is a card with a spoken name ("Peter Mitchell · 1961"); bharna-khaali
+with a raasta sends what fills along it (no water had gone up the pump's pipe). The readback (`sawaal.compare`) reads a
+flow given once as running on under the shot's next lines. The golden chhaya: 0 planned-film problems, 48/48. Next: cf5
+resumed again from its first run's steps (same pictures and maps as cf5r), so only the code differs, and the review's
+turns and minutes are set beside cf5r's.
 
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 

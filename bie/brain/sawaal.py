@@ -283,6 +283,9 @@ def compare(tags: dict, film: dict) -> dict:
         for j in (i - 1, i + 1):            # a flow that runs on into a neighbouring line of the same picture
             if 0 <= j < len(sentences) and sentences[j]["_shot"] == sentence["_shot"]:
                 near |= loops[j]
+        if i + 1 < len(sentences) and sentences[i + 1]["_shot"] == sentence["_shot"]:
+            near |= loops[i]                # the player keeps a shot's actors to its end: a flow given once runs on
+            # under the shot's next lines (code's form gives a world's flow once, job cf5r's review)
         did = film_did(sentence, background=loops[i] & near)
         row = rows_by_n.get(n) or {}
         kaam = row.get("kaam") or []
