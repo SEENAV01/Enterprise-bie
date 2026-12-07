@@ -127,8 +127,23 @@ icons (red x, green check); a line whose flip-book plays its shot's states carri
 that lights its source; and three fields of the map, asked of the place step: `painted` (molecules the picture paints:
 a meeting's inputs then fly in from a clear place, never off the painted copy), `clear` (empty places, the first
 choice for a big word when the middle is taken) and a face's `voice` (a bubble speaks in it). The golden chhaya: 0
-planned-film problems, 48/48. Next: cf5 resumed from its first run with the place step redone (so the maps carry the
-new fields), the review's turns and minutes set beside cf5s's and cf5r's.
+planned-film problems, 48/48.
+
+**cf5t, cf5 resumed with the place step redone (PR #333 merged, `e5982fb9`; results
+`blindtest-results:runs/vm-cf5t-film-1163a-code-brain-studio`):** the maps carried `clear` for all 14 worlds,
+`painted` for the three science close-ups and a voice for every face. The place step took 20.1 minutes, 58 turns
+(cf5's first place 5.6); the review 16.2 minutes, 188 turns, 33.8 M in and 75 k out (cf5s 28.7, 247, 32.4 M, 141 k;
+cf5r 32.2, 204, 30.0 M, 208 k); the second in-between frames 0.0 minutes (reused; cf5s 8.2). The run took 62.6 minutes;
+with cf5's plan and pictures the film's path is about 93 minutes against cf4's 79.7, and its AI steps (plan 17.9 +
+place 20.1 + review 16.2 = 54.2 minutes) against cf4's 46.8 (28.7 + 9.0 + 9.1). The review again went through all 48
+lines and fixed what stands where (marks with no named target on the line's first thing, big words on CF₁ or a head,
+pins ringing empty space, a crossing H⁺ as small as the flow's); the place step's new fields moved work from the review
+to the place step rather than ending it. On the MP4 (the same tool) 11 lines stand still 3.5 s or more (golden 12,
+cf5r 17, cf5s 14). Its second look froze again (39 of 48 lines still, 82 problems listed, mostly that), and PR #333's
+guard missed it: it counted "moving" (moving things only) instead of the screen's "still" seconds. Fixed (branch
+`frozen-look`): `frozen` reads the screen's stillness; on the four published looks it calls cf5s's and cf5t's frozen
+and cf4's and cf5r's not, and cf5t's own page looked at here stands still on 1 line. Next: Navin's decision on padav 4,
+since three resumes have shown that a code-written form does not shorten the film while the review looks at every line.
 
 ## Padav 3: the film made from its chhaya (7 December 2026, branch `film-from-chhaya`)
 
