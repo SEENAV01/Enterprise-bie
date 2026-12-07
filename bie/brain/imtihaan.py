@@ -1,0 +1,548 @@
+"""Imtihaan: the film reviewer's fixes as questions that BIE's film form must pass, offline (padav 5, NIYAM TG-5).
+
+Every fix the AI reviewer made to a code-written film form (cf5r, cf5s, cf5t) becomes a question with one or more
+checks, written from the reviewer's own words ("the magnifier sat on the middle scientist's face"): the check looks
+at a film form and the world maps of its pictures and says pass or fail with a reason. A question passed by the
+reviewed form and failed by the code form is one more thing BIE's code still leaves to the reviewer; the share the code
+passes is padav 5's measure (check 1: 18 of cf5t's questions, check 2: 85%).
+
+Questions live in ``bie/brain/imtihaan_sawaal/<run>.json`` (schema ``bie.imtihaan/1``):
+
+    {"id": "cf5t-L12", "line": 12, "kism": "naksha", "why": "<the reviewer's words>",
+     "checks": [{"kind": "clear_of", "what": ["lens"], "of": ["faces"]}]}
+
+``kism`` is what the code needs to answer it: ``niyam`` (a form rule from the chhaya), ``naksha`` (where things are in
+the picture: faces, painted things, clear space), ``geometry`` (the frame alone: the subtitle band, words over words),
+``samajh`` (a science judgement) or ``map`` (the fix was a wrong point in the world map; not scored, since the run keeps
+only the reviewed map). Every coordinate is a percent of the frame, x from the left, y from the top.
+"""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+SCHEMA = "bie.imtihaan/1"
+HERE = Path(__file__).resolve().parent / "imtihaan_sawaal"
+BAND = 86.0                      # the subtitle band: nothing the learner must see goes below this line
+FACE = 7.0                       # a face, as a circle of this radius round the map's face point
+SCORED = ("niyam", "naksha", "geometry", "samajh")
+
+
+# ---- reading a film form -------------------------------------------------------------------------------------------
+
+def lines_of(film: dict) -> list[tuple[int, dict, dict]]:
+    """(line number from 1, shot, sentence) for every line of the film, in order."""
+    out, n = [], 0
+    for shot in film.get("shots") or []:
+        for sentence in shot.get("sentences") or []:
+            n += 1
+            out.append((n, shot, sentence))
+    return out
+
+
+def world_of(maps: dict, shot: dict) -> dict:
+    worlds = (maps or {}).get("worlds") or {}
+    return worlds.get(shot.get("place") or "") or {}
+
+
+def at(world: dict, name: str):
+    """A named point of a world map: exact, then without case, then the only key that starts with the name."""
+    points = world.get("at") or {}
+    if name in points:
+        return points[name]
+    low = {k.lower(): v for k, v in points.items()}
+    if name.lower() in low:
+        return low[name.lower()]
+    starts = [v for k, v in points.items() if k.lower().startswith(name.lower())]
+    return starts[0] if len(starts) == 1 else None
+
+
+def _pt(p):
+    """A point from [x, y], or the first point of a list of points."""
+    if isinstance(p, (list, tuple)) and p and isinstance(p[0], (list, tuple)):
+        p = p[0]
+    return (float(p[0]), float(p[1])) if isinstance(p, (list, tuple)) and len(p) >= 2 else None
+
+
+def _poly(p):
+    if isinstance(p, (list, tuple)) and p and isinstance(p[0], (list, tuple)):
+        return [(float(q[0]), float(q[1])) for q in p if len(q) >= 2]
+    one = _pt(p)
+    return [one] if one else []
+
+
+def shown_sketches(film: dict, n: int) -> list[dict]:
+    """The sketches on screen during line n: drawn on lines of its shot up to n and not taken away before n ends."""
+    rows = lines_of(film)
+    shot = rows[n - 1][1]
+    live: dict[str, list[dict]] = {}             # one id may name several drawings (an arrow and its "?")
+    for k, sh, s in rows:
+        if sh is not shot or k > n:
+            continue
+        for gone in s.get("unsketch") or []:
+            live.pop(gone.get("id") if isinstance(gone, dict) else gone, None)
+        for x in s.get("sketch") or []:
+            live.setdefault(x.get("id") or f"{k}-{len(live)}", []).append(dict(x, _line=k))
+    return [x for group in live.values() for x in group]
+
+
+def shown_words(film: dict, n: int) -> list[dict]:
+    """The big screen words standing during line n (shown or split, not yet gone or joined away)."""
+    rows = lines_of(film)
+    shot = rows[n - 1][1]
+    live: dict[str, dict] = {}
+    for k, sh, s in rows:
+        if sh is not shot or k > n:
+            continue
+        for w in s.get("words") or []:
+            do = w.get("do")
+            if do in ("gone",):
+                live.pop(w.get("text"), None)
+            else:
+                live[w.get("text")] = dict(w, _line=k)
+    return list(live.values())
+
+
+# ---- shapes ---------------------------------------------------------------------------------------------------------
+
+def text_box(cx: float, cy: float, text: str, big: bool = False) -> tuple[float, float, float, float]:
+    """The box a text takes on screen, centred on its point: big screen words (the player's 4.6vw capitals) or a
+    sketch's small written words."""
+    w = (3.0 if big else 1.5) * len(text) + 2
+    h = 9.0 if big else 4.5
+    return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+
+
+def _dist_seg(p, a, b) -> float:
+    ax, ay = a
+    bx, by = b
+    px, py = p
+    dx, dy = bx - ax, by - ay
+    if dx == dy == 0:
+        return math.hypot(px - ax, py - ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def dist_poly(p, poly) -> float:
+    if not poly:
+        return math.inf
+    if len(poly) == 1:
+        return math.hypot(p[0] - poly[0][0], p[1] - poly[0][1])
+    return min(_dist_seg(p, poly[i], poly[i + 1]) for i in range(len(poly) - 1))
+
+
+def _samples(poly, step: float = 1.5):
+    """Points every ``step`` along a polyline (a moving lens, an arrow), ends included."""
+    if len(poly) < 2:
+        return list(poly)
+    out = []
+    for i in range(len(poly) - 1):
+        (ax, ay), (bx, by) = poly[i], poly[i + 1]
+        k = max(1, int(math.hypot(bx - ax, by - ay) / step))
+        out += [(ax + (bx - ax) * j / k, ay + (by - ay) * j / k) for j in range(k)]
+    return out + [poly[-1]]
+
+
+def _box_hits_circle(box, c, r) -> bool:
+    x0, y0, x1, y1 = box
+    nx, ny = min(max(c[0], x0), x1), min(max(c[1], y0), y1)
+    return math.hypot(c[0] - nx, c[1] - ny) < r
+
+
+def _boxes_meet(a, b) -> bool:
+    return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+
+def shapes_of(x: dict, big: bool = False) -> list:
+    """What a sketch, word or pin covers: ("box", box) or ("pts", points)."""
+    if "do" in x and "text" in x and "x" in x:                       # a big screen word
+        if x.get("do") == "split" and x.get("parts"):
+            return [("box", text_box(float(p.get("x", x["x"])), float(p.get("y", x["y"])), p.get("text", ""), True))
+                    for p in x["parts"] if isinstance(p, dict)] or [("box", text_box(x["x"], x["y"], x["text"], True))]
+        return [("box", text_box(float(x["x"]), float(x["y"]), x.get("text") or "", True))]
+    if "label" in x and "x" in x:                                     # a pin: its label starts at the point
+        w = 1.1 * len(x.get("label") or "") + 3
+        return [("box", (float(x["x"]), float(x["y"]) - 2.5, float(x["x"]) + w, float(x["y"]) + 2.5))]
+    kind = x.get("kind")
+    poly = _poly(x.get("points") or [])
+    if kind == "text":
+        return [("box", text_box(poly[0][0], poly[0][1], x.get("text") or ""))] if poly else []
+    if kind == "cloud" and len(poly) >= 2:
+        (ax, ay), (bx, by) = poly[0], poly[1]
+        return [("box", (min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)))]
+    if kind == "bubble" and len(poly) >= 2:
+        cx, cy = poly[1]
+        return [("box", text_box(cx, cy, x.get("text") or "", False))]
+    if kind == "icon" and poly:
+        r = 0.8 * float(x.get("size") or 4)
+        return [("box", (poly[0][0] - r, poly[0][1] - r, poly[0][0] + r, poly[0][1] + r))]
+    if kind == "ring" and len(poly) >= 2:
+        r = math.hypot(poly[1][0] - poly[0][0], poly[1][1] - poly[0][1])
+        return [("pts", [(poly[0][0] + r * math.cos(a / 8 * math.pi), poly[0][1] + r * math.sin(a / 8 * math.pi))
+                         for a in range(16)])]
+    return [("pts", _samples(poly))]
+
+
+def _covers(shape, region) -> bool:
+    kind, val = shape
+    rkind, rval = region
+    if kind == "box":
+        if rkind == "circle":
+            return _box_hits_circle(val, rval[0], rval[1])
+        if rkind == "box":
+            return _boxes_meet(val, rval)
+        if rkind == "band":
+            return val[3] > rval
+    else:
+        for p in val:
+            if rkind == "circle" and math.hypot(p[0] - rval[0][0], p[1] - rval[0][1]) < rval[1]:
+                return True
+            if rkind == "box" and rval[0] <= p[0] <= rval[2] and rval[1] <= p[1] <= rval[3]:
+                return True
+            if rkind == "band" and p[1] > rval:
+                return True
+    return False
+
+
+# ---- resolving names in a question -----------------------------------------------------------------------------------
+
+def _elements(film: dict, n: int, what: list[str]) -> list[dict]:
+    """The things a check looks at on line n. Names: a sketch kind ("lens", "cloud", "text", "arrow"...),
+    "icon:x" / "icon:check", "words" (big screen words drawn or moved on this line), "pins", "sketch:<id>"."""
+    s = lines_of(film)[n - 1][2]
+    out = []
+    for name in what:
+        if name == "words":
+            out += [w for w in s.get("words") or [] if w.get("do") != "gone"]
+        elif name == "moves":
+            out += [{"kind": "path", "points": m.get("points") or [], "text": m.get("what")} for m in s.get("moves") or []]
+        elif name == "pins":
+            out += list(s.get("pins") or [])
+        elif name.startswith("icon:"):
+            out += [x for x in s.get("sketch") or [] if x.get("kind") == "icon" and x.get("icon") == name[5:]]
+        elif name.startswith("sketch:"):
+            out += [x for x in shown_sketches(film, n) if x.get("id") == name[7:]]
+        else:
+            out += [x for x in s.get("sketch") or [] if x.get("kind") == name]
+    return out
+
+
+def _regions(film: dict, maps: dict, n: int, names: list, mine: list[dict]) -> list:
+    """Regions a check keeps things off: "faces", "band", "part:<id>", "at:<name>[@r]", "text" (other written words
+    on screen during the line), [x0, y0, x1, y1] (a literal box)."""
+    _, shot, _ = lines_of(film)[n - 1]
+    world = world_of(maps, shot)
+    out = []
+    for name in names:
+        if isinstance(name, list) and len(name) == 4:
+            out.append(("box", tuple(float(v) for v in name)))
+        elif name == "faces":
+            out += [("circle", (_pt(p["face"]), FACE)) for p in world.get("people") or [] if _pt(p.get("face"))]
+        elif name == "band":
+            out.append(("band", BAND))
+        elif name.startswith("part:"):
+            out += [("box", tuple(float(v) for v in p["box"])) for p in world.get("parts") or []
+                    if p.get("id") == name[5:] and p.get("box")]
+        elif name.startswith("at:"):
+            label, _, r = name[3:].partition("@")
+            p = at(world, label)
+            if _pt(p):
+                out.append(("circle", (_pt(p), float(r or 6))))
+        elif name == "text":
+            ids = {id(m) for m in mine}
+            for x in shown_sketches(film, n):
+                if x.get("kind") == "text" and not any(x.get("id") == m.get("id") for m in mine if m.get("id")):
+                    out += [("box", sh[1]) for sh in shapes_of(x) if sh[0] == "box"]
+            for w in shown_words(film, n):
+                if not any(w.get("text") == m.get("text") and m.get("do") for m in mine) and id(w) not in ids:
+                    out += [("box", sh[1]) for sh in shapes_of(w) if sh[0] == "box"]
+    return out
+
+
+def _point(film: dict, maps: dict, n: int, ref):
+    """A point (or polyline) a check measures against: [x, y], "at:<name>", "sketch:<id>" (its points), "part:<id>"
+    (the centre of its box), "text:<words>" (a written text on screen), "icon:<name>|<name>" (icons drawn on the
+    line), "mid:<ref>" (the middle of a polyline), or a list of these names (one polyline through them all)."""
+    if isinstance(ref, list):
+        if ref and all(isinstance(r, str) for r in ref):
+            out = []
+            for r in ref:
+                out += _point(film, maps, n, r)
+            return out
+        return _poly(ref)
+    _, shot, s = lines_of(film)[n - 1]
+    world = world_of(maps, shot)
+    if ref.startswith("mid:"):
+        poly = _point(film, maps, n, ref[4:])
+        if len(poly) < 2:
+            return poly
+        total = sum(math.hypot(poly[i + 1][0] - poly[i][0], poly[i + 1][1] - poly[i][1]) for i in range(len(poly) - 1))
+        half = total / 2
+        for i in range(len(poly) - 1):
+            seg = math.hypot(poly[i + 1][0] - poly[i][0], poly[i + 1][1] - poly[i][1])
+            if seg >= half and seg > 0:
+                t = half / seg
+                return [(poly[i][0] + t * (poly[i + 1][0] - poly[i][0]), poly[i][1] + t * (poly[i + 1][1] - poly[i][1]))]
+            half -= seg
+        return [poly[-1]]
+    if ref.startswith("text:"):
+        return [p for x in shown_sketches(film, n) if x.get("kind") == "text" and x.get("text") == ref[5:]
+                for p in _poly(x.get("points") or [])[:1]]
+    if ref.startswith("icon:"):
+        names = set(ref[5:].split("|"))
+        return [p for x in s.get("sketch") or [] if x.get("kind") == "icon" and x.get("icon") in names
+                for p in _poly(x.get("points") or [])[:1]]
+    if ref.startswith("at:"):
+        return _poly(at(world, ref[3:]) or [])
+    if ref.startswith("sketch:"):                # an id's drawing with a path (the arrow before its "?")
+        found = [x for x in shown_sketches(film, n) if x.get("id") == ref[7:]]
+        if not found:
+            found = [x for k, sh, t in lines_of(film)[: n] for x in t.get("sketch") or [] if x.get("id") == ref[7:]]
+        found.sort(key=lambda x: -len(x.get("points") or []))
+        return _poly(found[0].get("points") or []) if found else []
+    if ref.startswith("part:"):
+        for p in world.get("parts") or []:
+            if p.get("id") == ref[5:] and p.get("box"):
+                b = p["box"]
+                return [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)]
+    return []
+
+
+def _anchor(x: dict):
+    """Where a mark sits: its point (icons, sparkles, texts), a ring's centre, a word's place."""
+    if "x" in x and "y" in x:
+        return (float(x["x"]), float(x["y"]))
+    return _pt(x.get("points") or [])
+
+
+# ---- the checks ------------------------------------------------------------------------------------------------------
+
+def _events(s: dict, prev: dict | None) -> list[str]:
+    """Everything that happens on a line, by its word: non-loop moves, meetings, part acts, sketches, words, new pins,
+    effects, taken-away sketches."""
+    out = []
+    out += [f"move:{m.get('what')}" for m in s.get("moves") or [] if not m.get("loop")]
+    out += [f"react:{r['outputs'][0].get('what') if r.get('outputs') else ''}" for r in s.get("reacts") or []]
+    out += [f"act:{a.get('part')}" for a in s.get("acts") or []]
+    out += [f"sketch:{x.get('kind')}:{x.get('on', '')}" for x in s.get("sketch") or []]
+    out += [f"word:{w.get('text')}:{w.get('do')}" for w in s.get("words") or []]
+    old = {p.get("label") for p in (prev or {}).get("pins") or []}
+    out += [f"pin:{p.get('label')}" for p in s.get("pins") or [] if p.get("label") not in old]
+    return out
+
+
+def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
+    """One check of a question on line n of a film form: (passed, why)."""
+    rows = lines_of(film)
+    if not 1 <= n <= len(rows):
+        return False, f"no line {n}"
+    _, shot, s = rows[n - 1]
+    kind = c.get("kind")
+
+    if kind == "kept":                       # a thing made on this line stays for the lines that point at it
+        made = [r for r in s.get("reacts") or [] if any(o.get("what") == c["thing"] for o in r.get("outputs") or [])]
+        if not made:
+            return False, f"{c['thing']} is not made on this line"
+        ok = all(float(r.get("leave", 1) or 0) == 0 for r in made)
+        return ok, "it stays" if ok else f"{c['thing']} fades (leave {made[0].get('leave')})"
+
+    if kind == "mark_on":                    # a mark sits on what it judges (within d of it), not elsewhere
+        marks = _elements(film, n, c.get("what") or ["icon:x"])
+        if not marks:
+            return False, f"no {c.get('what') or 'icon:x'} on this line"
+        target = _point(film, maps, n, c["on"])
+        if not target:
+            return False, f"target {c['on']} not found"
+        far = [m for m in marks if dist_poly(_anchor(m), target) > float(c.get("within", 6))]
+        if far:
+            return False, f"mark at {_anchor(far[0])} is {dist_poly(_anchor(far[0]), target):.1f} from {c['on']}"
+        for ref in c.get("not_on") or []:
+            other = _point(film, maps, n, ref)
+            near = [m for m in marks if other and dist_poly(_anchor(m), other) < float(c.get("away", 5))]
+            if near:
+                return False, f"mark at {_anchor(near[0])} sits on {ref}"
+        return True, "on its target"
+
+    if kind == "clear_of":                   # the named things keep off faces, parts, the band, other words
+        mine = _elements(film, n, c["what"])
+        if not mine and c.get("need", True):
+            return False, f"no {c['what']} on this line"
+        regions = _regions(film, maps, n, c["of"], mine)
+        for x in mine:
+            for shape in shapes_of(x):
+                for region in regions:
+                    if _covers(shape, region):
+                        label = x.get("text") or x.get("label") or x.get("kind")
+                        return False, f"{label} covers {region[0]} {region[1]}"
+        return True, "clear"
+
+    if kind == "path_clear":                 # an arrow's path keeps off the picture's named things (but its ends)
+        arrows = _elements(film, n, c.get("what") or ["arrow"])
+        if not arrows:
+            return False, "no arrow on this line"
+        world = world_of(maps, shot)
+        skip = set(c.get("except") or [])
+        only = c.get("only")                     # the things the fault was about (the carriers an arrow ended on)
+        for a in arrows:
+            poly = _poly(a.get("points") or [])
+            for name, p in (world.get("at") or {}).items():
+                if name in skip or (only and not any(name.lower().startswith(o.lower()) for o in only)):
+                    continue
+                for q in _poly(p):
+                    if math.hypot(q[0] - poly[0][0], q[1] - poly[0][1]) < 4:      # where the arrow starts from
+                        continue
+                    if dist_poly(q, poly) < float(c.get("away", 5)):
+                        return False, f"arrow runs over {name}"
+        return True, "the arrows run through clear space"
+
+    if kind == "alive":                      # the line gives the learner something to watch
+        prev = rows[n - 2][2] if n > 1 and rows[n - 2][1] is shot else None
+        ev = _events(s, prev)
+        need = int(c.get("events", 1))
+        return len(ev) >= need, f"{len(ev)} event(s), need {need}"
+
+    if kind == "no_sketch":
+        bad = [x for x in s.get("sketch") or [] if x.get("kind") == c["sketch"]]
+        return not bad, f"a {c['sketch']} sketch is drawn" if bad else "none"
+
+    if kind == "unsketch":                   # this line takes away a sketch of this kind
+        gone = {u.get("id") if isinstance(u, dict) else u for u in s.get("unsketch") or []}
+        kinds = {x.get("id"): x.get("kind") for k, sh, t in rows[: n] if sh is shot for x in t.get("sketch") or []}
+        ok = any(kinds.get(g) == c["sketch"] for g in gone)
+        return ok, f"the {c['sketch']} is taken away" if ok else f"the {c['sketch']} stays"
+
+    if kind == "on_word":                    # something happens on its own word of the line
+        word = c["word"].lower()
+        found = []
+        for x in s.get("sketch") or []:
+            if c.get("sketch") in (None, x.get("kind"), f"icon:{x.get('icon')}") and (x.get("on") or "").lower().startswith(word):
+                found.append(x)
+        for w in s.get("words") or []:
+            if c.get("sketch") in (None, "words") and (w.get("on") or "").lower().startswith(word):
+                found.append(w)
+        return bool(found), f"something on '{c['word']}'" if found else f"nothing on '{c['word']}'"
+
+    if kind == "near":                       # a thing sits near another (a tick by the paper it judges)
+        mine = _elements(film, n, c["what"])
+        if not mine:
+            return False, f"no {c['what']} on this line"
+        target = _point(film, maps, n, c["to"])
+        if not target:
+            return False, f"{c['to']} not found"
+        d = min(dist_poly(_anchor(x), target) for x in mine)
+        return d <= float(c.get("within", 10)), f"{d:.1f} from {c['to']}"
+
+    if kind == "on_drawn":                   # an arrow ends (or a mark sits) on something drawn on screen
+        mine = _elements(film, n, c.get("what") or ["arrow"])
+        if not mine:
+            return False, f"no {c.get('what') or 'arrow'} on this line"
+        drawn = []
+        for x in shown_sketches(film, n):
+            if x in mine or any(x.get("id") == m.get("id") for m in mine):
+                continue
+            drawn += _poly(x.get("points") or [])
+        for m in s.get("moves") or []:
+            drawn += _poly(m.get("points") or [])
+        for r in s.get("reacts") or []:
+            drawn += [p for p in [_pt(r.get("at"))] if p]
+        drawn += [(float(p["x"]), float(p["y"])) for p in s.get("pins") or []]
+        for x in mine:
+            tip = _poly(x.get("points") or [])[-1] if c.get("end", True) and x.get("kind") in ("arrow", "line") else _anchor(x)
+            if not drawn or min(math.hypot(tip[0] - q[0], tip[1] - q[1]) for q in drawn) > float(c.get("within", 5)):
+                return False, f"{x.get('kind')} at {tip} points at nothing drawn"
+        return True, "on something drawn"
+
+    if kind == "size":                       # a single trip is big enough to be seen beside the flow
+        moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
+        if not moved:
+            return False, f"no single {c['thing']} trip"
+        ok = all(float(m.get("size") or 0) >= float(c["min"]) or int(m.get("count") or 1) >= int(c.get("or_count", 99))
+                 for m in moved)
+        return ok, f"size {moved[0].get('size')}"
+
+    if kind == "trip":                       # a single trip of the thing, ending within the line (to set)
+        moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
+        ok = bool(moved) and all(m.get("to") for m in moved)
+        return ok, "one trip" if ok else "no single trip within the line"
+
+    if kind == "new":                        # the line does not only redraw what an earlier line of the shot drew
+        seen = set()
+        for k, sh, t in rows[: n - 1]:
+            if sh is shot:
+                seen |= {(x.get("kind"), x.get("text"), json.dumps(x.get("points"))) for x in t.get("sketch") or []}
+        mine = {(x.get("kind"), x.get("text"), json.dumps(x.get("points"))) for x in s.get("sketch") or []}
+        fresh = [x for x in mine if x not in seen]
+        others = [m for m in s.get("moves") or [] if not m.get("loop")] + list(s.get("reacts") or []) + list(s.get("acts") or [])
+        ok = bool(fresh) or bool(others)
+        return ok, "something new" if ok else "only a repeat of an earlier drawing"
+
+    if kind == "move_from":                  # a move starts where the line says (grains leaving her hand)
+        moved = [m for m in s.get("moves") or [] if m.get("what") == c["thing"] and not m.get("loop")]
+        if not moved:
+            return False, f"no {c['thing']} move"
+        start = _point(film, maps, n, c["from"])
+        d = math.hypot(moved[0]["points"][0][0] - start[0][0], moved[0]["points"][0][1] - start[0][1]) if start else math.inf
+        return d <= float(c.get("within", 8)), f"starts {d:.1f} from {c['from']}"
+
+    if kind == "has":                        # a sketch of this kind (an icon of this name) is drawn, on a word if given
+        got = [x for x in s.get("sketch") or [] if x.get("kind") == c["sketch"] and (not c.get("icon") or x.get("icon") == c["icon"])
+               and (not c.get("word") or (x.get("on") or "").lower().startswith(c["word"].lower()))]
+        return bool(got), f"a {c['sketch']} is drawn" if got else f"no {c.get('icon') or c['sketch']}" + (f" on '{c['word']}'" if c.get("word") else "")
+
+    if kind == "no_pin":                     # nothing pinned on this line (things written on the thing instead)
+        return not s.get("pins"), "no pin" if not s.get("pins") else f"pin {s['pins'][0].get('label')}"
+
+    return False, f"unknown check {kind}"
+
+
+# ---- running an imtihaan ---------------------------------------------------------------------------------------------
+
+def load(run: str) -> dict:
+    data = json.loads((HERE / f"{run}.json").read_text(encoding="utf-8"))
+    if data.get("schema") != SCHEMA:
+        raise ValueError(f"{run}: not {SCHEMA}")
+    return data
+
+
+def ask(film: dict, maps: dict, questions: list[dict]) -> dict:
+    """Every question on a film form: {"passed": [...ids], "failed": {id: why}, "by_kism": {kism: [passed, scored]},
+    "score": [passed, scored]} (questions of kism "map" are run but not scored)."""
+    passed, failed = [], {}
+    by: dict[str, list[int]] = {}
+    for q in questions:
+        notes = [check(film, maps, int(q["line"]), c) for c in q.get("checks") or []]
+        ok = bool(notes) and all(r[0] for r in notes)
+        kism = q.get("kism", "niyam")
+        tally = by.setdefault(kism, [0, 0])
+        tally[1] += 1
+        if ok:
+            passed.append(q["id"])
+            tally[0] += 1
+        else:
+            failed[q["id"]] = "; ".join(r[1] for r in notes if not r[0])
+    scored = [by.get(k, [0, 0]) for k in SCORED]
+    return {"passed": passed, "failed": failed, "by_kism": by,
+            "score": [sum(t[0] for t in scored), sum(t[1] for t in scored)]}
+
+
+def main(argv=None) -> int:
+    """python -m bie.brain.imtihaan RUN FILM.json MAPS.json: ask a run's questions of a film form."""
+    import sys
+    args = list(sys.argv[1:] if argv is None else argv)
+    if len(args) != 3:
+        print(main.__doc__)
+        return 2
+    data = load(args[0])
+    film = json.loads(Path(args[1]).read_text(encoding="utf-8"))
+    maps = json.loads(Path(args[2]).read_text(encoding="utf-8"))
+    res = ask(film, maps, data["questions"])
+    print(json.dumps({"run": args[0], "score": res["score"], "by_kism": res["by_kism"]}, ensure_ascii=False))
+    for qid, why in res["failed"].items():
+        print("  FAIL", qid, "-", why)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
