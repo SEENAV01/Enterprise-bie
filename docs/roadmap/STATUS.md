@@ -4515,6 +4515,11 @@ PR B (only after Navin's yes): live runs on the Gemini key, maker `google/gemini
   unchanged governed native toolchain", before any test ran: "apt downloads did not finish within the 480 s budget"
   after "regional mirror too slow; using the image's next listed mirror". The same head's earlier run (`f951fabc`)
   passed this job. Rerun once under rule CI-2: the push that adds this note starts the new run.
+- F-11 again (7 December 2026, push of `main` `98625d9f`, the merge of PR #337; run 47885117694, job 146875576549):
+  Section 18 `section16-regression` stopped in its apt step, before any test ran ("No failing evidence receipt
+  found"): "apt downloads did not finish within the 480 s budget" after "regional mirror too slow; using the image's
+  next listed mirror". The PR's own head (`2d004022`, run 47869141939) passed this job, and the same run's
+  `canonical-regression` and `native-render` passed. Rerun once under rule CI-2 after this note.
 - F-11 again (18 November 2026, PR #166): on head `097e436e` five jobs and on the CI-2 rerun (head `9b3c9281`, runs
   44370640506 and 44370639963, 18:31–18:40 UTC) three jobs (`wrappers`, `native-render`, `canonical-regression`) stopped in
   their apt step, before any test ran, with "apt downloads did not finish within the 480 s budget" and "no second mirror
