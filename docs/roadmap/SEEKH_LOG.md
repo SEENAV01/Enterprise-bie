@@ -4351,3 +4351,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** golden chhaya 0 planned-film problems, 48/48. The next run (place redone) measures the review again.
 - **Lesson kept:** a review's size comes from what code cannot see; give code eyes through the map, and check a look
   that reports a still film against the MP4 before trusting it.
+
+## Entry · job cf5t: richer maps moved the work, they did not end it (7 December 2026)
+
+- **Taught:** the place step gave code `painted`, `clear` and voices (20.1 minutes, 58 turns, against 5.6 before) and
+  the review fell to 16.2 minutes but still took 188 turns: together 36.3 minutes against cf5s's 34.3. The in-between
+  store saved 8.2 minutes. Over three resumes, a code-written form with a review that goes through all 48 lines costs
+  more AI time than cf4's AI-written form (54.2 against 46.8 minutes): the visual judgement a form needs is done by
+  some AI step either way, and the line-by-line review redoes it. The second look froze a second time, and the guard
+  of PR #333 missed it because it read the wrong field.
+- **Changed in BIE:** `vm_claude_film.frozen` reads each line's screen stillness ("still" seconds against its length);
+  tested on the four published looks (cf5s, cf5t frozen; cf4, cf5r not).
+- **Measured:** on the MP4, 11 still lines (golden 12). The film path about 93 minutes (cf4 79.7).
+- **Lesson kept:** test a guard on the real artefact it guards, not only on a shape I wrote; and count the AI minutes of
+  the whole path, not of the step I changed.

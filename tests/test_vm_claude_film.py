@@ -626,10 +626,15 @@ class FlipNames(unittest.TestCase):
 
 
 class FrozenLook(unittest.TestCase):
-    def test_a_look_whose_lines_never_moved_is_frozen_and_a_still_line_or_two_is_not(self):
-        self.assertTrue(vm_claude_film.frozen({"lines": [{"moving": 0}] * 40 + [{"moving": 30}] * 8}))
-        self.assertFalse(vm_claude_film.frozen({"lines": [{"moving": 0}] * 5 + [{"moving": 30}] * 43}))
-        self.assertFalse(vm_claude_film.frozen({"lines": [{"moving": 0}] * 3}))     # too short to say
+    def test_a_look_whose_screen_stood_still_on_most_lines_is_frozen_and_a_still_line_or_two_is_not(self):
+        def line(still, moving=0):              # a 5.5 s line as film_look writes it
+            return {"start": 0.0, "end": 5.5, "still": still, "moving": moving}
+        self.assertTrue(vm_claude_film.frozen({"lines": [line(5.0)] * 40 + [line(1.0, 80)] * 8}))
+        # job cf5t's real second look: "moving" 0 on line 1 and "still" 5.0 of its 5.5 s, 39 of 48 lines like it
+        self.assertFalse(vm_claude_film.frozen({"lines": [line(5.0)] * 5 + [line(0.5, 100)] * 43}))
+        # a line with no moving thing has "moving" 0 though its screen moves: not a frozen look
+        self.assertFalse(vm_claude_film.frozen({"lines": [line(0.5, 0)] * 48}))
+        self.assertFalse(vm_claude_film.frozen({"lines": [line(5.0)] * 3}))         # too short to say
         self.assertFalse(vm_claude_film.frozen({"error": "no browser"}))
 
 
@@ -752,10 +757,12 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
                 (folder / "frames").mkdir(parents=True, exist_ok=True)
                 Image.new("RGB", (64, 36)).save(folder / "frames" / "01-0000.5.jpg")
                 looks.append(folder.name)
-                if len(looks) == 1:          # the first look's page froze: every line 0 % moving
+                if len(looks) == 1:          # the first look's page froze: the screen stood still on every line
                     return {"how": "film_look", "problems": ["line 1 (S1): the screen stays still for 5.0 s"],
-                            "lines": [{"n": k, "start": k, "end": k + 1, "moving": 0} for k in range(1, 7)]}
-                return {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80}]}
+                            "lines": [{"n": k, "start": 6.0 * k, "end": 6.0 * k + 5.5, "moving": 0, "still": 5.0}
+                                      for k in range(1, 7)]}
+                return {"how": "film_look", "problems": [],
+                        "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80, "still": 0.0}]}
 
             venv = tmp / "venv" / "bin"
             venv.mkdir(parents=True)

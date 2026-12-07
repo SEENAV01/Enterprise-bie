@@ -536,10 +536,13 @@ def _file_sign(path: Path) -> str:
 
 
 def frozen(watched: dict) -> bool:
-    """A look whose page did not move: most of its lines never changed a frame (a film made to stand still is rarer than
-    a look that failed; job cf5s's second look reported 0 % motion from line 1 while its MP4 moved)."""
-    lines = watched.get("lines") or []
-    return len(lines) >= 5 and sum(1 for l in lines if l.get("moving") == 0) >= 0.6 * len(lines)
+    """A look whose page did not move: on most of its lines the screen stood still almost the whole line (a film made to
+    stand still is rarer than a look that failed: the second looks of jobs cf5s and cf5t stood still on 43 and 39 of 48
+    lines while their MP4s moved; the same page looked at again elsewhere stood still on 1). The screen's stillness is
+    a line's "still" seconds; "moving" counts only moving things and is 0 on a line that moves none."""
+    lines = [l for l in watched.get("lines") or [] if isinstance(l, dict)]
+    stood = [l for l in lines if float(l.get("still") or 0) >= 0.8 * max(0.5, float(l.get("end") or 0) - float(l.get("start") or 0))]
+    return len(lines) >= 5 and len(stood) >= 0.6 * len(lines)
 
 
 def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subprocess.run) -> Path:
