@@ -3,6 +3,7 @@ directs, BIE draws through Codex, builds and plays; Claude reviews. Offline: Cla
 stand-ins; what is checked is the order of the steps, what Claude may do, what is held back and what is published."""
 import argparse
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -624,6 +625,44 @@ class FlipNames(unittest.TestCase):
             self.assertEqual(film["shots"][0]["visual"]["image_prompt"], "four frames")   # job cf5: not code's own prompt
 
 
+class FrozenLook(unittest.TestCase):
+    def test_a_look_whose_lines_never_moved_is_frozen_and_a_still_line_or_two_is_not(self):
+        self.assertTrue(vm_claude_film.frozen({"lines": [{"moving": 0}] * 40 + [{"moving": 30}] * 8}))
+        self.assertFalse(vm_claude_film.frozen({"lines": [{"moving": 0}] * 5 + [{"moving": 30}] * 43}))
+        self.assertFalse(vm_claude_film.frozen({"lines": [{"moving": 0}] * 3}))     # too short to say
+        self.assertFalse(vm_claude_film.frozen({"error": "no browser"}))
+
+
+class TweenStore(unittest.TestCase):
+    """A pair of flip-book frames is drawn between once while its pictures stay the same (job cf5s: the second round
+    redrew every pair, 8.2 minutes)."""
+
+    def test_an_unchanged_pair_is_not_drawn_again_and_a_redrawn_picture_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pics, out = Path(tmp) / "pictures", Path(tmp) / "tween"
+            pics.mkdir()
+            for name in ("a.png", "b.png", "c.png"):
+                (pics / name).write_bytes(name.encode())
+            calls = []
+
+            def run(argv, **_):
+                a, b = argv[4], argv[5]
+                calls.append((Path(a).name, Path(b).name))
+                out.mkdir(exist_ok=True)
+                f = out / f"{Path(a).stem}__{Path(b).stem}-01.webp"
+                f.write_bytes(b"x")
+                return subprocess.CompletedProcess(argv, 0, stdout=json.dumps({f"{a}|{b}": [str(f)]}), stderr="")
+            flips = {"lines": {"S1|0": ["a.png", "b.png", "c.png"]}, "trust": []}
+            vm_claude_film.tween_pairs(flips, pics, out, "python", run)
+            self.assertEqual(calls, [("a.png", "b.png"), ("b.png", "c.png")])
+            target = vm_claude_film.tween_pairs(flips, pics, out, "python", run)
+            self.assertEqual(len(calls), 2)                                  # nothing drawn the second time
+            self.assertEqual(len(json.loads(target.read_text())), 2)           # yet both pairs are listed
+            (pics / "c.png").write_bytes(b"redrawn")
+            vm_claude_film.tween_pairs(flips, pics, out, "python", run)
+            self.assertEqual(calls[2:], [("b.png", "c.png")])                  # only the pair with the new picture
+
+
 class CodeForm(ChhayaRuns, unittest.TestCase):
     """Padav 4 (7 December 2026): with form "code" BIE's code writes the film form from the chhaya and the maker's maps
     (bie/brain/chhaya_film.py); the maker writes only the pictures, the English, the voices and, looking at the drawn
@@ -706,10 +745,16 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
                 page.write_text("<html>")
                 return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
 
+            looks = []
+
             def fake_look(page, folder):
                 from PIL import Image
                 (folder / "frames").mkdir(parents=True, exist_ok=True)
                 Image.new("RGB", (64, 36)).save(folder / "frames" / "01-0000.5.jpg")
+                looks.append(folder.name)
+                if len(looks) == 1:          # the first look's page froze: every line 0 % moving
+                    return {"how": "film_look", "problems": ["line 1 (S1): the screen stays still for 5.0 s"],
+                            "lines": [{"n": k, "start": k, "end": k + 1, "moving": 0} for k in range(1, 7)]}
                 return {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80}]}
 
             venv = tmp / "venv" / "bin"
@@ -734,6 +779,8 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             self.assertIn("BIE's code wrote film.json", tasks[-1])          # the review is told what not to fight
             for name in ("maps.json", "voices.json", "shots.json", "needs.json", "form-report.json", "film.json"):
                 self.assertTrue((out / name).exists(), name)
+            self.assertEqual(looks[:2], ["watch-1", "watch-1-again"])          # a frozen look is looked at again
+            self.assertNotIn("stays still", json.dumps(summary.get("problems") or []))
 
 if __name__ == "__main__":
     unittest.main()

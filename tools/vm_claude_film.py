@@ -144,8 +144,11 @@ every 10 %): read the points off it. Look at every picture (read the image files
 1. maps.json, where everything really is, for BIE's code to write the film from: {{"schema": "bie.world-map/1", "worlds":
    {{"<world, as in needs.json>": {{"picture": "<picture id>", "type": "photo" or "cutaway", "at": {{"<name>": [x, y]}},
    ...}}}}}}. For every world of needs.json: "at" for each of its names that is in the picture (a stretch, such as a
-   chain of carriers, as a list of points in order; a name not in the picture is left out, BIE reports it); "people":
-   [{{"face": [x, y], "mouth": [x, y]}}] when people is true; "parts": [{{"id", "name", "seen": "front", "side" or "",
+   chain of carriers, as a list of points in order, through every carrier the road passes; a name not in the picture is
+   left out, BIE reports it); "people": [{{"face": [x, y], "mouth": [x, y], "voice": "man" or "woman"}}] when people is
+   true; "painted": ["<a molecule or ion the picture itself paints>"] (BIE then never starts a moving copy on it);
+   "clear": [[x, y], ...] two or three empty places for words and marks, off faces and the main structures;
+   "parts": [{{"id", "name", "seen": "front", "side" or "",
    "looks", "box": [x0, y0, x1, y1], "inside": [[x, y], ...], "outside": [[x, y], ...]}}] for each needed part that is
    in the picture; "levels": {{"<name>": y}} for two water levels when levels is true; "boxes": {{"<source>": [x0, y0, x1,
    y1], "<the space it fills>": [x0, y0, x1, y1]}} when air is true; "flow": {{"what": "<H+, e-, water, light ...>",
@@ -523,6 +526,22 @@ def flip_names(flips: dict, folder: Path) -> dict:
     return dict(flips, lines=lines)
 
 
+def _file_sign(path: Path) -> str:
+    """A picture's identity for the pair store: its bytes' hash (a redrawn picture is a new pair)."""
+    import hashlib
+    try:
+        return hashlib.sha1(Path(path).read_bytes()).hexdigest()[:16]
+    except OSError:
+        return "missing"
+
+
+def frozen(watched: dict) -> bool:
+    """A look whose page did not move: most of its lines never changed a frame (a film made to stand still is rarer than
+    a look that failed; job cf5s's second look reported 0 % motion from line 1 while its MP4 moved)."""
+    lines = watched.get("lines") or []
+    return len(lines) >= 5 and sum(1 for l in lines if l.get("moving") == 0) >= 0.6 * len(lines)
+
+
 def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subprocess.run) -> Path:
     """FILM's in-between frames for every pair the flip-books play (in the parts environment), listed in tween.json."""
     pairs = []
@@ -531,14 +550,33 @@ def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subproces
             if (a, b) not in pairs and (b, a) not in pairs and a != b:
                 pairs.append((a, b))
     made = {}
+    # a pair drawn in an earlier round is not drawn again while its two pictures and its trust are the same (job cf5s:
+    # the second round redrew all 23 frames' pairs, 8.2 of the run's 61.9 minutes, with flip-books the review never
+    # touched)
+    store = out / "pairs-done.json"
+    try:
+        done_before = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+    except ValueError:
+        done_before = {}
+    trusted = set(flips.get("trust") or [])
     for a, b in pairs:
+        key = f"{folder / a}|{folder / b}"
+        sign = "|".join([_file_sign(folder / a), _file_sign(folder / b), str(TWEEN_FRAMES),
+                         str(f"{Path(a).stem}|{Path(b).stem}" in trusted)])
+        earlier = done_before.get(key) or {}
+        if earlier.get("sign") == sign and all(Path(f).exists() for f in earlier.get("files") or []):
+            made[key] = earlier.get("files") or []
+            continue
         try:
             done = run([python, str(ROOT / "tools" / "film_tween.py"), str(out), str(TWEEN_FRAMES), str(folder / a),
                         str(folder / b), *(["--trust", ",".join(flips.get("trust") or [])] if flips.get("trust") else [])],
                        capture_output=True, text=True, check=True, timeout=3600)
             made.update(json.loads(done.stdout.strip().splitlines()[-1]))
+            done_before[key] = {"sign": sign, "files": made.get(key) or []}
         except Exception:                                # a pair that cannot be drawn between plays as a cut
-            made[f"{folder / a}|{folder / b}"] = []
+            made[key] = []
+    out.mkdir(parents=True, exist_ok=True)
+    store.write_text(json.dumps(done_before), encoding="utf-8")
     target = out.parent / "tween.json"
     target.write_text(json.dumps(made), encoding="utf-8")
     return target
@@ -584,9 +622,10 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
     lines = [{"roman": str(x.get("roman") or ""), "voice": str(voices.get(str(x.get("roman") or "")) or "")}
              for x in question.get("teacher_lines") or []]
     flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
-    film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
-                                     look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {})
     drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+    film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
+                                     look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},
+                                     states=drawn.get("states") if isinstance(drawn.get("states"), dict) else {})
     prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in drawn.get("pictures") or []}
     worlds = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}
     for shot in film["shots"]:
@@ -849,14 +888,28 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             # the film is looked at on its own clock, not played (tools/film_look.py; Navin, 3 December 2026, 19:33:
             # "jaanch ka kaam ke liye video chalane ki jarurat hi na pade"): frames every half second and the screen
             # checks in about half the film's length; an injected watcher (tests) keeps the older way
+            def look_once(into: Path) -> dict:
+                if look is not None:
+                    return look(Path(built["page"]), into)
+                run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(into)],
+                    check=True, capture_output=True, text=True, timeout=7200)
+                return json.loads((into / "look.json").read_text(encoding="utf-8"))
             try:
                 with timed(summary, f"look {rounds}" if watch is None else f"watch {rounds}"):
-                    if look is not None:
-                        watched = look(Path(built["page"]), folder)
-                    elif watch is None:
-                        run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(folder)],
-                            check=True, capture_output=True, text=True, timeout=7200)
-                        watched = json.loads((folder / "look.json").read_text(encoding="utf-8"))
+                    if watch is None:
+                        watched = look_once(folder)
+                        if frozen(watched):
+                            # the page stood still on the look's clock from its first line: the look failed, not the
+                            # film (job cf5s: 44 "still" lines from line 1, while its MP4 moved); look once more
+                            again = look_once(work / f"watch-{rounds}-again")
+                            if not frozen(again):
+                                watched, folder = again, work / f"watch-{rounds}-again"
+                            else:
+                                watched = dict(watched, frozen=True, problems=[
+                                    p for p in watched.get("problems") or [] if "stays still" not in p and
+                                    "moved on only" not in p] + [
+                                    "the look's page did not move on its clock (twice): the still-screen checks are "
+                                    "not counted; the frames are not to be trusted for motion"])
                     else:
                         watched = watch(Path(built["page"]), folder)
             except Exception as exc:                     # no browser here: the film is built but not looked at

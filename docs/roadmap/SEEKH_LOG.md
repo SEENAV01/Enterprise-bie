@@ -4334,3 +4334,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** on cf5's own inputs the golden chhaya stays at 0 planned-film problems and 48/48; the effect on the
   review is measured by the next resume of cf5 (same pictures and maps as cf5r, only the code differs).
 - **Lesson kept:** read the reviewer's "causes first" as a list of code faults; a form is only as cheap as its review.
+
+## Entry · job cf5s: the review did not shrink, and a look that froze (7 December 2026)
+
+- **Taught:** with cf5r's causes made code, the review took 28.7 minutes but 247 turns (cf5r 32.2 and 204): a reviewer
+  that goes line by line finds what is wrong now, so fixing one round's causes moves its work, it does not end it.
+  Most of what it fixed is where things stand on a picture (painted copies, faces, empty space, voices of faces):
+  knowledge code can only have from the map. And the second look froze (0 % motion from line 1, 44 still lines) while
+  the MP4 moved: a look can fail silently and its problems then read as the film's.
+- **Changed in BIE:** `vm_claude_film`: `frozen` and one look again (twice frozen: the still-screen checks not counted);
+  `tween_pairs` reuses a pair already drawn (`pairs-done.json`, by the two pictures' bytes and the trust); the place
+  step asks `painted`, `clear` and a face's `voice`. `chhaya_film`: icons for ✕ and ✓; no kit move on a line whose
+  flip-book plays its shot's states; smoke waits for its source to be lit; painted inputs fly in from a clear place;
+  big words take the map's clear places; bubbles speak in the face's voice. Tests: `TheCfFiveSReview` (5 cases, each
+  failing on `main`), `FrozenLook`, `TweenStore`, and the code-form stage test with a frozen first look.
+- **Measured:** golden chhaya 0 planned-film problems, 48/48. The next run (place redone) measures the review again.
+- **Lesson kept:** a review's size comes from what code cannot see; give code eyes through the map, and check a look
+  that reports a still film against the MP4 before trusting it.
