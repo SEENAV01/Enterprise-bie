@@ -1,0 +1,178 @@
+{
+ "Thylakoid aur mitochondria, saath-saath": {
+  "names": [
+   "ADP",
+   "Andar wali membrane",
+   "ATP",
+   "H⁺",
+   "H⁺ ki bheed",
+   "Intermembrane space",
+   "lumen",
+   "membrane ke aar-paar",
+   "Mitochondria",
+   "Pᵢ",
+   "Thylakoid membrane"
+  ],
+  "people": false,
+  "parts": [
+   "Mitochondria"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Balti mein gubbara"
+ },
+ "Chloroplast": {
+  "names": [
+   "Chloroplast",
+   "Stroma",
+   "Thylakoid membrane"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Balti mein gubbara": {
+  "names": [
+   "Balti ka paani",
+   "Gubbara",
+   "H⁺",
+   "jhilli",
+   "kam",
+   "kam wali taraf",
+   "Lumen",
+   "paani",
+   "Stroma",
+   "Thylakoid membrane",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Mitochondria (cutaway)": {
+  "names": [
+   "andar wali",
+   "Andar wali membrane",
+   "bahar wali",
+   "Bahari membrane",
+   "Electron",
+   "ETS",
+   "ETS ka aakhri protein",
+   "ETS ka pehla protein",
+   "H⁺",
+   "Intermembrane space",
+   "matrix",
+   "membrane",
+   "Mitochondria"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "electron andar wali membrane ki ETS par chalte rehte",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Thylakoid (Figure 11.7)": {
+  "names": [
+   "andar",
+   "Cytochrome b6f",
+   "Electron",
+   "Fd",
+   "FNR",
+   "hydrogen atom",
+   "H⁺",
+   "Lumen",
+   "lumen (andar)",
+   "NADPH",
+   "NADP⁺",
+   "paani",
+   "PC",
+   "PQ",
+   "PS I",
+   "PS II",
+   "reaction centre",
+   "Roshni",
+   "Stroma",
+   "stroma (bahar, upar)",
+   "upar"
+  ],
+  "people": false,
+  "parts": [
+   "Lumen"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "roshni padti rahe to electron kadi par PS II se FNR tak halke chalte rehte",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "PS II ka paani wala hissa": {
+  "names": [
+   "hydrogen atom",
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "Lumen",
+   "lumen ke andar paani",
+   "O₂",
+   "Paani",
+   "PS II",
+   "PS II ka lumen wala hissa",
+   "stroma",
+   "Thylakoid membrane",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Lumen",
+   "Stroma"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Baandh"
+ },
+ "Membrane ki tel jaisi parat": {
+  "names": [
+   "H⁺",
+   "Lipid parat",
+   "lipid parat tak",
+   "lumen",
+   "Thylakoid membrane"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "lumen ke H⁺ parat se takra kar wapas laut-te rehte",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Baandh": {
+  "names": [
+   "Baandh ka paani",
+   "Baandh ki deewaar"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jab gate khula ho, upar ka paani nali se turbine par neeche behta rehta",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

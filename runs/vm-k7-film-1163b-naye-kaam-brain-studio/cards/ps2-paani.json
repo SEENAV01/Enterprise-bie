@@ -1,0 +1,329 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "319900404de746e0702b9b157eed2259726637c9",
+ "picture": "ps2-paani",
+ "world": "PS II ka paani wala hissa",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up of one Photosystem II complex standing in a thylakoid membrane, seen from the side and a little from below so its lower (inner) face is in view; as in a scientific illustration in a university biology textbook: matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces), gentle natural light with soft shadows and a little depth. A deep teal lipid bilayer with visible lipid heads and tails runs across the whole picture at y 28 to 46. The forest-green Photosystem II complex, large, fills the middle (x 26 to 74), spanning the bilayer from y 20 (its top just reaching into the ivory band above) to y 55 (its lower face bulging into the gold below). On its lower face, at x 50 y 52, open towards the gold below: the water-splitting site, a clearly visible cluster of four dark-purple manganese spheres and one grey calcium sphere held in a small open pocket of the green protein, large enough to be seen well. Above the membrane an open ivory band across the whole picture (y 0 to 20); below it a large, open, clear warm golden space (y 56 to 100). Places that must stay clear, apart and fully in view: the ivory band at x 16 y 10, x 50 y 10 and x 84 y 10; the bilayer left of the complex at x 12 y 37; the complex's body at x 40 y 34; the water-splitting site at x 50 y 52; the golden space at x 40 y 63, x 22 y 66, x 62 y 63, x 80 y 64, x 50 y 72, x 34 y 74, x 18 y 78 and x 70 y 77. Everything important above y 80. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      8.3
+     ],
+     "box": [
+      3.1,
+      2.8,
+      37.5,
+      13.9
+     ],
+     "busy": 0.133
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.143
+    },
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.263
+    },
+    {
+     "at": [
+      18.8,
+      75.0
+     ],
+     "box": [
+      1.6,
+      69.4,
+      35.9,
+      80.6
+     ],
+     "busy": 0.35
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      82.8,
+      12.5
+     ],
+     "box": [
+      75.0,
+      8.3,
+      90.6,
+      16.7
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      12.5,
+      15.3
+     ],
+     "box": [
+      4.7,
+      11.1,
+      20.3,
+      19.4
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      87.5,
+      73.6
+     ],
+     "box": [
+      79.7,
+      69.4,
+      95.3,
+      77.8
+     ],
+     "busy": 0.042
+    },
+    {
+     "at": [
+      18.8,
+      76.4
+     ],
+     "box": [
+      10.9,
+      72.2,
+      26.6,
+      80.6
+     ],
+     "busy": 0.043
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      86.7,
+      15.3
+     ],
+     "box": [
+      82.8,
+      11.1,
+      90.6,
+      19.4
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      11.7,
+      15.3
+     ],
+     "box": [
+      7.8,
+      11.1,
+      15.6,
+      19.4
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      75.8,
+      9.7
+     ],
+     "box": [
+      71.9,
+      5.6,
+      79.7,
+      13.9
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      25.8,
+      9.7
+     ],
+     "box": [
+      21.9,
+      5.6,
+      29.7,
+      13.9
+     ],
+     "busy": 0.029
+    }
+   ]
+  },
+  "at": {
+   "stroma": [
+    10,
+    12
+   ],
+   "kam": [
+    50,
+    7
+   ],
+   "kam wali taraf": [
+    88,
+    12
+   ],
+   "Thylakoid membrane": [
+    9,
+    38
+   ],
+   "PS II": [
+    34,
+    35
+   ],
+   "PS II ka lumen wala hissa": [
+    49,
+    60
+   ],
+   "lumen ke andar paani": [
+    12,
+    66
+   ],
+   "H⁺": [
+    30,
+    74
+   ],
+   "Paani": [
+    44,
+    76
+   ],
+   "O₂": [
+    60,
+    76
+   ],
+   "hydrogen atom": [
+    74,
+    78
+   ],
+   "Lumen": [
+    88,
+    66
+   ],
+   "zyada": [
+    12,
+    80
+   ],
+   "zyada wali taraf": [
+    86,
+    80
+   ]
+  },
+  "parts": [
+   {
+    "id": "lumen",
+    "name": "Lumen",
+    "seen": "",
+    "looks": "the open golden space under the membrane",
+    "box": [
+     0,
+     55,
+     100,
+     100
+    ],
+    "inside": [
+     [
+      10,
+      75
+     ],
+     [
+      50,
+      85
+     ],
+     [
+      90,
+      75
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      40
+     ],
+     [
+      10,
+      40
+     ],
+     [
+      50,
+      8
+     ]
+    ]
+   },
+   {
+    "id": "stroma",
+    "name": "Stroma",
+    "seen": "",
+    "looks": "the open ivory band above the membrane",
+    "box": [
+     0,
+     0,
+     100,
+     25
+    ],
+    "inside": [
+     [
+      10,
+      10
+     ],
+     [
+      50,
+      6
+     ],
+     [
+      90,
+      10
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      40
+     ],
+     [
+      10,
+      70
+     ],
+     [
+      90,
+      40
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/ps2-paani.jpg"
+}

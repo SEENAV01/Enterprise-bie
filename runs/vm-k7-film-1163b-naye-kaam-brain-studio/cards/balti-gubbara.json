@@ -1,0 +1,238 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "c41b4ff50004b9d36d6afbacda7663468b87d5bb",
+ "picture": "balti-gubbara",
+ "world": "Balti mein gubbara",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render, like a museum science model, on a plain soft light-grey background, even soft light, everything sharp: an everyday steel bucket seen straight from the front, its front half cut away so the cut edge of its rim and wall shows and its inside is seen; the bucket stands upright and fills the middle of the picture (x 16 to 84, body from y 10 to y 84, its handle above at y 3 to 10). It is full of clear pale-blue water up to y 18. Fully under the water in the middle, touching neither the walls nor the bottom, one closed round balloon (x 34 to 66, y 30 to 68) with its small tied knot at the top (x 50, y 29). The balloon's thin skin is faintly tinted deep teal and clearly translucent, its outline a deeper teal, and it is filled with pale golden-tinted water, so the golden inside of the balloon and the clear blue water outside it look clearly different. Nothing else in the water. Places that must stay clear, apart and fully in view: the knot at x 50 y 29; the balloon's skin at its left edge x 35 y 46 and at its right edge x 65 y 44; the golden inside of the balloon at x 50 y 39, x 50 y 50, x 42 y 60 and x 58 y 60; the blue water outside the balloon at x 25 y 28, x 75 y 28, x 25 y 66, x 75 y 66 and x 50 y 76. Everything important above y 80. No people, no hands. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      75.0
+     ],
+     "box": [
+      62.5,
+      69.4,
+      96.9,
+      80.6
+     ],
+     "busy": 0.349
+    },
+    {
+     "at": [
+      18.8,
+      63.9
+     ],
+     "box": [
+      1.6,
+      58.3,
+      35.9,
+      69.4
+     ],
+     "busy": 0.353
+    },
+    {
+     "at": [
+      79.7,
+      36.1
+     ],
+     "box": [
+      62.5,
+      30.6,
+      96.9,
+      41.7
+     ],
+     "busy": 0.366
+    },
+    {
+     "at": [
+      20.3,
+      41.7
+     ],
+     "box": [
+      3.1,
+      36.1,
+      37.5,
+      47.2
+     ],
+     "busy": 0.378
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      84.4,
+      56.9
+     ],
+     "box": [
+      76.6,
+      52.8,
+      92.2,
+      61.1
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      10.9,
+      29.2
+     ],
+     "box": [
+      3.1,
+      25.0,
+      18.8,
+      33.3
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      87.5,
+      65.3
+     ],
+     "box": [
+      79.7,
+      61.1,
+      95.3,
+      69.4
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      12.5,
+      56.9
+     ],
+     "box": [
+      4.7,
+      52.8,
+      20.3,
+      61.1
+     ],
+     "busy": 0.021
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      82.0,
+      62.5
+     ],
+     "box": [
+      78.1,
+      58.3,
+      85.9,
+      66.7
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      19.5,
+      51.4
+     ],
+     "box": [
+      15.6,
+      47.2,
+      23.4,
+      55.6
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      19.5,
+      70.8
+     ],
+     "box": [
+      15.6,
+      66.7,
+      23.4,
+      75.0
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      16.4,
+      15.3
+     ],
+     "box": [
+      12.5,
+      11.1,
+      20.3,
+      19.4
+     ],
+     "busy": 0.019
+    }
+   ]
+  },
+  "at": {
+   "Gubbara": [
+    50,
+    33
+   ],
+   "jhilli": [
+    37.5,
+    58
+   ],
+   "Thylakoid membrane": [
+    62,
+    52
+   ],
+   "zyada wali taraf": [
+    50,
+    47
+   ],
+   "Lumen": [
+    50,
+    58
+   ],
+   "H⁺": [
+    44,
+    68
+   ],
+   "zyada": [
+    56,
+    68
+   ],
+   "Balti ka paani": [
+    33,
+    30
+   ],
+   "paani": [
+    67,
+    30
+   ],
+   "Stroma": [
+    33,
+    62
+   ],
+   "kam": [
+    68,
+    62
+   ],
+   "kam wali taraf": [
+    66,
+    78
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/balti-gubbara.jpg"
+}

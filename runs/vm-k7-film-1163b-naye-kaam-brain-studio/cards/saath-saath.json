@@ -1,0 +1,285 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "d4264928064f57be6004eefce44bba176366d944",
+ "picture": "saath-saath",
+ "world": "Thylakoid aur mitochondria, saath-saath",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology illustration in two halves side by side, both drawn at the same size so they can be compared, as in a scientific illustration in a university biology textbook: matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces), gentle natural light with soft shadows and a little depth, a calm plain very light background. A narrow empty strip of plain background at x 48 to 52 keeps the two halves apart. LEFT HALF, one thylakoid of a chloroplast: a flat closed sac lying across (x 5 to 45, y 28 to 68), cut open along its length and seen from a three-quarter oblique angle slightly above, so the cut edge and the inside of its wall are visible. Its wall is a deep teal lipid bilayer with visible lipid heads and tails: an upper wall at y 30 to 37 and a lower wall at y 60 to 67, joined in rounded sealed ends at x 5 and x 45. The inside of the sac (y 38 to 59) is an open, clear warm golden space; around the sac, above and below it, open ivory space. In the upper wall at x 30 stands one chloroplast ATP synthase in its true structure, drawn enlarged so it is clearly seen: an amber CF0 ring in the wall, a copper central stalk, and a violet six-lobed CF1 head up in the ivory space (head x 26 to 34, y 16 to 28). RIGHT HALF, one mitochondrion: bean-shaped, lying across (x 55 to 96, y 12 to 74), its front half cut away along its length so its inside is seen from a three-quarter angle slightly above: a smooth light tan outer membrane; just inside it, all the way round, a narrow warm golden gap between the two membranes, drawn wide enough to see clearly (about 4 % of the picture tall); then a deeper brown inner membrane folded into a few cristae that reach into a pale rose-ivory interior. Along the flat lower stretch of the inner membrane (x 64 to 90, y 61 to 65), with the golden gap below it (y 65 to 70) and the outer membrane under that (y 70 to 73), at x 77 stands one ATP synthase in the same colours as on the left, drawn enlarged: its amber ring in the inner membrane and its violet six-lobed head pointing up into the pale rose-ivory interior (head y 50 to 60). Places that must stay clear, apart and fully in view: the sac's upper wall at x 12 y 33; the golden inside of the sac at x 24 y 46, at x 12 y 53 and at x 38 y 53; the CF0 ring in the wall at x 30 y 34; open ivory beside and above the CF1 head at x 20 y 20, x 40 y 20 and x 30 y 9; the mitochondrion's outer surface at x 64 y 20; a crista of its inner membrane at x 70 y 44; the golden gap on its lower stretch at x 86 y 67. Everything important above y 80. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      59.4,
+      8.3
+     ],
+     "box": [
+      42.2,
+      2.8,
+      76.6,
+      13.9
+     ],
+     "busy": 0.093
+    },
+    {
+     "at": [
+      25.0,
+      58.3
+     ],
+     "box": [
+      7.8,
+      52.8,
+      42.2,
+      63.9
+     ],
+     "busy": 0.228
+    },
+    {
+     "at": [
+      50.0,
+      25.0
+     ],
+     "box": [
+      32.8,
+      19.4,
+      67.2,
+      30.6
+     ],
+     "busy": 0.527
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      42.2,
+      29.2
+     ],
+     "box": [
+      34.4,
+      25.0,
+      50.0,
+      33.3
+     ],
+     "busy": 0.012
+    },
+    {
+     "at": [
+      10.9,
+      29.2
+     ],
+     "box": [
+      3.1,
+      25.0,
+      18.8,
+      33.3
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      56.2,
+      9.7
+     ],
+     "box": [
+      48.4,
+      5.6,
+      64.1,
+      13.9
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      18.8,
+      12.5
+     ],
+     "box": [
+      10.9,
+      8.3,
+      26.6,
+      16.7
+     ],
+     "busy": 0.016
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      93.0,
+      29.2
+     ],
+     "box": [
+      89.1,
+      25.0,
+      96.9,
+      33.3
+     ],
+     "busy": 0.004
+    },
+    {
+     "at": [
+      14.8,
+      29.2
+     ],
+     "box": [
+      10.9,
+      25.0,
+      18.8,
+      33.3
+     ],
+     "busy": 0.009
+    },
+    {
+     "at": [
+      16.4,
+      20.8
+     ],
+     "box": [
+      12.5,
+      16.7,
+      20.3,
+      25.0
+     ],
+     "busy": 0.009
+    },
+    {
+     "at": [
+      39.8,
+      29.2
+     ],
+     "box": [
+      35.9,
+      25.0,
+      43.8,
+      33.3
+     ],
+     "busy": 0.01
+    }
+   ]
+  },
+  "at": {
+   "Thylakoid membrane": [
+    10,
+    44
+   ],
+   "lumen": [
+    10,
+    61
+   ],
+   "H⁺ ki bheed": [
+    24,
+    60
+   ],
+   "H⁺": [
+    38,
+    61
+   ],
+   "membrane ke aar-paar": [
+    26.5,
+    44
+   ],
+   "ADP": [
+    16,
+    26
+   ],
+   "Pᵢ": [
+    38,
+    26
+   ],
+   "ATP": [
+    27,
+    12
+   ],
+   "Mitochondria": [
+    55,
+    38
+   ],
+   "Andar wali membrane": [
+    64,
+    45
+   ],
+   "Intermembrane space": [
+    86,
+    73
+   ]
+  },
+  "parts": [
+   {
+    "id": "mito",
+    "name": "Mitochondria",
+    "seen": "front",
+    "looks": "a bean-shaped mitochondrion cut open: tan outer membrane, gold gap, red-brown folded inner membrane, one ATP synthase",
+    "box": [
+     51,
+     16,
+     98,
+     88
+    ],
+    "inside": [
+     [
+      60,
+      40
+     ],
+     [
+      75,
+      30
+     ],
+     [
+      88,
+      60
+     ],
+     [
+      70,
+      80
+     ]
+    ],
+    "outside": [
+     [
+      49,
+      50
+     ],
+     [
+      99,
+      10
+     ],
+     [
+      45,
+      30
+     ],
+     [
+      30,
+      60
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/saath-saath.jpg"
+}

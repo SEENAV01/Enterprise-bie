@@ -1,0 +1,202 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "57cba01a679d119c405e071cbeb8ce1f1d691163",
+ "picture": "chloroplast",
+ "world": "Chloroplast",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology cutaway illustration of one chloroplast from a leaf cell, as in a scientific illustration in a university biology textbook: matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces), gentle natural light with soft shadows and a little depth, a calm plain very light background. The chloroplast is lens-shaped and lies across the picture (x 5 to 90, y 12 to 76), seen from a three-quarter angle slightly above, its smooth pale-green double envelope (two thin membranes, both visible at the cut edge) cut open along the top so the inside shows. Inside, a thick pale ivory stroma; standing in it in the upper and middle part (y 24 to 54), several stacks (grana) of thin, flat, closed discs whose walls are deep teal-green membranes, at x 18 to 30, x 34 to 46 and x 50 to 60, joined by thin flat lamellae. At the near cut edge on the right (x 64 to 86, y 50 to 66), one single thylakoid disc of the nearest stack is drawn larger and slightly apart from it, still inside the stroma, cut through its middle so its shape is clear: a flat closed sac, two deep teal-green membranes joined at rounded sealed edges, with a thin warm golden hollow between them, ivory stroma all round it. Places that must stay clear, apart and fully in view: the envelope at the chloroplast's left end at x 13 y 32; open ivory stroma at x 40 y 62, with nothing in front of it from x 32 to 50, y 56 to 68; the upper membrane of the front disc at x 74 y 52. Everything important above y 80. No loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.078
+    },
+    {
+     "at": [
+      18.8,
+      8.3
+     ],
+     "box": [
+      1.6,
+      2.8,
+      35.9,
+      13.9
+     ],
+     "busy": 0.42
+    },
+    {
+     "at": [
+      39.1,
+      72.2
+     ],
+     "box": [
+      21.9,
+      66.7,
+      56.2,
+      77.8
+     ],
+     "busy": 0.462
+    },
+    {
+     "at": [
+      81.2,
+      25.0
+     ],
+     "box": [
+      64.1,
+      19.4,
+      98.4,
+      30.6
+     ],
+     "busy": 0.562
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      87.5,
+      9.7
+     ],
+     "box": [
+      79.7,
+      5.6,
+      95.3,
+      13.9
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      87.5,
+      23.6
+     ],
+     "box": [
+      79.7,
+      19.4,
+      95.3,
+      27.8
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      68.8,
+      9.7
+     ],
+     "box": [
+      60.9,
+      5.6,
+      76.6,
+      13.9
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      10.9,
+      12.5
+     ],
+     "box": [
+      3.1,
+      8.3,
+      18.8,
+      16.7
+     ],
+     "busy": 0.023
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      88.3,
+      26.4
+     ],
+     "box": [
+      84.4,
+      22.2,
+      92.2,
+      30.6
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      88.3,
+      9.7
+     ],
+     "box": [
+      84.4,
+      5.6,
+      92.2,
+      13.9
+     ],
+     "busy": 0.012
+    },
+    {
+     "at": [
+      13.3,
+      12.5
+     ],
+     "box": [
+      9.4,
+      8.3,
+      17.2,
+      16.7
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      64.8,
+      9.7
+     ],
+     "box": [
+      60.9,
+      5.6,
+      68.8,
+      13.9
+     ],
+     "busy": 0.015
+    }
+   ]
+  },
+  "at": {
+   "Chloroplast": [
+    30,
+    16
+   ],
+   "Stroma": [
+    38,
+    70
+   ],
+   "Thylakoid membrane": [
+    76,
+    55
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/chloroplast.jpg"
+}

@@ -1,0 +1,52 @@
+{
+ "gaps": [
+  "line 15: teer 'Chapter 12', but no two ends for it in the map of 'Mitochondria (cutaway)'",
+  "line 32: screen words 'H⁺': no table says how to show them",
+  "line 32: screen words 'proton': no table says how to show them",
+  "line 32: screen words 'hydrogen ion': no table says how to show them",
+  "line 33: screen words '=': no table says how to show them"
+ ],
+ "shots": 13,
+ "lines": 40,
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "8 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "no shot covers the question's points 0, 1, 2",
+   "S4 sentence 1: an act names part 'mito', which this shot's visual.parts does not list",
+   "S8 sentence 9: leave on 'lumen' needs toward [x, y] in 0..100 (where it closes, slides or goes)",
+   "S8 sentence 9: part 'Lumen' leaves here but the line does not name it (dikhaya = bola)",
+   "S9 sentence 3: open on 'lumen' needs toward [x, y] in 0..100 (where it closes, slides or goes)",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 47, 63, 20% from the 'lumen' pin at 67, 58; end the path on that pin (rule E1)",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 51, 64, 17% from the 'lumen' pin at 67, 58; end the path on that pin (rule E1)",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 43, 64, 25% from the 'lumen' pin at 67, 58; end the path on that pin (rule E1)",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 49, 60, 18% from the 'lumen' pin at 67, 58; end the path on that pin (rule E1)",
+   "S5 sentence 4: e- goes to 'ETS ka aakhri protein' but its path ends at 70, 63, 43% from the 'ETS' pin at 28, 67; end the path on that pin (rule E1)",
+   "S9 sentence 4: H+ goes to 'lumen' but its path ends at 95, 72, 14% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 4: H+ goes to 'lumen' but its path ends at 87, 72, 13% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 95, 72, 14% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 87, 72, 13% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S7 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 5: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 8: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 8: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 8: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 10: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S3: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S12: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S8 sentence 9: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it",
+   "S9: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+   "S11: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+   "S13: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")"
+  ]
+ }
+}

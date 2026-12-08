@@ -1,0 +1,240 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "b53254812fb327667d16cc2498430ce651a42d5e",
+ "picture": "tel-parat",
+ "world": "Membrane ki tel jaisi parat",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up of a small patch of a thylakoid membrane seen exactly from the side, magnified so single lipid molecules are clearly seen; as in a scientific illustration in a university biology textbook: matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces), gentle natural light with soft shadows and a little depth. The lipid bilayer runs straight across the whole picture: an upper row of round deep teal phospholipid heads at y 29 to 36, a lower row of the same heads at y 58 to 65, and between them a thick middle layer of pale yellow, faintly translucent, oily-looking fatty tails (two wavy tails hanging from each head, the tails of the two rows meeting in the middle) at y 36 to 58, so the middle of the membrane clearly looks like a layer of oil. Above the bilayer an open ivory space (y 0 to 28); below it an open warm golden space (y 66 to 100). Places that must stay clear, apart and fully in view: the oily middle layer at x 50 y 47; the lower row of heads at x 34 y 62; the upper row of heads at x 84 y 32; the golden space at x 34 y 76 and x 66 y 78; the ivory space at x 50 y 14. Everything important above y 80. No proteins, no loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      23.4,
+      13.9
+     ],
+     "box": [
+      6.2,
+      8.3,
+      40.6,
+      19.4
+     ],
+     "busy": 0.071
+    },
+    {
+     "at": [
+      76.6,
+      16.7
+     ],
+     "box": [
+      59.4,
+      11.1,
+      93.8,
+      22.2
+     ],
+     "busy": 0.073
+    },
+    {
+     "at": [
+      68.8,
+      75.0
+     ],
+     "box": [
+      51.6,
+      69.4,
+      85.9,
+      80.6
+     ],
+     "busy": 0.332
+    },
+    {
+     "at": [
+      32.8,
+      75.0
+     ],
+     "box": [
+      15.6,
+      69.4,
+      50.0,
+      80.6
+     ],
+     "busy": 0.364
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      14.1,
+      12.5
+     ],
+     "box": [
+      6.2,
+      8.3,
+      21.9,
+      16.7
+     ],
+     "busy": 0.068
+    },
+    {
+     "at": [
+      64.1,
+      9.7
+     ],
+     "box": [
+      56.2,
+      5.6,
+      71.9,
+      13.9
+     ],
+     "busy": 0.069
+    },
+    {
+     "at": [
+      31.2,
+      15.3
+     ],
+     "box": [
+      23.4,
+      11.1,
+      39.1,
+      19.4
+     ],
+     "busy": 0.071
+    },
+    {
+     "at": [
+      81.2,
+      18.1
+     ],
+     "box": [
+      73.4,
+      13.9,
+      89.1,
+      22.2
+     ],
+     "busy": 0.073
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      16.4,
+      12.5
+     ],
+     "box": [
+      12.5,
+      8.3,
+      20.3,
+      16.7
+     ],
+     "busy": 0.063
+    },
+    {
+     "at": [
+      91.4,
+      9.7
+     ],
+     "box": [
+      87.5,
+      5.6,
+      95.3,
+      13.9
+     ],
+     "busy": 0.063
+    },
+    {
+     "at": [
+      60.2,
+      9.7
+     ],
+     "box": [
+      56.2,
+      5.6,
+      64.1,
+      13.9
+     ],
+     "busy": 0.065
+    },
+    {
+     "at": [
+      27.3,
+      12.5
+     ],
+     "box": [
+      23.4,
+      8.3,
+      31.2,
+      16.7
+     ],
+     "busy": 0.067
+    }
+   ]
+  },
+  "at": {
+   "Lipid parat": [
+    50,
+    48
+   ],
+   "lipid parat tak": [
+    34,
+    62
+   ],
+   "Thylakoid membrane": [
+    84,
+    32
+   ],
+   "lumen": [
+    66,
+    80
+   ],
+   "H⁺": [
+    34,
+    78
+   ]
+  },
+  "flow": {
+   "what": "H+",
+   "points": [
+    [
+     20,
+     80
+    ],
+    [
+     26,
+     67
+    ],
+    [
+     32,
+     80
+    ],
+    [
+     60,
+     80
+    ],
+    [
+     66,
+     67
+    ],
+    [
+     72,
+     80
+    ]
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/tel-parat.jpg"
+}
