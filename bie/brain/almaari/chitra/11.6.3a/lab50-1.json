@@ -1,0 +1,327 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "93bb930d881104f77aa14065dd43f19cea23c8eb",
+ "picture": "lab50-1",
+ "world": "Purani prayogshala",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     51.1,
+     42.9
+    ],
+    "box": [
+     47.6,
+     34.9,
+     54.5,
+     50.9
+    ],
+    "mouth": [
+     49.3,
+     46.3
+    ],
+    "voice": "man2",
+    "score": 0.91,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     31.7,
+     44.0
+    ],
+    "box": [
+     28.5,
+     36.5,
+     34.9,
+     51.4
+    ],
+    "mouth": [
+     33.5,
+     47.6
+    ],
+    "voice": "man",
+    "score": 0.92,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     71.4,
+     45.9
+    ],
+    "box": [
+     68.5,
+     38.6,
+     74.4,
+     53.2
+    ],
+    "mouth": [
+     69.7,
+     49.4
+    ],
+    "voice": "woman",
+    "score": 0.92,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      34.4,
+      11.1
+     ],
+     "box": [
+      17.2,
+      5.6,
+      51.6,
+      16.7
+     ],
+     "busy": 0.06
+    },
+    {
+     "at": [
+      70.3,
+      19.4
+     ],
+     "box": [
+      53.1,
+      13.9,
+      87.5,
+      25.0
+     ],
+     "busy": 0.101
+    },
+    {
+     "at": [
+      70.3,
+      8.3
+     ],
+     "box": [
+      53.1,
+      2.8,
+      87.5,
+      13.9
+     ],
+     "busy": 0.117
+    },
+    {
+     "at": [
+      21.9,
+      25.0
+     ],
+     "box": [
+      4.7,
+      19.4,
+      39.1,
+      30.6
+     ],
+     "busy": 0.496
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      65.6,
+      23.6
+     ],
+     "box": [
+      57.8,
+      19.4,
+      73.4,
+      27.8
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      25.0,
+      9.7
+     ],
+     "box": [
+      17.2,
+      5.6,
+      32.8,
+      13.9
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      75.0,
+      9.7
+     ],
+     "box": [
+      67.2,
+      5.6,
+      82.8,
+      13.9
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      31.2,
+      20.8
+     ],
+     "box": [
+      23.4,
+      16.7,
+      39.1,
+      25.0
+     ],
+     "busy": 0.032
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      22.7,
+      12.5
+     ],
+     "box": [
+      18.8,
+      8.3,
+      26.6,
+      16.7
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      36.7,
+      18.1
+     ],
+     "box": [
+      32.8,
+      13.9,
+      40.6,
+      22.2
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      78.9,
+      9.7
+     ],
+     "box": [
+      75.0,
+      5.6,
+      82.8,
+      13.9
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      61.7,
+      23.6
+     ],
+     "box": [
+      57.8,
+      19.4,
+      65.6,
+      27.8
+     ],
+     "busy": 0.03
+    }
+   ]
+  },
+  "at": {
+   "Purane vaigyanik": [
+    51,
+    58
+   ],
+   "Beech wala molecule": [
+    51.5,
+    21
+   ],
+   "Electron": [
+    36,
+    8
+   ],
+   "ADP": [
+    66,
+    8
+   ],
+   "lambi mez": [
+    50,
+    82
+   ],
+   "kitaabon ki almaari": [
+    8,
+    35
+   ],
+   "khidki": [
+    95,
+    25
+   ]
+  },
+  "parts": [
+   {
+    "id": "molecule",
+    "name": "Beech wala molecule",
+    "seen": "",
+    "looks": "a faint half-transparent grey imagined ball-and-stick molecule floating in the air above the scientists' heads",
+    "box": [
+     42,
+     9,
+     57.5,
+     31
+    ],
+    "inside": [
+     [
+      51.5,
+      21
+     ],
+     [
+      44.5,
+      17.5
+     ],
+     [
+      55,
+      13.5
+     ],
+     [
+      52.5,
+      27
+     ]
+    ],
+    "outside": [
+     [
+      40,
+      22
+     ],
+     [
+      60,
+      20
+     ],
+     [
+      50,
+      34
+     ],
+     [
+      50,
+      5
+     ]
+    ]
+   }
+  ],
+  "type": "photo"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "blindtest-results:runs/vm-cf5t-film-1163a-code-brain-studio/pictures/lab50-1.jpg"
+}

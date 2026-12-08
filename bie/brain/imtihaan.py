@@ -537,6 +537,22 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         bad = [m for m in moved if target and math.hypot(m["points"][-1][0] - target[0][0], m["points"][-1][1] - target[0][1]) < float(c.get("by", 8))]
         return not bad, f"{c['thing']} reaches {c['of']}" if bad else "stops short"
 
+    if kind == "voices_fit":                 # every bubble speaks in the voice of the face it comes from, never a guess
+        world = world_of(maps, shot)
+        known = [(tuple(f["at"]), f["voice"]) for f in c.get("faces") or []] + \
+                [(tuple(p["face"]), p["voice"]) for p in world.get("people") or [] if p.get("face") and p.get("voice")]
+        bubbles = [x for x in s.get("sketch") or [] if x.get("kind") == "bubble"]
+        voices = [v.get("who") for v in s.get("voices") or []]
+        kind_of = lambda v: "woman" if str(v).startswith("woman") else "man"
+        for b, v in zip(bubbles, voices):
+            m = _pt(b.get("points") or [])
+            near = min(known, key=lambda kv: math.hypot(kv[0][0] - m[0], kv[0][1] - m[1]), default=None)
+            if not near or math.hypot(near[0][0] - m[0], near[0][1] - m[1]) > 9:
+                return False, f"'{b.get('text')}' from a face whose voice is not known: {v} is a guess"
+            if kind_of(near[1]) != kind_of(v):
+                return False, f"'{b.get('text')}' from a {near[1]}'s face in a {v} voice"
+        return bool(bubbles), "every voice fits its face" if bubbles else "no bubble"
+
     if kind == "voices":                     # each spoken bubble in a voice that fits its face
         got = [v.get("who") for v in s.get("voices") or []]
         want = c["who"]

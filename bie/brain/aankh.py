@@ -1,0 +1,290 @@
+"""BIE's eyes (aankh): what a film picture holds, read by code, written once on the picture's card (padav 5, kadam 2).
+
+Navin, 8 December 2026: first prove the code's eyes, with each picture's card made alongside ("Pehle aankh, card saath"),
+the first shelf of the almaari. The film form (``chhaya_film``) already keeps words, marks and pins off faces, painted
+things and the subtitle band when the picture's world map says where they are; until now only the AI's place step said
+it, looking at every picture again on every run (5-20 minutes a run, and differently each time). Here code answers the
+questions placement needs, from the pixels, in well under a second a picture:
+
+- **faces**: every face, its box and its mouth (YuNet, OpenCV Zoo's face detector, MIT, a 232 KB ONNX file pinned by its
+  sha256 in ``bie/brain/almaari/models/``), run through OpenCV's ``FaceDetectorYN`` (OpenCV, Apache-2.0, which BIE's
+  studio machine already has);
+- **busy and clear**: how much is drawn at each place (edges and colour change, numpy and Pillow only), and from it the
+  clear places a big word, a small label or a mark can take without covering anything;
+- **drawn**: whether a point of the picture has something drawn on it or is plain background (a pin on empty space, a
+  sparkle on empty lumen).
+
+A picture's **card** (``bie.picture-card/1``) holds what the eyes read and what the AI's place step said once (named
+points, voices, cut parts, painted things), each field with its source, keyed by the picture's sha1, so a later film
+using the same picture reads the card instead of asking again. ``world_from_card`` gives ``chhaya_film`` its world map
+from a card. Every coordinate is a percent of the frame, x from the left, y from the top.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+
+CARD = "bie.picture-card/1"
+MODELS = Path(__file__).resolve().parent / "almaari" / "models"
+YUNET = MODELS / "face_detection_yunet_2023mar.onnx"
+YUNET_SHA256 = "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+YUNET_LICENCE = "MIT (opencv_zoo/models/face_detection_yunet, Copyright (c) 2020 Shiqi Yu)"
+FACE_SCORE = 0.8                 # a face the eyes are sure of; below this, a reflection or a carved head may pass
+GRID = (64, 36)                  # the busy map's cells across and down (16:9)
+SIZES = {"big": (34.0, 12.0), "label": (16.0, 7.0), "mark": (8.0, 8.0)}   # a clear place's width and height, percent
+
+
+def sha1_of(path: str | Path) -> str:
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()
+
+
+def load(path: str | Path) -> np.ndarray:
+    """A picture as an RGB array."""
+    return np.asarray(Image.open(path).convert("RGB"))
+
+
+# ---- faces ------------------------------------------------------------------------------------------------------------
+
+_DETECTOR = {}
+
+
+def _detector():
+    """OpenCV's YuNet face detector, or None when OpenCV or the pinned model is missing (the card then says so)."""
+    if "d" in _DETECTOR:
+        return _DETECTOR["d"]
+    det = None
+    try:
+        import cv2                                                    # noqa: PLC0415 (optional: the studio has it)
+        if YUNET.exists() and hashlib.sha256(YUNET.read_bytes()).hexdigest() == YUNET_SHA256:
+            det = cv2.FaceDetectorYN.create(str(YUNET), "", (320, 320), 0.6, 0.3, 5000)
+    except Exception:                                                 # noqa: BLE001 (no eyes for faces: say so)
+        det = None
+    _DETECTOR["d"] = det
+    return det
+
+
+def faces(rgb: np.ndarray, min_score: float = FACE_SCORE) -> list[dict] | None:
+    """Every face the eyes are sure of: {"face": [x, y] (its middle), "box": [x0, y0, x1, y1], "mouth": [x, y],
+    "w": width, "score": s}, largest first; None when the eyes cannot look for faces here."""
+    det = _detector()
+    if det is None:
+        return None
+    h, w = rgb.shape[:2]
+    det.setInputSize((w, h))
+    bgr = np.ascontiguousarray(rgb[:, :, ::-1])
+    _, found = det.detect(bgr)
+    out = []
+    for row in [] if found is None else found:
+        x, y, fw, fh = (float(v) for v in row[:4])
+        score = float(row[-1])
+        if score < min_score:
+            continue
+        mouth = ((row[10] + row[12]) / 2, (row[11] + row[13]) / 2)   # the two mouth corners YuNet marks
+        out.append({"face": [round((x + fw / 2) / w * 100, 1), round((y + fh / 2) / h * 100, 1)],
+                    "box": [round(x / w * 100, 1), round(y / h * 100, 1), round((x + fw) / w * 100, 1), round((y + fh) / h * 100, 1)],
+                    "mouth": [round(float(mouth[0]) / w * 100, 1), round(float(mouth[1]) / h * 100, 1)],
+                    "w": round(fw / w * 100, 1), "score": round(score, 2)})
+    return sorted(out, key=lambda f: -f["w"])
+
+
+def person_box(f: dict) -> list:
+    """Where a person stands, from their face: a little wider than the face each side, from its top to about six face
+    heights below (or the frame's foot)."""
+    x0, y0, x1, y1 = f["box"]
+    fw, fh = x1 - x0, y1 - y0
+    return [max(0.0, x0 - 1.2 * fw), max(0.0, y0 - 0.3 * fh), min(100.0, x1 + 1.2 * fw), min(100.0, y1 + 6 * fh)]
+
+
+# ---- busy and clear ---------------------------------------------------------------------------------------------------
+
+def busy_map(rgb: np.ndarray) -> np.ndarray:
+    """How much is drawn in each cell of a 64 x 36 grid, 0 (plain) to 1 (as busy as the picture gets): the strength of
+    edges plus the spread of colour, smoothed a little so a lone hair line does not make a wall."""
+    small = Image.fromarray(rgb).resize((GRID[0] * 4, GRID[1] * 4), Image.BILINEAR)
+    grey = np.asarray(small.convert("L"), dtype=np.float32) / 255.0
+    edges = np.asarray(small.convert("L").filter(ImageFilter.FIND_EDGES), dtype=np.float32) / 255.0
+    lab = np.asarray(small, dtype=np.float32) / 255.0
+    cells = lambda a: a.reshape(GRID[1], 4, GRID[0], 4, *a.shape[2:]).swapaxes(1, 2).reshape(GRID[1], GRID[0], 16, *a.shape[2:])
+    edge = cells(edges).mean(axis=2)
+    spread = cells(lab).std(axis=2).mean(axis=-1) + cells(grey).std(axis=2)
+    raw = edge * 2.0 + spread
+    pad = np.pad(raw, 1, mode="edge")                               # a light 3 x 3 smoothing
+    raw = (pad[1:-1, 1:-1] * 4 + pad[:-2, 1:-1] + pad[2:, 1:-1] + pad[1:-1, :-2] + pad[1:-1, 2:]) / 8.0
+    top = float(np.percentile(raw, 98)) or 1.0
+    return np.clip(raw / top, 0.0, 1.0)
+
+
+def drawn(busy: np.ndarray, x: float, y: float, r: float = 3.0, level: float = 0.18) -> bool:
+    """Whether something is drawn at a point (the busiest cell within r percent of it), or only plain background."""
+    cx, cy = x / 100 * GRID[0], y / 100 * GRID[1]
+    rx, ry = max(1, int(r / 100 * GRID[0])), max(1, int(r / 100 * GRID[1] * 16 / 9))
+    patch = busy[max(0, int(cy) - ry):int(cy) + ry + 1, max(0, int(cx) - rx):int(cx) + rx + 1]
+    return bool(patch.size) and float(patch.max()) >= level
+
+
+def clear_places(busy: np.ndarray, kind: str = "big", n: int = 4, keep_off: list | None = None,
+                 band: float = 82.0) -> list[dict]:
+    """The calmest places of a size for a big word, a label or a mark: {"at": [x, y], "box": [...], "busy": b}, calmest
+    first, not overlapping each other, above the subtitle band and off the boxes in ``keep_off`` (faces)."""
+    bw, bh = SIZES[kind]
+    cw, ch = max(1, round(bw / 100 * GRID[0])), max(1, round(bh / 100 * GRID[1]))
+    pad = np.pad(busy, ((1, 0), (1, 0)))
+    sums = pad.cumsum(0).cumsum(1)
+    rows = []
+    max_y = int(band / 100 * GRID[1]) - ch
+    for j in range(0, max(1, max_y + 1)):
+        for i in range(0, GRID[0] - cw + 1):
+            total = sums[j + ch, i + cw] - sums[j, i + cw] - sums[j + ch, i] + sums[j, i]
+            peak = float(busy[j:j + ch, i:i + cw].max())
+            rows.append((float(total) / (cw * ch) + 0.5 * peak, i, j))
+    rows.sort()
+    out = []
+    for score, i, j in rows:
+        box = [i / GRID[0] * 100, j / GRID[1] * 100, (i + cw) / GRID[0] * 100, (j + ch) / GRID[1] * 100]
+        if any(box[0] < b[2] and b[0] < box[2] and box[1] < b[3] and b[1] < box[3] for b in [o["box"] for o in out] + (keep_off or [])):
+            continue
+        out.append({"at": [round((box[0] + box[2]) / 2, 1), round((box[1] + box[3]) / 2, 1)],
+                    "box": [round(v, 1) for v in box], "busy": round(score, 3)})
+        if len(out) >= n:
+            break
+    return out
+
+
+# ---- the card ---------------------------------------------------------------------------------------------------------
+
+def look(path: str | Path) -> dict:
+    """What the eyes read in a picture: faces (or None when they cannot look for faces), clear places for each size,
+    and the busy map (for ``drawn``)."""
+    rgb = load(path)
+    found = faces(rgb)
+    busy = busy_map(rgb)
+    # a person is more than a face: the clear places keep off each face and the body under it (a plain sweater looks
+    # calm to the eyes, but a word on a man's chest is a fault: job cf5r's review, the bubble on his chest)
+    keep = [person_box(f) for f in found or []]
+    return {"size": [int(rgb.shape[1]), int(rgb.shape[0])], "faces": found,
+            "clear": {k: clear_places(busy, k, keep_off=keep) for k in SIZES}, "busy": busy}
+
+
+def card(path: str | Path, picture_id: str = "", world_name: str = "", world: dict | None = None,
+         prompt: str = "") -> dict:
+    """A picture's card: what the eyes read (faces, clear places) and what the AI's place step said once (named points,
+    roads, cut parts, painted things, voices), each field with its source."""
+    seen = look(path)
+    world = world or {}
+    people = []
+    for f in seen["faces"] or []:
+        # a face the AI also named keeps the AI's voice for it: whose voice a face speaks in is said once, by the AI
+        near = min((p for p in world.get("people") or [] if p.get("face")),
+                   key=lambda p: math.hypot(p["face"][0] - f["face"][0], p["face"][1] - f["face"][1]), default=None)
+        voice = near.get("voice") if near and math.hypot(near["face"][0] - f["face"][0], near["face"][1] - f["face"][1]) < 6 else ""
+        people.append({"face": f["face"], "box": f["box"], "mouth": f["mouth"], "voice": voice or "", "score": f["score"],
+                       "seen": "aankh"})
+    for p in world.get("people") or []:
+        # a person the AI named whom the eyes cannot see as a face (a head from behind, a face in shadow) stays
+        if p.get("face") and not any(math.hypot(q["face"][0] - p["face"][0], q["face"][1] - p["face"][1]) < 6 for q in people):
+            people.append({"face": p["face"], "mouth": p.get("mouth") or [p["face"][0], p["face"][1] + 5],
+                           "voice": p.get("voice") or "", "seen": "ai-place"})
+    source = {"faces": "aankh" if seen["faces"] is not None else "none", "clear": "aankh"}
+    naksha = {"people": people if seen["faces"] is not None else list(world.get("people") or []),
+              "clear": seen["clear"]}
+    for key in ("at", "paths", "flow", "parts", "painted", "boxes", "levels", "type", "turned"):
+        if world.get(key) not in (None, [], {}):
+            naksha[key] = world[key]
+            source[key] = "ai-place"
+    if seen["faces"] is None and world.get("people"):
+        source["faces"] = "ai-place"
+    return {"schema": CARD, "id": sha1_of(path), "picture": picture_id or Path(path).stem, "world": world_name,
+            "size": seen["size"], "prompt": prompt, "naksha": naksha, "source": source,
+            "used_in": [], "verdicts": []}
+
+
+def world_from_card(c: dict) -> dict:
+    """The world map ``chhaya_film`` reads, from a card: the card's named points, roads and parts, every face the eyes
+    found (with its mouth and the voice the AI gave it), and the clear places for big words."""
+    n = c.get("naksha") or {}
+    world = {k: v for k, v in n.items() if k not in ("people", "clear")}
+    # left to right, as a world map lists its people (the middle one is the middle of the picture)
+    world["people"] = [{"face": p["face"], "mouth": p.get("mouth") or [p["face"][0], p["face"][1] + 5],
+                        **({"voice": p["voice"]} if p.get("voice") else {})}
+                       for p in sorted(n.get("people") or [], key=lambda p: p["face"][0])]
+    world["clear"] = [q["at"] for q in (n.get("clear") or {}).get("big") or []]
+    world["picture"] = c.get("picture")
+    return world
+
+
+def union_world(worlds: list[dict]) -> dict:
+    """What every run's AI said once about one picture's world, the first run's word first: named points and other
+    fields filled from the later runs where the first left them out, every person any of them named."""
+    out: dict = {}
+    for w in worlds:
+        for key, value in (w or {}).items():
+            if key == "at":
+                out["at"] = {**value, **out.get("at", {})}
+            elif key == "people":
+                have = out.setdefault("people", [])
+                for p in value or []:
+                    near = next((q for q in have if p.get("face") and q.get("face")
+                                 and math.hypot(q["face"][0] - p["face"][0], q["face"][1] - p["face"][1]) < 6), None)
+                    if near is None:
+                        have.append(dict(p))
+                    elif not near.get("voice") and p.get("voice"):
+                        near["voice"] = p["voice"]
+            elif key not in out or out[key] in (None, [], {}):
+                out[key] = value
+    return out
+
+
+def apply_cards(maps: dict, cards: dict) -> dict:
+    """A run's world maps with each picture's card laid on: the run's own named points and roads stay, what the card
+    knows fills what the run left out (painted things, cut parts, levels), and the people and clear places are the
+    card's (every face the eyes found, with the voices the AI gave once)."""
+    out = json.loads(json.dumps(maps))
+    by_picture = {c.get("picture"): c for c in cards.values()} if not isinstance(cards, list) else {c["picture"]: c for c in cards}
+    for name, w in (out.get("worlds") or {}).items():
+        c = by_picture.get(w.get("picture"))
+        if not c:
+            continue
+        laid = world_from_card(c)
+        for key in ("painted", "parts", "levels", "boxes", "flow", "voice"):
+            if not w.get(key) and laid.get(key):
+                w[key] = laid[key]
+        w["people"], w["clear"] = laid["people"], laid["clear"]
+    return out
+
+
+def main(argv=None) -> int:
+    """python -m bie.brain.aankh PICTURE...: print each picture's faces and clear places.
+    python -m bie.brain.aankh cards PICTURES_DIR OUT_DIR SOURCE MAPS.json [MAPS.json ...]: write a card for every picture
+    a world of the maps names (the first maps' word first), SOURCE saying where the pictures are kept."""
+    import sys
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args[:1] == ["cards"]:
+        pics, out, source, *map_files = args[1:]
+        worlds = [json.loads(Path(m).read_text(encoding="utf-8")).get("worlds") or {} for m in map_files]
+        Path(out).mkdir(parents=True, exist_ok=True)
+        done = 0
+        for name in worlds[0]:
+            pid = worlds[0][name].get("picture")
+            path = Path(pics) / f"{pid}.jpg"
+            if not pid or not path.exists():
+                continue
+            c = card(path, pid, name, union_world([w.get(name) or {} for w in worlds]))
+            c["file"] = f"{source}/{pid}.jpg"
+            (Path(out) / f"{pid}.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            done += 1
+        print(json.dumps({"cards": done, "out": out}))
+        return 0
+    for p in args:
+        seen = look(p)
+        print(json.dumps({"picture": Path(p).name, "faces": [f["face"] for f in seen["faces"] or []],
+                          "clear_big": [q["at"] for q in seen["clear"]["big"]]}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

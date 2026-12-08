@@ -1,0 +1,382 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "63c073c86dfa0212b179298c7a198e4d90c7045a",
+ "picture": "baandh",
+ "world": "Baandh",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      78.1,
+      25.0
+     ],
+     "box": [
+      60.9,
+      19.4,
+      95.3,
+      30.6
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      76.6,
+      11.1
+     ],
+     "box": [
+      59.4,
+      5.6,
+      93.8,
+      16.7
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      20.3,
+      8.3
+     ],
+     "box": [
+      3.1,
+      2.8,
+      37.5,
+      13.9
+     ],
+     "busy": 0.077
+    },
+    {
+     "at": [
+      21.9,
+      44.4
+     ],
+     "box": [
+      4.7,
+      38.9,
+      39.1,
+      50.0
+     ],
+     "busy": 0.087
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      68.8,
+      26.4
+     ],
+     "box": [
+      60.9,
+      22.2,
+      76.6,
+      30.6
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      70.3,
+      15.3
+     ],
+     "box": [
+      62.5,
+      11.1,
+      78.1,
+      19.4
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      25.0,
+      15.3
+     ],
+     "box": [
+      17.2,
+      11.1,
+      32.8,
+      19.4
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      89.1,
+      26.4
+     ],
+     "box": [
+      81.2,
+      22.2,
+      96.9,
+      30.6
+     ],
+     "busy": 0.028
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      28.9,
+      15.3
+     ],
+     "box": [
+      25.0,
+      11.1,
+      32.8,
+      19.4
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      71.1,
+      31.9
+     ],
+     "box": [
+      67.2,
+      27.8,
+      75.0,
+      36.1
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      89.8,
+      29.2
+     ],
+     "box": [
+      85.9,
+      25.0,
+      93.8,
+      33.3
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      88.3,
+      12.5
+     ],
+     "box": [
+      84.4,
+      8.3,
+      92.2,
+      16.7
+     ],
+     "busy": 0.025
+    }
+   ]
+  },
+  "at": {
+   "Baandh ka paani": [
+    20,
+    50
+   ],
+   "Baandh ki deewaar": [
+    49.5,
+    50
+   ],
+   "deewaar": [
+    49.5,
+    50
+   ],
+   "Bijli ka meter": [
+    79.8,
+    40.6
+   ],
+   "Pump": [
+    74,
+    55.5
+   ],
+   "pump": [
+    74,
+    55.5
+   ],
+   "deewaar ke peeche upar ka paani": [
+    34,
+    31
+   ],
+   "neeche ka paani": [
+    72,
+    71
+   ],
+   "gate aur nali": [
+    45,
+    71
+   ],
+   "turbine": [
+    55.5,
+    70.5
+   ],
+   "bijli ghar": [
+    91,
+    58
+   ],
+   "zyada": [
+    20,
+    40
+   ],
+   "zyada wali taraf": [
+    20,
+    40
+   ],
+   "kam": [
+    76,
+    76
+   ],
+   "kam wali taraf": [
+    76,
+    76
+   ]
+  },
+  "paths": {
+   "neeche ka paani → pump → deewaar ke peeche upar ka paani": [
+    [
+     67.3,
+     76
+    ],
+    [
+     67.3,
+     59
+    ],
+    [
+     65,
+     52
+    ],
+    [
+     54.5,
+     19
+    ],
+    [
+     37,
+     16
+    ],
+    [
+     35.5,
+     31
+    ]
+   ],
+   "deewaar ke peeche upar ka paani → neeche ka paani": [
+    [
+     34,
+     66
+    ],
+    [
+     43,
+     71
+    ],
+    [
+     49,
+     71
+    ],
+    [
+     56,
+     71
+    ],
+    [
+     62,
+     73
+    ],
+    [
+     70,
+     75
+    ]
+   ]
+  },
+  "flow": {
+   "what": "water",
+   "points": [
+    [
+     34,
+     66
+    ],
+    [
+     43,
+     71
+    ],
+    [
+     49,
+     71
+    ],
+    [
+     56,
+     71
+    ],
+    [
+     62,
+     73
+    ],
+    [
+     72,
+     75
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "meter",
+    "name": "Bijli ka meter",
+    "seen": "front",
+    "looks": "a round white electricity meter dial with a black needle and a small silver disc, seen face-on as a true circle",
+    "box": [
+     76.6,
+     34.5,
+     83,
+     46.8
+    ],
+    "inside": [
+     [
+      79.8,
+      40.6
+     ],
+     [
+      78.5,
+      38
+     ],
+     [
+      81,
+      43.5
+     ]
+    ],
+    "outside": [
+     [
+      75.3,
+      40.6
+     ],
+     [
+      84.5,
+      40.6
+     ],
+     [
+      79.8,
+      49.5
+     ],
+     [
+      79.8,
+      32.5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "paths": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "blindtest-results:runs/vm-cf5t-film-1163a-code-brain-studio/pictures/baandh.jpg"
+}
