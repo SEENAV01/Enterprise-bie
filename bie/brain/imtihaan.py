@@ -254,6 +254,12 @@ def _regions(film: dict, maps: dict, n: int, names: list, mine: list[dict]) -> l
             p = at(world, label)
             if _pt(p):
                 out.append(("circle", (_pt(p), float(r or 6))))
+        elif name == "moves":                 # what moves during the line: its own trips and the shot's flows so far
+            rows = lines_of(film)
+            roads = [m for m in rows[n - 1][2].get("moves") or []]
+            roads += [m for k, sh, t in rows[: n - 1] if sh is shot for m in t.get("moves") or [] if m.get("loop")]
+            for m in roads:
+                out += [("circle", (q, 2.5)) for q in _samples(_poly(m.get("points") or []), 2.0)]
         elif name == "text":
             ids = {id(m) for m in mine}
             for x in shown_sketches(film, n):
@@ -322,6 +328,22 @@ def _anchor(x: dict):
 
 
 # ---- the checks ------------------------------------------------------------------------------------------------------
+
+def _same(a, b) -> bool:
+    """One thing under its written names: "H⁺" and "H+", "H₂O" and "H2O"."""
+    def key(x):
+        return str(x or "").lower().replace("⁺", "+").replace("₂", "2").replace("⁻", "-").replace(" ", "")
+    return key(a) == key(b)
+
+
+def _inside(p, regions) -> bool:
+    for kind, r in regions:
+        if kind == "circle" and math.hypot(p[0] - r[0][0], p[1] - r[0][1]) <= r[1]:
+            return True
+        if kind == "box" and r[0] <= p[0] <= r[2] and r[1] <= p[1] <= r[3]:
+            return True
+    return False
+
 
 def _events(s: dict, prev: dict | None) -> list[str]:
     """Everything that happens on a line, by its word: non-loop moves, meetings, part acts, sketches, words, new pins,
@@ -591,6 +613,68 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         got = [i.get("came") for r in s.get("reacts") or [] for i in r.get("inputs") or []]
         bad = [g for g in got if any(w in (g or "") for w in c.get("not") or [])]
         return bool(got) and not bad, f"came {got}"
+
+    if kind == "gather":                     # several of a thing arrive and stay inside a place (H⁺ jama in the lumen)
+        region = _regions(film, maps, n, [c["into"]], [])
+        if not region:
+            return False, f"{c['into']} not on the map"
+        moved = [m for m in s.get("moves") or [] if _same(m.get("what"), c["thing"]) and not m.get("loop")]
+        inside = sum(int(m.get("count") or 1) for m in moved
+                     if _poly(m.get("points") or []) and _inside(_poly(m["points"])[-1], region))
+        return inside >= int(c.get("min", 3)), f"{inside} {c['thing']} end inside {c['into']}"
+
+    if kind == "beads":                      # an amount is counted on screen (beads), not only said
+        groups = (s.get("count") or {}).get("groups") or []
+        total = sum(int(g.get("n") or 0) for g in groups)
+        ok = total >= int(c.get("min", 1)) and len(groups) >= int(c.get("groups", 1))
+        return ok, f"{total} beads in {len(groups)} group(s)"
+
+    if kind == "marks":                      # each named place carries a mark during the line, numbered when asked
+        shown = shown_sketches(film, n)
+        within = float(c.get("within", 8))
+        for k, ref in enumerate(c["at"], 1):
+            target = _point(film, maps, n, ref)
+            if not target:
+                return False, f"{ref} not on the map"
+            q = target[0]
+            near = [x for x in shown if x.get("kind") in ("ring", "sparkle") and _anchor(x)
+                    and math.hypot(_anchor(x)[0] - q[0], _anchor(x)[1] - q[1]) <= within]
+            if not near:
+                return False, f"no mark on {ref}"
+            if c.get("numbered") and not [x for x in shown if x.get("kind") == "text" and str(x.get("text")).strip() == str(k)
+                                          and math.hypot(_anchor(x)[0] - q[0], _anchor(x)[1] - q[1]) <= within + 6]:
+                return False, f"no number {k} by {ref}"
+        return True, f"{len(c['at'])} places marked"
+
+    if kind == "cross_on":                   # a wrong road is drawn from A to B and crossed, never a ✕ on nothing
+        a, b = _point(film, maps, n, c["from"]), _point(film, maps, n, c["to"])
+        if not a or not b:
+            return False, "a place is not on the map"
+        w = float(c.get("within", 10))
+        roads = [_poly(x.get("points") or []) for x in shown_sketches(film, n) if x.get("kind") == "arrow"]
+        roads = [r for r in roads if len(r) >= 2 and math.hypot(r[0][0] - a[0][0], r[0][1] - a[0][1]) <= w
+                 and math.hypot(r[-1][0] - b[0][0], r[-1][1] - b[0][1]) <= w]
+        if not roads:
+            return False, f"no arrow from {c['from']} to {c['to']}"
+        crosses = [x for x in shown_sketches(film, n) if x.get("kind") == "icon" and x.get("icon") == "x"]
+        ok = any(dist_poly(_anchor(x), r) <= 6 for x in crosses for r in roads)
+        return ok, "the road is crossed" if ok else "the road is not crossed"
+
+    if kind == "stale":                      # nothing of an earlier line stands on that this line does not speak of
+        said = (s.get("roman") or "").lower()
+        old_words = [w.get("text") for w in shown_words(film, n) if w.get("_line", n) < n
+                     and str(w.get("text") or "").lower() not in said]
+        old_rings = [x.get("id") for x in shown_sketches(film, n) if x.get("kind") == "ring" and x.get("_line", n) < n
+                     and not str(x.get("id") or "").startswith("jagah")]
+        ok = not old_words and not old_rings
+        return ok, "nothing stale" if ok else f"still standing: {old_words + old_rings}"
+
+    if kind == "react_size":                 # a meeting on the line is drawn big enough to see (Navin: H₂O too small)
+        reacts = s.get("reacts") or []
+        if not reacts:
+            return False, "no meeting on this line"
+        small = [r for r in reacts if float(r.get("size") or 0) < float(c["min"])]
+        return not small, f"sizes {[r.get('size') for r in reacts]}"
 
     if kind == "has_any":
         got = [x for x in s.get("sketch") or [] if x.get("kind") in c["sketch"]]

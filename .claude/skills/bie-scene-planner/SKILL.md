@@ -122,6 +122,12 @@ Pictures come from Codex image jobs on the VM (ChatGPT plan, ₹0): a prompts fi
   its own colour" with every carrier at its place (PQ, cytochrome b6f, PC, PS I, Fd, FNR, ATP synthase). Navin, 3
   December 2026, on the VM film's "museum model ... simple clear shapes" proteins: "Yeh sab khilone jaise bane aisa
   kyu". `film_check` names a molecule asked in the museum look.
+  Not glossy either (Navin, 8 December 2026, on 11.6.3b, 3 of 10: "tasveere bhi khilona jaisi lagi"): "glossy",
+  "studio light" and "clean clear forms" make a product render. Ask matte, natural biological textures (soft, slightly
+  irregular, faintly translucent), as in a university biology textbook's illustration, in gentle natural light; BIE's
+  draw step asks this of every science picture itself (`vm_claude_film.science_look`). In a close-up, the part the
+  lines talk about (the water-splitting site, a carrier) fills a large share of the picture; the small molecules that
+  move (H₂O, H⁺, e⁻) are BIE's own, drawn big by its code.
 - **A part that spins** (a turbine, a wheel, CF1 seen from the top) is drawn face-on, its axle toward the camera; ask
   for it so ("a turbine with a clearly visible runner wheel, face-on"), and look at the picture: a wheel drawn at an
   angle is an ellipse and turns wrongly ("baandh wali tasveer mein turbine ko galat tarike se ghumaya gaya hai"). BIE's

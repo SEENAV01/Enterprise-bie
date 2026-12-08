@@ -114,6 +114,31 @@ every line (asked for as his own, not an echo): about 6.5 of 10 beside the golde
 which face is Mitchell); the dam's card has no turbine part; "CHEMI" on CF₁'s head (L23); "dhalaan" written at L43
 before it is said. Not yet fixed: by his card ("Seedha 6") the next step is 11.6.3b, a heading the code has never seen,
 with the review off (job `k6-film-1163b-noreview`, ch4's chhaya); B's faults are fixed with what 11.6.3b shows.
+**Job k6, 11.6.3b with the review off (8 December; results `blindtest-results:runs/vm-k6-film-1163b-noreview-brain-studio`):**
+a heading the code had never seen, from ch4's chhaya and the k2 script (39 of its 40 lines are word for word Navin's
+passed fx11 script; L26 was changed by the fixes); AI only for the plan (12.9 minutes), the pictures (Codex, 7.9) and the
+place step (4.3); the eyes made 8 new cards; the form by code; 37.1 minutes with the MP4, ₹0; 2 still lines. Claude's own
+viewing: about 5 of 10, about half the lines show what they say; the lines the chhaya asked to fill, count, light places
+in order, carry, release or raise a level showed a ring or a name only, and marks stood on stale (JAGAANA L20-L26, an
+empty ring L16-L26, a ✕ on PS II's body). **Navin's verdict: 3 of 10** ("bahut saari mistakes hai tasveere bhi khilona
+jaisi lagi scaling proper nhi hai ... h2o ka molecule bahut chhota hai, electron carriers h plus carriers bahut chhote
+... jyadar baate bas name card likha aa jata hai"); then by message: "haan in kaamo ko code mein ek ek baar sabke liye bana
+do aur dobara bano 11.6.3b".
+**Kadam 7 IMPLEMENTED (branch `kadam7-naye-kaam`): the verbs 11.6.3b asked for, in code, for every heading.**
+`chhaya_film`: bharna-khaali gathers the thing inside its place and it stays (a new move field `stay`, kept by the player
+and gone once by `studio_film.held`), or a water level rises (effect `level`); ginna turns the badlaav's counter into
+beads, one group a step, and gathers as many; a line that lights places in order rings and numbers each, kept for the
+shot ("number 1 par" sparkles there); "A se B wala teer mita" draws the road never taken faint and crosses it (no ✕ on
+nothing, no other line's arrow taken away); H⁺ let straight into a closed space come in threes; a badlaav's "X mein H⁺
+badhe" gathers them there; what breaks is never the mover; a line's rings, sparkles and a word written on a mover fade
+after it; big words keep off what moves (or cover least); the line's subject big (single kit trips size 2, a small
+molecule's meeting 2.4, the camera to it at 1.6, to a carrier as close as its road allows); written words stay in frame
+when the camera moves in; two big words of one line stand side by side or one under the other, never on one spot; a big word that lands on an older line's written word fades it; a name slides off the roads that move under it for the rest of its shot. Player: a label slides back inside the frame. Picture prompts: every science picture is asked
+matte and natural before Codex draws it (`vm_claude_film.science_look`; the skill says the same). Measured: the k6
+imtihaan (17 questions from Claude's viewing and Navin's verdict) 0 → 17 of 17; 11.6.3a's 110 unchanged (107 with each
+run's maps, 110 with the cards); a rehearsal of 11.6.3b on k6's pictures with the fixed script: text outside the frame
+4 → 0, hidden moving things 2 → 0. The last rehearsal with every fix: BIE's look found 8 problems → 3 (words covering each other 4 → 0, a name on a moving thing 1 → 0; left: 3 still lines, L4 and L5 the balloon named, L38 the level). A level now climbs from its word ("level") to the line's end, not in the line's first 3.6 s (`studio_film.effect_times`, the player's `delay`/`ms`). Next: 11.6.3b again on the VM (job k7: fx11 script, new pictures, review off), Claude's
+viewing, then Navin's.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

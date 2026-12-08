@@ -5,6 +5,7 @@ Here code writes it: the golden chhaya of 11.6.3a on maps read off the golden fi
 checks pass under the golden's rules, that reads back into the golden chhaya on all 48 lines, with the golden's 9 cards,
 in well under a second."""
 import json
+import math
 import sys
 import time
 import unittest
@@ -523,6 +524,108 @@ class TheWordsKeepOffTheRoads(unittest.TestCase):
              "moves": [{"what": "H+", "points": [[30, 50], [70, 50]]}]})
         moved = chhaya_film.keep_words_off_roads(side, lambda shot: [(50, 57)])
         self.assertEqual(moved, [("w1", [50, 50], [50.0, 43.0])])          # not down onto the kit thing at y 57
+
+
+class TheKSixVerbs(unittest.TestCase):
+    """Kadam 7 (Navin, 8 December 2026: "in kaamo ko code mein ek ek baar sabke liye bana do"): what 11.6.3b's chhaya
+    asked and code had no hand for, on job k6's own inputs (the review off): filling, counting, places in order, a water
+    level rising, the road never taken, the line's subject big, and a line's marks faded after it."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k6.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.film, cls.report = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                                 states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def test_h_plus_gathers_inside_and_stays(self):
+        lumen = self.d["maps"]["worlds"]["Balti mein gubbara"]["at"]["Lumen"]
+        came = [m for m in self.line(7)["moves"] if m["what"] == "H+" and m.get("stay")]
+        self.assertGreaterEqual(len(came), 4)
+        for m in came:
+            end = m["points"][-1]
+            self.assertLess(math.hypot(end[0] - lumen[0], end[1] - lumen[1]), 11)      # inside, a little below its name
+
+    def test_a_counter_becomes_beads_one_group_a_step(self):
+        self.assertEqual([g["n"] for g in self.line(31)["count"]["groups"]], [4])          # "lumen counter 0 → 4"
+        self.assertEqual([g["n"] for g in self.line(37)["count"]["groups"]], [4, 4, 4])    # "4 → 8 → 12"
+
+    def test_three_places_numbered_and_kept_for_the_shot(self):
+        rings = [x for x in self.line(22)["sketch"] if x["id"].startswith("jagah22-") and x["kind"] == "ring"]
+        numbers = [x["text"] for x in self.line(22)["sketch"] if x["id"].startswith("jagah22-") and x["kind"] == "text"]
+        self.assertEqual((len(rings), numbers), (3, ["1", "2", "3"]))
+        gone = {u["id"] for n in range(23, 27) for u in self.line(n)["unsketch"]}
+        self.assertFalse({x["id"] for x in self.line(22)["sketch"]} & gone)
+
+    def test_the_dams_level_rises_on_the_lake_side_of_the_wall(self):
+        level = [e for e in self.line(38)["effects"] if e["type"] == "level"]
+        self.assertEqual(len(level), 1)
+        self.assertLess(level[0]["x1"], self.d["maps"]["worlds"]["Baandh"]["at"]["Baandh ki deewaar"][0])
+        self.assertLess(level[0]["y0"], level[0]["y1"])
+
+    def test_the_level_climbs_from_its_word_to_the_lines_end(self):
+        # the rehearsal of 11.6.3b, L38: the band climbed in the line's first 3.6 s, before "level ... chadh gaya"
+        level = [e for e in self.line(38)["effects"] if e["type"] == "level"][0]
+        self.assertEqual(level["on"], "level")
+        text = self.line(38)["roman"]
+        timed = studio_film.effect_times([level], text, 6.3)[0]
+        self.assertNotIn("on", timed)
+        self.assertGreater(timed["delay"], 2.0)
+        self.assertAlmostEqual(timed["delay"] + timed["ms"] / 1000, 6.0, delta=0.05)
+        self.assertEqual(studio_film.effect_times([{"type": "rise"}], text, 6.3), [{"type": "rise"}])
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("lv.style.animationDuration=f.ms+'ms'", page)
+
+    def test_the_road_never_taken_is_crossed_and_no_other_arrow_goes(self):
+        s = self.line(39)
+        road = [x for x in s["sketch"] if x["kind"] == "arrow" and x["id"].startswith("nahiraah")]
+        self.assertEqual(len(road), 1)
+        self.assertTrue(any(x["kind"] == "icon" and x.get("icon") == "x" for x in s["sketch"]))
+        self.assertNotIn("teer29", {u["id"] for u in s["unsketch"]})
+
+    def test_what_breaks_does_not_go(self):
+        self.assertEqual({m["what"] for m in self.line(30)["moves"]}, {"H+"})               # not the water molecule
+
+    def test_the_subject_is_big_enough_to_see(self):
+        s = self.line(23)
+        self.assertEqual([r["size"] for r in s["reacts"]], [2.4])
+        self.assertEqual(s["zoom"]["scale"], 1.6)
+        self.assertGreaterEqual(min(m["size"] for m in self.line(24)["moves"] if not m.get("loop")), 2.0)
+
+    def test_a_lines_marks_go_with_it(self):
+        self.assertIn("chamak16", {u["id"] for u in self.line(17)["unsketch"]})
+        self.assertIn("likh20-jagaana", {u["id"] for u in self.line(21)["unsketch"]})      # JAGAANA left with the electron
+
+    def test_two_big_words_of_one_line_stand_apart(self):
+        # the rehearsal of 11.6.3b, L11: INTER and SPACE were put on one spot
+        shown = [w for w in self.line(11)["words"] if w["do"] == "show"]
+        self.assertEqual([w["text"] for w in shown], ["INTER", "SPACE"])
+        a, b = shown
+        self.assertTrue(abs(a["x"] - b["x"]) > 18 or abs(a["y"] - b["y"]) >= 9, shown)
+
+    def test_a_big_word_takes_the_place_of_an_older_written_word(self):
+        # L10: INTERMEMBRANE SPACE came over L9's "bahar wali", which had had its line
+        self.assertIn("likh9-0", {u["id"] for u in self.line(10)["unsketch"]})
+
+    def test_a_name_keeps_off_the_roads_under_it(self):
+        # L30: "Lumen" stood on the road of the H⁺ going into the lumen
+        for shot in self.film["shots"]:
+            rows = shot["sentences"]
+            for i, s in enumerate(rows):
+                for pin in s["pins"]:
+                    if pin["label"].lower() != "lumen":
+                        continue
+                    half = 0.65 * len(pin["label"]) + 1.5
+                    box = (pin["x"] - half, pin["y"] - 3.5, pin["x"] + half, pin["y"] + 3.5)
+                    for later in rows[i:]:
+                        for m in later["moves"]:
+                            if not m.get("loop"):
+                                self.assertFalse(chhaya_film._crosses(m["points"], box, False), (pin, m["points"]))
 
 
 if __name__ == "__main__":

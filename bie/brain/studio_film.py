@@ -2686,7 +2686,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             sentences.append({"text": text, "audio": clip.get("uri", ""),
                               "dur": clip.get("dur") or max(2.5, 0.075 * len(text)),
                               "pins": said["pins"],
-                              "arrows": said["arrows"], "effects": sentence.get("effects") or [],
+                              "arrows": said["arrows"],
+                              "effects": effect_times(sentence.get("effects") or [], text,
+                                                      clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "focus": sentence.get("focus") or [], "zoom": camera[k],
                               "moves": held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "grows": sentence.get("grows") or [],
@@ -2851,6 +2853,22 @@ def lightness(uri: str) -> float | None:
         return round(ImageStat.Stat(image).mean[0] / 255, 2)
     except Exception:
         return None
+
+
+def effect_times(effects: list, roman: str, seconds: float) -> list:
+    """An effect with a word (``on``) starts on it and lasts to the line's end: ``delay`` and ``ms`` for the player (a
+    level rising on "chadh gaya", not in the line's first seconds). One without a word starts with its line."""
+    low, out = (roman or "").lower(), []
+    for e in effects:
+        e = dict(e)
+        word = str(e.pop("on", "") or "").lower()
+        at = low.find(word) if word else -1
+        if at >= 0 and low:
+            delay = max(0.0, min(at / len(low) * seconds - 0.2, seconds - 2.8))
+            e["delay"] = round(delay, 2)
+            e["ms"] = int(round(max(2500.0, (seconds - delay - 0.3) * 1000)))
+        out.append(e)
+    return out
 
 
 def timed(reacts: list, roman: str, seconds: float) -> list:
@@ -3677,14 +3695,14 @@ def held(moves: list, seconds: float) -> list:
     flow: held, an electron going to PQ hopped two or three times and read as two or three electrons, an H+ taken by PQ as
     three H+ (the brain test of 3 December 2026: film B's lines 11-16, 27 and 36, which the VM Claude's own review of film
     A had found by eye). It goes once instead, slowed to 60 % of its sentence. The golden film of 11.6.3a has no such
-    trip, so it plays as before."""
+    trip, so it plays as before. A thing that comes to stay (``stay``: H⁺ gathering in the lumen, job k6) goes once too."""
     out = []
     for move in moves:
         move = dict(move)
         count = max(1, min(12, int(move.get("count") or 1)))
         ms = max(800.0, float(move.get("ms") or 2400))
         if not move.get("loop") and ms * (1 + 0.85 * (count - 1) / count) < 0.6 * seconds * 1000:
-            if count == 1 and str(move.get("to") or "").strip() and move.get("what") not in KEEPS_COMING \
+            if count == 1 and (str(move.get("to") or "").strip() or move.get("stay")) and move.get("what") not in KEEPS_COMING \
                     and not move.get("by") and _path_length(move.get("points")) > 4:
                 move["ms"] = int(round(0.6 * seconds * 1000))
             else:

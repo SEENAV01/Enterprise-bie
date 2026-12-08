@@ -136,7 +136,7 @@ def repeat_notes(film: dict) -> list:
             n += 1
             seconds = line_seconds(sentence.get("roman") or "")
             for move in sentence.get("moves") or []:
-                if int(move.get("count") or 1) != 1 or move.get("loop") or move.get("by") or \
+                if int(move.get("count") or 1) != 1 or move.get("loop") or move.get("by") or move.get("stay") or \
                         str(move.get("to") or "").strip() or move.get("what") in studio_film.KEEPS_COMING:
                     continue
                 ms = max(800.0, float(move.get("ms") or 2400))
