@@ -93,6 +93,17 @@ look found two faults the reviews never named, both now rules: a label sat under
 not only a word card, keeps off it, in the player) and "thode-se" hid the few H⁺ of L45 for a second (a side's word
 goes past its crowd's far edge); look problems 13 → 8, all of them still lines. Next: Navin's yes for the VM run (₹0,
 no AI), then his blind A/B beside the golden.
+**Job k3, kadam 3 on the VM (PR #340 merged, `8701316e`; Navin 8 December by card: "Haan, VM run chalao"; results
+`blindtest-results:runs/vm-k3-film-1163a-almaari-brain-studio`):** cf5t resumed with `review: false`; no AI session
+(steps 0), ₹0; the 14 pictures' naksha all from the almaari (`eyes.json`: 14 from the shelf, 0 new, faces by the eyes
+on the machine); the run took 23.5 minutes, 8.8 of them the MP4 (in-between frames 8.7, build 2.3, look 3.1; cf5t's
+path about 93; check 3 asked about 55-60); 9 lines still 3.5 s or more on the look (the golden 12); cf5t's 33
+questions 33 of 33 on its film. Check 3 is met. The look's other finding: L31 and L35, the incense smell hid under
+L30's arrow words "zyada → kam" for 1.6 and 1.2 s. Rule (branch `look-roads`): a word written on the picture keeps off
+every road that moves under it while it stays (to its arrow's other side, or up or down, never onto a face, a kit thing
+or a meeting; `keep_words_off_roads`); the 110 questions stay 107 with each run's maps and 110 with the cards; the
+rehearsal here on the same inputs: look problems 11 → 9, only still lines, none hidden. Navin has
+the blind A/B (the golden and k3's MP4 as Film A and Film B, the order kept by Claude until his verdict).
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

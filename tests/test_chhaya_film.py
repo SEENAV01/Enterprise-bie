@@ -486,6 +486,45 @@ class TheCfFiveSReview(unittest.TestCase):
         self.assertEqual([[e["type"] for e in x["effects"]] for x in s], [["haze"], ["smoke", "haze"]])
 
 
+class TheWordsKeepOffTheRoads(unittest.TestCase):
+    """Job k3's look (11.6.3a L31 and L35, the film made with no review): L30's arrow words "zyada → kam" stood on the
+    incense smell's road, and the smell hid under them for 1.6 s. A word stays off every road that moves under it while
+    it is on the screen, and off the picture's faces and kit things."""
+
+    @staticmethod
+    def _shot(*sentences, place="Kamra"):
+        rows = []
+        for s in sentences:
+            rows.append({"moves": [], "sketch": [], "unsketch": [], "reacts": [], **s})
+        return [{"id": "S1", "place": place, "sentences": rows}]
+
+    def test_the_arrows_words_go_to_its_other_side_when_a_later_road_runs_under_them(self):
+        shots = self._shot(
+            {"sketch": [{"id": "teer1", "kind": "arrow", "points": [[22, 42], [66, 38]], "text": ""},
+                        {"id": "teer1", "kind": "text", "points": [[44, 35.5]], "text": "zyada → kam"}]},
+            {"moves": [{"what": "dot", "points": [[16, 44], [84, 18]], "loop": False}]})
+        moved = chhaya_film.keep_words_off_roads(shots)
+        self.assertEqual(moved, [("teer1", [44, 35.5], [44.0, 44.5])])
+        self.assertEqual(shots[0]["sentences"][0]["sketch"][1]["points"], [[44.0, 44.5]])
+
+    def test_a_word_faded_before_the_road_comes_stays_and_a_kit_thing_is_never_covered(self):
+        faded = self._shot(
+            {"sketch": [{"id": "w1", "kind": "text", "points": [[44, 35.5]], "text": "kam"}]},
+            {"unsketch": [{"id": "w1", "how": "fade"}]},
+            {"moves": [{"what": "dot", "points": [[16, 44], [84, 18]]}]})
+        self.assertEqual(chhaya_film.keep_words_off_roads(faded), [])
+        boxed = self._shot(
+            {"sketch": [{"id": "w1", "kind": "text", "points": [[50, 50]], "text": "CHEMI"}],
+             "moves": [{"what": "H+", "points": [[50, 30], [50, 70]]}]})
+        # the road runs straight down through every place above and below: no clear place, the word stays
+        self.assertEqual(chhaya_film.keep_words_off_roads(boxed), [])
+        side = self._shot(
+            {"sketch": [{"id": "w1", "kind": "text", "points": [[50, 50]], "text": "CHEMI"}],
+             "moves": [{"what": "H+", "points": [[30, 50], [70, 50]]}]})
+        moved = chhaya_film.keep_words_off_roads(side, lambda shot: [(50, 57)])
+        self.assertEqual(moved, [("w1", [50, 50], [50.0, 43.0])])          # not down onto the kit thing at y 57
+
+
 if __name__ == "__main__":
     unittest.main()
 

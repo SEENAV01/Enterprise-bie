@@ -1941,17 +1941,22 @@ class Writer:
         else:
             self.on_screen = on
 
-    def busy(self, world: dict, s: dict) -> list:
-        """The points of a picture a big word must keep off: its people's faces, its painted and kit things (ADP, CF₁'s
-        head, ATP synthase), where the line's meetings happen, and the words written on screen (job cf5t's review:
-        CHEMIOSMOTIC over CF₁ and the ADP, PROTON GRADIENT over CF₁, HYPOTHESIS on Mitchell's head, DIFFUSION over
-        "zyada → kam")."""
+    def kit_points(self, world: dict) -> list:
+        """A picture's faces and its painted and kit things (ADP, CF₁'s head, ATP synthase): what no word may cover."""
         world = world or {}
         out = [tuple(p["face"]) for p in world.get("people") or [] if p.get("face")]
         things = set(self.vastu) | {norm(x) for x in world.get("painted") or []}
         for name, value in (world.get("at") or {}).items():
             if actor(name) or norm(name) in things or re.search(r"(?i)\b(sir|ka sir|synthase|cf₀|cf₁|cf0|cf1)\b", name):
                 out += [tuple(p) for p in points_of(value)[:3]]
+        return out
+
+    def busy(self, world: dict, s: dict) -> list:
+        """The points of a picture a big word must keep off: its people's faces, its painted and kit things (ADP, CF₁'s
+        head, ATP synthase), where the line's meetings happen, and the words written on screen (job cf5t's review:
+        CHEMIOSMOTIC over CF₁ and the ADP, PROTON GRADIENT over CF₁, HYPOTHESIS on Mitchell's head, DIFFUSION over
+        "zyada → kam")."""
+        out = self.kit_points(world)
         for r in s["reacts"]:
             out.append(tuple(r["at"]))
         out += [(v[0], v[1]) for v in getattr(self, "texts_here", {}).values()]
@@ -2061,12 +2066,73 @@ class Writer:
         return z
 
 
+def _crosses(points: list, box: tuple, loop: bool = False) -> bool:
+    """Whether a road (a polyline in percent) passes through a box (x0, y0, x1, y1)."""
+    pts = [p for p in points if isinstance(p, (list, tuple)) and len(p) >= 2]
+    pairs = list(zip(pts, pts[1:])) + ([(pts[-1], pts[0])] if loop and len(pts) > 2 else [])
+    if len(pts) == 1:
+        pairs = [(pts[0], pts[0])]
+    for a, b in pairs:
+        steps = max(1, int(math.hypot(b[0] - a[0], b[1] - a[1])))
+        for k in range(steps + 1):
+            x, y = a[0] + (b[0] - a[0]) * k / steps, a[1] + (b[1] - a[1]) * k / steps
+            if box[0] <= x <= box[2] and box[1] <= y <= box[3]:
+                return True
+    return False
+
+
+def keep_words_off_roads(shots: list, kit=None) -> list:
+    """A word written on the picture keeps off the roads that move under it while it stays (job k3's look, 11.6.3a L31
+    and L35: L30's "zyada → kam" stood on the incense smell's road, and the smell hid under it for 1.6 s): it goes to the
+    other side of its arrow, or up or down, to the first place no road of its lines crosses and that covers no face,
+    kit thing (``kit(shot)``: CF₁'s head, ADP ...) or meeting. Returns what moved."""
+    moved = []
+    for shot in shots:
+        rows = shot.get("sentences") or []
+        keep_off = list(kit(shot) if kit else [])
+        for i, s in enumerate(rows):
+            arrows = {x["id"]: x["points"] for x in s.get("sketch") or [] if x.get("kind") == "arrow"}
+            for said in s.get("sketch") or []:
+                if said.get("kind") != "text" or not said.get("points"):
+                    continue
+                roads, spots = [], list(keep_off)       # the roads under it from its line until it fades
+                for later in rows[i:]:
+                    if later is not s and any(u.get("id") == said["id"] for u in later.get("unsketch") or []):
+                        break
+                    roads += [(m.get("points") or [], bool(m.get("loop"))) for m in later.get("moves") or []]
+                    spots += [tuple(r["at"]) for r in later.get("reacts") or [] if r.get("at")]
+                if not roads:
+                    continue
+                half = 0.65 * len(str(said.get("text") or "")) + 1.5
+
+                def clear(at, first=False):
+                    box = (at[0] - half, at[1] - 3.5, at[0] + half, at[1] + 3.5)
+                    return not any(_crosses(pts, box, loop) for pts, loop in roads) and (first or not any(
+                        abs(px - at[0]) < half + 3 and abs(py - at[1]) < 6 for px, py in spots))
+                x, y = said["points"][0]
+                if clear((x, y), first=True):
+                    continue
+                tries = []
+                if said["id"] in arrows and len(arrows[said["id"]]) == 2:
+                    a, b = arrows[said["id"]]
+                    tries.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 4.5))       # the arrow's other side
+                tries += [(x, y + d) for d in (7, -7, 11, -11, 15, -15)]
+                for tx, ty in tries:
+                    at = (_clip(tx, 8, 92), _clip(ty, 6, BAND_TOP - 4))
+                    if clear(at):
+                        said["points"] = [[at[0], at[1]]]
+                        moved.append((said["id"], [x, y], [at[0], at[1]]))
+                        break
+    return moved
+
+
 def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,
           states: dict = None) -> tuple:
     """The film form for a chhaya on its maps (and the flip-books placed on its pictures, ``"S7|0": [frames]``), and a
     report: the gaps code could not fill, per line."""
     w = Writer(chhaya, maps, lines, flips, states)
     shots = w.shots()
+    keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}))
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
             "everyday places, soft natural light"), "shots": shots}

@@ -4434,3 +4434,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** rehearsal on cf5t's work: AI sessions 0 (cf5t 2: place 20.1 and review 16.2 minutes), 12.9 minutes,
   cf5t's questions 33 of 33, look problems 13 → 8 (all still lines; golden 12 still lines).
 - **Lesson kept:** what the look finds by code is fixed by code before any AI is asked to look.
+
+## Entry · padav 5, kadam 3: job k3, the film with no AI review, and its look (8 December 2026)
+
+- **Taught:** the first film of a heading made with no AI session at all (cf5t's pictures, the almaari's 14 cards, code's
+  form, review off) was built and looked at in 23.5 minutes with 9 still lines (golden 12) and cf5t's 33 questions
+  answered; the code look named one fault no review had: a later line's road ran under an earlier line's words.
+- **Changed in BIE:** `chhaya_film.keep_words_off_roads` (after the form is written: a text sketch moves to its arrow's
+  other side, or up or down, to the first place no road of the lines it stays on crosses, off faces, kit things and
+  meetings); `Writer.kit_points`. Tests: `TheWordsKeepOffTheRoads` (2).
+- **Measured:** the 110 questions 107 with each run's maps and 110 with the cards (unchanged); on k3's own film four
+  words moved (L8's "?", L30's and L35's arrow words, L45's "bahut saare H⁺"); the rehearsal on k3's inputs: look
+  problems 11 → 9 (9 still lines, nothing hidden under a word), 13.8 minutes.
