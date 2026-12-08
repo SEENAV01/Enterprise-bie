@@ -210,6 +210,7 @@ class TheKSevenWords(unittest.TestCase):
         got = self.texts(11)
         self.assertTrue(chhaya_film.in_poly(band, got["INTER"]) and chhaya_film.in_poly(band, got["SPACE"]), got)
         self.assertGreater(math.dist(got["INTER"], got["SPACE"]), 10)
+        self.assertLess(got["INTER"][0], got["SPACE"][0])               # read in turn: INTER, then SPACE
 
     def test_a_big_word_sits_on_the_electron_and_another_rides_with_it(self):
         e = [m["points"][-1] for m in self.line(19)["moves"] if m["what"] == "e-"][0]
@@ -253,11 +254,18 @@ class TheKSevenWords(unittest.TestCase):
         self.assertGreater(s["shrink"]["x"], 50)                       # no side named: the right corner
         self.assertIn(("Chapter 12", "show"), {(w["text"], w["do"]) for w in s["words"]})
         o, k = [s["shrink"]["x"], s["shrink"]["y"]], s["shrink"]["scale"]
-        end = [x for x in s["sketch"] if x["id"] == "teer15"][0]["points"][-1]
-        seen = [o[0] + (end[0] - o[0]) * k, o[1] + (end[1] - o[1]) * k]     # where the arrow's head is on screen
+        arrow = [x for x in s["sketch"] if x["id"] == "teer15"][0]
+        self.assertTrue(arrow["screen"])                                 # drawn on the screen: its own size
         word = [w for w in s["words"] if w["text"] == "Chapter 12"][0]
-        self.assertLess(math.dist(seen, [word["x"], word["y"]]), 16)
+        self.assertLess(math.dist(arrow["points"][-1], [word["x"], word["y"]]), 10)
+        first = arrow["points"][0]                                       # it starts on the shrunk picture
+        self.assertTrue(o[0] - o[0] * k <= first[0] <= o[0] + (100 - o[0]) * k and o[1] - o[1] * k <= first[1])
         self.assertNotIn("shrink", self.line(16))
+
+    def test_a_counter_goes_when_its_line_is_done(self):
+        # the rehearsal of kadam 9: L31's counter stood on through L32 and L33 (a teer stays on its picture, as job
+        # cf5t's review asked: L33 used L30's arrow)
+        self.assertIn(("H⁺", "gone"), {(w["text"], w["do"]) for w in self.line(32)["words"]})
 
     def test_the_verbs_work_on_any_chhaya(self):
         z = {"Z": {"at": {"H⁺": [40, 50], "Lumen": [50, 60], "Stroma": [50, 20]}}}

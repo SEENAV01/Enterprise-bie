@@ -2415,7 +2415,8 @@ class Writer:
         gone = [t for t in self.on_screen if isinstance(t, str) and t not in keep]
         s["words"] = [{"text": t, "do": "gone", "on": "", "x": 50, "y": 14, "parts": [], "to": [], "colour": ""}
                       for t in gone] + s["words"]
-        on = [w["text"] for w in s["words"] if w["do"] in ("show", "join")]
+        on = [w["text"] for w in s["words"] if w["do"] in ("show", "join")
+              or (w["do"] == "count" and not str(w["text"]).isdigit())]     # a labelled counter goes with its line
         if split:
             self.on_screen = [(split.group(2), split.group(3))] + [t for t in on if t != split.group(1)]
         elif fly:
@@ -2638,11 +2639,12 @@ class Writer:
         if poly:
             xs, ys = [q[0] for q in poly], [q[1] for q in poly]
             place = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2]
-        # the screen is o + (p - o)·k; the arrow lives on the picture, so its end is set back through the shrink
-        word_at = [56.0 if left else 44.0, 34.0]
-        end = [word_at[0] + (-11 if left else 11), word_at[1] + 8]
-        back = [_clip(o[0] + (end[0] - o[0]) / k, 1, 99), _clip(o[1] + (end[1] - o[1]) / k, 1, 99)]
-        s["sketch"] += [sk(f"teer{n}", "arrow", [[_clip(place[0]), _clip(place[1])], back], "gold", word, hand=True)]
+        # the arrow is drawn on the screen, not on the picture, so it keeps its size: from where the thing now stands
+        # (o + (p - o)·k) to beside the word, in the room the picture left
+        word_at = [64.0 if left else 36.0, 30.0]
+        start = [o[0] + (place[0] - o[0]) * k, o[1] + (place[1] - o[1]) * k]
+        end = [word_at[0] + (-4 if left else 4), word_at[1] + 6]
+        s["sketch"] += [dict(sk(f"teer{n}", "arrow", [start, end], "gold", word, hand=True), screen=True)]
         s["words"].append({"text": name, "do": "show", "on": on_word(text, name) or word, "x": word_at[0], "y": word_at[1],
                            "parts": [], "to": [], "colour": "gold"})
         self.on_screen = [w for w in self.on_screen if w != name] + [name]
@@ -2788,6 +2790,13 @@ class Writer:
             x["settled"] = True
         for x in s["sketch"]:
             x.pop("settled", None)
+        # two words the dekhna writes in turn read left to right where they share a row (the rehearsal of kadam 9, L11:
+        # "SPACE INTER")
+        row_words = [x for x in s["sketch"] if x["kind"] == "text" and str(x["id"]).startswith("likh") and x.get("points")]
+        for a, b in zip(row_words, row_words[1:]):
+            pa, pb = a["points"][0], b["points"][0]
+            if abs(pa[1] - pb[1]) < 5 and pb[0] < pa[0]:
+                a["points"], b["points"] = [list(pb)], [list(pa)]
 
     # -- the camera -----------------------------------------------------------------------------------------------------
     def camera(self, s: dict, row: dict, world: dict, kaam: list) -> dict:

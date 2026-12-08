@@ -110,7 +110,7 @@
 /* N6: two things compared on one split picture; N5: the book's figure, drawn by BIE, in a panel (29 November 2026) */
 .world .split{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid rgba(255,236,190,.85);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
 .world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
-.tbl{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
+.tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,1.7vw,1.25rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
 /* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
 .came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
@@ -846,6 +846,7 @@ function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forE
   if(s.figure&&(s.figure.svg||s.figure.img)){const f=el('div','fig'+(s.figure.corner?' corner c-'+s.figure.corner:'')),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';
     if(s.figure.img){const im=el('img');im.alt='';im.src=s.figure.img;b.appendChild(im);}else b.innerHTML=s.figure.svg;
     f.appendChild(t);f.appendChild(b);$('stage').appendChild(f);}}
+// a comparison's table stands above the subtitles, big enough to read (the rehearsal of kadam 9, L14: it sat under them)
 function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
   [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
   $('stage').appendChild(t);}
@@ -1045,7 +1046,7 @@ function wordDo(w){const t=String(w.text||'');
   else if(w.do==='fly'){const e=wordEl(t);if(!e)return;e.style.left=w.to[0]+'%';e.style.top=w.to[1]+'%';e.style.setProperty('--k',.55);dreamEvent('whoosh');}
   else if(w.do==='join'){const xs=(w.parts||[]).map(wordEl).filter(Boolean);xs.forEach(e=>{e.style.left=w.x+'%';e.style.top=w.y+'%';e.style.opacity=0;});
     setTimeout(()=>{xs.forEach(e=>e.remove());bigWord(t,w.x,w.y,1,'gold');},700);dreamEvent('whoosh');}
-  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+a,w.x,w.y,.9,'gold'),t0=performance.now(),ms=2600,my=token;
+  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+a,w.x,w.y,.9,'gold'),t0=performance.now(),ms=2600,my=token;if(lb)e.dataset.t=w.text;
     const run=now=>{if(my!==token||!e.isConnected)return;const u=Math.min(1,(now-t0)/ms);e.textContent=lb+String(Math.round(a+(z-a)*u));
       if(Math.floor(u*8)!==e._b){e._b=Math.floor(u*8);dreamEvent('page');}if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}}
 // sketches: simple lines drawn on the picture as the voice says them (a thought, a staircase, a height); one id, one drawing
@@ -1059,8 +1060,10 @@ function skPaint(g,from,c){if(!c)return;Array.from(g.childNodes).slice(from).for
   all.forEach(q=>{if(!q.getAttribute)return;const cl=q.getAttribute('class')||'';if(/\bskt\b/.test(cl))q.style.fill=c;
     else if(q.tagName==='circle'&&q.getAttribute('fill')&&!/\bsk\b/.test(cl))q.style.fill=c;else if(/\bsk\b/.test(cl)||q.tagName==='g')q.style.stroke=c;});});}
 function skPop(n,x,y){n.style.transformBox='fill-box';n.style.transformOrigin='center';n.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'});}
-function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
-  if(!g){g=sv('g',{class:'skg'},wsvg);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
+// a sketch "on the screen" stays its size and place while the picture moves under it (job k7, L15: the arrow from a
+// picture shrunk into its corner to what it points at)
+function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
+  if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
   // only the outline (a membrane, the skin of a space)
@@ -1119,7 +1122,7 @@ function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'
   skPaint(g,from,it.colour);
   if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}
 // a wrong idea breaks like glass: copies of the drawing in wedges fall apart and fade (or the drawing fades)
-function unsketchDo(it){if(!wsvg)return;const g=wsvg.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');if(!g)return;
+function unsketchDo(it){if(!wsvg)return;const sel='g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]',g=wsvg.querySelector(sel)||$('ssvg').querySelector(sel);if(!g)return;
   if(it.how==='fade'||reduced){g.style.transition='opacity 1.2s';g.style.opacity=0;setTimeout(()=>g.remove(),1300);return;}
   let b;try{b=g.getBBox();}catch(e){b={x:0,y:0,width:100,height:56};}const cx=b.x+b.width/2,cy=b.y+b.height/2,R=Math.hypot(b.width,b.height),n=7,defs=wsvg.querySelector('defs')||sv('defs',{},wsvg);
   dreamEvent('glass');const crack=sv('path',{d:`M${b.x} ${cy} L${cx-R*.15} ${cy-b.height*.2} L${cx} ${cy+b.height*.15} L${cx+R*.18} ${cy-b.height*.25} L${b.x+b.width} ${cy+b.height*.1}`,class:'sk red'},wsvg);

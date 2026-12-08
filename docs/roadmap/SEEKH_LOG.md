@@ -4488,3 +4488,24 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   of k7 with no AI showed every fix on the frames.
 - **Lesson kept:** judge a film line by line against what its own chhaya asked, and count; a check that only looks for
   text in the frame or a still screen rewarded motion for its own sake, which is how a flow came to run under every line.
+
+## Entry · padav 5, kadam 9: verbs for words, and the rest of the k7 review (9 December 2026)
+
+- **Taught:** the rest of Claude's line-by-line review of job k7: the chhaya asks words to do things ("ud kar dono
+  membrane ke beech baithe", "us par", "uske saath chalein", "beech mein '='", "teen naam", "aakhir mein table", "bada
+  counter"), and code only had "show a word", so words stood in the air; a comparison's "dono mein" was acted on one side;
+  a question's empty road, an exam line's mark and a picture sent away to a later chapter were not shown at all.
+- **Changed in BIE:** `chhaya_film` (big words written on the thing the dekhna names: in a space's area, apart and in
+  reading order; by the mover; riding with it; names stacked by a thing; "A = B" as three written words with the actors'
+  pins off; the exam star; the comparison's closing table; a question's faint road into the space with "?"; a crowd in
+  each side's space; a big labelled counter above the beads that goes with its line; "chhota hokar kinare jaaye" shrinks
+  the picture into a corner, with an arrow drawn on the screen to what it points at); `studio_film` (`shrink`); the player
+  (`shrink`, screen sketches, the counter's label, bigger bead labels, the table above the subtitles); `imtihaan` checks `text_in`, `rides`,
+  `on_mover`, `table`, `crowd_in`; 10 more k7 questions. Tests: `TheKSevenWords` (11), `TheAreaChecks` (+1),
+  `TheFlowPausesAndAreasLight` (+1), `TheKSeven` (30 questions).
+- **Measured:** k7's 30 questions (29 scored): 19 with the kadam 8 code, 29 now; k6's 17, cf5r/s/t's floors and
+  11.6.3a's 110 unchanged.
+- **Rehearsal:** k7 again on this machine with no AI: every verb seen on its frames (INTER and SPACE in the band, the word on the electron, crowds on both sides, the table, the star, the empty road, the counter, the shrink with its arrow); the look found 2 still lines (L5, L15); a counter left standing on L32-L33 and the table half under the subtitles were fixed after it.
+- **Lesson kept:** a rule asked by one review can undo a rule an earlier review asked (a labelled arrow fading after its
+  next line took away the arrow cf5t's L33 uses); the earlier runs' questions caught it before it shipped, so it was
+  dropped and the arrow stays on its picture.
