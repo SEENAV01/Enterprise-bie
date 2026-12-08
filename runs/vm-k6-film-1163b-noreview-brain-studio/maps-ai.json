@@ -1,0 +1,762 @@
+{
+ "schema": "bie.world-map/1",
+ "made_by": "Claude (VM, job k6-film-1163b-noreview, step 2), 8 December 2026, read off the ruled copies of the 8 drawn pictures (pictures/ruled/, lines every 10 %).",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen warm gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; mitochondrion reddish-brown, its intermembrane space pale gold like the lumen, its matrix pale rose-ivory, its ETS complexes ochre and yellow-brown; electrons blue, H+ gold-orange; molecules and organelles as photoreal structural-biology cutaways; the bucket with its balloon and the dam as photoreal cutaway models on a light-grey studio background.",
+ "worlds": {
+  "Thylakoid aur mitochondria, saath-saath": {
+   "picture": "saath",
+   "type": "cutaway",
+   "at": {
+    "Thylakoid membrane": [
+     10,
+     44
+    ],
+    "lumen": [
+     15,
+     58
+    ],
+    "H⁺": [
+     22,
+     62
+    ],
+    "H⁺ ki bheed": [
+     30.5,
+     55
+    ],
+    "membrane ke aar-paar": [
+     30.5,
+     46
+    ],
+    "ADP": [
+     19,
+     27
+    ],
+    "Pᵢ": [
+     42,
+     27
+    ],
+    "ATP": [
+     30.5,
+     14
+    ],
+    "Intermembrane space": [
+     72,
+     32
+    ],
+    "Andar wali membrane": [
+     66,
+     40
+    ],
+    "Mitochondria": [
+     94,
+     55
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     12,
+     14
+    ],
+    [
+     68,
+     12
+    ],
+    [
+     88,
+     12
+    ]
+   ],
+   "parts": [
+    {
+     "id": "mitochondria",
+     "name": "Mitochondria",
+     "seen": "",
+     "looks": "the reddish-brown mitochondrion on the right, cut open lengthwise: pale-gold intermembrane space, brown folded inner membrane, pale rose matrix, its small ATP synthase (51-98 x, 23-79 y)",
+     "box": [
+      50,
+      22,
+      99,
+      80
+     ],
+     "inside": [
+      [
+       60,
+       62
+      ],
+      [
+       75,
+       56
+      ],
+      [
+       92,
+       45
+      ],
+      [
+       70,
+       32
+      ]
+     ],
+     "outside": [
+      [
+       47,
+       50
+      ],
+      [
+       75,
+       88
+      ],
+      [
+       75,
+       15
+      ],
+      [
+       30,
+       60
+      ]
+     ]
+    }
+   ]
+  },
+  "Chloroplast": {
+   "picture": "chloroplast",
+   "type": "cutaway",
+   "at": {
+    "Chloroplast": [
+     60,
+     79
+    ],
+    "Stroma": [
+     38,
+     62
+    ],
+    "Thylakoid membrane": [
+     62,
+     54
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     88,
+     9
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     28,
+     66
+    ]
+   ]
+  },
+  "Balti mein gubbara": {
+   "picture": "balti",
+   "type": "cutaway",
+   "at": {
+    "Gubbara": [
+     50,
+     34
+    ],
+    "jhilli": [
+     36.5,
+     52
+    ],
+    "Thylakoid membrane": [
+     63.5,
+     50
+    ],
+    "Lumen": [
+     50,
+     45
+    ],
+    "H⁺": [
+     44,
+     60
+    ],
+    "zyada": [
+     56,
+     60
+    ],
+    "zyada wali taraf": [
+     50,
+     70
+    ],
+    "Balti ka paani": [
+     27,
+     30
+    ],
+    "paani": [
+     74,
+     30
+    ],
+    "Stroma": [
+     27,
+     62
+    ],
+    "kam": [
+     74,
+     62
+    ],
+    "kam wali taraf": [
+     75,
+     46
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     7,
+     60
+    ],
+    [
+     93,
+     72
+    ],
+    [
+     27,
+     46
+    ]
+   ]
+  },
+  "Mitochondria (cutaway)": {
+   "picture": "mito",
+   "type": "cutaway",
+   "at": {
+    "Bahari membrane": [
+     45,
+     14
+    ],
+    "bahar wali": [
+     93,
+     45
+    ],
+    "membrane": [
+     7,
+     50
+    ],
+    "Intermembrane space": [
+     63,
+     21
+    ],
+    "H⁺": [
+     34,
+     21
+    ],
+    "ETS ka pehla protein": [
+     26,
+     30
+    ],
+    "Electron": [
+     26,
+     37
+    ],
+    "ETS": [
+     55,
+     28
+    ],
+    "ETS ka aakhri protein": [
+     70,
+     28
+    ],
+    "andar wali": [
+     84,
+     28
+    ],
+    "Andar wali membrane": [
+     46,
+     50
+    ],
+    "matrix": [
+     54,
+     50
+    ],
+    "Mitochondria": [
+     80,
+     76
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     10,
+     8
+    ],
+    [
+     80,
+     6
+    ],
+    [
+     66,
+     52
+    ]
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      26,
+      31
+     ],
+     [
+      41,
+      30
+     ],
+     [
+      55,
+      29
+     ],
+     [
+      70,
+      29
+     ]
+    ]
+   }
+  },
+  "Thylakoid (Figure 11.7)": {
+   "picture": "thylakoid",
+   "type": "cutaway",
+   "at": {
+    "Roshni": [
+     8,
+     10
+    ],
+    "upar": [
+     14,
+     21
+    ],
+    "PS II": [
+     7,
+     36
+    ],
+    "reaction centre": [
+     11,
+     46
+    ],
+    "Electron": [
+     15,
+     45
+    ],
+    "PQ": [
+     25.5,
+     46
+    ],
+    "Cytochrome b6f": [
+     35,
+     45
+    ],
+    "PC": [
+     45,
+     57
+    ],
+    "PS I": [
+     57,
+     45
+    ],
+    "Fd": [
+     63,
+     29
+    ],
+    "FNR": [
+     72.5,
+     29
+    ],
+    "Stroma": [
+     26,
+     14
+    ],
+    "stroma (bahar, upar)": [
+     44,
+     12
+    ],
+    "NADP⁺": [
+     66,
+     15
+    ],
+    "NADPH": [
+     75,
+     13
+    ],
+    "andar": [
+     10,
+     78
+    ],
+    "paani": [
+     21,
+     70
+    ],
+    "hydrogen atom": [
+     26,
+     78
+    ],
+    "Lumen": [
+     36,
+     73
+    ],
+    "H⁺": [
+     52,
+     72
+    ],
+    "lumen (andar)": [
+     70,
+     72
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     38,
+     25
+    ],
+    [
+     85,
+     72
+    ],
+    [
+     60,
+     80
+    ]
+   ],
+   "parts": [
+    {
+     "id": "lumen",
+     "name": "Lumen",
+     "seen": "",
+     "looks": "the warm golden lumen, the inside of the closed sac under the upper membrane (3-97 x, 53-89 y)",
+     "box": [
+      3,
+      53,
+      97,
+      89
+     ],
+     "inside": [
+      [
+       25,
+       76
+      ],
+      [
+       55,
+       75
+      ],
+      [
+       85,
+       70
+      ],
+      [
+       60,
+       85
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       20
+      ],
+      [
+       50,
+       96
+      ],
+      [
+       35,
+       45
+      ],
+      [
+       12,
+       62
+      ],
+      [
+       88,
+       45
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      13,
+      46
+     ],
+     [
+      25.5,
+      46
+     ],
+     [
+      35,
+      45
+     ],
+     [
+      45,
+      57
+     ],
+     [
+      57,
+      45
+     ],
+     [
+      63,
+      29
+     ],
+     [
+      72.5,
+      29
+     ]
+    ]
+   }
+  },
+  "PS II ka paani wala hissa": {
+   "picture": "ps2",
+   "type": "cutaway",
+   "at": {
+    "Stroma": [
+     14,
+     13
+    ],
+    "kam wali taraf": [
+     70,
+     8
+    ],
+    "kam": [
+     88,
+     15
+    ],
+    "Thylakoid membrane": [
+     11,
+     40
+    ],
+    "PS II": [
+     60,
+     33
+    ],
+    "PS II ka lumen wala hissa": [
+     49.5,
+     58
+    ],
+    "Paani": [
+     38,
+     70
+    ],
+    "lumen ke andar paani": [
+     61,
+     70
+    ],
+    "Lumen": [
+     50,
+     70
+    ],
+    "hydrogen atom": [
+     43,
+     78
+    ],
+    "H⁺": [
+     57,
+     78
+    ],
+    "O₂": [
+     30,
+     76
+    ],
+    "zyada": [
+     74,
+     70
+    ],
+    "zyada wali taraf": [
+     86,
+     78
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     12,
+     64
+    ],
+    [
+     88,
+     58
+    ],
+    [
+     16,
+     21
+    ]
+   ],
+   "parts": [
+    {
+     "id": "lumen",
+     "name": "Lumen",
+     "seen": "",
+     "looks": "the warm golden lumen below the membrane and Photosystem II (0-100 x, 55-100 y)",
+     "box": [
+      0,
+      55,
+      100,
+      100
+     ],
+     "inside": [
+      [
+       15,
+       75
+      ],
+      [
+       85,
+       75
+      ],
+      [
+       50,
+       90
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       40
+      ],
+      [
+       15,
+       40
+      ],
+      [
+       50,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "stroma",
+     "name": "Stroma",
+     "seen": "",
+     "looks": "the ivory stroma above the membrane, around the top of Photosystem II (0-100 x, 0-28 y)",
+     "box": [
+      0,
+      0,
+      100,
+      28
+     ],
+     "inside": [
+      [
+       10,
+       12
+      ],
+      [
+       90,
+       12
+      ],
+      [
+       50,
+       5
+      ]
+     ],
+     "outside": [
+      [
+       10,
+       40
+      ],
+      [
+       50,
+       40
+      ],
+      [
+       90,
+       60
+      ]
+     ]
+    }
+   ]
+  },
+  "Membrane ki tel jaisi parat": {
+   "picture": "tel-parat",
+   "type": "cutaway",
+   "at": {
+    "Thylakoid membrane": [
+     14,
+     30
+    ],
+    "Lipid parat": [
+     72,
+     50
+    ],
+    "lipid parat tak": [
+     47,
+     64
+    ],
+    "H⁺": [
+     50,
+     80
+    ],
+    "lumen": [
+     20,
+     80
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     20,
+     10
+    ],
+    [
+     60,
+     10
+    ],
+    [
+     85,
+     12
+    ]
+   ],
+   "flow": {
+    "what": "H+",
+    "points": [
+     [
+      28,
+      82
+     ],
+     [
+      31,
+      75
+     ],
+     [
+      34,
+      82
+     ]
+    ]
+   }
+  },
+  "Baandh": {
+   "picture": "baandh",
+   "type": "cutaway",
+   "at": {
+    "Baandh ka paani": [
+     16,
+     58
+    ],
+    "deewaar ke peeche upar ka paani": [
+     16,
+     40
+    ],
+    "Baandh ki deewaar": [
+     42,
+     45
+    ]
+   },
+   "painted": [
+    "Baandh ka paani"
+   ],
+   "clear": [
+    [
+     12,
+     12
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     60,
+     40
+    ]
+   ]
+  }
+ }
+}

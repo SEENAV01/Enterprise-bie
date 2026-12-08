@@ -1,0 +1,202 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "7b51a471b7758068ff934482e030449c5c149005",
+ "picture": "chloroplast",
+ "world": "Chloroplast",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 scientific cutaway illustration in a photoreal structural-biology style of one chloroplast from a leaf cell, lens-shaped, lying across the picture (x 5 to 84, y 10 to 80), seen from a three-quarter angle slightly above: its smooth green double envelope cut open along the top so the inside shows; inside, a thick pale ivory-cream stroma filling all the space, and several stacks of deep teal thylakoid discs (grana) joined by thin flat deep teal stroma lamellae; a clear open stretch of stroma with no stacks at x 28 to 48, y 58 to 72. At the front of the open stroma, a little apart from the stacks (x 52 to 72, y 52 to 66), ONE single deep teal thylakoid disc lying on its own, larger than the others and shown cut in half, so it is plainly a flat closed sac with a thin hollow inside (a thin warm golden space between its two membranes), with stroma all round it. Structurally credible, glossy but restrained, soft even light, a calm plain very light background, the right edge of the picture (x 86 to 98) empty. Nothing in the bottom eighth of the picture. No loose molecules. Places the film itself will name later, each clearly visible, uncovered and apart (draw NO words, letters, numbers, signs or labels for them): 'Chloroplast' the green double envelope at the left side, x 10, y 40; 'Stroma' the open stretch of stroma at x 38, y 65; 'Thylakoid membrane' the membrane of the single cut-open disc at x 62, y 55. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      42.2,
+      69.4
+     ],
+     "box": [
+      25.0,
+      63.9,
+      59.4,
+      75.0
+     ],
+     "busy": 0.518
+    },
+    {
+     "at": [
+      81.2,
+      72.2
+     ],
+     "box": [
+      64.1,
+      66.7,
+      98.4,
+      77.8
+     ],
+     "busy": 0.544
+    },
+    {
+     "at": [
+      45.3,
+      58.3
+     ],
+     "box": [
+      28.1,
+      52.8,
+      62.5,
+      63.9
+     ],
+     "busy": 0.644
+    },
+    {
+     "at": [
+      81.2,
+      8.3
+     ],
+     "box": [
+      64.1,
+      2.8,
+      98.4,
+      13.9
+     ],
+     "busy": 0.677
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      9.4,
+      9.7
+     ],
+     "box": [
+      1.6,
+      5.6,
+      17.2,
+      13.9
+     ],
+     "busy": 0.056
+    },
+    {
+     "at": [
+      90.6,
+      76.4
+     ],
+     "box": [
+      82.8,
+      72.2,
+      98.4,
+      80.6
+     ],
+     "busy": 0.058
+    },
+    {
+     "at": [
+      90.6,
+      9.7
+     ],
+     "box": [
+      82.8,
+      5.6,
+      98.4,
+      13.9
+     ],
+     "busy": 0.068
+    },
+    {
+     "at": [
+      39.1,
+      59.7
+     ],
+     "box": [
+      31.2,
+      55.6,
+      46.9,
+      63.9
+     ],
+     "busy": 0.133
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      89.8,
+      73.6
+     ],
+     "box": [
+      85.9,
+      69.4,
+      93.8,
+      77.8
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      7.0,
+      15.3
+     ],
+     "box": [
+      3.1,
+      11.1,
+      10.9,
+      19.4
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      91.4,
+      15.3
+     ],
+     "box": [
+      87.5,
+      11.1,
+      95.3,
+      19.4
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      14.8,
+      6.9
+     ],
+     "box": [
+      10.9,
+      2.8,
+      18.8,
+      11.1
+     ],
+     "busy": 0.073
+    }
+   ]
+  },
+  "at": {
+   "Chloroplast": [
+    60,
+    79
+   ],
+   "Stroma": [
+    38,
+    62
+   ],
+   "Thylakoid membrane": [
+    62,
+    54
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/chloroplast.jpg"
+}

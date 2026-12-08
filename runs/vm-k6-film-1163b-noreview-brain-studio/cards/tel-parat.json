@@ -1,0 +1,228 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "14b8e6850885193dd06025c7104c0c16d7da38ad",
+ "picture": "tel-parat",
+ "world": "Membrane ki tel jaisi parat",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up, side view with a slight three-quarter angle from above, of a small piece of one thylakoid membrane: the lipid bilayer only, no proteins. The bilayer runs straight across the whole picture: an upper row of round deep-teal phospholipid heads (y 27 to 33), a lower row of round deep-teal phospholipid heads (y 55 to 61), and between them a thick middle layer of long wavy lipid tails that look oily, glossy and translucent pale yellow like a layer of oil (y 33 to 55). Each head and tail large and clearly visible. Above the membrane open ivory stroma (y 2 to 25); below it open warm golden lumen (y 63 to 88); both clear and empty. Soft even light, sharp, no glow. No proteins, no loose molecules, ions or dots anywhere. Places the film itself will name later, each clearly visible, uncovered and apart (draw NO words, letters, numbers, signs or labels for them): 'Thylakoid membrane' the upper row of heads at x 14, y 30; 'Lipid parat' the oily middle layer at x 72, y 44; 'lipid parat tak' the lower edge of the oily layer, where it meets the lower row of heads, at x 46, y 56; 'H⁺' the lumen at x 50, y 74; 'lumen' the lumen at x 20, y 78. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      73.4,
+      13.9
+     ],
+     "box": [
+      56.2,
+      8.3,
+      90.6,
+      19.4
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      20.3,
+      13.9
+     ],
+     "box": [
+      3.1,
+      8.3,
+      37.5,
+      19.4
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      59.4,
+      55.6
+     ],
+     "box": [
+      42.2,
+      50.0,
+      76.6,
+      61.1
+     ],
+     "busy": 0.646
+    },
+    {
+     "at": [
+      20.3,
+      55.6
+     ],
+     "box": [
+      3.1,
+      50.0,
+      37.5,
+      61.1
+     ],
+     "busy": 0.703
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      82.8,
+      12.5
+     ],
+     "box": [
+      75.0,
+      8.3,
+      90.6,
+      16.7
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      67.2,
+      15.3
+     ],
+     "box": [
+      59.4,
+      11.1,
+      75.0,
+      19.4
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      15.6,
+      15.3
+     ],
+     "box": [
+      7.8,
+      11.1,
+      23.4,
+      19.4
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      51.6,
+      15.3
+     ],
+     "box": [
+      43.8,
+      11.1,
+      59.4,
+      19.4
+     ],
+     "busy": 0.019
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      75.8,
+      15.3
+     ],
+     "box": [
+      71.9,
+      11.1,
+      79.7,
+      19.4
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      60.2,
+      15.3
+     ],
+     "box": [
+      56.2,
+      11.1,
+      64.1,
+      19.4
+     ],
+     "busy": 0.01
+    },
+    {
+     "at": [
+      85.2,
+      12.5
+     ],
+     "box": [
+      81.2,
+      8.3,
+      89.1,
+      16.7
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      18.0,
+      15.3
+     ],
+     "box": [
+      14.1,
+      11.1,
+      21.9,
+      19.4
+     ],
+     "busy": 0.014
+    }
+   ]
+  },
+  "at": {
+   "Thylakoid membrane": [
+    14,
+    30
+   ],
+   "Lipid parat": [
+    72,
+    50
+   ],
+   "lipid parat tak": [
+    47,
+    64
+   ],
+   "H⁺": [
+    50,
+    80
+   ],
+   "lumen": [
+    20,
+    80
+   ]
+  },
+  "flow": {
+   "what": "H+",
+   "points": [
+    [
+     28,
+     82
+    ],
+    [
+     31,
+     75
+    ],
+    [
+     34,
+     82
+    ]
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/tel-parat.jpg"
+}

@@ -1,0 +1,206 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "519befa418e9bef1dd69e4770620993f0d849355",
+ "picture": "baandh",
+ "world": "Baandh",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum model cut in half, on a plain soft light-grey studio background, clean clear forms, even studio light, everything sharp. A tall concrete dam wall stands upright in the middle (x 45 to 55), from the ground at y 82 up to its top at y 16. On the left of the wall a deep blue reservoir, its flat water surface at y 34, well below the top of the wall, the cut face of the water showing its full depth down to the ground. On the right of the wall a shallow river, its flat water surface low at y 74. A wide steel pipe passes through the base of the wall from the reservoir (inlet at x 41, y 70, with a closed steel sluice gate at its mouth) to a turbine with a clearly visible runner wheel, face-on, its axle toward the camera, in a small open powerhouse on the right (wheel centre at x 63, y 72). Further right, at x 82, y 70, a small electric pump on the river bank with a small electric meter box beside it, and a thin pipe that climbs straight up and bends back over the top of the wall into the reservoir (the pipe's top at x 60, y 10). A thin wire runs from the powerhouse to a small house at the far right (x 93, y 64) with one light bulb on its porch. The ground in cut section is brown earth. Nothing in front of the two water surfaces. No people. Places the film itself will name later, each clearly visible, uncovered and apart (draw NO words, letters, numbers, signs or labels for them): 'Baandh ka paani' the reservoir at x 22, y 54; 'Baandh ki deewaar' the dam wall at x 50, y 42. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      17.2,
+      55.6
+     ],
+     "box": [
+      0.0,
+      50.0,
+      34.4,
+      61.1
+     ],
+     "busy": 0.142
+    },
+    {
+     "at": [
+      17.2,
+      44.4
+     ],
+     "box": [
+      0.0,
+      38.9,
+      34.4,
+      50.0
+     ],
+     "busy": 0.234
+    },
+    {
+     "at": [
+      18.8,
+      25.0
+     ],
+     "box": [
+      1.6,
+      19.4,
+      35.9,
+      30.6
+     ],
+     "busy": 0.307
+    },
+    {
+     "at": [
+      79.7,
+      5.6
+     ],
+     "box": [
+      62.5,
+      0.0,
+      96.9,
+      11.1
+     ],
+     "busy": 0.358
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      84.4,
+      26.4
+     ],
+     "box": [
+      76.6,
+      22.2,
+      92.2,
+      30.6
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      15.6,
+      9.7
+     ],
+     "box": [
+      7.8,
+      5.6,
+      23.4,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      12.5,
+      26.4
+     ],
+     "box": [
+      4.7,
+      22.2,
+      20.3,
+      30.6
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      81.2,
+      40.3
+     ],
+     "box": [
+      73.4,
+      36.1,
+      89.1,
+      44.4
+     ],
+     "busy": 0.022
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      19.5,
+      9.7
+     ],
+     "box": [
+      15.6,
+      5.6,
+      23.4,
+      13.9
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      80.5,
+      23.6
+     ],
+     "box": [
+      76.6,
+      19.4,
+      84.4,
+      27.8
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      8.6,
+      26.4
+     ],
+     "box": [
+      4.7,
+      22.2,
+      12.5,
+      30.6
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      78.9,
+      56.9
+     ],
+     "box": [
+      75.0,
+      52.8,
+      82.8,
+      61.1
+     ],
+     "busy": 0.019
+    }
+   ]
+  },
+  "at": {
+   "Baandh ka paani": [
+    16,
+    58
+   ],
+   "deewaar ke peeche upar ka paani": [
+    16,
+    40
+   ],
+   "Baandh ki deewaar": [
+    42,
+    45
+   ]
+  },
+  "painted": [
+   "Baandh ka paani"
+  ],
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/baandh.jpg"
+}
