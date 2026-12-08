@@ -207,7 +207,7 @@ class TheChecks(unittest.TestCase):
         self.assertEqual(imtihaan._point(film, self.maps, 1, "mid:sketch:t"), [(60.0, 30.0)])
 
 
-K7_FLOOR = 19        # job k7's questions (Claude's line-by-line review): the code before kadam 8 answered 1 of 19
+K7_FLOOR = 29        # job k7's questions (Claude's line-by-line review): the code before kadam 8 answered 1 of 29
 
 
 class TheKSeven(unittest.TestCase):
@@ -219,8 +219,8 @@ class TheKSeven(unittest.TestCase):
         cls.questions = imtihaan.load("k7")["questions"]
 
     def test_every_question_names_its_line_and_review_cause(self):
-        self.assertEqual(len(self.questions), 20)
-        self.assertEqual(len({q["id"] for q in self.questions}), 20)
+        self.assertEqual(len(self.questions), 30)
+        self.assertEqual(len({q["id"] for q in self.questions}), 30)
         for q in self.questions:
             self.assertTrue(1 <= q["line"] <= 40 and q["checks"] and q["why"], q["id"])
             self.assertTrue(q["kism"] in imtihaan.SCORED or q["kism"] == "map", q["id"])
@@ -258,6 +258,23 @@ class TheAreaChecks(unittest.TestCase):
                        "sketch": [{"id": "t", "kind": "arrow", "points": [[30, 40], [30, 70]]}]})
         self.assertFalse(imtihaan.check(up, self.maps, 1, {"kind": "falls_on", "to": "at:reaction centre"})[0])
         self.assertTrue(imtihaan.check(up, self.maps, 1, {"kind": "arrow_into", "area": "Lumen"})[0])
+
+
+    def test_words_on_things_crowds_and_tables(self):
+        f = one_line({"sketch": [{"id": "w", "kind": "text", "text": "INTER", "points": [[50, 70]]},
+                                 {"id": "v", "kind": "text", "text": "SPACE", "points": [[50, 30]]},
+                                 {"id": "x", "kind": "text", "text": "ACTIVATION", "points": [[32, 30]]}],
+                      "moves": [{"what": "e-", "label": "TRANSPORT", "points": [[20, 40], [30, 40]]},
+                                {"what": "H+", "loop": True, "count": 8, "points": [[40, 65], [60, 75], [40, 65]]}]})
+        self.assertTrue(imtihaan.check(f, self.maps, 1, {"kind": "text_in", "text": "INTER", "area": "Lumen"})[0])
+        self.assertFalse(imtihaan.check(f, self.maps, 1, {"kind": "text_in", "text": "SPACE", "area": "Lumen"})[0])
+        self.assertTrue(imtihaan.check(f, self.maps, 1, {"kind": "rides", "thing": "e-", "text": "TRANSPORT"})[0])
+        self.assertTrue(imtihaan.check(f, self.maps, 1, {"kind": "on_mover", "thing": "e-", "text": "ACTIVATION"})[0])
+        self.assertFalse(imtihaan.check(f, self.maps, 1, {"kind": "on_mover", "thing": "e-", "text": "SPACE"})[0])
+        self.assertTrue(imtihaan.check(f, self.maps, 1, {"kind": "crowd_in", "area": "Lumen"})[0])
+        self.assertFalse(imtihaan.check(f, self.maps, 1, {"kind": "table"})[0])
+        f["shots"][0].update(split={"left": "Chloroplast", "right": "Mitochondria"}, table=[{"left": "lumen", "right": "ims"}])
+        self.assertTrue(imtihaan.check(f, self.maps, 1, {"kind": "table"})[0])
 
 
 if __name__ == "__main__":

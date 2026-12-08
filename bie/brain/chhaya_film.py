@@ -551,6 +551,7 @@ class Writer:
             self.word_xy = {}                                        # where each screen word stands now
             self.shot_id = sid
             for row in run["rows"]:
+                self.cur_shot = shot
                 shot["sentences"].append(self.sentence(row, w, d))
             for k, x in enumerate(shot["sentences"]):
                 if f"{sid}|{k}" in self.process_lines and any(not m["loop"] for m in x["moves"]):
@@ -698,6 +699,7 @@ class Writer:
                 s["sketch"].append(sk(f"num{row.get('n')}-{k}", "sparkle", [[at[0], _clip(at[1] - 1, 4, BAND_TOP)]], "gold", word))
         self.ghost(s, row, world, word)
         self.change(s, row, world, text, word, kriya)
+        self.both_crowds(s, row, world)
         if re.search(r"chamk|chamak", norm(row.get("dekhna"))) and not any(x["kind"] in ("sparkle", "ring", "area") for x in s["sketch"]):
             # a thing that shines gets the sparkle on it ("medal chamke", "khaali jagah chamke": the place the words
             # name first); a person's idea shines by the head
@@ -732,11 +734,17 @@ class Writer:
         s["unsketch"] += [{"id": i, "how": "fade", "on": word if i.startswith("lens") else ""} for i in self.fading]
         self.screen_words(s, row, world, text, word, kaam)
         self.word_life(s, row, world, word)
+        self.words_on_things(s, row, world, text, word)
+        self.names_by(s, row, world, text, word)
+        self.exam_mark(s, row, text, kaam)
+        self.table(row)
+        self.empty_road(s, row, world, word)
+        self.shrink_away(s, row, world, text, word)
         self.levels(s, row, world, text)
         self.alive(s, row, world, text, word)
         # job k6's look (11.6.3b): L16's ring stood in the empty lumen to L26 and "JAGAANA", written on the electron of
         # L20, stood on after the electron had gone; a line's marks are its own, a numbered place ("jagah") stays
-        self.fading = sorted({x["id"] for x in s["sketch"] if re.match(r"(kabhi|naksha|cross|nishaan|sahi|lens|chamak|ring|num|nahiraah|area)", x["id"])}
+        self.fading = sorted({x["id"] for x in s["sketch"] if re.match(r"(kabhi|naksha|cross|nishaan|sahi|lens|chamak|ring|num|nahiraah|area|exam|raah|naam\d)", x["id"])}
                              | {x["id"] for x in s["sketch"] if x["id"] in self.fade_next})
         self.fade_next = set()
         # the sound of what the line itself says first ("pump" in the line: a pump, not the water it lifts), and no
@@ -761,7 +769,7 @@ class Writer:
         s["sounds"] = [x for x in s["sounds"] if not (x["kind"] in kinds or kinds.append(x["kind"]))]
         own = {m["what"] for m in s["moves"] if not m.get("loop")}
         if own and s["reacts"]:
-            s["moves"] = [m for m in s["moves"] if not (m.get("loop") and m["what"] in own)]
+            s["moves"] = [m for m in s["moves"] if not (m.get("loop") and m["what"] in own and not m.get("crowd"))]
         self.shot_pins += s["pins"]
         self.last_pins = list(s["pins"])
         gone_ids = {u.get("id") for u in s["unsketch"]}
@@ -873,7 +881,7 @@ class Writer:
         best = []
         for name, a in ((world or {}).get("areas") or {}).items():
             poly = list((a or {}).get("poly") or [])
-            if self.CONTAINER.search(str(name)) and len(poly) >= 3 and in_poly(poly, p) and \
+            if self.CONTAINER.search(str(name)) and not self.MEMBRANE.search(str(name)) and len(poly) >= 3 and in_poly(poly, p) and \
                     (not best or float(a.get("share") or 100) < best[0]):
                 best = [float(a.get("share") or 100), poly]
         return best[1] if best else []
@@ -900,8 +908,9 @@ class Writer:
         best = []
         for name, a in ((world or {}).get("areas") or {}).items():
             poly = list((a or {}).get("poly") or [])
-            if self.INSIDE.search(str(name)) and len(poly) >= 3 and 0.4 <= float(a.get("share") or 0) <= 35 and \
-                    _edge(poly, p) <= 4 and (not best or float(a.get("share") or 100) < best[0]):
+            if self.INSIDE.search(str(name)) and not self.MEMBRANE.search(str(name)) and len(poly) >= 3 and \
+                    0.4 <= float(a.get("share") or 0) <= 35 and _edge(poly, p) <= 4 and \
+                    (not best or float(a.get("share") or 100) < best[0]):
                 best = [float(a.get("share") or 100), poly]
         return best[1] if best else []
 
@@ -980,6 +989,12 @@ class Writer:
         label = str(who or "").strip() or "H⁺"
         s["count"] = {"x": _clip(target[0], 12, 88), "y": _clip(target[1] - 12, 8, BAND_TOP - 6),
                       "groups": [{"n": min(12, g), "label": label, "colour": "gold"} for g in groups], "then": []}
+        if len(nums) >= 2 and nums[-1] > nums[0]:
+            # the big counter the line counts with ("lumen counter 0 → 4", "4 → 8 → 12"; job k7's review, L31/L37:
+            # beads alone were too small to read the count by), above the beads
+            s["words"].append({"text": label, "do": "count", "on": on_word(s["roman"], str(nums[-1])) or word,
+                               "x": _clip(target[0], 12, 88), "y": _clip(target[1] - 21, 8, BAND_TOP - 12),
+                               "parts": [str(nums[0]), str(nums[-1])], "to": [], "colour": "gold"})
         source = next((self.find(world, c)[0] for c in row.get("cheezein") or []
                        if actor(c) in ("water", "H2O") and self.find(world, c)), None)
         self.gather(s, who or "H⁺", target, min(8, groups[-1] if len(groups) == 1 else sum(groups[1:]) or groups[-1]),
@@ -2408,6 +2423,231 @@ class Writer:
         else:
             self.on_screen = on
 
+    # -- job k7's review (9 December 2026): words on their things, names by a thing, the exam mark, a comparison's table,
+    # a question's empty road. Navin: "bahut si cheejen white akshar bade ya chhote screen par aane ke bharose chhod di
+    # gayi hai"; the chhaya had asked for each of these, and the code showed the words in the air ------------------------
+    ON_THING = re.compile(r"^[\"“”']\s*(?:(?:ud\s*kar|udkar|ude)\s+)?(?P<where>us\s+par|us\s+jagah\s+mein|usme|uske\s+upar|"
+                          r"(?P<place>[\w⁺ ]{2,40}?)\s+(?:par|ke\s+beech|mein|ke\s+andar|ke\s+upar))\s*(?:aakar\s+)?"
+                          r"(?:baith\w*|ruk\w*|aaye|faile|fail\w*|lage)?", re.I)
+    WITH_MOVER = re.compile(r"^[\"“”']\s*(?:uske|us\s+ke|[\w⁺]+\s+ke)\s+saath\s+chal\w*", re.I)
+
+    def referent(self, s: dict, row: dict, world: dict, phrase: str) -> tuple:
+        """Where a word of the dekhna goes: "us"/"usme"/"us jagah" is the line's own thing (what moves on it, else a place
+        it lights, else its first thing); a name is that place, inside its area where the eyes found one; "beech" is the
+        space between two things (a space of the line's things). Returns (point, area outline or [])."""
+        phrase = norm(phrase or "")
+        lit = [x["points"] for x in s["sketch"] if x["kind"] == "area" and len(x.get("points") or []) >= 3]
+        spaces = [area_of(world, c) for c in row.get("cheezein") or [] if self.INSIDE.search(str(c)) and area_of(world, c)]
+        named = [(p["x"], p["y"]) for p in list(self.shot_pins) + list(s["pins"]) if not p.get("card")]
+
+        def centre(poly):
+            # a word in a ring-like space goes where the space's own name stands (job k8's look, L11: INTER and SPACE
+            # went to the far side of the mitochondrion's band), else to the space's middle
+            near = [q for q in named if in_poly(poly, list(q))]
+            if near:
+                return list(near[-1])
+            xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+            return [sum(xs) / len(xs), sum(ys) / len(ys)]
+        if not phrase or re.match(r"^(us|usme|uske|us jagah)\b", phrase):
+            if "jagah" in phrase and (lit or spaces):
+                poly = (lit or spaces)[0]
+                return into(poly, centre(poly)), poly
+            moved = [m for m in s["moves"] if not m.get("loop") and actor(m.get("what")) and m.get("what") != "light"]
+            if moved:
+                return moved[-1]["points"][-1], []
+            if lit:
+                return into(lit[0], centre(lit[0])), lit[0]
+        if "beech" in phrase and spaces:
+            return into(spaces[0], centre(spaces[0])), spaces[0]
+        got = self.find_loose(world, phrase) if phrase else []
+        if got:
+            poly = next((area_of(world, c) for c in row.get("cheezein") or [] if bare(c) in phrase and area_of(world, c)), [])
+            return (into(poly, got[0]) if poly else got[0]), poly
+        first = next((ps[0] for _, ps in self.places(row, world) if ps), None)
+        return first, []
+
+    def words_on_things(self, s: dict, row: dict, world: dict, text: str, word: str) -> None:
+        """A big word the dekhna sets on a thing ("bade shabd 'ACTIVATION OF ELECTRONS' us par", "'INTER' ud kar dono
+        membrane ke beech baithe", "'SPACE' us jagah mein faile") is written on that thing, on the picture; one the dekhna
+        sends along with a mover ("'TRANSPORT' uske saath chalein") rides on the mover (job k7, L11, L19-L21: each stood
+        in the air, away from its thing, one over a moving H⁺)."""
+        dek = str(row.get("dekhna") or "")
+        n = row.get("n")
+        if re.search(r"(?i)beech\s+mein\s+[\"“”']\s*=\s*[\"“”']", dek):
+            return                                      # two words that mean one thing: names_by() sets them with "="
+        for q in quoted(dek):
+            t = q["text"]
+            if not (t.isupper() and len(t) > 2) or not spoken(text, t):
+                continue
+            tail = dek[q["end"] - 1:q["end"] + 60]
+            shown = next((w for w in s["words"] if w["text"] == t and w["do"] in ("show", "join")), None)
+            ride = self.WITH_MOVER.match(tail)
+            if ride:
+                moved = [m for m in s["moves"] if not m.get("loop") and actor(m.get("what"))]
+                if moved:
+                    moved[-1]["label"] = t
+                    if shown:
+                        s["words"].remove(shown)
+                        self.on_screen = [w for w in self.on_screen if w != t]
+                continue
+            on = self.ON_THING.match(tail)
+            if not on or any(x.get("text") == t for x in s["sketch"]):
+                continue
+            where = norm(on.group("where"))
+            at, poly = self.referent(s, row, world, where)
+            movers = [m for m in s["moves"] if not m.get("loop") and actor(m.get("what")) and m.get("what") != "light"]
+            # only where the thing is known for sure: a mover the line moves ("us par"), or a space the eyes found
+            # ("usme", "us jagah", "beech"); otherwise the word stays a screen word as before
+            if not at or not (poly or (re.match(r"^(us par|uske upar)", where) and movers)):
+                continue
+            sid = f"likh{n}-{re.sub(r'[^a-z]', '', t.lower())[:10]}"
+            spot = [_clip(at[0], 8, 92), _clip(at[1] - (0 if poly else 5), 6, BAND_TOP - 4)]
+            taken = [x["points"][0] for x in s["sketch"] if x["kind"] == "text" and x.get("points") and x["id"].startswith(f"likh{n}-")]
+            if taken and poly:
+                # a second word for the same space stands beside the first, inside the space (INTER, then SPACE)
+                spots = [q for q in spots_in(poly, 6, near=spot, reach=30) if all(math.hypot(q[0] - a[0], q[1] - a[1]) > 9 for a in taken)]
+                spot = spots[0] if spots else [_clip(spot[0] + 10, 8, 92), spot[1]]
+            s["sketch"].append(sk(sid, "text", [spot], "gold", on_word(text, t) or word, t))
+            s["sketch"][-1]["keep"] = True
+            if poly:
+                s["sketch"][-1]["_in"] = poly
+            if poly and re.search(r"(?i)\bfail", tail[:40]):
+                s["sketch"][-1]["along"] = True
+            self.fade_next.add(sid)
+            if shown:
+                s["words"].remove(shown)
+                self.on_screen = [w for w in self.on_screen if w != t]
+
+    def both_crowds(self, s: dict, row: dict, world: dict) -> None:
+        """A comparison that says both sides hold a crowd ("dono mein membrane ke ek taraf H⁺ ki bheed") gets a milling
+        crowd in each closed space the eyes found (job k7, L1: one H⁺ crossed on the thylakoid's side and the
+        mitochondrion stood idle, so the gradient both share was never seen)."""
+        dek = norm(row.get("dekhna"))
+        if str(row.get("shape")) != "tulna" or not re.search(r"\bdono\b", dek) or not re.search(r"\bbheed\b", dek):
+            return
+        thing = next((c for c in row.get("cheezein") or [] if actor(c) and actor(c) not in ("ATP", "ADP")), "H⁺")
+        what = actor(thing) or "H+"
+        for name, a in ((world or {}).get("areas") or {}).items():
+            poly = list((a or {}).get("poly") or [])
+            if not self.INSIDE.search(str(name)) or self.MEMBRANE.search(str(name)) or \
+                    not 0.4 <= float(a.get("share") or 0) <= 35 or len(poly) < 3:
+                continue
+            if any(m.get("crowd") and in_poly(poly, m["points"][0]) for m in s["moves"]):
+                continue
+            ring = spots_in(poly, 4, near=into(poly, centre(poly)), reach=12)
+            if len(ring) >= 3:
+                s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "", "points": ring + [ring[0]],
+                                   "count": 8, "ms": 6000, "loop": True, "to": "", "by": "", "size": 0, "crowd": True})
+
+    NAMES_BY = re.compile(r"(?i)\b(?:do|teen|chaar|dono|teeno)\s+naam\s*:?\s*((?:[\"“”'][^\"“”']+[\"“”'][\s,aur]*){2,4})")
+
+    def names_by(self, s: dict, row: dict, world: dict, text: str, word: str) -> None:
+        """A thing with several names ("uske paas teen naam: 'H⁺', 'proton', 'hydrogen ion'") gets them beside it, one
+        under another, each on its own word; two words that mean one thing sit on it with "=" between them ("'PROTONS' aur
+        'HYDROGEN IONS' dono ek hi H⁺ par aakar baithein, beech mein '='"). Job k7, L32-L33."""
+        dek = str(row.get("dekhna") or "")
+        n = row.get("n")
+        many = self.NAMES_BY.search(dek)
+        same = re.search(r"(?i)beech\s+mein\s+[\"“”']\s*=\s*[\"“”']", dek)
+        if not many and not same:
+            return
+        thing = next((c for c in row.get("cheezein") or [] if actor(c)), "")
+        at = (self.find(world, thing) or [None])[0] if thing else None
+        at = at or next((ps[0] for _, ps in self.places(row, world) if ps), [50, 40])
+        if many:
+            names = [m.group(1).strip() for m in QUOTED.finditer(many.group(1))]
+            s["pins"] = [p for p in s["pins"] if p["label"] not in names]
+            for k, name in enumerate(names):
+                s["sketch"].append(sk(f"naam{n}-{k}", "text", [[_clip(at[0] + 9, 8, 92), _clip(at[1] - 9 + 5 * k, 6, BAND_TOP - 4)]],
+                                      "gold", on_word(text, name) or word, name))
+        else:
+            pair = [w for w in s["words"] if w["do"] == "show"][:2]
+            if len(pair) == 2:
+                for w in pair:
+                    s["words"].remove(w)
+                s["pins"] = [p for p in s["pins"] if not actor(p["label"])]       # the words name it now
+                self.on_screen = [w for w in self.on_screen if w not in (pair[0]["text"], pair[1]["text"])]
+                x, y = _clip(at[0], 12, 88), _clip(at[1] - 14, 8, BAND_TOP - 12)
+                s["sketch"] += [sk(f"same{n}-a", "text", [[x, y]], "gold", pair[0]["on"] or word, pair[0]["text"]),
+                                sk(f"same{n}-e", "text", [[x, y + 4.5]], "gold", pair[1]["on"] or word, "="),
+                                sk(f"same{n}-b", "text", [[x, y + 9]], "gold", pair[1]["on"] or word, pair[1]["text"])]
+                self.fade_next |= {f"same{n}-a", f"same{n}-e", f"same{n}-b"}
+
+    def exam_mark(self, s: dict, row: dict, text: str, kaam: list) -> None:
+        """The exam mark (sawaal-suchi kaam "exam", decided 5 December 2026): a small star by the top corner on the line
+        that gives exam advice, on the word "exam" when it is said (job k7, L8 and L39: the chhaya asked for it)."""
+        if "exam" not in kaam:
+            return
+        sid = f"exam{row.get('n')}"
+        s["sketch"].append(dict(sk(sid, "icon", [[7.0, 10.0]], "gold", on_word(text, "exam") or on_word(text, text.split(" ")[0])),
+                                icon="star", size=5))
+
+    TABLE = re.compile(r"(?i)\btable\s*:\s*([^;]+)")
+
+    def table(self, row: dict) -> None:
+        """"aakhir mein table: chloroplast = lumen, mitochondria = intermembrane space": the shot of a side-by-side
+        picture gets the comparison's table at its last line (job k7, L14)."""
+        got = self.TABLE.search(str(row.get("dekhna") or ""))
+        shot = getattr(self, "cur_shot", None)
+        if not got or shot is None:
+            return
+        pairs = [tuple(x.strip(" .'\"“”") for x in part.split("=", 1)) for part in re.split(r",|;", got.group(1)) if "=" in part]
+        if len(pairs) == 2 and all(a and b for a, b in pairs):
+            shot["split"] = {"left": pairs[0][0].capitalize(), "right": pairs[1][0].capitalize()}
+            shot["table"] = [{"left": pairs[0][1], "right": pairs[1][1]}]
+
+    def empty_road(self, s: dict, row: dict, world: dict, word: str) -> None:
+        """A question's road not known yet ("unke aane ka raasta khaali aur chamakta"): a faint dashed road from the
+        outside to the space they gather in, with "?" on it (job k7, L16)."""
+        if not re.search(r"(?i)\braasta\s+khaali", str(row.get("dekhna") or "")) or any(x["kind"] == "arrow" for x in s["sketch"]):
+            return
+        inside = next(((c, ps[0]) for c, ps in self.places(row, world) if ps and self.INSIDE.search(str(c))), None)
+        outside = next(((c, ps[0]) for c, ps in self.places(row, world) if ps and not actor(c) and not self.INSIDE.search(str(c))
+                        and (not inside or c != inside[0])), None)
+        if not inside or not outside:
+            return
+        a, b = outside[1], inside[1]
+        poly = area_of(world, inside[0])
+        if poly:
+            b = into(poly, b)
+        n = row.get("n")
+        s["sketch"] += [sk(f"raah{n}", "arrow", [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
+                           "thought", word, hand=True),
+                        sk(f"raah{n}q", "text", [[_clip((a[0] + b[0]) / 2 + 3), _clip((a[1] + b[1]) / 2, 6, BAND_TOP)]],
+                           "gold", word, "?")]
+
+    SHRINK = re.compile(r"(?i)\bchhot[aie]\s+ho\s*(?:kar|ke)?\s+(?:\w+\s+){0,2}(kinare|kone)")
+    TOWARD = re.compile(r"(?i)\bteer\s+[\"“”']([^\"“”']+)[\"“”']\s+k[ie]\s+(?:taraf|or)")
+
+    def shrink_away(self, s: dict, row: dict, world: dict, text: str, word: str) -> None:
+        """"X chhota hokar kinare jaaye; teer 'Chapter 12' ki taraf" (job k7, L15: the mitochondrion stood full size while
+        the voice sent it to a later chapter): the picture shrinks into a corner and an arrow from it points at the
+        named thing, written in the space the picture left."""
+        dek = str(row.get("dekhna") or "")
+        if not self.SHRINK.search(dek):
+            return
+        left = bool(re.search(r"(?i)\bbaa?y[ea]i?n\b|\bbaa?ye\b", dek))
+        o, k = ([10.0, 70.0] if left else [90.0, 70.0]), 0.42
+        s["shrink"] = {"x": o[0], "y": o[1], "scale": k}
+        toward = self.TOWARD.search(dek)
+        if not toward or self.find(world, toward.group(1)):
+            return
+        n, name = row.get("n"), toward.group(1).strip()
+        place = next((ps[0] for c, ps in self.places(row, world) if ps), [50.0, 50.0])
+        poly = area_of(world, next((c for c, ps in self.places(row, world) if ps), ""))
+        if poly:
+            xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+            place = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2]
+        # the screen is o + (p - o)·k; the arrow lives on the picture, so its end is set back through the shrink
+        word_at = [56.0 if left else 44.0, 34.0]
+        end = [word_at[0] + (-11 if left else 11), word_at[1] + 8]
+        back = [_clip(o[0] + (end[0] - o[0]) / k, 1, 99), _clip(o[1] + (end[1] - o[1]) / k, 1, 99)]
+        s["sketch"] += [sk(f"teer{n}", "arrow", [[_clip(place[0]), _clip(place[1])], back], "gold", word, hand=True)]
+        s["words"].append({"text": name, "do": "show", "on": on_word(text, name) or word, "x": word_at[0], "y": word_at[1],
+                           "parts": [], "to": [], "colour": "gold"})
+        self.on_screen = [w for w in self.on_screen if w != name] + [name]
+        self.fade_next.add(f"teer{n}")
+
     def kit_points(self, world: dict) -> list:
         """A picture's faces and its painted and kit things (ADP, CF₁'s head, ATP synthase): what no word may cover."""
         world = world or {}
@@ -2458,7 +2698,7 @@ class Writer:
                     any(abs(x - x0) < half + 3 and abs(yy - y) < 12 for x, yy in busy) or \
                     any(abs(x - x0) < half + h + 2 and abs(yy - y) < 9 for x, yy, h in placed)
             spots_free = [p for p in ((world or {}).get("clear") or []) if isinstance(p, list) and len(p) == 2]
-            if not hits_at(w["x"], w["y"]):
+            if not hits_at(w["x"], w["y"]) or s.get("shrink"):    # a shrunk picture's things are no longer where they were
                 placed.append((w["x"], w["y"], half))
                 continue
             # beside the line's word before it, as it is read (job k6's rehearsal, L11: INTER and SPACE on one spot);
@@ -2529,14 +2769,25 @@ class Writer:
                 # written on a long surface (job cf5s's review: OSMOTIC on CF₀ hid the H⁺ going through; beside it on
                 # the membrane)
                 steps = ((0, 0), (16, 0), (-16, 0), (24, 0), (-24, 0)) + steps[1:]
+            inside = x.pop("_in", None)          # a word set in a space stays in it (job k8: INTER left the band)
+            if inside:
+                near = sorted(spots_in(inside, 12, near=[px, py], reach=30), key=lambda q: math.hypot(q[0] - px, q[1] - py))
+                steps = tuple((q[0] - px, q[1] - py) for q in [[px, py]] + near)
+                others = others + [tuple(o["points"][0]) for o in s["sketch"] if o is not x and o["kind"] == "text"
+                                   and o["id"].startswith("likh") and o.get("points") and o.get("settled")]
             for dx, dy in steps:
                 cx, cy = _clip(px + dx, 8, 92), _clip(py + dy, 6, 78)
+                if inside and not in_poly(inside, [cx, cy]):
+                    continue
                 if all(abs(cx - ox) > half + 6 or abs(cy - oy) > 8 for ox, oy in others) and \
                         all(abs(cx - fx) > half + 6 or cy < fy - 8 for fx, fy in people) and \
                         all(abs(cx - rx) > half + 2 or abs(cy - ry) > 5 for rx, ry in road):   # never on a person or a road
                     x["points"] = [[cx, cy]]
                     break
             x.pop("along", None)
+            x["settled"] = True
+        for x in s["sketch"]:
+            x.pop("settled", None)
 
     # -- the camera -----------------------------------------------------------------------------------------------------
     def camera(self, s: dict, row: dict, world: dict, kaam: list) -> dict:
@@ -2626,8 +2877,8 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
         for i, s in enumerate(rows):
             arrows = {x["id"]: x["points"] for x in s.get("sketch") or [] if x.get("kind") == "arrow"}
             for said in s.get("sketch") or []:
-                if said.get("kind") != "text" or not said.get("points"):
-                    continue
+                if said.get("kind") != "text" or not said.get("points") or said.get("keep"):
+                    continue          # a word set on its own thing stays on it (job k8: INTER slid out of the band)
                 roads, spots = [], list(keep_off)       # the roads under it from its line until it fades
                 for later in rows[i:]:
                     if later is not s and any(u.get("id") == said["id"] for u in later.get("unsketch") or []):
@@ -2699,6 +2950,10 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     shots = w.shots()
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})
+    for shot in shots:
+        for s in shot.get("sentences") or []:
+            for x in s.get("sketch") or []:
+                x.pop("keep", None)
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
             "everyday places, soft natural light"), "shots": shots}

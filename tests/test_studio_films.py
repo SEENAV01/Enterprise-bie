@@ -842,6 +842,13 @@ class TheFlowPausesAndAreasLight(unittest.TestCase):
         self.assertIn("wsvg.querySelectorAll('g.skg text.skt')", page)
         self.assertIn("area", studio_film.SKETCH_KINDS)
 
+    def test_the_player_shrinks_a_picture_sent_away_and_counts_with_a_label(self):
+        # kadam 9 (job k7, L15 and L31/L37)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("if(t.shrink)camTo(t.shrink.x,t.shrink.y", page)
+        self.assertIn("lb=(w.text&&isNaN(+w.text))?w.text+' ':''", page)
+        self.assertIn("font-size:clamp(.8rem,2vw,1.35rem)", page)
+
 
 if __name__ == "__main__":
     unittest.main()

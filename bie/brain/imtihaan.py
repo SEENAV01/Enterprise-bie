@@ -743,6 +743,37 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
                  for L in lights)
         return ok, "light falls on it" if ok else "light does not fall on it"
 
+    if kind == "text_in":                    # a word is written on the picture inside a place's area (INTER in the band)
+        world = world_of(maps, lines_of(film)[n - 1][1])
+        poly = _area(world, c["area"])
+        got = [_pt(x.get("points")) for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("text") == c["text"]]
+        ok = len(poly) >= 3 and any(q and dist_poly(q, poly) <= float(c.get("within", 3)) or (q and _in_area(poly, q)) for q in got)
+        return ok, f"{c['text']} in {c['area']}" if ok else f"{c['text']} not in {c['area']}"
+
+    if kind == "rides":                      # a word rides on a moving thing (it goes where the thing goes)
+        ok = any(_same(m.get("what"), c["thing"]) and str(m.get("label") or "") == c["text"] for m in s.get("moves") or [])
+        return ok, f"{c['text']} rides on {c['thing']}" if ok else f"{c['text']} does not ride on {c['thing']}"
+
+    if kind == "on_mover":                   # a word is written by where the line's mover ends
+        moved = [_poly(m.get("points") or [])[-1] for m in s.get("moves") or [] if _same(m.get("what"), c["thing"])
+                 and not m.get("loop") and _poly(m.get("points") or [])]
+        got = [_pt(x.get("points")) for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("text") == c["text"]]
+        d = min((math.hypot(q[0] - e[0], q[1] - e[1]) for q in got if q for e in moved), default=999)
+        return d <= float(c.get("within", 14)), f"{d:.1f} from the {c['thing']}"
+
+    if kind == "table":                      # the shot shows the comparison's table
+        shot = lines_of(film)[n - 1][1]
+        rows = shot.get("table") or []
+        ok = bool(rows) and bool((shot.get("split") or {}).get("left"))
+        return ok, f"{len(rows)} table row(s)"
+
+    if kind == "crowd_in":                   # a milling crowd stands inside a place's area
+        world = world_of(maps, lines_of(film)[n - 1][1])
+        poly = _area(world, c["area"])
+        ok = len(poly) >= 3 and any(m.get("loop") and int(m.get("count") or 1) >= 6 and _poly(m.get("points") or [])
+                                    and all(_in_area(poly, q) for q in _poly(m["points"])) for m in s.get("moves") or [])
+        return ok, f"a crowd in {c['area']}" if ok else f"no crowd in {c['area']}"
+
     if kind == "arrow_into":                 # an arrow ends inside a place's area (a side the line points to)
         world = world_of(maps, lines_of(film)[n - 1][1])
         poly = _area(world, c["area"])

@@ -44,7 +44,7 @@
 .step{position:absolute;transform:translate(-50%,-50%);width:clamp(18px,2.6vw,30px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17140a;font-weight:800;font-size:clamp(.62rem,1.3vw,.95rem);box-shadow:0 0 0 3px rgba(232,185,72,.35),0 0 14px rgba(255,210,120,.7);animation:inn .5s both}
 .step.old{background:rgba(8,26,33,.88);color:var(--gold);box-shadow:0 0 0 1px rgba(232,185,72,.7)}
 /* F3: amounts counted with beads (5 + 1 = 6, then 3 + 3) */
-.beads{position:absolute;transform:translate(-50%,-50%) scale(var(--fit,1));display:flex;align-items:center;gap:.6vw;padding:4px 10px;border-radius:999px;background:rgba(8,26,33,.82);color:#fff;font-weight:700;font-size:clamp(.62rem,1.3vw,.95rem);white-space:nowrap;animation:inn .5s both}
+.beads{position:absolute;transform:translate(-50%,-50%) scale(var(--fit,1));display:flex;align-items:center;gap:.6vw;padding:4px 10px;border-radius:999px;background:rgba(8,26,33,.82);color:#fff;font-weight:700;font-size:clamp(.8rem,2vw,1.35rem);white-space:nowrap;animation:inn .5s both}
 .beads .g{display:flex;align-items:center;gap:3px}.beads .g b{width:clamp(7px,1vw,12px);aspect-ratio:1;border-radius:50%;display:inline-block;box-shadow:inset -1px -2px 3px rgba(0,0,0,.35);animation:inn .35s both}.beads .g span{margin-left:4px;font-weight:600;opacity:.9}
 .beads .then{display:flex;align-items:center;gap:.6vw;animation:inn .5s 1.6s both}.beads.old{opacity:.6}
 .beads.wrap{white-space:normal;flex-wrap:wrap;justify-content:center;width:94%;border-radius:14px}.beads.wrap .then{flex-wrap:wrap;justify-content:center}
@@ -960,10 +960,12 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
    document.querySelectorAll('#world [data-from]').forEach(e=>{const on=k+1>=(+e.getAttribute('data-from')||1);e.style.transition='opacity .6s';e.style.opacity=on?'':'0';});}
   // the light on what the voice names now, and the camera's slight turn with it (F1, F2); a line with a light track
   // keeps of its own track only the turn back to the whole picture
-  const L=t.lights||[];{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
+  const L=t.shrink?[]:(t.lights||[]);{const tok=token;cam.litAt=null;L.forEach(p=>{const go=()=>{if(token===tok&&ki===k){cam.litAt={x:p.x,y:p.y};camTo(p.x,p.y,SOFT,1800);}};
     if(!(p.at>0))go();else setTimeout(go,p.at*1000);});}
-  const zm=t.zoom||{},tr=L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
-  if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700);
+  const zm=t.zoom||{},tr=t.shrink?[]:L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
+  // a picture sent away ("chhota hokar kinare jaaye", job k7 L15) shrinks into its corner and leaves room for what it points at
+  if(t.shrink)camTo(t.shrink.x,t.shrink.y,Math.max(.2,Math.min(.95,t.shrink.scale)),1700);
+  else if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700);
   // the camera goes close to what the voice names now and follows a thing that travels (Navin, 24 November 2026: "zoom
   // effects camera angles ka behtreen use krke taaki user ka dhyan script ke sath bandh jaaye"); BIE times it to the words
   {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001)cam.litAt=null;camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200);}},Math.max(0,(c.at||0)*1000)));}
@@ -1043,8 +1045,8 @@ function wordDo(w){const t=String(w.text||'');
   else if(w.do==='fly'){const e=wordEl(t);if(!e)return;e.style.left=w.to[0]+'%';e.style.top=w.to[1]+'%';e.style.setProperty('--k',.55);dreamEvent('whoosh');}
   else if(w.do==='join'){const xs=(w.parts||[]).map(wordEl).filter(Boolean);xs.forEach(e=>{e.style.left=w.x+'%';e.style.top=w.y+'%';e.style.opacity=0;});
     setTimeout(()=>{xs.forEach(e=>e.remove());bigWord(t,w.x,w.y,1,'gold');},700);dreamEvent('whoosh');}
-  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],e=bigWord(String(a),w.x,w.y,.9,'gold'),t0=performance.now(),ms=2600,my=token;
-    const run=now=>{if(my!==token||!e.isConnected)return;const u=Math.min(1,(now-t0)/ms);e.textContent=String(Math.round(a+(z-a)*u));
+  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+a,w.x,w.y,.9,'gold'),t0=performance.now(),ms=2600,my=token;
+    const run=now=>{if(my!==token||!e.isConnected)return;const u=Math.min(1,(now-t0)/ms);e.textContent=lb+String(Math.round(a+(z-a)*u));
       if(Math.floor(u*8)!==e._b){e._b=Math.floor(u*8);dreamEvent('page');}if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}}
 // sketches: simple lines drawn on the picture as the voice says them (a thought, a staircase, a height); one id, one drawing
 const SK=W;

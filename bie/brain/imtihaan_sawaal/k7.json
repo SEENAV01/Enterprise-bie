@@ -1,7 +1,7 @@
 {
  "schema": "bie.imtihaan/1",
  "run": "k7",
- "note": "Job k7 (11.6.3b again, 8-9 December 2026, review off): Navin's 3 of 10 and Claude's line-by-line review (page '11.6.3b Line Parakh': 10 lines fully shown, 15 half, 15 not). Each question is a fault of that review that kadam 8 (aankh 2 and the flow pause) fixes for every heading; the word verbs, comparison lines and the exam mark are the next kadam.",
+ "note": "Job k7 (11.6.3b again, 8-9 December 2026, review off): Navin's 3 of 10 and Claude's line-by-line review (page '11.6.3b Line Parakh': 10 lines fully shown, 15 half, 15 not). Each question is a fault of that review that kadam 8 (aankh 2 and the flow pause) fixes for every heading; kadam 9 adds the word verbs, the both-sides crowd, the table, the exam mark and the question's empty road (10 more questions).",
  "questions": [
   {
    "id": "k7-L1",
@@ -267,6 +267,154 @@
    "checks": [
     {
      "kind": "plays"
+    }
+   ]
+  },
+  {
+   "id": "k7-L1b",
+   "line": 1,
+   "kism": "niyam",
+   "why": "L1b 'jaise respiration mein, waise hi': both sides hold the H⁺ crowd of the gradient, the thylakoid's lumen and the mitochondrion's intermembrane space (R9)",
+   "checks": [
+    {
+     "kind": "crowd_in",
+     "area": "lumen"
+    },
+    {
+     "kind": "crowd_in",
+     "area": "Intermembrane space"
+    }
+   ]
+  },
+  {
+   "id": "k7-L8",
+   "line": 8,
+   "kism": "niyam",
+   "why": "L8 an exam line: the chhaya asked for the exam mark (R3)",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "icon",
+     "icon": "star"
+    }
+   ]
+  },
+  {
+   "id": "k7-L11b",
+   "line": 11,
+   "kism": "niyam",
+   "why": "L11b 'INTER ud kar dono membrane ke beech baithe, SPACE us jagah mein faile': both words in the band, not in the air (R3)",
+   "checks": [
+    {
+     "kind": "text_in",
+     "text": "INTER",
+     "area": "Intermembrane space"
+    },
+    {
+     "kind": "text_in",
+     "text": "SPACE",
+     "area": "Intermembrane space"
+    }
+   ]
+  },
+  {
+   "id": "k7-L14b",
+   "line": 14,
+   "kism": "niyam",
+   "why": "L14b 'aakhir mein table: chloroplast = lumen, mitochondria = intermembrane space' (R3)",
+   "checks": [
+    {
+     "kind": "table"
+    }
+   ]
+  },
+  {
+   "id": "k7-L16b",
+   "line": 16,
+   "kism": "niyam",
+   "why": "L16b a question: the road not known yet, empty and dashed, with '?' (R4)",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "arrow"
+    },
+    {
+     "kind": "named",
+     "words": [
+      "?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k7-L19b",
+   "line": 19,
+   "kism": "niyam",
+   "why": "L19b 'bade shabd ACTIVATION OF ELECTRONS us par': on the electron, not over the lumen's H⁺ (R3)",
+   "checks": [
+    {
+     "kind": "on_mover",
+     "thing": "e-",
+     "text": "ACTIVATION OF ELECTRONS",
+     "within": 16
+    }
+   ]
+  },
+  {
+   "id": "k7-L21",
+   "line": 21,
+   "kism": "niyam",
+   "why": "L21b 'TRANSPORT uske saath chalein': the word rides with the electron (R3)",
+   "checks": [
+    {
+     "kind": "rides",
+     "thing": "e-",
+     "text": "TRANSPORT"
+    }
+   ]
+  },
+  {
+   "id": "k7-L32",
+   "line": 32,
+   "kism": "niyam",
+   "why": "L32 'uske paas teen naam: H⁺, proton, hydrogen ion': a ring and one small name only (R3)",
+   "checks": [
+    {
+     "kind": "named",
+     "words": [
+      "H⁺",
+      "proton",
+      "hydrogen ion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k7-L33",
+   "line": 33,
+   "kism": "niyam",
+   "why": "L33 'PROTONS aur HYDROGEN IONS ... beech mein =': the two words in the air, no '=' (R3)",
+   "checks": [
+    {
+     "kind": "named",
+     "words": [
+      "PROTONS",
+      "=",
+      "HYDROGEN IONS"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k7-L39",
+   "line": 39,
+   "kism": "niyam",
+   "why": "L39b an exam line: the exam mark (R3)",
+   "checks": [
+    {
+     "kind": "has",
+     "sketch": "icon",
+     "icon": "star"
     }
    ]
   }
