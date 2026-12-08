@@ -137,7 +137,7 @@ when the camera moves in; two big words of one line stand side by side or one un
 matte and natural before Codex draws it (`vm_claude_film.science_look`; the skill says the same). Measured: the k6
 imtihaan (17 questions from Claude's viewing and Navin's verdict) 0 → 17 of 17; 11.6.3a's 110 unchanged (107 with each
 run's maps, 110 with the cards); a rehearsal of 11.6.3b on k6's pictures with the fixed script: text outside the frame
-4 → 0, hidden moving things 2 → 0. Next: 11.6.3b again on the VM (job k7: fx11 script, new pictures, review off), Claude's
+4 → 0, hidden moving things 2 → 0. The last rehearsal with every fix: BIE's look found 8 problems → 3 (words covering each other 4 → 0, a name on a moving thing 1 → 0; left: 3 still lines, L4 and L5 the balloon named, L38 the level). A level now climbs from its word ("level") to the line's end, not in the line's first 3.6 s (`studio_film.effect_times`, the player's `delay`/`ms`). Next: 11.6.3b again on the VM (job k7: fx11 script, new pictures, review off), Claude's
 viewing, then Navin's.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)

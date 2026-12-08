@@ -2686,7 +2686,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             sentences.append({"text": text, "audio": clip.get("uri", ""),
                               "dur": clip.get("dur") or max(2.5, 0.075 * len(text)),
                               "pins": said["pins"],
-                              "arrows": said["arrows"], "effects": sentence.get("effects") or [],
+                              "arrows": said["arrows"],
+                              "effects": effect_times(sentence.get("effects") or [], text,
+                                                      clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "focus": sentence.get("focus") or [], "zoom": camera[k],
                               "moves": held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "grows": sentence.get("grows") or [],
@@ -2851,6 +2853,22 @@ def lightness(uri: str) -> float | None:
         return round(ImageStat.Stat(image).mean[0] / 255, 2)
     except Exception:
         return None
+
+
+def effect_times(effects: list, roman: str, seconds: float) -> list:
+    """An effect with a word (``on``) starts on it and lasts to the line's end: ``delay`` and ``ms`` for the player (a
+    level rising on "chadh gaya", not in the line's first seconds). One without a word starts with its line."""
+    low, out = (roman or "").lower(), []
+    for e in effects:
+        e = dict(e)
+        word = str(e.pop("on", "") or "").lower()
+        at = low.find(word) if word else -1
+        if at >= 0 and low:
+            delay = max(0.0, min(at / len(low) * seconds - 0.2, seconds - 2.8))
+            e["delay"] = round(delay, 2)
+            e["ms"] = int(round(max(2500.0, (seconds - delay - 0.3) * 1000)))
+        out.append(e)
+    return out
 
 
 def timed(reacts: list, roman: str, seconds: float) -> list:

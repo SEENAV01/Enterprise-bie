@@ -818,7 +818,7 @@ function fxAdd(arrows,effects,now){arrows.forEach(a=>{const P=a.points.map(p=>[p
     if(f.type==='spread')for(let i=0;i<26;i++){const ii=el('i'),an=i*2.39996,r=10+(i*37%39);ii.style.setProperty('--dx',(Math.cos(an)*r)+'cqw');
       ii.style.setProperty('--dy',(Math.sin(an)*r)+'cqh');ii.style.animationDelay=(i%7*.14)+'s';e.appendChild(ii);}
     if(f.type==='spread')e.style.containerType='size';
-    if(f.type==='level')e.appendChild(el('i'));
+    if(f.type==='level'){const lv=el('i');if(f.delay)lv.style.animationDelay=f.delay+'s';if(f.ms)lv.style.animationDuration=f.ms+'ms';e.appendChild(lv);}
     if(f.type==='rise')for(let i=0;i<12;i++){const ii=el('i');ii.style.left=(4+i*8)+'%';ii.style.animationDelay=(i*.37%2.6)+'s';e.appendChild(ii);}fxBox.appendChild(e);});}
 
 // --- shots and sentences -------------------------------------------------------------------------------------------------

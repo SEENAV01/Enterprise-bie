@@ -568,6 +568,19 @@ class TheKSixVerbs(unittest.TestCase):
         self.assertLess(level[0]["x1"], self.d["maps"]["worlds"]["Baandh"]["at"]["Baandh ki deewaar"][0])
         self.assertLess(level[0]["y0"], level[0]["y1"])
 
+    def test_the_level_climbs_from_its_word_to_the_lines_end(self):
+        # the rehearsal of 11.6.3b, L38: the band climbed in the line's first 3.6 s, before "level ... chadh gaya"
+        level = [e for e in self.line(38)["effects"] if e["type"] == "level"][0]
+        self.assertEqual(level["on"], "level")
+        text = self.line(38)["roman"]
+        timed = studio_film.effect_times([level], text, 6.3)[0]
+        self.assertNotIn("on", timed)
+        self.assertGreater(timed["delay"], 2.0)
+        self.assertAlmostEqual(timed["delay"] + timed["ms"] / 1000, 6.0, delta=0.05)
+        self.assertEqual(studio_film.effect_times([{"type": "rise"}], text, 6.3), [{"type": "rise"}])
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("lv.style.animationDuration=f.ms+'ms'", page)
+
     def test_the_road_never_taken_is_crossed_and_no_other_arrow_goes(self):
         s = self.line(39)
         road = [x for x in s["sketch"] if x["kind"] == "arrow" and x["id"].startswith("nahiraah")]

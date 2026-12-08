@@ -754,9 +754,11 @@ class Writer:
                                "count": 1, "ms": 1600 + 120 * i, "loop": False, "to": place, "by": "",
                                "size": 1.6, "stay": True})
 
-    def level_rise(self, s: dict, world: dict, thing: str) -> bool:
+    def level_rise(self, s: dict, world: dict, thing: str, on: str = "") -> bool:
         """A body of water whose level rises a little: a band of water climbing from its surface (the dam's water behind
-        the wall). The surface is the highest of the map's water places, the band runs from the left edge to the wall."""
+        the wall). The surface is the highest of the map's water places, the band runs from the left edge to the wall.
+        It climbs from the line's rising word to the line's end (the rehearsal of 11.6.3b, L38: it climbed in the first
+        3.6 s, before "level ... chadh gaya", and the screen then stood still 5.5 s)."""
         at = world.get("at") or {}
         water = [points_of(v)[0] for k, v in at.items() if self.LIQUID.search(k) and points_of(v)]
         if not water:
@@ -770,7 +772,7 @@ class Writer:
         else:
             x0, x1 = max(2.0, min(p[0] for p in water) - 14), min(98.0, max(p[0] for p in water) + 14)
         s["effects"].append({"type": "level", "x0": round(x0, 1), "x1": round(x1, 1),
-                             "y0": round(max(4.0, top - 7), 1), "y1": round(top + 1, 1)})
+                             "y0": round(max(4.0, top - 7), 1), "y1": round(top + 1, 1), "on": on})
         return True
 
     def filling(self, s: dict, row: dict, world: dict, word: str) -> None:
@@ -782,7 +784,10 @@ class Writer:
         if (not who or not actor(who) or actor(who) == "water") and liquid:
             # a body of water fills: its level rises (job k6, 11.6.3b L38: "deewaar ke peeche paani ka level thoda upar
             # chadh gaya" showed a ring; the plan step had warned that code could not show it)
-            if re.search(r"\b(badh|upar|chadh|bhar|oonch)", said) and self.level_rise(s, world, liquid):
+            line = self.text(row)
+            rising = next((w for w in re.findall(r"[\w']+", line) if re.match(r"(?i)(level|badh|upar|chadh|bhar|oonch)", w)),
+                          "")
+            if re.search(r"\b(badh|upar|chadh|bhar|oonch)", said) and self.level_rise(s, world, liquid, rising):
                 return
         if not who or not actor(who):
             self.gaps.append(f"line {row.get('n')}: bharna-khaali, but nothing of the kit fills and no water rises")
