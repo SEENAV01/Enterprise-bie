@@ -3170,7 +3170,9 @@ class WordCardsKeepOffTheScene(unittest.TestCase):
     def test_the_player_counts_the_scenes_words_as_taken_places(self):
         page = vm_studio.PLAYER.read_text(encoding="utf-8")
         self.assertIn("querySelectorAll('svg text')", page)
-        self.assertIn("...(shown[i].word?scene:[])", page)
+        self.assertIn("...(shown[i].word?scene:qcards)", page)
+        # kadam 3's rehearsal look (11.6.3a line 7): every label, not only a word card, keeps off the question card
+        self.assertIn("const qcards=[...$('stage').querySelectorAll('.qcard')]", page)
 
 
 class TheInset(unittest.TestCase):

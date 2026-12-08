@@ -251,6 +251,8 @@ def validate(job: dict) -> dict:
         raise JobError("chhaya: only for studio film, a stage tags run whose chhaya the film is made from")
     if out.get("form") and not (out.get("form") == "code" and out.get("chhaya") and out.get("maker", "claude") == "claude"):
         raise JobError("form: \"code\", only with chhaya and maker claude (BIE's code writes the film form from it)")
+    if out.get("review") is False and out["section"] == "studio" and out.get("stage") == "film" and out.get("form") != "code":
+        raise JobError("review false: only for a studio film with form code (the film built from code's own form)")
     if "mp4" in out and (not isinstance(out["mp4"], bool) or not (out["section"] == "studio" and out.get("stage") == "film")):
         raise JobError("mp4: true or false, only for studio film (the film is its HTML page; an MP4 only when asked)")
     if out.get("redo") and not (out["section"] == "studio" and out.get("stage") == "film" and out.get("resume_from")
@@ -297,6 +299,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
             cmd.append("--fresh")
         if job.get("mp4") is True and job.get("stage") == "film":    # the film recorded as an MP4 too (asked for)
             cmd.append("--mp4")
+        if job.get("review") is False and job.get("stage") == "film":   # padav 5, kadam 3: no review step
+            cmd.append("--no-review")
         if job.get("stage") == "tags":       # the tag writer's model and effort, when the job names them
             for name in ("writer_model", "effort"):
                 if job.get(name):

@@ -125,5 +125,85 @@ class TheImtihaanWithCards(unittest.TestCase):
         self.assertEqual(total, [110, 110])
 
 
+class TheShelfOnARun(unittest.TestCase):
+    """Kadam 3: the almaari's cards laid on a film run's work folder (``aankh.lay``)."""
+
+    def _work(self, tmp: Path) -> Path:
+        import shutil
+        from PIL import Image
+        work = tmp / "work"
+        (work / "pictures").mkdir(parents=True)
+        kept = {}
+        for pid, fixture in (("lab50-1", "lab50-1"), ("membrane", "membrane"), ("kamra", "kamra")):
+            jpg = FIX / "aankh" / f"{fixture}.jpg"
+            Image.open(jpg).convert("RGB").save(work / "pictures" / f"{pid}.png")      # as a resumed run takes it back
+            kept[pid] = {"jpg": aankh.sha1_of(jpg), "png": aankh.sha1_of(work / "pictures" / f"{pid}.png")}
+        (work / aankh.IDS).write_text(json.dumps(kept), encoding="utf-8")
+        (work / "shots.json").write_text(json.dumps([
+            {"id": "S1", "world": "Purani prayogshala", "same_as": "", "lines": [1]},
+            {"id": "S2", "world": "Membrane ka tukda", "same_as": "", "lines": [2]},
+            {"id": "S3", "world": "Agarbatti wala kamra", "same_as": "", "lines": [3]},
+            {"id": "S4", "world": "Purani prayogshala", "same_as": "S1", "lines": [4]}]), encoding="utf-8")
+        (work / "pictures.json").write_text(json.dumps({"pictures": [{"id": "lab50", "prompt": "an old lab", "grid": True},
+                                                                     {"id": "membrane", "prompt": "a membrane"},
+                                                                     {"id": "kamra", "prompt": "a room"}],
+                                                        "shots": {"S1": "lab50-1", "S2": "membrane", "S3": "kamra"}}),
+                                             encoding="utf-8")
+        (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "look": "one look", "worlds": {
+            "Purani prayogshala": {"picture": "lab50-1", "type": "photo", "at": {"Mez": [50, 70]},
+                                   "people": [{"face": [32, 44], "voice": "man"}], "clear": [[50, 10]]},
+            "Membrane ka tukda": {"picture": "membrane", "type": "cutaway", "at": {"ATP synthase": [60, 52]},
+                                  "painted": ["H⁺"], "clear": [[50, 54]]}}}), encoding="utf-8")
+        shelf = tmp / "shelf"
+        shelf.mkdir()
+        for pid, world, at in (("lab50-1", "Purani prayogshala", {"Mez": [40, 75], "Khidki": [80, 20]}),
+                               ("kamra", "Agarbatti wala kamra", {"Agarbatti": [30, 60]})):
+            c = aankh.card(FIX / "aankh" / f"{pid}.jpg", pid, world,
+                           {"at": at, "people": [{"face": [32.5, 44], "voice": "man"}, {"face": [51, 43], "voice": "man2"},
+                                                 {"face": [72, 45], "voice": "woman"}] if pid == "lab50-1" else []})
+            (shelf / f"{pid}.json").write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+        return work, shelf
+
+    def test_a_picture_on_the_shelf_brings_its_card_and_a_new_one_gets_a_card(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            work, shelf = self._work(Path(tmp))
+            ai = json.loads((work / "maps.json").read_text(encoding="utf-8"))
+            report = aankh.lay(work, shelf)
+            self.assertEqual(report["almaari"], ["lab50-1", "kamra"])
+            self.assertEqual(report["new"], ["membrane"])
+            self.assertEqual(report["filled"], ["Agarbatti wala kamra"])     # the place step left it out; its card is here
+            self.assertEqual(json.loads((work / "maps-ai.json").read_text(encoding="utf-8")), ai)
+            laid = json.loads((work / "maps.json").read_text(encoding="utf-8"))
+            self.assertEqual(laid["look"], "one look")
+            lab = laid["worlds"]["Purani prayogshala"]
+            self.assertEqual(lab["at"], {"Mez": [50, 70]})                    # this run's own words stay
+            self.assertNotEqual(lab["clear"], [[50, 10]])                      # the card's clear places
+            self.assertEqual(laid["worlds"]["Agarbatti wala kamra"]["at"], {"Agarbatti": [30, 60]})
+            self.assertEqual(laid["cards"]["membrane"]["from"], "aankh")
+            new = json.loads((work / "cards" / "membrane.json").read_text(encoding="utf-8"))
+            self.assertEqual(new["id"], aankh.sha1_of(FIX / "aankh" / "membrane.jpg"))   # its id: the JPEG it came from
+            self.assertEqual(new["naksha"]["painted"], ["H⁺"])
+            self.assertEqual(new["prompt"], "a membrane")
+            self.assertEqual(new["file"], "pictures/membrane.jpg")
+            again = aankh.lay(work, shelf)                                      # laid again: on the AI's own maps
+            self.assertEqual(again["almaari"], report["almaari"])
+            self.assertEqual(json.loads((work / "maps.json").read_text(encoding="utf-8")), laid)
+            self.assertEqual(json.loads((work / "maps-ai.json").read_text(encoding="utf-8")), ai)
+
+    def test_a_redrawn_picture_is_a_new_picture(self):
+        import tempfile
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            work, shelf = self._work(Path(tmp))
+            before = aankh.picture_ids(work)
+            self.assertEqual(before["lab50-1"], aankh.sha1_of(FIX / "aankh" / "lab50-1.jpg"))
+            Image.new("RGB", (640, 360), (10, 10, 10)).save(work / "pictures" / "lab50-1.png")
+            after = aankh.picture_ids(work)
+            self.assertNotEqual(after["lab50-1"], before["lab50-1"])
+            self.assertEqual(after["lab50-1"], hashlib.sha1(aankh.jpeg_bytes(work / "pictures" / "lab50-1.png")).hexdigest())
+            self.assertEqual(aankh.lay(work, shelf)["almaari"], ["kamra"])     # its old card no longer fits it
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -4418,3 +4418,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   17 (the AI had named 4). A picture reads in well under a second on the workspace's CPU. 161 tests pass.
   IMPLEMENTED: not yet used by a run.
 - **Lesson kept:** keep what a mind said about a picture on the picture's card; never ask again.
+
+## Entry · padav 5, kadam 3 wiring: the film made from the almaari, review off (8 December 2026)
+
+- **Taught:** a resumed film run took back its earlier review with the review's film, so a run "with the review off"
+  would still have shown the reviewer's work; and a run's pictures had no lasting name, so nothing said once about a
+  picture could find it again. The rehearsal's own look (code, not AI) found two faults the three reviews had not
+  named: a part's label under the question card (11.6.3a L7) and a side's word over its crowd (L45).
+- **Changed in BIE:** `aankh.lay` (cards from the shelf by picture id, new cards for new pictures, `maps-ai.json`,
+  `eyes.json`), `aankh.picture_ids` and `jpeg_bytes`; `vm_claude_film`: the eyes step, `review: false`, picture ids kept
+  across a resume, `cards/` published; `codex_vm` and `vm_claude` pass the field; the player keeps every label off the
+  question card; `chhaya_film` moves a side's word past its crowd. Tests: 4 in `tests/test_vm_claude_film.py`
+  (AlmaariFilm), 2 in `tests/test_aankh.py` (TheShelfOnARun); the face checks of `test_aankh` run without OpenCV too
+  (the gates allow no skip; PR #339's first CI was red on it).
+- **Measured:** rehearsal on cf5t's work: AI sessions 0 (cf5t 2: place 20.1 and review 16.2 minutes), 12.9 minutes,
+  cf5t's questions 33 of 33, look problems 13 → 8 (all still lines; golden 12 still lines).
+- **Lesson kept:** what the look finds by code is fixed by code before any AI is asked to look.
