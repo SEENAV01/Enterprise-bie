@@ -97,7 +97,8 @@ CORNERS = ("", "top-left", "top-right", "bottom-left", "bottom-right")
 WORD_DOES = ("show", "split", "fly", "join", "count", "gone")
 SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "text", "lens", "bubble", "shake", "sparkle",
                 "burst",
-                "icon", "ring", "formula")   # the film cupboard's part 1 (bie/brain/film_almaari.py, 3 December 2026)
+                "icon", "ring", "formula",   # the film cupboard's part 1 (bie/brain/film_almaari.py, 3 December 2026)
+                "area")      # a named place lit as a whole, its outline from BIE's eyes (aankh 2, job k7, 9 December 2026)
 VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
 SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk")
 UNSKETCH = ("shatter", "fade")
@@ -2706,6 +2707,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
             seconds = sentences[-1]["dur"]
+            if sentence.get("hush"):                 # the shot's running flow pauses on this line (job k7, chhaya_film)
+                sentences[-1]["hush"] = True
             for field in ("words", "sketch", "unsketch", "sounds", "voices"):
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)

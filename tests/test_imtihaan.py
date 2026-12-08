@@ -207,5 +207,58 @@ class TheChecks(unittest.TestCase):
         self.assertEqual(imtihaan._point(film, self.maps, 1, "mid:sketch:t"), [(60.0, 30.0)])
 
 
+K7_FLOOR = 19        # job k7's questions (Claude's line-by-line review): the code before kadam 8 answered 1 of 19
+
+
+class TheKSeven(unittest.TestCase):
+    """11.6.3b again (job k7, review off): the questions from Claude's line-by-line review and Navin's 3 of 10."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = run_inputs("k7")
+        cls.questions = imtihaan.load("k7")["questions"]
+
+    def test_every_question_names_its_line_and_review_cause(self):
+        self.assertEqual(len(self.questions), 20)
+        self.assertEqual(len({q["id"] for q in self.questions}), 20)
+        for q in self.questions:
+            self.assertTrue(1 <= q["line"] <= 40 and q["checks"] and q["why"], q["id"])
+            self.assertTrue(q["kism"] in imtihaan.SCORED or q["kism"] == "map", q["id"])
+
+    def test_the_code_form_never_falls_below_its_floor(self):
+        res = imtihaan.ask(code_form(self.data), self.data["maps"], self.questions)
+        self.assertGreaterEqual(res["score"][0], K7_FLOOR, res["failed"])
+
+
+class TheAreaChecks(unittest.TestCase):
+    maps = {"worlds": {"p": {"at": {"Lumen": [50, 70], "reaction centre": [30, 40]},
+                             "areas": {"Lumen": {"poly": [[10, 60], [90, 60], [90, 80], [10, 80]], "share": 16}}}}}
+
+    def test_ends_in_counts_trips_ending_inside_the_area(self):
+        f = one_line({"moves": [{"what": "H+", "points": [[50, 40], [50, 70]]}, {"what": "H+", "points": [[50, 40], [50, 50]]}]})
+        self.assertFalse(imtihaan.check(f, self.maps, 1, {"kind": "ends_in", "thing": "H+", "area": "Lumen", "min": 1})[0])
+        self.assertTrue(imtihaan.check(f, self.maps, 1, {"kind": "ends_in", "thing": "H+", "area": "Lumen", "min": 1,
+                                                         "leave_out": 1})[0])
+
+    def test_a_split_inside_and_one_outside(self):
+        inside = one_line({"reacts": [{"at": [40, 70], "outputs": [{"what": "H", "to": [30, 72]}]}]})
+        outside = one_line({"reacts": [{"at": [40, 30], "outputs": [{"what": "H", "to": [30, 72]}]}]})
+        self.assertTrue(imtihaan.check(inside, self.maps, 1, {"kind": "react_in", "area": "Lumen"})[0])
+        self.assertFalse(imtihaan.check(outside, self.maps, 1, {"kind": "react_in", "area": "Lumen"})[0])
+
+    def test_lit_light_arrow_and_hush(self):
+        lit = one_line({"sketch": [{"id": "a", "kind": "area", "points": [[10, 60], [90, 60], [90, 80], [10, 80]]}],
+                        "moves": [{"what": "light", "points": [[32, 2], [30, 38]]}],
+                        "hush": True})
+        self.assertTrue(imtihaan.check(lit, self.maps, 1, {"kind": "lit", "area": "Lumen"})[0])
+        self.assertTrue(imtihaan.check(lit, self.maps, 1, {"kind": "falls_on", "to": "at:reaction centre"})[0])
+        self.assertTrue(imtihaan.check(lit, self.maps, 1, {"kind": "hush"})[0])
+        self.assertFalse(imtihaan.check(lit, self.maps, 1, {"kind": "plays"})[0])
+        up = one_line({"moves": [{"what": "light", "points": [[30, 38], [30, 2]]}],
+                       "sketch": [{"id": "t", "kind": "arrow", "points": [[30, 40], [30, 70]]}]})
+        self.assertFalse(imtihaan.check(up, self.maps, 1, {"kind": "falls_on", "to": "at:reaction centre"})[0])
+        self.assertTrue(imtihaan.check(up, self.maps, 1, {"kind": "arrow_into", "area": "Lumen"})[0])
+
+
 if __name__ == "__main__":
     unittest.main()

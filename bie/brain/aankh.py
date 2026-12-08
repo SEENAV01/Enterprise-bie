@@ -160,6 +160,74 @@ def clear_places(busy: np.ndarray, kind: str = "big", n: int = 4, keep_off: list
 
 # ---- the card ---------------------------------------------------------------------------------------------------------
 
+# ---- areas (aankh 2) --------------------------------------------------------------------------------------------------
+# Navin, 9 December 2026, on job k7 (11.6.3b, 3 of 10): "outer membrane inner membrane ka theek se na pata hona h plus
+# inke beech mein h plus jama hote theek se nhi rakhe gaye hain". The code knew each named place only as one point, so
+# four of five H⁺ that "gathered in the intermembrane space" stopped outside its thin golden band, a ring stood on the
+# balloon's knot, and water split on the stroma side of PS II. A place in these pictures is a field of one colour (the
+# film's ``look`` gives every region its own: lumen gold, matrix rose, stroma ivory), so its whole area is found by
+# growing from its named point over the pixels of the same colour (OpenCV's flood fill in Lab, the colour range fixed to
+# the point's own colour). A grow that runs over the picture's edges is the background, and one smaller than a sliver
+# is a thing, not a place: neither is an area. SAM 2 on the studio machine (``picture_parts``) is the road for objects
+# that are not one colour (a person, a balloon with its knot).
+
+AREA_WIDTH = 640                  # the picture is read at this width (an area's outline needs no more)
+AREA_TOLERANCES = (10, 14, 18, 22, 26)
+AREA_MIN = 0.004                  # under 0.4 % of the picture: a thing or a sliver, not a place
+AREA_MAX = 0.45                   # over 45 %, or holding three corners: the background
+
+
+def _point(value) -> list | None:
+    """A named place's single point, or None for a place the map names with several points (ETS's four proteins)."""
+    if isinstance(value, (list, tuple)) and len(value) == 2 and all(isinstance(v, (int, float)) for v in value):
+        return [float(value[0]), float(value[1])]
+    if isinstance(value, (list, tuple)) and len(value) == 1:
+        return _point(value[0])
+    return None
+
+
+def areas(rgb: np.ndarray, at: dict) -> dict:
+    """Each named place's area in a picture: {name: {"poly": [[x, y], ...], "box": [x0, y0, x1, y1], "share": percent}},
+    in percent of the frame; a place that is not a field of its own colour has none. Empty when OpenCV is missing."""
+    try:
+        import cv2
+    except ImportError:
+        return {}
+    h0, w0 = rgb.shape[:2]
+    w, h = AREA_WIDTH, max(1, round(h0 * AREA_WIDTH / w0))
+    small = cv2.resize(np.ascontiguousarray(rgb), (w, h), interpolation=cv2.INTER_AREA)
+    lab = cv2.cvtColor(cv2.GaussianBlur(small, (5, 5), 0), cv2.COLOR_RGB2Lab)
+    out: dict = {}
+    for name, value in (at or {}).items():
+        p = _point(value)
+        if p is None:
+            continue
+        x, y = min(w - 1, max(0, int(p[0] / 100 * w))), min(h - 1, max(0, int(p[1] / 100 * h)))
+        best = None
+        for tol in AREA_TOLERANCES:
+            mask = np.zeros((h + 2, w + 2), np.uint8)
+            cv2.floodFill(lab.copy(), mask, (x, y), 0, (tol,) * 3, (tol,) * 3,
+                          4 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | (255 << 8))
+            m = mask[1:-1, 1:-1] > 0
+            corners = int(m[0, 0]) + int(m[0, -1]) + int(m[-1, 0]) + int(m[-1, -1])
+            if m.mean() > AREA_MAX or corners >= 3:      # the plain ground the picture stands on
+                break
+            best = m
+        if best is None or best.mean() < AREA_MIN:
+            continue
+        found, _ = cv2.findContours(best.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        if not found:
+            continue
+        c = max(found, key=cv2.contourArea)
+        c = cv2.approxPolyDP(c, 0.004 * cv2.arcLength(c, True), True)
+        if len(c) < 3:
+            continue
+        poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c[:80]]
+        xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+        out[name] = {"poly": poly, "box": [min(xs), min(ys), max(xs), max(ys)], "share": round(float(best.mean()) * 100, 1)}
+    return out
+
+
 def look(path: str | Path) -> dict:
     """What the eyes read in a picture: faces (or None when they cannot look for faces), clear places for each size,
     and the busy map (for ``drawn``)."""
@@ -201,6 +269,9 @@ def card(path: str | Path, picture_id: str = "", world_name: str = "", world: di
             source[key] = "ai-place"
     if seen["faces"] is None and world.get("people"):
         source["faces"] = "ai-place"
+    found = areas(load(path), world.get("at") or {})        # aankh 2: each named place's whole area, from the pixels
+    if found:
+        naksha["areas"], source["areas"] = found, "aankh"
     return {"schema": CARD, "id": sha1_of(path), "picture": picture_id or Path(path).stem, "world": world_name,
             "size": seen["size"], "prompt": prompt, "naksha": naksha, "source": source,
             "used_in": [], "verdicts": []}
@@ -257,6 +328,8 @@ def apply_cards(maps: dict, cards: dict) -> dict:
             if not w.get(key) and laid.get(key):
                 w[key] = laid[key]
         w["people"], w["clear"] = laid["people"], laid["clear"]
+        if laid.get("areas"):                     # the eyes' areas, for the run's own named points where they match
+            w["areas"] = {k: v for k, v in laid["areas"].items() if k in (w.get("at") or {})} or laid["areas"]
     return out
 
 

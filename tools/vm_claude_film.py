@@ -149,7 +149,9 @@ every 10 %): read the points off it. Look at every picture (read the image files
    {{"<world, as in needs.json>": {{"picture": "<picture id>", "type": "photo" or "cutaway", "at": {{"<name>": [x, y]}},
    ...}}}}}}. For every world of needs.json: "at" for each of its names that is in the picture (a stretch, such as a
    chain of carriers, as a list of points in order, through every carrier the road passes; a name not in the picture is
-   left out, BIE reports it); "people": [{{"face": [x, y], "mouth": [x, y], "voice": "man" or "woman"}}] when people is
+   left out, BIE reports it). A name of a whole thing or a space points at its middle, well inside it (the balloon at
+   the middle of the balloon, not its knot; a space at its widest part); a name of a membrane or a skin points on it;
+   BIE's eyes grow each place's whole area from its point; "people": [{{"face": [x, y], "mouth": [x, y], "voice": "man" or "woman"}}] when people is
    true; "painted": ["<a molecule or ion the picture itself paints>"] (BIE then never starts a moving copy on it);
    "clear": [[x, y], ...] two or three empty places for words and marks, off faces and the main structures;
    "parts": [{{"id", "name", "seen": "front", "side" or "",

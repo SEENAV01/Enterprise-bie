@@ -1,0 +1,274 @@
+{
+ "schema": "bie.imtihaan/1",
+ "run": "k7",
+ "note": "Job k7 (11.6.3b again, 8-9 December 2026, review off): Navin's 3 of 10 and Claude's line-by-line review (page '11.6.3b Line Parakh': 10 lines fully shown, 15 half, 15 not). Each question is a fault of that review that kadam 8 (aankh 2 and the flow pause) fixes for every heading; the word verbs, comparison lines and the exam mark are the next kadam.",
+ "questions": [
+  {
+   "id": "k7-L1",
+   "line": 1,
+   "kism": "niyam",
+   "why": "L1 a crowd's murmur under one H⁺ (Claude's review, R8: sounds chosen by a word)",
+   "checks": [
+    {
+     "kind": "sound",
+     "not": [
+      "murmur"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k7-L5",
+   "line": 5,
+   "kism": "niyam",
+   "why": "L5 'gubbare ki jhilli ... andar ki jagah lumen': the words stood on the water below; the skin and the inside should light (R2, R4)",
+   "checks": [
+    {
+     "kind": "lit",
+     "area": "Lumen"
+    }
+   ]
+  },
+  {
+   "id": "k7-L9",
+   "line": 9,
+   "kism": "niyam",
+   "why": "L9 'do membrane ... bahar wali, andar wali': seven electrons ran under a line about membranes; the folded inner membrane should light (R1, R4)",
+   "checks": [
+    {
+     "kind": "hush"
+    },
+    {
+     "kind": "lit",
+     "area": "andar wali"
+    }
+   ]
+  },
+  {
+   "id": "k7-L10",
+   "line": 10,
+   "kism": "niyam",
+   "why": "L10 'patli-si jagah ko intermembrane space': the band should light as a whole, the electrons pause (R1, R2, R4)",
+   "checks": [
+    {
+     "kind": "hush"
+    },
+    {
+     "kind": "lit",
+     "area": "Intermembrane space"
+    }
+   ]
+  },
+  {
+   "id": "k7-L11",
+   "line": 11,
+   "kism": "niyam",
+   "why": "L11 'inter yaani beech': a meaning line; the running electrons pause (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L12",
+   "line": 12,
+   "kism": "niyam",
+   "why": "L12 'electron ETS se guzarte': the one electron was lost among seven already running (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L13",
+   "line": 13,
+   "kism": "niyam",
+   "why": "L13 'H⁺ isi beech wali jagah mein jama': four of five H⁺ stopped outside the thin band; they end inside it (R2, R5, R7)",
+   "checks": [
+    {
+     "kind": "ends_in",
+     "thing": "H+",
+     "area": "Intermembrane space",
+     "min": 4
+    },
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L14",
+   "line": 14,
+   "kism": "niyam",
+   "why": "L14 both sides: H⁺ fill the lumen and the mitochondrion's intermembrane space, inside each (R2)",
+   "checks": [
+    {
+     "kind": "ends_in",
+     "thing": "H+",
+     "area": "Intermembrane space",
+     "min": 2,
+     "leave_out": 4
+    },
+    {
+     "kind": "ends_in",
+     "thing": "H+",
+     "area": "lumen",
+     "min": 2,
+     "leave_out": 4
+    }
+   ]
+  },
+  {
+   "id": "k7-L16",
+   "line": 16,
+   "kism": "niyam",
+   "why": "L16 a question: everything should stop, not seven electrons running (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L17",
+   "line": 17,
+   "kism": "niyam",
+   "why": "L17 'electron ka safar ek baar phir': the one electron should be seen alone (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L18",
+   "line": 18,
+   "kism": "niyam",
+   "why": "L18 'roshni padte hi ... uchhalta': light went up away from PS II; it falls onto the reaction centre (R5)",
+   "checks": [
+    {
+     "kind": "falls_on",
+     "to": "at:reaction centre"
+    },
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L19",
+   "line": 19,
+   "kism": "niyam",
+   "why": "L19 a new term: the running electrons pause (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L20",
+   "line": 20,
+   "kism": "niyam",
+   "why": "L20 a meaning: the running electrons pause (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L22",
+   "line": 22,
+   "kism": "niyam",
+   "why": "L22 'teen jagah': a water sound on 'teen' (R8)",
+   "checks": [
+    {
+     "kind": "sound",
+     "not": [
+      "water"
+     ]
+    },
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L23",
+   "line": 23,
+   "kism": "niyam",
+   "why": "L23 'paani ka tootna, jo thaili ke andar hota hai': the split was on the stroma side, L28 shows it inside; the split and its parts stay in the lumen (R5)",
+   "checks": [
+    {
+     "kind": "react_in",
+     "area": "Lumen"
+    },
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L24",
+   "line": 24,
+   "kism": "niyam",
+   "why": "L24 PQ's H⁺: the running electrons pause (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L25",
+   "line": 25,
+   "kism": "niyam",
+   "why": "L25 NADPH: the running electrons pause (R1)",
+   "checks": [
+    {
+     "kind": "hush"
+    }
+   ]
+  },
+  {
+   "id": "k7-L29",
+   "line": 29,
+   "kism": "niyam",
+   "why": "L29 'teer lumen ki or': the arrow ran along the membrane; it points into the lumen (R5)",
+   "checks": [
+    {
+     "kind": "arrow_into",
+     "area": "Lumen"
+    }
+   ]
+  },
+  {
+   "id": "k7-L30",
+   "line": 30,
+   "kism": "niyam",
+   "why": "L30 'H⁺ seedhe lumen mein chhootte': the H⁺ end inside the lumen (R2)",
+   "checks": [
+    {
+     "kind": "ends_in",
+     "thing": "H+",
+     "area": "Lumen",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "k7-L38",
+   "line": 38,
+   "kism": "map",
+   "why": "L38 the dam's level: its water's own flow may play, the line speaks of water",
+   "checks": [
+    {
+     "kind": "plays"
+    }
+   ]
+  }
+ ]
+}

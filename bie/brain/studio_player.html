@@ -24,11 +24,11 @@
 .wsvg,.ssvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .labels{position:absolute;inset:0;pointer-events:none}
 .spot{position:absolute;inset:0;pointer-events:none;opacity:0}
-.pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.62rem,1.3vw,.9rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
+.pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.72rem,1.6vw,1.12rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
 .pin.new{background:var(--gold);color:#17140a;border-color:var(--gold)}
 /* G2 (Navin, 29 November 2026): after its line a structure's name stays as small white letters right on the structure, in
    its short form, with no box, line or ring ("khali gola rakhne ka bhi koi fayda nahi") */
-.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.6rem,1.15vw,.86rem);
+.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.66rem,1.4vw,1rem);
   text-shadow:0 0 3px rgba(5,14,18,.95),0 0 7px rgba(5,14,18,.85),0 0 12px rgba(5,14,18,.6);animation:none}
 .lead.oldl,.dot.oldd{opacity:0!important}
 /* a word card (Navin, 1 December 2026: words stuck on empty places stayed on the picture): no ring or line, near the
@@ -185,6 +185,9 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .board span{display:flex;gap:.45em;align-items:center;transition:color .5s,text-shadow .5s}.board span::before{content:'?';color:var(--gold);font-weight:900}
 .board span.lit{color:var(--gold);text-shadow:0 0 10px rgba(232,194,106,.9)}
 .sk{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.42}
+.skarea{fill:rgba(242,199,92,.24);stroke:#ffd75a;stroke-width:.42;stroke-linejoin:round;stroke-dasharray:100;filter:drop-shadow(0 0 .7px #ffd75a);animation:skarea 1.3s ease-out both,skpulse 2.6s ease-in-out 1.3s 2}
+.skarea.edge{fill:none;stroke-width:.75}
+@keyframes skarea{0%{stroke-dashoffset:100;fill-opacity:0}70%{fill-opacity:.4}100%{stroke-dashoffset:0;fill-opacity:1}}@keyframes skpulse{50%{opacity:.6}}
 .sk.thought{stroke:#8a5a1c;stroke-width:.5;stroke-dasharray:1.1 .8;opacity:.95;filter:drop-shadow(0 0 .25px #fff8e6)}.sk.ink{stroke:#ffffff}.sk.red{stroke:#ff6a55;stroke-width:.55}.sk.gold{stroke:#f2c75c}
 .sk.chalk{stroke:#f4f1e6;stroke-width:.5;opacity:.9}
 .bubf{fill:#fffdf6;stroke:#2a2a2a;stroke-width:.3}.bubh{stroke:#fffdf6;stroke-width:.5}.bubt{font-size:2.15px;font-weight:800;fill:#1f1f1f}
@@ -342,7 +345,14 @@ function fieldsStep(now){if(!fxc||!fields.length)return;const W=fxc.clientWidth,
 function textLayer(){const base=$('world').querySelector('.svg.base');if(!base)return;const t=base.cloneNode(true);t.className='svg tl';
   t.querySelectorAll('[id]').forEach(e=>{e.dataset.oid=e.id;e.removeAttribute('id');});$('world').appendChild(t);texts=[...t.querySelectorAll('text')];}
 // a word the camera cuts at the frame edge fades out (half a word on screen reads as a mistake); it returns when whole again
-function edgeCut(now){if(!texts.length||now-lastCut<120)return;lastCut=now;const S=$('stage').getBoundingClientRect();
+let lastSk=0;
+function skEdge(now){if(!wsvg||now-lastSk<150)return;lastSk=now;const S=$('stage').getBoundingClientRect(),W=wsvg.getBoundingClientRect(),
+  ux=W.width/100,uy=W.height/56.25;if(!ux||!uy)return;
+  wsvg.querySelectorAll('g.skg text.skt').forEach(q=>{const r=q.getBoundingClientRect();if(!r.width)return;let dx=0,dy=0;
+    if(r.left<S.left+6)dx=S.left+6-r.left;else if(r.right>S.right-6)dx=S.right-6-r.right;
+    if(r.top<S.top+6)dy=S.top+6-r.top;else if(r.bottom>S.bottom-6)dy=S.bottom-6-r.bottom;
+    if(dx||dy){const ox=(+q.dataset.dx||0)+dx/ux,oy=(+q.dataset.dy||0)+dy/uy;q.dataset.dx=ox;q.dataset.dy=oy;q.setAttribute('transform',`translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);}});}
+function edgeCut(now){skEdge(now);if(!texts.length||now-lastCut<120)return;lastCut=now;const S=$('stage').getBoundingClientRect();
   for(const t of texts){const r=t.getBoundingClientRect();if(!r.width)continue;
     t.classList.toggle('cut',r.left<S.left-1||r.right>S.right+1||r.top<S.top-1||r.bottom>S.bottom+1);}}
 
@@ -698,7 +708,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
           jy=reduced?wob*.4:.3*Math.sin(now/83+i*2.9)+.16*Math.sin(now/37+i*1.1);
         if(ac.mol){g.setAttribute('transform',`translate(${(p[0]+jx).toFixed(2)} ${(p[1]+jy).toFixed(2)})`);g.firstChild.setAttribute('transform',`rotate(${(Math.sin(now/420+i)*9).toFixed(1)})`);}
         else g.setAttribute('transform',`translate(${(p[0]+jx).toFixed(2)} ${(p[1]+jy).toFixed(2)}) rotate(${ac.rot?(p[2]*57.3).toFixed(1):((now/30+i*40)%360).toFixed(0)})`);
-        if(u<1||rep)g.style.opacity=Math.min(1,u*8,(1-u)*8+(rep?0:1));if(ac.dim)g.style.opacity=(parseFloat(g.style.opacity)||0)*.3;
+        if(u<1||rep)g.style.opacity=Math.min(1,u*8,(1-u)*8+(rep?0:1));if(ac.dim)g.style.opacity=(parseFloat(g.style.opacity)||0)*.3;if(ac.loop){const h=hushOf(now);if(h<1)g.style.opacity=(parseFloat(g.style.opacity)||0)*h;}
         const seen=parseFloat(g.style.opacity)||0;(ac.tails[i]||[]).forEach((c,j)=>{const v=u-TAIL[j];if(v<0||v>=1||u>=1&&!rep){c.style.opacity=0;return;}
           const q=ac.path.at(ease(v)*.98+v*.02);c.setAttribute('cx',q[0].toFixed(2));c.setAttribute('cy',(q[1]+wob*.4).toFixed(2));c.style.opacity=(seen*(.45-j*.13)).toFixed(3);});});}
     else if(ac.kind==='grow'){const u=Math.min(1,t/ac.ms),off=ac.path.total*(1-ease(u));ac.tube.style.strokeDashoffset=off;ac.core.style.strokeDashoffset=off;
@@ -708,7 +718,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       ac.ring.setAttribute('r',(.5+v*6).toFixed(2));ac.ring.setAttribute('opacity',v>0&&v<1?(1-v).toFixed(2):0);}
     else if(ac.kind==='react')stepReact(ac,t,now);
     else if(ac.kind==='stream'){const grow=Math.max(0,Math.min(1,t/ac.ms)),gone=!ac.loop&&ac.until&&now>ac.until+800?Math.max(0,1-(now-ac.until-800)/700):1,
-        op=t<0?0:gone,L=ac.path.total||100,flow=-(now-ac.born)/1000*L*.55;
+        op=(t<0?0:gone)*(ac.loop?hushOf(now):1),L=ac.path.total||100,flow=-(now-ac.born)/1000*L*.55;
       [ac.body,ac.shine,ac.foam].forEach((e,j)=>{e.style.opacity=(op*[.62,.85,.8][j]).toFixed(3);});
       ac.body.setAttribute('stroke-dasharray',(L*grow).toFixed(2)+' '+L.toFixed(2));
       ac.shine.setAttribute('stroke-dashoffset',flow.toFixed(2));ac.foam.setAttribute('stroke-dashoffset',(flow*1.4).toFixed(2));
@@ -935,7 +945,12 @@ function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
   if(t.think){const clock=el('i','qclock');c.appendChild(clock);const t0=performance.now()+Math.max(0,(t.dur||3)-THINK_TAIL)*1000,span=Math.max(1,(t.after||2.1)+THINK_TAIL)*1000,my=token;
     const run=now=>{if(my!==token||!clock.isConnected)return;const u=Math.max(0,Math.min(1,(now-t0)/span));clock.style.setProperty('--a',(u*360).toFixed(1)+'deg');if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
   if(t.ask.x!=null&&fxBox){const m=el('div','qmark','?');m.style.left=t.ask.x+'%';m.style.top=Math.max(5,t.ask.y-8)+'%';fxBox.appendChild(m);}}
+// a line that pauses the shot's running flows fades them out and the next line brings them back (job k7, 11.6.3b: seven
+// electrons ran under a question and the term lines; Navin, 9 December 2026: "jaise electron ka flow")
+let HUSH=null;
+function hushOf(now){if(!HUSH)return 1;return HUSH.on?Math.max(0,1-(now-HUSH.t)/350):Math.min(1,(now-HUSH.t)/500);}
 function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
+  {const was=k>0&&HUSH&&HUSH.on,now0=performance.now();HUSH=t.hush?{on:true,t:was?HUSH.t:now0}:(was?{on:false,t:now0}:null);}
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
@@ -1045,6 +1060,10 @@ function skPop(n,x,y){n.style.transformBox='fill-box';n.style.transformOrigin='c
 function sketchDo(it){if(!wsvg)return;let g=wsvg.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
   if(!g){g=sv('g',{class:'skg'},wsvg);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
+  // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
+  // only the outline (a membrane, the skin of a space)
+  if(it.kind==='area'&&P.length>2){sv('path',{d:'M'+P.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z',
+    class:'skarea'+(st==='chalk'?' edge':''),pathLength:100},g);return;}
   if(it.kind==='icon'){const m=(AL.icons||{})[it.icon];if(!m)return;const s=+it.size||5,[x,y]=P[0],ig=sv('g',{class:'skicon',
       transform:`translate(${(x-s/2).toFixed(2)} ${(y-s/2).toFixed(2)}) scale(${(s/24).toFixed(4)})`},g);
     // the place stays on the outer group and the pop runs on an inner one: a CSS transform replaces an SVG transform

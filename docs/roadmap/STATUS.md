@@ -139,6 +139,40 @@ imtihaan (17 questions from Claude's viewing and Navin's verdict) 0 → 17 of 17
 run's maps, 110 with the cards); a rehearsal of 11.6.3b on k6's pictures with the fixed script: text outside the frame
 4 → 0, hidden moving things 2 → 0. The last rehearsal with every fix: BIE's look found 8 problems → 3 (words covering each other 4 → 0, a name on a moving thing 1 → 0; left: 3 still lines, L4 and L5 the balloon named, L38 the level). A level now climbs from its word ("level") to the line's end, not in the line's first 3.6 s (`studio_film.effect_times`, the player's `delay`/`ms`). Next: 11.6.3b again on the VM (job k7: fx11 script, new pictures, review off), Claude's
 viewing, then Navin's.
+**Job k7, 11.6.3b again (8-9 December; results `blindtest-results:runs/vm-k7-film-1163b-naye-kaam-brain-studio`):**
+fx11's lines, ch4's chhaya, kadam 7's verbs, new pictures asked matte and natural, review off; AI for the plan (11.8
+minutes), the pictures (Codex, 7.7) and the place step (3.2); the form by code; 35.0 minutes with the MP4, ₹0. **Navin's
+verdict (9 December, 03:38), after about the first 2 minutes: 3 of 10 again**, "kuchh jyada fark mujh e mehsoos nhi hua";
+his notes: ATP synthase on the mitochondrion; outer and inner membrane not clear; the H⁺ between them not placed right;
+"bahut si cheejen white akshar bade ya chhote screen par aane ke bharose chhod di gayi hai"; "kaam ko ek taya cheej maan
+liya hai jo script ke purpose ko nhi pura krti ... jaise electron ka flow". He asked for a full review as a child, a
+teacher and a director, with the eyes. **Claude's review** (page "11.6.3b Line Parakh"; every line against what its own
+chhaya asked): 10 lines fully shown, 15 half, 15 not (about 4 of 10; Claude had first said 6 from 4 frames a line); the
+first 2 minutes the weakest (10 of 17 not shown); the eyes measured 4 of 5 H⁺ outside the intermembrane band (L13), all
+4 of the mitochondrion's outside it (L14), the water split 9-26 % away from the lumen on the stroma side (L23, while L28
+splits it inside). Nine code habits: a flow running through every line of a shot (18 lines); places as points, not
+areas; no verbs for words; no verbs for areas; sides and directions guessed from names; small names cut at the edge and
+leftovers that stay; the camera not close on small events; sounds chosen by a word; comparison lines acted on one side.
+On the mitochondrion's ATP synthase: the picture is right (inner membrane, head in the matrix), the film never used it.
+**Kadam 8 IMPLEMENTED (branch `kadam8-aankh-2`): aankh 2 and the flow pause, for every heading.** `aankh.areas`: each
+named place's whole area grown from its point over its own colour (OpenCV flood fill in Lab, the range fixed to the
+point's colour; a grow over three corners or 45 % of the picture is the ground; none under 0.4 %), on every new card
+(`naksha.areas`, source "aankh") and laid on the run's maps. `chhaya_film`: what gathers ends inside its place's area,
+spread near where it comes in; a road ends inside its last place's area; H⁺ crosses a chain of proteins at one of them;
+water split "inside" stays inside, its parts go when no next line speaks of them; a place named on a showing line lights
+as a whole (new sketch kind `area`: its outline drawn in, its inside softly filled; a membrane named on a skin lights only
+the outline) and its name stands in it, and moves only within it; a thin space brings the camera to 1.6; "teer X ki or"
+points into X's area; the electron that "uchhle" is what moves and light falls onto the reaction centre from above; the
+shot's running flow pauses (`hush`) on a question, a new word, a meaning, a pointer or an exam line, on a line that moves
+that thing itself, and on a line that does not speak of it; water sounds only when water goes, a crowd's murmur only
+where people are; the camera keeps only the line's own names in frame. Player: the pause fades running flows out and back;
+written words slide back inside the frame; names 1.12 rem (were 0.9). The place step is told to point a whole thing at
+its middle. Measured: job k7's 20 questions from the review: the code before 1 of 19 scored, now 19 of 19; k6's 17 and
+11.6.3a's 110 unchanged (107 with each run's maps, 110 with the cards); 405 focused tests and 284 wider tests OK.
+A rehearsal of k7 on this machine with the kadam 8 code (k7's pictures; the eyes made 8 new cards with areas; no AI): the H⁺ end inside the balloon, the intermembrane band and the lumen; the balloon's skin and the band light as wholes; light falls onto PS II and the electron jumps up; water splits in the lumen; the arrow points down into the lumen; the running flow pauses on 20 lines. Its look: 2 still lines (L4, L5) and a big word over a mover (L19, L20, the word verbs of kadam 9); a name over the gathered H⁺ and the chloroplast lit instead of its thylakoid (L7, L2) were fixed after it.
+Next (kadam 9, the rest of the review): verbs for words (fly onto a thing, follow a mover, spread in an area, "=", a table
+at a comparison's end, the exam mark, a big counter), comparison lines acted on both sides (L1, L14), a thing shrinking to
+a corner (L15), a question's crowd and empty road (L16); then 11.6.3b again on the VM.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

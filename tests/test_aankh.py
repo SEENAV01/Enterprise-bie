@@ -205,5 +205,41 @@ class TheShelfOnARun(unittest.TestCase):
             self.assertEqual(aankh.lay(work, shelf)["almaari"], ["kamra"])     # its old card no longer fits it
 
 
+def has_cv2() -> bool:
+    try:
+        import cv2  # noqa: F401
+    except Exception:  # noqa: BLE001
+        return False
+    return True
+
+
+class TheEyesFindAreas(unittest.TestCase):
+    """Aankh 2 (job k7, Navin, 9 December 2026: "h plus inke beech mein jama hote theek se nhi rakhe gaye hain"): a named
+    place's whole area grown from its point over its own colour. Where OpenCV is missing (the CI runners) there are no
+    areas, never a guess; where it is, the mitochondrion's intermembrane space is the thin golden band."""
+
+    def test_the_intermembrane_space_is_a_thin_band(self):
+        found = aankh.areas(aankh.load(FIX / "aankh" / "mito-640.jpg"),
+                            {"Intermembrane space": [84, 73], "ETS": [[28, 60], [44.5, 63]]})
+        if not has_cv2():
+            self.assertEqual(found, {})
+            return
+        self.assertNotIn("ETS", found)                       # a place named by several points has no single area
+        band = found["Intermembrane space"]
+        self.assertLess(band["share"], 15)
+        self.assertTrue(chhaya_film.in_poly(band["poly"], [84, 73]))
+        self.assertFalse(chhaya_film.in_poly(band["poly"], [55, 36]))   # the matrix is not the band
+        self.assertFalse(chhaya_film.in_poly(band["poly"], [87, 80]))   # nor is the outer skin below it
+
+    def test_a_card_carries_the_areas_from_the_eyes(self):
+        c = aankh.card(FIX / "aankh" / "mito-640.jpg", "mito", "Mitochondria", {"at": {"Intermembrane space": [84, 73]}})
+        if not has_cv2():
+            self.assertNotIn("areas", c["naksha"])
+            return
+        self.assertIn("Intermembrane space", c["naksha"]["areas"])
+        self.assertEqual(c["source"]["areas"], "aankh")
+        self.assertIn("areas", aankh.world_from_card(c))
+
+
 if __name__ == "__main__":
     unittest.main()

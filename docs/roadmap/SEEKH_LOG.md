@@ -4464,3 +4464,27 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   look: text off the frame 4 → 0, moving things hidden 2 → 0.
 - **Lesson kept:** a chhaya that says what to show is not enough; every kind of showing it can ask for needs its own
   hand in code, written once for every heading.
+
+## Entry · padav 5, kadam 8: aankh 2 and the flow pause (9 December 2026)
+
+- **Taught:** job k7 (11.6.3b again, review off) scored 3 of 10 from Navin again. Claude's line-by-line review against
+  each line's chhaya: 10 lines fully shown, 15 half, 15 not; Claude's first score of 6 from four frames a line was wrong.
+  The causes are code habits: a shot's flow ran under every line (18 lines); places were points, so H⁺ ended outside the
+  thin intermembrane band and a ring stood on a knot; water split on the stroma side; light went up; an arrow went
+  sideways; sounds came from words; names were small and cut.
+- **Changed in BIE:** `aankh.areas` (each named place's area from its point, OpenCV flood fill in Lab with the range fixed
+  to the point's colour; on every new card as `naksha.areas`, laid on the run's maps); `chhaya_film` (gathering and roads
+  end inside areas; H⁺ crosses a chain at one protein; a split said inside stays inside and its parts go; a named place or
+  membrane lights as a whole with the new sketch kind `area` and its name stands in it; a pointless second name of a
+  found space is that space; the camera to 1.6 on a thin space; "teer X ki or" into X; the electron that "uchhle" moves
+  and light falls on the reaction centre; the flow pauses (`hush`) on questions, terms, meanings, pointers, exam lines,
+  lines that move that thing and lines that do not speak of it; sounds from what happens; the camera keeps only the
+  line's own names in frame); `studio_film` (`hush`, sketch kind `area`); the player (the pause, `area`, written words
+  kept inside the frame, bigger names); the place step's instruction (a whole thing's name at its middle); `imtihaan`
+  checks `hush`, `plays`, `ends_in`, `react_in`, `lit`, `falls_on`, `arrow_into`; 20 k7 questions and their fixture
+  with the eyes' areas. Tests: `TheEyesFindAreas` (2), `TheKSeven` (2), `TheAreaChecks` (3), `TheKSevenFixes` (9),
+  `TheFlowPausesAndAreasLight` (1).
+- **Measured:** k7's questions: 1 of 19 scored before, 19 of 19 now; k6's 17 and 11.6.3a's 110 unchanged; a rehearsal
+  of k7 with no AI showed every fix on the frames.
+- **Lesson kept:** judge a film line by line against what its own chhaya asked, and count; a check that only looks for
+  text in the frame or a still screen rewarded motion for its own sake, which is how a flow came to run under every line.
