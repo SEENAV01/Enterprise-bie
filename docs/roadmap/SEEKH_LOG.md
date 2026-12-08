@@ -4455,7 +4455,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   stood on for lines; small molecules and carriers were too small; pictures read as toys.
 - **Changed in BIE:** `chhaya_film` (filling, counting, numbered places, the road never taken, H⁺ in numbers, gathering
   from a badlaav, the breaking thing never the mover, fading of a line's marks, words off moving things, the subject's
-  size and camera, words in frame); a move's `stay` (player, `studio_film.held`, `film_check`'s repeat notes); the player
+  size and camera, words in frame, two big words of a line apart, an older written word faded under a big word, a
+  name off the roads under it); a move's `stay` (player, `studio_film.held`, `film_check`'s repeat notes); the player
   keeps labels inside the frame; `vm_claude_film.science_look`; `imtihaan` checks `gather`, `beads`, `marks`,
   `cross_on`, `stale`, `react_size` and the region `moves`; questions `k6.json` and fixture `k6.json.gz`. Tests:
   `TheKSixVerbs` (8), `TheKSix` (2), `TheChecks` (+3), `SciencePictures` (2), `ThingsThatStayAndNamesInFrame` (2).

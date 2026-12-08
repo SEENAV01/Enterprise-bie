@@ -588,6 +588,32 @@ class TheKSixVerbs(unittest.TestCase):
         self.assertIn("chamak16", {u["id"] for u in self.line(17)["unsketch"]})
         self.assertIn("likh20-jagaana", {u["id"] for u in self.line(21)["unsketch"]})      # JAGAANA left with the electron
 
+    def test_two_big_words_of_one_line_stand_apart(self):
+        # the rehearsal of 11.6.3b, L11: INTER and SPACE were put on one spot
+        shown = [w for w in self.line(11)["words"] if w["do"] == "show"]
+        self.assertEqual([w["text"] for w in shown], ["INTER", "SPACE"])
+        a, b = shown
+        self.assertTrue(abs(a["x"] - b["x"]) > 18 or abs(a["y"] - b["y"]) >= 9, shown)
+
+    def test_a_big_word_takes_the_place_of_an_older_written_word(self):
+        # L10: INTERMEMBRANE SPACE came over L9's "bahar wali", which had had its line
+        self.assertIn("likh9-0", {u["id"] for u in self.line(10)["unsketch"]})
+
+    def test_a_name_keeps_off_the_roads_under_it(self):
+        # L30: "Lumen" stood on the road of the H⁺ going into the lumen
+        for shot in self.film["shots"]:
+            rows = shot["sentences"]
+            for i, s in enumerate(rows):
+                for pin in s["pins"]:
+                    if pin["label"].lower() != "lumen":
+                        continue
+                    half = 0.65 * len(pin["label"]) + 1.5
+                    box = (pin["x"] - half, pin["y"] - 3.5, pin["x"] + half, pin["y"] + 3.5)
+                    for later in rows[i:]:
+                        for m in later["moves"]:
+                            if not m.get("loop"):
+                                self.assertFalse(chhaya_film._crosses(m["points"], box, False), (pin, m["points"]))
+
 
 if __name__ == "__main__":
     unittest.main()

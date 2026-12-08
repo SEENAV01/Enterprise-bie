@@ -133,7 +133,7 @@ nothing, no other line's arrow taken away); H⁺ let straight into a closed spac
 badhe" gathers them there; what breaks is never the mover; a line's rings, sparkles and a word written on a mover fade
 after it; big words keep off what moves (or cover least); the line's subject big (single kit trips size 2, a small
 molecule's meeting 2.4, the camera to it at 1.6, to a carrier as close as its road allows); written words stay in frame
-when the camera moves in. Player: a label slides back inside the frame. Picture prompts: every science picture is asked
+when the camera moves in; two big words of one line stand side by side or one under the other, never on one spot; a big word that lands on an older line's written word fades it; a name slides off the roads that move under it for the rest of its shot. Player: a label slides back inside the frame. Picture prompts: every science picture is asked
 matte and natural before Codex draws it (`vm_claude_film.science_look`; the skill says the same). Measured: the k6
 imtihaan (17 questions from Claude's viewing and Navin's verdict) 0 → 17 of 17; 11.6.3a's 110 unchanged (107 with each
 run's maps, 110 with the cards); a rehearsal of 11.6.3b on k6's pictures with the fixed script: text outside the frame

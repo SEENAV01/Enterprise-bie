@@ -2189,6 +2189,7 @@ class Writer:
         taken = [(p["x"], p["y"]) for p in self.shot_pins if not p.get("card")] + \
                 [tuple(x["points"][0]) for x in s["sketch"] if x["kind"] in ("text", "bubble") and x.get("points")]
         busy = self.busy(world, s)
+        placed = []                                         # this line's big words, each (x, y, half width)
         for w in s["words"]:
             if w["do"] not in ("show", "join"):
                 continue
@@ -2196,12 +2197,17 @@ class Writer:
 
             def hits_at(x0, y):
                 return any(abs(x - x0) < half + 4 and abs(yy - y) < 13 for x, yy in taken) or \
-                    any(abs(x - x0) < half + 3 and abs(yy - y) < 12 for x, yy in busy)
+                    any(abs(x - x0) < half + 3 and abs(yy - y) < 12 for x, yy in busy) or \
+                    any(abs(x - x0) < half + h + 2 and abs(yy - y) < 9 for x, yy, h in placed)
             spots_free = [p for p in ((world or {}).get("clear") or []) if isinstance(p, list) and len(p) == 2]
             if not hits_at(w["x"], w["y"]):
+                placed.append((w["x"], w["y"], half))
                 continue
-            # the map's empty places first (job cf5s's review: CHEMIOSMOTIC over CF₁, HYPOTHESIS over a head)
-            tries = [(p[0], p[1]) for p in spots_free if w["do"] == "show"] + \
+            # beside the line's word before it, as it is read (job k6's rehearsal, L11: INTER and SPACE on one spot);
+            # then the map's empty places (job cf5s's review: CHEMIOSMOTIC over CF₁, HYPOTHESIS over a head)
+            tries = [(px + ph + half + 3, py) for px, py, ph in placed[-1:]] + \
+                    [(px - ph + half, py + 10) for px, py, ph in placed[-1:]] + \
+                    [(p[0], p[1]) for p in spots_free if w["do"] == "show"] + \
                     [(x, y) for y in (14, 8) for x in (50, 27, 73)] + \
                     [(x, y) for y in (36, 60) for x in (50, 27, 73)]
             roads = [tuple(q) for road in [m["points"] for m in s["moves"]] + list(getattr(self, "flow_roads", []))
@@ -2212,7 +2218,8 @@ class Writer:
                 # INTERMEMBRANE SPACE on the ETS's electrons), then a name, then a still thing
                 return 3 * sum(abs(x - x0) < half + 3 and abs(yy - y) < 8 for x, yy in roads) + \
                     2 * sum(abs(x - x0) < half + 4 and abs(yy - y) < 13 for x, yy in taken) + \
-                    sum(abs(x - x0) < half + 3 and abs(yy - y) < 12 for x, yy in busy)
+                    sum(abs(x - x0) < half + 3 and abs(yy - y) < 12 for x, yy in busy) + \
+                    9 * sum(abs(x - x0) < half + h + 2 and abs(yy - y) < 9 for x, yy, h in placed)
             least = None
             for x, y in tries:
                 x, y = _clip(x, half + 2, 98 - half), _clip(y, 5, 80)
@@ -2224,6 +2231,16 @@ class Writer:
             else:
                 if least and cost(*least) < cost(w["x"], w["y"]):
                     w["x"], w["y"] = least
+            placed.append((w["x"], w["y"], half))
+            # a word an earlier line wrote, under where this big word now stands, has had its line: it fades as the big
+            # word comes (job k6's rehearsal, L10: INTERMEMBRANE SPACE over L9's "bahar wali"); kept marks stay
+            gone = {u.get("id") for u in s["unsketch"]}
+            for key, (x, y, _t) in list(getattr(self, "texts_here", {}).items()):
+                if str(key[0]).startswith("likh") and key[0] not in gone and \
+                        abs(x - w["x"]) < half + 4 and abs(y - w["y"]) < 8:
+                    s["unsketch"].append({"id": key[0], "how": "fade", "on": w.get("on") or ""})
+                    gone.add(key[0])
+                    self.texts_here.pop(key, None)
         spots = getattr(self, "word_xy", {})
         for w in s["words"]:
             if w["do"] in ("show", "join"):
@@ -2370,6 +2387,33 @@ def keep_words_off_roads(shots: list, kit=None) -> list:
                     if clear(at):
                         said["points"] = [[at[0], at[1]]]
                         moved.append((said["id"], [x, y], [at[0], at[1]]))
+                        break
+            # a name stays for the rest of its shot: it slides off the roads of its own line and the lines after
+            # (job k6's rehearsal, L30: "Lumen" stood on the road of the H⁺ that go into the lumen)
+            for pin in s.get("pins") or []:
+                if pin.get("card") or pin.get("bubble") or not pin.get("label"):
+                    continue
+                roads = [(m.get("points") or [], bool(m.get("loop"))) for later in rows[i:]
+                         for m in later.get("moves") or [] if not m.get("loop")]
+                if not roads:
+                    continue
+                half = 0.65 * len(str(pin["label"])) + 1.5
+                others = keep_off + [(q["x"], q["y"]) for later in rows[:i + 1] for q in later.get("pins") or []
+                                     if q is not pin]
+
+                def free(at, first=False):
+                    box = (at[0] - half, at[1] - 3.5, at[0] + half, at[1] + 3.5)
+                    return not any(_crosses(pts, box, loop) for pts, loop in roads) and (first or not any(
+                        abs(px - at[0]) < half + 4 and abs(py - at[1]) < 5 for px, py in others))
+                x, y = float(pin["x"]), float(pin["y"])
+                if free((x, y), first=True):
+                    continue
+                for dx, dy in ((0, 7), (0, -7), (half + 7, 0), (-half - 7, 0), (0, 11), (0, -11),
+                               (half + 12, 0), (-half - 12, 0)):
+                    at = (_clip(x + dx, half + 2, 98 - half), _clip(y + dy, 6, BAND_TOP - 4))
+                    if free(at):
+                        pin["x"], pin["y"] = at[0], at[1]
+                        moved.append((pin["label"], [x, y], [at[0], at[1]]))
                         break
     return moved
 
