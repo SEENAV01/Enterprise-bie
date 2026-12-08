@@ -1,0 +1,318 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "33cdd3252499f67df1ac6ed32b27a7e093fe6055",
+ "picture": "jagendorf-1",
+ "world": "Jagendorf ki prayogshala, 1966",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     42.4,
+     35.7
+    ],
+    "box": [
+     37.8,
+     25.1,
+     47.0,
+     46.2
+    ],
+    "mouth": [
+     42.3,
+     42.5
+    ],
+    "voice": "man",
+    "score": 0.91,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      70.3,
+      8.3
+     ],
+     "box": [
+      53.1,
+      2.8,
+      87.5,
+      13.9
+     ],
+     "busy": 0.163
+    },
+    {
+     "at": [
+      31.2,
+      8.3
+     ],
+     "box": [
+      14.1,
+      2.8,
+      48.4,
+      13.9
+     ],
+     "busy": 0.229
+    },
+    {
+     "at": [
+      79.7,
+      36.1
+     ],
+     "box": [
+      62.5,
+      30.6,
+      96.9,
+      41.7
+     ],
+     "busy": 0.478
+    },
+    {
+     "at": [
+      76.6,
+      22.2
+     ],
+     "box": [
+      59.4,
+      16.7,
+      93.8,
+      27.8
+     ],
+     "busy": 0.741
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      60.9,
+      9.7
+     ],
+     "box": [
+      53.1,
+      5.6,
+      68.8,
+      13.9
+     ],
+     "busy": 0.107
+    },
+    {
+     "at": [
+      78.1,
+      9.7
+     ],
+     "box": [
+      70.3,
+      5.6,
+      85.9,
+      13.9
+     ],
+     "busy": 0.136
+    },
+    {
+     "at": [
+      37.5,
+      6.9
+     ],
+     "box": [
+      29.7,
+      2.8,
+      45.3,
+      11.1
+     ],
+     "busy": 0.138
+    },
+    {
+     "at": [
+      21.9,
+      6.9
+     ],
+     "box": [
+      14.1,
+      2.8,
+      29.7,
+      11.1
+     ],
+     "busy": 0.153
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      39.8,
+      9.7
+     ],
+     "box": [
+      35.9,
+      5.6,
+      43.8,
+      13.9
+     ],
+     "busy": 0.073
+    },
+    {
+     "at": [
+      19.5,
+      9.7
+     ],
+     "box": [
+      15.6,
+      5.6,
+      23.4,
+      13.9
+     ],
+     "busy": 0.075
+    },
+    {
+     "at": [
+      58.6,
+      9.7
+     ],
+     "box": [
+      54.7,
+      5.6,
+      62.5,
+      13.9
+     ],
+     "busy": 0.079
+    },
+    {
+     "at": [
+      72.7,
+      9.7
+     ],
+     "box": [
+      68.8,
+      5.6,
+      76.6,
+      13.9
+     ],
+     "busy": 0.099
+    }
+   ]
+  },
+  "at": {
+   "Khatta ghol (pH 4)": [
+    24,
+    76
+   ],
+   "Kam khatta ghol (pH 8)": [
+    54.5,
+    76
+   ],
+   "Thylakoid ki thailiyan": [
+    40,
+    74
+   ],
+   "test tube": [
+    40,
+    72
+   ],
+   "ATP": [
+    87,
+    53
+   ],
+   "ATP naapne ki mez": [
+    88,
+    62
+   ],
+   "ADP": [
+    62.5,
+    78
+   ],
+   "Pᵢ": [
+    66.5,
+    78
+   ]
+  },
+  "paths": {
+   "khatta ghol (pH 4) → kam khatta ghol (pH 8)": [
+    [
+     24,
+     75
+    ],
+    [
+     27,
+     62
+    ],
+    [
+     34,
+     55
+    ],
+    [
+     46,
+     55
+    ],
+    [
+     52,
+     62
+    ],
+    [
+     54.5,
+     75
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "tube",
+    "name": "Thylakoid ki thailiyan",
+    "seen": "",
+    "looks": "a glass test tube of bright green suspension standing upright in a small wooden rack",
+    "box": [
+     38,
+     58,
+     42.5,
+     82
+    ],
+    "inside": [
+     [
+      40,
+      74
+     ],
+     [
+      40,
+      66
+     ],
+     [
+      40,
+      79
+     ]
+    ],
+    "outside": [
+     [
+      36,
+      72
+     ],
+     [
+      44.5,
+      72
+     ],
+     [
+      40,
+      85
+     ],
+     [
+      40,
+      55
+     ]
+    ]
+   }
+  ],
+  "type": "photo"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "paths": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "blindtest-results:runs/vm-cf5t-film-1163a-code-brain-studio/pictures/jagendorf-1.jpg"
+}

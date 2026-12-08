@@ -30,6 +30,16 @@
    "file": "formula.cjs (BIE's own runner; the package is installed by npm on the building machine)",
    "where": "only while the film is built: each formula becomes an SVG drawing in the page; no MathJax code goes into the film",
    "copyright": "Copyright (c) 2009-2023 The MathJax Consortium"
+  },
+  {
+   "name": "yunet (OpenCV Zoo face detector)",
+   "version": "2023mar",
+   "licence": "MIT",
+   "source": "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet (the same file at huggingface.co/opencv/face_detection_yunet)",
+   "file": "models/face_detection_yunet_2023mar.onnx",
+   "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+   "where": "bie/brain/aankh.py: the code's eyes find every face in a film picture, run by OpenCV's FaceDetectorYN on the building machine; nothing of it goes into a film page",
+   "copyright": "Copyright (c) 2020 Shiqi Yu"
   }
  ]
 }

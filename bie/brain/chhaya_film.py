@@ -1560,8 +1560,19 @@ class Writer:
                     if sound and sound not in [x["kind"] for x in s["sounds"]]:
                         s["sounds"].append({"kind": sound, "on": word})
                     break
-        for k, line in enumerate([l for l in lines if l][:2]):
-            who = people[-1 - k] if len(people) > k else {"mouth": [60 - 30 * k, 40]}
+        said_lines = [l for l in lines if l][:2]
+        # the speakers are faces whose voice is known, so no voice is guessed (the eyes see a whole hall; the card says
+        # whose voice a face is): a guessed voice gave a woman a man's voice (job cf5s's review, L17 and L19)
+        # and a crowd's word comes from the crowd, not from the person the line is about (Mitchell does not say
+        # "Bravo!" to himself)
+        persons = self.persons()
+        heroes = [ps[0] for c, ps in self.places(row, world) if ps and norm(c) in persons]
+        crowd = [p for p in people if not any(math.hypot(p["face"][0] - h[0], p["face"][1] - h[1]) < 12 for h in heroes)] \
+            if len(people) > len(said_lines) else people
+        voiced = [p for p in crowd if p.get("voice")]
+        pool = voiced if len(voiced) >= len(said_lines) else crowd
+        for k, line in enumerate(said_lines):
+            who = pool[-1 - k] if len(pool) > k else {"mouth": [60 - 30 * k, 40]}
             m = who["mouth"]
             s["sketch"].append(sk(f"bol{row.get('n')}-{k}", "bubble", [list(m), self.bubble_at(m, world, s, line)],
                                   "ink", "", line))
@@ -1576,14 +1587,27 @@ class Writer:
         taken = [x["points"][1] for x in s["sketch"] if x["kind"] == "bubble" and len(x.get("points") or []) > 1]
 
         def clear(c):
-            return all(abs(c[0] - f[0]) > half + 4 or abs(c[1] - f[1]) > 7 for f in faces) and \
+            # the bubble's box keeps a face's width off every face (a crowded hall has many: the eyes see them all)
+            x0, y0, x1, y1 = c[0] - half, c[1] - 2.5, c[0] + half, c[1] + 2.5
+            return all(math.hypot(f[0] - min(max(f[0], x0), x1), f[1] - min(max(f[1], y0), y1)) > 8.5 for f in faces) and \
                 all(abs(c[0] - b[0]) > half * 2 or abs(c[1] - b[1]) > 6 for b in taken)
         way = 1 if mouth[0] < 60 else -1
-        for dx, dy in ((12, -16), (-12, -16), (16, -24), (-16, -24), (0, -28), (20, -8), (-20, -8)):
-            c = [round(_clip(mouth[0] + way * dx, half + 2, 98 - half), 1), round(_clip(mouth[1] + dy, 5, 80), 1)]
+        tries = [(mouth[0] + way * dx, mouth[1] + dy) for dx, dy in
+                 ((12, -16), (-12, -16), (16, -24), (-16, -24), (0, -28), (20, -8), (-20, -8), (24, -32), (-24, -32), (0, -36))]
+        # then the picture's clear places, nearest the mouth first
+        tries += sorted((tuple(q) for q in world.get("clear") or [] if isinstance(q, list) and len(q) == 2),
+                        key=lambda q: math.hypot(q[0] - mouth[0], q[1] - mouth[1]))
+        def room(c):                                    # how far the bubble's box stays from the nearest face
+            x0, y0, x1, y1 = c[0] - half, c[1] - 2.5, c[0] + half, c[1] + 2.5
+            return min([math.hypot(f[0] - min(max(f[0], x0), x1), f[1] - min(max(f[1], y0), y1)) for f in faces] or [99])
+        best = None
+        for x, y in tries:
+            c = [round(_clip(x, half + 2, 98 - half), 1), round(_clip(y, 5, 80), 1)]
             if clear(c):
                 return c
-        return [round(_clip(mouth[0] + way * 12, half + 2, 98 - half), 1), round(_clip(mouth[1] - 16, 5, 80), 1)]
+            if best is None or room(c) > room(best):
+                best = c
+        return best                                     # nowhere fully clear: the place that covers least
 
     def label(self, s: dict, t: str, q: dict, row: dict, world: dict, text: str, k: int, end: int = -1) -> None:
         """A label stands at the thing it names, or at the side the dekhna says ("ek taraf ... doosri taraf ..."); a pair

@@ -33,8 +33,8 @@ class Ledger(unittest.TestCase):
                 path = A.HERE / lib["file"]
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), lib["sha256"], lib["name"])
                 names.add(lib["file"])
-        self.assertEqual(names, {"rough.min.js", "icons.json"})
-        for text in ("LICENSE-roughjs.txt", "LICENSE-lucide.txt"):
+        self.assertEqual(names, {"rough.min.js", "icons.json", "models/face_detection_yunet_2023mar.onnx"})
+        for text in ("LICENSE-roughjs.txt", "LICENSE-lucide.txt", "LICENSE-yunet.txt"):
             self.assertIn("Permission", (A.HERE / text).read_text(encoding="utf-8"))
         mathjax = next(x for x in A.LEDGER["libraries"] if x["name"] == "mathjax-full")
         self.assertEqual(mathjax["version"], A.MATHJAX)                  # the ledger and the installer agree

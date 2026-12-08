@@ -4401,3 +4401,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   `main`'s code: cf5t 0/33, cf5s 6/36, cf5r 18/41 (22 %); after kadam 1: 33/33, 33/36, 41/41 (97 %). 145 tests pass,
   planned-film problems unchanged (1 on each run, the chhaya's own "model" word), gaps 1 → 0 on cf5r. In-sample: the
   same three reviews made the rules; a new heading is the out-of-sample measure.
+
+## Entry · padav 5, kadam 2: the code's eyes and the picture cards (8 December 2026)
+
+- **Taught:** the AI's place step looked at the same 14 pictures afresh in each of cf5r, cf5s and cf5t, and its maps
+  differed run to run (cf5's had no painted things, no voices, no clear places; cf5t's had them). What placement needs
+  most (where the faces are, where it is clear) can be read from the pixels; what only a mind can say (that this blob
+  is "CF₁'s head", that this face speaks as a woman) needs saying once per picture, not once per run.
+- **Changed in BIE:** `bie/brain/aankh.py` (faces by YuNet through OpenCV, busy map and clear places by numpy and Pillow,
+  drawn-or-not; the picture card `bie.picture-card/1`, `union_world`, `apply_cards`, a `cards` command), the YuNet model
+  pinned with its MIT licence, 14 cards of 11.6.3a in `bie/brain/almaari/chitra/`, `chhaya_film` bubbles off every face
+  and crowd words from voiced crowd faces, `imtihaan` check `voices_fit`. Tests: `tests/test_aankh.py` (9), with
+  three small fixture pictures.
+- **Measured:** the 110 questions: AI looking per run 107; eyes for faces and clear places 107; one card per picture
+  110. Faces found: 24 in 14 pictures, the three lab scientists within 1 % of where the AI put them, the whole hall's
+  17 (the AI had named 4). A picture reads in well under a second on the workspace's CPU. 161 tests pass.
+  IMPLEMENTED: not yet used by a run.
+- **Lesson kept:** keep what a mind said about a picture on the picture's card; never ask again.

@@ -62,7 +62,22 @@ cut turbine turns it, a looked-for thing never found is crossed as it fades) cod
 cf5t 33 of 33. Against `main`'s code the same questions: cf5t 0 of 33, cf5s 6 of 36, cf5r 18 of 41 (24 of 110, 22 %);
 now 107 of 110 (97 %). Check 1 (18 of cf5t's 33, as many on cf5r and cf5s) is met. Caution: the rules came from these
 three reviews of one heading; the measures that decide are a heading code has not seen and kadam 3's run with no review.
-Next: kadam 2, the naksha (faces with their voices, painted things, cut wheels, clear space) for every picture.
+Kadam 2 IMPLEMENTED (branch `kadam2-aankh`; Navin 8 December by card: "Pehle aankh, card saath"): `bie/brain/aankh.py`
+reads each picture by code, in under a second and ₹0: every face with its box and mouth (YuNet, OpenCV Zoo, MIT, the
+232 KB ONNX file pinned by sha256 in `bie/brain/almaari/models/`, ledger entry in `LICENCES.json`), a busy map (numpy and
+Pillow) and from it the clear places for a big word, a label and a mark, off every person and above the subtitle band,
+and whether a point is drawn. A picture's card (`bie.picture-card/1`) keeps what the eyes read and what the AI's place
+step said once (named points, voices, cut parts, painted things), each field with its source; the 14 cards of
+11.6.3a's worlds are the almaari's first shelf (`bie/brain/almaari/chitra/11.6.3a/`). `apply_cards` lays them on a run's
+maps. Check 2 on the three reviews' 110 questions: each run's AI looking again 107; the eyes for faces and clear places
+with each run's own AI for the rest 107 (nothing lost); one card per picture 110 of 110. Two rules came with it: a
+bubble keeps a face's width off every face the eyes see (and takes the least-covering place when none is clear), and a
+crowd's word comes from a voiced face of the crowd, never from the person the line is about. Two questions were asked
+more fairly: cf5t L7 accepts the painted Pᵢ cut and moved (cf5r's and cf5s's fix) as well as a big kit Pᵢ; cf5s L17 and
+L19 ask that every bubble speak in its own face's voice, never a guess. The eyes do not find named places ("CF₁ ka sir")
+or say whose voice a face is: the AI says those once per picture, on its card. Caution: in-sample (one heading, its own
+pictures). Navin's page: Artifact "BIE ki aankh". Next: kadam 3, the film path reading the almaari's cards (no place
+step and no review when every picture has a card), then one VM run with the review off and Navin's blind A/B.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

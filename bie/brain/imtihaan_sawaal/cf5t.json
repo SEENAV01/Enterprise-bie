@@ -81,16 +81,25 @@
    "id": "cf5t-L7",
    "line": 7,
    "kism": "niyam",
-   "why": "the screen stood still 9 s. Added a gold ring round the empty third place and a sparkle; the kit Pᵢ is bigger (size 2)",
+   "why": "the screen stood still 9 s. Added a gold ring round the empty third place and a sparkle; the kit Pᵢ is bigger (size 2) (either way the eye finds the Pᵢ: the kit one big, or, as cf5r's and cf5s's reviewers did, the painted one cut and moved)",
    "checks": [
     {
      "kind": "alive",
      "events": 2
     },
     {
-     "kind": "size",
-     "thing": "Pi",
-     "min": 2
+     "kind": "any_of",
+     "checks": [
+      {
+       "kind": "size",
+       "thing": "Pi",
+       "min": 2
+      },
+      {
+       "kind": "act",
+       "part": "pi"
+      }
+     ]
     }
    ]
   },

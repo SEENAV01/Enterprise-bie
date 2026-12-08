@@ -253,19 +253,25 @@
    "id": "cf5s-L17",
    "line": 17,
    "kism": "naksha",
-   "why": "'Nahi!' came from the woman in a man's voice, 'Aisa kaise?' from the man in a woman's; voices swapped to match the faces",
+   "why": "'Nahi!' came from the woman in a man's voice, 'Aisa kaise?' from the man in a woman's; voices swapped to match the faces (asked as: every bubble in the voice of its own face, never a guessed voice; the reviewer's two faces given)",
    "checks": [
     {
-     "kind": "voices",
-     "who": [
-      [
-       "woman",
-       "woman2"
-      ],
-      [
-       "man",
-       "man2"
-      ]
+     "kind": "voices_fit",
+     "faces": [
+      {
+       "at": [
+        74,
+        44
+       ],
+       "voice": "woman"
+      },
+      {
+       "at": [
+        67,
+        64
+       ],
+       "voice": "man"
+      }
      ]
     }
    ]
@@ -302,15 +308,25 @@
    "id": "cf5s-L19",
    "line": 19,
    "kism": "naksha",
-   "why": "'Badhaai ho!' came from a woman in a man's voice; now 'woman'",
+   "why": "'Badhaai ho!' came from a woman in a man's voice; now 'woman' (asked as: every bubble in the voice of its own face, never a guessed voice; the reviewer's two faces given)",
    "checks": [
     {
-     "kind": "voices",
-     "who": [
-      [
-       "woman",
-       "woman2"
-      ]
+     "kind": "voices_fit",
+     "faces": [
+      {
+       "at": [
+        89,
+        77
+       ],
+       "voice": "woman"
+      },
+      {
+       "at": [
+        26,
+        77
+       ],
+       "voice": "woman2"
+      }
      ]
     }
    ]
