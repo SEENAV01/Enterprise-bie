@@ -104,6 +104,16 @@ every road that moves under it while it stays (to its arrow's other side, or up 
 or a meeting; `keep_words_off_roads`); the 110 questions stay 107 with each run's maps and 110 with the cards; the
 rehearsal here on the same inputs: look problems 11 → 9, only still lines, none hidden. Navin has
 the blind A/B (the golden and k3's MP4 as Film A and Film B, the order kept by Claude until his verdict).
+**Navin's verdict on the blind A/B (8 December):** he named A the golden and B k3's film, both right. "film B bhi buri nhi
+hai even ise dekhke mujhe itna karne ki umeed katayi nhi thi ... agar dhang se mehnat ki jaaye to film B golden ko bhi
+paar kar sakti hai even kayi jagah golden se bhi behtar thi"; "b ko dekhkar mujhe aisi umeed to huyi hai ki hum apne
+mission ko paa sakte hai". His notes: the turbine did not turn; the push from less to more lacked the ball example; no
+membrane at the start; Mitchell's experiment shown rightly, but his story could be told better. Claude's own review of
+every line (asked for as his own, not an echo): about 6.5 of 10 beside the golden; the wrong meaning on screen is L36
+(✕ on the forward arrow); Mitchell himself speaks the hall's "Aisa kaise?" and the Nobel's "Bravo!" (the cards do not say
+which face is Mitchell); the dam's card has no turbine part; "CHEMI" on CF₁'s head (L23); "dhalaan" written at L43
+before it is said. Not yet fixed: by his card ("Seedha 6") the next step is 11.6.3b, a heading the code has never seen,
+with the review off (job `k6-film-1163b-noreview`, ch4's chhaya); B's faults are fixed with what 11.6.3b shows.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 
