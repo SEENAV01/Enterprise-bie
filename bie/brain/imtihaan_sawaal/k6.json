@@ -1,0 +1,253 @@
+{
+ "schema": "bie.imtihaan/1",
+ "run": "k6",
+ "note": "Job k6 (11.6.3b, 8 December 2026) had no AI review: its questions come from Claude's own line-by-line viewing of the MP4 and Navin's verdict (3 of 10: toy pictures, H₂O and the carriers too small, mostly name cards), each tied to what the line's chhaya asked.",
+ "questions": [
+  {
+   "id": "k6-L7",
+   "line": 7,
+   "kism": "niyam",
+   "why": "L7 'H⁺ is gubbare ke andar jama hote hain': the chhaya asked the gold H⁺ grains to gather inside one by one; only a ring stood on the balloon (Claude's viewing; Navin: 'jyadatar baate bas name card')",
+   "checks": [
+    {
+     "kind": "gather",
+     "thing": "H+",
+     "into": "at:Lumen@14",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "id": "k6-L13",
+   "line": 13,
+   "kism": "niyam",
+   "why": "L13 'H⁺ isi beech wali jagah mein jama hote hain': one tiny dot; H⁺ should be seen arriving in the intermembrane space, big enough to see",
+   "checks": [
+    {
+     "kind": "gather",
+     "thing": "H+",
+     "into": "at:Intermembrane space@12",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "k6-L14",
+   "line": 14,
+   "kism": "niyam",
+   "why": "L14 'chloroplast mein thaili ke bilkul andar, mitochondria mein do membranes ke beech': one ring on the thylakoid; H⁺ should fill both places",
+   "checks": [
+    {
+     "kind": "gather",
+     "thing": "H+",
+     "into": "at:lumen@14",
+     "min": 3
+    },
+    {
+     "kind": "gather",
+     "thing": "H+",
+     "into": "at:Intermembrane space@14",
+     "min": 3
+    }
+   ]
+  },
+  {
+   "id": "k6-L10",
+   "line": 10,
+   "kism": "naksha",
+   "why": "L10: the big words INTERMEMBRANE SPACE sat on the moving electrons of the ETS for 1.9 s (the look)",
+   "checks": [
+    {
+     "kind": "clear_of",
+     "what": [
+      "words"
+     ],
+     "of": [
+      "moves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k6-L17",
+   "line": 17,
+   "kism": "niyam",
+   "why": "L17: L16's empty ring still stood in the lumen (it stood on to L26)",
+   "checks": [
+    {
+     "kind": "stale"
+    }
+   ]
+  },
+  {
+   "id": "k6-L22",
+   "line": 22,
+   "kism": "niyam",
+   "why": "L22 'teen jagah': the chhaya asked three places lit one by one, numbered 1, 2, 3 (PS II, PQ, FNR); only a sparkle on PS II",
+   "checks": [
+    {
+     "kind": "marks",
+     "at": [
+      "at:PS II",
+      "at:PQ",
+      "at:FNR"
+     ],
+     "numbered": true
+    }
+   ]
+  },
+  {
+   "id": "k6-L22b",
+   "line": 22,
+   "kism": "niyam",
+   "why": "L22: JAGAANA (L20's word) and L16's ring still stood (Claude's viewing: JAGAANA stayed L20 to L26)",
+   "checks": [
+    {
+     "kind": "stale"
+    }
+   ]
+  },
+  {
+   "id": "k6-L23",
+   "line": 23,
+   "kism": "naksha",
+   "why": "L23 'paani ka tootna': the water molecule was far too small to see it break (Navin: 'h2o ka molecule bahut chhota hai')",
+   "checks": [
+    {
+     "kind": "react_size",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "id": "k6-L24",
+   "line": 24,
+   "kism": "niyam",
+   "why": "L24 'ek khaas carrier, jo stroma se H⁺ utha kar andar chhod aata hai': the H⁺ went stroma → PQ → lumen but at the smallest size (Navin: carriers and H⁺ 'bahut chhote')",
+   "checks": [
+    {
+     "kind": "size",
+     "thing": "H+",
+     "min": 1.8
+    },
+    {
+     "kind": "move_from",
+     "thing": "H+",
+     "from": "at:Stroma",
+     "within": 10
+    }
+   ]
+  },
+  {
+   "id": "k6-L26",
+   "line": 26,
+   "kism": "niyam",
+   "why": "L26 'Figure 11.7 mein yeh teeno': the chhaya asked the three numbers together; nothing was marked",
+   "checks": [
+    {
+     "kind": "marks",
+     "at": [
+      "at:PS II",
+      "at:PQ",
+      "at:FNR"
+     ],
+     "numbered": true
+    }
+   ]
+  },
+  {
+   "id": "k6-L26b",
+   "line": 26,
+   "kism": "niyam",
+   "why": "L26: JAGAANA and the empty ring still stood",
+   "checks": [
+    {
+     "kind": "stale"
+    }
+   ]
+  },
+  {
+   "id": "k6-L30",
+   "line": 30,
+   "kism": "niyam",
+   "why": "L30 'paani ke tootne se bane H⁺ seedhe lumen mein chhootte hain': only a water molecule slid; no H⁺ went into the lumen",
+   "checks": [
+    {
+     "kind": "gather",
+     "thing": "H+",
+     "into": "at:Lumen@14",
+     "min": 2
+    }
+   ]
+  },
+  {
+   "id": "k6-L31",
+   "line": 31,
+   "kism": "niyam",
+   "why": "L31 'do paani tootte hain, toh chaar H⁺ ek saath lumen mein': no four H⁺, only a ring (the chhaya: lumen counter 0 → 4)",
+   "checks": [
+    {
+     "kind": "gather",
+     "thing": "H+",
+     "into": "at:Lumen@14",
+     "min": 4
+    },
+    {
+     "kind": "beads",
+     "min": 4
+    }
+   ]
+  },
+  {
+   "id": "k6-L37",
+   "line": 37,
+   "kism": "niyam",
+   "why": "L37 'lumen mein H⁺ ki ginti badhti jaati hai': nothing grew (the chhaya: counter 4 → 8 → 12)",
+   "checks": [
+    {
+     "kind": "beads",
+     "min": 8,
+     "groups": 2
+    }
+   ]
+  },
+  {
+   "id": "k6-L38",
+   "line": 38,
+   "kism": "niyam",
+   "why": "L38 'deewaar ke peeche paani ka level thoda upar chadh gaya': only a ring; the level did not rise (the plan step had warned code cannot show it)",
+   "checks": [
+    {
+     "kind": "has_effect",
+     "type": "level"
+    }
+   ]
+  },
+  {
+   "id": "k6-L39",
+   "line": 39,
+   "kism": "niyam",
+   "why": "L39 'paani ke yeh H⁺ kahin bahar se laaye nahi gaye': a ✕ on PS II's body, on nothing (the chhaya: the stroma → lumen arrow crossed out)",
+   "checks": [
+    {
+     "kind": "cross_on",
+     "from": "at:Stroma",
+     "to": "at:Lumen",
+     "within": 12
+    }
+   ]
+  },
+  {
+   "id": "k6-L40",
+   "line": 40,
+   "kism": "naksha",
+   "why": "L40 'lumen ke andar hi paida hue': the water breaking again too small",
+   "checks": [
+    {
+     "kind": "react_size",
+     "min": 2
+    }
+   ]
+  }
+ ]
+}

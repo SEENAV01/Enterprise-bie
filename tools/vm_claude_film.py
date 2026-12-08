@@ -490,6 +490,32 @@ def lines_md(question: dict) -> str:
     return "\n".join(f"{n}. {x.get('roman')}" for n, x in enumerate(question.get("teacher_lines") or [], 1)) + "\n"
 
 
+# Navin, 8 December 2026, on 11.6.3b (3 of 10): "tasveere bhi khilona jaisi lagi". Its pictures of proteins, organelles
+# and membranes were asked "photoreal structural-biology" as the skill says, but with "glossy", "studio light" and "clean
+# clear forms", which an image model reads as a product render. BIE's code now asks every science picture for a matte,
+# natural look before Codex draws it; an analogy or story model (a dam, a bucket, a lab bench) keeps its model look.
+NOT_TOY = (" Matte, natural biological textures: soft, slightly irregular, faintly translucent surfaces, as in a "
+           "scientific illustration in a university biology textbook; gentle natural light with soft shadows and a little "
+           "depth; never glossy, plastic, waxy or toy-like, never a 3D product render or a museum model.")
+GLOSS = ((r"(?i)\bglossy but restrained\b", "matte"), (r"(?i)\b(glossy|shiny)\b", "matte"),
+         (r"(?i)\bclean clear (forms|shapes)\b", r"true natural \1"), (r"(?i)\bsimple clear shapes\b", "true natural shapes"),
+         (r"(?i)\bstudio light\b", "natural light"), (r"(?i)\b(plain )?(soft )?(light-grey )?studio background\b", "soft plain background"))
+ANALOGY = re.compile(r"(?i)\b(museum|diorama|bucket|balti|dam|baandh|reservoir|kitchen|room|bench|scientists?|people|person|"
+                     r"woman|man|hall|stage|slope|football|ball)\b")
+
+
+def science_look(prompt: str) -> str:
+    """A science picture's prompt asked for a matte, natural look (``NOT_TOY``), its glossy and studio words changed; an
+    analogy's, a story's or a photo's prompt as it is."""
+    import film_check
+    text = str(prompt or "")
+    if not film_check.MOLECULAR.search(text) or ANALOGY.search(text):
+        return text
+    for pattern, new in GLOSS:
+        text = re.sub(pattern, new, text)
+    return text if NOT_TOY.strip() in text else text.rstrip() + NOT_TOY
+
+
 def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
     """Each picture drawn by Codex (``vm_image.run``) into ``folder``; grids split into their four frames. Returns the
     files made {picture id: [file names]} and the pictures that failed."""
@@ -500,7 +526,7 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     scratch = folder.parent / "drawn"
     prompts = {"schema": "bie.image-prompts/1", "version": time.strftime("%Y-%m-%d"),
-               "prompts": [{"id": p["id"], "prompt": p["prompt"]} for p in pictures]}
+               "prompts": [{"id": p["id"], "prompt": science_look(p["prompt"])} for p in pictures]}
     summary = image_run(prompts, scratch, client=client) if client is not None else image_run(prompts, scratch)
     made, failed = {}, []
     for p in pictures:

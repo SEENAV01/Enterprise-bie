@@ -3677,14 +3677,14 @@ def held(moves: list, seconds: float) -> list:
     flow: held, an electron going to PQ hopped two or three times and read as two or three electrons, an H+ taken by PQ as
     three H+ (the brain test of 3 December 2026: film B's lines 11-16, 27 and 36, which the VM Claude's own review of film
     A had found by eye). It goes once instead, slowed to 60 % of its sentence. The golden film of 11.6.3a has no such
-    trip, so it plays as before."""
+    trip, so it plays as before. A thing that comes to stay (``stay``: H⁺ gathering in the lumen, job k6) goes once too."""
     out = []
     for move in moves:
         move = dict(move)
         count = max(1, min(12, int(move.get("count") or 1)))
         ms = max(800.0, float(move.get("ms") or 2400))
         if not move.get("loop") and ms * (1 + 0.85 * (count - 1) / count) < 0.6 * seconds * 1000:
-            if count == 1 and str(move.get("to") or "").strip() and move.get("what") not in KEEPS_COMING \
+            if count == 1 and (str(move.get("to") or "").strip() or move.get("stay")) and move.get("what") not in KEEPS_COMING \
                     and not move.get("by") and _path_length(move.get("points")) > 4:
                 move["ms"] = int(round(0.6 * seconds * 1000))
             else:

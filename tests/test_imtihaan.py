@@ -20,6 +20,10 @@ CODE_FLOOR = 33
 CF5S_FLOOR = 33
 # cf5r's review (cf5's maps as its own review left them, with the dam's turbine cut): 41 of 41.
 CF5R_FLOOR = 41
+# job k6 (11.6.3b, the review off): no reviewer, so its questions are Claude's own viewing and Navin's 3 of 10 (filling,
+# counting, places in order, the road never taken, sizes, what stands on stale); the film made by code passed 0 of 17,
+# kadam 7's verbs answer all 17.
+K6_FLOOR = 17
 
 
 def run_inputs(run: str) -> dict:
@@ -106,6 +110,26 @@ def one_line(sentence: dict, place: str = "p") -> dict:
     return {"shots": [{"id": "S1", "place": place, "sentences": [dict(base, **sentence)]}]}
 
 
+class TheKSix(unittest.TestCase):
+    """11.6.3b with the review off (job k6): the questions from Claude's viewing and Navin's verdict."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = run_inputs("k6")
+        cls.questions = imtihaan.load("k6")["questions"]
+
+    def test_every_question_is_scored_and_names_its_line(self):
+        self.assertEqual(len(self.questions), 17)
+        self.assertEqual(len({q["id"] for q in self.questions}), 17)
+        for q in self.questions:
+            self.assertIn(q["kism"], imtihaan.SCORED, q["id"])
+            self.assertTrue(1 <= q["line"] <= 40 and q["checks"] and q["why"], q["id"])
+
+    def test_the_code_form_never_falls_below_its_floor(self):
+        res = imtihaan.ask(code_form(self.data), self.data["maps"], self.questions)
+        self.assertGreaterEqual(res["score"][0], K6_FLOOR, res["failed"])
+
+
 class TheChecks(unittest.TestCase):
     maps = {"worlds": {"p": {"at": {"ADP": [80, 60], "P700": [40, 50], "kadi": [[20, 20], [30, 40]]},
                              "people": [{"face": [50, 30]}], "parts": [{"id": "m", "box": [10, 10, 30, 30]}]}}}
@@ -144,6 +168,38 @@ class TheChecks(unittest.TestCase):
         self.assertFalse(imtihaan.check(still, self.maps, 1, {"kind": "alive", "events": 1})[0])
         self.assertTrue(imtihaan.check(made, self.maps, 1, {"kind": "alive", "events": 1})[0])
         self.assertTrue(imtihaan.check(made, self.maps, 1, {"kind": "kept", "thing": "ATP"})[0])
+
+    def test_things_that_gather_stay_inside_their_place(self):
+        maps = {"worlds": {"p": {"at": {"Lumen": [50, 70], "Stroma": [50, 15]}}}}
+        inside = one_line({"moves": [{"what": "H+", "points": [[30, 60], [50 + dx, 70]], "count": 1, "stay": True}
+                                     for dx in (-3, 0, 3, 5)]})
+        outside = one_line({"moves": [{"what": "H+", "points": [[30, 60], [50, 30]], "count": 1}]})
+        c = {"kind": "gather", "thing": "H⁺", "into": "at:Lumen@10", "min": 4}
+        self.assertTrue(imtihaan.check(inside, maps, 1, c)[0])
+        self.assertFalse(imtihaan.check(outside, maps, 1, c)[0])
+
+    def test_beads_count_and_places_marked_in_order(self):
+        maps = {"worlds": {"p": {"at": {"A": [20, 40], "B": [50, 40]}}}}
+        counted = one_line({"count": {"x": 50, "y": 60, "groups": [{"n": 4, "label": "H⁺", "colour": "gold"},
+                                                                   {"n": 4, "label": "H⁺", "colour": "gold"}], "then": []}})
+        self.assertTrue(imtihaan.check(counted, maps, 1, {"kind": "beads", "min": 8, "groups": 2})[0])
+        self.assertFalse(imtihaan.check(one_line({}), maps, 1, {"kind": "beads", "min": 1})[0])
+        marked = one_line({"sketch": [{"id": "jagah1-1", "kind": "ring", "points": [[20, 40], [24, 40]]},
+                                      {"id": "jagah1-1n", "kind": "text", "text": "1", "points": [[25, 35]]},
+                                      {"id": "jagah1-2", "kind": "ring", "points": [[50, 40], [54, 40]]},
+                                      {"id": "jagah1-2n", "kind": "text", "text": "2", "points": [[55, 35]]}]})
+        c = {"kind": "marks", "at": ["at:A", "at:B"], "numbered": True}
+        self.assertTrue(imtihaan.check(marked, maps, 1, c)[0])
+        self.assertFalse(imtihaan.check(marked, maps, 1, dict(c, at=["at:B", "at:A"]))[0])   # the numbers in order
+
+    def test_the_road_never_taken_is_drawn_and_crossed(self):
+        maps = {"worlds": {"p": {"at": {"Stroma": [20, 15], "Lumen": [40, 75]}}}}
+        crossed = one_line({"sketch": [{"id": "r", "kind": "arrow", "points": [[20, 15], [40, 75]]},
+                                       {"id": "x", "kind": "icon", "icon": "x", "points": [[30, 45]]}]})
+        nowhere = one_line({"sketch": [{"id": "x", "kind": "icon", "icon": "x", "points": [[70, 30]]}]})
+        c = {"kind": "cross_on", "from": "at:Stroma", "to": "at:Lumen"}
+        self.assertTrue(imtihaan.check(crossed, maps, 1, c)[0])
+        self.assertFalse(imtihaan.check(nowhere, maps, 1, c)[0])
 
     def test_one_id_may_name_an_arrow_and_its_question_mark(self):
         film = one_line({"sketch": [{"id": "t", "kind": "arrow", "points": [[80, 20], [40, 40]]},

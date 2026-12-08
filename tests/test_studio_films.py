@@ -813,6 +813,23 @@ def PLAYER_PAGE():
     return (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
 
 
+class ThingsThatStayAndNamesInFrame(unittest.TestCase):
+    """Kadam 7 (job k6, 11.6.3b): H⁺ that gather in the lumen stay where they came; a label never runs off the frame."""
+
+    def test_a_staying_trip_goes_once_and_stays(self):
+        moves = studio_film.held([{"what": "H+", "points": [[30, 60], [50, 70]], "count": 1, "ms": 1600, "loop": False,
+                                   "to": "", "by": "", "size": 1.6, "stay": True}], 6.0)
+        self.assertNotIn("hold", moves[0])
+        self.assertEqual(moves[0]["ms"], 3600)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("keep:!!m.stay&&!m.loop", page)
+        self.assertIn("if(!ac.keep)g.style.opacity", page)
+
+    def test_a_label_slides_back_inside_the_frame(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("if(a.left<st.left+4)dx=st.left+4-a.left;else if(a.right>st.right-4)dx=st.right-4-a.right;", page)
+
+
 if __name__ == "__main__":
     unittest.main()
 

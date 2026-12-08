@@ -4446,3 +4446,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** the 110 questions 107 with each run's maps and 110 with the cards (unchanged); on k3's own film four
   words moved (L8's "?", L30's and L35's arrow words, L45's "bahut saare H⁺"); the rehearsal on k3's inputs: look
   problems 11 → 9 (9 still lines, nothing hidden under a word), 13.8 minutes.
+
+## Entry · padav 5, kadam 7: the verbs 11.6.3b asked for (8 December 2026)
+
+- **Taught:** job k6 (11.6.3b, the review off) showed what a heading the code had never seen needs: its chhaya asked to
+  fill a place, count, light places in order, carry, release, raise a level and cross out a road, and the code had no
+  hand for any of them, so it put a ring or a name (Navin: "jyadar baate bas name card likha aa jata hai", 3 of 10). Marks
+  stood on for lines; small molecules and carriers were too small; pictures read as toys.
+- **Changed in BIE:** `chhaya_film` (filling, counting, numbered places, the road never taken, H⁺ in numbers, gathering
+  from a badlaav, the breaking thing never the mover, fading of a line's marks, words off moving things, the subject's
+  size and camera, words in frame); a move's `stay` (player, `studio_film.held`, `film_check`'s repeat notes); the player
+  keeps labels inside the frame; `vm_claude_film.science_look`; `imtihaan` checks `gather`, `beads`, `marks`,
+  `cross_on`, `stale`, `react_size` and the region `moves`; questions `k6.json` and fixture `k6.json.gz`. Tests:
+  `TheKSixVerbs` (8), `TheKSix` (2), `TheChecks` (+3), `SciencePictures` (2), `ThingsThatStayAndNamesInFrame` (2).
+- **Measured:** k6's 17 questions 0 → 17; 11.6.3a's 110 unchanged; BIE's form checks on k6 30 → 27 problems; rehearsal
+  look: text off the frame 4 → 0, moving things hidden 2 → 0.
+- **Lesson kept:** a chhaya that says what to show is not enough; every kind of showing it can ask for needs its own
+  hand in code, written once for every heading.

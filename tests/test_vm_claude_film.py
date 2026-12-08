@@ -789,6 +789,24 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             self.assertEqual(looks[:2], ["watch-1", "watch-1-again"])          # a frozen look is looked at again
             self.assertNotIn("stays still", json.dumps(summary.get("problems") or []))
 
+class SciencePictures(unittest.TestCase):
+    """Navin, 8 December 2026, on 11.6.3b (3 of 10): "tasveere bhi khilona jaisi lagi"."""
+
+    def test_a_science_picture_is_asked_matte_and_natural(self):
+        asked = ("16:9 photoreal structural-biology cutaway illustration of one mitochondrion, glossy but restrained, "
+                 "soft even studio light, clean clear forms, on a calm plain very light background.")
+        got = vm_claude_film.science_look(asked)
+        self.assertNotIn("glossy but restrained", got)
+        self.assertNotIn("studio light", got)
+        self.assertIn("never glossy, plastic, waxy or toy-like", got)
+        self.assertEqual(vm_claude_film.science_look(got), got)                  # asked once, not twice
+
+    def test_an_analogy_model_keeps_its_model_look(self):
+        dam = ("16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum model "
+               "cut in half, on a plain soft light-grey studio background, clean clear forms")
+        self.assertEqual(vm_claude_film.science_look(dam), dam)
+
+
 if __name__ == "__main__":
     unittest.main()
 
