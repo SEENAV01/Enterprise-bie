@@ -1008,6 +1008,7 @@ def main(argv=None) -> int:
     parser.add_argument("--mp4", action="store_true")         # stage film: also play and record the film as an MP4
     parser.add_argument("--chhaya", default="")              # stage film: a stage tags run, the film made from its chhaya
     parser.add_argument("--form", default="")                # stage film with chhaya: "code", BIE's code writes the form
+    parser.add_argument("--no-review", action="store_true")  # stage film with form code: no review step (padav 5, kadam 3)
     parser.add_argument("--writer-model", default="")        # stage tags: the writer's model (opus, sonnet, haiku)
     parser.add_argument("--effort", default="")              # stage tags: the writer's effort level
     parser.add_argument("--out", required=True)

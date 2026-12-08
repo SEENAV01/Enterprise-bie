@@ -1488,6 +1488,22 @@ class Writer:
                         [_clip(at[0] - 5), _clip(at[1] + 9 * way, 4, BAND_TOP)], [_clip(at[0] - 9), _clip(at[1] - 3 * way, 4, BAND_TOP)]]
                 s["moves"].append({"what": thing, "colour": COLOUR.get(thing, "gold"), "label": "", "points": loop,
                                    "count": count, "ms": 6000, "loop": True, "to": "", "by": "", "size": 0})
+                # the side's word keeps off its crowd (kadam 3's rehearsal look: "thode-se" hid the few H⁺ of L45 for a
+                # second): past the crowd's far edge, away from the other side, or beside it when that edge has no room
+                xs, ys = [q[0] for q in loop], [q[1] for q in loop]
+                for said in s["sketch"]:
+                    if said["kind"] != "text" or not str(said["id"]).startswith(f"taraf{row.get('n')}-"):
+                        continue
+                    x, y = said["points"][0]
+                    half = 0.65 * len(said.get("text") or "") + 1.5
+                    if not (min(xs) - half < x < max(xs) + half and min(ys) - 3.5 < y < max(ys) + 3.5):
+                        continue
+                    if way < 0 and min(ys) - 5.5 >= 6:
+                        said["points"] = [[x, round(min(ys) - 5.5, 1)]]
+                    elif way > 0 and max(ys) + 5.5 <= BAND_TOP - 4:
+                        said["points"] = [[x, round(max(ys) + 5.5, 1)]]
+                    else:
+                        said["points"] = [[_clip(max(xs) + half + 2, 8, 92), _clip(at[1], 6, BAND_TOP - 4)]]
         if "dhalaan ki lakeer" in low or "lakeer" in low and "dhalaan" in low:
             sid = f"dhal{row.get('n')}"
             if abs(many[0] - few[0]) < 12:

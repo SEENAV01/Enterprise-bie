@@ -78,6 +78,21 @@ L19 ask that every bubble speak in its own face's voice, never a guess. The eyes
 or say whose voice a face is: the AI says those once per picture, on its card. Caution: in-sample (one heading, its own
 pictures). Navin's page: Artifact "BIE ki aankh". Next: kadam 3, the film path reading the almaari's cards (no place
 step and no review when every picture has a card), then one VM run with the review off and Navin's blind A/B.
+Kadam 3 wiring IMPLEMENTED (branch `kadam3-almaari-film`, on kadam 2): the film stage with form `code` now runs BIE's
+eyes after the place step (`aankh.lay`, in the parts environment): a picture whose card is on the almaari's shelf brings
+its card and is not asked about again (a world the place step left out is the card's world); a new picture gets the
+eyes' faces and clear places with what the place step said, and its card is published in the run's `cards/` for the
+shelf; the AI's own maps stay beside as `maps-ai.json`. A picture keeps its id from run to run (a resumed run publishes
+each taken-back JPEG unchanged while the picture is not redrawn; `made.json` lists the ids). Job field `review: false`
+(only with form `code`) turns the review step off: no review session, an earlier run's review and its notes not taken,
+the film built once from code's own form. Rehearsed here on cf5t's own published work (resume, review off, real eyes,
+form, in-between frames, build and look; Claude refused if asked): no AI session, the 14 pictures all from the
+almaari, cf5t's 33 questions 33 of 33 on the film it made, 12.9 minutes (in-between frames 8.6, build 2.6, look 1.6;
+cf5t's path about 93), 8 lines still 3.5 s or more on the look (the golden 12, cf5t's MP4 11). The first rehearsal's
+look found two faults the reviews never named, both now rules: a label sat under the question card (L7: every label,
+not only a word card, keeps off it, in the player) and "thode-se" hid the few H⁺ of L45 for a second (a side's word
+goes past its crowd's far edge); look problems 13 → 8, all of them still lines. Next: Navin's yes for the VM run (₹0,
+no AI), then his blind A/B beside the golden.
 
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 

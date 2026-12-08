@@ -986,3 +986,154 @@ class CodexSteps(unittest.TestCase):
                     {**job(), "section": "studio", "stage": "script", "resume_from": "https://x.org/r", "redo": "place"}):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
+
+
+class AlmaariFilm(ChhayaRuns, unittest.TestCase):
+    """Padav 5, kadam 3 (Navin's plan of 7 December 2026): one film run with the review step off, its pictures and their
+    naksha from the almaari. BIE's eyes lay each picture's card on the place step's maps (a picture on the shelf is not
+    asked about again; a new one gets a card); a picture keeps its id from run to run; no AI session runs."""
+
+    def test_the_job_field_review_false_is_for_a_code_form_film(self):
+        out = codex_vm.validate(job(chhaya="https://example.org/tags-run", form="code", review=False))
+        self.assertIn("--no-review", codex_vm.argv(out, Path("/tmp/out"), python="py"))
+        on = codex_vm.validate(job(chhaya="https://example.org/tags-run", form="code"))
+        self.assertNotIn("--no-review", codex_vm.argv(on, Path("/tmp/out"), python="py"))
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(job(review=False))                   # a film whose form the maker wrote keeps its review
+
+    def test_a_run_publishes_a_picture_the_way_the_eyes_name_it(self):
+        from bie.brain import aankh
+        with tempfile.TemporaryDirectory() as tmp:
+            from PIL import Image
+            png = Path(tmp) / "a.png"
+            Image.new("RGB", (160, 90), (200, 40, 40)).save(png)
+            self.assertEqual(vm_claude_film._jpeg(png), aankh.jpeg_bytes(png))
+
+    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None):
+        """One film run with stand-ins: the maker plans and maps two worlds, the pictures are plain, the eyes run here."""
+        from bie.brain import aankh
+        run_dir, n = self._script_run(tmp) if not (tmp / "run").exists() else (tmp / "run", None)
+        tags_dir = tmp / "tags" if (tmp / "tags").exists() else self._tags_run(tmp, n)
+        said = said if said is not None else {"tasks": [], "looks": [], "eyes": []}
+
+        def fake_run(cmd, **kw):
+            if cmd[0] == "claude":
+                task, work = cmd[2], out / "work"
+                said["tasks"].append(task)
+                if "Step 1 of 3" in task:
+                    shots = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+                    lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                    (work / "plan.md").write_text("none")
+                    (work / "pictures.json").write_text(json.dumps({
+                        "pictures": [{"id": "dam", "prompt": "x" * 50, "grid": False},
+                                     {"id": "membrane", "prompt": "y" * 50, "grid": False}],
+                        "shots": {sh["id"]: ("dam" if sh["world"] == "Baandh" else "membrane")
+                                  for sh in shots if not sh["same_as"]}}))
+                    (work / "english.json").write_text(json.dumps({l: "E" for l in lines}))
+                    (work / "voices.json").write_text(json.dumps({l: "देवनागरी" for l in lines}, ensure_ascii=False))
+                elif "Step 2 of 3" in task:
+                    (work / "maps.json").write_text(json.dumps({"schema": "bie.world-map/1", "worlds": {
+                        "Baandh": {"picture": "dam", "type": "cutaway", "at": {"upar": [20, 30], "neeche": [80, 80]},
+                                   "clear": [[50, 50]]},
+                        "Membrane": {"picture": "membrane", "type": "cutaway", "at": {"ATP synthase": [60, 50]}}}}))
+                elif "Step 3 of 3" in task:
+                    (work / "review.md").write_text("fine")
+                return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
+                                       "usage": {"input_tokens": 1, "output_tokens": 1}}), stderr="")
+            if cmd[2:5] == ["-m", "bie.brain.aankh", "lay"]:         # the eyes, here in this test's python
+                said["eyes"].append(cmd[5])
+                report = aankh.lay(cmd[5], shelf or (tmp / "no-shelf"))
+                return SimpleNamespace(returncode=0, stdout=json.dumps(report), stderr="")
+            return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+        def fake_draw(prompts, folder, **kw):
+            from PIL import Image
+            (folder / "images").mkdir(parents=True, exist_ok=True)
+            for k, p in enumerate(prompts["prompts"]):
+                im = Image.new("RGB", (1600, 900), (90, 120, 60 + 40 * k))
+                im.paste((240, 240, 240), (300, 300, 700, 600))
+                im.save(folder / "images" / f"{p['id']}.png")
+            return {"status": "ok"}
+
+        def fake_build(spec):
+            page = spec.parent / "built" / "film.html"
+            page.parent.mkdir(exist_ok=True)
+            page.write_text("<html>")
+            return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+        def fake_look(page, folder):
+            from PIL import Image
+            (folder / "frames").mkdir(parents=True, exist_ok=True)
+            Image.new("RGB", (64, 36)).save(folder / "frames" / "01-0000.5.jpg")
+            said["looks"].append(folder.name)
+            return {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80,
+                                                                    "still": 0.0}]}
+
+        venv = tmp / "venv" / "bin"
+        venv.mkdir(parents=True, exist_ok=True)
+        args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                  language="Hinglish", chhaya=str(tags_dir), form="code", resume_from=resume, redo="",
+                                  no_review=no_review)
+        summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
+                                          look=fake_look, python=str(venv / "python"),
+                                          measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+        return summary, said
+
+    def test_a_new_picture_gets_a_card_and_the_next_run_takes_it_from_the_almaari_with_no_ai(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            first, said = self._run(tmp, tmp / "out1")
+            self.assertIsNone(first["error"], first)
+            self.assertEqual(first["almaari"], {"from_almaari": 0, "new_cards": 2, "filled": [], "missing": [],
+                                                "faces_by_eyes": first["almaari"]["faces_by_eyes"]})
+            cards = sorted((tmp / "out1" / "cards").glob("*.json"))
+            self.assertEqual([c.stem for c in cards], ["dam", "membrane"])          # published for the shelf
+            made = json.loads((tmp / "out1" / "made.json").read_text(encoding="utf-8"))
+            for c in cards:                                     # a card's id is its picture's published JPEG
+                card = json.loads(c.read_text(encoding="utf-8"))
+                data = (tmp / "out1" / "pictures" / f"{c.stem}.jpg").read_bytes()
+                self.assertEqual(card["id"], vm_claude_film._sha1(data))
+                self.assertEqual(made["ids"][c.stem], card["id"])
+                self.assertEqual(card["source"]["at"], "ai-place")
+            self.assertEqual(json.loads((tmp / "out1" / "maps-ai.json").read_text(encoding="utf-8"))["worlds"]["Baandh"]
+                             ["clear"], [[50, 50]])                               # the AI's own maps kept beside
+            laid = json.loads((tmp / "out1" / "maps.json").read_text(encoding="utf-8"))
+            self.assertNotEqual(laid["worlds"]["Baandh"]["clear"], [[50, 50]])      # the eyes' clear places
+            self.assertEqual(laid["cards"]["dam"]["from"], "aankh")
+            self.assertEqual(sum("Step 3 of 3" in t for t in said["tasks"]), 1)     # the first run was reviewed
+
+            shelf = tmp / "shelf"
+            shelf.mkdir()
+            for c in cards:
+                (shelf / c.name).write_bytes(c.read_bytes())
+            second, said2 = self._run(tmp, tmp / "out2", resume=str(tmp / "out1"), no_review=True, shelf=shelf)
+            self.assertIsNone(second["error"], second)
+            self.assertEqual(said2["tasks"], [])                                    # no AI session at all
+            self.assertEqual(second["review"], "off")
+            self.assertEqual(said2["looks"], ["watch-1"])                           # built and looked at once
+            self.assertEqual(second["almaari"]["from_almaari"], 2)
+            self.assertEqual(second["almaari"]["new_cards"], 0)
+            self.assertIn("gaps", second["form"])                                  # code wrote the form again
+            self.assertNotIn("claude: review", second.get("times") or {})
+            self.assertFalse((tmp / "out2" / "cards").exists())                     # nothing new for the shelf
+            self.assertTrue((tmp / "out1" / "review.md").exists())
+            self.assertFalse((tmp / "out2" / "review.md").exists())                 # the first run's notes stay there
+            made2 = json.loads((tmp / "out2" / "made.json").read_text(encoding="utf-8"))
+            self.assertEqual(made2["ids"], made["ids"])                             # the pictures keep their ids
+            self.assertNotIn("review", made2["done"])
+            for stem in ("dam", "membrane"):
+                self.assertEqual((tmp / "out2" / "pictures" / f"{stem}.jpg").read_bytes(),
+                                 (tmp / "out1" / "pictures" / f"{stem}.jpg").read_bytes())
+
+    def test_review_off_needs_the_code_form(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir, n = self._script_run(tmp)
+            args = argparse.Namespace(out=str(tmp / "out"), from_run=str(run_dir), chapter_map="", videos="h11-6",
+                                      course="NEET", language="Hinglish", no_review=True)
+            venv = tmp / "venv" / "bin"
+            venv.mkdir(parents=True)
+            summary = vm_claude_film.run_film(args, run=lambda cmd, **kw: SimpleNamespace(returncode=0, stdout="4.10.0\n",
+                                                                                         stderr=""),
+                                              binary="claude", python=str(venv / "python"))
+            self.assertIn("no_review", summary["error"])

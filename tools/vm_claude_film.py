@@ -18,6 +18,10 @@ the hands, Codex draws the pictures). The film is made the way the golden film o
 With a chhaya (job field ``chhaya``, a stage ``tags`` run; padav 3, 7 December 2026) step 1 makes the film from it: the
 showing of every line is decided there, so the plan holds only the lines changed from it, and why.
 
+Padav 5, kadam 3 (8 December 2026): with form ``code`` BIE's eyes lay the almaari's picture cards on the place step's maps
+before code writes the form (``lay_cards``; a picture already on the shelf is not asked about again, a new one gets a
+card for the shelf), and job field ``review: false`` turns step 5 off: the film is built once from code's own form.
+
 Claude starts a new session with the ``bie-scene-planner`` skill (Navin's yes of 22:47 to Claude's suggestion: the skill,
 not the 27 November chat copy, which knows no film work); the later steps go on in that session. What it may do is what
 the script stage allows plus one read-only command: read the repository and its work folder, write only in the work
@@ -229,10 +233,15 @@ below. Run film_check as
 # and placing to one error at the build), and what a later run takes back from it (``resume_from``).
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
-           "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json")
+           "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
-             "voices.json", "form-report.json")
+             "voices.json", "form-report.json", "maps-ai.json")
+# Padav 5, kadam 3: a picture keeps its id (the sha1 of its published JPEG, the key of its card in the almaari) from run
+# to run: a resumed run keeps each taken-back JPEG and publishes it again unchanged while its picture is not redrawn
+JPEG_QUALITY = 92
+IDS = "pictures-sha1.json"
+KEPT_JPEG = "pictures-jpg"
 # cf1r (3 December 2026): its review was done but its MP4's pictures ran up to 35 s behind the voice; a run that goes on
 # from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
 RESUMABLE = ("plan", "pictures", "place", "place again", "review")
@@ -251,22 +260,47 @@ def timed(summary: dict, name: str):
         times[name] = round(times.get(name, 0.0) + (time.time() - started) / 60, 2)
 
 
+def _jpeg(png: Path) -> bytes:
+    """A picture as a run publishes it (RGB JPEG, quality 92; the same bytes as ``bie.brain.aankh.jpeg_bytes``)."""
+    import io
+    from PIL import Image
+    buf = io.BytesIO()
+    Image.open(png).convert("RGB").save(buf, "JPEG", quality=JPEG_QUALITY)
+    return buf.getvalue()
+
+
+def _sha1(data: bytes) -> str:
+    import hashlib
+    return hashlib.sha1(data).hexdigest()
+
+
 def publish(work: Path, out: Path, done: list) -> dict:
-    """The maker's files and pictures copied out of the work folder (pictures as JPEG, quality 92), with ``made.json``:
-    the steps finished and the pictures, so a later run can go on from here."""
+    """The maker's files and pictures copied out of the work folder (pictures as JPEG, quality 92; a taken-back picture
+    not redrawn as the very JPEG it came from), the pictures' new cards (``cards/``, for the almaari) and ``made.json``:
+    the steps finished and the pictures with their ids, so a later run can go on from here."""
     if not work.is_dir():
         return {}
     for name in PUBLISH:
         if (work / name).exists():
             shutil.copy(work / name, out / name)
-    stems = []
+    stems, ids = [], {}
+    kept = json.loads((work / IDS).read_text(encoding="utf-8")) if (work / IDS).exists() else {}
     if (work / "pictures").is_dir():
-        from PIL import Image
         (out / "pictures").mkdir(exist_ok=True)
         for f in sorted((work / "pictures").glob("*.png")):
-            Image.open(f).convert("RGB").save(out / "pictures" / (f.stem + ".jpg"), quality=92)
+            was, original = kept.get(f.stem) or {}, work / KEPT_JPEG / (f.stem + ".jpg")
+            if was.get("png") and original.exists() and was["png"] == _sha1(f.read_bytes()):
+                data = original.read_bytes()
+            else:
+                data = _jpeg(f)
+            (out / "pictures" / (f.stem + ".jpg")).write_bytes(data)
             stems.append(f.stem)
-    made = {"schema": MADE_SCHEMA, "done": list(done), "pictures": stems}
+            ids[f.stem] = _sha1(data)
+    if (work / "cards").is_dir():
+        (out / "cards").mkdir(exist_ok=True)
+        for f in sorted((work / "cards").glob("*.json")):
+            shutil.copy(f, out / "cards" / f.name)
+    made = {"schema": MADE_SCHEMA, "done": list(done), "pictures": stems, "ids": ids}
     (out / "made.json").write_text(json.dumps(made, indent=1), encoding="utf-8")
     return made
 
@@ -287,9 +321,15 @@ def take_back(source: str, work: Path) -> list:
             continue
     if made.get("pictures"):
         (work / "pictures").mkdir(parents=True, exist_ok=True)
+        (work / KEPT_JPEG).mkdir(parents=True, exist_ok=True)
+    ids = {}
     for stem in made.get("pictures") or []:
         data = vm_studio.read_bytes(source, f"pictures/{stem}.jpg")
         Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{stem}.png")
+        (work / KEPT_JPEG / f"{stem}.jpg").write_bytes(data)
+        ids[stem] = {"jpg": _sha1(data), "png": _sha1((work / "pictures" / f"{stem}.png").read_bytes())}
+    if ids:
+        (work / IDS).write_text(json.dumps(ids, indent=1), encoding="utf-8")
     done = [s for s in made.get("done") or [] if s in RESUMABLE]
     if "review" in done and not (work / "review.md").exists():
         done.remove("review")                            # a review is taken back only with its notes
@@ -658,6 +698,25 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
     return report
 
 
+def lay_cards(work: Path, python: str, run=subprocess.run) -> dict:
+    """Padav 5, kadam 3: the almaari's picture cards laid on this run's maps by BIE's eyes (``bie.brain.aankh lay``, in
+    the parts environment, which has OpenCV): a picture already on the shelf brings its card and is not asked about
+    again; a new picture gets the eyes' faces and clear places and a card for the shelf (published in ``cards/``). When
+    the eyes cannot run, the place step's own maps stay and the summary says why."""
+    try:
+        done = run([python or sys.executable, "-B", "-m", "bie.brain.aankh", "lay", str(work)], cwd=str(ROOT),
+                   capture_output=True, text=True, timeout=1800)
+    except Exception as exc:
+        return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+    if getattr(done, "returncode", 1) != 0 or not (work / "eyes.json").exists():
+        said = (getattr(done, "stderr", "") or "").strip().splitlines()
+        return {"error": (said[-1] if said else "the eyes wrote nothing")[-200:]}
+    report = json.loads((work / "eyes.json").read_text(encoding="utf-8"))
+    return {"from_almaari": len(report.get("almaari") or []), "new_cards": len(report.get("new") or []),
+            "filled": report.get("filled") or [], "missing": report.get("missing") or [],
+            "faces_by_eyes": bool(report.get("faces_by_eyes"))}
+
+
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
     """Frames of every line from the film's MP4: one a second, two a second on lines that move; 640 px wide."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -757,6 +816,16 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 raise SystemExit(f"redo: steps among {', '.join(RESUMABLE)}")
             done = [x for x in done if x not in redo]   # job cx3b: the placement and the review again, the rest kept
             summary["resumed"] = {"from": args.resume_from, "done": list(done), **({"redo": redo} if redo else {})}
+        # padav 5, kadam 3 (Navin's plan of 7 December: one run with the review step off): no review session, and a
+        # review taken back from an earlier run is not used either; code's own form is built and published as it is
+        no_review = bool(getattr(args, "no_review", False))
+        if no_review:
+            if form != "code":
+                raise SystemExit("no_review: only with form \"code\" (BIE's code writes the form the film is built from)")
+            done = [x for x in done if x != "review"]
+            for name in ("review.md", "YAADEIN_NEW.md"):     # an earlier run's review notes are not this film's
+                (work / name).unlink(missing_ok=True)
+            summary["review"] = "off"
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         hold = held(args.videos)
@@ -862,6 +931,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 ruler(work)
                 step("place again", (AGAIN_CODE if form == "code" else AGAIN).format(**fill), placing(work, brain))
             done.append("place again")
+        if form == "code" and "review" not in done:     # the almaari's cards and the eyes, then the form by code
+            with timed(summary, "eyes"):
+                summary["almaari"] = lay_cards(work, python, run)
         if form == "code" and "review" not in done:     # code writes the form from the chhaya and the maps
             with timed(summary, "code: form"):
                 written = code_form(work, shadow, question)
@@ -930,7 +1002,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
 
         built, watched, folder = make("1")
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
-        if ((folder / "frames").is_dir() or (folder / "film.mp4").exists()) and "review" not in done:
+        if ((folder / "frames").is_dir() or (folder / "film.mp4").exists()) and "review" not in done and not no_review:
             with timed(summary, "frames"):
                 summary["frames"] = frames_here(folder)
             looked = []

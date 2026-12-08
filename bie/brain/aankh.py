@@ -18,6 +18,9 @@ A picture's **card** (``bie.picture-card/1``) holds what the eyes read and what 
 points, voices, cut parts, painted things), each field with its source, keyed by the picture's sha1, so a later film
 using the same picture reads the card instead of asking again. ``world_from_card`` gives ``chhaya_film`` its world map
 from a card. Every coordinate is a percent of the frame, x from the left, y from the top.
+
+Kadam 3: ``lay`` puts the shelf's cards on a film run (``tools/vm_claude_film.py``, form "code"): a picture already on
+the shelf is never asked about again, and a new picture gets its card for the shelf.
 """
 from __future__ import annotations
 
@@ -257,12 +260,127 @@ def apply_cards(maps: dict, cards: dict) -> dict:
     return out
 
 
+# ---- the almaari's picture shelf, laid on a film run (padav 5, kadam 3) ------------------------------------------------
+
+SHELF = Path(__file__).resolve().parent / "almaari" / "chitra"
+JPEG_QUALITY = 92                # how a film run publishes its pictures (tools/vm_claude_film.py, publish)
+IDS = "pictures-sha1.json"       # a resumed run's record: each taken-back picture's published JPEG and its PNG
+
+
+def jpeg_bytes(png: str | Path) -> bytes:
+    """A picture as the film run publishes it (RGB JPEG, quality 92); its sha1 is the picture's id on its card."""
+    import io
+    buf = io.BytesIO()
+    Image.open(png).convert("RGB").save(buf, "JPEG", quality=JPEG_QUALITY)
+    return buf.getvalue()
+
+
+def picture_ids(work: str | Path) -> dict:
+    """Each picture of a run's work folder (``pictures/<stem>.png``) with its id: the sha1 of the JPEG it was taken
+    back from while the picture is unchanged (a resumed run), else of the JPEG it will be published as."""
+    work = Path(work)
+    kept = json.loads((work / IDS).read_text(encoding="utf-8")) if (work / IDS).exists() else {}
+    out = {}
+    for png in sorted((work / "pictures").glob("*.png")):
+        was = kept.get(png.stem) or {}
+        if was.get("jpg") and was.get("png") == sha1_of(png):
+            out[png.stem] = was["jpg"]
+        else:
+            out[png.stem] = hashlib.sha1(jpeg_bytes(png)).hexdigest()
+    return out
+
+
+def shelf(folder: str | Path = SHELF) -> dict:
+    """Every picture card on the almaari's shelf, by id."""
+    out = {}
+    for f in sorted(Path(folder).glob("**/*.json")):
+        try:
+            c = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(c, dict) and c.get("schema") == CARD and c.get("id"):
+            out.setdefault(c["id"], c)
+    return out
+
+
+def world_pictures(work: str | Path) -> dict:
+    """Each world of a run with the picture its first shot is drawn on (shots.json and pictures.json's shots)."""
+    work = Path(work)
+    try:
+        shots = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+        drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")).get("shots") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    out = {}
+    for shot in shots if isinstance(shots, list) else []:
+        if isinstance(shot, dict) and not shot.get("same_as") and drawn.get(shot.get("id")):
+            out.setdefault(str(shot.get("world") or ""), str(drawn[shot["id"]]))
+    return out
+
+
+def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
+    """The almaari laid on a film run's maps (kadam 3): a picture whose card is on the shelf brings its card (no AI asked
+    about it again; a world the place step left out is the card's world); a picture with no card gets one now, the eyes'
+    faces and clear places with what this run's place step said, written to ``cards/`` to be put on the shelf. The AI's
+    own maps are kept as ``maps-ai.json``; ``maps.json`` becomes the laid maps; ``eyes.json`` says what came from where."""
+    work = Path(work)
+    maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {}
+    if maps.get("cards") and (work / "maps-ai.json").exists():       # already laid once: lay again on the AI's own
+        base = json.loads((work / "maps-ai.json").read_text(encoding="utf-8"))
+    else:
+        base = maps or {"schema": "bie.world-map/1", "worlds": {}}
+        (work / "maps-ai.json").write_text(json.dumps(base, ensure_ascii=False, indent=1), encoding="utf-8")
+    ids, on_shelf = picture_ids(work), shelf(folder)
+    try:
+        prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in
+                   json.loads((work / "pictures.json").read_text(encoding="utf-8")).get("pictures") or []}
+    except (OSError, ValueError, AttributeError):
+        prompts = {}
+    worlds = {name: dict(w) for name, w in (base.get("worlds") or {}).items() if isinstance(w, dict)}
+    report = {"almaari": [], "new": [], "filled": [], "missing": []}
+    for name, pid in world_pictures(work).items():
+        card_of = on_shelf.get(ids.get(pid))
+        if name and name not in worlds and card_of:
+            worlds[name] = world_from_card(dict(card_of, picture=pid))
+            report["filled"].append(name)
+    used, said = {}, {}
+    for name, w in worlds.items():
+        pid = str(w.get("picture") or "")
+        png = work / "pictures" / f"{pid}.png"
+        if not pid or not png.exists():
+            report["missing"].append(name)
+            continue
+        c = on_shelf.get(ids.get(pid))
+        if c:
+            report["almaari"].append(pid)
+            said[pid] = {"id": c["id"], "from": "almaari"}
+        else:
+            c = card(png, pid, name, w, prompt=prompts.get(pid) or prompts.get(pid.rsplit("-", 1)[0], ""))
+            c["id"], c["file"] = ids[pid], f"pictures/{pid}.jpg"
+            (work / "cards").mkdir(exist_ok=True)
+            (work / "cards" / f"{pid}.json").write_text(json.dumps(c, ensure_ascii=False, indent=1) + "\n",
+                                                        encoding="utf-8")
+            report["new"].append(pid)
+            said[pid] = {"id": c["id"], "from": "aankh"}
+        used[pid] = dict(c, picture=pid)
+    laid = apply_cards(dict(base, worlds=worlds), used)
+    laid["cards"] = said
+    (work / "maps.json").write_text(json.dumps(laid, ensure_ascii=False, indent=1), encoding="utf-8")
+    report["faces_by_eyes"] = _detector() is not None
+    (work / "eyes.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
 def main(argv=None) -> int:
     """python -m bie.brain.aankh PICTURE...: print each picture's faces and clear places.
     python -m bie.brain.aankh cards PICTURES_DIR OUT_DIR SOURCE MAPS.json [MAPS.json ...]: write a card for every picture
-    a world of the maps names (the first maps' word first), SOURCE saying where the pictures are kept."""
+    a world of the maps names (the first maps' word first), SOURCE saying where the pictures are kept.
+    python -m bie.brain.aankh lay WORK: the almaari's cards laid on a film run's work folder (``lay``)."""
     import sys
     args = list(sys.argv[1:] if argv is None else argv)
+    if args[:1] == ["lay"]:
+        print(json.dumps(lay(args[1], *args[2:3]), ensure_ascii=False))
+        return 0
     if args[:1] == ["cards"]:
         pics, out, source, *map_files = args[1:]
         worlds = [json.loads(Path(m).read_text(encoding="utf-8")).get("worlds") or {} for m in map_files]
