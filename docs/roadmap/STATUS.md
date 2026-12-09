@@ -267,6 +267,11 @@ first shows that birth where the line's thing is (a hydrogen atom's electron goe
 off it; a thing whose birth the kit does not know only gets its names. 11.6.3b's L32 now shows H → H⁺ + e⁻; the code
 film's checks stay at 0 problems and its chhaya exam at 40 of 42. Tests: `ANamedThingIsBorn` (3).
 
+**Five products in one meeting IMPLEMENTED (branch `paanch-utpad`).** Claude's demo v2 of 11.6.3b, L31 ("do paani ke molecule
+tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain"): BIE's form check allowed a meeting at most three products, so
+two waters could not give four H⁺ and one O₂ at once and the fourth H⁺ came on its own. A meeting may now have up to five
+products of at most three kinds. Test `FiveProducts`.
+
 **The screen work stops here (Navin, 15:52).** "Apna dhyan ab screen wali problem se hatakar wapas hmare maksad par le aao
 ... learner experience achha nhi aa rha ... iske chakkar mein baaki cheejo par to tumne focus hi chhod diya". Kept: the size
 floor and stage-sized labels (#349) and `tall.html` beside each film (#350). The 9:16 recording is now made only when a job

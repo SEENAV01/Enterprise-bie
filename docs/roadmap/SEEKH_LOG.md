@@ -4610,6 +4610,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   one small door, not twelve rewrites. Next: the graph line kind in `chhaya_film` with data computed by code, proven on
   Chapter 11's graphs.
 
+## Entry · five products in one meeting (9 December 2026)
+
+- **Taught:** demo v2's L31 could not show 2 H₂O → 4 H⁺ + O₂ as one meeting: BIE's form check stopped at three products.
+- **Changed in BIE:** `studio_film` form check: up to five products of at most three kinds (and up to nine points).
+- **Measured:** the meeting of L31 passes the check whole; six products are still refused.
+- **Lesson kept:** a limit set for clarity should count kinds of things, not copies of one thing.
+
 ## Entry · Raasta 1a: what Claude's demo v2 showed, now code (9 December 2026)
 
 - **Taught:** Claude's line-by-line comparison of demo v2 and BIE's k10 (11.6.3b) found these on the demo's side and
