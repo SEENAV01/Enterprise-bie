@@ -4594,3 +4594,33 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Changed in BIE:** `studio_film` form check: up to five products of at most three kinds (and up to nine points).
 - **Measured:** the meeting of L31 passes the check whole; six products are still refused.
 - **Lesson kept:** a limit set for clarity should count kinds of things, not copies of one thing.
+
+## Entry · Raasta 1a: what Claude's demo v2 showed, now code (9 December 2026)
+
+- **Taught:** Claude's line-by-line comparison of demo v2 and BIE's k10 (11.6.3b) found these on the demo's side and
+  missing in k10:
+  - a new word set inside a thin space, with the camera close;
+  - a split word's parts with their meanings;
+  - names pointing at their one thing;
+  - cannot-cross: the layer, a ✕ and its likeness named;
+  - the exam's swap;
+  - an analogy read part by part;
+  - no word cut by the frame.
+  Navin had named the cannot-cross ones himself ("tel jaisi parat ... name card aur paar nhi kar paate par cross").
+- **Changed in BIE:**
+  - `chhaya_film` gets `span_at`, `thin_space`, `roomy_spot`, `meanings` / `place_meanings`, `joined_to`, `exam_swap`,
+    `cannot_cross` and `analogy_map`.
+  - The camera goes close on a thin space the line's words sit in.
+  - A long word is clamped by its half width.
+  - The player's `keepTextsIn` slides a written word back inside the frame, and the screen check now looks at written
+    words too.
+- **Measured:**
+  - k10's own chhaya and maps written again: 10 of 40 lines change (5, 6, 8, 9, 10, 11, 12, 33, 35, 36).
+  - Film checks: the same list before and after, nothing new.
+  - The imtihaan floors are held (cf5t, cf5s and cf5r), and the cards' 110 of 110 are held.
+  - On k10's page with the new player, "INTERMEMBRANE SPACE" moves from 4 px off the edge to 64 px inside it.
+  - Tests: `TheDemoVTwoLessons` (8), `NoWordCutByTheFrame` (1).
+  - The whole proof is job k11 (11.6.3b on this code) and Navin's blind A/B with demo v2.
+- **Lesson kept:** a demo is worth as much as the rules it leaves behind. Each thing it did better became one rule of
+  the film code for every heading, tied to the chhaya's own words (yaani, takra kar wapas, ulat-palat, jaisi hai,
+  label on a part). It is not a per-line fix of 11.6.3b.
