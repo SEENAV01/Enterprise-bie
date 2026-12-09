@@ -16,6 +16,62 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 9 December 2026 · The path to the maksad (binding)
+
+Navin, 9 December 2026: "shuru se end tak sirf ek video ki baat nahi hai maksad tak task by task kya plan rahega" (16:08); the
+courses and the subject books go into the roadmap, worked like "suljhe huye technical ceo ki tarah", and the path must be the
+sure one (16:27); on the card to write it (17:02): "option 1 par tum ho technical ceo kbhi to clear ho jaao ki kaise karna hai
+buisness ka maksad pata hai to technically wha tak kaise pahunchna hai wo bhi pata hoga". This section orders the work from
+here to the maksad; where Phases 2–4 below say otherwise, this order wins. Claude decides the technical how; money, security,
+quality verdicts and the India boundary source stay Navin's. One step at a time, done properly and shown as real output.
+
+No plan is certain. The known risk is rules made to fit one video, so each next video brings a new fault. The guard: rules are
+made for a family of lines, not one video; every step is tested on headings the rules never saw; money goes only where it
+buys generality.
+
+1. **Raasta 1 · the film, in biology.**
+   - **1a.** The three headings of 11.6.3. The lessons of Claude's demo v2 go into code:
+     - a close-up dive into a thin space, with the big word inside;
+     - a word split with its meaning;
+     - names joined onto the thing;
+     - cannot-cross (name card, ✕, bounce);
+     - analogy mapping, part to part;
+     - exam swap arrows;
+     - no word cut at the frame's edge.
+     Then job k11, Claude's line-by-line check, and Navin's blind A/B beside the demo (TG-4).
+   - **1b.** All of Chapter 11, one film per heading, measured with TG-5's numbers.
+   - **1c.** Three or four more biology chapters, the readiest first (`docs/vision/khaka/TAIYAARI.md`).
+2. **Raasta 2 · the books and the courses, beside Raasta 1.**
+   - **2a. The bridge.** One computed-block place in the film player where BIE's own old-toolbox blocks run, each with its
+     checks: function_graph, xy_lines, tree_build, flow_build, timeline_build, model_3d and molecule_3d, wave, orbits and
+     earth_section, world_points, and the gauge and bar saanche. It is first proven on Chapter 11's graphs (the light curve,
+     the spectra), so it serves Raasta 1 too. TAIYAARI counts it: 8 of 62 chapters ready today, 30 with the bridge.
+   - **2b. The engines,** in the order that unlocks the most chapters: physics motion, chemistry structures, weather and wind,
+     vectors and forces, India's map (after Navin's boundary-source decision), landforms, heat and particles, the number
+     engine. Each is proven on one golden heading of its subject: script by BIE's writer, film by BIE, Navin's verdict.
+   - **2c. The courses.** NPTEL's "Visual Communication Design for Digital Media" and the others Navin gives are read deeply.
+     Each insight becomes code (a rule, a check or a tool) with a measured before and after, logged in `SEEKH_LOG.md`.
+3. **Milan · the other subjects.** The same ladder as biology: video → heading → chapter → book. It starts with the readiest
+   chapter of each other subject after the bridge (TAIYAARI), then one whole book, then the remaining subjects.
+4. **The rest of the course.**
+   - Voice: Navin's own voice, from his samples.
+   - Notes: the Campbell Living Book is the bar.
+   - The game, the test, and measuring what the learner understood.
+   - The factory: one button, six languages, many workers (Phase 3).
+5. **Kaam par lagana (Navin's point 4).** BIE is put to work at its maksad: many books at speed.
+   - Mistakes will come and good things will be found.
+   - BIE's own checks write every fault into one register, and the repeated ones are fixed in code.
+   - Claude and Navin sit beside it. After that much work BIE has what it needs to become near perfect ("kaam kr kr ke bie khud
+     behtar ho, sath mein tum baithe ho mai baitha hun").
+   - Then launch (Phase 4).
+
+Measured at every step:
+- minutes per film;
+- whether an AI reviewer ran;
+- new pictures made outside the almaari;
+- the fault register's counts;
+- Navin's blind A/B where a golden exists.
+
 ## Phase 0 · Foundation (about 2–3 days)
 
 **037A · Repository memory** — `CLAUDE.md`, Vision Spec, this roadmap and the status file in the repo.

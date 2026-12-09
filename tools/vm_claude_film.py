@@ -1068,7 +1068,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     check=False, capture_output=True, text=True, timeout=7200)
             if (folder / "rec" / "film.mp4").exists():
                 shutil.copyfile(folder / "rec" / "film.mp4", folder / "film.mp4")
-            if page.with_name("tall.html").is_file():   # and its MP4 for a phone held upright (9:16)
+            # and its MP4 for a phone held upright (9:16), only when asked (Navin, 9 December 2026, 15:52: the screen
+            # work had taken the focus off the learner; every film no longer pays for it)
+            if getattr(args, "tall", False) and page.with_name("tall.html").is_file():
                 with timed(summary, "watch for tall mp4"):
                     run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), str(page), str(folder / "rec"),
                          "--tall"], check=False, capture_output=True, text=True, timeout=7200)
