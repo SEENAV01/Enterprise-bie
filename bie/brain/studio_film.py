@@ -3745,6 +3745,18 @@ def html(data: dict, template: str) -> str:
     return film_almaari.with_libs(with_player_voice(template).replace("/*__FILM__*/null", blob, 1), data)
 
 
+TALL_TEMPLATE = Path(__file__).with_name("studio_tall.html")
+
+
+def tall_html(page: str, title: str) -> str:
+    """The page that plays a film for a phone held upright (every screen, Navin, 9 December 2026): the film page ``page``
+    (a file name beside it) twice, the whole picture above and close up below, the line's words under both."""
+    import html as _html
+    from urllib.parse import quote
+    return (TALL_TEMPLATE.read_text(encoding="utf-8").replace("__PAGE__", quote(page))
+            .replace("__TITLE__", _html.escape(title)))
+
+
 UNTAUGHT = re.compile(r"^book line B(\d+) is not taught: ")
 
 

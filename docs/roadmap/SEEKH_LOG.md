@@ -4565,3 +4565,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** measure a size where the child sees it (the angle at the eye on the screen used), on the film's own
   frame, and on the body of the thing, not its glow: the first count, on whole sprites and the page's width, said the
   opposite of what Navin saw.
+
+## Entry · every screen, kadam 2: the film for a phone held upright (9 December 2026)
+
+- **Taught:** a 16:9 film on a phone held upright is a strip 7 cm wide: a molecule is 2 mm there, and a camera brought
+  close enough loses the membrane. Navin: one film must serve every screen, and the "where" must stay.
+- **Changed in BIE:** `tall.html` (the film page twice: whole above with a frame where the close view looks, close below
+  following the line's things, words under both); the player's `view=whole` and `view=close`; `film_watch --tall`;
+  `film_build` and the film stage write, record and publish it.
+- **Measured:** demo v2's tall MP4: 40 lines, 265.6 s, no watch problems, the two views in step; things at least ~45',
+  words ~52', labels 25-28' on the upright phone (from the sizes; the tall page's own measure is next).
+- **Lesson kept:** a close-up and its context are two views at once, not one camera: the child sees where (above) and
+  what (below) together, and the film is made once.

@@ -40,6 +40,7 @@ UNDER_JS = """() => { const sub = document.getElementById('sub'); if (!sub || !(
     return out; }"""
 STILL_S = 3.5            # a line whose screen stays still this long is reported (the v2 film: 10.6 s on line 35)
 VIEW = {"width": 1280, "height": 720}
+TALL = {"width": 720, "height": 1280}     # a phone held upright: tall.html, the whole picture above and close up below
 # The clock strip (job cf1r, 3 December 2026): on the slow studio machine the browser's recording ran behind the page's
 # own clock, 1.5 s at line 2 and 35 s by line 44, so the MP4's pictures lagged its voice and lines 45-48 fell off its
 # end. One flash at the start cannot see that. Now every frame carries the page's clock: a strip of CELLS black or white
@@ -65,18 +66,21 @@ def film_data(page_text: str) -> dict:
     return json.loads(page_text[start:page_text.index(";const NS=", start)])
 
 
-def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
+def record(page: Path, out: Path, *, limit_s: float = 900, tall: Path | None = None) -> dict:
     """Play the film whole and record it; returns {video, mark (video s of the flash), mark_t (page ms), events, audits,
-    ended (page ms)}."""
+    ended (page ms)}. With ``tall`` (the film's tall.html, every screen, 9 December 2026) that page is recorded at a phone
+    held upright; it shows the film page twice and answers the same calls."""
+    view = TALL if tall else VIEW
     from playwright.sync_api import sync_playwright
     out.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-        ctx = browser.new_context(viewport=VIEW, record_video_dir=str(out), record_video_size=VIEW)
+        ctx = browser.new_context(viewport=view, record_video_dir=str(out), record_video_size=view)
         tab = ctx.new_page()
-        tab.goto(page.resolve().as_uri() + "#cinema")
+        tab.goto(tall.resolve().as_uri() + "#autoplay" if tall else page.resolve().as_uri() + "#cinema")
         # a big film (round four: 29 MB of pictures) is still decoding when it opens; the flash waits for every picture
-        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm", timeout=120000)
+        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm && "
+                              "(!window.BIEFilm.ready || window.BIEFilm.ready())", timeout=120000)
         tab.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
         tab.evaluate(CLOCK_JS)
         tab.wait_for_timeout(2500)
@@ -104,7 +108,7 @@ def record(page: Path, out: Path, *, limit_s: float = 900) -> dict:
         ctx.close()
         browser.close()
     return {"video": str(video), "mark_t": mark_t, "events": events, "audits": audits, "ended": ended,
-            "mark": flash_at(Path(video))}
+            "mark": flash_at(Path(video)), "view": dict(view)}
 
 
 def flash_at(video: Path) -> float:
@@ -164,9 +168,10 @@ def picks(stamps: list, start_ms: float, end_ms: float, fps: int = FPS) -> list:
     return out
 
 
-def lay_out(video: Path, chosen: list, target: Path, fps: int = FPS) -> Path:
-    """The recording laid out again: frame k of target is recorded frame chosen[k]; the clock strip is covered."""
-    w, h = VIEW["width"], VIEW["height"]
+def lay_out(video: Path, chosen: list, target: Path, fps: int = FPS, view: dict | None = None) -> Path:
+    """The recording laid out again: frame k of target is recorded frame chosen[k]; the clock strip is covered. ``view``
+    is the recording's own size (a tall page is 720 x 1280; the first tall film was squeezed into 16:9 here)."""
+    w, h = (view or VIEW)["width"], (view or VIEW)["height"]
     size = w * h * 3
     src = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(video), "-fps_mode", "passthrough", "-vf",
                             f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE,
@@ -215,7 +220,7 @@ def align(rec: dict, out: Path, run=subprocess.run) -> dict:
     if report["read"] < MIN_READ or not inside:
         return report
     chosen = picks(stamps, play_t, end_t)
-    report.update(video=str(lay_out(Path(rec["video"]), chosen, out / "laid.mp4")), used=True)
+    report.update(video=str(lay_out(Path(rec["video"]), chosen, out / "laid.mp4", view=rec.get("view"))), used=True)
     return report
 
 
@@ -297,8 +302,8 @@ def check(page: Path, rec: dict) -> dict:
     return report
 
 
-def mp4(page: Path, rec: dict, report: dict, out: Path) -> Path:
-    """The recording cut to the film, with its whole sound (voice, sounds, music), as out/film.mp4."""
+def mp4(page: Path, rec: dict, report: dict, out: Path, name: str = "film.mp4") -> Path:
+    """The recording cut to the film, with its whole sound (voice, sounds, music), as out/<name> (film.mp4)."""
     from bie.brain import film_sound
     data = film_data(page.read_text(encoding="utf-8"))
     clips = out / "clips"
@@ -334,7 +339,7 @@ def mp4(page: Path, rec: dict, report: dict, out: Path) -> Path:
         if sh.get("id") in shots and sh.get("mood"):
             moods.append((shots[sh["id"]][0], shots[sh["id"]][1], sh["mood"]))
     sound = film_sound.write_wav(film_sound.track(lines, report["events"], moods, report["seconds"]), out / "sound.wav")
-    target = out / "film.mp4"
+    target = out / name
     clock = rec.get("clock") or {}
     video = clock["video"] if clock.get("used") else rec["video"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{report['film_start']:.3f}", "-i", video, "-i", str(sound),
@@ -350,16 +355,21 @@ def main(argv=None) -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--no-mp4", action="store_true")
     ap.add_argument("--again", action="store_true", help="use the recording already in OUT_DIR (record.json)")
+    ap.add_argument("--tall", action="store_true", help="record the film's tall.html (a phone held upright) as film-tall.mp4")
     a = ap.parse_args(argv)
-    kept = a.out / "record.json"
-    rec = json.loads(kept.read_text(encoding="utf-8")) if a.again and kept.exists() else record(a.page, a.out)
+    tall = a.page.with_name("tall.html") if a.tall else None
+    if tall and not tall.exists():
+        raise SystemExit(f"no tall page beside the film: {tall}")
+    end = "-tall" if tall else ""
+    kept = a.out / f"record{end}.json"
+    rec = json.loads(kept.read_text(encoding="utf-8")) if a.again and kept.exists() else record(a.page, a.out, tall=tall)
     if "clock" not in rec:
         rec["clock"] = align(rec, a.out)
     kept.write_text(json.dumps(rec), encoding="utf-8")
     report = check(a.page, rec)
     if not a.no_mp4:
-        report["mp4"] = str(mp4(a.page, rec, report, a.out))
-    (a.out / "watch.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        report["mp4"] = str(mp4(a.page, rec, report, a.out, f"film{end}.mp4"))
+    (a.out / f"watch{end}.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"seconds": report["seconds"], "lines": len(report["lines"]), "problems": report["problems"],
                       "mp4": report.get("mp4")}, ensure_ascii=False, indent=1))
     return 0
