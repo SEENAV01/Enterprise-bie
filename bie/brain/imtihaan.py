@@ -32,6 +32,12 @@ SCORED = ("niyam", "naksha", "geometry", "samajh")
 
 # ---- reading a film form -------------------------------------------------------------------------------------------
 
+def re_words(text: str) -> list[str]:
+    """The words of a text, lower case, letters and digits only (Devanagari kept)."""
+    import re
+    return re.findall(r"[0-9a-zऀ-ॿ⁺₀-₉]+", str(text or "").lower())
+
+
 def lines_of(film: dict) -> list[tuple[int, dict, dict]]:
     """(line number from 1, shot, sentence) for every line of the film, in order."""
     out, n = [], 0
@@ -760,6 +766,40 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         got = [_pt(x.get("points")) for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("text") == c["text"]]
         d = min((math.hypot(q[0] - e[0], q[1] - e[1]) for q in got if q for e in moved), default=999)
         return d <= float(c.get("within", 14)), f"{d:.1f} from the {c['thing']}"
+
+    if kind == "shows":                      # a word the chhaya asks for is on screen in any form: written, pinned, a big
+        # word, a word riding a mover, a person's spoken bubble or the board; a sentence passes when half its words of
+        # three letters or more are there, in any order (11.6.3a's golden said "kabhi nahi chhua" for "electron ne ADP ko
+        # nahi chhua", "Mila hi nahi!" for "Nahi mila!")
+        texts = [str(x.get("text") or "") for x in s.get("sketch") or []] + [str(p.get("label") or "") for p in s.get("pins") or []] + \
+            [str(w.get("text") or "") for w in s.get("words") or [] if w.get("do") != "gone"] + \
+            [str(m.get("label") or "") for m in s.get("moves") or []] + [str(v.get("text") or "") for v in s.get("voices") or []] + \
+            [str((s.get("board") or {}).get("lit") or "")] + [str(a) for a in (s.get("board") or {}).get("add") or []]
+        said = " ".join(texts).lower()
+        word = str(c["word"]).lower()
+        if word in said:
+            return True, f"'{c['word']}' shown"
+        parts = [w for w in re_words(word) if len(w) >= 3]
+        have = [w for w in parts if w in re_words(said)]
+        ok = bool(parts) and len(have) * 2 >= len(parts) and len(parts) >= 2
+        return ok, f"'{c['word']}' shown in other words" if ok else f"'{c['word']}' not shown"
+
+    if kind == "shrinks":                    # the picture goes small into a corner ("chhota hokar kinare jaaye")
+        k = float((s.get("shrink") or {}).get("scale") or 1)
+        return k < 1, f"shrinks to {k}" if k < 1 else "does not shrink"
+
+    if kind == "close":                      # the camera comes close ("camera ... paas aaye")
+        k = max([float((s.get("zoom") or {}).get("scale") or 1)] + [float(x.get("scale") or 1) for x in s.get("track") or []])
+        return k >= float(c.get("scale", 1.25)), f"camera at {k:.2f}"
+
+    if kind == "effect":                     # an effect of this type plays on the line (a water level that rises)
+        got = [e for e in s.get("effects") or [] if e.get("type") == c["type"]]
+        return bool(got), f"a {c['type']} effect" if got else f"no {c['type']} effect"
+
+    if kind == "waits":                      # a question waits: the shot's flow pauses, or nothing new sets off
+        moved = [m for m in s.get("moves") or [] if not m.get("loop")]
+        ok = bool(s.get("hush")) or not moved
+        return ok, "it waits" if ok else f"{moved[0].get('what')} sets off on a question"
 
     if kind == "table":                      # the shot shows the comparison's table
         shot = lines_of(film)[n - 1][1]

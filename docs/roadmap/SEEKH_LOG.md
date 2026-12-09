@@ -4529,3 +4529,18 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   with the new eyes showed each fix on the frames and nothing new broken by the look (2 still lines, as before).
 - **Lesson kept:** the eyes and the form are judged together: a rule in the form (light a place as a whole) is only as
   good as the area under it, so a fault seen on the screen is traced to the layer that made it before it is fixed.
+
+## Entry · padav 5: the chhaya's own exam (9 December 2026)
+
+- **Taught:** Navin: a film made golden by talking does not make the next one golden. The 30 k7 questions that took
+  11.6.3b's code from 1 to 29 were written by hand for one heading; everything they asked was already in the chhaya. A
+  course-based attention model ("Nazar": motion, contrast saliency, words; the visual-communication course's visual
+  cognition and eye tracking) moved the right way across k7, k8 and k9 but did not follow line-level judgement (Spearman
+  0.03 on k7), so what decides a line is whether it does what its chhaya asked, not where a generic eye goes.
+- **Changed in BIE:** `sawaal_banao` (questions from the chhaya for every heading; `judge`, `unchecked`); imtihaan kinds
+  `shows` (any form, a sentence in its own words), `waits`, `shrinks`, `close`, `effect`; the film stage publishes
+  `sawaal.json`.
+- **Measured:** 11.6.3b: k7 22/42, k8 38/42, k9 40/42, Claude's demo 41/42; 11.6.3a's golden 44/44 (no noise on the film
+  Navin passed).
+- **Lesson kept:** make the check from the source of intent, not from one film: a heading's chhaya is its exam, so a new
+  heading is judged the moment its chhaya exists, and each clause no check covers is the next thing to build once.
