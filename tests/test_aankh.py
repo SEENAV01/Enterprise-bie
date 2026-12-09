@@ -276,6 +276,8 @@ class TheOutlineIsClean(unittest.TestCase):
     """Claude's demo v2 of 11.6.3b (9 December 2026): the balloon's outline came out jagged and long outlines were cut."""
 
     def test_a_round_field_with_a_shine_and_a_shaded_bay_is_drawn_round(self):
+        if not has_cv2():
+            self.skipTest("OpenCV is not installed here (the eyes need it on the studio machine)")
         import cv2
         import numpy as np
         from bie.brain import aankh
@@ -291,6 +293,8 @@ class TheOutlineIsClean(unittest.TestCase):
         self.assertAlmostEqual((min(xs) + max(xs)) / 2, 50, delta=2)
 
     def test_a_long_wavy_band_keeps_its_whole_outline(self):
+        if not has_cv2():
+            self.skipTest("OpenCV is not installed here (the eyes need it on the studio machine)")
         import cv2
         import numpy as np
         from bie.brain import aankh
