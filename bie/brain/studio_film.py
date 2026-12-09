@@ -1473,7 +1473,13 @@ def still_line_problems(film: dict) -> list:
             spoken = _tokens(sentence.get("roman")) | _tokens(sentence.get("voice"))
             zoom = sentence.get("zoom") or {}
             here = (round(float(zoom.get("x", 50)), 1), round(float(zoom.get("y", 50)), 1), round(float(zoom.get("scale", 1)), 2))
+            # a big word (shown, split, flown, joined, counted) or a drawing on the picture (a label, an arrow, a lit
+            # place, a cross) is new on the screen too (Claude's demo 11.6.3b v2, 9 December 2026: five lines that
+            # split INTERMEMBRANE SPACE, wrote ACTIVATION or joined PROTONS and HYDROGEN IONS were called still)
+            drawn = [w for w in sentence.get("words") or [] if w.get("do") != "gone"] + list(sentence.get("sketch") or [])
+            board = sentence.get("board") or {}
             new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
+                   or bool(drawn) or bool(board.get("add") or board.get("lit"))
                    or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
             if k > 1 and not new:
                 out.append(f"{sid} sentence {k}: nothing new on the picture while it is said; give it what the line speaks of "

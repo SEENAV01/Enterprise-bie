@@ -4544,3 +4544,11 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   Navin passed).
 - **Lesson kept:** make the check from the source of intent, not from one film: a heading's chhaya is its exam, so a new
   heading is judged the moment its chhaya exists, and each clause no check covers is the next thing to build once.
+
+## Entry · the still-line check counts words and drawings (9 December 2026)
+
+- **Taught:** Claude's second hand-directed demo of 11.6.3b (Claude's demo, not BIE output) was built through BIE's own
+  film stage; BIE's checks called five of its lines still although each put a new word or drawing on the screen.
+- **Changed in BIE:** `studio_film.still_line_problems` counts `words` (except `gone`), `sketch` and a `board` change.
+- **Measured:** still-line alarms: 11.6.3a's golden 1 → 0; k7, k8, k9, demo v1 0 → 0; the demo's five false ones gone.
+- **Lesson kept:** when a new verb joins the player, every check that asks "did this line show something" learns it too.
