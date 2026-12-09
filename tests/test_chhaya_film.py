@@ -322,6 +322,118 @@ class ANamedThingIsBorn(unittest.TestCase):
                          [("H", ["H+", "e-"])])
 
 
+class TheDemoVTwoLessons(unittest.TestCase):
+    """Raasta 1a (ROADMAP, 9 December 2026): what Claude's demo v2 of 11.6.3b showed and job k10 did not, as rules of code
+    for every heading: a big word inside a thin space with the camera close, a split word's parts with their meanings and
+    the gap measured, names pointing at their one thing, cannot-cross (the layer lit, a ✕ where it turned, its likeness
+    named), the exam's swap as two red arrows, an analogy read as "= the science name" with an arrow, and no long word
+    cut by the frame."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k7.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        film, _ = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                    states=cls.d["states"])
+        cls.lines = [s for sh in film["shots"] for s in sh["sentences"]]
+
+    def area(self, world, name):
+        return chhaya_film.area_of(self.d["maps"]["worlds"][world], name)
+
+    def texts(self, n):
+        return {x["text"]: x["points"][0] for x in self.lines[n - 1]["sketch"] if x["kind"] == "text"}
+
+    def test_a_big_word_sits_along_a_thin_space_and_the_camera_goes_close(self):
+        band = self.area("Mitochondria (cutaway)", "Intermembrane space")
+        at = self.texts(10)["INTERMEMBRANE SPACE"]
+        half = 0.65 * len("INTERMEMBRANE SPACE") + 1.5
+        self.assertTrue(chhaya_film.in_poly(band, at), at)
+        # it lies along the band: most of its length is inside it, not across the ring's upright side
+        along = sum(chhaya_film.in_poly(band, [at[0] + half * (i / 4 - 1), at[1]]) for i in range(9))
+        self.assertGreaterEqual(along, 6)
+        self.assertGreaterEqual(self.lines[9]["zoom"]["scale"], 1.6)
+        self.assertNotIn("Intermembrane space", [p["label"] for p in self.lines[9]["pins"]])
+
+    def test_a_split_words_parts_get_their_meanings_and_the_gap_is_measured(self):
+        got = self.texts(11)
+        self.assertLessEqual(math.dist(got["= beech"], got["INTER"]), 7)
+        self.assertLessEqual(math.dist(got["= jagah"], got["SPACE"]), 7)
+        (naap,) = [x for x in self.lines[10]["sketch"] if x["kind"] == "measure"]
+        self.assertLessEqual(abs(naap["points"][1][1] - naap["points"][0][1]), 12)     # across the band, not the ring
+        self.assertGreaterEqual(self.lines[10]["zoom"]["scale"], 1.6)                    # the camera stays on the band
+
+    def test_two_words_of_one_thing_sit_right_over_it(self):
+        got = self.texts(33)
+        self.assertEqual(got["PROTONS"][0], got["HYDROGEN IONS"][0])
+        self.assertLess(got["HYDROGEN IONS"][1], 76)
+
+    def test_names_far_from_their_thing_point_at_it(self):
+        s = {"sketch": []}
+        chhaya_film.Writer.joined_to(s, "naam1j", ["H⁺", "proton", "hydrogen ion"], 30.0, 20.0, 5, [70, 60], "proton")
+        (arrow,) = s["sketch"]
+        self.assertTrue(arrow.get("hand"))
+        self.assertLess(math.dist(arrow["points"][-1], [70, 60]), 3)          # it stops just short of the thing
+        self.assertGreater(math.dist(arrow["points"][0], [70, 60]), 20)
+        s = {"sketch": []}
+        chhaya_film.Writer.joined_to(s, "naam1j", ["ATP"], 80.0, 64.0, 5, [80, 70], "ATP")
+        self.assertEqual(s["sketch"], [])                                      # right by it already: no arrow
+
+    def test_a_thing_that_cannot_cross_lights_the_layer_a_cross_where_it_turned_and_the_likeness(self):
+        layer = [[20, 40], [80, 40], [80, 50], [20, 50]]
+        z = {"Parat": {"at": {"Lipid parat": [50, 45], "lumen": [50, 75], "H⁺": [50, 75]},
+                       "areas": {"Lipid parat": {"poly": layer, "box": [20, 40, 80, 50], "share": 6}}}}
+        s, _ = written([{"n": 1, "duniya": "Parat", "kaam": ["kyun"], "kriya": "aana-jaana",
+                         "raasta": "lumen → lipid parat → wapas lumen", "cheezein": ["Lipid parat", "H⁺"],
+                         "dekhna": "H⁺ tel jaisi parat se takra kar wapas phisle"}], z,
+                       texts={1: "Membrane ke beech ki parat tel jaisi hai, aur charge wale H⁺ tel ki parat se nahi guzar paate."})
+        line = s[0]
+        self.assertIn(("area", layer), [(x["kind"], x["points"]) for x in line["sketch"]])
+        (ban,) = [x for x in line["sketch"] if x["kind"] == "icon" and x.get("icon") == "ban"]
+        back = [m for m in line["moves"] if len(m["points"]) >= 3][0]["points"]
+        turn = max(back, key=lambda q: math.dist(q, back[0]))
+        self.assertLess(math.dist(ban["points"][0], turn), 6)
+        self.assertIn("tel jaisi parat", self.texts_of(line))
+
+    @staticmethod
+    def texts_of(line):
+        return [x.get("text") for x in line["sketch"] if x["kind"] == "text"]
+
+    def test_the_exam_swap_crosses_two_red_arrows_between_the_two_spaces(self):
+        world = "Thylakoid aur mitochondria, saath-saath"
+        arrows = [x for x in self.lines[7]["sketch"] if x["kind"] == "arrow" and x["id"].startswith("ulat")]
+        self.assertEqual(len(arrows), 2)
+        self.assertEqual({x["style"] for x in arrows}, {"red"})
+        ends = [a["points"][0] for a in arrows]
+        self.assertTrue(any(chhaya_film.in_poly(self.area(world, "lumen"), p) for p in ends), ends)
+        self.assertTrue(any(chhaya_film.in_poly(self.area(world, "Intermembrane space"), p) for p in ends), ends)
+        self.assertEqual(self.lines[7]["zoom"]["scale"], 1.0)
+        self.assertTrue(all(q[1] <= chhaya_film.BAND_TOP - 6 for a in arrows for q in a["points"]))
+
+    def test_an_analogys_part_reads_as_equals_with_an_arrow_and_a_story_does_not(self):
+        sk = {x["id"]: x for x in self.lines[4]["sketch"]}
+        self.assertEqual(sk["likh5-0"]["text"], "= thylakoid membrane")
+        self.assertEqual(sk["likh5-0a"]["kind"], "arrow")
+        self.assertIn("= lumen", [p["label"] for p in self.lines[4]["pins"]])
+        z = {"Lab": {"at": {"kagaz": [60, 40]}}}
+        s, _ = written([{"n": 1, "duniya": "Lab", "kaam": ["matlab"], "cheezein": ["kagaz"],
+                         "dekhna": "kagaz par label 'hypothesis'"}], z, duniya={"Lab": {"scale": "lab"}},
+                       texts={1: "Hypothesis ka matlab ek samjhaane wala vichaar."})
+        self.assertFalse(any(str(x.get("text", "")).startswith("=") for x in s[0]["sketch"]))
+
+    def test_a_long_word_stays_whole_in_the_picture(self):
+        z = {"Z": {"at": {"Electron": [3, 30]}}}
+        s, _ = written([{"n": 1, "duniya": "Z", "kaam": ["naya shabd"], "kriya": "chamakna", "cheezein": ["Electron"],
+                         "dekhna": "electron chamke; bade shabd 'ACTIVATION OF ELECTRONS' us par"}], z,
+                       texts={1: "Is jaagne ko activation of electrons kehte hain."})
+        got = [x["points"][0] for x in s[0]["sketch"] if x.get("text") == "ACTIVATION OF ELECTRONS"]
+        half = 0.65 * len("ACTIVATION OF ELECTRONS") + 1.5
+        self.assertEqual(len(got), 1)
+        for p in got:
+            self.assertGreaterEqual(p[0] - half, 1.9)
+            self.assertLessEqual(p[0] + half, 98.1)
+
+
 class TheKEightFixes(unittest.TestCase):
     """Kadam 10 (job k8, 9 December 2026, Claude's line-by-line viewing of 11.6.3b made with aankh 2 and kadam 9): on job
     k7's inputs, the same chhaya and pictures."""
@@ -364,7 +476,8 @@ class TheKEightFixes(unittest.TestCase):
         self.assertTrue(run["ride"])                                     # and TRANSPORT goes with it
 
     def test_a_skins_name_stands_by_the_skin(self):
-        word = [x for x in self.line(5)["sketch"] if x.get("text") == "thylakoid membrane"][0]["points"][0]
+        # the analogy's mapping reads "= thylakoid membrane" since Claude's demo v2 (9 December 2026)
+        word = [x for x in self.line(5)["sketch"] if x.get("text") == "= thylakoid membrane"][0]["points"][0]
         skin = self.area("Balti mein gubbara", "Lumen")
         edge = min(math.dist(word, q) for q in skin)
         self.assertLess(edge, 9)
@@ -910,8 +1023,11 @@ class TheKSevenFixes(unittest.TestCase):
     def test_a_named_space_and_a_skin_light_as_wholes(self):
         self.assertTrue(any(x["kind"] == "area" for x in self.line(10)["sketch"]))
         band = self.area("Mitochondria (cutaway)", "Intermembrane space")
-        pin = [p for p in self.line(10)["pins"] if p["label"] == "Intermembrane space"][0]
-        self.assertTrue(chhaya_film.in_poly(band, [pin["x"], pin["y"]]))
+        # since Claude's demo v2 (9 December 2026) the big word names the band from inside it, and the small name of the
+        # same space is not written twice on that line
+        big = [x["points"][0] for x in self.line(10)["sketch"] if x.get("text") == "INTERMEMBRANE SPACE"]
+        self.assertTrue(big and chhaya_film.in_poly(band, big[0]), big)
+        self.assertNotIn("Intermembrane space", [p["label"] for p in self.line(10)["pins"]])
         self.assertEqual({x["style"] for x in self.line(5)["sketch"] if x["kind"] == "area"}, {"gold", "chalk"})
         self.assertIn("area10", {u["id"] for u in self.line(11)["unsketch"]})        # it fades after its line
 
