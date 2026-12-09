@@ -419,8 +419,12 @@ function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);sized(g,m.size);g.style.opacity=0;items.push(g);}
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
-  actors.push({kind:'move',path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what],by,phase:0,keep:!!m.stay&&!m.loop});if(by)actors[actors.length-1].until=0;
-  if(m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
+  // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
+  if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});
+  // a word that rides goes along with the thing ("TRANSPORT uske saath chalein"), not stood where the trip ends
+  const rideL=m.ride&&m.label&&n===1?addLabel(m.label,m.points[0][0],m.points[0][1],'pin',born+300,{moving:true}):null;
+  actors.push({kind:'move',what:m.what,rideL,crowd:!!m.crowd,path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what],by,phase:0,keep:!!m.stay&&!m.loop});if(by)actors[actors.length-1].until=0;
+  if(!rideL&&m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
 // E3 (Navin, 29 November 2026): "pakdo, le jao, chhodo", one move for a carrier, an enzyme, a bank or a charge: the part
 // grips the thing where its path starts, goes along with it, lets it go at the end and goes back to its place
 function carrierStep(ac,t,now){const P=ac.by;if(t<0)return;const u=Math.min(1,t/ac.ms),p0=ac.path.at(0),p=ac.path.at(ease(u)*.98+u*.02);
@@ -704,11 +708,11 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
         if(rep)u=u%1;else if(u>1){if(!ac.keep)g.style.opacity=u>1.15?0:1-(u-1)/.15;u=1;}
         // a molecule never glides on a rail: it wanders a little as it goes, knocked about on every side (Navin, 24 November
         // 2026: cells, proteins and enzymes as they really move)
-        const p=ac.path.at(ease(u)*.98+u*.02);const wob=Math.sin(now/180+i)*.25,jx=reduced?0:.42*Math.sin(now/97+i*1.7)+.22*Math.sin(now/41+i*4.3),
+        const p=ac.path.at(ease(u)*.98+u*.02);if(i===0&&ac.rideL){ac.rideL.x=p[0];ac.rideL.y=p[1]/.5625;}const wob=Math.sin(now/180+i)*.25,jx=reduced?0:.42*Math.sin(now/97+i*1.7)+.22*Math.sin(now/41+i*4.3),
           jy=reduced?wob*.4:.3*Math.sin(now/83+i*2.9)+.16*Math.sin(now/37+i*1.1);
         if(ac.mol){g.setAttribute('transform',`translate(${(p[0]+jx).toFixed(2)} ${(p[1]+jy).toFixed(2)})`);g.firstChild.setAttribute('transform',`rotate(${(Math.sin(now/420+i)*9).toFixed(1)})`);}
         else g.setAttribute('transform',`translate(${(p[0]+jx).toFixed(2)} ${(p[1]+jy).toFixed(2)}) rotate(${ac.rot?(p[2]*57.3).toFixed(1):((now/30+i*40)%360).toFixed(0)})`);
-        if(u<1||rep)g.style.opacity=Math.min(1,u*8,(1-u)*8+(rep?0:1));if(ac.dim)g.style.opacity=(parseFloat(g.style.opacity)||0)*.3;if(ac.loop){const h=hushOf(now);if(h<1)g.style.opacity=(parseFloat(g.style.opacity)||0)*h;}
+        if(u<1||rep)g.style.opacity=Math.min(1,u*8,(1-u)*8+(rep?0:1));if(ac.dim)g.style.opacity=(parseFloat(g.style.opacity)||0)*.3;if(ac.loop&&!ac.crowd){const h=hushOf(now);if(h<1)g.style.opacity=(parseFloat(g.style.opacity)||0)*h;}
         const seen=parseFloat(g.style.opacity)||0;(ac.tails[i]||[]).forEach((c,j)=>{const v=u-TAIL[j];if(v<0||v>=1||u>=1&&!rep){c.style.opacity=0;return;}
           const q=ac.path.at(ease(v)*.98+v*.02);c.setAttribute('cx',q[0].toFixed(2));c.setAttribute('cy',(q[1]+wob*.4).toFixed(2));c.style.opacity=(seen*(.45-j*.13)).toFixed(3);});});}
     else if(ac.kind==='grow'){const u=Math.min(1,t/ac.ms),off=ac.path.total*(1-ease(u));ac.tube.style.strokeDashoffset=off;ac.core.style.strokeDashoffset=off;

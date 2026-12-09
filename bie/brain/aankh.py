@@ -175,6 +175,11 @@ AREA_WIDTH = 640                  # the picture is read at this width (an area's
 AREA_TOLERANCES = (10, 14, 18, 22, 26)
 AREA_MIN = 0.004                  # under 0.4 % of the picture: a thing or a sliver, not a place
 AREA_MAX = 0.45                   # over 45 %, or holding three corners: the background
+# kadam 10 (job k8): an area grows over its own colour; light and shade may change its lightness a lot, its colour only a
+# little. With one tolerance for both, the bucket's blue water grew over the grey metal, the handle and the floor's
+# shadow (L4, L6: its light ran out of the bucket to the frame's edges)
+AREA_HUE = 10
+AREAS_V = 2                       # the eyes' area rules a card's areas were made by; an older card's are made again
 
 
 def _point(value) -> list | None:
@@ -206,7 +211,8 @@ def areas(rgb: np.ndarray, at: dict) -> dict:
         best = None
         for tol in AREA_TOLERANCES:
             mask = np.zeros((h + 2, w + 2), np.uint8)
-            cv2.floodFill(lab.copy(), mask, (x, y), 0, (tol,) * 3, (tol,) * 3,
+            near = (tol, min(tol, AREA_HUE), min(tol, AREA_HUE))
+            cv2.floodFill(lab.copy(), mask, (x, y), 0, near, near,
                           4 | cv2.FLOODFILL_MASK_ONLY | cv2.FLOODFILL_FIXED_RANGE | (255 << 8))
             m = mask[1:-1, 1:-1] > 0
             corners = int(m[0, 0]) + int(m[0, -1]) + int(m[-1, 0]) + int(m[-1, -1])
@@ -272,9 +278,22 @@ def card(path: str | Path, picture_id: str = "", world_name: str = "", world: di
     found = areas(load(path), world.get("at") or {})        # aankh 2: each named place's whole area, from the pixels
     if found:
         naksha["areas"], source["areas"] = found, "aankh"
+        naksha["areas_v"] = AREAS_V
     return {"schema": CARD, "id": sha1_of(path), "picture": picture_id or Path(path).stem, "world": world_name,
             "size": seen["size"], "prompt": prompt, "naksha": naksha, "source": source,
             "used_in": [], "verdicts": []}
+
+
+def with_fresh_areas(c: dict, path: str | Path, at: dict | None = None) -> dict:
+    """A card made by older eyes (no ``areas_v`` or an older one) with its areas made again by today's (a second or
+    two); everything else on it stays as it was. The card on the shelf is not changed."""
+    naksha = dict(c.get("naksha") or {})
+    if naksha.get("areas_v") == AREAS_V:
+        return c
+    fresh = areas(load(path), {**(naksha.get("at") or {}), **(at or {})})
+    if not fresh:
+        return c
+    return dict(c, naksha=dict(naksha, areas=fresh, areas_v=AREAS_V), source=dict(c.get("source") or {}, areas="aankh"))
 
 
 def world_from_card(c: dict) -> dict:
@@ -427,6 +446,9 @@ def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
         if c:
             report["almaari"].append(pid)
             said[pid] = {"id": c["id"], "from": "almaari"}
+            if (c.get("naksha") or {}).get("areas_v") != AREAS_V:
+                c = with_fresh_areas(c, png, w.get("at") or {})
+                report.setdefault("areas_again", []).append(pid)
         else:
             c = card(png, pid, name, w, prompt=prompts.get(pid) or prompts.get(pid.rsplit("-", 1)[0], ""))
             c["id"], c["file"] = ids[pid], f"pictures/{pid}.jpg"

@@ -71,6 +71,7 @@ MARK_ICON = (("pankh", "wind"), ("hawa", "wind"), ("haath", "hand"), ("dhakk", "
 RIGHT_WORD = re.compile(r"(?i)\b(sahi|theek|saabit|sach)\b")
 # where the subtitle band begins, and the lowest a thing the learner must see may sit
 BAND_TOP = 82.0
+ONE_TRAVELLER = {"e-"}   # a thing a heading follows one at a time (the electron's journey); H⁺ and water come in crowds
 RANG = (("baingani", "purple"), ("lavender", "purple"), ("neel", "blue"), ("laal", "red"), ("hara", "green"),
         ("safed", "white"), ("sunehr", "gold"), ("peel", "gold"))
 # "X se Y tak": the two ends a teer, a thought or a slope runs between
@@ -384,8 +385,14 @@ def spots_in(poly: list, k: int, near: list = None, reach: float = 14.0) -> list
     if not roomy:
         return []
     near = near or [sum(xs) / len(xs), sum(ys) / len(ys)]
-    close = [q for q in roomy if math.hypot(q[0] - near[0], q[1] - near[1]) <= reach]
-    pool = close if len(close) >= k else roomy
+    pool = roomy
+    for r in (reach, 1.5 * reach, 2 * reach, 3 * reach):
+        # widen the reach step by step rather than spread over the whole place (job k8, L13: the H⁺ "collecting" by
+        # the ETS ended all round the mitochondrion's rim)
+        close = [q for q in roomy if math.hypot(q[0] - near[0], q[1] - near[1]) <= r]
+        if len(close) >= k:
+            pool = close
+            break
     chosen = [min(pool, key=lambda q: math.hypot(q[0] - near[0], q[1] - near[1]))]
     while len(chosen) < k and len(chosen) < len(pool):
         chosen.append(max((q for q in pool if q not in chosen),
@@ -439,6 +446,8 @@ class Writer:
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
         self.numbers: dict = {}            # world -> {k: point}: places a line numbered in order ("number 1 par")
         self.fade_next: set = set()        # written words that sat on a thing that moves on: faded next line
+        self.kept: dict = {}
+        self.stay_ends: list = []
         self.on_screen: list = []          # the shot's big words still on screen, and the parts a split left
         self.shot_pins: list = []          # the names standing on the shot's picture, kept in the camera's view
         uses = [r for r in self.rows if {"niyam", "misaal"} & set(self.kaam(r)) and not self.is_last(r)]
@@ -546,6 +555,8 @@ class Writer:
             self.fading, self.on_screen, self.shot_pins = [], [], []   # a new picture starts clean
             self.drawn_here, self.sides_here, self.level_ids, self.texts_here = set(), False, [], {}
             self.last_pins = []
+            self.kept = {}                 # a kit thing shone on this picture, where it stands (one of each)
+            self.stay_ends = []            # where the things that gathered on this picture stand
             self.flowing = False                                     # and its flow is not given yet
             self.flow_roads = []                                     # the roads its flows run (big words keep off them)
             self.word_xy = {}                                        # where each screen word stands now
@@ -682,10 +693,15 @@ class Writer:
                     if actor(c) and actor(c) not in painted and not part_of(world, c):
                         # a kit thing the picture does not paint is not there to shine: one comes up, big, and a ring
                         # marks it (job cf5t's review: a sparkle on empty lumen)
-                        s["moves"].append({"what": actor(c), "colour": COLOUR.get(actor(c), "gold"), "label": "",
-                                           "points": [[_clip(p[0] - 2), _clip(p[1] + 7, 4, BAND_TOP)], [_clip(p[0]), _clip(p[1], 4, BAND_TOP)]],
-                                           "count": 1, "ms": round(max(1600.0, 0.62 * seconds(text) * 1000)), "loop": False,
-                                           "to": "", "by": "", "size": 2.2, "stay": True})   # comes up once, not again and again
+                        here = [_clip(p[0]), _clip(p[1], 4, BAND_TOP)]
+                        was = self.kept.get(actor(c))
+                        if not (was and math.hypot(was[0] - here[0], was[1] - here[1]) < 10):
+                            # one of it on the picture: shone again, the same one is ringed (job k8, L20: two electrons)
+                            s["moves"].append({"what": actor(c), "colour": COLOUR.get(actor(c), "gold"), "label": "",
+                                               "points": [[_clip(p[0] - 2), _clip(p[1] + 7, 4, BAND_TOP)], here],
+                                               "count": 1, "ms": round(max(1600.0, 0.62 * seconds(text) * 1000)), "loop": False,
+                                               "to": "", "by": "", "size": 2.2, "stay": True})   # comes up once, not again and again
+                            self.kept[actor(c)] = here
                         s["sketch"].append(sk(f"chamak{n}", "ring", [[_clip(p[0]), _clip(p[1], 4, BAND_TOP)],
                                                                      [_clip(p[0] + 4), _clip(p[1], 4, BAND_TOP)]], "gold", word))
                     elif self.area_mark(world, c):
@@ -705,23 +721,26 @@ class Writer:
             # name first); a person's idea shines by the head
             persons = self.persons()
             dek = norm(row.get("dekhna"))
-            named = re.search(r"([\w⁺ ]{3,40}?)\s+chamk", dek)
-            shine = None
+            named = re.search(r"([\w⁺ ]{3,40}?)\s+chama?k", dek)
+            shine, shine_name = None, ""
             if named:
                 words_ = named.group(1).split()
                 for k in (2, 3, 1):
                     got = find_loose(world, " ".join(words_[-k:])) if len(words_) >= k else []
                     if got and not any(norm(c) in persons for c in [" ".join(words_[-k:])]):
-                        shine = got[0]
+                        shine, shine_name = got[0], " ".join(words_[-k:])
                         break
-            shine = shine or next((ps[0] for c, ps in self.places(row, world)
-                                   if ps and norm(c) not in persons and norm(c).split()[-1] in dek), None)
+            if shine is None:
+                shine_name, shine = next(((c, ps[0]) for c, ps in self.places(row, world)
+                                          if ps and norm(c) not in persons and norm(c).split()[-1] in dek), ("", None))
             if shine is None and any(norm(c) in persons for c in row.get("cheezein") or []):
                 people = self.people(world)
                 if people:
                     face = people[0]["face"]
                     shine = [_clip(face[0] + 18), _clip(face[1] - 12)]
-            space = self.area_at(world, shine) if shine else []
+            # a kit thing or the light that shines lights itself, not the space it stands in (job k8, L18: "electron
+            # chamak kar upar uchhle" lit the whole stroma above the sac)
+            space = self.area_at(world, shine) if shine and not actor(shine_name) else []
             if space and self.area_share(world, space) <= 35:
                 # a space the dekhna says shines lights as a whole (job k7, L10: "dono membrane ke beech ki patli jagah
                 # chamke" sparkled at one point of the band)
@@ -744,6 +763,14 @@ class Writer:
         self.alive(s, row, world, text, word)
         # job k6's look (11.6.3b): L16's ring stood in the empty lumen to L26 and "JAGAANA", written on the electron of
         # L20, stood on after the electron had gone; a line's marks are its own, a numbered place ("jagah") stays
+        # the thing shone before is the one that goes on: its next trip starts where it stands and takes it along
+        # (job k8: the electron that jumped at L18 stood above PS II to L26 while another one ran the chain at L21)
+        for m in s["moves"]:
+            was = self.kept.get(m.get("what")) if m.get("what") in ONE_TRAVELLER else None
+            if was and not m.get("loop") and not m.get("stay") and int(m.get("count") or 1) == 1 and len(m.get("points") or []) >= 2:
+                m["points"] = [list(was)] + m["points"][1:]
+                m["from_kept"] = True
+                self.kept.pop(m["what"], None)
         self.fading = sorted({x["id"] for x in s["sketch"] if re.match(r"(kabhi|naksha|cross|nishaan|sahi|lens|chamak|ring|num|nahiraah|area|exam|raah|naam\d)", x["id"])}
                              | {x["id"] for x in s["sketch"] if x["id"] in self.fade_next})
         self.fade_next = set()
@@ -842,7 +869,8 @@ class Writer:
             k = min(k, 1)                  # beside a meeting, at most one thing moves (BIE's rule)
         world = getattr(self, "cur_world", None) or {}
         poly = area_of(world, place) or self.area_at(world, target)
-        inside = spots_in(poly, min(k, 8) + 6, near=into(poly, target)) if poly else []
+        # near where they come in: out of their source when the line has one (the ETS), else by the place's own point
+        inside = spots_in(poly, min(k, 8) + 6, near=into(poly, source or target)) if poly else []
         # not under a name standing in the place (job k8's rehearsal, L7: "lumen" sat on the gathered H⁺): a name's box
         # runs up and to the right of its point left of x 62, up and to the left beyond
         names = [(p["x"], p["y"], len(str(p.get("label") or ""))) for p in list(self.shot_pins) + list(s["pins"])
@@ -874,6 +902,7 @@ class Writer:
             s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "", "points": [start, end],
                                "count": 1, "ms": 1600 + 120 * i, "loop": False, "to": place, "by": "",
                                "size": 1.6, "stay": True})
+            self.stay_ends.append(list(end))
 
     def area_at(self, world: dict, p: list) -> list:
         """The smallest area of a closed space (lumen, intermembrane space, matrix, a balloon's inside) that holds a
@@ -892,9 +921,15 @@ class Writer:
         """The outline to light for a named place when the eyes found it and it is a place of fair size (0.4 to 35 % of
         the picture), else []."""
         found = (world or {}).get("areas") or {}
+        if actor(name) or re.fullmatch(r"(?i)\s*(upar|neeche|niche|baay?ein|daay?ein|left|right|top|bottom)\s*", str(name or "")):
+            # a kit thing, the light or a direction is no place (job k8, L18: "Roshni" lit the whole sky above the sac)
+            return []
         got = found.get(name) or next((v for k, v in found.items() if norm(k) == norm(name) or bare(k) == bare(name)), None)
         if not got or not 0.4 <= float(got.get("share") or 0) <= 35:
             return []
+        box = got.get("box") or [0, 0, 100, 100]
+        if self.MEMBRANE.search(str(name)) and max(box[2] - box[0], box[3] - box[1]) < 25:
+            return []          # a membrane runs across its picture; a small patch of it is texture (job k8, L29's scribble)
         return list(got.get("poly") or [])
 
     def area_share(self, world: dict, poly: list) -> float:
@@ -1531,11 +1566,25 @@ class Writer:
             # "magnifier uski membranes par ghoome": the magnifier turns, not the membrane (job cf5's notes)
             at = dek.find(name)
             return at >= 0 and bool(re.search(r"\b(magnifier|camera|lens|kaanch)\b", re.split(r"[;,]", dek[:at])[-1]))
+        def place_word(after: str) -> bool:
+            # "lumen mein chhod aaye", "lumen ki taraf khula": the part is where something goes or faces, not what acts
+            # (job k8: L24 sent the whole lumen away, L29 swung it open and the picture's corner showed to L33)
+            return bool(re.match(r"\s*(mein|me|ki\s+taraf|ki\s+or|ki\s+disha|ke\s+andar|ke\s+paas|ke\s+beech|tak|se|par)\b",
+                                 after))
+        def acted(name: str, width: int = 24) -> str:
+            # the words after each time the name is said: the first that make it act, never where it is a place
+            for hit in re.finditer(re.escape(name), dek) if name else ():
+                after = dek[hit.end():hit.end() + width]
+                if not place_word(after):
+                    how_ = next((d for w, d in self.PART_DOES if w in after), "")
+                    if how_:
+                        return how_
+            return ""
         for c in row.get("cheezein") or []:
             if actor(c):
                 continue                             # a kit molecule is drawn by BIE, never cut from the picture
-            after = dek.split(norm(c).split()[-1], 1)[1][:24] if norm(c) and norm(c).split()[-1] in dek else ""
-            if (do or any(w in after for w, _ in self.PART_DOES)) and not (not do and tool_does(norm(c).split()[-1])):
+            last = norm(c).split()[-1] if norm(c) else ""
+            if (do or acted(last)) and not (not do and tool_does(norm(c).split()[-1])):
                 self.need("parts", c)                # a thing the line turns, squeezes or opens is a cut part
         for c in list(row.get("cheezein") or []) + [p.get("name") for p in world.get("parts") or []]:
             p = part_of(world, c)
@@ -1543,9 +1592,8 @@ class Writer:
                 continue
             how = do
             if not how:
-                near = dek.split(norm(p.get("name")), 1)[1][:24] if norm(p.get("name")) in dek else \
-                    (dek.split("sir", 1)[1][:16] if "sir " in dek and p.get("seen") == "side" else "")
-                how = next((d for w, d in self.PART_DOES if w in near), "")
+                how = acted(norm(p.get("name"))) if norm(p.get("name")) in dek else \
+                    (acted("sir", 16) if "sir " in dek and p.get("seen") == "side" else "")
                 if how and norm(p.get("name")) in dek and tool_does(norm(p.get("name"))):
                     how = ""
             if how:
@@ -2105,6 +2153,8 @@ class Writer:
             if spot:
                 s["sketch"].append(sk(f"likh{row.get('n')}-{k}", "text", [[_clip(spot[0], 8, 92), _clip(spot[1], 6, BAND_TOP - 4)]],
                                       "gold", on_word(text, t) or "", t))
+                if skin:
+                    s["sketch"][-1]["_skin"] = skin      # it moves only along the skin's outside (job k8, L5)
                 return
         at = (self.find(world, t) or [None])[0]
         levels = list((world.get("levels") or {}).values())
@@ -2487,6 +2537,7 @@ class Writer:
                 moved = [m for m in s["moves"] if not m.get("loop") and actor(m.get("what"))]
                 if moved:
                     moved[-1]["label"] = t
+                    moved[-1]["ride"] = True             # the word goes along with it (job k8, L21: it stood at the end)
                     if shown:
                         s["words"].remove(shown)
                         self.on_screen = [w for w in self.on_screen if w != t]
@@ -2524,6 +2575,18 @@ class Writer:
         crowd in each closed space the eyes found (job k7, L1: one H⁺ crossed on the thylakoid's side and the
         mitochondrion stood idle, so the gradient both share was never seen)."""
         dek = norm(row.get("dekhna"))
+        one = re.search(r"([\w⁺]+(?:\s+[\w⁺]+)?)\s+mein\s+([\w⁺+]+)\s+ki\s+bheed", dek)
+        if one and not (str(row.get("shape")) == "tulna" and re.search(r"\bdono\b", dek)):
+            # "lumen mein H⁺ ki bheed": a crowd mills in that one space (job k8, L16: one H⁺ and a ring stood for it)
+            poly = next((area_of(world, w) for w in (one.group(1), one.group(1).split()[-1]) if area_of(world, w)), [])
+            what = actor(one.group(2)) or "H+"
+            if len(poly) >= 3 and not self.MEMBRANE.search(one.group(1)) and \
+                    not any(m.get("crowd") and in_poly(poly, m["points"][0]) for m in s["moves"]):
+                ring = spots_in(poly, 4, near=into(poly, centre(poly)), reach=12)
+                if len(ring) >= 3:
+                    s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "", "points": ring + [ring[0]],
+                                       "count": 8, "ms": 6000, "loop": True, "to": "", "by": "", "size": 0, "crowd": True})
+            return
         if str(row.get("shape")) != "tulna" or not re.search(r"\bdono\b", dek) or not re.search(r"\bbheed\b", dek):
             return
         thing = next((c for c in row.get("cheezein") or [] if actor(c) and actor(c) not in ("ATP", "ADP")), "H⁺")
@@ -2555,11 +2618,24 @@ class Writer:
         thing = next((c for c in row.get("cheezein") or [] if actor(c)), "")
         at = (self.find(world, thing) or [None])[0] if thing else None
         at = at or next((ps[0] for _, ps in self.places(row, world) if ps), [50, 40])
+        # the words stand by the thing where no gathered thing of the picture is under them (the rehearsal of kadam 10,
+        # L32-L33: the names stood on the H⁺ that had just collected by the water-splitting site)
+        avoid = list(self.stay_ends) + [m["points"][-1] for m in s["moves"] if m.get("points")]
+
+        def spot(lines: list, x0: float, y0: float, step: float) -> list:
+            half = max(4.0, 0.75 * max(len(q) for q in lines))
+            for dx, dy in ((9, -9), (-9, -9), (16, -2), (-16, -2), (0, -20), (22, -12), (-22, -12), (0, 12)):
+                x, y = _clip(x0 + dx, 8 + half, 92 - half), _clip(y0 + dy, 6, BAND_TOP - 4 - step * (len(lines) - 1))
+                if not any(x - half - 2 <= q[0] <= x + half + 2 and y - 4 <= q[1] <= y + step * (len(lines) - 1) + 5
+                           for q in avoid):
+                    return [x, y]
+            return [_clip(x0 + 9, 8, 92), _clip(y0 - 9, 6, BAND_TOP - 4)]
         if many:
             names = [m.group(1).strip() for m in QUOTED.finditer(many.group(1))]
             s["pins"] = [p for p in s["pins"] if p["label"] not in names]
+            x, y = spot(names, at[0], at[1], 5)
             for k, name in enumerate(names):
-                s["sketch"].append(sk(f"naam{n}-{k}", "text", [[_clip(at[0] + 9, 8, 92), _clip(at[1] - 9 + 5 * k, 6, BAND_TOP - 4)]],
+                s["sketch"].append(sk(f"naam{n}-{k}", "text", [[x, _clip(y + 5 * k, 6, BAND_TOP - 4)]],
                                       "gold", on_word(text, name) or word, name))
         else:
             pair = [w for w in s["words"] if w["do"] == "show"][:2]
@@ -2568,7 +2644,7 @@ class Writer:
                     s["words"].remove(w)
                 s["pins"] = [p for p in s["pins"] if not actor(p["label"])]       # the words name it now
                 self.on_screen = [w for w in self.on_screen if w not in (pair[0]["text"], pair[1]["text"])]
-                x, y = _clip(at[0], 12, 88), _clip(at[1] - 14, 8, BAND_TOP - 12)
+                x, y = spot([pair[0]["text"], "=", pair[1]["text"]], at[0], at[1] - 5, 4.5)
                 s["sketch"] += [sk(f"same{n}-a", "text", [[x, y]], "gold", pair[0]["on"] or word, pair[0]["text"]),
                                 sk(f"same{n}-e", "text", [[x, y + 4.5]], "gold", pair[1]["on"] or word, "="),
                                 sk(f"same{n}-b", "text", [[x, y + 9]], "gold", pair[1]["on"] or word, pair[1]["text"])]
@@ -2771,6 +2847,19 @@ class Writer:
                 # written on a long surface (job cf5s's review: OSMOTIC on CF₀ hid the H⁺ going through; beside it on
                 # the membrane)
                 steps = ((0, 0), (16, 0), (-16, 0), (24, 0), (-24, 0)) + steps[1:]
+            skin = x.pop("_skin", None)
+            if skin:
+                # a word naming a skin stays just outside it, by the skin, wherever it is clear (job k8, L5: the
+                # balloon's "thylakoid membrane" went off onto the water at the bucket's foot)
+                cx, cy = sum(q[0] for q in skin) / len(skin), sum(q[1] for q in skin) / len(skin)
+                ring = []
+                for a_, b_ in zip(skin, skin[1:] + skin[:1]):
+                    for f in (0.0, 0.5):
+                        q = [a_[0] + (b_[0] - a_[0]) * f, a_[1] + (b_[1] - a_[1]) * f]
+                        d = math.hypot(q[0] - cx, q[1] - cy) or 1.0
+                        ring.append([q[0] + 6 * (q[0] - cx) / d, q[1] + 4 * (q[1] - cy) / d])
+                ring.sort(key=lambda q: math.hypot(q[0] - px, q[1] - py))
+                steps = ((0, 0),) + tuple((q[0] - px, q[1] - py) for q in ring[:24])
             inside = x.pop("_in", None)          # a word set in a space stays in it (job k8: INTER left the band)
             if inside:
                 near = sorted(spots_in(inside, 12, near=[px, py], reach=30), key=lambda q: math.hypot(q[0] - px, q[1] - py))
