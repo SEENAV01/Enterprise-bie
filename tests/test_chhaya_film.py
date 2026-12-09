@@ -287,6 +287,89 @@ class TheKSevenWords(unittest.TestCase):
         self.assertEqual(film["shots"][0]["table"], [{"left": "lumen", "right": "intermembrane space"}])
 
 
+class TheKEightFixes(unittest.TestCase):
+    """Kadam 10 (job k8, 9 December 2026, Claude's line-by-line viewing of 11.6.3b made with aankh 2 and kadam 9): on job
+    k7's inputs, the same chhaya and pictures."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k7.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.film, _ = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                        states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def area(self, world, name):
+        return chhaya_film.area_of(self.d["maps"]["worlds"][world], name)
+
+    def test_a_place_named_as_where_things_go_does_not_act(self):
+        # L24 "andar lumen mein chhod aaye" sent the lumen part away; L29 "lumen ki taraf khula" swung it open
+        self.assertEqual(self.line(24)["acts"], [])
+        self.assertEqual(self.line(29)["acts"], [])
+
+    def test_a_shining_electron_lights_itself_not_the_sky(self):
+        self.assertNotIn("area", {x["kind"] for x in self.line(18)["sketch"]})
+        w = self.d["maps"]["worlds"]["Thylakoid (Figure 11.7)"]
+        writer = chhaya_film.Writer.__new__(chhaya_film.Writer)
+        self.assertTrue(w["areas"]["Roshni"]["poly"])                     # the eyes grew one at the light's point
+        for name in ("Roshni", "Electron", "upar"):
+            self.assertEqual(writer.area_mark(w, name), [], name)         # but the light, a kit thing and a side are no place
+        self.assertTrue(writer.area_mark(w, "Lumen"))
+
+    def test_one_electron_shines_and_it_is_the_one_that_runs_the_chain(self):
+        kept = [m for n in (19, 20) for m in self.line(n)["moves"] if m["what"] == "e-" and m.get("stay")]
+        self.assertEqual(len(kept), 1)                                   # L20 rings the same one, no second
+        run = [m for m in self.line(21)["moves"] if m["what"] == "e-"][0]
+        self.assertTrue(run["from_kept"])
+        self.assertEqual(run["points"][0], kept[0]["points"][-1])
+        self.assertTrue(run["ride"])                                     # and TRANSPORT goes with it
+
+    def test_a_skins_name_stands_by_the_skin(self):
+        word = [x for x in self.line(5)["sketch"] if x.get("text") == "thylakoid membrane"][0]["points"][0]
+        skin = self.area("Balti mein gubbara", "Lumen")
+        edge = min(math.dist(word, q) for q in skin)
+        self.assertLess(edge, 9)
+        self.assertFalse(chhaya_film.in_poly(skin, word))
+
+    def test_a_crowd_mills_in_the_one_space_a_line_names(self):
+        lumen = self.area("Thylakoid (Figure 11.7)", "Lumen")
+        crowd = [m for m in self.line(16)["moves"] if m.get("crowd")]
+        self.assertEqual(len(crowd), 1)
+        self.assertTrue(all(chhaya_film.in_poly(lumen, q) for q in crowd[0]["points"]))
+
+    def test_what_collects_ends_near_where_it_comes_in(self):
+        ends = [m["points"][-1] for m in self.line(13)["moves"] if m["what"] == "H+" and m.get("stay")]
+        starts = [m["points"][0] for m in self.line(13)["moves"] if m["what"] == "H+" and m.get("stay")]
+        far = [e for e in ends if min(math.dist(e, s) for s in starts) > 35]
+        self.assertLessEqual(len(far), 1, ends)                          # not all round the rim
+
+    def test_names_stand_clear_of_what_has_gathered(self):
+        # the rehearsal of kadam 10: L32's names stood on the H⁺ that had collected by the water-splitting site
+        gathered = [m["points"][-1] for n in (30, 31) for m in self.line(n)["moves"] if m.get("stay")]
+        for n in (32, 33):
+            for x in self.line(n)["sketch"]:
+                if x["kind"] == "text":
+                    q = x["points"][0]
+                    self.assertTrue(all(math.dist(q, g) > 4 for g in gathered), (n, x["text"], q))
+
+    def test_a_small_patch_of_a_membrane_does_not_light(self):
+        writer = chhaya_film.Writer.__new__(chhaya_film.Writer)
+        w = {"areas": {"Thylakoid membrane": {"poly": [[8, 30], [14, 30], [14, 44], [8, 44]], "box": [8, 30, 14, 44], "share": 0.8},
+                       "Andar wali membrane": {"poly": [[5, 60], [95, 60], [95, 66], [5, 66]], "box": [5, 60, 95, 66], "share": 5}}}
+        self.assertEqual(writer.area_mark(w, "Thylakoid membrane"), [])  # job k8, L29: a ragged scribble on the bilayer
+        self.assertTrue(writer.area_mark(w, "Andar wali membrane"))
+
+    def test_the_golden_pump_still_squeezes(self):
+        s, _ = written([{"n": 1, "duniya": "B", "kriya": "aana-jaana", "cheezein": ["Pump"],
+                         "dekhna": "chingari pump tak, pump kase"}],
+                       {"B": {"at": {"Pump": [40, 60]}, "parts": [{"id": "pump", "name": "Pump", "box": [30, 50, 50, 70]}]}})
+        self.assertEqual([a["part"] for a in s[0]["acts"]], ["pump"])
+
+
 class TheCfFiveChhaya(unittest.TestCase):
     """What job cf5's own VM maker found when it read code's form of another chhaya (ch4's tags of 11.6.3a, 7 December
     2026): science faults and readings the golden chhaya could not show, each now a rule of code."""

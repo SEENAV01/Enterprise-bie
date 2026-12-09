@@ -4509,3 +4509,23 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a rule asked by one review can undo a rule an earlier review asked (a labelled arrow fading after its
   next line took away the arrow cf5t's L33 uses); the earlier runs' questions caught it before it shipped, so it was
   dropped and the arrow stays on its picture.
+
+## Entry · padav 5, kadam 10: what job k8 showed (9 December 2026)
+
+- **Taught:** job k8 (11.6.3b again with kadam 8 and 9, k7's pictures kept) went up from about 10 lines fully shown, 15
+  half and 15 not (k7) to about 23, 17 and 0 by Claude's viewing, with k7's 30 questions all answered; what was still
+  wrong came from four code habits: an area allowed to change colour as freely as lightness (the bucket's water grew
+  over the metal and the shadow); a light, a kit thing or a side lit as a place (the sky at L18); a part read as acting
+  where the words make it a destination ("lumen mein chhod", "lumen ki taraf khula": the lumen swung open and the
+  picture's corner showed); and every shone thing kept with no memory of the last (two electrons, one stood to L26).
+- **Changed in BIE:** `aankh` (eyes v2: colour change capped at 10, lightness by the tolerance; `areas_v` on cards and
+  `with_fresh_areas` for older cards when they are laid); `chhaya_film` (no area for kit things, light or sides; a
+  membrane lights only when it runs across its picture; a shining thing lights itself; parts never act after "mein",
+  "ki taraf", "tak" and the rest, every mention read; one shone electron per picture and its next trip takes it along;
+  riding words; a skin's name along its outside; a crowd in the one space a line names; gathering near the way in; names
+  clear of what has gathered); the player (`from_kept`, riding labels, crowds through the pause). Tests:
+  `TheKEightFixes` (9), `TheEyesFindAreas` (+2), `TheFlowPausesAndAreasLight` (+1).
+- **Measured:** k7's 29 scored questions 29 of 29 before and after; k6, cf5r/s/t and 11.6.3a unchanged; two rehearsals
+  with the new eyes showed each fix on the frames and nothing new broken by the look (2 still lines, as before).
+- **Lesson kept:** the eyes and the form are judged together: a rule in the form (light a place as a whole) is only as
+  good as the area under it, so a fault seen on the screen is traced to the layer that made it before it is fixed.

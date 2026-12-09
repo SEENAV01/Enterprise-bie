@@ -837,7 +837,7 @@ class TheFlowPausesAndAreasLight(unittest.TestCase):
     def test_the_player_pauses_running_flows_and_draws_areas(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         self.assertIn("HUSH=t.hush?{on:true", page)
-        self.assertIn("if(ac.loop){const h=hushOf(now)", page)
+        self.assertIn("if(ac.loop&&!ac.crowd){const h=hushOf(now)", page)   # a crowd a line asks for plays through (kadam 10)
         self.assertIn("it.kind==='area'&&P.length>2", page)
         self.assertIn("wsvg.querySelectorAll('g.skg text.skt')", page)
         self.assertIn("area", studio_film.SKETCH_KINDS)
@@ -851,6 +851,13 @@ class TheFlowPausesAndAreasLight(unittest.TestCase):
         self.assertIn("if(lb)e.dataset.t=w.text;", page)                 # "gone" finds a labelled counter by its label
         self.assertIn("font-size:clamp(.8rem,2vw,1.35rem)", page)
         self.assertIn(".tbl{position:absolute;left:50%;bottom:20%", page)  # the table above the subtitles
+
+    def test_the_player_takes_a_shone_thing_along_and_lets_a_word_ride(self):
+        # kadam 10 (job k8, L19-L26: the electron that jumped stood on above PS II; L21's TRANSPORT stood at the trip's end)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});", page)
+        self.assertIn("const rideL=m.ride&&m.label&&n===1?addLabel(", page)
+        self.assertIn("if(i===0&&ac.rideL){ac.rideL.x=p[0];ac.rideL.y=p[1]/.5625;}", page)
 
 
 if __name__ == "__main__":

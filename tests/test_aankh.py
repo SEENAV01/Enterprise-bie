@@ -241,5 +241,36 @@ class TheEyesFindAreas(unittest.TestCase):
         self.assertIn("areas", aankh.world_from_card(c))
 
 
+    def test_an_area_keeps_to_its_own_colour(self):
+        # kadam 10 (job k8, L4 and L6): the bucket's light blue water grew over the grey metal round it, its handle and
+        # the floor's shadow; lightness may change across an area, its colour hardly
+        import numpy as np
+        rgb = np.full((180, 320, 3), 245, np.uint8)                   # a white ground
+        rgb[30:160, 64:256] = (200, 200, 200)                         # the bucket's grey metal round the water
+        rgb[40:150, 80:240] = (170, 205, 225)                         # the light blue water
+        rgb[40:150, 80:160] = (160, 196, 218)                         # in shade on one side
+        found = aankh.areas(rgb, {"Balti ka paani": [40, 50]})
+        if not has_cv2():
+            self.assertEqual(found, {})
+            return
+        water = found["Balti ka paani"]
+        self.assertGreater(water["share"], 25)                        # both the lit and the shaded water
+        self.assertGreaterEqual(water["box"][0], 24)                  # and none of the metal round it (the old rule
+        self.assertLessEqual(water["box"][2], 76)                     # took it: 43 %, box 20-80)
+        self.assertLessEqual(water["box"][3], 84)
+
+    def test_an_older_card_gets_its_areas_made_again(self):
+        old = aankh.card(FIX / "aankh" / "mito-640.jpg", "mito", "Mitochondria", {"at": {"Intermembrane space": [84, 73]}})
+        old["naksha"].pop("areas_v", None)
+        old["naksha"]["areas"] = {"Intermembrane space": {"poly": [[0, 0], [1, 0], [1, 1]], "box": [0, 0, 1, 1], "share": 9}}
+        new = aankh.with_fresh_areas(old, FIX / "aankh" / "mito-640.jpg")
+        if not has_cv2():
+            self.assertIs(new, old)
+            return
+        self.assertEqual(new["naksha"]["areas_v"], aankh.AREAS_V)
+        self.assertNotEqual(new["naksha"]["areas"]["Intermembrane space"]["share"], 9)
+        self.assertEqual(old["naksha"]["areas"]["Intermembrane space"]["share"], 9)   # the shelf's card is not changed
+
+
 if __name__ == "__main__":
     unittest.main()
