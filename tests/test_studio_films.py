@@ -874,6 +874,54 @@ class NoWordCutByTheFrame(unittest.TestCase):
         self.assertIn("#stage text.skt", audit)
 
 
+class RoundOutlines(unittest.TestCase):
+    """Job k12 (9 December 2026): the eyes keep a round place in a few points and the player joined them with straight
+    lines (the balloon of "balti mein gubbara" ringed by a polygon); Claude's demo v2 drew a round line. Corners stay."""
+
+    def ring(self, points):
+        import math, shutil, subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        code = page[page.index("function ringPath("):page.index("function sketchDo(")]
+        script = code + """
+const P=JSON.parse(process.argv[1]),d=ringPath(P),out=[];
+const nums=d.replace(/[MCZL]/g,' ').trim().split(/\\s+/).map(Number);
+if(d.includes('L')){console.log(JSON.stringify({d,points:P}));process.exit(0);}
+let x=nums[0],y=nums[1];for(let i=2;i+5<nums.length;i+=6){const [a,b,c,e,g,h]=nums.slice(i,i+6);
+  for(let s=0;s<16;s++){const t=s/16,u=1-t;out.push([u*u*u*x+3*u*u*t*a+3*u*t*t*c+t*t*t*g,u*u*u*y+3*u*u*t*b+3*u*t*t*e+t*t*t*h]);}
+  x=g;y=h;}
+console.log(JSON.stringify({d,points:out}));"""
+        done = subprocess.run([node, "-e", script, json.dumps(points)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return json.loads(done.stdout)
+
+    def test_a_circle_kept_in_eight_points_is_drawn_round(self):
+        import math
+        c, r = (50.0, 28.0), 15.0                                 # screen units: the player's viewBox is 100 × 56.25
+        octagon = [[c[0] + r * math.cos(i * math.pi / 4), c[1] + r * math.sin(i * math.pi / 4)] for i in range(8)]
+        got = self.ring(octagon)
+        self.assertEqual(got["d"].count("C"), 8)
+        off = max(abs(math.hypot(q[0] - c[0], q[1] - c[1]) - r) for q in got["points"]) / r
+        self.assertLess(off, 0.03)                                # within 3 % of round; straight sides came 7.6 % in
+
+    def test_corners_stay_and_straight_sides_stay_straight(self):
+        water = [[20.0, 10.0], [50.0, 10.0], [80.0, 10.0], [80.0, 30.0], [80.0, 50.0], [50.0, 50.0], [20.0, 50.0],
+                 [20.0, 30.0]]                                    # a bucket's water with points along its sides
+        got = self.ring(water)
+        for q in got["points"]:
+            self.assertLessEqual(min(abs(q[0] - 20), abs(q[0] - 80), abs(q[1] - 10), abs(q[1] - 50)), 0.02, q)
+        for corner in ([20.0, 10.0], [80.0, 10.0], [80.0, 50.0], [20.0, 50.0]):
+            self.assertTrue(any(abs(q[0] - corner[0]) < 1e-6 and abs(q[1] - corner[1]) < 1e-6 for q in got["points"]))
+        self.assertEqual(self.ring([[1, 1], [5, 1], [3, 4]])["d"], "M1.00 1.00L5.00 1.00L3.00 4.00Z")   # too few: as before
+
+    def test_the_area_sketch_draws_with_it(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        area = page[page.index("if(it.kind==='area'"):page.index("if(it.kind==='icon'")]
+        self.assertIn("d:ringPath(P)", area)
+
+
 if __name__ == "__main__":
     unittest.main()
 
