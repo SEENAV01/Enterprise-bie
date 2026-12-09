@@ -818,6 +818,7 @@ class Writer:
         self.exam_swap(s, row, world, text, word, kaam)
         self.cannot_cross(s, row, world, text, word)
         self.analogy_map(s, row, world, text, word, kaam)
+        self.graph(s, row, text, word)
         self.table(row)
         self.empty_road(s, row, world, word)
         self.shrink_away(s, row, world, text, word)
@@ -2920,6 +2921,28 @@ class Writer:
         for p in s["pins"]:
             if norm(p.get("label")) in quoted_ and not str(p.get("label")).startswith("="):
                 p["label"] = "= " + p["label"]
+
+    def graph(self, s: dict, row: dict, text: str, word: str) -> None:
+        """A line that shows a quantity changing (chhaya shape "graph", or a dekhna asking for a graph or a curve) gets a
+        graph drawn from code through the bridge (``graph_data``: a model of the book's figure with its source), in a
+        panel above the subtitles, from the line's word; a line that asks for a graph no curve fits is a gap, never a
+        guess (Raasta 2a, part 2)."""
+        from . import graph_data
+        dek = str(row.get("dekhna") or "")
+        if str(row.get("shape") or "") != "graph" and not graph_data.GRAPH_WORDS.search(dek):
+            return
+        curve = graph_data.find(dek, text)
+        if not curve:
+            # a slope drawn on a picture is shape "graph" too (the golden 11.6.3a, L44: "dhalaan ki lakeer"), drawn by the
+            # sketch rules; only a dekhna that names a graph or a curve and gets none is a gap
+            if graph_data.GRAPH_WORDS.search(dek):
+                self.gaps.append(f"line {row.get('n')}: a graph is asked for but no curve in graph_data fits")
+            return
+        if getattr(self, "graph_shot", None) == self.shot_id:
+            return                                   # the shot's graph is up already; it stays till the shot ends
+        self.graph_shot = self.shot_id
+        s["block"] = {"name": curve["block"], "data": curve["data"], "box": [12.0, 8.0, 88.0, 74.0], "on": word,
+                      "source": curve["source"]}
 
     def exam_mark(self, s: dict, row: dict, text: str, kaam: list) -> None:
         """The exam mark (sawaal-suchi kaam "exam", decided 5 December 2026): a small star by the top corner on the line
