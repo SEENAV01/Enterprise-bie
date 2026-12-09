@@ -56,6 +56,9 @@ MAX_PICTURES = 20
 MAX_REDRAW = 4
 TWEEN_FRAMES = 6
 FILM_EXTRAS = ("opencv-python-headless==4.10.0.84", "playwright==1.49.1")   # Apache-2.0 both; pinned
+# a look takes about 3 minutes for a 4-minute film (jobs k11 and k12: 3.2 and, looked at again here, 2.9); job k12's
+# look hung on the VM for its whole old limit of 2 hours, so a look gets 20 minutes and, if it hangs, one more look
+LOOK_TIMEOUT = 1200
 NAMUNA = ROOT / "bie" / "brain" / "namuna_film"
 
 PLAN_HEAD = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-planner/SKILL.md and the files it names before you
@@ -614,6 +617,32 @@ def frozen(watched: dict) -> bool:
     return len(lines) >= 5 and len(stood) >= 0.6 * len(lines)
 
 
+def look_film(look_once, folder: Path) -> tuple[dict, Path]:
+    """Look at the film once with ``look_once(folder) -> look.json``; once more when that look hung or its page froze.
+
+    A look that hangs past ``LOOK_TIMEOUT`` is the look failing, not the film (job k12: 120 minutes on the VM, the same
+    page looked at again elsewhere in 2.9), so it is looked at once more in a fresh folder; a second hang reaches the
+    caller (the film is built but not looked at). A frozen look (``frozen``) is looked at once more as before; if that
+    one froze too, its still-screen checks are left out. Returns the look kept and the folder its frames are in."""
+    try:
+        watched = look_once(folder)
+    except subprocess.TimeoutExpired:
+        folder = folder.with_name(folder.name + "-again")
+        watched = dict(look_once(folder), hung_once=True)
+    if frozen(watched):
+        # the page stood still on the look's clock from its first line: the look failed, not the film (job cf5s: 44
+        # "still" lines from line 1, while its MP4 moved); look once more
+        again_folder = folder.with_name(folder.name + "-again")
+        again = look_once(again_folder)
+        if not frozen(again):
+            return again, again_folder
+        watched = dict(watched, frozen=True, problems=[
+            p for p in watched.get("problems") or [] if "stays still" not in p and "moved on only" not in p] + [
+            "the look's page did not move on its clock (twice): the still-screen checks are not counted; the frames "
+            "are not to be trusted for motion"])
+    return watched, folder
+
+
 def tween_pairs(flips: dict, folder: Path, out: Path, python: str, run=subprocess.run) -> Path:
     """FILM's in-between frames for every pair the flip-books play (in the parts environment), listed in tween.json."""
     pairs = []
@@ -1008,24 +1037,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 if look is not None:
                     return look(Path(built["page"]), into)
                 run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(into)],
-                    check=True, capture_output=True, text=True, timeout=7200)
+                    check=True, capture_output=True, text=True, timeout=LOOK_TIMEOUT)
                 return json.loads((into / "look.json").read_text(encoding="utf-8"))
             try:
                 with timed(summary, f"look {rounds}" if watch is None else f"watch {rounds}"):
                     if watch is None:
-                        watched = look_once(folder)
-                        if frozen(watched):
-                            # the page stood still on the look's clock from its first line: the look failed, not the
-                            # film (job cf5s: 44 "still" lines from line 1, while its MP4 moved); look once more
-                            again = look_once(work / f"watch-{rounds}-again")
-                            if not frozen(again):
-                                watched, folder = again, work / f"watch-{rounds}-again"
-                            else:
-                                watched = dict(watched, frozen=True, problems=[
-                                    p for p in watched.get("problems") or [] if "stays still" not in p and
-                                    "moved on only" not in p] + [
-                                    "the look's page did not move on its clock (twice): the still-screen checks are "
-                                    "not counted; the frames are not to be trusted for motion"])
+                        watched, folder = look_film(look_once, folder)
                     else:
                         watched = watch(Path(built["page"]), folder)
             except Exception as exc:                     # no browser here: the film is built but not looked at
