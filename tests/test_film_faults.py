@@ -342,6 +342,14 @@ class ThePhoneHeldUpright(unittest.TestCase):
         stage = (ROOT / "tools" / "vm_claude_film.py").read_text(encoding="utf-8")
         for hook in ('out / "tall.html"', '"--tall"], check=False', '("film.mp4", "film-tall.mp4")'):
             self.assertIn(hook, stage)
+        self.assertIn('if getattr(args, "tall", False) and page.with_name("tall.html").is_file():', stage)
+        import codex_vm
+        base = {"job": "bie.vm-job/1", "section": "studio", "stage": "film", "maker": "claude", "id": "tall-check", "videos": "h11-6-3b",
+                "from_run": "https://raw.githubusercontent.com/a/b/c", "chapter_map": "https://raw.githubusercontent.com/a/b/c",
+                "course": "c", "language": "Hinglish", "max_inr": 1}
+        self.assertTrue(codex_vm.validate(dict(base, mp4=True, tall=True))["tall"])
+        with self.assertRaises(codex_vm.JobError):
+            codex_vm.validate(dict(base, tall=True))                          # the 9:16 MP4 only with the MP4
 
 
 if __name__ == "__main__":

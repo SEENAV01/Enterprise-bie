@@ -248,6 +248,12 @@ first shows that birth where the line's thing is (a hydrogen atom's electron goe
 off it; a thing whose birth the kit does not know only gets its names. 11.6.3b's L32 now shows H → H⁺ + e⁻; the code
 film's checks stay at 0 problems and its chhaya exam at 40 of 42. Tests: `ANamedThingIsBorn` (3).
 
+**The screen work stops here (Navin, 15:52).** "Apna dhyan ab screen wali problem se hatakar wapas hmare maksad par le aao
+... learner experience achha nhi aa rha ... iske chakkar mein baaki cheejo par to tumne focus hi chhod diya". Kept: the size
+floor and stage-sized labels (#349) and `tall.html` beside each film (#350). The 9:16 recording is now made only when a job
+asks for it (`tall: true` with `mp4: true`), so no film pays for it by default; the tall page's measure (#354) is closed
+unmerged. Focus goes back to what the learner sees in a heading's film.
+
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 
 Job cf4 showed that an AI film maker given the chhaya still spends its 28.7-minute plan step writing the film form

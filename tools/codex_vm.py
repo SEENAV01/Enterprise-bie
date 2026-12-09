@@ -122,7 +122,8 @@ def validate(job: dict) -> dict:
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
                "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "keep",
                "keep_from",
-               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "writer_model", "effort", "chhaya",
+               "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
+               "chhaya",
                "form"}
     unknown = sorted(set(job) - allowed)
     if unknown:
@@ -255,6 +256,8 @@ def validate(job: dict) -> dict:
         raise JobError("review false: only for a studio film with form code (the film built from code's own form)")
     if "mp4" in out and (not isinstance(out["mp4"], bool) or not (out["section"] == "studio" and out.get("stage") == "film")):
         raise JobError("mp4: true or false, only for studio film (the film is its HTML page; an MP4 only when asked)")
+    if "tall" in out and (not isinstance(out["tall"], bool) or out.get("mp4") is not True):
+        raise JobError("tall: true or false, only with mp4 true (the 9:16 MP4 and its look only when asked)")
     if out.get("redo") and not (out["section"] == "studio" and out.get("stage") == "film" and out.get("resume_from")
                                 and re.fullmatch(r"[a-z ,]{1,60}", str(out["redo"]))):
         raise JobError("redo: only for studio film with resume_from, the steps to do again (place, review ...)")
@@ -299,6 +302,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
             cmd.append("--fresh")
         if job.get("mp4") is True and job.get("stage") == "film":    # the film recorded as an MP4 too (asked for)
             cmd.append("--mp4")
+            if job.get("tall") is True:                              # and the 9:16 page recorded too (asked for)
+                cmd.append("--tall")
         if job.get("review") is False and job.get("stage") == "film":   # padav 5, kadam 3: no review step
             cmd.append("--no-review")
         if job.get("stage") == "tags":       # the tag writer's model and effort, when the job names them
