@@ -1,0 +1,790 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; electrons blue, H+ gold-orange; the mitochondrion: outer membrane tan, inner membrane red-brown, intermembrane space gold like the lumen, matrix pale rose, ETS complexes ochre; the balloon teal with golden water inside, in a steel bucket of clear blue water; the dam a museum-model cutaway; proteins in their structural-biology shapes, matte and natural.",
+ "worlds": {
+  "Thylakoid aur mitochondria, saath-saath": {
+   "picture": "saath-saath",
+   "type": "cutaway",
+   "at": {
+    "Thylakoid membrane": [
+     10,
+     44
+    ],
+    "lumen": [
+     10,
+     61
+    ],
+    "H⁺ ki bheed": [
+     24,
+     60
+    ],
+    "H⁺": [
+     38,
+     61
+    ],
+    "membrane ke aar-paar": [
+     26.5,
+     44
+    ],
+    "ADP": [
+     16,
+     26
+    ],
+    "Pᵢ": [
+     38,
+     26
+    ],
+    "ATP": [
+     27,
+     12
+    ],
+    "Mitochondria": [
+     55,
+     38
+    ],
+    "Andar wali membrane": [
+     64,
+     45
+    ],
+    "Intermembrane space": [
+     86,
+     73
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     10,
+     12
+    ],
+    [
+     50,
+     8
+    ],
+    [
+     90,
+     8
+    ]
+   ],
+   "parts": [
+    {
+     "id": "mito",
+     "name": "Mitochondria",
+     "seen": "front",
+     "looks": "a bean-shaped mitochondrion cut open: tan outer membrane, gold gap, red-brown folded inner membrane, one ATP synthase",
+     "box": [
+      51,
+      16,
+      98,
+      88
+     ],
+     "inside": [
+      [
+       60,
+       40
+      ],
+      [
+       75,
+       30
+      ],
+      [
+       88,
+       60
+      ],
+      [
+       70,
+       80
+      ]
+     ],
+     "outside": [
+      [
+       49,
+       50
+      ],
+      [
+       99,
+       10
+      ],
+      [
+       45,
+       30
+      ],
+      [
+       30,
+       60
+      ]
+     ]
+    }
+   ]
+  },
+  "Chloroplast": {
+   "picture": "chloroplast",
+   "type": "cutaway",
+   "at": {
+    "Chloroplast": [
+     30,
+     16
+    ],
+    "Stroma": [
+     38,
+     70
+    ],
+    "Thylakoid membrane": [
+     76,
+     55
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     10,
+     8
+    ],
+    [
+     90,
+     8
+    ],
+    [
+     50,
+     5
+    ]
+   ]
+  },
+  "Balti mein gubbara": {
+   "picture": "balti-gubbara",
+   "type": "cutaway",
+   "at": {
+    "Gubbara": [
+     50,
+     33
+    ],
+    "jhilli": [
+     37.5,
+     58
+    ],
+    "Thylakoid membrane": [
+     62,
+     52
+    ],
+    "zyada wali taraf": [
+     50,
+     47
+    ],
+    "Lumen": [
+     50,
+     58
+    ],
+    "H⁺": [
+     44,
+     68
+    ],
+    "zyada": [
+     56,
+     68
+    ],
+    "Balti ka paani": [
+     33,
+     30
+    ],
+    "paani": [
+     67,
+     30
+    ],
+    "Stroma": [
+     33,
+     62
+    ],
+    "kam": [
+     68,
+     62
+    ],
+    "kam wali taraf": [
+     66,
+     78
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     10,
+     45
+    ],
+    [
+     90,
+     45
+    ],
+    [
+     10,
+     15
+    ]
+   ]
+  },
+  "Mitochondria (cutaway)": {
+   "picture": "mito",
+   "type": "cutaway",
+   "at": {
+    "Mitochondria": [
+     7,
+     42
+    ],
+    "Bahari membrane": [
+     30,
+     10
+    ],
+    "bahar wali": [
+     87,
+     10
+    ],
+    "Andar wali membrane": [
+     36,
+     30
+    ],
+    "andar wali": [
+     68,
+     32
+    ],
+    "membrane": [
+     94,
+     48
+    ],
+    "Intermembrane space": [
+     84,
+     73
+    ],
+    "matrix": [
+     55,
+     36
+    ],
+    "ETS": [
+     [
+      28,
+      60
+     ],
+     [
+      44.5,
+      63
+     ],
+     [
+      58,
+      62
+     ],
+     [
+      70.5,
+      64
+     ]
+    ],
+    "ETS ka pehla protein": [
+     28,
+     58
+    ],
+    "ETS ka aakhri protein": [
+     70.5,
+     63
+    ],
+    "Electron": [
+     40,
+     50
+    ],
+    "H⁺": [
+     62,
+     46
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     26
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     94,
+     6
+    ]
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      28,
+      60
+     ],
+     [
+      44.5,
+      63
+     ],
+     [
+      58,
+      62
+     ],
+     [
+      70.5,
+      64
+     ]
+    ]
+   }
+  },
+  "Thylakoid (Figure 11.7)": {
+   "picture": "thylakoid-kadi",
+   "type": "cutaway",
+   "at": {
+    "Roshni": [
+     10,
+     9
+    ],
+    "upar": [
+     17,
+     17
+    ],
+    "Electron": [
+     25,
+     19
+    ],
+    "hydrogen atom": [
+     30,
+     26
+    ],
+    "reaction centre": [
+     17.5,
+     37
+    ],
+    "PS II": [
+     12,
+     45
+    ],
+    "PQ": [
+     28.5,
+     38.5
+    ],
+    "Cytochrome b6f": [
+     38,
+     38
+    ],
+    "PC": [
+     47,
+     48
+    ],
+    "PS I": [
+     57,
+     38
+    ],
+    "Fd": [
+     66.5,
+     28
+    ],
+    "FNR": [
+     76.5,
+     26
+    ],
+    "NADP⁺": [
+     72,
+     14
+    ],
+    "NADPH": [
+     86,
+     16
+    ],
+    "Stroma": [
+     44,
+     12
+    ],
+    "stroma (bahar, upar)": [
+     58,
+     10
+    ],
+    "paani": [
+     16,
+     57
+    ],
+    "andar": [
+     27,
+     55
+    ],
+    "H⁺": [
+     37,
+     56
+    ],
+    "Lumen": [
+     50,
+     54
+    ],
+    "lumen (andar)": [
+     70,
+     52
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     92,
+     10
+    ],
+    [
+     40,
+     80
+    ],
+    [
+     62,
+     80
+    ]
+   ],
+   "parts": [
+    {
+     "id": "lumen",
+     "name": "Lumen",
+     "seen": "",
+     "looks": "the golden inside of the thylakoid sac, between its two teal walls",
+     "box": [
+      3,
+      43,
+      95,
+      61
+     ],
+     "inside": [
+      [
+       30,
+       55
+      ],
+      [
+       60,
+       55
+      ],
+      [
+       85,
+       52
+      ]
+     ],
+     "outside": [
+      [
+       30,
+       37
+      ],
+      [
+       60,
+       67
+      ],
+      [
+       50,
+       20
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      17.5,
+      37
+     ],
+     [
+      28.5,
+      38.5
+     ],
+     [
+      38,
+      38
+     ],
+     [
+      47,
+      48
+     ],
+     [
+      57,
+      38
+     ],
+     [
+      66.5,
+      28
+     ],
+     [
+      76.5,
+      26
+     ]
+    ]
+   }
+  },
+  "PS II ka paani wala hissa": {
+   "picture": "ps2-paani",
+   "type": "cutaway",
+   "at": {
+    "stroma": [
+     10,
+     12
+    ],
+    "kam": [
+     50,
+     7
+    ],
+    "kam wali taraf": [
+     88,
+     12
+    ],
+    "Thylakoid membrane": [
+     9,
+     38
+    ],
+    "PS II": [
+     34,
+     35
+    ],
+    "PS II ka lumen wala hissa": [
+     49,
+     60
+    ],
+    "lumen ke andar paani": [
+     12,
+     66
+    ],
+    "H⁺": [
+     30,
+     74
+    ],
+    "Paani": [
+     44,
+     76
+    ],
+    "O₂": [
+     60,
+     76
+    ],
+    "hydrogen atom": [
+     74,
+     78
+    ],
+    "Lumen": [
+     88,
+     66
+    ],
+    "zyada": [
+     12,
+     80
+    ],
+    "zyada wali taraf": [
+     86,
+     80
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     28,
+     7
+    ],
+    [
+     72,
+     7
+    ]
+   ],
+   "parts": [
+    {
+     "id": "lumen",
+     "name": "Lumen",
+     "seen": "",
+     "looks": "the open golden space under the membrane",
+     "box": [
+      0,
+      55,
+      100,
+      100
+     ],
+     "inside": [
+      [
+       10,
+       75
+      ],
+      [
+       50,
+       85
+      ],
+      [
+       90,
+       75
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       40
+      ],
+      [
+       10,
+       40
+      ],
+      [
+       50,
+       8
+      ]
+     ]
+    },
+    {
+     "id": "stroma",
+     "name": "Stroma",
+     "seen": "",
+     "looks": "the open ivory band above the membrane",
+     "box": [
+      0,
+      0,
+      100,
+      25
+     ],
+     "inside": [
+      [
+       10,
+       10
+      ],
+      [
+       50,
+       6
+      ],
+      [
+       90,
+       10
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       40
+      ],
+      [
+       10,
+       70
+      ],
+      [
+       90,
+       40
+      ]
+     ]
+    }
+   ]
+  },
+  "Membrane ki tel jaisi parat": {
+   "picture": "tel-parat",
+   "type": "cutaway",
+   "at": {
+    "Lipid parat": [
+     50,
+     48
+    ],
+    "lipid parat tak": [
+     34,
+     62
+    ],
+    "Thylakoid membrane": [
+     84,
+     32
+    ],
+    "lumen": [
+     66,
+     80
+    ],
+    "H⁺": [
+     34,
+     78
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     20,
+     12
+    ],
+    [
+     50,
+     12
+    ],
+    [
+     80,
+     12
+    ]
+   ],
+   "flow": {
+    "what": "H+",
+    "points": [
+     [
+      20,
+      80
+     ],
+     [
+      26,
+      67
+     ],
+     [
+      32,
+      80
+     ],
+     [
+      60,
+      80
+     ],
+     [
+      66,
+      67
+     ],
+     [
+      72,
+      80
+     ]
+    ]
+   }
+  },
+  "Baandh": {
+   "picture": "baandh",
+   "type": "cutaway",
+   "at": {
+    "Baandh ka paani": [
+     20,
+     40
+    ],
+    "Baandh ki deewaar": [
+     46,
+     40
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     20,
+     15
+    ],
+    [
+     70,
+     25
+    ],
+    [
+     20,
+     62
+    ]
+   ],
+   "flow": {
+    "what": "water",
+    "points": [
+     [
+      34,
+      80
+     ],
+     [
+      41,
+      80
+     ],
+     [
+      50,
+      79
+     ],
+     [
+      58,
+      77
+     ],
+     [
+      64,
+      72
+     ]
+    ]
+   }
+  }
+ }
+}

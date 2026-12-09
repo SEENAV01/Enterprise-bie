@@ -1,0 +1,208 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ch4-chhaya-1163-six-story-brain-studio",
+  "lines": 40,
+  "worlds": 8,
+  "things": 28
+ },
+ "form": {
+  "by": "code",
+  "shots": 13,
+  "worlds": 8,
+  "gaps": 5,
+  "missing_voices": 0,
+  "checks": 37
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-k10-film-1163b-har-parda-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 8,
+  "made": 8,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 8,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true
+ },
+ "times": {
+  "eyes": 0.05,
+  "code: form": 0.0,
+  "build 1": 1.45,
+  "look 1": 3.22,
+  "watch for mp4": 6.32,
+  "mp4": 0.59
+ },
+ "sawaal": {
+  "asked": 42,
+  "passed": 40,
+  "failed": [
+   "L14: H+ gathers in Intermembrane space — 4 of 8 H+ end inside Intermembrane space",
+   "L27: the camera comes close — camera at 1.10"
+  ],
+  "unchecked": 41
+ },
+ "first_build": {
+  "problems": [
+   "8 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "no shot covers the question's points 0, 1, 2",
+   "S4 sentence 1: an act names part 'mito', which this shot's visual.parts does not list",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 46, 71, 14% from the '= lumen' pin at 50, 58; end the path on that pin (rule E1)",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 50, 44, 14% from the '= lumen' pin at 50, 58; end the path on that pin (rule E1)",
+   "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 60, 65, 12% from the '= lumen' pin at 50, 58; end the path on that pin (rule E1)",
+   "S5 sentence 4: e- goes to 'ETS ka aakhri protein' but its path ends at 70, 63, 43% from the 'ETS' pin at 28, 67; end the path on that pin (rule E1)",
+   "S9 sentence 4: H+ goes to 'lumen' but its path ends at 34, 72, 55% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 4: H+ goes to 'lumen' but its path ends at 62, 72, 29% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 4: H+ goes to 'lumen' but its path ends at 40, 80, 52% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 44, 76, 47% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 56, 70, 34% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 32, 72, 57% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 54, 80, 40% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+   "S7 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 10: 6 different molecules on screen at once (H, H+, NADP+, NADPH, O, e-); at most 5: split the step over sentences or shots",
+   "S1 sentence 1: a meeting and 3 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S1 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 8: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 8: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 8: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 10: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 6: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S13 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S3: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S12: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S8 sentence 9: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it",
+   "S9: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+   "S11: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+   "S13: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.7
+ },
+ "session_steps": 0,
+ "problems": [
+  "8 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+  "no shot covers the question's points 0, 1, 2",
+  "S4 sentence 1: an act names part 'mito', which this shot's visual.parts does not list",
+  "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 46, 71, 14% from the '= lumen' pin at 50, 58; end the path on that pin (rule E1)",
+  "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 50, 44, 14% from the '= lumen' pin at 50, 58; end the path on that pin (rule E1)",
+  "S3 sentence 4: H+ goes to 'Lumen' but its path ends at 60, 65, 12% from the '= lumen' pin at 50, 58; end the path on that pin (rule E1)",
+  "S5 sentence 4: e- goes to 'ETS ka aakhri protein' but its path ends at 70, 63, 43% from the 'ETS' pin at 28, 67; end the path on that pin (rule E1)",
+  "S9 sentence 4: H+ goes to 'lumen' but its path ends at 34, 72, 55% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S9 sentence 4: H+ goes to 'lumen' but its path ends at 62, 72, 29% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S9 sentence 4: H+ goes to 'lumen' but its path ends at 40, 80, 52% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 44, 76, 47% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 56, 70, 34% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 32, 72, 57% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S9 sentence 5: H+ goes to 'Lumen' but its path ends at 54, 80, 40% from the 'Lumen' pin at 88, 60; end the path on that pin (rule E1)",
+  "S7 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S8 sentence 10: 6 different molecules on screen at once (H, H+, NADP+, NADPH, O, e-); at most 5: split the step over sentences or shots",
+  "S1 sentence 1: a meeting and 3 other flows in one sentence; besides the meeting, at most one flow moves",
+  "S1 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 8: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 8: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 8: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 10: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 6: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S13 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S13 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S13 sentence 2: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S13 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S3: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S12: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S8 sentence 9: a pump moves what travels here; list the pump as a part of this picture and show it carrying the thing across (carry: rider = what it moves, toward = where it lets go on the far side), instead of a move through it",
+  "S9: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "S11: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "S13: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "line 5 (S3): the screen stays still for 4.5 s",
+  "line 9 (S5): text outside the frame: bahar wali",
+  "line 10 (S5): text outside the frame: bahar wali",
+  "line 12 (S5): text outside the frame: bahar wali",
+  "line 15 (S7): the screen stays still for 4.0 s",
+  "line 19 (S8): text outside the frame: ACTIVATION OF ELECTRONS",
+  "line 32 (S9): a moving thing stays hidden under 'hydrogen ion' for 1.9 s",
+  "on a phone held upright the line's thing is under 40' on 7 of 27 lines: line 7 34.7', line 12 35.3', line 14 35.3', line 31 35.9', line 32 38.4', line 33 39.0', line 37 34.1'",
+  "on a phone held upright the line's word is under 24' on 30 of 34 lines: line 2 21.9', line 3 17.7', line 4 21.9', line 5 17.7', line 6 17.7', line 7 17.7', line 8 22.5', line 9 21.9', line 10 17.7', line 11 17.7', line 12 17.7', line 13 17.7', line 14 23.7', line 15 17.7', line 21 21.9', line 23 21.9', line 24 17.7', line 25 17.7', line 26 17.7', line 27 21.9', line 28 17.7', line 29 17.7', line 30 17.7', line 31 17.7', line 32 17.7', line 33 17.7', line 34 22.5', line 37 17.7', line 39 17.7', line 40 17.7'"
+ ],
+ "film": "h11-6-3b",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "baandh",
+   "balti-gubbara",
+   "chloroplast",
+   "mito",
+   "ps2-paani",
+   "saath-saath",
+   "tel-parat",
+   "thylakoid-kadi"
+  ],
+  "ids": {
+   "baandh": "70bfd7b98f24adbf74cad84d3edb02312b3b0f93",
+   "balti-gubbara": "c41b4ff50004b9d36d6afbacda7663468b87d5bb",
+   "chloroplast": "57cba01a679d119c405e071cbeb8ce1f1d691163",
+   "mito": "c5fd92dc88ffdb49560f08cf6b54b3497bce31c0",
+   "ps2-paani": "319900404de746e0702b9b157eed2259726637c9",
+   "saath-saath": "d4264928064f57be6004eefce44bba176366d944",
+   "tel-parat": "b53254812fb327667d16cc2498430ce651a42d5e",
+   "thylakoid-kadi": "0331d0c04d49480661041e6ed0e6e962fe6de732"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 12.0
+}
