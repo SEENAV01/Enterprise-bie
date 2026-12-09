@@ -637,6 +637,40 @@ class FrozenLook(unittest.TestCase):
         self.assertFalse(vm_claude_film.frozen({"lines": [line(5.0)] * 3}))         # too short to say
         self.assertFalse(vm_claude_film.frozen({"error": "no browser"}))
 
+    def test_a_hung_look_is_looked_at_once_more_and_a_second_hang_is_not_hidden(self):
+        # job k12: the look hung on the VM for its whole 2-hour limit; the same page looked at here took 2.9 minutes
+        self.assertLessEqual(vm_claude_film.LOOK_TIMEOUT, 1800)
+        good = {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80,
+                                                               "still": 0.0}]}
+        looks = []
+
+        def hangs_once(folder):
+            looks.append(folder.name)
+            if len(looks) == 1:
+                raise subprocess.TimeoutExpired(["film_look.py"], vm_claude_film.LOOK_TIMEOUT)
+            return dict(good)
+
+        watched, folder = vm_claude_film.look_film(hangs_once, Path("/w/watch-1"))
+        self.assertEqual(looks, ["watch-1", "watch-1-again"])
+        self.assertEqual(folder, Path("/w/watch-1-again"))              # the frames of the look that finished
+        self.assertTrue(watched["hung_once"])
+        self.assertEqual(watched["problems"], [])
+
+        def always_hangs(folder):
+            raise subprocess.TimeoutExpired(["film_look.py"], vm_claude_film.LOOK_TIMEOUT)
+
+        with self.assertRaises(subprocess.TimeoutExpired):              # the caller reports "could not be looked at"
+            vm_claude_film.look_film(always_hangs, Path("/w/watch-1"))
+
+        seen = []
+
+        def fine(folder):
+            seen.append(folder.name)
+            return dict(good)
+
+        self.assertEqual(vm_claude_film.look_film(fine, Path("/w/watch-2")), (good, Path("/w/watch-2")))
+        self.assertEqual(seen, ["watch-2"])                              # a look that finishes is looked at once
+
 
 class TweenStore(unittest.TestCase):
     """A pair of flip-book frames is drawn between once while its pictures stay the same (job cf5s: the second round
