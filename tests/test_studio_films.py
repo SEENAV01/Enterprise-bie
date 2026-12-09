@@ -830,6 +830,19 @@ class ThingsThatStayAndNamesInFrame(unittest.TestCase):
         self.assertIn("if(a.left<st.left+4)dx=st.left+4-a.left;else if(a.right>st.right-4)dx=st.right-4-a.right;", page)
 
 
+class TheFlowPausesAndAreasLight(unittest.TestCase):
+    """Kadam 8 (job k7): a line can pause the shot's running flow; a named place lights as a whole; written words stay
+    in the frame."""
+
+    def test_the_player_pauses_running_flows_and_draws_areas(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("HUSH=t.hush?{on:true", page)
+        self.assertIn("if(ac.loop){const h=hushOf(now)", page)
+        self.assertIn("it.kind==='area'&&P.length>2", page)
+        self.assertIn("wsvg.querySelectorAll('g.skg text.skt')", page)
+        self.assertIn("area", studio_film.SKETCH_KINDS)
+
+
 if __name__ == "__main__":
     unittest.main()
 

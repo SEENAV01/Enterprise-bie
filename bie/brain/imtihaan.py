@@ -336,6 +336,23 @@ def _same(a, b) -> bool:
     return key(a) == key(b)
 
 
+def _area(world: dict, name: str) -> list:
+    """A named place's outline as BIE's eyes found it (the world map's "areas"), or []."""
+    found = (world or {}).get("areas") or {}
+    got = found.get(name) or next((v for k, v in found.items() if str(k).lower() == str(name).lower()), None)
+    return _poly((got or {}).get("poly") or [])
+
+
+def _in_area(poly, p) -> bool:
+    """Whether a point lies inside an outline, or within 1 percent of its edge (the even-odd rule)."""
+    x, y, inside = p[0], p[1], False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i - 1], poly[i]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-9) + x1:
+            inside = not inside
+    return inside or dist_poly(p, poly) <= 1.0
+
+
 def _inside(p, regions) -> bool:
     for kind, r in regions:
         if kind == "circle" and math.hypot(p[0] - r[0][0], p[1] - r[0][1]) <= r[1]:
@@ -679,6 +696,59 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
     if kind == "has_any":
         got = [x for x in s.get("sketch") or [] if x.get("kind") in c["sketch"]]
         return bool(got), f"a {got[0]['kind']}" if got else f"none of {c['sketch']}"
+
+    # -- job k7 (11.6.3b again, 9 December 2026): Claude's line-by-line review, Navin's 3 of 10 ---------------------------
+    if kind == "hush":                       # the shot's running flow pauses on this line (a question, a word, another thing)
+        return bool(s.get("hush")), "the flow pauses" if s.get("hush") else "the flow runs on"
+
+    if kind == "plays":                      # the shot's running flow is seen on this line (it speaks of what flows)
+        return not s.get("hush"), "the flow plays" if not s.get("hush") else "the flow is paused"
+
+    if kind == "ends_in":                    # the thing's trips end inside a place's area as the eyes found it
+        world = world_of(maps, lines_of(film)[n - 1][1])
+        poly = _area(world, c["area"])
+        if len(poly) < 3:
+            return False, f"no area for {c['area']}"
+        moved = [m for m in s.get("moves") or [] if _same(m.get("what"), c["thing"]) and not m.get("loop")
+                 and _poly(m.get("points") or [])]
+        inside = sum(1 for m in moved if _in_area(poly, _poly(m["points"])[-1]))
+        return inside >= int(c.get("min", 1)) and inside >= len(moved) - int(c.get("leave_out", 0)), \
+            f"{inside} of {len(moved)} {c['thing']} end inside {c['area']}"
+
+    if kind == "react_in":                   # a meeting and what it makes stay inside a place's area
+        world = world_of(maps, lines_of(film)[n - 1][1])
+        poly = _area(world, c["area"])
+        reacts = s.get("reacts") or []
+        if len(poly) < 3 or not reacts:
+            return False, f"no area for {c['area']}" if len(poly) < 3 else "no meeting on this line"
+        spots = [_pt(r.get("at")) for r in reacts] + [_pt(o.get("to")) for r in reacts for o in r.get("outputs") or []]
+        out = [q for q in spots if q and not _in_area(poly, q)]
+        return not out, f"{len(out)} of {len(spots)} outside {c['area']}"
+
+    if kind == "lit":                        # a place is lit as a whole (its outline from the eyes), not marked at a point
+        world = world_of(maps, lines_of(film)[n - 1][1])
+        poly = _area(world, c["area"])
+        lit = [x for x in s.get("sketch") or [] if x.get("kind") == "area" and len(x.get("points") or []) >= 3]
+        if len(poly) < 3:
+            return False, f"no area for {c['area']}"
+        ok = any(sum(1 for q in _poly(x["points"]) if dist_poly(q, poly) <= 2.5) >= 0.8 * len(x["points"]) for x in lit)
+        return ok, f"{c['area']} lit" if ok else f"{c['area']} not lit"
+
+    if kind == "falls_on":                   # light comes from above onto a place, never away from it
+        target = _point(film, maps, n, c["to"])
+        lights = [_poly(m.get("points") or []) for m in s.get("moves") or [] if m.get("what") == "light"]
+        if not target or not lights:
+            return False, "no light or no place"
+        ok = any(len(L) >= 2 and L[0][1] < L[-1][1] and math.hypot(L[-1][0] - target[0][0], L[-1][1] - target[0][1]) <= 8
+                 for L in lights)
+        return ok, "light falls on it" if ok else "light does not fall on it"
+
+    if kind == "arrow_into":                 # an arrow ends inside a place's area (a side the line points to)
+        world = world_of(maps, lines_of(film)[n - 1][1])
+        poly = _area(world, c["area"])
+        arrows = [_poly(x.get("points") or []) for x in s.get("sketch") or [] if x.get("kind") == "arrow"]
+        ok = len(poly) >= 3 and any(len(a) >= 2 and _in_area(poly, a[-1]) for a in arrows)
+        return ok, "the arrow points into it" if ok else "no arrow into it"
 
     return False, f"unknown check {kind}"
 

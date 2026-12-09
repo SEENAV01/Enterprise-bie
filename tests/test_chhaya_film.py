@@ -628,6 +628,85 @@ class TheKSixVerbs(unittest.TestCase):
                                 self.assertFalse(chhaya_film._crosses(m["points"], box, False), (pin, m["points"]))
 
 
+class TheKSevenFixes(unittest.TestCase):
+    """Kadam 8 (Navin, 9 December 2026, on job k7: 3 of 10, "outer membrane inner membrane ka theek se na pata hona",
+    "white akshar ke bharose", "electron ka flow"): on job k7's own inputs with the eyes' areas of its pictures."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k7.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.film, _ = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                        states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def area(self, world, name):
+        return self.d["maps"]["worlds"][world]["areas"][name]["poly"]
+
+    def test_the_running_flow_pauses_where_the_line_is_about_something_else(self):
+        hushed = {n for n in range(1, 41) if self.line(n).get("hush")}
+        self.assertLessEqual({9, 10, 11, 12, 13, 16, 17, 19, 20, 22, 23, 24, 25, 26}, hushed)
+        self.assertNotIn(38, hushed)                         # the dam's line speaks of its water
+
+    def test_h_plus_gather_inside_the_thin_band_and_the_camera_goes_close(self):
+        band = self.area("Mitochondria (cutaway)", "Intermembrane space")
+        ends = [m["points"][-1] for m in self.line(13)["moves"] if m["what"] == "H+"]
+        self.assertGreaterEqual(len(ends), 4)
+        self.assertTrue(all(chhaya_film.in_poly(band, p) for p in ends), ends)
+        self.assertGreaterEqual(self.line(13)["zoom"]["scale"], 1.6)
+
+    def test_light_falls_onto_the_reaction_centre_and_the_electron_jumps_up(self):
+        light = [m["points"] for m in self.line(18)["moves"] if m["what"] == "light"]
+        jump = [m["points"] for m in self.line(18)["moves"] if m["what"] == "e-"]
+        self.assertTrue(light and light[0][0][1] < light[0][-1][1])
+        self.assertTrue(jump and jump[0][0][1] > jump[0][-1][1])
+
+    def test_water_split_inside_the_lumen_and_its_parts_go(self):
+        lumen = self.area("Thylakoid (Figure 11.7)", "Lumen")
+        r = self.line(23)["reacts"][0]
+        self.assertTrue(chhaya_film.in_poly(lumen, r["at"]))
+        self.assertTrue(all(chhaya_film.in_poly(lumen, o["to"]) for o in r["outputs"]))
+        self.assertGreater(r["leave"], 0)
+
+    def test_the_arrow_points_into_the_lumen(self):
+        lumen = self.area("PS II ka paani wala hissa", "Lumen")
+        arrow = [x["points"] for x in self.line(29)["sketch"] if x["kind"] == "arrow"][0]
+        self.assertTrue(chhaya_film.in_poly(lumen, arrow[-1]))
+
+    def test_a_named_space_and_a_skin_light_as_wholes(self):
+        self.assertTrue(any(x["kind"] == "area" for x in self.line(10)["sketch"]))
+        band = self.area("Mitochondria (cutaway)", "Intermembrane space")
+        pin = [p for p in self.line(10)["pins"] if p["label"] == "Intermembrane space"][0]
+        self.assertTrue(chhaya_film.in_poly(band, [pin["x"], pin["y"]]))
+        self.assertEqual({x["style"] for x in self.line(5)["sketch"] if x["kind"] == "area"}, {"gold", "chalk"})
+        self.assertIn("area10", {u["id"] for u in self.line(11)["unsketch"]})        # it fades after its line
+
+    def test_what_shines_is_what_the_dekhna_names_and_h_plus_gather_in_the_balloon(self):
+        # the rehearsal of kadam 8: L2 lit the chloroplast's envelope; L7 gathered half the H⁺ in the water round the knot
+        lit = [x["points"] for x in self.line(2)["sketch"] if x["kind"] == "area"]
+        self.assertEqual(lit, [self.area("Chloroplast", "Thylakoid membrane")])
+        self.assertNotIn("sparkle", {x["kind"] for x in self.line(2)["sketch"]})
+        lumen = self.area("Balti mein gubbara", "Lumen")
+        ends = [m["points"][-1] for m in self.line(7)["moves"] if m["what"] == "H+"]
+        self.assertGreaterEqual(len(ends), 4)
+        self.assertTrue(all(chhaya_film.in_poly(lumen, q) for q in ends), ends)
+
+    def test_sounds_come_from_what_happens(self):
+        self.assertNotIn("water", {x["kind"] for x in self.line(22)["sounds"]})
+        self.assertNotIn("murmur", {x["kind"] for x in self.line(1)["sounds"]})
+
+    def test_points_inside_an_outline(self):
+        box = [[10, 10], [30, 10], [30, 14], [10, 14]]                              # a thin band
+        got = chhaya_film.spots_in(box, 4, near=[12, 12])
+        self.assertEqual(len(got), 4)
+        self.assertTrue(all(chhaya_film.in_poly(box, p) for p in got))
+        self.assertEqual(chhaya_film.into(box, [20, 40])[1] < 14, True)
+
+
 if __name__ == "__main__":
     unittest.main()
 
