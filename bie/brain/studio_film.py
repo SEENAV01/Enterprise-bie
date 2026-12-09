@@ -2709,6 +2709,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             seconds = sentences[-1]["dur"]
             if sentence.get("hush"):                 # the shot's running flow pauses on this line (job k7, chhaya_film)
                 sentences[-1]["hush"] = True
+            shrink = sentence.get("shrink") or {}
+            if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
+                sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
             for field in ("words", "sketch", "unsketch", "sounds", "voices"):
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)

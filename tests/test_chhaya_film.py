@@ -175,6 +175,118 @@ def written(rows, worlds, vastu=(), texts=None, duniya=None, flips=None):
     return [s for sh in film["shots"] for s in sh["sentences"]], report
 
 
+class TheKSevenWords(unittest.TestCase):
+    """Kadam 9 (the rest of Claude's line-by-line review of job k7, 9 December 2026): what the dekhna asks of its big
+    words, names, exam lines, tables and questions, now a rule of code for every heading."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k7.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.film, _ = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                        states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def area(self, world, name):
+        return chhaya_film.area_of(self.d["maps"]["worlds"][world], name)
+
+    def texts(self, n):
+        return {x["text"]: x["points"][0] for x in self.line(n)["sketch"] if x["kind"] == "text"}
+
+    def test_both_sides_of_a_comparison_hold_their_crowd(self):
+        # L1 "dono mein membrane ke ek taraf H⁺ ki bheed": the lumen and the intermembrane space, each its own crowd
+        world = "Thylakoid aur mitochondria, saath-saath"
+        crowds = [m["points"][-1] for m in self.line(1)["moves"] if m.get("crowd")]
+        self.assertEqual(len(crowds), 2)
+        self.assertTrue(any(chhaya_film.in_poly(self.area(world, "lumen"), p) for p in crowds), crowds)
+        self.assertTrue(any(chhaya_film.in_poly(self.area(world, "Intermembrane space"), p) for p in crowds), crowds)
+
+    def test_words_set_in_a_space_sit_in_it_and_apart(self):
+        band = self.area("Mitochondria (cutaway)", "Intermembrane space")
+        got = self.texts(11)
+        self.assertTrue(chhaya_film.in_poly(band, got["INTER"]) and chhaya_film.in_poly(band, got["SPACE"]), got)
+        self.assertGreater(math.dist(got["INTER"], got["SPACE"]), 10)
+        self.assertLess(got["INTER"][0], got["SPACE"][0])               # read in turn: INTER, then SPACE
+
+    def test_a_big_word_sits_on_the_electron_and_another_rides_with_it(self):
+        e = [m["points"][-1] for m in self.line(19)["moves"] if m["what"] == "e-"][0]
+        self.assertLessEqual(math.dist(self.texts(19)["ACTIVATION OF ELECTRONS"], e), 16)
+        self.assertEqual([m.get("label") for m in self.line(21)["moves"] if m["what"] == "e-"], ["TRANSPORT"])
+        self.assertNotIn("TRANSPORT", {w["text"] for w in self.line(21)["words"] if w["do"] in ("show", "join")})
+
+    def test_an_exam_line_gets_the_star(self):
+        for n in (8, 39):
+            self.assertIn(("icon", "star"), {(x["kind"], x.get("icon")) for x in self.line(n)["sketch"]}, n)
+        self.assertNotIn("star", {x.get("icon") for x in self.line(9)["sketch"]})
+
+    def test_names_stack_by_the_thing_and_an_equals_is_written_between_two_words(self):
+        self.assertEqual(list(self.texts(32)), ["H⁺", "proton", "hydrogen ion"])
+        ys = [p[1] for p in self.texts(32).values()]
+        self.assertEqual(ys, sorted(ys))
+        self.assertEqual(list(self.texts(33)), ["PROTONS", "=", "HYDROGEN IONS"])
+        self.assertEqual(self.line(33)["pins"], [])
+
+    def test_a_comparison_ends_on_its_table(self):
+        shot = next(sh for sh in self.film["shots"] if sh.get("table"))
+        self.assertEqual(shot["split"], {"left": "Chloroplast", "right": "Mitochondria"})
+        self.assertEqual(shot["table"], [{"left": "lumen", "right": "intermembrane space"}])
+
+    def test_a_question_shows_its_empty_road_into_the_space(self):
+        lumen = self.area("Thylakoid (Figure 11.7)", "Lumen")
+        road = [x for x in self.line(16)["sketch"] if x["kind"] == "arrow"]
+        self.assertEqual([x["style"] for x in road], ["thought"])
+        self.assertTrue(chhaya_film.in_poly(lumen, road[0]["points"][-1]))
+        self.assertIn("?", self.texts(16))
+
+    def test_a_count_runs_on_a_big_counter_above_its_beads(self):
+        for n, parts in ((31, ["0", "4"]), (37, ["4", "12"])):
+            got = [w for w in self.line(n)["words"] if w["do"] == "count"]
+            self.assertEqual([(w["text"], w["parts"]) for w in got], [("H⁺", parts)], n)
+            self.assertLess(got[0]["y"], self.line(n)["count"]["y"])
+
+    def test_a_picture_sent_away_shrinks_to_its_corner_and_points_on(self):
+        s = self.line(15)
+        self.assertLess(s["shrink"]["scale"], 1)
+        self.assertGreater(s["shrink"]["x"], 50)                       # no side named: the right corner
+        self.assertIn(("Chapter 12", "show"), {(w["text"], w["do"]) for w in s["words"]})
+        o, k = [s["shrink"]["x"], s["shrink"]["y"]], s["shrink"]["scale"]
+        arrow = [x for x in s["sketch"] if x["id"] == "teer15"][0]
+        self.assertTrue(arrow["screen"])                                 # drawn on the screen: its own size
+        word = [w for w in s["words"] if w["text"] == "Chapter 12"][0]
+        self.assertLess(math.dist(arrow["points"][-1], [word["x"], word["y"]]), 10)
+        first = arrow["points"][0]                                       # it starts on the shrunk picture
+        self.assertTrue(o[0] - o[0] * k <= first[0] <= o[0] + (100 - o[0]) * k and o[1] - o[1] * k <= first[1])
+        self.assertNotIn("shrink", self.line(16))
+
+    def test_a_counter_goes_when_its_line_is_done(self):
+        # the rehearsal of kadam 9: L31's counter stood on through L32 and L33 (a teer stays on its picture, as job
+        # cf5t's review asked: L33 used L30's arrow)
+        self.assertIn(("H⁺", "gone"), {(w["text"], w["do"]) for w in self.line(32)["words"]})
+
+    def test_the_verbs_work_on_any_chhaya(self):
+        z = {"Z": {"at": {"H⁺": [40, 50], "Lumen": [50, 60], "Stroma": [50, 20]}}}
+        s, _ = written([{"n": 1, "duniya": "Z", "kaam": ["naya shabd"], "cheezein": ["H⁺"],
+                         "dekhna": "H⁺ chamke, uske paas teen naam: 'H⁺', 'proton', 'hydrogen ion'"},
+                        {"n": 2, "duniya": "Z", "kaam": ["naya shabd"], "cheezein": ["H⁺"],
+                         "dekhna": "bade shabd 'PROTONS' aur 'HYDROGEN IONS', beech mein '='"},
+                        {"n": 3, "duniya": "Z", "kaam": ["exam"], "cheezein": ["H⁺"], "dekhna": "H⁺ chamke"}], z,
+                       texts={1: "Iske teen naam hain: H⁺, proton, hydrogen ion.", 2: "PROTONS aur HYDROGEN IONS ek hi hain.",
+                              3: "Exam mein yeh poochha jaata hai."})
+        self.assertEqual([x["text"] for x in s[0]["sketch"] if x["kind"] == "text"], ["H⁺", "proton", "hydrogen ion"])
+        self.assertEqual([x["text"] for x in s[1]["sketch"] if x["kind"] == "text"], ["PROTONS", "=", "HYDROGEN IONS"])
+        self.assertIn("star", {x.get("icon") for x in s[2]["sketch"]})
+        rows = [dict({"kaam": ["samjhaana"], "kriya": "dikhna", "shabd": "", "raasta": "", "badlaav": ""}, **r) for r in (
+            {"n": 1, "duniya": "Z", "shape": "tulna", "cheezein": ["Lumen"],
+             "dekhna": "lumen chamke; aakhir mein table: chloroplast = lumen, mitochondria = intermembrane space"},)]
+        film, _ = chhaya_film.write({"duniya": [{"naam": "Z", "scale": "anu"}], "vastu_kosh": [], "lines": rows},
+                                    {"worlds": z}, [{"roman": "Chloroplast mein lumen, mitochondria mein intermembrane space."}])
+        self.assertEqual(film["shots"][0]["table"], [{"left": "lumen", "right": "intermembrane space"}])
+
+
 class TheCfFiveChhaya(unittest.TestCase):
     """What job cf5's own VM maker found when it read code's form of another chhaya (ch4's tags of 11.6.3a, 7 December
     2026): science faults and readings the golden chhaya could not show, each now a rule of code."""
