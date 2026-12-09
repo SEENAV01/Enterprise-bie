@@ -4552,3 +4552,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Changed in BIE:** `studio_film.still_line_problems` counts `words` (except `gone`), `sketch` and a `board` change.
 - **Measured:** still-line alarms: 11.6.3a's golden 1 → 0; k7, k8, k9, demo v1 0 → 0; the demo's five false ones gone.
 - **Lesson kept:** when a new verb joins the player, every check that asks "did this line show something" learns it too.
+
+## Entry · every screen, kadam 1: sizes measured on every screen, a size floor (9 December 2026)
+
+- **Taught:** Navin on Claude's demo v2: molecules and the water splitting were small; the film must read on every
+  screen a child may use, a phone held upright too. A camera brought close enough for a phone lost the membrane.
+- **Changed in BIE:** `film_faults.SCREENS`, `arcmin`, `screen_sizes`, `too_small`; `film_look` records each step's
+  things (bodies of sprites and reacting molecules) and the stage, and gives each line its `sizes` and the look a
+  `screens` summary; the player's size floor (`FLOOR`, `floored`) and stage-sized labels.
+- **Measured:** things under 40' on an upright phone: k7 9/31, k8 2/27, k9 3/27 → 2, demo v2 17/28 → 11; words under 24'
+  upright on 25-29 of ~33 lines everywhere; sideways phone, laptop and TV pass (k7 5 things, demo v2 2 on the TV).
+- **Lesson kept:** measure a size where the child sees it (the angle at the eye on the screen used), on the film's own
+  frame, and on the body of the thing, not its glow: the first count, on whole sprites and the page's width, said the
+  opposite of what Navin saw.

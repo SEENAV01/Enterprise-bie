@@ -262,5 +262,53 @@ class WhatTheEnginesStillOwe(unittest.TestCase):
         self.assertIn("plate_left", (ROOT / "tools" / "film_build.py").read_text(encoding="utf-8"))
 
 
+class EveryScreen(unittest.TestCase):
+    """Navin, 9 December 2026: the film must read on every screen a child may use, a phone held upright included."""
+
+    def test_the_water_navin_called_small_is_small_on_a_phone_held_upright_and_fine_turned_sideways(self):
+        self.assertAlmostEqual(film_faults.arcmin(40, "phone_upright"), 24.3, delta=0.3)     # demo v2, line 30
+        self.assertLess(film_faults.arcmin(40, "phone_upright"), film_faults.THING_ARCMIN)
+        self.assertGreater(film_faults.arcmin(40, "phone_sideways"), film_faults.THING_ARCMIN)
+        smallest = min(film_faults.SCREENS, key=lambda s: film_faults.arcmin(100, s))
+        self.assertEqual(smallest, "phone_upright")
+
+    def test_a_line_is_measured_by_its_largest_thing_and_its_smallest_word_that_stays(self):
+        steps = [{"things": [[0, 0, 30, 30], [0, 0, 60, 50]], "words": [["PS II", 0, 0, 70, 40], ["x", 0, 0, 9, 9]]},
+                 {"things": [[0, 0, 70, 70]], "words": [["PS II", 0, 0, 70, 41]]},
+                 {"things": [], "words": [["lumen ki taraf", 0, 0, 120, 30], ["PS II", 0, 0, 70, 40]]},
+                 {"things": [[0, 0, 40, 40]], "words": [["lumen ki taraf", 0, 0, 120, 31]]}]
+        got = film_faults.screen_sizes(steps)
+        self.assertEqual(got["thing_px"], 60)                     # the middle of 40, 60, 70
+        self.assertEqual(got["word_px"], 31)                      # "x" was seen once and is not judged
+        self.assertEqual(set(got["screens"]), set(film_faults.SCREENS))
+        small = film_faults.too_small(got)
+        self.assertIn(("phone_upright", "word", got["screens"]["phone_upright"]["word"]), small)
+        self.assertNotIn("laptop", {s for s, _, _ in small})
+
+    def test_the_frame_is_the_films_stage_not_the_page(self):
+        steps = [{"things": [[0, 0, 40, 40]], "words": [], "stage": [100, 41, 1080, 607]}]
+        got = film_faults.screen_sizes(steps)
+        self.assertEqual(got["frame_px"], 1080)
+        self.assertAlmostEqual(got["screens"]["phone_upright"]["thing"], film_faults.arcmin(40, "phone_upright", 1080), 1)
+        self.assertGreater(got["screens"]["phone_upright"]["thing"], film_faults.arcmin(40, "phone_upright"))
+
+    def test_a_line_with_nothing_moving_has_no_thing_to_judge(self):
+        got = film_faults.screen_sizes([{"things": [], "words": []}])
+        self.assertIsNone(got["thing_px"])
+        self.assertEqual(film_faults.too_small(got), [])
+
+    def test_film_look_measures_the_body_of_each_thing_and_reports_the_upright_phone(self):
+        import film_look
+        for hook in ("things.push", "a.kind === 'react'", 'circle[fill^="url(#e-"]', "closest('.mtag')",
+                     "getElementById('stage')"):
+            self.assertIn(hook, film_look.SEE_JS)
+        source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
+        for name in ("film_faults.screen_sizes", "film_faults.too_small", '"screens":'):
+            self.assertIn(name, source)
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for hook in ("actors.push({kind:'react',at,ins,outs", "fill:'url(#e-'+q[1]+')'", "class:'mtag'"):
+            self.assertIn(hook, player)                                  # what the measure relies on
+
+
 if __name__ == "__main__":
     unittest.main()

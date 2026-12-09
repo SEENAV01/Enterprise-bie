@@ -130,6 +130,58 @@ def hidden_long(steps: list, step_s: float) -> list:
     return sorted(((w, round(s, 1)) for w, s in words.items()), key=lambda x: -x[1])
 
 
+# the screens a child may watch on (Navin, 9 December 2026, 12:42: "bacha kaise bhi dekhe tv par dekhe tab par dekhe
+# laptop par dekhe phone par ... portrait mein dekhe har hisab ke liye cheeje honi chahiye"): the 16:9 film's width on that
+# screen and how far the eye is from it, in millimetres. A size is judged as the angle it makes at the eye (arcminutes), so
+# one bar holds on every screen; a phone held upright shows the 16:9 film smallest (about half the angle of the others).
+SCREENS = {"phone_upright": (68.0, 300.0), "phone_sideways": (140.0, 300.0), "laptop": (300.0, 600.0),
+           "tv": (1100.0, 3000.0)}
+THING_ARCMIN = 40.0   # the thing a line acts on (a molecule, an ion, an electron): about 3.5 mm on a phone 30 cm away.
+                      # Navin called the water small in Claude's demo v2 of 11.6.3b (11:40): it made about 24' upright
+WORD_ARCMIN = 24.0    # a word's box (a name card, a big word): about 2 mm high upright, easy to read at 30 cm
+WORD_HELD = 2         # a word counts once it stays this many steps (a word flying past is not judged)
+
+
+def arcmin(px: float, screen: str, view_px: float = 1280.0) -> float:
+    """The angle at the eye, in arcminutes, of ``px`` pixels of a ``view_px``-wide 16:9 frame shown on ``screen``."""
+    width_mm, eye_mm = SCREENS[screen]
+    return 2 * math.degrees(math.atan(px / view_px * width_mm / 2 / eye_mm)) * 60
+
+
+def screen_sizes(steps: list, view_px: float = 1280.0) -> dict:
+    """How big one line looks on every screen. ``steps`` is the line's list of what film_look saw on each step: ``things``
+    (the boxes of every moving sprite and every reacting molecule in view) and ``words`` ([text, x, y, w, h]). The line's
+    thing is the largest thing on the screen, taken at its middle (median) over the steps that show one; its word is the
+    smallest word that stays ``WORD_HELD`` steps, taken at its own median height. The frame is the film's stage, whose
+    width each step gives (``stage``: [x, y, w, h]; the page's margins are not the film), else ``view_px``. Returns the
+    pixels and, per screen, the arcminutes; None where the line shows no thing or no word."""
+    widths = sorted(s["stage"][2] for s in steps if s.get("stage") and s["stage"][2] > 0)
+    view_px = widths[len(widths) // 2] if widths else view_px
+    largest = sorted(max(max(b[2], b[3]) for b in s.get("things") or []) for s in steps if s.get("things"))
+    heights = {}
+    for s in steps:
+        for w in s.get("words") or []:
+            heights.setdefault(w[0], []).append(w[4])
+    held = [sorted(h)[len(h) // 2] for h in heights.values() if len(h) >= WORD_HELD]
+    thing = largest[len(largest) // 2] if largest else None
+    word = min(held) if held else None
+    return {"thing_px": thing, "word_px": word, "frame_px": view_px,
+            "screens": {name: {"thing": None if thing is None else round(arcmin(thing, name, view_px), 1),
+                               "word": None if word is None else round(arcmin(word, name, view_px), 1)}
+                        for name in SCREENS}}
+
+
+def too_small(sizes: dict) -> list:
+    """The screens on which a line's thing or word is under its bar: [(screen, "thing" | "word", arcminutes)]."""
+    out = []
+    for name, got in sizes["screens"].items():
+        if got["thing"] is not None and got["thing"] < THING_ARCMIN:
+            out.append((name, "thing", got["thing"]))
+        if got["word"] is not None and got["word"] < WORD_ARCMIN:
+            out.append((name, "word", got["word"]))
+    return out
+
+
 def moved_off(home, now, op: float) -> bool:
     """A part has left its place: its box no longer overlaps where it lay, or it has faded away."""
     return op < 0.2 or _inter(home, now) <= 0.1 * max(1.0, _area(home))
