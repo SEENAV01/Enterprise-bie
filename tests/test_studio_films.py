@@ -866,11 +866,11 @@ class NoWordCutByTheFrame(unittest.TestCase):
 
     def test_the_player_keeps_written_words_in_and_the_check_sees_them(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("placeLabels();declutter(now);keepTextsIn(now);", page)
-        keep = page[page.index("function keepTextsIn("):page.index("function declutter(")]
-        self.assertIn("text.skt", keep)
-        self.assertIn("getScreenCTM", keep)                  # the slide is in the word's own coordinates
+        edge = page[page.index("function skEdge("):page.index("function edgeCut(")]
+        self.assertIn("M=Math.max(6,S.width*.015)", edge)       # a margin the word's outline fits in
+        self.assertNotIn("keepTextsIn", page)                    # one pass only: two passes fought over one transform (k11)
         audit = page[page.index("audit:()=>"):page.index("state:()=>")]
+        self.assertIn("skEdge(performance.now(),true)", audit)  # the check sees what playing shows
         self.assertIn("#stage text.skt", audit)
 
 
