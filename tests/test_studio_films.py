@@ -2450,6 +2450,26 @@ class DirectorRulesOf29November(unittest.TestCase):
         shot["sentences"][1]["zoom"] = {"x": 30, "y": 40, "scale": 1.1}                  # a camera turn is something new
         self.assertEqual([x for x in studio_film.still_line_problems(made) if x.startswith("s1 ")], [])
 
+    def test_a_word_or_a_drawing_is_something_new_and_a_word_going_is_not(self):
+        made = film()
+        shot = made["shots"][0]
+        shot["sentences"] = [sentence("Yeh Ghat ki deewar hai.", "यह घाट की दीवार है।", ["Ghat"]),
+                             sentence("Inter yaani beech.", "इंटर यानी बीच।"),
+                             sentence("Isliye baarish yahin hoti hai.", "इसलिए बारिश यहीं होती है।"),
+                             sentence("Sawaal yeh hai.", "सवाल यह है।"),
+                             sentence("Bas itna.", "बस इतना।")]
+        for s in shot["sentences"][1:]:
+            s["arrows"] = []
+        shot["sentences"][1]["words"] = [{"text": "INTERMEMBRANE SPACE", "do": "split", "on": "Inter", "x": 50, "y": 60,
+                                          "parts": ["INTER", "MEMBRANE", "SPACE"], "to": []}]
+        shot["sentences"][2]["sketch"] = [{"id": "x", "kind": "icon", "points": [[50, 40]], "icon": "x", "on": "yahin"}]
+        shot["sentences"][3]["board"] = {"add": ["Kaise?"], "lit": ""}
+        shot["sentences"][4]["words"] = [{"text": "INTER", "do": "gone", "on": ""}]
+        found = [x for x in studio_film.still_line_problems(made) if x.startswith("s1 ")]
+        self.assertEqual(found, ["s1 sentence 5: nothing new on the picture while it is said; give it what the line speaks "
+                                 "of (a label, a move, a part's act, a camera turn) or let it name a part already on the "
+                                 "picture, which BIE lights"])
+
     def test_a_move_starts_on_the_word_the_line_uses_for_it(self):
         # F-4: "e-" is said "electron", a drop is said "paani"; both started with their line before
         line = "Pehle electron aage badhta hai, phir paani girta hai."
