@@ -1,0 +1,812 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "c41b4ff50004b9d36d6afbacda7663468b87d5bb",
+ "picture": "balti-gubbara",
+ "world": "Balti mein gubbara",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render, like a museum science model, on a plain soft light-grey background, even soft light, everything sharp: an everyday steel bucket seen straight from the front, its front half cut away so the cut edge of its rim and wall shows and its inside is seen; the bucket stands upright and fills the middle of the picture (x 16 to 84, body from y 10 to y 84, its handle above at y 3 to 10). It is full of clear pale-blue water up to y 18. Fully under the water in the middle, touching neither the walls nor the bottom, one closed round balloon (x 34 to 66, y 30 to 68) with its small tied knot at the top (x 50, y 29). The balloon's thin skin is faintly tinted deep teal and clearly translucent, its outline a deeper teal, and it is filled with pale golden-tinted water, so the golden inside of the balloon and the clear blue water outside it look clearly different. Nothing else in the water. Places that must stay clear, apart and fully in view: the knot at x 50 y 29; the balloon's skin at its left edge x 35 y 46 and at its right edge x 65 y 44; the golden inside of the balloon at x 50 y 39, x 50 y 50, x 42 y 60 and x 58 y 60; the blue water outside the balloon at x 25 y 28, x 75 y 28, x 25 y 66, x 75 y 66 and x 50 y 76. Everything important above y 80. No people, no hands. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      75.0
+     ],
+     "box": [
+      62.5,
+      69.4,
+      96.9,
+      80.6
+     ],
+     "busy": 0.347
+    },
+    {
+     "at": [
+      18.8,
+      63.9
+     ],
+     "box": [
+      1.6,
+      58.3,
+      35.9,
+      69.4
+     ],
+     "busy": 0.355
+    },
+    {
+     "at": [
+      79.7,
+      36.1
+     ],
+     "box": [
+      62.5,
+      30.6,
+      96.9,
+      41.7
+     ],
+     "busy": 0.364
+    },
+    {
+     "at": [
+      20.3,
+      41.7
+     ],
+     "box": [
+      3.1,
+      36.1,
+      37.5,
+      47.2
+     ],
+     "busy": 0.379
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      85.9,
+      62.5
+     ],
+     "box": [
+      78.1,
+      58.3,
+      93.8,
+      66.7
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      14.1,
+      56.9
+     ],
+     "box": [
+      6.2,
+      52.8,
+      21.9,
+      61.1
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      82.8,
+      51.4
+     ],
+     "box": [
+      75.0,
+      47.2,
+      90.6,
+      55.6
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      85.9,
+      40.3
+     ],
+     "box": [
+      78.1,
+      36.1,
+      93.8,
+      44.4
+     ],
+     "busy": 0.022
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      83.6,
+      65.3
+     ],
+     "box": [
+      79.7,
+      61.1,
+      87.5,
+      69.4
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      16.4,
+      56.9
+     ],
+     "box": [
+      12.5,
+      52.8,
+      20.3,
+      61.1
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      78.9,
+      51.4
+     ],
+     "box": [
+      75.0,
+      47.2,
+      82.8,
+      55.6
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      19.5,
+      34.7
+     ],
+     "box": [
+      15.6,
+      30.6,
+      23.4,
+      38.9
+     ],
+     "busy": 0.021
+    }
+   ]
+  },
+  "at": {
+   "Gubbara": [
+    50,
+    33
+   ],
+   "jhilli": [
+    37.5,
+    58
+   ],
+   "Thylakoid membrane": [
+    62,
+    52
+   ],
+   "zyada wali taraf": [
+    50,
+    47
+   ],
+   "Lumen": [
+    50,
+    58
+   ],
+   "H⁺": [
+    44,
+    68
+   ],
+   "zyada": [
+    56,
+    68
+   ],
+   "Balti ka paani": [
+    33,
+    30
+   ],
+   "paani": [
+    67,
+    30
+   ],
+   "Stroma": [
+    33,
+    62
+   ],
+   "kam": [
+    68,
+    62
+   ],
+   "kam wali taraf": [
+    66,
+    78
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Thylakoid membrane": {
+    "poly": [
+     [
+      28.0,
+      25.3
+     ],
+     [
+      69.7,
+      26.9
+     ],
+     [
+      70.8,
+      30.3
+     ],
+     [
+      70.9,
+      37.5
+     ],
+     [
+      67.0,
+      91.9
+     ],
+     [
+      65.8,
+      93.6
+     ],
+     [
+      35.9,
+      94.2
+     ],
+     [
+      32.3,
+      91.7
+     ]
+    ],
+    "box": [
+     28.0,
+     25.3,
+     70.9,
+     94.2
+    ],
+    "share": 10.6
+   },
+   "zyada wali taraf": {
+    "poly": [
+     [
+      57.5,
+      42.2
+     ],
+     [
+      59.8,
+      48.9
+     ],
+     [
+      61.7,
+      59.4
+     ],
+     [
+      61.1,
+      65.3
+     ],
+     [
+      58.3,
+      72.8
+     ],
+     [
+      54.2,
+      77.2
+     ],
+     [
+      50.5,
+      78.6
+     ],
+     [
+      46.7,
+      78.1
+     ],
+     [
+      42.2,
+      74.4
+     ],
+     [
+      39.1,
+      68.1
+     ],
+     [
+      38.1,
+      63.3
+     ],
+     [
+      39.4,
+      50.3
+     ],
+     [
+      42.2,
+      42.2
+     ]
+    ],
+    "box": [
+     38.1,
+     42.2,
+     61.7,
+     78.6
+    ],
+    "share": 6.2
+   },
+   "Lumen": {
+    "poly": [
+     [
+      57.5,
+      42.2
+     ],
+     [
+      59.5,
+      48.3
+     ],
+     [
+      61.6,
+      59.7
+     ],
+     [
+      61.1,
+      65.0
+     ],
+     [
+      58.8,
+      71.7
+     ],
+     [
+      55.5,
+      76.1
+     ],
+     [
+      51.2,
+      78.3
+     ],
+     [
+      46.9,
+      78.1
+     ],
+     [
+      42.5,
+      74.7
+     ],
+     [
+      39.2,
+      68.3
+     ],
+     [
+      38.4,
+      63.3
+     ],
+     [
+      39.5,
+      51.4
+     ],
+     [
+      42.3,
+      42.2
+     ]
+    ],
+    "box": [
+     38.4,
+     42.2,
+     61.6,
+     78.3
+    ],
+    "share": 6.2
+   },
+   "H⁺": {
+    "poly": [
+     [
+      56.1,
+      42.5
+     ],
+     [
+      59.1,
+      48.1
+     ],
+     [
+      61.6,
+      60.8
+     ],
+     [
+      61.1,
+      65.0
+     ],
+     [
+      58.3,
+      72.5
+     ],
+     [
+      54.5,
+      76.9
+     ],
+     [
+      51.2,
+      78.3
+     ],
+     [
+      46.9,
+      78.1
+     ],
+     [
+      42.5,
+      74.7
+     ],
+     [
+      39.7,
+      69.7
+     ],
+     [
+      38.8,
+      62.8
+     ],
+     [
+      41.7,
+      50.0
+     ],
+     [
+      45.6,
+      43.9
+     ]
+    ],
+    "box": [
+     38.8,
+     42.5,
+     61.6,
+     78.3
+    ],
+    "share": 5.7
+   },
+   "zyada": {
+    "poly": [
+     [
+      58.0,
+      64.4
+     ],
+     [
+      56.9,
+      64.4
+     ],
+     [
+      56.1,
+      65.0
+     ],
+     [
+      54.8,
+      67.8
+     ],
+     [
+      54.7,
+      70.0
+     ],
+     [
+      54.1,
+      70.8
+     ],
+     [
+      51.2,
+      71.7
+     ],
+     [
+      43.9,
+      71.7
+     ],
+     [
+      43.6,
+      71.9
+     ],
+     [
+      43.6,
+      72.8
+     ],
+     [
+      42.5,
+      74.4
+     ],
+     [
+      43.3,
+      75.3
+     ],
+     [
+      43.9,
+      75.0
+     ],
+     [
+      44.8,
+      76.9
+     ],
+     [
+      46.4,
+      77.8
+     ],
+     [
+      47.5,
+      76.7
+     ],
+     [
+      49.5,
+      75.8
+     ],
+     [
+      52.3,
+      76.1
+     ],
+     [
+      53.8,
+      76.9
+     ],
+     [
+      54.7,
+      76.7
+     ],
+     [
+      55.2,
+      76.1
+     ],
+     [
+      54.8,
+      75.6
+     ],
+     [
+      54.8,
+      74.7
+     ],
+     [
+      57.7,
+      71.1
+     ],
+     [
+      58.1,
+      68.9
+     ],
+     [
+      58.1,
+      68.1
+     ],
+     [
+      57.8,
+      67.5
+     ]
+    ],
+    "box": [
+     42.5,
+     64.4,
+     58.1,
+     77.8
+    ],
+    "share": 0.8
+   },
+   "Balti ka paani": {
+    "poly": [
+     [
+      72.0,
+      25.0
+     ],
+     [
+      69.8,
+      62.8
+     ],
+     [
+      66.7,
+      93.9
+     ],
+     [
+      54.2,
+      95.8
+     ],
+     [
+      32.7,
+      93.9
+     ],
+     [
+      28.9,
+      53.3
+     ],
+     [
+      27.7,
+      24.7
+     ],
+     [
+      56.6,
+      23.1
+     ]
+    ],
+    "box": [
+     27.7,
+     23.1,
+     72.0,
+     95.8
+    ],
+    "share": 18.3
+   },
+   "paani": {
+    "poly": [
+     [
+      72.0,
+      25.0
+     ],
+     [
+      69.8,
+      63.3
+     ],
+     [
+      66.7,
+      93.9
+     ],
+     [
+      54.8,
+      95.8
+     ],
+     [
+      32.5,
+      93.9
+     ],
+     [
+      28.4,
+      46.9
+     ],
+     [
+      27.7,
+      24.7
+     ],
+     [
+      56.6,
+      23.1
+     ]
+    ],
+    "box": [
+     27.7,
+     23.1,
+     72.0,
+     95.8
+    ],
+    "share": 18.4
+   },
+   "Stroma": {
+    "poly": [
+     [
+      71.9,
+      24.4
+     ],
+     [
+      70.9,
+      49.4
+     ],
+     [
+      66.9,
+      93.9
+     ],
+     [
+      48.4,
+      96.1
+     ],
+     [
+      34.5,
+      94.7
+     ],
+     [
+      32.2,
+      92.8
+     ],
+     [
+      28.4,
+      48.1
+     ],
+     [
+      27.5,
+      24.7
+     ],
+     [
+      41.6,
+      23.1
+     ]
+    ],
+    "box": [
+     27.5,
+     23.1,
+     71.9,
+     96.1
+    ],
+    "share": 18.2
+   },
+   "kam": {
+    "poly": [
+     [
+      71.9,
+      24.4
+     ],
+     [
+      70.8,
+      51.1
+     ],
+     [
+      66.9,
+      93.9
+     ],
+     [
+      44.1,
+      95.8
+     ],
+     [
+      32.3,
+      93.6
+     ],
+     [
+      28.3,
+      45.0
+     ],
+     [
+      27.7,
+      24.4
+     ],
+     [
+      41.6,
+      23.1
+     ]
+    ],
+    "box": [
+     27.7,
+     23.1,
+     71.9,
+     95.8
+    ],
+    "share": 17.8
+   },
+   "kam wali taraf": {
+    "poly": [
+     [
+      72.0,
+      25.0
+     ],
+     [
+      69.8,
+      63.3
+     ],
+     [
+      66.7,
+      93.9
+     ],
+     [
+      54.8,
+      95.8
+     ],
+     [
+      32.5,
+      93.9
+     ],
+     [
+      28.4,
+      46.9
+     ],
+     [
+      27.7,
+      24.7
+     ],
+     [
+      56.6,
+      23.1
+     ]
+    ],
+    "box": [
+     27.7,
+     23.1,
+     72.0,
+     95.8
+    ],
+    "share": 18.4
+   }
+  },
+  "areas_v": 3
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/balti-gubbara.jpg"
+}

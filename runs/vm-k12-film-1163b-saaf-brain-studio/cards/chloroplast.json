@@ -1,0 +1,551 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "57cba01a679d119c405e071cbeb8ce1f1d691163",
+ "picture": "chloroplast",
+ "world": "Chloroplast",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology cutaway illustration of one chloroplast from a leaf cell, as in a scientific illustration in a university biology textbook: matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces), gentle natural light with soft shadows and a little depth, a calm plain very light background. The chloroplast is lens-shaped and lies across the picture (x 5 to 90, y 12 to 76), seen from a three-quarter angle slightly above, its smooth pale-green double envelope (two thin membranes, both visible at the cut edge) cut open along the top so the inside shows. Inside, a thick pale ivory stroma; standing in it in the upper and middle part (y 24 to 54), several stacks (grana) of thin, flat, closed discs whose walls are deep teal-green membranes, at x 18 to 30, x 34 to 46 and x 50 to 60, joined by thin flat lamellae. At the near cut edge on the right (x 64 to 86, y 50 to 66), one single thylakoid disc of the nearest stack is drawn larger and slightly apart from it, still inside the stroma, cut through its middle so its shape is clear: a flat closed sac, two deep teal-green membranes joined at rounded sealed edges, with a thin warm golden hollow between them, ivory stroma all round it. Places that must stay clear, apart and fully in view: the envelope at the chloroplast's left end at x 13 y 32; open ivory stroma at x 40 y 62, with nothing in front of it from x 32 to 50, y 56 to 68; the upper membrane of the front disc at x 74 y 52. Everything important above y 80. No loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.081
+    },
+    {
+     "at": [
+      18.8,
+      8.3
+     ],
+     "box": [
+      1.6,
+      2.8,
+      35.9,
+      13.9
+     ],
+     "busy": 0.422
+    },
+    {
+     "at": [
+      39.1,
+      72.2
+     ],
+     "box": [
+      21.9,
+      66.7,
+      56.2,
+      77.8
+     ],
+     "busy": 0.465
+    },
+    {
+     "at": [
+      81.2,
+      25.0
+     ],
+     "box": [
+      64.1,
+      19.4,
+      98.4,
+      30.6
+     ],
+     "busy": 0.562
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      85.9,
+      20.8
+     ],
+     "box": [
+      78.1,
+      16.7,
+      93.8,
+      25.0
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      10.9,
+      12.5
+     ],
+     "box": [
+      3.1,
+      8.3,
+      18.8,
+      16.7
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      68.8,
+      9.7
+     ],
+     "box": [
+      60.9,
+      5.6,
+      76.6,
+      13.9
+     ],
+     "busy": 0.028
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      89.8,
+      23.6
+     ],
+     "box": [
+      85.9,
+      19.4,
+      93.8,
+      27.8
+     ],
+     "busy": 0.014
+    },
+    {
+     "at": [
+      89.8,
+      9.7
+     ],
+     "box": [
+      85.9,
+      5.6,
+      93.8,
+      13.9
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      64.8,
+      9.7
+     ],
+     "box": [
+      60.9,
+      5.6,
+      68.8,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      14.8,
+      9.7
+     ],
+     "box": [
+      10.9,
+      5.6,
+      18.8,
+      13.9
+     ],
+     "busy": 0.022
+    }
+   ]
+  },
+  "at": {
+   "Chloroplast": [
+    30,
+    16
+   ],
+   "Stroma": [
+    38,
+    70
+   ],
+   "Thylakoid membrane": [
+    76,
+    55
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Chloroplast": {
+    "poly": [
+     [
+      2.0,
+      50.3
+     ],
+     [
+      5.2,
+      66.4
+     ],
+     [
+      13.6,
+      78.6
+     ],
+     [
+      39.2,
+      92.2
+     ],
+     [
+      69.7,
+      90.0
+     ],
+     [
+      24.7,
+      87.2
+     ],
+     [
+      7.0,
+      68.9
+     ],
+     [
+      3.8,
+      48.3
+     ],
+     [
+      11.2,
+      66.9
+     ],
+     [
+      35.3,
+      80.6
+     ],
+     [
+      66.1,
+      83.9
+     ],
+     [
+      89.8,
+      76.1
+     ],
+     [
+      71.6,
+      89.4
+     ],
+     [
+      90.2,
+      80.3
+     ],
+     [
+      97.7,
+      69.4
+     ],
+     [
+      70.2,
+      76.9
+     ],
+     [
+      57.0,
+      68.3
+     ],
+     [
+      58.4,
+      76.4
+     ],
+     [
+      55.0,
+      82.5
+     ],
+     [
+      24.1,
+      74.4
+     ],
+     [
+      9.5,
+      62.2
+     ],
+     [
+      9.8,
+      42.2
+     ],
+     [
+      19.2,
+      26.9
+     ],
+     [
+      41.9,
+      16.4
+     ],
+     [
+      66.9,
+      24.4
+     ],
+     [
+      48.6,
+      12.8
+     ],
+     [
+      21.4,
+      17.8
+     ],
+     [
+      8.1,
+      33.1
+     ]
+    ],
+    "box": [
+     2.0,
+     12.8,
+     97.7,
+     92.2
+    ],
+    "share": 8.4
+   },
+   "Stroma": {
+    "poly": [
+     [
+      98.0,
+      67.5
+     ],
+     [
+      95.5,
+      56.1
+     ],
+     [
+      88.4,
+      43.3
+     ],
+     [
+      95.8,
+      57.2
+     ],
+     [
+      95.2,
+      69.7
+     ],
+     [
+      84.2,
+      76.9
+     ],
+     [
+      68.4,
+      79.2
+     ],
+     [
+      66.2,
+      74.4
+     ],
+     [
+      59.5,
+      74.2
+     ],
+     [
+      56.7,
+      67.2
+     ],
+     [
+      59.5,
+      58.3
+     ],
+     [
+      48.0,
+      59.4
+     ],
+     [
+      42.7,
+      63.3
+     ],
+     [
+      36.4,
+      60.6
+     ],
+     [
+      31.2,
+      66.4
+     ],
+     [
+      19.1,
+      70.3
+     ],
+     [
+      12.0,
+      65.0
+     ],
+     [
+      35.5,
+      80.3
+     ],
+     [
+      57.7,
+      82.8
+     ],
+     [
+      78.8,
+      79.7
+     ],
+     [
+      95.8,
+      72.2
+     ],
+     [
+      93.9,
+      77.2
+     ],
+     [
+      84.8,
+      83.6
+     ],
+     [
+      95.2,
+      76.1
+     ]
+    ],
+    "box": [
+     12.0,
+     43.3,
+     98.0,
+     83.6
+    ],
+    "share": 8.0
+   },
+   "Thylakoid membrane": {
+    "poly": [
+     [
+      57.0,
+      66.4
+     ],
+     [
+      58.1,
+      64.2
+     ],
+     [
+      61.1,
+      62.5
+     ],
+     [
+      67.5,
+      63.6
+     ],
+     [
+      84.7,
+      63.9
+     ],
+     [
+      89.2,
+      63.1
+     ],
+     [
+      93.1,
+      64.4
+     ],
+     [
+      93.6,
+      66.9
+     ],
+     [
+      92.0,
+      69.2
+     ],
+     [
+      92.7,
+      69.2
+     ],
+     [
+      93.9,
+      67.5
+     ],
+     [
+      94.1,
+      64.7
+     ],
+     [
+      93.0,
+      60.3
+     ],
+     [
+      87.0,
+      54.4
+     ],
+     [
+      81.4,
+      52.8
+     ],
+     [
+      76.1,
+      53.6
+     ],
+     [
+      72.5,
+      52.8
+     ],
+     [
+      68.9,
+      54.2
+     ],
+     [
+      68.3,
+      56.1
+     ],
+     [
+      67.2,
+      56.9
+     ],
+     [
+      65.3,
+      55.8
+     ],
+     [
+      64.4,
+      56.7
+     ],
+     [
+      66.2,
+      59.2
+     ],
+     [
+      65.9,
+      61.4
+     ],
+     [
+      60.5,
+      61.4
+     ],
+     [
+      58.3,
+      62.8
+     ]
+    ],
+    "box": [
+     57.0,
+     52.8,
+     94.1,
+     69.2
+    ],
+    "share": 2.1
+   }
+  },
+  "areas_v": 3
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/chloroplast.jpg"
+}

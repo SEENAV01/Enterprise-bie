@@ -1,0 +1,438 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "70bfd7b98f24adbf74cad84d3edb02312b3b0f93",
+ "picture": "baandh",
+ "world": "Baandh",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum science model cut in half, on a plain soft light-grey background, even soft light, everything sharp. A tall grey concrete dam wall stands upright in the middle of the picture (x 45 to 55), from the ground at y 80 up to its top at y 18. On the left of the wall a deep blue lake: its flat water surface at y 38, the cut face of the water showing its full depth down to the brown earth at y 80, and a band of empty clear air above the surface up to the top of the wall (y 18 to 37), so a rise of the water level is easy to see. On the right of the wall a shallow river, its flat water surface low at y 70. At the base of the wall on the lake side a small steel gate (x 42, y 74), half open, leads into a wide steel pipe that runs through the base of the wall to a turbine with a clearly visible runner wheel, face-on, its axle toward the viewer, in a small open powerhouse on the right (wheel centre x 64, y 72); the pipe's mouth opens onto the wheel. A thin wire runs from the powerhouse to a small light bulb on a post at x 90 y 52. On the river bank further right a small electric pump with a small round dial meter on it (x 82, y 64), and a thin pipe that climbs from the pump straight up to y 14, runs left above the top of the wall and bends down into the lake, ending just above the water at x 40 y 34. The ground in cut section is brown earth. Places that must stay clear, apart and fully in view: the lake's deep blue water at x 22 y 58; the dam wall's face at x 50 y 46. Everything important above y 82. No people. Nothing in front of the two water surfaces. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      18.8,
+      66.7
+     ],
+     "box": [
+      1.6,
+      61.1,
+      35.9,
+      72.2
+     ],
+     "busy": 0.089
+    },
+    {
+     "at": [
+      20.3,
+      52.8
+     ],
+     "box": [
+      3.1,
+      47.2,
+      37.5,
+      58.3
+     ],
+     "busy": 0.108
+    },
+    {
+     "at": [
+      60.9,
+      38.9
+     ],
+     "box": [
+      43.8,
+      33.3,
+      78.1,
+      44.4
+     ],
+     "busy": 0.233
+    },
+    {
+     "at": [
+      60.9,
+      19.4
+     ],
+     "box": [
+      43.8,
+      13.9,
+      78.1,
+      25.0
+     ],
+     "busy": 0.237
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      20.3,
+      20.8
+     ],
+     "box": [
+      12.5,
+      16.7,
+      28.1,
+      25.0
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      65.6,
+      18.1
+     ],
+     "box": [
+      57.8,
+      13.9,
+      73.4,
+      22.2
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      20.3,
+      12.5
+     ],
+     "box": [
+      12.5,
+      8.3,
+      28.1,
+      16.7
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      68.8,
+      40.3
+     ],
+     "box": [
+      60.9,
+      36.1,
+      76.6,
+      44.4
+     ],
+     "busy": 0.022
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      18.0,
+      26.4
+     ],
+     "box": [
+      14.1,
+      22.2,
+      21.9,
+      30.6
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      60.2,
+      18.1
+     ],
+     "box": [
+      56.2,
+      13.9,
+      64.1,
+      22.2
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      72.7,
+      18.1
+     ],
+     "box": [
+      68.8,
+      13.9,
+      76.6,
+      22.2
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      68.0,
+      45.8
+     ],
+     "box": [
+      64.1,
+      41.7,
+      71.9,
+      50.0
+     ],
+     "busy": 0.021
+    }
+   ]
+  },
+  "at": {
+   "Baandh ka paani": [
+    20,
+    40
+   ],
+   "Baandh ki deewaar": [
+    46,
+    40
+   ]
+  },
+  "flow": {
+   "what": "water",
+   "points": [
+    [
+     34,
+     80
+    ],
+    [
+     41,
+     80
+    ],
+    [
+     50,
+     79
+    ],
+    [
+     58,
+     77
+    ],
+    [
+     64,
+     72
+    ]
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Baandh ka paani": {
+    "poly": [
+     [
+      40.3,
+      38.6
+     ],
+     [
+      33.9,
+      38.6
+     ],
+     [
+      32.0,
+      40.0
+     ],
+     [
+      30.0,
+      40.0
+     ],
+     [
+      28.3,
+      38.6
+     ],
+     [
+      0.0,
+      38.9
+     ],
+     [
+      0.0,
+      40.3
+     ],
+     [
+      11.7,
+      40.0
+     ],
+     [
+      12.5,
+      41.1
+     ],
+     [
+      13.1,
+      40.3
+     ],
+     [
+      22.5,
+      40.6
+     ],
+     [
+      23.6,
+      39.7
+     ],
+     [
+      24.8,
+      41.1
+     ],
+     [
+      29.7,
+      40.0
+     ],
+     [
+      31.2,
+      41.4
+     ],
+     [
+      32.2,
+      40.0
+     ],
+     [
+      40.3,
+      39.4
+     ]
+    ],
+    "box": [
+     0.0,
+     38.6,
+     40.3,
+     41.4
+    ],
+    "share": 0.6
+   },
+   "Baandh ki deewaar": {
+    "poly": [
+     [
+      80.3,
+      10.3
+     ],
+     [
+      32.5,
+      8.9
+     ],
+     [
+      79.2,
+      11.4
+     ],
+     [
+      79.4,
+      63.1
+     ],
+     [
+      73.4,
+      64.4
+     ],
+     [
+      73.4,
+      58.9
+     ],
+     [
+      55.0,
+      58.3
+     ],
+     [
+      48.3,
+      14.2
+     ],
+     [
+      40.6,
+      13.9
+     ],
+     [
+      41.7,
+      75.0
+     ],
+     [
+      56.1,
+      76.4
+     ],
+     [
+      56.7,
+      59.7
+     ],
+     [
+      72.3,
+      60.6
+     ],
+     [
+      71.7,
+      85.8
+     ],
+     [
+      49.8,
+      83.1
+     ],
+     [
+      46.9,
+      88.6
+     ],
+     [
+      73.3,
+      88.6
+     ],
+     [
+      73.0,
+      81.4
+     ],
+     [
+      79.5,
+      76.9
+     ],
+     [
+      79.1,
+      72.5
+     ],
+     [
+      78.3,
+      80.0
+     ],
+     [
+      73.4,
+      80.3
+     ],
+     [
+      73.1,
+      66.4
+     ],
+     [
+      78.8,
+      65.0
+     ],
+     [
+      80.8,
+      70.8
+     ],
+     [
+      83.0,
+      56.1
+     ],
+     [
+      89.1,
+      56.4
+     ],
+     [
+      89.7,
+      74.2
+     ],
+     [
+      90.0,
+      51.9
+     ],
+     [
+      80.6,
+      57.5
+     ]
+    ],
+    "box": [
+     32.5,
+     8.9,
+     90.0,
+     88.6
+    ],
+    "share": 9.8
+   }
+  },
+  "areas_v": 3
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/baandh.jpg"
+}
