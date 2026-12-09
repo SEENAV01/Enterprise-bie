@@ -4587,3 +4587,10 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** 11.6.3b L32: H → H⁺ + e⁻ (before: names only); code film checks 0 → 0, chhaya exam 40/42 → 40/42.
 - **Lesson kept:** a name is taught with the thing's origin when the origin is what makes the names mean the same; the
   kit is where BIE keeps such origins, so every heading gets them.
+
+## Entry · five products in one meeting (9 December 2026)
+
+- **Taught:** demo v2's L31 could not show 2 H₂O → 4 H⁺ + O₂ as one meeting: BIE's form check stopped at three products.
+- **Changed in BIE:** `studio_film` form check: up to five products of at most three kinds (and up to nine points).
+- **Measured:** the meeting of L31 passes the check whole; six products are still refused.
+- **Lesson kept:** a limit set for clarity should count kinds of things, not copies of one thing.

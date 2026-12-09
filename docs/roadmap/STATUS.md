@@ -248,6 +248,11 @@ first shows that birth where the line's thing is (a hydrogen atom's electron goe
 off it; a thing whose birth the kit does not know only gets its names. 11.6.3b's L32 now shows H → H⁺ + e⁻; the code
 film's checks stay at 0 problems and its chhaya exam at 40 of 42. Tests: `ANamedThingIsBorn` (3).
 
+**Five products in one meeting IMPLEMENTED (branch `paanch-utpad`).** Claude's demo v2 of 11.6.3b, L31 ("do paani ke molecule
+tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain"): BIE's form check allowed a meeting at most three products, so
+two waters could not give four H⁺ and one O₂ at once and the fourth H⁺ came on its own. A meeting may now have up to five
+products of at most three kinds. Test `FiveProducts`.
+
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 
 Job cf4 showed that an AI film maker given the chhaya still spends its 28.7-minute plan step writing the film form

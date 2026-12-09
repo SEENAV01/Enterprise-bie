@@ -2297,6 +2297,22 @@ class FilmSaysTheScript(unittest.TestCase):
         self.assertEqual(studio_script._cut([]), [])
 
 
+class FiveProducts(unittest.TestCase):
+    def test_two_waters_give_four_h_plus_and_an_oxygen_in_one_meeting(self):
+        made = film()
+        s = made["shots"][0]["sentences"][0]
+        s["reacts"] = [{"inputs": [{"what": "H2O", "from": [40, 70], "came": "", "road": []},
+                                   {"what": "H2O", "from": [58, 72], "came": "", "road": []}], "at": [49, 64],
+                        "outputs": [{"what": "H+", "to": [28, 82]}, {"what": "H+", "to": [38, 88]}, {"what": "H+", "to": [62, 88]},
+                                    {"what": "H+", "to": [72, 82]}, {"what": "O2", "to": [66, 66]}],
+                        "label": "", "ms": 4000, "loop": False, "leave": 2, "size": 0}]
+        found = " | ".join(studio_film.problems(made, QUESTION))
+        self.assertNotIn("1 to 3 inputs", found)
+        self.assertNotIn("in 0..100", found)
+        s["reacts"][0]["outputs"].append({"what": "e-", "to": [50, 40]})              # six: too many
+        self.assertIn("1 to 5 outputs", " | ".join(studio_film.problems(made, QUESTION)))
+
+
 class FilmRulesOf29November(unittest.TestCase):
     """Navin's film rules of 29 November 2026 (docs/roadmap/NIYAM.md), decided on Claude's demos on BIE's own shot 11.6.3
     b-s3: F1 (a strong light on the part the voice names, the camera only turning slightly; "paas hai halka zoom aur
