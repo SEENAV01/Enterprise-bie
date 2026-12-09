@@ -241,6 +241,12 @@ Tried on Claude's demo v2: 265.6 s, 40 lines, no watch problems; on the upright 
 line acts on at least 3.4 % x 1.7 of the width (about 45', bar 40'), the words about 52' and the labels 25-28'. Tests:
 `ThePhoneHeldUpright` (3). Next: BIE's own 11.6.3b again (job k10) with both MP4s, measured.
 
+**The screen work stops here (Navin, 15:52).** "Apna dhyan ab screen wali problem se hatakar wapas hmare maksad par le aao
+... learner experience achha nhi aa rha ... iske chakkar mein baaki cheejo par to tumne focus hi chhod diya". Kept: the size
+floor and stage-sized labels (#349) and `tall.html` beside each film (#350). The 9:16 recording is now made only when a job
+asks for it (`tall: true` with `mp4: true`), so no film pays for it by default; the tall page's measure (#354) is closed
+unmerged. Focus goes back to what the learner sees in a heading's film.
+
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 
 Job cf4 showed that an AI film maker given the chhaya still spends its 28.7-minute plan step writing the film form
