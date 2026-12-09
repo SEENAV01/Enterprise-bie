@@ -272,5 +272,36 @@ class TheEyesFindAreas(unittest.TestCase):
         self.assertEqual(old["naksha"]["areas"]["Intermembrane space"]["share"], 9)   # the shelf's card is not changed
 
 
+class TheOutlineIsClean(unittest.TestCase):
+    """Claude's demo v2 of 11.6.3b (9 December 2026): the balloon's outline came out jagged and long outlines were cut."""
+
+    def test_a_round_field_with_a_shine_and_a_shaded_bay_is_drawn_round(self):
+        import cv2
+        import numpy as np
+        from bie.brain import aankh
+        rgb = np.full((360, 640, 3), 200, np.uint8)
+        cv2.circle(rgb, (320, 180), 90, (230, 190, 60), -1)                    # a golden balloon on grey
+        cv2.circle(rgb, (290, 150), 18, (255, 250, 235), -1)                   # its shine
+        cv2.ellipse(rgb, (320, 268), (34, 22), 0, 0, 360, (150, 110, 30), -1)  # a shaded bay open at its foot
+        got = aankh.areas(rgb, {"Gubbara": [50, 40]})["Gubbara"]
+        xs, ys = [q[0] for q in got["poly"]], [q[1] for q in got["poly"]]
+        self.assertLessEqual(len(got["poly"]), aankh.AREA_POINTS)
+        self.assertGreater(max(ys), 72)                       # its foot is drawn across the bay, not up into it
+        self.assertTrue(cv2.isContourConvex(np.array([[[q[0] * 10, q[1] * 10]] for q in got["poly"]], np.int32)))
+        self.assertAlmostEqual((min(xs) + max(xs)) / 2, 50, delta=2)
+
+    def test_a_long_wavy_band_keeps_its_whole_outline(self):
+        import cv2
+        import numpy as np
+        from bie.brain import aankh
+        rgb = np.full((360, 640, 3), 230, np.uint8)
+        pts = np.array([[x, 180 + int(30 * np.sin(x / 4))] for x in range(5, 635)], np.int32)
+        cv2.polylines(rgb, [pts], False, (40, 110, 110), 14)                   # a wavy membrane across the picture
+        got = aankh.areas(rgb, {"Membrane": [pts[300][0] / 6.4, pts[300][1] / 3.6]})["Membrane"]
+        self.assertLessEqual(len(got["poly"]), aankh.AREA_POINTS)
+        self.assertLess(got["box"][0], 5)
+        self.assertGreater(got["box"][2], 95)                 # from one edge to the other: nothing cut off
+
+
 if __name__ == "__main__":
     unittest.main()

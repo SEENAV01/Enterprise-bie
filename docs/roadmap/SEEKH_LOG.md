@@ -4577,3 +4577,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   words ~52', labels 25-28' on the upright phone (from the sizes; the tall page's own measure is next).
 - **Lesson kept:** a close-up and its context are two views at once, not one camera: the child sees where (above) and
   what (below) together, and the film is made once.
+
+## Entry · eyes v3: clean outlines (9 December 2026)
+
+- **Taught:** building Claude's demo v2, the eyes' outline of a shiny round balloon was jagged and the water's spiky, so a
+  light on them looked broken; Claude had to draw a ring by hand.
+- **Changed in BIE:** `aankh._outline` (holes filled, narrow bays closed, a nearly round field drawn as its hull, a long
+  outline simplified, never cut); `AREAS_V` 3.
+- **Measured:** demo v2's balloon, water and chloroplast areas smooth (pictures compared before and after); membranes and
+  folds unchanged in shape; the eyes, code form, studio and exam suites pass.
+- **Lesson kept:** an outline is for a light the child sees: judge it drawn on the picture, not by its point count.
