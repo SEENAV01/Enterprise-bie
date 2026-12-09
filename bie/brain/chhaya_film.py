@@ -2676,7 +2676,10 @@ class Writer:
             return
         curve = graph_data.find(dek, text)
         if not curve:
-            self.gaps.append(f"line {row.get('n')}: a graph is asked for but no curve in graph_data fits")
+            # a slope drawn on a picture is shape "graph" too (the golden 11.6.3a, L44: "dhalaan ki lakeer"), drawn by the
+            # sketch rules; only a dekhna that names a graph or a curve and gets none is a gap
+            if graph_data.GRAPH_WORDS.search(dek):
+                self.gaps.append(f"line {row.get('n')}: a graph is asked for but no curve in graph_data fits")
             return
         if getattr(self, "graph_shot", None) == self.shot_id:
             return                                   # the shot's graph is up already; it stays till the shot ends
