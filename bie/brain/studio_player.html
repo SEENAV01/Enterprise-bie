@@ -7,7 +7,7 @@
 .film{max-width:1100px;margin:0 auto;padding:10px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 4px;font-size:.8rem;letter-spacing:.06em}
 .top .mark{color:var(--gold);font-weight:700}.top .sc{color:#a9bcc0;text-align:right}
-.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#081014}
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#081014;container-type:inline-size}
 .world{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform,opacity}
 .world img{width:100%;height:100%;object-fit:cover;display:block}
 .world img.stepimg{position:absolute;inset:0;opacity:0;transition:opacity .5s}
@@ -24,20 +24,20 @@
 .wsvg,.ssvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .labels{position:absolute;inset:0;pointer-events:none}
 .spot{position:absolute;inset:0;pointer-events:none;opacity:0}
-.pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.72rem,1.6vw,1.12rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
+.pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.72rem,1.6cqw,2.4rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
 .pin.new{background:var(--gold);color:#17140a;border-color:var(--gold)}
 /* G2 (Navin, 29 November 2026): after its line a structure's name stays as small white letters right on the structure, in
    its short form, with no box, line or ring ("khali gola rakhne ka bhi koi fayda nahi") */
-.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.66rem,1.4vw,1rem);
+.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.66rem,1.5cqw,2.2rem);
   text-shadow:0 0 3px rgba(5,14,18,.95),0 0 7px rgba(5,14,18,.85),0 0 12px rgba(5,14,18,.6);animation:none}
 .lead.oldl,.dot.oldd{opacity:0!important}
 /* a word card (Navin, 1 December 2026: words stuck on empty places stayed on the picture): no ring or line, near the
    top, gone with its line */
-.pin.word{background:rgba(10,22,26,.88);border:1px solid var(--gold);color:#ffe7ad;font-size:clamp(.74rem,1.6vw,1.1rem);padding:4px 13px;border-radius:8px}
-.pin.math{font-size:clamp(.8rem,2.2vw,1.35rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
+.pin.word{background:rgba(10,22,26,.88);border:1px solid var(--gold);color:#ffe7ad;font-size:clamp(.74rem,1.6cqw,2.4rem);padding:4px 13px;border-radius:8px}
+.pin.math{font-size:clamp(.8rem,2.2cqw,3rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
 .dot{fill:none;stroke:var(--gold);stroke-width:.35}.lead{stroke:rgba(255,248,225,.9);stroke-width:.18}
 .ar{fill:none;stroke:var(--gold);stroke-width:.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s ease-out forwards}
-.flab{position:absolute;transform:translate(-50%,-130%);background:rgba(8,26,33,.9);border-radius:6px;padding:2px 8px;font-size:clamp(.6rem,1.1vw,.82rem);animation:inn .5s .8s both}
+.flab{position:absolute;transform:translate(-50%,-130%);background:rgba(8,26,33,.9);border-radius:6px;padding:2px 8px;font-size:clamp(.6rem,1.5cqw,2rem);animation:inn .5s .8s both}
 .fx{position:absolute;inset:0;pointer-events:none}
 /* F1 (Navin, 22 November 2026): a process is built step by step on one picture; the new step glows, earlier steps stay quiet */
 .ar.old{stroke:rgba(232,194,106,.5);stroke-width:.45;animation:none;stroke-dashoffset:0}.ah.old{opacity:.5}.flab.old{opacity:.55}
@@ -105,12 +105,12 @@
 .qmark{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3.4vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(232,185,72,.95);color:#17140a;font-weight:900;font-size:clamp(.8rem,1.9vw,1.3rem);animation:qpulse 1.3s ease-out infinite,inn .4s both;pointer-events:none}
 @keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(232,185,72,.75)}70%{box-shadow:0 0 0 14px rgba(232,185,72,0)}100%{box-shadow:0 0 0 0 rgba(232,185,72,0)}}
 /* the real time of a process shown slower or faster than it is (N8, 29 November 2026): a small corner mark */
-.when{position:absolute;right:1.6%;top:3%;padding:.3em .75em;border-radius:8px;background:rgba(8,26,33,.78);color:#ffe2a8;font-size:clamp(.56rem,1.05vw,.8rem);font-weight:600;opacity:0;transition:opacity .45s;pointer-events:none;max-width:40%}
+.when{position:absolute;right:1.6%;top:3%;padding:.3em .75em;border-radius:8px;background:rgba(8,26,33,.78);color:#ffe2a8;font-size:clamp(.56rem,1.3cqw,1.8rem);font-weight:600;opacity:0;transition:opacity .45s;pointer-events:none;max-width:40%}
 .when.on{opacity:1}
 /* N6: two things compared on one split picture; N5: the book's figure, drawn by BIE, in a panel (29 November 2026) */
 .world .split{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid rgba(255,236,190,.85);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
 .world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
-.tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,1.7vw,1.25rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
+.tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,1.9cqw,2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
 /* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
 .came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
@@ -132,7 +132,7 @@
 .fig.corner{top:auto;bottom:auto;right:auto;left:auto;width:21%;height:auto}.fig.corner .fs{aspect-ratio:16/10;flex:none}
 .fig.corner img{width:100%;height:100%;object-fit:cover;display:block}
 .fig.c-top-left{left:1.6%;top:6%}.fig.c-top-right{right:1.6%;top:6%}.fig.c-bottom-left{left:1.6%;bottom:16%}.fig.c-bottom-right{right:1.6%;bottom:16%}
-.pin.bubble{background:#fffdf6;color:#1d1a12;border:2px solid #1d1a12;border-radius:16px;font-size:clamp(.72rem,1.5vw,1.05rem);padding:6px 14px;font-weight:700;white-space:normal;max-width:34%}
+.pin.bubble{background:#fffdf6;color:#1d1a12;border:2px solid #1d1a12;border-radius:16px;font-size:clamp(.72rem,1.5cqw,2.3rem);padding:6px 14px;font-weight:700;white-space:normal;max-width:34%}
 canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
 .fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
@@ -417,7 +417,7 @@ function addStream(m,born,until){const path=spline(m.points||[]);
   actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
 function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
-    const g=pri(sprite(m.what,m.colour,wsvg),1);sized(g,m.size);g.style.opacity=0;items.push(g);}
+    const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
   // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
   if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});
@@ -450,7 +450,7 @@ const W=(x,y)=>[x,y*.5625];
 function place(g,x,y,sc,op){g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${sc.toFixed(3)})`);g.style.opacity=op.toFixed(3);}
 function addReact(r,born){const at=W(r.at[0],r.at[1]),ms=Math.max(1500,Math.min(9000,r.ms||4000));
   const ins=(r.inputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),from:W(x.from[0],x.from[1]),what:x.what}));
-  const outs=(r.outputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),to:W(x.to[0],x.to[1]),what:x.what}));[...ins,...outs].forEach(o=>{o.g.style.opacity=0;sized(o.g,r.size);});
+  const outs=(r.outputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),to:W(x.to[0],x.to[1]),what:x.what}));[...ins,...outs].forEach(o=>{o.g.style.opacity=0;floored(o.g,o.what,r.size);});
   // a product that a later meeting takes is the same thing: its resting copy goes as it flies in (Claude's fresh gold film
   // of 11.6.3a, line 27: the hydrogen stayed whole while its proton appeared beside it)
   for(const ac of actors)if(ac.kind==='react')for(const o of ac.outs)for(const x of ins)
@@ -1035,8 +1035,18 @@ const BIESound=(()=>{const S=(typeof F!=='undefined'&&F&&F.sound)||null,EV={pop:
     const at=e.at?Math.max(0,e.at-performance.now()):0;setTimeout(()=>{if(playing)play(k,lasting[k]||0,e.soft);},at);}
   function stop(){if(!ctx)return;try{musG.gain.setTargetAtTime(0,ctx.currentTime,.2);}catch(e){}cur='';}
   return {event,stop,up};})();
-function sized(g,k){if(!(k>0)||Math.abs(k-1)<.01)return g;const c=g.querySelector('g[transform*="scale("]');if(!c)return g;
-  const m=/scale\(([\d.]+)\)/.exec(c.getAttribute('transform')||'');c.setAttribute('transform','scale('+((m?+m[1]:1)*Math.min(2.5,k)).toFixed(3)+')');return g;}
+function sized(g,k,cap){if(!(k>0)||Math.abs(k-1)<.01)return g;const c=g.querySelector('g[transform*="scale("]');if(!c)return g;
+  const m=/scale\(([\d.]+)\)/.exec(c.getAttribute('transform')||'');c.setAttribute('transform','scale('+((m?+m[1]:1)*Math.min(cap||2.5,k)).toFixed(3)+')');return g;}
+// every screen (Navin, 9 December 2026: "bacha kaise bhi dekhe tv par ... phone par ... har hisab ke liye cheeje honi
+// chahiye"; demo v2: "paani ka tutna aur molecules chhote ho gaye"): a thing a line acts on (a molecule, an ion, an
+// electron) is at least FLOOR percent of the frame's width across its body at the camera's widest, 40' on a TV 3 m away
+// and on a laptop or a phone turned sideways; crowds and light, water and sparks keep their own size
+const FLOOR=3.4,NO_FLOOR=new Set(['light','water','drop','spark','pollen','cell']);
+function bodyW(what){const s=KIT.molecules[what];if(!s)return SPRITE_SCALE;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const q of s.parts){if(q[0]==='a'||q[0]==='r'){x0=Math.min(x0,q[2]-q[4]);x1=Math.max(x1,q[2]+q[4]);y0=Math.min(y0,q[3]-q[4]);y1=Math.max(y1,q[3]+q[4]);}}
+  return x1>x0?Math.max(x1-x0,y1-y0)*MOL_SCALE:SPRITE_SCALE;}
+function floored(g,what,k){const base=k>0?Math.min(2.5,k):1;if(NO_FLOOR.has(what))return sized(g,k);
+  const w=bodyW(what)*base;return w>=FLOOR?sized(g,k):sized(g,base*FLOOR/w,4);}
 function later(at,f){const my=token,ms=Math.max(0,(at||0)*1000);setTimeout(()=>{if(my===token)f(performance.now());},reduced?0:ms);}
 function wordsBox(){let b=$('stage').querySelector('.words');if(!b){b=el('div','words');$('stage').appendChild(b);}return b;}
 function wordEl(text){return [...wordsBox().children].find(e=>e.dataset.t===text&&!e.classList.contains('gone'));}

@@ -84,7 +84,21 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     const dx = ((+n.tx || 0) + (+n.jx || 0)) / 100 * W.width, dy = ((+n.ty || 0) + (+n.jy || 0)) / 100 * W.height;
     ps.push([P.id, n.op == null ? 1 : +n.op, R(r), [Math.round(r.left - dx), Math.round(r.top - dy), Math.round(r.width),
              Math.round(r.height)]]); });
-  return {words, movers, parts: ps, world: R(W)}; }"""
+  // every thing in view a line may act on, for its size on each screen: the move sprites and the reacting molecules
+  const things = [];
+  (typeof actors !== 'undefined' ? actors : []).forEach(a => {
+    const gs = a.kind === 'move' && a.items ? a.items : a.kind === 'react' ? [...(a.ins || []), ...(a.outs || [])].map(o => o.g) : [];
+    // the thing's own body: a molecule's atoms and rings, a sprite's solid ball; not its glow, its "+" or its name tag
+    gs.forEach(g => { if (!g || +(g.style.opacity || 0) < .5) return;
+      const core = [...g.querySelectorAll('circle[fill^="url(#e-"],polygon,circle[fill^="url(#g-"]:not([opacity])')]
+        .filter(e => !e.closest('.mtag')).map(e => e.getBoundingClientRect()).filter(r => r.width);
+      const r = core.length ? {left: Math.min(...core.map(c => c.left)), top: Math.min(...core.map(c => c.top)),
+                               right: Math.max(...core.map(c => c.right)), bottom: Math.max(...core.map(c => c.bottom))}
+                            : g.getBoundingClientRect();
+      const box = {left: r.left, top: r.top, width: r.right - r.left, height: r.bottom - r.top};
+      if (box.width && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight) things.push(R(box)); }); });
+  const st = document.getElementById('stage');
+  return {words, movers, parts: ps, things, world: R(W), stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
   return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost,
@@ -198,6 +212,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             [film_faults.place_on_movers(see.get("words") or [], see.get("movers") or [], see.get("parts") or [])
              for see in here], step_s)]
         line["copies"] = []
+        # how big the line looks on each screen a child may watch on (film_faults.SCREENS)
+        line["sizes"] = film_faults.screen_sizes(here, VIEW["width"])     # each step gives its frame's own width
     # a copy left behind: over the whole film, shot by shot (a part leaves on one line and was at home on the one before)
     track = [(im, see.get("world") or [0, 0, 0, 0], see.get("parts") or [], shot) for t, shot, _, im, see in kept]
     for pid, diff, index in film_faults.copies_left(track):
@@ -235,9 +251,23 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         for pid, diff in line["copies"]:
             problems.append(f"{where}: a copy of part {pid} is left at its place after it moved (change {diff})")
         problems += unseen_of.get(n, [])
+    # the smallest screen (a phone held upright) in one problem a kind; every screen's sizes stay in each line's "sizes"
+    for what, bar in (("thing", film_faults.THING_ARCMIN), ("word", film_faults.WORD_ARCMIN)):
+        small = [(line["n"], got) for line in lines for screen, w, got in film_faults.too_small(line["sizes"])
+                 if screen == "phone_upright" and w == what]
+        judged = sum(1 for line in lines if line["sizes"][f"{what}_px"] is not None)
+        if small:
+            problems.append(f"on a phone held upright the line's {what} is under {bar:.0f}' on {len(small)} of {judged} "
+                            f"lines: " + ", ".join(f"line {n} {got}'" for n, got in small))
     report = {"how": "film_look: the page's own clock, no playing, no recording", "seconds": round(film_t, 2),
               "lines": lines, "events": [dict(e, t=round(sec(e["t"]), 3)) for e in events if e.get("t", 0) >= t0],
               "problems": problems, "frames": len(list(frames.glob("*.jpg"))),
+              "screens": {name: {"lines": sum(1 for l in lines if l["sizes"]["thing_px"] is not None),
+                                 "thing_small": sum(1 for l in lines if (name, "thing") in
+                                                    {(s, w) for s, w, _ in film_faults.too_small(l["sizes"])}),
+                                 "word_small": sum(1 for l in lines if (name, "word") in
+                                                   {(s, w) for s, w, _ in film_faults.too_small(l["sizes"])})}
+                          for name in film_faults.SCREENS},
               "minutes": round((time.time() - started) / 60, 2)}
     (out / "look.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     if steps:
