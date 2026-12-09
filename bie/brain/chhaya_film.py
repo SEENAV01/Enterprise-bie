@@ -400,6 +400,62 @@ def spots_in(poly: list, k: int, near: list = None, reach: float = 14.0) -> list
     return chosen
 
 
+def span_at(poly: list, x: float, near: float = None) -> tuple:
+    """The top and bottom of the stretch of an outline that a vertical line at x crosses (percent): the stretch holding
+    or nearest ``near`` (a ring-like space is crossed twice), else the longest; () where it is not crossed."""
+    runs, start, last = [], None, None
+    for k in range(0, 401):
+        y = k / 4
+        if in_poly(poly, [x, y]):
+            start = y if start is None else start
+            last = y
+        elif start is not None:
+            runs.append((start, last))
+            start = None
+    if start is not None:
+        runs.append((start, last))
+    if not runs:
+        return ()
+    if near is None:
+        return max(runs, key=lambda r: r[1] - r[0])
+    return min(runs, key=lambda r: 0 if r[0] <= near <= r[1] else min(abs(near - r[0]), abs(near - r[1])))
+
+
+def thin_space(poly: list) -> bool:
+    """A space thin across (the band between two membranes): its outline's box is under 12 % on its short side, or the
+    space covers under a third of its box."""
+    if len(poly) < 3:
+        return False
+    xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+    bw, bh = max(xs) - min(xs), max(ys) - min(ys)
+    if min(bw, bh) < 12:
+        return True
+    inside = sum(in_poly(poly, [min(xs) + bw * i / 20, min(ys) + bh * j / 20]) for i in range(21) for j in range(21))
+    return inside < 0.33 * 441
+
+
+def roomy_spot(poly: list, half: float, avoid: list = (), near: list = None) -> list:
+    """Where a long word sits inside a space: the point where the space is thickest across, with the word's half width
+    inside the frame and away from the names already there (Claude's demo v2 against job k10, 9 December 2026, L10:
+    INTERMEMBRANE SPACE stood on the band's own name by the frame's edge)."""
+    pool = [q for q in spots_in(poly, 24, near=near, reach=80) if half + 2 <= q[0] <= 98 - half]
+    if not pool:
+        return []
+
+    def score(q):
+        sp = span_at(poly, q[0], q[1])
+        thick = min(sp[1] - sp[0], 6.0) if sp else 0.0      # a thin space: where it is thickest, up to a limit
+        mid = (sp[0] + sp[1]) / 2 if sp else q[1]
+        # the word lies along the space: a stretch as long as the word runs inside it (the side of a ring-like band
+        # that stands upright has room across, not along)
+        along = sum(in_poly(poly, [q[0] + half * (i / 4 - 1), mid]) for i in range(9)) / 9
+        clash = sum(abs(q[0] - a[0]) < half + 4 and abs(q[1] - a[1]) < 5 for a in avoid)
+        return 10 * along + thick - 6 * clash - 0.03 * (math.hypot(q[0] - near[0], q[1] - near[1]) if near else 0)
+    best = max(pool, key=score)
+    sp = span_at(poly, best[0], best[1])
+    return [best[0], round((sp[0] + sp[1]) / 2, 1)] if sp else best
+
+
 def into(poly: list, p: list) -> list:
     """A point moved into an outline: itself when inside, else the nearest point well inside it."""
     if len(poly) < 3 or in_poly(poly, p):
@@ -653,6 +709,8 @@ class Writer:
         kaam, kriya = self.kaam(row), str(row.get("kriya") or "")
         word = on_word(text, row.get("shabd") or "") or on_word(text, text.split(" ")[0])
         self.cur_world = world
+        self.line_spaces = []               # the spaces this line's words are set in (the camera's close-up, demo v2)
+        self.pending_arrows = []            # (word, thing, on): an analogy's "= name" pointing at its part, drawn when settled
         self.background(s, row, world, duniya)
         # what moves, joins or breaks: the line's kriya on its own word (E1, E4)
         if kriya in ("aana-jaana", "le jaana") or (kriya == "bharna-khaali" and str(row.get("raasta") or "").strip()):
@@ -754,8 +812,12 @@ class Writer:
         self.screen_words(s, row, world, text, word, kaam)
         self.word_life(s, row, world, word)
         self.words_on_things(s, row, world, text, word)
+        self.meanings(s, row, world, text, word, kaam)
         self.names_by(s, row, world, text, word)
         self.exam_mark(s, row, text, kaam)
+        self.exam_swap(s, row, world, text, word, kaam)
+        self.cannot_cross(s, row, world, text, word)
+        self.analogy_map(s, row, world, text, word, kaam)
         self.table(row)
         self.empty_road(s, row, world, word)
         self.shrink_away(s, row, world, text, word)
@@ -802,6 +864,7 @@ class Writer:
         gone_ids = {u.get("id") for u in s["unsketch"]}
         self.texts_here = {k: v for k, v in getattr(self, "texts_here", {}).items() if k[0] not in gone_ids}
         self.clear_words(s, world)
+        self.place_meanings(s, text, word)
         if getattr(self, "tick_by_word", ""):
             # the ✓ "by the paper" stands by the word that flew onto the paper, where it landed
             flown = [x["points"][0] for x in s["sketch"] if x["id"].startswith("likh") and x["kind"] == "text" and x.get("points")]
@@ -2153,6 +2216,8 @@ class Writer:
             if spot:
                 s["sketch"].append(sk(f"likh{row.get('n')}-{k}", "text", [[_clip(spot[0], 8, 92), _clip(spot[1], 6, BAND_TOP - 4)]],
                                       "gold", on_word(text, t) or "", t))
+                if thing:
+                    s["sketch"][-1]["_to"] = [round(thing[0][0], 1), round(thing[0][1], 1)]
                 if skin:
                     s["sketch"][-1]["_skin"] = skin      # it moves only along the skin's outside (job k8, L5)
                 return
@@ -2553,8 +2618,16 @@ class Writer:
             if not at or not (poly or (re.match(r"^(us par|uske upar)", where) and movers)):
                 continue
             sid = f"likh{n}-{re.sub(r'[^a-z]', '', t.lower())[:10]}"
-            spot = [_clip(at[0], 8, 92), _clip(at[1] - (0 if poly else 5), 6, BAND_TOP - 4)]
+            half = 0.65 * len(t) + 1.5                     # a long word stays whole inside the picture (job k10, L19)
+            spot = [_clip(at[0], max(8, half + 2), min(92, 98 - half)), _clip(at[1] - (0 if poly else 5), 6, BAND_TOP - 4)]
             taken = [x["points"][0] for x in s["sketch"] if x["kind"] == "text" and x.get("points") and x["id"].startswith(f"likh{n}-")]
+            if poly and not taken and len(t) > 10 and thin_space(poly):
+                # the big word names the space now: the small name of the same space goes, and the word sits where the
+                # space is roomiest (Claude's demo v2 against job k10, L10)
+                s["pins"] = [p for p in s["pins"] if norm(p.get("label")) != norm(t)]
+                names = [(p["x"], p["y"]) for p in list(self.shot_pins) + list(s["pins"]) if not p.get("card")
+                         and norm(p.get("label")) != norm(t)]
+                spot = roomy_spot(poly, 0.65 * len(t) + 1.5, names, near=centre(poly)) or spot
             if taken and poly:
                 # a second word for the same space stands beside the first, inside the space (INTER, then SPACE)
                 spots = [q for q in spots_in(poly, 6, near=spot, reach=30) if all(math.hypot(q[0] - a[0], q[1] - a[1]) > 9 for a in taken)]
@@ -2569,6 +2642,76 @@ class Writer:
             if shown:
                 s["words"].remove(shown)
                 self.on_screen = [w for w in self.on_screen if w != t]
+
+    YAANI = re.compile(r"(?i)\b([\w⁺-]{2,20})\s+(?:yaani|matlab|ka matlab)\s+([\w ]{2,24}?)\s*(?=,|\.|;|\baur\b|$)")
+
+    def meanings(self, s: dict, row: dict, world: dict, text: str, word: str, kaam: list) -> None:
+        """A word split into its parts gets each part's meaning by it ("Inter yaani beech, aur space yaani jagah":
+        "= beech" by INTER, "= jagah" by SPACE), and where the parts sit in a thin space the space is measured across
+        beside them (Claude's demo v2 of 11.6.3b, 9 December 2026, L11; job k10 wrote INTER and SPACE alone and the
+        camera left the band). The places are set once the words have settled (``place_meanings``)."""
+        self.pending_meanings = []
+        if "matlab" not in kaam:
+            return
+        n = row.get("n")
+        written = {str(x.get("text") or "").upper(): x for x in s["sketch"] if x["kind"] == "text" and x.get("points")}
+        for k, m in enumerate(self.YAANI.finditer(text)):
+            part, mean = m.group(1), m.group(2).strip()
+            x = written.get(part.upper())
+            if not x or mean.upper() in written or norm(mean) == norm(part):
+                continue
+            sid = f"matlab{n}-{k}"
+            s["sketch"].append(sk(sid, "text", [list(x["points"][0])], "gold", on_word(text, mean.split()[0]) or word,
+                                  "= " + mean))
+            self.fade_next.add(sid)
+            self.pending_meanings.append((s["sketch"][-1], x, x.get("_in")))
+
+    def place_meanings(self, s: dict, text: str, word: str) -> None:
+        """Each meaning stands just above its part where the part has settled (below would be under the subtitles near
+        the foot of the picture); a thin space the parts sit in is measured across beside them."""
+        for x, to, on in getattr(self, "pending_arrows", []):
+            px, py = x["points"][0]
+            half = 0.65 * len(str(x.get("text") or "")) + 1.5
+            dx, dy = to[0] - px, to[1] - py
+            a = [px, py + (2.8 if dy > 0 else -2.8)] if abs(dy) > 0.3 * abs(dx) else [px + (half if dx > 0 else -half), py]
+            d = math.hypot(to[0] - a[0], to[1] - a[1])
+            if d >= 5:
+                b = [to[0] - (to[0] - a[0]) * 2 / d, to[1] - (to[1] - a[1]) * 2 / d]
+                s["sketch"].append(sk(x["id"] + "a", "arrow", [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)],
+                                                               [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]], "gold", on, hand=True))
+        self.pending_arrows = []
+        spaces = []
+        self._placed_meanings = list(getattr(self, "pending_meanings", []))
+        busy = self.busy(getattr(self, "cur_world", {}) or {}, s) if self._placed_meanings else []
+        words_at = [tuple(x["points"][0]) for x in s["sketch"] if x["kind"] == "text" and x.get("points")]
+        for mean, part, inside in getattr(self, "pending_meanings", []):
+            px, py = part["points"][0]
+            half = 0.65 * len(str(mean.get("text") or "")) + 1.5
+            tries = [(px, py - 5.5), (px, py + 6), (px + half + 4, py), (px - half - 4, py)]
+            if py + 6 > BAND_TOP - 4:                      # by the foot of the picture: never under the subtitles
+                tries = [q for q in tries if q[1] <= BAND_TOP - 4]
+
+            def clash(q):
+                # a meaning keeps off what the picture is about (job cf5t, L23: "= chemical kaam" on CF₁'s head)
+                return sum(abs(q[0] - b[0]) < half + 1 and abs(q[1] - b[1]) < 7.5 for b in busy) + \
+                    sum(abs(q[0] - b[0]) < half + 2 and abs(q[1] - b[1]) < 3.5 for b in words_at if b != (px, py))
+            best = min(tries, key=lambda q: (clash(q), tries.index(q)))
+            mean["points"] = [[_clip(best[0], half + 2, 98 - half), _clip(best[1], 6, BAND_TOP - 4)]]
+            if inside:
+                spaces.append((inside, px))
+        self.pending_meanings = []
+        if not spaces or not thin_space(spaces[0][0]):
+            return
+        poly, xs = spaces[0][0], [px for _, px in spaces]
+        n = next((x["id"][6:].split("-")[0] for x in s["sketch"] if x["id"].startswith("matlab")), "")
+        ys_ = [part["points"][0][1] for _m, part, _i in getattr(self, "_placed_meanings", [])]
+        my = sum(ys_) / len(ys_) if ys_ else None
+        for mx in (max(xs) + 12, min(xs) - 12, max(xs) + 18, min(xs) - 18):
+            sp = span_at(poly, mx, my) if 6 <= mx <= 94 else ()
+            if sp and sp[1] - sp[0] <= 12:
+                s["sketch"].append(sk(f"naap{n}", "measure", [[round(mx, 1), sp[0]], [round(mx, 1), sp[1]]], "gold",
+                                      on_word(text, "beech") or word))
+                break
 
     def both_crowds(self, s: dict, row: dict, world: dict) -> None:
         """A comparison that says both sides hold a crowd ("dono mein membrane ke ek taraf H⁺ ki bheed") gets a milling
@@ -2651,6 +2794,7 @@ class Writer:
             for k, name in enumerate(names):
                 s["sketch"].append(sk(f"naam{n}-{k}", "text", [[x, _clip(y + 5 * k, 6, BAND_TOP - 4)]],
                                       "gold", on_word(text, name) or word, name))
+            self.joined_to(s, f"naam{n}j", names, x, y, 5, at, on_word(text, names[-1]) or word)
         else:
             pair = [w for w in s["words"] if w["do"] == "show"][:2]
             if len(pair) == 2:
@@ -2658,11 +2802,124 @@ class Writer:
                     s["words"].remove(w)
                 s["pins"] = [p for p in s["pins"] if not actor(p["label"])]       # the words name it now
                 self.on_screen = [w for w in self.on_screen if w not in (pair[0]["text"], pair[1]["text"])]
-                x, y = spot([pair[0]["text"], "=", pair[1]["text"]], at[0], at[1] - 5, 4.5)
+                words3 = [pair[0]["text"], "=", pair[1]["text"]]
+                half = max(4.0, 0.75 * max(len(q) for q in words3))
+                # "dono ek hi H⁺ par aakar baithein": the two words sit right over the one thing, not off to a side
+                # (Claude's demo v2 against job k10, L33: the stack stood at the picture's left edge)
+                x, y = _clip(at[0], 8 + half, 92 - half), _clip(at[1] - 16, 6, BAND_TOP - 4 - 9)
+                if any(x - half - 2 <= q[0] <= x + half + 2 and y - 4 <= q[1] <= y + 13 for q in avoid):
+                    x, y = spot(words3, at[0], at[1] - 5, 4.5)
                 s["sketch"] += [sk(f"same{n}-a", "text", [[x, y]], "gold", pair[0]["on"] or word, pair[0]["text"]),
                                 sk(f"same{n}-e", "text", [[x, y + 4.5]], "gold", pair[1]["on"] or word, "="),
                                 sk(f"same{n}-b", "text", [[x, y + 9]], "gold", pair[1]["on"] or word, pair[1]["text"])]
                 self.fade_next |= {f"same{n}-a", f"same{n}-e", f"same{n}-b"}
+                self.joined_to(s, f"same{n}j", words3, x, y, 4.5, at, pair[1]["on"] or word)
+                self.fade_next.add(f"same{n}j")
+
+    @staticmethod
+    def joined_to(s: dict, sid: str, words: list, x: float, y: float, step: float, at: list, on: str) -> None:
+        """A short hand arrow from a stack of names to the one thing they name, so the names are seen to be its own
+        (Claude's demo v2 of 11.6.3b, 9 December 2026, L32-L33: each name pointed at the one H⁺; job k10's names stood
+        in a list beside it)."""
+        if not at:
+            return
+        half = max(4.0, 0.75 * max(len(q) for q in words))
+        top, bottom = y - 2.5, y + step * (len(words) - 1) + 2.5
+        if top <= at[1] <= bottom:                         # beside it: from the stack's near side
+            a = [x - half - 1 if at[0] < x else x + half + 1, (top + bottom) / 2]
+        else:                                              # above or below it: from the stack's near end
+            a = [x, bottom + 0.5 if at[1] > bottom else top - 0.5]
+        d = math.hypot(at[0] - a[0], at[1] - a[1])
+        if d < 7:                                          # right by it already
+            return
+        b = [at[0] - (at[0] - a[0]) * 2.5 / d, at[1] - (at[1] - a[1]) * 2.5 / d]     # it stops short of the thing
+        s["sketch"].append(sk(sid, "arrow", [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
+                              "gold", on, hand=True))
+
+    SWAP = re.compile(r"(?i)\b(ulat[\w-]*|ult[aei]\w*|palat\w*|adla[\w-]*|badal\w*)\b")
+
+    def exam_swap(self, s: dict, row: dict, world: dict, text: str, word: str, kaam: list) -> None:
+        """An exam line that warns the two sides get swapped ("exam mein yahi baat ulat-palat kar poochhi jaati hai")
+        on a comparison of two spaces: two red hand arrows cross between the two spaces, the swap the exam makes (Claude's
+        demo v2 of 11.6.3b, 9 December 2026, L8; job k10 showed only the exam star)."""
+        if "exam" not in kaam or not self.SWAP.search(text):
+            return
+        spaces = []
+        for name, a in ((world or {}).get("areas") or {}).items():
+            poly = list((a or {}).get("poly") or [])
+            if self.INSIDE.search(str(name)) and not self.MEMBRANE.search(str(name)) and len(poly) >= 3 and \
+                    0.4 <= float((a or {}).get("share") or 0) <= 35:
+                spaces.append(into(poly, centre(poly)))
+        if len(spaces) < 2:
+            return
+        a, b = sorted(spaces[:2])                           # left, then right
+        lift = max(8.0, abs(b[0] - a[0]) * 0.2)
+        n = row.get("n")
+        ulat = self.SWAP.search(text).group(1)
+        s["sketch"] += [sk(f"ulat{n}a", "arrow", [a, [(a[0] + b[0]) / 2, _clip(min(a[1], b[1]) - lift, 4, BAND_TOP)], b], "red",
+                           on_word(text, ulat) or word, hand=True),
+                        sk(f"ulat{n}b", "arrow", [b, [(a[0] + b[0]) / 2, _clip(max(a[1], b[1]) + lift, 4, BAND_TOP - 6)], a], "red",
+                           on_word(text, ulat) or word, hand=True)]
+        self.fade_next |= {f"ulat{n}a", f"ulat{n}b"}
+
+    BOUNCE = re.compile(r"(?i)\b(takra\w*|wapas|laut\w*|phisl\w*)\b")
+    BLOCKED = re.compile(r"(?i)\b(nahi|na|koi na)\b.{0,30}\b(ja|pahunch|guzar|nikal|aar-paar)\w*|\b(ja|pahunch|guzar|nikal)\w*\s+(nahi|na)\b|aar-paar nahi")
+    LIKE = re.compile(r"(?i)\b(\w{3,})\s+(\w{3,})\s+jaisi\s+hai\b")
+
+    def cannot_cross(self, s: dict, row: dict, world: dict, text: str, word: str) -> None:
+        """A thing that cannot get through a layer: it goes up to the layer and comes back (the journey's own bounce),
+        and the layer lights, a red ✕ stands where it turned, and the layer's likeness is named by it ("parat tel jaisi
+        hai": "tel jaisi parat"). Claude's demo v2 of 11.6.3b, 9 December 2026, L35-L36 (Navin: "tel jaisi parat dikhayi
+        with name card aur paar nhi kar paate par cross lagaya"); job k10 showed only the bounce."""
+        dek = str(row.get("dekhna") or "")
+        said = dek + " " + text
+        if not (self.BOUNCE.search(said) and (self.BLOCKED.search(said) or re.search(r"(?i)takra", said))):
+            return
+        back = [m for m in s["moves"] if not m.get("loop") and len(m.get("points") or []) >= 3
+                and math.hypot(m["points"][0][0] - m["points"][-1][0], m["points"][0][1] - m["points"][-1][1]) < 6]
+        if not back:
+            return
+        pts = back[0]["points"]
+        turn = max(pts, key=lambda q: math.hypot(q[0] - pts[0][0], q[1] - pts[0][1]))
+        d = math.hypot(turn[0] - pts[0][0], turn[1] - pts[0][1]) or 1.0
+        mark = [turn[0] + 4 * (turn[0] - pts[0][0]) / d, turn[1] + 4 * (turn[1] - pts[0][1]) / d]
+        n = row.get("n")
+        layer = next((c for c in row.get("cheezein") or [] if self.MEMBRANE.search(str(c)) and self.area_mark(world, c)), "")
+        if layer:
+            self.light_area(s, row, self.area_mark(world, layer), on_word(text, str(layer).split()[-1]) or word)
+        if not any(x["id"] == f"cross{n}" or (x["kind"] == "icon" and x.get("icon") in ("x", "ban")) for x in s["sketch"]):
+            s["sketch"].append(dict(sk(f"cross{n}", "icon", [[_clip(mark[0]), _clip(mark[1], 4, BAND_TOP)]], "red",
+                                       on_word(text, "nahi") or on_word(text, "takra") or word), icon="ban", size=7))
+        like = self.LIKE.search(text)
+        if like and layer:
+            poly = self.area_mark(world, layer)
+            xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+            at = [_clip(max(xs) - 12, 16, 84), _clip(min(ys) - 4, 6, BAND_TOP - 4)]
+            s["sketch"].append(sk(f"likh{n}-jaisi", "text", [at], "ink", on_word(text, like.group(2)) or word,
+                                  f"{like.group(2)} jaisi {like.group(1)}"))
+            s["sketch"][-1]["keep"] = True
+
+    def analogy_map(self, s: dict, row: dict, world: dict, text: str, word: str, kaam: list) -> None:
+        """In an analogy's own picture, a line that says what each part stands for writes it as "= the science name" with a
+        hand arrow to the part ("gubbare ki jhilli = thylakoid membrane"), so the mapping is seen, not only labelled
+        (Claude's demo v2 of 11.6.3b, 9 December 2026, L5-L6)."""
+        if "matlab" not in kaam or str((self.duniya.get(norm(row.get("duniya"))) or {}).get("scale")) not in ASIDE_SCALES:
+            return
+        here = norm(row.get("duniya"))
+        if not any("misaal" in self.kaam(r) for r in self.rows if norm(r.get("duniya")) == here):
+            return                                         # a story's lab or a scientist's paper is not an analogy
+        quoted_ = {norm(q["text"]) for q in quoted(str(row.get("dekhna") or ""))}
+        n = row.get("n")
+        for x in s["sketch"]:
+            if x["kind"] == "text" and str(x["id"]).startswith(f"likh{n}-") and norm(x.get("text")) in quoted_ \
+                    and "_to" in x and not str(x.get("text")).startswith("="):
+                x["text"] = "= " + x["text"]
+                to = x.pop("_to", None)
+                if to:          # the arrow is drawn once the words have settled (``place_meanings``)
+                    self.pending_arrows.append((x, to, x.get("on") or word))
+        for p in s["pins"]:
+            if norm(p.get("label")) in quoted_ and not str(p.get("label")).startswith("="):
+                p["label"] = "= " + p["label"]
 
     def exam_mark(self, s: dict, row: dict, text: str, kaam: list) -> None:
         """The exam mark (sawaal-suchi kaam "exam", decided 5 December 2026): a small star by the top corner on the line
@@ -2880,6 +3137,8 @@ class Writer:
                 steps = tuple((q[0] - px, q[1] - py) for q in [[px, py]] + near)
                 others = others + [tuple(o["points"][0]) for o in s["sketch"] if o is not x and o["kind"] == "text"
                                    and o["id"].startswith("likh") and o.get("points") and o.get("settled")]
+            if inside:
+                self.line_spaces.append(inside)
             for dx, dy in steps:
                 cx, cy = _clip(px + dx, 8, 92), _clip(py + dy, 6, 78)
                 if inside and not in_poly(inside, [cx, cy]):
@@ -2948,10 +3207,24 @@ class Writer:
             if "kareeb se" in kaam:
                 scale = 1.5
             z = {"x": round(_clip(c[0], 20, 80)), "y": round(_clip(c[1], 25, 75)), "scale": scale}
+        if any(str(x["id"]).startswith("ulat") for x in s["sketch"]):
+            z = {"x": 50, "y": 50, "scale": 1.0}        # the swap's two arrows run between both sides: the whole picture
+        spaces = [q for q in getattr(self, "line_spaces", []) if thin_space(q)]
+        if spaces:
+            # a new word set in a thin space, and its meaning on the next line: the camera goes close on the space so the
+            # word reads inside it (Claude's demo v2 of 11.6.3b, 9 December 2026, L10-L11; job k10 stood at 1.25, the word
+            # by the frame's edge, then went back to the whole picture for INTER and SPACE)
+            here = [tuple(x["points"][0]) for x in s["sketch"] if x["kind"] == "text" and x.get("points")
+                    and in_poly(spaces[0], x["points"][0])] or [tuple(into(spaces[0], centre(spaces[0])))]
+            c = centre([list(q) for q in here])
+            sp = span_at(spaces[0], c[0], c[1])
+            thick = (sp[1] - sp[0]) if sp else 6.0
+            z = {"x": round(_clip(c[0], 20, 80)), "y": round(_clip((sp[0] + sp[1]) / 2 if sp else c[1], 25, 75)),
+                 "scale": round(min(2.2, max(1.6, 16.0 / max(thick, 1.0))), 2)}
         # this line's own names and words stay in the frame (job k6's look, 11.6.3b: "Thylakoid membrane" and "andar"
         # cut by the frame's edge); older names may leave a close-up, which the player keeps from being cut (job k7:
         # every name of the shot held the camera at 1.0 on L13 and L14)
-        named = [(p["x"], p["y"]) for p in s["pins"] if not p.get("card")]
+        named = [] if spaces else [(p["x"], p["y"]) for p in s["pins"] if not p.get("card")]
         named += [tuple(x["points"][0]) for x in s["sketch"] if x["kind"] == "text" and x.get("points")]
         while z["scale"] > 1.0 and any(abs(x - z["x"]) > 50 / z["scale"] - 4 or abs(y - z["y"]) > 50 / z["scale"] - 4
                                        for x, y in named):
