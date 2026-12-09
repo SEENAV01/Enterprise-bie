@@ -4634,3 +4634,32 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a demo is worth as much as the rules it leaves behind. Each thing it did better became one rule of
   the film code for every heading, tied to the chhaya's own words (yaani, takra kar wapas, ulat-palat, jaisi hai,
   label on a part). It is not a per-line fix of 11.6.3b.
+
+## Entry · Raasta 2a, the bridge, part 1: BIE's toolbox blocks inside a film (9 December 2026, PR #359)
+
+- **Taught:** the khaka readiness count (`docs/vision/khaka/TAIYAARI.md`) shows that the film line can draw 31 % of the 62
+  chapters' golden-film ideas. Most of the rest (graphs, charts, waves, timelines, orbits) BIE already had as demo-proven
+  Remotion toolbox blocks, which were never joined to the film player.
+- **Changed in BIE:**
+  - `main-bridge.tsx`, built by `build.mjs --bridge`, holds 12 blocks behind `window.BIEBlocks.mount/seek`, with
+    KaTeX's woff2 fonts inside the script.
+  - `film_bridge.py` keeps the registry, the checks and `build()`, and records the bundle's and its sources' sha256.
+  - `almaari/bie-bridge.js` and `LICENSE-bridge.txt`.
+  - The player's `block` panel opens on its word and grows with the film's time.
+  - `player_data` carries the block; `with_libs` adds the bundle only when a film needs it.
+- **Measured:** the bundle is 958 KB (449 KB gzipped). In k10's real page the light curve grows on line 19, with no page
+  errors and the screen check clean.
+- **Lesson kept:** before building a tool, look for it in BIE's own past work. Twelve blocks came through one small door,
+  not twelve rewrites.
+
+## Entry · job k11's check: one pass, not two (9 December 2026)
+
+- **Taught:** k11 showed every demo lesson, but "bahar wa" was cut on line 9. Raasta 1a had added a second keep-in pass
+  (keepTextsIn) beside the player's own skEdge. Each pass set the same transform from its own memory, so they undid each
+  other. The film's look also ran without the pass, so the check flagged words that playing keeps whole.
+- **Changed in BIE:** the duplicate pass is gone. skEdge keeps a margin of 1.5 % of the frame (it was 6 px, enough to cut
+  a word's outline), and the screen check runs it before it measures. The thin-space lean stays within the player's 1.3.
+- **Measured:** on k11's page the check no longer flags ACTIVATION OF ELECTRONS. Film, studio and chhaya suites pass.
+- **Lesson kept:** "reuse, do not duplicate" holds inside one file too. Search the player for the thing first (here
+  "edge"), then extend it. Also learned: several PRs open at once that all touch STATUS.md and SEEKH_LOG.md keep
+  conflicting, and each merge of main restarts the 40-minute gate. Notes go in one docs-only PR after the code is in.
