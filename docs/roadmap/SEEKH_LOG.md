@@ -4577,3 +4577,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   words ~52', labels 25-28' on the upright phone (from the sizes; the tall page's own measure is next).
 - **Lesson kept:** a close-up and its context are two views at once, not one camera: the child sees where (above) and
   what (below) together, and the film is made once.
+
+## Entry · every screen, kadam 3: the tall page measured (9 December 2026)
+
+- **Taught:** kadam 2's sizes on the upright phone were computed; measured, the names in both views were too small and
+  the close view's crowds had no floor.
+- **Changed in BIE:** `film_look.look_tall` (`--tall`), run by the film stage with every look; the tall views' names
+  larger; crowds floored in the close view.
+- **Measured (demo v2, upright phone):** things small 3/25 → 0/25, names small 32/40 → 2/40, words 50.5'; the 16:9 film on
+  the same phone: things 11/28, names 23/35.
+- **Lesson kept:** what is computed is a promise; measure the page the child will hold.

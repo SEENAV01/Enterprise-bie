@@ -241,6 +241,15 @@ Tried on Claude's demo v2: 265.6 s, 40 lines, no watch problems; on the upright 
 line acts on at least 3.4 % x 1.7 of the width (about 45', bar 40'), the words about 52' and the labels 25-28'. Tests:
 `ThePhoneHeldUpright` (3). Next: BIE's own 11.6.3b again (job k10) with both MP4s, measured.
 
+**Every screen, kadam 3 IMPLEMENTED (branch `tall-naap`).** The page for a phone held upright measured, not computed:
+`film_look --tall` runs `tall.html` on its own clock and measures each line in the close view (its things and names) and the
+whole view (its names), each the phone's full width, and the words under both; the film stage runs it with every look
+(`watch.json` `tall`, its problems with the rest). First measure, on Claude's demo v2: things under 40' on 3 of 25 lines
+(crowds, which had no floor), names under 24' on 32 of 40 (the whole view's kept names 20', the close view's arrow labels
+17'), words 50.5'. After raising the views' name sizes and giving crowds the floor in the close view: things 0 of 25,
+names 2 of 40, words 50.5'. (On the same phone the 16:9 film had things small on 11 of 28 lines and names on 23 of 35.)
+Tests: `TheTallPageIsMeasured` (3).
+
 ## Padav 4: the film form written by code from the chhaya (7 December 2026, branch `chhaya-film`)
 
 Job cf4 showed that an AI film maker given the chhaya still spends its 28.7-minute plan step writing the film form

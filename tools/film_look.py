@@ -277,13 +277,106 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     return report
 
 
+def look_tall(page: Path, out: Path, every: float = 1.0, limit_s: float = 3600.0) -> dict:
+    """Every screen, kadam 3 (9 December 2026): the film's tall.html (a phone held upright) on its own clock. Each line's
+    sizes are measured in the close view (the things the line acts on, its names) and in the whole view (its names), each
+    view being the phone's full width; the line's words under both are measured once. Writes OUT_DIR/look-tall.json and a
+    frame of the whole tall page every ``every`` film seconds."""
+    from playwright.sync_api import sync_playwright
+    import film_faults
+    import film_watch
+    out = Path(out)
+    frames = out / "frames-tall"
+    frames.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    tall = page.with_name("tall.html")
+    if not tall.exists():
+        raise SystemExit(f"no tall page beside the film: {tall}")
+    see_js = "() => { (" + ANIM_JS + ")(); return (" + SEE_JS + ")(); }"
+    rows = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
+        ctx = browser.new_context(viewport=film_watch.TALL)
+        tab = ctx.new_page()
+        tab.clock.install()
+        tab.goto(tall.resolve().as_uri() + "#autoplay")
+        tab.wait_for_function("document.readyState === 'complete' && !!window.BIEFilm && window.BIEFilm.ready()",
+                              timeout=120000)
+        whole = next(f for f in tab.frames if "view=whole" in f.url)
+        close = next(f for f in tab.frames if "view=close" in f.url)
+        for f in (whole, close):
+            f.evaluate("() => Promise.all([...document.images].map(i => i.decode ? i.decode().catch(() => 0) : 0))")
+        tab.clock.pause_at(tab.evaluate("() => Date.now()") + 50)
+        whole.evaluate(SILENT_JS)
+        tab.clock.run_for(500)
+        tab.evaluate("() => window.BIEFilm.play()")
+        t0 = whole.evaluate("() => performance.now()")
+        sub_h = tab.evaluate("() => { const r = document.getElementById('tsub').getBoundingClientRect(); "
+                             "return parseFloat(getComputedStyle(document.getElementById('tsub')).fontSize) || 0; }")
+        film_t, next_shot = 0.0, 0.0
+        while film_t < limit_s:
+            tab.clock.fast_forward(STEP_MS)
+            st = whole.evaluate("() => { const s = window.BIEFilm.state(); return {t: performance.now(), shot: s.shot, "
+                                "k: s.sentence, playing: s.playing}; }")
+            row = dict(st, whole=whole.evaluate(see_js), close=close.evaluate(see_js))
+            film_t = (row["t"] - t0) / 1000
+            row["film_t"] = round(film_t, 3)
+            rows.append(row)
+            if film_t + 1e-6 >= next_shot:
+                tab.screenshot(path=str(frames / f"{len(rows):05d}-{film_t:06.1f}.jpg"), type="jpeg", quality=80)
+                next_shot += every
+            if not row["playing"] and film_t > 3:
+                break
+        browser.close()
+    # lines: where the whole view's (shot, sentence) changes
+    lines, last = [], None
+    for r in rows:
+        key = (r["shot"], r["k"])
+        if key != last:
+            lines.append({"n": len(lines) + 1, "shot": r["shot"], "k": r["k"], "rows": []})
+            last = key
+        lines[-1]["rows"].append(r)
+    width = film_watch.TALL["width"]
+    words_arcmin = round(film_faults.arcmin(sub_h * 1.35, "phone_upright", width), 1)   # a line of the words, its height
+    out_lines, problems = [], []
+    for line in lines:
+        close_sizes = film_faults.screen_sizes([r["close"] for r in line["rows"]], width)
+        whole_sizes = film_faults.screen_sizes([dict(r["whole"], things=[]) for r in line["rows"]], width)
+        out_lines.append({"n": line["n"], "shot": line["shot"], "k": line["k"],
+                          "close": {k: close_sizes[k] for k in ("thing_px", "word_px")} |
+                                   {"arcmin": close_sizes["screens"]["phone_upright"]},
+                          "whole": {"word_px": whole_sizes["word_px"],
+                                    "arcmin": {"word": whole_sizes["screens"]["phone_upright"]["word"]}}})
+    judged = [l for l in out_lines if l["close"]["arcmin"]["thing"] is not None]
+    small = [l for l in judged if l["close"]["arcmin"]["thing"] < film_faults.THING_ARCMIN]
+    names_small = [l for l in out_lines for v in (l["close"]["arcmin"]["word"], l["whole"]["arcmin"]["word"])
+                   if v is not None and v < film_faults.WORD_ARCMIN]
+    if small:
+        problems.append(f"tall page: the close view's thing is under {film_faults.THING_ARCMIN:.0f}' on {len(small)} of "
+                        f"{len(judged)} lines: " + ", ".join(f"line {l['n']} {l['close']['arcmin']['thing']}'" for l in small))
+    if words_arcmin < film_faults.WORD_ARCMIN:
+        problems.append(f"tall page: the line's words are {words_arcmin}' (at least {film_faults.WORD_ARCMIN:.0f}')")
+    report = {"how": "film_look --tall: tall.html on its own clock, the close and the whole view measured",
+              "seconds": round(film_t, 2), "lines": out_lines, "words_arcmin": words_arcmin, "problems": problems,
+              "summary": {"lines": len(out_lines), "thing_lines": len(judged), "thing_small": len(small),
+                          "names_small": len({l["n"] for l in names_small}), "words_arcmin": words_arcmin},
+              "minutes": round((time.time() - started) / 60, 2)}
+    (out / "look-tall.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("page")
     ap.add_argument("out")
     ap.add_argument("--every", type=float, default=EVERY)
     ap.add_argument("--steps", action="store_true", help="keep what each step saw in OUT_DIR/steps.json")
+    ap.add_argument("--tall", action="store_true", help="measure the film's tall.html (a phone held upright) instead")
     args = ap.parse_args(argv)
+    if args.tall:
+        report = look_tall(Path(args.page), Path(args.out))
+        print(json.dumps({k: report[k] for k in ("seconds", "summary", "minutes", "problems")}, ensure_ascii=False, indent=1))
+        return 0
     report = look(Path(args.page), Path(args.out), every=args.every, steps=args.steps)
     print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems")}, ensure_ascii=False, indent=1))
     return 0

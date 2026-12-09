@@ -1009,7 +1009,18 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     return look(Path(built["page"]), into)
                 run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(into)],
                     check=True, capture_output=True, text=True, timeout=7200)
-                return json.loads((into / "look.json").read_text(encoding="utf-8"))
+                seen = json.loads((into / "look.json").read_text(encoding="utf-8"))
+                # every screen, kadam 3 (9 December 2026): the page for a phone held upright is measured too
+                if Path(built["page"]).with_name("tall.html").is_file():
+                    try:
+                        run([python or sys.executable, str(ROOT / "tools" / "film_look.py"), built["page"], str(into),
+                             "--tall"], check=True, capture_output=True, text=True, timeout=7200)
+                        tall = json.loads((into / "look-tall.json").read_text(encoding="utf-8"))
+                        seen = dict(seen, tall=tall.get("summary"),
+                                    problems=list(seen.get("problems") or []) + list(tall.get("problems") or []))
+                    except Exception as exc:          # the 16:9 look stands; the tall one is reported missing
+                        seen = dict(seen, tall={"error": f"the tall page could not be looked at: {type(exc).__name__}"})
+                return seen
             try:
                 with timed(summary, f"look {rounds}" if watch is None else f"watch {rounds}"):
                     if watch is None:

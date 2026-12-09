@@ -344,5 +344,29 @@ class ThePhoneHeldUpright(unittest.TestCase):
             self.assertIn(hook, stage)
 
 
+class TheTallPageIsMeasured(unittest.TestCase):
+    """Every screen, kadam 3 (9 December 2026): tall.html measured on its own clock, close and whole views apart."""
+
+    def test_film_look_measures_the_tall_page(self):
+        import film_look
+        source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
+        for hook in ("def look_tall(", '"--tall"', '"view=close" in f.url', '"view=whole" in f.url', "look-tall.json",
+                     "whole.evaluate(SILENT_JS)", "film_watch.TALL"):
+            self.assertIn(hook, source)
+        self.assertTrue(callable(film_look.look_tall))
+
+    def test_the_film_stage_measures_it_with_the_film(self):
+        stage = (ROOT / "tools" / "vm_claude_film.py").read_text(encoding="utf-8")
+        for hook in ('"--tall"], check=True', 'tall=tall.get("summary")', "the tall page could not be looked at"):
+            self.assertIn(hook, stage)
+
+    def test_the_views_names_are_big_enough_on_an_upright_phone(self):
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for hook in (".view-whole .pin.old{font-size:clamp(.66rem,3.2cqw,3rem)}", ".view-whole .skt{font-size:3px}",
+                     ".view-close .flab{font-size:clamp(.6rem,2.8cqw,2.6rem)}",
+                     "if(m.crowd&&VIEW_MODE!=='close')sized(g,m.size);else floored(g,m.what,m.size);"):
+            self.assertIn(hook, player)
+
+
 if __name__ == "__main__":
     unittest.main()
