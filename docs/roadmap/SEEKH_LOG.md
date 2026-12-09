@@ -4663,3 +4663,21 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** "reuse, do not duplicate" holds inside one file too. Search the player for the thing first (here
   "edge"), then extend it. Also learned: several PRs open at once that all touch STATUS.md and SEEKH_LOG.md keep
   conflicting, and each merge of main restarts the 40-minute gate. Notes go in one docs-only PR after the code is in.
+
+## Entry · job k12: a hung look, round outlines, and the blind A/B with demo v2 (9-10 December 2026, PRs #362, #363)
+
+- **Taught:** k12 took 137 minutes against k11's 20. Its look hung on the VM for its whole 2-hour limit and left no screen
+  checks; the same `film.html` looked at in the cloud took 2.9 minutes, with 0 words outside the frame. The film also
+  showed round places (the balloon) ringed by polygons: the eyes keep an outline in a few points and the player joined
+  them with straight lines.
+- **Changed in BIE:**
+  - `tools/vm_claude_film.py`: `LOOK_TIMEOUT` 1200 s (was 7200) and `look_film()`: a look that hangs is looked at once
+    more in a fresh folder; a second hang still reports "could not be looked at"; the frozen look's second look moved
+    into the same helper unchanged (PR #362).
+  - `studio_player.html`: `ringPath()` draws a place's outline as a smooth closed line through the eyes' points, turns
+    sharper than 65° kept as corners; the data is unchanged (PR #363).
+- **Measured:** a hung look now costs at most 20 minutes plus one ~3-minute look (was 120). On k12's page in the new
+  player: the same problems as before, and an octagon is drawn within 3 % of round (its straight sides came 7.6 % in).
+  Navin's blind A/B of k12 beside Claude's demo v2: "Dono lagbhag barabar" (two days after k6 and k7 at 3 of 10).
+- **Lesson kept:** a step that normally takes 3 minutes should not be allowed 2 hours; set a limit a few times the normal
+  and retry once. And with a blind test send no word about either film's faults; describe them after the verdict.
