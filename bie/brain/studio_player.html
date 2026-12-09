@@ -408,6 +408,16 @@ function molecule(name,parent){const spec=KIT.molecules[name],E=KIT.elements;con
 // a tag that would overlap a label or a more important tag hides until it is clear; the molecule itself stays.
 // Importance (data-pri): cycle carriers 3, reacting molecules 2, moving ones 1, molecules flying to or from a station 0.
 let lastTag=0;
+// a word written on the picture is never cut by the frame's edge (Claude's demo v2 against job k10, 9 December 2026:
+// "INTERMEMBRANE SPACE" and "ACTIVATION OF ELECTRONS" stood half off the frame while the camera was close): it slides in
+// by what sticks out, in its own coordinates, and stays there
+let lastKeep=0;
+function keepTextsIn(now){if(now-lastKeep<150)return;lastKeep=now;const st=$('stage');if(!st)return;const S=st.getBoundingClientRect();if(!S.width)return;const m=S.width*.015;
+  st.querySelectorAll('text.skt').forEach(t=>{const r=t.getBoundingClientRect();if(!r.width||r.width>S.width-2*m)return;let sx=0,sy=0;
+    if(r.left<S.left+m)sx=S.left+m-r.left;else if(r.right>S.right-m)sx=S.right-m-r.right;if(r.top<S.top+m)sy=S.top+m-r.top;if(!sx&&!sy)return;
+    const M=t.getScreenCTM();if(!M)return;const det=M.a*M.d-M.b*M.c;if(!det)return;
+    const kx=+(t.dataset.kx||0)+(M.d*sx-M.c*sy)/det,ky=+(t.dataset.ky||0)+(-M.b*sx+M.a*sy)/det;t.dataset.kx=kx;t.dataset.ky=ky;
+    t.setAttribute('transform',`translate(${kx.toFixed(2)} ${ky.toFixed(2)})`);});}
 function declutter(now){if(!wsvg||now-lastTag<120)return;lastTag=now;
   const taken=labels.filter(l=>l.box.style.opacity==='1').map(l=>l.box.getBoundingClientRect());
   const tags=[...wsvg.querySelectorAll('g.mtag')].map(t=>({t,m:t.parentNode})).filter(o=>{const op=o.m.style.opacity;return op===''||+op>.3;})
@@ -754,7 +764,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
       ac.b.style.transform=`translate(-50%,-50%) scale(${(.2+1.1*ease(Math.min(1,u*2))).toFixed(2)})`;ac.b.style.opacity=(u<.5?1:Math.max(.25,1-(u-.5)*1.5)).toFixed(2);}}}
-  placeLabels();declutter(now);requestAnimationFrame(tick);}
+  placeLabels();declutter(now);keepTextsIn(now);requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
 
 // --- labels live in screen space so they stay readable at any zoom; their anchors follow the camera ------------------------
@@ -1230,7 +1240,7 @@ if(VIEW_MODE)window.addEventListener('load',()=>{try{window.parent.postMessage({
 if(/cinema/.test(location.hash))document.querySelector('.film').classList.add('cinema');
 window.BIEFilm={events,play:()=>{stop();dreamEvent('play');show(0,0);if(!playing)$('play').click();},
   audit:()=>{const S=$('stage').getBoundingClientRect(),out=[],ghost=[];
-    document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .board,#stage .came').forEach(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
+    document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .board,#stage .came,#stage text.skt').forEach(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
       if(!r.width||cs.visibility==='hidden'||+cs.opacity<.2)return;if(r.left<S.left-2||r.top<S.top-2||r.right>S.right+2||r.bottom>S.bottom+2)out.push((e.textContent||'').slice(0,40));});
     Object.values(parts).forEach(P=>{if(P.to&&P.to.op>=.99&&(P.from||{}).op>=.99&&+getComputedStyle(P.el).opacity<.9&&P.el.style.visibility!=='hidden')ghost.push(P.id);});return{outside:out,ghost};},state:()=>({shot:si,sentence:ki,playing,camera:{ox:cam.ox,oy:cam.oy,s:cam.s},actors:actors.map(a=>a.kind),labels:labels.length,voice:BIEVoice.state,words:texts.length,cut:texts.filter(t=>t.classList.contains('cut')).length,
   ask:ask?ask.card.textContent:'',path:($('stage').querySelector('.path')||{}).textContent||'',alive:!!alive,parts:Object.values(parts).map(P=>Object.assign({id:P.id,spin:P.el.classList.contains('p-spin'),roll:P.el.classList.contains('p-roll'),riders:P.riders.length},P.now)),go:(i,k)=>{stop();show(i,k);}})};

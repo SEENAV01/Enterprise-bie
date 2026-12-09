@@ -860,6 +860,20 @@ class TheFlowPausesAndAreasLight(unittest.TestCase):
         self.assertIn("if(i===0&&ac.rideL){ac.rideL.x=p[0];ac.rideL.y=p[1]/.5625;}", page)
 
 
+class NoWordCutByTheFrame(unittest.TestCase):
+    """Claude's demo v2 against job k10 (9 December 2026): "INTERMEMBRANE SPACE" and "ACTIVATION OF ELECTRONS" stood half
+    off the frame while the camera was close, and the screen check never saw it (it looked at names and cards only)."""
+
+    def test_the_player_keeps_written_words_in_and_the_check_sees_them(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("placeLabels();declutter(now);keepTextsIn(now);", page)
+        keep = page[page.index("function keepTextsIn("):page.index("function declutter(")]
+        self.assertIn("text.skt", keep)
+        self.assertIn("getScreenCTM", keep)                  # the slide is in the word's own coordinates
+        audit = page[page.index("audit:()=>"):page.index("state:()=>")]
+        self.assertIn("#stage text.skt", audit)
+
+
 if __name__ == "__main__":
     unittest.main()
 
