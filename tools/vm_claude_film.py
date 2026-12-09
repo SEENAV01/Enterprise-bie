@@ -235,7 +235,8 @@ below. Run film_check as
 # and placing to one error at the build), and what a later run takes back from it (``resume_from``).
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
-           "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json")
+           "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
+           "sawaal.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
              "voices.json", "form-report.json", "maps-ai.json")
@@ -722,6 +723,16 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
                                if (work / "pictures.json").exists() else None)
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
+    # the chhaya's own exam (bie/brain/sawaal_banao.py, 9 December 2026): what each line's chhaya asks, checked on the
+    # form against the eyes' areas, for every heading with no questions written by hand; sawaal.json is published
+    try:
+        from bie.brain import sawaal_banao
+        exam = sawaal_banao.judge(film, maps, shadow)
+        (work / "sawaal.json").write_text(json.dumps(exam, ensure_ascii=False, indent=1), encoding="utf-8")
+        report["sawaal"] = {"asked": exam["asked"], "passed": exam["passed"], "failed": exam["failed"],
+                            "unchecked": len(exam["unchecked"])}
+    except Exception as exc:                          # the exam never stops a film; its failure is reported
+        report["sawaal"] = {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     (work / "form-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
@@ -967,6 +978,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 written = code_form(work, shadow, question)
             summary["form"].update(gaps=len(written["gaps"]), missing_voices=written["missing_voices"],
                                    checks=sum(len(v) for v in written["checks"].values()))
+            if written.get("sawaal"):                   # the chhaya's own exam: asked, passed and what failed
+                summary["sawaal"] = written["sawaal"]
 
         def make(rounds: str):
             film_now = json.loads((work / "film.json").read_text(encoding="utf-8"))
