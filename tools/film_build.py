@@ -231,7 +231,10 @@ def build(spec_path: Path) -> dict:
     page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
-    report = {"page": str(page_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
+    # every screen (Navin, 9 December 2026): beside the page, the same film for a phone held upright
+    tall_path = page_path.with_name("tall.html")
+    tall_path.write_text(studio_film.tall_html(page_path.name, str(film.get("title") or "BIE film")), encoding="utf-8")
+    report = {"page": str(page_path), "tall": str(tall_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
               "problems": studio_film.problems(film, question),
               "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems,
               "missing": studio_film.missing_pictures(film, images), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],

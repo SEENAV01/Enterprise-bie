@@ -310,5 +310,39 @@ class EveryScreen(unittest.TestCase):
             self.assertIn(hook, player)                                  # what the measure relies on
 
 
+class ThePhoneHeldUpright(unittest.TestCase):
+    """Every screen, kadam 2 (9 December 2026): tall.html plays the film twice for a phone held upright."""
+
+    def test_the_tall_page_shows_the_film_page_whole_above_and_close_below(self):
+        from bie.brain import studio_film
+        page = studio_film.tall_html("film 1.html", "ATP <banna>")
+        self.assertIn('src="film%201.html?view=whole#cinema"', page)
+        self.assertIn('src="film%201.html?view=close#cinema"', page)
+        self.assertIn("<title>ATP &lt;banna&gt;</title>", page)
+        for hook in ("send(C, {bie: 'shot'", "send(C, {bie: 'line'", "send(W, {bie: 'mark'",
+                     "window.BIEFilm = {events, play:", "ready: () => ready.size === 2", "e.t = (e.t || 0) + off"):
+            self.assertIn(hook, page)
+
+    def test_the_player_has_a_whole_and_a_close_view(self):
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        for hook in ("const VIEW_MODE=", "if(VIEW_MODE==='whole'&&s>.999&&s<=CAM_MAX+1e-6)s=1;",
+                     "function speak(t){if(VIEW_MODE==='close')return;", "function closeFollow(t,k)",
+                     "const CLOSE_MIN=1.7,CLOSE_MAX=2.8;", "function lookMark(b)", "tallSay({bie:'event',e});",
+                     "dreamLine(t,now);tallLine(t,k);", "JSON.parse(JSON.stringify(window.BIEFilm.state()))"):
+            self.assertIn(hook, player)
+
+    def test_the_tall_page_is_built_recorded_and_published_with_the_film(self):
+        import film_watch
+        self.assertEqual((film_watch.TALL["width"], film_watch.TALL["height"]), (720, 1280))
+        watch = (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8")
+        for hook in ('"--tall"', 'record(a.page, a.out, tall=tall)', 'f"film{end}.mp4"', '"#autoplay"',
+                     '"view": dict(view)', 'view=rec.get("view")'):
+            self.assertIn(hook, watch)
+        self.assertIn('studio_film.tall_html(page_path.name', (ROOT / "tools" / "film_build.py").read_text(encoding="utf-8"))
+        stage = (ROOT / "tools" / "vm_claude_film.py").read_text(encoding="utf-8")
+        for hook in ('out / "tall.html"', '"--tall"], check=False', '("film.mp4", "film-tall.mp4")'):
+            self.assertIn(hook, stage)
+
+
 if __name__ == "__main__":
     unittest.main()

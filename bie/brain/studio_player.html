@@ -203,6 +203,14 @@ canvas.deep,canvas.clipc{position:absolute;inset:0;width:100%;height:100%;pointe
 .film.cinema{max-width:none;padding:0;width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
 .film.cinema .top,.film.cinema .ctl,.film.cinema .vnote,.film.cinema .key{display:none}
 .film.cinema .stage{width:min(100vw,177.78vh);border-radius:0}
+/* every screen (9 December 2026): the two views of tall.html; the tall page shows the line's words itself */
+.view-whole .film.cinema .band,.view-close .film.cinema .band,.view-whole .board,.view-close .board{display:none}
+.view-whole .words{display:none}
+.view-whole .pin{font-size:clamp(.72rem,2.7cqw,3rem)}.view-whole .pin.old{font-size:clamp(.66rem,2.5cqw,2.8rem)}
+.view-whole .flab{font-size:clamp(.6rem,2.4cqw,2.6rem)}
+.view-close .pin{font-size:clamp(.72rem,2.3cqw,3rem)}.view-close .pin.old{font-size:clamp(.66rem,2.1cqw,2.8rem)}
+.view-close .flab{font-size:clamp(.6rem,2.1cqw,2.6rem)}
+.lookmark{fill:none;stroke:var(--gold);stroke-width:.45;stroke-dasharray:1.4 .8;opacity:.95;transition:opacity .4s}
 .film.cinema .band{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;pointer-events:none;z-index:9;background:none;border:0}
 .film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:2.6vh;line-height:1.35;color:#fff}
 </style></head>
@@ -260,14 +268,26 @@ const CAM_MAX=1.3,SOFT=1.1;   // SOFT: the camera's turn on a road or a process 
 // 24 November leans in up to CAM_MAX and the light sits gently on its point
 const CAM29=typeof F!=='undefined'&&!!F.camera29,TURN=CAM29?SOFT:CAM_MAX;
 const cam={ox:50,oy:50,s:1,lit:0,from:null,to:null,t0:0,ms:1600,fade:1,tx:0,ty:0,litAt:null,litK:0,lx:null,ly:null};
-function camTo(x,y,s,ms){cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
+// every screen (Navin, 9 December 2026, 12:42: "bacha kaise bhi dekhe ... phone par ... portrait mein dekhe har hisab ke
+// liye cheeje honi chahiye"; and the 2.2x close-up Claude proposed lost the membrane): a phone held upright plays
+// tall.html, which shows this film twice: the whole picture above (view=whole: the camera stays on the whole picture;
+// the voice and the clock are here) and the same moment close up below (view=close: silent, it follows the whole view
+// line by line and goes onto the things the line acts on, 1.7-2.8x); the whole view marks where the close one looks
+const VIEW_MODE=(()=>{try{return new URLSearchParams(location.search).get('view')||'';}catch(e){return '';}})();
+if(VIEW_MODE)document.documentElement.classList.add('view-'+VIEW_MODE);
+let camFree=false;
+function camTo(x,y,s,ms){if(VIEW_MODE==='whole'&&s>.999&&s<=CAM_MAX+1e-6)s=1;
+  if(VIEW_MODE==='close'){if(!camFree&&s>.999&&s<=CAM_MAX+1e-6&&cam.s>.999)return;if(!camFree)cam.closeOn=false;}
+  cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
 function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
     cam.s=cam.from.s+(cam.to.s-cam.from.s)*t;cam.lit=cam.from.lit+(cam.to.lit-cam.from.lit)*t;if(t>=1)cam.to=null;}
   // as the camera turns it brings the part towards the middle (60% of the way at a full turn), never so far that the
   // picture's edge shows (29 November 2026: a part at the edge stayed at the edge and half its light fell off); a dive
   // (a scale past CAM_MAX, or under 1) goes through its point as before
-  const f=CAM29&&cam.s>1.0001&&cam.s<=CAM_MAX+1e-6?Math.min(1,(cam.s-1)/(SOFT-1)):0,cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v));
-  cam.tx=cl((50-cam.ox)*.6*f,cam.ox*(cam.s-1),(100-cam.ox)*(1-cam.s));cam.ty=cl((50-cam.oy)*.6*f,cam.oy*(cam.s-1),(100-cam.oy)*(1-cam.s));
+  // the close view of tall.html puts what it looks at in the middle, as far as the picture's edges allow
+  const CL=VIEW_MODE==='close'&&cam.closeOn&&cam.s>1.0001,pk=CL?1/.6:1;
+  const f=CAM29&&cam.s>1.0001&&cam.s<=CAM_MAX+1e-6?Math.min(1,(cam.s-1)/(SOFT-1)):CL?1:0,cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v));
+  cam.tx=cl((50-cam.ox)*.6*f*pk,cam.ox*(cam.s-1),(100-cam.ox)*(1-cam.s));cam.ty=cl((50-cam.oy)*.6*f*pk,cam.oy*(cam.s-1),(100-cam.oy)*(1-cam.s));
   if(f===0){cam.tx=0;cam.ty=0;}
   const w=$('world');w.style.transformOrigin=cam.ox+'% '+cam.oy+'%';
   w.style.transform=(cam.tx||cam.ty?'translate('+cam.tx.toFixed(3)+'%,'+cam.ty.toFixed(3)+'%) ':'')+'scale('+cam.s.toFixed(4)+')';w.style.opacity=cam.fade;
@@ -909,7 +929,8 @@ function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remo
 // first: the blend of 2 December 2026 dived out of Mitchell bent over his microscope after he had raised his hand)
 function freezeClip(old,ghost){const c=old.querySelector('canvas.clipc'),im=ghost.querySelector(':scope>img');if(!c||!c.width||!im)return;
   try{im.src=c.toDataURL('image/jpeg',.88);ghost.querySelectorAll('img.stepimg').forEach(m=>m.remove());}catch(e){}}
-function show(i,k,viaDive){const s=F.shots[i];
+function show(i,k,viaDive){const s=F.shots[i];if(viaDive!=='in')tallSay({bie:'shot',shot:i,k:k||0,via:viaDive===true});
+  if(VIEW_MODE==='close'&&viaDive===true)cam.closeOn=false;
   // going inside: the camera first goes onto the dive point of the picture we are in, then through it (Navin, 24 November
   // 2026: "kisi part ke molecular level par jaane ka effect yaani zoom in jaise patte ke andar karte the")
   if(viaDive===true&&s.dive&&!reduced&&$('world').childNodes.length){const my=++token;camTo(s.dive.x,s.dive.y,2,750);
@@ -986,9 +1007,9 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // what the line names lights in the picture's drawing and in the book figure's panel (N5)
   const scopes=[$('world')].concat([...document.querySelectorAll('#stage>.fig')]);scopes.forEach(w=>w.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit')));
   (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
-  dreamLine(t,now);
+  dreamLine(t,now);tallLine(t,k);
   if(playing)speak(t);}
-function speak(t){clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my===token)next();},ms);};
+function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my===token)next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}
   BIEVoice.play(t.audio,{done:()=>later(t.after!=null?t.after*1000:450),fail:()=>later(t.dur*1000)});
   const s=F.shots[si],n=s.sentences[ki+1]||((F.shots[si+1]||{}).sentences||[])[0];if(n)BIEVoice.prefetch(n.audio);}
@@ -1013,7 +1034,8 @@ document.addEventListener('touchend',()=>{if(sideways.matches)fullOn();},{passiv
 
 // --- the dream film's tools (Navin, 2 December 2026, 07:24: "jo dream video tumne sochi hai vo banao wo bhi dekh lun") ---
 // events: what the film did and when, for its sound track and its checks (tools/film_watch.py reads them)
-const events=[];function dreamEvent(kind,o){const e=Object.assign({kind,t:performance.now(),shot:si,k:ki},o||{});events.push(e);if(playing)BIESound.event(e);}
+const events=[];function dreamEvent(kind,o){const e=Object.assign({kind,t:performance.now(),shot:si,k:ki},o||{});events.push(e);if(playing)BIESound.event(e);
+  tallSay({bie:'event',e});}
 // sounds and music made by BIE's code (bie/brain/film_sound.py) ride in the page; Web Audio plays them, the music softer
 // while the voice speaks; a page without them, or a viewer that blocks sound, stays silent beside the voice
 const BIESound=(()=>{const S=(typeof F!=='undefined'&&F&&F.sound)||null,EV={pop:'pop',glass:'glass',whoosh:'whoosh',chime:'chime',hum:'hum',water:'water',page:'page',roll:'roll'};
@@ -1168,6 +1190,43 @@ function enterShot(s,ghost,w,my,done){const at=s.enter_at||{x:50,y:50},t0=perfor
     else if(s.enter==='zoom_out'){ghost.style.transformOrigin=at.x+'% '+at.y+'%';ghost.style.transform='scale('+(1-.72*e).toFixed(3)+')';ghost.style.opacity=(1-e*e).toFixed(3);cam.fade=Math.min(1,e*1.6);}
     else{ghost.style.transformOrigin='50% 50%';ghost.style.transform='rotate('+(90*e).toFixed(2)+'deg) scale('+(1-.35*e).toFixed(3)+')';ghost.style.opacity=(1-e).toFixed(3);cam.fade=e;}
     if(u<1)requestAnimationFrame(step);else{ghost.remove();w.style.clipPath='';cam.fade=1;done();}};requestAnimationFrame(step);}
+// ---- tall.html: the whole view speaks to the page, the close view follows it (every screen, 9 December 2026) ------
+function tallSay(m){if(VIEW_MODE!=='whole'||window.parent===window)return;try{window.parent.postMessage(Object.assign({now:performance.now()},m),'*');}catch(e){}}
+function tallLine(t,k){if(VIEW_MODE==='whole')tallSay({bie:'line',shot:si,k,sub:t.en||t.text||''});else if(VIEW_MODE==='close')closeFollow(t,k);}
+const CLOSE_MIN=1.7,CLOSE_MAX=2.8;
+function closeCam(x,y,s,ms){camFree=true;cam.closeOn=true;camTo(x,y,s,ms);camFree=false;
+  // where the close view now looks, for the whole view's mark (the picture's part it shows, in percent of the frame)
+  const cl=(v,a,b)=>Math.min(Math.max(a,b),Math.max(Math.min(a,b),v)),tx=cl(50-x,x*(s-1),(100-x)*(1-s)),ty=cl(50-y,y*(s-1),(100-y)*(1-s));
+  const box=[(0-x-tx)/s+x,(0-y-ty)/s+y,(100-x-tx)/s+x,(100-y-ty)/s+y];
+  try{window.parent.postMessage({bie:'look',box},'*');}catch(e){}}
+// the close view goes onto what the line acts on, as it acts: the line's moves, meetings, acting parts, drawings and
+// names, each at its own time; things within 1.4 s are one look; it starts on the first look
+function closeFollow(t,k){const my=token,ev=[];
+  const box=(pts,at)=>{pts=(pts||[]).filter(p=>p&&isFinite(p[0])&&isFinite(p[1]));if(!pts.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);});ev.push({at:Math.max(0,+at||0),b:[x0,y0,x1,y1]});};
+  (t.moves||[]).forEach(m=>{if(!m.crowd&&!NO_FLOOR.has(m.what))box(m.points,m.at!=null?m.at:.3);});
+  (t.reacts||[]).forEach((r,i)=>box([r.at].concat((r.inputs||[]).map(x=>x.from),(r.outputs||[]).map(x=>x.to)),.3+(r.delay!=null?r.delay:i*1.4)));
+  (t.acts||[]).forEach((a,i)=>{const P=parts[a.part];if(P&&P.box)box([[P.box[0],P.box[1]],[P.box[2],P.box[3]]].concat(a.toward&&a.toward.length===2?[a.toward]:[]),a.at!=null?a.at:.4+i*1.4);});
+  (t.sketch||[]).forEach(it=>{if(!it.screen&&it.kind!=='area')box(it.points,it.at);});
+  (t.pins||[]).forEach(p=>box([[p.x,p.y]],p.at));
+  ev.sort((a,b)=>a.at-b.at);const looks=[];
+  ev.forEach(e=>{const L=looks[looks.length-1];if(L&&e.at-L.at<1.4)L.b=[Math.min(L.b[0],e.b[0]),Math.min(L.b[1],e.b[1]),Math.max(L.b[2],e.b[2]),Math.max(L.b[3],e.b[3])];
+    else looks.push({at:e.at,b:e.b.slice()});});
+  const go=L=>{const w=Math.max(12,L.b[2]-L.b[0]),h=Math.max(12,L.b[3]-L.b[1]);
+    closeCam((L.b[0]+L.b[2])/2,(L.b[1]+L.b[3])/2,Math.max(CLOSE_MIN,Math.min(CLOSE_MAX,100/(1.5*w),100/(1.5*h))),1100);};
+  if(!looks.length){const zm=t.zoom||{};closeCam(zm.x==null?50:zm.x,zm.y==null?50:zm.y,CLOSE_MIN,1100);return;}
+  go(looks[0]);looks.slice(1).forEach(L=>setTimeout(()=>{if(my===token&&ki===k)go(L);},L.at*1000));}
+// the whole view: where the close view looks, a dashed frame on the picture
+function lookMark(b){let r=$('ssvg').querySelector('rect.lookmark');if(!b){if(r)r.style.opacity=0;return;}
+  if(!r)r=sv('rect',{class:'lookmark',rx:.8},$('ssvg'));const p=[b[0],b[1]*.5625,b[2],b[3]*.5625];
+  r.setAttribute('x',p[0].toFixed(2));r.setAttribute('y',p[1].toFixed(2));r.setAttribute('width',(p[2]-p[0]).toFixed(2));r.setAttribute('height',(p[3]-p[1]).toFixed(2));r.style.opacity=.95;}
+if(VIEW_MODE)window.addEventListener('message',ev=>{const m=ev.data||{};if(!m.bie)return;
+  if(VIEW_MODE==='whole'){if(m.bie==='play')window.BIEFilm.play();else if(m.bie==='mark')lookMark(m.box);return;}
+  if(m.bie==='shot'){playing=true;lookMarkClear();show(m.shot,m.k,m.via);}
+  else if(m.bie==='line'){playing=true;if(si!==m.shot)show(m.shot,m.k);else if(ki!==m.k)sentence(m.k);}});
+function lookMarkClear(){try{window.parent.postMessage({bie:'look',box:null},'*');}catch(e){}}
+if(VIEW_MODE==='whole'){setInterval(()=>{try{tallSay({bie:'state',state:JSON.parse(JSON.stringify(window.BIEFilm.state())),audit:window.BIEFilm.audit()});}catch(e){}},200);}
+if(VIEW_MODE)window.addEventListener('load',()=>{try{window.parent.postMessage({bie:'ready',view:VIEW_MODE},'*');}catch(e){}});
 if(/cinema/.test(location.hash))document.querySelector('.film').classList.add('cinema');
 window.BIEFilm={events,play:()=>{stop();dreamEvent('play');show(0,0);if(!playing)$('play').click();},
   audit:()=>{const S=$('stage').getBoundingClientRect(),out=[],ghost=[];

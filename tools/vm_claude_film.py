@@ -1057,6 +1057,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         page = Path(str(built.get("page") or ""))
         if page.is_file():                       # the film itself: one HTML page the phone plays (since 18 November 2026)
             shutil.copyfile(page, out / "film.html")
+            # every screen (Navin, 9 December 2026): the same film for a phone held upright, beside it
+            if page.with_name("tall.html").is_file():
+                shutil.copyfile(page.with_name("tall.html"), out / "tall.html")
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file():
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
             # karna aur karna pada to mai khud convert kar lunga"): the film played and recorded once, at the end
@@ -1065,11 +1068,18 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     check=False, capture_output=True, text=True, timeout=7200)
             if (folder / "rec" / "film.mp4").exists():
                 shutil.copyfile(folder / "rec" / "film.mp4", folder / "film.mp4")
-        if (folder / "film.mp4").exists():
-            with timed(summary, "mp4"):
-                run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / "film.mp4"), "-c:v", "libx264", "-preset",
-                     "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
-                     str(out / "film.mp4")], check=False, capture_output=True)
+            if page.with_name("tall.html").is_file():   # and its MP4 for a phone held upright (9:16)
+                with timed(summary, "watch for tall mp4"):
+                    run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), str(page), str(folder / "rec"),
+                         "--tall"], check=False, capture_output=True, text=True, timeout=7200)
+                if (folder / "rec" / "film-tall.mp4").exists():
+                    shutil.copyfile(folder / "rec" / "film-tall.mp4", folder / "film-tall.mp4")
+        for name in ("film.mp4", "film-tall.mp4"):
+            if (folder / name).exists():
+                with timed(summary, "mp4" if name == "film.mp4" else "tall mp4"):
+                    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(folder / name), "-c:v", "libx264", "-preset",
+                         "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+                         str(out / name)], check=False, capture_output=True)
         problems = list(built.get("problems") or []) + list(built.get("dream_problems") or []) + \
             [f"missing picture: {m}" for m in built.get("missing") or []] + list(watched.get("problems") or [])
         summary.update(status="ok" if not problems and (out / "film.html").exists() else "needs_fix", problems=problems,
