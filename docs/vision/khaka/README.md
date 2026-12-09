@@ -23,6 +23,10 @@ claims, on the page images where a symbol or number decides it. 84 are real erro
 sources differ; 50 were simplifications and 14 too small to call errors; 4 were ours (text-layer losses and one wrong reading
 of a figure). The register is [JAANCH.md](JAANCH.md); the khakas were corrected in 31 places.
 
+**Readiness, 9 December 2026** ([TAIYAARI.md](TAIYAARI.md)): every one of the 1,187 golden-film ideas labelled by whether BIE's current
+film line can show it (8 of 62 chapters ready today; 30 after the bridge to the old toolbox's blocks), with the order of builds that
+unlocks the most chapters.
+
 | File | Chapter |
 | --- | --- |
 | [kebo101](kebo101.md) | Biology 11, Chapter 1, The Living World (kebo101) |
