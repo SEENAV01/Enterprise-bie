@@ -2618,9 +2618,23 @@ class Writer:
         thing = next((c for c in row.get("cheezein") or [] if actor(c)), "")
         at = (self.find(world, thing) or [None])[0] if thing else None
         at = at or next((ps[0] for _, ps in self.places(row, world) if ps), [50, 40])
+        # a thing given its names is first shown being born, where the kit knows how (Navin, 9 December 2026, on Claude's
+        # demo v2, L32: "jab proton aur h plus same hai btana tha to hydrogen ka molecule electron ko chhodke h plus bante
+        # bhi to dikhana tha"): a hydrogen atom's electron goes and the proton alone stays, so "proton" and "hydrogen ion"
+        # are seen to be one thing
+        born = (studio_film.KIT["molecules"].get(actor(thing)) or {}).get("born") if many and thing else None
+        if born and not s["reacts"] and studio_film.KIT["molecules"].get(born.get("from")):
+            src = [_clip(at[0] - 7), _clip(at[1] - 3, 6, BAND_TOP - 4)]
+            gives = [{"what": g, "to": [_clip(at[0] + 6 + 4 * k), _clip(at[1] - 14 - 3 * k, 4, BAND_TOP - 4)]}
+                     for k, g in enumerate(born.get("gives") or []) if studio_film.KIT["molecules"].get(g)]
+            s["reacts"].append({"inputs": [{"what": born["from"], "from": src, "came": "", "road": []}],
+                                "at": [_clip(at[0] - 2), _clip(at[1] - 2, 6, BAND_TOP - 4)],
+                                "outputs": [{"what": actor(thing), "to": [_clip(at[0]), _clip(at[1], 6, BAND_TOP - 4)]}] + gives,
+                                "label": "", "ms": 3200, "loop": False, "leave": 0, "size": 1.8})
         # the words stand by the thing where no gathered thing of the picture is under them (the rehearsal of kadam 10,
         # L32-L33: the names stood on the H⁺ that had just collected by the water-splitting site)
-        avoid = list(self.stay_ends) + [m["points"][-1] for m in s["moves"] if m.get("points")]
+        avoid = list(self.stay_ends) + [m["points"][-1] for m in s["moves"] if m.get("points")] + \
+            [q for r in s["reacts"] for q in [r["at"]] + [o["to"] for o in r.get("outputs") or []]]
 
         def spot(lines: list, x0: float, y0: float, step: float) -> list:
             half = max(4.0, 0.75 * max(len(q) for q in lines))

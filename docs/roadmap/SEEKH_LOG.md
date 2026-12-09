@@ -4577,3 +4577,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   words ~52', labels 25-28' on the upright phone (from the sizes; the tall page's own measure is next).
 - **Lesson kept:** a close-up and its context are two views at once, not one camera: the child sees where (above) and
   what (below) together, and the film is made once.
+
+## Entry · a thing given its names is born first (9 December 2026)
+
+- **Taught:** Navin on Claude's demo v2, L32: saying that a proton and H⁺ are one thing needs the hydrogen atom shown
+  giving up its electron; two words joining does not show why they are one.
+- **Changed in BIE:** `molecule_kit.json` H⁺ `born` (from H, gives e⁻); `chhaya_film.names_by` shows the birth before the
+  names, where the line's thing is, and keeps the names off it.
+- **Measured:** 11.6.3b L32: H → H⁺ + e⁻ (before: names only); code film checks 0 → 0, chhaya exam 40/42 → 40/42.
+- **Lesson kept:** a name is taught with the thing's origin when the origin is what makes the names mean the same; the
+  kit is where BIE keeps such origins, so every heading gets them.
