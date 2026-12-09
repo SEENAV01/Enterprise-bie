@@ -4578,6 +4578,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a close-up and its context are two views at once, not one camera: the child sees where (above) and
   what (below) together, and the film is made once.
 
+## Entry · eyes v3: clean outlines (9 December 2026)
+
+- **Taught:** building Claude's demo v2, the eyes' outline of a shiny round balloon was jagged and the water's spiky, so a
+  light on them looked broken; Claude had to draw a ring by hand.
+- **Changed in BIE:** `aankh._outline` (holes filled, narrow bays closed, a nearly round field drawn as its hull, a long
+  outline simplified, never cut); `AREAS_V` 3.
+- **Measured:** demo v2's balloon, water and chloroplast areas smooth (pictures compared before and after); membranes and
+  folds unchanged in shape; the eyes, code form, studio and exam suites pass.
+- **Lesson kept:** an outline is for a light the child sees: judge it drawn on the picture, not by its point count.
+
 ## Entry · a thing given its names is born first (9 December 2026)
 
 - **Taught:** Navin on Claude's demo v2, L32: saying that a proton and H⁺ are one thing needs the hydrogen atom shown
@@ -4588,24 +4598,68 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a name is taught with the thing's origin when the origin is what makes the names mean the same; the
   kit is where BIE keeps such origins, so every heading gets them.
 
-## Entry · Raasta 2a, the bridge, part 1: BIE's toolbox blocks inside a film (9 December 2026)
+## Entry · five products in one meeting (9 December 2026)
 
-- **Taught:** the khaka readiness count (`docs/vision/khaka/TAIYAARI.md`) shows the film line can draw 31 % of the 62
-  chapters' golden-film ideas. Most of what it cannot draw (graphs, charts, waves, timelines, orbits) BIE already has as
-  demo-proven blocks in its old Remotion toolbox; those blocks were never joined to the film player.
+- **Taught:** demo v2's L31 could not show 2 H₂O → 4 H⁺ + O₂ as one meeting: BIE's form check stopped at three products.
+- **Changed in BIE:** `studio_film` form check: up to five products of at most three kinds (and up to nine points).
+- **Measured:** the meeting of L31 passes the check whole; six products are still refused.
+- **Lesson kept:** a limit set for clarity should count kinds of things, not copies of one thing.
+
+## Entry · Raasta 1a: what Claude's demo v2 showed, now code (9 December 2026)
+
+- **Taught:** Claude's line-by-line comparison of demo v2 and BIE's k10 (11.6.3b) found these on the demo's side and
+  missing in k10:
+  - a new word set inside a thin space, with the camera close;
+  - a split word's parts with their meanings;
+  - names pointing at their one thing;
+  - cannot-cross: the layer, a ✕ and its likeness named;
+  - the exam's swap;
+  - an analogy read part by part;
+  - no word cut by the frame.
+  Navin had named the cannot-cross ones himself ("tel jaisi parat ... name card aur paar nhi kar paate par cross").
 - **Changed in BIE:**
-  - `bie/brain/video/preview/main-bridge.tsx`: React, D3, KaTeX, the Remotion shim and 12 toolbox blocks, giving
-    `window.BIEBlocks.mount(el, name, data, {fps})` → `{seek, unmount}`.
-  - `build.mjs --bridge` builds it, with KaTeX's CSS (woff2 fonts) carried inside the script.
-  - `bie/brain/film_bridge.py`: the registry of blocks and the data keys they read, the checks (name, data, a box above
-    the subtitles and big enough) and `build()`. The bundle sits in the almaari as `bie-bridge.js` with its licences and
-    the hash of its sources.
-  - The player's `block` layer: a panel opens on its word, the block grows with the film's time, and the panel goes when
-    the shot changes.
-  - `studio_film.player_data` carries the block with its word time; `film_almaari.with_libs` adds the bundle only to a
-    film that draws a block.
-- **Measured:** the bundle is 958 KB (449 KB gzipped) and only films with a block carry it. In k10's real film page a
-  light curve from P = Pmax·I/(K+I) − R grows in a panel on line 19's word: no page errors, the screen check clean.
-- **Lesson kept:** before building a tool, look for it in BIE's own past work. Twelve blocks came into the film through
-  one small door, not twelve rewrites. Next: the graph line kind in `chhaya_film` with data computed by code, proven on
-  Chapter 11's graphs.
+  - `chhaya_film` gets `span_at`, `thin_space`, `roomy_spot`, `meanings` / `place_meanings`, `joined_to`, `exam_swap`,
+    `cannot_cross` and `analogy_map`.
+  - The camera goes close on a thin space the line's words sit in.
+  - A long word is clamped by its half width.
+  - The player's `keepTextsIn` slides a written word back inside the frame, and the screen check now looks at written
+    words too.
+- **Measured:**
+  - k10's own chhaya and maps written again: 10 of 40 lines change (5, 6, 8, 9, 10, 11, 12, 33, 35, 36).
+  - Film checks: the same list before and after, nothing new.
+  - The imtihaan floors are held (cf5t, cf5s and cf5r), and the cards' 110 of 110 are held.
+  - On k10's page with the new player, "INTERMEMBRANE SPACE" moves from 4 px off the edge to 64 px inside it.
+  - Tests: `TheDemoVTwoLessons` (8), `NoWordCutByTheFrame` (1).
+  - The whole proof is job k11 (11.6.3b on this code) and Navin's blind A/B with demo v2.
+- **Lesson kept:** a demo is worth as much as the rules it leaves behind. Each thing it did better became one rule of
+  the film code for every heading, tied to the chhaya's own words (yaani, takra kar wapas, ulat-palat, jaisi hai,
+  label on a part). It is not a per-line fix of 11.6.3b.
+
+## Entry · Raasta 2a, the bridge, part 1: BIE's toolbox blocks inside a film (9 December 2026, PR #359)
+
+- **Taught:** the khaka readiness count (`docs/vision/khaka/TAIYAARI.md`) shows that the film line can draw 31 % of the 62
+  chapters' golden-film ideas. Most of the rest (graphs, charts, waves, timelines, orbits) BIE already had as demo-proven
+  Remotion toolbox blocks, which were never joined to the film player.
+- **Changed in BIE:**
+  - `main-bridge.tsx`, built by `build.mjs --bridge`, holds 12 blocks behind `window.BIEBlocks.mount/seek`, with
+    KaTeX's woff2 fonts inside the script.
+  - `film_bridge.py` keeps the registry, the checks and `build()`, and records the bundle's and its sources' sha256.
+  - `almaari/bie-bridge.js` and `LICENSE-bridge.txt`.
+  - The player's `block` panel opens on its word and grows with the film's time.
+  - `player_data` carries the block; `with_libs` adds the bundle only when a film needs it.
+- **Measured:** the bundle is 958 KB (449 KB gzipped). In k10's real page the light curve grows on line 19, with no page
+  errors and the screen check clean.
+- **Lesson kept:** before building a tool, look for it in BIE's own past work. Twelve blocks came through one small door,
+  not twelve rewrites.
+
+## Entry · job k11's check: one pass, not two (9 December 2026)
+
+- **Taught:** k11 showed every demo lesson, but "bahar wa" was cut on line 9. Raasta 1a had added a second keep-in pass
+  (keepTextsIn) beside the player's own skEdge. Each pass set the same transform from its own memory, so they undid each
+  other. The film's look also ran without the pass, so the check flagged words that playing keeps whole.
+- **Changed in BIE:** the duplicate pass is gone. skEdge keeps a margin of 1.5 % of the frame (it was 6 px, enough to cut
+  a word's outline), and the screen check runs it before it measures. The thin-space lean stays within the player's 1.3.
+- **Measured:** on k11's page the check no longer flags ACTIVATION OF ELECTRONS. Film, studio and chhaya suites pass.
+- **Lesson kept:** "reuse, do not duplicate" holds inside one file too. Search the player for the thing first (here
+  "edge"), then extend it. Also learned: several PRs open at once that all touch STATUS.md and SEEKH_LOG.md keep
+  conflicting, and each merge of main restarts the 40-minute gate. Notes go in one docs-only PR after the code is in.

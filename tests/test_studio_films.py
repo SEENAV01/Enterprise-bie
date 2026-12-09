@@ -860,6 +860,20 @@ class TheFlowPausesAndAreasLight(unittest.TestCase):
         self.assertIn("if(i===0&&ac.rideL){ac.rideL.x=p[0];ac.rideL.y=p[1]/.5625;}", page)
 
 
+class NoWordCutByTheFrame(unittest.TestCase):
+    """Claude's demo v2 against job k10 (9 December 2026): "INTERMEMBRANE SPACE" and "ACTIVATION OF ELECTRONS" stood half
+    off the frame while the camera was close, and the screen check never saw it (it looked at names and cards only)."""
+
+    def test_the_player_keeps_written_words_in_and_the_check_sees_them(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        edge = page[page.index("function skEdge("):page.index("function edgeCut(")]
+        self.assertIn("M=Math.max(6,S.width*.015)", edge)       # a margin the word's outline fits in
+        self.assertNotIn("keepTextsIn", page)                    # one pass only: two passes fought over one transform (k11)
+        audit = page[page.index("audit:()=>"):page.index("state:()=>")]
+        self.assertIn("skEdge(performance.now(),true)", audit)  # the check sees what playing shows
+        self.assertIn("#stage text.skt", audit)
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -2295,6 +2309,22 @@ class FilmSaysTheScript(unittest.TestCase):
         self.assertTrue(min(sizes) >= 28 and max(sizes) <= studio_script.FILM_LINES, sizes)
         self.assertEqual([len(f) for f in studio_script._cut(points(60, 5))], [1, 1])  # a long point is a film by itself
         self.assertEqual(studio_script._cut([]), [])
+
+
+class FiveProducts(unittest.TestCase):
+    def test_two_waters_give_four_h_plus_and_an_oxygen_in_one_meeting(self):
+        made = film()
+        s = made["shots"][0]["sentences"][0]
+        s["reacts"] = [{"inputs": [{"what": "H2O", "from": [40, 70], "came": "", "road": []},
+                                   {"what": "H2O", "from": [58, 72], "came": "", "road": []}], "at": [49, 64],
+                        "outputs": [{"what": "H+", "to": [28, 82]}, {"what": "H+", "to": [38, 88]}, {"what": "H+", "to": [62, 88]},
+                                    {"what": "H+", "to": [72, 82]}, {"what": "O2", "to": [66, 66]}],
+                        "label": "", "ms": 4000, "loop": False, "leave": 2, "size": 0}]
+        found = " | ".join(studio_film.problems(made, QUESTION))
+        self.assertNotIn("1 to 3 inputs", found)
+        self.assertNotIn("in 0..100", found)
+        s["reacts"][0]["outputs"].append({"what": "e-", "to": [50, 40]})              # six: too many
+        self.assertIn("1 to 5 outputs", " | ".join(studio_film.problems(made, QUESTION)))
 
 
 class FilmRulesOf29November(unittest.TestCase):

@@ -368,11 +368,13 @@ function textLayer(){const base=$('world').querySelector('.svg.base');if(!base)r
   t.querySelectorAll('[id]').forEach(e=>{e.dataset.oid=e.id;e.removeAttribute('id');});$('world').appendChild(t);texts=[...t.querySelectorAll('text')];}
 // a word the camera cuts at the frame edge fades out (half a word on screen reads as a mistake); it returns when whole again
 let lastSk=0;
-function skEdge(now){if(!wsvg||now-lastSk<150)return;lastSk=now;const S=$('stage').getBoundingClientRect(),W=wsvg.getBoundingClientRect(),
+function skEdge(now,force){if(!wsvg||(!force&&now-lastSk<150))return;lastSk=now;const S=$('stage').getBoundingClientRect(),W=wsvg.getBoundingClientRect(),M=Math.max(6,S.width*.015),
   ux=W.width/100,uy=W.height/56.25;if(!ux||!uy)return;
   wsvg.querySelectorAll('g.skg text.skt').forEach(q=>{const r=q.getBoundingClientRect();if(!r.width)return;let dx=0,dy=0;
-    if(r.left<S.left+6)dx=S.left+6-r.left;else if(r.right>S.right-6)dx=S.right-6-r.right;
-    if(r.top<S.top+6)dy=S.top+6-r.top;else if(r.bottom>S.bottom-6)dy=S.bottom-6-r.bottom;
+    // a margin wide enough for the word's dark outline (job k10: INTERMEMBRANE SPACE and ACTIVATION OF ELECTRONS sat
+    // 4 px from the edge with their outline cut; Claude's demo v2 kept every word clear of it)
+    if(r.left<S.left+M)dx=S.left+M-r.left;else if(r.right>S.right-M)dx=S.right-M-r.right;
+    if(r.top<S.top+M)dy=S.top+M-r.top;else if(r.bottom>S.bottom-M)dy=S.bottom-M-r.bottom;
     if(dx||dy){const ox=(+q.dataset.dx||0)+dx/ux,oy=(+q.dataset.dy||0)+dy/uy;q.dataset.dx=ox;q.dataset.dy=oy;q.setAttribute('transform',`translate(${ox.toFixed(2)} ${oy.toFixed(2)})`);}});}
 function edgeCut(now){skEdge(now);if(!texts.length||now-lastCut<120)return;lastCut=now;const S=$('stage').getBoundingClientRect();
   for(const t of texts){const r=t.getBoundingClientRect();if(!r.width)continue;
@@ -1241,8 +1243,8 @@ if(VIEW_MODE==='whole'){setInterval(()=>{try{tallSay({bie:'state',state:JSON.par
 if(VIEW_MODE)window.addEventListener('load',()=>{try{window.parent.postMessage({bie:'ready',view:VIEW_MODE},'*');}catch(e){}});
 if(/cinema/.test(location.hash))document.querySelector('.film').classList.add('cinema');
 window.BIEFilm={events,play:()=>{stop();dreamEvent('play');show(0,0);if(!playing)$('play').click();},
-  audit:()=>{const S=$('stage').getBoundingClientRect(),out=[],ghost=[];
-    document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .board,#stage .came').forEach(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
+  audit:()=>{skEdge(performance.now(),true);const S=$('stage').getBoundingClientRect(),out=[],ghost=[];
+    document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .board,#stage .came,#stage text.skt').forEach(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
       if(!r.width||cs.visibility==='hidden'||+cs.opacity<.2)return;if(r.left<S.left-2||r.top<S.top-2||r.right>S.right+2||r.bottom>S.bottom+2)out.push((e.textContent||'').slice(0,40));});
     Object.values(parts).forEach(P=>{if(P.to&&P.to.op>=.99&&(P.from||{}).op>=.99&&+getComputedStyle(P.el).opacity<.9&&P.el.style.visibility!=='hidden')ghost.push(P.id);});return{outside:out,ghost};},state:()=>({shot:si,sentence:ki,playing,camera:{ox:cam.ox,oy:cam.oy,s:cam.s},actors:actors.map(a=>a.kind),labels:labels.length,voice:BIEVoice.state,words:texts.length,cut:texts.filter(t=>t.classList.contains('cut')).length,
   ask:ask?ask.card.textContent:'',path:($('stage').querySelector('.path')||{}).textContent||'',alive:!!alive,parts:Object.values(parts).map(P=>Object.assign({id:P.id,spin:P.el.classList.contains('p-spin'),roll:P.el.classList.contains('p-roll'),riders:P.riders.length},P.now)),go:(i,k)=>{stop();show(i,k);}})};

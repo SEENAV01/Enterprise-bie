@@ -179,7 +179,13 @@ AREA_MAX = 0.45                   # over 45 %, or holding three corners: the bac
 # little. With one tolerance for both, the bucket's blue water grew over the grey metal, the handle and the floor's
 # shadow (L4, L6: its light ran out of the bucket to the frame's edges)
 AREA_HUE = 10
-AREAS_V = 2                       # the eyes' area rules a card's areas were made by; an older card's are made again
+AREAS_V = 3                       # the eyes' area rules a card's areas were made by; an older card's are made again
+# the outline of an area (Claude's demo v2 of 11.6.3b, 9 December 2026: the balloon's outline came out jagged, its shine
+# and shade left out of the grow, and a long outline was cut at 80 points): holes filled, bays narrower than AREA_CLOSE of
+# the width closed, a nearly round field drawn as its hull, and the outline simplified, never cut
+AREA_CLOSE = 0.01
+AREA_ROUND = 0.92                 # a field filling this share of its hull is drawn as the hull (a balloon, a cell)
+AREA_POINTS = 80
 
 
 def _point(value) -> list | None:
@@ -189,6 +195,33 @@ def _point(value) -> list | None:
     if isinstance(value, (list, tuple)) and len(value) == 1:
         return _point(value[0])
     return None
+
+
+def _outline(mask: np.ndarray, w: int):
+    """The outline of one grown field as an OpenCV contour of at most AREA_POINTS points, or None."""
+    import cv2
+    m = mask.astype(np.uint8)
+    found, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not found:
+        return None
+    c = max(found, key=cv2.contourArea)
+    solid = np.zeros_like(m)
+    cv2.drawContours(solid, [c], -1, 1, thickness=cv2.FILLED)          # its holes (a shine, a shade) are its own
+    k = max(3, int(round(AREA_CLOSE * w)) | 1)
+    solid = cv2.morphologyEx(solid, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    found, _ = cv2.findContours(solid, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not found:
+        return None
+    c = max(found, key=cv2.contourArea)
+    hull = cv2.convexHull(c)
+    if cv2.contourArea(hull) > 0 and cv2.contourArea(c) / cv2.contourArea(hull) >= AREA_ROUND:
+        c = hull
+    eps = 0.004 * cv2.arcLength(c, True)
+    out = cv2.approxPolyDP(c, eps, True)
+    while len(out) > AREA_POINTS:
+        eps *= 1.4
+        out = cv2.approxPolyDP(c, eps, True)
+    return out if len(out) >= 3 else None
 
 
 def areas(rgb: np.ndarray, at: dict) -> dict:
@@ -221,14 +254,10 @@ def areas(rgb: np.ndarray, at: dict) -> dict:
             best = m
         if best is None or best.mean() < AREA_MIN:
             continue
-        found, _ = cv2.findContours(best.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        if not found:
+        c = _outline(best, w)
+        if c is None:
             continue
-        c = max(found, key=cv2.contourArea)
-        c = cv2.approxPolyDP(c, 0.004 * cv2.arcLength(c, True), True)
-        if len(c) < 3:
-            continue
-        poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c[:80]]
+        poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c]
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]
         out[name] = {"poly": poly, "box": [min(xs), min(ys), max(xs), max(ys)], "share": round(float(best.mean()) * 100, 1)}
     return out

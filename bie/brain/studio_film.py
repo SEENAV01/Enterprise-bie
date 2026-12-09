@@ -998,11 +998,13 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
             out.append(f"{where}: grow label {grow['label']!r} is not spoken in this sentence (dikhaya = bola)")
     for react in sentence.get("reacts") or []:
         ins, outs = react.get("inputs") or [], react.get("outputs") or []
-        if not (1 <= len(ins) <= 3 and 1 <= len(outs) <= 3):
-            out.append(f"{where}: a react has 1 to 3 inputs and 1 to 3 outputs")
+        # up to five products of at most three kinds: two waters give four H⁺ and one O₂ at once (Claude's demo v2 of
+        # 11.6.3b, L31, 9 December 2026: the meeting could not be shown whole and its fourth H⁺ came on its own)
+        if not (1 <= len(ins) <= 3 and 1 <= len(outs) <= 5 and len({x.get("what") for x in outs}) <= 3):
+            out.append(f"{where}: a react has 1 to 3 inputs and 1 to 5 outputs of at most 3 kinds")
         if any(x.get("what") not in ACTORS for x in ins + outs):
             out.append(f"{where}: a react's what must be a sprite or a kit molecule")
-        if not _inside([react.get("at")] + [x.get("from") for x in ins] + [x.get("to") for x in outs], 2, 7):
+        if not _inside([react.get("at")] + [x.get("from") for x in ins] + [x.get("to") for x in outs], 2, 9):
             out.append(f"{where}: a react's at, from and to are [x, y] in 0..100")
         if not 1500 <= float(react.get("ms") or 0) <= 9000:
             out.append(f"{where}: a react's ms is 1500 to 9000")
