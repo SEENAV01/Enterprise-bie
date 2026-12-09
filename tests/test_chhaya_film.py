@@ -352,7 +352,7 @@ class TheDemoVTwoLessons(unittest.TestCase):
         # it lies along the band: most of its length is inside it, not across the ring's upright side
         along = sum(chhaya_film.in_poly(band, [at[0] + half * (i / 4 - 1), at[1]]) for i in range(9))
         self.assertGreaterEqual(along, 6)
-        self.assertGreaterEqual(self.lines[9]["zoom"]["scale"], 1.6)
+        self.assertEqual(self.lines[9]["zoom"]["scale"], studio_film.cam_turn())        # leaning in as far as allowed
         self.assertNotIn("Intermembrane space", [p["label"] for p in self.lines[9]["pins"]])
 
     def test_a_split_words_parts_get_their_meanings_and_the_gap_is_measured(self):
@@ -361,7 +361,7 @@ class TheDemoVTwoLessons(unittest.TestCase):
         self.assertLessEqual(math.dist(got["= jagah"], got["SPACE"]), 7)
         (naap,) = [x for x in self.lines[10]["sketch"] if x["kind"] == "measure"]
         self.assertLessEqual(abs(naap["points"][1][1] - naap["points"][0][1]), 12)     # across the band, not the ring
-        self.assertGreaterEqual(self.lines[10]["zoom"]["scale"], 1.6)                    # the camera stays on the band
+        self.assertGreaterEqual(self.lines[10]["zoom"]["scale"], 1.25)                   # the camera stays on the band
 
     def test_two_words_of_one_thing_sit_right_over_it(self):
         got = self.texts(33)

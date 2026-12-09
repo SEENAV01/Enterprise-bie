@@ -3211,7 +3211,8 @@ class Writer:
             z = {"x": 50, "y": 50, "scale": 1.0}        # the swap's two arrows run between both sides: the whole picture
         spaces = [q for q in getattr(self, "line_spaces", []) if thin_space(q)]
         if spaces:
-            # a new word set in a thin space, and its meaning on the next line: the camera goes close on the space so the
+            # a new word set in a thin space, and its meaning on the next line: the camera leans in on the space (no further than
+            # the player's lean, Navin's 1.3 of 24 November 2026; a true close-up is a dive into its own picture) so the
             # word reads inside it (Claude's demo v2 of 11.6.3b, 9 December 2026, L10-L11; job k10 stood at 1.25, the word
             # by the frame's edge, then went back to the whole picture for INTER and SPACE)
             here = [tuple(x["points"][0]) for x in s["sketch"] if x["kind"] == "text" and x.get("points")
@@ -3220,7 +3221,7 @@ class Writer:
             sp = span_at(spaces[0], c[0], c[1])
             thick = (sp[1] - sp[0]) if sp else 6.0
             z = {"x": round(_clip(c[0], 20, 80)), "y": round(_clip((sp[0] + sp[1]) / 2 if sp else c[1], 25, 75)),
-                 "scale": round(min(2.2, max(1.6, 16.0 / max(thick, 1.0))), 2)}
+                 "scale": round(min(studio_film.cam_turn(), max(1.25, 16.0 / max(thick, 1.0))), 2)}
         # this line's own names and words stay in the frame (job k6's look, 11.6.3b: "Thylakoid membrane" and "andar"
         # cut by the frame's edge); older names may leave a close-up, which the player keeps from being cut (job k7:
         # every name of the shot held the camera at 1.0 on L13 and L14)

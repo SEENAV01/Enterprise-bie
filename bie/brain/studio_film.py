@@ -1220,6 +1220,7 @@ def problems(film, question: dict) -> list:
     out += (picture_problems(film) + parts_problems(film) + photo_problems(film) + crowd_problems(film)
             + ([] if golden else overlay_problems(film)) + _aatma_problems(film) + time_problems(film)
             + compare_problems(film) + step_problems(film) + figure_problems(film) + dream_problems(film)
+            + _bridge_problems(film)
             + (path_end_problems(film) + joining_problems(film) if scripted else [])
             # Navin's golden film (1 December 2026): the checks that stopped good showing in job p4 are off for a film made
             # to Navin's own screen plan: D6's no-inset (above), A5's something-new on every line (words were pinned on
@@ -2739,6 +2740,11 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             if board.get("add") or str(board.get("lit") or "").strip():
                 sentences[-1]["board"] = {"add": [str(q) for q in board.get("add") or [] if str(q).strip()],
                                           "lit": str(board.get("lit") or "")}
+            block = sentence.get("block") or {}
+            if block.get("name"):       # a toolbox block through the bridge, from its word (bie/brain/film_bridge.py)
+                at = said_at([block["on"]], text, sentences[-1]["dur"]) if block.get("on") else None
+                sentences[-1]["block"] = {"name": str(block["name"]), "data": block.get("data") or {},
+                                          "box": [float(v) for v in block.get("box") or [8, 8, 92, 72]], "at": at or 0}
             if sentences[-1]["to_step"] >= 0:
                 sentences[-1]["step_at"] = step_times(list(visual.get("steps") or []), state, sentences[-1]["to_step"],
                                                       text, sentences[-1]["dur"])
@@ -3463,6 +3469,11 @@ def scene_segments(shot: dict, seconds: dict, fps: int = 12) -> list:
 
 
 CUTAWAY_INSIDE = re.compile(r"(?i)\b(cutaway|cut open|cut in half|cross[- ]section|museum (?:science )?model)\b")
+
+
+def _bridge_problems(film: dict) -> list:
+    from . import film_bridge
+    return film_bridge.problems(film)
 
 
 def dream_problems(film: dict) -> list:

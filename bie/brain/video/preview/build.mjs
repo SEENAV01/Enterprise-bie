@@ -18,6 +18,7 @@ const out = process.argv[2] && !process.argv[2].startsWith("--") ? process.argv[
 const toolbox = process.argv.includes("--toolbox");
 const engine = process.argv.includes("--engine");
 const engine3d = process.argv.includes("--engine3d");
+const bridge = process.argv.includes("--bridge");
 const nodePath = process.env.NODE_PATH || execFileSync("npm", ["root", "-g"]).toString().trim();
 const candidates = [process.env.ESBUILD, join(nodePath, "esbuild/bin/esbuild"), "/opt/npm-tools/node_modules/esbuild/bin/esbuild"].filter(Boolean);
 const esbuild = candidates.find((c) => existsSync(c)) || "esbuild";
@@ -36,6 +37,17 @@ if (toolbox) {
     `--outfile=${join(out, "toolbox.js")}`], { stdio: "inherit", env });
   writeFileSync(join(out, "toolbox.html"), page("toolbox.js", existsSync(join(out, "toolbox.css")) ? "toolbox.css" : ""));
 }
+if (bridge) {
+  // the film bridge (Raasta 2a): KaTeX's CSS with its fonts as data first, then one script that carries that CSS, so a
+  // film page stays one offline file (bie/brain/film_bridge.py commits it into the almaari)
+  // only the woff2 fonts go in (every browser that plays the film reads woff2); woff and ttf are left out
+  execFileSync(esbuild, [join(here, "bridge-css.css"), "--bundle", "--minify", "--loader:.woff2=dataurl", "--loader:.woff=empty",
+    "--loader:.ttf=empty", "--log-level=error", `--outfile=${join(out, "bridge.css")}`], { stdio: "inherit", env });
+  const { readFileSync } = await import("node:fs");
+  writeFileSync(join(here, "bridge-css.gen.ts"), "export default " + JSON.stringify(readFileSync(join(out, "bridge.css"), "utf8")) + ";\n");
+  execFileSync(esbuild, [join(here, "main-bridge.tsx"), ...common, "--loader:.css=empty", "--log-level=error",
+    `--outfile=${join(out, "bridge.js")}`], { stdio: "inherit", env });
+}
 if (engine) {
   execFileSync(esbuild, [join(here, "../engine/engine.mjs"), "--bundle", "--format=iife", "--minify", "--log-level=error",
     `--outfile=${join(out, "engine.js")}`], { stdio: "inherit", env });
@@ -46,4 +58,4 @@ if (engine3d) {
     `--outfile=${join(out, "engine3d.js")}`], { stdio: "inherit", env });
   writeFileSync(join(out, "engine3d.html"), `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0"><div id="root"></div><script src="engine3d.js"></script></body></html>`);
 }
-console.log("built " + out + (toolbox ? " (with toolbox)" : "") + (engine ? " (with engine)" : "") + (engine3d ? " (with 3D)" : ""));
+console.log("built " + out + (toolbox ? " (with toolbox)" : "") + (bridge ? " (with the film bridge)" : "") + (engine ? " (with engine)" : "") + (engine3d ? " (with 3D)" : ""));
