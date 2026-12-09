@@ -112,6 +112,8 @@
 .world .side{position:absolute;top:3%;transform:translateX(-50%);padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
 .tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,1.9cqw,2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
+.blk{position:absolute;overflow:hidden;border-radius:1cqw;background:#10202c;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);animation:inn .5s both;pointer-events:none}
+.blk>div{position:absolute;left:0;top:0;transform-origin:0 0}
 /* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
 .came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
 .came.on{opacity:1}
@@ -754,7 +756,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
       ac.b.style.transform=`translate(-50%,-50%) scale(${(.2+1.1*ease(Math.min(1,u*2))).toFixed(2)})`;ac.b.style.opacity=(u<.5?1:Math.max(.25,1-(u-.5)*1.5)).toFixed(2);}}}
-  placeLabels();declutter(now);requestAnimationFrame(tick);}
+  placeLabels();declutter(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
 
 // --- labels live in screen space so they stay readable at any zoom; their anchors follow the camera ------------------------
@@ -864,13 +866,22 @@ function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!label
 function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
   if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
 function clearShot(){clip=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
-function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forEach(e=>e.remove());
+function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl').forEach(e=>e.remove());blockGone();
   if(s.split&&s.split.left){const w=$('world');w.appendChild(el('div','split'));
     [[s.split.left,25],[s.split.right,75]].forEach(([n,x])=>{const c=el('div','side');c.textContent=n;c.style.left=x+'%';w.appendChild(c);});}
   if(s.figure&&(s.figure.svg||s.figure.img)){const f=el('div','fig'+(s.figure.corner?' corner c-'+s.figure.corner:'')),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';
     if(s.figure.img){const im=el('img');im.alt='';im.src=s.figure.img;b.appendChild(im);}else b.innerHTML=s.figure.svg;
     f.appendChild(t);f.appendChild(b);$('stage').appendChild(f);}}
 // a comparison's table stands above the subtitles, big enough to read (the rehearsal of kadam 9, L14: it sat under them)
+// the bridge (Raasta 2a, 9 December 2026): one of BIE's own toolbox blocks (a graph drawn from its equation, a wave, a
+// timeline ...) in a panel on the film, from its word, growing with the film's own time (bie/brain/film_bridge.py)
+let BLK=null;
+function blockGone(){if(BLK){try{BLK.h.unmount();}catch(e){}BLK.el.remove();BLK=null;}}
+function blockDo(b){blockGone();if(!window.BIEBlocks||!b||!b.name)return;const bx=b.box||[8,8,92,72],e=el('div','blk'),inner=el('div');
+  e.style.left=bx[0]+'%';e.style.top=bx[1]+'%';e.style.width=(bx[2]-bx[0])+'%';e.style.height=(bx[3]-bx[1])+'%';e.appendChild(inner);$('stage').appendChild(e);
+  const r=e.getBoundingClientRect(),k=Math.min(r.width/1920,r.height/1080)||.5;inner.style.width='1920px';inner.style.height='1080px';inner.style.transform=`scale(${k})`;
+  inner.style.left=((r.width-1920*k)/2)+'px';inner.style.top=((r.height-1080*k)/2)+'px';
+  try{BLK={el:e,h:window.BIEBlocks.mount(inner,b.name,b.data||{},{fps:30}),t0:performance.now()};}catch(err){e.remove();BLK=null;}}
 function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
   [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
   $('stage').appendChild(t);}
@@ -1177,6 +1188,7 @@ function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
   if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
   (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='bubble')dreamEvent('pop');}));
   (t.unsketch||[]).forEach(it=>later(it.at,()=>unsketchDo(it)));if(t.board)later(.2,()=>boardDo(t.board));
+  if(t.block)later(t.block.at||0,()=>blockDo(t.block));
   (t.sounds||[]).forEach(q=>later(q.at,()=>dreamEvent('sound',{what:q.kind})));
   (t.voices||[]).forEach((q,i)=>later(q.at,()=>{dreamEvent('say',{i,text:q.text});if(q.audio){try{const a=new Audio(q.audio);a.volume=.85;a.play().catch(()=>{});}catch(e){}}}));
   (t.moves||[]).forEach(m=>{if(m.what==='water')dreamEvent('water',{at:now+(m.at!=null?m.at*1000:300),ms:(t.dur||3)*1000});});}

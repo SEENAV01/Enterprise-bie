@@ -10,3 +10,7 @@ node_modules/
 build/
 dist/
 *.egg-info/
+
+# the film bridge build writes this beside main-bridge.tsx (bie/brain/film_bridge.py)
+bie/brain/video/preview/bridge-css.gen.ts
+.bridge-build/

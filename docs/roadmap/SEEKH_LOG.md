@@ -4587,3 +4587,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** 11.6.3b L32: H → H⁺ + e⁻ (before: names only); code film checks 0 → 0, chhaya exam 40/42 → 40/42.
 - **Lesson kept:** a name is taught with the thing's origin when the origin is what makes the names mean the same; the
   kit is where BIE keeps such origins, so every heading gets them.
+
+## Entry · Raasta 2a, the bridge, part 1: BIE's toolbox blocks inside a film (9 December 2026)
+
+- **Taught:** the khaka readiness count (`docs/vision/khaka/TAIYAARI.md`) shows the film line can draw 31 % of the 62
+  chapters' golden-film ideas. Most of what it cannot draw (graphs, charts, waves, timelines, orbits) BIE already has as
+  demo-proven blocks in its old Remotion toolbox; those blocks were never joined to the film player.
+- **Changed in BIE:**
+  - `bie/brain/video/preview/main-bridge.tsx`: React, D3, KaTeX, the Remotion shim and 12 toolbox blocks, giving
+    `window.BIEBlocks.mount(el, name, data, {fps})` → `{seek, unmount}`.
+  - `build.mjs --bridge` builds it, with KaTeX's CSS (woff2 fonts) carried inside the script.
+  - `bie/brain/film_bridge.py`: the registry of blocks and the data keys they read, the checks (name, data, a box above
+    the subtitles and big enough) and `build()`. The bundle sits in the almaari as `bie-bridge.js` with its licences and
+    the hash of its sources.
+  - The player's `block` layer: a panel opens on its word, the block grows with the film's time, and the panel goes when
+    the shot changes.
+  - `studio_film.player_data` carries the block with its word time; `film_almaari.with_libs` adds the bundle only to a
+    film that draws a block.
+- **Measured:** the bundle is 958 KB (449 KB gzipped) and only films with a block carry it. In k10's real film page a
+  light curve from P = Pmax·I/(K+I) − R grows in a panel on line 19's word: no page errors, the screen check clean.
+- **Lesson kept:** before building a tool, look for it in BIE's own past work. Twelve blocks came into the film through
+  one small door, not twelve rewrites. Next: the graph line kind in `chhaya_film` with data computed by code, proven on
+  Chapter 11's graphs.

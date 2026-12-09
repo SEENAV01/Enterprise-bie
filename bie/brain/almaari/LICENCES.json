@@ -40,6 +40,31 @@
    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
    "where": "bie/brain/aankh.py: the code's eyes find every face in a film picture, run by OpenCV's FaceDetectorYN on the building machine; nothing of it goes into a film page",
    "copyright": "Copyright (c) 2020 Shiqi Yu"
+  },
+  {
+   "name": "bie-bridge",
+   "version": "1",
+   "licence": "MIT",
+   "licences": {
+    "react": "MIT",
+    "react-dom": "MIT",
+    "katex": "MIT",
+    "d3": "ISC",
+    "blocks": "BIE's own code"
+   },
+   "source": "bie/brain/video/preview/main-bridge.tsx built by bie/brain/film_bridge.build (esbuild)",
+   "file": "bie-bridge.js",
+   "sha256": "6525e2d86cf856190735e48652283083573e292284e3bcd9608a26fabb503b00",
+   "sources_sha256": "3112b1db0b85b929fb34c0bf80de2bfb5bbde06c93f23af22f3f2c7733dc6419",
+   "packages": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "d3": "7.9.0",
+    "katex": "0.16.47",
+    "esbuild": "0.28.2"
+   },
+   "where": "inside a film page, only when a sentence draws a toolbox block (sentence block)",
+   "copyright": "Copyright (c) Meta Platforms, Inc. and affiliates (React); Mike Bostock (D3); Khan Academy and other contributors (KaTeX)"
   }
  ]
 }

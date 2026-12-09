@@ -177,6 +177,9 @@ def with_libs(page: str, data: dict) -> str:
         lib = next(x for x in LEDGER["libraries"] if x["name"] == "roughjs")
         code.append(f"/*! rough.js {lib['version']} ({lib['licence']}) {lib['copyright']} */\n"
                     + (HERE / lib["file"]).read_text(encoding="utf-8").replace("</", "<\\/"))
+    from . import film_bridge
+    if film_bridge.needs_bridge(data):            # BIE's toolbox blocks (a graph from its equation ...): Raasta 2a
+        code.append(film_bridge.code())
     return page.replace(LIB_MARK, "\n".join(code), 1) if LIB_MARK in page else page
 
 
