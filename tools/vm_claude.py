@@ -1006,6 +1006,7 @@ def main(argv=None) -> int:
     parser.add_argument("--brain", default="claude", choices=["claude", "codex"])   # stage film: who plans and directs
     parser.add_argument("--redo", default="")                # stage film with resume_from: finished steps done again
     parser.add_argument("--mp4", action="store_true")         # stage film: also play and record the film as an MP4
+    parser.add_argument("--tall", action="store_true")        # with --mp4: also the 9:16 page, recorded and measured
     parser.add_argument("--chhaya", default="")              # stage film: a stage tags run, the film made from its chhaya
     parser.add_argument("--form", default="")                # stage film with chhaya: "code", BIE's code writes the form
     parser.add_argument("--no-review", action="store_true")  # stage film with form code: no review step (padav 5, kadam 3)
