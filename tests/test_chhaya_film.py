@@ -287,6 +287,41 @@ class TheKSevenWords(unittest.TestCase):
         self.assertEqual(film["shots"][0]["table"], [{"left": "lumen", "right": "intermembrane space"}])
 
 
+class ANamedThingIsBorn(unittest.TestCase):
+    """Navin, 9 December 2026, on Claude's demo v2 of 11.6.3b, L32: "jab proton aur h plus same hai btana tha to hydrogen
+    ka molecule electron ko chhodke h plus bante bhi to dikhana tha"."""
+
+    def test_the_thing_given_its_names_is_born_first_where_the_kit_knows_how(self):
+        z = {"Z": {"at": {"H⁺": [40, 50], "Lumen": [50, 60]}}}
+        s, _ = written([{"n": 1, "duniya": "Z", "kaam": ["naya shabd"], "cheezein": ["H⁺"],
+                         "dekhna": "ek H⁺ paas se; uske paas teen naam: 'H⁺', 'proton', 'hydrogen ion'"}], z,
+                       texts={1: "H⁺ asal mein ek proton hi hai, isliye use kabhi proton kehte hain, kabhi hydrogen ion."})
+        (r,) = s[0]["reacts"]
+        self.assertEqual([i["what"] for i in r["inputs"]], ["H"])
+        self.assertEqual([o["what"] for o in r["outputs"]], ["H+", "e-"])
+        self.assertEqual(r["outputs"][0]["to"], [40.0, 50.0])                # the H⁺ is born where the line's H⁺ is
+        names = {x["text"]: x["points"][0] for x in s[0]["sketch"] if x["kind"] == "text"}
+        self.assertEqual(list(names), ["H⁺", "proton", "hydrogen ion"])
+        for q in [r["at"]] + [o["to"] for o in r["outputs"]]:                 # the names keep off the birth
+            self.assertFalse(any(abs(q[0] - p[0]) < 3 and abs(q[1] - p[1]) < 3 for p in names.values()), q)
+
+    def test_a_thing_the_kit_does_not_know_the_birth_of_only_gets_its_names(self):
+        z = {"Z": {"at": {"ATP": [40, 50]}}}
+        s, _ = written([{"n": 1, "duniya": "Z", "kaam": ["naya shabd"], "cheezein": ["ATP"],
+                         "dekhna": "ATP chamke, uske paas do naam: 'ATP', 'energy currency'"}], z,
+                       texts={1: "ATP ko energy currency bhi kehte hain."})
+        self.assertEqual(s[0]["reacts"], [])
+
+    def test_11_6_3b_line_32_shows_the_hydrogen_atom_giving_up_its_electron(self):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k7.json.gz", "rt", encoding="utf-8") as f:
+            d = json.load(f)
+        film, _ = chhaya_film.write(d["chhaya"], d["maps"], d["lines"], flips=d["flips"], states=d["states"])
+        line = [s for sh in film["shots"] for s in sh["sentences"]][31]
+        self.assertEqual([(r["inputs"][0]["what"], [o["what"] for o in r["outputs"]]) for r in line["reacts"]],
+                         [("H", ["H+", "e-"])])
+
+
 class TheKEightFixes(unittest.TestCase):
     """Kadam 10 (job k8, 9 December 2026, Claude's line-by-line viewing of 11.6.3b made with aankh 2 and kadam 9): on job
     k7's inputs, the same chhaya and pictures."""
