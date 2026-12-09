@@ -1,0 +1,37 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "finished_at": 1796793421.6613946,
+ "images_made": 1,
+ "job": "demo-1163b-v2c",
+ "map_status": null,
+ "minutes": 7.3,
+ "plan_usage_after": {
+  "rateLimitResetCredits.availableCount": 1,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1796890140,
+  "rateLimits.primary.usedPercent": 13,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796890140,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 13,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "plan_usage_before": {
+  "rateLimitResetCredits.availableCount": 1,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1796890140,
+  "rateLimits.primary.usedPercent": 13,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1796890140,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 13,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "quality": null,
+ "results": "blindtest-results:runs/vm-demo-1163b-v2c-brain-image",
+ "started_at": 1796792983.3011146,
+ "status": "ok",
+ "stop_reason": null
+}
