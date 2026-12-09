@@ -272,5 +272,53 @@ class TheEyesFindAreas(unittest.TestCase):
         self.assertEqual(old["naksha"]["areas"]["Intermembrane space"]["share"], 9)   # the shelf's card is not changed
 
 
+class TheOutlineIsClean(unittest.TestCase):
+    """Claude's demo v2 of 11.6.3b (9 December 2026): the balloon's outline came out jagged and long outlines were cut.
+    The pictures are drawn with numpy alone; where OpenCV is missing (the CI runners; BIE's gate allows no skipped test)
+    the eyes find no areas, never a guess."""
+
+    @staticmethod
+    def disc(rgb, cx, cy, rx, ry, colour):
+        import numpy as np
+        yy, xx = np.ogrid[:rgb.shape[0], :rgb.shape[1]]
+        rgb[((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 <= 1] = colour
+
+    def test_a_round_field_with_a_shine_and_a_shaded_bay_is_drawn_round(self):
+        import numpy as np
+        from bie.brain import aankh
+        rgb = np.full((360, 640, 3), 200, np.uint8)
+        self.disc(rgb, 320, 180, 90, 90, (230, 190, 60))                      # a golden balloon on grey
+        self.disc(rgb, 290, 150, 18, 18, (255, 250, 235))                     # its shine
+        self.disc(rgb, 320, 268, 34, 22, (150, 110, 30))                      # a shaded bay open at its foot
+        found = aankh.areas(rgb, {"Gubbara": [50, 40]})
+        if not has_cv2():
+            self.assertEqual(found, {})
+            return
+        import cv2
+        got = found["Gubbara"]
+        xs, ys = [q[0] for q in got["poly"]], [q[1] for q in got["poly"]]
+        self.assertLessEqual(len(got["poly"]), aankh.AREA_POINTS)
+        self.assertGreater(max(ys), 72)                       # its foot is drawn across the bay, not up into it
+        self.assertTrue(cv2.isContourConvex(np.array([[[q[0] * 10, q[1] * 10]] for q in got["poly"]], np.int32)))
+        self.assertAlmostEqual((min(xs) + max(xs)) / 2, 50, delta=2)
+
+    def test_a_long_wavy_band_keeps_its_whole_outline(self):
+        import numpy as np
+        from bie.brain import aankh
+        rgb = np.full((360, 640, 3), 230, np.uint8)
+        xs = np.arange(5, 635)
+        mid = 180 + (30 * np.sin(xs / 4)).astype(int)
+        for x, y in zip(xs, mid):                                             # a wavy membrane across the picture
+            rgb[max(0, y - 7):y + 7, max(0, x - 3):x + 4] = (40, 110, 110)
+        found = aankh.areas(rgb, {"Membrane": [xs[300] / 6.4, mid[300] / 3.6]})
+        if not has_cv2():
+            self.assertEqual(found, {})
+            return
+        got = found["Membrane"]
+        self.assertLessEqual(len(got["poly"]), aankh.AREA_POINTS)
+        self.assertLess(got["box"][0], 5)
+        self.assertGreater(got["box"][2], 95)                 # from one edge to the other: nothing cut off
+
+
 if __name__ == "__main__":
     unittest.main()
