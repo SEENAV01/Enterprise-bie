@@ -1111,13 +1111,23 @@ function skPaint(g,from,c){if(!c)return;Array.from(g.childNodes).slice(from).for
 function skPop(n,x,y){n.style.transformBox='fill-box';n.style.transformOrigin='center';n.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'});}
 // a sketch "on the screen" stays its size and place while the picture moves under it (job k7, L15: the arrow from a
 // picture shrunk into its corner to what it points at)
+// a place's outline as a smooth closed line through the eyes' points, its corners kept (job k12: the eyes keep a round
+// place in a few points, and straight lines between them ringed the balloon with a polygon where demo v2 drew a round
+// line); a turn gentler than 65° gets a smooth tangent, a sharper one stays a corner (a bucket's rim)
+function ringPath(P){const n=P.length,f=v=>v.toFixed(2);if(n<4)return'M'+P.map(q=>f(q[0])+' '+f(q[1])).join('L')+'Z';
+  const turn=i=>{const a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n],ux=b[0]-a[0],uy=b[1]-a[1],vx=c[0]-b[0],vy=c[1]-b[1],lu=Math.hypot(ux,uy),lv=Math.hypot(vx,vy);
+    return lu<1e-6||lv<1e-6?180:Math.acos(Math.max(-1,Math.min(1,(ux*vx+uy*vy)/(lu*lv))))*180/Math.PI;};
+  const T=P.map((q,i)=>{if(turn(i)>65)return[0,0];const a=P[(i+n-1)%n],c=P[(i+1)%n];return[(c[0]-a[0])/2,(c[1]-a[1])/2];});
+  let d='M'+f(P[0][0])+' '+f(P[0][1]);
+  for(let i=0;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j];
+    d+=` C${f(a[0]+T[i][0]/3)} ${f(a[1]+T[i][1]/3)} ${f(b[0]-T[j][0]/3)} ${f(b[1]-T[j][1]/3)} ${f(b[0])} ${f(b[1])}`;}
+  return d+'Z';}
 function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
   if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
   // only the outline (a membrane, the skin of a space)
-  if(it.kind==='area'&&P.length>2){sv('path',{d:'M'+P.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z',
-    class:'skarea'+(st==='chalk'?' edge':''),pathLength:100},g);return;}
+  if(it.kind==='area'&&P.length>2){sv('path',{d:ringPath(P),class:'skarea'+(st==='chalk'?' edge':''),pathLength:100},g);return;}
   if(it.kind==='icon'){const m=(AL.icons||{})[it.icon];if(!m)return;const s=+it.size||5,[x,y]=P[0],ig=sv('g',{class:'skicon',
       transform:`translate(${(x-s/2).toFixed(2)} ${(y-s/2).toFixed(2)}) scale(${(s/24).toFixed(4)})`},g);
     // the place stays on the outer group and the pop runs on an inner one: a CSS transform replaces an SVG transform
