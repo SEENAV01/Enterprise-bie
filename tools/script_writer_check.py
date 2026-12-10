@@ -2,8 +2,9 @@
 writing moved from Codex to Claude; `.claude/skills/bie-script-writer`). Prints BIE's own problems
 (`studio_script.problems`, with the earlier headings of the same script as what was taught before), the voice measures
 the gold standard is measured by, with ``--before`` how much the heading grew since an earlier version (fix rounds that
-add sentences are patching), and the number, ledger and name engines' findings (``bie.brain.ank``, ``bie.brain.hisaab``,
-``bie.brain.naam``) in what the heading says and shows and in the book's own text for it.
+add sentences are patching), and the number, ledger, name and dated-fact registers' findings (``bie.brain.ank``,
+``bie.brain.hisaab``, ``bie.brain.naam``, ``bie.brain.taaza``) in what the heading says and shows and in the book's own
+text for it.
 
     python3 tools/script_writer_check.py --script script.json --chapter chapter_map.json --heading 11.6.3 \
         [--before old_script.json] [--json out.json]
@@ -22,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, kitab_jaanch, naam, studio_script  # noqa: E402
+from bie.brain import ank, hisaab, kitab_jaanch, naam, studio_script, taaza  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -80,6 +81,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     whole = "\n".join(str(v.get("content", "")) for v in (chapter.get("items") or {}).values())
     out["names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(said, book=whole)]
     out["book_names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(book)]
+    # dated facts (bie.brain.taaza; register R4): a value the book gives as current that has changed since
+    out["dated"] = [{k: f[k] for k in ("kind", "says", "why")} for f in taaza.check(said)]
+    out["book_dated"] = [{k: f[k] for k in ("kind", "says", "why")} for f in taaza.check(book)]
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -140,6 +144,13 @@ def main(argv=None) -> int:
         print(f"{len(result['book_names'])} name problems in the book's own text for this heading (never copy them):")
         for f in result["book_names"]:
             print(f" - [{f['kind']}] {f['why']}")
+    for key, what in (("dated", "dated facts in what this heading says (say the current value too)"),
+                      ("book_dated", "dated facts in the book's own text for this heading (keep the book's value for "
+                                     "the exam, S-14, and say the current one)")):
+        if result.get(key):
+            print(f"{len(result[key])} {what}:")
+            for f in result[key]:
+                print(f" - '{f['says']}': {f['why']}")
     if args.json:
         Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
