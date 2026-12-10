@@ -2944,6 +2944,13 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
         # the O2 coming out waits for "O₂")
         found = [m.start() for n in words if n and len(n) > 1
                  for m in re.finditer(re.escape(n) + r"(?! synthase)", low) if m.start() > start or (not ins and m.start() >= start)]
+        firsts = [low.find(n) for n in names(r.get("inputs") or []) if n and low.find(n) >= 0]
+        if not found and firsts and max(firsts + [after]) < start:
+            # an input said again after the product ("PQ ne H⁺ uthaye, aur NADPH banne mein bhi H⁺ kharch hue"): the
+            # product's word after the inputs' first saying (job b2, L16: the meeting ran at the line's start, before
+            # the H⁺ PQ picked up)
+            found = [m.start() for n in words if n and len(n) > 1
+                     for m in re.finditer(re.escape(n) + r"(?! synthase)", low) if m.start() > max(firsts + [after])]
         if found and low:
             ms = max(1500, min(9000, float(r.get("ms") or 4000)))
             at = min(found) / len(low) * seconds
