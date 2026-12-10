@@ -1141,7 +1141,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             first, said = self._run(tmp, tmp / "out1")
             self.assertIsNone(first["error"], first)
             self.assertEqual(first["almaari"], {"from_almaari": 0, "new_cards": 2, "filled": [], "missing": [],
-                                                "faces_by_eyes": first["almaari"]["faces_by_eyes"]})
+                                                "faces_by_eyes": first["almaari"]["faces_by_eyes"], "sam": False})
             cards = sorted((tmp / "out1" / "cards").glob("*.json"))
             self.assertEqual([c.stem for c in cards], ["dam", "membrane"])          # published for the shelf
             made = json.loads((tmp / "out1" / "made.json").read_text(encoding="utf-8"))
@@ -1193,3 +1193,21 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
                                                                                          stderr=""),
                                               binary="claude", python=str(venv / "python"))
             self.assertIn("no_review", summary["error"])
+
+
+class TheEyesSeeSam(unittest.TestCase):
+    """Job k15 (10 December 2026): every area was grown; the eyes looked for SAM in the default model cache while the parts
+    worker keeps it in $BIE_HOME/parts-models."""
+
+    def test_the_eyes_run_with_the_parts_model_cache_and_say_whether_sam_ran(self):
+        seen = {}
+
+        def run(cmd, **kw):
+            seen.update(kw)
+            (Path(cmd[-1]) / "eyes.json").write_text(json.dumps({"almaari": [], "new": ["a"], "sam": True}),
+                                                     encoding="utf-8")
+            return SimpleNamespace(returncode=0, stderr="")
+        with tempfile.TemporaryDirectory() as d:
+            got = vm_claude_film.lay_cards(Path(d), "python3", run=run)
+        self.assertTrue(seen["env"]["HF_HOME"].endswith("parts-models"))
+        self.assertTrue(got["sam"])

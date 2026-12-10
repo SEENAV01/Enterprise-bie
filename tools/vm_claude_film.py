@@ -774,8 +774,10 @@ def lay_cards(work: Path, python: str, run=subprocess.run) -> dict:
     again; a new picture gets the eyes' faces and clear places and a card for the shelf (published in ``cards/``). When
     the eyes cannot run, the place step's own maps stay and the summary says why."""
     try:
+        import vm_studio
+        # the eyes read SAM from the parts' own model cache, as the parts worker does (job k15: no SAM, every area grown)
         done = run([python or sys.executable, "-B", "-m", "bie.brain.aankh", "lay", str(work)], cwd=str(ROOT),
-                   capture_output=True, text=True, timeout=1800)
+                   capture_output=True, text=True, timeout=1800, env=vm_studio.parts_env())
     except Exception as exc:
         return {"error": f"{type(exc).__name__}: {str(exc)[:200]}"}
     if getattr(done, "returncode", 1) != 0 or not (work / "eyes.json").exists():
@@ -784,7 +786,7 @@ def lay_cards(work: Path, python: str, run=subprocess.run) -> dict:
     report = json.loads((work / "eyes.json").read_text(encoding="utf-8"))
     return {"from_almaari": len(report.get("almaari") or []), "new_cards": len(report.get("new") or []),
             "filled": report.get("filled") or [], "missing": report.get("missing") or [],
-            "faces_by_eyes": bool(report.get("faces_by_eyes"))}
+            "faces_by_eyes": bool(report.get("faces_by_eyes")), "sam": bool(report.get("sam"))}
 
 
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
