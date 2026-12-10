@@ -4957,6 +4957,39 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   when it must step aside it stays in its own space. A question over a still picture needs its places lit, or the
   learner has nowhere to look.
 
+## 10 December 2026 (late night): b2 passed, and Navin's two notes (PR `b4-navin-b2`)
+
+- **Navin, 22:24:** "paas hai film bas do cheej": (1) at 1:40 "nadph ka molecule electron h plus carrier ke raaste se waha
+  jata dikh rha hai jabki us waqt hplus carrier stroma se lene ki baat ho rahi thi"; (2) "turbine nhi ghumta", and when
+  the dam's lower water is drawn off "taaki fark aur jyada bada ho jaaye to wo bada hota dikhana tha". "Baaki video achhi
+  hai just script ke hisab se cheejen ho aur visually communicate bhi ho learner se taaki learner juda rahe." b2 is locked
+  as the second passed code film (`b2-1163d.json.gz`: its own form 2 checks, today's form at most 2, exam 20 of 20; the
+  lock now also carries the planner's `fixes.json`).
+- **What the form had done:** L16 (`pakadna-chhodna`, raasta "stroma → PQ; stroma → FNR", dekhna "stroma mein PQ H⁺
+  pakde aur FNR par H⁺ NADPH mein jude") had no hand of its own: the badlaav's "NADPH bana" made a meeting at the first
+  road's end, PQ, and the NADPH flew from PQ along the membrane to its place; it also ran at the line's start, because
+  "H⁺" is said again after "NADPH". The dam's flow ("upar ka paani nali se turbine par neeche behta rehta") ran past the
+  turbine, but nothing had asked the map to cut it, so there was no part to turn. L13 ("neeche ka level gire; upar-neeche
+  ka farq bada dikhe") drew one drop leaving by the outlet and no level.
+- **Changed in BIE:**
+  - `pakadna-chhodna` with a raasta goes its roads (`chhaya_film.py`); with two roads the product is made at the end of
+    the road the dekhna names ("FNR par ... jude"), and when only what the line's own road brings joins, that trip is the
+    meeting's input, so the H⁺ that arrives is the one used up;
+  - a meeting waits for its product's word after the inputs' first saying when an input is said again after it
+    (`studio_film.timed`);
+  - a wheel the world's flow names (turbine, pahiya, chakki, pankha, rotor) is a part the map must cut (`needs`), and a
+    wheel the flow's road passes turns when the flow starts (`spin_wheels`, shared with the line's own water roads);
+  - a falling water level (`level_fall`): its level marked, a lower level and an arrow down on the word that draws it
+    off, and the measure from the other water's level stretches to it, "farq ↑", on the word of the difference.
+- **Measured on b2's own inputs and pictures (local, no AI):** L16: H⁺ to PQ at 1.8 s, the meeting at FNR flashing on
+  "NADPH"; L13: the level falls 4.5 points of the picture and the measure grows from 38.1 to 42.6; exam 20 of 20; look
+  8 → 8; form problems 2 → 2. k18 30 → 30, exam 42 of 42. The turbine turns only where the map cut it: b2's map had not,
+  so the next VM run (b3, fresh pictures) is its real proof. Tests: `TheBTwoVerdict` (4), `PassedCodeFilms` (k18 and
+  b2); the film and writer suites 807 passed.
+- **Lesson kept (Navin's words):** what moves on the screen is what the line says at that moment, and it says it to the
+  eye: a thing made where the line says, a wheel that turns when its water runs, a difference that grows when the line
+  says it grows.
+
 ## 10 December 2026 (late night): degree signs printed as a small raised o or 0 (books half A, PR `degree-signs`)
 
 - **Found (2d i, 14 findings):** Physics and Geography print the degree as a small raised letter o or digit 0 after the
