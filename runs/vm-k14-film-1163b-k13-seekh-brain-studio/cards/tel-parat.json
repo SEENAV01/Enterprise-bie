@@ -1,0 +1,595 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "d35618476bac5e7f36cf6389323084ae2b62be8b",
+ "picture": "tel-parat",
+ "world": "Membrane ki tel jaisi parat",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up of a short stretch of thylakoid membrane, seen from the side and a little from above so the cut face of its lipid bilayer is in view, filling the width of the picture. The bilayer runs across at y 28 to 60: a row of round deep-teal phospholipid heads along its top surface (y 28 to 34) and another row along its bottom surface (y 54 to 60), and between them a thick layer of long, wavy, pale-yellow fatty tails packed together (y 34 to 54) that looks clearly oily, like a film of oil. Above it the ivory stroma (y 0 to 26), open; below it the warm-golden lumen (y 62 to 100), open and clear. No proteins in this stretch. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and ion later, paint nothing there): Lipid parat in the oily middle at x 50 y 44; Thylakoid membrane on the top row of heads at x 18 y 31; lipid parat tak at the lower edge of the oily layer at x 40 y 55; H⁺ in the lumen at x 40 y 72; lumen at x 70 y 74. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      56.2,
+      75.0
+     ],
+     "box": [
+      39.1,
+      69.4,
+      73.4,
+      80.6
+     ],
+     "busy": 0.144
+    },
+    {
+     "at": [
+      21.9,
+      75.0
+     ],
+     "box": [
+      4.7,
+      69.4,
+      39.1,
+      80.6
+     ],
+     "busy": 0.159
+    },
+    {
+     "at": [
+      39.1,
+      13.9
+     ],
+     "box": [
+      21.9,
+      8.3,
+      56.2,
+      19.4
+     ],
+     "busy": 0.189
+    },
+    {
+     "at": [
+      75.0,
+      16.7
+     ],
+     "box": [
+      57.8,
+      11.1,
+      92.2,
+      22.2
+     ],
+     "busy": 0.205
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      46.9,
+      76.4
+     ],
+     "box": [
+      39.1,
+      72.2,
+      54.7,
+      80.6
+     ],
+     "busy": 0.125
+    },
+    {
+     "at": [
+      67.2,
+      76.4
+     ],
+     "box": [
+      59.4,
+      72.2,
+      75.0,
+      80.6
+     ],
+     "busy": 0.142
+    },
+    {
+     "at": [
+      89.1,
+      73.6
+     ],
+     "box": [
+      81.2,
+      69.4,
+      96.9,
+      77.8
+     ],
+     "busy": 0.143
+    },
+    {
+     "at": [
+      31.2,
+      76.4
+     ],
+     "box": [
+      23.4,
+      72.2,
+      39.1,
+      80.6
+     ],
+     "busy": 0.146
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      50.8,
+      76.4
+     ],
+     "box": [
+      46.9,
+      72.2,
+      54.7,
+      80.6
+     ],
+     "busy": 0.113
+    },
+    {
+     "at": [
+      41.4,
+      76.4
+     ],
+     "box": [
+      37.5,
+      72.2,
+      45.3,
+      80.6
+     ],
+     "busy": 0.131
+    },
+    {
+     "at": [
+      28.9,
+      76.4
+     ],
+     "box": [
+      25.0,
+      72.2,
+      32.8,
+      80.6
+     ],
+     "busy": 0.131
+    },
+    {
+     "at": [
+      69.5,
+      76.4
+     ],
+     "box": [
+      65.6,
+      72.2,
+      73.4,
+      80.6
+     ],
+     "busy": 0.133
+    }
+   ]
+  },
+  "at": {
+   "H⁺": [
+    40,
+    75
+   ],
+   "Lipid parat": [
+    50,
+    44
+   ],
+   "lipid parat tak": [
+    40,
+    64
+   ],
+   "lumen": [
+    70,
+    78
+   ],
+   "Thylakoid membrane": [
+    18,
+    30
+   ]
+  },
+  "flow": {
+   "what": "H+",
+   "points": [
+    [
+     22,
+     78
+    ],
+    [
+     27,
+     66
+    ],
+    [
+     32,
+     78
+    ],
+    [
+     62,
+     78
+    ],
+    [
+     67,
+     66
+    ],
+    [
+     72,
+     78
+    ]
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "H⁺": {
+    "poly": [
+     [
+      0.0,
+      65.6
+     ],
+     [
+      99.8,
+      65.3
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ]
+    ],
+    "box": [
+     0.0,
+     65.3,
+     99.8,
+     99.7
+    ],
+    "share": 35.0
+   },
+   "Lipid parat": {
+    "poly": [
+     [
+      0.0,
+      39.7
+     ],
+     [
+      0.0,
+      57.5
+     ],
+     [
+      2.0,
+      58.3
+     ],
+     [
+      3.6,
+      56.4
+     ],
+     [
+      8.9,
+      58.6
+     ],
+     [
+      10.3,
+      55.8
+     ],
+     [
+      11.9,
+      58.3
+     ],
+     [
+      19.1,
+      58.6
+     ],
+     [
+      22.5,
+      55.0
+     ],
+     [
+      23.6,
+      57.8
+     ],
+     [
+      29.4,
+      58.6
+     ],
+     [
+      35.3,
+      56.1
+     ],
+     [
+      49.2,
+      58.6
+     ],
+     [
+      59.1,
+      55.8
+     ],
+     [
+      64.1,
+      58.6
+     ],
+     [
+      99.8,
+      56.9
+     ],
+     [
+      99.8,
+      35.0
+     ],
+     [
+      91.6,
+      37.8
+     ],
+     [
+      90.3,
+      35.6
+     ],
+     [
+      74.4,
+      37.5
+     ],
+     [
+      56.1,
+      35.3
+     ],
+     [
+      50.9,
+      39.7
+     ],
+     [
+      49.8,
+      36.1
+     ],
+     [
+      20.5,
+      37.2
+     ],
+     [
+      15.5,
+      35.0
+     ],
+     [
+      11.4,
+      40.0
+     ],
+     [
+      10.5,
+      36.1
+     ],
+     [
+      3.0,
+      36.9
+     ],
+     [
+      1.9,
+      34.7
+     ]
+    ],
+    "box": [
+     0.0,
+     34.7,
+     99.8,
+     58.6
+    ],
+    "share": 18.5
+   },
+   "lipid parat tak": {
+    "poly": [
+     [
+      0.0,
+      65.0
+     ],
+     [
+      99.8,
+      64.7
+     ],
+     [
+      48.0,
+      63.1
+     ],
+     [
+      16.6,
+      65.0
+     ],
+     [
+      12.2,
+      62.8
+     ],
+     [
+      8.3,
+      64.7
+     ],
+     [
+      6.6,
+      61.9
+     ],
+     [
+      5.3,
+      64.4
+     ]
+    ],
+    "box": [
+     0.0,
+     61.9,
+     99.8,
+     65.0
+    ],
+    "share": 0.6
+   },
+   "lumen": {
+    "poly": [
+     [
+      0.0,
+      65.6
+     ],
+     [
+      99.8,
+      65.3
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ]
+    ],
+    "box": [
+     0.0,
+     65.3,
+     99.8,
+     99.7
+    ],
+    "share": 35.0
+   },
+   "Thylakoid membrane": {
+    "poly": [
+     [
+      99.8,
+      28.3
+     ],
+     [
+      56.6,
+      27.8
+     ],
+     [
+      50.6,
+      30.3
+     ],
+     [
+      45.9,
+      28.1
+     ],
+     [
+      4.1,
+      27.8
+     ],
+     [
+      0.0,
+      30.0
+     ],
+     [
+      5.8,
+      29.4
+     ],
+     [
+      8.3,
+      34.2
+     ],
+     [
+      7.5,
+      30.6
+     ],
+     [
+      9.7,
+      28.3
+     ],
+     [
+      18.3,
+      32.5
+     ],
+     [
+      21.7,
+      28.9
+     ],
+     [
+      29.7,
+      30.6
+     ],
+     [
+      30.9,
+      28.6
+     ],
+     [
+      34.7,
+      31.7
+     ],
+     [
+      41.1,
+      28.9
+     ],
+     [
+      40.6,
+      32.2
+     ],
+     [
+      43.8,
+      29.2
+     ],
+     [
+      49.4,
+      30.0
+     ],
+     [
+      51.1,
+      32.8
+     ],
+     [
+      56.1,
+      28.9
+     ],
+     [
+      63.1,
+      29.4
+     ],
+     [
+      65.3,
+      33.6
+     ],
+     [
+      67.8,
+      28.9
+     ],
+     [
+      75.0,
+      33.1
+     ],
+     [
+      76.4,
+      29.4
+     ],
+     [
+      81.9,
+      30.8
+     ],
+     [
+      84.4,
+      28.6
+     ],
+     [
+      92.0,
+      31.7
+     ]
+    ],
+    "box": [
+     0.0,
+     27.8,
+     99.8,
+     34.2
+    ],
+    "share": 1.8
+   }
+  },
+  "areas_v": 3
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/tel-parat.jpg"
+}
