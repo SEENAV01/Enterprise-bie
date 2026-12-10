@@ -34,6 +34,12 @@ tasali se karo". This changes the order below in one way:
     first was eyes v5 (PR #370).
 - The parts, their order and their timing are Claude's (NIYAM TG-7). Everything thought of is done, and no work is dropped
   for another. Money, security, quality verdicts and the licence and boundary decisions stay Navin's.
+- **The saancha-kit comes after the books and the courses** (Navin, 10 December 2026, 17:41: "yeh cheej kab karein jab
+  kitabon wala aur courses wala kaam pura ho jaaye ... invent word yaad rakhna"). The saancha-kit is BIE's own kit of
+  things built in code that open, cut and work (Anatomy's idea, MIT, and beyond: a short blueprint the code builds, parts
+  per subject, real-data shapes, one saancha in film, game and notes). It is built once 2c and 2d are complete. "Invent"
+  is part of the courses work (2c): the courses are used to invent and experiment, not only read. Claude's study notes
+  on Anatomy are kept for then; nothing of it is built before.
 
 ## Agreed on 9 December 2026 · The path to the maksad (binding)
 
