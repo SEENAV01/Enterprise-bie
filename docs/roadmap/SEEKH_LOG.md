@@ -4824,6 +4824,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   on the page's clock, do not record. A picture's composition decides what the camera can do, so the room is asked
   of the picture.
 
+## 10 December 2026 (evening): one colour key for the book (books half A, register R14)
+
+- **Found:** job b1's chhaya gave the thylakoid membrane "gulabi" (the book figure's pink) while the golden film of 11.6.3a
+  and every 11.6.3 film draw it deep teal; the maker fixed it by hand (its plan.md, item 3). k16's chhaya had the same.
+- **Changed in BIE:** `bie/brain/rang_kunji.py` reads the golden film's look line into the book's colour key (Biology
+  Class 11: 14 things, from "Thylakoid membrane deep teal" to "H+ gold-orange"; colourless words such as ivory are not
+  kept). Before any picture is drawn, the film stage swaps a colour word that fights the key for the key's colour (code,
+  no AI) and reports the chhaya's entries that fight it, for BIE's writer; `film_check` names a fighting prompt for the
+  maker. A neighbouring colour (green for teal, orange for copper) is the same colour in another light.
+- **Measured:** the golden's own 17 prompts: no finding (its diorama's "green" membrane is teal's neighbour). b1 and k16:
+  the chhaya's "gulabi" membrane found in both (true); their pictures: none (the makers had fixed them by hand). k13:
+  none.
+
 ## 10 December 2026 (night): k18 passed, and b1's form fixed line by line (PR `b2-form`)
 
 - **Navin, 19:02:** on the blind A/B of k18 (film B) against Claude's demo v2 (film A): "film b behtar hai passed". k18 is

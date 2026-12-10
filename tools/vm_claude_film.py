@@ -558,6 +558,34 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
     return {"made": made, "failed": failed, "status": (summary or {}).get("status")}
 
 
+def colour_key(pictures: dict, work: Path, course: str) -> tuple:
+    """(pictures, report): the pictures file with each colour word that fights the book's colour key (bie/brain/
+    rang_kunji.py, register R14; job b1: the chhaya's vastu_kosh had the thylakoid membrane "gulabi", the golden film
+    and every 11.6.3 film draw it deep teal) swapped for the key's colour, written back to pictures.json when it
+    changed; and the chhaya's entries that fight the key, for BIE's writer."""
+    from bie.brain import rang_kunji
+    book = rang_kunji.book_of(course)
+    report = {"book": book, "fixed": [], "kosh": []}
+    key = rang_kunji.book_key(book) if book else {}
+    if not key:
+        return pictures, report
+    for p in pictures.get("pictures") or []:
+        new, changes = rang_kunji.fix_prompt(str(p.get("prompt") or ""), key)
+        if changes:
+            p["prompt"] = new
+            report["fixed"] += [dict(c, picture=p.get("id")) for c in changes]
+    if report["fixed"]:
+        (work / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1), encoding="utf-8")
+    chhaya = work / "chhaya.json"
+    if chhaya.exists():
+        try:
+            kosh = json.loads(chhaya.read_text(encoding="utf-8")).get("vastu_kosh")
+        except (OSError, ValueError):
+            kosh = None
+        report["kosh"] = rang_kunji.check_kosh(kosh or [], key)
+    return pictures, report
+
+
 def room(made: dict, folder: Path) -> dict:
     """{file name: [sides]} for each drawn picture of one thing on a plain ground that leaves too little ground at a
     side (bie/brain/film_frame.short_room): the camera cannot lean in on it without cutting it, so the light points
@@ -1013,6 +1041,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         elif not (work / "film.json").exists() or not (work / "pictures.json").exists():
             raise SystemExit("the plan step wrote no film.json or pictures.json")
         pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8"))
+        if "pictures" not in done:
+            # one colour key for the book (register R14): a colour word that fights the book's key is swapped by code
+            # before anything is drawn, and a chhaya entry that fights it is reported for BIE's writer
+            pictures, summary["colour_key"] = colour_key(pictures, work, getattr(args, "course", "") or "")
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
         if "pictures" not in done:
             with timed(summary, "codex: pictures"):
