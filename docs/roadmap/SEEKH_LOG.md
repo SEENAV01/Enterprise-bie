@@ -4893,3 +4893,36 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** what the planner finds wrong in the chhaya must reach the film; a fault noted only for the review is
   still on the screen. A scale is a picture of a quantity: its numbers are written and its needles move, nothing
   travels its road. A count shows its real steps.
+
+
+## 10 December 2026 (late night): job b2 on the VM, and its look fixed (PR `b3-polish`)
+
+- **Job b2** (11.6.3d with fresh pictures and the room rule, the planner writing its own `fixes.json`): ₹0, 37.6 minutes
+  (the MP4 10.25 of them, one browser, before PR #385). Status needs_fix; problems 37 (b1) → 12; form checks 2 (two notes
+  on picture prompts that ask for a crowd); gaps 0; exam 19 of 20 (L8: "lumen not lit"). The planner wrote corrections
+  for lines 2 and 33 and the form took both. One one-frame flash at 78.3 s, the fault PR #385 fixed (merged after b2 ran).
+- **Seen frame by frame:** L31 ELECTRO landed on the membrane, not in the lumen, and "= charge ka fark" ran over it; L33
+  "charge", written at its arrow's head, sat on "Lumen"; L28 the band's title ran across PS II; L7 the empty place of
+  NADP⁺ held nothing ("H⁺ ki shakal chamke"); L8 the question "H⁺ kahan se aate hain?" stood over a picture with neither
+  stroma nor lumen lit.
+- **Changed in BIE (`bie/brain/chhaya_film.py`):**
+  - a map key is found with "ke"/"ki" read as "ka" before any shorter key inside it ("lumen ke plus chinhon" is "lumen ka
+    plus chinhon", not "lumen");
+  - a word part that flies onto its place stays inside that space when it steps clear of a name, and two parts on their
+    own things are never swapped to read left to right; a meaning beside its part stands past both halves, below it a
+    full line down;
+  - the two forces of a push are named where their arrows start, clear of the space's name and of what stands there;
+  - a band's title stands a full line from its thin end's word, so the word re-said next line stays where it was;
+  - things that gather keep off words earlier lines left standing (a covered spot gives way to the nearest free one,
+    the others keep their trips; words fading as the line starts do not count);
+  - "upar stroma aur neeche lumen dono halke": each named place lit softly as a whole, at once (a side may be half the
+    picture);
+  - the empty place a carrier keeps shows the shape of what it lacks ("H⁺ ki shakal"), and the line's ring marks that
+    place, not the carrier.
+- **Measured on b2's own inputs and pictures (no AI, nothing drawn):** exam 19 of 20 → 20 of 20; `film_look` 10 → 8 (both
+  words-over-words, L31 and L33, gone; the rest are the still pH strip and lemon photo, L4's old overlap and the phone
+  sizes); form problems 2 → 2 (the planner's prompt notes). k18 (passed): 30 → 30, exam 42 of 42. Tests: `TheBTwoLook` (7,
+  b2's inputs in `tests/fixtures/imtihaan/b2.json.gz`); the film and writer suites 810 passed.
+- **Lesson kept:** a word set on a thing keeps its place as later things arrive: what comes later gives way to it, and
+  when it must step aside it stays in its own space. A question over a still picture needs its places lit, or the
+  learner has nowhere to look.
