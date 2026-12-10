@@ -307,3 +307,42 @@ class Structure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LettersPrintedAsDigits(unittest.TestCase):
+    """Raasta 2d (i), chemistry notation: Chemistry 5 and 8 print the liquid's state symbol with the digit one
+    ("H₂O(1)", "½Br₂(1)") and an alcohol's "-ol" as "-01" ("2-Methylpropane-2-01"). On the 15 chemistry chapters the
+    guard reads 14 such glyphs back (Chemistry 5: 8, 6: 1, 8: 5) and changes nothing in biology, physics or geography."""
+
+    @staticmethod
+    def line(text, spaces=()):
+        gs, x = [], 100.0
+        for i, ch in enumerate(text):
+            if ch == " ":
+                if gs:
+                    gs[-1].space_after = True
+                continue
+            gs.append(reading.Glyph(ch, x, x + 5, 300, 312, 10.5))
+            x += 6
+        return reading.Line("p0015-b0001", reading.text_of(gs), gs, 100, 300, x, 312)
+
+    def test_the_liquids_state_after_a_formula_is_l(self):
+        for printed, read in (("H₂(g) + ½O₂(g) → H₂O(1);", "H₂(g) + ½O₂(g) → H₂O(l);"),
+                              ("½H₂(g) + ½Br₂(1) → HBr(g)", "½H₂(g) + ½Br₂(l) → HBr(g)"),
+                              ("CO₂(g) and H₂O (1) are", "CO₂(g) and H₂O (l) are")):
+            line = self.line(printed)
+            self.assertEqual(reading.state_letters([line]), 1, printed)
+            self.assertEqual(line.text, read)
+
+    def test_numbers_in_brackets_stay(self):
+        for printed in ("PV = nRT (1)", "w = –(1)(8.3) J", "at 1 bar (1)", "x² + 2x (1) → y"):
+            line = self.line(printed)
+            self.assertEqual(reading.state_letters([line]), 0, printed)
+            self.assertEqual(line.text, printed)
+
+    def test_an_alcohols_ending_is_ol(self):
+        line = self.line("2-Methylpropane 2-Methylpropane-2-01")
+        self.assertEqual(reading.state_letters([line]), 2)
+        self.assertEqual(line.text, "2-Methylpropane 2-Methylpropane-2-ol")
+        same = self.line("pages 2-01 and 2-02")
+        self.assertEqual(reading.state_letters([same]), 0)

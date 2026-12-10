@@ -311,6 +311,49 @@ def drawn_arrows(page, lines: list) -> int:
 
 # --- 1. subscripts and superscripts
 
+# --- 0c. letters printed as digits in chemistry (2d i: chemistry notation; Navin, 10 December 2026)
+# The liquid's state symbol is printed with the digit one in two chemistry chapters: "H₂O(1)", "C₂H₅OH(1)", "½Br₂ (1)"
+# (Chemistry 5, pages 13-17; Chemistry 8, pages 9-10), so a script read "water (1)" and no state could be checked; and
+# an alcohol's ending "-ol" as "-01" ("2-Methylpropane-2-01", Chemistry 8, page 10). "(1)" right after a formula, on a
+# line that writes other states or an arrow, is "(l)"; "-01" closing a name after its locant is "-ol". An equation's
+# number "(1)" after a sum, "–(1)(8.3)" and "(1 bar)" stay.
+FORMULA_TOKEN = re.compile(r"^[\d½]*(?:[A-Z][a-z]?[\d₀-₉]*|\([A-Za-z\d₀-₉]+\)[\d₀-₉]*)+$")
+STATE_LINE = re.compile(r"\((?:g|s|aq|l)\)|[→⟶⇌]")
+
+
+def state_letters(lines: list) -> int:
+    """Read the digit one of a liquid's state symbol, and the 0 and 1 of an "-ol" ending, as letters; the number of
+    glyphs so read."""
+    count = 0
+    for line in lines:
+        gs, hit = line.glyphs, False
+        chemistry = bool(STATE_LINE.search(line.text))
+        for i, g in enumerate(gs):
+            if chemistry and g.text == "1" and 0 < i < len(gs) - 1 and gs[i - 1].text == "(" and gs[i + 1].text == ")" \
+                    and not gs[i - 1].space_after and not g.space_after:
+                # a font's unread glyph ("(cid:31)", Chemistry 8's drawn arrows) parts words like a space
+                before = re.sub(r"\(cid:\d+\)", " ", text_of(gs[max(0, i - 12):i - 1])).rstrip().split()
+                if before and FORMULA_TOKEN.match(before[-1]):
+                    g.text, hit = "l", True
+                    count += 1
+            elif g.text == "(1)" and chemistry and i:                       # one glyph for the whole symbol
+                before = text_of(gs[max(0, i - 6):i]).rstrip().split()
+                if before and FORMULA_TOKEN.match(before[-1]):
+                    g.text, hit = "(l)", True
+                    count += 1
+            elif g.text == "0" and i >= 3 and i + 1 < len(gs) and gs[i + 1].text == "1" and gs[i - 1].text == "-" \
+                    and gs[i - 2].text.isdigit() and not g.space_after and \
+                    (i + 2 == len(gs) or gs[i + 1].space_after or not gs[i + 2].text.isalnum()):
+                word = text_of(gs[max(0, i - 24):i - 1]).split()
+                if word and re.search(r"[a-z]{3,}-?\d*(?:,\d+)*-?$", word[-1]):
+                    g.text, gs[i + 1].text, hit = "o", "l", True
+                    count += 2
+        if hit:
+            line.changed = True
+            line.text = text_of(gs)
+    return count
+
+
 def _marks_only(line: Line, body: float) -> bool:
     return (bool(line.glyphs) and all(g.text in MARKS or g.text in MARK_LETTERS for g in line.glyphs)
             and any(g.text in MARKS for g in line.glyphs) and line.size <= SMALL * body + 0.05)
@@ -571,6 +614,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     arrows = drawn_arrows(page, lines)
     if arrows:
         notes.append(f"{arrows} equilibrium arrows drawn as two half-arrows read as ⇌")
+    letters = state_letters(lines)
+    if letters:
+        notes.append(f"{letters} letters printed as digits read as letters (the liquid's (l), an alcohol's -ol)")
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)
