@@ -567,6 +567,46 @@ class TheKFourteenCheck(unittest.TestCase):
         self.assertEqual([m[0] for m in chhaya_film.keep_words_off_labels(shot)], ["w1"])
 
 
+class TheDemoBesideKFourteen(unittest.TestCase):
+    """Claude's demo v2 and job k14 frame by frame, line by line (10 December 2026): what the demo showed better, in code.
+    k14's maps are k13's."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k13.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        maps = chhaya_film.clean_part_ids(cls.d["maps"])
+        cls.film, _ = chhaya_film.write(chhaya_film.close_ups(cls.d["chhaya"], maps), maps, cls.d["lines"],
+                                        flips=cls.d["flips"], states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def test_a_chains_name_stands_over_a_bracket(self):
+        # L12 "label 'ETS'": a pin on the first of four proteins; the demo wrote ETS once over all four
+        twelve = self.lines[11]
+        self.assertNotIn("ETS", [p["label"] for p in twelve["pins"]])
+        bracket = [x for x in twelve["sketch"] if x["id"].startswith("gut12")]
+        self.assertTrue(bracket)
+        xs = [p[0] for p in bracket[0]["points"]]
+        self.assertLessEqual(min(xs), 20.5)
+        self.assertGreaterEqual(max(xs), 55)
+        self.assertIn("ETS", [x.get("text") for x in twelve["sketch"] if x["kind"] == "text"])
+
+    def test_a_journey_through_a_chain_leaves_its_road(self):
+        # L17 "electron poori kadi par ek baar tez safar kare": the demo drew the road through the chain
+        road = [x for x in self.lines[16]["sketch"] if x["id"] == "raah17"]
+        self.assertTrue(road)
+        self.assertEqual(road[0]["style"], "road")
+        self.assertGreaterEqual(len(road[0]["points"]), 4)
+
+    def test_the_ring_marks_the_shone_h_plus_where_it_stands(self):
+        # L16: the ring stood empty on the map's H⁺ point in the stroma while the H⁺ stood in the lumen
+        lumen = self.d["maps"]["worlds"]["Thylakoid (Figure 11.7)"]["areas"]["Lumen"]["poly"]
+        rings = [x for x in self.lines[15]["sketch"] if x["kind"] == "ring"]
+        self.assertTrue(rings)
+        self.assertTrue(all(chhaya_film.in_poly(lumen, r["points"][0]) for r in rings), rings)
+
+
 class TheSkinLine(unittest.TestCase):
     """Job k13 against Claude's demo v2 (Navin: "gubbare ki jhilli clear white outline hai A mein"): the skin's white line
     ran along the balloon's inside, within its broad pink rim; it runs along the middle of the skin when the eyes found the

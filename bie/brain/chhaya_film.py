@@ -918,8 +918,10 @@ class Writer:
                                                "count": 1, "ms": round(max(1600.0, 0.62 * seconds(text) * 1000)), "loop": False,
                                                "to": "", "by": "", "size": 2.2, "stay": True})   # comes up once, not again and again
                             self.kept[actor(c)] = here
-                        s["sketch"].append(sk(f"chamak{n}", "ring", [[_clip(p[0]), _clip(p[1], 4, BAND_TOP)],
-                                                                     [_clip(p[0] + 4), _clip(p[1], 4, BAND_TOP)]], "gold", word))
+                        # the ring marks the one that shone, where it stands (job k14, L16: it rang the map's H⁺ point
+                        # in the stroma, an empty ring, while the H⁺ stood in the lumen)
+                        s["sketch"].append(sk(f"chamak{n}", "ring", [[here[0], here[1]], [_clip(here[0] + 4), here[1]]],
+                                              "gold", word))
                     elif self.area_mark(world, c):
                         self.light_area(s, row, self.area_mark(world, c), on_word(text, c) or word)
                     else:
@@ -1612,6 +1614,13 @@ class Writer:
             s["moves"].append({"what": what, "colour": colour, "label": "", "points": pts,
                                "count": count, "ms": round(ms), "loop": False,
                                "to": to, "by": "", "size": size})
+            if len(pts) >= 4 and count == 1 and not back and not grain and "galatfahmi" not in kaam and \
+                    "soch mein" not in norm(row.get("raasta")) and \
+                    not any(x["id"] == f"raah{row.get('n')}" for x in s["sketch"]):
+                # a journey through a chain of stops leaves its road drawn faintly behind it, so the whole route is
+                # seen (Claude's demo v2 against job k14, L17: "electron ka safar" through PS II → ... → FNR)
+                s["sketch"].append(sk(f"raah{row.get('n')}", "line", pts, "road",
+                                      on_word(text, str(row.get("shabd") or "")) or ""))
             target = next((n for n in st["names"][1:-1] if actor(re.sub(r"(?i)\bwapas\b", "", n).strip())), "") if back else ""
             if target and self.find(world, target):
                 t = self.find(world, target)[0]
@@ -2507,6 +2516,26 @@ class Writer:
                     s["sketch"][-1]["_to"] = [round(thing[0][0], 1), round(thing[0][1], 1)]
                 if skin:
                     s["sketch"][-1]["_skin"] = skin      # it moves only along the skin's outside (job k8, L5)
+                return
+        group = self.find(world, t) if not actor(t) else []
+        if len(group) >= 3:
+            xs, ys = [p[0] for p in group], [p[1] for p in group]
+            if max(max(xs) - min(xs), max(ys) - min(ys)) >= 15:
+                # a name for a chain of parts (the ETS: four proteins) is written once over all of them, with a bracket,
+                # not as a pin on the first (Claude's demo v2 against job k14, L12)
+                if max(xs) - min(xs) >= max(ys) - min(ys):
+                    y = _clip(min(ys) - 10, 8, BAND_TOP - 8)
+                    bracket = [[min(xs) - 3, y + 3], [min(xs) - 3, y], [max(xs) + 3, y], [max(xs) + 3, y + 3]]
+                    spot = [sum(xs) / len(xs), y - 4]
+                else:
+                    x = _clip(min(xs) - 8, 6, 94)
+                    bracket = [[x + 3, min(ys) - 3], [x, min(ys) - 3], [x, max(ys) + 3], [x + 3, max(ys) + 3]]
+                    spot = [x - 0.65 * len(t) - 2, sum(ys) / len(ys)]
+                word = on_word(text, t) or ""
+                s["sketch"].append(sk(f"gut{row.get('n')}-{k}", "line", bracket, "gold", word))
+                s["sketch"].append(sk(f"likh{row.get('n')}-{k}", "text", [[_clip(spot[0], 8, 92), _clip(spot[1], 6, BAND_TOP - 4)]],
+                                      "gold", word, t))
+                s["sketch"][-1]["keep"] = True
                 return
         at = (self.find(world, t) or [None])[0]
         levels = list((world.get("levels") or {}).values())
