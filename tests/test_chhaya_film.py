@@ -534,6 +534,14 @@ class TheKFourteenCheck(unittest.TestCase):
         self.assertTrue(all(m.get("floor") for m in moves if m.get("crowd")))
         self.assertTrue(any(m.get("crowd") for m in moves))
 
+    def test_a_membranes_short_name_does_not_light_a_ragged_scrap(self):
+        # L9 "tahon wali par 'andar wali'": the eyes' area of the "andar wali" point was a jagged scrap of one crista
+        self.assertFalse([x for x in self.lines[8]["sketch"] if x["kind"] == "area" and x.get("style") == "gold"])
+        self.assertIn("andar wali", [p["label"] for p in self.lines[8]["pins"]])
+        self.assertLess(chhaya_film._solid(self.d["maps"]["worlds"]["Mitochondria (cutaway)"]["areas"]["andar wali"]["poly"]),
+                        chhaya_film.RAGGED_SOLID)
+        self.assertAlmostEqual(chhaya_film._solid([[0, 0], [10, 0], [10, 10], [0, 10]]), 1.0)
+
     def test_the_outer_membranes_words_stay_in_the_frame(self):
         # L9: "bahar wali" went off the top of the frame when the camera leaned in
         word = next(x for x in self.lines[8]["sketch"] if x["kind"] == "text" and x.get("text") == "bahar wali")

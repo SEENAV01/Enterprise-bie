@@ -190,6 +190,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skarea{fill:rgba(242,199,92,.24);stroke:#ffd75a;stroke-width:.42;stroke-linejoin:round;stroke-dasharray:100;filter:drop-shadow(0 0 .7px #ffd75a);animation:skarea 1.3s ease-out both,skpulse 2.6s ease-in-out 1.3s 2}
 /* a skin (a membrane, a balloon's wall) is a clean white line with a soft glow (Navin's blind A/B of job k12, 10 December
    2026: "gubare ki jhili clear white outline hai A mein") */
+.diving .pin,.diving .flab,.diving .skt,.diving .words,.diving .beads,.diving .bigw{opacity:0!important;transition:opacity .25s}
 .skarea.edge{fill:none;stroke:#fffaf0;stroke-width:.55;filter:drop-shadow(0 0 .5px rgba(255,255,255,.95)) drop-shadow(0 0 1.4px rgba(255,238,180,.7))}
 @keyframes skarea{0%{stroke-dashoffset:100;fill-opacity:0}70%{fill-opacity:.4}100%{stroke-dashoffset:0;fill-opacity:1}}@keyframes skpulse{50%{opacity:.6}}
 .sk.thought{stroke:#8a5a1c;stroke-width:.5;stroke-dasharray:1.1 .8;opacity:.95;filter:drop-shadow(0 0 .25px #fff8e6)}.sk.ink{stroke:#ffffff}.sk.red{stroke:#ff6a55;stroke-width:.55}.sk.gold{stroke:#f2c75c}
@@ -942,14 +943,18 @@ function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remo
   p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);}
 // the old picture that zooms or fades away keeps the frame its clip was showing (a story's last photo frame, not its
 // first: the blend of 2 December 2026 dived out of Mitchell bent over his microscope after he had raised his hand)
+const WRITTEN='.pin,.flab,.skt,.words,.beads,.bigw';     // the words on a picture, not the picture
 function freezeClip(old,ghost){const c=old.querySelector('canvas.clipc'),im=ghost.querySelector(':scope>img');if(!c||!c.width||!im)return;
   try{im.src=c.toDataURL('image/jpeg',.88);ghost.querySelectorAll('img.stepimg').forEach(m=>m.remove());}catch(e){}}
 function show(i,k,viaDive){const s=F.shots[i];if(viaDive!=='in')tallSay({bie:'shot',shot:i,k:k||0,via:viaDive===true});
   if(VIEW_MODE==='close'&&viaDive===true)cam.closeOn=false;
   // going inside: the camera first goes onto the dive point of the picture we are in, then through it (Navin, 24 November
   // 2026: "kisi part ke molecular level par jaane ka effect yaani zoom in jaise patte ke andar karte the")
-  if(viaDive===true&&s.dive&&!reduced&&$('world').childNodes.length){const my=++token;camTo(s.dive.x,s.dive.y,2,750);
+  // the words written on the picture go before the camera leans in, so none is cut by the frame's edge (job k14, L9:
+  // "bahar wali" ran off the top and came back huge on the picture zooming past)
+  if(viaDive===true&&s.dive&&!reduced&&$('world').childNodes.length){const my=++token;$('stage').classList.add('diving');camTo(s.dive.x,s.dive.y,2,750);
     setTimeout(()=>{if(my===token)show(i,k,'in');},780);return;}
+  $('stage').classList.remove('diving');
   const my=++token;si=i;ki=0;
   // the next picture opens inside the dive point while the old picture zooms past and fades (one world, no slide cut);
   // a shot without a dive cross-fades
@@ -958,7 +963,7 @@ function show(i,k,viaDive){const s=F.shots[i];if(viaDive!=='in')tallSay({bie:'sh
     build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=s.enter==='from_line'?1:0;
     enterShot(s,ghost,$('world'),my,()=>{});setTimeout(()=>{if(my===token)sentence(k||0);},350);return;}
   if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
-    ghost.querySelectorAll('canvas.alive,canvas.deep').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
+    ghost.querySelectorAll('canvas.alive,canvas.deep,'+WRITTEN).forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
     $('stage').insertBefore(ghost,old);const g0={ox:cam.ox,oy:cam.oy,s:cam.s},d=s.dive||{x:50,y:50},deep=!!s.dive,ms=deep?1600:900;
     build(i);setPath(s,deep);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
     // the new picture opens as a soft round lens inside the point; the old picture keeps filling the frame around it. The lens

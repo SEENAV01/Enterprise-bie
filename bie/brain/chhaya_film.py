@@ -392,6 +392,26 @@ def _ray(poly: list, c: list, d: tuple) -> float | None:
 
 
 SKIN_POINTS = 40                  # points along the middle of a skin (``Writer.skin_middle``)
+RAGGED_SHARE, RAGGED_SOLID = 3.0, 0.6   # an area under 3 % of the picture and under 0.6 solid is a fragment: never lit
+
+
+def _solid(poly: list) -> float:
+    """An outline's area against its convex hull's (1 for a disc or a box, low for a ragged piece)."""
+    pts = sorted({(float(p[0]), float(p[1])) for p in poly})
+    if len(pts) < 3:
+        return 0.0
+
+    def half(points):
+        out = []
+        for q in points:
+            while len(out) >= 2 and (out[-1][0] - out[-2][0]) * (q[1] - out[-2][1]) - \
+                    (out[-1][1] - out[-2][1]) * (q[0] - out[-2][0]) <= 0:
+                out.pop()
+            out.append(q)
+        return out
+    hull = half(pts)[:-1] + half(pts[::-1])[:-1]
+    whole = _poly_area([list(q) for q in hull])
+    return _poly_area(poly) / whole if whole > 0 else 0.0
 
 
 THIN_SAID = re.compile(r"\bpatli\s+(jagah|patti|parat|daraar|nali)\b|\bbeech\s+ki\s+patli\b")
@@ -2501,6 +2521,13 @@ class Writer:
         if any(math.hypot(p["x"] - at[0], p["y"] - at[1]) < studio_film.PIN_GAP for p in s["pins"] if not p["card"]):
             at = [at[0], at[1] + 10]
         poly = self.area_mark(world, t) if str(row.get("kriya") or "") in ("dikhna", "chamakna") else []
+        wall = next((c for c in row.get("cheezein") or [] if self.MEMBRANE.search(str(c)) and norm(t) in norm(c)), "")
+        if poly and wall and self.area_share(world, poly) < RAGGED_SHARE and _solid(poly) < RAGGED_SOLID:
+            # a membrane's short name ("andar wali" for "Andar wali membrane") on a small ragged piece the eyes grew is
+            # not the membrane: its name stands alone (job k14, L9: a jagged gold scrap of one crista lit as the inner
+            # membrane). Its whole line, as Claude's demo v2 drew it, needs the space it walls cut whole: SAM from one
+            # point cuts one fold of the matrix, and that edge runs straight across the matrix (tried on k14, not kept)
+            poly = []
         if poly:
             # a place named on a showing line lights as a whole, and its name stands in it (job k7, L10: the name
             # "Intermembrane space" stood on the matrix while the thin band beside it stayed dark)
