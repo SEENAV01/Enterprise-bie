@@ -216,6 +216,116 @@ def own_sign(text: str, font: str) -> str | None:
     return None
 
 
+# --- 0a. glyphs with no text at all (2d i: broken font maps; Navin, 10 December 2026)
+# A TrueType font embedded with no map to Unicode gives each glyph as its number, "(cid:72)": Chemistry 8 (organic
+# chemistry, 65,612 such glyphs: the whole chapter) and parts of Chemistry 4, 7 and 9 read as "(cid:72)(cid:82)..."
+# and the khaka could only say "the chapter read as nearly empty; OCR route". These fonts number their glyphs in the
+# standard Macintosh order of the TrueType spec (glyph 3 the space, 36 "A", 124 "ö", 183 "’"), so the number is read
+# as that glyph. A font is read this way only when what it gives reads as text (mostly letters, vowels in a word's
+# share); a run of one glyph four times or more, touching, is a drawn shape's pieces (Chemistry 9's arrows). A Symbol
+# font numbered so reads its letters as Symbol's Greek (Chemistry 8's "σ and π bonds"), its bracket pieces and a maths
+# font's numbered glyphs stay as they are.
+MAC_GLYPHS = '\x00\x00\x00 !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»…\xa0ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄¤‹›ﬁﬂ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔ\uf8ffÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇŁłŠšŽž¦ÐðÝýÞþ−×¹²³½¼¾₣ĞğİŞşĆćČčđ'
+CID = re.compile(r"^\(cid:(\d+)\)$")
+CID_FONT_MIN, CID_LETTERS, CID_VOWELS, CID_RUN, CID_MAPPED = 8, 0.6, (0.25, 0.55), 4, 20
+
+
+def _cid_sign(text: str, font: str = "") -> str:
+    m = CID.match(text)
+    if not m:
+        return ""
+    n = int(m.group(1))
+    sign = MAC_GLYPHS[n] if n < len(MAC_GLYPHS) else "\x00"
+    if SYMBOL_FONT.search(font):
+        # a Symbol font numbered the same way puts the Symbol encoding's sign there ("σ and π bonds", "(δ+)", the
+        # bullet), never a bracket's pieces (codes from 0xE0: those stay)
+        if sign == " ":
+            return sign
+        code = ord(sign) if len(sign) == 1 and sign != "\x00" else 0
+        if code < 0x80:
+            return SYMBOL.get(sign, "\x00") if sign.isalpha() else "\x00"
+        return SYMBOL_HIGH.get(n + 29, "\x00") if n + 29 < 0xE0 else "\x00"
+    return sign
+
+
+def _one_copy(line: Line) -> None:
+    """A numbered glyph printed eight times over itself (Chemistry 8's outlined text: the same "(cid:70)" at the same
+    place) is one glyph; the spaces are found again on the line's text, which the copies had thrown out of step."""
+    if not any(CID.match(g.text) for g in line.glyphs):
+        return
+    kept = []
+    for g in line.glyphs:
+        if kept and g.text == kept[-1].text and abs(g.x0 - kept[-1].x0) < 0.5 and abs(g.top - kept[-1].top) < 0.5:
+            continue
+        kept.append(g)
+    at = 0
+    for g in kept:
+        g.space_after = False
+        found = line.text.find(g.text, at)
+        if found < 0:
+            break
+        at = found + len(g.text)
+        g.space_after = line.text[at:at + 1] == " "
+    line.glyphs = kept
+
+
+def cid_letters(lines: list) -> int:
+    """Read numbered glyphs ("(cid:72)") of a text font as the glyphs of the standard Macintosh order, where the
+    font's glyphs then read as text; the number of glyphs so read."""
+    by_font, mapped = {}, Counter()
+    base = lambda font: font.split("+")[-1]          # one font in several subsets: its mapped letters count for all
+    for line in lines:
+        _one_copy(line)
+    for line in lines:
+        for g in line.glyphs:
+            sign = _cid_sign(g.text, g.font)
+            if sign and not MATHS_FONT.search(g.font):
+                by_font.setdefault(g.font, []).append(sign)
+            elif not sign and g.text.isalpha():
+                mapped[base(g.font)] += 1
+    good = set()
+    for font, signs in by_font.items():
+        text = [c for c in signs if c not in "\x00 \xa0"]
+        letters = [c for c in text if c.isalpha()]
+        vowels = sum(1 for c in letters if c.lower() in "aeiouáàâäãåéèêëíìîïóòôöõúùûü")
+        whole = len(signs) >= CID_FONT_MIN and text and len(letters) >= CID_LETTERS * len(text) and \
+            CID_VOWELS[0] * len(letters) <= vowels <= CID_VOWELS[1] * len(letters)
+        # a font that maps most of its letters and numbers only some (Chemistry 4: "(cid:83)ositi(cid:89)e" is
+        # "positive"): its numbered glyphs are the plain letters and signs its map left out
+        partial = mapped[base(font)] >= CID_MAPPED and \
+            sum(1 for c in text if c.isascii() and c.isprintable()) >= 0.9 * len(text)
+        symbol = SYMBOL_FONT.search(font) and text and sum(1 for c in signs if c != "\x00") >= 0.5 * len(signs)
+        if whole or (text and partial) or symbol:
+            good.add(font)
+    count = 0
+    for line in lines:
+        gs, kept, hit = line.glyphs, [], False
+        texts, drawn, start = [g.text for g in gs], set(), 0
+        for i in range(1, len(texts) + 1):          # runs of one numbered glyph touching, read before any is changed
+            if i == len(texts) or texts[i] != texts[start] or gs[i - 1].space_after:
+                if i - start >= CID_RUN and CID.match(texts[start]):
+                    drawn.update(range(start, i))
+                start = i
+        for i, g in enumerate(gs):
+            sign = _cid_sign(g.text, g.font) if g.font in good else ""
+            if not sign or sign == "\x00" or i in drawn:
+                kept.append(g)
+                continue
+            hit = True
+            count += 1
+            if sign in (" ", "\xa0"):
+                if kept:
+                    kept[-1].space_after = True
+                continue
+            g.text = sign
+            kept.append(g)
+        if hit:
+            line.glyphs = kept
+            line.changed = True
+            line.text = text_of(kept)
+    return count
+
+
 def symbol_signs(lines: list) -> int:
     """Read the glyphs a font hid as their own signs (``own_sign``); the number of glyphs so read. A hidden space
     (U+F020) becomes the space after the glyph before it."""
@@ -310,6 +420,49 @@ def drawn_arrows(page, lines: list) -> int:
 
 
 # --- 1. subscripts and superscripts
+
+# --- 0c. letters printed as digits in chemistry (2d i: chemistry notation; Navin, 10 December 2026)
+# The liquid's state symbol is printed with the digit one in two chemistry chapters: "H₂O(1)", "C₂H₅OH(1)", "½Br₂ (1)"
+# (Chemistry 5, pages 13-17; Chemistry 9, pages 9-10), so a script read "water (1)" and no state could be checked; and
+# an alcohol's ending "-ol" as "-01" ("2-Methylpropane-2-01", Chemistry 9, page 10). "(1)" right after a formula, on a
+# line that writes other states or an arrow, is "(l)"; "-01" closing a name after its locant is "-ol". An equation's
+# number "(1)" after a sum, "–(1)(8.3)" and "(1 bar)" stay.
+FORMULA_TOKEN = re.compile(r"^[\d½]*(?:[A-Z][a-z]?[\d₀-₉]*|\([A-Za-z\d₀-₉]+\)[\d₀-₉]*)+$")
+STATE_LINE = re.compile(r"\((?:g|s|aq|l)\)|[→⟶⇌]")
+
+
+def state_letters(lines: list) -> int:
+    """Read the digit one of a liquid's state symbol, and the 0 and 1 of an "-ol" ending, as letters; the number of
+    glyphs so read."""
+    count = 0
+    for line in lines:
+        gs, hit = line.glyphs, False
+        chemistry = bool(STATE_LINE.search(line.text))
+        for i, g in enumerate(gs):
+            if chemistry and g.text == "1" and 0 < i < len(gs) - 1 and gs[i - 1].text == "(" and gs[i + 1].text == ")" \
+                    and not gs[i - 1].space_after and not g.space_after:
+                # a font's unread glyph ("(cid:31)", Chemistry 9's drawn arrows) parts words like a space
+                before = re.sub(r"\(cid:\d+\)", " ", text_of(gs[max(0, i - 12):i - 1])).rstrip().split()
+                if before and FORMULA_TOKEN.match(before[-1]):
+                    g.text, hit = "l", True
+                    count += 1
+            elif g.text == "(1)" and chemistry and i:                       # one glyph for the whole symbol
+                before = text_of(gs[max(0, i - 6):i]).rstrip().split()
+                if before and FORMULA_TOKEN.match(before[-1]):
+                    g.text, hit = "(l)", True
+                    count += 1
+            elif g.text == "0" and i >= 3 and i + 1 < len(gs) and gs[i + 1].text == "1" and gs[i - 1].text == "-" \
+                    and gs[i - 2].text.isdigit() and not g.space_after and \
+                    (i + 2 == len(gs) or gs[i + 1].space_after or not gs[i + 2].text.isalnum()):
+                word = text_of(gs[max(0, i - 24):i - 1]).split()
+                if word and re.search(r"[a-z]{3,}-?\d*(?:,\d+)*-?$", word[-1]):
+                    g.text, gs[i + 1].text, hit = "o", "l", True
+                    count += 2
+        if hit:
+            line.changed = True
+            line.text = text_of(gs)
+    return count
+
 
 def _marks_only(line: Line, body: float) -> bool:
     return (bool(line.glyphs) and all(g.text in MARKS or g.text in MARK_LETTERS for g in line.glyphs)
@@ -554,6 +707,7 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     notes = []
     # a font's hidden glyphs first: Chemistry 6's Bookman puts its subscript digits in the private-use area too, and a
     # mark is found only once its digit is read ("H O(l) ⇌ H O (vap)" over a line "2 2" was H₂O ⇌ H₂O)
+    numbered = cid_letters(lines)
     signs = symbol_signs(lines)
     absorbed = attach_marks(lines, body)
     capitals = join_capitals(lines)
@@ -568,9 +722,14 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
         notes.append(f"{marked} lines got back their subscripts or superscripts ({len(absorbed)} marks-only lines absorbed)")
     if signs:
         notes.append(f"{signs} glyphs a font hid read as their own signs (Symbol m → µ, q → θ, D → Δ; private-use letters)")
+    if numbered:
+        notes.append(f"{numbered} numbered glyphs of a font with no text map read in the standard Macintosh order")
     arrows = drawn_arrows(page, lines)
     if arrows:
         notes.append(f"{arrows} equilibrium arrows drawn as two half-arrows read as ⇌")
+    letters = state_letters(lines)
+    if letters:
+        notes.append(f"{letters} letters printed as digits read as letters (the liquid's (l), an alcohol's -ol)")
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)

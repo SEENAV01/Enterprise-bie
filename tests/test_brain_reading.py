@@ -307,3 +307,99 @@ class Structure(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LettersPrintedAsDigits(unittest.TestCase):
+    """Raasta 2d (i), chemistry notation: Chemistry 5 and 9 print the liquid's state symbol with the digit one
+    ("H₂O(1)", "½Br₂(1)") and an alcohol's "-ol" as "-01" ("2-Methylpropane-2-01"). On the 15 chemistry chapters the
+    guard reads 14 such glyphs back (Chemistry 5: 8, 6: 1, 9: 5) and changes nothing in biology, physics or geography."""
+
+    @staticmethod
+    def line(text, spaces=()):
+        gs, x = [], 100.0
+        for i, ch in enumerate(text):
+            if ch == " ":
+                if gs:
+                    gs[-1].space_after = True
+                continue
+            gs.append(reading.Glyph(ch, x, x + 5, 300, 312, 10.5))
+            x += 6
+        return reading.Line("p0015-b0001", reading.text_of(gs), gs, 100, 300, x, 312)
+
+    def test_the_liquids_state_after_a_formula_is_l(self):
+        for printed, read in (("H₂(g) + ½O₂(g) → H₂O(1);", "H₂(g) + ½O₂(g) → H₂O(l);"),
+                              ("½H₂(g) + ½Br₂(1) → HBr(g)", "½H₂(g) + ½Br₂(l) → HBr(g)"),
+                              ("CO₂(g) and H₂O (1) are", "CO₂(g) and H₂O (l) are")):
+            line = self.line(printed)
+            self.assertEqual(reading.state_letters([line]), 1, printed)
+            self.assertEqual(line.text, read)
+
+    def test_numbers_in_brackets_stay(self):
+        for printed in ("PV = nRT (1)", "w = –(1)(8.3) J", "at 1 bar (1)", "x² + 2x (1) → y"):
+            line = self.line(printed)
+            self.assertEqual(reading.state_letters([line]), 0, printed)
+            self.assertEqual(line.text, printed)
+
+    def test_an_alcohols_ending_is_ol(self):
+        line = self.line("2-Methylpropane 2-Methylpropane-2-01")
+        self.assertEqual(reading.state_letters([line]), 2)
+        self.assertEqual(line.text, "2-Methylpropane 2-Methylpropane-2-ol")
+        same = self.line("pages 2-01 and 2-02")
+        self.assertEqual(reading.state_letters([same]), 0)
+
+
+class NumberedGlyphs(unittest.TestCase):
+    """Raasta 2d (i), broken font maps: a TrueType font embedded with no text map gives each glyph as its number,
+    "(cid:72)" (Chemistry 8, organic chemistry: 65,734 glyphs, the whole chapter; Chemistry 4: 6,328; 7 and 9: 991;
+    Physics' contents page: 45). The numbers are the standard Macintosh glyph order; on the books' 94 files the reader
+    reads 73,098 glyphs back (a Symbol font's letters as its Greek: "σ and π bonds"), and leaves bracket pieces and
+    maths fonts' numbered glyphs as they were."""
+
+    @staticmethod
+    def line(codes, font="UTGREE+Bookman-Light", copies=1, mapped=""):
+        gs, text, x = [], "", 100.0
+        for word in codes:
+            for c in word:
+                for _ in range(copies):
+                    gs.append(reading.Glyph(c if isinstance(c, str) else f"(cid:{c})", x, x + 5, 300, 312, 10.5,
+                                            font=font))
+                text += c if isinstance(c, str) else f"(cid:{c})"
+                x += 6
+            text += " "
+            x += 4
+        for ch in mapped:
+            gs.append(reading.Glyph(ch, x, x + 5, 300, 312, 10.5, font=font))
+            x += 6
+        text = (text + mapped).strip()
+        return reading.Line("p0002-b0004", text, gs, 100, 300, x, 312)
+
+    @staticmethod
+    def codes(word):
+        return [ord(c) - 29 for c in word]
+
+    def test_a_whole_font_of_numbers_is_read_in_the_mac_order(self):
+        line = self.line([self.codes(w) for w in "the shapes of carbon compounds".split()], copies=8)
+        self.assertEqual(reading.cid_letters([line]), 26)
+        self.assertEqual(line.text, "the shapes of carbon compounds")
+
+    def test_a_partly_mapped_font_gets_its_missing_letters(self):
+        word = [83, "o", "s", "i", "t", "i", 89, "e"]          # "positive", its p and v numbered
+        line = self.line([word], mapped="electronsandprotonsmovetogether")
+        self.assertEqual(reading.cid_letters([line]), 2)
+        self.assertTrue(line.text.startswith("positive"))
+        self.assertEqual((reading.MAC_GLYPHS[124], reading.MAC_GLYPHS[183]), ("ö", "’"))      # Kössel’s
+
+    def test_a_numbered_symbol_font_reads_its_greek(self):
+        line = self.line([[86], self.codes("and"), [83], self.codes("bonds")])
+        for g in line.glyphs[:1] + line.glyphs[4:5]:
+            g.font = "DFANJM+Symbol"
+        self.assertEqual(reading.cid_letters([line]), 10)
+        self.assertEqual(line.text, "σ and π bonds")
+
+    def test_symbol_pieces_and_drawn_runs_stay(self):
+        symbol = self.line([[230, 231, 246, 247]], font="DFANJM+Symbol")
+        self.assertEqual(reading.cid_letters([symbol]), 0)
+        arrows = self.line([[31] * 6, self.codes("Chlorine"), self.codes("radicals")])
+        self.assertEqual(reading.cid_letters([arrows]), 16)
+        self.assertIn("(cid:31)", arrows.text)
+        self.assertIn("Chlorine radicals", arrows.text)
