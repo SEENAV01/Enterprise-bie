@@ -370,6 +370,24 @@ def _edge(poly: list, p: list) -> float:
     return best
 
 
+def short_question(text: str) -> str:
+    """A line's open question short enough for the corner board: what follows "sawaal (yeh) hai ki", or the line itself
+    when it asks, without its fillers; "" when it stays longer than nine words or the line asks nothing."""
+    t = str(text or "").strip()
+    got = re.split(r"(?i)\bsawaal\s+(?:yeh\s+|ye\s+)?(?:hai|hain|uthta hai|banta hai)\s+ki\s+", t, maxsplit=1)
+    if len(got) == 2:
+        q = got[1]
+    elif t.endswith("?"):
+        q = re.sub(r"(?i)^.*?\b(socho|batao|dekho)\s*,?\s*", "", t)
+    else:
+        return ""
+    q = re.sub(r"(?i)^(ab|abhi|toh|to|par|lekin)\s+", "", q.strip())
+    q = re.sub(r"(?i)\b(yeh|ye|woh|wo)\s+", "", q).strip().rstrip(" .?!।")
+    if not q or len(q.split()) > 9:
+        return ""
+    return q[0].upper() + q[1:] + "?"
+
+
 def spots_in(poly: list, k: int, near: list = None, reach: float = 14.0) -> list:
     """k points inside an outline, a little apart and clear of its edge where it is wide enough, near a given point
     (the nearest first): where k things gathering in a place end."""
@@ -774,6 +792,8 @@ class Writer:
         self.ghost(s, row, world, word)
         self.change(s, row, world, text, word, kriya)
         self.both_crowds(s, row, world)
+        self.atp_turns(s, row, world)
+        self.open_question(s, row, text)
         if re.search(r"chamk|chamak", norm(row.get("dekhna"))) and not any(x["kind"] in ("sparkle", "ring", "area") for x in s["sketch"]):
             # a thing that shines gets the sparkle on it ("medal chamke", "khaali jagah chamke": the place the words
             # name first); a person's idea shines by the head
@@ -1066,6 +1086,44 @@ class Writer:
         places = self.one_space(world, places[:2])
         for name, target in places:
             self.gather(s, who, target, 6 if len(places) == 1 else 4, place=name)
+
+    ATP_HEAD = re.compile(r"(?i)(\batp\s*synthase\b|\bc?f\s*[₁1]\b)")
+    ATP_MADE = re.compile(r"\batp\b[^;.]{0,40}?\bban(a|e|ta|te|ti|na)?\b")
+    ACROSS = re.compile(r"\b(aar-?\s?paar|paar ja|guzar|cf[₀0]|atp synthase)")
+
+    def atp_turns(self, s: dict, row: dict, world: dict) -> None:
+        """ATP made by H⁺ crossing a membrane turns ATP synthase's head (Navin's blind A/B of job k12, 10 December 2026:
+        "atp synthase ghumta hai" in Claude's demo, still in BIE's film). A part of the world's map named ATP synthase,
+        CF₁ or F₁ spins on that line; with no such part the map is asked for one (``needs``), so the next picture cuts
+        it. Only where the line has H⁺ going across: ATP made in glycolysis has no ATP synthase."""
+        said = " ".join(norm(row.get(k)) for k in ("badlaav", "dekhna", "raasta"))
+        made = any(o.get("what") == "ATP" for r in s["reacts"] for o in r.get("outputs") or []) or \
+            bool(self.ATP_MADE.search(said))
+        if not made or not (self.ACROSS.search(said) or self.ACROSS.search(norm(self.text(row)))):
+            return
+        heads = [p for p in world.get("parts") or [] if self.ATP_HEAD.search(str(p.get("name") or p.get("id") or ""))]
+        if not heads:
+            self.need("names", "ATP synthase")
+            self.need("parts", "ATP synthase ka sir")
+            return
+        for p in heads:
+            if not any(a.get("part") == p["id"] for a in s["acts"]):
+                s["acts"].append({"part": p["id"], "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "",
+                                  "follow": False})
+
+    def open_question(self, s: dict, row: dict, text: str) -> None:
+        """A question the next lines answer only slowly goes up on the board in the corner and stays there (Claude's demo
+        v2, L16-24: "H⁺ lumen mein kaise pahunche?"; Navin's blind A/B of job k12, 10 December 2026, where BIE's film
+        asked it once and let it go). A question answered on the next line (``jawab``) keeps only its card."""
+        if "sawaal" not in self.kaam(row):
+            return
+        n = int(row.get("n") or 0)
+        nxt = self.rows[n] if 0 < n < len(self.rows) else {}
+        if "jawab" in self.kaam(nxt) or not nxt:
+            return
+        q = short_question(text)
+        if q and q not in s["board"]["add"]:
+            s["board"]["add"].append(q)
 
     def one_space(self, world: dict, places: list) -> list:
         """Two places of a line that are one space keep only the one with an area (job k12, L7: "gubbare ke andar, yaani

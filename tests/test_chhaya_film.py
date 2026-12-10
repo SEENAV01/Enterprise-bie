@@ -349,6 +349,55 @@ class OneSpaceTwoNames(unittest.TestCase):
         self.assertEqual(len([m for m in self.lines[13]["moves"] if m["what"] == "H+"]), 8)
 
 
+class TheKTwelveAB(unittest.TestCase):
+    """Navin's blind A/B of job k12 beside Claude's demo v2 (10 December 2026): "atp synthase ghumta hai" in the demo;
+    the demo kept its open question on the board through the lines that answer it (L16-24)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import copy, gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k12.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.copy = copy
+
+    def write(self, maps=None):
+        return chhaya_film.write(self.d["chhaya"], maps or self.d["maps"], self.d["lines"], flips=self.d["flips"],
+                                 states=self.d["states"])[0]
+
+    def test_with_no_part_to_turn_the_map_is_asked_for_atp_synthases_head(self):
+        w = chhaya_film.Writer(self.d["chhaya"], self.d["maps"], self.d["lines"], self.d["flips"], self.d["states"])
+        w.shots()
+        want = w.wants["Thylakoid aur mitochondria, saath-saath"]
+        self.assertIn("ATP synthase ka sir", want["parts"])            # L1: H⁺ across the membrane, ATP made
+        self.assertIn("ATP synthase", want["names"])
+        self.assertNotIn("ATP synthase ka sir", w.wants["Baandh"]["parts"])   # no ATP made there
+
+    def test_atp_made_by_h_plus_crossing_turns_the_head_on_that_line(self):
+        maps = self.copy.deepcopy(self.d["maps"])
+        maps["worlds"]["Thylakoid aur mitochondria, saath-saath"]["parts"].append(
+            {"id": "cf1", "name": "ATP synthase ka sir", "seen": "side", "looks": "", "box": [19.5, 19, 30.5, 35],
+             "inside": [[25, 26]], "outside": [[15, 40]]})
+        film = self.write(maps)
+        spins = [(sh["id"], k) for sh in film["shots"] for k, t in enumerate(sh["sentences"])
+                 if any(a["do"] == "spin" and a["part"] == "cf1" for a in t["acts"])]
+        self.assertEqual(spins, [("S1", 0)])
+        self.assertIn("cf1", [p["id"] for p in film["shots"][0]["visual"]["parts"]])
+
+    def test_a_slowly_answered_question_goes_on_the_board_and_an_answered_one_does_not(self):
+        lines = [s for sh in self.write()["shots"] for s in sh["sentences"]]
+        self.assertEqual(lines[15]["board"]["add"], ["Chloroplast mein H⁺ lumen mein pahunchte kaise hain?"])
+        self.assertEqual(lines[33]["board"]["add"], [])                # L34's question is answered on L35
+        self.assertEqual(chhaya_film.short_question("Electron kahan jaata hai?"), "Electron kahan jaata hai?")
+        self.assertEqual(chhaya_film.short_question("Yeh raasta lamba hai."), "")
+        self.assertEqual(chhaya_film.short_question("Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale "
+                                                    "jaate hain?"), "")       # too long for the corner
+
+    def test_a_skin_is_a_white_line(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        edge = page[page.index(".skarea.edge{"):]
+        self.assertIn("stroke:#fffaf0", edge[:edge.index("}")])
+
+
 class TheDemoVTwoLessons(unittest.TestCase):
     """Raasta 1a (ROADMAP, 9 December 2026): what Claude's demo v2 of 11.6.3b showed and job k10 did not, as rules of code
     for every heading: a big word inside a thin space with the camera close, a split word's parts with their meanings and
