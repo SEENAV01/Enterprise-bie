@@ -1211,3 +1211,71 @@ class TheEyesSeeSam(unittest.TestCase):
             got = vm_claude_film.lay_cards(Path(d), "python3", run=run)
         self.assertTrue(seen["env"]["HF_HOME"].endswith("parts-models"))
         self.assertTrue(got["sam"])
+
+
+class TheBOneForm(unittest.TestCase):
+    """Job b1 (11.6.3d, 10 December 2026): the plan's corrections of the chhaya (fixes.json) reach the form code writes,
+    and each shot says which of the question's points it covers (b1: "no shot covers the question's points 0, 1")."""
+
+    def test_fixes_reach_the_form_and_every_point_is_covered(self):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "b1.json.gz", "rt", encoding="utf-8") as f:
+            d = json.load(f)
+        question = {"teacher_lines": [{"roman": l["roman"], "point": l["point"], "kind": "explain"} for l in d["lines"]],
+                    "points": d["points"], "heading": {"title": "Chemiosmotic Hypothesis"}, "script_lines": True,
+                    "film": {"length": "long"}, "course": "NEET"}
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "maps.json").write_text(json.dumps(d["maps"], ensure_ascii=False), encoding="utf-8")
+            (work / "voices.json").write_text(json.dumps({l["roman"]: l["voice"] for l in d["lines"]}, ensure_ascii=False),
+                                              encoding="utf-8")
+            (work / "flips.json").write_text(json.dumps(d["flips"]), encoding="utf-8")
+            (work / "pictures.json").write_text(json.dumps({"pictures": [], "states": d["states"]}), encoding="utf-8")
+            (work / "fixes.json").write_text(json.dumps(d["fixes"], ensure_ascii=False), encoding="utf-8")
+            report = vm_claude_film.code_form(work, d["chhaya"], question)
+            film = json.loads((work / "film.json").read_text(encoding="utf-8"))
+        self.assertEqual([x.split(":")[0] for x in report["fixes"]], ["line 2 badlaav", "line 33 raasta"])
+        self.assertEqual(sorted({k for s in film["shots"] for k in s["covers"]}), [0, 1])
+        self.assertEqual(report["gaps"], [])
+        self.assertEqual(report["sawaal"]["passed"], report["sawaal"]["asked"])
+        two = film["shots"][0]["sentences"][1]                        # the corrected line 2: no NADPH from electrons alone
+        self.assertEqual(two["reacts"], [])
+
+    def test_the_planner_is_asked_for_fixes_and_the_run_keeps_them(self):
+        self.assertIn("fixes.json", vm_claude_film.PUBLISH)
+        self.assertIn("fixes.json", vm_claude_film.TAKE_BACK)
+        fill = dict(work="/w", film="h11-6", title="T", n=3, course="NEET", language="Hinglish", python="py",
+                    max_pictures=20, max_redraw=4, hold="", no3d="")
+        text = (vm_claude_film.PLAN_HEAD + vm_claude_film.PLAN_CHHAYA_CODE + vm_claude_film.PLAN_FORM_CODE).format(**fill)
+        self.assertIn('fixes.json: {"lines": {"<line number>": {"badlaav" or "raasta"', text)
+
+
+class PassedCodeFilms(unittest.TestCase):
+    """Seekh → BIE (CLAUDE.md): a film made by code that Navin passed keeps passing after any change. The first is k18
+    of 11.6.3b (Navin, 10 December 2026, blind beside Claude's demo v2: "film b behtar hai passed"). Its own form is
+    held to the checks it met when he passed it, and the form today's code writes from its chhaya, maps and pictures
+    may break no more rules than when it was locked, and passes its whole exam."""
+
+    def test_every_passed_code_film_keeps_its_floor(self):
+        import gzip
+        import film_check
+        found = sorted((ROOT / "tests" / "fixtures" / "passed_outputs" / "code_form").glob("*.json.gz"))
+        self.assertTrue(found)
+        for path in found:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                kept = json.load(f)
+            self.assertIn("Navin", kept["accepted"])
+            q = kept["question"]
+            as_passed = film_check.check(kept["film"], q, kept["pictures"])
+            self.assertLessEqual(sum(len(v) for v in as_passed.values() if isinstance(v, list)), kept["film_problems"],
+                                 path.name)
+            with tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                for name, value in (("maps.json", kept["maps"]), ("voices.json", kept["voices"]),
+                                    ("flips.json", kept["flips"]), ("pictures.json", kept["pictures"])):
+                    (work / name).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+                report = vm_claude_film.code_form(work, kept["chhaya"], q)
+            problems = sum(len(v) for v in (report.get("checks") or {}).values())
+            self.assertLessEqual(problems, kept["most_problems"], (path.name, report.get("checks")))
+            self.assertGreaterEqual(report["sawaal"]["passed"], kept["exam"]["passed"], (path.name, report["sawaal"]))
+            self.assertEqual(report["sawaal"]["failed"], [], path.name)

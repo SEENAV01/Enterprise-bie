@@ -125,7 +125,7 @@ BEADS_MAX = 12                # beads in one group of a count (F3: "5 + 1 = 6 �
 NUMBER = (r"(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|ek|do|teen|chaar|char|paanch|panch|chhah|chhe|"
           r"saat|aath|nau|das|baarah)")
 COUNT_SAID = re.compile(rf"\b{NUMBER}\s*(?:\+|plus)\s*{NUMBER}\s*(?:=|equals|barabar|ke barabar)", re.I)
-MAPPING = re.compile(r"\S\s*=\s*\S")
+MAPPING = re.compile(r"\S\s*[=≈]\s*\S")     # "deewaar = membrane"; an example's reading, "Nimbu ≈ pH 2"
 OPENERS_FROM = 4              # answers (a sentence said right after a question) before their first words are counted
 OPENER_SHARE = 0.5            # one opener on more than this share of them is a habit, not a teacher (final script round,
                               # 22 November 2026: "Dekho," opened most of 244 answers; Navin, 23 November: "Tum wali
@@ -1131,7 +1131,11 @@ def problems(film, question: dict) -> list:
         if number == 1 and dive.get("x", -1) != -1:
             out.append(f"{sid}: the first shot cannot dive (there is no picture before it)")
         aside = bool(shot.get("aside")) or (number > 1 and bool(shots[number - 2].get("aside")))
-        if number > 1 and dive.get("x", -1) == -1 and not aside:     # an analogy's own picture cuts out and back (F2)
+        # a scale or a graph cuts out and back as an analogy does (chhaya_film: duniya scale "abstract"); a shot that
+        # pulls out of a close-up of one of its things (enter zoom_out at that thing) is the same world, seen wider
+        aside = aside or bool(shot.get("abstract")) or (number > 1 and bool(shots[number - 2].get("abstract")))
+        pulled = shot.get("enter") == "zoom_out" and isinstance(shot.get("enter_at"), dict)
+        if number > 1 and dive.get("x", -1) == -1 and not aside and not pulled:     # F2: an analogy cuts out and back
             cuts += 1
         sentences = shot.get("sentences") or []
         stepped = stepped_shot(shot)
@@ -2101,6 +2105,8 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
             for r in ([] if (question or {}).get("golden") else reacts):   # a script line names what it names (B8)
                 for x in (r.get("inputs") or []) + (r.get("outputs") or []):
                     what = str(x.get("what") or "")
+                    if x.get("held"):
+                        continue        # resting on the picture since an earlier line named it (chhaya_film takes)
                     if KIT["molecules"].get(what) and not _tokens(KIT["molecules"][what].get("name") or what) & spoken \
                             and not _tokens(what) & spoken and not _tokens(SAID_AS.get(what, "")) & spoken:
                         out.append(f"{where}: {what} takes part in the meeting but the line does not name it; name every "

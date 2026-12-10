@@ -130,7 +130,11 @@ photograph), the look of every picture and its people.
 
 Step 1 of 3. Write, all inside {work}:
 1. plan.md, short: the lines the chhaya gets wrong (a science fault, a world that cannot be drawn as written), each
-   with why, for the review and for BIE's writer; "none" when there is none.
+   with why, for the review and for BIE's writer; "none" when there is none. For each such line also write
+   fixes.json: {{"lines": {{"<line number>": {{"badlaav" or "raasta" or "dekhna" or "shabd": "<the field, corrected, in the
+   chhaya's own words and form>", "cheezein": ["<name>", ...], "why": "<one line>"}}}}}}, only the fields that change
+   (a line's world and kriya stay). BIE's code writes the film from the corrected lines, so a fault you find is not
+   shown; leave fixes.json out when nothing is wrong.
 """
 PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as.
@@ -243,10 +247,10 @@ below. Run film_check as
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
-           "sawaal.json")
+           "sawaal.json", "fixes.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
-             "voices.json", "form-report.json", "maps-ai.json")
+             "voices.json", "form-report.json", "maps-ai.json", "fixes.json")
 # Padav 5, kadam 3: a picture keeps its id (the sha1 of its published JPEG, the key of its card in the almaari) from run
 # to run: a resumed run keeps each taken-back JPEG and publishes it again unchanged while its picture is not redrawn
 JPEG_QUALITY = 92
@@ -746,10 +750,23 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
     flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
     drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
     maps = chhaya_film.clean_part_ids(maps)          # part ids the film may carry (job k13: "atp-sir")
+    fixed = []
+    if (work / "fixes.json").exists():               # the plan's corrections of the chhaya's lines (job b1's plan.md)
+        try:
+            shadow, fixed = chhaya_film.apply_fixes(shadow, json.loads((work / "fixes.json").read_text(encoding="utf-8")))
+        except ValueError as exc:
+            fixed = [f"fixes.json not read: {exc}"]
     shadow = chhaya_film.close_ups(shadow, maps)     # a close-up the maps did not draw: its lines back in their world
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},
                                      states=drawn.get("states") if isinstance(drawn.get("states"), dict) else {})
+    # which of the question's points each shot covers: the script points its lines come from (rule: every point is
+    # covered by a shot; job b1 covered none, as code never said)
+    points = question.get("points") or []
+    by_line = {str(x.get("roman") or "").strip(): str(x.get("point") or "") for x in question.get("teacher_lines") or []}
+    for shot in film["shots"]:
+        said = {by_line.get(str(x.get("roman") or "").strip()) for x in shot.get("sentences") or []} - {"", None}
+        shot["covers"] = [k for k, pt in enumerate(points) if said & set(pt.get("taught_by") or [])]
     prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in drawn.get("pictures") or []}
     worlds = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}
     for shot in film["shots"]:
@@ -775,6 +792,8 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
                                if (work / "pictures.json").exists() else None)
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
+    if fixed:
+        report["fixes"] = fixed
     # the chhaya's own exam (bie/brain/sawaal_banao.py, 9 December 2026): what each line's chhaya asks, checked on the
     # form against the eyes' areas, for every heading with no questions written by hand; sawaal.json is published
     try:

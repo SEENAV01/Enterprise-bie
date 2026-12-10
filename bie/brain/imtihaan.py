@@ -722,8 +722,13 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         moved = [m for m in moved if _in_area(poly, _poly(m["points"])[-1])
                  or not any(_in_area(op, _poly(m["points"])[-1]) for op in others)]
         inside = sum(1 for m in moved if _in_area(poly, _poly(m["points"])[-1]))
-        return inside >= int(c.get("min", 1)) and inside >= len(moved) - int(c.get("leave_out", 0)), \
-            f"{inside} of {len(moved)} {c['thing']} end inside {c['area']}"
+        # what a meeting makes there gathers there too ("paani toot kar H⁺ lumen mein aayein": job b1, L15)
+        made = [_pt(o.get("to")) for r in s.get("reacts") or [] for o in r.get("outputs") or []
+                if _same(o.get("what"), c["thing"]) and _pt(o.get("to"))]
+        inside += sum(1 for q in made if _in_area(poly, q))
+        total = len(moved) + len(made)
+        return inside >= int(c.get("min", 1)) and inside >= total - int(c.get("leave_out", 0)), \
+            f"{inside} of {total} {c['thing']} end inside {c['area']}"
 
     if kind == "react_in":                   # a meeting and what it makes stay inside a place's area
         world = world_of(maps, lines_of(film)[n - 1][1])

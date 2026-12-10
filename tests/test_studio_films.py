@@ -3452,3 +3452,44 @@ class TheFilmFollowsThePlan(unittest.TestCase):
         made["shots"][1]["sentences"][1]["pins"] = [{"label": "\u2715 baarish nahi", "x": 50, "y": 20}]
         self.assertEqual(studio_film.plan_problems(made, q), [])
         self.assertEqual(studio_film.plan_problems(made, QUESTION), [])    # no teacher lines: nothing to follow
+
+
+class TheBOnePlayer(unittest.TestCase):
+    """The player's two new behaviours for job b1 (10 December 2026): a counter that steps by tens shows each value in
+    turn (b1's frames read "H⁺ 154" mid-count), and a carrier held since an earlier line, with what it holds, goes from
+    where it rests as it flies into its meeting (no second NADP⁺ left behind); a code film's scale or graph and a shot
+    that pulls out of a close-up are not cuts."""
+
+    page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+
+    def test_a_stepping_counter_shows_only_its_values(self):
+        self.assertIn("else if(w.do==='count'&&(w.parts||[]).length>2){const vs=w.parts.map(String)", self.page)
+        self.assertIn("e.textContent=lb+vs[i]", self.page)
+
+    def test_a_held_input_releases_its_resting_copy(self):
+        self.assertIn("for(const x of (r.inputs||[]))if(x.held)for(const ac of actors)if(ac.kind==='move'&&ac.keep&&"
+                      "(ac.what===x.what||(x.holds||[]).includes(ac.what)))ac.freeAt=born+250;", self.page)
+        self.assertIn("else if(ac.freeAt&&now>=ac.freeAt)", self.page)
+
+    def test_side_pictures_and_pull_outs_are_not_cuts(self):
+        def shot(sid, **extra):
+            return dict({"id": sid, "key": "the takeaway line", "visual": {"type": "cutaway", "image_prompt": "x" * 80},
+                         "dive": {"x": -1, "y": -1}, "sentences": []}, **extra)
+        film = {"look": "one look for every picture of the film, soft light", "shots": [
+            shot("S1"), shot("S2", enter="zoom_out", enter_at={"x": 70, "y": 20}), shot("S3", abstract=True), shot("S4")]}
+        found = [p for p in studio_film.problems(film, {"teacher_lines": [], "script_lines": True, "points": [],
+                                                        "film": {"length": "long"}}) if "cut instead of diving" in p]
+        self.assertEqual(found, [])
+        film["shots"][1].pop("enter")
+        found = [p for p in studio_film.problems(film, {"teacher_lines": [], "script_lines": True, "points": [],
+                                                        "film": {"length": "long"}}) if "cut instead of diving" in p]
+        self.assertEqual(found, [])                                   # one cut is allowed
+        film["shots"][2].pop("abstract")
+        found = [p for p in studio_film.problems(film, {"teacher_lines": [], "script_lines": True, "points": [],
+                                                        "film": {"length": "long"}}) if "cut instead of diving" in p]
+        self.assertTrue(found)
+
+    def test_an_examples_reading_maps_like_an_analogy(self):
+        self.assertTrue(studio_film.MAPPING.search("Nimbu ≈ pH 2"))
+        self.assertTrue(studio_film.MAPPING.search("deewaar = membrane"))
+        self.assertFalse(studio_film.MAPPING.search("Nimbu"))

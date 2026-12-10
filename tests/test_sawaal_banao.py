@@ -84,5 +84,45 @@ class TheNewChecks(unittest.TestCase):
         self.assertTrue(imtihaan.check(busy, self.maps, 1, {"kind": "effect", "type": "level"})[0])
 
 
+class TheBOneReadings(unittest.TestCase):
+    """What job b1's exam read wrong from 11.6.3d's chhaya (10 December 2026): the H⁺ the water gives counted as water, a
+    word that breaks taken for a molecule that splits, and "teer lumen se stroma ki taraf" read as pointing into the
+    lumen; and what a meeting makes in a place now counts as gathering there."""
+    maps = {"worlds": {"t": {"at": {"lumen": [50, 60], "Stroma": [50, 10]},
+                             "areas": {"lumen": {"poly": [[20, 45], [80, 45], [80, 75], [20, 75]], "share": 18},
+                                       "Stroma": {"poly": [[0, 0], [100, 0], [100, 20], [0, 20]], "share": 20}}}}}
+
+    def asked(self, row):
+        base = {"n": 1, "duniya": "t", "kaam": ["samjhaana"], "shape": "kram", "kriya": "dikhna", "cheezein": [],
+                "raasta": "", "badlaav": "", "dekhna": ""}
+        return [q["why"] for q in sawaal_banao.questions({"lines": [dict(base, **row)]}, self.maps)]
+
+    def test_what_the_badlaav_says_grows_is_what_gathers(self):
+        why = self.asked({"kriya": "bharna-khaali", "cheezein": ["Paani", "H⁺", "Lumen"], "badlaav": "lumen mein H⁺ badhe",
+                          "dekhna": "paani toot kar H⁺ lumen mein aayein"})
+        self.assertIn("H+ gathers in lumen", why)
+        self.assertNotIn("H2O gathers in lumen", why)
+
+    def test_a_word_that_breaks_is_no_split_in_a_place(self):
+        why = self.asked({"kriya": "tootna", "cheezein": ["H⁺", "Lumen"], "badlaav": "shabd do tukde: ELECTRO aur CHEMICAL",
+                          "dekhna": "'ELECTROCHEMICAL' toot kar 'ELECTRO' lumen ke plus chinhon par aur 'CHEMICAL' H⁺ ki ginti par ude"})
+        self.assertFalse([w for w in why if w.startswith("the split happens")])
+
+    def test_an_arrow_from_one_place_to_another_points_into_the_second(self):
+        why = self.asked({"shape": "teer-bal", "kriya": "aana-jaana", "raasta": "lumen → stroma",
+                          "dekhna": "patti ke saath ek teer lumen se stroma ki taraf chale"})
+        self.assertIn("the arrow points into Stroma", why)
+        self.assertNotIn("the arrow points into lumen", why)
+
+    def test_what_a_meeting_makes_inside_a_place_gathers_there(self):
+        f = one({"reacts": [{"inputs": [{"what": "H2O", "from": [30, 50]}], "at": [40, 55],
+                             "outputs": [{"what": "H+", "to": [35, 60]}, {"what": "H+", "to": [45, 60]}]}]})
+        c = {"kind": "ends_in", "thing": "H+", "area": "lumen", "min": 2}
+        maps = {"worlds": {"p": self.maps["worlds"]["t"]}}            # one() puts its line on picture "p"
+        self.assertTrue(imtihaan.check(f, maps, 1, c)[0])
+        outside = one({"reacts": [{"inputs": [], "at": [40, 55], "outputs": [{"what": "H+", "to": [35, 10]}]}]})
+        self.assertFalse(imtihaan.check(outside, maps, 1, dict(c, min=1))[0])
+
+
 if __name__ == "__main__":
     unittest.main()
