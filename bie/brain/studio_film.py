@@ -100,7 +100,7 @@ SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "te
                 "icon", "ring", "formula",   # the film cupboard's part 1 (bie/brain/film_almaari.py, 3 December 2026)
                 "area")      # a named place lit as a whole, its outline from BIE's eyes (aankh 2, job k7, 9 December 2026)
 VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
-SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk")
+SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk", "road")   # road: a journey's route, drawn faintly
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
 ENTERS = ("", "from_line", "zoom_out", "turn")
