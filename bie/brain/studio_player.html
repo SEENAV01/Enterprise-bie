@@ -188,7 +188,9 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .board span.lit{color:var(--gold);text-shadow:0 0 10px rgba(232,194,106,.9)}
 .sk{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.42}
 .skarea{fill:rgba(242,199,92,.24);stroke:#ffd75a;stroke-width:.42;stroke-linejoin:round;stroke-dasharray:100;filter:drop-shadow(0 0 .7px #ffd75a);animation:skarea 1.3s ease-out both,skpulse 2.6s ease-in-out 1.3s 2}
-.skarea.edge{fill:none;stroke-width:.75}
+/* a skin (a membrane, a balloon's wall) is a clean white line with a soft glow (Navin's blind A/B of job k12, 10 December
+   2026: "gubare ki jhili clear white outline hai A mein") */
+.skarea.edge{fill:none;stroke:#fffaf0;stroke-width:.55;filter:drop-shadow(0 0 .5px rgba(255,255,255,.95)) drop-shadow(0 0 1.4px rgba(255,238,180,.7))}
 @keyframes skarea{0%{stroke-dashoffset:100;fill-opacity:0}70%{fill-opacity:.4}100%{stroke-dashoffset:0;fill-opacity:1}}@keyframes skpulse{50%{opacity:.6}}
 .sk.thought{stroke:#8a5a1c;stroke-width:.5;stroke-dasharray:1.1 .8;opacity:.95;filter:drop-shadow(0 0 .25px #fff8e6)}.sk.ink{stroke:#ffffff}.sk.red{stroke:#ff6a55;stroke-width:.55}.sk.gold{stroke:#f2c75c}
 .sk.chalk{stroke:#f4f1e6;stroke-width:.5;opacity:.9}
