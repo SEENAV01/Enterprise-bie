@@ -1415,7 +1415,9 @@ class Writer:
                              "y0": round(max(4.0, top - 7), 1), "y1": round(top + 1, 1), "on": on})
         return True
 
-    FALLS = re.compile(r"\b(level|paani|pani|jal)\b\s+(?:\w+\s+){0,2}?(gir|ghat|kam ho|utar)\w*")
+    # a level that falls ("neeche ka level gire"), or water that lessens ("neeche ka paani ghata"); never water that
+    # falls onto something ("paani turbine par gire")
+    FALLS = re.compile(r"\blevel\b\s+(?:\w+\s+){0,2}?(?:gir|ghat|kam ho|utar)\w*|\b(?:paani|pani|jal)\b\s+(?:\w+\s+)?(?:ghat|kam ho)\w*")
 
     def level_fall(self, s: dict, row: dict, world: dict, text: str, word: str) -> bool:
         """A body of water whose level falls, so the difference to the other grows ("neeche ke paani se alag nali se
