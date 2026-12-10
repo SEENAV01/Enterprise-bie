@@ -1736,3 +1736,148 @@ class TheCfFiveRImtihaan(unittest.TestCase):
         s, _ = written(rows, {"L": lab}, texts={1: "Woh molecule dhoondhte rahe.", 2: "Par aisa koi molecule mila hi nahi."})
         self.assertEqual([(x.get("icon"), x["points"][0], x["on"]) for x in s[1]["sketch"] if x["kind"] == "icon"],
                          [("x", [51.0, 20.0], "nahi")])
+
+
+class TheBOneCheck(unittest.TestCase):
+    """Claude's line-by-line look at job b1 (11.6.3d, a heading the rules had never seen, 10 December 2026): every fault
+    of its form, fixed for every heading, checked on b1's own chhaya, maps and plan corrections."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "b1.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.chhaya, cls.fixed = chhaya_film.apply_fixes(cls.d["chhaya"], cls.d["fixes"])
+        cls.film, cls.report = chhaya_film.write(cls.chhaya, cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                                 states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+        cls.thy = cls.d["maps"]["worlds"]["Thylakoid (Figure 11.7)"]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def test_the_plans_corrections_reach_the_lines_and_nothing_else_changes(self):
+        self.assertEqual([x.split(":")[0] for x in self.fixed], ["line 2 badlaav", "line 33 raasta"])
+        self.assertEqual(self.d["chhaya"]["lines"][1]["badlaav"], "NADP⁺ electron lekar NADPH")     # the input is kept
+        bad = {"lines": {"2": {"duniya": "Baandh", "kriya": "tootna"}, "99": {"badlaav": "x"}, "x": {"badlaav": "y"},
+                         "3": {"cheezein": "FNR"}}}
+        same, said = chhaya_film.apply_fixes(self.d["chhaya"], bad)
+        self.assertEqual(same["lines"], self.d["chhaya"]["lines"])
+        self.assertEqual(len(said), 5)
+        self.assertTrue(all("left out" in x for x in said))
+
+    def test_the_form_has_no_gap_and_passes_bies_film_rules(self):
+        self.assertEqual(self.report["gaps"], [])
+        question = {"teacher_lines": [{"roman": l["roman"]} for l in self.d["lines"]], "script_lines": True,
+                    "film": {"length": "long"}, "points": [], "chapter_terms": frozenset()}
+        self.assertEqual(studio_film.problems(self.film, question), [])
+
+    def test_nadp_takes_its_electrons_and_nadph_is_made_once_where_the_enzyme_is(self):
+        two = self.line(2)                                            # "NADP⁺ ne 2 e⁻ liye": no NADPH yet
+        # NADP⁺ comes up to its place (the picture does not paint it), then its two electrons land on it
+        self.assertEqual([(m["what"], m.get("stay")) for m in two["moves"]], [("NADP+", True), ("e-", True), ("e-", True)])
+        self.assertEqual(two["reacts"], [])
+        six = self.line(6)                                            # "do electron milein par NADPH na bane"
+        self.assertFalse([m for m in six["moves"] if m["what"] == "e-"])        # it already holds them
+        self.assertIn("slotNADP+", [x["id"] for x in six["sketch"]])            # its empty place
+        self.assertFalse([m for m in self.line(7)["moves"] if m["what"] == "NADP+"])
+        nine = self.line(9)
+        self.assertEqual(len(nine["reacts"]), 1)
+        self.assertEqual([(i["what"], i.get("held")) for i in nine["reacts"][0]["inputs"]], [("NADP+", True)])
+        self.assertEqual(nine["reacts"][0]["at"], [63.0, 34.0])     # at FNR, not in the stroma it came from
+        made = sum(1 for s in self.lines[:10] for r in s["reacts"] for o in r["outputs"] if o["what"] == "NADPH")
+        self.assertEqual(made, 1)
+
+    def test_each_nadph_takes_one_h_plus_out_of_the_stroma(self):
+        ten = self.line(10)                                           # "har NADPH par stroma ka counter −1"
+        self.assertEqual([(m["what"], m["points"][0], m["points"][-1]) for m in ten["moves"]],
+                         [("H+", [14.0, 14.0], [88.0, 16.0])])
+        self.assertIn("H⁺ −1", [x["text"] for x in ten["sketch"]])
+        self.assertFalse([w for w in ten["words"] if w["do"] == "count"])        # no NADPH counted up at the stroma
+
+    def test_a_product_meets_only_what_the_line_names(self):
+        sixteen = self.line(16)                                       # "FNR par H⁺ NADPH mein jude"
+        self.assertEqual([i["what"] for r in sixteen["reacts"] for i in r["inputs"]], ["H+"])
+
+    def test_the_stroma_loses_what_the_lumen_gains(self):
+        seventeen = self.line(17)
+        lumen = self.thy["areas"]["lumen"]["poly"]
+        ends = [m["points"][-1] for m in seventeen["moves"] if m["what"] == "H+"]
+        self.assertGreaterEqual(len(ends), 2)
+        self.assertTrue(all(chhaya_film.in_poly(lumen, p) for p in ends), ends)
+        self.assertEqual(sorted(x["text"] for x in seventeen["sketch"] if x["kind"] == "text"), ["H⁺ ↑", "H⁺ ↓"])
+
+    def test_the_water_splits_and_its_h_plus_go_into_the_lumen(self):
+        fifteen = self.line(15)
+        self.assertEqual([[i["what"] for i in r["inputs"]] for r in fifteen["reacts"]], [["H2O"]])
+        lumen = self.thy["areas"]["lumen"]["poly"]
+        self.assertTrue(all(chhaya_film.in_poly(lumen, o["to"]) for o in fifteen["reacts"][0]["outputs"]))
+
+    def test_needles_and_measures_run_on_the_ph_strip(self):
+        w = self.d["maps"]["worlds"]["pH ki patti"]
+        x7, x5 = w["at"]["7"][0], w["at"]["5"][0]
+        measure = [x for x in self.line(19)["sketch"] if x["kind"] == "measure"]
+        self.assertEqual([[p[0] for p in m["points"]] for m in measure], [[x7, x5]])     # L19: the fall, 7 to 5
+        tf = self.line(25)
+        self.assertEqual(tf["acts"], [])                              # b1 acted on the strip itself
+        # the lumen's needle: its tip slides from 7 to 5 along the arrow it draws, its name by where it starts
+        self.assertEqual([(m["what"], [p[0] for p in m["points"]]) for m in tf["moves"]], [("dot", [x7, x5])])
+        arrows = [[p[0] for p in x["points"]] for x in tf["sketch"] if x["kind"] == "arrow"]
+        self.assertEqual(arrows, [[x7, x5]])
+        self.assertEqual([(x["text"], x["points"][0][0]) for x in tf["sketch"] if x["id"] == "sui25-0t"], [("lumen", x7)])
+        self.assertEqual([x["text"] for x in tf["sketch"] if x["kind"] == "ring"], ["stroma"])
+        wrong, real = self.line(23), self.line(24)                   # the wrong needle breaks on "ulta"
+        drawn = [x["id"] for x in wrong["sketch"] if x["style"] == "thought"]
+        self.assertTrue(drawn)
+        self.assertIn({"id": drawn[0], "how": "shatter", "on": "ulta"}, real["unsketch"])
+
+    def test_tenfold_steps_count_by_tens(self):
+        for n, values in ((26, ["1", "10", "100"]), (27, ["1", "10", "100", "1000"])):
+            s = self.line(n)
+            self.assertEqual([w["parts"] for w in s["words"] if w["do"] == "count"], [values])
+            self.assertFalse([m for m in s["moves"] if not m.get("loop")])            # no beads gliding (rule E8)
+            self.assertEqual(sum(1 for x in s["sketch"] if x.get("text") == "×10"), len(values) - 1)
+
+    def test_the_band_says_high_and_low_at_its_ends_and_the_arrow_runs_along_it(self):
+        band = self.thy["areas"]["High-Low patti"]["poly"]
+        top, bottom = min(p[1] for p in band), max(p[1] for p in band)
+        said = {x["text"]: x["points"][0] for x in self.line(28)["sketch"] if x["id"].startswith("patti")}
+        self.assertEqual(sorted(said), ["Electrochemical Potential Gradient", "High", "Low"])
+        self.assertAlmostEqual(said["High"][1], bottom, delta=1)    # the thick end, by the lumen
+        self.assertAlmostEqual(said["Low"][1], top, delta=1)
+        thirty = self.line(30)
+        self.assertEqual(thirty["moves"], [])                         # b1 moved an H⁺ the line never names
+        arrow = [x["points"] for x in thirty["sketch"] if x["kind"] == "arrow"][0]
+        self.assertGreater(arrow[0][1], arrow[1][1])                  # from the lumen end up to the stroma end
+
+    def test_the_word_breaks_and_its_parts_fly_onto_their_meanings(self):
+        s = self.line(31)
+        self.assertIn(("split", ["ELECTRO", "CHEMICAL"]), [(w["do"], w["parts"]) for w in s["words"]])
+        self.assertEqual(sorted(x["text"] for x in s["sketch"] if x["id"].startswith("likh31")), ["CHEMICAL", "ELECTRO"])
+
+    def test_two_forces_join_into_one_push_that_no_h_plus_crosses(self):
+        s = self.line(33)
+        named = [x["text"] for x in s["sketch"] if x["kind"] == "arrow" and x["text"]]
+        self.assertEqual(named, ["charge", "ginti"])
+        self.assertIn("bal33", [x["id"] for x in s["sketch"] if x["kind"] == "arrow"])
+        lumen = self.thy["areas"]["lumen"]["poly"]
+        trips = [m["points"] for m in s["moves"] if m["what"] == "H+"]
+        self.assertTrue(trips)
+        for points in trips:                                          # to the membrane's face and back, inside
+            self.assertEqual(points[0], points[-1])
+            self.assertTrue(chhaya_film.in_poly(lumen, points[0]))
+
+    def test_one_world_with_side_pictures_and_mapped_asides(self):
+        shots = {s["id"]: s for s in self.film["shots"]}
+        self.assertEqual((shots["S2"]["enter"], shots["S2"]["enter_at"]), ("zoom_out", {"x": 78, "y": 18}))   # FNR
+        self.assertEqual([s["id"] for s in self.film["shots"] if s.get("abstract")], ["S5", "S7"])
+        pins = {sid: [p["label"] for x in shots[sid]["sentences"] for p in x["pins"]] for sid in ("S3", "S6", "S9")}
+        self.assertIn("neeche ka paani = stroma", pins["S3"])
+        self.assertIn("Nimbu ≈ pH 2", pins["S6"])
+        self.assertIn("upar ka paani = lumen ke bahut H⁺", pins["S9"])
+
+    def test_the_chhayas_own_exam_passes(self):
+        from bie.brain import sawaal_banao
+        exam = sawaal_banao.judge(self.film, self.d["maps"], self.chhaya)
+        self.assertEqual(exam["passed"], exam["asked"], exam["failed"])
+        self.assertGreaterEqual(exam["asked"], 20)

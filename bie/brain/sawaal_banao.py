@@ -71,6 +71,9 @@ def questions(chhaya: dict, maps: dict) -> list[dict]:
             place = area_name(world, road.split(";")[0].split("→")[-1], only=lambda k: bool(INSIDE.search(k)))
             if place:
                 checks.append((f"{thing} ends in {place}, where its road ends", {"kind": "ends_in", "thing": thing, "area": place, "min": 1}))
+        grows = re.search(r"\bmein\s+([\w+]+)\s+(?:badh|bhar|jama)", norm(said))
+        if grows and actor(grows.group(1)):
+            thing = actor(grows.group(1))      # "lumen mein H⁺ badhe": H⁺ gathers, not the water it came from (job b1, L15)
         if thing and (kriya in ("bharna-khaali", "ginna") or re.search(r"\b(bhar|jama)", norm(said))):
             place = area_name(world, said + " " + dek, only=lambda k: bool(INSIDE.search(k)))
             if place:
@@ -83,7 +86,8 @@ def questions(chhaya: dict, maps: dict) -> list[dict]:
                 if others:
                     check["with"] = others
                 checks.append((f"{thing} gathers in {place}", check))
-        if re.search(r"\btoot", norm(said + " " + dek)) and INSIDE.search(dek):
+        word_breaks = re.search(r"[\"“”'][^\"“”']+[\"“”']\s+toot", dek) or re.search(r"\bshabd\b[^;]*\btukd", norm(said))
+        if re.search(r"\btoot", norm(said + " " + dek)) and INSIDE.search(dek) and not word_breaks:
             place = area_name(world, dek, only=lambda k: bool(INSIDE.search(k)))
             if place:
                 checks.append((f"the split happens in {place}", {"kind": "react_in", "area": place}, clause_of("toot")))
@@ -99,7 +103,9 @@ def questions(chhaya: dict, maps: dict) -> list[dict]:
                 checks.append((f"{place} lights as a whole", {"kind": "lit", "area": place}, clause_of(words.split()[-1], "chamak" if "chamak" in norm(dek) else "chamk")))
         t = re.search(r"\bteer\s+((?:[\w⁺]+\s){0,2}?[\w⁺]+)\s+ki\s+(?:or|taraf)\b", norm(dek))
         if t:
-            place = area_name(world, t.group(1), most=45)     # a side may be half the picture (the lumen below PS II)
+            # "teer lumen se stroma ki taraf": the arrow points to stroma, the place after "se" (job b1, L30)
+            toward = re.split(r"\s+se\s+", t.group(1))[-1]
+            place = area_name(world, toward, most=45)     # a side may be half the picture (the lumen below PS II)
             if place:
                 checks.append((f"the arrow points into {place}", {"kind": "arrow_into", "area": place}, clause_of("teer")))
         if re.search(r"(?i)\btable\s*:", dek):

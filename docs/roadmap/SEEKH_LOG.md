@@ -4836,3 +4836,60 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** the golden's own 17 prompts: no finding (its diorama's "green" membrane is teal's neighbour). b1 and k16:
   the chhaya's "gulabi" membrane found in both (true); their pictures: none (the makers had fixed them by hand). k13:
   none.
+
+## 10 December 2026 (night): k18 passed, and b1's form fixed line by line (PR `b2-form`)
+
+- **Navin, 19:02:** on the blind A/B of k18 (film B) against Claude's demo v2 (film A): "film b behtar hai passed". k18 is
+  k17 with PR #381 (the camera keeps what it shows, the MP4 rendered on the page's clock). Locked as the first passed code
+  film: `tests/fixtures/passed_outputs/code_form/k18-1163b.json.gz` holds its chhaya, maps, pictures and voices, its own
+  form (held to the 33 checks it met when passed) and the floor of the form today's code writes from them (at most 30
+  rules broken, the exam 42 of 42); `PassedCodeFilms` in `tests/test_vm_claude_film.py` checks it on every change.
+- **He asked whether the 25-frames render slows the film:** only the MP4 step: k17's live recording 6.9 minutes, k18's
+  frame-by-frame render 12.5 (the whole run 12.9 → 18.3 minutes); plan, pictures and form are untouched. To be made
+  faster next (parts rendered side by side).
+- **b1 (11.6.3d, FNR and NADPH, the proton gradient and pH), looked at line by line** before the change: 19 form problems,
+  11 gaps, exam 11 of 21. What the screen showed: NADPH made on L2 from electrons alone and made again on L9 in the stroma;
+  "NADPH 0 → 1" counted at the stroma on L10 over a second NADPH; an NADP⁺ moving on L7 that the line never names; the
+  counts of L26-L27 running through 2 and 154; the High-Low band's words, L30's arrow and L33's two arrows missing; the
+  pH strip's needles shown as H⁺ gliding and an act on the strip; a cut on every return from the pH strip; no shot covering
+  the question's points; no mapping on the dam and lemon asides. The plan had found two of these as science faults
+  (L2's NADPH, L33's H⁺ through the bilayer) and written them "for BIE's writer"; code never read them.
+- **Changed in BIE (`bie/brain/chhaya_film.py` unless named):**
+  - the plan's corrections reach the form: the planner writes `fixes.json` (badlaav, raasta, dekhna, shabd, cheezein of
+    a line; never its world or kriya), `apply_fixes` corrects the film's copy of the chhaya, the run publishes it and the
+    form report lists each change (`tools/vm_claude_film.py`);
+  - a carrier takes and holds ("NADP⁺ ne 2 e⁻ liye", "NADP⁺ ko do electron milein par NADPH na bane"): the carrier comes
+    up, its electrons land on it and stay, a carrier already holding them is ringed, "na bane" leaves its empty place;
+    a product made later from more inputs is not made here (the plan's rule: what the film draws agrees with the lines
+    after it); the held carrier comes into its meeting from where it rests, and the player lets its resting copy and
+    what it holds go as it flies in (`studio_player.html`); a held input needs no naming again (`studio_film.py`);
+  - a meeting whose road brings an input from a space to an enzyme meets at the enzyme; a recipe "NADP⁺ + 2e⁻ + H⁺"
+    is read thing by thing; a product's defaults meet only when the line names them, else what the dekhna says joins;
+  - counting: one leaves per thing made ("H⁺ −1" and one H⁺ to the NADPH), two counters going opposite ways (H⁺ ↓ and
+    H⁺ ↑, the H⁺ gathering in the lumen), ×10 steps on a scale (the values over the tiles, "×10" over each step, the
+    counter stepping 1 → 10 → 100 → 1000 on the player, never through the numbers between), a crowd counted without
+    numbers;
+  - a picture drawn as a scale: its numbers written under its tiles, needles as arrows between readings with the
+    tip sliding along and whose needle it is by its start, a wrong idea's needle broken with its ✕ on it, the fall
+    measured between two readings (`naapna` with no water levels); a scale or graph is a side picture, not a cut, and a
+    shot that pulls out of a close-up of one of its things enters with `zoom_out` (`studio_film.py`'s cut count);
+  - a band's words at its ends (High by the thick end, Low by the thin one, or by the place the dekhna names), the
+    title's middle words beside it, the band's own chhaya name not pinned; an arrow-and-force line draws its arrow
+    instead of moving a thing it never names; two named forces join into one push, the pushed H⁺ going to the
+    membrane's face and back; a word that breaks and flies its parts onto their meanings;
+  - the water splits where the dekhna says it breaks and its H⁺ go into the space (only when nothing else shows them);
+  - asides map: an analogy's place the line names gets "its name = what it stands for" (merged into its own pin), an
+    example's reading the dekhna asks for gets "Nimbu ≈ pH 2" (`studio_film.MAPPING` reads ≈);
+  - each shot's `covers` from the script points its lines come from (`studio_script` gives each point `taught_by`);
+  - the exam reads what the badlaav says grows, does not ask a split of a word that breaks, reads "teer A se B ki taraf"
+    as pointing into B, and counts what a meeting makes in a place (`sawaal_banao.py`, `imtihaan.py`).
+- **Measured on b1's own inputs (plan corrections from its plan.md as a stand-in for the planner's fixes.json):** form
+  problems 19 → 0, gaps 11 → 0, exam 11 of 21 → 20 of 20 (the exam itself now asks 20: the questions it read wrong
+  were replaced). On the screen (b1's pictures and voice, `film_look`): words covering words 2 → 0, still stretches over
+  3 s 4 → 5 (L23's thought and L27's counter added; L19 gone), all on the abstract pH strip and the lemon photo. On
+  k18's inputs: 33 → 30, exam 42 of 42. Tests: `TheBOneCheck` (14, b1's real inputs in
+  `tests/fixtures/imtihaan/b1.json.gz`), `TheBOneReadings`, `TheBOnePlayer`, `TheBOneForm`, `PassedCodeFilms`; the
+  film, writer and passed-output suites 1,580 passed (the one failure, the icons index, fails on main too).
+- **Lesson kept:** what the planner finds wrong in the chhaya must reach the film; a fault noted only for the review is
+  still on the screen. A scale is a picture of a quantity: its numbers are written and its needles move, nothing
+  travels its road. A count shows its real steps.

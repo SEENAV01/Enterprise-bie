@@ -1703,7 +1703,10 @@ def film_questions(script: dict, chapter: dict, naksha: dict | None = None, want
                 lines.append({"roman": part["bridge"].strip(), "note": "bridge to the next heading's film", "kind": "bridge",
                               "point": ""})
             points = [{"block_ids": list(items[i].get("block_ids") or []), "point": items[i].get("content", "")[:200],
-                       "kind": items[i].get("content_type") or "facts_numbers", "item_id": i} for i in taught]
+                       "kind": items[i].get("content_type") or "facts_numbers", "item_id": i,
+                       # the script points that teach it, so a film made by code knows which shots cover it
+                       "taught_by": [str(q.get("id") or "") for q in chunk if i in (q.get("teaches") or [])]}
+                      for i in taught]
             out.append({"id": fid, "pillar": section or "opening", "question": question,
                         "hook": plan.get("opens_with", ""), "points": points,
                         "film": {"length": "long",
