@@ -1033,7 +1033,10 @@ function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=tok
   if(!t.audio){later(t.dur*1000);return;}
   BIEVoice.play(t.audio,{done:()=>later(t.after!=null?t.after*1000:450),fail:()=>later(t.dur*1000)});
   const s=F.shots[si],n=s.sentences[ki+1]||((F.shots[si+1]||{}).sentences||[])[0];if(n)BIEVoice.prefetch(n.audio);}
-function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}stop();}
+// the last picture holds a moment after the last word, so what that line set going finishes on screen (job k14: the MP4 ended
+// 1.8 s into L40, with the water molecule still splitting)
+const END_HOLD=2000;
+function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}const my=token;clearTimeout(timer);timer=setTimeout(()=>{if(my===token&&playing)stop();},reduced?0:END_HOLD);}
 BIEVoice.onState=v=>{$('vnote').hidden=v!=='blocked';};
 // full screen and a phone held sideways: the controls fade 2.5 s after the last touch while the film plays
 let calmT=null;
