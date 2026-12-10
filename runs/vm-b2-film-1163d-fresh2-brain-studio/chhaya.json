@@ -1,0 +1,843 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h11-6-3d",
+ "heading": "11.6.3",
+ "duniya": [
+  {
+   "naam": "Baandh",
+   "scale": "roz",
+   "jagahen": [
+    "deewaar ke peeche upar ka paani",
+    "deewaar",
+    "neeche ka paani",
+    "pump",
+    "gate aur nali",
+    "turbine",
+    "bijli ghar",
+    "daraar"
+   ],
+   "cheezon_ki_jagah": "Baandh bagal se, museum model jaisa aadha kata: beech mein deewaar, baayein deewaar ke peeche ooncha paani, daayein neeche ka paani; deewaar ke paas pump (pipe neeche se upar) aur uska meter; deewaar ke neeche gate aur nali, nali ke munh par turbine, usse taar se bijli ka bulb.",
+   "misaal_ka_mel": "deewaar = thylakoid membrane; deewaar ke peeche upar ka paani = lumen ke bahut H⁺; neeche ka paani = stroma; pump = proton pump (electron ka safar aur PQ); meter ki bijli = pump ki energy; gate aur nali = CF₀ channel; turbine = CF₁; bijli = ATP; daraar = membrane ke chhed",
+   "peeche_chalti": "jab gate khula ho, upar ka paani nali se turbine par neeche behta rehta"
+  },
+  {
+   "naam": "Thylakoid (Figure 11.7)",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (bahar, upar)",
+    "thylakoid membrane",
+    "lumen (andar)",
+    "PS II",
+    "PQ",
+    "Cytochrome b6f",
+    "PC",
+    "PS I",
+    "Fd",
+    "FNR",
+    "ATP synthase"
+   ],
+   "cheezon_ki_jagah": "Band thylakoid aadha kata, saamne aur thoda upar se: upar wali membrane mein baayein se PS II, PQ, b6f, PC (lumen ki taraf), PS I, Fd aur FNR (stroma ki taraf); neeche wali membrane mein ATP synthase; andar lumen, bahar stroma; baayein neeche High-Low patti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "roshni padti rahe to electron kadi par PS II se FNR tak halke chalte rehte"
+  },
+  {
+   "naam": "FNR, stroma side",
+   "scale": "anu",
+   "jagahen": [
+    "PS I",
+    "Fd",
+    "FNR",
+    "stroma",
+    "membrane",
+    "lumen"
+   ],
+   "cheezon_ki_jagah": "Membrane ka daayan hissa bagal se: membrane mein PS I, uske upar stroma ki taraf Fd, paas mein membrane se chipka FNR; upar stroma mein NADP⁺ aur H⁺ tairte; neeche lumen.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "electron PS I se Fd hokar FNR tak aate rehte"
+  },
+  {
+   "naam": "pH ki patti",
+   "scale": "abstract",
+   "jagahen": [
+    "0 (bahut khatta)",
+    "7",
+    "14",
+    "lumen ka nishaan",
+    "stroma ka nishaan"
+   ],
+   "cheezon_ki_jagah": "Neeche lambi rang-patti 0 se 14; har ank ke upar H⁺ ke daane (baayein ghane, daayein virale); upar sui.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Nimbu",
+   "scale": "roz",
+   "jagahen": [
+    "kata nimbu",
+    "gilaas"
+   ],
+   "cheezon_ki_jagah": "Mez par kata hua nimbu, ras ki boond neeche gilaas mein tapakti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Thylakoid membrane",
+   "asli_shakal": "band thaili jaisi do-parat lipid jhilli, sire gol",
+   "rang": "gulabi",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "koshika",
+   "asli_naap": "jhilli lagbhag 5-7 nm moti"
+  },
+  {
+   "naam": "Lumen",
+   "asli_shakal": "thylakoid ke andar ki khaali jagah",
+   "rang": "garam sunehra",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "koshika",
+   "asli_naap": "kuch nm chaudi"
+  },
+  {
+   "naam": "Stroma",
+   "asli_shakal": "thylakoid ke bahar ka gaadha dravya",
+   "rang": "haathi-daant jaisa safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "koshika",
+   "asli_naap": "chloroplast bhar"
+  },
+  {
+   "naam": "PS I",
+   "asli_shakal": "bada protein complex, membrane ke aar-paar",
+   "rang": "neela-hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "anu",
+   "asli_naap": "lagbhag 20 nm"
+  },
+  {
+   "naam": "Paani",
+   "asli_shakal": "H₂O molecule: ek O, do H",
+   "rang": "neela-safed",
+   "hilte_hisse": "toot-ta hai",
+   "duniya": "PS II ka paani wala hissa",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm"
+  },
+  {
+   "naam": "H⁺",
+   "asli_shakal": "akela proton, chhota gola, upar plus ka nishaan",
+   "rang": "sunehra-narangi, hari lakeer ke saath",
+   "hilte_hisse": "chalta hai, le jaaya jaata hai, membrane se takra kar lautta hai",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "kan",
+   "asli_naap": "atom se lakhon guna chhota"
+  },
+  {
+   "naam": "Electron",
+   "asli_shakal": "chhota chamakta gola e⁻",
+   "rang": "neela",
+   "hilte_hisse": "chalta hai, uchhalta hai",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "kan",
+   "asli_naap": "bindu jaisa"
+  },
+  {
+   "naam": "PQ",
+   "asli_shakal": "chhota molecule: chhalla sir aur lambi poonch, membrane ke andar",
+   "rang": "amber",
+   "hilte_hisse": "membrane ke andar tairta hai, H⁺ aur electron pakadta-chhodta hai",
+   "duniya": "PS II aur PQ, paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1-2 nm"
+  },
+  {
+   "naam": "Fd",
+   "asli_shakal": "chhota protein, stroma ki taraf",
+   "rang": "jang jaisa laal",
+   "hilte_hisse": "electron le kar aage deta hai",
+   "duniya": "FNR, stroma side",
+   "scale": "anu",
+   "asli_naap": "lagbhag 3 nm"
+  },
+  {
+   "naam": "FNR",
+   "asli_shakal": "enzyme, membrane ki stroma side par chipka",
+   "rang": "baingani",
+   "hilte_hisse": "NADP⁺ aur H⁺ pakadta, NADPH chhodta",
+   "duniya": "FNR, stroma side",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5 nm"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "molecule",
+   "rang": "safed",
+   "hilte_hisse": "judta hai",
+   "duniya": "FNR, stroma side",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1-2 nm"
+  },
+  {
+   "naam": "NADPH",
+   "asli_shakal": "molecule",
+   "rang": "safed, halki chamak",
+   "hilte_hisse": "nahi",
+   "duniya": "FNR, stroma side",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1-2 nm"
+  },
+  {
+   "naam": "High-Low patti",
+   "asli_shakal": "nokdaar patti: mota sira High, patla sira Low, upar 'Electrochemical Potential Gradient' likha",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Baandh ki deewaar",
+   "asli_shakal": "oonchi concrete deewaar, museum model jaisi aadhi kati",
+   "rang": "dhoosar",
+   "hilte_hisse": "daraar pad sakti hai",
+   "duniya": "Baandh",
+   "scale": "roz",
+   "asli_naap": "lagbhag 100 m oonchi"
+  },
+  {
+   "naam": "Baandh ka paani",
+   "asli_shakal": "deewaar ke peeche ooncha bhara, doosri taraf neecha",
+   "rang": "neela",
+   "hilte_hisse": "upar bharta hai, neeche behta hai",
+   "duniya": "Baandh",
+   "scale": "roz",
+   "asli_naap": "bada jalashay"
+  },
+  {
+   "naam": "pH ki patti",
+   "asli_shakal": "0 se 14 tak ank wali rang-patti, upar sui",
+   "rang": "laal (0) se hara (7) se gehra neela (14)",
+   "hilte_hisse": "sui chalti hai",
+   "duniya": "pH ki patti",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Nimbu",
+   "asli_shakal": "kata hua nimbu, ras ki boondein",
+   "rang": "peela",
+   "hilte_hisse": "ras tapakta hai",
+   "duniya": "Nimbu",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "kram",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "Electron",
+    "FNR"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "bilkul aakhir",
+   "raasta": "PS I → Fd → FNR",
+   "badlaav": "",
+   "dekhna": "camera kadi ke aakhir mein FNR par jaaye; electron aakhri carrier tak chale, number 3 chamke"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "yaad",
+    "naya shabd"
+   ],
+   "shape": "badlaav",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "NADP⁺",
+    "Electron",
+    "NADPH"
+   ],
+   "kriya": "judna",
+   "shabd": "reduction",
+   "raasta": "",
+   "badlaav": "NADP⁺ electron lekar NADPH",
+   "dekhna": "NADP⁺ electron le aur NADPH bane; bade shabd 'REDUCTION'"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "FNR"
+   ],
+   "kriya": "dikhna",
+   "shabd": "NADP reductase",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baingani enzyme par label 'NADP reductase = FNR'"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "banawat",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "FNR",
+    "Stroma",
+    "Thylakoid membrane"
+   ],
+   "kriya": "dikhna",
+   "shabd": "stroma side",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "FNR membrane ke upar stroma wali taraf chipka; teer stroma ki or, label 'stroma side'"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "Electron",
+    "PS I",
+    "Fd",
+    "FNR"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Fd ke raaste",
+   "raasta": "PS I → Fd → FNR",
+   "badlaav": "",
+   "dekhna": "electron PS I se upar Fd par, phir FNR tak chalein"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "NADP⁺",
+    "Electron",
+    "FNR"
+   ],
+   "kriya": "judna",
+   "shabd": "kaafi nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "NADP⁺ ko do electron milein par NADPH na bane; uski ek jagah khaali rahe, 'sirf electron' par ✕"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "H⁺",
+    "NADP⁺"
+   ],
+   "kriya": "chamakna",
+   "shabd": "H⁺",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "NADP⁺ ki khaali jagah par H⁺ ki shakal chamke"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "H⁺",
+    "NADP⁺",
+    "FNR"
+   ],
+   "kriya": "chamakna",
+   "shabd": "kahan se",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "NADP⁺ ki khaali H⁺ wali jagah chamke; upar stroma aur neeche lumen dono halke; ruk"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "H⁺",
+    "Stroma",
+    "FNR",
+    "NADPH"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "stroma se",
+   "raasta": "stroma → FNR",
+   "badlaav": "NADP⁺ + 2e⁻ + H⁺ judkar NADPH",
+   "dekhna": "upar stroma se H⁺ aakar FNR par NADP⁺ se jude, NADPH bane; FNR stroma ki taraf chamke"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "FNR, stroma side",
+   "cheezein": [
+    "NADPH",
+    "H⁺",
+    "Stroma"
+   ],
+   "kriya": "ginna",
+   "shabd": "ek aur",
+   "raasta": "",
+   "badlaav": "har NADPH par stroma ka counter −1",
+   "dekhna": "ek-ek NADPH bane aur har baar stroma ka H⁺ counter ek ghate"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "PQ",
+    "FNR",
+    "H⁺",
+    "Stroma"
+   ],
+   "kriya": "le jaana",
+   "shabd": "andar bhar",
+   "raasta": "stroma → PQ → lumen; stroma → FNR",
+   "badlaav": "",
+   "dekhna": "baayein PQ stroma ke H⁺ lumen mein le jaaye, daayein FNR stroma ke H⁺ NADPH mein le; dono taraf se stroma ke H⁺ jaayein"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "H⁺",
+    "Stroma"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "khaali",
+   "raasta": "",
+   "badlaav": "stroma mein H⁺ aur kam",
+   "dekhna": "stroma ke H⁺ virale hote jaayein; stroma ka H⁺ level neeche"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Baandh",
+   "cheezein": [
+    "Baandh ka paani"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "nikaal liya",
+   "raasta": "neeche ka paani → bahar alag nali",
+   "badlaav": "neeche ka paani ghata, upar-neeche ka farq bada",
+   "dekhna": "neeche ke paani se alag nali se paani nikle, neeche ka level gire; upar-neeche ka farq bada dikhe"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "Paani",
+    "PQ",
+    "FNR"
+   ],
+   "kriya": "chamakna",
+   "shabd": "teeno kaam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teeno number (1 paani, 2 PQ, 3 FNR) ek saath chamkein aur ek lakeer se judein"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "Paani",
+    "PQ",
+    "H⁺",
+    "Lumen"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "bhar diye",
+   "raasta": "PS II ka paani → lumen; stroma → PQ → lumen",
+   "badlaav": "lumen mein H⁺ badhe",
+   "dekhna": "paani toot kar H⁺ lumen mein aayein, PQ stroma se H⁺ laakar lumen mein chhode; lumen bharta dikhe"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "PQ",
+    "FNR",
+    "H⁺",
+    "NADPH"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "uthaye",
+   "raasta": "stroma → PQ; stroma → FNR",
+   "badlaav": "stroma ke H⁺ ghate, NADPH bana",
+   "dekhna": "stroma mein PQ H⁺ pakde aur FNR par H⁺ NADPH mein jude; stroma ke H⁺ ghatein"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "H⁺",
+    "Stroma",
+    "Lumen"
+   ],
+   "kriya": "ginna",
+   "shabd": "ghatte",
+   "raasta": "",
+   "badlaav": "stroma ka counter ghata, lumen ka counter badha",
+   "dekhna": "stroma ke H⁺ ghatein aur lumen ke badhein; dono counter ek saath chalein"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "graph",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "H⁺",
+    "Thylakoid membrane",
+    "Lumen",
+    "Stroma"
+   ],
+   "kriya": "dikhna",
+   "shabd": "proton gradient",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "andar lumen mein bahut H⁺, bahar thode; membrane ke aar-paar dhalaan ki lakeer, label 'proton gradient'"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "graph",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "Lumen"
+   ],
+   "kriya": "naapna",
+   "shabd": "naapa",
+   "raasta": "",
+   "badlaav": "lumen ka pH gira",
+   "dekhna": "patti par lumen ki sui neeche girti jaaye; naapne ka nishaan us par"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "graph",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "H⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "H⁺ kitne",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti par har ank ke upar H⁺ ke daane: 0 par ghane, 14 par virale"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "niyam",
+    "matlab"
+   ],
+   "shape": "graph",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "H⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kam pH",
+   "raasta": "sui: 7 → baayein 0 ki taraf",
+   "badlaav": "",
+   "dekhna": "H⁺ ke daane badhein, sui baayein kam pH ki taraf chale; us taraf shabd 'ACIDIC' ud kar baithe"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Nimbu",
+   "cheezein": [
+    "Nimbu",
+    "H⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "H⁺ bahut",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "kata nimbu, ras ki boond paas se; usme bahut H⁺, paas mein pH lagbhag 2 ka nishaan"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "galatfahmi"
+   ],
+   "shape": "graph",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "H⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "pH bhi badhega",
+   "raasta": "7 → 14",
+   "badlaav": "",
+   "dekhna": "halki soch style mein: H⁺ badhein aur sui daayein bade pH ki taraf chale"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "galatfahmi"
+   ],
+   "shape": "graph",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "H⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ghatta",
+   "raasta": "7 → 0 (bahut khatta)",
+   "badlaav": "",
+   "dekhna": "soch wali sui 'ulta' par laal ✕ se toote; asli sui baayein kam pH ki taraf chale"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "graph",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "Lumen",
+    "Stroma"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "lagbhag 5",
+   "raasta": "lumen ki sui: 7 → 5; stroma ki sui 8 par",
+   "badlaav": "",
+   "dekhna": "patti par do sui: lumen ki 5 tak gire, stroma ki 8 par tiki rahe"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "niyam"
+   ],
+   "shape": "ginti",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "pH ki patti",
+    "H⁺"
+   ],
+   "kriya": "ginna",
+   "shabd": "das guna",
+   "raasta": "",
+   "badlaav": "har ank par H⁺ ×10",
+   "dekhna": "8 se 7, 7 se 6: har kadam par H⁺ ke daane das guna; '×10' ka nishaan"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "pH ki patti",
+   "cheezein": [
+    "H⁺",
+    "Lumen",
+    "Stroma"
+   ],
+   "kriya": "ginna",
+   "shabd": "hazaar guna",
+   "raasta": "",
+   "badlaav": "8 → 5: 10 × 10 × 10 = 1000 guna",
+   "dekhna": "8 se 5 tak teen kadam, har par ×10; counter 1000 guna par ruke"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "High-Low patti"
+   ],
+   "kriya": "dikhna",
+   "shabd": "nokdaar patti",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "figure ki nokdaar hari patti chamke, uspar 'High Electrochemical Potential Gradient Low'"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "High-Low patti",
+    "Lumen",
+    "Stroma"
+   ],
+   "kriya": "dikhna",
+   "shabd": "mota sira",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti ka mota sira lumen ki taraf 'High', patla sira stroma ki taraf 'Low'"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "High-Low patti",
+    "H⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "disha",
+   "raasta": "lumen → stroma",
+   "badlaav": "",
+   "dekhna": "patti ke saath ek teer lumen se stroma ki taraf chale"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "H⁺",
+    "Lumen",
+    "Stroma"
+   ],
+   "kriya": "tootna",
+   "shabd": "electro",
+   "raasta": "",
+   "badlaav": "shabd do tukde: ELECTRO aur CHEMICAL",
+   "dekhna": "'ELECTROCHEMICAL' toot kar 'ELECTRO' lumen ke plus chinhon par aur 'CHEMICAL' H⁺ ki ginti par ude"
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "H⁺",
+    "Lumen"
+   ],
+   "kriya": "ginna",
+   "shabd": "positive charge",
+   "raasta": "",
+   "badlaav": "lumen mein ginti zyada, plus zyada",
+   "dekhna": "lumen mein H⁺ gine jaayein aur unke plus chinh ek saath chamkein; stroma mein kam"
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Thylakoid (Figure 11.7)",
+   "cheezein": [
+    "H⁺",
+    "Thylakoid membrane"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "dhakelte",
+   "raasta": "lumen → membrane (stroma ki taraf)",
+   "badlaav": "",
+   "dekhna": "do teer, ek 'charge' ka ek 'ginti' ka, jud kar ek bada teer banein aur lumen ke H⁺ ko membrane ki taraf bahar dhakelein"
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "badlaav",
+   "duniya": "Baandh",
+   "cheezein": [
+    "Baandh ka paani",
+    "Baandh ki deewaar"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "poori oonchai",
+   "raasta": "",
+   "badlaav": "deewaar ke peeche paani poora bhara",
+   "dekhna": "deewaar ke peeche paani poori oonchai tak bhare; doosri taraf paani bahut neeche"
+  }
+ ]
+}
