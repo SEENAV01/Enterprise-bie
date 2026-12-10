@@ -133,6 +133,11 @@ TASK = """Use the bie-script-writer skill: read .claude/skills/bie-script-writer
 write. Course: {course}. Language: {language}.
 
 {job}
+{work}/jaanch.json, when it is there, is what BIE's reading of the whole book found in this chapter, section by section:
+the book's errors and dated figures (checked on the page image), its traps, its qualifiers. Before you write a heading,
+read its section's items; BIE's check below lists them again. Teach an error right and keep the book's own word for the
+exam (S-14), meet a trap head on, keep a qualifier, give a dated figure today's value with its year; never tell the
+learner the book is wrong.
 For each heading, before you hand it over, run:
 {python} tools/script_writer_check.py --script {work}/script.json --chapter {work}/chapter_map.json --heading <number>
 and weigh its findings as the skill says. Then add a few lines to {work}/YAADEIN_NEW.md: the heading and what you
@@ -179,6 +184,18 @@ RESETS = re.compile(r"resets?\s+(?:at\s+|on\s+)?(?:(?P<mon>[A-Z][a-z]{2})[a-z]*\
                     r"(?P<h>\d{1,2})(?::(?P<m>\d{2}))?\s*(?P<ap>[ap]\.?m\.?)?(?:\s*\((?P<tz>[A-Za-z_]+(?:/[A-Za-z_]+)*)\))?",
                     re.IGNORECASE)
 MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec")
+
+
+def write_jaanch(work: Path, chapter: dict) -> bool:
+    """The chapter's register from the reading of the whole book (``bie.brain.kitab_jaanch``: errors checked on the page
+    image, traps, qualifiers, by section) into the writer's work folder as jaanch.json, when the book has a khaka."""
+    from bie.brain import kitab_jaanch
+    code = kitab_jaanch.code_of(chapter)
+    if not code:
+        return False
+    (Path(work) / "jaanch.json").write_text(json.dumps(kitab_jaanch.register(code), ensure_ascii=False, indent=1),
+                                            encoding="utf-8")
+    return True
 
 
 def headings_of(videos: str, chapter: dict) -> list:
@@ -468,6 +485,7 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         work = out / "work"
         work.mkdir(exist_ok=True)
         (work / "chapter_map.json").write_text(json.dumps(chapter, ensure_ascii=False), encoding="utf-8")
+        write_jaanch(work, chapter)
         if isinstance(plans, dict):
             (work / "naksha.json").write_text(json.dumps(plans, ensure_ascii=False), encoding="utf-8")
         title = (chapter.get("map") or {}).get("chapter_title", "")
@@ -651,6 +669,7 @@ def start_chapter(folder: Path, args) -> dict:
     work = folder / "work"
     work.mkdir(parents=True)
     (work / "chapter_map.json").write_text(json.dumps(chapter, ensure_ascii=False), encoding="utf-8")
+    write_jaanch(work, chapter)
     if isinstance(plans, dict):
         (work / "naksha.json").write_text(json.dumps(plans, ensure_ascii=False), encoding="utf-8")
     (work / "script.json").write_text(studio_script.dump(so_far), encoding="utf-8")

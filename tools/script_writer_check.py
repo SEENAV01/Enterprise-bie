@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import studio_script  # noqa: E402
+from bie.brain import kitab_jaanch, studio_script  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -56,6 +56,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
            "voice": voice(part),
            "book_figure": [{"point": pid, "line": k, "why": why, "says": text}
                            for pid, k, why, text in studio_script.book_figure_lines(part)]}
+    # what the reading of the whole book found wrong, loose or tricky in this heading's section (Raasta 2d, half A)
+    code = kitab_jaanch.code_of(chapter)
+    out["jaanch"] = kitab_jaanch.for_heading(kitab_jaanch.register(code), number, heads[n].get("title") or "") if code else []
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -91,6 +94,12 @@ def main(argv=None) -> int:
               "as \"is figure\", name the parts, never the book's colours or printed labels):")
         for row in result["book_figure"]:
             print(f" - {row['point']} line {row['line']} ({', '.join(row['why'])}): {row['says']}")
+    if result.get("jaanch"):
+        print(f"{len(result['jaanch'])} items from the reading of the whole book for this heading's section (each kind "
+              "as the skill says: an error taught right with the book's word kept for the exam, S-14; a trap met head on; "
+              "a qualifier kept; never \"the book is wrong\"):")
+        for it in result["jaanch"]:
+            print(f" - [{it['kind']}] {it['label']}: {it['text']}")
     if args.json:
         Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0

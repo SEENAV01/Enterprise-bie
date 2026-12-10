@@ -1,0 +1,84 @@
+"""The books' text half of Raasta 2d, part 1: what Claude's reading of the whole book found in each chapter (errors checked
+on the page image, traps, qualifiers, sensitive content), read from the khakas and JAANCH into one register per chapter,
+and handed to the script writer (Navin, 10 December 2026, 11:28)."""
+from __future__ import annotations
+
+import collections
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+
+from bie.brain import kitab_jaanch as kj  # noqa: E402
+
+
+class TheRegister(unittest.TestCase):
+    def test_every_khaka_is_a_chapter_with_its_whole_name(self):
+        ch = kj.chapters()
+        self.assertEqual(len(ch), 62)
+        self.assertEqual(ch["keph105"]["name"], "Work, Energy and Power")     # commas inside a name stay
+        self.assertEqual(ch["kebo111"]["number"], 11)
+
+    def test_every_checked_claim_reaches_its_chapter(self):
+        rows = [r for v in kj.checked().values() for r in v]
+        self.assertEqual(len(rows), 307)
+        self.assertEqual(collections.Counter(r["class"] for r in rows),
+                         {"Small slip": 118, "Real error": 84, "Simplification, not an error": 50, "Dated": 30,
+                          "Too small to call an error": 14, "Sources differ": 7, "Our mistake": 4})
+
+    def test_a_claim_that_was_ours_never_reaches_the_writer(self):
+        ours = [code for code, v in kj.checked().items() if any(r["class"] == "Our mistake" for r in v)]
+        self.assertTrue(ours)
+        for code in ours:
+            self.assertNotIn("Our mistake", [r["class"] for r in kj.register(code)["checked"]])
+
+    def test_every_predicted_fault_is_read(self):
+        self.assertEqual(sum(len(kj.faults(code)) for code in kj.chapters()), 600)
+
+    def test_the_sections_items_have_a_kind_each(self):
+        kinds = collections.Counter(it["kind"] for code in kj.chapters() for s in kj.sections(code) for it in s["items"])
+        self.assertEqual(set(kinds), {"galti", "jaal", "shart", "sanvedan", "hisaab"})
+        self.assertGreater(kinds["galti"], 100)
+        self.assertGreater(kinds["jaal"], 100)
+
+
+class TheWritersHeading(unittest.TestCase):
+    def test_11_6_3_gets_the_redox_and_nadp_items_of_its_section(self):
+        items = kj.for_heading(kj.register("kebo111"), "11.6.3")
+        text = " ".join(it["text"] for it in items)
+        self.assertIn("greater redox potential", text)
+        self.assertIn("energy-rich NADP", text)
+        self.assertTrue(all(it["section"].startswith("11.5–11.6") for it in items))
+
+    def test_a_section_with_no_number_is_found_by_the_headings_name(self):
+        self.assertEqual([it["section"] for it in kj.for_heading(kj.register("kegy102"), "2.3", "The Peninsular Block")][:1],
+                         ["The Peninsular Block"])
+        self.assertEqual({it["section"] for it in kj.for_heading(kj.register("kebo111"), "11.11", "Summary")}, {"Summary"})
+        self.assertEqual(kj.for_heading(kj.register("kegy102"), "2.9", "Something else entirely"), [])
+
+    def test_a_chapter_map_finds_its_khaka(self):
+        self.assertEqual(kj.code_of({"course": {"title": "11. Photosynthesis in Higher Plants",
+                                                "subject": "Biology (NCERT Class 11)"}}), "kebo111")
+        self.assertEqual(kj.code_of({"map": {"chapter_title": "11. Photosynthesis in Higher Plants"}}), "kebo111")
+        # two chapters named Thermodynamics: the course's subject decides
+        self.assertEqual(kj.code_of({"course": {"title": "Thermodynamics", "subject": "Physics (NCERT Class 11)"}}), "keph204")
+        self.assertEqual(kj.code_of({"course": {"title": "Thermodynamics", "subject": "Chemistry"}}), "kech105")
+        self.assertEqual(kj.code_of({"course": {"title": "Money and Banking"}}), "")
+
+    def test_the_vm_writer_gets_the_register_in_its_work_folder(self):
+        import vm_claude
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(vm_claude.write_jaanch(Path(d), {"course": {"title": "11. Photosynthesis in Higher Plants"}}))
+            reg = json.loads((Path(d) / "jaanch.json").read_text(encoding="utf-8"))
+            self.assertEqual(reg["schema"], kj.SCHEMA)
+            self.assertEqual(reg["code"], "kebo111")
+            self.assertFalse(vm_claude.write_jaanch(Path(d) / "x", {"course": {"title": "Money and Banking"}}))
+        self.assertIn("jaanch.json", vm_claude.TASK)
+
+
+if __name__ == "__main__":
+    unittest.main()
