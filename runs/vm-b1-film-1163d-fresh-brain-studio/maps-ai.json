@@ -1,0 +1,567 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen warm gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; electrons blue, H+ gold-orange, NADP+ and NADPH white; proteins in matte structural-biology shapes; the dam a museum-model cutaway with deep blue water; the pH scale fifteen colour tiles from deep red (0) through green (7) to deep navy (14); the lemon and the glasses a real photograph in daylight.",
+ "worlds": {
+  "FNR, stroma side": {
+   "picture": "fnr-paas",
+   "type": "cutaway",
+   "at": {
+    "PS I": [
+     21,
+     58
+    ],
+    "Electron": [
+     23,
+     37
+    ],
+    "Fd": [
+     42.5,
+     44.5
+    ],
+    "FNR": [
+     63,
+     34
+    ],
+    "enzyme": [
+     63,
+     34
+    ],
+    "baingani enzyme": [
+     63,
+     34
+    ],
+    "NADP reductase = FNR": [
+     63,
+     34
+    ],
+    "NADP⁺": [
+     86,
+     34
+    ],
+    "NADPH": [
+     88,
+     16
+    ],
+    "H⁺": [
+     40,
+     20
+    ],
+    "Stroma": [
+     14,
+     14
+    ],
+    "kam wali taraf": [
+     26,
+     22
+    ],
+    "kam": [
+     48,
+     8
+    ],
+    "Thylakoid membrane": [
+     86,
+     60
+    ],
+    "zyada wali taraf": [
+     50,
+     80
+    ],
+    "zyada": [
+     78,
+     80
+    ]
+   },
+   "clear": [
+    [
+     32,
+     8
+    ],
+    [
+     93,
+     44
+    ],
+    [
+     7,
+     30
+    ]
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      23,
+      37
+     ],
+     [
+      33,
+      41
+     ],
+     [
+      42.5,
+      44.5
+     ],
+     [
+      52,
+      45
+     ],
+     [
+      60,
+      40
+     ]
+    ]
+   }
+  },
+  "Thylakoid (Figure 11.7)": {
+   "picture": "thylakoid",
+   "type": "cutaway",
+   "at": {
+    "FNR": [
+     77.5,
+     18
+    ],
+    "High-Low patti": [
+     3.8,
+     32
+    ],
+    "H⁺": [
+     25,
+     9
+    ],
+    "kam wali taraf": [
+     12,
+     13
+    ],
+    "kam": [
+     60,
+     8
+    ],
+    "lumen": [
+     50,
+     45
+    ],
+    "membrane (stroma ki taraf)": [
+     52,
+     33.5
+    ],
+    "NADPH": [
+     88,
+     8
+    ],
+    "NADP⁺": [
+     90,
+     17
+    ],
+    "Paani": [
+     16,
+     46
+    ],
+    "PS II ka paani": [
+     21,
+     40
+    ],
+    "PQ": [
+     30.5,
+     30
+    ],
+    "proton gradient": [
+     88,
+     28
+    ],
+    "stroma": [
+     38,
+     9
+    ],
+    "stroma (bahar, upar)": [
+     49,
+     13
+    ],
+    "Thylakoid membrane": [
+     40,
+     59
+    ],
+    "zyada wali taraf": [
+     32,
+     46
+    ],
+    "zyada": [
+     66,
+     47
+    ]
+   },
+   "clear": [
+    [
+     28,
+     76
+    ],
+    [
+     52,
+     76
+    ]
+   ],
+   "parts": [
+    {
+     "id": "jhilli",
+     "name": "Thylakoid membrane",
+     "seen": "",
+     "looks": "the deep teal lipid bilayer of the closed thylakoid sac: its upper and lower membranes and their rounded ends, without the proteins set in it",
+     "box": [
+      5,
+      22,
+      98,
+      64
+     ],
+     "inside": [
+      [
+       10,
+       28
+      ],
+      [
+       51,
+       28
+      ],
+      [
+       88,
+       28
+      ],
+      [
+       40,
+       59
+      ],
+      [
+       65,
+       59
+      ],
+      [
+       96,
+       44
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       45
+      ],
+      [
+       50,
+       10
+      ],
+      [
+       50,
+       78
+      ],
+      [
+       20.5,
+       30
+      ],
+      [
+       62,
+       30
+      ],
+      [
+       39,
+       29
+      ],
+      [
+       79,
+       72
+      ],
+      [
+       3.5,
+       40
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      20.5,
+      30
+     ],
+     [
+      30.5,
+      30
+     ],
+     [
+      39,
+      29
+     ],
+     [
+      47.5,
+      37
+     ],
+     [
+      62,
+      29
+     ],
+     [
+      69.5,
+      20
+     ],
+     [
+      77.5,
+      18
+     ]
+    ]
+   }
+  },
+  "Baandh": {
+   "picture": "baandh2",
+   "type": "cutaway",
+   "at": {
+    "Baandh ka paani": [
+     15,
+     25
+    ],
+    "Baandh ki deewaar": [
+     35.5,
+     45
+    ],
+    "neeche ka paani": [
+     70,
+     81
+    ],
+    "bahar alag nali": [
+     93,
+     80.5
+    ]
+   },
+   "levels": {
+    "Baandh ka paani": 22,
+    "neeche ka paani": 74
+   },
+   "clear": [
+    [
+     60,
+     35
+    ],
+    [
+     72,
+     52
+    ]
+   ],
+   "flow": {
+    "what": "water",
+    "points": [
+     [
+      27,
+      78
+     ],
+     [
+      31,
+      78
+     ],
+     [
+      38,
+      78
+     ],
+     [
+      44,
+      77
+     ],
+     [
+      49.5,
+      76
+     ],
+     [
+      56,
+      78
+     ],
+     [
+      60,
+      80
+     ],
+     [
+      61,
+      84
+     ]
+    ]
+   }
+  },
+  "pH ki patti": {
+   "picture": "ph-patti",
+   "type": "cutaway",
+   "at": {
+    "0 (bahut khatta)": [
+     7.5,
+     67
+    ],
+    "5": [
+     38,
+     67
+    ],
+    "7": [
+     50,
+     67
+    ],
+    "14": [
+     92.5,
+     67
+    ],
+    "pH ki patti": [
+     [
+      7.5,
+      67
+     ],
+     [
+      50,
+      67
+     ],
+     [
+      92.5,
+      67
+     ]
+    ],
+    "baayein 0 ki taraf": [
+     14,
+     55
+    ],
+    "H⁺": [
+     36,
+     40
+    ],
+    "zyada wali taraf": [
+     12,
+     45
+    ],
+    "zyada": [
+     24,
+     28
+    ],
+    "kam wali taraf": [
+     88,
+     45
+    ],
+    "kam": [
+     76,
+     28
+    ],
+    "Lumen": [
+     38,
+     52
+    ],
+    "Stroma": [
+     56,
+     40
+    ],
+    "stroma ki sui 8 par": [
+     56,
+     54
+    ]
+   },
+   "clear": [
+    [
+     50,
+     12
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     80,
+     12
+    ]
+   ],
+   "parts": [
+    {
+     "id": "patti",
+     "name": "pH ki patti",
+     "seen": "front",
+     "looks": "the straight row of fifteen matte colour tiles, deep red at the left through green in the middle to deep navy at the right",
+     "box": [
+      4.5,
+      61,
+      95.5,
+      73
+     ],
+     "inside": [
+      [
+       10,
+       67
+      ],
+      [
+       30,
+       67
+      ],
+      [
+       50,
+       67
+      ],
+      [
+       70,
+       67
+      ],
+      [
+       90,
+       67
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       50
+      ],
+      [
+       50,
+       80
+      ],
+      [
+       2,
+       67
+      ],
+      [
+       98,
+       67
+      ]
+     ]
+    }
+   ]
+  },
+  "Nimbu": {
+   "picture": "nimbu",
+   "type": "photo",
+   "at": {
+    "Nimbu": [
+     17.5,
+     66
+    ],
+    "zyada wali taraf": [
+     47.5,
+     67
+    ],
+    "zyada": [
+     44,
+     75
+    ],
+    "H⁺": [
+     51,
+     59
+    ],
+    "kam wali taraf": [
+     79.5,
+     67
+    ],
+    "kam": [
+     76,
+     75
+    ]
+   },
+   "clear": [
+    [
+     30,
+     15
+    ],
+    [
+     60,
+     15
+    ],
+    [
+     85,
+     20
+    ]
+   ]
+  }
+ }
+}

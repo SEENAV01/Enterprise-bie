@@ -1,0 +1,58 @@
+{
+ "gaps": [
+  "line 2: judna, but its badlaav names nothing made ('NADP⁺ electron lekar NADPH')",
+  "line 6: judna, but its badlaav names nothing made ('')",
+  "line 17: ginna, but no counter in the badlaav or no place to count at",
+  "line 19: naapna, but the map gives no two levels to measure between",
+  "line 26: screen words '×10': no table says how to show them",
+  "line 28: screen words 'High Electrochemical Potential Gradient Low': no table says how to show them",
+  "line 29: screen words 'High': no table says how to show them",
+  "line 29: screen words 'Low': no table says how to show them",
+  "line 31: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 32: ginna, but no counter in the badlaav or no place to count at",
+  "line 33: screen words 'ginti': no table says how to show them"
+ ],
+ "shots": 9,
+ "lines": 34,
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "3 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "no shot covers the question's points 0, 1",
+   "S7 sentence 3: an act names part 'patti', which this shot's visual.parts does not list",
+   "S8 sentence 6: an act names part 'jhilli', which this shot's visual.parts does not list",
+   "S1 sentence 7: NADP+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7 sentence 4: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 9: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 3: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S3: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S6: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S9: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ]
+ },
+ "sawaal": {
+  "asked": 21,
+  "passed": 11,
+  "failed": [
+   "L15: H2O gathers in lumen — 0 of 0 H2O end inside lumen",
+   "L15: the split happens in lumen — no meeting on this line",
+   "L17: H+ gathers in lumen — 0 of 0 H+ end inside lumen",
+   "L28: 'High Electrochemical Potential Gradient Low' is on the screen — 'High Electrochemical Potential Gradient Low' not shown",
+   "L29: 'High' is on the screen — 'High' not shown",
+   "L29: 'Low' is on the screen — 'Low' not shown",
+   "L30: the arrow points into lumen — no arrow into it",
+   "L31: the split happens in lumen — no meeting on this line",
+   "L32: H+ gathers in lumen — 0 of 0 H+ end inside lumen",
+   "L33: 'ginti' is on the screen — 'ginti' not shown"
+  ],
+  "unchecked": 45
+ }
+}
