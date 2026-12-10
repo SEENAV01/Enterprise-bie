@@ -50,7 +50,7 @@ Chapter 11 was read and fixed by hand during its script work. The other subjects
 | Kind of check | Faults | Bio | Chem | Phy | Geo | BIE today |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | R5 fact register (sourced facts, species-verified pictures) | 81 | 24 | 8 | 14 | 35 | missing |
-| R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | missing |
+| R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | name register `bie/brain/naam.py` (10 Dec): misprints, renamed places, synonyms, confused terms; binomials, taxonomy, IUPAC and the gazetteer still missing |
 | R2 numbers, units, dimensions (number engine, answer keys) | 67 | 8 | 16 | 29 | 14 | number engine `bie/brain/ank.py` (10 Dec): units, constants, book rounding, conversions, dimensions; answer keys still missing |
 | R14 film rules (colour conventions, sizes, views, no wrong-species picture) | 52 | 19 | 10 | 10 | 13 | some in the film rules |
 | R1 reading-layer checks (tables, labels) | 40 | 10 | 11 | 13 | 6 | missing (2d i) |

@@ -2,8 +2,8 @@
 writing moved from Codex to Claude; `.claude/skills/bie-script-writer`). Prints BIE's own problems
 (`studio_script.problems`, with the earlier headings of the same script as what was taught before), the voice measures
 the gold standard is measured by, with ``--before`` how much the heading grew since an earlier version (fix rounds that
-add sentences are patching), and the number and ledger engines' findings (``bie.brain.ank``, ``bie.brain.hisaab``) in
-what the heading says and shows and in the book's own text for it.
+add sentences are patching), and the number, ledger and name engines' findings (``bie.brain.ank``, ``bie.brain.hisaab``,
+``bie.brain.naam``) in what the heading says and shows and in the book's own text for it.
 
     python3 tools/script_writer_check.py --script script.json --chapter chapter_map.json --heading 11.6.3 \
         [--before old_script.json] [--json out.json]
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, kitab_jaanch, studio_script  # noqa: E402
+from bie.brain import ank, hisaab, kitab_jaanch, naam, studio_script  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -75,6 +75,11 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     out["numbers"] = numbers(said)
     book = "\n".join(str((chapter.get("items") or {}).get(i, {}).get("content", "")) for i in heads[n].get("items") or [])
     out["book_numbers"] = numbers(book, book=True)
+    # names and terms (bie.brain.naam; register R6): misprinted names, renamed places, confused terms, and a synonym
+    # said where the chapter has its own word
+    whole = "\n".join(str(v.get("content", "")) for v in (chapter.get("items") or {}).values())
+    out["names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(said, book=whole)]
+    out["book_names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(book)]
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -126,6 +131,15 @@ def main(argv=None) -> int:
               "never copy the book's slip; a lost superscript is the text layer's, read the page):")
         for f in result["book_numbers"]:
             print(f" - [{f['kind']}{', minor' if f.get('minor') else ''}] {f['why']}")
+    if result.get("names"):
+        print(f"{len(result['names'])} name problems in what this heading says or shows (spellings, renamed places, "
+              "confused terms, the book's own word first):")
+        for f in result["names"]:
+            print(f" - [{f['kind']}] {f['why']}")
+    if result.get("book_names"):
+        print(f"{len(result['book_names'])} name problems in the book's own text for this heading (never copy them):")
+        for f in result["book_names"]:
+            print(f" - [{f['kind']}] {f['why']}")
     if args.json:
         Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
