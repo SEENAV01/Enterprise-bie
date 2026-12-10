@@ -4926,3 +4926,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a word set on a thing keeps its place as later things arrive: what comes later gives way to it, and
   when it must step aside it stays in its own space. A question over a still picture needs its places lit, or the
   learner has nowhere to look.
+
+## 10 December 2026 (late night): the assembly line on the VM (PR `assembly-line`)
+
+- **Navin, 22:45 and 23:01:** "is film mein 38 minute lage ... yeh jyada hai"; his targets: a heading's 20-minute film in
+  20 minutes (script to film), chapter 11 (about 5 hours of film) in 8 to 10 hours with games and notes, at best in 2 to
+  3 hours, and 1 % of the Claude 20x plan for a whole chapter.
+- **Looked at:** b2's 37.6 minutes (the job 45.9): the plan 14.3, Codex's pictures 5.3, the place step 3.3 (23 of 38 on
+  Claude's and Codex's servers, the machine idle), the render 10.3, the look and the rest 4.4. The film he remembered at
+  12.9 minutes was cf5t's rebuilt with no AI session (pictures from the almaari). About 6 to 8 minutes of a film are
+  fixed; the rest grows with the film.
+- **Changed in BIE:** `tools/codex_vm.py` runs up to two queued jobs at once (`SLOTS`); each job is marked done and
+  reported as before (`finish`); the checkout still moves only before a poll's jobs start. `tools/vm_claude_film.py`:
+  the parts that work the machine itself (pairs measured, eyes, in-between frames, build, look, frames, render, MP4, and
+  the tools check) take the machine in turn (`machine`, `BIE_HOME/machine.lock`, re-entrant; nothing off the VM), and
+  the wait is counted apart ("waited for the machine"); Claude's and Codex's parts never wait. So one film renders
+  while the next is planned and drawn.
+- **Measured:** offline only (two stand-in jobs of 0.3 s overlap: four in about half the time; a paused chapter job
+  and a film share a poll). On the VM it pays when more than one film is queued (a chapter's headings); a single film
+  takes the same time. Tests: `AssemblyLine` (2), `MachineTurns` (2); the runner and film suites pass.
+- **Still to do for his targets:** pictures and maps made once per chapter and taken from the almaari by every heading
+  that shows the same world (the 12.9-minute path), the plan's per-line work moved to code, the plan's usage measured
+  per run; a bigger machine or rendering elsewhere are his decisions (money; his voice leaving the machine).
