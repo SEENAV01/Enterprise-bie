@@ -598,6 +598,43 @@ class TheDemoBesideKFourteen(unittest.TestCase):
         self.assertEqual(len(first), 2)
         self.assertEqual(sorted(tuple(m["points"][0]) for m in back), sorted(tuple(m["points"][0]) for m in first))
 
+    def test_a_space_between_two_membranes_names_both(self):
+        # L10 "dono membranes ke beech ki patli-si jagah": the demo named both membranes in the close-up
+        labels = [p["label"] for p in self.lines[9]["pins"]]
+        self.assertIn("Bahari membrane", labels)
+        self.assertIn("Andar wali membrane", labels)
+
+    def test_things_gathering_in_a_thin_band_spread_along_it(self):
+        # L13: k16's four H⁺ stood in one clump by the ETS; the demo spread them along the band
+        xs = [m["points"][-1][0] for m in self.lines[12]["moves"] if m.get("stay")]
+        self.assertGreaterEqual(max(xs) - min(xs), 30)
+
+    def test_the_inner_membrane_is_the_edge_of_the_matrix_cut_whole(self):
+        # L9 "tahon wali par 'andar wali'": the demo outlined the inner membrane, cristae and all; on job k16 the eyes'
+        # SAM cut the matrix with its cristae from the matrix's own point, and its edge is that line
+        w = chhaya_film.Writer(self.d["chhaya"], self.d["maps"], self.d["lines"], self.d["flips"], self.d["states"])
+        folds = [[10, 20], [30, 20], [32, 26], [34, 20], [70, 20], [72, 60], [10, 60]]     # a clean cut, solidity 0.9+
+        world = {"at": {"matrix": [20, 40]},
+                 "areas": {"Mitochondria": {"by": "sam", "share": 22.0, "poly": folds},
+                           "andar wali": {"by": "grow", "share": 1.5, "poly": [[60, 50], [61, 52], [60, 54]]}}}
+        self.assertEqual(w.walled_space(world, "Andar wali membrane"), folds)
+        world["areas"]["Mitochondria"]["by"] = "grow"                 # a grown area is not trusted for the line
+        self.assertEqual(w.walled_space(world, "Andar wali membrane"), [])
+        self.assertEqual(w.walled_space(world, "Bahari membrane"), [])
+        world["areas"]["Mitochondria"]["by"] = "sam"
+        world["areas"]["Mitochondria"]["poly"] = [[10, 20], [14, 20], [22, 57], [30, 20], [34, 20], [42, 57], [50, 20],
+                                                  [54, 20], [62, 57], [70, 20], [72, 60], [10, 60]]
+        self.assertEqual(w.walled_space(world, "Andar wali membrane"), [])  # k16's rough cut ran across the cristae
+        maps = json.loads(json.dumps(self.d["maps"]))
+        mito = maps["worlds"]["Mitochondria (cutaway)"]
+        mito["areas"]["matrix whole"] = {"by": "sam", "share": 22.0, "poly": [[5, 15], [78, 15], [78, 70], [5, 70]]}
+        mito.setdefault("at", {})["matrix"] = [40, 40]
+        film, _ = chhaya_film.write(chhaya_film.close_ups(self.d["chhaya"], chhaya_film.clean_part_ids(maps)),
+                                    chhaya_film.clean_part_ids(maps), self.d["lines"], flips=self.d["flips"],
+                                    states=self.d["states"])
+        nine = [s for sh in film["shots"] for s in sh["sentences"]][8]
+        self.assertEqual([x["style"] for x in nine["sketch"] if x["kind"] == "area"], ["chalk"])   # the edge only
+
     def test_a_chains_name_stands_over_a_bracket(self):
         # L12 "label 'ETS'": a pin on the first of four proteins; the demo wrote ETS once over all four
         twelve = self.lines[11]
