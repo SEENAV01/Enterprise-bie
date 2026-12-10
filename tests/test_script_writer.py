@@ -117,6 +117,14 @@ class NumbersInTheSelfCheck(unittest.TestCase):
                 kept = json.load(f)
             result = script_writer_check.check(kept["script"], kept["chapter_map"], kept["section"])
             self.assertEqual((result["numbers"], result["book_numbers"]), ([], []), path.name)
+            self.assertEqual((result["names"], result["book_names"]), ([], []), path.name)
+            self.assertEqual(result["dated"], [], path.name)
+
+    def test_a_name_problem_is_reported(self):
+        now = parts()
+        now[1]["points"][0]["says"] = list(now[1]["points"][0]["says"]) + ["Mosquitoes are parasites."]
+        found = script_writer_check.check({"parts": now}, chapter(), "11.6")["names"]
+        self.assertEqual([f["kind"] for f in found], ["term"])
 
 
 class PassedScripts(unittest.TestCase):
