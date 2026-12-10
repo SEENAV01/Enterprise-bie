@@ -243,6 +243,72 @@ def symbol_signs(lines: list) -> int:
     return count
 
 
+# --- 0b. arrows drawn, not printed (2d i: chemistry notation; Navin, 10 December 2026)
+# Chemistry's equilibrium arrow is drawn as two filled half-arrows, one above the other, in the gap between an
+# equation's two sides; the text layer has no glyph for it, so "N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g)" read as "N₂ (g)+3H₂ (g)
+# 2NH₃ (g)" (Chemistry 6, page 7). A pair of short, flat, filled dark shapes with a pointed outline (half-arrows),
+# stacked a few points apart, in a gap of a line whose both sides read as chemistry, is read as ⇌ there. The first
+# pass also took a figure's leader lines and green shading for arrows (Biology 4, 5 and 8): those are strokes or
+# coloured four-point boxes, and their lines are labels, not equations.
+ARROW_WIDTH, ARROW_HEIGHT, ARROW_STACK, ARROW_POINTS = (6.0, 40.0), 4.5, (1.5, 8.0), 6
+CHEMISTRY = re.compile(r"[A-Z][a-z]?[\d₀-₉]|\((?:g|l|s|aq)\)|[⁺⁻]|\b(?:[A-Z][a-z]?){2,}\b|\be[⁻-]")
+
+
+def _dark(colour) -> bool:
+    """A fill colour near black, in grey, RGB or CMYK."""
+    c = colour if isinstance(colour, (list, tuple)) else (colour,) if colour is not None else ()
+    c = [float(v) for v in c if isinstance(v, (int, float))]
+    if len(c) == 1:
+        return c[0] <= 0.3
+    if len(c) == 3:
+        return max(c) <= 0.3
+    if len(c) == 4:
+        return c[3] >= 0.7 and max(c[:3]) <= 0.3
+    return False
+
+
+def drawn_arrows(page, lines: list) -> int:
+    """Put ⇌ into each line where a drawn equilibrium arrow sits between its words; the number put in."""
+    shapes = []
+    for o in list(getattr(page, "curves", []) or []):
+        x0, x1, top, bottom = float(o["x0"]), float(o["x1"]), float(o["top"]), float(o["bottom"])
+        if ARROW_WIDTH[0] <= x1 - x0 <= ARROW_WIDTH[1] and bottom - top <= ARROW_HEIGHT and o.get("fill") and \
+                len(o.get("pts") or []) >= ARROW_POINTS and _dark(o.get("non_stroking_color")):
+            shapes.append((x0, x1, top, bottom))
+    pairs, used = [], set()
+    for i, a in enumerate(shapes):
+        for j in range(i + 1, len(shapes)):
+            b = shapes[j]
+            if i in used or j in used:
+                continue
+            overlap = min(a[1], b[1]) - max(a[0], b[0])
+            apart = abs((a[2] + a[3]) / 2 - (b[2] + b[3]) / 2)
+            if overlap >= 0.7 * min(a[1] - a[0], b[1] - b[0]) and ARROW_STACK[0] <= apart <= ARROW_STACK[1]:
+                pairs.append((min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3])))
+                used |= {i, j}
+    count = 0
+    for x0, x1, top, bottom in pairs:
+        mid = (top + bottom) / 2
+        for line in lines:
+            if not line.glyphs or not line.top - 2 <= mid <= line.bottom + 2:
+                continue
+            ordered = sorted(line.glyphs, key=lambda g: g.x0)
+            left = [g for g in ordered if g.x1 <= x0 + 1]
+            right = [g for g in ordered if g.x0 >= x1 - 1]
+            if not left or not right or any(x0 < (g.x0 + g.x1) / 2 < x1 for g in ordered):
+                continue        # an arrow stands in a gap between the line's words, never on them or at its end
+            if not (CHEMISTRY.search(text_of(left)) and CHEMISTRY.search(text_of(right))):
+                continue        # both sides of an equation read as chemistry (a label beside a figure does not)
+            left[-1].space_after = True
+            arrow = Glyph("⇌", x0, x1, top, bottom, line.size, space_after=True, font="drawn")
+            line.glyphs = ordered + [arrow]
+            line.text = text_of(line.glyphs)
+            line.changed = True
+            count += 1
+            break
+    return count
+
+
 # --- 1. subscripts and superscripts
 
 def _marks_only(line: Line, body: float) -> bool:
@@ -486,6 +552,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     sizes = Counter(round(g.size, 1) for line in lines for g in line.glyphs)
     body = sizes.most_common(1)[0][0] if sizes else 10.0
     notes = []
+    # a font's hidden glyphs first: Chemistry 6's Bookman puts its subscript digits in the private-use area too, and a
+    # mark is found only once its digit is read ("H O(l) ⇌ H O (vap)" over a line "2 2" was H₂O ⇌ H₂O)
+    signs = symbol_signs(lines)
     absorbed = attach_marks(lines, body)
     capitals = join_capitals(lines)
     absorbed.update(capitals)
@@ -497,9 +566,11 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     marked = sum(1 for l in lines if l.changed)
     if marked:
         notes.append(f"{marked} lines got back their subscripts or superscripts ({len(absorbed)} marks-only lines absorbed)")
-    signs = symbol_signs(lines)
     if signs:
         notes.append(f"{signs} glyphs a font hid read as their own signs (Symbol m → µ, q → θ, D → Δ; private-use letters)")
+    arrows = drawn_arrows(page, lines)
+    if arrows:
+        notes.append(f"{arrows} equilibrium arrows drawn as two half-arrows read as ⇌")
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)

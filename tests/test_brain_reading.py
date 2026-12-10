@@ -91,6 +91,48 @@ class Subscripts(unittest.TestCase):
         self.assertEqual([(p.id, p.text) for p in read.pieces], [("p0001-b0001", "Some other text")])
 
 
+class DrawnArrows(unittest.TestCase):
+    """Raasta 2d (i): Chemistry 6 draws its equilibrium arrows as two filled half-arrows; the text layer had none, so
+    "N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g)" read without its arrow and no equation of the chapter could be checked."""
+
+    class Page:
+        def __init__(self, curves):
+            self.curves, self.lines = curves, []
+
+    @staticmethod
+    def half(top, x0=190.0, colour=(0.0, 0.0, 0.0, 1.0), points=11, fill=True):
+        return {"x0": x0, "x1": x0 + 20, "top": top, "bottom": top + 3.5, "fill": fill, "non_stroking_color": colour,
+                "pts": [(0, 0)] * points}
+
+    @staticmethod
+    def equation():
+        words = [("N₂", 100), ("(g)", 115), ("+", 132), ("3H₂", 140), ("(g)", 165), ("2NH₃", 220), ("(g)", 250)]
+        gs = [reading.Glyph(t, x, x + 10, 332, 346, 11, space_after=True) for t, x in words]
+        return reading.Line("p0007-b0010", " ".join(t for t, _ in words), gs, 100, 332, 260, 346)
+
+    def test_two_stacked_half_arrows_in_a_gap_are_read_as_equilibrium(self):
+        line = self.equation()
+        page = self.Page([self.half(334.0), self.half(339.0)])
+        self.assertEqual(reading.drawn_arrows(page, [line]), 1)
+        self.assertEqual(line.text, "N₂ (g) + 3H₂ (g) ⇌ 2NH₃ (g)")
+
+    def test_one_shape_or_shapes_over_words_are_left_alone(self):
+        line = self.equation()
+        self.assertEqual(reading.drawn_arrows(self.Page([self.half(334.0)]), [line]), 0)
+        over = self.Page([self.half(334.0, x0=138.0), self.half(339.0, x0=138.0)])           # on "3H₂": an underline
+        self.assertEqual(reading.drawn_arrows(over, [line]), 0)
+        shading = self.Page([self.half(334.0, colour=(0.2, 0.0, 0.59, 0.0), points=4),
+                             self.half(339.0, colour=(0.2, 0.0, 0.59, 0.0), points=4)])     # Biology 5's green boxes
+        self.assertEqual(reading.drawn_arrows(shading, [line]), 0)
+        self.assertNotIn("⇌", line.text)
+
+    def test_a_figures_label_line_is_not_an_equation(self):
+        words = [("Seed", 100), ("coat", 125), ("&", 150), ("fruit-wall", 160), ("Endosperm", 220)]
+        gs = [reading.Glyph(t, x, x + 10, 332, 346, 11, space_after=True) for t, x in words]
+        line = reading.Line("p0005-b0003", " ".join(t for t, _ in words), gs, 100, 332, 260, 346)
+        self.assertEqual(reading.drawn_arrows(self.Page([self.half(334.0), self.half(339.0)]), [line]), 0)
+
+
 class HiddenSigns(unittest.TestCase):
     """Raasta 2d (i), the reading guards (10 December 2026): a font that hides its glyphs. A Symbol font with no map gives
     "m" for µ (the Cell chapter's "0.3 µm" read as "0.3 mm"); Physics 7's Bookman puts every letter at U+F000 + its code,
