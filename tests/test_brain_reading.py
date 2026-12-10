@@ -91,6 +91,44 @@ class Subscripts(unittest.TestCase):
         self.assertEqual([(p.id, p.text) for p in read.pieces], [("p0001-b0001", "Some other text")])
 
 
+class HiddenSigns(unittest.TestCase):
+    """Raasta 2d (i), the reading guards (10 December 2026): a font that hides its glyphs. A Symbol font with no map gives
+    "m" for µ (the Cell chapter's "0.3 µm" read as "0.3 mm"); Physics 7's Bookman puts every letter at U+F000 + its code,
+    and the reader dropped them all as private glyphs (its pages read empty)."""
+
+    @staticmethod
+    def line(*glyphs):
+        gs = [reading.Glyph(t, 10.0 * k, 10.0 * k + 6, 100, 110, 10, space_after=sp, font=f)
+              for k, (t, f, sp) in enumerate(glyphs)]
+        return reading.Line("p0001-b0001", "".join(g.text + (" " if g.space_after else "") for g in gs).strip(), gs,
+                            0, 100, 100, 110)
+
+    def test_a_symbol_fonts_letters_are_its_signs(self):
+        self.assertEqual(reading.own_sign("m", "AHURYK+Symbol"), "µ")
+        self.assertEqual(reading.own_sign("q", "Symbol"), "θ")
+        self.assertEqual(reading.own_sign("D", "SymbolMT"), "Δ")
+        self.assertIsNone(reading.own_sign("m", "Bookman-Light"))           # a text font's m is an m
+        self.assertIsNone(reading.own_sign("µ", "YUUYDE+Symbol"))          # a Symbol font that maps its glyphs
+        self.assertEqual(reading.own_sign("\uf0b4", "Symbol"), "×")
+        self.assertEqual(reading.own_sign("\uf03d", "Symbol"), "=")
+
+    def test_a_text_fonts_private_letters_are_its_letters_and_a_maths_fonts_stay_unread(self):
+        self.assertEqual(reading.own_sign("\uf065", "Bookman"), "e")
+        self.assertEqual(reading.own_sign("\uf020", "Bookman"), " ")
+        self.assertIsNone(reading.own_sign("\uf030", "MathB"))
+        self.assertIsNone(reading.own_sign("\uf8e7", "SymbolMT"))          # an arrow's extender: no text
+
+    def test_a_line_gets_its_signs_and_words_back(self):
+        line = self.line(("0", "Bookman", False), (".", "Bookman", False), ("3", "Bookman", True), ("m", "X+Symbol", False),
+                         ("m", "Bookman", False))
+        self.assertEqual(reading.symbol_signs([line]), 1)
+        self.assertEqual(line.text, "0.3 µm")
+        hidden = self.line(*[(chr(0xF000 + ord(c)), "Bookman", False) for c in "Law of"])
+        self.assertEqual(reading.symbol_signs([hidden]), 6)
+        self.assertEqual(hidden.text, "Law of")
+        self.assertTrue(hidden.changed)
+
+
 class Columns(unittest.TestCase):
     def test_a_side_list_beside_a_paragraph_is_read_after_it(self):
         side = ["Chapter 11", "Photosynthesis", "Chapter 12", "Respiration", "Chapter 13"]

@@ -83,6 +83,7 @@ class Glyph:
     space_after: bool = False
     mark: bool = False          # a subscript or superscript put back by the reader
     source: str = ""            # the line a glyph came from, when two lines were joined (small capitals)
+    font: str = ""              # the glyph's font (a Symbol font's letters are its own signs: "m" is µ)
 
     @property
     def middle(self):
@@ -129,8 +130,8 @@ class PageReading:
 def _glyphs(chars, text: str) -> list:
     """The line's glyphs (pdfplumber leaves spaces out of a line's chars), each knowing whether the line's text has a
     space after it."""
-    out = [Glyph(c["text"], float(c["x0"]), float(c["x1"]), float(c["top"]), float(c["bottom"]), float(c["size"]))
-           for c in chars if str(c["text"]).strip()]
+    out = [Glyph(c["text"], float(c["x0"]), float(c["x1"]), float(c["top"]), float(c["bottom"]), float(c["size"]),
+                 font=str(c.get("fontname") or "")) for c in chars if str(c["text"]).strip()]
     at = 0
     for glyph in out:
         found = text.find(glyph.text, at)
@@ -175,6 +176,71 @@ def page_lines(page, number: int) -> list:
     rows.sort(key=lambda r: r[:6])
     return [Line(f"p{number:04d}-b{n:04d}", text, _glyphs(chars, text), x0, top, x1, bottom)
             for n, (top, x0, bottom, x1, text, _, chars) in enumerate(rows, 1)]
+
+
+# --- 0. a Symbol font's letters (2d i, the reading guards; Raasta 2d, Navin, 10 December 2026)
+# A Symbol font with no map to Unicode gives its glyphs as the Latin letters they sit on: the Cell chapter's "0.3 µm" came
+# out as "0.3 mm" (a thousandfold error), physics' θ as q, chemistry's Δ as D (36 findings of the 62 khakas). A glyph of a
+# font named Symbol that comes out as an ASCII letter or sign is read as the sign the Symbol encoding puts there; a
+# Symbol font that maps its glyphs (α, β, µ) is left as it is.
+SYMBOL_FONT = re.compile(r"(?i)symbol")
+SYMBOL = dict(zip("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                  "αβχδεφγηιϕκλμνοπθρστυϖωξψζΑΒΧΔΕΦΓΗΙϑΚΛΜΝΟΠΘΡΣΤΥςΩΞΨΖ"))
+SYMBOL.update({"-": "−", "*": "∗", "@": "≅", "\\": "∴", "^": "⊥", "~": "∼", "'": "∋"})
+SYMBOL["m"] = "µ"       # the micro sign, as the book's mapped fonts print it ("3 to 5 µm"), not the Greek letter
+# the Symbol encoding's upper half, where a font puts it into the private-use area as U+F0xx
+SYMBOL_HIGH = {0xA2: "′", 0xA3: "≤", 0xA5: "∞", 0xAB: "↔", 0xAC: "←", 0xAD: "↑", 0xAE: "→", 0xAF: "↓", 0xB0: "°",
+               0xB1: "±", 0xB2: "″", 0xB3: "≥", 0xB4: "×", 0xB5: "∝", 0xB6: "∂", 0xB7: "•", 0xB8: "÷", 0xB9: "≠",
+               0xBA: "≡", 0xBB: "≈", 0xBC: "…", 0xC4: "⊗", 0xC5: "⊕", 0xC6: "∅", 0xD1: "∇", 0xD6: "√", 0xD7: "⋅",
+               0xDB: "⇔", 0xDE: "⇒", 0xE5: "∑", 0xF2: "∫"}
+# A text font may put its glyphs at U+F000 + their ASCII code (Physics 7's Bookman: 18,192 such glyphs, the chapter's
+# whole text, all dropped as private glyphs). A maths font's (MathB) private glyphs stay unread, as before.
+MATHS_FONT = re.compile(r"(?i)math|mt-?extra|wingding|dingbat|zapf")
+
+
+def own_sign(text: str, font: str) -> str | None:
+    """A glyph's own text where its font hid it (a Symbol font's Latin letter, a private-use U+F0xx), else None."""
+    if len(text) != 1:
+        return None
+    code = ord(text)
+    symbol = bool(SYMBOL_FONT.search(font))
+    if 0xF020 <= code <= 0xF0FF:
+        low = code - 0xF000
+        if symbol:
+            return SYMBOL.get(chr(low)) or SYMBOL_HIGH.get(low) or (chr(low) if low < 0x7F else None)
+        if not MATHS_FONT.search(font) and low < 0x7F:
+            return chr(low)
+        return None
+    if symbol and text in SYMBOL:
+        return SYMBOL[text]
+    return None
+
+
+def symbol_signs(lines: list) -> int:
+    """Read the glyphs a font hid as their own signs (``own_sign``); the number of glyphs so read. A hidden space
+    (U+F020) becomes the space after the glyph before it."""
+    count = 0
+    for line in lines:
+        hit = False
+        kept = []
+        for g in line.glyphs:
+            sign = own_sign(g.text, g.font)
+            if sign is None:
+                kept.append(g)
+                continue
+            hit = True
+            count += 1
+            if sign == " ":
+                if kept:
+                    kept[-1].space_after = True
+                continue
+            g.text = sign
+            kept.append(g)
+        if hit:
+            line.glyphs = kept
+            line.changed = True
+            line.text = text_of(line.glyphs)
+    return count
 
 
 # --- 1. subscripts and superscripts
@@ -431,6 +497,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     marked = sum(1 for l in lines if l.changed)
     if marked:
         notes.append(f"{marked} lines got back their subscripts or superscripts ({len(absorbed)} marks-only lines absorbed)")
+    signs = symbol_signs(lines)
+    if signs:
+        notes.append(f"{signs} glyphs a font hid read as their own signs (Symbol m → µ, q → θ, D → Δ; private-use letters)")
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)

@@ -51,9 +51,9 @@ def structural_pdf(
 
 
 def positioned_text_pdf(
-    pages: list[list[tuple[float, float, str]]],
+    pages: list[list[tuple]],
 ) -> bytes:
-    """Create structural pages with native text at explicit PDF coordinates."""
+    """Create structural pages with native text at explicit PDF coordinates: (x, y, text) or (x, y, text, scale)."""
 
     writer = PdfWriter()
     for positioned_lines in pages:
@@ -75,9 +75,10 @@ def positioned_text_pdf(
             }
         )
         commands: list[str] = []
-        for x, y, text in positioned_lines:
+        for x, y, text, *scale in positioned_lines:
             escaped = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-            commands.append(f"BT /F1 12 Tf {x} {y} Td ({escaped}) Tj ET")
+            squeeze = f"{scale[0]} Tz " if scale else ""      # horizontal scale in percent; 0 draws glyphs with no width
+            commands.append(f"BT /F1 12 Tf {squeeze}{x} {y} Td ({escaped}) Tj ET")
         stream = DecodedStreamObject()
         stream.set_data("\n".join(commands).encode("latin-1"))
         page[NameObject("/Contents")] = writer._add_object(stream)

@@ -100,6 +100,18 @@ class PdfPlumberTextAdapterTests(unittest.TestCase):
             self.assertTrue(0 <= line.top < line.bottom <= document.pages[0].height)
         self.assertEqual(inspect_real_pdf_text(with_stray).page_count, 1)
 
+    def test_a_line_with_no_width_is_left_out(self):
+        # Physics keph106 page 15 carries a lone '^' accent drawn with no advance (x0 == x1); that one invisible line
+        # stopped the whole chapter. Lines with a size are kept exactly as before.
+        plain = positioned_text_pdf([[(72, 720, "First structural line"), (144, 680, "Second line")]])
+        with_accent = positioned_text_pdf([[(72, 720, "First structural line"), (144, 680, "Second line"),
+                                            (150, 600, "^", 0)]])
+
+        document = PdfPlumberTextAdapter().extract(with_accent)
+
+        self.assertEqual(document.pages, PdfPlumberTextAdapter().extract(plain).pages)
+        self.assertEqual(inspect_real_pdf_text(with_accent).page_count, 1)
+
     def test_invalid_inputs_fail_closed(self):
         adapter = PdfPlumberTextAdapter()
         with self.assertRaises(PdfPlumberTextAdapterError):

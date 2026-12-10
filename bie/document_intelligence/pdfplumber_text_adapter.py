@@ -119,6 +119,10 @@ class PdfPlumberTextAdapter:
                     top = _finite_number(raw_line.get("top"), "line top")
                     x1 = _finite_number(raw_line.get("x1"), "line x1")
                     bottom = _finite_number(raw_line.get("bottom"), "line bottom")
+                    if x1 <= x0 or bottom <= top:
+                        # A line with no width or no height is not visible text: a lone accent drawn with no advance
+                        # (Physics keph106 page 15 '^', keph207 page 18 'p'). It used to stop the whole chapter.
+                        continue
                     lines.append(
                         NativeTextLine(
                             page=page_number,
