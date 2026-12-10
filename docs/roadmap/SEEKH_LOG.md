@@ -4678,6 +4678,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
     sharper than 65° kept as corners; the data is unchanged (PR #363).
 - **Measured:** a hung look now costs at most 20 minutes plus one ~3-minute look (was 120). On k12's page in the new
   player: the same problems as before, and an octagon is drawn within 3 % of round (its straight sides came 7.6 % in).
-  Navin's blind A/B of k12 beside Claude's demo v2: "Dono lagbhag barabar" (two days after k6 and k7 at 3 of 10).
+  Navin's blind A/B of k12 beside Claude's demo v2 (two days after k6 and k7 at 3 of 10): the demo slightly better to
+  understand, k12 better at some moments ("Dono barabar nhi hai dost film A slightly better hai samjhne mein par kji khi kusi koment psr fi M b bhi behtar hsi A se").
 - **Lesson kept:** a step that normally takes 3 minutes should not be allowed 2 hours; set a limit a few times the normal
   and retry once. And with a blind test send no word about either film's faults; describe them after the verdict.
