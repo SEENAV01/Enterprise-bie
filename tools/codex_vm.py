@@ -515,35 +515,50 @@ def poll(*, python: str = sys.executable, update_main: bool = True) -> list:
                 installed.write_text(current)
         rep = repo()
         rep.fetch(JOBS_BRANCH)
-        results = []
-        for name in queued(rep):
-            result = run_one(rep, name, python=python)
-            stem = Path(name).stem
-            if result["status"] == "paused":                # a chapter job between headings: it runs again at resume_at
-                (home() / "paused").mkdir(parents=True, exist_ok=True)
-                (home() / "paused" / stem).write_text(json.dumps({"resume_at": result.get("resume_at") or time.time()}),
-                                                      encoding="utf-8")
-                try:
-                    rep.commit_files(JOBS_BRANCH, {f"progress/{stem}.json": json.dumps(result, indent=1, sort_keys=True)
-                                                   + "\n"}, f"VM job {stem}: paused")
-                except (RuntimeError, subprocess.CalledProcessError):
-                    print(json.dumps({"job": result["job"], "warning": "progress not pushed"}), flush=True)
-                results.append(result)
-                print(json.dumps({k: result.get(k) for k in ("job", "status", "minutes", "resume_at_utc", "results")}),
-                      flush=True)
-                continue
-            (home() / "paused" / stem).unlink(missing_ok=True)
-            (home() / "done").mkdir(parents=True, exist_ok=True)            # never run a job twice, even if reporting fails
-            (home() / "done" / Path(name).stem).write_text(result["status"], encoding="utf-8")
-            try:
-                rep.commit_files(JOBS_BRANCH, {f"jobs/{Path(name).stem}.result.json":
-                                               json.dumps(result, indent=1, sort_keys=True) + "\n"},
-                                 f"VM job {Path(name).stem}: {result['status']}")
-            except (RuntimeError, subprocess.CalledProcessError):
-                print(json.dumps({"job": result["job"], "warning": "result not pushed"}), flush=True)
-            results.append(result)
-            print(json.dumps({k: result.get(k) for k in ("job", "status", "minutes", "cost_inr", "results")}), flush=True)
+        names = queued(rep)
+        # An assembly line (Navin, 10 December 2026: "is film mein 38 minute lage ... yeh jyada hai"; b2 spent 23 of its
+        # 38 minutes waiting on Claude and Codex while the machine's two cores sat idle): up to SLOTS jobs run at once.
+        # The parts of a film job that work the machine itself (eyes, build, look, render) take the machine in turn
+        # (``vm_claude_film.timed``), so one film renders while the next is planned and drawn. The checkout moved before
+        # any job started and does not move until all of them are done; the queue is read once, as before.
+        if len(names) <= 1 or SLOTS <= 1:
+            return [finish(rep, name, run_one(rep, name, python=python)) for name in names]
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=SLOTS) as pool:
+            done_ = [pool.submit(lambda n: finish(rep, n, run_one(rep, n, python=python)), name) for name in names]
+            results = [f.result() for f in done_]
         return results
+
+
+SLOTS = 2          # jobs at once (the assembly line); the machine's own work still goes one at a time
+
+
+def finish(rep, name: str, result: dict) -> dict:
+    """A job's result recorded: a paused chapter job notes when it goes on, a finished job is marked done on the machine
+    (never run twice, even if reporting fails) and its result is pushed next to the job."""
+    stem = Path(name).stem
+    if result["status"] == "paused":                # a chapter job between headings: it runs again at resume_at
+        (home() / "paused").mkdir(parents=True, exist_ok=True)
+        (home() / "paused" / stem).write_text(json.dumps({"resume_at": result.get("resume_at") or time.time()}),
+                                              encoding="utf-8")
+        try:
+            rep.commit_files(JOBS_BRANCH, {f"progress/{stem}.json": json.dumps(result, indent=1, sort_keys=True)
+                                           + "\n"}, f"VM job {stem}: paused")
+        except (RuntimeError, subprocess.CalledProcessError):
+            print(json.dumps({"job": result["job"], "warning": "progress not pushed"}), flush=True)
+        print(json.dumps({k: result.get(k) for k in ("job", "status", "minutes", "resume_at_utc", "results")}),
+              flush=True)
+        return result
+    (home() / "paused" / stem).unlink(missing_ok=True)
+    (home() / "done").mkdir(parents=True, exist_ok=True)            # never run a job twice, even if reporting fails
+    (home() / "done" / stem).write_text(result["status"], encoding="utf-8")
+    try:
+        rep.commit_files(JOBS_BRANCH, {f"jobs/{stem}.result.json": json.dumps(result, indent=1, sort_keys=True) + "\n"},
+                         f"VM job {stem}: {result['status']}")
+    except (RuntimeError, subprocess.CalledProcessError):
+        print(json.dumps({"job": result["job"], "warning": "result not pushed"}), flush=True)
+    print(json.dumps({k: result.get(k) for k in ("job", "status", "minutes", "cost_inr", "results")}), flush=True)
+    return result
 
 
 def status() -> dict:

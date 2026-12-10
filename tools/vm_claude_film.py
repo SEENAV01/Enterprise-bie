@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -262,16 +263,53 @@ RESUMABLE = ("plan", "pictures", "place", "place again", "review")
 MADE_SCHEMA = "bie.claude-film-made/1"
 
 
+# the parts of a run that work the machine itself; on the VM they take the machine in turn, so a second film's plan and
+# pictures (Claude and Codex, on their own servers) go on while this one is seen, built, looked at and rendered
+MACHINE_STEPS = re.compile(r"^(pairs measured|eyes|in-between frames|build|look|watch|frames|render mp4|mp4|tall mp4)\b")
+_MACHINE = {"depth": 0, "handle": None}
+
+
 @contextlib.contextmanager
-def timed(summary: dict, name: str):
-    """Minutes of one part of the run, added to ``summary["times"]`` (Navin, 3 December 2026: "ek 5 minute ki film hi 100
-    minute mein bnegi to ek din mein ek chapter bhi poora nhi hoga"; cf1r's 99.8 minutes had no split by step)."""
-    started = time.time()
+def machine(summary: dict):
+    """The machine's turn for this run (``BIE_HOME/machine.lock``, waited for), re-entrant; nothing off the VM."""
+    home = os.environ.get("BIE_HOME")
+    if not home or _MACHINE["depth"]:
+        _MACHINE["depth"] += 1
+        try:
+            yield
+        finally:
+            _MACHINE["depth"] -= 1
+        return
+    import fcntl
+    path = Path(home) / "machine.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    handle = path.open("w")
+    waited = time.time()
+    fcntl.flock(handle, fcntl.LOCK_EX)
+    wait = (time.time() - waited) / 60
+    if wait >= 0.01:
+        times = summary.setdefault("times", {})
+        times["waited for the machine"] = round(times.get("waited for the machine", 0.0) + wait, 2)
+    _MACHINE["depth"], _MACHINE["handle"] = 1, handle
     try:
         yield
     finally:
-        times = summary.setdefault("times", {})
-        times[name] = round(times.get(name, 0.0) + (time.time() - started) / 60, 2)
+        _MACHINE["depth"], _MACHINE["handle"] = 0, None
+        handle.close()
+
+
+@contextlib.contextmanager
+def timed(summary: dict, name: str):
+    """Minutes of one part of the run, added to ``summary["times"]`` (Navin, 3 December 2026: "ek 5 minute ki film hi 100
+    minute mein bnegi to ek din mein ek chapter bhi poora nhi hoga"; cf1r's 99.8 minutes had no split by step). A part
+    that works the machine waits for its turn first; the wait is counted apart."""
+    with (machine(summary) if MACHINE_STEPS.match(name) else contextlib.nullcontext()):
+        started = time.time()
+        try:
+            yield
+        finally:
+            times = summary.setdefault("times", {})
+            times[name] = round(times.get(name, 0.0) + (time.time() - started) / 60, 2)
 
 
 def _jpeg(png: Path) -> bytes:
@@ -948,7 +986,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             (work / "needs.json").write_text(json.dumps(outline["worlds"], ensure_ascii=False, indent=1), encoding="utf-8")
             summary["form"] = {"by": "code", "shots": len(outline["shots"]), "worlds": len(outline["worlds"])}
         python = python if python is not None else (vm_studio.parts_python() or "")
-        summary["tools"] = ensure_tools(python, run) if python else {"error": "no parts environment"}
+        with machine(summary):            # two films at once never install the same tool at the same time
+            summary["tools"] = ensure_tools(python, run) if python else {"error": "no parts environment"}
         missing = not_ready(summary["tools"])
         if missing:                                      # before Claude starts: nothing of the plan is spent
             raise SystemExit("this machine cannot build and play the film: " + "; ".join(missing))
@@ -1025,8 +1064,14 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             for k in usage:
                 usage[k] += got[k]
             raw = result.get("usage") or {}
+            # what the step would cost at API prices (Claude Code's own figure): the yardstick for the plan's share a
+            # film takes, to be set against Navin's target of 1 % of the 20x plan for a whole chapter (10 December 2026)
+            notional = result.get("total_cost_usd")
+            if isinstance(notional, (int, float)):
+                summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
             summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
                                      "turns": result.get("num_turns"), "usage": got,
+                                     "notional_usd": notional if isinstance(notional, (int, float)) else None,
                                      "split": {k: int(raw.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
 
