@@ -45,6 +45,26 @@ QUALITY = 92                # the screen as JPEG into ffmpeg; the MP4 is encoded
 CUT_MAX = 6.0               # mean difference (0-255) of the two halves' frames at the same moment above which it is redone
 SEAM_FRAMES = 12            # that moment: this many frames after the cut (the line's own changes have begun in both)
 SPLIT_AT = 0.5              # the share of the film the first half takes, the nearest fresh shot start to it
+# an empty stage: job b3's MP4 (11 December 2026, rendered in two halves on the VM) showed 54 s of the plain stage colour
+# where the dam and the thylakoid should have been (Navin found it at 1:40). Those frames' stage area had a grey spread of
+# 0.5 (0-255); every frame with a picture in b2's and b3's MP4s was above 10.
+EMPTY_SPREAD = 4.0
+EMPTY_RUN_S = 1.5           # an empty stage longer than this is a fault (a fade between shots is shorter)
+# two browsers at once only with this much memory free (MemAvailable, GiB): job b3's two halves on the VM lost the
+# molecules, names and then the pictures of its first half, while the same page rendered whole here in two halves with
+# about 7 GiB free; one browser (b2) rendered right on the VM
+HALVES_MEMORY_GIB = 5.0
+
+
+def memory_free_gib() -> float | None:
+    """MemAvailable from /proc/meminfo in GiB, or None where there is none."""
+    try:
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return round(int(line.split()[1]) / 1024 / 1024, 2)
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
 
 
 def _step_js() -> str:
@@ -103,6 +123,31 @@ def split_shot(data: dict, share: float = SPLIT_AT) -> int | None:
     return best
 
 
+def empty_stretches(video: Path, every: float = 0.5) -> list:
+    """Where a video shows only the plain stage (no picture): [[start s, end s], ...] of runs longer than EMPTY_RUN_S,
+    from frames every ``every`` seconds, 160 x 90 grey, the stage area above the subtitle band."""
+    w, h, stage = 160, 90, 68
+    done = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", f"fps={1 / every:g},scale={w}:{h},format=gray",
+                           "-f", "rawvideo", "-"], capture_output=True, check=False)
+    data, size = done.stdout, w * h
+    runs, start = [], None
+    count = len(data) // size
+    for i in range(count + 1):
+        empty = False
+        if i < count:
+            px = data[i * size:i * size + w * stage]
+            mean = sum(px) / len(px)
+            spread = (sum((v - mean) ** 2 for v in px) / len(px)) ** 0.5
+            empty = spread < EMPTY_SPREAD
+        if empty and start is None:
+            start = i * every
+        elif not empty and start is not None:
+            if i * every - start > EMPTY_RUN_S:
+                runs.append([round(start, 1), round(i * every, 1)])
+            start = None
+    return runs
+
+
 def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts: int | None = None) -> dict:
     """The film rendered frame by frame on its own clock into out/film.mp4, with its sound; in two halves at once
     when the machine has two cores and the film a fresh shot near its middle (``parts`` 1 forces one browser)."""
@@ -112,7 +157,9 @@ def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts
     out.mkdir(parents=True, exist_ok=True)
     started = time.time()
     cut = None
-    if (parts or (2 if (os.cpu_count() or 1) >= 2 else 1)) >= 2:
+    free = memory_free_gib()
+    two = (os.cpu_count() or 1) >= 2 and (free is None or free >= HALVES_MEMORY_GIB)
+    if (parts or (2 if two else 1)) >= 2:
         import film_watch as _fw
         cut = split_shot(_fw.film_data(Path(page).read_text(encoding="utf-8")))
     if cut is None:
@@ -122,6 +169,14 @@ def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts
         halves = _two_halves(page, out, cut, fps, limit_s)
         report = _report(fps, halves["parts"], halves["videos"], out)
         report["parts"] = halves["note"]
+        empty = empty_stretches(out / "silent.mp4")
+        if empty:
+            # a half lost its pictures (job b3): the whole film again in one browser, and the report says why
+            whole = render_part(page, out / "silent.mp4", fps=fps, limit_s=limit_s)
+            report = _report(fps, [whole], [out / "silent.mp4"], out)
+            report["parts"] = f"redone in one browser: the two halves showed an empty stage at {empty}"
+    report["empty"] = empty_stretches(out / "silent.mp4")     # what the MP4 still shows empty: a fault for the run
+    report["memory_free_gib"] = free
     report["mp4"] = str(film_watch.mp4(page, {"video": str(out / "silent.mp4"), "clock": {}}, report, out, "film.mp4"))
     (out / "silent.mp4").unlink(missing_ok=True)
     report["minutes"] = round((time.time() - started) / 60, 2)

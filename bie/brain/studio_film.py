@@ -1485,11 +1485,18 @@ def naming_act_problems(film: dict) -> list:
         roman = sentence.get("roman") or ""
         if MOVING_WORDS.search(roman) or ACTING_WORDS.search(roman) or DOES_WORK.search(roman):
             continue
+        names = {str(p.get("id")): str(p.get("name") or p.get("id")) for p in (shot.get("visual") or {}).get("parts") or []}
+        flowing = any(m.get("loop") and m.get("what") in ("water", "drop") for m in sentence.get("moves") or [])
         for act in sentence.get("acts") or []:
+            if act.get("do") == "spin" and flowing and WHEEL.search(names.get(str(act.get("part")), str(act.get("part")))):
+                continue        # the water turns the wheel it runs over (Navin on job b2: "turbine nhi ghumta")
             if act.get("do") and act.get("do") != "glow":
                 out.append(f"{where}: the line only names {act.get('part') or 'a part'} and does not say it acts; light it "
                            f"(glow) instead of {act.get('do')} (rule E2)")
     return out
+
+
+WHEEL = re.compile(r"(?i)\b(turbine|pahiya|chakki|wheel|pankha|rotor)\b")
 
 
 def still_line_problems(film: dict) -> list:

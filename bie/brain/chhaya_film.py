@@ -3095,8 +3095,16 @@ class Writer:
             # its ends stay on the picture, clear of the subtitle band (job cf5's notes: the dam's slope ran into it)
             top, bottom = [_clip(many[0] - 12, 2, 98), _clip(many[1] - 33, 6, 80)], [_clip(few[0] + 14, 2, 98), _clip(few[1] + 40, 6, 80)]
             mid = [(top[0] + bottom[0]) / 2, (top[1] + bottom[1]) / 2]
+            # the word by its slope, clear of the names the player draws beside their points (job b3, L18: "dhalaan"
+            # under the label of the pin "proton gradient")
+            labels = [pin_label_box(q) for q in list(self.shot_pins) + list(s["pins"]) if not q.get("card")]
+            tries = [[mid[0] + f * (bottom[0] - top[0]) + 5, mid[1] + f * (bottom[1] - top[1]) - 4]
+                     for f in (0.0, -0.18, 0.18, -0.32, 0.32)]
+            half = 0.65 * len("dhalaan") + 1.5
+            spot = next((q for q in tries if not any(q[0] - half < b[2] and b[0] < q[0] + half and q[1] - 3.2 < b[3]
+                                                     and b[1] < q[1] + 3.2 for b in labels)), tries[0])
             s["sketch"] += [sk(sid, "line", [top, bottom], "red", word, hand=True),
-                            sk(sid, "text", [[_clip(mid[0] + 5), _clip(mid[1] - 4)]], "ink", word, "dhalaan")]
+                            sk(sid, "text", [[_clip(spot[0]), _clip(spot[1])]], "ink", word, "dhalaan")]
         elif re.search(r"\bdhalaan\b", norm(text)) and "dhalaan" in norm(dek) and \
                 not any(x["kind"] in ("line", "measure") for x in s["sketch"]) and abs(many[0] - few[0]) >= 12:
             # the line says "dhalaan" over a picture with a high side and a low side: the slope drawn along it, from
@@ -3654,8 +3662,11 @@ class Writer:
         if poly:
             near = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1])
             first, last = (thick, thin) if near(thick, a) + near(thin, b) <= near(thin, a) + near(thick, b) else (thin, thick)
-            dx = 3.0 if max(q[0] for q in poly) < 70 else -3.0
-            a, b = [first[0] + dx, first[1]], [last[0] + dx, last[1]]
+            # beside the band, past its end words ("High", "Low" stand 2 beyond its edge; job b3, L30: the arrow 3 beside
+            # the band's middle ran through them)
+            xs_ = [q[0] for q in poly]
+            x_ = max(xs_) + 8.0 if max(xs_) < 70 else min(xs_) - 8.0
+            a, b = [x_, first[1]], [x_, last[1]]
         s["sketch"].append(sk(f"teer{row.get('n')}", "arrow", [[_clip(a[0], 3, 97), _clip(a[1], 6, BAND_TOP - 4)],
                                                               [_clip(b[0], 3, 97), _clip(b[1], 6, BAND_TOP - 4)]],
                               "gold", on_word(text, row.get("shabd") or "") or word, hand=True))
@@ -3684,6 +3695,7 @@ class Writer:
         first = on_word(text, row.get("shabd") or "") or word
         words = re.findall(r"[\w⁺₁₀ᵢ'-]+", text)
         standing = list(self.stay_ends) + [m["points"][-1] for m in s["moves"] if m.get("points")]
+        words_here = [(v[0], v[1], 0.65 * len(str(v[2] or "")) + 1.5) for v in getattr(self, "texts_here", {}).values()]
         for k, (label, dx) in enumerate(zip(named[:2], (-11.0, 11.0))):
             when = words[min(k, len(words) - 1)] if words else first
             start = [_clip(here[0] + dx), _clip(here[1] + 6, 6, BAND_TOP - 4)]
@@ -3697,9 +3709,13 @@ class Writer:
             tries = [[start[0] + out * (half + 1.5), start[1]], [start[0], start[1] + 4.5],
                      [start[0] + out * (half + 1.5), start[1] + 4.5], [start[0] + out * (half + 1.5), start[1] - 4.5]]
             tries = [[_clip(q[0], half + 2, 98 - half), _clip(q[1], 6, BAND_TOP - 4)] for q in tries]
-            spot = min(tries, key=lambda q: (sum(abs(q[0] - a) < half + 1.5 and abs(q[1] - b) < 4 for a, b in standing),
+            spot = min(tries, key=lambda q: (sum(abs(q[0] - a) < half + 1.5 and abs(q[1] - b) < 4 for a, b in standing) +
+                                             # and off the words earlier lines left (job b3, L33: "ginti" under CHEMICAL)
+                                             sum(abs(q[0] - a) < half + h + 1 and abs(q[1] - b) < 6.5 for a, b, h in words_here),
                                              tries.index(q)))
             s["sketch"].append(sk(f"bal{n}-{k}t", "text", [spot], "gold", when, label))
+            s["sketch"][-1]["keep"] = True      # set by its arrow's start: never moved with the arrow out of the space
+            # (job b3, L33: moved off a mark, "ginti" took its arrow's start out of the lumen)
         s["unsketch"] += [{"id": f"bal{n}-{k}{e}", "how": "fade", "on": first} for k in range(2) for e in ("", "t")]
         s["sketch"].append(dict(sk(f"bal{n}", "arrow", [[_clip(here[0]), _clip(here[1] + 8, 6, BAND_TOP - 4)],
                                                         [_clip(face[0]), _clip(face[1] + 1.5, 6, BAND_TOP)]],
@@ -4386,14 +4402,26 @@ class Writer:
             if w["do"] not in ("show", "join"):
                 continue
             half = max(8.0, 1.6 * len(w["text"]))          # about half the word's width, in percent
+            # a word that splits on this line spreads its parts from where it stands (the player: each part
+            # max(30, 5 x its letters) apart): it stands where every part stays in the frame (job b3, L31: shown at
+            # x 74, its CHEMICAL flew out of the frame at the right)
+            lo_x, hi_x = half + 2, 98 - half
+            for v in s["words"]:
+                if v["do"] == "split" and v["text"] == w["text"] and v.get("parts"):
+                    n_ = len(v["parts"])
+                    for i_, q in enumerate(v["parts"]):
+                        off, h_ = (i_ - (n_ - 1) / 2) * max(30, len(q) * 5), max(4.0, 1.6 * len(q))
+                        lo_x, hi_x = max(lo_x, 2 - off + h_), min(hi_x, 98 - off - h_)
+            if lo_x > hi_x:
+                lo_x = hi_x = 50.0
 
             def hits_at(x0, y):
                 return any(abs(x - x0) < half + 4 and abs(yy - y) < 13 for x, yy in taken) or \
                     any(abs(x - x0) < half + 3 and abs(yy - y) < 12 for x, yy in busy) or \
                     any(abs(x - x0) < half + h + 2 and abs(yy - y) < 9 for x, yy, h in placed)
             spots_free = [p for p in ((world or {}).get("clear") or []) if isinstance(p, list) and len(p) == 2]
-            if not hits_at(w["x"], w["y"]) or s.get("shrink"):    # a shrunk picture's things are no longer where they were
-                placed.append((w["x"], w["y"], half))
+            if (not hits_at(w["x"], w["y"]) or s.get("shrink")) and lo_x <= w["x"] <= hi_x:
+                placed.append((w["x"], w["y"], half))       # a shrunk picture's things are no longer where they were
                 continue
             # beside the line's word before it, as it is read (job k6's rehearsal, L11: INTER and SPACE on one spot);
             # then the map's empty places (job cf5s's review: CHEMIOSMOTIC over CF₁, HYPOTHESIS over a head)
@@ -4414,7 +4442,7 @@ class Writer:
                     9 * sum(abs(x - x0) < half + h + 2 and abs(yy - y) < 9 for x, yy, h in placed)
             least = None
             for x, y in tries:
-                x, y = _clip(x, half + 2, 98 - half), _clip(y, 5, 80)
+                x, y = _clip(x, lo_x, hi_x), _clip(y, 5, 80)
                 if not hits_at(x, y):
                     w["x"], w["y"] = x, y
                     break
@@ -4624,11 +4652,16 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
                 if not roads:
                     continue
                 half = 0.65 * len(str(said.get("text") or "")) + 1.5
+                # nor onto the line's other words (job b3, L28: the band's title, stepped up off the electrons' road,
+                # landed on "Low")
+                words = [(o["points"][0], 0.65 * len(str(o.get("text") or "")) + 1.5) for o in s.get("sketch") or []
+                         if o is not said and o.get("kind") == "text" and o.get("points")]
 
                 def clear(at, first=False):
                     box = (at[0] - half, at[1] - 3.5, at[0] + half, at[1] + 3.5)
                     return not any(_crosses(pts, box, loop) for pts, loop in roads) and (first or not any(
-                        abs(px - at[0]) < half + 3 and abs(py - at[1]) < 6 for px, py in spots))
+                        abs(px - at[0]) < half + 3 and abs(py - at[1]) < 6 for px, py in spots)) and (first or not any(
+                            abs(q[0] - at[0]) < half + h and abs(q[1] - at[1]) < 6 for q, h in words))
                 x, y = said["points"][0]
                 if clear((x, y), first=True):
                     continue
@@ -4676,6 +4709,14 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
                         moved.append((pin["label"], [x, y], [at[0], at[1]]))
                         break
     return moved
+
+
+def pin_label_box(pin: dict) -> tuple:
+    """Where the player draws a pin's name (x0, y0, x1, y1): above its point, to the right of it left of x 62, to the
+    left beyond (measured on job b3's frames: "proton gradient" at 71, 39 drew from about 52 to 66 across, 30 to 35)."""
+    x, y, n = float(pin.get("x") or 0), float(pin.get("y") or 0), len(str(pin.get("label") or ""))
+    w = 0.95 * n + 1.5
+    return (x + 1, y - 10, x + 1 + w, y - 3) if x < 62 else (x - 4 - w, y - 10, x - 4, y - 3)
 
 
 def keep_words_off_labels(shot: dict) -> list:
