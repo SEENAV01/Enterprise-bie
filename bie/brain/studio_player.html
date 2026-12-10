@@ -1155,6 +1155,12 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=
     skPath(`M${(cx-r).toFixed(2)} ${cy.toFixed(2)} a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2*r).toFixed(2)} 0 a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2*r).toFixed(2)} 0`,st,g,hand);}
   else if(it.kind==='line')skPath(L(P),st,g,hand);
   else if(it.kind==='steps'){let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' H'+P[i][0]+' V'+P[i][1];skPath(d,st,g,hand);}
+  // an arrow through three points bends smoothly through the middle one (job k14, L8: the two exam-swap arrows met as a
+  // red rhombus of straight strokes, their heads lost in the corner where they met)
+  else if(it.kind==='arrow'&&P.length===3){const C=[2*P[1][0]-(P[0][0]+P[2][0])/2,2*P[1][1]-(P[0][1]+P[2][1])/2];
+    skPath(`M${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)} Q${C[0].toFixed(2)} ${C[1].toFixed(2)} ${P[2][0].toFixed(2)} ${P[2][1].toFixed(2)}`,st,g,hand);
+    const a=Math.atan2(P[2][1]-C[1],P[2][0]-C[0]),r=1.8,e=P[2];
+    skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);}
   else if(it.kind==='arrow'||it.kind==='measure'){skPath(L(P),st,g,hand);const head=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0]),r=1.5;
       skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);};
     head(P[P.length-1],P[P.length-2]||P[0]);if(it.kind==='measure'){head(P[0],P[1]);const tk=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;

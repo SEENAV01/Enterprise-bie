@@ -887,6 +887,11 @@ class TheEndAndTheDive(unittest.TestCase):
         self.assertNotIn("return;}stop();}", body)
         self.assertIn("const END_HOLD=2000", self.page)
 
+    def test_an_arrow_through_three_points_bends_smoothly(self):
+        # L8's exam-swap arrows met as a red rhombus of straight strokes
+        body = self.page[self.page.index("else if(it.kind==='arrow'&&P.length===3)"):][:600]
+        self.assertIn("Q${C[0]", body)
+
     def test_words_go_before_a_dive_and_never_ride_the_zoom(self):
         self.assertIn("classList.add('diving')", self.page)
         self.assertIn(".diving .pin", self.page)
