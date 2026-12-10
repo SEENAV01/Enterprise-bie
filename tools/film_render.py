@@ -14,9 +14,17 @@ own moment, however slow the machine. Each step runs the page's animation frames
 (``run_for``), so the eased follows glide at their own speed. The sound is laid on as ``film_watch`` lays it (the voice
 clips at the times the player started them, the sounds of its events, the music).
 
-Out: OUT_DIR/film.mp4 and OUT_DIR/render.json (lines, events, seconds, frames, minutes).
+Two parts at once (Navin, 10 December 2026, 19:02: "kya isse film banne ka kaam slow to nhi ho jaaega"; k18's render
+took 12.5 minutes where k17's recording took 6.9): the film is cut at the start of a shot near its middle that shows a
+picture for the first time, and each half is rendered by its own browser at the same time. The second half begins with
+the player's own jump to that shot (its ``show``, as its line list does) and is lined up on that shot's first line event, so no time is spent
+running the clock through the first half; measured on b1's page, the jumped frame differs from the frame reached by
+running the whole clock by under 2 levels in 255. If the two halves do not meet (their frames at the cut differ by more
+than ``CUT_MAX``), the second half is rendered again from the start of the film, so the film is never wrong, only slower.
 
-Usage: python tools/film_render.py FILM.html OUT_DIR [--fps 25] [--limit SECONDS]
+Out: OUT_DIR/film.mp4 and OUT_DIR/render.json (lines, events, seconds, frames, minutes, parts).
+
+Usage: python tools/film_render.py FILM.html OUT_DIR [--fps 25] [--limit SECONDS] [--parts 1|2]
 """
 from __future__ import annotations
 
@@ -34,11 +42,17 @@ sys.path.insert(0, str(ROOT))
 
 FPS = 25
 QUALITY = 92                # the screen as JPEG into ffmpeg; the MP4 is encoded once from these
+CUT_MAX = 6.0               # mean difference (0-255) of the two halves' frames at the same moment above which it is redone
+SEAM_FRAMES = 12            # that moment: this many frames after the cut (the line's own changes have begun in both)
+SPLIT_AT = 0.5              # the share of the film the first half takes, the nearest fresh shot start to it
+
 
 def _step_js() -> str:
+    """CSS animations to the film time, then the player's state: the clock, whether it plays, and its last line event."""
     import film_look
-    return ("() => { (" + film_look.ANIM_JS + ")(); const s = window.BIEFilm.state(); "
-            "return {t: performance.now(), playing: s.playing}; }")
+    return ("() => { (" + film_look.ANIM_JS + ")(); const s = window.BIEFilm.state(), e = window.BIEFilm.events; "
+            "let last = null; for (let j = e.length - 1; j >= 0; j--) if (e[j].kind === 'line') { last = e[j]; break; } "
+            "return {t: performance.now(), playing: s.playing, last: last && {shot: last.shot, k: last.k, t: last.t}}; }")
 
 
 def line_starts(events: list, t0: float) -> list:
@@ -67,17 +81,123 @@ def encoder(target: Path, fps: int) -> subprocess.Popen:
                              str(target)], stdin=subprocess.PIPE)
 
 
-def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0) -> dict:
-    """The film rendered frame by frame on its own clock into out/film.mp4, with its sound."""
-    from playwright.sync_api import sync_playwright
-    import film_look
+def split_shot(data: dict, share: float = SPLIT_AT) -> int | None:
+    """The shot to cut the film at: the start of a shot whose picture the film has not shown before (a return keeps
+    what the player remembers of its picture), nearest to ``share`` of the film by the lines' voice and silences; None
+    when no shot after the first is fresh or the film is too short to be worth two browsers."""
+    shots = data.get("shots") or []
+    starts, at = [], 0.0
+    for shot in shots:
+        starts.append(at)
+        at += sum(float(s.get("dur") or 0) + float(s.get("after") or 0) for s in shot.get("sentences") or [])
+    if len(shots) < 3 or at < 60:
+        return None
+    seen, best = set(), None
+    for i, shot in enumerate(shots):
+        key = shot.get("img") or shot.get("svg") or shot.get("id")
+        fresh = key not in seen
+        seen.add(key)
+        if i and fresh and 0.2 <= starts[i] / at <= 0.8:
+            if best is None or abs(starts[i] / at - share) < abs(starts[best] / at - share):
+                best = i
+    return best
+
+
+def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts: int | None = None) -> dict:
+    """The film rendered frame by frame on its own clock into out/film.mp4, with its sound; in two halves at once
+    when the machine has two cores and the film a fresh shot near its middle (``parts`` 1 forces one browser)."""
+    import os
     import film_watch
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     started = time.time()
-    step_ms = 1000 / fps
+    cut = None
+    if (parts or (2 if (os.cpu_count() or 1) >= 2 else 1)) >= 2:
+        import film_watch as _fw
+        cut = split_shot(_fw.film_data(Path(page).read_text(encoding="utf-8")))
+    if cut is None:
+        whole = render_part(page, out / "silent.mp4", fps=fps, limit_s=limit_s)
+        report = _report(fps, [whole], [out / "silent.mp4"], out)
+    else:
+        halves = _two_halves(page, out, cut, fps, limit_s)
+        report = _report(fps, halves["parts"], halves["videos"], out)
+        report["parts"] = halves["note"]
+    report["mp4"] = str(film_watch.mp4(page, {"video": str(out / "silent.mp4"), "clock": {}}, report, out, "film.mp4"))
+    (out / "silent.mp4").unlink(missing_ok=True)
+    report["minutes"] = round((time.time() - started) / 60, 2)
+    (out / "render.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
+def _two_halves(page: Path, out: Path, cut: int, fps: int, limit_s: float) -> dict:
+    """Each half in its own process and browser, at the same time; the second half again from the film's start when
+    the two do not meet at the cut."""
+    folder = out / "parts"
+    folder.mkdir(exist_ok=True)
+    me = [sys.executable, "-B", str(Path(__file__).resolve()), str(page), str(folder), "--fps", str(fps),
+          "--limit", str(limit_s)]
+    jobs = [subprocess.Popen(me + ["--part", f"0:{cut}"]), subprocess.Popen(me + ["--part", f"{cut}:"])]
+    if any(j.wait() for j in jobs):
+        raise RuntimeError("a half of the film could not be rendered")
+    first = json.loads((folder / "part-0.json").read_text(encoding="utf-8"))
+    second = json.loads((folder / f"part-{cut}.json").read_text(encoding="utf-8"))
+    gap = _seam(folder / "seam-0.jpg", folder / f"seam-{cut}.jpg")
+    note = {"cut_at_shot": cut, "seam": round(gap, 2), "redone": False,
+            "minutes": [first.get("minutes"), second.get("minutes")]}
+    if gap > CUT_MAX:                       # the jump did not land where the film was: the second half the slow way
+        if subprocess.run(me + ["--part", f"{cut}:", "--from-start"]).returncode:
+            raise RuntimeError("the second half could not be rendered again")
+        second = json.loads((folder / f"part-{cut}.json").read_text(encoding="utf-8"))
+        note.update(redone=True, seam_after=round(_seam(folder / "seam-0.jpg", folder / f"seam-{cut}.jpg"), 2))
+    return {"parts": [first, second], "videos": [folder / "part-0.mp4", folder / f"part-{cut}.mp4"], "note": note}
+
+
+def _seam(a: Path, b: Path) -> float:
+    """How far apart the two halves are at the same film moment, SEAM_FRAMES after the cut (mean, 0-255): the first
+    half renders that far past the cut for this frame only."""
+    from PIL import Image, ImageChops, ImageStat
+    if not (a.exists() and b.exists()):
+        return 255.0
+    one, two = Image.open(a).convert("RGB"), Image.open(b).convert("RGB")
+    if one.size != two.size:
+        return 255.0
+    return sum(ImageStat.Stat(ImageChops.difference(one, two)).mean) / 3
+
+
+def _report(fps: int, parts: list, videos: list, out: Path) -> dict:
+    """The halves joined: their frames into out/silent.mp4, their line events on one film clock."""
     silent = out / "silent.mp4"
-    frames = 0
+    if len(videos) > 1:
+        listing = out / "parts" / "list.txt"
+        listing.write_text("".join(f"file '{Path(v).resolve()}'\n" for v in videos), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy",
+                        str(silent)], check=True)
+    events, offset, frames, ids = [], 0.0, 0, parts[0]["ids"]
+    for part in parts:
+        events += [dict(e, t=e["t"] + offset * 1000) for e in part["events"]]
+        offset += part["frames"] / fps
+        frames += part["frames"]
+    seconds = frames / fps
+    lines = lines_of(events, 0.0, seconds)
+    for line in lines:
+        i = line.pop("shot_index")
+        line["shot"] = ids[i] if i is not None and 0 <= i < len(ids) else "?"
+    return {"how": "film_render: the page's own clock, one screen every 1/%d s" % fps, "fps": fps,
+            "seconds": round(seconds, 3), "frames": frames, "film_start": 0.0, "lines": lines,
+            "events": [dict(e, t=round(e["t"] / 1000, 3)) for e in events if e.get("t", 0) >= 0]}
+
+
+def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.0, start: int = 0,
+                stop: int | None = None, from_start: bool = False) -> dict:
+    """Frames of the film from the start of shot ``start`` until the first line of shot ``stop`` (or the end) into
+    ``target``; the events in ms from the first frame. Shot 0 starts with play(); another shot with the player's own
+    jump (``show``), or, ``from_start``, by running the clock from the film's start to it."""
+    from playwright.sync_api import sync_playwright
+    import film_look
+    step_ms = 1000 / fps
+    frames, began = 0, time.time()
+    seam = Path(target).with_name(f"seam-{start}.jpg")
+    seam.unlink(missing_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
         ctx = browser.new_context(viewport=film_look.VIEW)
@@ -90,26 +210,50 @@ def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0) -> di
         tab.evaluate(film_look.SILENT_JS)
         tab.clock.run_for(500)
         cdp = ctx.new_cdp_session(tab)
-        tab.evaluate("() => window.BIEFilm.play()")
-        t0 = tab.evaluate("() => performance.now()")
-        enc = encoder(silent, fps)
         STEP_JS = _step_js()
-        film_t, done = 0.0, False
+        tab.evaluate("() => window.BIEFilm.play()")
+        if start:
+            if not from_start:                        # the player's own jump to the shot, playing on from there
+                tab.evaluate("(i) => { stop(); show(i, 0); if (!playing) document.getElementById('play').click(); }",
+                             start)
+            state = tab.evaluate(STEP_JS)
+            while not (state["last"] and state["last"]["shot"] == start and state["last"]["k"] == 0):
+                tab.clock.run_for(20)
+                state = tab.evaluate(STEP_JS)
+                if not state["playing"]:
+                    raise RuntimeError(f"the film ended before shot {start}")
+            t0 = state["last"]["t"]                   # lined up on the shot's first line, as the first half ends
+        else:
+            t0 = tab.evaluate("() => performance.now()")
+        enc = encoder(target, fps)
+        film_t, done = (tab.evaluate("() => performance.now()") - t0) / 1000, False
+        now = t0 + film_t * 1000
         try:
             tab.evaluate(film_look.ANIM_JS)
             while film_t < limit_s and not done:
                 shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": QUALITY,
                                                           "optimizeForSpeed": True})
                 enc.stdin.write(base64.b64decode(shot["data"]))
+                if start and frames == SEAM_FRAMES:
+                    seam.write_bytes(base64.b64decode(shot["data"]))     # the moment the first half also takes
                 frames += 1
                 # the clock moves exactly one frame: frame k shows the page at k/fps seconds after the play
-                target = t0 + frames * step_ms
-                now = tab.evaluate("() => performance.now()")
-                if target > now:
-                    tab.clock.run_for(int(round(target - now)) or 1)
+                goal = t0 + frames * step_ms
+                if goal > now:
+                    tab.clock.run_for(int(round(goal - now)) or 1)
                 state = tab.evaluate(STEP_JS)         # CSS animations to the new film time, and the player's state
-                film_t = (state["t"] - t0) / 1000
+                now, film_t = state["t"], (state["t"] - t0) / 1000
                 done = not state["playing"] and film_t > 3
+                last = state["last"]
+                if stop is not None and last and last["shot"] == stop and last["k"] == 0 and last["t"] <= now:
+                    done = True                       # the second half starts here
+                    # the same moment the second half takes SEAM_FRAMES after its start, on this half's clock
+                    goal = last["t"] + SEAM_FRAMES * step_ms
+                    if goal > now:
+                        tab.clock.run_for(int(round(goal - now)) or 1)
+                    tab.evaluate(STEP_JS)
+                    seam.write_bytes(base64.b64decode(cdp.send("Page.captureScreenshot", {
+                        "format": "jpeg", "quality": QUALITY, "optimizeForSpeed": True})["data"]))
         finally:
             enc.stdin.close()
             enc.wait()
@@ -119,19 +263,13 @@ def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0) -> di
         browser.close()
     if enc.returncode:
         raise RuntimeError("ffmpeg could not write the frames")
-    seconds = frames / fps
-    lines = lines_of(events, t0, seconds)
-    for line in lines:
-        i = line.pop("shot_index")
-        line["shot"] = ids[i] if i is not None and 0 <= i < len(ids) else "?"
-    report = {"how": "film_render: the page's own clock, one screen every 1/%d s" % fps, "fps": fps,
-              "seconds": round(seconds, 3), "frames": frames, "film_start": 0.0, "lines": lines,
-              "events": [dict(e, t=round((e["t"] - t0) / 1000, 3)) for e in events if e.get("t", 0) >= t0]}
-    report["mp4"] = str(film_watch.mp4(page, {"video": str(silent), "clock": {}}, report, out, "film.mp4"))
-    silent.unlink(missing_ok=True)
-    report["minutes"] = round((time.time() - started) / 60, 2)
-    (out / "render.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-    return report
+    end = t0 + frames * step_ms
+    kept = [dict(e, t=e["t"] - t0) for e in events if t0 - 1 <= e.get("t", 0) < end]
+    if start:          # the jump's own play and first lines are not the film's: its shot's first line stands at 0
+        kept = [e for e in kept if e.get("kind") != "play" and not (
+            e.get("kind") == "line" and (e.get("shot"), e.get("k")) != (start, 0) and e["t"] < 1)]
+    return {"frames": frames, "events": kept, "ids": ids, "start": start, "stop": stop,
+            "minutes": round((time.time() - began) / 60, 2)}
 
 
 def main(argv=None) -> int:
@@ -140,8 +278,19 @@ def main(argv=None) -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--fps", type=int, default=FPS)
     ap.add_argument("--limit", type=float, default=3600.0, help="stop after this many film seconds")
+    ap.add_argument("--parts", type=int, default=None, help="1: one browser; 2: two halves at once (the default "
+                    "on a machine with two cores)")
+    ap.add_argument("--part", default="", help=argparse.SUPPRESS)          # START:STOP, one half (``_two_halves``)
+    ap.add_argument("--from-start", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
-    report = render(a.page, a.out, a.fps, a.limit)
+    if a.part:
+        start, _, stop = a.part.partition(":")
+        a.out.mkdir(parents=True, exist_ok=True)
+        got = render_part(a.page, a.out / f"part-{int(start)}.mp4", a.fps, a.limit, start=int(start),
+                          stop=int(stop) if stop else None, from_start=a.from_start)
+        (a.out / f"part-{int(start)}.json").write_text(json.dumps(got, ensure_ascii=False), encoding="utf-8")
+        return 0
+    report = render(a.page, a.out, a.fps, a.limit, parts=a.parts)
     print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "mp4")}, ensure_ascii=False, indent=1))
     return 0
 

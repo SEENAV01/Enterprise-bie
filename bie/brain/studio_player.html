@@ -992,12 +992,13 @@ function show(i,k,viaDive){const s=F.shots[i];if(viaDive!=='in')tallSay({bie:'sh
   // a shot without a dive cross-fades
   if(viaDive&&!reduced&&s.enter&&!s.dive&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
     ghost.querySelectorAll('canvas').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');$('stage').insertBefore(ghost,s.enter==='from_line'?old:old.nextSibling);
-    build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=s.enter==='from_line'?1:0;
+    build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=s.enter==='from_line'?1:0;$('world').style.opacity=cam.fade;
     enterShot(s,ghost,$('world'),my,()=>{});setTimeout(()=>{if(my===token)sentence(k||0);},350);return;}
   if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
     ghost.querySelectorAll('canvas.alive,canvas.deep,'+WRITTEN).forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
     $('stage').insertBefore(ghost,old);const g0={ox:cam.ox,oy:cam.oy,s:cam.s},d=s.dive||{x:50,y:50},deep=!!s.dive,ms=deep?1600:900;
-    build(i);setPath(s,deep);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
+    // the new picture starts hidden in the same frame it is built, so it never shows for a frame before the old one is laid over it (k18's MP4: a one-frame flash of the next picture at 23.6 s and 83.6 s)
+    build(i);setPath(s,deep);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;$('world').style.opacity=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
     // the new picture opens as a soft round lens inside the point; the old picture keeps filling the frame around it. The lens
     // stays inside the picture's own edges until the picture fills the frame (at 78% of the move), so its rectangle never shows
     // (the first living film showed a box growing), then opens to the corners
