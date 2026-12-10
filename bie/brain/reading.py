@@ -464,6 +464,70 @@ def state_letters(lines: list) -> int:
     return count
 
 
+# --- 3. degree signs printed as a small raised "o" or zero (2d i, the reading guards: 14 findings)
+# Physics and geography print the degree as a small raised letter o or digit 0 after the number: "angle of 180o",
+# "between 0o and 90o", "4oC", "freezing point (00C)", "latitudes 350 and 400 N" (Physics 1, chapters 3, 5 and 6, its
+# appendix and answers; Physics 2, chapters 2, 6 and 7; Geography 1, 5; Geography 2, 7, 9, 10 and 11). A script read
+# "350" for 35° and "00C" for 0°C. A small raised o or 0 (or the superscript ⁰ the reader made of it) that touches a
+# number is a degree when a temperature letter, a compass letter, a space, a sign or the line's end follows it, or a
+# word, when the number is a plain angle of one to three digits; an equation's garbled subscripts ("9.8ov", "212oo",
+# "120oyyyy") stay.
+DEGREE_SHAPES = {"o", "0", "O", "º", "⁰"}
+DEGREE_GAP = 3.0        # points: a degree sign sits at most this far after its number
+DEGREE_AFTER = set(",.;:)]–-−=")      # never "/": geography's salinity "33o/oo" is per mille
+
+
+def degree_signs(lines: list) -> int:
+    """Read a small raised o or 0 printed after a number as the degree sign; the number of glyphs so read."""
+    count = 0
+    for line in lines:
+        gs = sorted(line.glyphs, key=lambda g: g.x0)
+        hit = False
+        for i, g in enumerate(gs):
+            if i == 0 or g.text not in DEGREE_SHAPES:
+                continue
+            prev = gs[i - 1]
+            # the text layer may set a space before a small glyph a hair away ("17 ⁰C", Physics 2, chapter 5): the gap
+            # decides, not its space
+            if not prev.text.isdigit() or prev.mark or g.x0 - prev.x1 > DEGREE_GAP:
+                continue
+            if g.text != "º" and not g.mark:
+                height = prev.bottom - prev.top
+                if g.size > SMALL * prev.size + 0.05 or g.middle >= prev.middle - 0.15 * height:
+                    continue                    # a full-size o or 0 on the line: part of the word or number
+            elif g.mark and g.text != "⁰":
+                continue
+            run = i - 1
+            while run > 0 and gs[run - 1].text.isdigit() and not gs[run - 1].mark and not gs[run - 1].space_after:
+                run -= 1
+            digits = i - run
+            before = gs[run - 1].text if run > 0 else ""
+            nxt = gs[i + 1] if i + 1 < len(gs) else None
+            after = gs[i + 2] if i + 2 < len(gs) else None
+            # a put-back mark has no space of its own: the white after it is the space
+            spaced = g.space_after or (g.mark and nxt is not None and nxt.x0 - g.x1 > MARK_SPACE)
+            if nxt is not None and nxt.text.isdigit():
+                continue                        # "v o = 1 o 5 m s-1": an equation's garbled subscript
+            if prev.space_after and (nxt is None or nxt.text not in ("C", "F", "K")):
+                continue                        # set apart from its number, only a temperature's: "37 oC"
+            if nxt is None or spaced or nxt.text in DEGREE_AFTER or nxt.text in ("C", "F", "K"):
+                pass
+            elif nxt.text in ("N", "S", "E", "W") and (nxt.space_after or after is None or not after.text.islower()):
+                pass
+            elif nxt.text.isalpha() and nxt.text.islower() and nxt.text != "o" and digits <= 3 and before != "." \
+                    and not (after is not None and after.text == nxt.text):
+                pass                            # "19owith", "600after", "sin900or": the word was run on
+            else:
+                continue
+            g.text, g.mark, g.space_after, hit = "°", False, spaced, True
+            prev.space_after = False            # "17 ⁰C" is 17°C
+            count += 1
+        if hit:
+            line.changed = True
+            line.text = text_of(line.glyphs)
+    return count
+
+
 def _marks_only(line: Line, body: float) -> bool:
     return (bool(line.glyphs) and all(g.text in MARKS or g.text in MARK_LETTERS for g in line.glyphs)
             and any(g.text in MARKS for g in line.glyphs) and line.size <= SMALL * body + 0.05)
@@ -730,6 +794,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     letters = state_letters(lines)
     if letters:
         notes.append(f"{letters} letters printed as digits read as letters (the liquid's (l), an alcohol's -ol)")
+    degrees = degree_signs(lines)
+    if degrees:
+        notes.append(f"{degrees} degree signs printed as a small raised o or 0 read as °")
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)
