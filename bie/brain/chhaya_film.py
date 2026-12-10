@@ -723,6 +723,8 @@ class Writer:
             else:
                 runs.append({"world": str(row.get("duniya") or ""), "rows": [row]})
         out, prev = [], None
+        self.halves_of = {}
+        self.world_crowds = {}         # what crowds stood in each picture when the film last left it
         for i, run in enumerate(runs):
             w = self.world(run["world"])
             d = self.duniya.get(norm(run["world"])) or {}
@@ -756,6 +758,11 @@ class Writer:
                                           "seen": p.get("seen") or "", "state": int(p.get("state") or 0)}
                                          for p in w.get("parts") or [] if not first]},
                     "dive": dive, "enter": "", "mood": "", "sentences": []}
+            sides = self.halves_of.get(norm(run["world"])) or halves(run["rows"])
+            if sides:
+                # N6: each half's name over it (demo L1); a return to the same two halves keeps their names
+                self.halves_of.setdefault(norm(run["world"]), sides)
+                shot["split"] = {"left": sides[0], "right": sides[1]}
             if i == len(runs) - 1 and any("ishaara" in self.kaam(r) for r in run["rows"]) and prev is not None:
                 # the open question at the end: the camera comes out to the larger thing (vyakaran 18)
                 inner = next((p for k in (prev["world"], "thylakoid") for p in self.find(w, k)), None)
@@ -773,6 +780,7 @@ class Writer:
             for row in run["rows"]:
                 self.cur_shot = shot
                 shot["sentences"].append(self.sentence(row, w, d))
+            self.remember_crowds(shot, run["world"], bool(first))
             for k, x in enumerate(shot["sentences"]):
                 if f"{sid}|{k}" in self.process_lines and any(not m["loop"] for m in x["moves"]):
                     x["moves"] = [m for m in x["moves"] if m["loop"]]
@@ -3050,6 +3058,36 @@ class Writer:
                                       on_word(text, "beech") or word))
                 break
 
+    def remember_crowds(self, shot: dict, world: str, back: bool) -> None:
+        """The world remembers (demo v2, L8): crowds that gathered in a picture are still there when the film comes back
+        to it. Job k15 L8 went back to the two halves with the swap arrows pointing at an empty lumen and an empty
+        intermembrane space; the demo kept their H⁺. On a return, each line gets the crowds the picture last held,
+        unless it has a crowd of that kind there already or moves that kind into that space itself (then it fills);
+        then the picture's crowds are kept for the next return."""
+        key = norm(world)
+
+        def same(a: dict, b: dict) -> bool:
+            return a.get("what") == b.get("what") and math.dist(a["points"][0], b["points"][0]) < 10
+
+        def into_it(n: dict, m: dict) -> bool:
+            # the line itself moves that kind into that space ("H⁺ lumen mein bharein"): it fills, it was not full
+            ring = m["points"][:-1] or m["points"]
+            mid = [sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)]
+            return n.get("what") == m.get("what") and bool(n.get("points")) and math.dist(n["points"][-1], mid) < 15
+
+        if back:
+            for x in shot["sentences"]:
+                for m in self.world_crowds.get(key) or []:
+                    if not any((n.get("crowd") and same(n, m)) or into_it(n, m) for n in x["moves"]):
+                        x["moves"].append(dict(m, points=[list(p) for p in m["points"]]))
+        kept = []
+        for x in shot["sentences"]:
+            for m in x["moves"]:
+                if m.get("crowd") and m.get("loop") and m.get("points") and not any(same(k, m) for k in kept):
+                    kept.append(dict(m, points=[list(p) for p in m["points"]]))
+        if kept:
+            self.world_crowds[key] = kept
+
     def both_crowds(self, s: dict, row: dict, world: dict) -> None:
         """A comparison that says both sides hold a crowd ("dono mein membrane ke ek taraf H⁺ ki bheed") gets a milling
         crowd in each closed space the eyes found (job k7, L1: one H⁺ crossed on the thylakoid's side and the
@@ -3776,6 +3814,24 @@ def one_size(shot: dict) -> None:
                     m["floor"] = True
                 elif m.get("stay") and float(m.get("size") or 0) > 1:
                     m["size"] = 0
+
+
+SIDES = re.compile(r"(?i)\bba+y[ae]?i?n?\s+([^,;]{2,30}?)\s*[,;]\s*da+y[ae]?i?n?\s+([^,;]{2,30})")
+
+
+def halves(rows: list) -> tuple | None:
+    """A comparison drawn as two halves (shape tulna, its dekhna "baayein thylakoid, daayein mitochondria"): the two
+    names the player writes over the halves (rule N6; Claude's demo v2 titled its two halves, 10 December 2026)."""
+    for row in rows:
+        if str(row.get("shape")) != "tulna":
+            continue
+        m = SIDES.search(str(row.get("dekhna") or ""))
+        if m:
+            left, right = (re.sub(r"(?i)(\s+(mein|me|par|pe|khule|khula|khuli|band|dikhe|dikhein|dikhta|saath))+$", "",
+                                  x.strip()) for x in m.groups())
+            if len(left.split()) <= 3 and len(right.split()) <= 3:
+                return left[:1].upper() + left[1:], right[:1].upper() + right[1:]
+    return None
 
 
 def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,

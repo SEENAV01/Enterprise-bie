@@ -2655,7 +2655,12 @@ class DirectorRulesOf29November(unittest.TestCase):
         shot["split"] = {"left": "Cyclic", "right": "Non-cyclic"}
         shot["table"] = [{"left": "sirf ATP", "right": "ATP aur NADPH"}]
         self.assertIn("draws the left half", " ".join(studio_film.compare_problems(made)))
-        shot["visual"]["image_prompt"] += "; the picture is split: left half cyclic, right half non-cyclic, same frame"
+        base = shot["visual"]["image_prompt"]
+        shot["visual"]["image_prompt"] = base + "; Split screen ek hi paimane par: baayein cyclic, daayein non-cyclic"
+        self.assertEqual(studio_film.compare_problems(made), [])          # the chhaya's Hinglish halves (job k13, S8)
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("placeLabels();placeSides();", page)               # the halves' names follow the camera (demo L1)
+        shot["visual"]["image_prompt"] = base + "; the picture is split: left half cyclic, right half non-cyclic, same frame"
         self.assertEqual(studio_film.compare_problems(made), [])
         shot["split"]["right"] = ""
         found = " ".join(studio_film.compare_problems(made))

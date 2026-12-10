@@ -581,6 +581,23 @@ class TheDemoBesideKFourteen(unittest.TestCase):
                                         flips=cls.d["flips"], states=cls.d["states"])
         cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
 
+    def test_two_halves_carry_their_names(self):
+        # L1: the demo titled its halves; the line is shape tulna, "baayein thylakoid, daayein mitochondria"
+        named = {sh["id"]: sh.get("split") for sh in self.film["shots"] if sh.get("split")}
+        self.assertEqual(named["S1"], {"left": "Thylakoid", "right": "Mitochondria"})
+        self.assertEqual(named["S4"], named["S1"])                     # the same two halves again keep their names
+        self.assertEqual(sorted(named), ["S1", "S4", "S8"])            # S8: the comparison's table names them
+        self.assertIsNone(chhaya_film.halves([{"shape": "kram", "dekhna": "baayein a, daayein b"}]))
+        self.assertEqual(chhaya_film.halves([{"shape": "tulna", "dekhna": "baayen C3 patti, daayen C4 patti; dono mein"}]),
+                         ("C3 patti", "C4 patti"))
+
+    def test_the_world_remembers_its_crowds(self):
+        # L8: back to the two halves, the swap arrows pointed at empty spaces; the demo kept the H⁺ where they gathered
+        first = [m for m in self.lines[0]["moves"] if m.get("crowd")]
+        back = [m for m in self.lines[7]["moves"] if m.get("crowd")]
+        self.assertEqual(len(first), 2)
+        self.assertEqual(sorted(tuple(m["points"][0]) for m in back), sorted(tuple(m["points"][0]) for m in first))
+
     def test_a_chains_name_stands_over_a_bracket(self):
         # L12 "label 'ETS'": a pin on the first of four proteins; the demo wrote ETS once over all four
         twelve = self.lines[11]
