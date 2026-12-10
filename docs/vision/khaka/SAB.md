@@ -53,7 +53,7 @@ Chapter 11 was read and fixed by hand during its script work. The other subjects
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | R5 fact register (sourced facts, species-verified pictures) | 81 | 24 | 8 | 14 | 35 | missing |
 | R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | missing |
-| R2 numbers, units, dimensions (number engine, answer keys) | 67 | 8 | 16 | 29 | 14 | missing (TAIYAARI's last engine) |
+| R2 numbers, units, dimensions (number engine, answer keys) | 67 | 8 | 16 | 29 | 14 | number engine `bie/brain/ank.py` (10 Dec): units, constants, book rounding, conversions, dimensions; answer keys still missing |
 | R14 film rules (colour conventions, sizes, views, no wrong-species picture) | 52 | 19 | 10 | 10 | 13 | some in the film rules |
 | R1 reading-layer checks (tables, labels) | 40 | 10 | 11 | 13 | 6 | missing (2d i) |
 | R10 model and its limits ("all", "always", model said as world fact) | 40 | 19 | 0 | 9 | 12 | missing |
@@ -62,7 +62,7 @@ Chapter 11 was read and fixed by hand during its script work. The other subjects
 | R8 inside one chapter (Summary against body, orphans of the 2023 cuts) | 25 | 15 | 1 | 4 | 5 | missing |
 | R4 dated facts and attribution ("then and now") | 24 | 9 | 2 | 1 | 12 | missing |
 | R9 coverage and syllabus gaps (exercises asking what is not taught) | 20 | 8 | 0 | 6 | 6 | missing |
-| R3 ledgers that balance (atoms, charge, energy, water, NADH totals) | 18 | 1 | 10 | 1 | 6 | atoms and charge only |
+| R3 ledgers that balance (atoms, charge, energy, water, NADH totals) | 18 | 1 | 10 | 1 | 6 | ledger engine `bie/brain/hisaab.py` (10 Dec): atoms, charge, carriers, carbons; energy totals still missing |
 | R18 misprint and misconception lists for the writer | 15 | 0 | 3 | 5 | 7 | old `misconception_intelligence`, not joined |
 | R12 history and timeline claims | 10 | 1 | 1 | 3 | 5 | missing |
 | R16 sensitive language and pictures | 9 | 2 | 0 | 1 | 6 | missing |

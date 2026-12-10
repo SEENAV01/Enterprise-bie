@@ -1,8 +1,9 @@
 """BIE's checks on one heading of a chapter script, for the script writer's self-check (Navin, 26 November 2026: script
 writing moved from Codex to Claude; `.claude/skills/bie-script-writer`). Prints BIE's own problems
 (`studio_script.problems`, with the earlier headings of the same script as what was taught before), the voice measures
-the gold standard is measured by, and, with ``--before``, how much the heading grew since an earlier version (fix rounds
-that add sentences are patching).
+the gold standard is measured by, with ``--before`` how much the heading grew since an earlier version (fix rounds that
+add sentences are patching), and the number and ledger engines' findings (``bie.brain.ank``, ``bie.brain.hisaab``) in
+what the heading says and shows and in the book's own text for it.
 
     python3 tools/script_writer_check.py --script script.json --chapter chapter_map.json --heading 11.6.3 \
         [--before old_script.json] [--json out.json]
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import kitab_jaanch, studio_script  # noqa: E402
+from bie.brain import ank, hisaab, kitab_jaanch, studio_script  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -39,6 +40,15 @@ def voice(part: dict) -> dict:
             "talk_share": round(sum(bool(studio_script.TALK.search(s)) for s in said) / len(said), 2),
             "flow_share": round(sum(bool(studio_script.FLOW.search(s)) for s in said) / len(said), 2),
             "sentences_per_fact": round(len(said) / len(facts), 1) if facts else None}
+
+
+def numbers(text: str, book: bool = False) -> list:
+    """The number engine's and the ledger engine's findings, in reading order. A book's text layer loses the subscripts
+    formulas need and breaks displayed equations across lines, so for the book formulas are not checked and an equation
+    counts only when it fills its line."""
+    found = ank.check(text, formulas=not book) + hisaab.check(text, whole_lines=book)
+    return [{"kind": f["kind"], "says": f["says"], "why": f["why"], **({"minor": True} if f.get("minor") else {})}
+            for f in sorted(found, key=lambda f: f["start"])]
 
 
 def check(script: dict, chapter: dict, number: str, before: dict | None = None) -> dict:
@@ -59,6 +69,12 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # what the reading of the whole book found wrong, loose or tricky in this heading's section (Raasta 2d, half A)
     code = kitab_jaanch.code_of(chapter)
     out["jaanch"] = kitab_jaanch.for_heading(kitab_jaanch.register(code), number, heads[n].get("title") or "") if code else []
+    # numbers, units, constants and equations, by code (bie.brain.ank and bie.brain.hisaab; registers R2 and R3): in what
+    # the heading says and shows, and in the book's own text for this heading
+    said = "\n".join(line for p in part.get("points") or [] for line in (p.get("says") or []) + [p.get("screen") or ""])
+    out["numbers"] = numbers(said)
+    book = "\n".join(str((chapter.get("items") or {}).get(i, {}).get("content", "")) for i in heads[n].get("items") or [])
+    out["book_numbers"] = numbers(book, book=True)
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -100,6 +116,16 @@ def main(argv=None) -> int:
               "a qualifier kept; never \"the book is wrong\"):")
         for it in result["jaanch"]:
             print(f" - [{it['kind']}] {it['label']}: {it['text']}")
+    if result.get("numbers"):
+        print(f"{len(result['numbers'])} number problems in what this heading says or shows (numbers, units, constants, "
+              "equations; fix each, the engine counted them):")
+        for f in result["numbers"]:
+            print(f" - [{f['kind']}{', minor' if f.get('minor') else ''}] {f['why']}")
+    if result.get("book_numbers"):
+        print(f"{len(result['book_numbers'])} number problems in the book's own text for this heading (say the right value, "
+              "never copy the book's slip; a lost superscript is the text layer's, read the page):")
+        for f in result["book_numbers"]:
+            print(f" - [{f['kind']}{', minor' if f.get('minor') else ''}] {f['why']}")
     if args.json:
         Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0

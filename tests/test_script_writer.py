@@ -91,6 +91,34 @@ class SelfCheck(unittest.TestCase):
                 script_writer_check.check({"parts": parts()}, chapter(), "9.9")
 
 
+class NumbersInTheSelfCheck(unittest.TestCase):
+    """The number and ledger engines (bie.brain.ank, bie.brain.hisaab) in the writer's self-check: what the heading says
+    and shows, and the book's own text for the heading."""
+
+    def test_a_wrong_constant_and_an_unbalanced_equation_are_reported(self):
+        now = parts()
+        now[1]["points"][0]["says"] = list(now[1]["points"][0]["says"]) + [
+            "Electron ka charge 1.6 × 10¹⁹ C hota hai.", "Yahan 2H₂O → 4H⁺ + O₂ + 2e⁻ hota hai."]
+        found = script_writer_check.check({"parts": now}, chapter(), "11.6")["numbers"]
+        self.assertEqual([f["kind"] for f in found], ["constant", "balance"])
+
+    def test_the_book_text_for_the_heading_is_checked_too(self):
+        chap = chapter()
+        head = next(h for h in studio_script.headings(chap) if h["number"] == "11.6")
+        item = head["items"][0]
+        chap["items"][item]["content"] = chap["items"][item]["content"] + " RBC 1,500,00 per mm³."
+        found = script_writer_check.check({"parts": parts()}, chap, "11.6")["book_numbers"]
+        self.assertEqual([f["kind"] for f in found], ["grouping"])
+
+    def test_every_passed_heading_has_no_number_problems(self):
+        import gzip
+        for path in sorted((ROOT / "tests" / "fixtures" / "passed_outputs" / "scripts").glob("*.json.gz")):
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                kept = json.load(f)
+            result = script_writer_check.check(kept["script"], kept["chapter_map"], kept["section"])
+            self.assertEqual((result["numbers"], result["book_numbers"]), ([], []), path.name)
+
+
 class PassedScripts(unittest.TestCase):
     """Seekh → BIE (CLAUDE.md): a script heading Navin passed must still pass BIE's script checks after any change. The
     first is 11.7.2 by the taught chat's copy (job c3, its start and end fixed in job c6; Navin, 27 November 2026: "C3 is
