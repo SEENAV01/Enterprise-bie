@@ -724,6 +724,7 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
              for x in question.get("teacher_lines") or []]
     flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
     drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+    shadow = chhaya_film.close_ups(shadow, maps)     # a close-up the maps did not draw: its lines back in their world
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},
                                      states=drawn.get("states") if isinstance(drawn.get("states"), dict) else {})
@@ -867,6 +868,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                  "things": len(shadow["vastu_kosh"])}
         if form == "code":                               # what code needs from the pictures, before they are planned
             from bie.brain import chhaya_film
+            if chhaya_from:                              # a thin space's close-up world, in the chhaya the plan reads
+                shadow = chhaya_film.close_ups(shadow)
+                (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])
             (work / "shots.json").write_text(json.dumps(outline["shots"], ensure_ascii=False, indent=1), encoding="utf-8")

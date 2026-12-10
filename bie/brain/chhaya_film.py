@@ -370,6 +370,73 @@ def _edge(poly: list, p: list) -> float:
     return best
 
 
+THIN_SAID = re.compile(r"\bpatli\s+(jagah|patti|parat|daraar|nali)\b|\bbeech\s+ki\s+patli\b")
+CLOSE_KAAM = {"matlab", "naya shabd"}
+CLOSE = " paas se"
+
+
+def close_ups(chhaya: dict, maps: dict = None) -> dict:
+    """A thin space gets a close-up picture of its own (Claude's demo v2, L10-11: the mitochondrion's two membranes and
+    the gap between them, drawn large; Navin's blind A/B of job k12, 10 December 2026, where BIE stayed on the whole
+    cutaway and the band and its words came out small). A line whose dekhna names a thin space ("dono membrane ke beech
+    ki patli jagah"), and the next lines of its world that only open the same term (``matlab``, ``naya shabd``), move
+    to a world "<world> paas se", dived into from it, with its own entry in the chhaya's worlds. When maps are given and
+    hold no such world (an older run's maps), the lines stay in their world. Returns a new chhaya; the same chhaya when
+    nothing moves."""
+    duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
+    mapped = {norm(k) for k in ((maps or {}).get("worlds") or {})}
+    back = {norm(n): str(d.get("close_up_of")) for n, d in duniya.items() if d.get("close_up_of") and mapped and n not in mapped}
+    if back:                       # a close-up the maps did not draw: its lines go back to their world
+        chhaya = dict(chhaya, lines=[dict(r, duniya=back[norm(r.get("duniya"))]) if norm(r.get("duniya")) in back else r
+                                     for r in chhaya.get("lines") or []],
+                      duniya=[d for d in chhaya.get("duniya") or [] if norm(d.get("naam")) not in back])
+        return chhaya
+    rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
+    moved, made = {}, []
+    i = 0
+    while i < len(rows):
+        row, world = rows[i], str(rows[i].get("duniya") or "")
+        base = duniya.get(norm(world)) or {}
+        if world.endswith(CLOSE) or str(base.get("scale")) in ASIDE_SCALES or \
+                not THIN_SAID.search(norm(row.get("dekhna"))):
+            i += 1
+            continue
+        near = world + CLOSE
+        j = i + 1
+        while j < len(rows) and norm(rows[j].get("duniya")) == norm(world) and \
+                set(rows[j].get("kaam") or []) and set(rows[j].get("kaam") or []) <= CLOSE_KAAM:
+            j += 1
+        if mapped and norm(near) not in mapped:
+            i = j
+            continue
+        for r in rows[i:j]:
+            moved[int(r.get("n") or 0)] = near
+        if norm(near) not in duniya and all(norm(near) != norm(d["naam"]) for d in made):
+            layers = [c for r in rows[i:j] for c in r.get("cheezein") or []]
+            layers += [p for p in base.get("jagahen") or [] if re.search(r"(?i)membrane|space|jagah|parat|wali", p)]
+            seen, keep = set(), []
+            for p in layers:
+                if norm(p) not in seen:
+                    seen.add(norm(p))
+                    keep.append(p)
+            walls = [p for p in keep if not re.search(r"(?i)space|jagah", p)]
+            gaps_ = [p for p in keep if re.search(r"(?i)space|jagah", p)]
+            if len(walls) >= 2 and gaps_:           # the layers in their order: a wall, the gap, the other wall
+                keep = [walls[0]] + gaps_ + walls[1:]
+            made.append({"naam": near, "scale": base.get("scale") or "koshika", "jagahen": keep[:6],
+                         "cheezon_ki_jagah": (f"{world} ka ek chhota hissa bahut paas se, kata hua: "
+                                              f"{', '.join(keep[:6])} ek ke upar ek parton jaisi; beech ki patli jagah "
+                                              "yahan chaudi aur saaf dikhe, har parat apne rang mein"),
+                         "misaal_ka_mel": "", "peeche_chalti": "", "close_up_of": world})
+        i = j
+    if not moved:
+        return chhaya
+    out = dict(chhaya, lines=[dict(r, duniya=moved[int(r.get("n") or 0)]) if int(r.get("n") or 0) in moved else r
+                              for r in chhaya.get("lines") or []],
+               duniya=list(chhaya.get("duniya") or []) + made)
+    return out
+
+
 def short_question(text: str) -> str:
     """A line's open question short enough for the corner board: what follows "sawaal (yeh) hai ki", or the line itself
     when it asks, without its fillers; "" when it stays longer than nine words or the line asks nothing."""
@@ -490,6 +557,7 @@ class Writer:
                  ("chhod", "leave"))
 
     def __init__(self, chhaya: dict, maps: dict, lines: list, flips: dict = None, states: dict = None):
+        chhaya = close_ups(chhaya, maps)
         self.chhaya, self.lines = chhaya, lines
         # shots that play a flip-book: every frame paints the parts in, so a cut part that moves leaves its painted twin
         # behind (job cf5r's review: the lab's molecule, Jagendorf's tube); there things go as marks or kit drops

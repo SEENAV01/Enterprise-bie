@@ -392,6 +392,41 @@ class TheKTwelveAB(unittest.TestCase):
         self.assertEqual(chhaya_film.short_question("Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale "
                                                     "jaate hain?"), "")       # too long for the corner
 
+    def test_a_thin_space_gets_a_close_up_world_of_its_own(self):
+        # demo v2 drew the mitochondrion's two membranes and the gap between them large (L10-11); k12 stayed on the cutaway
+        near = "Mitochondria (cutaway) paas se"
+        c = chhaya_film.close_ups(self.d["chhaya"])
+        self.assertEqual([r["n"] for r in c["lines"] if r["duniya"] == near], [10, 11])   # L12 (ETS) goes back
+        entry = next(d for d in c["duniya"] if d["naam"] == near)
+        self.assertEqual(entry["jagahen"], ["Bahari membrane", "Intermembrane space", "Andar wali membrane"])
+        self.assertEqual(entry["close_up_of"], "Mitochondria (cutaway)")
+        self.assertIs(chhaya_film.close_ups(c), c)                           # once only
+        out = chhaya_film.needs(self.d["chhaya"], self.d["lines"])
+        shot = next(s for s in out["shots"] if s["world"] == near)
+        self.assertEqual(shot["lines"], [10, 11])
+        self.assertEqual(out["worlds"][near]["dive_from"], "Mitochondria (cutaway)")
+
+    def test_maps_with_no_close_up_keep_the_lines_in_their_world(self):
+        self.assertIs(chhaya_film.close_ups(self.d["chhaya"], self.d["maps"]), self.d["chhaya"])
+        back = chhaya_film.close_ups(chhaya_film.close_ups(self.d["chhaya"]), self.d["maps"])
+        self.assertEqual([r["duniya"] for r in back["lines"]], [r["duniya"] for r in self.d["chhaya"]["lines"]])
+        self.assertEqual(len(back["duniya"]), len(self.d["chhaya"]["duniya"]))
+
+    def test_maps_with_the_close_up_dive_into_it(self):
+        maps = self.copy.deepcopy(self.d["maps"])
+        cut = maps["worlds"]["Mitochondria (cutaway)"]
+        maps["worlds"]["Mitochondria (cutaway) paas se"] = {
+            "picture": "mito-paas", "type": "cutaway", "from": {"world": "Mitochondria (cutaway)", "at": [70, 80]},
+            "at": {"Bahari membrane": [50, 20], "Intermembrane space": [50, 50], "Andar wali membrane": [50, 80]},
+            "parts": [], "people": [], "painted": [], "clear": cut.get("clear") or []}
+        film = self.write(maps)
+        shot = next(sh for sh in film["shots"] if sh["place"] == "Mitochondria (cutaway) paas se")
+        self.assertEqual([s["roman"][:20] for s in shot["sentences"]],
+                         [self.d["lines"][9]["roman"][:20], self.d["lines"][10]["roman"][:20]])
+        self.assertEqual(shot["dive"], {"x": 70.0, "y": 80.0})
+        said = [s["roman"] for sh in film["shots"] for s in sh["sentences"]]
+        self.assertEqual(said, [l["roman"] for l in self.d["lines"]])        # every line once, in order
+
     def test_a_skin_is_a_white_line(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         edge = page[page.index(".skarea.edge{"):]
