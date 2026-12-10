@@ -100,6 +100,16 @@ class PdfPlumberStructureAdapterTests(unittest.TestCase):
         )
         self.assertEqual(document.pages, PdfPlumberStructureAdapter().extract(on_page).pages)
 
+    def test_a_line_with_no_width_is_left_out(self):
+        # Same rule as the text adapter: a lone accent drawn with no advance (Physics keph106 page 15) no longer stops
+        # the chapter.
+        plain = positioned_text_pdf([[(72, 720, "First structural line"), (144, 680, "Second line")]])
+        with_accent = positioned_text_pdf([[(72, 720, "First structural line"), (144, 680, "Second line"),
+                                            (150, 600, "^", 0)]])
+
+        self.assertEqual(PdfPlumberStructureAdapter().extract(with_accent).pages,
+                         PdfPlumberStructureAdapter().extract(plain).pages)
+
     def test_invalid_and_encrypted_pdf_fail_closed(self):
         adapter = PdfPlumberStructureAdapter()
         with self.assertRaises(PdfPlumberStructureAdapterError):

@@ -31,7 +31,7 @@ Also from the reading, in `naye-vishay` (the project doc):
 | What is lost | Findings | BIE today |
 | --- | ---: | --- |
 | Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | missing |
-| Symbol-font Greek and broken font maps (µ→m, θ→q, a Bookman subset losing letters and the digit 4) | 36 | missing |
+| Symbol-font Greek and broken font maps (µ→m, θ→q, a Bookman subset losing letters and the digit 4) | 36 | read (10 Dec: 19,014 hidden glyphs in 21 chapters; Physics 7 alone 17,980) |
 | Two-column pages and reading order (worked problems scrambled, equation sides flipped) | 29 | missing |
 | Figure labels and captions | 27 | page images exist for figures (padav 2b), labels not read |
 | Tables missing or scrambled | 25 | missing |
@@ -41,6 +41,8 @@ Also from the reading, in `naye-vishay` (the project doc):
 | Whole pages with no text (OCR needed) | 8 | missing |
 | Formatting that carries meaning (italic binomials, bold, underlines) | 6 | missing |
 | Other (margin lines dropped, label runs, overprints, dingbats) | 73 | missing |
+
+Two chapters could not be read at all (Physics keph106 and keph207: one zero-width glyph each stopped the whole chapter); both read since 10 December.
 
 Chapter 11 was read and fixed by hand during its script work. The other subjects need these guards before their first chapter
 (Physics 7 alone has 8 of 18 pages as outlines).
