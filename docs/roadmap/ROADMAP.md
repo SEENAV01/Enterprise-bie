@@ -40,7 +40,9 @@ buys generality.
      - no word cut at the frame's edge.
      Then job k11, Claude's line-by-line check, and Navin's blind A/B beside the demo (TG-4).
    - **1b.** All of Chapter 11, one film per heading, measured with TG-5's numbers.
-   - **1c.** Three or four more biology chapters, the readiest first (`docs/vision/khaka/TAIYAARI.md`).
+   - **1c.** Three or four more biology chapters, the readiest first (`docs/vision/khaka/TAIYAARI.md`), after biology's share
+     of 2d: names and taxonomy, sourced facts and species-verified pictures, Summary against body, qualifiers, colour
+     conventions (`docs/vision/khaka/SAB.md`).
 2. **Raasta 2 · the books and the courses, beside Raasta 1.**
    - **2a. The bridge.** One computed-block place in the film player where BIE's own old-toolbox blocks run, each with its
      checks: function_graph, xy_lines, tree_build, flow_build, timeline_build, model_3d and molecule_3d, wave, orbits and
@@ -49,10 +51,28 @@ buys generality.
    - **2b. The engines,** in the order that unlocks the most chapters: physics motion, chemistry structures, weather and wind,
      vectors and forces, India's map (after Navin's boundary-source decision), landforms, heat and particles, the number
      engine. Each is proven on one golden heading of its subject: script by BIE's writer, film by BIE, Navin's verdict.
-   - **2c. The courses.** NPTEL's "Visual Communication Design for Digital Media" and the others Navin gives are read deeply.
-     Each insight becomes code (a rule, a check or a tool) with a measured before and after, logged in `SEEKH_LOG.md`.
+   - **2c. The courses.** Every course Navin gave (`docs/vision/courses/SUCHI.md`: four groups of NOC courses, eight
+     Special Series schools, the four-week checklist, and Applied Accelerated AI) is read deeply, the checklist's four
+     first: Visual Communication Design, Deep Learning for Computer Vision, Computer Graphics, Geometric Algorithms. Each
+     course's lecture list is checked against NPTEL's own page first. Each insight becomes code (a rule, a check or a tool)
+     with a measured before and after, logged in `SEEKH_LOG.md`.
+   - **2d. Reading the book right and keeping it right** (Navin, 10 December 2026, 07:29: "kuchh miss mat karna kitabon wale
+     kaam mein"; `docs/vision/khaka/SAB.md` gives every finding of the 62 khakas a place):
+     - (i) reading guards for what the text layer loses (290 findings: symbol fonts, superscripts, tables, equations as
+       images, two-column order, pages with no text);
+     - (ii) checks and registers for the 600 predicted faults, in 18 kinds (number engine and constants, fact, term and
+       dated-facts registers, a claims store across chapters, Summary against body, coverage against the syllabus, ledgers
+       that balance, qualifiers, timelines, sensitive language), and each chapter's misprint and misconception lists for
+       the writer;
+     - (iii) libraries and data sources with their licences (45: living things, PDB, taxonomy, gazetteer, data sets);
+       data behind a token or licence terms (IUCN, Conservation International) and India's boundary are Navin's decisions;
+     - (iv) each subject's line kinds (936 items) in the chhaya's questions and the film code, before that subject's
+       first chapter.
+     Each part is built where a real chapter needs it: biology's share before 1c, each other subject's share before its
+     first chapter in Milan.
 3. **Milan · the other subjects.** The same ladder as biology: video → heading → chapter → book. It starts with the readiest
-   chapter of each other subject after the bridge (TAIYAARI), then one whole book, then the remaining subjects.
+   chapter of each other subject after the bridge (TAIYAARI) and that subject's share of 2d, then one whole book, then the
+   remaining subjects.
 4. **The rest of the course.**
    - Voice: Navin's own voice, from his samples.
    - Notes: the Campbell Living Book is the bar.

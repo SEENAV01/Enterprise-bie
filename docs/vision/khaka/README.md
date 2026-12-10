@@ -27,6 +27,9 @@ of a figure). The register is [JAANCH.md](JAANCH.md); the khakas were corrected 
 film line can show it (8 of 62 chapters ready today; 30 after the bridge to the old toolbox's blocks), with the order of builds that
 unlocks the most chapters.
 
+**Everything else, 10 December 2026** ([SAB.md](SAB.md)): every other part of the khakas given a place in the roadmap (Raasta 2d): 600
+predicted faults in 18 kinds of check, 290 reading findings, 321 tools, 258 ideas, 936 line kinds.
+
 | File | Chapter |
 | --- | --- |
 | [kebo101](kebo101.md) | Biology 11, Chapter 1, The Living World (kebo101) |
