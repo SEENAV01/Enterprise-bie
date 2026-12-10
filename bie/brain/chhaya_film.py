@@ -370,6 +370,30 @@ def _edge(poly: list, p: list) -> float:
     return best
 
 
+def _poly_area(poly: list) -> float:
+    """An outline's area (the shoelace sum), in square percent."""
+    return abs(sum(poly[i - 1][0] * poly[i][1] - poly[i][0] * poly[i - 1][1] for i in range(len(poly)))) / 2
+
+
+def _ray(poly: list, c: list, d: tuple) -> float | None:
+    """How far from a point a ray in a direction last crosses an outline (in percent), or None when it never does."""
+    far = None
+    for i in range(len(poly)):
+        (ax, ay), (bx, by) = poly[i - 1], poly[i]
+        ex, ey = bx - ax, by - ay
+        den = d[0] * ey - d[1] * ex
+        if abs(den) < 1e-12:
+            continue
+        t = ((ax - c[0]) * ey - (ay - c[1]) * ex) / den
+        u = ((ax - c[0]) * d[1] - (ay - c[1]) * d[0]) / den
+        if t >= 0 and 0 <= u <= 1 and (far is None or t > far):
+            far = t
+    return far
+
+
+SKIN_POINTS = 40                  # points along the middle of a skin (``Writer.skin_middle``)
+
+
 THIN_SAID = re.compile(r"\bpatli\s+(jagah|patti|parat|daraar|nali)\b|\bbeech\s+ki\s+patli\b")
 CLOSE_KAAM = {"matlab", "naya shabd"}
 CLOSE = " paas se"
@@ -1127,7 +1151,37 @@ class Writer:
                     0.4 <= float(a.get("share") or 0) <= 35 and _edge(poly, p) <= 4 and \
                     (not best or float(a.get("share") or 100) < best[0]):
                 best = [float(a.get("share") or 100), poly]
-        return best[1] if best else []
+        return (self.skin_middle(world, best[1]) or best[1]) if best else []
+
+    def skin_middle(self, world: dict, inside: list) -> list:
+        """The line along the middle of the skin around a closed space, when the eyes found the skin as an area of its
+        own (a membrane's band, its holes filled, a little bigger than the space it walls), or [].
+        Job k13 against Claude's demo v2 (Navin: "gubbare ki jhilli clear white outline hai A mein"): the skin's white
+        line ran along the inside's edge, inside the balloon's broad pink rim, not on the rim itself."""
+        if len(inside) < 3:
+            return []
+        cx, cy = sum(q[0] for q in inside) / len(inside), sum(q[1] for q in inside) / len(inside)
+        size = _poly_area(inside)
+        walls = []
+        for name, a in ((world or {}).get("areas") or {}).items():
+            poly = list((a or {}).get("poly") or [])
+            if not self.MEMBRANE.search(str(name)) or len(poly) < 3 or poly == inside or not in_poly(poly, [cx, cy]):
+                continue
+            big = _poly_area(poly)
+            if size < big <= 1.8 * size and all(in_poly(poly, q) or _edge(poly, q) <= 1.5 for q in inside):
+                walls.append((big, poly))
+        if not walls:
+            return []
+        wall = min(walls)[1]
+        mid = []
+        for k in range(SKIN_POINTS):
+            d = (math.cos(2 * math.pi * k / SKIN_POINTS), math.sin(2 * math.pi * k / SKIN_POINTS))
+            r1, r2 = _ray(inside, [cx, cy], d), _ray(wall, [cx, cy], d)
+            if r1 is None or r2 is None:
+                return []
+            r = (r1 + max(r1, r2)) / 2
+            mid.append([round(cx + r * d[0], 1), round(cy + r * d[1], 1)])
+        return mid
 
     def light_area(self, s: dict, row: dict, poly: list, word: str, edge: bool = False) -> None:
         """A named place lit as a whole on its word: its outline drawn and its inside softly filled (a space), or only its

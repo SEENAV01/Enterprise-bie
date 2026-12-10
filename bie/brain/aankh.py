@@ -179,13 +179,19 @@ AREA_MAX = 0.45                   # over 45 %, or holding three corners: the bac
 # little. With one tolerance for both, the bucket's blue water grew over the grey metal, the handle and the floor's
 # shadow (L4, L6: its light ran out of the bucket to the frame's edges)
 AREA_HUE = 10
-AREAS_V = 3                       # the eyes' area rules a card's areas were made by; an older card's are made again
+AREAS_V = 4                       # the eyes' area rules a card's areas were made by; an older card's are made again
 # the outline of an area (Claude's demo v2 of 11.6.3b, 9 December 2026: the balloon's outline came out jagged, its shine
 # and shade left out of the grow, and a long outline was cut at 80 points): holes filled, bays narrower than AREA_CLOSE of
 # the width closed, a nearly round field drawn as its hull, and the outline simplified, never cut
 AREA_CLOSE = 0.01
 AREA_ROUND = 0.92                 # a field filling this share of its hull is drawn as the hull (a balloon, a cell)
 AREA_POINTS = 80
+# job k13 (11.6.3b, against Claude's demo v2: Navin, "gubbare ki jhilli clear white outline hai A mein"): the balloon's
+# inside stopped where its pink skin thickens by the knot and at the bottom, so its hull ran flat across the top and the
+# bottom and the skin's white line was a squashed octagon. A round field whose hull an ellipse follows closely (on
+# average within AREA_ELLIPSE of the width, nowhere further than four times that) is drawn as that ellipse
+AREA_ELLIPSE = 0.012
+ELLIPSE_POINTS = 40
 
 
 def _point(value) -> list | None:
@@ -216,12 +222,48 @@ def _outline(mask: np.ndarray, w: int):
     hull = cv2.convexHull(c)
     if cv2.contourArea(hull) > 0 and cv2.contourArea(c) / cv2.contourArea(hull) >= AREA_ROUND:
         c = hull
+        oval = _ellipse(c, w)
+        if oval is not None:
+            return oval
     eps = 0.004 * cv2.arcLength(c, True)
     out = cv2.approxPolyDP(c, eps, True)
     while len(out) > AREA_POINTS:
         eps *= 1.4
         out = cv2.approxPolyDP(c, eps, True)
     return out if len(out) >= 3 else None
+
+
+def _ellipse(hull, w: int):
+    """A round field's hull as an ellipse of ELLIPSE_POINTS points (an OpenCV contour), when the ellipse fits the hull's
+    outline closely; None otherwise (a rounded box, a lens with a point)."""
+    import cv2
+    pts = hull.reshape(-1, 2).astype(np.float64)
+    if len(pts) < 5:
+        return None
+    # the hull's points are few and uneven (none along a flat stretch): fit and judge on its outline walked every pixel
+    walk = []
+    for i in range(len(pts)):
+        a, b = pts[i - 1], pts[i]
+        n = max(1, int(np.ceil(np.hypot(*(b - a)))))
+        walk.extend(a + (b - a) * (k / n) for k in range(n))
+    walk = np.array(walk, np.float32)
+    try:
+        (cx, cy), (ew, eh), ang = cv2.fitEllipse(walk)
+    except cv2.error:
+        return None
+    a, b = ew / 2, eh / 2
+    if min(a, b) <= 2:
+        return None
+    t = np.radians(ang)
+    dx, dy = walk[:, 0] - cx, walk[:, 1] - cy
+    xr, yr = dx * np.cos(t) + dy * np.sin(t), -dx * np.sin(t) + dy * np.cos(t)
+    off = np.abs(np.sqrt((xr / a) ** 2 + (yr / b) ** 2) - 1) * np.sqrt(a * b)
+    if off.mean() > AREA_ELLIPSE * w or off.max() > 4 * AREA_ELLIPSE * w:
+        return None
+    ring = [[cx + a * np.cos(s) * np.cos(t) - b * np.sin(s) * np.sin(t),
+             cy + a * np.cos(s) * np.sin(t) + b * np.sin(s) * np.cos(t)]
+            for s in np.linspace(0, 2 * np.pi, ELLIPSE_POINTS, endpoint=False)]
+    return np.array([[[round(float(x)), round(float(y))]] for x, y in ring], np.int32)
 
 
 def areas(rgb: np.ndarray, at: dict) -> dict:
