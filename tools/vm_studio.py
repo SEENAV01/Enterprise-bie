@@ -468,6 +468,15 @@ def ensure_parts_extras(python: str, run=None) -> dict:
     return {"installed": True}
 
 
+def parts_env() -> dict:
+    """The environment the parts' models run in: their own Hugging Face cache (``$BIE_HOME/parts-models``, where the
+    cutter's SAM 2.1 lives), read by the parts worker and by the eyes (``bie.brain.aankh.sam_cutter``; job k15: the eyes
+    looked in the default cache, found no SAM and grew every area)."""
+    import os
+    return dict(os.environ, HF_HOME=str(Path(os.environ.get("BIE_HOME") or "/var/lib/bie") / "parts-models"),
+                HF_HUB_DISABLE_TELEMETRY="1")
+
+
 def parts_python():
     """The python that can cut parts: BIE_PARTS_PYTHON, else the studio machine's voice environment (torch and
     transformers at tools/vm_voice.py's pinned versions; the first voice job made it). None when neither is here: the film
@@ -632,8 +641,7 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
     folder.mkdir(parents=True, exist_ok=True)
     request, result_path = folder / "request.json", folder / "result.json"
     request.write_text(json.dumps({"threads": os.cpu_count(), "out": str(folder), "shots": shots}, indent=1), encoding="utf-8")
-    env = dict(os.environ, HF_HOME=str(Path(os.environ.get("BIE_HOME") or "/var/lib/bie") / "parts-models"),
-               HF_HUB_DISABLE_TELEMETRY="1")
+    env = parts_env()
     try:
         (run or subprocess.run)([python, "-B", str(PARTS_WORKER), "--request", str(request), "--result", str(result_path)],
                                 env=env, timeout=PARTS_TIMEOUT, check=False)
