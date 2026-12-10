@@ -100,19 +100,21 @@ class TheConstantsTable(unittest.TestCase):
             for u in c.also:
                 self.assertEqual(ank.unit(u).dim, c.dim, (c.key, u))
 
-    def test_physical_constants_match_scipy(self):
-        try:
+    def test_physical_constants_match_codata(self):
+        # CODATA 2018 as NIST publishes it, typed again here so a slip in the table is caught; CI's heavy gates never
+        # allow a skipped test, so scipy is compared too only where it is installed
+        codata = {"c": 299792458, "h": 6.62607015e-34, "e": 1.602176634e-19, "NA": 6.02214076e23, "kB": 1.380649e-23,
+                  "R": 8.314462618, "G": 6.67430e-11, "g": 9.80665, "sigma": 5.670374419e-8, "me": 9.1093837015e-31,
+                  "mp": 1.67262192369e-27, "mn": 1.67492749804e-27, "eps0": 8.8541878128e-12, "mu0": 1.25663706212e-6,
+                  "F": 96485.33212, "b": 2.897771955e-3, "a0": 5.29177210903e-11, "u": 1.66053906660e-27,
+                  "atm": 101325, "ly": 9.4607304725808e15, "AU": 149597870700}
+        for key, value in codata.items():
+            self.assertTrue(math.isclose(ank.BY_KEY[key].si, value, rel_tol=1e-9), (key, ank.BY_KEY[key].si, value))
+        import importlib.util
+        if importlib.util.find_spec("scipy") is not None:
             from scipy import constants as sc
-        except ImportError:
-            self.skipTest("scipy is not installed here")
-        pairs = {"c": sc.c, "h": sc.h, "e": sc.e, "NA": sc.N_A, "kB": sc.k, "R": sc.R, "G": sc.G, "g": sc.g,
-                 "sigma": sc.sigma, "me": sc.m_e, "mp": sc.m_p, "mn": sc.m_n, "eps0": sc.epsilon_0, "mu0": sc.mu_0,
-                 "F": sc.physical_constants["Faraday constant"][0], "b": sc.physical_constants[
-                     "Wien wavelength displacement law constant"][0], "a0": sc.physical_constants["Bohr radius"][0],
-                 "u": sc.physical_constants["atomic mass constant"][0], "atm": sc.atm, "ly": sc.light_year,
-                 "AU": sc.au}
-        for key, value in pairs.items():
-            self.assertTrue(math.isclose(ank.BY_KEY[key].si, value, rel_tol=1e-6), (key, ank.BY_KEY[key].si, value))
+            for key, value in {"c": sc.c, "h": sc.h, "e": sc.e, "NA": sc.N_A, "kB": sc.k, "R": sc.R, "G": sc.G}.items():
+                self.assertTrue(math.isclose(ank.BY_KEY[key].si, value, rel_tol=1e-6), (key, value))
 
 
 class TheConstantChecks(unittest.TestCase):
