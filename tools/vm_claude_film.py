@@ -1216,6 +1216,13 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if (folder / "render" / "film.mp4").exists():
                 shutil.copyfile(folder / "render" / "film.mp4", folder / "film.mp4")
                 summary["mp4_how"] = "render"
+                made = json.loads((folder / "render" / "render.json").read_text(encoding="utf-8")) \
+                    if (folder / "render" / "render.json").exists() else {}
+                summary["mp4_parts"] = made.get("parts")
+                for a, b in made.get("empty") or []:
+                    # the MP4 is what Navin sees: an empty stage in it is the run's fault even when the page was right
+                    # (job b3: 54 s with no picture, found by Navin at 1:40)
+                    summary.setdefault("mp4_faults", []).append(f"the MP4 shows an empty stage from {a:g} s to {b:g} s")
             else:
                 with timed(summary, "watch for mp4"):
                     run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), str(page), str(folder / "rec")],
@@ -1238,7 +1245,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                          "veryfast", "-crf", "28", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
                          str(out / name)], check=False, capture_output=True)
         problems = list(built.get("problems") or []) + list(built.get("dream_problems") or []) + \
-            [f"missing picture: {m}" for m in built.get("missing") or []] + list(watched.get("problems") or [])
+            [f"missing picture: {m}" for m in built.get("missing") or []] + list(watched.get("problems") or []) + \
+            list(summary.get("mp4_faults") or [])
         summary.update(status="ok" if not problems and (out / "film.html").exists() else "needs_fix", problems=problems,
                        film=args.videos, played=not watched.get("error"))
         if watched.get("error"):

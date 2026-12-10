@@ -175,3 +175,49 @@ class NoFlashAtACut(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         self.assertIn("cam.fade=s.enter==='from_line'?1:0;$('world').style.opacity=cam.fade;", page)
         self.assertIn("cam.s=deep?.3:1;cam.fade=0;$('world').style.opacity=0;", page)
+
+
+class TheMp4ShowsThePictures(unittest.TestCase):
+    """Job b3's MP4 (11 December 2026; Navin found it at 1:40): rendered in two halves on the VM, its first half lost the
+    molecules and names and then showed only the plain stage for 54 s, while the page itself was right. Every MP4 is now
+    looked at for an empty stage, a two-halves render that shows one is redone in one browser, what is still empty is a
+    fault of the run, and two browsers run only with enough memory free."""
+
+    @staticmethod
+    def video(path, colours):
+        import subprocess
+        frames = Path(path).parent / "frames"
+        frames.mkdir(exist_ok=True)
+        from PIL import Image, ImageDraw
+        for i, plain in enumerate(colours):
+            im = Image.new("RGB", (320, 180), (10, 20, 30))
+            if not plain:
+                d = ImageDraw.Draw(im)
+                for k in range(0, 320, 20):
+                    d.rectangle((k, 20 + (k % 60), k + 10, 120), fill=(200, 160 - k % 100, 60 + k % 150))
+            im.save(frames / f"{i:04d}.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "2", "-i", str(frames / "%04d.png"), "-pix_fmt",
+                        "yuv420p", str(path)], check=True)
+
+    def test_an_empty_stage_longer_than_a_fade_is_found(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            mp4 = Path(tmp) / "a.mp4"
+            self.video(mp4, [False] * 4 + [True] * 6 + [False] * 4 + [True] * 2 + [False] * 4)   # 3 s empty, then 1 s
+            self.assertEqual(film_render.empty_stretches(mp4), [[2.0, 5.0]])
+            whole = Path(tmp) / "b.mp4"
+            self.video(whole, [False] * 10)
+            self.assertEqual(film_render.empty_stretches(whole), [])
+
+    def test_two_browsers_only_with_memory_to_spare_and_an_empty_half_redone(self):
+        source = (ROOT / "tools" / "film_render.py").read_text(encoding="utf-8")
+        for hook in ("free >= HALVES_MEMORY_GIB", "redone in one browser", 'report["empty"]', 'report["memory_free_gib"]'):
+            self.assertIn(hook, source)
+        self.assertIsInstance(film_render.memory_free_gib(), (float, type(None)))
+        film = (ROOT / "tools" / "vm_claude_film.py").read_text(encoding="utf-8")
+        self.assertIn("the MP4 shows an empty stage from", film)
+
+    def test_the_living_picture_is_hidden_only_once_drawn(self):
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        step = player[player.index("function aliveStep"):player.index("function pulseNow")]
+        self.assertLess(step.index("drawImage"), step.index("im.style.opacity=0"))
+        self.assertIn("catch(e){im.style.opacity='';", step)

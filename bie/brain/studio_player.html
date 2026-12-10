@@ -564,9 +564,14 @@ function aliveLayer(s){alive=null;if(!s.alive||reduced||s.type==='diagram')retur
   im.classList.add('base');const cv=el('canvas','alive');im.after(cv);alive={im,cv,ctx:cv.getContext('2d'),last:0};}
 function aliveStep(now){const A=alive;if(!A||now-A.last<33)return;A.last=now;const W=$('world'),im=A.im;if(!im.complete||!im.naturalWidth)return;
   const r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);if(!w||!h)return;
-  if(A.cv.width!==w||A.cv.height!==h){A.cv.width=w;A.cv.height=h;}im.style.opacity=0;
+  if(A.cv.width!==w||A.cv.height!==h){A.cv.width=w;A.cv.height=h;}
   const t=now/1000,iw=im.naturalWidth,ih=im.naturalHeight,sc=Math.max(w/iw,h/ih),sx0=(iw-w/sc)/2,sy0=(ih-h/sc)/2,st=Math.max(3,Math.round(3*r)),pad=h*ALIVE_A*1.7;
-  A.ctx.clearRect(0,0,w,h);for(let x=0;x<w;x+=st)A.ctx.drawImage(im,sx0+x/sc,sy0,st/sc,h/sc,x,-pad+lift(x/w,t)*ALIVE_A*h,st+1,h+2*pad);
+  // the picture is hidden only once its living copy is drawn: a canvas the browser could not give (job b3's MP4: 54 s of
+  // empty stage, the picture hidden and nothing drawn) leaves the picture itself, still
+  try{if(!A.ctx||(A.ctx.isContextLost&&A.ctx.isContextLost()))throw new Error('no canvas');
+    A.ctx.clearRect(0,0,w,h);for(let x=0;x<w;x+=st)A.ctx.drawImage(im,sx0+x/sc,sy0,st/sc,h/sc,x,-pad+lift(x/w,t)*ALIVE_A*h,st+1,h+2*pad);
+    im.style.opacity=0;}
+  catch(e){im.style.opacity='';A.cv.remove();alive=null;return;}
   for(const id in parts){const P=parts[id];P.el.style.translate='0px '+(lift(P.c[0]/100,t)*ALIVE_A*W.clientHeight).toFixed(2)+'px';
     P.el.style.rotate=(.45*Math.sin(t*1.7+P.c[0])+.25*Math.sin(t*2.9+P.c[1])).toFixed(2)+'deg';}}
 function pulseNow(P,now){const q=P.pulse;if(!q)return[1,1];const u=(now-q.t0)/q.ms;if(u<0)return[1,1];if(u>=1){P.pulse=null;return[1,1];}

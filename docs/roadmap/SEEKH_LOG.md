@@ -5049,5 +5049,21 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the word outside the frame and the E2 note gone; left: the still pH strip and lemon lines and the phone sizes); exam
   20 of 20. b2 2 → 2, exam 20 of 20; k18 30 → 30, exam 42 of 42. Tests: `TheBThreeLook` (6, b3's inputs in
   `tests/fixtures/imtihaan/b3.json.gz`); the film and writer suites 811 passed.
+- **Navin, 02:06, on b3's MP4:** a screenshot at 1:40, the stage empty, and "Yeh nayi film dekhi tumne frame by frame aur
+  use isi ki purani film se compare kiya". Claude had not: it had looked at frames of the page played here, never at the
+  MP4 the VM rendered, and had not set it beside b2's. Set beside b2 line by line, b3's MP4 had lost its first half: in
+  S1 the molecules (NADP⁺, electrons, NADPH, H⁺) and the names were missing over the right picture, and from 64.5 s to
+  118 s only the plain stage showed (the dam, the turbine and L16 among it). The second half (from the pH strip) was right,
+  and the same page rendered here in two halves came out right; the VM's first browser lost what it painted.
+- **Changed for it:** `tools/film_render.py` looks at every MP4 for an empty stage (`empty_stretches`: the stage's grey
+  spread under 4 for more than 1.5 s; b3's empty frames 0.5, every frame with a picture in b2 and b3 above 10); a
+  two-halves render that shows one is redone in one browser; what stays empty is reported (`empty`) and the film job
+  makes it a fault of the run; two browsers run only with 5 GiB free (`memory_free_gib`, recorded in every render
+  report, so the VM's own figure is seen next time). The player hides a picture only once its living copy is drawn, and
+  shows the picture itself when the browser gives no canvas. Sent to Navin: b3's MP4 rendered again here from the same
+  page, checked by code and looked at. Still to build: a check that the MP4 shows the page's molecules and names (the
+  first try, MP4 frames against the page's own frames, did not separate the good render from the broken one).
+- **Lesson kept:** the MP4 is what Navin sees; what is looked at before sending is the MP4, line by line, beside the
+  last film he passed.
 - **Lesson kept:** a fix that moves one word must not move it onto another; where the player draws a thing (a pin's
   name, a split word's parts) is what the form must keep clear, not only its point.
