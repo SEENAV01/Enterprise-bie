@@ -443,7 +443,7 @@ function addStream(m,born,until){const path=spline(m.points||[]);
   actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
 function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
-    const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
+    const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd&&!m.floor)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
   // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
   if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});

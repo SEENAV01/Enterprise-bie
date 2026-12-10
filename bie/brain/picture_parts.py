@@ -53,13 +53,14 @@ LAMA_SHADE = 1.0                     # LaMa paints a real background: no darkeni
 class Sam2Cutter:
     """SAM 2.1 on the CPU: ``look`` at a picture once, then ``mask`` each part from its points and box."""
 
-    def __init__(self, revision: str = REVISION, threads: int | None = None):
+    def __init__(self, revision: str = REVISION, threads: int | None = None, local_only: bool = False):
         import torch
         from transformers import Sam2Model
         if threads:
             torch.set_num_threads(int(threads))
         self.torch = torch
-        self.model = Sam2Model.from_pretrained(MODEL, revision=revision).eval()
+        # local_only: read only the machine's own copy, never download (the eyes' areas, ``aankh.sam_cutter``)
+        self.model = Sam2Model.from_pretrained(MODEL, revision=revision, local_files_only=local_only).eval()
         self.embedding = None
 
     def look(self, image: Image.Image) -> None:

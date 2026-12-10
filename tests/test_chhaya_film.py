@@ -464,7 +464,8 @@ class TheKThirteenCheck(unittest.TestCase):
         # L9 "chikni bahari membrane par label 'bahar wali'": the map's plain "membrane" stood in the matrix
         word = next(x for x in self.lines[8]["sketch"] if x["kind"] == "text" and x.get("text") == "bahar wali")
         outer = self.d["maps"]["worlds"]["Mitochondria (cutaway)"]["at"]["Bahari membrane"]
-        self.assertLessEqual(word["points"][0][1], outer[1])          # above the outer membrane at the top, not below it
+        # by the outer membrane, not in the matrix (job k14: just inside it, since outside is off the frame's top)
+        self.assertLessEqual(math.hypot(word["points"][0][0] - outer[0], word["points"][0][1] - outer[1]), 9)
 
     def test_the_shrunk_picture_points_at_the_later_chapter(self):
         # L15: the map gave "Chapter 12" a point, so neither the arrow nor the words came
@@ -526,10 +527,17 @@ class TheKFourteenCheck(unittest.TestCase):
                                         flips=cls.d["flips"], states=cls.d["states"])
         cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
 
-    def test_the_shone_h_plus_takes_the_crowds_size(self):
-        # L16-27: one H⁺ at 2.2 stood ten lines among the crowd's small ones
-        sizes = {float(m.get("size") or 0) for m in self.lines[15]["moves"] if m["what"] == "H+"}
-        self.assertEqual(sizes, {0.0})
+    def test_the_shone_h_plus_and_its_crowd_take_one_size(self):
+        # L16-27: one H⁺ at 2.2 stood ten lines among the crowd's small ones; both now stand at the player's floor
+        moves = [m for m in self.lines[15]["moves"] if m["what"] == "H+"]
+        self.assertEqual({float(m.get("size") or 0) for m in moves}, {0.0})
+        self.assertTrue(all(m.get("floor") for m in moves if m.get("crowd")))
+        self.assertTrue(any(m.get("crowd") for m in moves))
+
+    def test_the_outer_membranes_words_stay_in_the_frame(self):
+        # L9: "bahar wali" went off the top of the frame when the camera leaned in
+        word = next(x for x in self.lines[8]["sketch"] if x["kind"] == "text" and x.get("text") == "bahar wali")
+        self.assertGreaterEqual(word["points"][0][1], 12)
 
     def test_the_names_of_h_plus_keep_off_the_count_chip(self):
         # L31 left "●●●● H⁺" at 74, 64; L32's "H⁺ / proton / hydrogen ion" stood under it

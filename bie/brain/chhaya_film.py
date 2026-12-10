@@ -2464,6 +2464,10 @@ class Writer:
                 # stand on its outer side, away from the picture's middle, not in the space it walls (job k13, L9)
                 d = math.hypot(thing[0][0] - 50, thing[0][1] - 45) or 1.0
                 spot = [thing[0][0] + 8 * (thing[0][0] - 50) / d, thing[0][1] + 8 * (thing[0][1] - 45) / d]
+                if not (12 <= spot[1] <= BAND_TOP - 6 and 10 <= spot[0] <= 90):
+                    # no room outside it by the frame's edge (job k14, L9: "bahar wali" went off the top when the camera
+                    # leaned in): just inside it instead
+                    spot = [thing[0][0] - 6 * (thing[0][0] - 50) / d, thing[0][1] - 6 * (thing[0][1] - 45) / d]
             if skin:
                 # "gubbare ki jhilli par label 'thylakoid membrane'": the skin itself lights, and the words stand just
                 # outside it by the named spot (job k7, L5: the words were written on the water below the balloon)
@@ -3700,18 +3704,22 @@ def keep_words_off_labels(shot: dict) -> list:
 
 
 def one_size(shot: dict) -> None:
-    """One kind of thing, one size in a shot: a thing that came up big and stays (a shone H⁺) takes the size of the
-    crowd of its kind in the same shot. Job k14 (11.6.3b, L16-27): one big H⁺ stood for ten lines among eight small
-    ones of the crowd; Navin, telling Claude's demo v2 apart (10 December 2026): "h2o ke molecule chhote hai A mein"."""
-    crowd = {}
+    """One kind of thing, one size in a shot. A thing on its own is drawn at least big enough to see on a phone (the
+    player's floor); a crowd of its kind was drawn at its own small size beside it. Job k14 (11.6.3b, L16-27): one big
+    H⁺ stood ten lines among eight small ones. Navin, telling demo v2 apart (10 December 2026): "h2o ke molecule chhote
+    hai A mein", a fault of the demo. So where a shot shows one of a kind on its own beside a crowd of it, the crowd
+    takes the same floor (``floor``) and the one that came up big (a shone H⁺, 2.2) comes down to it."""
+    crowds = {m.get("what") for s in shot.get("sentences") or [] for m in s.get("moves") or []
+              if m.get("what") and m.get("crowd")}
+    alone = {m.get("what") for s in shot.get("sentences") or [] for m in s.get("moves") or []
+             if m.get("what") in crowds and not m.get("crowd") and not m.get("loop")}
     for s in shot.get("sentences") or []:
         for m in s.get("moves") or []:
-            if m.get("crowd") and m.get("what"):
-                crowd.setdefault(m["what"], float(m.get("size") or 0))
-    for s in shot.get("sentences") or []:
-        for m in s.get("moves") or []:
-            if m.get("stay") and not m.get("crowd") and m.get("what") in crowd and float(m.get("size") or 0) > crowd[m["what"]]:
-                m["size"] = crowd[m["what"]]
+            if m.get("what") in alone:
+                if m.get("crowd"):
+                    m["floor"] = True
+                elif m.get("stay") and float(m.get("size") or 0) > 1:
+                    m["size"] = 0
 
 
 def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,
