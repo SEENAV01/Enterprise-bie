@@ -1,0 +1,6115 @@
+{
+ "title": "Chemiosmotic Hypothesis",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Thylakoid aur mitochondria, saath-saath",
+   "key": "Jaise respiration mein, waise hi photosynthesis mein bhi ATP ka banna ek membrane ke aar-paar bani proton gradient se ju",
+   "covers": [],
+   "place": "Thylakoid aur mitochondria, saath-saath",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration in two halves side by side, drawn at the same scale on one calm pale ivory background, with an empty plain gap down the middle (x 47 to 53). Both halves seen from a three-quarter oblique angle slightly above, so the cut faces and the insides show. LEFT HALF (x 3 to 46): one thylakoid, a flattened closed sac lying across, cut open lengthwise: its skin is a deep teal lipid bilayer with visible lipid heads and tails, rounded sealed ends at x 5 and x 45; its top membrane runs across at y 40 to 46 and its bottom membrane at y 66 to 72; the enclosed space inside it (y 46 to 66) is warm golden and open; ivory stroma all around it outside. In the middle of its top membrane at x 25, one chloroplast ATP synthase drawn enlarged so it is clearly visible: an amber CF0 ring set in the membrane (y 40 to 47), a copper central stalk rising from it, and a violet six-lobed CF1 head up in the ivory stroma outside the sac (head x 19 to 31, y 22 to 34), round in outline as seen a little from above. RIGHT HALF (x 54 to 97): one mitochondrion cut open lengthwise, lying across (x 55 to 96, y 14 to 78): a smooth light-brown outer membrane; just inside it a thin pale-golden intermembrane space, drawn a little wider than in life so it is clearly seen (about 5 % of the picture's height); then a deep-brown inner membrane folded into cristae that reach into a soft pinkish-beige, finely granular matrix. On the straight lower stretch of the inner membrane (y 62 to 67) at x 76, one mitochondrial ATP synthase drawn enlarged, the same machine as on the left: an amber ring in the inner membrane, a copper stalk and a violet six-lobed head pointing up into the matrix (head x 70 to 82, y 48 to 58), round in outline; below it the pale-golden intermembrane space (y 67 to 72) and then the outer membrane (y 72 to 76). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. Nothing in front of the two ATP synthases. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and molecule later, paint nothing there): Thylakoid membrane on the sac's top membrane at x 10 y 44; lumen inside the sac at x 37 y 60; H⁺ ki bheed in the lumen at x 13 y 58; H⁺ in the lumen just under the ATP synthase at x 25 y 54; membrane ke aar-paar at the amber ring at x 25 y 43; ATP synthase on the violet head at x 25 y 28; ADP in open stroma at x 11 y 24; Pᵢ in open stroma at x 39 y 24; ATP in open stroma above the head at x 25 y 10; Mitochondria in the upper matrix at x 86 y 30; Andar wali membrane on a crista at x 62 y 40; Intermembrane space in the lower pale-golden band at x 87 y 70. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "atp-sir",
+      "name": "ATP synthase ka sir",
+      "looks": "the violet six-lobed CF1 head of the thylakoid's ATP synthase, up in the stroma outside the sac",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "atp-sir-mito",
+      "name": "ATP synthase ka sir (mitochondria)",
+      "looks": "the violet six-lobed F1 head of the mitochondrion's ATP synthase, up in the matrix",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Jaise respiration mein, waise hi photosynthesis mein bhi ATP ka banna ek membrane ke aar-paar bani proton gradient se juda hai.",
+     "voice": "जैसे रेस्पिरेशन में, वैसे ही फ़ोटोसिंथेसिस में भी एटीपी का बनना एक मेम्ब्रेन के आर-पार बनी प्रोटॉन ग्रेडिएंट से जुड़ा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 24,
+      "y": 43,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         62.0
+        ],
+        [
+         21.5,
+         50.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6310,
+       "loop": false,
+       "to": "membrane ke aar-paar",
+       "by": "",
+       "size": 2.0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70.2,
+         74.3
+        ],
+        [
+         82.2,
+         74.3
+        ],
+        [
+         62.2,
+         74.3
+        ],
+        [
+         76.2,
+         76.3
+        ],
+        [
+         70.2,
+         74.3
+        ]
+       ],
+       "count": 8,
+       "ms": 6000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "crowd": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         23.1,
+         63.5
+        ],
+        [
+         11.3,
+         67.0
+        ],
+        [
+         33.8,
+         68.2
+        ],
+        [
+         32.6,
+         59.9
+        ],
+        [
+         23.1,
+         63.5
+        ]
+       ],
+       "count": 8,
+       "ms": 6000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "crowd": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          9.0,
+          28.0
+         ],
+         "came": "lumen se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          34.0,
+          28.0
+         ],
+         "came": "lumen se",
+         "road": []
+        }
+       ],
+       "at": [
+        21.5,
+        32.0
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          22.0,
+          14.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "atp-sir",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      },
+      {
+       "part": "atp-sir-mito",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Chloroplast",
+   "key": "Photosynthesis mein yeh membrane hai thylakoid ki membrane.",
+   "covers": [],
+   "place": "Chloroplast",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration of one chloroplast from a leaf cell, lens-shaped, lying across the picture (x 6 to 94, y 10 to 76), seen from a three-quarter angle slightly above: its smooth green double envelope (two thin membranes with a narrow gap between them) cut open along the top so the inside shows; inside, a pale ivory-cream stroma, thick like a gel, and several stacks of deep teal thylakoid discs (grana) joined by thin flat stroma lamellae, the stacks mostly in the upper and right parts. In front, lying on its own in the open stroma in the lower middle (x 52 to 76, y 56 to 70), one single thylakoid shown larger and cut open in half: a flat closed sac whose deep teal membrane wraps round a thin warm-golden hollow inside, so it reads clearly as a flat, closed bag. Open ivory stroma around that single sac and in the lower left part of the chloroplast (x 14 to 42, y 48 to 68). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows; a calm plain pale background. No loose molecules. Keep these places open, apart and fully in view (BIE adds every word later, paint nothing there): Chloroplast on the green envelope at the top at x 50 y 13; Stroma in the open ivory stroma at x 26 y 58; Thylakoid membrane on the single sac's membrane at x 64 y 59. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Photosynthesis mein yeh membrane hai thylakoid ki membrane.",
+     "voice": "फ़ोटोसिंथेसिस में यह मेम्ब्रेन है थाइलाकॉइड की मेम्ब्रेन।",
+     "pins": [
+      {
+       "label": "thylakoid membrane",
+       "x": 58.0,
+       "y": 63.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 58,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak2",
+       "kind": "sparkle",
+       "points": [
+        [
+         58.0,
+         63.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "thylakoid"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Yaad karo, thylakoid ek chapti, band thaili hai, jo chloroplast ke gaadhe dravya, yaani stroma, mein doobi rehti hai.",
+     "voice": "याद करो, थाइलाकॉइड एक चपटी, बंद थैली है, जो क्लोरोप्लास्ट के गाढ़े द्रव, यानी स्ट्रोमा, में डूबी रहती है।",
+     "pins": [
+      {
+       "label": "stroma",
+       "x": 24.0,
+       "y": 64.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 60,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area3",
+       "kind": "area",
+       "points": [
+        [
+         4.7,
+         60.6
+        ],
+        [
+         8.9,
+         67.8
+        ],
+        [
+         18.1,
+         76.1
+        ],
+        [
+         44.5,
+         85.0
+        ],
+        [
+         67.2,
+         81.4
+        ],
+        [
+         87.3,
+         64.2
+        ],
+        [
+         81.9,
+         69.7
+        ],
+        [
+         73.6,
+         65.8
+        ],
+        [
+         74.8,
+         71.4
+        ],
+        [
+         72.2,
+         76.1
+        ],
+        [
+         47.8,
+         80.3
+        ],
+        [
+         43.8,
+         74.4
+        ],
+        [
+         45.0,
+         66.4
+        ],
+        [
+         49.5,
+         61.4
+        ],
+        [
+         59.5,
+         58.3
+        ],
+        [
+         47.5,
+         59.2
+        ],
+        [
+         47.3,
+         51.1
+        ],
+        [
+         42.2,
+         54.7
+        ],
+        [
+         45.9,
+         56.1
+        ],
+        [
+         45.6,
+         59.2
+        ],
+        [
+         41.2,
+         55.0
+        ],
+        [
+         27.0,
+         59.2
+        ],
+        [
+         13.6,
+         51.9
+        ],
+        [
+         13.3,
+         57.2
+        ],
+        [
+         11.2,
+         59.4
+        ],
+        [
+         12.5,
+         65.6
+        ],
+        [
+         10.8,
+         68.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "stroma"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Balti mein gubbara",
+   "key": "Ise aise socho: paani se bhari balti mein ek band gubbara dooba hua hai.",
+   "covers": [],
+   "place": "Balti mein gubbara",
+   "aside": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a cut-open exhibition model, on a plain soft light-grey background, clean even light, everything sharp. A wide steel bucket seen from the front and slightly above, standing in the middle (from x 14 to x 86, rim at y 8, base at y 94), its front half cut away so the inside shows like a cut section: it is filled almost to the rim with clear light-blue water (flat surface at y 16), the cut face of the water showing its full depth. In the middle of the water, fully under the surface and touching nothing, one closed pink balloon filled with water and tied shut with a small knot on top, drawn translucent so its inside is clearly seen: a large round balloon from x 36 to x 64 and y 27 to 73, its thin pink skin clearly visible all round, the water inside it clear, open and empty. Open clear water all around the balloon: left (x 17 to 34), right (x 66 to 83), above (y 18 to 25) and below (y 75 to 82). Nothing else in the water: no fish, no objects, no bubbles. Keep these places open, apart and fully in view (BIE adds every word and every grain later, paint nothing there): Gubbara on the upper part of the balloon at x 50 y 33; Lumen inside the balloon at x 50 y 50; zyada inside the balloon at x 57 y 41; H⁺ inside the balloon at x 43 y 58; zyada wali taraf inside the balloon at x 55 y 65; jhilli on the balloon's pink skin at its left side at x 37 y 46; Thylakoid membrane on the balloon's pink skin at its right side at x 63 y 55; Balti ka paani in the water left of the balloon at x 24 y 34; paani in the water left of the balloon at x 24 y 62; Stroma in the water right of the balloon at x 75 y 34; kam in the water right of the balloon at x 75 y 62; kam wali taraf in the water above the balloon at x 70 y 21. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ise aise socho: paani se bhari balti mein ek band gubbara dooba hua hai.",
+     "voice": "इसे ऐसे सोचो: पानी से भरी बाल्टी में एक बंद गुब्बारा डूबा हुआ है।",
+     "pins": [
+      {
+       "label": "Gubbara",
+       "x": 50.0,
+       "y": 34.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Balti ka paani",
+       "x": 26.0,
+       "y": 32.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 38,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area4",
+       "kind": "area",
+       "points": [
+        [
+         53.8,
+         30.3
+        ],
+        [
+         58.1,
+         33.9
+        ],
+        [
+         59.1,
+         35.6
+        ],
+        [
+         63.1,
+         47.2
+        ],
+        [
+         63.9,
+         53.1
+        ],
+        [
+         62.2,
+         61.1
+        ],
+        [
+         59.8,
+         68.1
+        ],
+        [
+         56.2,
+         73.6
+        ],
+        [
+         51.9,
+         76.7
+        ],
+        [
+         46.7,
+         76.7
+        ],
+        [
+         44.1,
+         74.7
+        ],
+        [
+         39.8,
+         68.9
+        ],
+        [
+         35.5,
+         53.1
+        ],
+        [
+         35.9,
+         49.4
+        ],
+        [
+         37.8,
+         41.7
+        ],
+        [
+         44.4,
+         31.7
+        ],
+        [
+         46.2,
+         30.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "gubbara"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Gubbare ki jhilli thylakoid membrane hai, aur gubbare ke andar ki jagah lumen hai.",
+     "voice": "गुब्बारे की झिल्ली थाइलाकॉइड मेम्ब्रेन है, और गुब्बारे के अंदर की जगह ल्यूमेन है।",
+     "pins": [
+      {
+       "label": "= lumen",
+       "x": 50.0,
+       "y": 57.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 55,
+      "y": 53,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area5e",
+       "kind": "area",
+       "points": [
+        [
+         53.8,
+         30.3
+        ],
+        [
+         58.1,
+         33.9
+        ],
+        [
+         59.1,
+         35.6
+        ],
+        [
+         63.1,
+         47.2
+        ],
+        [
+         63.9,
+         53.1
+        ],
+        [
+         62.2,
+         61.1
+        ],
+        [
+         59.8,
+         68.1
+        ],
+        [
+         56.2,
+         73.6
+        ],
+        [
+         51.9,
+         76.7
+        ],
+        [
+         46.7,
+         76.7
+        ],
+        [
+         44.1,
+         74.7
+        ],
+        [
+         39.8,
+         68.9
+        ],
+        [
+         35.5,
+         53.1
+        ],
+        [
+         35.9,
+         49.4
+        ],
+        [
+         37.8,
+         41.7
+        ],
+        [
+         44.4,
+         31.7
+        ],
+        [
+         46.2,
+         30.3
+        ]
+       ],
+       "text": "",
+       "style": "chalk",
+       "on": "thylakoid"
+      },
+      {
+       "id": "likh5-0",
+       "kind": "text",
+       "points": [
+        [
+         36.4,
+         72.2
+        ]
+       ],
+       "text": "= thylakoid membrane",
+       "style": "gold",
+       "on": "thylakoid"
+      },
+      {
+       "id": "area5",
+       "kind": "area",
+       "points": [
+        [
+         53.8,
+         30.3
+        ],
+        [
+         58.1,
+         33.9
+        ],
+        [
+         59.1,
+         35.6
+        ],
+        [
+         63.1,
+         47.2
+        ],
+        [
+         63.9,
+         53.1
+        ],
+        [
+         62.2,
+         61.1
+        ],
+        [
+         59.8,
+         68.1
+        ],
+        [
+         56.2,
+         73.6
+        ],
+        [
+         51.9,
+         76.7
+        ],
+        [
+         46.7,
+         76.7
+        ],
+        [
+         44.1,
+         74.7
+        ],
+        [
+         39.8,
+         68.9
+        ],
+        [
+         35.5,
+         53.1
+        ],
+        [
+         35.9,
+         49.4
+        ],
+        [
+         37.8,
+         41.7
+        ],
+        [
+         44.4,
+         31.7
+        ],
+        [
+         46.2,
+         30.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "lumen"
+      },
+      {
+       "id": "likh5-0a",
+       "kind": "arrow",
+       "points": [
+        [
+         36.4,
+         69.4
+        ],
+        [
+         34.7,
+         52.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "thylakoid",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Bahar balti ka paani stroma hai.",
+     "voice": "बाहर बाल्टी का पानी स्ट्रोमा है।",
+     "pins": [
+      {
+       "label": "Balti ka paani",
+       "x": 26.0,
+       "y": 32.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 38,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "likh6-0",
+       "kind": "text",
+       "points": [
+        [
+         27.0,
+         73.0
+        ]
+       ],
+       "text": "= stroma",
+       "style": "gold",
+       "on": "stroma"
+      },
+      {
+       "id": "area6",
+       "kind": "area",
+       "points": [
+        [
+         18.6,
+         15.3
+        ],
+        [
+         23.4,
+         17.2
+        ],
+        [
+         27.0,
+         82.2
+        ],
+        [
+         24.4,
+         85.6
+        ],
+        [
+         23.0,
+         84.2
+        ],
+        [
+         23.6,
+         90.6
+        ],
+        [
+         26.7,
+         88.1
+        ],
+        [
+         26.7,
+         94.4
+        ],
+        [
+         59.7,
+         95.8
+        ],
+        [
+         72.5,
+         94.4
+        ],
+        [
+         72.0,
+         88.6
+        ],
+        [
+         76.4,
+         87.2
+        ],
+        [
+         76.6,
+         84.2
+        ],
+        [
+         72.5,
+         83.3
+        ],
+        [
+         75.9,
+         17.2
+        ],
+        [
+         80.9,
+         14.7
+        ],
+        [
+         71.6,
+         12.8
+        ],
+        [
+         73.3,
+         15.3
+        ],
+        [
+         69.4,
+         15.8
+        ],
+        [
+         68.6,
+         13.6
+        ],
+        [
+         70.3,
+         12.5
+        ],
+        [
+         52.3,
+         12.2
+        ],
+        [
+         53.9,
+         15.3
+        ],
+        [
+         49.5,
+         16.4
+        ],
+        [
+         45.3,
+         14.4
+        ],
+        [
+         48.0,
+         11.9
+        ],
+        [
+         28.9,
+         12.5
+        ],
+        [
+         30.9,
+         14.2
+        ],
+        [
+         30.0,
+         15.8
+        ],
+        [
+         26.6,
+         15.3
+        ],
+        [
+         28.3,
+         12.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "balti"
+      },
+      {
+       "id": "likh6-0a",
+       "kind": "arrow",
+       "points": [
+        [
+         27.0,
+         70.2
+        ],
+        [
+         27.0,
+         64.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "stroma",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area5",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "area5e",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Chloroplast mein H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain.",
+     "voice": "क्लोरोप्लास्ट में एच प्लस इस गुब्बारे के अंदर, यानी ल्यूमेन में, जमा होते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 56,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         56.5,
+         66.0
+        ],
+        [
+         53.5,
+         70.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         41.5,
+         65.3
+        ],
+        [
+         55.5,
+         44.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         35.0,
+         56.2
+        ],
+        [
+         39.5,
+         48.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         43.5,
+         48.0
+        ],
+        [
+         41.5,
+         66.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         58.5,
+         48.7
+        ],
+        [
+         39.5,
+         58.3
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         65.0,
+         57.8
+        ],
+        [
+         47.5,
+         46.3
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "area6",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "Thylakoid aur mitochondria, saath-saath",
+   "key": "Yahan ek fark dhyan se samjho, kyunki exam mein yahi baat ulat-palat kar poochhi jaati hai.",
+   "covers": [],
+   "place": "Thylakoid aur mitochondria, saath-saath",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration in two halves side by side, drawn at the same scale on one calm pale ivory background, with an empty plain gap down the middle (x 47 to 53). Both halves seen from a three-quarter oblique angle slightly above, so the cut faces and the insides show. LEFT HALF (x 3 to 46): one thylakoid, a flattened closed sac lying across, cut open lengthwise: its skin is a deep teal lipid bilayer with visible lipid heads and tails, rounded sealed ends at x 5 and x 45; its top membrane runs across at y 40 to 46 and its bottom membrane at y 66 to 72; the enclosed space inside it (y 46 to 66) is warm golden and open; ivory stroma all around it outside. In the middle of its top membrane at x 25, one chloroplast ATP synthase drawn enlarged so it is clearly visible: an amber CF0 ring set in the membrane (y 40 to 47), a copper central stalk rising from it, and a violet six-lobed CF1 head up in the ivory stroma outside the sac (head x 19 to 31, y 22 to 34), round in outline as seen a little from above. RIGHT HALF (x 54 to 97): one mitochondrion cut open lengthwise, lying across (x 55 to 96, y 14 to 78): a smooth light-brown outer membrane; just inside it a thin pale-golden intermembrane space, drawn a little wider than in life so it is clearly seen (about 5 % of the picture's height); then a deep-brown inner membrane folded into cristae that reach into a soft pinkish-beige, finely granular matrix. On the straight lower stretch of the inner membrane (y 62 to 67) at x 76, one mitochondrial ATP synthase drawn enlarged, the same machine as on the left: an amber ring in the inner membrane, a copper stalk and a violet six-lobed head pointing up into the matrix (head x 70 to 82, y 48 to 58), round in outline; below it the pale-golden intermembrane space (y 67 to 72) and then the outer membrane (y 72 to 76). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. Nothing in front of the two ATP synthases. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and molecule later, paint nothing there): Thylakoid membrane on the sac's top membrane at x 10 y 44; lumen inside the sac at x 37 y 60; H⁺ ki bheed in the lumen at x 13 y 58; H⁺ in the lumen just under the ATP synthase at x 25 y 54; membrane ke aar-paar at the amber ring at x 25 y 43; ATP synthase on the violet head at x 25 y 28; ADP in open stroma at x 11 y 24; Pᵢ in open stroma at x 39 y 24; ATP in open stroma above the head at x 25 y 10; Mitochondria in the upper matrix at x 86 y 30; Andar wali membrane on a crista at x 62 y 40; Intermembrane space in the lower pale-golden band at x 87 y 70. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yahan ek fark dhyan se samjho, kyunki exam mein yahi baat ulat-palat kar poochhi jaati hai.",
+     "voice": "यहाँ एक फ़र्क़ ध्यान से समझो, क्योंकि एग्ज़ाम में यही बात उलट-पलट कर पूछी जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "exam8",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "exam",
+       "icon": "star",
+       "size": 5
+      },
+      {
+       "id": "ulat8a",
+       "kind": "arrow",
+       "points": [
+        [
+         22.8,
+         63.9
+        ],
+        [
+         46.5,
+         54.4
+        ],
+        [
+         70.2,
+         74.3
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "ulat-palat",
+       "hand": true
+      },
+      {
+       "id": "ulat8b",
+       "kind": "arrow",
+       "points": [
+        [
+         70.2,
+         74.3
+        ],
+        [
+         46.5,
+         76.0
+        ],
+        [
+         22.8,
+         63.9
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "ulat-palat",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Mitochondria (cutaway)",
+   "key": "Respiration mitochondria mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+   "covers": [],
+   "place": "Mitochondria (cutaway)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration of one mitochondrion, cut open lengthwise and lying across the left three-quarters of the picture (x 4 to 74, y 12 to 78), seen from a three-quarter angle slightly above so the cut face and the inside show; the right part of the picture (x 78 to 97) is open plain pale background. A smooth light-brown outer membrane all round; just inside it a thin pale-golden intermembrane space, drawn a little wider than in life so it is clearly seen (about 4 % of the picture's height); inside that a deep-brown inner membrane folded into several cristae that reach up into a soft pinkish-beige, finely granular matrix. Along the top the layers run: outer membrane y 12 to 15, intermembrane space y 15 to 19, inner membrane y 19 to 22. Along the straight lower stretch at the front the inner membrane runs at y 61 to 67, and in it, from x 16 to x 60, a row of four respiratory-chain protein complexes drawn enlarged so they are clearly visible, each spanning the inner membrane in its true structural shape, in ochre and yellow-brown tones, evenly spaced at x 20, 32, 44 and 56; the matrix open above them, the pale-golden intermembrane space open below them (y 67 to 72) and the outer membrane under that (y 72 to 76). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and particle later, paint nothing there): Mitochondria in the matrix at x 40 y 38; matrix at x 54 y 42; Bahari membrane on the outer membrane at the top at x 22 y 13; bahar wali on the outer membrane at the bottom at x 66 y 75; Andar wali membrane on a crista at x 28 y 32; andar wali on the inner membrane at the lower right at x 66 y 64; membrane on the membranes at the rounded left end at x 7 y 46; intermembrane space in the lower pale-golden band at x 48 y 70; ETS on the row of proteins at x 38 y 64; ETS ka pehla protein at x 20 y 64; ETS ka aakhri protein at x 56 y 64; Electron on the matrix side of the first protein at x 26 y 56; H⁺ in the matrix above the row at x 38 y 53; Chapter 12 in the open background on the right at x 88 y 44. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Respiration mitochondria mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+     "voice": "रेस्पिरेशन माइटोकॉन्ड्रिया में होती है, और माइटोकॉन्ड्रिया की दो मेम्ब्रेन होती हैं: एक बाहर वाली, और एक अंदर वाली।",
+     "pins": [
+      {
+       "label": "andar wali",
+       "x": 63.0,
+       "y": 70.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 30,
+      "y": 31,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         20.5,
+         71.0
+        ],
+        [
+         32.0,
+         71.0
+        ],
+        [
+         44.0,
+         71.0
+        ],
+        [
+         55.0,
+         71.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "likh9-0",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         29.5
+        ]
+       ],
+       "text": "bahar wali",
+       "style": "gold",
+       "on": "bahar",
+       "_to": [
+        45.0,
+        18.5
+       ]
+      },
+      {
+       "id": "area9",
+       "kind": "area",
+       "points": [
+        [
+         76.6,
+         61.4
+        ],
+        [
+         74.1,
+         63.3
+        ],
+        [
+         72.7,
+         60.6
+        ],
+        [
+         71.1,
+         60.8
+        ],
+        [
+         68.6,
+         55.0
+        ],
+        [
+         67.3,
+         47.5
+        ],
+        [
+         66.6,
+         50.0
+        ],
+        [
+         66.7,
+         53.1
+        ],
+        [
+         65.6,
+         53.9
+        ],
+        [
+         66.1,
+         60.0
+        ],
+        [
+         65.3,
+         62.8
+        ],
+        [
+         66.6,
+         65.6
+        ],
+        [
+         66.6,
+         67.5
+        ],
+        [
+         67.2,
+         69.2
+        ],
+        [
+         66.6,
+         70.0
+        ],
+        [
+         64.8,
+         69.7
+        ],
+        [
+         63.4,
+         66.7
+        ],
+        [
+         62.5,
+         68.9
+        ],
+        [
+         60.5,
+         69.4
+        ],
+        [
+         58.6,
+         68.9
+        ],
+        [
+         57.8,
+         70.8
+        ],
+        [
+         56.7,
+         71.7
+        ],
+        [
+         57.2,
+         75.6
+        ],
+        [
+         57.7,
+         76.4
+        ],
+        [
+         61.9,
+         75.0
+        ],
+        [
+         63.7,
+         75.6
+        ],
+        [
+         64.8,
+         74.4
+        ],
+        [
+         66.7,
+         74.7
+        ],
+        [
+         69.1,
+         72.5
+        ],
+        [
+         69.8,
+         72.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "andar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Mitochondria (cutaway) paas se",
+   "key": "Dono membranes ke beech ki patli-si jagah ko intermembrane space kehte hain.",
+   "covers": [],
+   "place": "Mitochondria (cutaway) paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of a small piece of a mitochondrion's edge, cut through and seen from the side and a little from above, so its layers lie one above the other across the whole width of the picture: at the top a thin band of pale watery cytoplasm (y 0 to 14); then the smooth outer membrane, a light-brown lipid bilayer with visible lipid heads and tails (y 14 to 26); then the intermembrane space, wide, open and clear, a soft pale-golden fluid (y 26 to 54); then the inner membrane, a deep-brown lipid bilayer with visible lipid heads and tails and a few ochre protein complexes set in it, starting to fold down into a crista at the far right (y 54 to 66); below it the soft pinkish-beige, finely granular matrix (y 66 to 100). Each layer in its own colour and clearly apart from the next. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word later, paint nothing there): Bahari membrane on the outer membrane at x 26 y 20; Intermembrane space in the middle of the space at x 50 y 40; dono membrane ka beech in the space at x 22 y 44; usme in the space at x 78 y 36; Andar wali membrane on the inner membrane at x 34 y 60. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": 45.0,
+    "y": 15.0
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dono membranes ke beech ki patli-si jagah ko intermembrane space kehte hain.",
+     "voice": "दोनों मेम्ब्रेन्स के बीच की पतली-सी जगह को इंटरमेम्ब्रेन स्पेस कहते हैं।",
+     "pins": [
+      {
+       "label": "Intermembrane space",
+       "x": 50.0,
+       "y": 32.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 38,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area10",
+       "kind": "area",
+       "points": [
+        [
+         0.0,
+         23.6
+        ],
+        [
+         0.5,
+         54.2
+        ],
+        [
+         65.8,
+         52.2
+        ],
+        [
+         67.2,
+         55.3
+        ],
+        [
+         78.4,
+         52.8
+        ],
+        [
+         90.6,
+         57.8
+        ],
+        [
+         99.8,
+         71.4
+        ],
+        [
+         99.8,
+         26.1
+        ],
+        [
+         97.3,
+         23.3
+        ],
+        [
+         78.1,
+         23.1
+        ],
+        [
+         74.1,
+         27.8
+        ],
+        [
+         72.0,
+         23.3
+        ],
+        [
+         65.5,
+         22.8
+        ],
+        [
+         56.2,
+         27.8
+        ],
+        [
+         55.0,
+         24.4
+        ],
+        [
+         47.5,
+         22.5
+        ],
+        [
+         45.8,
+         25.0
+        ],
+        [
+         39.7,
+         24.2
+        ],
+        [
+         40.6,
+         26.9
+        ],
+        [
+         35.6,
+         25.8
+        ],
+        [
+         39.2,
+         24.2
+        ],
+        [
+         35.3,
+         22.8
+        ],
+        [
+         27.3,
+         29.2
+        ],
+        [
+         19.7,
+         24.2
+        ],
+        [
+         7.5,
+         22.2
+        ],
+        [
+         9.7,
+         24.2
+        ],
+        [
+         5.9,
+         27.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "intermembrane"
+      },
+      {
+       "id": "likh10-intermembr",
+       "kind": "text",
+       "points": [
+        [
+         56.0,
+         48.2
+        ]
+       ],
+       "text": "INTERMEMBRANE SPACE",
+       "style": "gold",
+       "on": "intermembrane"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Inter yaani beech, aur space yaani jagah.",
+     "voice": "इंटर यानी बीच, और स्पेस यानी जगह।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 38,
+      "y": 38,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "likh11-inter",
+       "kind": "text",
+       "points": [
+        [
+         66.0,
+         36.2
+        ]
+       ],
+       "text": "INTER",
+       "style": "gold",
+       "on": "Inter"
+      },
+      {
+       "id": "likh11-space",
+       "kind": "text",
+       "points": [
+        [
+         22.0,
+         42.2
+        ]
+       ],
+       "text": "SPACE",
+       "style": "gold",
+       "on": "space"
+      },
+      {
+       "id": "matlab11-0",
+       "kind": "text",
+       "points": [
+        [
+         66.0,
+         30.7
+        ]
+       ],
+       "text": "= beech",
+       "style": "gold",
+       "on": "beech"
+      },
+      {
+       "id": "matlab11-1",
+       "kind": "text",
+       "points": [
+        [
+         22.0,
+         36.7
+        ]
+       ],
+       "text": "= jagah",
+       "style": "gold",
+       "on": "jagah"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area10",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "likh10-intermembr",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "title": "Mitochondria (cutaway)",
+   "key": "Wahan electron ek electron transport system, yaani ETS, se guzarte hain.",
+   "covers": [],
+   "place": "Mitochondria (cutaway)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration of one mitochondrion, cut open lengthwise and lying across the left three-quarters of the picture (x 4 to 74, y 12 to 78), seen from a three-quarter angle slightly above so the cut face and the inside show; the right part of the picture (x 78 to 97) is open plain pale background. A smooth light-brown outer membrane all round; just inside it a thin pale-golden intermembrane space, drawn a little wider than in life so it is clearly seen (about 4 % of the picture's height); inside that a deep-brown inner membrane folded into several cristae that reach up into a soft pinkish-beige, finely granular matrix. Along the top the layers run: outer membrane y 12 to 15, intermembrane space y 15 to 19, inner membrane y 19 to 22. Along the straight lower stretch at the front the inner membrane runs at y 61 to 67, and in it, from x 16 to x 60, a row of four respiratory-chain protein complexes drawn enlarged so they are clearly visible, each spanning the inner membrane in its true structural shape, in ochre and yellow-brown tones, evenly spaced at x 20, 32, 44 and 56; the matrix open above them, the pale-golden intermembrane space open below them (y 67 to 72) and the outer membrane under that (y 72 to 76). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and particle later, paint nothing there): Mitochondria in the matrix at x 40 y 38; matrix at x 54 y 42; Bahari membrane on the outer membrane at the top at x 22 y 13; bahar wali on the outer membrane at the bottom at x 66 y 75; Andar wali membrane on a crista at x 28 y 32; andar wali on the inner membrane at the lower right at x 66 y 64; membrane on the membranes at the rounded left end at x 7 y 46; intermembrane space in the lower pale-golden band at x 48 y 70; ETS on the row of proteins at x 38 y 64; ETS ka pehla protein at x 20 y 64; ETS ka aakhri protein at x 56 y 64; Electron on the matrix side of the first protein at x 26 y 56; H⁺ in the matrix above the row at x 38 y 53; Chapter 12 in the open background on the right at x 88 y 44. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S5",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Wahan electron ek electron transport system, yaani ETS, se guzarte hain.",
+     "voice": "वहाँ इलेक्ट्रॉन एक इलेक्ट्रॉन ट्रांसपोर्ट सिस्टम, यानी ईटीएस, से गुज़रते हैं।",
+     "pins": [
+      {
+       "label": "ETS",
+       "x": 20.5,
+       "y": 78.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 66,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         20.5,
+         71.0
+        ],
+        [
+         32.0,
+         71.0
+        ],
+        [
+         44.0,
+         71.0
+        ],
+        [
+         55.0,
+         71.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         20.5,
+         71.0
+        ],
+        [
+         55.0,
+         71.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3854,
+       "loop": false,
+       "to": "ETS ka aakhri protein",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aur H⁺ isi beech wali jagah mein jama hote hain.",
+     "voice": "और एच प्लस इसी बीच वाली जगह में जमा होते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 70,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         55.0,
+         40.0
+        ],
+        [
+         55.0,
+         71.0
+        ],
+        [
+         38.0,
+         79.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         69.5
+        ],
+        [
+         59.2,
+         79.2
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         55.0,
+         69.5
+        ],
+        [
+         43.2,
+         67.2
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         57.0,
+         69.5
+        ],
+        [
+         43.2,
+         79.2
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         71.0
+        ],
+        [
+         69.2,
+         75.2
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "beech"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "title": "Thylakoid aur mitochondria, saath-saath",
+   "key": "Toh dekho, chloroplast mein H⁺ thaili ke bilkul andar jama hote hain, aur mitochondria mein do membranes ke beech.",
+   "covers": [],
+   "place": "Thylakoid aur mitochondria, saath-saath",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration in two halves side by side, drawn at the same scale on one calm pale ivory background, with an empty plain gap down the middle (x 47 to 53). Both halves seen from a three-quarter oblique angle slightly above, so the cut faces and the insides show. LEFT HALF (x 3 to 46): one thylakoid, a flattened closed sac lying across, cut open lengthwise: its skin is a deep teal lipid bilayer with visible lipid heads and tails, rounded sealed ends at x 5 and x 45; its top membrane runs across at y 40 to 46 and its bottom membrane at y 66 to 72; the enclosed space inside it (y 46 to 66) is warm golden and open; ivory stroma all around it outside. In the middle of its top membrane at x 25, one chloroplast ATP synthase drawn enlarged so it is clearly visible: an amber CF0 ring set in the membrane (y 40 to 47), a copper central stalk rising from it, and a violet six-lobed CF1 head up in the ivory stroma outside the sac (head x 19 to 31, y 22 to 34), round in outline as seen a little from above. RIGHT HALF (x 54 to 97): one mitochondrion cut open lengthwise, lying across (x 55 to 96, y 14 to 78): a smooth light-brown outer membrane; just inside it a thin pale-golden intermembrane space, drawn a little wider than in life so it is clearly seen (about 5 % of the picture's height); then a deep-brown inner membrane folded into cristae that reach into a soft pinkish-beige, finely granular matrix. On the straight lower stretch of the inner membrane (y 62 to 67) at x 76, one mitochondrial ATP synthase drawn enlarged, the same machine as on the left: an amber ring in the inner membrane, a copper stalk and a violet six-lobed head pointing up into the matrix (head x 70 to 82, y 48 to 58), round in outline; below it the pale-golden intermembrane space (y 67 to 72) and then the outer membrane (y 72 to 76). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. Nothing in front of the two ATP synthases. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and molecule later, paint nothing there): Thylakoid membrane on the sac's top membrane at x 10 y 44; lumen inside the sac at x 37 y 60; H⁺ ki bheed in the lumen at x 13 y 58; H⁺ in the lumen just under the ATP synthase at x 25 y 54; membrane ke aar-paar at the amber ring at x 25 y 43; ATP synthase on the violet head at x 25 y 28; ADP in open stroma at x 11 y 24; Pᵢ in open stroma at x 39 y 24; ATP in open stroma above the head at x 25 y 10; Mitochondria in the upper matrix at x 86 y 30; Andar wali membrane on a crista at x 62 y 40; Intermembrane space in the lower pale-golden band at x 87 y 70. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh dekho, chloroplast mein H⁺ thaili ke bilkul andar jama hote hain, aur mitochondria mein do membranes ke beech.",
+     "voice": "तो देखो, क्लोरोप्लास्ट में एच प्लस थैली के बिल्कुल अंदर जमा होते हैं, और माइटोकॉन्ड्रिया में दो मेम्ब्रेन्स के बीच।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 55,
+      "y": 68,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         35.8,
+         71.8
+        ],
+        [
+         32.6,
+         62.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         12.3,
+         63.8
+        ],
+        [
+         19.6,
+         65.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         30.2,
+         52.2
+        ],
+        [
+         42.0,
+         63.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.7,
+         60.2
+        ],
+        [
+         27.8,
+         68.2
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         87.8,
+         81.0
+        ],
+        [
+         86.2,
+         72.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         64.3,
+         74.8
+        ],
+        [
+         74.2,
+         76.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         82.2,
+         63.2
+        ],
+        [
+         80.2,
+         74.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         90.0,
+         71.2
+        ],
+        [
+         92.2,
+         70.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "exam14",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Toh",
+       "icon": "star",
+       "size": 5
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "split": {
+    "left": "Chloroplast",
+    "right": "Mitochondria"
+   },
+   "table": [
+    {
+     "left": "lumen",
+     "right": "intermembrane space"
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "title": "Mitochondria (cutaway)",
+   "key": "Mitochondria ki yeh poori baat aap aage respiration ke chapter mein padhoge.",
+   "covers": [],
+   "place": "Mitochondria (cutaway)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway illustration of one mitochondrion, cut open lengthwise and lying across the left three-quarters of the picture (x 4 to 74, y 12 to 78), seen from a three-quarter angle slightly above so the cut face and the inside show; the right part of the picture (x 78 to 97) is open plain pale background. A smooth light-brown outer membrane all round; just inside it a thin pale-golden intermembrane space, drawn a little wider than in life so it is clearly seen (about 4 % of the picture's height); inside that a deep-brown inner membrane folded into several cristae that reach up into a soft pinkish-beige, finely granular matrix. Along the top the layers run: outer membrane y 12 to 15, intermembrane space y 15 to 19, inner membrane y 19 to 22. Along the straight lower stretch at the front the inner membrane runs at y 61 to 67, and in it, from x 16 to x 60, a row of four respiratory-chain protein complexes drawn enlarged so they are clearly visible, each spanning the inner membrane in its true structural shape, in ochre and yellow-brown tones, evenly spaced at x 20, 32, 44 and 56; the matrix open above them, the pale-golden intermembrane space open below them (y 67 to 72) and the outer membrane under that (y 72 to 76). Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and particle later, paint nothing there): Mitochondria in the matrix at x 40 y 38; matrix at x 54 y 42; Bahari membrane on the outer membrane at the top at x 22 y 13; bahar wali on the outer membrane at the bottom at x 66 y 75; Andar wali membrane on a crista at x 28 y 32; andar wali on the inner membrane at the lower right at x 66 y 64; membrane on the membranes at the rounded left end at x 7 y 46; intermembrane space in the lower pale-golden band at x 48 y 70; ETS on the row of proteins at x 38 y 64; ETS ka pehla protein at x 20 y 64; ETS ka aakhri protein at x 56 y 64; Electron on the matrix side of the first protein at x 26 y 56; H⁺ in the matrix above the row at x 38 y 53; Chapter 12 in the open background on the right at x 88 y 44. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S5",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Mitochondria ki yeh poori baat aap aage respiration ke chapter mein padhoge.",
+     "voice": "माइटोकॉन्ड्रिया की यह पूरी बात आप आगे रेस्पिरेशन के चैप्टर में पढ़ोगे।",
+     "pins": [
+      {
+       "label": "Mitochondria",
+       "x": 38.0,
+       "y": 40.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 38,
+      "y": 46,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         20.5,
+         71.0
+        ],
+        [
+         32.0,
+         71.0
+        ],
+        [
+         44.0,
+         71.0
+        ],
+        [
+         55.0,
+         71.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area15",
+       "kind": "area",
+       "points": [
+        [
+         12.2,
+         64.4
+        ],
+        [
+         16.7,
+         68.3
+        ],
+        [
+         21.7,
+         59.4
+        ],
+        [
+         24.2,
+         68.9
+        ],
+        [
+         27.3,
+         69.2
+        ],
+        [
+         31.6,
+         61.1
+        ],
+        [
+         39.1,
+         69.7
+        ],
+        [
+         41.1,
+         63.1
+        ],
+        [
+         44.7,
+         65.3
+        ],
+        [
+         46.1,
+         62.2
+        ],
+        [
+         49.5,
+         69.4
+        ],
+        [
+         55.6,
+         59.4
+        ],
+        [
+         57.3,
+         66.7
+        ],
+        [
+         60.6,
+         68.6
+        ],
+        [
+         54.5,
+         50.0
+        ],
+        [
+         56.9,
+         45.6
+        ],
+        [
+         63.4,
+         56.9
+        ],
+        [
+         63.3,
+         63.9
+        ],
+        [
+         65.5,
+         61.7
+        ],
+        [
+         64.2,
+         52.5
+        ],
+        [
+         67.0,
+         46.1
+        ],
+        [
+         71.4,
+         60.3
+        ],
+        [
+         68.1,
+         42.2
+        ],
+        [
+         75.6,
+         33.1
+        ],
+        [
+         66.4,
+         30.6
+        ],
+        [
+         65.6,
+         41.4
+        ],
+        [
+         58.6,
+         46.9
+        ],
+        [
+         57.5,
+         42.2
+        ],
+        [
+         61.9,
+         24.4
+        ],
+        [
+         58.6,
+         36.1
+        ],
+        [
+         55.6,
+         30.6
+        ],
+        [
+         52.8,
+         31.9
+        ],
+        [
+         51.7,
+         37.5
+        ],
+        [
+         48.4,
+         38.1
+        ],
+        [
+         41.9,
+         49.7
+        ],
+        [
+         40.6,
+         43.3
+        ],
+        [
+         50.3,
+         24.7
+        ],
+        [
+         45.5,
+         30.3
+        ],
+        [
+         36.6,
+         29.2
+        ],
+        [
+         26.4,
+         44.2
+        ],
+        [
+         25.2,
+         38.9
+        ],
+        [
+         29.1,
+         28.6
+        ],
+        [
+         25.6,
+         25.3
+        ],
+        [
+         23.1,
+         28.6
+        ],
+        [
+         19.4,
+         21.1
+        ],
+        [
+         22.5,
+         28.9
+        ],
+        [
+         19.1,
+         38.6
+        ],
+        [
+         22.2,
+         36.1
+        ],
+        [
+         19.8,
+         46.1
+        ],
+        [
+         21.7,
+         48.6
+        ],
+        [
+         19.4,
+         56.1
+        ],
+        [
+         16.2,
+         50.8
+        ],
+        [
+         14.2,
+         52.8
+        ],
+        [
+         14.4,
+         62.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Mitochondria"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "shrink": {
+      "x": 90.0,
+      "y": 70.0,
+      "scale": 0.42
+     },
+     "hush": true
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "title": "Thylakoid (Figure 11.7)",
+   "key": "Abhi hamare saamne sawaal yeh hai ki chloroplast mein yeh H⁺ lumen mein pahunchte kaise hain.",
+   "covers": [],
+   "place": "Thylakoid (Figure 11.7)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one thylakoid, a flattened closed sac lying across the whole picture, cut open lengthwise and seen from the front and a little above (a three-quarter oblique view), so its top surface, its cut edge and its inside are all visible. Its skin is a deep teal lipid bilayer with visible lipid heads and tails: the top membrane runs left to right at y 30 to 42, the bottom membrane at y 62 to 70, joined by rounded sealed ends at x 3 and x 97. Inside, the enclosed lumen (y 42 to 62) is warm golden and open; outside, the ivory stroma fills the top of the picture (y 0 to 30) and the band under the sac. Proteins in the top membrane from left to right, each in its true structural shape and its own colour, every one fully visible and sharp: forest-green Photosystem II at x 14, a large complex spanning the membrane, with a faint pair of chlorophyll molecules at its core (x 15 y 36) and its water-splitting side, a small dark-purple manganese cluster, opening down into the lumen at x 14 y 46; a small amber plastoquinone at x 28 inside the membrane (y 37); copper cytochrome b6f at x 38 spanning the membrane; a small cyan plastocyanin on the lumen face at x 47 (y 46); blue-green Photosystem I at x 58 spanning the membrane; a small rust ferredoxin on the stroma face at x 67 (y 27); a violet FNR on the stroma face at x 77 (y 26). In the bottom membrane at x 72, one ATP synthase: an amber CF0 ring in the membrane, a copper stalk and a violet six-lobed CF1 head below the sac in the stroma (y 70 to 80). A large clear open stroma above all the proteins (x 3 to 97, y 2 to 22); clear lumen inside the sac. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions, no light rays, no glow. Keep these places open, apart and fully in view (BIE adds every word, ray and particle later, paint nothing there): Roshni in open stroma above Photosystem II at x 6 y 8; PS II on the upper left of Photosystem II at x 9 y 30; reaction centre at the chlorophyll pair at x 15 y 36; Electron in the stroma just above Photosystem II at x 20 y 22; paani in the lumen under the water-splitting side at x 12 y 54; andar in the lumen at x 22 y 56; lumen (andar) in the lumen at x 34 y 55; Lumen in the middle of the lumen at x 50 y 54; H⁺ in open stroma above the plastoquinone at x 28 y 16; hydrogen atom on the plastoquinone at x 25 y 34; PQ at x 29 y 39; Cytochrome b6f at x 38 y 34; PC at x 47 y 46; PS I at x 58 y 34; Fd at x 67 y 26; FNR at x 77 y 25; NADP⁺ in open stroma right of FNR at x 85 y 16; NADPH in open stroma at x 91 y 8; Stroma in open stroma at x 46 y 12; stroma (bahar, upar) in open stroma at x 60 y 14; upar in open stroma at x 34 y 7. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Abhi hamare saamne sawaal yeh hai ki chloroplast mein yeh H⁺ lumen mein pahunchte kaise hain.",
+     "voice": "अभी हमारे सामने सवाल यह है कि क्लोरोप्लास्ट में ये एच प्लस ल्यूमेन में पहुँचते कैसे हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         16.5,
+         43.0
+        ],
+        [
+         37.0,
+         42.0
+        ],
+        [
+         45.5,
+         51.0
+        ],
+        [
+         58.0,
+         42.0
+        ],
+        [
+         66.0,
+         31.0
+        ],
+        [
+         76.0,
+         30.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         26.0,
+         29.0
+        ],
+        [
+         28.0,
+         22.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3938,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         49.1,
+         57.5
+        ],
+        [
+         59.8,
+         59.0
+        ],
+        [
+         38.4,
+         57.5
+        ],
+        [
+         53.7,
+         62.1
+        ],
+        [
+         49.1,
+         57.5
+        ]
+       ],
+       "count": 8,
+       "ms": 6000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "crowd": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak16",
+       "kind": "ring",
+       "points": [
+        [
+         28.0,
+         22.0
+        ],
+        [
+         32.0,
+         22.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kaise"
+      },
+      {
+       "id": "raah16",
+       "kind": "arrow",
+       "points": [
+        [
+         46.0,
+         14.0
+        ],
+        [
+         52.0,
+         58.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "kaise",
+       "hand": true
+      },
+      {
+       "id": "raah16q",
+       "kind": "text",
+       "points": [
+        [
+         52.0,
+         29.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "kaise"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [
+       "Chloroplast mein H⁺ lumen mein pahunchte kaise hain?"
+      ],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "kaise"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "H⁺ lumen mein kaise jama hote hain, yeh jaanne ke liye hamein electron ka safar ek baar phir dekhna padega.",
+     "voice": "एच प्लस ल्यूमेन में कैसे जमा होते हैं, यह जानने के लिए हमें इलेक्ट्रॉन का सफ़र एक बार फिर देखना पड़ेगा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 41,
+      "y": 38,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         12.0,
+         35.0
+        ],
+        [
+         28.5,
+         43.0
+        ],
+        [
+         37.0,
+         42.0
+        ],
+        [
+         45.5,
+         51.0
+        ],
+        [
+         66.0,
+         31.0
+        ],
+        [
+         76.0,
+         30.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6064,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak16",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "raah16",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "raah16q",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Roshni padte hi reaction centre ka electron energy lekar uchhalta hai.",
+     "voice": "रोशनी पड़ते ही रिएक्शन सेंटर का इलेक्ट्रॉन एनर्जी लेकर उछलता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 28,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "light",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.5,
+         2.0
+        ],
+        [
+         16.5,
+         40.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1400,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         16.5,
+         43.0
+        ],
+        [
+         17.0,
+         20.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3854,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak18",
+       "kind": "sparkle",
+       "points": [
+        [
+         19.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "uchhalta"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "uchhalta"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Is jaagne ko activation of electrons kehte hain.",
+     "voice": "इस जागने को ऐक्टिवेशन ऑफ़ इलेक्ट्रॉन्स कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 40,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         17.0,
+         43.0
+        ],
+        [
+         19.0,
+         36.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2416,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak19",
+       "kind": "ring",
+       "points": [
+        [
+         19.0,
+         36.0
+        ],
+        [
+         23.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "activation"
+      },
+      {
+       "id": "likh19-activation",
+       "kind": "text",
+       "points": [
+        [
+         19.0,
+         23.0
+        ]
+       ],
+       "text": "ACTIVATION OF ELECTRONS",
+       "style": "gold",
+       "on": "activation"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak18",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Activation yaani jagaana, kaam ke liye taiyaar karna.",
+     "voice": "ऐक्टिवेशन यानी जगाना, काम के लिए तैयार करना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 36,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak20",
+       "kind": "ring",
+       "points": [
+        [
+         19.0,
+         36.0
+        ],
+        [
+         23.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "jagaana"
+      },
+      {
+       "id": "likh20-jagaana",
+       "kind": "text",
+       "points": [
+        [
+         19.0,
+         32.0
+        ]
+       ],
+       "text": "JAGAANA",
+       "style": "gold",
+       "on": "jagaana"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak19",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "likh19-activation",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "jagaana"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Phir electron carriers ki kadi se aage badhta hai, aur isi ko electron ka transport kehte hain.",
+     "voice": "फिर इलेक्ट्रॉन कैरियर्स की कड़ी से आगे बढ़ता है, और इसी को इलेक्ट्रॉन का ट्रांसपोर्ट कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 35,
+      "y": 43,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "TRANSPORT",
+       "points": [
+        [
+         19.0,
+         36.0
+        ],
+        [
+         28.5,
+         43.0
+        ],
+        [
+         37.0,
+         42.0
+        ],
+        [
+         45.5,
+         51.0
+        ],
+        [
+         58.0,
+         42.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8,
+       "ride": true,
+       "from_kept": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak20",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "likh20-jagaana",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Dekho, is safar mein teen jagah aisi hain, jahan lumen aur stroma ke H⁺ badalte hain.",
+     "voice": "देखो, इस सफ़र में तीन जगह ऐसी हैं, जहाँ ल्यूमेन और स्ट्रोमा के एच प्लस बदलते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 36,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "jagah22-1",
+       "kind": "ring",
+       "points": [
+        [
+         12.0,
+         35.0
+        ],
+        [
+         16.5,
+         35.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "teen",
+       "hand": true
+      },
+      {
+       "id": "jagah22-1n",
+       "kind": "text",
+       "points": [
+        [
+         17.5,
+         29.5
+        ]
+       ],
+       "text": "1",
+       "style": "gold",
+       "on": "teen"
+      },
+      {
+       "id": "jagah22-2",
+       "kind": "ring",
+       "points": [
+        [
+         28.5,
+         43.0
+        ],
+        [
+         33.0,
+         43.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "teen",
+       "hand": true
+      },
+      {
+       "id": "jagah22-2n",
+       "kind": "text",
+       "points": [
+        [
+         34.0,
+         26.5
+        ]
+       ],
+       "text": "2",
+       "style": "gold",
+       "on": "teen"
+      },
+      {
+       "id": "jagah22-3",
+       "kind": "ring",
+       "points": [
+        [
+         76.0,
+         30.0
+        ],
+        [
+         80.5,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "teen",
+       "hand": true
+      },
+      {
+       "id": "jagah22-3n",
+       "kind": "text",
+       "points": [
+        [
+         81.5,
+         24.5
+        ]
+       ],
+       "text": "3",
+       "style": "gold",
+       "on": "teen"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Pehli jagah: paani ka tootna, jo thaili ke andar hota hai.",
+     "voice": "पहली जगह: पानी का टूटना, जो थैली के अंदर होता है।",
+     "pins": [
+      {
+       "label": "andar",
+       "x": 25.0,
+       "y": 58.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 61,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          15.0,
+          61.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        20.0,
+        60.6
+       ],
+       "outputs": [
+        {
+         "what": "H",
+         "to": [
+          10.8,
+          63.6
+         ]
+        },
+        {
+         "what": "H",
+         "to": [
+          27.6,
+          54.4
+         ]
+        },
+        {
+         "what": "O",
+         "to": [
+          20.0,
+          60.6
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3000,
+       "loop": false,
+       "leave": 1.5,
+       "size": 2.4
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "num23-1",
+       "kind": "sparkle",
+       "points": [
+        [
+         12.0,
+         34.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "paani"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "paani"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Doosri jagah: ek khaas carrier, jo stroma se H⁺ utha kar andar chhod aata hai.",
+     "voice": "दूसरी जगह: एक ख़ास कैरियर, जो स्ट्रोमा से एच प्लस उठा कर अंदर छोड़ आता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 28,
+      "y": 43,
+      "scale": 1.55
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         46.0,
+         14.0
+        ],
+        [
+         28.5,
+         43.0
+        ],
+        [
+         52.0,
+         58.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "num24-2",
+       "kind": "sparkle",
+       "points": [
+        [
+         28.5,
+         42.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "utha"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "num23-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Teesri jagah: NADPH ka banna, jisme stroma ke H⁺ kharch hote hain.",
+     "voice": "तीसरी जगह: एनएडीपीएच का बनना, जिसमें स्ट्रोमा के एच प्लस ख़र्च होते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 75,
+      "y": 25,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "NADP+",
+         "from": [
+          84.0,
+          22.0
+         ],
+         "came": "stroma se",
+         "road": []
+        }
+       ],
+       "at": [
+        88.0,
+        13.0
+       ],
+       "outputs": [
+        {
+         "what": "NADPH",
+         "to": [
+          88.0,
+          13.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "num25-3",
+       "kind": "sparkle",
+       "points": [
+        [
+         76.0,
+         29.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "NADPH"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "num24-2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Hamari kahani ke figure mein yeh teeno jagah dikhengi; chalo, ek-ek karke dekhte hain.",
+     "voice": "हमारी कहानी के फ़िगर में ये तीनों जगह दिखेंगी; चलो, एक-एक करके देखते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 36,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "num26-1",
+       "kind": "sparkle",
+       "points": [
+        [
+         12.0,
+         34.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "figure"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "num25-3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "title": "PS II ka paani wala hissa",
+   "key": "Pehli jagah se shuru karte hain: paani ka tootna.",
+   "covers": [],
+   "place": "PS II ka paani wala hissa",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of Photosystem II set in a thylakoid membrane, seen from the side and a little from below so its lumen face is in view. The deep teal lipid bilayer with visible lipid heads and tails runs across the picture at y 28 to 46; the forest-green protein complex spans it in the middle (x 24 to 76), its upper face just reaching into the ivory stroma, which fills the top of the picture (y 0 to 26), open and clear. On its lower, lumen face, at x 46 y 52, the water-splitting site is open towards the lumen: a small cluster of four dark-purple manganese spheres and one grey calcium sphere held in the green protein, large and clearly visible. Below, a large open warm-golden lumen (y 50 to 100), left clear. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and molecule later, paint nothing there): stroma at x 50 y 10; kam wali taraf in the stroma at x 16 y 12; kam in the stroma at x 84 y 12; Thylakoid membrane on the bilayer left of the protein at x 12 y 37; PS II on the protein at x 62 y 36; PS II ka lumen wala hissa at the water-splitting site at x 46 y 52; Paani in the lumen just below the site at x 40 y 62; lumen ke andar paani at x 24 y 64; hydrogen atom at x 52 y 64; O₂ at x 64 y 62; H⁺ at x 46 y 72; Lumen at x 72 y 74; zyada wali taraf at x 16 y 76; zyada at x 86 y 68. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Pehli jagah se shuru karte hain: paani ka tootna.",
+     "voice": "पहली जगह से शुरू करते हैं: पानी का टूटना।",
+     "pins": [
+      {
+       "label": "Paani",
+       "x": 30.2,
+       "y": 59.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 53,
+      "y": 50,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring27",
+       "kind": "ring",
+       "points": [
+        [
+         42.0,
+         65.0
+        ],
+        [
+         48.5,
+         65.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "paani",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "paani"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Yaad karo, paani PS II ke paas toot-ta hai.",
+     "voice": "याद करो, पानी पीएस टू के पास टूटता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 60,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          42.0,
+          65.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        56.0
+       ],
+       "outputs": [
+        {
+         "what": "H",
+         "to": [
+          54.0,
+          67.0
+         ]
+        },
+        {
+         "what": "H",
+         "to": [
+          38.0,
+          67.0
+         ]
+        },
+        {
+         "what": "O",
+         "to": [
+          46.0,
+          68.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3000,
+       "loop": false,
+       "leave": 0.5,
+       "size": 2.4
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "ring27",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "toot-ta"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Aur paani todne wala hissa membrane ki inner side par, lumen ki taraf khula hai.",
+     "voice": "और पानी तोड़ने वाला हिस्सा मेम्ब्रेन की इनर साइड पर, ल्यूमेन की तरफ़ खुला है।",
+     "pins": [
+      {
+       "label": "Lumen",
+       "x": 85.8,
+       "y": 70.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Thylakoid membrane",
+       "x": 10.0,
+       "y": 30.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 49,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer29",
+       "kind": "arrow",
+       "points": [
+        [
+         64.0,
+         34.0
+        ],
+        [
+         64.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "lumen",
+       "hand": true
+      },
+      {
+       "id": "teer29",
+       "kind": "text",
+       "points": [
+        [
+         64.0,
+         40.5
+        ]
+       ],
+       "text": "inner side",
+       "style": "gold",
+       "on": "lumen"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Isliye paani ke tootne se bane H⁺ seedhe lumen mein hi chhootte hain.",
+     "voice": "इसलिए पानी के टूटने से बने एच प्लस सीधे ल्यूमेन में ही छूटते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 60,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         48.0,
+         51.0
+        ],
+        [
+         74.0,
+         76.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4345,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 2.0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         46.0,
+         49.5
+        ],
+        [
+         34.0,
+         53.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         48.0,
+         49.5
+        ],
+        [
+         62.0,
+         53.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         49.5
+        ],
+        [
+         42.0,
+         65.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "lumen"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.",
+     "voice": "दो पानी के मॉलिक्यूल टूटते हैं, तो चार एच प्लस एक साथ ल्यूमेन में आ जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         34.0,
+         63.5
+        ],
+        [
+         42.0,
+         65.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         63.5
+        ],
+        [
+         34.0,
+         53.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         44.0,
+         63.5
+        ],
+        [
+         30.0,
+         71.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         65.0
+        ],
+        [
+         54.0,
+         71.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 74.0,
+      "y": 64.0,
+      "groups": [
+       {
+        "n": 4,
+        "label": "H⁺",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺",
+       "do": "count",
+       "on": "chaar",
+       "x": 74.0,
+       "y": 55.0,
+       "parts": [
+        "0",
+        "4"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "chaar"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "H⁺ asal mein ek proton hi hai, isliye use kabhi proton kehte hain, kabhi hydrogen ion.",
+     "voice": "एच प्लस असल में एक प्रोटॉन ही है, इसलिए उसे कभी प्रोटॉन कहते हैं, कभी हाइड्रोजन आयन।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H",
+         "from": [
+          41.0,
+          72.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        73.0
+       ],
+       "outputs": [
+        {
+         "what": "H+",
+         "to": [
+          48.0,
+          75.0
+         ]
+        },
+        {
+         "what": "e-",
+         "to": [
+          54.0,
+          61.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "naam32-0",
+       "kind": "text",
+       "points": [
+        [
+         70.0,
+         63.0
+        ]
+       ],
+       "text": "H⁺",
+       "style": "gold",
+       "on": "H⁺"
+      },
+      {
+       "id": "naam32-1",
+       "kind": "text",
+       "points": [
+        [
+         70.0,
+         68.0
+        ]
+       ],
+       "text": "proton",
+       "style": "gold",
+       "on": "proton"
+      },
+      {
+       "id": "naam32-2",
+       "kind": "text",
+       "points": [
+        [
+         70.0,
+         73.0
+        ]
+       ],
+       "text": "hydrogen ion",
+       "style": "gold",
+       "on": "hydrogen"
+      },
+      {
+       "id": "naam32j",
+       "kind": "arrow",
+       "points": [
+        [
+         60.0,
+         68.0
+        ],
+        [
+         50.2,
+         73.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hydrogen",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Protons or hydrogen ions, dono ka matlab ek hi hai.",
+     "voice": "प्रोटॉन्स ऑर हाइड्रोजन आयन्स, दोनों का मतलब एक ही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 75,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "same33-a",
+       "kind": "text",
+       "points": [
+        [
+         48.0,
+         50.0
+        ]
+       ],
+       "text": "PROTONS",
+       "style": "gold",
+       "on": "Protons"
+      },
+      {
+       "id": "same33-e",
+       "kind": "text",
+       "points": [
+        [
+         48.0,
+         54.5
+        ]
+       ],
+       "text": "=",
+       "style": "gold",
+       "on": "hydrogen"
+      },
+      {
+       "id": "same33-b",
+       "kind": "text",
+       "points": [
+        [
+         48.0,
+         59.0
+        ]
+       ],
+       "text": "HYDROGEN IONS",
+       "style": "gold",
+       "on": "hydrogen"
+      },
+      {
+       "id": "same33j",
+       "kind": "arrow",
+       "points": [
+        [
+         48.0,
+         62.0
+        ],
+        [
+         48.0,
+         72.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hydrogen",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "naam32-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "naam32-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "naam32-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "naam32j",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "title": "Membrane ki tel jaisi parat",
+   "key": "Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale jaate hain?",
+   "covers": [],
+   "place": "Membrane ki tel jaisi parat",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of a short stretch of thylakoid membrane, seen from the side and a little from above so the cut face of its lipid bilayer is in view, filling the width of the picture. The bilayer runs across at y 28 to 60: a row of round deep-teal phospholipid heads along its top surface (y 28 to 34) and another row along its bottom surface (y 54 to 60), and between them a thick layer of long, wavy, pale-yellow fatty tails packed together (y 34 to 54) that looks clearly oily, like a film of oil. Above it the ivory stroma (y 0 to 26), open; below it the warm-golden lumen (y 62 to 100), open and clear. No proteins in this stretch. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and ion later, paint nothing there): Lipid parat in the oily middle at x 50 y 44; Thylakoid membrane on the top row of heads at x 18 y 31; lipid parat tak at the lower edge of the oily layer at x 40 y 55; H⁺ in the lumen at x 40 y 72; lumen at x 70 y 74. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale jaate hain?",
+     "voice": "अब सोचो, क्या ये एच प्लस ल्यूमेन से निकल कर बाहर स्ट्रोमा में चले जाते हैं?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 65,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         78.0
+        ],
+        [
+         27.0,
+         66.0
+        ],
+        [
+         32.0,
+         78.0
+        ],
+        [
+         62.0,
+         78.0
+        ],
+        [
+         67.0,
+         66.0
+        ],
+        [
+         72.0,
+         78.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70.0,
+         78.0
+        ],
+        [
+         40.0,
+         64.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "nikal"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Yeh H⁺ lumen se nikal kar bahar nahi ja paate, kyunki membrane unhe aasaani se aar-paar nahi jaane deti.",
+     "voice": "ये एच प्लस ल्यूमेन से निकल कर बाहर नहीं जा पाते, क्योंकि मेम्ब्रेन उन्हें आसानी से आर-पार नहीं जाने देती।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 58,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70.0,
+         78.0
+        ],
+        [
+         50.0,
+         44.0
+        ],
+        [
+         70.0,
+         78.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5818,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area35",
+       "kind": "area",
+       "points": [
+        [
+         0.0,
+         39.7
+        ],
+        [
+         0.0,
+         57.5
+        ],
+        [
+         2.0,
+         58.3
+        ],
+        [
+         3.6,
+         56.4
+        ],
+        [
+         9.2,
+         58.6
+        ],
+        [
+         10.3,
+         55.8
+        ],
+        [
+         19.1,
+         58.6
+        ],
+        [
+         22.5,
+         55.0
+        ],
+        [
+         23.6,
+         57.8
+        ],
+        [
+         29.4,
+         58.6
+        ],
+        [
+         35.3,
+         56.1
+        ],
+        [
+         49.1,
+         58.6
+        ],
+        [
+         59.1,
+         55.8
+        ],
+        [
+         63.9,
+         58.3
+        ],
+        [
+         99.8,
+         56.9
+        ],
+        [
+         98.6,
+         44.4
+        ],
+        [
+         99.8,
+         35.0
+        ],
+        [
+         91.6,
+         37.8
+        ],
+        [
+         89.2,
+         35.3
+        ],
+        [
+         74.4,
+         37.5
+        ],
+        [
+         56.1,
+         35.3
+        ],
+        [
+         50.9,
+         39.7
+        ],
+        [
+         49.8,
+         36.1
+        ],
+        [
+         20.5,
+         37.2
+        ],
+        [
+         15.5,
+         35.0
+        ],
+        [
+         11.4,
+         40.0
+        ],
+        [
+         10.5,
+         36.1
+        ],
+        [
+         3.0,
+         36.9
+        ],
+        [
+         1.9,
+         34.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nahi"
+      },
+      {
+       "id": "cross35",
+       "kind": "icon",
+       "points": [
+        [
+         48.0,
+         40.6
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "nahi",
+       "icon": "ban",
+       "size": 7
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "nikal"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Membrane ke beech ki parat tel jaisi hai, aur charge wale H⁺ tel ki parat se apne aap nahi guzar paate.",
+     "voice": "मेम्ब्रेन के बीच की परत तेल जैसी है, और चार्ज वाले एच प्लस तेल की परत से अपने आप नहीं गुज़र पाते।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 56,
+      "y": 64,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70.0,
+         78.0
+        ],
+        [
+         50.0,
+         44.0
+        ],
+        [
+         70.0,
+         78.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6310,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak36",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         44.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tel"
+      },
+      {
+       "id": "area36",
+       "kind": "area",
+       "points": [
+        [
+         0.0,
+         39.7
+        ],
+        [
+         0.0,
+         57.5
+        ],
+        [
+         2.0,
+         58.3
+        ],
+        [
+         3.6,
+         56.4
+        ],
+        [
+         9.2,
+         58.6
+        ],
+        [
+         10.3,
+         55.8
+        ],
+        [
+         19.1,
+         58.6
+        ],
+        [
+         22.5,
+         55.0
+        ],
+        [
+         23.6,
+         57.8
+        ],
+        [
+         29.4,
+         58.6
+        ],
+        [
+         35.3,
+         56.1
+        ],
+        [
+         49.1,
+         58.6
+        ],
+        [
+         59.1,
+         55.8
+        ],
+        [
+         63.9,
+         58.3
+        ],
+        [
+         99.8,
+         56.9
+        ],
+        [
+         98.6,
+         44.4
+        ],
+        [
+         99.8,
+         35.0
+        ],
+        [
+         91.6,
+         37.8
+        ],
+        [
+         89.2,
+         35.3
+        ],
+        [
+         74.4,
+         37.5
+        ],
+        [
+         56.1,
+         35.3
+        ],
+        [
+         50.9,
+         39.7
+        ],
+        [
+         49.8,
+         36.1
+        ],
+        [
+         20.5,
+         37.2
+        ],
+        [
+         15.5,
+         35.0
+        ],
+        [
+         11.4,
+         40.0
+        ],
+        [
+         10.5,
+         36.1
+        ],
+        [
+         3.0,
+         36.9
+        ],
+        [
+         1.9,
+         34.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "parat"
+      },
+      {
+       "id": "cross36",
+       "kind": "icon",
+       "points": [
+        [
+         48.0,
+         40.6
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "nahi",
+       "icon": "ban",
+       "size": 7
+      },
+      {
+       "id": "likh36-jaisi",
+       "kind": "text",
+       "points": [
+        [
+         84,
+         30.7
+        ]
+       ],
+       "text": "tel jaisi parat",
+       "style": "ink",
+       "on": "tel"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area35",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "cross35",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "title": "PS II ka paani wala hissa",
+   "key": "Toh dekho, lumen mein H⁺ ki ginti badhti jaati hai, aur yahi dhalaan ki pehli eent hai.",
+   "covers": [],
+   "place": "PS II ka paani wala hissa",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of Photosystem II set in a thylakoid membrane, seen from the side and a little from below so its lumen face is in view. The deep teal lipid bilayer with visible lipid heads and tails runs across the picture at y 28 to 46; the forest-green protein complex spans it in the middle (x 24 to 76), its upper face just reaching into the ivory stroma, which fills the top of the picture (y 0 to 26), open and clear. On its lower, lumen face, at x 46 y 52, the water-splitting site is open towards the lumen: a small cluster of four dark-purple manganese spheres and one grey calcium sphere held in the green protein, large and clearly visible. Below, a large open warm-golden lumen (y 50 to 100), left clear. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and molecule later, paint nothing there): stroma at x 50 y 10; kam wali taraf in the stroma at x 16 y 12; kam in the stroma at x 84 y 12; Thylakoid membrane on the bilayer left of the protein at x 12 y 37; PS II on the protein at x 62 y 36; PS II ka lumen wala hissa at the water-splitting site at x 46 y 52; Paani in the lumen just below the site at x 40 y 62; lumen ke andar paani at x 24 y 64; hydrogen atom at x 52 y 64; O₂ at x 64 y 62; H⁺ at x 46 y 72; Lumen at x 72 y 74; zyada wali taraf at x 16 y 76; zyada at x 86 y 68. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S11",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh dekho, lumen mein H⁺ ki ginti badhti jaati hai, aur yahi dhalaan ki pehli eent hai.",
+     "voice": "तो देखो, ल्यूमेन में एच प्लस की गिनती बढ़ती जाती है, और यही ढलान की पहली ईंट है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         34.0,
+         63.5
+        ],
+        [
+         42.0,
+         65.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         63.5
+        ],
+        [
+         34.0,
+         53.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         44.0,
+         63.5
+        ],
+        [
+         50.0,
+         53.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         65.0
+        ],
+        [
+         30.0,
+         71.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         65.0
+        ],
+        [
+         54.0,
+         71.9
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         44.0,
+         65.0
+        ],
+        [
+         42.0,
+         77.9
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         66.5
+        ],
+        [
+         30.0,
+         61.9
+        ]
+       ],
+       "count": 1,
+       "ms": 2320,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         66.5
+        ],
+        [
+         54.0,
+         61.9
+        ]
+       ],
+       "count": 1,
+       "ms": 2440,
+       "loop": false,
+       "to": "Lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 74.0,
+      "y": 64.0,
+      "groups": [
+       {
+        "n": 4,
+        "label": "H⁺",
+        "colour": "gold"
+       },
+       {
+        "n": 4,
+        "label": "H⁺",
+        "colour": "gold"
+       },
+       {
+        "n": 4,
+        "label": "H⁺",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺",
+       "do": "count",
+       "on": "ginti",
+       "x": 74.0,
+       "y": 55.0,
+       "parts": [
+        "4",
+        "12"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "ginti"
+      }
+     ],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S14",
+   "title": "Baandh",
+   "key": "Baandh ki bhasha mein, deewaar ke peeche paani ka level thoda upar chadh gaya.",
+   "covers": [],
+   "place": "Baandh",
+   "aside": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum model cut in half, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. A tall grey concrete dam wall stands upright in the middle of the picture (from x 44 to x 54), from the ground at y 86 up to its top at y 16; the wall is whole and sound. On the left of the wall a deep-blue reservoir lake, its flat water surface at y 34, well below the top of the wall so it has room to rise, the cut face of the water showing its full depth down to the ground. On the right of the wall a shallow river, its flat surface low at y 78. A wide steel penstock pipe runs through the base of the wall from the lake (inlet at x 38 y 72, with a steel gate valve and its hand wheel on the pipe at x 41 y 66) to a turbine with a clearly visible runner wheel, face-on, in a small open powerhouse on the right (wheel centre at x 63 y 76). Further right, at x 82 y 74, a small electric pump with a small dial meter on the river bank; its thin pipe climbs straight up at x 84 to y 10, runs left above the wall and comes down into the lake at x 36. A thin wire from the powerhouse to a small house at the far right (x 93 y 66) with one light bulb on its porch. The ground in cut section is brown earth. Nothing in front of the two water surfaces. No people. Keep these places open and in view (BIE adds every word later, paint nothing there): Baandh ka paani in the middle of the reservoir at x 22 y 58; Baandh ki deewaar on the wall at x 49 y 44. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Baandh ki bhasha mein, deewaar ke peeche paani ka level thoda upar chadh gaya.",
+     "voice": "बाँध की भाषा में, दीवार के पीछे पानी का लेवल थोड़ा ऊपर चढ़ गया।",
+     "pins": [],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "level",
+       "x0": 2.0,
+       "x1": 31.0,
+       "y0": 55.0,
+       "y1": 63.0,
+       "on": "level"
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 28,
+      "y": 51,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "water",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         28.0,
+         74.0
+        ],
+        [
+         38.0,
+         74.0
+        ],
+        [
+         46.0,
+         74.0
+        ],
+        [
+         52.0,
+         71.0
+        ],
+        [
+         58.0,
+         80.0
+        ],
+        [
+         68.0,
+         83.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "water",
+       "on": "paani"
+      }
+     ],
+     "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S15",
+   "title": "PS II ka paani wala hissa",
+   "key": "Exam ki ek baareek baat yaad rakho: paani ke yeh H⁺ kahin bahar se laaye nahi gaye.",
+   "covers": [],
+   "place": "PS II ka paani wala hissa",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of Photosystem II set in a thylakoid membrane, seen from the side and a little from below so its lumen face is in view. The deep teal lipid bilayer with visible lipid heads and tails runs across the picture at y 28 to 46; the forest-green protein complex spans it in the middle (x 24 to 76), its upper face just reaching into the ivory stroma, which fills the top of the picture (y 0 to 26), open and clear. On its lower, lumen face, at x 46 y 52, the water-splitting site is open towards the lumen: a small cluster of four dark-purple manganese spheres and one grey calcium sphere held in the green protein, large and clearly visible. Below, a large open warm-golden lumen (y 50 to 100), left clear. Matte natural biological textures, soft, slightly irregular and faintly translucent, as in a university biology textbook illustration; gentle natural light with soft shadows. No loose molecules or ions. Keep these places open, apart and fully in view (BIE adds every word and molecule later, paint nothing there): stroma at x 50 y 10; kam wali taraf in the stroma at x 16 y 12; kam in the stroma at x 84 y 12; Thylakoid membrane on the bilayer left of the protein at x 12 y 37; PS II on the protein at x 62 y 36; PS II ka lumen wala hissa at the water-splitting site at x 46 y 52; Paani in the lumen just below the site at x 40 y 62; lumen ke andar paani at x 24 y 64; hydrogen atom at x 52 y 64; O₂ at x 64 y 62; H⁺ at x 46 y 72; Lumen at x 72 y 74; zyada wali taraf at x 16 y 76; zyada at x 86 y 68. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S11",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Exam ki ek baareek baat yaad rakho: paani ke yeh H⁺ kahin bahar se laaye nahi gaye.",
+     "voice": "एग्ज़ाम की एक बारीक बात याद रखो: पानी के ये एच प्लस कहीं बाहर से लाए नहीं गए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 57,
+      "y": 53,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "nahiraah39",
+       "kind": "arrow",
+       "points": [
+        [
+         50.0,
+         8.0
+        ],
+        [
+         74.0,
+         76.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "laaye"
+      },
+      {
+       "id": "cross39",
+       "kind": "icon",
+       "points": [
+        [
+         62.0,
+         42.0
+        ]
+       ],
+       "style": "red",
+       "on": "nahi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      },
+      {
+       "id": "exam39",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Exam",
+       "icon": "star",
+       "size": 5
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Yeh lumen ke andar hi paida hue.",
+     "voice": "ये ल्यूमेन के अंदर ही पैदा हुए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 64,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          42.0,
+          65.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        45.0,
+        63.0
+       ],
+       "outputs": [
+        {
+         "what": "H",
+         "to": [
+          44.0,
+          62.2
+         ]
+        },
+        {
+         "what": "H",
+         "to": [
+          54.0,
+          60.2
+         ]
+        },
+        {
+         "what": "O",
+         "to": [
+          48.0,
+          72.2
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3000,
+       "loop": false,
+       "leave": 1.5,
+       "size": 2.4
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak40",
+       "kind": "sparkle",
+       "points": [
+        [
+         42.0,
+         65.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "paida"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross39",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "exam39",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "nahiraah39",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "paida"
+      }
+     ],
+     "voices": []
+    }
+   ]
+  }
+ ]
+}
