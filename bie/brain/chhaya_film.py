@@ -392,6 +392,26 @@ def _ray(poly: list, c: list, d: tuple) -> float | None:
 
 
 SKIN_POINTS = 40                  # points along the middle of a skin (``Writer.skin_middle``)
+RAGGED_SHARE, RAGGED_SOLID = 3.0, 0.6   # an area under 3 % of the picture and under 0.6 solid is a fragment: never lit
+
+
+def _solid(poly: list) -> float:
+    """An outline's area against its convex hull's (1 for a disc or a box, low for a ragged piece)."""
+    pts = sorted({(float(p[0]), float(p[1])) for p in poly})
+    if len(pts) < 3:
+        return 0.0
+
+    def half(points):
+        out = []
+        for q in points:
+            while len(out) >= 2 and (out[-1][0] - out[-2][0]) * (q[1] - out[-2][1]) - \
+                    (out[-1][1] - out[-2][1]) * (q[0] - out[-2][0]) <= 0:
+                out.pop()
+            out.append(q)
+        return out
+    hull = half(pts)[:-1] + half(pts[::-1])[:-1]
+    whole = _poly_area([list(q) for q in hull])
+    return _poly_area(poly) / whole if whole > 0 else 0.0
 
 
 THIN_SAID = re.compile(r"\bpatli\s+(jagah|patti|parat|daraar|nali)\b|\bbeech\s+ki\s+patli\b")
@@ -2464,6 +2484,10 @@ class Writer:
                 # stand on its outer side, away from the picture's middle, not in the space it walls (job k13, L9)
                 d = math.hypot(thing[0][0] - 50, thing[0][1] - 45) or 1.0
                 spot = [thing[0][0] + 8 * (thing[0][0] - 50) / d, thing[0][1] + 8 * (thing[0][1] - 45) / d]
+                if not (12 <= spot[1] <= BAND_TOP - 6 and 10 <= spot[0] <= 90):
+                    # no room outside it by the frame's edge (job k14, L9: "bahar wali" went off the top when the camera
+                    # leaned in): just inside it instead
+                    spot = [thing[0][0] - 6 * (thing[0][0] - 50) / d, thing[0][1] - 6 * (thing[0][1] - 45) / d]
             if skin:
                 # "gubbare ki jhilli par label 'thylakoid membrane'": the skin itself lights, and the words stand just
                 # outside it by the named spot (job k7, L5: the words were written on the water below the balloon)
@@ -2497,6 +2521,13 @@ class Writer:
         if any(math.hypot(p["x"] - at[0], p["y"] - at[1]) < studio_film.PIN_GAP for p in s["pins"] if not p["card"]):
             at = [at[0], at[1] + 10]
         poly = self.area_mark(world, t) if str(row.get("kriya") or "") in ("dikhna", "chamakna") else []
+        wall = next((c for c in row.get("cheezein") or [] if self.MEMBRANE.search(str(c)) and norm(t) in norm(c)), "")
+        if poly and wall and self.area_share(world, poly) < RAGGED_SHARE and _solid(poly) < RAGGED_SOLID:
+            # a membrane's short name ("andar wali" for "Andar wali membrane") on a small ragged piece the eyes grew is
+            # not the membrane: its name stands alone (job k14, L9: a jagged gold scrap of one crista lit as the inner
+            # membrane). Its whole line, as Claude's demo v2 drew it, needs the space it walls cut whole: SAM from one
+            # point cuts one fold of the matrix, and that edge runs straight across the matrix (tried on k14, not kept)
+            poly = []
         if poly:
             # a place named on a showing line lights as a whole, and its name stands in it (job k7, L10: the name
             # "Intermembrane space" stood on the matrix while the thin band beside it stayed dark)
@@ -3632,6 +3663,92 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
     return moved
 
 
+def keep_words_off_labels(shot: dict) -> list:
+    """Words written on a line keep off the names and count chips that earlier lines of the shot left standing (job k14,
+    11.6.3b: L32's "H⁺ / proton / hydrogen ion" stood under L31's "●●●● H⁺" chip, and L33's "HYDROGEN IONS" on the pin
+    "Paani"). The line's words that stand together move together, to the nearest place clear of those and of the things
+    on the picture (where moves end, what reacts, what arrows point at); an arrow that starts by them moves with them. A
+    word set on its own thing (``keep``) and a ring's number stay. Returns what moved."""
+    moved, standing, things, written = [], [], [], {}
+
+    def box(x, y, text):
+        half = 0.65 * len(str(text or "")) + 1.5
+        return (x - half, y - 3.2, x + half, y + 3.2)
+
+    def hits(b, among):
+        return any(b[0] < o[2] and o[0] < b[2] and b[1] < o[3] and o[1] < b[3] for o in among)
+
+    for s in shot.get("sentences") or []:
+        texts = [x for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("points")]
+        things += [m["points"][-1] for m in s.get("moves") or [] if m.get("points")]
+        things += [r["at"] for r in s.get("reacts") or [] if r.get("at")]
+        things += [a["points"][-1] for a in s.get("sketch") or [] if a.get("kind") == "arrow" and a.get("points")]
+        marks = [(float(p[0]) - 2.5, float(p[1]) - 2.5, float(p[0]) + 2.5, float(p[1]) + 2.5) for p in things]
+        done = set()
+        for t in texts:
+            if id(t) in done:
+                continue
+            group = [u for u in texts if abs(u["points"][0][0] - t["points"][0][0]) < 4 and id(u) not in done]
+            done.update(id(u) for u in group)
+            if any(u.get("keep") or u.get("_to") or u.get("_skin") or str(u.get("text") or "").strip().isdigit()
+                   for u in group) or all(len(str(u.get("text") or "").strip()) <= 1 for u in group):
+                continue        # set on its own thing, a ring's number or a mark on an arrow ("?"): it stays with it
+            if not any(hits(box(*u["points"][0], u.get("text")), standing + list(written.values())) for u in group):
+                continue
+            tries = sorted(((dx, dy) for dx in (0, -10, 10, -18, 18) for dy in (0, 7, -7, 11, -11, 15, -15, 19, -19)
+                            if dx or dy), key=lambda d: math.hypot(d[0], d[1] * 1.5))
+            for dx, dy in tries:
+                spots = [(u["points"][0][0] + dx, u["points"][0][1] + dy, str(u.get("text") or "")) for u in group]
+                if any(y < 6 or y > BAND_TOP - 4 or x - 0.65 * len(t) - 1.5 < 2 or x + 0.65 * len(t) + 1.5 > 98
+                       for x, y, t in spots):
+                    continue
+                if not any(hits(box(x, y, t), standing + list(written.values()) + marks) for x, y, t in spots):
+                    for a in s.get("sketch") or []:
+                        if a.get("kind") == "arrow" and a.get("points") and any(
+                                abs(a["points"][0][0] - u["points"][0][0]) < 0.65 * len(str(u.get("text") or "")) + 6 and
+                                abs(a["points"][0][1] - u["points"][0][1]) < 6 for u in group):
+                            a["points"][0] = [round(a["points"][0][0] + dx, 1), round(a["points"][0][1] + dy, 1)]
+                    for u, (x, y, _) in zip(group, spots):
+                        moved.append((u.get("id"), list(u["points"][0])))
+                        u["points"] = [[round(x, 1), round(y, 1)]]
+                    break
+        for p in s.get("pins") or []:
+            if not p.get("card"):
+                standing.append(box(float(p["x"]), float(p["y"]), p.get("label")))
+        groups = ((s.get("count") or {}).get("groups") or [])
+        if groups:
+            c = s["count"]
+            beads = sum(int(g.get("n") or 0) for g in groups)
+            half = 1.6 * min(beads, 12) + 0.65 * len(str(groups[-1].get("label") or "")) + 2
+            standing.append((float(c.get("x", 50)) - half, float(c.get("y", 86)) - 3, float(c.get("x", 50)) + half,
+                             float(c.get("y", 86)) + 3))
+        for u in s.get("unsketch") or []:
+            written.pop(u.get("id"), None)          # wiped words free their place
+        for x in s.get("sketch") or []:
+            if x.get("kind") == "text" and x.get("points"):
+                written[x.get("id") or id(x)] = box(*x["points"][0], x.get("text"))
+    return moved
+
+
+def one_size(shot: dict) -> None:
+    """One kind of thing, one size in a shot. A thing on its own is drawn at least big enough to see on a phone (the
+    player's floor); a crowd of its kind was drawn at its own small size beside it. Job k14 (11.6.3b, L16-27): one big
+    H⁺ stood ten lines among eight small ones. Navin, telling demo v2 apart (10 December 2026): "h2o ke molecule chhote
+    hai A mein", a fault of the demo. So where a shot shows one of a kind on its own beside a crowd of it, the crowd
+    takes the same floor (``floor``) and the one that came up big (a shone H⁺, 2.2) comes down to it."""
+    crowds = {m.get("what") for s in shot.get("sentences") or [] for m in s.get("moves") or []
+              if m.get("what") and m.get("crowd")}
+    alone = {m.get("what") for s in shot.get("sentences") or [] for m in s.get("moves") or []
+             if m.get("what") in crowds and not m.get("crowd") and not m.get("loop")}
+    for s in shot.get("sentences") or []:
+        for m in s.get("moves") or []:
+            if m.get("what") in alone:
+                if m.get("crowd"):
+                    m["floor"] = True
+                elif m.get("stay") and float(m.get("size") or 0) > 1:
+                    m["size"] = 0
+
+
 def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,
           states: dict = None) -> tuple:
     """The film form for a chhaya on its maps (and the flip-books placed on its pictures, ``"S7|0": [frames]``), and a
@@ -3641,6 +3758,8 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})
     for shot in shots:
+        one_size(shot)
+        keep_words_off_labels(shot)
         for s in shot.get("sentences") or []:
             for x in s.get("sketch") or []:
                 x.pop("keep", None)

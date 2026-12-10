@@ -179,7 +179,7 @@ AREA_MAX = 0.45                   # over 45 %, or holding three corners: the bac
 # little. With one tolerance for both, the bucket's blue water grew over the grey metal, the handle and the floor's
 # shadow (L4, L6: its light ran out of the bucket to the frame's edges)
 AREA_HUE = 10
-AREAS_V = 4                       # the eyes' area rules a card's areas were made by; an older card's are made again
+AREAS_V = 5                       # the eyes' area rules a card's areas were made by; an older card's are made again
 # the outline of an area (Claude's demo v2 of 11.6.3b, 9 December 2026: the balloon's outline came out jagged, its shine
 # and shade left out of the grow, and a long outline was cut at 80 points): holes filled, bays narrower than AREA_CLOSE of
 # the width closed, a nearly round field drawn as its hull, and the outline simplified, never cut
@@ -192,6 +192,20 @@ AREA_POINTS = 80
 # average within AREA_ELLIPSE of the width, nowhere further than four times that) is drawn as that ellipse
 AREA_ELLIPSE = 0.012
 ELLIPSE_POINTS = 40
+ELLIPSE_OWN = 0.05                # ... and within this share of its own smaller radius on average (3x at most)
+# aankh 3 (job k14, 11.6.3b): in the textured cutaways the grow over one colour finds fragments. The thylakoid's lumen came
+# out as a jagged strip half its height (its H⁺ crowded in a line), "ETS ka pehla protein" grew over all four proteins and
+# the membrane, the mitochondrion's matrix over a few cristae. SAM 2.1 (``picture_parts.Sam2Cutter``, the same tiny model
+# that cuts moving parts, on the CPU, read only from the machine's own copy) cuts the named place from its point. Its cut
+# is taken where the grow found nothing and SAM is sure, or where the grow is ragged and SAM's cut is clearly more whole
+# (solidity: a field's area against its hull's). A flat field (the balloon's inside) keeps the grow; where SAM cannot run
+# (no torch, no model, the CI runners) the eyes are as before.
+SAM_SURE = 0.85                   # SAM's own score to take its cut where the grow found nothing
+SAM_LEAST = 0.6                   # ... and to take it over a ragged grow
+SAM_MIN = 0.001                   # a protein or a carrier is a place too (Fd, PC: 0.3 % of the picture)
+RAGGED = 0.85                     # a grow less solid than this is ragged
+MORE_WHOLE = 0.1                  # SAM's cut must be this much more solid than the ragged grow
+RIM = 0.25                        # a SAM cut covering more of the frame's rim than this is the ground
 
 
 def _point(value) -> list | None:
@@ -222,7 +236,9 @@ def _outline(mask: np.ndarray, w: int):
     hull = cv2.convexHull(c)
     if cv2.contourArea(hull) > 0 and cv2.contourArea(c) / cv2.contourArea(hull) >= AREA_ROUND:
         c = hull
-        oval = _ellipse(c, w)
+        hx, hy = hull[:, 0, 0], hull[:, 0, 1]
+        cut_by_frame = hx.min() <= 1 or hy.min() <= 1 or hx.max() >= m.shape[1] - 2 or hy.max() >= m.shape[0] - 2
+        oval = None if cut_by_frame else _ellipse(c, w)     # a field the frame cuts is not a whole round thing
         if oval is not None:
             return oval
     eps = 0.004 * cv2.arcLength(c, True)
@@ -260,15 +276,75 @@ def _ellipse(hull, w: int):
     off = np.abs(np.sqrt((xr / a) ** 2 + (yr / b) ** 2) - 1) * np.sqrt(a * b)
     if off.mean() > AREA_ELLIPSE * w or off.max() > 4 * AREA_ELLIPSE * w:
         return None
+    # ... and closely for its own size: a short straight band is no ellipse (job k14, PS II's membrane at the frame's
+    # edge was drawn as one running out of the picture); the balloon's inside is within 2 % of its radius on average
+    if off.mean() > ELLIPSE_OWN * min(a, b) or off.max() > 3 * ELLIPSE_OWN * min(a, b):
+        return None
     ring = [[cx + a * np.cos(s) * np.cos(t) - b * np.sin(s) * np.sin(t),
              cy + a * np.cos(s) * np.sin(t) + b * np.sin(s) * np.cos(t)]
             for s in np.linspace(0, 2 * np.pi, ELLIPSE_POINTS, endpoint=False)]
     return np.array([[[round(float(x)), round(float(y))]] for x, y in ring], np.int32)
 
 
-def areas(rgb: np.ndarray, at: dict) -> dict:
-    """Each named place's area in a picture: {name: {"poly": [[x, y], ...], "box": [x0, y0, x1, y1], "share": percent}},
-    in percent of the frame; a place that is not a field of its own colour has none. Empty when OpenCV is missing."""
+_SAM = []
+
+
+def sam_cutter():
+    """BIE's SAM 2.1 cutter on this machine, made once, or None where it cannot run (no torch or transformers, no copy
+    of the model on the machine, or BIE_SAM=0). It never downloads."""
+    import os
+    if os.environ.get("BIE_SAM", "1") == "0":
+        return None
+    if not _SAM:
+        try:
+            from bie.brain import picture_parts
+            _SAM.append(picture_parts.Sam2Cutter(local_only=True))
+        except Exception:
+            _SAM.append(None)
+    return _SAM[0]
+
+
+def solidity(mask: np.ndarray) -> float:
+    """How whole a field is: its biggest piece's area against that piece's hull (1 for a disc, low for a ragged one)."""
+    import cv2
+    found, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not found:
+        return 0.0
+    c = max(found, key=cv2.contourArea)
+    hull = cv2.contourArea(cv2.convexHull(c))
+    return float(cv2.contourArea(c) / hull) if hull > 0 else 0.0
+
+
+def sam_or_grow(grown, cut, score: float):
+    """Which field stands for a named place: the grow over its colour, or SAM's cut from its point (``None`` for either
+    when there is none), and the word for the one taken ("grow", "sam" or "")."""
+    def sound(m, least):
+        if m is None:
+            return False
+        corners = int(m[0, 0]) + int(m[0, -1]) + int(m[-1, 0]) + int(m[-1, -1])
+        return least <= m.mean() <= AREA_MAX and corners < 3
+
+    def ground(m):
+        # SAM cuts the plain ground the picture stands on as cleanly as a place: a cut along much of the frame's rim is
+        # that ground (job k14's mitochondrion: the map's "Bahari membrane" point fell on it), whatever the map named
+        rim = np.concatenate([m[0, :], m[-1, :], m[:, 0], m[:, -1]])
+        return float(rim.mean()) > RIM
+
+    good_grow = sound(grown, AREA_MIN)
+    good_cut = sound(cut, SAM_MIN) and score >= SAM_LEAST and not ground(cut)
+    if good_cut and not good_grow and score >= SAM_SURE:
+        return cut, "sam"
+    if good_cut and good_grow and cut.mean() >= AREA_MIN:     # over a grow, never a speck of it (a lipid head)
+        whole_grow = solidity(grown)
+        if whole_grow < RAGGED and solidity(cut) >= whole_grow + MORE_WHOLE:
+            return cut, "sam"
+    return (grown, "grow") if good_grow else (None, "")
+
+
+def areas(rgb: np.ndarray, at: dict, cutter=None) -> dict:
+    """Each named place's area in a picture: {name: {"poly": [[x, y], ...], "box": [x0, y0, x1, y1], "share": percent,
+    "by": "grow" | "sam"}}, in percent of the frame; a place that is neither a field of its own colour nor a sure cut has
+    none. Empty when OpenCV is missing. ``cutter``: a SAM cutter (``look``, ``mask``); by default BIE's, where it runs."""
     try:
         import cv2
     except ImportError:
@@ -277,6 +353,12 @@ def areas(rgb: np.ndarray, at: dict) -> dict:
     w, h = AREA_WIDTH, max(1, round(h0 * AREA_WIDTH / w0))
     small = cv2.resize(np.ascontiguousarray(rgb), (w, h), interpolation=cv2.INTER_AREA)
     lab = cv2.cvtColor(cv2.GaussianBlur(small, (5, 5), 0), cv2.COLOR_RGB2Lab)
+    sam = cutter if cutter is not None else sam_cutter()
+    if sam is not None:
+        try:
+            sam.look(Image.fromarray(np.ascontiguousarray(rgb)))
+        except Exception:
+            sam = None
     out: dict = {}
     for name, value in (at or {}).items():
         p = _point(value)
@@ -294,14 +376,23 @@ def areas(rgb: np.ndarray, at: dict) -> dict:
             if m.mean() > AREA_MAX or corners >= 3:      # the plain ground the picture stands on
                 break
             best = m
-        if best is None or best.mean() < AREA_MIN:
+        cut, score = None, 0.0
+        if sam is not None:
+            try:
+                full, score = sam.mask([p], [], None)
+                cut = cv2.resize(np.asarray(full, np.uint8), (w, h), interpolation=cv2.INTER_NEAREST) > 0
+            except Exception:
+                cut = None
+        best, by = sam_or_grow(best, cut, score)
+        if best is None:
             continue
         c = _outline(best, w)
         if c is None:
             continue
         poly = [[round(float(q[0][0]) / w * 100, 1), round(float(q[0][1]) / h * 100, 1)] for q in c]
         xs, ys = [q[0] for q in poly], [q[1] for q in poly]
-        out[name] = {"poly": poly, "box": [min(xs), min(ys), max(xs), max(ys)], "share": round(float(best.mean()) * 100, 1)}
+        out[name] = {"poly": poly, "box": [min(xs), min(ys), max(xs), max(ys)], "share": round(float(best.mean()) * 100, 1),
+                     "by": by}
     return out
 
 

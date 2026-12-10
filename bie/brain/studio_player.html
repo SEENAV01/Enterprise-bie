@@ -190,6 +190,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .skarea{fill:rgba(242,199,92,.24);stroke:#ffd75a;stroke-width:.42;stroke-linejoin:round;stroke-dasharray:100;filter:drop-shadow(0 0 .7px #ffd75a);animation:skarea 1.3s ease-out both,skpulse 2.6s ease-in-out 1.3s 2}
 /* a skin (a membrane, a balloon's wall) is a clean white line with a soft glow (Navin's blind A/B of job k12, 10 December
    2026: "gubare ki jhili clear white outline hai A mein") */
+.diving .pin,.diving .flab,.diving .skt,.diving .words,.diving .beads,.diving .bigw{opacity:0!important;transition:opacity .25s}
 .skarea.edge{fill:none;stroke:#fffaf0;stroke-width:.55;filter:drop-shadow(0 0 .5px rgba(255,255,255,.95)) drop-shadow(0 0 1.4px rgba(255,238,180,.7))}
 @keyframes skarea{0%{stroke-dashoffset:100;fill-opacity:0}70%{fill-opacity:.4}100%{stroke-dashoffset:0;fill-opacity:1}}@keyframes skpulse{50%{opacity:.6}}
 .sk.thought{stroke:#8a5a1c;stroke-width:.5;stroke-dasharray:1.1 .8;opacity:.95;filter:drop-shadow(0 0 .25px #fff8e6)}.sk.ink{stroke:#ffffff}.sk.red{stroke:#ff6a55;stroke-width:.55}.sk.gold{stroke:#f2c75c}
@@ -443,7 +444,7 @@ function addStream(m,born,until){const path=spline(m.points||[]);
   actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
 function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
-    const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
+    const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd&&!m.floor)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
   // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
   if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});
@@ -942,14 +943,18 @@ function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remo
   p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);}
 // the old picture that zooms or fades away keeps the frame its clip was showing (a story's last photo frame, not its
 // first: the blend of 2 December 2026 dived out of Mitchell bent over his microscope after he had raised his hand)
+const WRITTEN='.pin,.flab,.skt,.words,.beads,.bigw';     // the words on a picture, not the picture
 function freezeClip(old,ghost){const c=old.querySelector('canvas.clipc'),im=ghost.querySelector(':scope>img');if(!c||!c.width||!im)return;
   try{im.src=c.toDataURL('image/jpeg',.88);ghost.querySelectorAll('img.stepimg').forEach(m=>m.remove());}catch(e){}}
 function show(i,k,viaDive){const s=F.shots[i];if(viaDive!=='in')tallSay({bie:'shot',shot:i,k:k||0,via:viaDive===true});
   if(VIEW_MODE==='close'&&viaDive===true)cam.closeOn=false;
   // going inside: the camera first goes onto the dive point of the picture we are in, then through it (Navin, 24 November
   // 2026: "kisi part ke molecular level par jaane ka effect yaani zoom in jaise patte ke andar karte the")
-  if(viaDive===true&&s.dive&&!reduced&&$('world').childNodes.length){const my=++token;camTo(s.dive.x,s.dive.y,2,750);
+  // the words written on the picture go before the camera leans in, so none is cut by the frame's edge (job k14, L9:
+  // "bahar wali" ran off the top and came back huge on the picture zooming past)
+  if(viaDive===true&&s.dive&&!reduced&&$('world').childNodes.length){const my=++token;$('stage').classList.add('diving');camTo(s.dive.x,s.dive.y,2,750);
     setTimeout(()=>{if(my===token)show(i,k,'in');},780);return;}
+  $('stage').classList.remove('diving');
   const my=++token;si=i;ki=0;
   // the next picture opens inside the dive point while the old picture zooms past and fades (one world, no slide cut);
   // a shot without a dive cross-fades
@@ -958,7 +963,7 @@ function show(i,k,viaDive){const s=F.shots[i];if(viaDive!=='in')tallSay({bie:'sh
     build(i);setPath(s,false);cam.to=null;cam.ox=50;cam.oy=50;cam.s=1;cam.lit=0;cam.fade=s.enter==='from_line'?1:0;
     enterShot(s,ghost,$('world'),my,()=>{});setTimeout(()=>{if(my===token)sentence(k||0);},350);return;}
   if(viaDive&&!reduced&&$('world').childNodes.length){const old=$('world'),ghost=old.cloneNode(true);ghost.removeAttribute('id');ghost.classList.add('ghost');freezeClip(old,ghost);
-    ghost.querySelectorAll('canvas.alive,canvas.deep').forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
+    ghost.querySelectorAll('canvas.alive,canvas.deep,'+WRITTEN).forEach(c=>c.remove());ghost.querySelectorAll('img.base').forEach(m=>m.style.opacity=1);ghost.querySelectorAll('img').forEach(m=>m.style.visibility='');   // a canvas copies blank
     $('stage').insertBefore(ghost,old);const g0={ox:cam.ox,oy:cam.oy,s:cam.s},d=s.dive||{x:50,y:50},deep=!!s.dive,ms=deep?1600:900;
     build(i);setPath(s,deep);cam.to=null;cam.ox=d.x;cam.oy=d.y;cam.s=deep?.3:1;cam.fade=0;if(deep)camTo(50,50,1,ms*.78);const t0=performance.now(),w=$('world');
     // the new picture opens as a soft round lens inside the point; the old picture keeps filling the frame around it. The lens
@@ -1028,7 +1033,10 @@ function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=tok
   if(!t.audio){later(t.dur*1000);return;}
   BIEVoice.play(t.audio,{done:()=>later(t.after!=null?t.after*1000:450),fail:()=>later(t.dur*1000)});
   const s=F.shots[si],n=s.sentences[ki+1]||((F.shots[si+1]||{}).sentences||[])[0];if(n)BIEVoice.prefetch(n.audio);}
-function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}stop();}
+// the last picture holds a moment after the last word, so what that line set going finishes on screen (job k14: the MP4 ended
+// 1.8 s into L40, with the water molecule still splitting)
+const END_HOLD=2000;
+function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}const my=token;clearTimeout(timer);timer=setTimeout(()=>{if(my===token&&playing)stop();},reduced?0:END_HOLD);}
 BIEVoice.onState=v=>{$('vnote').hidden=v!=='blocked';};
 // full screen and a phone held sideways: the controls fade 2.5 s after the last touch while the film plays
 let calmT=null;
@@ -1147,6 +1155,12 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=
     skPath(`M${(cx-r).toFixed(2)} ${cy.toFixed(2)} a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2*r).toFixed(2)} 0 a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(-2*r).toFixed(2)} 0`,st,g,hand);}
   else if(it.kind==='line')skPath(L(P),st,g,hand);
   else if(it.kind==='steps'){let d='M'+P[0][0]+' '+P[0][1];for(let i=1;i<P.length;i++)d+=' H'+P[i][0]+' V'+P[i][1];skPath(d,st,g,hand);}
+  // an arrow through three points bends smoothly through the middle one (job k14, L8: the two exam-swap arrows met as a
+  // red rhombus of straight strokes, their heads lost in the corner where they met)
+  else if(it.kind==='arrow'&&P.length===3){const C=[2*P[1][0]-(P[0][0]+P[2][0])/2,2*P[1][1]-(P[0][1]+P[2][1])/2];
+    skPath(`M${P[0][0].toFixed(2)} ${P[0][1].toFixed(2)} Q${C[0].toFixed(2)} ${C[1].toFixed(2)} ${P[2][0].toFixed(2)} ${P[2][1].toFixed(2)}`,st,g,hand);
+    const a=Math.atan2(P[2][1]-C[1],P[2][0]-C[0]),r=1.8,e=P[2];
+    skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);}
   else if(it.kind==='arrow'||it.kind==='measure'){skPath(L(P),st,g,hand);const head=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0]),r=1.5;
       skPath(`M${e[0]+Math.cos(a+2.6)*r} ${e[1]+Math.sin(a+2.6)*r} L${e[0]} ${e[1]} L${e[0]+Math.cos(a-2.6)*r} ${e[1]+Math.sin(a-2.6)*r}`,st,g,hand);};
     head(P[P.length-1],P[P.length-2]||P[0]);if(it.kind==='measure'){head(P[0],P[1]);const tk=(e,f)=>{const a=Math.atan2(e[1]-f[1],e[0]-f[0])+Math.PI/2;

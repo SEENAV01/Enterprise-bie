@@ -464,7 +464,8 @@ class TheKThirteenCheck(unittest.TestCase):
         # L9 "chikni bahari membrane par label 'bahar wali'": the map's plain "membrane" stood in the matrix
         word = next(x for x in self.lines[8]["sketch"] if x["kind"] == "text" and x.get("text") == "bahar wali")
         outer = self.d["maps"]["worlds"]["Mitochondria (cutaway)"]["at"]["Bahari membrane"]
-        self.assertLessEqual(word["points"][0][1], outer[1])          # above the outer membrane at the top, not below it
+        # by the outer membrane, not in the matrix (job k14: just inside it, since outside is off the frame's top)
+        self.assertLessEqual(math.hypot(word["points"][0][0] - outer[0], word["points"][0][1] - outer[1]), 9)
 
     def test_the_shrunk_picture_points_at_the_later_chapter(self):
         # L15: the map gave "Chapter 12" a point, so neither the arrow nor the words came
@@ -510,6 +511,60 @@ class TheKThirteenCheck(unittest.TestCase):
         acts = studio_film.act_times([{"part": "atp_sir", "do": "spin"}], {"atp_sir": "ATP synthase ka sir"},
                                      "ATP synthase ka sir ghoomta hai", 4.0)
         self.assertTrue(acts[0]["named"])
+
+
+class TheKFourteenCheck(unittest.TestCase):
+    """Claude's check of job k14 (11.6.3b on k13's pictures with PR #367): one size for one kind of thing in a shot, and
+    words clear of the names and count chips earlier lines left standing. k14's maps are k13's."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k13.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        maps = chhaya_film.clean_part_ids(cls.d["maps"])
+        cls.film, _ = chhaya_film.write(chhaya_film.close_ups(cls.d["chhaya"], maps), maps, cls.d["lines"],
+                                        flips=cls.d["flips"], states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def test_the_shone_h_plus_and_its_crowd_take_one_size(self):
+        # L16-27: one H⁺ at 2.2 stood ten lines among the crowd's small ones; both now stand at the player's floor
+        moves = [m for m in self.lines[15]["moves"] if m["what"] == "H+"]
+        self.assertEqual({float(m.get("size") or 0) for m in moves}, {0.0})
+        self.assertTrue(all(m.get("floor") for m in moves if m.get("crowd")))
+        self.assertTrue(any(m.get("crowd") for m in moves))
+
+    def test_a_membranes_short_name_does_not_light_a_ragged_scrap(self):
+        # L9 "tahon wali par 'andar wali'": the eyes' area of the "andar wali" point was a jagged scrap of one crista
+        self.assertFalse([x for x in self.lines[8]["sketch"] if x["kind"] == "area" and x.get("style") == "gold"])
+        self.assertIn("andar wali", [p["label"] for p in self.lines[8]["pins"]])
+        self.assertLess(chhaya_film._solid(self.d["maps"]["worlds"]["Mitochondria (cutaway)"]["areas"]["andar wali"]["poly"]),
+                        chhaya_film.RAGGED_SOLID)
+        self.assertAlmostEqual(chhaya_film._solid([[0, 0], [10, 0], [10, 10], [0, 10]]), 1.0)
+
+    def test_the_outer_membranes_words_stay_in_the_frame(self):
+        # L9: "bahar wali" went off the top of the frame when the camera leaned in
+        word = next(x for x in self.lines[8]["sketch"] if x["kind"] == "text" and x.get("text") == "bahar wali")
+        self.assertGreaterEqual(word["points"][0][1], 12)
+
+    def test_the_names_of_h_plus_keep_off_the_count_chip(self):
+        # L31 left "●●●● H⁺" at 74, 64; L32's "H⁺ / proton / hydrogen ion" stood under it
+        chip = self.lines[30]["count"]
+        self.assertTrue(chip["groups"])
+        for x in self.lines[31]["sketch"]:
+            if x["kind"] == "text":
+                px, py = x["points"][0]
+                self.assertFalse(abs(px - chip["x"]) < 12 and abs(py - chip["y"]) < 5, x)
+
+    def test_a_word_set_on_its_thing_and_a_rings_number_stay(self):
+        shot = {"sentences": [
+            {"pins": [{"label": "Lumen", "x": 50, "y": 50, "card": False}], "sketch": []},
+            {"sketch": [{"id": "n1", "kind": "text", "text": "1", "points": [[50, 50]]},
+                        {"id": "k1", "kind": "text", "text": "INTER", "points": [[51, 50]], "keep": True},
+                        {"id": "q1", "kind": "text", "text": "?", "points": [[49, 51]]}]}]}
+        self.assertEqual(chhaya_film.keep_words_off_labels(shot), [])
+        shot["sentences"][1]["sketch"] = [{"id": "w1", "kind": "text", "text": "proton", "points": [[50, 50]]}]
+        self.assertEqual([m[0] for m in chhaya_film.keep_words_off_labels(shot)], ["w1"])
 
 
 class TheSkinLine(unittest.TestCase):

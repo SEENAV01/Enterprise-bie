@@ -874,6 +874,33 @@ class NoWordCutByTheFrame(unittest.TestCase):
         self.assertIn("#stage text.skt", audit)
 
 
+class TheEndAndTheDive(unittest.TestCase):
+    """Job k14 (10 December 2026): the MP4 ended 1.8 s into the last line with its water still splitting, and on a dive the
+    words on the picture ran off the frame and came back huge on the picture zooming past."""
+
+    def setUp(self):
+        self.page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+
+    def test_the_last_picture_holds_after_the_last_word(self):
+        body = self.page[self.page.index("function next(){"):self.page.index("function stop(){")]
+        self.assertIn("END_HOLD", body)
+        self.assertNotIn("return;}stop();}", body)
+        self.assertIn("const END_HOLD=2000", self.page)
+
+    def test_an_arrow_through_three_points_bends_smoothly(self):
+        # L8's exam-swap arrows met as a red rhombus of straight strokes
+        body = self.page[self.page.index("else if(it.kind==='arrow'&&P.length===3)"):][:600]
+        self.assertIn("Q${C[0]", body)
+
+    def test_words_go_before_a_dive_and_never_ride_the_zoom(self):
+        self.assertIn("classList.add('diving')", self.page)
+        self.assertIn(".diving .pin", self.page)
+        self.assertIn("canvas.alive,canvas.deep,'+WRITTEN", self.page)
+        written = self.page[self.page.index("const WRITTEN="):].split("\n", 1)[0]
+        for cls in (".pin", ".skt", ".words", ".bigw", ".beads", ".flab"):
+            self.assertIn(cls, written)
+
+
 class RoundOutlines(unittest.TestCase):
     """Job k12 (9 December 2026): the eyes keep a round place in a few points and the player joined them with straight
     lines (the balloon of "balti mein gubbara" ringed by a polygon); Claude's demo v2 drew a round line. Corners stay."""

@@ -333,6 +333,70 @@ class TheOutlineIsClean(unittest.TestCase):
             return
         self.assertLess(len(found["Dibba"]["poly"]), 10)
 
+    @staticmethod
+    def ragged_and_whole():
+        """A lumen-like strip whose grow is ragged (bays cut into its top), and SAM's whole cut of it."""
+        import numpy as np
+        grown = np.zeros((360, 640), bool)
+        grown[180:230, 80:560] = True
+        for x in range(100, 540, 40):                                          # bays where the texture stopped the grow
+            grown[180:215, x:x + 20] = False
+        cut = np.zeros((360, 640), bool)
+        cut[175:235, 75:565] = True
+        return grown, cut
+
+    def test_sam_takes_over_a_ragged_grow_and_leaves_a_whole_one(self):
+        """aankh 3 (job k14): the thylakoid's lumen grew as a jagged strip; SAM's cut of it is whole."""
+        if not has_cv2():
+            return
+        from bie.brain import aankh
+        grown, cut = self.ragged_and_whole()
+        self.assertEqual(aankh.sam_or_grow(grown, cut, 0.9)[1], "sam")
+        self.assertEqual(aankh.sam_or_grow(grown, cut, 0.5)[1], "grow")          # SAM unsure: the grow stays
+        whole = cut.copy()
+        self.assertEqual(aankh.sam_or_grow(whole, cut, 0.99)[1], "grow")         # a whole grow (the balloon) stays
+
+    def test_sam_alone_only_when_sure_and_never_the_ground_or_a_speck(self):
+        if not has_cv2():
+            return
+        import numpy as np
+        from bie.brain import aankh
+        grown, cut = self.ragged_and_whole()
+        self.assertEqual(aankh.sam_or_grow(None, cut, 0.9)[1], "sam")            # the grow found nothing (PS II)
+        self.assertEqual(aankh.sam_or_grow(None, cut, 0.7)[1], "")
+        ground = np.ones((360, 640), bool)
+        ground[60:300, 100:540] = False                                         # everything round the picture's thing
+        self.assertEqual(aankh.sam_or_grow(None, ground, 0.99)[1], "")
+        speck = np.zeros((360, 640), bool)
+        speck[200:208, 300:308] = True
+        self.assertEqual(aankh.sam_or_grow(grown, speck, 0.99)[1], "grow")
+
+    def test_the_areas_say_which_eyes_made_them(self):
+        if not has_cv2():
+            return
+        import numpy as np
+        from bie.brain import aankh
+        grown, cut = self.ragged_and_whole()
+        rgb = np.full((360, 640, 3), 230, np.uint8)
+        rgb[grown] = (200, 150, 40)
+
+        class Cutter:
+            def look(self, image):
+                self.size = image.size
+
+            def mask(self, inside, outside, box):
+                return cut, 0.93
+
+        found = aankh.areas(rgb, {"Lumen": [50, 60]}, cutter=Cutter())
+        self.assertEqual(found["Lumen"]["by"], "sam")
+        self.assertAlmostEqual(found["Lumen"]["share"], round(cut.mean() * 100, 1), delta=0.3)
+        import os
+        os.environ["BIE_SAM"] = "0"
+        try:
+            self.assertEqual(aankh.areas(rgb, {"Lumen": [50, 60]})["Lumen"]["by"], "grow")
+        finally:
+            os.environ.pop("BIE_SAM", None)
+
     def test_a_long_wavy_band_keeps_its_whole_outline(self):
         import numpy as np
         from bie.brain import aankh
