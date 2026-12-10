@@ -20,8 +20,9 @@ understand, k12 better at some moments). The gaps go into code and each fix is p
   of thing, words clear of names and chips, the last picture held (#370); a chain's name over a bracket, a journey's road (#371);
 - job k15 is next.
 Navin's plan for 10-11 December (09:14 and 09:18): the next 18 hours go to 11.6.3b at the demo's level or above, then a
-new blind A/B; then Raasta 1b on a heading the new rules never saw. The courses (2c) feed the eyes and placement work
-inside it. Open: the whole inner membrane outlined on L9, as the demo drew it.
+new blind A/B; then Raasta 1b on a heading the new rules never saw. Beside the film line (Navin, 11:28, ROADMAP "Agreed on
+10 December 2026"): the books' text half of 2d and the courses (2c), in the film line's waits, nothing dropped. Open: the
+whole inner membrane outlined on L9, as the demo drew it.
 
 **Nothing of the books left out (10 December 2026).** Navin (07:29): "kuchh miss mat karna kitabon wale kaam mein". TAIYAARI had
 used only the khakas' film ideas. `docs/vision/khaka/SAB.md` places the rest:
