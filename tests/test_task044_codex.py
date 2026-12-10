@@ -413,5 +413,59 @@ class VmJobs(FakeCodex):
         rep.commit_files.assert_not_called()
 
 
+
+class AssemblyLine(unittest.TestCase):
+    """Navin, 10 December 2026 ("is film mein 38 minute lage ... yeh jyada hai"): a poll runs up to two queued jobs at
+    once, so one film's render overlaps the next film's plan and pictures; each job is still marked done and reported."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = Path(self.tmp.name) / "home"
+        self.env = mock.patch.dict(os.environ, {"BIE_HOME": str(self.home)})
+        self.env.start()
+
+    def tearDown(self):
+        self.env.stop()
+        self.tmp.cleanup()
+
+    def poll(self, names, run_one):
+        with mock.patch.object(codex_vm, "repo") as rep, mock.patch.object(codex_vm, "queued", return_value=names), \
+                mock.patch.object(codex_vm, "run_one", run_one), contextlib.redirect_stdout(io.StringIO()):
+            return codex_vm.poll(python="py", update_main=False), rep
+
+    def test_two_jobs_run_at_once_and_each_is_reported(self):
+        import threading
+        import time as time_
+        now, most, lock = [0], [0], threading.Lock()
+
+        def run_one(rep, name, python=None):
+            with lock:
+                now[0] += 1
+                most[0] = max(most[0], now[0])
+            time_.sleep(0.3)
+            with lock:
+                now[0] -= 1
+            return {"job": Path(name).stem, "status": "ok"}
+        started = time_.time()
+        results, rep = self.poll(["jobs/a.json", "jobs/b.json", "jobs/c.json", "jobs/d.json"], run_one)
+        self.assertEqual(most[0], codex_vm.SLOTS)
+        self.assertLess(time_.time() - started, 4 * 0.3 * 0.75)                 # overlapped, not one after another
+        self.assertEqual([r["job"] for r in results], ["a", "b", "c", "d"])       # in queue order
+        for stem in "abcd":
+            self.assertEqual((self.home / "done" / stem).read_text(), "ok")
+        pushed = sorted(c.args[1] and list(c.args[1])[0] for c in rep.return_value.commit_files.call_args_list)
+        self.assertEqual(pushed, [f"jobs/{s}.result.json" for s in "abcd"])
+
+    def test_a_paused_chapter_job_and_a_film_share_the_poll(self):
+        def run_one(rep, name, python=None):
+            if "chapter" in name:
+                return {"job": Path(name).stem, "status": "paused", "resume_at": 123.0}
+            return {"job": Path(name).stem, "status": "ok"}
+        results, _ = self.poll(["jobs/chapter-1.json", "jobs/film-2.json"], run_one)
+        self.assertEqual([r["status"] for r in results], ["paused", "ok"])
+        self.assertTrue((self.home / "paused" / "chapter-1").exists())
+        self.assertFalse((self.home / "done" / "chapter-1").exists())
+        self.assertEqual((self.home / "done" / "film-2").read_text(), "ok")
+
 if __name__ == "__main__":
     unittest.main()

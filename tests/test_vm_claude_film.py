@@ -3,10 +3,13 @@ directs, BIE draws through Codex, builds and plays; Claude reviews. Offline: Cla
 stand-ins; what is checked is the order of the steps, what Claude may do, what is held back and what is published."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest import mock
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -194,7 +197,8 @@ class Stage(unittest.TestCase):
                         (work / "review.md").write_text("line 1: fine")
                         (work / "YAADEIN_NEW.md").write_text("learned")
                     return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
-                                                                            "usage": {"input_tokens": 10, "output_tokens": 5}}),
+                                                                            "usage": {"input_tokens": 10, "output_tokens": 5},
+                                                                            "total_cost_usd": 0.25}),
                                            stderr="")
                 if cmd[0] == "ffmpeg":                                     # frames and the published MP4
                     from PIL import Image
@@ -238,6 +242,8 @@ class Stage(unittest.TestCase):
                                               measure_pair=lambda a, b: {"jump": 4.0, "face": None})
             self.assertIsNone(summary["error"], summary)
             self.assertEqual(steps, ["plan", "place", "review"])
+            self.assertEqual(summary["notional_usd"], 0.75)                # each step's notional cost, summed
+            self.assertEqual([s["notional_usd"] for s in summary["steps"]], [0.25, 0.25, 0.25])
             self.assertEqual(summary["status"], "ok")
             self.assertEqual(summary["pictures"], {"wanted": 1, "made": 1, "failed": []})
             for name in ("film.json", "pictures.json", "flips.json", "review.md", "YAADEIN_NEW.md", "film.mp4",
@@ -1282,3 +1288,39 @@ class PassedCodeFilms(unittest.TestCase):
             self.assertLessEqual(problems, kept["most_problems"], (path.name, report.get("checks")))
             self.assertGreaterEqual(report["sawaal"]["passed"], kept["exam"]["passed"], (path.name, report["sawaal"]))
             self.assertEqual(report["sawaal"]["failed"], [], path.name)
+
+
+
+class MachineTurns(unittest.TestCase):
+    """The assembly line (Navin, 10 December 2026): on the VM the parts of a film job that work the machine (eyes, build,
+    look, render) wait for the machine; Claude's and Codex's parts never do. Off the VM nothing waits."""
+
+    def test_a_machine_step_waits_for_the_machine_and_counts_the_wait(self):
+        import fcntl
+        import threading
+        with tempfile.TemporaryDirectory() as home, mock.patch.dict(os.environ, {"BIE_HOME": home}):
+            held = Path(home, "machine.lock").open("w")
+            fcntl.flock(held, fcntl.LOCK_EX)                       # another film is rendering
+            threading.Timer(0.8, held.close).start()
+            summary = {}
+            with vm_claude_film.timed(summary, "codex: pictures"):
+                pass                                               # not a machine step: no wait
+            self.assertNotIn("waited for the machine", summary["times"])
+            started = time.time()
+            with vm_claude_film.timed(summary, "render mp4"):
+                with vm_claude_film.timed(summary, "mp4"):         # nested: the same turn, no second lock
+                    pass
+            self.assertGreaterEqual(time.time() - started, 0.7)
+            self.assertIn("waited for the machine", summary["times"])
+            self.assertEqual(vm_claude_film._MACHINE["depth"], 0)
+            free = Path(home, "machine.lock").open("w")
+            fcntl.flock(free, fcntl.LOCK_EX | fcntl.LOCK_NB)        # given back
+            free.close()
+
+    def test_off_the_vm_nothing_waits(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("BIE_HOME", None)
+            summary = {}
+            with vm_claude_film.timed(summary, "build 1"):
+                pass
+            self.assertEqual(list(summary["times"]), ["build 1"])
