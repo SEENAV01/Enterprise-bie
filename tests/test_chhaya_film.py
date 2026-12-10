@@ -2037,3 +2037,73 @@ class TheBTwoVerdict(unittest.TestCase):
                                     flips=self.d["flips"], states=self.d["states"])
         dam = [sh for sh in film["shots"] if sh["place"] == "Baandh"][0]
         self.assertIn(("turbine", "spin"), [(a["part"], a["do"]) for s in dam["sentences"] for a in s["acts"]])
+
+
+class TheBThreeLook(unittest.TestCase):
+    """Claude's look at job b3 (11.6.3d after Navin passed b2, 11 December 2026): the turbine turned with the water but
+    the form's rule E2 called it a naming line; "dhalaan" under the pin's name; the band's title stepped off the electrons'
+    road onto "Low"; CHEMICAL flew out of the frame; the push's "ginti" took its arrow out of the lumen; the band's arrow
+    ran through High and Low. Checked on b3's own chhaya, maps and fixes."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "b3.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        chhaya, _ = chhaya_film.apply_fixes(cls.d["chhaya"], cls.d["fixes"])
+        maps = chhaya_film.clean_part_ids(cls.d["maps"])
+        cls.film, cls.report = chhaya_film.write(chhaya_film.close_ups(chhaya, maps), maps, cls.d["lines"],
+                                                 flips=cls.d["flips"], states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+        cls.thy = maps["worlds"]["Thylakoid (Figure 11.7)"]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def text(self, n, sid):
+        return next(x for x in self.line(n)["sketch"] if x["id"] == sid)
+
+    @staticmethod
+    def box(x):
+        (px, py), half = x["points"][0], 0.65 * len(str(x.get("text") or "")) + 1.5
+        return px - half, py - 3.2, px + half, py + 3.2
+
+    def overlap(self, a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+    def test_the_turbine_turns_with_the_water_and_breaks_no_rule(self):
+        dam = [sh for sh in self.film["shots"] if sh["place"] == "Baandh"]
+        self.assertIn(("turbine", "spin"), [(a["part"], a["do"]) for a in dam[0]["sentences"][0]["acts"]])
+        self.assertEqual([p for p in studio_film.naming_act_problems(self.film) if "turbine" in p], [])
+        still = {"shots": [dict(dam[0], sentences=[dict(dam[0]["sentences"][0], moves=[])])]}
+        self.assertTrue(studio_film.naming_act_problems(still))                 # with no water running, E2 still holds
+
+    def test_the_slope_word_keeps_off_the_pins_name(self):
+        pin = next(p for p in self.line(18)["pins"] if p["label"] == "proton gradient")
+        self.assertFalse(self.overlap(self.box(self.text(18, "dhal18")), chhaya_film.pin_label_box(pin)))
+
+    def test_the_bands_title_never_lands_on_its_end_word(self):
+        title, low = self.text(28, "patti28-m"), self.text(28, "patti28-z")
+        self.assertFalse(self.overlap(self.box(title), self.box(low)))
+        self.assertEqual(self.text(29, "patti29-low")["points"], low["points"])
+
+    def test_a_splitting_word_stands_where_its_parts_stay_in_the_frame(self):
+        split = next(w for w in self.line(31)["words"] if w["do"] == "split")
+        n = len(split["parts"])
+        for i, part in enumerate(split["parts"]):
+            x = split["x"] + (i - (n - 1) / 2) * max(30, len(part) * 5)
+            self.assertGreaterEqual(x - 1.6 * len(part), 2 - 0.01, part)
+            self.assertLessEqual(x + 1.6 * len(part), 98 + 0.01, part)
+
+    def test_the_push_names_stay_by_arrows_that_start_in_the_lumen(self):
+        lumen = self.thy["areas"]["lumen"]["poly"]
+        chemical = self.text(31, "likh31-chemical")
+        for k in range(2):
+            arrow = self.text(33, f"bal33-{k}")
+            self.assertTrue(chhaya_film.in_poly(lumen, arrow["points"][0]), arrow)
+            self.assertFalse(self.overlap(self.box(self.text(33, f"bal33-{k}t")), self.box(chemical)))
+
+    def test_the_bands_arrow_runs_past_its_end_words(self):
+        arrow = self.text(30, "teer30")
+        high = self.text(28, "patti28-a")
+        self.assertGreaterEqual(arrow["points"][0][0] - high["points"][0][0], 4)
