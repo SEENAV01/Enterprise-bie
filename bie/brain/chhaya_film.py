@@ -118,6 +118,12 @@ def find(world: dict, name) -> list:
     bare_keyed = {bare(k): v for k, v in at.items()}
     if plain in bare_keyed:
         return points_of(bare_keyed[plain])
+    # "lumen ke plus chinhon" is the map's "lumen ka plus chinhon", before any shorter key inside it ("lumen") is taken
+    # (job b2, L31: ELECTRO flew to the lumen's middle, not onto its plus signs)
+    ka = lambda s: re.sub(r"\b(?:ke|ki)\b", "ka", s)
+    by_ka = {ka(k): v for k, v in keyed.items()}
+    if ka(want) != want and ka(want) in by_ka:
+        return points_of(by_ka[ka(want)])
     near = [k for k in keyed if len(k) >= 3 and (k in want or want in k)]
     if near:
         return points_of(keyed[max(near, key=len)])
@@ -1071,6 +1077,8 @@ class Writer:
             elif shine:
                 s["sketch"].append(sk(f"chamak{n}", "sparkle", [shine], "gold", word))
         self.part_act(s, row, world, "", required=False)     # a part the dekhna says acts ("uska sir ghoome")
+        self.empty_place(s, row, world, word)
+        self.soft_lit(s, row, world, word)
         # a magnifier that searched fades on the next line's word, as what it looked for is found or not (job cf5t's
         # review: the lens stood on through "mila hi nahi")
         s["unsketch"] += [{"id": i, "how": "fade", "on": word if i.startswith("lens") else ""} for i in self.fading]
@@ -1205,10 +1213,29 @@ class Writer:
         names = [(p["x"], p["y"], len(str(p.get("label") or ""))) for p in list(self.shot_pins) + list(s["pins"])
                  if not p.get("card")]
 
+        # nor under a word an earlier line wrote that still stands (the local look of b3, L33: an H⁺ of L32's crowd
+        # stood on the E of L31's ELECTRO)
+        wiped = {u.get("id") for u in s["unsketch"]} | set(self.fading)     # what fades as this line starts
+        words = [(x_, y_, 0.65 * len(str(t_ or "")) + 1.5) for (sid, _n, _k), (x_, y_, t_)
+                 in getattr(self, "texts_here", {}).items() if sid not in wiped]
+
         def under_name(q):
             return any((px - 3 <= q[0] <= px + 1.1 * n + 4 if px < 62 else px - 1.1 * n - 4 <= q[0] <= px + 3)
                        and py - 7 <= q[1] <= py + 3 for px, py, n in names)
+
+        def under_word(q):
+            return any(abs(q[0] - wx) <= half + 2.5 and abs(q[1] - wy) <= 5 for wx, wy, half in words)
         inside = ([q for q in inside if not under_name(q)] or inside)[:min(k, 8)]
+        # a spot under a word gives way to the nearest free one, the others keep their places (and their trips)
+        free = [q for q in (spots_in(poly, 3 * min(k, 8) + 12, near=into(poly, source or target)) if poly else [])
+                if not under_name(q) and not under_word(q) and q not in inside]
+        kept_ = []
+        for q in inside:
+            if under_word(q) and free:
+                q = min(free, key=lambda f: math.hypot(f[0] - q[0], f[1] - q[1]))
+                free.remove(q)
+            kept_.append(q)
+        inside = kept_
         if not inside:
             # a little below the place's own point, away from the side its name stands on (the player sets a name up
             # and to the right of its point left of x 62, up and to the left beyond): the rehearsal's look of 11.6.3b
@@ -1307,6 +1334,55 @@ class Writer:
             r = (r1 + max(r1, r2)) / 2
             mid.append([round(cx + r * d[0], 1), round(cy + r * d[1], 1)])
         return mid
+
+    SOFT = re.compile(r"([\w⁺ ]{3,60}?)\s+dono\s+halk\w*")
+    SIDE = re.compile(r"(?i)\b(upar|neeche|niche|baay?ein|daay?ein|left|right|top|bottom)\b")
+
+    def soft_lit(self, s: dict, row: dict, world: dict, word: str) -> None:
+        """"upar stroma aur neeche lumen dono halke": each named place lit softly as a whole, both at once (job b2, 11.6.3d
+        L8: the question "H⁺ kahan se aate hain?" stood over an unlit picture, and the exam found the lumen not lit). A
+        place the dekhna names this way may be half the picture (a side of the membrane); a membrane is not a space."""
+        for clause in re.split(r"[;]", norm(row.get("dekhna"))):
+            m = self.SOFT.search(clause)
+            if not m:
+                continue
+            found = (world or {}).get("areas") or {}
+            for k, name in enumerate(x.strip() for x in re.split(r"\s+aur\s+|,", m.group(1))):
+                name = self.SIDE.sub("", name).strip()
+                got = next((v for key, v in found.items() if name and (norm(key) == name or bare(key) == bare(name))), None)
+                poly = list((got or {}).get("poly") or [])
+                if len(poly) < 3 or self.MEMBRANE.search(name) or not 0.4 <= float(got.get("share") or 0) <= 75:
+                    continue
+                sid = f"area{row.get('n')}-{k}"
+                if not any(x["id"] == sid for x in s["sketch"]):
+                    s["sketch"].append(sk(sid, "area", poly, "gold", word))
+
+    SHAPE = re.compile(r"([\w⁺⁻]{1,12})\s+ki\s+shakal|khaali\s+([\w⁺⁻]{1,12})\s+wali\s+jagah")
+
+    def empty_place(self, s: dict, row: dict, world: dict, word: str) -> None:
+        """The empty place a carrier keeps for what it still lacks ("NADP⁺ ki khaali jagah par H⁺ ki shakal chamke"):
+        what lacks is drawn there as its outline-shape, and the line's ring marks that place, not the carrier (job b2,
+        11.6.3d L7-L8: the ring stood on NADP⁺ and the empty place kept no H⁺ in it)."""
+        dek = norm(row.get("dekhna"))
+        slots = getattr(self, "slots", {}) or {}
+        if not slots or "khaali" not in dek or not re.search(r"\b(jagah|shakal)\b", dek):
+            return
+        named = [actor(c) for c in row.get("cheezein") or [] if actor(c)]
+        key = next((k for k in slots if k in named), None)
+        if key is None or any(x["id"] == f"slot{key}" for x in s["sketch"]):
+            return          # the line that leaves the place empty draws its ring; its carrier's ring stays on the carrier
+        slot, n = slots[key], row.get("n")
+        for x in s["sketch"]:
+            if x["id"] == f"chamak{n}" and x["kind"] in ("ring", "sparkle"):
+                x["kind"], x["points"] = "ring", [list(slot), [_clip(slot[0] + 3.4), slot[1]]]
+        if not any(x["id"] == f"chamak{n}" for x in s["sketch"]):
+            s["sketch"].append(sk(f"chamak{n}", "ring", [list(slot), [_clip(slot[0] + 3.4), slot[1]]], "gold", word))
+        m = self.SHAPE.search(str(row.get("dekhna") or ""))
+        lack = (m.group(1) or m.group(2)) if m else ""
+        if lack and actor(lack) and actor(lack) != key:
+            s["sketch"].append(sk(f"shakal{n}", "text", [list(slot)], "chalk", word, lack))
+            s["sketch"][-1]["keep"] = True
+            self.fade_next.add(f"shakal{n}")
 
     def light_area(self, s: dict, row: dict, poly: list, word: str, edge: bool = False) -> None:
         """A named place lit as a whole on its word: its outline drawn and its inside softly filled (a space), or only its
@@ -3434,8 +3510,11 @@ class Writer:
         if len(words_) >= 3 and end_for(words_[0]) and end_for(words_[-1]):
             put(words_[0], end_for(words_[0]), "a")
             put(words_[-1], end_for(words_[-1]), "z")
-            middle = [(thick[0] + thin[0]) / 2, (thick[1] + thin[1]) / 2]
-            put(" ".join(words_[1:-1]), middle, "m")
+            # the title's middle words just inside the thin end, where the band leaves open space (job b2, L28: at the
+            # band's middle they ran across the membrane and PS II)
+            toward = 1 if thick[1] > thin[1] else -1
+            # a full line's room from the end word, so the end word re-said on the next line stays where it was
+            put(" ".join(words_[1:-1]), [thin[0], thin[1] + toward * 7.0], "m")
             return True
         at = end_for(t)
         if at is None:
@@ -3493,11 +3572,24 @@ class Writer:
         n = row.get("n")
         first = on_word(text, row.get("shabd") or "") or word
         words = re.findall(r"[\w⁺₁₀ᵢ'-]+", text)
+        standing = list(self.stay_ends) + [m["points"][-1] for m in s["moves"] if m.get("points")]
         for k, (label, dx) in enumerate(zip(named[:2], (-11.0, 11.0))):
-            s["sketch"].append(sk(f"bal{n}-{k}", "arrow", [[_clip(here[0] + dx), _clip(here[1] + 6, 6, BAND_TOP - 4)],
-                                                          [_clip(face[0] + dx * 0.7), _clip(face[1] + 3, 6, BAND_TOP)]],
-                                  "gold", words[min(k, len(words) - 1)] if words else first, label, hand=True))
-        s["unsketch"] += [{"id": f"bal{n}-{k}", "how": "fade", "on": first} for k in range(2)]
+            when = words[min(k, len(words) - 1)] if words else first
+            start = [_clip(here[0] + dx), _clip(here[1] + 6, 6, BAND_TOP - 4)]
+            s["sketch"].append(sk(f"bal{n}-{k}", "arrow", [start, [_clip(face[0] + dx * 0.7), _clip(face[1] + 3, 6, BAND_TOP)]],
+                                  "gold", when, "", hand=True))
+            # each force named by where its arrow starts, clear of the space's own name at the membrane (job b2, L33:
+            # "charge" at the arrow's head sat on "Lumen") and of the things standing in the space (the local look of
+            # b3: "charge" below its arrow hid an H⁺ of the crowd)
+            half = 0.65 * len(label) + 1.5
+            out = -1 if dx < 0 else 1
+            tries = [[start[0] + out * (half + 1.5), start[1]], [start[0], start[1] + 4.5],
+                     [start[0] + out * (half + 1.5), start[1] + 4.5], [start[0] + out * (half + 1.5), start[1] - 4.5]]
+            tries = [[_clip(q[0], half + 2, 98 - half), _clip(q[1], 6, BAND_TOP - 4)] for q in tries]
+            spot = min(tries, key=lambda q: (sum(abs(q[0] - a) < half + 1.5 and abs(q[1] - b) < 4 for a, b in standing),
+                                             tries.index(q)))
+            s["sketch"].append(sk(f"bal{n}-{k}t", "text", [spot], "gold", when, label))
+        s["unsketch"] += [{"id": f"bal{n}-{k}{e}", "how": "fade", "on": first} for k in range(2) for e in ("", "t")]
         s["sketch"].append(dict(sk(f"bal{n}", "arrow", [[_clip(here[0]), _clip(here[1] + 8, 6, BAND_TOP - 4)],
                                                         [_clip(face[0]), _clip(face[1] + 1.5, 6, BAND_TOP)]],
                                    "gold", first, "", hand=True), size=2))
@@ -3535,8 +3627,8 @@ class Writer:
             for part, place in ((a, place_a), (b, place_b)):
                 thing = actor(place.split()[0]) if place.split() else ""
                 ends = getattr(self, "stay_ends", [])
-                at = (centre(ends) if thing and ends else None) or (self.find_loose(world, place) or [None])[0] or \
-                    ([first[0] + 14, first[1]] if first else [50, 40])
+                at = (self.find(world, place) or [None])[0] or (centre(ends) if thing and ends else None) or \
+                    (self.find_loose(world, place) or [None])[0] or ([first[0] + 14, first[1]] if first else [50, 40])
                 inside = area_of(world, place.split()[0]) if place.split() else []
                 if inside and not in_poly(inside, at):
                     at = into(inside, at)
@@ -3548,6 +3640,11 @@ class Writer:
                                    "colour": ""})
                 sid = f"likh{row.get('n')}-{re.sub(r'[^a-z]', '', part.lower())[:10]}"
                 s["sketch"].append(sk(sid, "text", [[_clip(at[0], 8, 92), _clip(at[1] - 4, 6, 78)]], "gold", when, part))
+                if inside:
+                    # it stays in the space it flew to when it steps clear of a name (job b2, L31: ELECTRO stepped up
+                    # off "Lumen" onto the membrane)
+                    s["sketch"][-1]["_in"] = inside
+                s["sketch"][-1]["_own"] = True     # on its own thing: never swapped to read left to right
                 self.written[part] = sid
             self.on_screen = [t_ for t_ in self.on_screen if t_ != whole]
             return
@@ -3766,8 +3863,11 @@ class Writer:
         for mean, part, inside in getattr(self, "pending_meanings", []):
             px, py = part["points"][0]
             half = 0.65 * len(str(mean.get("text") or "")) + 1.5
-            tries = [(px, py - 5.5), (px, py + 6), (px + half + 4, py), (px - half - 4, py)]
-            if py + 6 > BAND_TOP - 4:                      # by the foot of the picture: never under the subtitles
+            # beside the part means past both halves, the part's and the meaning's (job b2, L31: "= charge ka fark" was
+            # set past its own half only and ran over ELECTRO)
+            reach = half + 0.65 * len(str(part.get("text") or "")) + 1.5 + 2
+            tries = [(px, py - 5.5), (px, py + 6.5), (px + reach, py), (px - reach, py)]
+            if py + 6.5 > BAND_TOP - 4:                      # by the foot of the picture: never under the subtitles
                 tries = [q for q in tries if q[1] <= BAND_TOP - 4]
 
             def clash(q):
@@ -4291,8 +4391,11 @@ class Writer:
         row_words = [x for x in s["sketch"] if x["kind"] == "text" and str(x["id"]).startswith("likh") and x.get("points")]
         for a, b in zip(row_words, row_words[1:]):
             pa, pb = a["points"][0], b["points"][0]
-            if abs(pa[1] - pb[1]) < 5 and pb[0] < pa[0]:
+            # a part that flew onto its own thing stays on it (job b2, L31: ELECTRO and CHEMICAL changed places)
+            if abs(pa[1] - pb[1]) < 5 and pb[0] < pa[0] and not (a.get("_own") or b.get("_own")):
                 a["points"], b["points"] = [list(pb)], [list(pa)]
+        for x in row_words:
+            x.pop("_own", None)
 
     # -- the camera -----------------------------------------------------------------------------------------------------
     def camera(self, s: dict, row: dict, world: dict, kaam: list) -> dict:

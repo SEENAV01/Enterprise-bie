@@ -1857,8 +1857,14 @@ class TheBOneCheck(unittest.TestCase):
 
     def test_two_forces_join_into_one_push_that_no_h_plus_crosses(self):
         s = self.line(33)
-        named = [x["text"] for x in s["sketch"] if x["kind"] == "arrow" and x["text"]]
+        named = [x["text"] for x in s["sketch"] if x["kind"] == "text" and x["id"].startswith("bal33-")]
         self.assertEqual(named, ["charge", "ginti"])
+        # each named where its arrow starts, not at its head by the membrane where "Lumen" stands (job b2, L33)
+        for x in s["sketch"]:
+            if x["kind"] == "text" and x["id"].startswith("bal33-"):
+                arrow = next(a for a in s["sketch"] if a["id"] == x["id"][:-1])
+                start, head = arrow["points"]
+                self.assertLess(math.dist(x["points"][0], start), math.dist(x["points"][0], head))
         self.assertIn("bal33", [x["id"] for x in s["sketch"] if x["kind"] == "arrow"])
         lumen = self.thy["areas"]["lumen"]["poly"]
         trips = [m["points"] for m in s["moves"] if m["what"] == "H+"]
@@ -1881,3 +1887,88 @@ class TheBOneCheck(unittest.TestCase):
         exam = sawaal_banao.judge(self.film, self.d["maps"], self.chhaya)
         self.assertEqual(exam["passed"], exam["asked"], exam["failed"])
         self.assertGreaterEqual(exam["asked"], 20)
+
+
+class TheBTwoLook(unittest.TestCase):
+    """Claude's look at job b2 (11.6.3d with the planner's own fixes.json, 10 December 2026): words on words, a name
+    on a gathered H⁺, the empty place with nothing in it, a question over an unlit picture. Fixed for every heading,
+    checked on b2's own chhaya, maps and fixes."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "b2.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        chhaya, _ = chhaya_film.apply_fixes(cls.d["chhaya"], cls.d["fixes"])
+        maps = chhaya_film.clean_part_ids(cls.d["maps"])
+        cls.film, cls.report = chhaya_film.write(chhaya_film.close_ups(chhaya, maps), maps, cls.d["lines"],
+                                                 flips=cls.d["flips"], states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+        cls.thy = maps["worlds"]["Thylakoid (Figure 11.7)"]
+        cls.fnr = maps["worlds"]["FNR, stroma side"]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    @staticmethod
+    def box(x):
+        (px, py), half = x["points"][0], 0.65 * len(str(x.get("text") or "")) + 1.5
+        return px - half, py - 3.2, px + half, py + 3.2
+
+    def overlap(self, a, b):
+        a, b = self.box(a), self.box(b)
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+    def text(self, n, sid):
+        return next(x for x in self.line(n)["sketch"] if x["id"] == sid)
+
+    def test_a_map_key_with_ka_is_found_for_the_dekhnas_ke(self):
+        self.assertEqual(chhaya_film.find(self.thy, "lumen ke plus chinhon"), [self.thy["at"]["lumen ka plus chinhon"]])
+        self.assertEqual(chhaya_film.find(self.thy, "lumen"), [self.thy["at"]["lumen"]])
+
+    def test_the_empty_place_shows_the_shape_of_what_it_lacks(self):
+        # L6 leaves NADP⁺'s place empty; L7 "khaali jagah par H⁺ ki shakal chamke"; L8 "khaali H⁺ wali jagah chamke"
+        slot = self.text(6, "slotNADP+")["points"][0]
+        self.assertEqual(self.text(6, "chamak6")["points"][0], [80.0, 28.0])         # L6's ring stays on NADP⁺
+        for n in (7, 8):
+            shape = self.text(n, f"shakal{n}")
+            self.assertEqual((shape["kind"], shape["text"], shape["points"][0]), ("text", "H⁺", slot))
+            self.assertEqual(self.text(n, f"chamak{n}")["points"][0], slot)
+
+    def test_both_places_the_dekhna_names_light_softly(self):
+        # L8 "upar stroma aur neeche lumen dono halke": the exam found the lumen not lit
+        lit = sorted(x["points"] for x in self.line(8)["sketch"] if x["kind"] == "area")
+        want = sorted([self.fnr["areas"]["Stroma"]["poly"], self.fnr["areas"]["lumen"]["poly"]])
+        self.assertEqual(lit, want)
+        self.assertFalse([x for x in self.line(9)["sketch"] if x["kind"] == "area" and x["id"].startswith("area8")])
+
+    def test_the_bands_title_leaves_its_end_words_where_they_were(self):
+        title = self.text(28, "patti28-m")
+        low = self.text(28, "patti28-z")
+        self.assertFalse(self.overlap(title, low))
+        self.assertLess(title["points"][0][1], 25)                                  # by the thin end, not across PS II
+        self.assertEqual(self.text(29, "patti29-low")["points"], low["points"])     # re-said in place
+        self.assertEqual(self.text(29, "patti29-high")["points"], self.text(28, "patti28-a")["points"])
+
+    def test_electro_flies_into_the_lumen_and_its_meaning_stands_clear_of_it(self):
+        electro, chemical = self.text(31, "likh31-electro"), self.text(31, "likh31-chemical")
+        self.assertTrue(chhaya_film.in_poly(self.thy["areas"]["lumen"]["poly"], electro["points"][0]))
+        self.assertGreater(electro["points"][0][0], chemical["points"][0][0])         # each on its own thing, not swapped
+        self.assertFalse(self.overlap(electro, self.text(31, "matlab31-0")))
+
+    def test_the_gathered_h_plus_keep_off_the_words_still_standing(self):
+        electro = self.text(31, "likh31-electro")
+        x0, y0, x1, y1 = self.box(electro)
+        ends = [m["points"][-1] for m in self.line(32)["moves"] if m.get("stay")]
+        self.assertEqual(len(ends), 6)
+        self.assertFalse([q for q in ends if x0 - 1.5 <= q[0] <= x1 + 1.5 and y0 - 1.5 <= q[1] <= y1 + 1.5])
+
+    def test_the_two_forces_names_stand_clear_of_lumen_and_of_the_crowd(self):
+        lumen = next(p for s in self.lines[28:33] for p in s["pins"] if p["label"] == "Lumen")
+        pin = {"points": [[lumen["x"], lumen["y"]]], "text": "Lumen"}
+        ends = [m["points"][-1] for m in self.line(32)["moves"] if m.get("stay")]
+        for k in range(2):
+            name = self.text(33, f"bal33-{k}t")
+            self.assertFalse(self.overlap(name, pin))
+            x0, y0, x1, y1 = self.box(name)
+            self.assertFalse([q for q in ends if x0 <= q[0] <= x1 and y0 <= q[1] <= y1], name)
