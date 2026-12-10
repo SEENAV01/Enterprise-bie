@@ -1972,3 +1972,68 @@ class TheBTwoLook(unittest.TestCase):
             self.assertFalse(self.overlap(name, pin))
             x0, y0, x1, y1 = self.box(name)
             self.assertFalse([q for q in ends if x0 <= q[0] <= x1 and y0 <= q[1] <= y1], name)
+
+
+class TheBTwoVerdict(unittest.TestCase):
+    """Navin's verdict on job b2 (10 December 2026, 22:24): "paas hai film bas do cheej": at 1:40 the NADPH went along
+    the carriers' road while the line spoke of PQ taking H⁺ from the stroma; the turbine did not turn, and when the line
+    said the dam's lower water is drawn off so the difference grows, nothing grew. "script ke hisab se cheejen ho aur
+    visually communicate bhi ho learner se taaki learner juda rahe." Checked on b2's own inputs."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "b2.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        chhaya, _ = chhaya_film.apply_fixes(cls.d["chhaya"], cls.d["fixes"])
+        cls.chhaya = chhaya
+        cls.maps = chhaya_film.clean_part_ids(cls.d["maps"])
+        cls.film, cls.report = chhaya_film.write(chhaya_film.close_ups(chhaya, cls.maps), cls.maps, cls.d["lines"],
+                                                 flips=cls.d["flips"], states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+        cls.thy = cls.maps["worlds"]["Thylakoid (Figure 11.7)"]
+        cls.dam = cls.maps["worlds"]["Baandh"]
+
+    def line(self, n):
+        return self.lines[n - 1]
+
+    def test_pq_takes_stromas_h_plus_and_nadph_is_made_at_fnr(self):
+        # L16 "stroma mein PQ H⁺ pakde aur FNR par H⁺ NADPH mein jude", raasta "stroma → PQ; stroma → FNR"
+        s = self.line(16)
+        self.assertEqual([m["points"][-1] for m in s["moves"] if m["what"] == "H+"], [self.thy["at"]["PQ"]])
+        self.assertEqual(len(s["reacts"]), 1)
+        r = s["reacts"][0]
+        self.assertEqual(r["at"], self.thy["at"]["FNR"])                     # made where the dekhna says, not at PQ
+        self.assertEqual([(i["what"], i["from"]) for i in r["inputs"]], [("H+", self.thy["at"]["stroma"])])
+        self.assertEqual([o["what"] for o in r["outputs"]], ["NADPH"])
+
+    def test_the_meeting_waits_for_its_products_word_when_an_input_is_said_again(self):
+        roman = "Udhar stroma mein PQ ne H⁺ uthaye, aur NADPH banne mein bhi H⁺ kharch hue."
+        r = studio_film.timed([{"inputs": [{"what": "H+"}], "outputs": [{"what": "NADPH"}], "ms": 3200}], roman, 6.1)[0]
+        flash = r["delay"] + 0.45 * 3.2
+        self.assertAlmostEqual(flash, roman.lower().find("nadph") / len(roman) * 6.1, delta=0.2)
+
+    def test_the_lower_water_falls_and_the_difference_stretches(self):
+        s = self.line(13)
+        sketch = {x["id"]: x for x in s["sketch"]}
+        surface = self.dam["areas"]["neeche ka paani"]["box"][1]
+        top = self.dam["areas"]["Baandh ka paani"]["box"][1]
+        self.assertEqual(sketch["lvl13a"]["points"][0][1], surface)
+        self.assertGreater(sketch["lvl13b"]["points"][0][1], surface + 3)          # the level drops
+        before, after = sketch["naap13"]["points"], sketch["naap13b"]["points"]
+        self.assertEqual((before[0][1], after[0][1]), (top, top))                 # from the upper water's level
+        self.assertGreater(after[1][1] - after[0][1], before[1][1] - before[0][1])  # the difference grows
+        words = s["roman"].lower()
+        self.assertLess(words.find(sketch["lvl13a"]["on"].lower()), words.find(sketch["lvl13b"]["on"].lower()))
+        self.assertLess(words.find(sketch["lvl13b"]["on"].lower()), words.find(sketch["naap13b"]["on"].lower()))
+        self.assertIn({"id": "lvl13a", "how": "fade", "on": sketch["lvl13b"]["on"]}, s["unsketch"])
+
+    def test_the_turbine_the_flow_runs_over_is_asked_for_and_turns(self):
+        self.assertIn("turbine", [p.lower() for p in chhaya_film.needs(self.chhaya, [])["worlds"]["Baandh"]["parts"]])
+        maps = json.loads(json.dumps(self.maps))
+        maps["worlds"]["Baandh"]["parts"] = [{"id": "turbine", "name": "turbine", "seen": "front",
+                                             "box": [49, 57, 60, 75], "inside": [[54.5, 65]], "outside": [[40, 40]]}]
+        film, _ = chhaya_film.write(chhaya_film.close_ups(self.chhaya, maps), maps, self.d["lines"],
+                                    flips=self.d["flips"], states=self.d["states"])
+        dam = [sh for sh in film["shots"] if sh["place"] == "Baandh"][0]
+        self.assertIn(("turbine", "spin"), [(a["part"], a["do"]) for s in dam["sentences"] for a in s["acts"]])
