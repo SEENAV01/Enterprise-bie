@@ -350,9 +350,10 @@ class LettersPrintedAsDigits(unittest.TestCase):
 
 class NumberedGlyphs(unittest.TestCase):
     """Raasta 2d (i), broken font maps: a TrueType font embedded with no text map gives each glyph as its number,
-    "(cid:72)" (Chemistry 8, organic chemistry: 65,612 glyphs, the whole chapter; Chemistry 4: 6,328; 7 and 9: 929;
+    "(cid:72)" (Chemistry 8, organic chemistry: 65,734 glyphs, the whole chapter; Chemistry 4: 6,328; 7 and 9: 991;
     Physics' contents page: 45). The numbers are the standard Macintosh glyph order; on the books' 94 files the reader
-    reads 72,914 glyphs back, and leaves the Symbol and maths fonts' numbered pieces as they were."""
+    reads 73,098 glyphs back (a Symbol font's letters as its Greek: "σ and π bonds"), and leaves bracket pieces and
+    maths fonts' numbered glyphs as they were."""
 
     @staticmethod
     def line(codes, font="UTGREE+Bookman-Light", copies=1, mapped=""):
@@ -387,6 +388,13 @@ class NumberedGlyphs(unittest.TestCase):
         self.assertEqual(reading.cid_letters([line]), 2)
         self.assertTrue(line.text.startswith("positive"))
         self.assertEqual((reading.MAC_GLYPHS[124], reading.MAC_GLYPHS[183]), ("ö", "’"))      # Kössel’s
+
+    def test_a_numbered_symbol_font_reads_its_greek(self):
+        line = self.line([[86], self.codes("and"), [83], self.codes("bonds")])
+        for g in line.glyphs[:1] + line.glyphs[4:5]:
+            g.font = "DFANJM+Symbol"
+        self.assertEqual(reading.cid_letters([line]), 10)
+        self.assertEqual(line.text, "σ and π bonds")
 
     def test_symbol_pieces_and_drawn_runs_stay(self):
         symbol = self.line([[230, 231, 246, 247]], font="DFANJM+Symbol")

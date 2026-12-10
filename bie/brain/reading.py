@@ -222,19 +222,30 @@ def own_sign(text: str, font: str) -> str | None:
 # and the khaka could only say "the chapter read as nearly empty; OCR route". These fonts number their glyphs in the
 # standard Macintosh order of the TrueType spec (glyph 3 the space, 36 "A", 124 "ö", 183 "’"), so the number is read
 # as that glyph. A font is read this way only when what it gives reads as text (mostly letters, vowels in a word's
-# share); a run of one glyph four times or more is a drawn shape's pieces (Chemistry 9's arrows), and a Symbol or
-# maths font's numbered glyphs (brackets built of pieces) stay as they are.
+# share); a run of one glyph four times or more, touching, is a drawn shape's pieces (Chemistry 9's arrows). A Symbol
+# font numbered so reads its letters as Symbol's Greek (Chemistry 8's "σ and π bonds"), its bracket pieces and a maths
+# font's numbered glyphs stay as they are.
 MAC_GLYPHS = '\x00\x00\x00 !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü†°¢£§•¶ß®©™´¨≠ÆØ∞±≤≥¥µ∂∑∏π∫ªºΩæø¿¡¬√ƒ≈∆«»…\xa0ÀÃÕŒœ–—“”‘’÷◊ÿŸ⁄¤‹›ﬁﬂ‡·‚„‰ÂÊÁËÈÍÎÏÌÓÔ\uf8ffÒÚÛÙıˆ˜¯˘˙˚¸˝˛ˇŁłŠšŽž¦ÐðÝýÞþ−×¹²³½¼¾₣ĞğİŞşĆćČčđ'
 CID = re.compile(r"^\(cid:(\d+)\)$")
 CID_FONT_MIN, CID_LETTERS, CID_VOWELS, CID_RUN, CID_MAPPED = 8, 0.6, (0.25, 0.55), 4, 20
 
 
-def _cid_sign(text: str) -> str:
+def _cid_sign(text: str, font: str = "") -> str:
     m = CID.match(text)
     if not m:
         return ""
     n = int(m.group(1))
-    return MAC_GLYPHS[n] if n < len(MAC_GLYPHS) else "\x00"
+    sign = MAC_GLYPHS[n] if n < len(MAC_GLYPHS) else "\x00"
+    if SYMBOL_FONT.search(font):
+        # a Symbol font numbered the same way puts the Symbol encoding's sign there ("σ and π bonds", "(δ+)", the
+        # bullet), never a bracket's pieces (codes from 0xE0: those stay)
+        if sign == " ":
+            return sign
+        code = ord(sign) if len(sign) == 1 and sign != "\x00" else 0
+        if code < 0x80:
+            return SYMBOL.get(sign, "\x00") if sign.isalpha() else "\x00"
+        return SYMBOL_HIGH.get(n + 29, "\x00") if n + 29 < 0xE0 else "\x00"
+    return sign
 
 
 def _one_copy(line: Line) -> None:
@@ -262,15 +273,16 @@ def cid_letters(lines: list) -> int:
     """Read numbered glyphs ("(cid:72)") of a text font as the glyphs of the standard Macintosh order, where the
     font's glyphs then read as text; the number of glyphs so read."""
     by_font, mapped = {}, Counter()
+    base = lambda font: font.split("+")[-1]          # one font in several subsets: its mapped letters count for all
     for line in lines:
         _one_copy(line)
     for line in lines:
         for g in line.glyphs:
-            sign = _cid_sign(g.text)
-            if sign and not SYMBOL_FONT.search(g.font) and not MATHS_FONT.search(g.font):
+            sign = _cid_sign(g.text, g.font)
+            if sign and not MATHS_FONT.search(g.font):
                 by_font.setdefault(g.font, []).append(sign)
             elif not sign and g.text.isalpha():
-                mapped[g.font] += 1
+                mapped[base(g.font)] += 1
     good = set()
     for font, signs in by_font.items():
         text = [c for c in signs if c not in "\x00 \xa0"]
@@ -280,20 +292,22 @@ def cid_letters(lines: list) -> int:
             CID_VOWELS[0] * len(letters) <= vowels <= CID_VOWELS[1] * len(letters)
         # a font that maps most of its letters and numbers only some (Chemistry 4: "(cid:83)ositi(cid:89)e" is
         # "positive"): its numbered glyphs are the plain letters and signs its map left out
-        partial = mapped[font] >= CID_MAPPED and sum(1 for c in text if c.isascii() and c.isprintable()) >= 0.9 * len(text)
-        if whole or (text and partial):
+        partial = mapped[base(font)] >= CID_MAPPED and \
+            sum(1 for c in text if c.isascii() and c.isprintable()) >= 0.9 * len(text)
+        symbol = SYMBOL_FONT.search(font) and text and sum(1 for c in signs if c != "\x00") >= 0.5 * len(signs)
+        if whole or (text and partial) or symbol:
             good.add(font)
     count = 0
     for line in lines:
         gs, kept, hit = line.glyphs, [], False
         texts, drawn, start = [g.text for g in gs], set(), 0
-        for i in range(1, len(texts) + 1):          # runs of one numbered glyph, read before any is changed
-            if i == len(texts) or texts[i] != texts[start]:
+        for i in range(1, len(texts) + 1):          # runs of one numbered glyph touching, read before any is changed
+            if i == len(texts) or texts[i] != texts[start] or gs[i - 1].space_after:
                 if i - start >= CID_RUN and CID.match(texts[start]):
                     drawn.update(range(start, i))
                 start = i
         for i, g in enumerate(gs):
-            sign = _cid_sign(g.text) if g.font in good else ""
+            sign = _cid_sign(g.text, g.font) if g.font in good else ""
             if not sign or sign == "\x00" or i in drawn:
                 kept.append(g)
                 continue
