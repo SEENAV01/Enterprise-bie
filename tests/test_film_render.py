@@ -119,3 +119,59 @@ class TheStage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TwoHalves(unittest.TestCase):
+    """The film rendered in two halves at once (Navin, 10 December 2026, 19:02: "kya isse film banne ka kaam slow to nhi
+    ho jaaega"): cut at a fresh shot near the middle, the second half jumped to it and lined up on its first line, the
+    halves joined on one clock, and redone the slow way when they do not meet."""
+
+    @staticmethod
+    def data(*shots):
+        return {"shots": [{"id": f"S{i + 1}", "img": img, "sentences": [{"dur": d, "after": 0.5} for d in durs]}
+                          for i, (img, durs) in enumerate(shots)]}
+
+    def test_the_cut_is_a_fresh_shot_nearest_the_middle(self):
+        film = self.data(("a", [20, 20]), ("b", [20]), ("a", [20, 20]), ("c", [30]), ("d", [20]))
+        self.assertEqual(film_render.split_shot(film), 3)          # S3 returns to picture a: S4 is the fresh one
+        self.assertIsNone(film_render.split_shot(self.data(("a", [20]), ("a", [20]), ("a", [30]))))   # no fresh shot
+        self.assertIsNone(film_render.split_shot(self.data(("a", [10]), ("b", [10]), ("c", [10]))))   # too short
+
+    def test_the_halves_join_on_one_clock(self):
+        first = {"frames": 250, "ids": ["S1", "S2"], "events": [
+            {"kind": "line", "t": 0.0, "shot": 0, "k": 0}, {"kind": "line", "t": 6000.0, "shot": 0, "k": 1},
+            {"kind": "say", "t": 7000.0, "shot": 0, "k": 1, "i": 0}]}
+        second = {"frames": 125, "ids": ["S1", "S2"], "events": [
+            {"kind": "line", "t": 0.0, "shot": 1, "k": 0}, {"kind": "say", "t": 1000.0, "shot": 1, "k": 0, "i": 0}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            report = film_render._report(25, [first, second], [Path(tmp) / "one.mp4"], Path(tmp))
+        self.assertEqual(report["frames"], 375)
+        self.assertEqual([(l["shot"], l["k"], l["start"], l["end"]) for l in report["lines"]],
+                         [("S1", 0, 0.0, 6.0), ("S1", 1, 6.0, 10.0), ("S2", 0, 10.0, 15.0)])
+        self.assertEqual([e["t"] for e in report["events"] if e["kind"] == "say"], [7.0, 11.0])
+
+    def test_halves_that_do_not_meet_are_redone_the_slow_way(self):
+        source = (ROOT / "tools" / "film_render.py").read_text(encoding="utf-8")
+        for hook in ('show(i, 0); if (!playing) document.getElementById(\'play\').click();', "--from-start",
+                     "if gap > CUT_MAX:", "SEAM_FRAMES", '"-f", "concat"', '"-c", "copy"'):
+            self.assertIn(hook, source)
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b, c = Path(tmp) / "a.jpg", Path(tmp) / "b.jpg", Path(tmp) / "c.jpg"
+            Image.new("RGB", (64, 36), (100, 120, 140)).save(a)
+            Image.new("RGB", (64, 36), (101, 121, 141)).save(b)
+            Image.new("RGB", (64, 36), (10, 200, 40)).save(c)
+            self.assertLess(film_render._seam(a, b), film_render.CUT_MAX)
+            self.assertGreater(film_render._seam(a, c), film_render.CUT_MAX)
+            self.assertEqual(film_render._seam(a, Path(tmp) / "missing.jpg"), 255.0)
+
+
+class NoFlashAtACut(unittest.TestCase):
+    """k18's MP4, rendered frame by frame, flashed the next picture for one frame at two shot changes (23.6 s and
+    83.6 s; b1's page at three): the new picture was built at full opacity and hidden only on the next animation
+    frame. It now starts hidden in the frame it is built; rendered again, b1's page has no one-frame flash."""
+
+    def test_the_new_picture_is_hidden_as_it_is_built(self):
+        page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertIn("cam.fade=s.enter==='from_line'?1:0;$('world').style.opacity=cam.fade;", page)
+        self.assertIn("cam.s=deep?.3:1;cam.fade=0;$('world').style.opacity=0;", page)
