@@ -1064,8 +1064,14 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             for k in usage:
                 usage[k] += got[k]
             raw = result.get("usage") or {}
+            # what the step would cost at API prices (Claude Code's own figure): the yardstick for the plan's share a
+            # film takes, to be set against Navin's target of 1 % of the 20x plan for a whole chapter (10 December 2026)
+            notional = result.get("total_cost_usd")
+            if isinstance(notional, (int, float)):
+                summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
             summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
                                      "turns": result.get("num_turns"), "usage": got,
+                                     "notional_usd": notional if isinstance(notional, (int, float)) else None,
                                      "split": {k: int(raw.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
 

@@ -197,7 +197,8 @@ class Stage(unittest.TestCase):
                         (work / "review.md").write_text("line 1: fine")
                         (work / "YAADEIN_NEW.md").write_text("learned")
                     return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
-                                                                            "usage": {"input_tokens": 10, "output_tokens": 5}}),
+                                                                            "usage": {"input_tokens": 10, "output_tokens": 5},
+                                                                            "total_cost_usd": 0.25}),
                                            stderr="")
                 if cmd[0] == "ffmpeg":                                     # frames and the published MP4
                     from PIL import Image
@@ -241,6 +242,8 @@ class Stage(unittest.TestCase):
                                               measure_pair=lambda a, b: {"jump": 4.0, "face": None})
             self.assertIsNone(summary["error"], summary)
             self.assertEqual(steps, ["plan", "place", "review"])
+            self.assertEqual(summary["notional_usd"], 0.75)                # each step's notional cost, summed
+            self.assertEqual([s["notional_usd"] for s in summary["steps"]], [0.25, 0.25, 0.25])
             self.assertEqual(summary["status"], "ok")
             self.assertEqual(summary["pictures"], {"wanted": 1, "made": 1, "failed": []})
             for name in ("film.json", "pictures.json", "flips.json", "review.md", "YAADEIN_NEW.md", "film.mp4",

@@ -4944,7 +4944,10 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   while the next is planned and drawn.
 - **Measured:** offline only (two stand-in jobs of 0.3 s overlap: four in about half the time; a paused chapter job
   and a film share a poll). On the VM it pays when more than one film is queued (a chapter's headings); a single film
-  takes the same time. Tests: `AssemblyLine` (2), `MachineTurns` (2); the runner and film suites pass.
+  takes the same time. Each Claude step's notional cost (Claude Code's own figure at API prices; nothing is paid, the
+  plan is flat) is now kept per step and summed (`notional_usd`), the yardstick to set against his 1 % target once one
+  run is read against his plan's usage page. Tests: `AssemblyLine` (2), `MachineTurns` (2); the runner and film
+  suites pass.
 - **Still to do for his targets:** pictures and maps made once per chapter and taken from the almaari by every heading
   that shows the same world (the 12.9-minute path), the plan's per-line work moved to code, the plan's usage measured
   per run; a bigger machine or rendering elsewhere are his decisions (money; his voice leaving the machine).
