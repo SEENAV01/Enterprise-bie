@@ -1379,15 +1379,35 @@ def joining_problems(film: dict) -> list:
     return out
 
 
+def _in_outline(poly, p) -> bool:
+    """Whether a point lies inside an outline (the even-odd rule)."""
+    try:
+        x, y = float(p[0]), float(p[1])
+        pts = [(float(q[0]), float(q[1])) for q in poly]
+    except (TypeError, ValueError, IndexError):
+        return False
+    inside = False
+    for i in range(len(pts)):
+        (x1, y1), (x2, y2) = pts[i - 1], pts[i]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / ((y2 - y1) or 1e-9) + x1:
+            inside = not inside
+    return inside
+
+
 def path_end_problems(film: dict) -> list:
     """Rule E1 (Navin, 29 November 2026): a moving thing's path ends at the part the line names. The director names that
     place in the move's ``to``; the line must say it, and when the place is pinned on the picture (in this line or an
-    earlier one of the shot) the path's last point must sit on its pin. Otherwise the film names the fault."""
+    earlier one of the shot) the path's last point must sit on its pin. Otherwise the film names the fault. A path that
+    ends inside the place's own outline, lit in the shot (a crowd of H⁺ spread through the lumen), ends there too (job
+    k13: six H⁺ spread through the balloon's lit inside were named as faults, 12-14 % from its one pin)."""
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
         sid = shot.get("id") or f"shot {number}"
-        pinned = []
+        pinned, lit = [], []
         for k, sentence in enumerate(shot.get("sentences") or [], 1):
+            for x in sentence.get("sketch") or []:
+                if x.get("kind") == "area" and len(x.get("points") or []) >= 3 and _tokens(x.get("on")):
+                    lit.append((_tokens(x.get("on")), x["points"]))
             for pin in sentence.get("pins") or []:
                 if pin.get("card"):                   # a word card stands near the top, not on a place (its x, y unused)
                     continue
@@ -1411,6 +1431,8 @@ def path_end_problems(film: dict) -> list:
                     continue
                 label, x, y = places[-1][3], places[-1][1], places[-1][2]
                 end = points[-1]
+                if any(on & words and _in_outline(poly, end) for on, poly in lit):
+                    continue
                 gap = ((float(end[0]) - x) ** 2 + (float(end[1]) - y) ** 2) ** 0.5
                 if gap > PATH_END_GAP:
                     out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} goes to {to!r} but its path ends at "

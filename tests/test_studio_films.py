@@ -2591,6 +2591,15 @@ class DirectorRulesOf29November(unittest.TestCase):
         e["to"] = ""
         self.assertEqual([x for x in studio_film.path_end_problems(made) if x.startswith("s1 ")], [])
         self.assertIn("rule E1", studio_film.INSTRUCTIONS)
+        # job k13: a crowd spread through the place's own lit outline ends in that place, though off its one pin
+        e.update(to="lumen", points=[[20, 60], [44, 62]])
+        first["roman"] = "Yeh lumen hai."
+        first["pins"].append({"label": "lumen", "x": 60, "y": 60})
+        shot["sentences"][1]["roman"] = "Electron lumen mein jaata hai."
+        self.assertEqual(len([x for x in studio_film.path_end_problems(made) if x.startswith("s1 ")]), 1)
+        first["sketch"] = [{"id": "area1", "kind": "area", "style": "gold", "on": "lumen",
+                            "points": [[40, 50], [75, 50], [75, 72], [40, 72]]}]
+        self.assertEqual([x for x in studio_film.path_end_problems(made) if x.startswith("s1 ")], [])
         moves = studio_film.SCHEMA["properties"]["shots"]["items"]["properties"]["sentences"]["items"]["properties"]["moves"]
         self.assertIn("to", moves["items"]["required"])
     def test_the_real_time_gets_a_corner_mark(self):
