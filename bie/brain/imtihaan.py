@@ -717,6 +717,10 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
             return False, f"no area for {c['area']}"
         moved = [m for m in s.get("moves") or [] if _same(m.get("what"), c["thing"]) and not m.get("loop")
                  and _poly(m.get("points") or [])]
+        # what ends in another place the same line fills is that place's, not a miss here (job k13, L14)
+        others = [op for op in (_area(world, a) for a in c.get("with") or []) if len(op) >= 3]
+        moved = [m for m in moved if _in_area(poly, _poly(m["points"])[-1])
+                 or not any(_in_area(op, _poly(m["points"])[-1]) for op in others)]
         inside = sum(1 for m in moved if _in_area(poly, _poly(m["points"])[-1]))
         return inside >= int(c.get("min", 1)) and inside >= len(moved) - int(c.get("leave_out", 0)), \
             f"{inside} of {len(moved)} {c['thing']} end inside {c['area']}"

@@ -433,6 +433,85 @@ class TheKTwelveAB(unittest.TestCase):
         self.assertIn("stroke:#fffaf0", edge[:edge.index("}")])
 
 
+class TheKThirteenCheck(unittest.TestCase):
+    """Claude's line-by-line check of job k13 (11.6.3b planned afresh, 10 December 2026): the faults the new pictures and
+    maps brought out, each fixed for every heading."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k13.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        cls.film, cls.report = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                                 states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def area(self, world, name):
+        return self.d["maps"]["worlds"][world]["areas"][name]["poly"]
+
+    def test_the_h_plus_that_shines_in_the_lumen_stands_in_the_lumen(self):
+        # L16 "lumen mein H⁺ ki bheed": one H⁺ shone in the stroma above the sac and stayed 8 lines
+        lumen = self.area("Thylakoid (Figure 11.7)", "Lumen")
+        shone = [m["points"][-1] for m in self.lines[15]["moves"] if m["what"] == "H+" and not m.get("crowd")]
+        self.assertTrue(shone)
+        self.assertTrue(all(chhaya_film.in_poly(lumen, p) for p in shone), shone)
+
+    def test_adp_and_pi_come_from_the_stroma(self):
+        came = [i["came"] for r in self.lines[0]["reacts"] for i in r["inputs"] if i["what"] in ("ADP", "Pi")]
+        self.assertEqual(came, ["stroma se", "stroma se"])           # was "lumen se"
+
+    def test_the_outer_membranes_words_stand_on_its_outer_side(self):
+        # L9 "chikni bahari membrane par label 'bahar wali'": the map's plain "membrane" stood in the matrix
+        word = next(x for x in self.lines[8]["sketch"] if x["kind"] == "text" and x.get("text") == "bahar wali")
+        outer = self.d["maps"]["worlds"]["Mitochondria (cutaway)"]["at"]["Bahari membrane"]
+        self.assertLessEqual(word["points"][0][1], outer[1])          # above the outer membrane at the top, not below it
+
+    def test_the_shrunk_picture_points_at_the_later_chapter(self):
+        # L15: the map gave "Chapter 12" a point, so neither the arrow nor the words came
+        line = self.lines[14]
+        self.assertIn("Chapter 12", [w["text"] for w in line["words"]])
+        self.assertTrue(any(x["kind"] == "arrow" and x.get("screen") for x in line["sketch"]))
+        self.assertFalse([g for g in self.report["gaps"] if g.startswith("line 15:")])
+
+    def test_an_analogys_name_keeps_off_the_words_already_there(self):
+        # L6: "= stroma" was written over L5's "= thylakoid membrane"
+        def box(x):
+            (px, py), half = x["points"][0], 0.65 * len(x["text"]) + 1.5
+            return px, py, half
+        five = [box(x) for x in self.lines[4]["sketch"] if x["kind"] == "text" and x.get("text", "").startswith("=")]
+        six = [box(x) for x in self.lines[5]["sketch"] if x["kind"] == "text" and x.get("text", "").startswith("=")]
+        self.assertTrue(five and six)
+        for ax, ay, ah in six:
+            for bx, by, bh in five:
+                self.assertFalse(abs(ax - bx) < ah + bh and abs(ay - by) < 4.5, (ax, ay, bx, by))
+
+    def test_part_ids_are_made_ones_a_film_may_carry(self):
+        maps = {"worlds": {"W": {"parts": [{"id": "atp-sir"}, {"id": "ATP sir"}, {"id": "9head"}, {"id": "ok_1"}]}}}
+        ids = [p["id"] for p in chhaya_film.clean_part_ids(maps)["worlds"]["W"]["parts"]]
+        self.assertEqual(ids, ["atp_sir", "atp_sir_2", "p9head", "ok_1"])
+        fine = {"worlds": {"W": {"parts": [{"id": "cf1"}]}}}
+        self.assertIs(chhaya_film.clean_part_ids(fine), fine)
+
+    def test_the_chhayas_own_exam_passes_whole(self):
+        # k13's exam: 38 of 42; the four failures were L15's missing words, two exam faults (L14 counted the lumen's
+        # H⁺ against the intermembrane space; L18 read "PS I" inside "PS II") and L27's camera at 1.10
+        from bie.brain import sawaal_banao
+        maps = chhaya_film.clean_part_ids(self.d["maps"])
+        shadow = chhaya_film.close_ups(self.d["chhaya"], maps)
+        film, _ = chhaya_film.write(shadow, maps, self.d["lines"], flips=self.d["flips"], states=self.d["states"])
+        exam = sawaal_banao.judge(film, maps, shadow)
+        self.assertEqual(exam["failed"], [])
+        self.assertEqual(exam["passed"], exam["asked"])
+
+    def test_a_molecule_in_a_parts_name_does_not_name_the_part(self):
+        acts = studio_film.act_times([{"part": "atp_sir", "do": "spin"}], {"atp_sir": "ATP synthase ka sir"},
+                                     "Jaise respiration mein, waise hi photosynthesis mein bhi ATP ka banna", 9.0)
+        self.assertFalse(acts[0]["named"])
+        acts = studio_film.act_times([{"part": "atp_sir", "do": "spin"}], {"atp_sir": "ATP synthase ka sir"},
+                                     "ATP synthase ka sir ghoomta hai", 4.0)
+        self.assertTrue(acts[0]["named"])
+
+
 class TheDemoVTwoLessons(unittest.TestCase):
     """Raasta 1a (ROADMAP, 9 December 2026): what Claude's demo v2 of 11.6.3b showed and job k10 did not, as rules of code
     for every heading: a big word inside a thin space with the camera close, a split word's parts with their meanings and
@@ -1063,8 +1142,12 @@ class TheKSixVerbs(unittest.TestCase):
         self.assertTrue(abs(a["x"] - b["x"]) > 18 or abs(a["y"] - b["y"]) >= 9, shown)
 
     def test_a_big_word_takes_the_place_of_an_older_written_word(self):
-        # L10: INTERMEMBRANE SPACE came over L9's "bahar wali", which had had its line
-        self.assertIn("likh9-0", {u["id"] for u in self.line(10)["unsketch"]})
+        # L10: INTERMEMBRANE SPACE came over L9's "bahar wali", which had had its line; since job k13 "bahar wali" stands
+        # on the outer membrane's outer side, so the big word either takes its place or stands clear of it
+        old = next(x for x in self.line(9)["sketch"] if x["id"] == "likh9-0")["points"][0]
+        big = next(w for w in self.line(10)["words"] if w["text"] == "INTERMEMBRANE SPACE")
+        gone = "likh9-0" in {u["id"] for u in self.line(10)["unsketch"]}
+        self.assertTrue(gone or abs(old[0] - big["x"]) > 18 or abs(old[1] - big["y"]) > 8, (old, big))
 
     def test_a_name_keeps_off_the_roads_under_it(self):
         # L30: "Lumen" stood on the road of the H⁺ going into the lumen

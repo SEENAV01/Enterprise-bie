@@ -74,7 +74,15 @@ def questions(chhaya: dict, maps: dict) -> list[dict]:
         if thing and (kriya in ("bharna-khaali", "ginna") or re.search(r"\b(bhar|jama)", norm(said))):
             place = area_name(world, said + " " + dek, only=lambda k: bool(INSIDE.search(k)))
             if place:
-                checks.append((f"{thing} gathers in {place}", {"kind": "ends_in", "thing": thing, "area": place, "min": 2}))
+                # the line's other places that fill too ("baayein ... lumen mein bharein, daayein do membranes ke beech"):
+                # what gathers there is not counted against this place (job k13, L14: 4 of 8 counted, 4 were in the lumen)
+                both = norm(said + " " + dek)
+                others = [k for k in (world.get("areas") or {}) if INSIDE.search(k) and norm(k) != norm(place)
+                          and re.search(r"(?<!\w)" + re.escape(norm(k)) + r"(?!\w)", both)]
+                check = {"kind": "ends_in", "thing": thing, "area": place, "min": 2}
+                if others:
+                    check["with"] = others
+                checks.append((f"{thing} gathers in {place}", check))
         if re.search(r"\btoot", norm(said + " " + dek)) and INSIDE.search(dek):
             place = area_name(world, dek, only=lambda k: bool(INSIDE.search(k)))
             if place:
@@ -102,8 +110,12 @@ def questions(chhaya: dict, maps: dict) -> list[dict]:
                     checks.append((f"a crowd in {k}", {"kind": "crowd_in", "area": k}, clause_of("bheed")))
         light = re.search(r"\broshni\s+([\w⁺ ]{3,40}?)\s+(?:ke\s+)?([\w⁺ ]{3,30}?)\s+par\s+(?:gir|pad)", norm(dek))
         if light:
-            target = next((k for k in (world.get("at") or {}) if norm(k) and norm(k) in norm(light.group(0))
-                           and not actor(k)), None)
+            # a whole name, the longest the clause holds: "PS I" is not in "PS II ke reaction centre" (job k13, L18:
+            # the exam asked whether the light fell on PS I while the line and the film had it fall on PS II)
+            said = norm(light.group(0))
+            names = [k for k in (world.get("at") or {}) if norm(k) and not actor(k)
+                     and re.search(r"(?<!\w)" + re.escape(norm(k)) + r"(?!\w)", said)]
+            target = max(names, key=lambda k: len(norm(k))) if names else None
             if target:
                 checks.append((f"light falls onto {target}", {"kind": "falls_on", "to": f"at:{target}"}, clause_of("roshni")))
         if re.search(r"\bchhot[aie]\s+ho\s*(?:kar|ke)?\s+(?:\w+\s+){0,2}(kinare|kone)", norm(dek)):

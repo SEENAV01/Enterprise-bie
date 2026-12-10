@@ -1096,6 +1096,9 @@ def problems(film, question: dict) -> list:
         side = [bool(s.get("aside")) for s in shots]
         high += sum(1 for i, s in enumerate(shots) if side[i] and len(s.get("sentences") or []) == 1
                     and ((i > 0 and side[i - 1]) or (i + 1 < len(shots) and side[i + 1])))
+    # a close-up dived into from the shot before is that picture seen closer, not a new screen (job k13, L10-11: the
+    # thin space's own picture)
+    high += sum(1 for s in shots if isinstance(s.get("dive"), dict) and float(s["dive"].get("x", -1)) >= 0)
     if not low <= len(shots) <= high:
         out.append(f"there are {len(shots)} shots; this {length} film needs {low} to {high}")
     covered, moving_shots, diagrams, cuts, moving, total = set(), set(), 0, 0, 0, 0
@@ -3672,7 +3675,9 @@ def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
     n = max(1, len(acts))
     for i, act in enumerate(acts):
         act = dict(act)
-        words = [w for w in _content_words(names.get(act.get("part")) or "") if len(w) > 2]
+        # a molecule's name in the part's name ("ATP" of "ATP synthase ka sir") does not name the part: the line that says
+        # "ATP ka banna" does not say ATP synthase (job k13, L1: the head's name card came up on a line that never said it)
+        words = [w for w in _content_words(names.get(act.get("part")) or "") if len(w) > 2 and not molecule_name(w)]
         found = [m.start() for w in words for m in re.finditer(re.escape(w), low) if m.start() >= cursor]
         guess = min(found) / max(1, len(low)) * seconds - 0.2 if found and low else seconds * (0.1 + 0.7 * i / n)
         if found:

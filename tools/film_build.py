@@ -276,8 +276,8 @@ def askew_spins(film: dict, layers: dict) -> list:
     for shot in film.get("shots") or []:
         spinning = {a.get("part") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("do") == "spin"}
         for layer in layers.get(shot.get("id")) or []:
-            if layer.get("id") not in spinning:
-                continue
+            if layer.get("id") not in spinning or layer.get("spin"):
+                continue    # a part seen from the side turns about its upright line in its own frames (part_spin)
             ratio = roundness(layer.get("img"))
             if ratio is not None and ratio < ROUND:
                 out.append(f"{shot.get('id')}: part {layer.get('id')} spins but is drawn at an angle (its outline is "

@@ -724,6 +724,7 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
              for x in question.get("teacher_lines") or []]
     flips = json.loads((work / "flips.json").read_text(encoding="utf-8")) if (work / "flips.json").exists() else {}
     drawn = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+    maps = chhaya_film.clean_part_ids(maps)          # part ids the film may carry (job k13: "atp-sir")
     shadow = chhaya_film.close_ups(shadow, maps)     # a close-up the maps did not draw: its lines back in their world
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},

@@ -132,6 +132,10 @@ class FilmCheck(unittest.TestCase):
         self.assertIn("part turbine spins but is drawn at an angle", found[0])
         self.assertEqual(film_build.askew_spins(film, {"L": [{"id": "turbine", "img": part(100, 96)}]}), [])
         self.assertGreater(film_build.roundness(part(100, 96)), 0.9)
+        # job k13: ATP synthase's head seen from the side turns about its upright line in its own frames (part_spin),
+        # so its narrow outline is no fault
+        side = {"L": [{"id": "turbine", "img": part(100, 50), "spin": {"axis": "upright", "n": 12}}]}
+        self.assertEqual(film_build.askew_spins(film, side), [])
 
     def test_a_line_that_says_paani_or_pi_names_water_and_phosphate(self):
         # the brain test on 11.6.3c (3 December 2026): "do paani milkar ek poori O₂", "ADP + Pᵢ se ATP" were refused for

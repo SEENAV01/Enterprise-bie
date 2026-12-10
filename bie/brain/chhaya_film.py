@@ -437,6 +437,29 @@ def close_ups(chhaya: dict, maps: dict = None) -> dict:
     return out
 
 
+def clean_part_ids(maps: dict) -> dict:
+    """The maps with every cut part's id made one a film may carry (a-z, digits and _, at most 24, unique in its world;
+    job k13: the placement wrote "atp-sir", the film's check refused it). Returns new maps; the same maps when every id
+    is fine."""
+    worlds, changed = {}, False
+    for name, w in ((maps or {}).get("worlds") or {}).items():
+        parts, seen = [], set()
+        for p in (w or {}).get("parts") or []:
+            pid = str(p.get("id") or "")
+            new = re.sub(r"[^a-z0-9_]+", "_", pid.lower()).strip("_")[:24] or "part"
+            if not new[0].isalpha():
+                new = ("p" + new)[:24]
+            base, k = new, 2
+            while new in seen:
+                new = f"{base[:21]}_{k}"
+                k += 1
+            seen.add(new)
+            changed = changed or new != pid
+            parts.append(dict(p, id=new) if new != pid else p)
+        worlds[name] = dict(w, parts=parts) if (w or {}).get("parts") else w
+    return dict(maps, worlds=worlds) if changed else maps
+
+
 def short_question(text: str) -> str:
     """A line's open question short enough for the corner board: what follows "sawaal (yeh) hai ki", or the line itself
     when it asks, without its fillers; "" when it stays longer than nine words or the line asks nothing."""
@@ -838,6 +861,11 @@ class Writer:
                         # a kit thing the picture does not paint is not there to shine: one comes up, big, and a ring
                         # marks it (job cf5t's review: a sparkle on empty lumen)
                         here = [_clip(p[0]), _clip(p[1], 4, BAND_TOP)]
+                        inside = self.said_area(row, world, c)
+                        if inside and not in_poly(inside, here):
+                            # "lumen mein H⁺ ki bheed": the H⁺ that shines stands in the lumen, not where the map's
+                            # H⁺ point fell (job k13, L16: one shone in the stroma above the sac and stayed 8 lines)
+                            here = into(inside, here)
                         was = self.kept.get(actor(c))
                         if not (was and math.hypot(was[0] - here[0], was[1] - here[1]) < 10):
                             # one of it on the picture: shone again, the same one is ringed (job k8, L20: two electrons)
@@ -1193,6 +1221,22 @@ class Writer:
         if q and q not in s["board"]["add"]:
             s["board"]["add"].append(q)
 
+    def said_area(self, row: dict, world: dict, thing: str) -> list:
+        """The area of the place the dekhna puts a thing in ("lumen mein H⁺ ki bheed", "H⁺ lumen mein jama"), from the
+        clause that names the thing: the longest of the last one to three words before "mein" that the eyes found as an
+        area; [] when it names none."""
+        key = bare(thing).split()[-1] if bare(thing) else ""
+        for clause in re.split(r"[;,]", norm(row.get("dekhna"))):
+            if key and key not in bare(clause):
+                continue
+            for m in re.finditer(r"((?:[\w⁺()]+\s+){0,2}[\w⁺()]+)\s+mein\b", clause):
+                said = m.group(1).split()
+                for k in range(len(said), 0, -1):
+                    poly = area_of(world, " ".join(said[-k:]))
+                    if poly and not bare(" ".join(said[-k:])) == key:
+                        return poly
+        return []
+
     def one_space(self, world: dict, places: list) -> list:
         """Two places of a line that are one space keep only the one with an area (job k12, L7: "gubbare ke andar, yaani
         lumen mein jama hote hain" gathered H⁺ twice, in the lumen and in the bucket's water round the balloon's point at
@@ -1536,6 +1580,10 @@ class Writer:
         comes from water); with no space in the world, the light reactions' own: ADP, Pᵢ and NADP⁺ come from the stroma."""
         places = [p for p in (self.duniya.get(norm(row.get("duniya"))) or {}).get("jagahen") or [] if not actor(p)]
         areas = [p for p in places if AREA.search(norm(p))]          # a molecule comes from a space, not a protein
+        if what in STROMA_SIDE:
+            # ADP, Pᵢ and NADP⁺ join on the stroma side (the matrix in a mitochondrion); the lumen and the gap between
+            # two membranes are where H⁺ gathers (job k13, L1: "lumen se" by ADP and Pᵢ, the only space the world named)
+            areas = [p for p in areas if not re.search(r"\b(lumen|intermembrane|beech|andar)\b", norm(p))]
         if not areas and what in STROMA_SIDE:
             return "stroma se"
         places = areas or places
@@ -2339,14 +2387,29 @@ class Writer:
         if not spoken(text, t):
             self.gaps.append(f"line {row.get('n')}: label {t!r} is not said in the line")
             return
-        on_thing = re.search(r"(\w+)\s+par\s+label\s*$", before)
+        on_thing = re.search(r"((?:\w+\s+){0,2}\w+)\s+par\s+label\s*$", before)
         written = re.match(r"[\"“”']\s+likh", str(row.get("dekhna") or "")[q["end"] - 1:q["end"] + 8])
         if on_thing or written:
             # "akele proton par label 'H⁺'", "'positive charge' likha aaye": written on the picture by the thing, not
             # a pin ringing an empty spot (job cf5t's review, L28)
-            thing = self.find_loose(world, on_thing.group(1)) if on_thing else []
-            spot = [thing[0][0], thing[0][1] + 11] if thing else (self.find(world, t) or [None])[0]
-            skin = self.skin_at(world, thing[0]) if thing and self.MEMBRANE.search(on_thing.group(1)) else []
+            thing = []
+            if on_thing:
+                # "chikni bahari membrane par label 'bahar wali'": the bahari membrane, not any membrane (job k13, L9:
+                # the map's plain "membrane" stood in the matrix, and the outer membrane's words with it)
+                said = on_thing.group(1).split()
+                thing = next((got for k in range(len(said), 0, -1) for got in [self.find_loose(world, " ".join(said[-k:]))]
+                              if got), [])
+            # the label's own point in the map, when it is by the thing (a kit thing's name moves with it: never)
+            own = [q for q in (self.find(world, t) if thing and not actor(t) else [])
+                   if math.hypot(q[0] - thing[0][0], q[1] - thing[0][1]) <= 30]
+            spot = list(own[0]) if own else [thing[0][0], thing[0][1] + 11] if thing else (self.find(world, t) or [None])[0]
+            wall = bool(thing) and bool(self.MEMBRANE.search(on_thing.group(1).split()[-1]))
+            skin = self.skin_at(world, thing[0]) if wall else []
+            if wall and not skin and not own:
+                # a wall with no closed space by it (the mitochondrion's outer membrane at the picture's rim): its words
+                # stand on its outer side, away from the picture's middle, not in the space it walls (job k13, L9)
+                d = math.hypot(thing[0][0] - 50, thing[0][1] - 45) or 1.0
+                spot = [thing[0][0] + 8 * (thing[0][0] - 50) / d, thing[0][1] + 8 * (thing[0][1] - 45) / d]
             if skin:
                 # "gubbare ki jhilli par label 'thylakoid membrane'": the skin itself lights, and the words stand just
                 # outside it by the named spot (job k7, L5: the words were written on the water below the balloon)
@@ -2442,6 +2505,8 @@ class Writer:
         tak", else the line's first and last things; a "soch" or "halka" teer is a thought, broken when the idea is
         (job cf5: L8's thought arrow was drawn zyada → kam, L35's reverse arrow the forward way)."""
         n, low = row.get("n"), norm(dek)
+        if self.SHRINK.search(dek) and self.TOWARD.search(dek):
+            return                    # the arrow from a picture shrunk into its corner (``shrink_away``)
         here = norm(row.get("duniya"))
         sid = f"teer{n}"
         thought = bool(re.search(r"\bsoch\b[^;]{0,14}\bteer|\bhalk[aie]\b[^;]{0,24}\bteer", low))
@@ -2815,9 +2880,21 @@ class Writer:
     def place_meanings(self, s: dict, text: str, word: str) -> None:
         """Each meaning stands just above its part where the part has settled (below would be under the subtitles near
         the foot of the picture); a thin space the parts sit in is measured across beside them."""
+        earlier = [(v[0], v[1], 0.65 * len(str(v[2] or "")) + 1.5) for v in getattr(self, "texts_here", {}).values()]
         for x, to, on in getattr(self, "pending_arrows", []):
             px, py = x["points"][0]
             half = 0.65 * len(str(x.get("text") or "")) + 1.5
+            if earlier:
+                # clear of the words earlier lines left on the picture (job k13, L6: "= stroma" written over
+                # "= thylakoid membrane")
+                def over(q):
+                    return sum(abs(q[0] - ex) < half + eh + 1 and abs(q[1] - ey) < 4.5 for ex, ey, eh in earlier)
+                tries = [(px, py), (px, py - 7), (px, py + 7), (px + half + 6, py), (px - half - 6, py),
+                         (px, py - 14), (px, py + 14)]
+                tries = [(_clip(q[0], half + 2, 98 - half), _clip(q[1], 6, BAND_TOP - 4)) for q in tries]
+                best = min(tries, key=lambda q: (over(q), tries.index(q)))
+                x["points"] = [[round(best[0], 1), round(best[1], 1)]]
+                px, py = best
             dx, dy = to[0] - px, to[1] - py
             a = [px, py + (2.8 if dy > 0 else -2.8)] if abs(dy) > 0.3 * abs(dx) else [px + (half if dx > 0 else -half), py]
             d = math.hypot(to[0] - a[0], to[1] - a[1])
@@ -3134,6 +3211,9 @@ class Writer:
 
     SHRINK = re.compile(r"(?i)\bchhot[aie]\s+ho\s*(?:kar|ke)?\s+(?:\w+\s+){0,2}(kinare|kone)")
     TOWARD = re.compile(r"(?i)\bteer\s+[\"“”']([^\"“”']+)[\"“”']\s+k[ie]\s+(?:taraf|or)")
+    # what is not a thing of the picture but a place in the course (job k13, L15: the map gave "Chapter 12" a point, so
+    # the shrunk picture got no arrow and no words)
+    POINTER = re.compile(r"(?i)\b(chapter|adhyaa?y|unit|class|kaksha|heading)\s*\d+")
 
     def shrink_away(self, s: dict, row: dict, world: dict, text: str, word: str) -> None:
         """"X chhota hokar kinare jaaye; teer 'Chapter 12' ki taraf" (job k7, L15: the mitochondrion stood full size while
@@ -3146,7 +3226,7 @@ class Writer:
         o, k = ([10.0, 70.0] if left else [90.0, 70.0]), 0.42
         s["shrink"] = {"x": o[0], "y": o[1], "scale": k}
         toward = self.TOWARD.search(dek)
-        if not toward or self.find(world, toward.group(1)):
+        if not toward or (self.find(world, toward.group(1)) and not self.POINTER.search(toward.group(1))):
             return
         n, name = row.get("n"), toward.group(1).strip()
         place = next((ps[0] for c, ps in self.places(row, world) if ps), [50.0, 50.0])
@@ -3374,6 +3454,8 @@ class Writer:
                 c, scale = centre(ends), max(scale, 1.6)
             if "kareeb se" in kaam:
                 scale = 1.5
+            if re.search(r"\bcamera\b[^;]{0,50}\bpaas\b", norm(row.get("dekhna"))):
+                scale = max(scale, 1.25)        # "camera ... paas aaye" (jobs k12 and k13, L27: the camera stayed at 1.10)
             z = {"x": round(_clip(c[0], 20, 80)), "y": round(_clip(c[1], 25, 75)), "scale": scale}
         if any(str(x["id"]).startswith("ulat") for x in s["sketch"]):
             z = {"x": 50, "y": 50, "scale": 1.0}        # the swap's two arrows run between both sides: the whole picture
