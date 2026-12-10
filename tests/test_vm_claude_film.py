@@ -1252,7 +1252,8 @@ class TheBOneForm(unittest.TestCase):
 
 class PassedCodeFilms(unittest.TestCase):
     """Seekh → BIE (CLAUDE.md): a film made by code that Navin passed keeps passing after any change. The first is k18
-    of 11.6.3b (Navin, 10 December 2026, blind beside Claude's demo v2: "film b behtar hai passed"). Its own form is
+    of 11.6.3b (Navin, 10 December 2026, blind beside Claude's demo v2: "film b behtar hai passed"); the second b2 of
+    11.6.3d ("paas hai film", 22:24 the same day). Its own form is
     held to the checks it met when he passed it, and the form today's code writes from its chhaya, maps and pictures
     may break no more rules than when it was locked, and passes its whole exam."""
 
@@ -1274,6 +1275,8 @@ class PassedCodeFilms(unittest.TestCase):
                 for name, value in (("maps.json", kept["maps"]), ("voices.json", kept["voices"]),
                                     ("flips.json", kept["flips"]), ("pictures.json", kept["pictures"])):
                     (work / name).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+                if kept.get("fixes"):              # the planner's corrections the passed film was made with (b2)
+                    (work / "fixes.json").write_text(json.dumps(kept["fixes"], ensure_ascii=False), encoding="utf-8")
                 report = vm_claude_film.code_form(work, kept["chhaya"], q)
             problems = sum(len(v) for v in (report.get("checks") or {}).values())
             self.assertLessEqual(problems, kept["most_problems"], (path.name, report.get("checks")))

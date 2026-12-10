@@ -969,7 +969,8 @@ class Writer:
         if self.needles(s, row, world, word) or self.push(s, row, world, text, word) or \
                 self.arrow_line(s, row, world, text, word):
             pass                            # a needle, a push or an arrow: the road is the arrow's, nothing travels it
-        elif kriya in ("aana-jaana", "le jaana") or (kriya == "bharna-khaali" and str(row.get("raasta") or "").strip()):
+        elif kriya in ("aana-jaana", "le jaana") or \
+                (kriya in ("bharna-khaali", "pakadna-chhodna") and str(row.get("raasta") or "").strip()):
             # bharna-khaali with a raasta: what fills goes its road (job cf5r's review, line 42: no water went up the
             # pump's pipe, only the meter spun)
             self.journey(s, row, world, kaam, text)
@@ -1037,6 +1038,7 @@ class Writer:
         self.ghost(s, row, world, word)
         self.change(s, row, world, text, word, kriya)
         self.both_crowds(s, row, world)
+        self.level_fall(s, row, world, text, word)
         self.atp_turns(s, row, world)
         self.open_question(s, row, text)
         if re.search(r"chamk|chamak", norm(row.get("dekhna"))) and not any(x["kind"] in ("sparkle", "ring", "area") for x in s["sketch"]):
@@ -1413,6 +1415,70 @@ class Writer:
                              "y0": round(max(4.0, top - 7), 1), "y1": round(top + 1, 1), "on": on})
         return True
 
+    # a level that falls ("neeche ka level gire"), or water that lessens ("neeche ka paani ghata"); never water that
+    # falls onto something ("paani turbine par gire")
+    FALLS = re.compile(r"\blevel\b\s+(?:\w+\s+){0,2}?(?:gir|ghat|kam ho|utar)\w*|\b(?:paani|pani|jal)\b\s+(?:\w+\s+)?(?:ghat|kam ho)\w*")
+
+    def level_fall(self, s: dict, row: dict, world: dict, text: str, word: str) -> bool:
+        """A body of water whose level falls, so the difference to the other grows ("neeche ke paani se alag nali se
+        paani nikle, neeche ka level gire; upar-neeche ka farq bada dikhe"; Navin on job b2, 10 December 2026: "baandh
+        ke neeche ka pani nikal liya jaaye taaki fark aur jyada bada ho jaaye to wo bada hota dikhana tha"). Its level
+        is marked, then a lower one with an arrow down as the water is drawn off, and the measure from the other level
+        stretches to it on the difference's word. The levels are the map's (``levels``), else the tops of the eyes'
+        areas, else a little above the named points."""
+        said = norm(row.get("dekhna")) + " ; " + norm(row.get("badlaav"))
+        m = self.FALLS.search(said)
+        if not m:
+            return False
+        self.need("levels")
+        at, areas = world.get("at") or {}, world.get("areas") or {}
+        waters = {k: points_of(v)[0] for k, v in at.items() if self.LIQUID.search(k) and points_of(v)}
+        if len(waters) < 2:
+            return False
+        given = {norm(k): float(v) for k, v in (world.get("levels") or {}).items() if isinstance(v, (int, float))}
+
+        def surface(name):
+            if norm(name) in given:
+                return given[norm(name)]
+            box = (areas.get(name) or {}).get("box")
+            return float(box[1]) if box else waters[name][1] - 4
+
+        def span(name):
+            box = (areas.get(name) or {}).get("box")
+            return (float(box[0]), float(box[2])) if box else (waters[name][0] - 12, waters[name][0] + 12)
+        lead = said[:m.start()].split()[-2:]                    # "neeche ka" level gire
+        falls = next((k for k in waters if lead and norm(" ".join(lead + ["paani"])) == norm(k)), None) or \
+            next((k for k in waters if lead and lead[0] in norm(k).split()), None) or \
+            max(waters, key=lambda k: surface(k))
+        others = [k for k in waters if k != falls and abs(surface(k) - surface(falls)) > 8]
+        if not others:
+            return False
+        high = min(others, key=surface)
+        y_up, y_low = surface(high), surface(falls)
+        x0, x1 = span(falls)
+        depth = max(4.0, ((areas.get(falls) or {}).get("box") or [0, 0, 0, y_low + 10])[3] - y_low)
+        drop = min(5.0, 0.45 * depth)
+        n = row.get("n")
+        mx = _clip(x0 + 4 if x0 > span(high)[1] else x1 - 4)
+        first = on_word(text, "neeche") or word
+        falling = next((w for w in re.findall(r"[\w']+", text) if re.match(r"(?i)(nikal|gir|ghat|kam|utar|bah)", w)), "") or word
+        grows = next((w for w in re.findall(r"[\w']+", text) if re.match(r"(?i)(bada|badh|zyada|jyada)", w)), "") or \
+            on_word(text, "fark") or on_word(text, "farq") or falling
+        ux = span(high)[1] if span(high)[1] < mx else span(high)[0]
+        s["sketch"] += [
+            sk(f"lvl{n}a", "line", [[_clip(x0 + 2), _clip(y_low)], [_clip(x1 - 2), _clip(y_low)]], "gold", first, hand=True),
+            sk(f"lvl{n}u", "line", [[_clip(ux - 4), _clip(y_up)], [_clip(mx + 2), _clip(y_up)]], "chalk", first, hand=True),
+            sk(f"naap{n}", "measure", [[mx, _clip(y_up)], [mx, _clip(y_low)]], "gold", first, hand=True),
+            sk(f"lvl{n}b", "line", [[_clip(x0 + 2), _clip(y_low + drop)], [_clip(x1 - 2), _clip(y_low + drop)]], "gold",
+               falling, hand=True),
+            sk(f"lvl{n}d", "arrow", [[_clip((x0 + x1) / 2 + 6), _clip(y_low + 0.6)],
+                                     [_clip((x0 + x1) / 2 + 6), _clip(y_low + drop - 0.4)]], "gold", falling, hand=True),
+            sk(f"naap{n}b", "measure", [[mx, _clip(y_up)], [mx, _clip(y_low + drop)]], "gold", grows,
+               text="farq ↑", hand=True)]
+        s["unsketch"] += [{"id": f"lvl{n}a", "how": "fade", "on": falling}, {"id": f"naap{n}", "how": "fade", "on": grows}]
+        self.fade_next |= {f"lvl{n}u", f"lvl{n}b", f"lvl{n}d", f"naap{n}b"}      # they go with the line
+        return True
+
     def filling(self, s: dict, row: dict, world: dict, word: str) -> None:
         """bharna-khaali with no raasta: what fills gathers inside its place (H⁺ jama in the balloon, the lumen, the
         intermembrane space); a body of water's level rises."""
@@ -1773,6 +1839,12 @@ class Writer:
         said = str(duniya.get("peeche_chalti") or "")
         if said:
             self.need("flow", said)
+            here = norm(row.get("duniya"))
+            named = {norm(c): c for r in self.rows if norm(r.get("duniya")) == here for c in r.get("cheezein") or []}
+            for wheel in self.WHEEL.findall(said):
+                # a wheel the flow runs over is a cut part, so the water turns it (Navin on job b2, 10 December 2026:
+                # "turbine nhi ghumta"; the map had cut nothing, as nothing asked for it); named as the lines name it
+                self.need("parts", named.get(norm(wheel), wheel))
         if not flow or not said:
             return
         start = re.search(r"line\s*(\d+)", said)
@@ -1789,6 +1861,28 @@ class Writer:
                            "by": "", "size": 0})
         self.flowing = True
         self.flow_roads = list(getattr(self, "flow_roads", [])) + [s["moves"][-1]["points"]]
+        self.spin_wheels(s, world, s["moves"][-1]["points"])
+
+    WHEEL = re.compile(r"(?i)\b(turbine|pahiya|chakki|wheel|pankha|rotor)\b")
+
+    def spin_wheels(self, s: dict, world: dict, road: list) -> None:
+        """What flows past a wheel the picture cuts turns it (Navin, 1 December: "kya turbine ghuma"; jobs cf5r's and
+        cf5s's reviews, L41; job b2: the dam's own flow ran past the turbine and it stood still). A wheel the map names
+        on the road but has not cut is asked for (``needs``)."""
+        samples = self._samples(road)
+        for p in world.get("parts") or []:
+            b = p.get("box") or []
+            if len(b) == 4 and self.WHEEL.search(str(p.get("name") or p.get("id"))) and \
+                    any(math.hypot(q[0] - (b[0] + b[2]) / 2, q[1] - (b[1] + b[3]) / 2) < 10 for q in samples) and \
+                    not any(a.get("part") == p["id"] for a in s["acts"]):
+                s["acts"].append({"part": p["id"], "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "",
+                                  "follow": False})
+        cut = {norm(p.get("name") or p.get("id")) for p in world.get("parts") or []}
+        for name, v in (world.get("at") or {}).items():
+            at = points_of(v)
+            if self.WHEEL.search(name) and at and norm(name) not in cut and \
+                    any(math.hypot(q[0] - at[0][0], q[1] - at[0][1]) < 10 for q in samples):
+                self.need("parts", name)
 
     FLOW_SAYS = {"e-": re.compile(r"(?i)\belectron"), "H+": re.compile(r"(?i)(\bh\+|\bh⁺|\bproton|\bhydrogen ion)"),
                  "water": re.compile(r"(?i)\b(paani|pani|water|jal|dhaara|beh\w*)\b")}
@@ -1983,14 +2077,7 @@ class Writer:
         if what in ("water", "H2O", "drop") or grain:
             # what flows past a wheel the picture cuts turns it (Navin, 1 December: "kya turbine ghuma"; jobs cf5r's and
             # cf5s's reviews, L41)
-            road = [p for m in s["moves"] for p in m["points"]]
-            for p in world.get("parts") or []:
-                b = p.get("box") or []
-                if len(b) == 4 and re.search(r"(?i)\b(turbine|pahiya|chakki|wheel|pankha)\b", str(p.get("name") or p.get("id"))) and \
-                        any(math.hypot(q[0] - (b[0] + b[2]) / 2, q[1] - (b[1] + b[3]) / 2) < 10 for q in self._samples(road)) and \
-                        not any(a.get("part") == p["id"] for a in s["acts"]):
-                    s["acts"].append({"part": p["id"], "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "",
-                                      "follow": False})
+            self.spin_wheels(s, world, [p for m in s["moves"] for p in m["points"]])
         light = next((c for c in row.get("cheezein") or [] if actor(c) == "light"), "")
         if light and actor(who) != "light" and re.search(rf"\b{re.escape(norm(light).split()[-1])}\b[^;,.]{{0,50}}?\b(pad|gir)\w*", dek):
             # "roshni pade": the light falls on what takes it, a short fall of its own; the electron runs the roads
@@ -2162,6 +2249,21 @@ class Writer:
             if made in ("ATP",) and find(world, k):
                 return find(world, k)[0]
         stops = [st for st in self.route(world, row.get("raasta") or "") if st["points"]]
+        if len(stops) > 1:
+            # two roads ("stroma → PQ; stroma → FNR") and the dekhna says where it is made ("FNR par H⁺ NADPH mein
+            # jude"): the road that ends there (job b2, L16: NADPH was made at PQ and flew along the chain to FNR)
+            dek = norm(row.get("dekhna"))
+            for clause in re.split(r"[;,]|\baur\b", dek):
+                at_ = re.search(r"([\w⁺₁₀ ]{2,30}?)\s+par\b", clause)
+                if not at_ or not re.search(r"\bjud|\bban", clause):
+                    continue
+                said = at_.group(1).split()
+                for st in stops:
+                    end = norm((st.get("names") or [""])[-1])
+                    if end and any(" ".join(said[-k:]) == end for k in range(1, len(said) + 1)):
+                        stops = [st] + [x for x in stops if x is not st]
+                        break
+                break
         names = stops[0].get("names") or [] if stops else []
         if len(names) >= 2 and len(stops[0]["points"]) >= 2 and not AREA.search(norm(names[-1])) and \
                 AREA.search(norm(names[0])):
@@ -2209,6 +2311,15 @@ class Writer:
                 from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
             from_at = [_clip(from_at[0]), _clip(from_at[1])]
             ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at, actor(name)), "road": []})
+        if not ins:
+            # only what this line's own road brings joins ("stroma → FNR" and "FNR par H⁺ NADPH mein jude"): the trip
+            # becomes the meeting's input, so the thing that arrives is the one used up (job b2, L16)
+            for m in [m for m in s["moves"] if not m.get("loop") and m.get("points") and len(m["points"]) >= 2
+                      and m["what"] in {actor(i) for i in inputs}
+                      and math.hypot(m["points"][-1][0] - site[0], m["points"][-1][1] - site[1]) < 6][:2]:
+                s["moves"].remove(m)
+                ins.append({"what": m["what"], "from": [_clip(m["points"][0][0]), _clip(m["points"][0][1])], "came": "",
+                            "road": []})
         if not ins:
             if not quiet:
                 self.gaps.append(f"line {row.get('n')}: judna into {made!r}, but nothing it is made from is a kit thing")
