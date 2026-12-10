@@ -13,9 +13,7 @@ The order from here is ROADMAP, "Agreed on 9 December 2026":
 
 Claude decides the technical how (NIYAM TG-7).
 
-**Now:** Raasta 1a, the new blind A/B. Job k17 (11.6.3b, ₹0, exam 42/42) went to Navin beside Claude's demo v2 as
-film-A.mp4 and film-B.mp4 (label corner covered on both, order random, mapping private), 10 December afternoon; his verdict
-decides the next step (Raasta 1b on a heading the new rules never saw, or more of 11.6.3b). How k17 got there:
+**Now:** Raasta 1a after the blind A/B. Navin, 10 December 2026, 15:10: "Film A is better" (A was BIE's k17, B Claude's demo v2); then: "film a has a better experience film b is neat and smooth ... yeh frames se bahar view se bahar film screen ke yeh ek baar tum apni aankh se dekho, thoda neat and smooth". k17 is not locked. Looked at from both MP4s line by line: k17 leaned 1.2-1.3x on pictures their subject already filled (the bucket's rim, the mitochondrion's end, the first place's ring went off the frame), and its MP4, recorded on the slow VM, moved its camera at 12.5 pictures a second. PR `smooth-camera`: the camera keeps what it shows (`bie/brain/film_frame.py`), the MP4 rendered frame by frame on the page's clock (`tools/film_render.py`), names 2 % from the edge, the place name clear of the subtitle, and pictures drawn with room around their subject (the skill, the pictures report's "room"); then a VM job and the before/after to Navin. How k17 got there:
 - job k13 (fresh plan) and its fixes, PR #367: the exam went from 38 to 42 of 42;
 - job k14 and its fixes: round places drawn round, the skin's white line (#369), eyes v5 with SAM cuts, one size per kind
   of thing, words clear of names and chips, the last picture held (#370); a chain's name over a bracket, a journey's road (#371);

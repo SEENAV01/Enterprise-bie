@@ -4769,3 +4769,57 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
     lines where film_look found 4 still; not kept.
   - A qualifier check (the book's "usually" against the script's "always") was tried on the passed scripts: every
     find was wrong (Hinglish hedges, "sirf ek" as a count); not built.
+
+## 10 December 2026 (evening): Navin's verdict on the blind A/B, and a camera that keeps what it shows (PR `smooth-camera`)
+
+- **Navin, 15:10:** "Film A is better" (A was BIE's k17, B Claude's demo v2). On the lock card: "film a has a better
+  experience film b is neat and smooth tum khud bhi tulna karo pehale achhe se dekho ... yeh frames se bahar view se
+  bahar film screen ke yeh ek baar tum apni aankh se dekho, thoda neat and smooth". k17 is not locked.
+- **Looked at from both MP4s** (every line's most zoomed moment side by side, and every frame's change):
+  - k17's camera leaned 1.2-1.3x on 78 % of the film (the demo 62 %), on pictures their subject already filled: the
+    bucket's rim and sides off the frame (L4-L7), the mitochondrion's end (L13-L14), the outer membrane pressed to
+    the top (L10-L12), the first place's ring and its PS II out of view (L25-L26), NADPH cut by the right edge.
+  - k17's MP4 was recorded on the slow VM: while the camera moved, every other frame repeated (a whole-frame change,
+    then the same frame: 12.5 pictures a second at 1:50, 2:11, 2:31, 2:36); the demo, recorded on a faster machine,
+    changed every frame. The screen moved in 67 % of k17's frames against 53 % of the demo's.
+  - Names stood 4 px from the left edge ("Thylakoid membrane", L30-L40); the place name ran under long subtitles.
+  - The pictures themselves put their subject at the edges (the bucket asked "rim at y 6, base at y 94"; the
+    mitochondrion at x 0): a lean on them cannot help cutting.
+- **Changed in BIE:**
+  - `bie/brain/film_frame.py` (new): every zoom and camera move of the player's data is held to what the camera must
+    keep inside the frame (a margin at the sides and top, the subtitle's band at the bottom): the picture's mapped
+    things and cut parts, the line's own pins, moves, meetings (a big molecule whole), arrows and the marks still on
+    the screen, and the whole subject when the picture shows one thing on a plain ground (found in the picture
+    itself, so its unmapped rim counts). The zoom point moves the least it must; a lean shrunk below 1.1 is no lean
+    and the light points instead (the player's `light` flag). `chhaya_film` writes each picture's things into the
+    form (`frame`); `studio_film.finish_for_player` applies it, so a re-wrapped old film gets it too.
+  - `tools/film_render.py` (new): the MP4 rendered frame by frame on the page's own clock (25 a second, each the page
+    at its own moment, whatever the machine), its sound laid on as before; the film stage uses it and records only if
+    the render made no MP4.
+  - The player: a name keeps 2 % of the frame clear of the edge; the place name shows only the place we are at, then
+    stands above the subtitle, when it would run under it.
+  - Pictures with room: the planner skill asks a one-thing picture to leave 8 % at the sides and top and the bottom
+    15 % plain; `pictures-report.json` names under "room" a drawn picture that leaves less (the maker may redraw it);
+    the code's own prompt asks the same.
+- **Measured on k17's own page and pictures (rebuilt here with the new code):**
+  - Time the camera leans: 78 % -> 52 %; names touching the frame's edge: 8 lines -> 0; things cut by the edge
+    beyond the planned exits: L1, L14, L23-L26 -> none (left: an H⁺ leaving on L8 and the light coming in on L18,
+    both on purpose); exam on the k13 fixture 42/42, form problems 32 as before.
+  - Looked at side by side at k17's most zoomed moments: the bucket whole with its rim (L4-L7), both halves whole
+    (L8), the whole mitochondrion (L12-L13) and both membranes (L10-L11), ring 1 and PS II and NADPH in view
+    (L25-L26); the thylakoid lines still lean (L18-L24) with every protein and ring whole.
+  - Smoothness (frame-to-frame change of the whole MP4): repeated frames inside a camera move, k17's recording 339,
+    the demo's recording 235, the new render 0; sudden jumps 435, 308 and 38. The render took 11.7 minutes here for
+    the 4.2-minute film (the recording took 6.9 on the VM); every line's voice ends before the next begins.
+  - Cost: the new film_look on the page found the same problems plus longer stills on L4-L5 (4.0 and 4.5 s against
+    3.5) and one name on a moving thing for 1.2 s (L7); things on a phone held upright under 40' on 18 lines (15):
+    less lean, smaller things. The thin band's H⁺ (L12-L14) are seen at 1.0 with the light on them.
+- **Checked on job b1 (11.6.3d, 34 lines, made before this change, re-wrapped with it):** its own look found "Stroma"
+  above the top edge (L5-L8), NADP⁺ drawn half the frame wide and half off the right edge for four lines (L7-L10), and
+  NADPH cut at the corners. Added in the same PR: names kept off the top edge too; a big molecule (travelling or made
+  at a meeting) no wider than 22 % of the frame, resting whole inside it; the camera keeps the big molecules earlier
+  lines left resting. Re-wrapped, b1's edges: labels 0, NADP⁺ and NADPH cut 25-69 % -> under 5 %.
+- **Lesson kept:** what Navin calls neat is a frame that cuts nothing that matters and moves at the screen's own rate;
+  a closer look is worth it only where the picture leaves room. A machine's speed must never reach the film: render
+  on the page's clock, do not record. A picture's composition decides what the camera can do, so the room is asked
+  of the picture.

@@ -140,7 +140,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
 .fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
 .path{position:absolute;left:1.6%;bottom:3%;display:flex;gap:.35em;align-items:center;padding:.3em .75em;border-radius:999px;background:rgba(8,26,33,.74);color:#cfdadc;font-size:clamp(.56rem,1.1vw,.82rem);font-weight:600;pointer-events:none;animation:inn .6s both}
-.path i{font-style:normal;opacity:.6}.path b{color:var(--gold)}.path b.new{animation:pathnew 1.4s .3s both}
+.path.short>span,.path.short>i{display:none}.path i{font-style:normal;opacity:.6}.path b{color:var(--gold)}.path b.new{animation:pathnew 1.4s .3s both}
 @keyframes pathnew{from{opacity:0;transform:translateX(-8px)}}
 .mtag{transition:opacity .25s}
 .vnote{margin-top:8px;padding:9px 12px;border-radius:9px;background:var(--gold);color:#17140a;font-weight:700;font-size:.92rem}
@@ -268,6 +268,7 @@ const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 // the camera leans in, at most CAM_MAX, and the light points: Navin, 24 November 2026, 19:21, on r4: "jiski baat ho rahi
 // sirf use dikhane ke chakkar mein bahut kuchh screen ka hissa chhup jata hai, isme sudhar karo" (a dive is apart: it goes
 // inside). ``lit`` is the light on the part the camera leans to, full on any lean
+const EDGE_GAP=.02;   // a name's least gap from the frame's edge, a share of the frame's width
 const CAM_MAX=1.3,SOFT=1.1;   // SOFT: the camera's turn on a road or a process (rule F1, Navin, 29 November 2026)
 // Navin, 1 December 2026: the 29 November light and camera rules are off unless the film says camera29; the camera of
 // 24 November leans in up to CAM_MAX and the light sits gently on its point
@@ -281,9 +282,9 @@ const cam={ox:50,oy:50,s:1,lit:0,from:null,to:null,t0:0,ms:1600,fade:1,tx:0,ty:0
 const VIEW_MODE=(()=>{try{return new URLSearchParams(location.search).get('view')||'';}catch(e){return '';}})();
 if(VIEW_MODE)document.documentElement.classList.add('view-'+VIEW_MODE);
 let camFree=false;
-function camTo(x,y,s,ms){if(VIEW_MODE==='whole'&&s>.999&&s<=CAM_MAX+1e-6)s=1;
+function camTo(x,y,s,ms,light){if(VIEW_MODE==='whole'&&s>.999&&s<=CAM_MAX+1e-6)s=1;
   if(VIEW_MODE==='close'){if(!camFree&&s>.999&&s<=CAM_MAX+1e-6&&cam.s>.999)return;if(!camFree)cam.closeOn=false;}
-  cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
+  cam.from={ox:cam.ox,oy:cam.oy,s:cam.s,lit:cam.lit};cam.to={ox:x,oy:y,s:s,lit:s>1.04||light?1:0};cam.t0=performance.now();cam.ms=reduced?1:ms;}
 function camStep(now){if(cam.to){const t=ease((now-cam.t0)/cam.ms);cam.ox=cam.from.ox+(cam.to.ox-cam.from.ox)*t;cam.oy=cam.from.oy+(cam.to.oy-cam.from.oy)*t;
     cam.s=cam.from.s+(cam.to.s-cam.from.s)*t;cam.lit=cam.from.lit+(cam.to.lit-cam.from.lit)*t;if(t>=1)cam.to=null;}
   // as the camera turns it brings the part towards the middle (60% of the way at a full turn), never so far that the
@@ -442,9 +443,10 @@ function addStream(m,born,until){const path=spline(m.points||[]);
   const shine=sv('path',{d:path.d,fill:'none',stroke:'#dff4ff','stroke-width':.55,'stroke-linecap':'round','stroke-dasharray':'1.1 2.2',opacity:0},wsvg);
   const foam=sv('path',{d:path.d,fill:'none',stroke:'#ffffff','stroke-width':.25,'stroke-linecap':'round','stroke-dasharray':'.3 3.1',opacity:0},wsvg);
   actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
-function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
+function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);let path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd&&!m.floor)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
+  if(KIT.molecules[m.what]&&items.length&&(m.points||[]).length)path=spline(wholeRoad(m.points,items));
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
   // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
   if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});
@@ -474,10 +476,24 @@ function addFuse(f,born){const x=f.x,y=f.y*.5625;const a=sprite('cell','gold',ws
   const made=sprite('cell','purple',wsvg);made.style.opacity=0;actors.push({kind:'fuse',x,y,a,b,ring,made,born});addLabel(f.label,f.x,f.y-6,'pin math',born+1100);}
 // reacts: inputs fly in to one point, a flash, the products appear there and fly to where they go (and stay there)
 const W=(x,y)=>[x,y*.5625];
+// a meeting's product rests whole inside the frame, above the subtitle, and never wider than MOL_MAX of the frame (job
+// b1, 11.6.3d L8-L10 and L16: NADP⁺ and NADPH, drawn half the frame wide at the picture's right edge, ran off it)
+const MOL_MAX=22;
+function keepWhole(o){let b=null;try{b=o.g.getBBox();}catch(e){}if(!b||!(b.width>0))return;
+  o.k=Math.min(1,MOL_MAX/b.width);const hw=Math.max(-b.x,b.x+b.width)*o.k,hh=Math.max(-b.y,b.y+b.height)*o.k,top=1.7,bottom=56.25*.86;
+  o.to=[hw*2>96?50:Math.min(Math.max(o.to[0],2+hw),98-hw),hh*2>bottom-top?(top+bottom)/2:Math.min(Math.max(o.to[1],top+hh),bottom-hh)];}
+// a big molecule that travels is no wider than MOL_MAX either, and its road keeps it whole inside the frame, but for a
+// first point at the picture's edge (a way in); job b1, 11.6.3d L7-L10: NADP⁺ half off the right edge for four lines
+function wholeRoad(points,items){let b=null;try{b=items[0].getBBox();}catch(e){}if(!b||!(b.width>0))return points;
+  if(b.width>MOL_MAX){items.forEach(g=>sized(g,MOL_MAX/b.width,1));try{b=items[0].getBBox();}catch(e){return points;}}
+  const hw=Math.max(-b.x,b.x+b.width),hh=Math.max(-b.y,b.y+b.height)/.5625,top=3,bottom=86;
+  return points.map((q,i)=>{if(i===0&&(q[0]<4||q[0]>96||q[1]<4||q[1]>96))return q;
+    return[hw*2>96?50:Math.min(Math.max(q[0],2+hw),98-hw),hh*2>bottom-top?(top+bottom)/2:Math.min(Math.max(q[1],top+hh),bottom-hh)];});}
 function place(g,x,y,sc,op){g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${sc.toFixed(3)})`);g.style.opacity=op.toFixed(3);}
 function addReact(r,born){const at=W(r.at[0],r.at[1]),ms=Math.max(1500,Math.min(9000,r.ms||4000));
   const ins=(r.inputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),from:W(x.from[0],x.from[1]),what:x.what}));
   const outs=(r.outputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),to:W(x.to[0],x.to[1]),what:x.what}));[...ins,...outs].forEach(o=>{o.g.style.opacity=0;floored(o.g,o.what,r.size);});
+  outs.forEach(keepWhole);
   // a product that a later meeting takes is the same thing: its resting copy goes as it flies in (Claude's fresh gold film
   // of 11.6.3a, line 27: the hydrogen stayed whole while its proton appeared beside it)
   for(const ac of actors)if(ac.kind==='react')for(const o of ac.outs)for(const x of ins)
@@ -498,7 +514,7 @@ function stepReact(ac,t,now){const period=ac.ms+1200;if(t<0)return;const tt=ac.l
   ac.outs.forEach((o,i)=>{if(o.goneAt&&now>=o.goneAt){o.g.style.opacity=0;return;}const n=ac.outs.length,off=(i-(n-1)/2)*3,grow=Math.min(1,Math.max(0,(u-.5)/.08)),e=ease(Math.min(1,Math.max(0,(u-.6)/.4)));
     const sx=ac.at[0]+off,x=sx+(o.to[0]-sx)*e,y=ac.at[1]+(o.to[1]-ac.at[1])*e+(u>1?Math.sin(now/350+i)*.2:0);
     let fade=ac.loop&&tt>ac.ms?Math.max(0,1-(tt-ac.ms)/900):1;if(ac.leave&&!ac.loop&&t>ac.ms+ac.leave)fade=Math.max(0,1-(t-ac.ms-ac.leave)/700);
-    place(o.g,x,y,.3+.7*grow,u<.5?0:fade);});}
+    place(o.g,x,y,(.3+.7*grow)*(o.k||1),u<.5?0:fade);});}
 // cycles: carriers go round a loop of stations; at each station a carrier becomes the next molecule, takes what
 // flies in (CO2, ATP, NADPH) and gives what flies away (ADP, NADP+, a G3P that leaves to make sugar)
 function addCycle(c,born){const cx=c.x,cy=c.y*.5625,rx=c.rx,ry=c.ry*.5625,ms=Math.max(6000,Math.min(30000,c.ms||14000));
@@ -820,12 +836,17 @@ const y=sy*.5625;
       if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
       shown[i].box.style.top=top+'%';shown[i].lead.setAttribute('y2',top*.5625);}}
   // a name never runs off the frame's edge (job k6's look, 11.6.3b: "bahar wali", "andar" and "Thylakoid membrane" were
-  // cut by the left edge): a label that would, slides back inside
+  // cut by the left edge): a label that would, slides back inside, and keeps 2% of the frame clear of the edge (job k17:
+  // "Thylakoid membrane" stood 4 px from the left edge from L30 to L40)
   const st=$('stage').getBoundingClientRect(),SW=st.width||1;
   for(const l of shown){const a=l.box.getBoundingClientRect();let dx=0;
-    if(a.left<st.left+4)dx=st.left+4-a.left;else if(a.right>st.right-4)dx=st.right-4-a.right;
-    if(!dx)continue;if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+dx/SW*100)+'%';
-    else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-dx/SW*100)+'%';}}
+    if(a.left<st.left+EDGE_GAP*SW)dx=st.left+EDGE_GAP*SW-a.left;else if(a.right>st.right-EDGE_GAP*SW)dx=st.right-EDGE_GAP*SW-a.right;
+    if(dx){if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+dx/SW*100)+'%';
+      else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-dx/SW*100)+'%';}
+    // and never off the top (job b1, 11.6.3d L5-L8: "Stroma" stood above the frame's top edge)
+    const dy=st.top+EDGE_GAP*SW-a.top;
+    if(dy>0&&l.box.style.top){const top=parseFloat(l.box.style.top)+dy/H*100;l.box.style.top=top+'%';
+      if(!l.math&&!l.word&&!l.box.classList.contains('old'))l.lead.setAttribute('y2',top*.5625);}}}
 
 // --- arrows and effects (world space: they zoom with the picture) ----------------------------------------------------------
 // a new step quiets the steps before it: their arrows, arrow labels, step numbers and counts stay, dimmed
@@ -942,9 +963,16 @@ function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage')
   aliveLayer(s);deepLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
 // where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
+// the place name never runs under the subtitle (job k17: "Mitochondria (cutaway) › Mitochondria (cutaway) paas se" sat
+// under a long subtitle on L10-L12): it first shows only the place we are at, then stands above the subtitle
+function pathClear(){const p=$('stage').querySelector('.path'),s=$('sub');if(!p||!s)return;p.classList.remove('short');p.style.bottom='';
+  const hit=()=>{const a=p.getBoundingClientRect(),b=s.getBoundingClientRect();
+    return b.width>0&&b.height>0&&a.right>b.left-6&&a.left<b.right+6&&a.bottom>b.top-4&&a.top<b.bottom+4;};
+  if(!hit())return;p.classList.add('short');if(!hit())return;
+  const st=$('stage').getBoundingClientRect(),b=s.getBoundingClientRect();p.style.bottom=((st.bottom-b.top+6)/(st.height||1)*100).toFixed(2)+'%';}
 function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
   const p=s.path.length>4?['\u2026',...s.path.slice(-3)]:s.path;   // the last three places, after a long way in
-  p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);}
+  p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);pathClear();}
 // the old picture that zooms or fades away keeps the frame its clip was showing (a story's last photo frame, not its
 // first: the blend of 2 December 2026 dived out of Mitchell bent over his microscope after he had raised his hand)
 const WRITTEN='.pin,.flab,.skt,.words,.beads,.bigw';     // the words on a picture, not the picture
@@ -1002,7 +1030,7 @@ function hushOf(now){if(!HUSH)return 1;return HUSH.on?Math.max(0,1-(now-HUSH.t)/
 function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
   {const was=k>0&&HUSH&&HUSH.on,now0=performance.now();HUSH=t.hush?{on:true,t:was?HUSH.t:now0}:(was?{on:false,t:now0}:null);}
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
-  $('sub').textContent=t.en||t.text;const now=performance.now();bar(si,k,playing);askStep(t,k);
+  $('sub').textContent=t.en||t.text;pathClear();const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
   cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400,t.step_at);
   // N5: the book's figure only on its own lines; a diagram's later things (data-from) come in on their line (job g1)
@@ -1015,10 +1043,11 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   const zm=t.zoom||{},tr=t.shrink?[]:L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
   // a picture sent away ("chhota hokar kinare jaaye", job k7 L15) shrinks into its corner and leaves room for what it points at
   if(t.shrink)camTo(t.shrink.x,t.shrink.y,Math.max(.2,Math.min(.95,t.shrink.scale)),1700);
-  else if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700);
+  // a lean that would cut what the camera keeps comes as the light alone (light: 1, bie/brain/film_frame.py)
+  else if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700,!!zm.light);
   // the camera goes close to what the voice names now and follows a thing that travels (Navin, 24 November 2026: "zoom
   // effects camera angles ka behtreen use krke taaki user ka dhyan script ke sath bandh jaaye"); BIE times it to the words
-  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001)cam.litAt=null;camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200);}},Math.max(0,(c.at||0)*1000)));}
+  {const my=token;tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){if((c.scale||1)<=1.0001&&!c.light)cam.litAt=null;camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200,!!c.light);}},Math.max(0,(c.at||0)*1000)));}
   // a new step: what earlier steps sent moving goes quiet too, so the new step's flow is the one that glows (F1)
   if(t.step||((t.arrows||[]).length&&k))quiet();if(t.step){actors.forEach(a=>{if(a.kind==='move')a.dim=true;});stepMark(t);}countAdd(t.count);
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
