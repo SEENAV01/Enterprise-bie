@@ -764,6 +764,18 @@ class Blend(unittest.TestCase):
             s["aside"] = False
         self.assertTrue([p for p in studio_film.problems(film, question) if "shots; this" in p])
 
+    def test_a_close_up_dived_into_does_not_count_against_the_shot_limit(self):
+        # job k13: the thin space's own close-up (L10-11) made 15 shots where 14 were allowed
+        # 40 lines in 15 shots, as k13: one line of the thin space in its own close-up
+        film = {"shots": [shot(f"G{i}", [sentence()] * 3) for i in range(1, 13)] + [shot("G13", [sentence()] * 2)]}
+        close = shot("G14", [sentence()])
+        close["dive"] = {"x": 70, "y": 80}
+        film["shots"] += [close, shot("G15", [sentence()])]
+        question = {"script_lines": ["x"] * 40}
+        self.assertFalse([p for p in studio_film.problems(film, question) if "shots; this" in p])
+        close["dive"] = {"x": -1, "y": -1}                                                       # a cut, not a dive
+        self.assertTrue([p for p in studio_film.problems(film, question) if "shots; this" in p])
+
     def test_inside_a_story_one_aside_may_dive_into_the_next(self):
         a = shot("P11", [sentence("Socho, ek zamaane mein bade-bade vaigyanik bhi yahi maante the.")], aside=True)
         b = shot("G12", [sentence("Woh saalon tak aise molecule ko dhoondhte rahe.")], aside=True)
