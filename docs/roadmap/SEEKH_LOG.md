@@ -4725,3 +4725,47 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:**
   - The MP4's own frames run up to 5 s behind `watch.json` by the film's end. Check a film from `film_look`'s frames, which are named by line, not from MP4 frames at `watch.json` times. Two "faults" on k14 (L15's "Chapter 12", L39–40) were only frames taken at the wrong moment.
   - A page can be rebuilt from a run's own page data with a new film form (`player_data` with the old pictures and voice). This checks a code change on the real film without a VM run. The rebuild with the unchanged form reproduces the page exactly.
+
+## 10 December 2026 (afternoon): k15 to k17, the blind A/B, and books half A parts 2 to 4
+
+- **k15** (k14 resumed with #369 and #370, ₹0, 20.2 minutes, exam 42/42): no screen problem in its frames beyond
+  the phone notes, but its eyes were all grown: SAM looked in the default model cache, not in parts-models (#374).
+- **k16** (k15 resumed with #371 and #374, ₹0, 19.9 minutes, exam 42/42): SAM ran on the VM ("sam": true), 25 places
+  cut by SAM and 56 grown. Line by line beside the demo, most lines are at the demo's level; still behind on L1
+  (titled halves), L8 (the H⁺ gone on a return), L9 (the inner membrane's outline), L10 and L11 (both membranes
+  named), L13 (the H⁺ in one clump).
+- **k17** (k16 resumed with #377, ₹0, 20.6 minutes, exam 42/42): the four fixes seen in its own frames (L1, L8, L10,
+  L13); no line worse than k16. Sent to Navin as a blind A/B beside demo v2: the label corner covered on both, the order
+  random, the mapping kept private (11.6.3b, film-A.mp4 and film-B.mp4).
+- **Changed in BIE (film):**
+  - #371: the chamakna ring marks where the shone thing stands; a journey through four stops draws its road; a name
+    the map gives three points is written once over a bracket.
+  - #374: the parts worker's model cache for the eyes, so SAM runs on the VM.
+  - #377: titled halves (N6 split from the film code), the player keeps the names over the half in view; a picture
+    keeps its crowds on a return; a space between two membranes names both; a thin band's crowd spreads along it;
+    a membrane's line drawn only from a clean SAM cut (k16's matrix cut ran across the cristae: not drawn).
+- **Changed in BIE (books, half A):**
+  - #375 (reading guards): a font's hidden glyphs read (19,014 in 21 chapters, Physics 7 alone 17,980); two chapters
+    that could not be read at all (Physics keph106 and keph207, one zero-width glyph each) now read.
+  - #379: Chemistry's drawn equilibrium arrows read as ⇌ (161 in Chemistry 6; its whole-line equations read
+    0 -> 57); hidden glyphs read before marks (Physics 7: superscripts 164 -> 209, lost powers 13 -> 2).
+  - #376 (the number engine `ank` and the ledger engine `hisaab`, R2 and R3): 7 number findings and 3 unbalanced
+    equations on the 64 chapters, all true book errors (keph101's e without its minus; kech201 exercises 7.14 and
+    7.17 (b); kech105's CaCo₃; kebo115's 1,500,00 ...).
+  - #378 (the name register `naam`, R6, and the dated-facts register `taaza`, R4): 22 true name findings of 24 and
+    15 dated facts, all true (kegy105 citing the 2024-25 report under the ministry renamed in 2014 ...).
+  - The writer's self-check (`tools/script_writer_check.py`) reports all four in what a heading says and in the
+    book's own text for it; the passed scripts have none (pinned).
+- **Lesson kept:**
+  - The heavy gates allow no skipped test: a test that skips where a library is missing fails both
+    canonical-regression gates ("never skipped tests"). Compare against values typed in the test instead.
+  - A check on a book's text layer must expect what the layer loses: subscripts (formulas), broken displayed
+    equations (ledgers), and the book's own skeletons and balancing steps. The first pass of each new check on the
+    64 chapters was noisy; each wrong finding became a rule and a test before the PR.
+  - Summary-against-body (R8) by rare words was tried on the chapters: half its finds were plain English words; with
+    only long words found in one subject, about two in three were right (removed sections of Biology 3, 7, 13 and 18,
+    and keph203's "Farenheit temperare"); not built yet.
+  - A twinkle in a line's quiet stretch, found by counting words between marks, was tried: it would have marked 15
+    lines where film_look found 4 still; not kept.
+  - A qualifier check (the book's "usually" against the script's "always") was tried on the passed scripts: every
+    find was wrong (Hinglish hedges, "sirf ek" as a count); not built.
