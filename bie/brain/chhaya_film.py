@@ -1063,8 +1063,27 @@ class Writer:
         if not places:
             self.gaps.append(f"line {row.get('n')}: bharna-khaali, but the map has none of the places {row.get('cheezein')}")
             return
-        for name, target in places[:2]:
+        places = self.one_space(world, places[:2])
+        for name, target in places:
             self.gather(s, who, target, 6 if len(places) == 1 else 4, place=name)
+
+    def one_space(self, world: dict, places: list) -> list:
+        """Two places of a line that are one space keep only the one with an area (job k12, L7: "gubbare ke andar, yaani
+        lumen mein jama hote hain" gathered H⁺ twice, in the lumen and in the bucket's water round the balloon's point at
+        its knot, so three of eight stood outside the balloon): a place with no area of its own name whose point lies in,
+        or within 12 of, the other's area is that space seen as a thing (the balloon whose inside is the lumen; the space
+        round a thing's point is not its inside). Two places that each have an area of their own name (the chloroplast's
+        lumen and the mitochondrion's intermembrane space) both keep theirs."""
+        if len(places) < 2:
+            return places
+        areas = [area_of(world, name) for name, _ in places]
+        if bool(areas[0]) == bool(areas[1]):
+            return places
+        has = 0 if areas[0] else 1
+        other = places[1 - has][1]
+        if in_poly(areas[has], other) or _edge(areas[has], other) <= 12:
+            return [places[has]]
+        return places
 
     def counting(self, s: dict, row: dict, world: dict, word: str) -> None:
         """ginna: the amount is counted on screen. The counter of the badlaav ("lumen counter 0 → 4", "4 → 8 → 12")

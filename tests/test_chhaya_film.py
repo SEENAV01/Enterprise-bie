@@ -322,6 +322,33 @@ class ANamedThingIsBorn(unittest.TestCase):
                          [("H", ["H+", "e-"])])
 
 
+class OneSpaceTwoNames(unittest.TestCase):
+    """Job k12, L7 (Navin's blind A/B, 10 December 2026: "A mein placement of things ekdum perfect hai"): "Chloroplast mein
+    H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain" gathered twice, in the lumen and in the bucket's water by
+    the balloon's knot, so three of eight H⁺ stood outside the balloon."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k12.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        film, _ = chhaya_film.write(cls.d["chhaya"], cls.d["maps"], cls.d["lines"], flips=cls.d["flips"],
+                                    states=cls.d["states"])
+        cls.lines = [s for sh in film["shots"] for s in sh["sentences"]]
+
+    def test_the_balloons_inside_and_the_lumen_gather_once_all_inside(self):
+        lumen = self.d["maps"]["worlds"]["Balti mein gubbara"]["areas"]["Lumen"]["poly"]
+        ends = [m["points"][-1] for m in self.lines[6]["moves"] if m["what"] == "H+"]
+        self.assertIn("gubbare ke andar, yaani lumen", self.lines[6]["roman"])
+        self.assertEqual(len(ends), 6)                                  # one place: six, as a line with one place
+        self.assertTrue(all(chhaya_film.in_poly(lumen, e) for e in ends), ends)
+
+    def test_two_places_with_their_own_areas_both_gather(self):
+        # L14: the chloroplast's lumen and the mitochondrion's intermembrane space, four in each
+        self.assertIn("chloroplast mein H⁺ thaili ke bilkul andar", self.lines[13]["roman"])
+        self.assertEqual(len([m for m in self.lines[13]["moves"] if m["what"] == "H+"]), 8)
+
+
 class TheDemoVTwoLessons(unittest.TestCase):
     """Raasta 1a (ROADMAP, 9 December 2026): what Claude's demo v2 of 11.6.3b showed and job k10 did not, as rules of code
     for every heading: a big word inside a thin space with the camera close, a split word's parts with their meanings and
