@@ -403,3 +403,61 @@ class NumberedGlyphs(unittest.TestCase):
         self.assertEqual(reading.cid_letters([arrows]), 16)
         self.assertIn("(cid:31)", arrows.text)
         self.assertIn("Chlorine radicals", arrows.text)
+
+
+class DegreeSigns(unittest.TestCase):
+    """Raasta 2d (i), degree signs read as zeros: Physics and Geography print the degree as a small raised o or 0 after
+    the number ("angle of 180o", "4oC", "(00C)", "latitudes 350 and 400 N"). On the books' 94 files the guard reads 70
+    back (Physics 1: 27, Physics 2: 14, Geography 1: 1, Geography 2: 24, Chemistry 1: 4), each checked, and leaves
+    exponents ("10⁻¹⁰"), garbled subscripts ("9.8ov", "v o = 1 o 5") and salinity's per mille ("33o/") alone."""
+
+    @staticmethod
+    def line(parts):
+        """parts: (text, small) runs; a small run is raised and smaller, touching the glyph before it."""
+        gs, x = [], 100.0
+        for text, small in parts:
+            for ch in text:
+                if ch == " ":
+                    if gs:
+                        gs[-1].space_after = True
+                    x += 3
+                    continue
+                if small:
+                    gs.append(reading.Glyph(ch, x, x + 3.2, 300, 306, 6.1))
+                    x += 3.4
+                else:
+                    gs.append(reading.Glyph(ch, x, x + 5, 300, 312, 10.5))
+                    x += 5.2
+        return reading.Line("p0004-b0001", reading.text_of(gs), gs, 100, 300, x, 312)
+
+    def test_a_small_raised_o_or_zero_after_a_number_is_a_degree(self):
+        for parts, read in (([("an angle of 180", 0), ("o", 1), (" (π rad)", 0)], "an angle of 180° (π rad)"),
+                            ([("water at 4", 0), ("o", 1), ("C (277 K)", 0)], "water at 4°C (277 K)"),
+                            ([("freezing point (0", 0), ("0", 1), ("C), i.e.", 0)], "freezing point (0°C), i.e."),
+                            ([("latitudes 35", 0), ("0", 1), (" and 40", 0), ("0", 1), (" N", 0)], "latitudes 35° and 40° N"),
+                            ([("along 60", 0), ("o", 1), ("N and 60", 0), ("o", 1), ("S,", 0)], "along 60°N and 60°S,"),
+                            ([("about 19", 0), ("o", 1), ("with the", 0)], "about 19°with the"),
+                            ([("about 0.4", 0), ("o", 1), ("C. In", 0)], "about 0.4°C. In")):
+            line = self.line(parts)
+            self.assertGreaterEqual(reading.degree_signs([line]), 1, read)
+            self.assertEqual(line.text, read)
+
+    def test_a_superscript_zero_the_reader_made_is_read_too(self):
+        line = self.line([("cos (90", 0), ("0", 1), (" – θ) = sin θ", 0)])
+        sizes = 10.5
+        reading.attach_marks([line], sizes)
+        self.assertIn("90⁰", line.text)
+        self.assertEqual(reading.degree_signs([line]), 1)
+        self.assertEqual(line.text, "cos (90° – θ) = sin θ")
+
+    def test_exponents_subscripts_and_per_mille_stay(self):
+        for parts in ([("1 Å = 10", 0), ("−10", 1), (" m", 0)],                # an exponent: no number before the 0
+                      [("m 9.8", 0), ("o", 1), ("vg", 0)],                     # a garbled v₀ after a decimal
+                      [("v o = 1 ", 0), ("o", 1), (" 5 m s-1", 0)],             # a digit after it
+                      [("between 33", 0), ("o", 1), ("/ and 37", 0)],           # salinity, ‰
+                      [("212", 0), ("o", 1), ("oxxxx", 0)],                    # a run of subscripts
+                      [("angle of 180o with", 0)]):                             # a full-size o is a letter
+            line = self.line(parts)
+            before = line.text
+            self.assertEqual(reading.degree_signs([line]), 0, before)
+            self.assertEqual(line.text, before)

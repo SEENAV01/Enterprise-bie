@@ -4894,6 +4894,36 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   still on the screen. A scale is a picture of a quantity: its numbers are written and its needles move, nothing
   travels its road. A count shows its real steps.
 
+## 10 December 2026 (night, later): the smooth MP4 made faster, and two reading guards (PRs #385 and #386)
+
+- **Navin, 19:02:** "kya isse film banne ka kaam slow to nhi ho jaaega" (on the 25-frames render). Only the MP4 step
+  slowed: k17's live recording 6.9 minutes, k18's frame-by-frame render 12.5 (the run 12.9 → 18.3).
+- **Looked at:** per frame, the screenshot takes about 55 ms whatever the format or browser flags (the page is drawn
+  in software), and the page's clock step about 26 ms; two renders at once on the 2-core machine each slow to about
+  114 ms a frame, so together they do 1.6 times the work; running the clock through the first half without
+  screenshots costs 0.7 to 1.2 s a film second, which ate most of that gain; the player's own jump to a shot,
+  lined up on that shot's first line event, lands within 1.2 to 1.7 levels (of 255) of the frame the whole clock
+  reaches. Rendered frame by frame, k18's MP4 also showed the next picture for one frame at two cuts (23.6 s and
+  83.6 s): the new picture was built at full opacity and hidden only on the next animation frame.
+- **Changed in BIE:**
+  - `tools/film_render.py`: two halves at once, cut at a fresh shot near the middle; the second half jumps there
+    and lines up on its first line event; the halves are compared at the same moment past the cut and the second is
+    redone from the film's start if they differ (`CUT_MAX`); joined with ffmpeg concat, one clock for the sound.
+  - `bie/brain/studio_player.html`: the new picture starts hidden in the frame it is built.
+  - `bie/brain/reading.py` `cid_letters`: a font with no text map gives its glyphs as numbers ("(cid:72)"); they
+    are the TrueType standard Macintosh glyph order, read so when the font's glyphs then read as text or when it
+    maps most letters and numbers only some; outlined text's eight copies are one glyph; drawn runs and Symbol and
+    maths fonts stay.
+  - `bie/brain/reading.py` `state_letters`: "(1)" after a formula on a chemistry line is "(l)"; "-01" closing a
+    name is "-ol".
+- **Measured:** b1's page (215.5 s, 5,388 frames, 2 cores): one browser 8.46 min, two halves 5.63 (−33 %), seam
+  1.16; one-frame flashes 3 → 0. The books' 94 files: 73,098 numbered glyphs read back (Chemistry 8, organic
+  chemistry, 65,734: the whole chapter, which read as nothing; 4: 6,328; 9: 788; 7: 203 with its oxidation numbers;
+  Physics contents 45) and 14 letters printed as digits (Chemistry 5: 8, 6: 1, 9: 5), every one checked; biology
+  and geography untouched.
+- **Lesson kept:** a step made slow by a machine is cut into parts the machine can do side by side, never made
+  less exact; a smooth render shows what a recording hid, so a flash found there is the player's to fix. A
+  chapter that "reads as empty" may only have lost its map: the glyph numbers carry the text.
 
 ## 10 December 2026 (late night): job b2 on the VM, and its look fixed (PR `b3-polish`)
 
@@ -4959,3 +4989,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept (Navin's words):** what moves on the screen is what the line says at that moment, and it says it to the
   eye: a thing made where the line says, a wheel that turns when its water runs, a difference that grows when the line
   says it grows.
+
+## 10 December 2026 (late night): degree signs printed as a small raised o or 0 (books half A, PR `degree-signs`)
+
+- **Found (2d i, 14 findings):** Physics and Geography print the degree as a small raised letter o or digit 0 after the
+  number: "an angle of 180o", "between 0o and 90o", "water at 4oC", "freezing point (00C)", "latitudes 350 and 400 N",
+  "60oN and 60oS", "14.2OC". A script read "350" for 35° and "00C" for 0°C.
+- **Changed in BIE:** `bie/brain/reading.py` `degree_signs`, after the marks are put back: a small raised o, 0, O or º
+  (or the superscript ⁰ the reader made of it) touching a number is "°" when a temperature letter, a compass letter, a
+  space, a sign or the line's end follows, or a run-on word after a plain angle of one to three digits; an exponent
+  (no number before it), an equation's garbled subscripts ("9.8ov", "212oo", "v o = 1 o 5"), a digit after it and
+  salinity's per mille ("33o/") stay; a sign the text layer set apart is read only before C, F or K ("37 oC").
+- **Measured on the books' 94 files:** 70 degree signs read (Physics 1: 27, Physics 2: 14, Geography 1: 1, Geography 2:
+  24, Chemistry 1: 4), every one checked by eye in its line; biology untouched. Tests: `DegreeSigns` (3); the reader
+  suite 29 passed.

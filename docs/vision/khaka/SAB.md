@@ -30,14 +30,14 @@ Also from the reading, in `naye-vishay` (the project doc):
 
 | What is lost | Findings | BIE today |
 | --- | ---: | --- |
-| Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | missing |
-| Symbol-font Greek and broken font maps (µ→m, θ→q, a Bookman subset losing letters and the digit 4) | 36 | read (10 Dec: 19,014 hidden glyphs in 21 chapters; Physics 7 alone 17,980) |
+| Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | part read (10 Dec: ⇌ drawn as two half-arrows, #379; the liquid's (l) and "-ol" printed as digits, 14 glyphs, #386); charges, nuclides and ion formulas missing |
+| Symbol-font Greek and broken font maps (µ→m, θ→q, a Bookman subset losing letters and the digit 4) | 36 | read (10 Dec: 19,014 hidden glyphs in 21 chapters, Physics 7 alone 17,980; numbered glyphs of fonts with no text map, 73,098, Chemistry 8 whole, #386) |
 | Two-column pages and reading order (worked problems scrambled, equation sides flipped) | 29 | missing |
 | Figure labels and captions | 27 | page images exist for figures (padav 2b), labels not read |
 | Tables missing or scrambled | 25 | missing |
 | Equations printed as images | 17 | missing |
 | Minus signs, superscripts, subscripts, exponents | 17 | missing |
-| Degree signs read as zeros, √ and ½ lost | 14 | missing |
+| Degree signs read as zeros, √ and ½ lost | 14 | degrees read (10 Dec: 70 small raised o and 0 in Physics, Geography and Chemistry 1); √ and ½ missing |
 | Whole pages with no text (OCR needed) | 8 | missing |
 | Formatting that carries meaning (italic binomials, bold, underlines) | 6 | missing |
 | Other (margin lines dropped, label runs, overprints, dingbats) | 73 | missing |
