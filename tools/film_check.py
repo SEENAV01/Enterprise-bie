@@ -156,7 +156,10 @@ def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
            # the galti-suchi (4 December 2026): promises a form already shows broken
            "faults": film_faults.carrier_snaps(film) + film_faults.equation_faults(film)}
     if pictures is not None:
-        out["pictures"] = picture_problems(pictures, film)
+        from bie.brain import rang_kunji
+        # one colour key for the book (register R14): a picture asking another colour for a thing the book has drawn
+        out["pictures"] = picture_problems(pictures, film) + rang_kunji.problems(
+            pictures, None, rang_kunji.book_of(question.get("course") or ""))
     out["found"] = sum(len(v) for v in out.values() if isinstance(v, list))
     out["notes"] = repeat_notes(film)               # read and decided by the maker; not counted in "found"
     return out
