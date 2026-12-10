@@ -11,7 +11,7 @@ the hands, Codex draws the pictures). The film is made the way the golden film o
    plays; at most one redraw of pictures that are wrong.
 4. **Build** (BIE): FILM's in-between frames, cut parts, voice, the page (``tools/film_build.py``), the film played
    whole on its own clock without playing it (``tools/film_look.py``: frames every half second and the screen checks),
-   and records an MP4 only when the job asks for one (``mp4``, ``tools/film_watch.py``).
+   and renders an MP4 frame by frame only when the job asks for one (``mp4``, ``tools/film_render.py``).
 5. **Review** (Claude): the frames looked at like a learner, faults written down and fixed in the form; BIE builds
    again, and the result is published.
 
@@ -146,7 +146,9 @@ Reply in one line: the pictures and the lines you noted.
 PLACE_CODE = """Step 2 of 3. BIE drew your pictures into {work}/pictures/ (a grid split into <id>-1.png .. <id>-4.png).
 {work}/pictures-report.json gives each grid's frame pairs: the whole-frame jump (FILM is clean below 7.5) and the face
 jump (clean below 25); a far pair plays as a cut unless you look at it closely and trust it. Pictures that could not be
-drawn are named there. Each picture also has a copy with a percent ruler in {work}/pictures/ruled/<name>.jpg (lines
+drawn are named there, and under "room" each picture of one thing that leaves too little plain ground at a side (8 %
+at the sides and top, 15 % at the bottom): BIE's camera cannot lean in on it without cutting it, so its lines get the
+light, not a closer look; redraw it smaller if its lines need a closer look. Each picture also has a copy with a percent ruler in {work}/pictures/ruled/<name>.jpg (lines
 every 10 %): read the points off it. Look at every picture (read the image files). Then, inside {work}:
 1. maps.json, where everything really is, for BIE's code to write the film from: {{"schema": "bie.world-map/1", "worlds":
    {{"<world, as in needs.json>": {{"picture": "<picture id>", "type": "photo" or "cutaway", "at": {{"<name>": [x, y]}},
@@ -200,7 +202,9 @@ def plan_task(fill: dict, chhaya: bool, form: str = "") -> str:
 PLACE = """Step 2 of 3. BIE drew your pictures into {work}/pictures/ (a grid split into <id>-1.png .. <id>-4.png).
 {work}/pictures-report.json gives each grid's frame pairs: the whole-frame jump (FILM is clean below 7.5) and the face
 jump (clean below 25); a far pair plays as a cut unless you look at it closely and trust it. Pictures that could not be
-drawn are named there.
+drawn are named there, and under "room" each picture of one thing that leaves too little plain ground at a side (8 %
+at the sides and top, 15 % at the bottom): BIE's camera cannot lean in on it without cutting it, so its lines get the
+light, not a closer look; redraw it smaller if its lines need a closer look.
 Each picture also has a copy with a percent ruler in {work}/pictures/ruled/<name>.jpg (lines every 10 %): read the points
 off it. Look at every picture (read the image files). Then, inside {work}:
 1. Put every point of film.json where the thing really is in its picture (percent of the picture): names, paths, the
@@ -548,6 +552,23 @@ def draw(pictures: list, folder: Path, *, client=None, image_run=None) -> dict:
             Image.open(found[0]).convert("RGB").save(target)
             made[p["id"]] = [target.name]
     return {"made": made, "failed": failed, "status": (summary or {}).get("status")}
+
+
+def room(made: dict, folder: Path) -> dict:
+    """{file name: [sides]} for each drawn picture of one thing on a plain ground that leaves too little ground at a
+    side (bie/brain/film_frame.short_room): the camera cannot lean in on it without cutting it, so the light points
+    instead; a picture whose lines need a closer look is drawn again smaller."""
+    from bie.brain import film_frame
+    out = {}
+    for files in made.values():
+        for name in files:
+            try:
+                sides = film_frame.short_room(film_frame.content_box((folder / name).read_bytes()))
+            except OSError:
+                continue
+            if sides:
+                out[name] = sides
+    return out
 
 
 def measure(made: dict, folder: Path, measure_pair=None, python: str = "") -> dict:
@@ -979,7 +1000,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)
             with timed(summary, "pairs measured"):
                 pairs = measure(drawn["made"], work / "pictures", measure_pair, python)
-            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": pairs}
+            report = {"made": drawn["made"], "failed": drawn["failed"], "pairs": pairs,
+                      "room": room(drawn["made"], work / "pictures")}
             (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
             ruler(work)
             summary["pictures"] = {"wanted": len(wanted), "made": len(drawn["made"]), "failed": drawn["failed"]}
@@ -1001,6 +1023,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 report["made"].update(more["made"])
                 report["failed"] = sorted(set(report["failed"]) - set(more["made"]) | set(more["failed"]))
                 report["pairs"].update(measure(more["made"], work / "pictures", measure_pair, python))
+                report["room"] = {k: v for k, v in (report.get("room") or {}).items()
+                                  if not any(k in files for files in more["made"].values())}
+                report["room"].update(room(more["made"], work / "pictures"))
                 (work / "pictures-report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
                 summary["pictures"]["redrawn"] = len(more["made"])
                 ruler(work)
@@ -1086,12 +1111,22 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 shutil.copyfile(page.with_name("tall.html"), out / "tall.html")
         if getattr(args, "mp4", False) and watch is None and look is None and page.is_file():
             # an MP4 only when one is asked for (Navin, 3 December 2026, 16:33: "youtube whatsapp par mujhe share nhi
-            # karna aur karna pada to mai khud convert kar lunga"): the film played and recorded once, at the end
-            with timed(summary, "watch for mp4"):
-                run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), str(page), str(folder / "rec")],
+            # karna aur karna pada to mai khud convert kar lunga"): rendered frame by frame on the page's own clock
+            # (tools/film_render.py; job k17, 10 December 2026: recorded on this slow machine, the camera moved at 12.5
+            # pictures a second, "film b is neat and smooth"); the recording only if the render made no MP4
+            with timed(summary, "render mp4"):
+                run([python or sys.executable, str(ROOT / "tools" / "film_render.py"), str(page), str(folder / "render")],
                     check=False, capture_output=True, text=True, timeout=7200)
-            if (folder / "rec" / "film.mp4").exists():
-                shutil.copyfile(folder / "rec" / "film.mp4", folder / "film.mp4")
+            if (folder / "render" / "film.mp4").exists():
+                shutil.copyfile(folder / "render" / "film.mp4", folder / "film.mp4")
+                summary["mp4_how"] = "render"
+            else:
+                with timed(summary, "watch for mp4"):
+                    run([python or sys.executable, str(ROOT / "tools" / "film_watch.py"), str(page), str(folder / "rec")],
+                        check=False, capture_output=True, text=True, timeout=7200)
+                if (folder / "rec" / "film.mp4").exists():
+                    shutil.copyfile(folder / "rec" / "film.mp4", folder / "film.mp4")
+                    summary["mp4_how"] = "recording"
             # and its MP4 for a phone held upright (9:16), only when asked (Navin, 9 December 2026, 15:52: the screen
             # work had taken the focus off the learner; every film no longer pays for it)
             if getattr(args, "tall", False) and page.with_name("tall.html").is_file():

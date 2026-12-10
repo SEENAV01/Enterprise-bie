@@ -26,7 +26,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import studio_film
+from . import film_frame, studio_film
 
 MAP_SCHEMA = "bie.world-map/1"
 
@@ -764,6 +764,11 @@ class Writer:
                                           "seen": p.get("seen") or "", "state": int(p.get("state") or 0)}
                                          for p in w.get("parts") or [] if not first]},
                     "dive": dive, "enter": "", "mood": "", "sentences": []}
+            if not turn:
+                # what the camera keeps of the picture: its mapped things and its whole subject (studio_film.keep_in_frame)
+                frame = film_frame.picture_frame(w)
+                if frame["things"] or frame["subject"]:
+                    shot["frame"] = frame
             sides = self.halves_of.get(norm(run["world"])) or halves(run["rows"])
             if sides:
                 # N6: each half's name over it (demo L1); a return to the same two halves keeps their names
@@ -842,8 +847,9 @@ class Writer:
         things = [v for v in self.vastu.values() if norm(v.get("duniya")) == norm(name)]
         looks = "; ".join(f"{v.get('naam')}: {v.get('asli_shakal')}, {v.get('rang')}" for v in things[:8])
         how = "A photoreal cutaway, cut open so its inside shows" if kind == "cutaway" else "A real photograph"
-        return (f"{how}: {name}. {duniya.get('cheezon_ki_jagah') or ''} {looks}. 16:9, nothing in the bottom eighth, "
-                "no text, no labels.").strip()
+        return (f"{how}: {name}. {duniya.get('cheezon_ki_jagah') or ''} {looks}. 16:9; the whole subject inside the "
+                "picture on a plain ground, with clear room on every side and the bottom sixth plain (the camera leans "
+                "in without cutting it), no text, no labels.").strip()
 
     def is_last(self, row: dict) -> bool:
         return int(row.get("n") or 0) == len(self.rows)

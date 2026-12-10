@@ -179,6 +179,14 @@ bubbles, a thought cloud and its shattering), `sounds`, `voices`, `zoom`, and on
 - **Name where a trip goes** (`to`): one electron or one H⁺ on its way names its place (`"to": "PQ"`); BIE plays it once,
   slowed to fill the line. A move with no place keeps going until the line ends, a flow (two or three electrons where
   the line said one: film B). `film_check` notes the trips that will repeat.
+- **The whole thing inside, with room around it**: a picture of one thing (a bucket, an organelle, a machine, a dam)
+  shows it whole on a plain ground with room on every side: at least 8 % of the picture at the left, the right and the
+  top, and the bottom 15 % plain ground (it is under the subtitle). BIE's camera leans in only where nothing it keeps
+  is cut (`bie/brain/film_frame.py`); a thing that fills its picture leaves it no room, so its lines get the light,
+  not a closer look (job k17: the bucket drawn from y 6 to y 94 lost its rim at every lean, and the mitochondrion its
+  end; Navin: "frames se bahar view se bahar ... thoda neat and smooth"). `pictures-report.json` names, under "room",
+  a drawn picture that leaves too little. A cut through a membrane or a landscape runs from side to side by nature:
+  keep its things (proteins, parts, the places the lines name) at least 10 % from the sides and above y 82.
 - **Above the subtitle**: the bottom ~12 % of the screen is under the subtitle (the VM Claude found it in film A).
   Words, made molecules, counts and names stay above y 82 of the screen; ask pictures to keep what matters above it.
   `film_watch` names any text the subtitle covers.

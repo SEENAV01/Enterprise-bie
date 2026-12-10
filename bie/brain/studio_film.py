@@ -48,6 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
+from . import film_frame
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -2802,6 +2803,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "steps": list(steps.get(shot.get("id")) or []),
                       # N6 and N5 (29 November 2026): two things side by side, and the book's figure in a panel
                       "split": dict(shot.get("split") or {}) if (shot.get("split") or {}).get("left") else None,
+                      # what the camera keeps of the picture (chhaya_film from the picture's map; 10 December 2026)
+                      **({"frame": shot["frame"]} if shot.get("frame") else {}),
                       "table": list(shot.get("table") or []),
                       "figure": inset_of(shot, images),
                       **({"aside": True} if shot.get("aside") else {}),   # the board of open questions hides on a story
@@ -2958,7 +2961,6 @@ SOFT = 1.1
 # travels or meets, and the player's light sits gently on the camera's point. The code stays for a later choice.
 CAMERA_RULES_29NOV = False
 CAM_TURN = SOFT if CAMERA_RULES_29NOV else CAM_MAX
-
 
 def cam_turn() -> float:
     """How far the camera leans outside a dive, read when it is used (the switch above can be turned in a test)."""
@@ -3331,6 +3333,7 @@ def finish_for_player(data: dict) -> dict:
                 t["when"] = when
             lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
                               "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))
+        film_frame.keep_in_frame(shot, turn)            # no lean cuts what the camera must keep (10 December 2026)
     for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
         if t.get("audio"):
             t["after"] = gap

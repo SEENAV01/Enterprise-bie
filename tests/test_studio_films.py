@@ -827,7 +827,10 @@ class ThingsThatStayAndNamesInFrame(unittest.TestCase):
 
     def test_a_label_slides_back_inside_the_frame(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        self.assertIn("if(a.left<st.left+4)dx=st.left+4-a.left;else if(a.right>st.right-4)dx=st.right-4-a.right;", page)
+        # and keeps 2% of the frame's width clear of the edge (job k17: "Thylakoid membrane" stood 4 px from it)
+        self.assertIn("if(a.left<st.left+EDGE_GAP*SW)dx=st.left+EDGE_GAP*SW-a.left;else if(a.right>st.right-EDGE_GAP*SW)"
+                      "dx=st.right-EDGE_GAP*SW-a.right;", page)
+        self.assertIn("const EDGE_GAP=.02;", page)
 
 
 class TheFlowPausesAndAreasLight(unittest.TestCase):
@@ -1917,7 +1920,7 @@ class HybridRemakeOf1163b(unittest.TestCase):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         sentence = page[page.index("function sentence(k)"):page.index("function speak(")]
         self.assertIn("tr.forEach(c=>setTimeout(()=>{if(my===token&&ki===k){", sentence)
-        self.assertIn("camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200)", sentence)
+        self.assertIn("camTo(c.x,c.y,Math.min(TURN,Math.max(1,c.scale||1)),c.ms||1200,!!c.light)", sentence)
 
     def test_parts_press_pull_and_grip(self):
         import sys as _sys
