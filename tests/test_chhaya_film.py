@@ -512,6 +512,38 @@ class TheKThirteenCheck(unittest.TestCase):
         self.assertTrue(acts[0]["named"])
 
 
+class TheSkinLine(unittest.TestCase):
+    """Job k13 against Claude's demo v2 (Navin: "gubbare ki jhilli clear white outline hai A mein"): the skin's white line
+    ran along the balloon's inside, within its broad pink rim; it runs along the middle of the skin when the eyes found the
+    skin as an area of its own."""
+
+    @staticmethod
+    def ring(cx, cy, r, n=36):
+        return [[round(cx + r * math.cos(2 * math.pi * k / n), 2), round(cy + r * math.sin(2 * math.pi * k / n), 2)]
+                for k in range(n)]
+
+    def world(self, skin_r=None):
+        areas = {"Gubbara": {"poly": self.ring(50, 50, 10), "share": 5.0}}
+        if skin_r:
+            areas["jhilli"] = {"poly": self.ring(50, 50, skin_r), "share": 1.0}
+        return {"at": {"Gubbara": [50, 50], "jhilli": [40, 50]}, "areas": areas}
+
+    def test_the_line_runs_along_the_middle_of_the_skin(self):
+        w = chhaya_film.Writer({"lines": []}, {"worlds": {}}, [])
+        line = w.skin_at(self.world(13), [40, 50])
+        self.assertEqual(len(line), chhaya_film.SKIN_POINTS)
+        for q in line:
+            self.assertAlmostEqual(math.hypot(q[0] - 50, q[1] - 50), 11.5, delta=0.3)
+
+    def test_without_the_skins_own_area_the_line_is_the_insides_edge(self):
+        w = chhaya_film.Writer({"lines": []}, {"worlds": {}}, [])
+        self.assertEqual(w.skin_at(self.world(), [40, 50]), self.ring(50, 50, 10))
+
+    def test_a_membrane_area_far_bigger_than_the_space_is_not_its_skin(self):
+        w = chhaya_film.Writer({"lines": []}, {"worlds": {}}, [])
+        self.assertEqual(w.skin_at(self.world(30), [40, 50]), self.ring(50, 50, 10))
+
+
 class TheDemoVTwoLessons(unittest.TestCase):
     """Raasta 1a (ROADMAP, 9 December 2026): what Claude's demo v2 of 11.6.3b showed and job k10 did not, as rules of code
     for every heading: a big word inside a thin space with the camera close, a split word's parts with their meanings and

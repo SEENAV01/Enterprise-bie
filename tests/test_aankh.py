@@ -302,6 +302,37 @@ class TheOutlineIsClean(unittest.TestCase):
         self.assertTrue(cv2.isContourConvex(np.array([[[q[0] * 10, q[1] * 10]] for q in got["poly"]], np.int32)))
         self.assertAlmostEqual((min(xs) + max(xs)) / 2, 50, delta=2)
 
+    def test_a_balloon_whose_skin_thickens_at_the_top_is_drawn_as_an_ellipse(self):
+        """Job k13 (11.6.3b) against Claude's demo v2: the balloon's inside stopped where its pink skin thickens by the
+        knot, and its outline ran flat across the top."""
+        import numpy as np
+        from bie.brain import aankh
+        rgb = np.full((360, 640, 3), (90, 170, 200), np.uint8)              # water
+        self.disc(rgb, 320, 180, 100, 100, (235, 150, 190))                    # the balloon's pink skin
+        self.disc(rgb, 320, 190, 88, 88, (205, 225, 235))                      # its clear inside, the skin thick on top
+        top = rgb[:120]
+        top[(top == (205, 225, 235)).all(axis=2)] = (235, 150, 190)            # the skin thicker still by the knot
+        found = aankh.areas(rgb, {"Gubbara": [50, 55]})
+        if not has_cv2():
+            self.assertEqual(found, {})
+            return
+        poly = found["Gubbara"]["poly"]
+        self.assertEqual(len(poly), aankh.ELLIPSE_POINTS)
+        ys = sorted(q[1] for q in poly)
+        self.assertGreater(ys[2] - ys[0], 0.15)               # no flat run across the top
+        self.assertAlmostEqual(found["Gubbara"]["box"][0], (320 - 88) / 6.4, delta=2)
+
+    def test_a_square_field_is_not_drawn_as_an_ellipse(self):
+        import numpy as np
+        from bie.brain import aankh
+        rgb = np.full((360, 640, 3), 200, np.uint8)
+        rgb[80:280, 220:420] = (230, 190, 60)
+        found = aankh.areas(rgb, {"Dibba": [50, 50]})
+        if not has_cv2():
+            self.assertEqual(found, {})
+            return
+        self.assertLess(len(found["Dibba"]["poly"]), 10)
+
     def test_a_long_wavy_band_keeps_its_whole_outline(self):
         import numpy as np
         from bie.brain import aankh
