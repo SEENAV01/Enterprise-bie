@@ -306,11 +306,32 @@ def claims_balance(eq: Equation, whole_lines: bool = False) -> bool:
     return whole_lines and not any(t.named for t in eq.left + eq.right)
 
 
+def lost_subscripts_explain(eq: Equation) -> bool:
+    """Whether a "2" lost from one or two single atoms would balance it: "N (g) + O (g) ⇌ 2NO(g)" is N₂ + O₂ with the
+    text layer's subscripts gone (Chemistry 6, whose subscript digits sit in a hidden font). A book's real slips are
+    not of that shape: CaCo₃, a charge off by four, an H₂SO₄ short by a whole molecule."""
+    import itertools
+    terms = eq.left + eq.right
+    singles = [(i, el) for i, t in enumerate(terms) if t.knows is None for el, n in t.counts.items() if n == 1]
+    for k in (1, 2):
+        for pick in itertools.combinations(singles, k):
+            trial = [Term(t.text, t.coefficient, Counter(t.counts), t.charge, t.knows, t.named, t.name) for t in terms]
+            for i, el in pick:
+                trial[i].counts[el] = 2
+            if not [x for x in balance(Equation(eq.text, trial[:len(eq.left)], trial[len(eq.left):]))
+                    if not x.startswith("charge")]:
+                return True
+    return False
+
+
 def check(text: str, whole_lines: bool = False) -> list[dict]:
-    """Every written equation in the text that does not balance, as findings (``whole_lines`` for a book's text)."""
+    """Every written equation in the text that does not balance, as findings (``whole_lines`` for a book's text, where
+    an imbalance a lost subscript explains is left alone)."""
     found = []
     for where, eq in equations_in(text, whole_lines):
         if not claims_balance(eq, whole_lines):
+            continue
+        if whole_lines and balance(eq) and lost_subscripts_explain(eq):
             continue
         lines = balance(eq)
         if lines:

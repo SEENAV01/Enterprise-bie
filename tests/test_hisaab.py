@@ -84,8 +84,10 @@ class WhatTheRealBooksTaught(unittest.TestCase):
                 "H₂ (g)+ 1 O₂ (g)→ H₂O(l);\n"
                 "2Cu O(s) + Cu S(s) → 6Cu(s) + SO (g)\n"
                 "Fe3+ + 3e– → Fe\n"
-                "Then 6CO₂ + 12H₂O → C₆H₁₂O₆ +\n6O₂ + 6H₂O\n")
+                "Then 6CO₂ + 12H₂O → C₆H₁₂O₆ +\n6O₂ + 6H₂O\n"
+                "N (g)+ O (g) ⇌ 2NO(g)\n2NOCl(g) ⇌ 2NO(g) + Cl (g)\nH (g) + I (g) ⇌ 2HI(g)\n")    # Chemistry 6's lost 2s
         self.assertEqual(hisaab.check(text, whole_lines=True), [])
+        self.assertEqual(len(hisaab.check("Yahan N(g) + O(g) ⇌ 2NO(g) hota hai.")), 1)       # in a script, it is wrong
 
 
 class Labels(unittest.TestCase):
