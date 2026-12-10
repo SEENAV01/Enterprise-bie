@@ -443,9 +443,10 @@ function addStream(m,born,until){const path=spline(m.points||[]);
   const shine=sv('path',{d:path.d,fill:'none',stroke:'#dff4ff','stroke-width':.55,'stroke-linecap':'round','stroke-dasharray':'1.1 2.2',opacity:0},wsvg);
   const foam=sv('path',{d:path.d,fill:'none',stroke:'#ffffff','stroke-width':.25,'stroke-linecap':'round','stroke-dasharray':'.3 3.1',opacity:0},wsvg);
   actors.push({kind:'stream',body,shine,foam,path,born,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:until||0});}
-function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);const path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
+function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);let path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd&&!m.floor)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
+  if(KIT.molecules[m.what]&&items.length&&(m.points||[]).length)path=spline(wholeRoad(m.points,items));
   const by=m.by&&parts[m.by]&&n===1&&!m.loop?parts[m.by]:null;   // E3: a part that grips it, takes it along and lets it go
   // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
   if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});
@@ -475,10 +476,24 @@ function addFuse(f,born){const x=f.x,y=f.y*.5625;const a=sprite('cell','gold',ws
   const made=sprite('cell','purple',wsvg);made.style.opacity=0;actors.push({kind:'fuse',x,y,a,b,ring,made,born});addLabel(f.label,f.x,f.y-6,'pin math',born+1100);}
 // reacts: inputs fly in to one point, a flash, the products appear there and fly to where they go (and stay there)
 const W=(x,y)=>[x,y*.5625];
+// a meeting's product rests whole inside the frame, above the subtitle, and never wider than MOL_MAX of the frame (job
+// b1, 11.6.3d L8-L10 and L16: NADP⁺ and NADPH, drawn half the frame wide at the picture's right edge, ran off it)
+const MOL_MAX=22;
+function keepWhole(o){let b=null;try{b=o.g.getBBox();}catch(e){}if(!b||!(b.width>0))return;
+  o.k=Math.min(1,MOL_MAX/b.width);const hw=Math.max(-b.x,b.x+b.width)*o.k,hh=Math.max(-b.y,b.y+b.height)*o.k,top=1.7,bottom=56.25*.86;
+  o.to=[hw*2>96?50:Math.min(Math.max(o.to[0],2+hw),98-hw),hh*2>bottom-top?(top+bottom)/2:Math.min(Math.max(o.to[1],top+hh),bottom-hh)];}
+// a big molecule that travels is no wider than MOL_MAX either, and its road keeps it whole inside the frame, but for a
+// first point at the picture's edge (a way in); job b1, 11.6.3d L7-L10: NADP⁺ half off the right edge for four lines
+function wholeRoad(points,items){let b=null;try{b=items[0].getBBox();}catch(e){}if(!b||!(b.width>0))return points;
+  if(b.width>MOL_MAX){items.forEach(g=>sized(g,MOL_MAX/b.width,1));try{b=items[0].getBBox();}catch(e){return points;}}
+  const hw=Math.max(-b.x,b.x+b.width),hh=Math.max(-b.y,b.y+b.height)/.5625,top=3,bottom=86;
+  return points.map((q,i)=>{if(i===0&&(q[0]<4||q[0]>96||q[1]<4||q[1]>96))return q;
+    return[hw*2>96?50:Math.min(Math.max(q[0],2+hw),98-hw),hh*2>bottom-top?(top+bottom)/2:Math.min(Math.max(q[1],top+hh),bottom-hh)];});}
 function place(g,x,y,sc,op){g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${sc.toFixed(3)})`);g.style.opacity=op.toFixed(3);}
 function addReact(r,born){const at=W(r.at[0],r.at[1]),ms=Math.max(1500,Math.min(9000,r.ms||4000));
   const ins=(r.inputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),from:W(x.from[0],x.from[1]),what:x.what}));
   const outs=(r.outputs||[]).map(x=>({g:pri(sprite(x.what,'gold',wsvg),2),to:W(x.to[0],x.to[1]),what:x.what}));[...ins,...outs].forEach(o=>{o.g.style.opacity=0;floored(o.g,o.what,r.size);});
+  outs.forEach(keepWhole);
   // a product that a later meeting takes is the same thing: its resting copy goes as it flies in (Claude's fresh gold film
   // of 11.6.3a, line 27: the hydrogen stayed whole while its proton appeared beside it)
   for(const ac of actors)if(ac.kind==='react')for(const o of ac.outs)for(const x of ins)
@@ -499,7 +514,7 @@ function stepReact(ac,t,now){const period=ac.ms+1200;if(t<0)return;const tt=ac.l
   ac.outs.forEach((o,i)=>{if(o.goneAt&&now>=o.goneAt){o.g.style.opacity=0;return;}const n=ac.outs.length,off=(i-(n-1)/2)*3,grow=Math.min(1,Math.max(0,(u-.5)/.08)),e=ease(Math.min(1,Math.max(0,(u-.6)/.4)));
     const sx=ac.at[0]+off,x=sx+(o.to[0]-sx)*e,y=ac.at[1]+(o.to[1]-ac.at[1])*e+(u>1?Math.sin(now/350+i)*.2:0);
     let fade=ac.loop&&tt>ac.ms?Math.max(0,1-(tt-ac.ms)/900):1;if(ac.leave&&!ac.loop&&t>ac.ms+ac.leave)fade=Math.max(0,1-(t-ac.ms-ac.leave)/700);
-    place(o.g,x,y,.3+.7*grow,u<.5?0:fade);});}
+    place(o.g,x,y,(.3+.7*grow)*(o.k||1),u<.5?0:fade);});}
 // cycles: carriers go round a loop of stations; at each station a carrier becomes the next molecule, takes what
 // flies in (CO2, ATP, NADPH) and gives what flies away (ADP, NADP+, a G3P that leaves to make sugar)
 function addCycle(c,born){const cx=c.x,cy=c.y*.5625,rx=c.rx,ry=c.ry*.5625,ms=Math.max(6000,Math.min(30000,c.ms||14000));
@@ -826,8 +841,12 @@ const y=sy*.5625;
   const st=$('stage').getBoundingClientRect(),SW=st.width||1;
   for(const l of shown){const a=l.box.getBoundingClientRect();let dx=0;
     if(a.left<st.left+EDGE_GAP*SW)dx=st.left+EDGE_GAP*SW-a.left;else if(a.right>st.right-EDGE_GAP*SW)dx=st.right-EDGE_GAP*SW-a.right;
-    if(!dx)continue;if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+dx/SW*100)+'%';
-    else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-dx/SW*100)+'%';}}
+    if(dx){if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+dx/SW*100)+'%';
+      else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-dx/SW*100)+'%';}
+    // and never off the top (job b1, 11.6.3d L5-L8: "Stroma" stood above the frame's top edge)
+    const dy=st.top+EDGE_GAP*SW-a.top;
+    if(dy>0&&l.box.style.top){const top=parseFloat(l.box.style.top)+dy/H*100;l.box.style.top=top+'%';
+      if(!l.math&&!l.word&&!l.box.classList.contains('old'))l.lead.setAttribute('y2',top*.5625);}}}
 
 // --- arrows and effects (world space: they zoom with the picture) ----------------------------------------------------------
 // a new step quiets the steps before it: their arrows, arrow labels, step numbers and counts stay, dimmed

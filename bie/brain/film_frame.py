@@ -15,7 +15,8 @@ the bottom):
 - the picture's things: its mapped areas that stand inside the picture and are things, not the space around others,
   and its cut parts (``picture_frame``, from the picture's map, written into the form by ``chhaya_film``);
 - the line's own things: its pins, its moves' and meetings' points, its arrows, the parts it acts on or names, and the
-  marks on the screen (rings, numbers, sparkles, drawn words), the earlier lines' marks too until they are taken off;
+  marks on the screen (rings, numbers, sparkles, drawn words), the earlier lines' marks too until they are taken off,
+  and the big molecules earlier lines left resting on the picture;
 - the whole subject, when the picture shows one thing on a plain ground that does not run from side to side (a bucket,
   a mitochondrion; ``content_box`` finds it in the picture itself, so its unmapped rim and handles count too).
 
@@ -179,14 +180,16 @@ def near(p, dx: float = 2.0, dy: float = 3.5):
     return [x - dx, y - dy, x + dx, y + dy]
 
 
-SMALL = {"H+", "e-", "H2O", "O2", "CO2", "H", "O", "Pi", "P"}
+BIG = {"NADPH", "NADP+", "NADH", "NAD+", "ATP", "ADP", "FADH2", "FAD", "glucose", "G3P", "RuBP", "PGA", "3-PGA",
+       "pyruvate", "acetyl-CoA", "chlorophyll"}
 
 
 def molecule_size(what) -> tuple:
-    """Half the width and height (percent) of a molecule the player draws at a meeting: a small one as a sprite, a
-    large one (NADPH, ATP, glucose) as its drawn structure, about a fifth of the frame wide (job k17, L25-L26: NADPH cut
-    by the right edge when only its point was kept)."""
-    return (3.0, 5.0) if str(what or "") in SMALL else (10.0, 13.0)
+    """Half the width and height (percent) of a thing the player draws travelling or at a meeting: a large molecule
+    (NADPH, ATP, glucose) as its drawn structure, up to about a fifth of the frame wide (the player's MOL_MAX), a small
+    one as a sprite (job k17, L25-L26: NADPH cut by the right edge when only its point was kept; job b1, 11.6.3d
+    L7-L10: NADP⁺ half off the right edge for four lines)."""
+    return (11.0, 13.0) if str(what or "") in BIG else (3.0, 5.0)
 
 
 def mark_box(item: dict):
@@ -215,7 +218,7 @@ def line_things(t: dict, layers: list) -> list:
             out.append(near([p["x"], p["y"]]))
     for m in t.get("moves") or []:
         if not m.get("loop"):                  # a crowd that keeps milling is the picture's life, not the line's event
-            out += [near(q) for q in m.get("points") or []]
+            out += [near(q, *molecule_size(m.get("what"))) for q in m.get("points") or []]
     for r in t.get("reacts") or []:
         out.append(near(r.get("at") or []))
         out += [near(i.get("from") or [], *molecule_size(i.get("what"))) for i in r.get("inputs") or []]
@@ -227,6 +230,30 @@ def line_things(t: dict, layers: list) -> list:
         if boxes.get(name):
             out.append([float(v) for v in boxes[name]])
     return [b for b in out if b]
+
+
+def resting_after(t: dict, resting: dict) -> dict:
+    """The big molecules resting on the screen after a line (one of each kind, at the end of its last trip or where its
+    meeting made it), the ones a meeting of the line took gone: they stay on the picture through the next lines (job b1,
+    11.6.3d: NADP⁺ brought in on L7 stood at the right edge until L10, cut by every later lean)."""
+    out = dict(resting)
+    for r in t.get("reacts") or []:
+        for i in r.get("inputs") or []:
+            out.pop(str(i.get("what") or ""), None)
+    for m in t.get("moves") or []:
+        what = str(m.get("what") or "")
+        if what in BIG and not m.get("loop") and m.get("points"):
+            box = near(m["points"][-1], *molecule_size(what))
+            if box:
+                out[what] = box
+    for r in t.get("reacts") or []:
+        for o in r.get("outputs") or []:
+            what = str(o.get("what") or "")
+            if what in BIG:
+                box = near(o.get("to") or [], *molecule_size(what))
+                if box:
+                    out[what] = box
+    return out
 
 
 def keep_in_frame(shot: dict, turn: float) -> None:
@@ -245,7 +272,7 @@ def keep_in_frame(shot: dict, turn: float) -> None:
     whole = subject_of(frame)
     if whole:
         base.append(whole)
-    marks = {}
+    marks, resting = {}, {}
     for t in shot.get("sentences") or []:
         for u in t.get("unsketch") or []:
             marks.pop(u.get("id"), None)
@@ -253,7 +280,8 @@ def keep_in_frame(shot: dict, turn: float) -> None:
             box = mark_box(item)
             if box:
                 marks[item.get("id")] = box
-        keep = base + list(marks.values()) + line_things(t, layers)
+        keep = base + list(marks.values()) + list(resting.values()) + line_things(t, layers)
+        resting = resting_after(t, resting)
 
         def fit(c: dict) -> dict:
             asked = max(1.0, min(turn, float(c.get("scale") or 1)))

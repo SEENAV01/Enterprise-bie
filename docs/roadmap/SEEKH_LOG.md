@@ -4814,6 +4814,11 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - Cost: the new film_look on the page found the same problems plus longer stills on L4-L5 (4.0 and 4.5 s against
     3.5) and one name on a moving thing for 1.2 s (L7); things on a phone held upright under 40' on 18 lines (15):
     less lean, smaller things. The thin band's H⁺ (L12-L14) are seen at 1.0 with the light on them.
+- **Checked on job b1 (11.6.3d, 34 lines, made before this change, re-wrapped with it):** its own look found "Stroma"
+  above the top edge (L5-L8), NADP⁺ drawn half the frame wide and half off the right edge for four lines (L7-L10), and
+  NADPH cut at the corners. Added in the same PR: names kept off the top edge too; a big molecule (travelling or made
+  at a meeting) no wider than 22 % of the frame, resting whole inside it; the camera keeps the big molecules earlier
+  lines left resting. Re-wrapped, b1's edges: labels 0, NADP⁺ and NADPH cut 25-69 % -> under 5 %.
 - **Lesson kept:** what Navin calls neat is a frame that cuts nothing that matters and moves at the screen's own rate;
   a closer look is worth it only where the picture leaves room. A machine's speed must never reach the film: render
   on the page's clock, do not record. A picture's composition decides what the camera can do, so the room is asked

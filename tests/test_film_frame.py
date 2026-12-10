@@ -169,6 +169,19 @@ class KeepInFrame(unittest.TestCase):
         boxes = ff.line_things(t, [])
         self.assertTrue(any(b[2] - b[0] >= 20 for b in boxes))
 
+    def test_a_big_molecule_left_resting_holds_the_later_lines(self):
+        # job b1, 11.6.3d: NADP+ brought in on L7 stood at x 86 until L10; the later leans cut it
+        shot = self.shot(sentences=[
+            {"zoom": {"x": 50, "y": 50, "scale": 1.0}, "moves": [{"what": "NADP+", "points": [[84, 41], [86, 34]]}]},
+            {"zoom": {"x": 50, "y": 50, "scale": 1.0}, "track": [{"at": 0.15, "x": 40, "y": 14, "scale": 1.15}]},
+            {"zoom": {"x": 50, "y": 50, "scale": 1.0}, "reacts": [{"at": [60, 30], "inputs": [{"what": "NADP+", "from": [86, 34]}],
+                                                                "outputs": []}],
+             "track": [{"at": 0.15, "x": 40, "y": 14, "scale": 1.15}]}])
+        ff.keep_in_frame(shot, 1.3)
+        held = shot["sentences"][1]["track"][0]
+        self.assertTrue(held.get("light") or inside_safe([75, 21, 97, 47], held["x"], held["y"], held["scale"]), held)
+        self.assertEqual(ff.resting_after(shot["sentences"][2], {"NADP+": [75, 21, 97, 47]}), {})   # the meeting took it
+
     def test_no_lean_asked_is_left_alone(self):
         shot = self.shot(sentences=[{"zoom": {"x": 50, "y": 50, "scale": 1.0}}])
         ff.keep_in_frame(shot, 1.3)
