@@ -4682,3 +4682,46 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   understand, k12 better at some moments ("Dono barabar nhi hai dost film A slightly better hai samjhne mein par kji khi kusi koment psr fi M b bhi behtar hsi A se").
 - **Lesson kept:** a step that normally takes 3 minutes should not be allowed 2 hours; set a limit a few times the normal
   and retry once. And with a blind test send no word about either film's faults; describe them after the verdict.
+
+## Entry · jobs k13 and k14: one space, a turning head, close-ups, and the eyes v5 (10 December 2026, PRs #365, #366, #367, #369, #370)
+
+- **Taught:** Navin's reasons for telling demo v2 from k12 (10 December, 05:32):
+  - "placement of things ekdum perfect" in the demo;
+  - ATP synthase turns in the demo;
+  - the balloon's skin has a clear white outline in the demo;
+  - H₂O molecules are small in the demo, which he counts as the demo's fault.
+- **k13** (11.6.3b planned afresh, ₹0, 45.5 minutes): the code-written film's exam came out at 38 of 42.
+  - L16 put an H⁺ in the stroma.
+  - L1's ADP came "from the lumen".
+  - L9's "bahar wali" stood in the matrix.
+  - "Chapter 12" was missing on L15.
+  - Part ids were hyphenated.
+- **k14** (k13 resumed with #367, ₹0, 20.8 minutes): the exam came out at 42 of 42. Its frames, from the film's own clock, showed:
+  - the eyes' grow over one colour finds ragged fragments in textured cutaways: the lumen as a jagged strip, all four ETS proteins as one, a crista scrap lit as "andar wali";
+  - one big H⁺ among small ones;
+  - words under a count chip;
+  - words cut at a dive;
+  - curved swap arrows drawn as a rhombus;
+  - the MP4 ending inside the last line.
+- **Changed in BIE:**
+  - #365: two places in one space gather once; ATP synthase's head turns (`atp_turns`); an open question goes to the board; the skin's white edge.
+  - #366: a thin space gets a close-up picture of its own (`close_ups`).
+  - #367: k13's faults for every heading.
+  - #369: a round place is drawn as its ellipse; the skin's white line runs on the middle of the skin (`skin_middle`); rule E1 passes a path that ends inside its place's lit outline.
+  - #370 (k14's fixes):
+    - eyes v5: SAM 2.1 (`picture_parts.Sam2Cutter`, local copy only) cuts a named place where the grow found nothing or is ragged, never the ground or a speck, and each area says which eyes made it;
+    - `one_size`: a crowd beside a lone one takes the phone floor;
+    - `keep_words_off_labels`;
+    - a membrane's short name never lights a ragged scrap;
+    - words fade before a dive;
+    - the last picture holds 2 s;
+    - a three-point arrow is a smooth curve.
+- **Measured** on k13's chhaya and k14's maps:
+  - the exam went from 38 to 42 of 42;
+  - form problems went from 41 to 38 (#367) and then to 34;
+  - with SAM run here, 25 areas across the nine pictures are cut by SAM, none of them the balloon's;
+  - k14's page, rebuilt locally with the same pictures and voice and looked at, shows no screen problem but the phone-size notes.
+  The VM proof is job k15.
+- **Lesson kept:**
+  - The MP4's own frames run up to 5 s behind `watch.json` by the film's end. Check a film from `film_look`'s frames, which are named by line, not from MP4 frames at `watch.json` times. Two "faults" on k14 (L15's "Chapter 12", L39–40) were only frames taken at the wrong moment.
+  - A page can be rebuilt from a run's own page data with a new film form (`player_data` with the old pictures and voice). This checks a code change on the real film without a VM run. The rebuild with the unchanged form reproduces the page exactly.

@@ -11,20 +11,33 @@ communication design for digital media hi nhi hai aur bhi kayi courses hain jo m
 Roadmap: Raasta 2c. Claude reads them for BIE (NIYAM TG-7: the technical how is Claude's). Each lecture's insight becomes code
 (a rule, a check or a tool) with a measured before and after, logged in `docs/roadmap/SEEKH_LOG.md`.
 
+**Why Navin gave them (10 December 2026, 09:02, his words):** "mujhe padhne mein bahut time lag jaaega jisse jo advanced
+cheejen tum kar rahe ho wo mai samjh aur samjha sakun sath hi inse bie ke liye kya karna chahiye is knowledge ke base par jo
+tumhari superintelligence hai jo in courses se bhi aage jaati hai in courses ki onowledge par jo advanced knowledge hai
+technology hai research papers hai tum kuchh invent kar pao experiment kar paao hmare raaste mein aani wali dikkate solve
+karne ke liye maksad ke bottle necks dur karne ke liye aur broder principles hai courses ko behetar karne ke liye jaise
+visual communication wala course hua stem pedagogy wala hua inse bhi ek kadam aage badhne current tech practices aur achhi
+chijen jo ho rahi hai jo tumhe pata hai ki yeh achha rahega bie ke liye kar paao". So:
+- the courses are a map, not the limit: Claude goes beyond them (research, current practice) to solve the bottlenecks on the
+  way to the maksad, by experiments measured before and after;
+- what Claude does is explained to Navin simply, with a small picture, so that he understands it and can explain it;
+- transcripts are not waited for: Claude knows these subjects and more. The first such experiment is eyes v5 (SAM cuts
+  where the grow is ragged; Computer Vision, segmentation), job k14's fixes, in `SEEKH_LOG.md`.
+
 **Check before study.** Gemini's lecture numbers are checked against NPTEL's own course page first. For 106106238 they did not
 match: its syllabus has no ONNX, TensorRT, LoRA or "spatial and temporal rules" lectures, and no "Lec 48–49". Its week 11 is
 smart-city video analytics with DeepStream.
 
-State: **none studied yet** (10 December 2026).
+State (10 December 2026): the checklist's four lecture lists checked on NPTEL; first experiment from them in BIE: eyes v5.
 
 ## First: the four-week checklist (they touch today's film faults)
 
 | Course | ID | Lectures chosen | For BIE | State |
 | --- | --- | --- | --- | --- |
-| Visual Communication Design for Digital Media | 124107002 | elements and principles of design, typography, semiotics, visual perception, design methodology (animation), case studies (10 of 20) | hierarchy on the screen, words against pictures, figure and ground | lecture list checked: 20 lectures |
-| Deep Learning for Computer Vision | 106106224 | image representation, filtering, edges and blobs, scale space, segmentation, detection, faces, vision and language (11 of 79) | BIE's eyes (areas, outlines, faces, finding a named thing) | to check |
-| Computer Graphics | 106103224 | boundary representation, splines, transformations, viewing and window-to-viewport, clipping, hidden surfaces, animation (11 of 46) | outlines, curved paths, the camera and the frame edge, overlap order, motion | to check |
-| ACM Summer School on Geometric Algorithms | 128106010 | plane sweep, triangulation, point location, smallest enclosing disc, Voronoi and Delaunay, KD trees, visibility and motion planning, packing (8) | places as areas, things inside a space, labels without overlap, roads that keep off walls | to check |
+| Visual Communication Design for Digital Media | 124107002 | elements and principles of design, typography, semiotics, visual perception, design methodology (animation), case studies (10 of 20) | hierarchy on the screen, words against pictures, figure and ground | lecture list checked: 20 lectures (English transcripts listed "to be verified") |
+| Deep Learning for Computer Vision | 106106224 | image representation, filtering, edges and blobs, scale space, segmentation, detection, faces, vision and language (11 of 79) | BIE's eyes (areas, outlines, faces, finding a named thing) | lecture list checked: 79 lectures in 12 weeks (the course's own book, dl4cv-nptel.github.io); first use: eyes v5 |
+| Computer Graphics | 106103224 | boundary representation, splines, transformations, viewing and window-to-viewport, clipping, hidden surfaces, animation (11 of 46) | outlines, curved paths, the camera and the frame edge, overlap order, motion | lecture list checked: 32 lectures, not 46, and no animation lecture |
+| ACM Summer School on Geometric Algorithms | 128106010 | plane sweep, triangulation, point location, smallest enclosing disc, Voronoi and Delaunay, KD trees, visibility and motion planning, packing (8) | places as areas, things inside a space, labels without overlap, roads that keep off walls | lecture list checked: 38 lectures |
 
 ## Group A · BIE's eyes and pictures
 

@@ -16,6 +16,25 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 10 December 2026 · The film line and the books and courses side by side (binding)
+
+Navin, 10 December 2026, after Claude's view that the books work has two halves (11:21, 11:28): "haan mai sehmat hun abhi wala
+kaam chalata rahe beech mein kitabon aur courses wala kaam chalta rahe mera yeh kehna hai ab tum us saare kaam ko kitne
+hisso mein kis kram mein kab karte ho yeh mai tumpe chhodta hun par karna sab kuchh hai jo bhi socha hai ya sochoge invent
+kroge experiment kroge jo bhi matlb kisi kaam ki vajah se dusra kaam chhute na dono kaam par poora focus krke soch samjhke
+tasali se karo". This changes the order below in one way:
+- **The film line goes on** (Raasta 1: 11.6.3b at the demo's level, Navin's blind A/B, then 1b, 1c).
+- **Beside it, in the waits of the film line** (a VM run, a CI gate), the books and the courses:
+  - 2d **half A, on the book's text**: reading guards (2d i), the checks and registers (2d ii), the misprint and
+    misconception lists for the writer, the libraries and data with their licences (2d iii). Each is proven on the real
+    chapters now, without films, starting with biology and Chapter 11.
+  - 2d **half B, in the film**: each subject's line kinds and saanche (2d iv). Each comes with that subject's films, where
+    it can be proven.
+  - 2c **the courses**: what they teach is used beyond them, by invention and experiment, measured before and after. The
+    first was eyes v5 (PR #370).
+- The parts, their order and their timing are Claude's (NIYAM TG-7). Everything thought of is done, and no work is dropped
+  for another. Money, security, quality verdicts and the licence and boundary decisions stay Navin's.
+
 ## Agreed on 9 December 2026 · The path to the maksad (binding)
 
 Navin, 9 December 2026: "shuru se end tak sirf ek video ki baat nahi hai maksad tak task by task kya plan rahega" (16:08); the
