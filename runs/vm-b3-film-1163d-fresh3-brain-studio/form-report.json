@@ -1,0 +1,24 @@
+{
+ "gaps": [],
+ "shots": 9,
+ "lines": 34,
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S3 sentence 1: the line only names turbine and does not say it acts; light it (glow) instead of spin (rule E2)"
+  ]
+ },
+ "fixes": [
+  "line 2 badlaav: 'NADP⁺ electron lekar NADPH' -> 'NADP⁺ ne do electron liye (reduction); NADPH abhi nahi, H⁺ judne par banega'",
+  "line 2 dekhna: \"NADP⁺ electron le aur NADPH bane; bade shabd 'REDUCTION'\" -> \"do electron FNR se aakar NADP⁺ par ruk jaayein; bade shabd 'REDUCTION'; NADPH abhi nahi\"",
+  "line 2 cheezein: ['NADP⁺', 'Electron', 'NADPH'] -> ['NADP⁺', 'Electron']",
+  "line 33 raasta: 'lumen → membrane (stroma ki taraf)' -> 'lumen → Thylakoid membrane (andar ki sataah tak, paar nahi)'",
+  "line 33 dekhna: \"do teer, ek 'charge' ka ek 'ginti' ka, jud kar ek bada teer banein aur lumen ke H⁺ ko membrane ki taraf bahar dhakelein\" -> \"do teer, ek 'charge' ka ek 'ginti' ka, jud kar ek bada teer banein aur lumen ke H⁺ ko membrane ki taraf bahar dhakelein; H⁺ membrane ki andar wali sataah tak jaakar laut aayein, lipid ke paar nahi\""
+ ],
+ "sawaal": {
+  "asked": 20,
+  "passed": 20,
+  "failed": [],
+  "unchecked": 47
+ }
+}

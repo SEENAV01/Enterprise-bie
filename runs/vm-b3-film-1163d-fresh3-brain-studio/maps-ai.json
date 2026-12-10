@@ -1,0 +1,563 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; electrons blue, H+ gold-orange, NADP+ white, NADPH white with a soft glow; the High-Low band green; the dam a grey concrete museum cutaway with blue water and a steel face-on turbine; the pH chart deep red (0) through green (7) to violet (14) on a white card; the lemon a real photograph on a wooden table",
+ "worlds": {
+  "FNR, stroma side": {
+   "picture": "fnr-close",
+   "type": "cutaway",
+   "at": {
+    "PS I": [
+     24,
+     57
+    ],
+    "Electron": [
+     29,
+     34
+    ],
+    "e⁻": [
+     29,
+     34
+    ],
+    "Fd": [
+     45.5,
+     47
+    ],
+    "FNR": [
+     64.5,
+     40
+    ],
+    "enzyme": [
+     64.5,
+     40
+    ],
+    "baingani enzyme": [
+     64.5,
+     40
+    ],
+    "NADP reductase = FNR": [
+     64.5,
+     40
+    ],
+    "nadp+": [
+     68,
+     19
+    ],
+    "NADPH": [
+     82,
+     30
+    ],
+    "H⁺": [
+     46,
+     16
+    ],
+    "Stroma": [
+     22,
+     14
+    ],
+    "kam": [
+     34,
+     23
+    ],
+    "kam wali taraf": [
+     34,
+     23
+    ],
+    "Thylakoid membrane": [
+     86,
+     61
+    ],
+    "lumen": [
+     58,
+     78
+    ],
+    "zyada": [
+     84,
+     78
+    ],
+    "zyada wali taraf": [
+     84,
+     78
+    ]
+   },
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      29,
+      34
+     ],
+     [
+      38,
+      40
+     ],
+     [
+      45.5,
+      46
+     ],
+     [
+      55,
+      42
+     ],
+     [
+      64,
+      40
+     ]
+    ]
+   },
+   "clear": [
+    [
+     90,
+     12
+    ],
+    [
+     56,
+     10
+    ],
+    [
+     92,
+     42
+    ]
+   ]
+  },
+  "Thylakoid (Figure 11.7)": {
+   "picture": "thylakoid-sac",
+   "type": "cutaway",
+   "at": {
+    "stroma (bahar, upar)": [
+     50,
+     10
+    ],
+    "stroma": [
+     40,
+     22
+    ],
+    "kam": [
+     66,
+     9
+    ],
+    "kam wali taraf": [
+     66,
+     9
+    ],
+    "NADPH": [
+     71,
+     19
+    ],
+    "FNR": [
+     64,
+     29
+    ],
+    "PQ": [
+     31,
+     39.5
+    ],
+    "Paani": [
+     23,
+     51
+    ],
+    "PS II ka paani": [
+     23,
+     51
+    ],
+    "zyada": [
+     30,
+     59
+    ],
+    "zyada wali taraf": [
+     30,
+     59
+    ],
+    "lumen ke plus chinhon": [
+     39,
+     56
+    ],
+    "lumen ka plus chinhon": [
+     39,
+     56
+    ],
+    "H⁺": [
+     47,
+     61
+    ],
+    "lumen (andar)": [
+     53,
+     55
+    ],
+    "lumen": [
+     62,
+     58
+    ],
+    "H⁺ ki ginti": [
+     72,
+     56
+    ],
+    "proton gradient": [
+     71,
+     39
+    ],
+    "membrane (stroma ki taraf)": [
+     77,
+     33.5
+    ],
+    "Thylakoid membrane": [
+     50,
+     71
+    ],
+    "High-Low patti": [
+     7.5,
+     52
+    ]
+   },
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      22,
+      40
+     ],
+     [
+      31,
+      39.5
+     ],
+     [
+      37,
+      39
+     ],
+     [
+      44.5,
+      46.5
+     ],
+     [
+      53,
+      39
+     ],
+     [
+      57.5,
+      28.5
+     ],
+     [
+      64,
+      29
+     ]
+    ]
+   },
+   "clear": [
+    [
+     24,
+     20
+    ],
+    [
+     58,
+     21
+    ],
+    [
+     45,
+     80
+    ]
+   ]
+  },
+  "Baandh": {
+   "picture": "baandh",
+   "type": "cutaway",
+   "at": {
+    "Baandh ka paani": [
+     13,
+     55
+    ],
+    "deewaar ke peeche upar ka paani": [
+     14,
+     27
+    ],
+    "deewaar ka peeche upar ka paani": [
+     14,
+     27
+    ],
+    "Baandh ki deewaar": [
+     35.5,
+     54
+    ],
+    "deewaar": [
+     35.5,
+     54
+    ],
+    "daraar": [
+     32.5,
+     41
+    ],
+    "gate aur nali": [
+     33,
+     73
+    ],
+    "turbine": [
+     49,
+     68.5
+    ],
+    "bijli": [
+     52,
+     41
+    ],
+    "neeche ka paani": [
+     72,
+     80
+    ],
+    "pump": [
+     87.5,
+     60
+    ],
+    "meter ki bijli": [
+     93.7,
+     52.5
+    ],
+    "bahar alag nali": [
+     87.5,
+     81
+    ]
+   },
+   "levels": {
+    "deewaar ke peeche upar ka paani": 25,
+    "neeche ka paani": 75
+   },
+   "parts": [
+    {
+     "id": "turbine",
+     "name": "turbine",
+     "seen": "front",
+     "looks": "the round steel turbine runner wheel with curved blades and its hub, face-on, inside its round casing in the open powerhouse (44-54 x, 63-77 y)",
+     "box": [
+      44.3,
+      63,
+      53.8,
+      77.3
+     ],
+     "inside": [
+      [
+       49,
+       68.5
+      ],
+      [
+       46.8,
+       66
+      ],
+      [
+       51.5,
+       71.5
+      ]
+     ],
+     "outside": [
+      [
+       42,
+       72.5
+      ],
+      [
+       55.8,
+       66.5
+      ],
+      [
+       49,
+       79.5
+      ],
+      [
+       44,
+       81
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "water",
+    "points": [
+     [
+      24,
+      74
+     ],
+     [
+      31,
+      74
+     ],
+     [
+      38,
+      73
+     ],
+     [
+      45,
+      72
+     ],
+     [
+      49,
+      71
+     ],
+     [
+      54,
+      72
+     ],
+     [
+      58,
+      74
+     ],
+     [
+      60.5,
+      78
+     ],
+     [
+      64,
+      80
+     ]
+    ]
+   },
+   "paths": {
+    "neeche ka paani → bahar alag nali": [
+     [
+      70,
+      78
+     ],
+     [
+      78,
+      79.5
+     ],
+     [
+      83,
+      81
+     ],
+     [
+      87.5,
+      81
+     ]
+    ]
+   },
+   "clear": [
+    [
+     55,
+     24
+    ],
+    [
+     72,
+     30
+    ],
+    [
+     72,
+     55
+    ]
+   ]
+  },
+  "pH ki patti": {
+   "picture": "ph-patti",
+   "type": "photo",
+   "at": {
+    "0 (bahut khatta)": [
+     9.8,
+     59
+    ],
+    "5": [
+     38.7,
+     59
+    ],
+    "7": [
+     50.1,
+     59
+    ],
+    "14": [
+     90,
+     59
+    ],
+    "pH ki patti": [
+     50,
+     52
+    ],
+    "baayein 0 ki taraf": [
+     12,
+     44
+    ],
+    "H⁺": [
+     30,
+     32
+    ],
+    "zyada": [
+     16,
+     34
+    ],
+    "zyada wali taraf": [
+     16,
+     34
+    ],
+    "kam": [
+     84,
+     34
+    ],
+    "kam wali taraf": [
+     84,
+     34
+    ],
+    "Lumen": [
+     38.7,
+     44
+    ],
+    "Stroma": [
+     56,
+     38
+    ],
+    "stroma ki sui 8 par": [
+     55.7,
+     47
+    ]
+   },
+   "clear": [
+    [
+     30,
+     18
+    ],
+    [
+     70,
+     18
+    ],
+    [
+     50,
+     30
+    ]
+   ]
+  },
+  "Nimbu": {
+   "picture": "nimbu",
+   "type": "photo",
+   "at": {
+    "Nimbu": [
+     24.5,
+     60
+    ],
+    "H⁺": [
+     52,
+     44
+    ],
+    "zyada": [
+     55,
+     70
+    ],
+    "zyada wali taraf": [
+     55,
+     70
+    ],
+    "kam": [
+     84,
+     24
+    ],
+    "kam wali taraf": [
+     84,
+     24
+    ]
+   },
+   "clear": [
+    [
+     86,
+     42
+    ],
+    [
+     80,
+     10
+    ],
+    [
+     28,
+     14
+    ]
+   ]
+  }
+ }
+}

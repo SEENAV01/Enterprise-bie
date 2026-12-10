@@ -1,0 +1,5957 @@
+{
+ "title": "Chemiosmotic Hypothesis",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; electrons blue, H+ gold-orange, NADP+ white, NADPH white with a soft glow; the High-Low band green; the dam a grey concrete museum cutaway with blue water and a steel face-on turbine; the pH chart deep red (0) through green (7) to violet (14) on a white card; the lemon a real photograph on a wooden table",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "FNR, stroma side",
+   "key": "Ab teesri jagah chalo, electron ke safar ke bilkul aakhir mein.",
+   "covers": [
+    0
+   ],
+   "place": "FNR, stroma side",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway close-up of the stroma-side end of the electron chain in one thylakoid membrane, seen from the side and slightly above (a gentle three-quarter oblique angle, so the top surface and the cut edge of the membrane both show). A deep teal lipid bilayer with visible lipid heads and tails runs straight across the whole picture from left to right at y 52 to 64. Above it the ivory stroma fills the upper half (y 3 to 52), wide, open and clear; below it the warm golden lumen (y 64 to 100), open and clear. In the membrane at the left: Photosystem I, a large blue-green protein complex spanning the bilayer, from x 12 to x 38 and y 36 to 72, its flat stroma face at y 36. On the stroma face just right of it: ferredoxin, a small rust protein, at x 45 y 47, resting on the membrane surface. Further right, bound to the stroma face of the membrane: FNR (ferredoxin-NADP reductase), a violet enzyme with two rounded lobes, large and clear, from x 53 to x 71 and y 30 to 52, centred at x 62 y 41. Where each place sits, every one clearly apart and in view: Photosystem I at x 25 y 56; the electron's start on its stroma face at x 30 y 36; ferredoxin at x 45 y 47; the violet FNR enzyme at x 62 y 41; open stroma above FNR at x 76 y 20 and to its upper right at x 84 y 32; open stroma at x 46 y 16, at x 22 y 14 and at x 32 y 26; the bare membrane right of FNR at x 84 y 58; the lumen at x 58 y 75 and at x 28 y 76. The stroma from x 40 to x 92, y 6 to 28, is empty. Every protein whole and sharp, at least 10 % from the sides, everything that matters above y 80. Matte, natural biological textures: soft, slightly irregular, faintly translucent surfaces, as in a scientific illustration in a university biology textbook; gentle natural light with soft shadows. No loose molecules or ions, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab teesri jagah chalo, electron ke safar ke bilkul aakhir mein.",
+     "voice": "अब तीसरी जगह चलो, इलेक्ट्रॉन के सफ़र के बिल्कुल आख़िर में।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         29.0,
+         34.0
+        ],
+        [
+         38.0,
+         40.0
+        ],
+        [
+         45.5,
+         46.0
+        ],
+        [
+         55.0,
+         42.0
+        ],
+        [
+         64.0,
+         40.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         24.0,
+         57.0
+        ],
+        [
+         45.5,
+         47.0
+        ],
+        [
+         64.5,
+         40.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3854,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak1",
+       "kind": "sparkle",
+       "points": [
+        [
+         29.0,
+         34.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "bilkul"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Yaad karo, NADP⁺ electron lekar NADPH banta hai, aur electron lene ko hi reduction kehte hain.",
+     "voice": "याद करो, एनएडीपी प्लस इलेक्ट्रॉन लेकर एनएडीपीएच बनता है, और इलेक्ट्रॉन लेने को ही रिडक्शन कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "NADP+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         71.0,
+         26.0
+        ],
+        [
+         68.0,
+         19.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "stay": true
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         64,
+         40
+        ],
+        [
+         65.8,
+         15.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "stay": true
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         64,
+         40
+        ],
+        [
+         70.2,
+         15.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3176,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REDUCTION",
+       "do": "show",
+       "on": "reduction",
+       "x": 50,
+       "y": 60,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Is reduction ko karaane wala enzyme NADP reductase hai, yaani wahi FNR jo electron ke raaste ke aakhir mein tha.",
+     "voice": "इस रिडक्शन को कराने वाला एंज़ाइम एनएडीपी रिडक्टेज़ है, यानी वही एफ़एनआर जो इलेक्ट्रॉन के रास्ते के आख़िर में था।",
+     "pins": [
+      {
+       "label": "FNR",
+       "x": 66.8,
+       "y": 35.2,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REDUCTION",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh3-0",
+       "kind": "text",
+       "points": [
+        [
+         64.5,
+         55.0
+        ]
+       ],
+       "text": "NADP reductase = FNR",
+       "style": "gold",
+       "on": "NADP",
+       "_to": [
+        64.5,
+        40.0
+       ]
+      },
+      {
+       "id": "area3",
+       "kind": "area",
+       "points": [
+        [
+         74.8,
+         33.3
+        ],
+        [
+         75.9,
+         35.8
+        ],
+        [
+         76.2,
+         38.9
+        ],
+        [
+         75.8,
+         42.5
+        ],
+        [
+         73.0,
+         51.4
+        ],
+        [
+         71.7,
+         53.1
+        ],
+        [
+         63.6,
+         52.2
+        ],
+        [
+         63.7,
+         38.6
+        ],
+        [
+         67.3,
+         30.0
+        ],
+        [
+         68.9,
+         28.9
+        ],
+        [
+         71.2,
+         29.2
+        ],
+        [
+         72.3,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "FNR"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Yeh enzyme membrane ki stroma wali taraf, yaani stroma side par, baitha hai.",
+     "voice": "यह एंज़ाइम मेम्ब्रेन की स्ट्रोमा वाली तरफ़, यानी स्ट्रोमा साइड पर, बैठा है।",
+     "pins": [
+      {
+       "label": "Stroma",
+       "x": 22.0,
+       "y": 8.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Thylakoid membrane",
+       "x": 86.0,
+       "y": 55.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 38,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer4",
+       "kind": "arrow",
+       "points": [
+        [
+         64.5,
+         40.0
+        ],
+        [
+         66.0,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "stroma",
+       "hand": true
+      },
+      {
+       "id": "teer4",
+       "kind": "text",
+       "points": [
+        [
+         55.2,
+         23.5
+        ]
+       ],
+       "text": "stroma side",
+       "style": "gold",
+       "on": "stroma"
+      },
+      {
+       "id": "area4",
+       "kind": "area",
+       "points": [
+        [
+         37.2,
+         57.2
+        ],
+        [
+         38.3,
+         62.2
+        ],
+        [
+         37.5,
+         73.6
+        ],
+        [
+         80.6,
+         73.1
+        ],
+        [
+         85.3,
+         71.7
+        ],
+        [
+         86.4,
+         73.1
+        ],
+        [
+         99.8,
+         73.1
+        ],
+        [
+         99.8,
+         49.4
+        ],
+        [
+         75.0,
+         49.2
+        ],
+        [
+         70.2,
+         54.7
+        ],
+        [
+         53.9,
+         53.1
+        ],
+        [
+         53.0,
+         49.2
+        ],
+        [
+         50.3,
+         49.4
+        ],
+        [
+         48.9,
+         53.3
+        ],
+        [
+         44.1,
+         53.6
+        ],
+        [
+         39.8,
+         48.6
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "membrane"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Electron toh PS I ke acceptor se Fd ke raaste is enzyme tak pahunch jaate hain.",
+     "voice": "इलेक्ट्रॉन तो पीएस वन के एक्सेप्टर से एफ़डी के रास्ते इस एंज़ाइम तक पहुँच जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         24.0,
+         57.0
+        ],
+        [
+         45.5,
+         47.0
+        ],
+        [
+         64.5,
+         40.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5082,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "area4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Par NADP⁺ ko NADPH banne ke liye sirf electron kaafi nahi.",
+     "voice": "पर एनएडीपी प्लस को एनएडीपीएच बनने के लिए सिर्फ़ इलेक्ट्रॉन काफ़ी नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 31,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak6",
+       "kind": "ring",
+       "points": [
+        [
+         68.0,
+         19.0
+        ],
+        [
+         72.0,
+         19.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "electron"
+      },
+      {
+       "id": "slotNADP+",
+       "kind": "ring",
+       "points": [
+        [
+         74.0,
+         20.0
+        ],
+        [
+         76.6,
+         20.0
+        ]
+       ],
+       "text": "",
+       "style": "chalk",
+       "on": "electron",
+       "hand": true
+      },
+      {
+       "id": "cross6",
+       "kind": "icon",
+       "points": [
+        [
+         29.0,
+         36.0
+        ]
+       ],
+       "style": "red",
+       "on": "kaafi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Saath mein H⁺ bhi chahiye.",
+     "voice": "साथ में एच प्लस भी चाहिए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 57,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak7",
+       "kind": "ring",
+       "points": [
+        [
+         74.0,
+         20.0
+        ],
+        [
+         77.4,
+         20.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "H⁺"
+      },
+      {
+       "id": "shakal7",
+       "kind": "text",
+       "points": [
+        [
+         74.0,
+         20.0
+        ]
+       ],
+       "text": "H⁺",
+       "style": "chalk",
+       "on": "H⁺"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak6",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "cross6",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Toh NADPH banne ke liye yeh H⁺ kahan se aate hain?",
+     "voice": "तो एनएडीपीएच बनने के लिए ये एच प्लस कहाँ से आते हैं?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak8",
+       "kind": "ring",
+       "points": [
+        [
+         74.0,
+         20.0
+        ],
+        [
+         77.4,
+         20.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kahan"
+      },
+      {
+       "id": "shakal8",
+       "kind": "text",
+       "points": [
+        [
+         74.0,
+         20.0
+        ]
+       ],
+       "text": "H⁺",
+       "style": "chalk",
+       "on": "kahan"
+      },
+      {
+       "id": "area8-0",
+       "kind": "area",
+       "points": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.0,
+         48.9
+        ],
+        [
+         10.0,
+         48.6
+        ],
+        [
+         13.4,
+         40.6
+        ],
+        [
+         29.1,
+         31.4
+        ],
+        [
+         37.7,
+         39.7
+        ],
+        [
+         39.4,
+         48.3
+        ],
+        [
+         47.2,
+         41.4
+        ],
+        [
+         50.3,
+         48.6
+        ],
+        [
+         54.2,
+         48.6
+        ],
+        [
+         53.4,
+         37.5
+        ],
+        [
+         57.0,
+         30.6
+        ],
+        [
+         62.2,
+         29.2
+        ],
+        [
+         65.9,
+         33.3
+        ],
+        [
+         68.9,
+         28.1
+        ],
+        [
+         76.1,
+         35.8
+        ],
+        [
+         74.4,
+         48.9
+        ],
+        [
+         99.8,
+         48.6
+        ],
+        [
+         99.8,
+         0.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kahan"
+      },
+      {
+       "id": "area8-1",
+       "kind": "area",
+       "points": [
+        [
+         0.0,
+         73.6
+        ],
+        [
+         0.0,
+         99.7
+        ],
+        [
+         99.8,
+         99.7
+        ],
+        [
+         99.8,
+         73.3
+        ],
+        [
+         40.8,
+         73.9
+        ],
+        [
+         26.6,
+         84.2
+        ],
+        [
+         21.7,
+         84.2
+        ],
+        [
+         17.8,
+         80.0
+        ],
+        [
+         14.1,
+         81.4
+        ],
+        [
+         9.2,
+         73.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kahan"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak7",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "shakal7",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "NADPH banne ke liye H⁺ stroma se hi aate hain, kyunki enzyme stroma ki taraf baitha hai.",
+     "voice": "एनएडीपीएच बनने के लिए एच प्लस स्ट्रोमा से ही आते हैं, क्योंकि एंज़ाइम स्ट्रोमा की तरफ़ बैठा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 27,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         14.0
+        ],
+        [
+         64.5,
+         40.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "NADP+",
+         "from": [
+          68.0,
+          19.0
+         ],
+         "came": "",
+         "road": [],
+         "held": true,
+         "holds": [
+          "e-"
+         ]
+        }
+       ],
+       "at": [
+        64.5,
+        40.0
+       ],
+       "outputs": [
+        {
+         "what": "NADPH",
+         "to": [
+          82.0,
+          30.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak9",
+       "kind": "sparkle",
+       "points": [
+        [
+         64.5,
+         40.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "stroma"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area8-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "area8-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "chamak8",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "shakal8",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Matlab dekho, NADPH ke har molecule ke saath stroma ka ek aur H⁺ kam ho jaata hai.",
+     "voice": "मतलब देखो, एनएडीपीएच के हर मॉलिक्यूल के साथ स्ट्रोमा का एक और एच प्लस कम हो जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 25,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         14.0
+        ],
+        [
+         82.0,
+         30.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3330,
+       "loop": false,
+       "to": "nadph",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring10",
+       "kind": "ring",
+       "points": [
+        [
+         82.0,
+         30.0
+        ],
+        [
+         86.0,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "NADPH"
+      },
+      {
+       "id": "ginti10",
+       "kind": "text",
+       "points": [
+        [
+         24.0,
+         21.0
+        ]
+       ],
+       "text": "H⁺ −1",
+       "style": "gold",
+       "on": "kam"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak9",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      15.2,
+      47.8,
+      27.0,
+      71.7
+     ],
+     [
+      15.0,
+      31.9,
+      31.6,
+      58.6
+     ],
+     [
+      15.0,
+      31.9,
+      31.6,
+      58.6
+     ],
+     [
+      41.7,
+      41.9,
+      50.0,
+      53.3
+     ],
+     [
+      63.6,
+      28.9,
+      76.2,
+      53.1
+     ],
+     [
+      63.6,
+      28.9,
+      76.2,
+      53.1
+     ],
+     [
+      63.6,
+      28.9,
+      76.2,
+      53.1
+     ],
+     [
+      63.6,
+      28.9,
+      76.2,
+      53.1
+     ]
+    ],
+    "subject": [
+     15.0,
+     28.9,
+     76.2,
+     71.7
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Thylakoid (Figure 11.7)",
+   "key": "Socho, ek taraf PQ stroma ke H⁺ andar bhar raha hai, aur doosri taraf FNR bhi stroma ke H⁺ kharch kar raha hai.",
+   "covers": [
+    0
+   ],
+   "place": "Thylakoid (Figure 11.7)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one whole thylakoid: a flattened closed sac cut open along its length, seen from the front and a little above (three-quarter oblique), so its upper membrane, its cut edges and the space inside all show. The sac lies across the picture from x 23 to x 92 with smoothly rounded sealed ends. Its upper membrane, a deep teal lipid bilayer with visible lipid heads and tails, runs at y 32 to 40; its lower membrane, the same deep teal bilayer with no proteins in it, runs at y 66 to 73; the two meet in the rounded ends. Inside, between them, the warm golden lumen (y 40 to 66), open and clear. Outside, the ivory stroma above (y 3 to 32) and below (y 73 to 100). In the upper membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 29 (a large complex spanning the membrane, its water-splitting site on its lumen face at x 29 y 51), a small amber plastoquinone inside the membrane at x 35, copper cytochrome b6f spanning the membrane at x 41, a small cyan plastocyanin on the lumen face at x 47 y 44, blue-green Photosystem I spanning the membrane at x 53, a small rust ferredoxin on the stroma face at x 59 y 29, a violet FNR on the stroma face at x 65 y 28, then a bare open stretch of membrane from x 69 to x 80, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma (x 80 to 90, y 9 to 27). At the left, beside the sac's left end, stands a smooth matte green tapered band like a long narrow wedge, upright from x 10 to x 16: its wide flat end at the bottom (y 62, level with the lumen) and its narrow pointed end at the top (y 8, in the stroma above); a plain shape with nothing written on it. Where each place sits, every one clearly apart and in view: the stroma above at x 36 y 24 and at x 50 y 24; open stroma at x 60 y 9; open stroma just above FNR at x 71 y 18; the plastoquinone at x 35 y 36; FNR at x 65 y 28; Photosystem II's water-splitting site at x 29 y 51; the lumen at x 34 y 60, x 44 y 55, x 50 y 62, x 57 y 56, x 66 y 60 and x 76 y 56; the bare upper membrane at x 74 y 36; the lower membrane at x 44 y 69 and its outer face at x 70 y 72; the green band at x 13 y 34. The stroma from x 18 to x 76, y 4 to 20, and the lumen from x 32 to x 84, y 50 to 64, are empty. Every protein whole and sharp, at least 10 % from the sides; everything that matters above y 80. Matte, natural biological textures: soft, slightly irregular, faintly translucent surfaces, as in a scientific illustration in a university biology textbook; gentle natural light with soft shadows. No loose molecules or ions, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Socho, ek taraf PQ stroma ke H⁺ andar bhar raha hai, aur doosri taraf FNR bhi stroma ke H⁺ kharch kar raha hai.",
+     "voice": "सोचो, एक तरफ़ पीक्यू स्ट्रोमा के एच प्लस अंदर भर रहा है, और दूसरी तरफ़ एफ़एनआर भी स्ट्रोमा के एच प्लस ख़र्च कर रहा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 25,
+      "scale": 1.15
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         40.0
+        ],
+        [
+         37.0,
+         39.0
+        ],
+        [
+         44.5,
+         46.5
+        ],
+        [
+         53.0,
+         39.0
+        ],
+        [
+         57.5,
+         28.5
+        ],
+        [
+         64.0,
+         29.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         22.0
+        ],
+        [
+         31.0,
+         39.5
+        ],
+        [
+         62.0,
+         58.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5271,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         22.0
+        ],
+        [
+         64.0,
+         29.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3400,
+       "loop": false,
+       "to": "FNR",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Dono milkar stroma ko H⁺ se aur khaali kar dete hain.",
+     "voice": "दोनों मिलकर स्ट्रोमा को एच प्लस से और ख़ाली कर देते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 38,
+      "y": 29,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         43.5,
+         36.0
+        ],
+        [
+         37.0,
+         27.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Stroma",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         28.5,
+         35.3
+        ],
+        [
+         41.0,
+         28.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Stroma",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         26.2
+        ],
+        [
+         33.0,
+         28.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Stroma",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         30.5,
+         18.0
+        ],
+        [
+         39.0,
+         24.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Stroma",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         45.5,
+         18.7
+        ],
+        [
+         34.5,
+         24.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "Stroma",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         52.0,
+         27.8
+        ],
+        [
+         42.0,
+         25.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "Stroma",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "enter_at": {
+    "x": 64,
+    "y": 29
+   },
+   "frame": {
+    "things": [
+     [
+      60.2,
+      23.1,
+      67.3,
+      34.7
+     ],
+     [
+      29.4,
+      37.2,
+      32.7,
+      42.5
+     ],
+     [
+      16.6,
+      33.3,
+      26.1,
+      54.7
+     ],
+     [
+      16.6,
+      33.3,
+      26.1,
+      54.7
+     ],
+     [
+      58.0,
+      32.8,
+      81.1,
+      43.6
+     ],
+     [
+      58.0,
+      32.8,
+      81.1,
+      43.9
+     ],
+     [
+      4.7,
+      26.9,
+      9.1,
+      65.0
+     ]
+    ],
+    "subject": [
+     4.7,
+     23.1,
+     96.7,
+     73.9
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Baandh",
+   "key": "Baandh mein yeh aisa hai jaise neeche wali taraf se paani alag se nikaal liya jaaye, taaki fark aur bada ho jaaye.",
+   "covers": [
+    0
+   ],
+   "place": "Baandh",
+   "aside": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum model cut in half, on a plain soft light-grey studio background, simple clear shapes, even light, everything sharp. The ground in cut section is brown earth from y 84 to the bottom edge. A tall upright concrete dam wall stands from x 36 to x 44, from the ground up to its flat top at y 20. Left of the wall a deep blue lake fills the space from the left edge to the wall, its flat water surface at y 28 (a band of bare wall shows above it from y 20 to y 28), its cut face showing the full depth down to the ground. On the wall's left face near its base, at x 35 y 74, an open steel sluice gate leads into a wide steel penstock pipe that runs through the base of the wall to a small open powerhouse just right of the wall, where a turbine with a clearly visible round runner wheel with curved blades stands face-on, its axle pointing straight at the camera, wheel centre at x 54 y 70, about 10 % of the picture wide; from the turbine an outlet pipe pours into the lower pool. A thin black wire runs from the turbine's generator up a short pole on the powerhouse roof to a clear light bulb, switched off, at x 54 y 48. Right of the powerhouse a low pool of water fills x 62 to x 78, its flat surface low at y 68 and its floor at y 82, its cut face showing its depth. Right of the pool a raised earth bank (from x 78 to the right edge, top at y 64): on it a small blue electric pump at x 84 y 60 with a short intake pipe dipping into the pool, and a thin steel pipe climbing straight up from the pump at x 86 to y 12, then running left across the top over the wall and bending down into the lake, its open end at x 26 y 23; beside the pump a small grey electric meter box with a round dial on a short post at x 90 y 54, wired to the pump. A separate drain pipe with a small open valve leaves the lower pool low on its right side at x 78 y 77 and runs right through the earth bank, shown in cut section, to an open outlet at x 92 y 77. A short thin dark crack runs down the wall's cut face at x 40, y 36 to 44, dry. Where each place sits, every one clearly apart and in view: the lake's surface behind the wall at x 20 y 29; the lake's water at x 18 y 56; the wall at x 40 y 52; the crack at x 40 y 40; the gate and pipe at x 35 y 74; the turbine at x 54 y 70; the bulb at x 54 y 48; the lower pool at x 70 y 75; the pump at x 84 y 60; the meter at x 90 y 54; the separate drain at x 86 y 77. Nothing in front of the two water surfaces. No people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "turbine",
+      "name": "turbine",
+      "looks": "the round steel turbine runner wheel with curved blades and its hub, face-on, inside its round casing in the open powerhouse (44-54 x, 63-77 y)",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Baandh mein yeh aisa hai jaise neeche wali taraf se paani alag se nikaal liya jaaye, taaki fark aur bada ho jaaye.",
+     "voice": "बाँध में यह ऐसा है जैसे नीचे वाली तरफ़ से पानी अलग से निकाल लिया जाए, ताकि फ़र्क़ और बड़ा हो जाए।",
+     "pins": [
+      {
+       "label": "neeche ka paani = stroma",
+       "x": 72.0,
+       "y": 69.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66,
+      "y": 75,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "water",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         24.0,
+         74.0
+        ],
+        [
+         31.0,
+         74.0
+        ],
+        [
+         49.0,
+         71.0
+        ],
+        [
+         58.0,
+         74.0
+        ],
+        [
+         60.5,
+         78.0
+        ],
+        [
+         64.0,
+         80.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "water",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         70.0,
+         78.0
+        ],
+        [
+         78.0,
+         79.5
+        ],
+        [
+         83.0,
+         81.0
+        ],
+        [
+         87.5,
+         81.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6555,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "turbine",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah13",
+       "kind": "line",
+       "points": [
+        [
+         70.0,
+         78.0
+        ],
+        [
+         78.0,
+         79.5
+        ],
+        [
+         83.0,
+         81.0
+        ],
+        [
+         87.5,
+         81.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "nikaal"
+      },
+      {
+       "id": "lvl13a",
+       "kind": "line",
+       "points": [
+        [
+         60.3,
+         75.0
+        ],
+        [
+         81.0,
+         75.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "neeche",
+       "hand": true
+      },
+      {
+       "id": "lvl13u",
+       "kind": "line",
+       "points": [
+        [
+         22.7,
+         25.0
+        ],
+        [
+         64.3,
+         25.0
+        ]
+       ],
+       "text": "",
+       "style": "chalk",
+       "on": "neeche",
+       "hand": true
+      },
+      {
+       "id": "naap13",
+       "kind": "measure",
+       "points": [
+        [
+         62.3,
+         25.0
+        ],
+        [
+         62.3,
+         75.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "neeche",
+       "hand": true
+      },
+      {
+       "id": "lvl13b",
+       "kind": "line",
+       "points": [
+        [
+         60.3,
+         80.0
+        ],
+        [
+         81.0,
+         80.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nikaal",
+       "hand": true
+      },
+      {
+       "id": "lvl13d",
+       "kind": "arrow",
+       "points": [
+        [
+         76.7,
+         75.6
+        ],
+        [
+         76.7,
+         79.6
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nikaal",
+       "hand": true
+      },
+      {
+       "id": "naap13b",
+       "kind": "measure",
+       "points": [
+        [
+         62.3,
+         25.0
+        ],
+        [
+         62.3,
+         80.0
+        ]
+       ],
+       "text": "farq ↑",
+       "style": "gold",
+       "on": "bada",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "lvl13a",
+       "how": "fade",
+       "on": "nikaal"
+      },
+      {
+       "id": "naap13",
+       "how": "fade",
+       "on": "bada"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "water",
+       "on": "paani"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      44.8,
+      64.4,
+      54.1,
+      81.1
+     ],
+     [
+      58.3,
+      74.7,
+      83.0,
+      88.6
+     ],
+     [
+      44.3,
+      63.0,
+      53.8,
+      77.3
+     ]
+    ],
+    "subject": [
+     21.7,
+     10.6,
+     85.2,
+     89.7
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Thylakoid (Figure 11.7)",
+   "key": "Chalo, ab teeno kaam ek saath jodo.",
+   "covers": [
+    1
+   ],
+   "place": "Thylakoid (Figure 11.7)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one whole thylakoid: a flattened closed sac cut open along its length, seen from the front and a little above (three-quarter oblique), so its upper membrane, its cut edges and the space inside all show. The sac lies across the picture from x 23 to x 92 with smoothly rounded sealed ends. Its upper membrane, a deep teal lipid bilayer with visible lipid heads and tails, runs at y 32 to 40; its lower membrane, the same deep teal bilayer with no proteins in it, runs at y 66 to 73; the two meet in the rounded ends. Inside, between them, the warm golden lumen (y 40 to 66), open and clear. Outside, the ivory stroma above (y 3 to 32) and below (y 73 to 100). In the upper membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 29 (a large complex spanning the membrane, its water-splitting site on its lumen face at x 29 y 51), a small amber plastoquinone inside the membrane at x 35, copper cytochrome b6f spanning the membrane at x 41, a small cyan plastocyanin on the lumen face at x 47 y 44, blue-green Photosystem I spanning the membrane at x 53, a small rust ferredoxin on the stroma face at x 59 y 29, a violet FNR on the stroma face at x 65 y 28, then a bare open stretch of membrane from x 69 to x 80, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma (x 80 to 90, y 9 to 27). At the left, beside the sac's left end, stands a smooth matte green tapered band like a long narrow wedge, upright from x 10 to x 16: its wide flat end at the bottom (y 62, level with the lumen) and its narrow pointed end at the top (y 8, in the stroma above); a plain shape with nothing written on it. Where each place sits, every one clearly apart and in view: the stroma above at x 36 y 24 and at x 50 y 24; open stroma at x 60 y 9; open stroma just above FNR at x 71 y 18; the plastoquinone at x 35 y 36; FNR at x 65 y 28; Photosystem II's water-splitting site at x 29 y 51; the lumen at x 34 y 60, x 44 y 55, x 50 y 62, x 57 y 56, x 66 y 60 and x 76 y 56; the bare upper membrane at x 74 y 36; the lower membrane at x 44 y 69 and its outer face at x 70 y 72; the green band at x 13 y 34. The stroma from x 18 to x 76, y 4 to 20, and the lumen from x 32 to x 84, y 50 to 64, are empty. Every protein whole and sharp, at least 10 % from the sides; everything that matters above y 80. Matte, natural biological textures: soft, slightly irregular, faintly translucent surfaces, as in a scientific illustration in a university biology textbook; gentle natural light with soft shadows. No loose molecules or ions, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chalo, ab teeno kaam ek saath jodo.",
+     "voice": "चलो, अब तीनों काम एक साथ जोड़ो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         40.0
+        ],
+        [
+         37.0,
+         39.0
+        ],
+        [
+         44.5,
+         46.5
+        ],
+        [
+         53.0,
+         39.0
+        ],
+        [
+         57.5,
+         28.5
+        ],
+        [
+         64.0,
+         29.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         21.0,
+         58.0
+        ],
+        [
+         23.0,
+         51.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2225,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak14",
+       "kind": "ring",
+       "points": [
+        [
+         23.0,
+         51.0
+        ],
+        [
+         27.0,
+         51.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "teeno"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Lumen mein paani ke tootne se H⁺ badhe, aur PQ ne stroma se laakar aur H⁺ bhar diye.",
+     "voice": "ल्यूमेन में पानी के टूटने से एच प्लस बढ़े, और पीक्यू ने स्ट्रोमा से लाकर और एच प्लस भर दिए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 26,
+      "y": 54,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         22.0
+        ],
+        [
+         31.0,
+         39.5
+        ],
+        [
+         62.0,
+         58.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2786,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          23.0,
+          51.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        28.6,
+        56.4
+       ],
+       "outputs": [
+        {
+         "what": "H+",
+         "to": [
+          28.6,
+          56.4
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          53.4,
+          56.4
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 2800,
+       "loop": false,
+       "leave": 0,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak14",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "bhar"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Udhar stroma mein PQ ne H⁺ uthaye, aur NADPH banne mein bhi H⁺ kharch hue.",
+     "voice": "उधर स्ट्रोमा में पीक्यू ने एच प्लस उठाए, और एनएडीपीएच बनने में भी एच प्लस ख़र्च हुए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 33,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         22.0
+        ],
+        [
+         31.0,
+         39.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2418,
+       "loop": false,
+       "to": "PQ",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H+",
+         "from": [
+          40.0,
+          22.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        64.0,
+        29.0
+       ],
+       "outputs": [
+        {
+         "what": "NADPH",
+         "to": [
+          71.0,
+          19.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 2.4
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Toh chloroplast ke andar stroma mein H⁺ ghatte jaate hain, aur lumen mein jama hote jaate hain.",
+     "voice": "तो क्लोरोप्लास्ट के अंदर स्ट्रोमा में एच प्लस घटते जाते हैं, और ल्यूमेन में जमा होते जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 43,
+      "y": 41,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38.0,
+         20.5
+        ],
+        [
+         31.7,
+         53.2
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         20.5
+        ],
+        [
+         65.8,
+         54.8
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         20.5
+        ],
+        [
+         48.8,
+         59.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38.0,
+         22.0
+        ],
+        [
+         19.3,
+         61.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ginti17d",
+       "kind": "text",
+       "points": [
+        [
+         43.0,
+         14.0
+        ]
+       ],
+       "text": "H⁺ ↓",
+       "style": "gold",
+       "on": "stroma"
+      },
+      {
+       "id": "ginti17u",
+       "kind": "text",
+       "points": [
+        [
+         65.0,
+         45.0
+        ]
+       ],
+       "text": "H⁺ ↑",
+       "style": "gold",
+       "on": "lumen"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Isse thylakoid membrane ke aar-paar ek proton gradient ban jaata hai: andar bahut, bahar thode.",
+     "voice": "इससे थायलाकॉइड मेम्ब्रेन के आर-पार एक प्रोटॉन ग्रेडिएंट बन जाता है: अंदर बहुत, बाहर थोड़े।",
+     "pins": [
+      {
+       "label": "proton gradient",
+       "x": 71.0,
+       "y": 39.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 53,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area18",
+       "kind": "area",
+       "points": [
+        [
+         58.0,
+         38.6
+        ],
+        [
+         58.4,
+         43.6
+        ],
+        [
+         79.5,
+         43.6
+        ],
+        [
+         80.8,
+         42.8
+        ],
+        [
+         80.5,
+         41.9
+        ],
+        [
+         80.6,
+         36.4
+        ],
+        [
+         80.3,
+         34.7
+        ],
+        [
+         81.1,
+         33.1
+        ],
+        [
+         67.0,
+         32.8
+        ],
+        [
+         66.6,
+         33.1
+        ],
+        [
+         66.1,
+         34.7
+        ],
+        [
+         64.8,
+         35.0
+        ],
+        [
+         64.4,
+         34.4
+        ],
+        [
+         61.1,
+         34.2
+        ],
+        [
+         60.0,
+         32.8
+        ],
+        [
+         58.8,
+         33.1
+        ],
+        [
+         58.4,
+         37.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "proton"
+      },
+      {
+       "id": "dhal18",
+       "kind": "line",
+       "points": [
+        [
+         18.0,
+         26.0
+        ],
+        [
+         80.0,
+         49.0
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "proton",
+       "hand": true
+      },
+      {
+       "id": "dhal18",
+       "kind": "text",
+       "points": [
+        [
+         54.0,
+         33.5
+        ]
+       ],
+       "text": "dhalaan",
+       "style": "ink",
+       "on": "proton"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ginti17d",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti17u",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      60.2,
+      23.1,
+      67.3,
+      34.7
+     ],
+     [
+      29.4,
+      37.2,
+      32.7,
+      42.5
+     ],
+     [
+      16.6,
+      33.3,
+      26.1,
+      54.7
+     ],
+     [
+      16.6,
+      33.3,
+      26.1,
+      54.7
+     ],
+     [
+      58.0,
+      32.8,
+      81.1,
+      43.6
+     ],
+     [
+      58.0,
+      32.8,
+      81.1,
+      43.9
+     ],
+     [
+      4.7,
+      26.9,
+      9.1,
+      65.0
+     ]
+    ],
+    "subject": [
+     4.7,
+     23.1,
+     96.7,
+     73.9
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "pH ki patti",
+   "key": "Saath mein lumen ka pH bhi kaafi gir jaata hai, aur yeh girna naapa ja sakta hai.",
+   "covers": [
+    1
+   ],
+   "place": "pH ki patti",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, perfectly straight-on with no perspective, of a long horizontal universal indicator colour chart: one row of fifteen equal square colour patches with thin white gaps, printed on a matte white card mounted flat on a plain pale warm-grey wall. The card runs from x 7 to x 93 and y 54 to 70; the row of patches from x 10 to x 90 at y 58 to 66, each patch about 5 % wide, their centres at x 12.7, 18.0, 23.3, 28.7, 34.0, 39.3, 44.7, 50.0, 55.3, 60.7, 66.0, 71.3, 76.7, 82.0 and 87.3. Their colours from left to right, as a universal indicator: deep red, red, red-orange, orange, orange-yellow, yellow, yellow-green, green (the 8th patch, at the exact centre x 50), blue-green, teal-blue, blue, deep blue, indigo, violet, deep violet. Where each place sits, every one clearly apart and in view: the 1st patch (the deep red end) at x 12.7 y 62; the 6th patch at x 39.3 y 62; the 8th patch at x 50 y 62; the 15th patch at x 87.3 y 62; the chart's left part at x 28 y 62; open wall above the 9th patch at x 55.3 y 50; open wall above the 6th patch at x 36 y 42; open wall at x 62 y 40; open wall above the left end at x 16 y 46 and at x 18 y 32; open wall above the right end at x 82 y 32; open wall at x 30 y 22. The wall above the chart (x 6 to 94, y 6 to 52) and below it (y 72 to 84) is plain and empty. Soft even daylight, matte, sharp, no shadow across the chart, no reflections. No pointer, no needle, no dots, no other objects. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Saath mein lumen ka pH bhi kaafi gir jaata hai, aur yeh girna naapa ja sakta hai.",
+     "voice": "साथ में ल्यूमेन का पीएच भी काफ़ी गिर जाता है, और यह गिरना नापा जा सकता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 46,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.1,
+         45.0
+        ],
+        [
+         38.7,
+         45.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ank0",
+       "kind": "text",
+       "points": [
+        [
+         9.8,
+         68.5
+        ]
+       ],
+       "text": "0",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank1",
+       "kind": "text",
+       "points": [
+        [
+         15.6,
+         68.5
+        ]
+       ],
+       "text": "1",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank2",
+       "kind": "text",
+       "points": [
+        [
+         21.4,
+         68.5
+        ]
+       ],
+       "text": "2",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank3",
+       "kind": "text",
+       "points": [
+        [
+         27.1,
+         68.5
+        ]
+       ],
+       "text": "3",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank4",
+       "kind": "text",
+       "points": [
+        [
+         32.9,
+         68.5
+        ]
+       ],
+       "text": "4",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank5",
+       "kind": "text",
+       "points": [
+        [
+         38.7,
+         68.5
+        ]
+       ],
+       "text": "5",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank6",
+       "kind": "text",
+       "points": [
+        [
+         44.4,
+         68.5
+        ]
+       ],
+       "text": "6",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank7",
+       "kind": "text",
+       "points": [
+        [
+         50.1,
+         68.5
+        ]
+       ],
+       "text": "7",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank8",
+       "kind": "text",
+       "points": [
+        [
+         55.8,
+         68.5
+        ]
+       ],
+       "text": "8",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank9",
+       "kind": "text",
+       "points": [
+        [
+         61.5,
+         68.5
+        ]
+       ],
+       "text": "9",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank10",
+       "kind": "text",
+       "points": [
+        [
+         67.2,
+         68.5
+        ]
+       ],
+       "text": "10",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank11",
+       "kind": "text",
+       "points": [
+        [
+         72.9,
+         68.5
+        ]
+       ],
+       "text": "11",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank12",
+       "kind": "text",
+       "points": [
+        [
+         78.6,
+         68.5
+        ]
+       ],
+       "text": "12",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank13",
+       "kind": "text",
+       "points": [
+        [
+         84.3,
+         68.5
+        ]
+       ],
+       "text": "13",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank14",
+       "kind": "text",
+       "points": [
+        [
+         90.0,
+         68.5
+        ]
+       ],
+       "text": "14",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "naap19",
+       "kind": "measure",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         38.7,
+         50.0
+        ]
+       ],
+       "text": "lumen: 7 → 5",
+       "style": "gold",
+       "on": "naapa",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "pH kya hai, yeh Class 10 se yaad karo: pH batata hai ki kisi ghol mein H⁺ kitne hain.",
+     "voice": "पीएच क्या है, यह क्लास दस से याद करो: पीएच बताता है कि किसी घोल में एच प्लस कितने हैं।",
+     "pins": [
+      {
+       "label": "pH ki patti",
+       "x": 50.0,
+       "y": 51.5,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "H⁺",
+       "x": 30.0,
+       "y": 26.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area20",
+       "kind": "area",
+       "points": [
+        [
+         95.2,
+         50.6
+        ],
+        [
+         95.0,
+         68.1
+        ],
+        [
+         4.8,
+         68.1
+        ],
+        [
+         5.0,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pH"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "naap19",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Jitne zyada H⁺, utna kam pH, aur ghol utna zyada khatta, yaani acidic.",
+     "voice": "जितने ज़्यादा एच प्लस, उतना कम पीएच, और घोल उतना ज़्यादा खट्टा, यानी एसिडिक।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         18.3,
+         55.8
+        ],
+        [
+         15.5,
+         46.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         47.8
+        ],
+        [
+         19.5,
+         47.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         12.7,
+         36.2
+        ],
+        [
+         11.5,
+         47.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         30.2,
+         44.2
+        ],
+        [
+         17.5,
+         43.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ACIDIC",
+       "do": "show",
+       "on": "acidic",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "sui21-0",
+       "kind": "arrow",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         9.8,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kam",
+       "hand": true
+      },
+      {
+       "id": "taraf21-0",
+       "kind": "text",
+       "points": [
+        [
+         16.0,
+         26.0
+        ]
+       ],
+       "text": "zyada",
+       "style": "gold",
+       "on": "zyada"
+      },
+      {
+       "id": "taraf21-1",
+       "kind": "text",
+       "points": [
+        [
+         84.0,
+         26.0
+        ]
+       ],
+       "text": "kam",
+       "style": "gold",
+       "on": "kam"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area20",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      7.3,
+      54.4,
+      12.2,
+      64.2
+     ],
+     [
+      36.2,
+      54.2,
+      41.1,
+      64.2
+     ],
+     [
+      47.7,
+      54.2,
+      52.3,
+      64.2
+     ],
+     [
+      87.5,
+      54.2,
+      92.5,
+      64.2
+     ]
+    ],
+    "subject": [
+     4.8,
+     50.0,
+     95.2,
+     68.1
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Nimbu",
+   "key": "Aap jaante ho, nimbu ka ras isliye khatta hai, kyunki usme H⁺ bahut hain aur uska pH kam hai.",
+   "covers": [
+    1
+   ],
+   "place": "Nimbu",
+   "aside": true,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, close and natural, of a fresh yellow lemon cut in half on a light wooden kitchen table, soft daylight from a window at the left, shallow depth of field with a softly blurred plain pale background. One lemon half lies at the left of centre with its juicy cut face turned to the camera, its pale yellow segments and pulp clearly visible and glistening, from x 14 to x 42 and y 38 to 74. To its right a small clear drinking glass, a third full of pale cloudy lemon juice, from x 53 to x 71 and y 36 to 80, the juice's surface at y 66. A lemon wedge rests on the glass's rim at its upper left with its tip over the glass, and one large clear drop of juice hangs from the wedge's tip at x 60 y 46, in sharp focus. Where each place sits, every one clearly apart and in view: the lemon half at x 28 y 56; the drop of juice at x 60 y 46; the juice in the glass at x 62 y 72; open plain background at x 84 y 24. The upper right (x 76 to 94, y 8 to 40) is plain and empty, and the bottom 15 % is plain table. No people, no hands. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aap jaante ho, nimbu ka ras isliye khatta hai, kyunki usme H⁺ bahut hain aur uska pH kam hai.",
+     "voice": "आप जानते हो, नींबू का रस इसलिए खट्टा है, क्योंकि उसमें एच प्लस बहुत हैं और उसका पीएच कम है।",
+     "pins": [
+      {
+       "label": "Nimbu ≈ pH 2",
+       "x": 24.5,
+       "y": 54.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "H⁺",
+       "x": 52.0,
+       "y": 38.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 38,
+      "y": 52,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area22",
+       "kind": "area",
+       "points": [
+        [
+         23.8,
+         76.4
+        ],
+        [
+         21.7,
+         75.8
+        ],
+        [
+         19.8,
+         74.7
+        ],
+        [
+         18.0,
+         73.3
+        ],
+        [
+         16.4,
+         71.4
+        ],
+        [
+         14.8,
+         69.2
+        ],
+        [
+         13.8,
+         66.7
+        ],
+        [
+         12.8,
+         63.9
+        ],
+        [
+         12.2,
+         61.1
+        ],
+        [
+         11.9,
+         58.1
+        ],
+        [
+         11.9,
+         55.0
+        ],
+        [
+         12.2,
+         52.2
+        ],
+        [
+         12.8,
+         49.4
+        ],
+        [
+         13.8,
+         46.7
+        ],
+        [
+         15.0,
+         44.4
+        ],
+        [
+         16.4,
+         42.5
+        ],
+        [
+         18.1,
+         40.8
+        ],
+        [
+         19.8,
+         39.4
+        ],
+        [
+         21.9,
+         38.6
+        ],
+        [
+         23.9,
+         38.3
+        ],
+        [
+         25.9,
+         38.3
+        ],
+        [
+         28.0,
+         39.2
+        ],
+        [
+         29.8,
+         40.0
+        ],
+        [
+         31.7,
+         41.7
+        ],
+        [
+         33.4,
+         43.3
+        ],
+        [
+         34.8,
+         45.6
+        ],
+        [
+         35.9,
+         48.1
+        ],
+        [
+         36.9,
+         50.8
+        ],
+        [
+         37.5,
+         53.6
+        ],
+        [
+         37.8,
+         56.7
+        ],
+        [
+         37.8,
+         59.7
+        ],
+        [
+         37.5,
+         62.5
+        ],
+        [
+         36.9,
+         65.6
+        ],
+        [
+         35.9,
+         68.1
+        ],
+        [
+         34.7,
+         70.3
+        ],
+        [
+         33.3,
+         72.5
+        ],
+        [
+         31.7,
+         74.2
+        ],
+        [
+         29.8,
+         75.3
+        ],
+        [
+         27.8,
+         76.1
+        ],
+        [
+         25.8,
+         76.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nimbu"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      11.9,
+      38.3,
+      37.8,
+      76.4
+     ],
+     [
+      43.1,
+      59.2,
+      67.0,
+      83.1
+     ],
+     [
+      43.1,
+      59.2,
+      67.0,
+      83.1
+     ]
+    ],
+    "subject": [
+     11.9,
+     38.3,
+     67.0,
+     83.1
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "pH ki patti",
+   "key": "Aksar log sochte hain ki H⁺ badhe toh pH bhi badhega.",
+   "covers": [
+    1
+   ],
+   "place": "pH ki patti",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, perfectly straight-on with no perspective, of a long horizontal universal indicator colour chart: one row of fifteen equal square colour patches with thin white gaps, printed on a matte white card mounted flat on a plain pale warm-grey wall. The card runs from x 7 to x 93 and y 54 to 70; the row of patches from x 10 to x 90 at y 58 to 66, each patch about 5 % wide, their centres at x 12.7, 18.0, 23.3, 28.7, 34.0, 39.3, 44.7, 50.0, 55.3, 60.7, 66.0, 71.3, 76.7, 82.0 and 87.3. Their colours from left to right, as a universal indicator: deep red, red, red-orange, orange, orange-yellow, yellow, yellow-green, green (the 8th patch, at the exact centre x 50), blue-green, teal-blue, blue, deep blue, indigo, violet, deep violet. Where each place sits, every one clearly apart and in view: the 1st patch (the deep red end) at x 12.7 y 62; the 6th patch at x 39.3 y 62; the 8th patch at x 50 y 62; the 15th patch at x 87.3 y 62; the chart's left part at x 28 y 62; open wall above the 9th patch at x 55.3 y 50; open wall above the 6th patch at x 36 y 42; open wall at x 62 y 40; open wall above the left end at x 16 y 46 and at x 18 y 32; open wall above the right end at x 82 y 32; open wall at x 30 y 22. The wall above the chart (x 6 to 94, y 6 to 52) and below it (y 72 to 84) is plain and empty. Soft even daylight, matte, sharp, no shadow across the chart, no reflections. No pointer, no needle, no dots, no other objects. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S5",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aksar log sochte hain ki H⁺ badhe toh pH bhi badhega.",
+     "voice": "अक्सर लोग सोचते हैं कि एच प्लस बढ़े तो पीएच भी बढ़ेगा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 42,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ank0",
+       "kind": "text",
+       "points": [
+        [
+         9.8,
+         68.5
+        ]
+       ],
+       "text": "0",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank1",
+       "kind": "text",
+       "points": [
+        [
+         15.6,
+         68.5
+        ]
+       ],
+       "text": "1",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank2",
+       "kind": "text",
+       "points": [
+        [
+         21.4,
+         68.5
+        ]
+       ],
+       "text": "2",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank3",
+       "kind": "text",
+       "points": [
+        [
+         27.1,
+         68.5
+        ]
+       ],
+       "text": "3",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank4",
+       "kind": "text",
+       "points": [
+        [
+         32.9,
+         68.5
+        ]
+       ],
+       "text": "4",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank5",
+       "kind": "text",
+       "points": [
+        [
+         38.7,
+         68.5
+        ]
+       ],
+       "text": "5",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank6",
+       "kind": "text",
+       "points": [
+        [
+         44.4,
+         68.5
+        ]
+       ],
+       "text": "6",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank7",
+       "kind": "text",
+       "points": [
+        [
+         50.1,
+         68.5
+        ]
+       ],
+       "text": "7",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank8",
+       "kind": "text",
+       "points": [
+        [
+         55.8,
+         68.5
+        ]
+       ],
+       "text": "8",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank9",
+       "kind": "text",
+       "points": [
+        [
+         61.5,
+         68.5
+        ]
+       ],
+       "text": "9",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank10",
+       "kind": "text",
+       "points": [
+        [
+         67.2,
+         68.5
+        ]
+       ],
+       "text": "10",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank11",
+       "kind": "text",
+       "points": [
+        [
+         72.9,
+         68.5
+        ]
+       ],
+       "text": "11",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank12",
+       "kind": "text",
+       "points": [
+        [
+         78.6,
+         68.5
+        ]
+       ],
+       "text": "12",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank13",
+       "kind": "text",
+       "points": [
+        [
+         84.3,
+         68.5
+        ]
+       ],
+       "text": "13",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "ank14",
+       "kind": "text",
+       "points": [
+        [
+         90.0,
+         68.5
+        ]
+       ],
+       "text": "14",
+       "style": "chalk",
+       "on": ""
+      },
+      {
+       "id": "galat23",
+       "kind": "arrow",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         90.0,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "pH",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Par asal mein ulta hota hai: H⁺ badhe toh pH ghatta hai.",
+     "voice": "पर असल में उल्टा होता है: एच प्लस बढ़े तो पीएच घटता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 35,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         9.8,
+         50.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4099,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "sui24-0",
+       "kind": "arrow",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         9.8,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ghatta",
+       "hand": true
+      },
+      {
+       "id": "cross24",
+       "kind": "icon",
+       "points": [
+        [
+         70.0,
+         49.0
+        ]
+       ],
+       "style": "red",
+       "on": "ulta",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "galat23",
+       "how": "shatter",
+       "on": "ulta"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "ghatta"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Lumen ka pH lagbhag 5 tak gir jaata hai, jabki stroma ka pH lagbhag 8 rehta hai.",
+     "voice": "ल्यूमेन का पीएच लगभग पाँच तक गिर जाता है, जबकि स्ट्रोमा का पीएच लगभग आठ रहता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 47,
+      "y": 47,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         38.7,
+         50.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "sui25-0",
+       "kind": "arrow",
+       "points": [
+        [
+         50.1,
+         50.0
+        ],
+        [
+         38.7,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Lumen",
+       "hand": true
+      },
+      {
+       "id": "sui25-0t",
+       "kind": "text",
+       "points": [
+        [
+         50.1,
+         45.5
+        ]
+       ],
+       "text": "lumen",
+       "style": "gold",
+       "on": "Lumen"
+      },
+      {
+       "id": "sui25-1",
+       "kind": "ring",
+       "points": [
+        [
+         55.8,
+         50.0
+        ],
+        [
+         58.8,
+         50.0
+        ]
+       ],
+       "text": "stroma",
+       "style": "gold",
+       "on": "stroma",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross24",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "sui24-0",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "pH ka har ek number das guna fark hai.",
+     "voice": "पीएच का हर एक नंबर दस गुना फ़र्क़ है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺",
+       "do": "count",
+       "on": "pH",
+       "x": 50.1,
+       "y": 27.0,
+       "parts": [
+        "1",
+        "10",
+        "100"
+       ],
+       "to": [],
+       "colour": "gold",
+       "gap": 1471
+      }
+     ],
+     "sketch": [
+      {
+       "id": "ginti26-0",
+       "kind": "text",
+       "points": [
+        [
+         55.8,
+         46.0
+        ]
+       ],
+       "text": "1",
+       "style": "gold",
+       "on": "har"
+      },
+      {
+       "id": "ginti26-1",
+       "kind": "text",
+       "points": [
+        [
+         50.1,
+         46.0
+        ]
+       ],
+       "text": "10",
+       "style": "gold",
+       "on": "number"
+      },
+      {
+       "id": "guna26-1",
+       "kind": "arrow",
+       "points": [
+        [
+         55.8,
+         51.0
+        ],
+        [
+         50.1,
+         51.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "number"
+      },
+      {
+       "id": "guna26-1t",
+       "kind": "text",
+       "points": [
+        [
+         53.0,
+         40.0
+        ]
+       ],
+       "text": "×10",
+       "style": "chalk",
+       "on": "number"
+      },
+      {
+       "id": "ginti26-2",
+       "kind": "text",
+       "points": [
+        [
+         44.4,
+         46.0
+        ]
+       ],
+       "text": "100",
+       "style": "gold",
+       "on": "fark"
+      },
+      {
+       "id": "guna26-2",
+       "kind": "arrow",
+       "points": [
+        [
+         50.1,
+         51.0
+        ],
+        [
+         44.4,
+         51.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "fark"
+      },
+      {
+       "id": "guna26-2t",
+       "kind": "text",
+       "points": [
+        [
+         47.2,
+         40.0
+        ]
+       ],
+       "text": "×10",
+       "style": "chalk",
+       "on": "fark"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "sui25-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "sui25-0t",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "sui25-1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Toh teen number ke fark ka matlab hai lumen mein lagbhag hazaar guna zyada H⁺.",
+     "voice": "तो तीन नंबर के फ़र्क़ का मतलब है ल्यूमेन में लगभग हज़ार गुना ज़्यादा एच प्लस।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "H⁺",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "H⁺",
+       "do": "count",
+       "on": "Toh",
+       "x": 47.2,
+       "y": 27.0,
+       "parts": [
+        "1",
+        "10",
+        "100",
+        "1000"
+       ],
+       "to": [],
+       "colour": "gold",
+       "gap": 1410
+      }
+     ],
+     "sketch": [
+      {
+       "id": "ginti27-0",
+       "kind": "text",
+       "points": [
+        [
+         55.8,
+         46.0
+        ]
+       ],
+       "text": "1",
+       "style": "gold",
+       "on": "ke"
+      },
+      {
+       "id": "ginti27-1",
+       "kind": "text",
+       "points": [
+        [
+         50.1,
+         46.0
+        ]
+       ],
+       "text": "10",
+       "style": "gold",
+       "on": "matlab"
+      },
+      {
+       "id": "guna27-1",
+       "kind": "arrow",
+       "points": [
+        [
+         55.8,
+         51.0
+        ],
+        [
+         50.1,
+         51.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "matlab"
+      },
+      {
+       "id": "guna27-1t",
+       "kind": "text",
+       "points": [
+        [
+         53.0,
+         40.0
+        ]
+       ],
+       "text": "×10",
+       "style": "chalk",
+       "on": "matlab"
+      },
+      {
+       "id": "ginti27-2",
+       "kind": "text",
+       "points": [
+        [
+         44.4,
+         46.0
+        ]
+       ],
+       "text": "100",
+       "style": "gold",
+       "on": "mein"
+      },
+      {
+       "id": "guna27-2",
+       "kind": "arrow",
+       "points": [
+        [
+         50.1,
+         51.0
+        ],
+        [
+         44.4,
+         51.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "mein"
+      },
+      {
+       "id": "guna27-2t",
+       "kind": "text",
+       "points": [
+        [
+         47.2,
+         40.0
+        ]
+       ],
+       "text": "×10",
+       "style": "chalk",
+       "on": "mein"
+      },
+      {
+       "id": "ginti27-3",
+       "kind": "text",
+       "points": [
+        [
+         38.7,
+         46.0
+        ]
+       ],
+       "text": "1000",
+       "style": "gold",
+       "on": "guna"
+      },
+      {
+       "id": "guna27-3",
+       "kind": "arrow",
+       "points": [
+        [
+         44.4,
+         51.0
+        ],
+        [
+         38.7,
+         51.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "guna"
+      },
+      {
+       "id": "guna27-3t",
+       "kind": "text",
+       "points": [
+        [
+         41.5,
+         40.0
+        ]
+       ],
+       "text": "×10",
+       "style": "chalk",
+       "on": "guna"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ginti26-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti26-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti26-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-1t",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-2t",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      7.3,
+      54.4,
+      12.2,
+      64.2
+     ],
+     [
+      36.2,
+      54.2,
+      41.1,
+      64.2
+     ],
+     [
+      47.7,
+      54.2,
+      52.3,
+      64.2
+     ],
+     [
+      87.5,
+      54.2,
+      92.5,
+      64.2
+     ]
+    ],
+    "subject": [
+     4.8,
+     50.0,
+     95.2,
+     68.1
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Thylakoid (Figure 11.7)",
+   "key": "Ab is figure ki nokdaar patti dekho; yeh electrochemical potential gradient dikhati hai, yaani H⁺ ki dhalaan.",
+   "covers": [
+    1
+   ],
+   "place": "Thylakoid (Figure 11.7)",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one whole thylakoid: a flattened closed sac cut open along its length, seen from the front and a little above (three-quarter oblique), so its upper membrane, its cut edges and the space inside all show. The sac lies across the picture from x 23 to x 92 with smoothly rounded sealed ends. Its upper membrane, a deep teal lipid bilayer with visible lipid heads and tails, runs at y 32 to 40; its lower membrane, the same deep teal bilayer with no proteins in it, runs at y 66 to 73; the two meet in the rounded ends. Inside, between them, the warm golden lumen (y 40 to 66), open and clear. Outside, the ivory stroma above (y 3 to 32) and below (y 73 to 100). In the upper membrane from left to right, each in its true structural shape and its own colour: forest-green Photosystem II at x 29 (a large complex spanning the membrane, its water-splitting site on its lumen face at x 29 y 51), a small amber plastoquinone inside the membrane at x 35, copper cytochrome b6f spanning the membrane at x 41, a small cyan plastocyanin on the lumen face at x 47 y 44, blue-green Photosystem I spanning the membrane at x 53, a small rust ferredoxin on the stroma face at x 59 y 29, a violet FNR on the stroma face at x 65 y 28, then a bare open stretch of membrane from x 69 to x 80, and ATP synthase at x 85: an amber CF0 ring in the membrane, a copper central stalk and a violet six-lobed CF1 head up in the stroma (x 80 to 90, y 9 to 27). At the left, beside the sac's left end, stands a smooth matte green tapered band like a long narrow wedge, upright from x 10 to x 16: its wide flat end at the bottom (y 62, level with the lumen) and its narrow pointed end at the top (y 8, in the stroma above); a plain shape with nothing written on it. Where each place sits, every one clearly apart and in view: the stroma above at x 36 y 24 and at x 50 y 24; open stroma at x 60 y 9; open stroma just above FNR at x 71 y 18; the plastoquinone at x 35 y 36; FNR at x 65 y 28; Photosystem II's water-splitting site at x 29 y 51; the lumen at x 34 y 60, x 44 y 55, x 50 y 62, x 57 y 56, x 66 y 60 and x 76 y 56; the bare upper membrane at x 74 y 36; the lower membrane at x 44 y 69 and its outer face at x 70 y 72; the green band at x 13 y 34. The stroma from x 18 to x 76, y 4 to 20, and the lumen from x 32 to x 84, y 50 to 64, are empty. Every protein whole and sharp, at least 10 % from the sides; everything that matters above y 80. Matte, natural biological textures: soft, slightly irregular, faintly translucent surfaces, as in a scientific illustration in a university biology textbook; gentle natural light with soft shadows. No loose molecules or ions, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab is figure ki nokdaar patti dekho; yeh electrochemical potential gradient dikhati hai, yaani H⁺ ki dhalaan.",
+     "voice": "अब इस फ़िगर की नोकदार पट्टी देखो; यह इलेक्ट्रोकेमिकल पोटेंशियल ग्रेडिएंट दिखाती है, यानी एच प्लस की ढलान।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 52,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         40.0
+        ],
+        [
+         37.0,
+         39.0
+        ],
+        [
+         44.5,
+         46.5
+        ],
+        [
+         53.0,
+         39.0
+        ],
+        [
+         57.5,
+         28.5
+        ],
+        [
+         64.0,
+         29.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak28",
+       "kind": "sparkle",
+       "points": [
+        [
+         7.5,
+         52.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nokdaar"
+      },
+      {
+       "id": "patti28-a",
+       "kind": "text",
+       "points": [
+        [
+         11.1,
+         65.0
+        ]
+       ],
+       "text": "High",
+       "style": "gold",
+       "on": "nokdaar"
+      },
+      {
+       "id": "patti28-z",
+       "kind": "text",
+       "points": [
+        [
+         11.1,
+         26.9
+        ]
+       ],
+       "text": "Low",
+       "style": "gold",
+       "on": "nokdaar"
+      },
+      {
+       "id": "patti28-m",
+       "kind": "text",
+       "points": [
+        [
+         11.1,
+         26.9
+        ]
+       ],
+       "text": "Electrochemical Potential Gradient",
+       "style": "gold",
+       "on": "electrochemical"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Iska mota sira lumen ki taraf High hai, aur patla sira stroma ki taraf Low.",
+     "voice": "इसका मोटा सिरा ल्यूमेन की तरफ़ हाई है, और पतला सिरा स्ट्रोमा की तरफ़ लो।",
+     "pins": [
+      {
+       "label": "Lumen",
+       "x": 62.0,
+       "y": 45.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Stroma",
+       "x": 40.0,
+       "y": 16.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "patti29-high",
+       "kind": "text",
+       "points": [
+        [
+         11.1,
+         72.0
+        ]
+       ],
+       "text": "High",
+       "style": "gold",
+       "on": "High"
+      },
+      {
+       "id": "patti29-low",
+       "kind": "text",
+       "points": [
+        [
+         11.1,
+         33.9
+        ]
+       ],
+       "text": "Low",
+       "style": "gold",
+       "on": "Low"
+      },
+      {
+       "id": "area29",
+       "kind": "area",
+       "points": [
+        [
+         95.0,
+         53.9
+        ],
+        [
+         93.4,
+         47.5
+        ],
+        [
+         90.3,
+         43.6
+        ],
+        [
+         85.3,
+         46.1
+        ],
+        [
+         80.6,
+         43.6
+        ],
+        [
+         60.8,
+         43.9
+        ],
+        [
+         52.2,
+         50.0
+        ],
+        [
+         47.2,
+         46.7
+        ],
+        [
+         45.6,
+         50.3
+        ],
+        [
+         43.3,
+         50.0
+        ],
+        [
+         42.0,
+         45.8
+        ],
+        [
+         36.2,
+         50.3
+        ],
+        [
+         33.3,
+         47.8
+        ],
+        [
+         33.0,
+         44.4
+        ],
+        [
+         27.7,
+         44.4
+        ],
+        [
+         27.3,
+         49.4
+        ],
+        [
+         22.8,
+         55.8
+        ],
+        [
+         18.3,
+         52.2
+        ],
+        [
+         15.8,
+         44.2
+        ],
+        [
+         11.6,
+         49.4
+        ],
+        [
+         10.8,
+         57.2
+        ],
+        [
+         12.5,
+         64.2
+        ],
+        [
+         17.0,
+         67.2
+        ],
+        [
+         84.5,
+         67.8
+        ],
+        [
+         92.5,
+         65.3
+        ],
+        [
+         94.5,
+         60.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "lumen"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak28",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "patti28-a",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "patti28-z",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Yahi dhalaan ki disha hai.",
+     "voice": "यही ढलान की दिशा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 27,
+      "y": 56,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer30",
+       "kind": "arrow",
+       "points": [
+        [
+         10.6,
+         65.0
+        ],
+        [
+         10.6,
+         26.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "disha",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area29",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Electrochemical do hisson se bana hai: electro yaani charge ka fark, aur chemical yaani H⁺ ki ginti ka fark.",
+     "voice": "इलेक्ट्रोकेमिकल दो हिस्सों से बना है: इलेक्ट्रो यानी चार्ज का फ़र्क़, और केमिकल यानी एच प्लस की गिनती का फ़र्क़।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ELECTROCHEMICAL",
+       "do": "show",
+       "on": "Electrochemical",
+       "x": 74.0,
+       "y": 8.3,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "ELECTROCHEMICAL",
+       "do": "split",
+       "on": "electro",
+       "x": 74.0,
+       "y": 8.3,
+       "parts": [
+        "ELECTRO",
+        "CHEMICAL"
+       ],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "ELECTRO",
+       "do": "gone",
+       "on": "electro",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "CHEMICAL",
+       "do": "gone",
+       "on": "chemical",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh31-electro",
+       "kind": "text",
+       "points": [
+        [
+         39.5,
+         56.4
+        ]
+       ],
+       "text": "ELECTRO",
+       "style": "gold",
+       "on": "electro"
+      },
+      {
+       "id": "likh31-chemical",
+       "kind": "text",
+       "points": [
+        [
+         82.6,
+         54.9
+        ]
+       ],
+       "text": "CHEMICAL",
+       "style": "gold",
+       "on": "chemical"
+      },
+      {
+       "id": "matlab31-0",
+       "kind": "text",
+       "points": [
+        [
+         39.5,
+         62.9
+        ]
+       ],
+       "text": "= charge ka fark",
+       "style": "gold",
+       "on": "charge"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "electro"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka positive charge bhi wahan zyada jama hai.",
+     "voice": "ल्यूमेन में एच प्लस गिनती में भी ज़्यादा हैं, और उनका पॉज़िटिव चार्ज भी वहाँ ज़्यादा जमा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 59,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         68.5,
+         67.0
+        ],
+        [
+         62.7,
+         57.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.5,
+         66.3
+        ],
+        [
+         27.1,
+         57.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         57.2
+        ],
+        [
+         92.1,
+         61.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         55.5,
+         49.0
+        ],
+        [
+         44.1,
+         64.1
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         64.5,
+         49.7
+        ],
+        [
+         68.9,
+         51.7
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         77.0,
+         58.8
+        ],
+        [
+         75.1,
+         65.7
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "lumen",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 62.0,
+      "y": 46.0,
+      "groups": [
+       {
+        "n": 6,
+        "label": "H⁺",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area32",
+       "kind": "area",
+       "points": [
+        [
+         93.8,
+         59.7
+        ],
+        [
+         93.3,
+         55.3
+        ],
+        [
+         90.9,
+         52.2
+        ],
+        [
+         84.5,
+         54.2
+        ],
+        [
+         80.0,
+         49.7
+        ],
+        [
+         71.1,
+         48.6
+        ],
+        [
+         66.2,
+         50.3
+        ],
+        [
+         65.0,
+         48.6
+        ],
+        [
+         52.5,
+         54.7
+        ],
+        [
+         43.3,
+         55.0
+        ],
+        [
+         40.8,
+         53.3
+        ],
+        [
+         35.3,
+         55.3
+        ],
+        [
+         32.2,
+         51.7
+        ],
+        [
+         29.5,
+         51.9
+        ],
+        [
+         22.8,
+         60.3
+        ],
+        [
+         17.2,
+         58.9
+        ],
+        [
+         16.1,
+         56.7
+        ],
+        [
+         14.2,
+         58.3
+        ],
+        [
+         13.1,
+         64.2
+        ],
+        [
+         15.9,
+         66.7
+        ],
+        [
+         88.6,
+         67.2
+        ],
+        [
+         92.0,
+         65.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "positive"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "matlab31-0",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Dono milkar H⁺ ko bahar ki taraf dhakelte hain.",
+     "voice": "दोनों मिलकर एच प्लस को बाहर की तरफ़ धकेलते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 59,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         59.0,
+         60.0
+        ],
+        [
+         59.0,
+         51.3
+        ],
+        [
+         59.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2400,
+       "loop": false,
+       "to": "bahar",
+       "by": "",
+       "size": 1.8
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         62.0,
+         60.0
+        ],
+        [
+         62.0,
+         51.3
+        ],
+        [
+         62.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2600,
+       "loop": false,
+       "to": "bahar",
+       "by": "",
+       "size": 1.8
+      },
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         65.0,
+         60.0
+        ],
+        [
+         65.0,
+         51.3
+        ],
+        [
+         65.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2800,
+       "loop": false,
+       "to": "bahar",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "bal33-0",
+       "kind": "arrow",
+       "points": [
+        [
+         51.0,
+         64.0
+        ],
+        [
+         54.3,
+         54.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Dono",
+       "hand": true
+      },
+      {
+       "id": "bal33-0t",
+       "kind": "text",
+       "points": [
+        [
+         51.0,
+         68.5
+        ]
+       ],
+       "text": "charge",
+       "style": "gold",
+       "on": "Dono"
+      },
+      {
+       "id": "bal33-1",
+       "kind": "arrow",
+       "points": [
+        [
+         83.0,
+         75.0
+        ],
+        [
+         69.7,
+         54.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "milkar",
+       "hand": true
+      },
+      {
+       "id": "bal33-1t",
+       "kind": "text",
+       "points": [
+        [
+         89.2,
+         70.5
+        ]
+       ],
+       "text": "ginti",
+       "style": "gold",
+       "on": "milkar"
+      },
+      {
+       "id": "bal33",
+       "kind": "arrow",
+       "points": [
+        [
+         62.0,
+         66.0
+        ],
+        [
+         62.0,
+         52.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "dhakelte",
+       "hand": true,
+       "size": 2
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "bal33-0",
+       "how": "fade",
+       "on": "dhakelte"
+      },
+      {
+       "id": "bal33-0t",
+       "how": "fade",
+       "on": "dhakelte"
+      },
+      {
+       "id": "bal33-1",
+       "how": "fade",
+       "on": "dhakelte"
+      },
+      {
+       "id": "bal33-1t",
+       "how": "fade",
+       "on": "dhakelte"
+      },
+      {
+       "id": "area32",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      60.2,
+      23.1,
+      67.3,
+      34.7
+     ],
+     [
+      29.4,
+      37.2,
+      32.7,
+      42.5
+     ],
+     [
+      16.6,
+      33.3,
+      26.1,
+      54.7
+     ],
+     [
+      16.6,
+      33.3,
+      26.1,
+      54.7
+     ],
+     [
+      58.0,
+      32.8,
+      81.1,
+      43.6
+     ],
+     [
+      58.0,
+      32.8,
+      81.1,
+      43.9
+     ],
+     [
+      4.7,
+      26.9,
+      9.1,
+      65.0
+     ]
+    ],
+    "subject": [
+     4.7,
+     23.1,
+     96.7,
+     73.9
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Baandh",
+   "key": "Socho, baandh ki deewaar ke peeche ab paani poori oonchai tak bhar chuka hai.",
+   "covers": [
+    1
+   ],
+   "place": "Baandh",
+   "aside": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a hydroelectric dam seen exactly from the side, like a museum model cut in half, on a plain soft light-grey studio background, simple clear shapes, even light, everything sharp. The ground in cut section is brown earth from y 84 to the bottom edge. A tall upright concrete dam wall stands from x 36 to x 44, from the ground up to its flat top at y 20. Left of the wall a deep blue lake fills the space from the left edge to the wall, its flat water surface at y 28 (a band of bare wall shows above it from y 20 to y 28), its cut face showing the full depth down to the ground. On the wall's left face near its base, at x 35 y 74, an open steel sluice gate leads into a wide steel penstock pipe that runs through the base of the wall to a small open powerhouse just right of the wall, where a turbine with a clearly visible round runner wheel with curved blades stands face-on, its axle pointing straight at the camera, wheel centre at x 54 y 70, about 10 % of the picture wide; from the turbine an outlet pipe pours into the lower pool. A thin black wire runs from the turbine's generator up a short pole on the powerhouse roof to a clear light bulb, switched off, at x 54 y 48. Right of the powerhouse a low pool of water fills x 62 to x 78, its flat surface low at y 68 and its floor at y 82, its cut face showing its depth. Right of the pool a raised earth bank (from x 78 to the right edge, top at y 64): on it a small blue electric pump at x 84 y 60 with a short intake pipe dipping into the pool, and a thin steel pipe climbing straight up from the pump at x 86 to y 12, then running left across the top over the wall and bending down into the lake, its open end at x 26 y 23; beside the pump a small grey electric meter box with a round dial on a short post at x 90 y 54, wired to the pump. A separate drain pipe with a small open valve leaves the lower pool low on its right side at x 78 y 77 and runs right through the earth bank, shown in cut section, to an open outlet at x 92 y 77. A short thin dark crack runs down the wall's cut face at x 40, y 36 to 44, dry. Where each place sits, every one clearly apart and in view: the lake's surface behind the wall at x 20 y 29; the lake's water at x 18 y 56; the wall at x 40 y 52; the crack at x 40 y 40; the gate and pipe at x 35 y 74; the turbine at x 54 y 70; the bulb at x 54 y 48; the lower pool at x 70 y 75; the pump at x 84 y 60; the meter at x 90 y 54; the separate drain at x 86 y 77. Nothing in front of the two water surfaces. No people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "turbine",
+      "name": "turbine",
+      "looks": "the round steel turbine runner wheel with curved blades and its hub, face-on, inside its round casing in the open powerhouse (44-54 x, 63-77 y)",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Socho, baandh ki deewaar ke peeche ab paani poori oonchai tak bhar chuka hai.",
+     "voice": "सोचो, बाँध की दीवार के पीछे अब पानी पूरी ऊँचाई तक भर चुका है।",
+     "pins": [
+      {
+       "label": "upar ka paani = lumen ke bahut H⁺",
+       "x": 14.0,
+       "y": 23.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "level",
+       "x0": 2.0,
+       "x1": 27.5,
+       "y0": 20.0,
+       "y1": 28.0,
+       "on": "oonchai"
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 24,
+      "y": 54,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "water",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         24.0,
+         74.0
+        ],
+        [
+         31.0,
+         74.0
+        ],
+        [
+         49.0,
+         71.0
+        ],
+        [
+         58.0,
+         74.0
+        ],
+        [
+         60.5,
+         78.0
+        ],
+        [
+         64.0,
+         80.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "turbine",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "water",
+       "on": "paani"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      44.8,
+      64.4,
+      54.1,
+      81.1
+     ],
+     [
+      58.3,
+      74.7,
+      83.0,
+      88.6
+     ],
+     [
+      44.3,
+      63.0,
+      53.8,
+      77.3
+     ]
+    ],
+    "subject": [
+     21.7,
+     10.6,
+     85.2,
+     89.7
+    ]
+   }
+  }
+ ]
+}
