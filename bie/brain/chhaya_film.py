@@ -393,6 +393,7 @@ def _ray(poly: list, c: list, d: tuple) -> float | None:
 
 SKIN_POINTS = 40                  # points along the middle of a skin (``Writer.skin_middle``)
 RAGGED_SHARE, RAGGED_SOLID = 3.0, 0.6   # an area under 3 % of the picture and under 0.6 solid is a fragment: never lit
+WALLED_SOLID = 0.85                     # a space cut whole whose edge is drawn as its membrane's line (Writer.walled_space)
 
 
 def _solid(poly: list) -> float:
@@ -538,10 +539,15 @@ def spots_in(poly: list, k: int, near: list = None, reach: float = 14.0) -> list
         return []
     near = near or [sum(xs) / len(xs), sum(ys) / len(ys)]
     pool = roomy
+    # a thin band (the intermembrane space's straight stretch) is reached along its length and not across it: the demo
+    # spread the gathered H⁺ along the band (demo v2 L13), where k16's four stood in one clump by the ETS
+    thick = max(_edge(poly, q) for q in roomy)
+    band = 8 * thick < (x1 - x0)          # longer than four times its full thickness
+    rx, ry = (2.5, 0.6) if band else (1.0, 1.0)
     for r in (reach, 1.5 * reach, 2 * reach, 3 * reach):
         # widen the reach step by step rather than spread over the whole place (job k8, L13: the H⁺ "collecting" by
         # the ETS ended all round the mitochondrion's rim)
-        close = [q for q in roomy if math.hypot(q[0] - near[0], q[1] - near[1]) <= r]
+        close = [q for q in roomy if math.hypot((q[0] - near[0]) / rx, (q[1] - near[1]) / ry) <= r]
         if len(close) >= k:
             pool = close
             break
@@ -723,6 +729,8 @@ class Writer:
             else:
                 runs.append({"world": str(row.get("duniya") or ""), "rows": [row]})
         out, prev = [], None
+        self.halves_of = {}
+        self.world_crowds = {}         # what crowds stood in each picture when the film last left it
         for i, run in enumerate(runs):
             w = self.world(run["world"])
             d = self.duniya.get(norm(run["world"])) or {}
@@ -756,6 +764,11 @@ class Writer:
                                           "seen": p.get("seen") or "", "state": int(p.get("state") or 0)}
                                          for p in w.get("parts") or [] if not first]},
                     "dive": dive, "enter": "", "mood": "", "sentences": []}
+            sides = self.halves_of.get(norm(run["world"])) or halves(run["rows"])
+            if sides:
+                # N6: each half's name over it (demo L1); a return to the same two halves keeps their names
+                self.halves_of.setdefault(norm(run["world"]), sides)
+                shot["split"] = {"left": sides[0], "right": sides[1]}
             if i == len(runs) - 1 and any("ishaara" in self.kaam(r) for r in run["rows"]) and prev is not None:
                 # the open question at the end: the camera comes out to the larger thing (vyakaran 18)
                 inner = next((p for k in (prev["world"], "thylakoid") for p in self.find(w, k)), None)
@@ -773,6 +786,7 @@ class Writer:
             for row in run["rows"]:
                 self.cur_shot = shot
                 shot["sentences"].append(self.sentence(row, w, d))
+            self.remember_crowds(shot, run["world"], bool(first))
             for k, x in enumerate(shot["sentences"]):
                 if f"{sid}|{k}" in self.process_lines and any(not m["loop"] for m in x["moves"]):
                     x["moves"] = [m for m in x["moves"] if m["loop"]]
@@ -2260,6 +2274,7 @@ class Writer:
                 s["sketch"].append(dict(sk(f"sahi{n}f", "icon", [[_clip(at[0] - 6), _clip(at[1], 4, BAND_TOP)]], "ink",
                                            on_word(text, "prayog") or when), icon="flask", size=5))
         self.sides(s, row, world, text, word, dek)
+        self.both_membranes(s, world, text, dek)
         if "kahani" in kaam:
             self.people_say(s, row, world, text, word, dek)
         if not s["pins"] and str(row.get("kriya")) in ("dikhna", "bas dikhana") and "kahani" not in kaam:
@@ -2281,6 +2296,22 @@ class Writer:
                         at = into(poly, at) if not in_poly(poly, at) else at
                     s["pins"].append({"label": c, "x": _clip(at[0], 3, 97), "y": _clip(at[1], 3, 76),
                                       "card": False, "bubble": False})
+
+    def both_membranes(self, s: dict, world: dict, text: str, dek: str) -> None:
+        """"Dono membranes ke beech ki patli jagah" (demo v2, L10 and L11): a space between two membranes is seen between
+        them, so the close-up names both membranes, each where the eyes found it (job k16 named only the space)."""
+        if not re.search(r"\bdono\s+membranes?\b", norm(text + " " + dek)):
+            return
+        at = (world or {}).get("at") or {}
+        two = [(k, v) for k, v in at.items() if self.MEMBRANE.search(str(k)) and not re.search(r"(?i)beech|space|jagah", str(k))
+               and isinstance(v, list) and len(v) == 2 and all(isinstance(c, (int, float)) for c in v)]
+        if len(two) != 2:
+            return
+        have = {norm(p.get("label")) for p in list(self.shot_pins) + list(s["pins"])}
+        for name, p in two:
+            if norm(name) not in have:
+                s["pins"].append({"label": name, "x": _clip(p[0], 3, 97), "y": _clip(p[1], 3, 76), "card": False,
+                                  "bubble": False})
 
     def sides(self, s: dict, row: dict, world: dict, text: str, word: str, dek: str) -> None:
         """More on one side and less on the other (shape tulna, the dam's lesson put on the membrane): the thing crowds
@@ -2554,15 +2585,41 @@ class Writer:
         if poly and wall and self.area_share(world, poly) < RAGGED_SHARE and _solid(poly) < RAGGED_SOLID:
             # a membrane's short name ("andar wali" for "Andar wali membrane") on a small ragged piece the eyes grew is
             # not the membrane: its name stands alone (job k14, L9: a jagged gold scrap of one crista lit as the inner
-            # membrane). Its whole line, as Claude's demo v2 drew it, needs the space it walls cut whole: SAM from one
-            # point cuts one fold of the matrix, and that edge runs straight across the matrix (tried on k14, not kept)
-            poly = []
+            # membrane). Its whole line, as Claude's demo v2 drew it, is the edge of the space it walls, cut whole: on
+            # k14 SAM from the "andar wali" point cut one fold and its edge ran straight across the matrix (not kept);
+            # on k16 the eyes' SAM cut the matrix with its cristae from the matrix's own point, and that edge is the line
+            poly, walled = self.walled_space(world, wall), True
+        else:
+            walled = False
         if poly:
             # a place named on a showing line lights as a whole, and its name stands in it (job k7, L10: the name
-            # "Intermembrane space" stood on the matrix while the thin band beside it stayed dark)
-            self.light_area(s, row, poly, on_word(text, t) or "")
+            # "Intermembrane space" stood on the matrix while the thin band beside it stayed dark); a membrane drawn as
+            # the edge of the space it walls lights as that edge only, never as the space
+            self.light_area(s, row, poly, on_word(text, t) or "", edge=walled)
             at = into(poly, at)
         s["pins"].append({"label": t, "x": _clip(at[0], 3, 97), "y": _clip(at[1], 3, 76), "card": False, "bubble": False})
+
+    WALLS = {"andar": "matrix", "inner": "matrix", "bhitari": "matrix", "thylakoid": "lumen"}
+
+    def walled_space(self, world: dict, wall: str) -> list:
+        """The space a membrane walls, cut whole by SAM from that space's own point: its edge is the membrane's line
+        (demo v2 L9 outlined the inner membrane, cristae and all). [] when the eyes have no clean cut: a SAM area of 5 to
+        50 % of the picture holding the space's point, solid enough (WALLED_SOLID) that its edge follows the membrane.
+        On job k16 the matrix's cut (solidity 0.79) ran straight across the tops of the cristae: drawn, it looked like a
+        mistake, so it is not drawn and L9 keeps its name only."""
+        key = next((space for w, space in self.WALLS.items() if re.search(rf"\b{w}", norm(wall))), "")
+        point = next((v for k, v in ((world or {}).get("at") or {}).items() if norm(k) == key and isinstance(v, list)
+                      and len(v) == 2), None) if key else None
+        if point is None:
+            return []
+        best = None
+        for a in ((world or {}).get("areas") or {}).values():
+            poly = list((a or {}).get("poly") or [])
+            share = float((a or {}).get("share") or 0)
+            if (a or {}).get("by") == "sam" and len(poly) >= 3 and 5 <= share <= 50 and in_poly(poly, point) and \
+                    _solid(poly) >= WALLED_SOLID and (best is None or share < best[0]):
+                best = (share, poly)
+        return best[1] if best else []
 
     def never(self, s: dict, row: dict, world: dict, word: str, t: str) -> None:
         """A claim that something never happens (daava): a red line from one thing to the other, crossed, and the
@@ -3049,6 +3106,36 @@ class Writer:
                 s["sketch"].append(sk(f"naap{n}", "measure", [[round(mx, 1), sp[0]], [round(mx, 1), sp[1]]], "gold",
                                       on_word(text, "beech") or word))
                 break
+
+    def remember_crowds(self, shot: dict, world: str, back: bool) -> None:
+        """The world remembers (demo v2, L8): crowds that gathered in a picture are still there when the film comes back
+        to it. Job k15 L8 went back to the two halves with the swap arrows pointing at an empty lumen and an empty
+        intermembrane space; the demo kept their H⁺. On a return, each line gets the crowds the picture last held,
+        unless it has a crowd of that kind there already or moves that kind into that space itself (then it fills);
+        then the picture's crowds are kept for the next return."""
+        key = norm(world)
+
+        def same(a: dict, b: dict) -> bool:
+            return a.get("what") == b.get("what") and math.dist(a["points"][0], b["points"][0]) < 10
+
+        def into_it(n: dict, m: dict) -> bool:
+            # the line itself moves that kind into that space ("H⁺ lumen mein bharein"): it fills, it was not full
+            ring = m["points"][:-1] or m["points"]
+            mid = [sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)]
+            return n.get("what") == m.get("what") and bool(n.get("points")) and math.dist(n["points"][-1], mid) < 15
+
+        if back:
+            for x in shot["sentences"]:
+                for m in self.world_crowds.get(key) or []:
+                    if not any((n.get("crowd") and same(n, m)) or into_it(n, m) for n in x["moves"]):
+                        x["moves"].append(dict(m, points=[list(p) for p in m["points"]]))
+        kept = []
+        for x in shot["sentences"]:
+            for m in x["moves"]:
+                if m.get("crowd") and m.get("loop") and m.get("points") and not any(same(k, m) for k in kept):
+                    kept.append(dict(m, points=[list(p) for p in m["points"]]))
+        if kept:
+            self.world_crowds[key] = kept
 
     def both_crowds(self, s: dict, row: dict, world: dict) -> None:
         """A comparison that says both sides hold a crowd ("dono mein membrane ke ek taraf H⁺ ki bheed") gets a milling
@@ -3776,6 +3863,24 @@ def one_size(shot: dict) -> None:
                     m["floor"] = True
                 elif m.get("stay") and float(m.get("size") or 0) > 1:
                     m["size"] = 0
+
+
+SIDES = re.compile(r"(?i)\bba+y[ae]?i?n?\s+([^,;]{2,30}?)\s*[,;]\s*da+y[ae]?i?n?\s+([^,;]{2,30})")
+
+
+def halves(rows: list) -> tuple | None:
+    """A comparison drawn as two halves (shape tulna, its dekhna "baayein thylakoid, daayein mitochondria"): the two
+    names the player writes over the halves (rule N6; Claude's demo v2 titled its two halves, 10 December 2026)."""
+    for row in rows:
+        if str(row.get("shape")) != "tulna":
+            continue
+        m = SIDES.search(str(row.get("dekhna") or ""))
+        if m:
+            left, right = (re.sub(r"(?i)(\s+(mein|me|par|pe|khule|khula|khuli|band|dikhe|dikhein|dikhta|saath))+$", "",
+                                  x.strip()) for x in m.groups())
+            if len(left.split()) <= 3 and len(right.split()) <= 3:
+                return left[:1].upper() + left[1:], right[:1].upper() + right[1:]
+    return None
 
 
 def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,

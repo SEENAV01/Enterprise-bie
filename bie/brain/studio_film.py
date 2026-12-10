@@ -3247,7 +3247,8 @@ def compare_problems(film: dict) -> list:
             out.append(f"{sid}: a split names both halves (split.left and split.right), or neither")
         if left and right:
             prompt = (shot.get("visual") or {}).get("image_prompt") or ""
-            if not (re.search(r"(?i)\bleft\b", prompt) and re.search(r"(?i)\bright\b", prompt)):
+            # the halves named in English or in the chhaya's Hinglish ("baayein thylakoid ..., daayein mitochondria")
+            if not (re.search(r"(?i)\bleft\b|\bba+y[ae]?i?n\b", prompt) and re.search(r"(?i)\bright\b|\bda+y[ae]?i?n\b", prompt)):
                 out.append(f"{sid}: a split shot's image_prompt draws the left half ({left}) and the right half ({right}) in the "
                            "same frame")
         table = shot.get("table") or []
