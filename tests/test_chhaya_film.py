@@ -512,6 +512,45 @@ class TheKThirteenCheck(unittest.TestCase):
         self.assertTrue(acts[0]["named"])
 
 
+class TheKFourteenCheck(unittest.TestCase):
+    """Claude's check of job k14 (11.6.3b on k13's pictures with PR #367): one size for one kind of thing in a shot, and
+    words clear of the names and count chips earlier lines left standing. k14's maps are k13's."""
+
+    @classmethod
+    def setUpClass(cls):
+        import gzip
+        with gzip.open(ROOT / "tests" / "fixtures" / "imtihaan" / "k13.json.gz", "rt", encoding="utf-8") as f:
+            cls.d = json.load(f)
+        maps = chhaya_film.clean_part_ids(cls.d["maps"])
+        cls.film, _ = chhaya_film.write(chhaya_film.close_ups(cls.d["chhaya"], maps), maps, cls.d["lines"],
+                                        flips=cls.d["flips"], states=cls.d["states"])
+        cls.lines = [s for sh in cls.film["shots"] for s in sh["sentences"]]
+
+    def test_the_shone_h_plus_takes_the_crowds_size(self):
+        # L16-27: one H⁺ at 2.2 stood ten lines among the crowd's small ones
+        sizes = {float(m.get("size") or 0) for m in self.lines[15]["moves"] if m["what"] == "H+"}
+        self.assertEqual(sizes, {0.0})
+
+    def test_the_names_of_h_plus_keep_off_the_count_chip(self):
+        # L31 left "●●●● H⁺" at 74, 64; L32's "H⁺ / proton / hydrogen ion" stood under it
+        chip = self.lines[30]["count"]
+        self.assertTrue(chip["groups"])
+        for x in self.lines[31]["sketch"]:
+            if x["kind"] == "text":
+                px, py = x["points"][0]
+                self.assertFalse(abs(px - chip["x"]) < 12 and abs(py - chip["y"]) < 5, x)
+
+    def test_a_word_set_on_its_thing_and_a_rings_number_stay(self):
+        shot = {"sentences": [
+            {"pins": [{"label": "Lumen", "x": 50, "y": 50, "card": False}], "sketch": []},
+            {"sketch": [{"id": "n1", "kind": "text", "text": "1", "points": [[50, 50]]},
+                        {"id": "k1", "kind": "text", "text": "INTER", "points": [[51, 50]], "keep": True},
+                        {"id": "q1", "kind": "text", "text": "?", "points": [[49, 51]]}]}]}
+        self.assertEqual(chhaya_film.keep_words_off_labels(shot), [])
+        shot["sentences"][1]["sketch"] = [{"id": "w1", "kind": "text", "text": "proton", "points": [[50, 50]]}]
+        self.assertEqual([m[0] for m in chhaya_film.keep_words_off_labels(shot)], ["w1"])
+
+
 class TheSkinLine(unittest.TestCase):
     """Job k13 against Claude's demo v2 (Navin: "gubbare ki jhilli clear white outline hai A mein"): the skin's white line
     ran along the balloon's inside, within its broad pink rim; it runs along the middle of the skin when the eyes found the

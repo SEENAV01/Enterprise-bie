@@ -3632,6 +3632,88 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
     return moved
 
 
+def keep_words_off_labels(shot: dict) -> list:
+    """Words written on a line keep off the names and count chips that earlier lines of the shot left standing (job k14,
+    11.6.3b: L32's "H⁺ / proton / hydrogen ion" stood under L31's "●●●● H⁺" chip, and L33's "HYDROGEN IONS" on the pin
+    "Paani"). The line's words that stand together move together, to the nearest place clear of those and of the things
+    on the picture (where moves end, what reacts, what arrows point at); an arrow that starts by them moves with them. A
+    word set on its own thing (``keep``) and a ring's number stay. Returns what moved."""
+    moved, standing, things, written = [], [], [], {}
+
+    def box(x, y, text):
+        half = 0.65 * len(str(text or "")) + 1.5
+        return (x - half, y - 3.2, x + half, y + 3.2)
+
+    def hits(b, among):
+        return any(b[0] < o[2] and o[0] < b[2] and b[1] < o[3] and o[1] < b[3] for o in among)
+
+    for s in shot.get("sentences") or []:
+        texts = [x for x in s.get("sketch") or [] if x.get("kind") == "text" and x.get("points")]
+        things += [m["points"][-1] for m in s.get("moves") or [] if m.get("points")]
+        things += [r["at"] for r in s.get("reacts") or [] if r.get("at")]
+        things += [a["points"][-1] for a in s.get("sketch") or [] if a.get("kind") == "arrow" and a.get("points")]
+        marks = [(float(p[0]) - 2.5, float(p[1]) - 2.5, float(p[0]) + 2.5, float(p[1]) + 2.5) for p in things]
+        done = set()
+        for t in texts:
+            if id(t) in done:
+                continue
+            group = [u for u in texts if abs(u["points"][0][0] - t["points"][0][0]) < 4 and id(u) not in done]
+            done.update(id(u) for u in group)
+            if any(u.get("keep") or u.get("_to") or u.get("_skin") or str(u.get("text") or "").strip().isdigit()
+                   for u in group) or all(len(str(u.get("text") or "").strip()) <= 1 for u in group):
+                continue        # set on its own thing, a ring's number or a mark on an arrow ("?"): it stays with it
+            if not any(hits(box(*u["points"][0], u.get("text")), standing + list(written.values())) for u in group):
+                continue
+            tries = sorted(((dx, dy) for dx in (0, -10, 10, -18, 18) for dy in (0, 7, -7, 11, -11, 15, -15, 19, -19)
+                            if dx or dy), key=lambda d: math.hypot(d[0], d[1] * 1.5))
+            for dx, dy in tries:
+                spots = [(u["points"][0][0] + dx, u["points"][0][1] + dy, str(u.get("text") or "")) for u in group]
+                if any(y < 6 or y > BAND_TOP - 4 or x - 0.65 * len(t) - 1.5 < 2 or x + 0.65 * len(t) + 1.5 > 98
+                       for x, y, t in spots):
+                    continue
+                if not any(hits(box(x, y, t), standing + list(written.values()) + marks) for x, y, t in spots):
+                    for a in s.get("sketch") or []:
+                        if a.get("kind") == "arrow" and a.get("points") and any(
+                                abs(a["points"][0][0] - u["points"][0][0]) < 0.65 * len(str(u.get("text") or "")) + 6 and
+                                abs(a["points"][0][1] - u["points"][0][1]) < 6 for u in group):
+                            a["points"][0] = [round(a["points"][0][0] + dx, 1), round(a["points"][0][1] + dy, 1)]
+                    for u, (x, y, _) in zip(group, spots):
+                        moved.append((u.get("id"), list(u["points"][0])))
+                        u["points"] = [[round(x, 1), round(y, 1)]]
+                    break
+        for p in s.get("pins") or []:
+            if not p.get("card"):
+                standing.append(box(float(p["x"]), float(p["y"]), p.get("label")))
+        groups = ((s.get("count") or {}).get("groups") or [])
+        if groups:
+            c = s["count"]
+            beads = sum(int(g.get("n") or 0) for g in groups)
+            half = 1.6 * min(beads, 12) + 0.65 * len(str(groups[-1].get("label") or "")) + 2
+            standing.append((float(c.get("x", 50)) - half, float(c.get("y", 86)) - 3, float(c.get("x", 50)) + half,
+                             float(c.get("y", 86)) + 3))
+        for u in s.get("unsketch") or []:
+            written.pop(u.get("id"), None)          # wiped words free their place
+        for x in s.get("sketch") or []:
+            if x.get("kind") == "text" and x.get("points"):
+                written[x.get("id") or id(x)] = box(*x["points"][0], x.get("text"))
+    return moved
+
+
+def one_size(shot: dict) -> None:
+    """One kind of thing, one size in a shot: a thing that came up big and stays (a shone H⁺) takes the size of the
+    crowd of its kind in the same shot. Job k14 (11.6.3b, L16-27): one big H⁺ stood for ten lines among eight small
+    ones of the crowd; Navin, telling Claude's demo v2 apart (10 December 2026): "h2o ke molecule chhote hai A mein"."""
+    crowd = {}
+    for s in shot.get("sentences") or []:
+        for m in s.get("moves") or []:
+            if m.get("crowd") and m.get("what"):
+                crowd.setdefault(m["what"], float(m.get("size") or 0))
+    for s in shot.get("sentences") or []:
+        for m in s.get("moves") or []:
+            if m.get("stay") and not m.get("crowd") and m.get("what") in crowd and float(m.get("size") or 0) > crowd[m["what"]]:
+                m["size"] = crowd[m["what"]]
+
+
 def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = "", flips: dict = None,
           states: dict = None) -> tuple:
     """The film form for a chhaya on its maps (and the flip-books placed on its pictures, ``"S7|0": [frames]``), and a
@@ -3641,6 +3723,8 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})
     for shot in shots:
+        one_size(shot)
+        keep_words_off_labels(shot)
         for s in shot.get("sentences") or []:
             for x in s.get("sketch") or []:
                 x.pop("keep", None)
