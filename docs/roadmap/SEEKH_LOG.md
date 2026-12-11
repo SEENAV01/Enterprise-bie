@@ -5067,3 +5067,36 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   last film he passed.
 - **Lesson kept:** a fix that moves one word must not move it onto another; where the player draws a thing (a pin's
   name, a split word's parts) is what the form must keep clear, not only its point.
+
+## 11 December 2026: a passed film is continued, and the eyes find a wheel (PR `wheel-eyes`)
+
+- **Navin, 06:49, b2's MP4 beside b3's:** "Donom films ... dono ke rang roop mein fark najar aa raha hai. Maine original
+  mein bas teen changes karne ko bola tha: turbine ghumna, baandh ke paani ka fark, aur ek carrier se NADPH nikalta dikh
+  raha tha. Original was ok in all other aspects." b3 had been run fresh (a new plan, new pictures, new maps) to get his
+  three notes, so everything he had passed changed with them.
+- **What it taught:** a film Navin passed with notes is continued, not made again: its pictures, plan, voice, English,
+  maps and the form of every shot he did not name stay as they were; only the shots his notes name take today's form.
+  And a part the notes need (the turbine) must come without asking the AI to place the picture again.
+- **Changed in BIE:**
+  - `chhaya_film.keep_shots` and the job field `form_again` (studio film, `resume_from` a passed run, form code): the
+    form is written by today's code, then every shot not named keeps the passed film's own form (a shot whose spoken
+    lines changed is formed again and said); the run reports `form.kept` (kept, formed again, lines changed).
+  - `aankh.wheel` and `aankh.wheels` (aankh 3): a face-on wheel near a named point, found from the pixels: the centre
+    where the edges point (gradient votes), then a hub ring and a rim ring at least twice as wide, each mostly edge; the
+    rim is the innermost of the outer rings (blade tips inside a casing). `aankh.lay` adds it as a map part for every
+    named wheel the world's flow runs past that the map did not cut (`by: aankh`, `disc: true`), and says it in
+    `eyes.json` (`wheels`, `wheels_not_found`).
+  - `picture_parts.cut_shot` cuts a `disc` part as the circle in its box (SAM is not asked to guess a wheel);
+    `studio_film.part_requests` and the run's `placed.json` carry `disc`.
+- **Measured (local, no AI):** the wheel on b2's dam picture: centre 54.49, 65.36 (the eyes' hub area: 54.45, 65.4),
+  rim 76 px, hub 28 px, 1.2 s; on b3's: rim 79 px inside its casing ring at 88; on the golden 11.6.3a dam and two cf5
+  dams found; the dam's wall, pump, gate, upper water, power line and meter, a ceiling fan, a single ring and a plain
+  ground give none. b2's own inputs with the wheel and `form_again` S3, S4, S9: the form differs from b2's in exactly
+  those shots (S3: the turbine cut and turning, the lower level falling and "farq ↑" stretching; S4: PQ takes H⁺ from the
+  stroma and NADPH is made at FNR; S9: the turbine turning); S1, S2, S5–S8 are b2's own. Exam 19 of 20: L8's "lumen lit
+  as a whole" fails, as it did in the film he passed (kept as he passed it). b2 lock 2 → 2, exam 20 of 20; k18 30 → 30,
+  42 of 42. Tests: `TheEyesFindWheels` (6, b2's and b3's dam pictures at 800 x 450 in `tests/fixtures/aankh/`),
+  `APassedFilmContinued`, the disc cut, `form_again` on a resumed run and as a job field; film and runner suites 1,851
+  passed.
+- **Lesson kept:** when Navin passes a film with notes, the next film continues that film; only what the notes ask is
+  redone, and the MP4 is checked beside his passed one, line by line, before it is sent.

@@ -4129,6 +4129,7 @@ def part_requests(shot: dict, pointed: dict) -> list:
         out.append({"id": part["id"], "inside": got.get("inside") or [], "outside": got.get("outside") or [],
                     "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)) or carries,
                     "molecule": _molecule_part(part),
+                    **({"disc": True} if got.get("disc") else {}),
                     "state": max(0, int(part.get("state") or 0))})
     return out
 

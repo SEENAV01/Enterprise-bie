@@ -134,6 +134,33 @@ class Cutter(unittest.TestCase):
         self.assertTrue(any(not a["outside"] for a in cutter.asked if a["inside"] == [[50, 50]]))
         self.assertTrue(all([20, 50] not in a["outside"] or a["inside"] == [[50, 50]] for a in cutter.asked))
 
+    def test_a_wheel_the_eyes_found_is_cut_as_its_disc(self):
+        # aankh 3 (job b2, "turbine nhi ghumta"): the eyes found the rim, so SAM is not asked to guess the wheel
+        cutter = FakeCutter()
+        done = picture_parts.cut_shot(picture(), [{"id": "turbine", "inside": [[50, 50]], "outside": [[80, 50]],
+                                                   "box": [40, 30, 60, 70], "moves": False, "disc": True}], cutter)
+        self.assertEqual(cutter.asked, [])
+        row = done["layers"][0]
+        self.assertEqual((row["problems"], row["score"]), ([], 1.0))
+        self.assertAlmostEqual(row["area"], 100 * 3.14159 * 20 * 20 / (200 * 100), delta=0.3)   # a circle of r = 20 px
+        alpha = np.asarray(row["image"])[..., 3]
+        h, w = alpha.shape
+        self.assertEqual(int(alpha[h // 2, w // 2]), 255)
+        self.assertEqual(int(alpha[1, 1]) + int(alpha[1, w - 2]) + int(alpha[h - 2, 1]) + int(alpha[h - 2, w - 2]), 0)
+        # job b2's turbine, found by the eyes and cut as its disc, turns in the picture's plane (the player rotates it)
+        from bie.brain import aankh, part_spin
+        dam = Image.open(ROOT / "tests" / "fixtures" / "aankh" / "baandh-b2.jpg").convert("RGB")
+        found = aankh.wheels({"at": {"turbine": [54, 63]}, "flow": {"points": [[45, 70], [54, 63], [61, 66]]}},
+                             np.asarray(dam))[0]
+        cut = picture_parts.cut_shot(dam, [dict(found[0], moves=False)], FakeCutter())["layers"][0]
+        self.assertEqual(cut["problems"], [])
+        self.assertEqual(part_spin.axis(cut["image"]), "facing")
+        request = studio_film.part_requests(
+            {"visual": {"type": "cutaway", "parts": [{"id": "turbine", "name": "turbine"}]},
+             "sentences": [{"acts": [{"part": "turbine", "do": "spin"}]}]},
+            {"turbine": {"inside": [[50, 50]], "box": [40, 30, 60, 70], "disc": True}})
+        self.assertTrue(request[0]["disc"])
+
     def test_no_moving_part_no_plate(self):
         done = picture_parts.cut_shot(picture(), [{"id": "ring", "inside": [[50, 50]], "box": [30, 30, 70, 70],
                                                    "moves": False}], FakeCutter())

@@ -327,7 +327,7 @@ def plate(image: Image.Image, masks: list, grow: int | None = None, shade: float
 
 def cut_shot(image: Image.Image, parts: list, cutter, filler=None) -> dict:
     """Every part of one picture. ``parts``: [{id, inside: [[x, y], ...], outside: [[x, y], ...], box: [x0, y0, x1, y1] or
-    [], moves: bool, molecule: bool}] in percent; ``outside`` are points on neighbours that touch the part but are not
+    [], moves: bool, molecule: bool, disc: bool}] in percent; ``outside`` are points on neighbours that touch the part but are not
     it. Each part is cut with and without its box and its outside points, and SAM's most confident mask is kept (a
     molecule never with its box); where two cuts overlap, the pixels go to the smaller part (the more specific cut). Returns {"layers": [{id, image, box, centre, area, score, problems}],
     "plate": image or None}."""
@@ -350,6 +350,10 @@ def cut_shot(image: Image.Image, parts: list, cutter, filler=None) -> dict:
         # (the ATP demo, 23 November 2026: with them SAM's score fell to 0.09 and the beta took its neighbour), and a
         # molecule (balls and sticks, often in a pocket) is cut without its box, because with the box SAM takes the pocket
         molecule = bool(part.get("molecule"))
+        if part.get("disc") and box:                  # a wheel the eyes found (aankh.wheel): its rim's circle, no guess
+            row.update(score=1.0, inside=inside, box_pointed=box)
+            masks.append(disc(image.size, box))
+            continue
         asks = [(outside, None)] + ([] if molecule else [(outside, box)])
         asks += [([], b) for o, b in asks if o]
         raw, score = max((cutter.mask(inside, o, b) for o, b in asks), key=lambda got: got[1])
@@ -390,6 +394,15 @@ def cut_shot(image: Image.Image, parts: list, cutter, filler=None) -> dict:
         except Exception as exc:                     # LaMa failing leaves the old fill, said in the result
             return {"layers": rows, "plate": plate(image, moving), "filled_by": f"push-pull (lama failed: {exc!s:.80})"}
     return {"layers": rows, "plate": plate(image, moving), "filled_by": "push-pull"}
+
+
+def disc(size, box) -> np.ndarray:
+    """The circle (or ellipse) inscribed in a box given in percent, as a mask of a picture of ``size`` (w, h)."""
+    w, h = size
+    x0, y0, x1, y1 = (box[0] / 100 * w, box[1] / 100 * h, box[2] / 100 * w, box[3] / 100 * h)
+    yy, xx = np.mgrid[0:h, 0:w]
+    rx, ry = max((x1 - x0) / 2, 0.5), max((y1 - y0) / 2, 0.5)
+    return ((xx + 0.5 - (x0 + x1) / 2) / rx) ** 2 + ((yy + 0.5 - (y0 + y1) / 2) / ry) ** 2 <= 1.0
 
 
 def inside_box(inner, outer) -> bool:

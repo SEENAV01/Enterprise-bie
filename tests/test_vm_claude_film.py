@@ -1071,7 +1071,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             Image.new("RGB", (160, 90), (200, 40, 40)).save(png)
             self.assertEqual(vm_claude_film._jpeg(png), aankh.jpeg_bytes(png))
 
-    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None):
+    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again=""):
         """One film run with stand-ins: the maker plans and maps two worlds, the pictures are plain, the eyes run here."""
         from bie.brain import aankh
         run_dir, n = self._script_run(tmp) if not (tmp / "run").exists() else (tmp / "run", None)
@@ -1135,7 +1135,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
         venv.mkdir(parents=True, exist_ok=True)
         args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
                                   language="Hinglish", chhaya=str(tags_dir), form="code", resume_from=resume, redo="",
-                                  no_review=no_review)
+                                  no_review=no_review, form_again=form_again)
         summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
                                           look=fake_look, python=str(venv / "python"),
                                           measure_pair=lambda a, b: {"jump": 4.0, "face": None})
@@ -1186,6 +1186,42 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             for stem in ("dam", "membrane"):
                 self.assertEqual((tmp / "out2" / "pictures" / f"{stem}.jpg").read_bytes(),
                                  (tmp / "out1" / "pictures" / f"{stem}.jpg").read_bytes())
+
+    def test_a_passed_film_is_continued_and_only_the_shots_its_notes_name_are_formed_again(self):
+        # Navin, 11 December 2026, on job b3: "Maine original mein bas teen changes karne ko bola tha ... Original was
+        # ok in all other aspects"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            first, _ = self._run(tmp, tmp / "out1")
+            self.assertIsNone(first["error"], first)
+            passed = json.loads((tmp / "out1" / "film.json").read_text(encoding="utf-8"))
+            ids = [sh["id"] for sh in passed["shots"]]
+            self.assertGreaterEqual(len(ids), 2)
+            for sh in passed["shots"]:                   # what he saw: marked, so a shot formed again loses the mark
+                sh["visual"]["passed_by_navin"] = True
+            (tmp / "out1" / "film.json").write_text(json.dumps(passed, ensure_ascii=False), encoding="utf-8")
+            second, said = self._run(tmp, tmp / "out2", resume=str(tmp / "out1"), no_review=True, form_again=ids[1])
+            self.assertIsNone(second["error"], second)
+            self.assertEqual(said["tasks"], [])
+            film = json.loads((tmp / "out2" / "film.json").read_text(encoding="utf-8"))
+            marked = {sh["id"]: bool(sh["visual"].get("passed_by_navin")) for sh in film["shots"]}
+            self.assertFalse(marked[ids[1]])                                         # formed again by today's code
+            self.assertTrue(all(marked[i] for i in ids if i != ids[1]))              # the rest exactly as he passed it
+            self.assertEqual(second["form"]["kept"]["formed_again"], [ids[1]])
+            self.assertEqual(second["form_again"], [ids[1]])
+            bad, _ = self._run(tmp, tmp / "out3", form_again=ids[1])                 # nothing passed to continue
+            self.assertIn("form_again", bad["error"])
+
+    def test_form_again_is_a_resumed_code_film_jobs_field(self):
+        good = job(resume_from="https://example.org/run", form="code", chhaya="https://example.org/tags", review=False,
+                   form_again="S3,S4,S9")
+        cmd = codex_vm.argv(codex_vm.validate(good), Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[cmd.index("--form-again") + 1], "S3,S4,S9")
+        for bad in (job(form="code", form_again="S3"), job(resume_from="https://example.org/run", form_again="S3"),
+                    job(resume_from="https://example.org/run", form="code", form_again="S3; rm -rf"),
+                    job(resume_from="https://example.org/run", form="code", form_again="all")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
 
     def test_review_off_needs_the_code_form(self):
         with tempfile.TemporaryDirectory() as tmp:
