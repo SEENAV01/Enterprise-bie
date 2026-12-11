@@ -52,7 +52,7 @@ Chapter 11 was read and fixed by hand during its script work. The other subjects
 | Kind of check | Faults | Bio | Chem | Phy | Geo | BIE today |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
 | R5 fact register (sourced facts, species-verified pictures) | 81 | 24 | 8 | 14 | 35 | fact register `bie/brain/tathya.py` (11 Dec, PR `books-checks`): 22 facts with source; references to cut or renumbered items by code (`bie/brain/mel.py`); species-verified pictures missing (part 5) |
-| R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | name register `bie/brain/naam.py` (10 Dec): misprints, renamed places, synonyms, confused terms; 11 Dec: 90 text-layer misprints found by code; binomials, taxonomy, IUPAC and the gazetteer still missing (part 5's data) |
+| R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | name register `bie/brain/naam.py` (10 Dec): misprints, renamed places, synonyms, confused terms; 11 Dec: 90 text-layer misprints found by code; 11 Dec: scientific names against the GBIF Backbone (`bie/brain/jeev.py`, 95 names: old names, wrong case, the names to set in italics); "X belongs to Y", IUPAC and the gazetteer still missing |
 | R2 numbers, units, dimensions (number engine, answer keys) | 67 | 8 | 16 | 29 | 14 | number engine `bie/brain/ank.py` (10 Dec): units, constants, book rounding, conversions, dimensions; answer keys still missing |
 | R14 film rules (colour conventions, sizes, views, no wrong-species picture) | 52 | 19 | 10 | 10 | 13 | some in the film rules; the book's colour key (`bie/brain/rang_kunji.py`, 10 Dec: from the golden film's look line, prompts fixed by code before drawing, the chhaya's kosh reported) |
 | R1 reading-layer checks (tables, labels) | 40 | 10 | 11 | 13 | 6 | read (11 Dec, parts 1 to 3: layout, ruled tables, words in pictures, roots, fractions, charges, the balance check); 11 Dec: text printed sideways read along its own baseline (PR `books-sideways`); underlines missing |
@@ -80,7 +80,7 @@ the chapter-consistency and coverage checks (R8, R9), then the rest. The script 
 
 A living-things library (organism kit with parts and sizes, a microbe wing, species-verified licensed images), PDB structures,
 a taxonomy backbone (GBIF, COL), a gazetteer, official statistics, drainage data, reanalysis winds (ERA5), plate boundaries
-(PB2002), PREM, spectral data. Each needs its licence recorded. Two need Navin's decision: data behind a token or licence terms
+(PB2002), PREM, spectral data. Each needs its licence recorded (11 December 2026, Navin's card, `licence_policy.json` 2026-12-11.1: the GBIF Backbone allowed as CC BY 4.0; PB2002 and PREM allowed with their citations; the IUCN Red List API refused for a paid course, statuses said by hand with IUCN cited; winds from the NOAA reanalysis, not Copernicus ERA5). Two needed Navin's decision: data behind a token or licence terms
 (the IUCN Red List API, Conservation International's hotspot layer), and India's boundary source (pending since 4 November).
 
 ## 2d (iv) · Line kinds per subject (936 items)

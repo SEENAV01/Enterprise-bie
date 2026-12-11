@@ -1,0 +1,1247 @@
+{
+ "schema": "bie.jeev-naam/1",
+ "about": "Scientific names of living things printed in italics in the NCERT Class 11 book files (BIE's survey of the 94 files, 11 December 2026), each matched exactly against the GBIF Backbone Taxonomy through GBIF's species match API; non-organism words that match a genus (Electron, Let, Indica) and the book's 'Chameleon' (a plant genus in GBIF; the book means the reptile Chamaeleo, a misprint kept in bie.brain.naam) are left out. A genus whose name the books also use as a common noun in lower case (octopus, hippocampus) is marked also_common: alone, it is set in italics only when written as the genus.",
+ "source": {
+  "name": "GBIF Backbone Taxonomy",
+  "citation": "GBIF Secretariat. GBIF Backbone Taxonomy. Checklist dataset https://doi.org/10.15468/39omei accessed via GBIF.org on 2026-12-11.",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "api": "https://api.gbif.org/v1/species/match",
+  "fetched": "2026-12-11"
+ },
+ "names": {
+  "Aedes": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Diptera",
+   "family": "Culicidae",
+   "gbif": 7924646,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Albugo": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Chromista",
+   "phylum": "Oomycota",
+   "class": "Peronosporea",
+   "order": "Albuginales",
+   "family": "Albuginaceae",
+   "gbif": 2577967,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Alligator": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Crocodylia",
+   "family": "Alligatoridae",
+   "gbif": 2441367,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Alternaria": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Dothideomycetes",
+   "order": "Pleosporales",
+   "family": "Pleosporaceae",
+   "gbif": 7388975,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Amphioxus": {
+   "rank": "genus",
+   "status": "synonym",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Leptocardii",
+   "family": "Branchiostomatidae",
+   "gbif": 2473323,
+   "books": [
+    "kebo116"
+   ],
+   "accepted": "Branchiostoma"
+  },
+  "Ancylostoma": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Nematoda",
+   "class": "Chromadorea",
+   "order": "Rhabditida",
+   "family": "Ancylostomatidae",
+   "gbif": 2283489,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Anopheles": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Diptera",
+   "family": "Culicidae",
+   "gbif": 1650098,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Ascaris": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Nematoda",
+   "class": "Chromadorea",
+   "order": "Rhabditida",
+   "family": "Ascarididae",
+   "gbif": 1483572,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Ascidia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Ascidiacea",
+   "order": "Phlebobranchia",
+   "family": "Ascidiidae",
+   "gbif": 2330492,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Balaenoptera": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Cetacea",
+   "family": "Balaenopteridae",
+   "gbif": 2440708,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Balanoglossus": {
+   "rank": "genus",
+   "status": "doubtful",
+   "kingdom": "Animalia",
+   "phylum": "Hemichordata",
+   "class": "Enteropneusta",
+   "family": "Ptychoderidae",
+   "gbif": 2254523,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Betta": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Perciformes",
+   "family": "Osphronemidae",
+   "gbif": 2393980,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Calotes": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Squamata",
+   "family": "Agamidae",
+   "gbif": 2466496,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Catla": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Cypriniformes",
+   "family": "Cyprinidae",
+   "gbif": 2359148,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Chaetopleura": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Mollusca",
+   "class": "Polyplacophora",
+   "order": "Chitonida",
+   "family": "Chaetopleuridae",
+   "gbif": 2306706,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Chlamydomonas": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Chlorophyta",
+   "class": "Chlorophyceae",
+   "order": "Volvocales",
+   "family": "Chlamydomonadaceae",
+   "gbif": 5271044,
+   "books": [
+    "kebo102",
+    "kebo103",
+    "kebo108"
+   ]
+  },
+  "Clarias": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Siluriformes",
+   "family": "Clariidae",
+   "gbif": 5202658,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Claviceps": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Sordariomycetes",
+   "order": "Hypocreales",
+   "family": "Clavicipitaceae",
+   "gbif": 2562525,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Colletotrichum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Sordariomycetes",
+   "order": "Glomerellales",
+   "family": "Glomerellaceae",
+   "gbif": 2563219,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Ctenoplana": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Ctenophora",
+   "class": "Tentaculata",
+   "order": "Platyctenida",
+   "family": "Ctenoplanidae",
+   "gbif": 2501256,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Cuscuta": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Solanales",
+   "family": "Convolvulaceae",
+   "gbif": 2927479,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Cycas": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Cycadopsida",
+   "order": "Cycadales",
+   "family": "Cycadaceae",
+   "gbif": 2683206,
+   "books": [
+    "kebo103"
+   ],
+   "also_common": true
+  },
+  "Datura": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Solanales",
+   "family": "Solanaceae",
+   "gbif": 2928734,
+   "books": [
+    "kebo101"
+   ],
+   "also_common": true
+  },
+  "Dianthus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Caryophyllales",
+   "family": "Caryophyllaceae",
+   "gbif": 3085411,
+   "books": [
+    "kebo105"
+   ]
+  },
+  "Doliolum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Thaliacea",
+   "order": "Doliolida",
+   "family": "Doliolidae",
+   "gbif": 5232513,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Ectocarpus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Chromista",
+   "phylum": "Ochrophyta",
+   "class": "Phaeophyceae",
+   "order": "Ectocarpales",
+   "family": "Ectocarpaceae",
+   "gbif": 3199447,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Entamoeba": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Protozoa",
+   "phylum": "Amoebozoa",
+   "class": "Lobosa",
+   "order": "Amoebida",
+   "family": "Entamoebidae",
+   "gbif": 9402426,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Equisetum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Polypodiopsida",
+   "order": "Equisetales",
+   "family": "Equisetaceae",
+   "gbif": 2687913,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Equus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Perissodactyla",
+   "family": "Equidae",
+   "gbif": 8652950,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Eucalyptus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Myrtales",
+   "family": "Myrtaceae",
+   "gbif": 7493935,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Euglena": {
+   "rank": "genus",
+   "status": "doubtful",
+   "kingdom": "Protozoa",
+   "phylum": "Euglenozoa",
+   "class": "Euglenoidea",
+   "order": "Euglenida",
+   "family": "Euglenaceae",
+   "gbif": 7446037,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Euspongia": {
+   "rank": "genus",
+   "status": "doubtful",
+   "kingdom": "Animalia",
+   "gbif": 2238278,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Exocoetus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Beloniformes",
+   "family": "Exocoetidae",
+   "gbif": 2368646,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Fucus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Chromista",
+   "phylum": "Ochrophyta",
+   "class": "Phaeophyceae",
+   "order": "Fucales",
+   "family": "Fucaceae",
+   "gbif": 7832266,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Funaria": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Bryophyta",
+   "class": "Bryopsida",
+   "order": "Funariales",
+   "family": "Funariaceae",
+   "gbif": 2673071,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Gelidium": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Rhodophyta",
+   "class": "Florideophyceae",
+   "order": "Gelidiales",
+   "family": "Gelidiaceae",
+   "gbif": 9460134,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Gibberella fujikuroi": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Sordariomycetes",
+   "order": "Hypocreales",
+   "family": "Nectriaceae",
+   "gbif": 5251647,
+   "books": [
+    "kebo113"
+   ]
+  },
+  "Ginkgo": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Ginkgoopsida",
+   "order": "Ginkgoales",
+   "family": "Ginkgoaceae",
+   "gbif": 2687884,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Gonyaulax": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Chromista",
+   "phylum": "Myzozoa",
+   "class": "Dinophyceae",
+   "order": "Gonyaulacales",
+   "family": "Gonyaulacaceae",
+   "gbif": 9594474,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Hippocampus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Syngnathiformes",
+   "family": "Syngnathidae",
+   "gbif": 8156547,
+   "books": [
+    "kebo104"
+   ],
+   "also_common": true
+  },
+  "Homo": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Primates",
+   "family": "Hominidae",
+   "gbif": 2436435,
+   "books": [
+    "kebo101"
+   ],
+   "also_common": true
+  },
+  "Homo sapiens": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Primates",
+   "family": "Hominidae",
+   "gbif": 2436436,
+   "books": [
+    "kebo101"
+   ]
+  },
+  "Laccifer": {
+   "rank": "genus",
+   "status": "doubtful",
+   "kingdom": "Animalia",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Hemiptera",
+   "family": "Kerriidae",
+   "gbif": 2089976,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Limulus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Arthropoda",
+   "class": "Merostomata",
+   "order": "Xiphosurida",
+   "family": "Limulidae",
+   "gbif": 1010609,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Lycopodium": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Lycopodiopsida",
+   "order": "Lycopodiales",
+   "family": "Lycopodiaceae",
+   "gbif": 2688247,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Macaca": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Primates",
+   "family": "Cercopithecidae",
+   "gbif": 2436602,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Malleus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Mollusca",
+   "class": "Bivalvia",
+   "order": "Ostreida",
+   "family": "Malleidae",
+   "gbif": 2285339,
+   "books": [
+    "kebo117"
+   ]
+  },
+  "Mangifera": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Sapindales",
+   "family": "Anacardiaceae",
+   "gbif": 3075453,
+   "books": [
+    "kebo101"
+   ]
+  },
+  "Mangifera indica": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Sapindales",
+   "family": "Anacardiaceae",
+   "gbif": 3190638,
+   "books": [
+    "kebo101"
+   ]
+  },
+  "Marchantia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Marchantiophyta",
+   "class": "Marchantiopsida",
+   "order": "Marchantiales",
+   "family": "Marchantiaceae",
+   "gbif": 2688569,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Meandrina": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Cnidaria",
+   "class": "Anthozoa",
+   "order": "Scleractinia",
+   "family": "Meandrinidae",
+   "gbif": 2259751,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Monstera": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Liliopsida",
+   "order": "Alismatales",
+   "family": "Araceae",
+   "gbif": 2868125,
+   "books": [
+    "kebo105"
+   ]
+  },
+  "Myxine": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Myxini",
+   "order": "Myxiniformes",
+   "family": "Myxinidae",
+   "gbif": 2498655,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Naja": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Squamata",
+   "family": "Elapidae",
+   "gbif": 8965840,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Neophron": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Accipitriformes",
+   "family": "Accipitridae",
+   "gbif": 2480695,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Neurospora": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Sordariomycetes",
+   "order": "Sordariales",
+   "family": "Sordariaceae",
+   "gbif": 2572660,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Nostoc": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Bacteria",
+   "phylum": "Cyanobacteria",
+   "class": "Cyanobacteriia",
+   "order": "Cyanobacteriales",
+   "family": "Nostocaceae",
+   "gbif": 3219414,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Octopus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Mollusca",
+   "class": "Cephalopoda",
+   "order": "Octopoda",
+   "family": "Octopodidae",
+   "gbif": 2289226,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Ophiura": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Echinodermata",
+   "class": "Ophiuroidea",
+   "family": "Ophiuridae",
+   "gbif": 2277142,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Ornithorhynchus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Monotremata",
+   "family": "Ornithorhynchidae",
+   "gbif": 2433375,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Panthera leo": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Carnivora",
+   "family": "Felidae",
+   "gbif": 5219404,
+   "books": [
+    "kebo101",
+    "kebo104"
+   ]
+  },
+  "Panthera tigris": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Carnivora",
+   "family": "Felidae",
+   "gbif": 5219416,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Paramoecium": {
+   "rank": "genus",
+   "status": "synonym",
+   "kingdom": "Chromista",
+   "phylum": "Ciliophora",
+   "class": "Oligohymenophorea",
+   "order": "Peniculida",
+   "family": "Parameciidae",
+   "gbif": 8336773,
+   "books": [
+    "kebo102",
+    "kebo117"
+   ],
+   "accepted": "Paramecium"
+  },
+  "Pavo": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Galliformes",
+   "family": "Phasianidae",
+   "gbif": 2473598,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Petromyzon": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Petromyzonti",
+   "order": "Petromyzontiformes",
+   "family": "Petromyzontidae",
+   "gbif": 2421261,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Petunia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Solanales",
+   "family": "Solanaceae",
+   "gbif": 2928858,
+   "books": [
+    "kebo101"
+   ],
+   "also_common": true
+  },
+  "Pheretima": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Annelida",
+   "class": "Clitellata",
+   "order": "Crassiclitellata",
+   "family": "Megascolecidae",
+   "gbif": 4813459,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Pinctada": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Mollusca",
+   "class": "Bivalvia",
+   "order": "Ostreida",
+   "family": "Margaritidae",
+   "gbif": 10938771,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Pleurobrachia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Ctenophora",
+   "class": "Tentaculata",
+   "order": "Cydippida",
+   "family": "Pleurobrachiidae",
+   "gbif": 2501127,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Polytrichum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Bryophyta",
+   "class": "Polytrichopsida",
+   "order": "Polytrichales",
+   "family": "Polytrichaceae",
+   "gbif": 2683053,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Psilotum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Polypodiopsida",
+   "order": "Psilotales",
+   "family": "Psilotaceae",
+   "gbif": 2688173,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Psittacula": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Psittaciformes",
+   "family": "Psittacidae",
+   "gbif": 2479192,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Rana tigrina": {
+   "rank": "species",
+   "status": "synonym",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Amphibia",
+   "order": "Anura",
+   "family": "Dicroglossidae",
+   "gbif": 9148451,
+   "books": [
+    "kebo107"
+   ],
+   "accepted": "Hoplobatrachus tigerinus"
+  },
+  "Rattus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Rodentia",
+   "family": "Muridae",
+   "gbif": 2439223,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Rhizopus": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Mucoromycota",
+   "class": "Mucoromycetes",
+   "order": "Mucorales",
+   "family": "Rhizopodaceae",
+   "gbif": 2558384,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Saccharomyces": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycetales",
+   "family": "Saccharomycetaceae",
+   "gbif": 2518181,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Salpa": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Thaliacea",
+   "order": "Salpida",
+   "family": "Salpidae",
+   "gbif": 2498496,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Salvia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Lamiales",
+   "family": "Lamiaceae",
+   "gbif": 2926981,
+   "books": [
+    "kebo105"
+   ]
+  },
+  "Salvinia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Polypodiopsida",
+   "order": "Salviniales",
+   "family": "Salviniaceae",
+   "gbif": 7801597,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Sargassum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Chromista",
+   "phylum": "Ochrophyta",
+   "class": "Phaeophyceae",
+   "order": "Fucales",
+   "family": "Sargassaceae",
+   "gbif": 3196548,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Selaginella": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Lycopodiopsida",
+   "order": "Selaginellales",
+   "family": "Selaginellaceae",
+   "gbif": 2688177,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Sequoia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Pinopsida",
+   "order": "Pinales",
+   "family": "Cupressaceae",
+   "gbif": 2683908,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Solanum nigrum": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Solanales",
+   "family": "Solanaceae",
+   "gbif": 9150405,
+   "books": [
+    "kebo105"
+   ]
+  },
+  "Solanum tuberosum": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Magnoliopsida",
+   "order": "Solanales",
+   "family": "Solanaceae",
+   "gbif": 2930262,
+   "books": [
+    "kebo101",
+    "kebo105"
+   ]
+  },
+  "Sphagnum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Bryophyta",
+   "class": "Sphagnopsida",
+   "order": "Sphagnales",
+   "family": "Sphagnaceae",
+   "gbif": 2668958,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Spirogyra": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Charophyta",
+   "class": "Zygnematophyceae",
+   "order": "Zygnematales",
+   "family": "Zygnemataceae",
+   "gbif": 2646845,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Spongilla": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Porifera",
+   "class": "Demospongiae",
+   "order": "Spongillida",
+   "family": "Spongillidae",
+   "gbif": 8382268,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Sycon": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Porifera",
+   "class": "Calcarea",
+   "order": "Leucosolenida",
+   "family": "Syconidae",
+   "gbif": 2237081,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Torpedo": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "class": "Elasmobranchii",
+   "order": "Torpediniformes",
+   "family": "Torpedinidae",
+   "gbif": 8169455,
+   "books": [
+    "kebo104"
+   ]
+  },
+  "Triticum": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Liliopsida",
+   "order": "Poales",
+   "family": "Poaceae",
+   "gbif": 2706388,
+   "books": [
+    "kebo101"
+   ]
+  },
+  "Triticum aestivum": {
+   "rank": "species",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Liliopsida",
+   "order": "Poales",
+   "family": "Poaceae",
+   "gbif": 7795888,
+   "books": [
+    "kebo101"
+   ]
+  },
+  "Trypanosoma": {
+   "rank": "genus",
+   "status": "doubtful",
+   "kingdom": "Protozoa",
+   "phylum": "Euglenozoa",
+   "class": "Kinetoplastea",
+   "order": "Trypanosomatida",
+   "family": "Trypanosomatidae",
+   "gbif": 9543785,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Ustilago": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Fungi",
+   "phylum": "Basidiomycota",
+   "class": "Ustilaginomycetes",
+   "order": "Ustilaginales",
+   "family": "Ustilaginaceae",
+   "gbif": 2513349,
+   "books": [
+    "kebo102"
+   ]
+  },
+  "Wolffia": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Plantae",
+   "phylum": "Tracheophyta",
+   "class": "Liliopsida",
+   "order": "Alismatales",
+   "family": "Araceae",
+   "gbif": 5330077,
+   "books": [
+    "kebo103"
+   ]
+  },
+  "Wuchereria": {
+   "rank": "genus",
+   "status": "accepted",
+   "kingdom": "Animalia",
+   "phylum": "Nematoda",
+   "class": "Chromadorea",
+   "order": "Rhabditida",
+   "family": "Onchocercidae",
+   "gbif": 2284454,
+   "books": [
+    "kebo104"
+   ]
+  }
+ }
+}

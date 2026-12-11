@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, kitab_jaanch, naam, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, hisaab, jeev, kitab_jaanch, naam, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -80,8 +80,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # names and terms (bie.brain.naam; register R6): misprinted names, renamed places, confused terms, and a synonym
     # said where the chapter has its own word
     whole = "\n".join(str(v.get("content", "")) for v in (chapter.get("items") or {}).values())
-    out["names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(said, book=whole)]
-    out["book_names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(book)]
+    # and the scientific names (bie.brain.jeev; GBIF Backbone Taxonomy): an old name, a binomial in the wrong case
+    out["names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(said, book=whole) + jeev.check(said)]
+    out["book_names"] = [{k: f[k] for k in ("kind", "says", "why")} for f in naam.check(book) + jeev.check(book)]
     # dated facts (bie.brain.taaza; register R4): a value the book gives as current that has changed since
     out["dated"] = [{k: f[k] for k in ("kind", "says", "why")} for f in taaza.check(said)]
     out["book_dated"] = [{k: f[k] for k in ("kind", "says", "why")} for f in taaza.check(book)]
