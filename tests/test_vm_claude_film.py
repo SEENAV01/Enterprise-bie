@@ -1212,6 +1212,26 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             bad, _ = self._run(tmp, tmp / "out3", form_again=ids[1])                 # nothing passed to continue
             self.assertIn("form_again", bad["error"])
 
+    def test_a_continued_film_keeps_its_own_picture_cards(self):
+        # job b6b (11 December 2026): the eyes, run again on b2's pictures, grew L4's "Thylakoid membrane" where b2's
+        # own card had SAM's clean cut; a continued film now lays the cards its earlier run wrote
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            first, _ = self._run(tmp, tmp / "out1")
+            self.assertIsNone(first["error"], first)
+            card = json.loads((tmp / "out1" / "cards" / "dam.json").read_text(encoding="utf-8"))
+            card["naksha"]["areas"] = {"upar": {"poly": [[10, 20], [30, 20], [30, 40]], "box": [10, 20, 30, 40],
+                                                "share": 2.0, "by": "sam"}}
+            card["naksha"]["areas_v"] = aankh_areas_v()
+            (tmp / "out1" / "cards" / "dam.json").write_text(json.dumps(card), encoding="utf-8")   # what b2's eyes saw
+            second, said = self._run(tmp, tmp / "out2", resume=str(tmp / "out1"), no_review=True)  # no shelf at all
+            self.assertIsNone(second["error"], second)
+            self.assertEqual(said["tasks"], [])
+            self.assertEqual((second["almaari"]["from_almaari"], second["almaari"]["new_cards"]), (2, 0))
+            laid = json.loads((tmp / "out2" / "maps.json").read_text(encoding="utf-8"))
+            self.assertEqual(laid["worlds"]["Baandh"]["areas"]["upar"]["poly"], [[10, 20], [30, 20], [30, 40]])
+            self.assertFalse((tmp / "out2" / "cards").exists())                     # nothing new for the shelf
+
     def test_form_again_is_a_resumed_code_film_jobs_field(self):
         good = job(resume_from="https://example.org/run", form="code", chhaya="https://example.org/tags", review=False,
                    form_again="S3,S4,S9")
@@ -1360,3 +1380,8 @@ class MachineTurns(unittest.TestCase):
             with vm_claude_film.timed(summary, "build 1"):
                 pass
             self.assertEqual(list(summary["times"]), ["build 1"])
+
+
+def aankh_areas_v() -> int:
+    from bie.brain import aankh
+    return aankh.AREAS_V

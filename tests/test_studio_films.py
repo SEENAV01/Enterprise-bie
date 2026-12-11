@@ -3511,4 +3511,6 @@ class NamesKeepOffStrokes(unittest.TestCase):
         self.assertIn("STROKE_PTS.set(p,pts)", page)
         # and off a part that turns (b6: the dam's name on the turning turbine)
         self.assertIn("querySelectorAll('.part.p-spin .pb')", page)
-        self.assertIn("...turning,", page)
+        # sideways, away from the part's middle, never off the frame's foot (job b6b: S9's name was pushed out)
+        self.assertIn("const t=turning.find(", page)
+        self.assertIn("up=a.bottom-(st.bottom-EDGE_GAP*SW)", page)

@@ -257,6 +257,7 @@ TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.js
 JPEG_QUALITY = 92
 IDS = "pictures-sha1.json"
 KEPT_JPEG = "pictures-jpg"
+KEPT_CARDS = "kept-cards"      # a resumed run's pictures' own cards from the run it continues (aankh.lay reads them)
 # cf1r (3 December 2026): its review was done but its MP4's pictures ran up to 35 s behind the voice; a run that goes on
 # from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
 RESUMABLE = ("plan", "pictures", "place", "place again", "review")
@@ -380,6 +381,14 @@ def take_back(source: str, work: Path) -> list:
         Image.open(io.BytesIO(data)).convert("RGB").save(work / "pictures" / f"{stem}.png")
         (work / KEPT_JPEG / f"{stem}.jpg").write_bytes(data)
         ids[stem] = {"jpg": _sha1(data), "png": _sha1((work / "pictures" / f"{stem}.png").read_bytes())}
+        # the picture's card as the earlier run's eyes wrote it, so a film continued keeps its maps exactly (job b6b,
+        # 11 December 2026: the eyes, run again, grew L4's "Thylakoid membrane" where b2's had SAM's clean cut)
+        try:
+            card = vm_studio.read_bytes(source, f"cards/{stem}.json")
+            (work / KEPT_CARDS).mkdir(exist_ok=True)
+            (work / KEPT_CARDS / f"{stem}.json").write_bytes(card)
+        except Exception:                                # a picture that came from the shelf has no card there
+            pass
     if ids:
         (work / IDS).write_text(json.dumps(ids, indent=1), encoding="utf-8")
     done = [s for s in made.get("done") or [] if s in RESUMABLE]

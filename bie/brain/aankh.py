@@ -717,6 +717,12 @@ def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
         base = maps or {"schema": "bie.world-map/1", "worlds": {}}
         (work / "maps-ai.json").write_text(json.dumps(base, ensure_ascii=False, indent=1), encoding="utf-8")
     ids, on_shelf = picture_ids(work), shelf(folder)
+    if (work / "kept-cards").is_dir():                 # a continued film's own cards (vm_claude_film.take_back)
+        kept = shelf(work / "kept-cards")
+        on_shelf = {**on_shelf, **kept}                # the film's own card wins: it is what the passed film used
+        report_kept = sorted(c.get("picture") or k for k, c in kept.items())
+    else:
+        report_kept = []
     try:
         prompts = {str(p.get("id")): str(p.get("prompt") or "") for p in
                    json.loads((work / "pictures.json").read_text(encoding="utf-8")).get("pictures") or []}
@@ -724,6 +730,8 @@ def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
         prompts = {}
     worlds = {name: dict(w) for name, w in (base.get("worlds") or {}).items() if isinstance(w, dict)}
     report = {"almaari": [], "new": [], "filled": [], "missing": []}
+    if report_kept:
+        report["kept"] = report_kept
     for name, pid in world_pictures(work).items():
         card_of = on_shelf.get(ids.get(pid))
         if name and name not in worlds and card_of:
