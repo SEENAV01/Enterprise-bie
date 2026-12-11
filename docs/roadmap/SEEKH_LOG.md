@@ -5282,3 +5282,62 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   6's "Cl" for Cl⁻: the page image); the standard-state sign ⦵; equations printed as pictures (a mathematics reader).
 - **Lesson kept:** a sign the page draws is read from the drawing, and only where its shape and its place both fit
   (a rule is a fraction only when its halves are as wide as it, centred on it, and a line stands beside it).
+
+## 11 December 2026 (night): the books first, part 4: the checks and registers still missing, and the writer's lists (PR `books-checks`)
+
+- **What was missing:** the 62 khakas predicted 600 faults in 18 kinds (SAB.md 2d ii). Four kinds had a register
+  (numbers, ledgers, dated facts, names); the facts, the claims one chapter makes against another, the qualifiers,
+  the history, the sensitive words and the misconceptions had none, and nothing checked a chapter against itself
+  (references to items the 2023 cuts removed or renumbered, a Summary or an exercise using what the body never
+  teaches). The writer got the khakas' text items, but nothing BIE's code found in the chapter's own text, and a
+  chapter without a khaka got nothing. The registers' own tests were in no CI lane.
+- **Changed in BIE (`books-checks`):**
+  - `bie/brain/tathya.py` (new): 63 entries in seven registers, each the book's wording as a pattern, what is right,
+    a source and the khaka that found it: facts (R5, 22: "5 types of nucleotides", "energy-rich NADP⁺", "Lemurs occur
+    in India, Madagascar and Africa", "the highest peak in the Alps, Matterhorn", IUCN's dropped "Rare" category),
+    claims against another chapter (R7, 8: the frog's "single circulation", ADH "on the distal tubules", "plastids ...
+    in plant cells only" against the same chapter's "and in euglenoides"), qualifiers (R10, 10), logic (R11, 1),
+    history (R12, 11: Coriolis 1835 not 1844, the Deccan Traps 66 not 60 million years, Jacques Charles born 1746,
+    Boyle Anglo-Irish), sensitive words (R16, 4: "mental retardation", "deaf-mutism", "primitive societies"), and
+    misconceptions (R18, 7: quicksand "in deserts", CO₂ "reflects back", the blue sky from "suspended particles").
+    The writer's self-check runs it on the book's text and on the script, so a book error copied into a script is
+    caught;
+  - `bie/brain/mel.py` (new): a chapter against itself, by code, for any chapter. Every "Table / Fig. / Eq. /
+    Section / Example / Exercise N.M" is checked against the chapter's own number and against what the chapter
+    prints ("From Table 9.1" in Physics 8, "section 4.2" in Physics 3, "Table 8.1" in Chemistry 7's exercise, "section
+    9.10" in a chapter of eight sections, "Exercise 12.12" in a chapter of ten); the Summary's and the exercises'
+    technical words the body never uses (Biology 6's Summary still has "meristematic ... intercalary", Biology 11's
+    "chemosynthetic", Biology 3's exercises "diplontic" and "endosperm"). Everyday words are the 3,250 the books use
+    in two or more subjects (`aam_shabd.txt`); a book's front pages and a scanned chapter say nothing;
+  - `bie/brain/naam.py`: 90 misprints of the books' text layer, found by code (a rare word one letter away, inside
+    the word, from a word the books use often), each read by Claude and found in poppler's text of the same page too
+    ("photosyntesis", "thererfore", "coloumn", "dueteromycetes", "Toricelli", "Farenheit"), and six from the khakas
+    ("monoadelphous", "Eratosthenese", "Bangarus", "Now reaction takes place in either of the beakers");
+  - the writer's lists joined (R18): `kitab_jaanch.by_code(chapter)` runs all of these on the chapter map's own text
+    (BIE's real upstream) and puts each finding under its heading, the Summary's and the exercises' under the
+    chapter; `register(code, chapter)` carries it as `by_code`, `for_heading` hands it with the khaka's items, and the
+    VM writer's `jaanch.json` is written for any chapter with items, khaka or not. On Chapter 11's real chapter map
+    (`fx11`): 8 heading items (Priestley's and Sachs's dates, the ¹⁸O, energy-rich NADP⁺, the 10 % light saturation,
+    the CO₂ figure, "xanthophylls and carotenoids") and 1 chapter item ("chemosynthetic"), in 0.4 seconds;
+  - the old `bie/misconception_intelligence` (80 lines, no data, used by nothing) stays as it is; the misconception
+    register is `tathya`'s `bhram`;
+  - CI: the registers' tests (`test_ank`, `test_hisaab`, `test_naam`, `test_taaza`, `test_kitab_jaanch`, and the new
+    `test_tathya`, `test_mel`) join the Task 044 lane.
+- **Measured** (`p4/measure.py`: of the khaka faults that quote the book's words, the 121 whose words BIE's reading
+  of the 94 files holds, how many BIE's code flags at that place): 13 → 71. By kind: R5 facts 0 → 28 of 33, R7
+  claims 0 → 7 of 7, R10 qualifiers 0 → 6 of 7, R12 history 0 → 5 of 6, R16 0 → 2 of 2, R18 0 → 3 of 5, R11 1 → 2 of
+  2, R6 names 9 → 10 of 22. Most of these entries were written from the same khakas, so this shows the registers
+  hold them and find them in BIE's own reading, not that they find new faults; the new faults come from the code
+  checks. On all the files: 64 register findings (every one read: right), 90 misprints, 33 references (20 to another
+  chapter's number, every one a stale number or a pointer to another chapter; 13 to an item the chapter never
+  prints: 5 cut or misnumbered, each also in the khakas, 4 captions printed sideways that the reader drops, Chemistry
+  3's periodic tables, 1 exercise figure with no printed number, 1 garbled equation number, 2 in a chapter split in
+  two files), 66 Summary and exercise words (about half real by Claude's reading: "meristematic", "chemosynthetic", "depolarisation", "diplontic",
+  "Solanaceae", "photoperiodic"; the rest ordinary words). Tests: the registers' 67 → 87; the passed-output suites
+  634 passed, 2 xfailed. No AI, ₹0.
+- **Not yet:** binomials in italics, the taxonomy backbone, IUPAC names and a gazetteer (R6's rest: they need part
+  5's data); the reader drops rotated text (5 captions on the 94 files, Chemistry 3's periodic tables among them);
+  a misprint finder for a new book needs an English word list (part 5); the remaining kinds (R13 truth from
+  computation, R14 film rules, R15 library gates, and "other") belong to the film and the libraries.
+- **Lesson kept:** a register is data plus a pattern the book's own words meet; a chapter is first checked against
+  itself, because the 2023 cuts left their marks in its own references and Summary.

@@ -6,6 +6,7 @@ and words that get confused (a vector called a parasite, a meteor said to reach 
 data and checks a text against them. It calls no AI; each entry says where the khakas found it.
 
 - ``SPELLINGS``: a wrong form as some books print it -> the right form.
+- ``MISPRINTS``: misprinted words of the books' text layer (part 4), found by code and read by Claude.
 - ``RENAMED``: an old name -> the current one, with the year it changed (dated facts, R4).
 - ``SYNONYMS``: groups of names for one thing; ``book_terms`` says which one the chapter uses, so the writer says the
   book's word first.
@@ -32,6 +33,52 @@ SPELLINGS = {
     r"\brakinyoma\b": ("Arakan Yoma", "kegy204"),
     r"\bgondawana\b": ("Gondwana", "kegy204"),
     r"\bapical\s+cambium\b": ("apical meristem (cambium is vascular or cork)", "kebo110"),
+    r"\bmonoadelphous\b": ("monadelphous", "kebo105"),
+    r"\berath?osthenese\b": ("Eratosthenes", "kegy201"),
+    r"\bbangarus\b": ("Bungarus (the krait)", "kebo104"),
+    r"\bchameleon\s*\(\s*tree\s+lizard\s*\)": ("Chamaeleo (the chameleon, a tree lizard)", "kebo104"),
+    r"\bnow\s+reaction\s+takes\s+place\s+in\s+either\b": ("No reaction takes place in either", "kech201"),
+    r"\biraver\b": ("Irrawaddy", "kegy204"),
+}
+
+# misprints of ordinary and technical words in the books' text layer (part 4, 11 December 2026): found by code in BIE's
+# reading of the 94 book files (a rare word one letter away, inside the word, from a word the books use often), each
+# read by Claude and found in poppler's text of the same page as well (kech202 has no text map, so its words are as BIE
+# reads its glyphs). The voice says a misprint as printed, so the right form is used in the script and on the screen.
+MISPRINTS = {
+    "elctrons": ("electrons", "kech104"), "thererfore": ("therefore", "kebo110"), "threfore": ("therefore", "kech203"),
+    "comounds": ("compounds", "kech202"), "accelaration": ("acceleration", "kech102"),
+    "concentartion": ("concentration", "kech106"), "postive": ("positive", "kech201"), "addision": ("addition", "keph2an"),
+    "atmsphere": ("atmosphere", "kegy208"), "conatins": ("contains", "kech102"), "reequired": ("required", "keph206"),
+    "reaquired": ("required", "kech101"), "photosyntesis": ("photosynthesis", "kebo111"),
+    "represeted": ("represented", "kech102"), "benezene": ("benzene", "kech105"),
+    "characterstics": ("characteristics", "kegy103"), "coloumn": ("column", "keph202"), "gography": ("geography", "kegy201"),
+    "atomspheric": ("atmospheric", "keph203"), "passess": ("possess", "kebo118"),
+    "characterstic": ("characteristic", "kebo111"), "characterestic": ("characteristic", "kebo116"),
+    "prontons": ("protons", "kech1an"), "classfied": ("classified", "kebo103"), "coresponding": ("corresponding", "keph203"),
+    "diretions": ("directions", "keph106"), "arragement": ("arrangement", "kebo117"), "arrangment": ("arrangement", "kech104"),
+    "electromagentic": ("electromagnetic", "kech102"), "bunding": ("bonding", "kegy106"), "dinstinct": ("distinct", "kegy2gl"),
+    "penisular": ("peninsular", "kegy102"), "peninuslar": ("peninsular", "kegy102"), "intertia": ("inertia", "keph106"),
+    "aplical": ("apical", "kebo113"), "interection": ("interaction", "kech101"), "nuetral": ("neutral", "kech102"),
+    "malting": ("melting", "kebo113"), "ethyene": ("ethylene", "kech203"), "dicotyledenous": ("dicotyledonous", "kebo113"),
+    "mesures": ("measures", "keph101"), "contituent": ("constituent", "kech105"), "mersitem": ("meristem", "kebo113"),
+    "hydridised": ("hybridised", "kech202"), "cordination": ("coordination", "kebo109"), "enthyne": ("ethyne", "kech2an"),
+    "emperical": ("empirical", "kech202"), "emmission": ("emission", "kech102"), "seperately": ("separately", "kebo107"),
+    "spliting": ("splitting", "keph106"), "disolved": ("dissolved", "keph202"),
+    "electonegative": ("electronegative", "kech201"), "ractivity": ("reactivity", "kech101"),
+    "reveresed": ("reversed", "keph203"), "freesing": ("freezing", "kech106"), "arbitary": ("arbitrary", "keph1a1"),
+    "placentaion": ("placentation", "kebo105"), "substitutents": ("substituents", "kech202"),
+    "measureable": ("measurable", "kech103"), "diaseases": ("diseases", "kebo102"), "neighouring": ("neighbouring", "keph107"),
+    "utlisation": ("utilisation", "kebo1ps"), "parenchyomatous": ("parenchymatous", "kebo106"),
+    "intereference": ("interference", "keph207"), "eletrophile": ("electrophile", "kech203"),
+    "elctrophile": ("electrophile", "kech203"), "dirunal": ("diurnal", "kegy208"), "tropsophere": ("troposphere", "kegy207"),
+    "spining": ("spinning", "keph202"), "ecounter": ("encounter", "keph104"), "dueteromycetes": ("deuteromycetes", "kebo102"),
+    "farenheit": ("Fahrenheit", "keph203"), "threashold": ("threshold", "kegy104"), "heterocylic": ("heterocyclic", "kech202"),
+    "hetrocyclic": ("heterocyclic", "kech202"), "polarlisation": ("polarisation", "kech202"),
+    "eelctromeric": ("electromeric", "kech202"), "electomeric": ("electromeric", "kech202"), "antartica": ("Antarctica", "kegy211"),
+    "varified": ("verified", "kegy209"), "toricelli": ("Torricelli", "keph202"), "cumulous": ("cumulus", "kegy210"),
+    "strenghs": ("strengths", "keph201"), "temperare": ("temperature", "keph203"), "unstreched": ("unstretched", "keph206"),
+    "crossection": ("cross-section", "keph202"), "oesophagous": ("oesophagus", "kebo107"),
 }
 
 # old name -> (current name, year it changed); the book's name stays in brackets where the exam uses it
@@ -99,6 +146,11 @@ def spellings(text: str) -> list[dict]:
             out.append({"kind": "spelling", "says": m.group(0), "start": m.start(),
                         "why": f"'{m.group(0)}' is '{right}' (a misprint the khakas found in {where}); write and say "
                                f"the right form"})
+    for wrong, (right, where) in MISPRINTS.items():
+        for m in re.finditer(_word(wrong), text, re.I):
+            out.append({"kind": "misprint", "says": m.group(0), "start": m.start(),
+                        "why": f"'{m.group(0)}' is '{right}' (a misprint in the book's text, {where}); write and say the "
+                               f"right form"})
     return out
 
 
