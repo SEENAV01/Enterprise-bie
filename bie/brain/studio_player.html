@@ -24,27 +24,30 @@
 .wsvg,.ssvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .labels{position:absolute;inset:0;pointer-events:none}
 .spot{position:absolute;inset:0;pointer-events:none;opacity:0}
-.pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.72rem,1.6cqw,2.4rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
+.pin{position:absolute;transform:translateY(-50%);background:rgba(8,26,33,.9);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:3px 9px;font-size:clamp(.75rem,calc(1.9cqw*var(--rk,1)),2.6rem);font-weight:600;white-space:nowrap;animation:inn .5s both}
 .pin.new{background:var(--gold);color:#17140a;border-color:var(--gold)}
 /* G2 (Navin, 29 November 2026): after its line a structure's name stays as small white letters right on the structure, in
    its short form, with no box, line or ring ("khali gola rakhne ka bhi koi fayda nahi") */
-.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.66rem,1.5cqw,2.2rem);
+.pin.old{background:transparent;border-color:transparent;color:#fff;padding:0 2px;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);
   text-shadow:0 0 3px rgba(5,14,18,.95),0 0 7px rgba(5,14,18,.85),0 0 12px rgba(5,14,18,.6);animation:none}
 .lead.oldl,.dot.oldd{opacity:0!important}
+/* a name in the colour of what it names (part 6, Navin, 11 December 2026: "jis colour ki cheej hai us colour mein ho") */
+.pin.thing{color:var(--thing)}.pin.new.thing{background:var(--thing);border-color:var(--thing);color:#0d1512}.pin.old.thing{color:var(--thing)}
+.mtag.meet{animation:meet 3.6s ease-out both}@keyframes meet{0%{opacity:0}12%,75%{opacity:1}100%{opacity:0}}
 /* a word card (Navin, 1 December 2026: words stuck on empty places stayed on the picture): no ring or line, near the
    top, gone with its line */
-.pin.word{background:rgba(10,22,26,.88);border:1px solid var(--gold);color:#ffe7ad;font-size:clamp(.74rem,1.6cqw,2.4rem);padding:4px 13px;border-radius:8px}
-.pin.math{font-size:clamp(.8rem,2.2cqw,3rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
+.pin.word{background:rgba(10,22,26,.88);border:1px solid var(--gold);color:#ffe7ad;font-size:clamp(.78rem,calc(1.9cqw*var(--rk,1)),2.6rem);padding:4px 13px;border-radius:8px}
+.pin.math{font-size:clamp(.8rem,calc(2.2cqw*var(--rk,1)),3rem);font-weight:700;background:rgba(8,26,33,.75);border-color:var(--gold);color:var(--gold)}
 .dot{fill:none;stroke:var(--gold);stroke-width:.35}.lead{stroke:rgba(255,248,225,.9);stroke-width:.18}
 .ar{fill:none;stroke:var(--gold);stroke-width:.7;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1.1s ease-out forwards}
-.flab{position:absolute;transform:translate(-50%,-130%);background:rgba(8,26,33,.9);border-radius:6px;padding:2px 8px;font-size:clamp(.6rem,1.5cqw,2rem);animation:inn .5s .8s both}
+.flab{position:absolute;transform:translate(-50%,-130%);background:rgba(8,26,33,.9);border-radius:6px;padding:2px 8px;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.2rem);animation:inn .5s .8s both}
 .fx{position:absolute;inset:0;pointer-events:none}
 /* F1 (Navin, 22 November 2026): a process is built step by step on one picture; the new step glows, earlier steps stay quiet */
 .ar.old{stroke:rgba(232,194,106,.5);stroke-width:.45;animation:none;stroke-dashoffset:0}.ah.old{opacity:.5}.flab.old{opacity:.55}
-.step{position:absolute;transform:translate(-50%,-50%);width:clamp(18px,2.6vw,30px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17140a;font-weight:800;font-size:clamp(.62rem,1.3vw,.95rem);box-shadow:0 0 0 3px rgba(232,185,72,.35),0 0 14px rgba(255,210,120,.7);animation:inn .5s both}
+.step{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3cqw,44px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17140a;font-weight:800;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);box-shadow:0 0 0 3px rgba(232,185,72,.35),0 0 14px rgba(255,210,120,.7);animation:inn .5s both}
 .step.old{background:rgba(8,26,33,.88);color:var(--gold);box-shadow:0 0 0 1px rgba(232,185,72,.7)}
 /* F3: amounts counted with beads (5 + 1 = 6, then 3 + 3) */
-.beads{position:absolute;transform:translate(-50%,-50%) scale(var(--fit,1));display:flex;align-items:center;gap:.6vw;padding:4px 10px;border-radius:999px;background:rgba(8,26,33,.82);color:#fff;font-weight:700;font-size:clamp(.8rem,2vw,1.35rem);white-space:nowrap;animation:inn .5s both}
+.beads{position:absolute;transform:translate(-50%,-50%) scale(var(--fit,1));display:flex;align-items:center;gap:.6vw;padding:4px 10px;border-radius:999px;background:rgba(8,26,33,.82);color:#fff;font-weight:700;font-size:clamp(.8rem,calc(2cqw*var(--rk,1)),2.4rem);white-space:nowrap;animation:inn .5s both}
 .beads .g{display:flex;align-items:center;gap:3px}.beads .g b{width:clamp(7px,1vw,12px);aspect-ratio:1;border-radius:50%;display:inline-block;box-shadow:inset -1px -2px 3px rgba(0,0,0,.35);animation:inn .35s both}.beads .g span{margin-left:4px;font-weight:600;opacity:.9}
 .beads .then{display:flex;align-items:center;gap:.6vw;animation:inn .5s 1.6s both}.beads.old{opacity:.6}
 .beads.wrap{white-space:normal;flex-wrap:wrap;justify-content:center;width:94%;border-radius:14px}.beads.wrap .then{flex-wrap:wrap;justify-content:center}
@@ -94,7 +97,7 @@
 /* Navin, 24 November 2026, on r3 of 11.6.3b: a living world (the cutaway redrawn in thin columns lifted by a slow wave),
    the question on the screen with a "?" at the part it asks about, and the path of places the camera has gone inside */
 .world canvas.alive{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.qcard{position:absolute;left:50%;top:3.5%;transform:translateX(-50%);max-width:84%;width:max-content;display:flex;gap:.6em;align-items:center;background:rgba(8,26,33,.92);color:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:.45em .9em;font-weight:650;font-size:clamp(.7rem,1.55vw,1.05rem);line-height:1.3;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:qin .5s both;pointer-events:none;transition:opacity .6s,transform .6s}
+.qcard{position:absolute;left:50%;top:3.5%;transform:translateX(-50%);max-width:84%;width:max-content;display:flex;gap:.6em;align-items:center;background:rgba(8,26,33,.92);color:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:.45em .9em;font-weight:650;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);line-height:1.3;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:qin .5s both;pointer-events:none;transition:opacity .6s,transform .6s}
 .qcard b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#17140a;display:grid;place-items:center;font-weight:800}
 .qcard.gone{animation:qout .55s both}
 /* H3: a question the learner thinks about first waits three seconds; a small clock runs out beside it */
@@ -105,20 +108,20 @@
 .qmark{position:absolute;transform:translate(-50%,-50%);width:clamp(22px,3.4vw,40px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(232,185,72,.95);color:#17140a;font-weight:900;font-size:clamp(.8rem,1.9vw,1.3rem);animation:qpulse 1.3s ease-out infinite,inn .4s both;pointer-events:none}
 @keyframes qpulse{0%{box-shadow:0 0 0 0 rgba(232,185,72,.75)}70%{box-shadow:0 0 0 14px rgba(232,185,72,0)}100%{box-shadow:0 0 0 0 rgba(232,185,72,0)}}
 /* the real time of a process shown slower or faster than it is (N8, 29 November 2026): a small corner mark */
-.when{position:absolute;right:1.6%;top:3%;padding:.3em .75em;border-radius:8px;background:rgba(8,26,33,.78);color:#ffe2a8;font-size:clamp(.56rem,1.3cqw,1.8rem);font-weight:600;opacity:0;transition:opacity .45s;pointer-events:none;max-width:40%}
+.when{position:absolute;right:1.6%;top:3%;padding:.3em .75em;border-radius:8px;background:rgba(8,26,33,.78);color:#ffe2a8;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),1.9rem);font-weight:600;opacity:0;transition:opacity .45s;pointer-events:none;max-width:40%}
 .when.on{opacity:1}
 /* N6: two things compared on one split picture; N5: the book's figure, drawn by BIE, in a panel (29 November 2026) */
 .world .split{position:absolute;left:50%;top:0;bottom:0;width:0;border-left:2px solid rgba(255,236,190,.85);box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
-#stage>.side{position:absolute;top:3%;z-index:6;transform:translateX(-50%);transition:opacity .3s;padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.55rem,1.05vw,.82rem);font-weight:700;white-space:nowrap;pointer-events:none}
-.tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,1.9cqw,2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
+#stage>.side{position:absolute;top:3%;z-index:6;transform:translateX(-50%);transition:opacity .3s;padding:.25em .8em;border-radius:999px;background:rgba(8,26,33,.8);color:#ffe2a8;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:700;white-space:nowrap;pointer-events:none}
+.tbl{position:absolute;left:50%;bottom:20%;transform:translateX(-50%);background:rgba(8,26,33,.9);border:1px solid rgba(255,236,190,.4);border-radius:10px;padding:.5em .8em;color:#eef3f1;font-size:clamp(.8rem,calc(1.9cqw*var(--rk,1)),2.8rem);display:grid;grid-template-columns:1fr 1fr;gap:.2em 1.2em;max-width:70%;animation:inn .5s both;pointer-events:none}
 .tbl b{color:#ffd27a}
 .blk{position:absolute;overflow:hidden;border-radius:1cqw;background:#10202c;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.45);animation:inn .5s both;pointer-events:none}
 .blk>div{position:absolute;left:0;top:0;transform-origin:0 0}
 /* E4: before a joining, where each input came from: a very short road with a travelling dot, else one line */
-.came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.52rem,1vw,.8rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
+.came{position:absolute;left:1.6%;top:3%;max-width:42%;padding:.45em .8em;border-radius:10px;background:rgba(8,26,33,.86);border:1px solid rgba(255,236,190,.35);color:#eef3f1;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);display:grid;gap:.4em;opacity:0;transition:opacity .45s;pointer-events:none}
 .came.on{opacity:1}
 /* N8 for history and economics: a thin band of the film's years, a mark on the year the line says */
-.years{position:absolute;left:34%;right:4%;bottom:4.5%;height:1.2em;color:#ffe2a8;font-size:clamp(.5rem,.9vw,.72rem);font-weight:600;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}
+.years{position:absolute;left:34%;right:4%;bottom:4.5%;height:1.2em;color:#ffe2a8;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:600;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.6)}
 .years::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,226,168,.6);box-shadow:0 1px 3px rgba(0,0,0,.6)}
 .years .a,.years .b{position:absolute;top:-1.15em;opacity:.8}.years .a{left:0}.years .b{right:0}
 .years i{position:absolute;top:50%;left:0;width:.7em;height:.7em;margin:-.3em 0 0 -.35em;border-radius:50%;background:#ffd27a;box-shadow:0 0 8px #ffd27a;opacity:0;transition:left 1.2s ease,opacity .4s}
@@ -134,12 +137,12 @@
 .fig.corner{top:auto;bottom:auto;right:auto;left:auto;width:21%;height:auto}.fig.corner .fs{aspect-ratio:16/10;flex:none}
 .fig.corner img{width:100%;height:100%;object-fit:cover;display:block}
 .fig.c-top-left{left:1.6%;top:6%}.fig.c-top-right{right:1.6%;top:6%}.fig.c-bottom-left{left:1.6%;bottom:16%}.fig.c-bottom-right{right:1.6%;bottom:16%}
-.pin.bubble{background:#fffdf6;color:#1d1a12;border:2px solid #1d1a12;border-radius:16px;font-size:clamp(.72rem,1.5cqw,2.3rem);padding:6px 14px;font-weight:700;white-space:normal;max-width:34%}
+.pin.bubble{background:#fffdf6;color:#1d1a12;border:2px solid #1d1a12;border-radius:16px;font-size:clamp(.78rem,calc(1.9cqw*var(--rk,1)),2.5rem);padding:6px 14px;font-weight:700;white-space:normal;max-width:34%}
 canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fig{position:absolute;right:1.6%;top:12%;bottom:14%;width:34%;background:#f7f4ec;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:inn .6s both;overflow:hidden}
-.fig .ft{font-size:clamp(.5rem,.95vw,.75rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
+.fig .ft{font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:700;color:#3a3a32;padding:.35em .7em;background:#ebe5d6}
 .fig .fs{flex:1;display:flex;align-items:center;justify-content:center}.fig svg{width:100%;height:100%}
-.path{position:absolute;left:1.6%;bottom:3%;display:flex;gap:.35em;align-items:center;padding:.3em .75em;border-radius:999px;background:rgba(8,26,33,.74);color:#cfdadc;font-size:clamp(.56rem,1.1vw,.82rem);font-weight:600;pointer-events:none;animation:inn .6s both}
+.path{position:absolute;left:1.6%;bottom:3%;display:flex;gap:.35em;align-items:center;padding:.3em .75em;border-radius:999px;background:rgba(8,26,33,.74);color:#cfdadc;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:600;pointer-events:none;animation:inn .6s both}
 .path.short>span,.path.short>i{display:none}.path i{font-style:normal;opacity:.6}.path b{color:var(--gold)}.path b.new{animation:pathnew 1.4s .3s both}
 @keyframes pathnew{from{opacity:0;transform:translateX(-8px)}}
 .mtag{transition:opacity .25s}
@@ -158,7 +161,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .film:fullscreen .top,.film:fullscreen .vnote{display:none}
 .film:fullscreen .stage{width:min(100vw,calc(100vh*16/9));border-radius:0}
 .film:fullscreen .band{position:absolute;left:0;right:0;bottom:0;margin:0;border:0;padding:3vh 4vw 2.2vh;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.55) 70%,transparent)}
-.film:fullscreen .key{display:none}.film:fullscreen .sub{min-height:0;margin:0;text-align:center;font-size:clamp(.9rem,2.6vh,1.35rem)}
+.film:fullscreen .key{display:none}.film:fullscreen .sub{min-height:0;margin:0;text-align:center;font-size:clamp(.9rem,3.4vh,2.2rem)}
 .film:fullscreen .ctl{position:absolute;top:1.2vh;left:1.2vw;right:1.2vw;margin:0;opacity:.55;transition:opacity .3s}
 .film:fullscreen .ctl:hover,.film:fullscreen .ctl:focus-within{opacity:1}
 /* while the film plays the controls go after a moment and a touch brings them back; the place tag moves to the top so
@@ -183,7 +186,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .bigw.gold{color:var(--gold)}.bigw.gone{opacity:0}
 @keyframes bwin{from{opacity:0;transform:translate(-50%,-50%) scale(calc(var(--k,1)*1.12));filter:blur(6px)}to{opacity:1;filter:none}}
 .board{position:absolute;right:1.6%;bottom:12%;display:grid;gap:.25em;background:rgba(8,24,30,.78);border:1px solid rgba(232,194,106,.55);border-radius:10px;
-  padding:.4em .7em;font-size:clamp(.55rem,1.15vw,.85rem);font-weight:650;color:#e9f1ee;z-index:5;pointer-events:none;animation:inn .5s both}
+  padding:.4em .7em;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:650;color:#e9f1ee;z-index:5;pointer-events:none;animation:inn .5s both}
 .board span{display:flex;gap:.45em;align-items:center;transition:color .5s,text-shadow .5s}.board span::before{content:'?';color:var(--gold);font-weight:900}
 .board span.lit{color:var(--gold);text-shadow:0 0 10px rgba(232,194,106,.9)}
 .sk{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:.42}
@@ -211,13 +214,12 @@ canvas.deep,canvas.clipc{position:absolute;inset:0;width:100%;height:100%;pointe
 /* every screen (9 December 2026): the two views of tall.html; the tall page shows the line's words itself */
 .view-whole .film.cinema .band,.view-close .film.cinema .band,.view-whole .board,.view-close .board{display:none}
 .view-whole .words{display:none}
-.view-whole .pin{font-size:clamp(.72rem,2.7cqw,3rem)}.view-whole .pin.old{font-size:clamp(.66rem,2.5cqw,2.8rem)}
-.view-whole .flab{font-size:clamp(.6rem,2.4cqw,2.6rem)}
-.view-close .pin{font-size:clamp(.72rem,2.3cqw,3rem)}.view-close .pin.old{font-size:clamp(.66rem,2.1cqw,2.8rem)}
-.view-close .flab{font-size:clamp(.6rem,2.1cqw,2.6rem)}
+/* tall.html's two views are 720 px wide in a 720 x 1280 recording: their words are as big on a phone as the 1280 x 720
+   MP4's (part 6; the views' own sizes of 9 December 2026 read 10.5 px there) */
+.view-whole .stage,.view-close .stage{--rk:1.78}
 .lookmark{fill:none;stroke:var(--gold);stroke-width:.45;stroke-dasharray:1.4 .8;opacity:.95;transition:opacity .4s}
 .film.cinema .band{position:absolute;left:0;right:0;bottom:3.5vh;text-align:center;pointer-events:none;z-index:9;background:none;border:0}
-.film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:2.6vh;line-height:1.35;color:#fff}
+.film.cinema .sub{display:inline-block;max-width:84%;background:rgba(0,0,0,.55);padding:.25em .8em;border-radius:8px;font-size:3.4vh;line-height:1.35;color:#fff}
 </style></head>
 <body><div class="film">
 <div class="top"><span class="mark" id="mark">BIE</span><span class="sc" id="sc"></span></div>
@@ -407,8 +409,8 @@ function molecule(name,parent){const spec=KIT.molecules[name],E=KIT.elements;con
       sv('polygon',{points:pts.join(' '),fill:'url(#e-'+q[1]+')',stroke:(E[q[1]]||['#fff'])[0],'stroke-width':.08},inner);low=Math.max(low,q[3]+q[4]);}
     else if(k==='g')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:(E[q[4]]||['#fff'])[0],opacity:.5,filter:'url(#halo)'},inner);
     else if(k==='o')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:'none',stroke:'#bfe6ff','stroke-width':.07,'stroke-dasharray':'.18 .12',opacity:.9},inner);
-    else if(k==='t')sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':.62,'font-weight':800,fill:'#1a1206'},inner).textContent=q[1];}
-  if(spec.tag){const fs=Math.max(1.2,10.5/unitPx()),w=spec.tag.length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
+    else if(k==='t')sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':q[5]||.62,'font-weight':800,fill:q[4]||'#1a1206'},inner).textContent=q[1];}
+  if(spec.tag){const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),w=spec.tag.length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
     sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:'rgba(255,255,255,.35)','stroke-width':.08},tg);
     sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#f6f0de'},tg).textContent=spec.tag;}
   return outer;}
@@ -423,6 +425,52 @@ function declutter(now){if(!wsvg||now-lastTag<120)return;lastTag=now;
   for(const o of tags){const r=o.t.getBoundingClientRect();if(!r.width)continue;
     const hit=taken.some(b=>r.left<b.right-1&&r.right>b.left+1&&r.top<b.bottom-1&&r.bottom>b.top+1);
     o.t.style.opacity=hit?0:1;if(!hit)taken.push(r);}}
+// ---- the screen's words (part 6, Navin, 11 December 2026: "screen par aane wale words thode proper readable size mein
+// ho; jis colour ki cheej hai us colour mein ho") -----------------------------------------------------------------------
+// every word is at least READ_PCT of the frame's width, 12 px when the MP4 plays on a phone held sideways (390 px tall),
+// and READ_PX on any screen: the CSS floors do it for the page's words, readable() for the words drawn on the picture
+const READ_PCT=1.75,READ_PX=12;
+function rk(){return parseFloat(getComputedStyle($('stage')).getPropertyValue('--rk'))||1;}
+function readFloor(){return Math.max(READ_PX,($('stage').getBoundingClientRect().width||1000)*READ_PCT*rk()/100);}
+let lastRead=0;
+function readable(now,force){if(!force&&now-lastRead<300)return;lastRead=now;const f=readFloor();
+  $('stage').querySelectorAll('text.skt').forEach(e=>{const m=e.getScreenCTM();if(!m)return;const k=Math.hypot(m.a,m.b);if(!(k>0))return;
+    let base=+e.dataset.fs;if(!base){base=parseFloat(getComputedStyle(e).fontSize);if(!(base>0))return;e.dataset.fs=base;}
+    const want=Math.max(base,f/k),had=parseFloat(e.style.fontSize)||base;if(Math.abs(want-had)>.02*base)e.style.fontSize=want.toFixed(3)+'px';});}
+// a name in the colour of what it names: a moving thing's own colour (the kit's glow or atom, the move's colour), a place's
+// from the picture under the name's point (most of the pixels round it one clear colour), made light enough to read on the
+// dark frame; grey, black and white things, words and formulas keep the plain colours
+function hslOf(r,g,b){const R=r/255,G=g/255,B=b/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),l=(mx+mn)/2,d=mx-mn;
+  if(d<1e-6)return[0,0,l];const s=d/(1-Math.abs(2*l-1));let h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;return[(h*60+360)%360,s,l];}
+function readHue(h,s){return 'hsl('+Math.round(h)+','+Math.round(Math.max(.55,Math.min(.9,s))*100)+'%,72%)';}
+function clearHue(r,g,b){const [h,s,l]=hslOf(r,g,b);return s>=.28&&l>=.14&&l<=.9?[h,s]:null;}
+function hexHue(hex){const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||''));if(!m)return null;const v=parseInt(m[1],16),c=clearHue(v>>16,(v>>8)&255,v&255);return c?readHue(c[0],c[1]):null;}
+function kitColour(what,colour){const s=KIT.molecules[what],E=KIT.elements||{};
+  if(s){if(s.colour)return hexHue(s.colour);const g=(s.parts||[]).find(q=>q[0]==='g');if(g&&E[g[4]])return hexHue(E[g[4]][1]);
+    const a=(s.parts||[]).filter(q=>q[0]==='a');return a.length===1&&E[a[0][1]]?hexHue(E[a[0][1]][1]):null;}
+  const c=COL[colour];return c?hexHue(c[1]):null;}
+let SAMPLE=null;
+function pictureColour(x,y){const im=$('world').querySelector(':scope>img:not(.stepimg)');if(!im)return null;if(!im.complete||!im.naturalWidth)return undefined;
+  if(!SAMPLE||SAMPLE.src!==im.src){SAMPLE={src:im.src,cx:null};try{const c=document.createElement('canvas');c.width=128;c.height=72;
+      const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0,128,72);cx.getImageData(0,0,1,1);SAMPLE.cx=cx;}catch(e){}}
+  if(!SAMPLE.cx)return null;const px=Math.max(3,Math.min(124,Math.round(x/100*127))),py=Math.max(3,Math.min(68,Math.round(y/100*71)));
+  const d=SAMPLE.cx.getImageData(px-3,py-3,7,7).data;let n=0,cs=0,sn=0,ss=0;
+  for(let i=0;i<d.length;i+=4){const c=clearHue(d[i],d[i+1],d[i+2]);if(!c)continue;n++;cs+=Math.cos(c[0]*Math.PI/180);sn+=Math.sin(c[0]*Math.PI/180);ss+=c[1];}
+  if(n<.55*49)return null;const R=Math.hypot(cs,sn)/n;if(R<.85)return null;return readHue((Math.atan2(sn,cs)*180/Math.PI+360)%360,ss/n);}
+function tint(l){if(l.colour!==undefined)return;if(l.math||l.word||l.box.classList.contains('bubble')){l.colour=null;return;}
+  const c=l.kc!==undefined?l.kc:pictureColour(l.x,l.y);if(c===undefined)return;l.colour=c;
+  if(c){l.box.classList.add('thing');l.box.style.setProperty('--thing',c);}}   // the ring stays gold: it stands on the thing itself
+// who a character is, before what it does (Navin, 11 December 2026, on Claude's demo: "yeh kaise pata chalega yeh chalta
+// phirta emoji ek electron hai"): its mark is written large on its body (the kit's e⁻, H⁺) and, the first time it comes
+// on a shot without a name of its own, its name rides under it for a moment
+let met=new Set();   // who has come on the shot as drawn (build starts it afresh)
+function meet(g,what){const s=KIT.molecules[what];if(!g||!s||!s.name||s.tag||met.has(what))return;met.add(what);
+  const c=g.querySelector('g[transform*="scale("]'),m=/scale\(([\d.]+)\)/.exec(c?c.getAttribute('transform'):''),k=m?+m[1]:MOL_SCALE;
+  let low=0;for(const q of s.parts||[])if(q[0]==='a')low=Math.max(low,q[3]+q[4]);   // under the body, not under its glow
+  const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),w=s.name.length*fs*.6+fs*.9,ty=low*k+fs*1.25,tg=sv('g',{class:'mtag meet'},g);
+  sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:kitColour(what)||'rgba(255,255,255,.35)','stroke-width':.12},tg);
+  sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:kitColour(what)||'#f6f0de'},tg).textContent=s.name;
+  const tk=token;setTimeout(()=>{if(tk===token&&tg.isConnected)tg.remove();},3600);}
 function pri(g,p){g.dataset.pri=p;return g;}
 function sprite(what,colour,parent){if(KIT.molecules[what])return molecule(what,parent);const outer=sv('g',{},parent);const g=sv('g',{transform:'scale('+SPRITE_SCALE+')'},outer);const fill='url(#g-'+(COL[colour]?colour:'gold')+')',c=COL[colour]||COL.gold;
   if(what==='pollen'){for(let i=0;i<10;i++){const a=i*Math.PI/5;sv('line',{x1:Math.cos(a)*.9,y1:Math.sin(a)*.9,x2:Math.cos(a)*1.35,y2:Math.sin(a)*1.35,stroke:c[1],'stroke-width':.18},g);}
@@ -451,9 +499,10 @@ function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until
   // kadam 10 (job k8): the thing shone before goes on from where it stands, and only one of it is on the picture
   if(m.from_kept)actors.forEach(a=>{if(a.kind==='move'&&a.keep&&a.what===m.what)a.keep=false;});
   // a word that rides goes along with the thing ("TRANSPORT uske saath chalein"), not stood where the trip ends
-  const rideL=m.ride&&m.label&&n===1?addLabel(m.label,m.points[0][0],m.points[0][1],'pin',born+300,{moving:true}):null;
+  const kc=kitColour(m.what,m.colour);const rideL=m.ride&&m.label&&n===1?addLabel(m.label,m.points[0][0],m.points[0][1],'pin',born+300,{moving:true,colour:kc}):null;
+  if(!m.label&&items.length)meet(items[0],m.what);
   actors.push({kind:'move',what:m.what,rideL,crowd:!!m.crowd,path,items,tails,ms:Math.max(800,m.ms||2400),loop:!!m.loop,until:m.hold&&!m.loop&&until?until:0,born,gap:(m.ms||2400)/n*.85,rot:m.what==='light'||m.what==='drop',mol:!!KIT.molecules[m.what],by,phase:0,keep:!!m.stay&&!m.loop});if(by)actors[actors.length-1].until=0;
-  if(!rideL&&m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||''});}}
+  if(!rideL&&m.label&&!tagSays(m.what,m.label)){const end=m.points[m.points.length-1];addLabel(m.label,end[0],end[1],'pin',born+600,{moving:moverName(m.what,m.label),short:m.ls||'',colour:kc});}}
 // E3 (Navin, 29 November 2026): "pakdo, le jao, chhodo", one move for a carrier, an enzyme, a bank or a charge: the part
 // grips the thing where its path starts, goes along with it, lets it go at the end and goes back to its place
 function carrierStep(ac,t,now){const P=ac.by;if(t<0)return;const u=Math.min(1,t/ac.ms),p0=ac.path.at(0),p=ac.path.at(ease(u)*.98+u*.02);
@@ -784,7 +833,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       c.setAttribute('r',(1.2+5.8*(1-ease(u))).toFixed(2));c.style.opacity=(Math.sin(Math.PI*u)*.95).toFixed(2);});
     else if(ac.kind==='bond'){const u=t/1400;if(u<0){ac.b.style.opacity=0;}else{const v=Math.min(1,u);
       ac.b.style.transform=`translate(-50%,-50%) scale(${(.2+1.1*ease(Math.min(1,u*2))).toFixed(2)})`;ac.b.style.opacity=(u<.5?1:Math.max(.25,1-(u-.5)*1.5)).toFixed(2);}}}
-  placeLabels();placeSides();declutter(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);requestAnimationFrame(tick);}
+  placeLabels();placeSides();declutter(now);readable(now);if(BLK)BLK.h.seek((now-BLK.t0)/1000);requestAnimationFrame(tick);}
 requestAnimationFrame(tick);
 
 // --- labels live in screen space so they stay readable at any zoom; their anchors follow the camera ------------------------
@@ -795,7 +844,7 @@ function addLabel(text,x,y,cls,showAt,o){o=o||{};const same=labels.find(l=>l.tex
   labels.filter(l=>l.text===text&&l.k!==labelRound).forEach(l=>{l.box.remove();l.dot.remove();l.lead.remove();});labels=labels.filter(l=>l.box.isConnected);
   const b=el('div',cls,text);b.style.opacity=0;$('labels').appendChild(b);
   const dot=sv('ellipse',{class:'dot',rx:1.6,ry:1.6},$('ssvg')),lead=sv('line',{class:'lead'},$('ssvg'));dot.style.opacity=lead.style.opacity=0;
-  labels.forEach(l=>l.box.classList.remove('new'));const made={box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),word:/word/.test(cls),k:labelRound,short:o.short||'',moving:!!o.moving};labels.push(made);
+  labels.forEach(l=>l.box.classList.remove('new'));const made={box:b,dot,lead,x,y,text,showAt:showAt||0,math:/math/.test(cls),word:/word/.test(cls),k:labelRound,short:o.short||'',moving:!!o.moving,kc:o.colour};labels.push(made);
   for(const l of labels.filter(l=>!l.math&&l.k<labelRound)){if(labels.length<=MAX_LABELS)break;dropLabel(l);}
   labels=labels.filter(l=>l.box.isConnected);return made;}
 // the picture names what the voice says now, as it says it; an earlier line's labels stay on the shot, quieter, so the
@@ -834,7 +883,7 @@ const y=sy*.5625;
     else{l.box.style.transform='';l.dot.setAttribute('cx',sx);l.dot.setAttribute('cy',y);l.lead.setAttribute('x1',sx);l.lead.setAttribute('y1',y);l.lead.setAttribute('x2',lx);l.lead.setAttribute('y2',ly);
       l.box.style.top=(ly/56.25*100)+'%';if(right){l.box.style.left=lx+'%';l.box.style.right='';}else{l.box.style.right=(100-lx)+'%';l.box.style.left='';}
       l.dot.style.opacity=l.lead.style.opacity=on?1:0;}
-    l.box.style.opacity=on?1:0;l.dy=0;}
+    if(on)tint(l);l.box.style.opacity=on?1:0;l.dy=0;}
   // keep label boxes apart: a later label that overlaps an earlier one moves down (its leader line follows). A wheel's
   // name sits fixed in its centre, so a pin that would cover it moves too (Photosynthesis q05, 21 November 2026: the
   // "6 H2O" pin sat on "Water-hisaab"); a few passes, so a label pushed onto another moves on past it.
@@ -855,8 +904,16 @@ const y=sy*.5625;
       const b=[...fixed.map(l=>l.box.getBoundingClientRect()),...[...$('stage').querySelectorAll('.step')].map(e=>e.getBoundingClientRect()),
                ...scene,...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
         .find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
-      if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
+      // an earlier name goes up off it first, unless that takes it off the frame's top (part 6: a phone's larger question
+      // card hid b6c's "Stroma" at the top of L8)
+      if(!b)break;const was=parseFloat(shown[i].box.style.top),up=-(a.bottom-b.top+4)/H*100,down=(b.bottom-a.top+4)/H*100;
+      const push=(shown[i].box.classList.contains('old')&&pass===0&&was+up-a.height/H*50>=1)?up:down;const top=was+push;
       shown[i].box.style.top=top+'%';shown[i].lead.setAttribute('y2',top*.5625);}}
+  // a name keeps above the MP4's subtitle (part 6: the phone's larger subtitle covered b6c's "proton gradient" on S8)
+  {const sb=$('sub'),st0=$('stage').getBoundingClientRect(),r=sb&&(sb.textContent||'').trim()?sb.getBoundingClientRect():null;
+   if(r&&r.width&&r.top<st0.bottom&&r.bottom>st0.top)for(const l of shown){if(l.word)continue;const a=l.box.getBoundingClientRect();
+     if(!(a.left<r.right+6&&a.right>r.left-6&&a.bottom>r.top-4&&a.top<r.bottom))continue;
+     const top=parseFloat(l.box.style.top)-(a.bottom-r.top+6)/H*100;l.box.style.top=top+'%';if(!l.box.classList.contains('old'))l.lead.setAttribute('y2',top*.5625);}}
   // a name a turning part would hide slides sideways off it, away from its middle (job b6b: pushed up and down, the
   // small "neeche ka paani = stroma" left the frame on S9)
   for(const l of shown){if(l.word)continue;const a=l.box.getBoundingClientRect();
@@ -1001,7 +1058,7 @@ function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;retu
   const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
 // a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
 function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
-function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside?'none':'';}follow=null;
+function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside?'none':'';}follow=null;met=new Set();
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});framedParts();
@@ -1010,11 +1067,15 @@ function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage')
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
 // the place name never runs under the subtitle (job k17: "Mitochondria (cutaway) › Mitochondria (cutaway) paas se" sat
 // under a long subtitle on L10-L12): it first shows only the place we are at, then stands above the subtitle
-function pathClear(){const p=$('stage').querySelector('.path'),s=$('sub');if(!p||!s)return;p.classList.remove('short');p.style.bottom='';
+function pathClear(){const p=$('stage').querySelector('.path'),s=$('sub');if(s)s.style.maxWidth='';if(!p||!s)return;p.classList.remove('short');p.style.bottom='';
   const hit=()=>{const a=p.getBoundingClientRect(),b=s.getBoundingClientRect();
     return b.width>0&&b.height>0&&a.right>b.left-6&&a.left<b.right+6&&a.bottom>b.top-4&&a.top<b.bottom+4;};
   if(!hit())return;p.classList.add('short');if(!hit())return;
-  const st=$('stage').getBoundingClientRect(),b=s.getBoundingClientRect();p.style.bottom=((st.bottom-b.top+6)/(st.height||1)*100).toFixed(2)+'%';}
+  // the phone's larger subtitle (part 6) narrows to leave the path its corner, before the path goes up onto the picture
+  // (b6c's L13: "pH ki patti" stood on the scale's 0)
+  const st=$('stage').getBoundingClientRect(),room=st.width-2*(p.getBoundingClientRect().right-st.left+10);
+  if(room>=st.width*.56){s.style.maxWidth=room.toFixed(0)+'px';if(!hit())return;s.style.maxWidth='';}
+  const b=s.getBoundingClientRect();p.style.bottom=((st.bottom-b.top+6)/(st.height||1)*100).toFixed(2)+'%';}
 function setPath(s,deeper){const o=$('stage').querySelector('.path');if(o)o.remove();if(!s.path||!s.path.length)return;const b=el('div','path');
   const p=s.path.length>4?['\u2026',...s.path.slice(-3)]:s.path;   // the last three places, after a long way in
   p.forEach((x,i)=>{if(i)b.appendChild(el('i','','\u203a'));const e=el(i===p.length-1?'b':'span','',x);if(deeper&&i===p.length-1)e.classList.add('new');b.appendChild(e);});$('stage').appendChild(b);pathClear();}
@@ -1169,8 +1230,9 @@ const FLOOR=3.4,NO_FLOOR=new Set(['light','water','drop','spark','pollen','cell'
 function bodyW(what){const s=KIT.molecules[what];if(!s)return SPRITE_SCALE;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   for(const q of s.parts){if(q[0]==='a'||q[0]==='r'){x0=Math.min(x0,q[2]-q[4]);x1=Math.max(x1,q[2]+q[4]);y0=Math.min(y0,q[3]-q[4]);y1=Math.max(y1,q[3]+q[4]);}}
   return x1>x0?Math.max(x1-x0,y1-y0)*MOL_SCALE:SPRITE_SCALE;}
+// and at least 20 px across on any screen, so its mark reads on a small one (part 6)
 function floored(g,what,k){const base=k>0?Math.min(2.5,k):1;if(NO_FLOOR.has(what))return sized(g,k);
-  const w=bodyW(what)*base;return w>=FLOOR?sized(g,k):sized(g,base*FLOOR/w,4);}
+  const fl=Math.max(FLOOR*rk(),2000/($('stage').getBoundingClientRect().width||1000)),w=bodyW(what)*base;return w>=fl?sized(g,k):sized(g,base*fl/w,4);}
 function later(at,f){const my=token,ms=Math.max(0,(at||0)*1000);setTimeout(()=>{if(my===token)f(performance.now());},reduced?0:ms);}
 function wordsBox(){let b=$('stage').querySelector('.words');if(!b){b=el('div','words');$('stage').appendChild(b);}return b;}
 function wordEl(text){return [...wordsBox().children].find(e=>e.dataset.t===text&&!e.classList.contains('gone'));}

@@ -1,6 +1,6 @@
 {
  "schema": "bie.molecule-kit/1",
- "about": "Ball-and-stick molecule actors for BIE films (Navin, 20 November 2026: reactions must be seen happening, not written in a box). Colours follow the usual model-kit (CPK) colours: carbon grey, oxygen red, hydrogen white, nitrogen blue, phosphorus orange; S is the ribose sugar ring. Parts: b bond, a atom, r ring, g glow, t sign. Units: one unit is about one atom across; the player scales them for a phone screen. New molecules are added here as films need them (seekh to BIE). Real structures: every molecule with a smiles is drawn from it by bie/brain/molecule_real.py (RDKit 3D, its longest spread across, back to front; rule E2, Navin, 28 November 2026); the proton and the electron are particles.",
+ "about": "Ball-and-stick molecule actors for BIE films (Navin, 20 November 2026: reactions must be seen happening, not written in a box). Colours follow the usual model-kit (CPK) colours: carbon grey, oxygen red, hydrogen white, nitrogen blue, phosphorus orange; S is the ribose sugar ring. Parts: b bond, a atom, r ring, g glow, t sign. Units: one unit is about one atom across; the player scales them for a phone screen. New molecules are added here as films need them (seekh to BIE). Real structures: every molecule with a smiles is drawn from it by bie/brain/molecule_real.py (RDKit 3D, its longest spread across, back to front; rule E2, Navin, 28 November 2026); the proton and the electron are particles. Part 6 (Navin, 11 December 2026: \"yeh kaise pata chalega yeh chalta phirta emoji ek electron hai\"): a particle carries its scientific mark on its body (t: sign, x, y, colour, size) and a name the player shows under it the first time it comes on a shot unnamed.",
  "elements": {
   "C": [
    "#a7b0b8",
@@ -54,9 +54,11 @@
     ],
     [
      "t",
-     "+",
+     "H⁺",
      0,
-     0
+     0,
+     "#1a1206",
+     0.56
     ]
    ],
    "born": {
@@ -65,7 +67,8 @@
      "e-"
     ],
     "why": "a hydrogen atom whose electron goes: the proton alone is left (Navin, 9 December 2026, on Claude's demo v2: \"jab proton aur h plus same hai btana tha to hydrogen ka molecule electron ko chhodke h plus bante bhi to dikhana tha\")"
-   }
+   },
+   "name": "proton"
   },
   "e-": {
    "tag": "",
@@ -83,15 +86,18 @@
      "N",
      0,
      0,
-     0.3
+     0.4
     ],
     [
      "t",
-     "−",
+     "e⁻",
      0,
-     0
+     -0.02,
+     "#ffffff",
+     0.52
     ]
-   ]
+   ],
+   "name": "electron"
   },
   "H2O": {
    "tag": "H₂O",

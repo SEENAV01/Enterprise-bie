@@ -852,7 +852,7 @@ class TheFlowPausesAndAreasLight(unittest.TestCase):
         self.assertIn("const host=it.screen?$('ssvg'):wsvg", page)
         self.assertIn("lb=(w.text&&isNaN(+w.text))?w.text+' ':''", page)
         self.assertIn("if(lb)e.dataset.t=w.text;", page)                 # "gone" finds a labelled counter by its label
-        self.assertIn("font-size:clamp(.8rem,2vw,1.35rem)", page)                 # the counter
+        self.assertIn("font-size:clamp(.8rem,calc(2cqw*var(--rk,1)),2.4rem)", page)   # the counter, read on a phone (part 6)
         self.assertIn(".tbl{position:absolute;left:50%;bottom:20%", page)  # the table above the subtitles
 
     def test_the_player_takes_a_shone_thing_along_and_lets_a_word_ride(self):
