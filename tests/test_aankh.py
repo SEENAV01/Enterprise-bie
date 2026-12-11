@@ -9,6 +9,9 @@ import math
 import unittest
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 from bie.brain import aankh, chhaya_film, imtihaan
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -417,3 +420,103 @@ class TheOutlineIsClean(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+B2_FLOW = [[28, 70], [37, 70], [45, 70], [54, 63], [61, 66], [66, 75]]     # job b2's dam map: the water's road
+
+
+def dam_world(**more) -> dict:
+    return dict({"picture": "baandh", "type": "cutaway", "parts": [], "flow": {"what": "water", "points": B2_FLOW},
+                 "at": {"turbine": [54, 63], "Baandh ki deewaar": [41, 52], "pump": [82, 61]}}, **more)
+
+
+class TheEyesFindWheels(unittest.TestCase):
+    """Aankh 3 (Navin on job b2, 10 December 2026: "turbine nhi ghumta"; on job b3, 11 December: "Maine original mein bas
+    teen changes karne ko bola tha"): a face-on wheel the flow runs past is found by code (a hub and a rim around one
+    centre) and cut as a disc, so a film keeps its own map and still turns its wheel. The fixtures are job b2's and job
+    b3's dam pictures at 800 x 450."""
+
+    def setUp(self):
+        self.b2 = aankh.load(FIX / "aankh" / "baandh-b2.jpg")
+        self.b3 = aankh.load(FIX / "aankh" / "baandh-b3.jpg")
+
+    def test_the_turbine_of_job_b2_from_the_maps_point_off_its_hub(self):
+        got = aankh.wheel(self.b2, [54, 63])
+        self.assertIsNotNone(got)
+        # the hub's centre (the eyes' area for "turbine" was the hub: box 52.8-56.1 x 62.5-68.3)
+        self.assertLess(math.hypot(got["centre"][0] - 54.45, got["centre"][1] - 65.4), 0.6, got)
+        self.assertTrue(35 <= got["r"] <= 40, got)          # the blades' ring, inside the blue casing
+        self.assertTrue(12 <= got["hub"] <= 16, got)
+        w, h = 800, 450                                     # its box is a square in pixels: the disc is round
+        self.assertAlmostEqual((got["box"][2] - got["box"][0]) * w, (got["box"][3] - got["box"][1]) * h, delta=60)
+
+    def test_the_turbine_of_job_b3_turns_its_blades_not_its_casing(self):
+        got = aankh.wheel(self.b3, [49, 68.5])
+        self.assertIsNotNone(got)
+        self.assertTrue(any(r > got["r"] + 2 for r, _ in got["rings"]), got)   # the casing's ring was seen ...
+        self.assertTrue(37 <= got["r"] <= 41, got)                            # ... and the rim is the blades'
+
+    def test_nothing_else_on_the_dam_is_a_wheel(self):
+        # the wall, the pump, the upper water, the gate, the power line, the meter
+        for at in ([41, 52], [82, 61], [16, 62], [37, 69], [69, 36], [87, 51]):
+            self.assertIsNone(aankh.wheel(self.b2, at), at)
+
+    def test_a_ring_alone_or_plain_ground_is_no_wheel_and_a_drawn_wheel_is_one(self):
+        from PIL import ImageDraw
+        plain = np.full((450, 800, 3), 128, np.uint8)
+        self.assertIsNone(aankh.wheel(plain, [50, 50]))
+        ring = Image.new("RGB", (800, 450), (200, 200, 200))
+        ImageDraw.Draw(ring).ellipse((360, 185, 440, 265), outline=(30, 30, 30), width=4)
+        self.assertIsNone(aankh.wheel(np.asarray(ring), [50, 50]))           # one ring: a pipe's end, a bolt, a coin
+        drawn = Image.new("RGB", (800, 450), (200, 200, 200))
+        d = ImageDraw.Draw(drawn)
+        d.ellipse((350, 175, 450, 275), fill=(90, 90, 100), outline=(20, 20, 20), width=4)       # the rim, r = 50
+        for k in range(12):
+            a = k * math.pi / 6
+            d.line((400 + 18 * math.cos(a), 225 + 18 * math.sin(a), 400 + 46 * math.cos(a), 225 + 46 * math.sin(a)),
+                   fill=(230, 230, 230), width=5)
+        d.ellipse((382, 207, 418, 243), fill=(160, 160, 170), outline=(20, 20, 20), width=4)     # the hub, r = 18
+        got = aankh.wheel(np.asarray(drawn), [52, 47])
+        self.assertIsNotNone(got)
+        self.assertLess(math.hypot(got["centre"][0] - 50, got["centre"][1] - 50), 0.5, got)
+        self.assertTrue(46 <= got["r"] <= 53, got)
+
+    def test_the_wheels_of_a_world_are_those_its_flow_runs_past(self):
+        added, missed = aankh.wheels(dam_world(), self.b2)
+        self.assertEqual(missed, [])
+        self.assertEqual([p["id"] for p in added], ["turbine"])
+        part = added[0]
+        self.assertTrue(part["disc"])
+        self.assertEqual((part["name"], part["seen"], part["by"]), ("turbine", "front", "aankh"))
+        x0, y0, x1, y1 = part["box"]
+        self.assertTrue(x0 < part["inside"][0][0] < x1 and y0 < part["inside"][0][1] < y1)
+        for q in part["inside"]:
+            self.assertTrue(x0 <= q[0] <= x1 and y0 <= q[1] <= y1, q)
+        for q in part["outside"]:                           # just past the rim, off the disc
+            self.assertFalse(x0 + 1 < q[0] < x1 - 1 and y0 + 1 < q[1] < y1 - 1 and
+                             math.hypot((q[0] - (x0 + x1) / 2) / (x1 - x0), (q[1] - (y0 + y1) / 2) / (y1 - y0)) < 0.5, q)
+        self.assertEqual(aankh.wheels(dam_world(flow={}), self.b2), ([], []))          # no flow: nothing turns it
+        far = dam_world(flow={"what": "water", "points": [[10, 20], [20, 20]]})
+        self.assertEqual(aankh.wheels(far, self.b2), ([], []))                          # the flow runs elsewhere
+        cut = dam_world(parts=[{"id": "turbine", "name": "turbine", "box": [50, 57, 59, 74]}])
+        self.assertEqual(aankh.wheels(cut, self.b2), ([], []))                          # the map cut it already
+        self.assertEqual(aankh.wheels(dam_world(), self.b2[:, :, :] * 0 + 128), ([], ["turbine"]))   # looked, not found
+
+    def test_a_run_laid_by_the_eyes_gets_its_wheel_part_once(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp) / "work"
+            (work / "pictures").mkdir(parents=True)
+            Image.open(FIX / "aankh" / "baandh-b2.jpg").convert("RGB").save(work / "pictures" / "baandh.png")
+            ai = {"schema": "bie.world-map/1", "worlds": {"Baandh": dam_world()}}
+            (work / "maps.json").write_text(json.dumps(ai), encoding="utf-8")
+            shelf = Path(tmp) / "shelf"
+            shelf.mkdir()
+            report = aankh.lay(work, shelf)
+            self.assertEqual([(w["world"], w["part"]) for w in report["wheels"]], [("Baandh", "turbine")])
+            laid = json.loads((work / "maps.json").read_text(encoding="utf-8"))
+            self.assertEqual([p["id"] for p in laid["worlds"]["Baandh"]["parts"]], ["turbine"])
+            self.assertEqual(json.loads((work / "maps-ai.json").read_text(encoding="utf-8")), ai)   # the AI's map as it was
+            aankh.lay(work, shelf)                                                   # laid again (a resumed run)
+            again = json.loads((work / "maps.json").read_text(encoding="utf-8"))
+            self.assertEqual([p["id"] for p in again["worlds"]["Baandh"]["parts"]], ["turbine"])

@@ -23,6 +23,7 @@ The maps are the one thing still read off a picture (today by a person or an AI 
 """
 from __future__ import annotations
 
+import copy
 import math
 import re
 
@@ -4847,6 +4848,34 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
 
 
 FIXABLE = ("badlaav", "raasta", "dekhna", "cheezein", "shabd")
+
+
+def keep_shots(passed: dict, film: dict, again) -> tuple:
+    """A passed film continued (Navin, 11 December 2026, on job b3: "Maine original mein bas teen changes karne ko bola
+    tha ... Original was ok in all other aspects"): the form written now keeps every shot of the film he passed, as it
+    was, except the shots his notes name (``again``, shot ids), which take today's form. A shot whose spoken lines are
+    not the passed film's is formed again too (its lines changed), and said. Returns (film, {"kept": [...],
+    "formed_again": [...], "changed_lines": [...]})."""
+    again = {str(x).strip() for x in again or [] if str(x).strip()}
+    old = {str(s.get("id")): s for s in passed.get("shots") or []}
+    unknown = sorted(again - {str(s.get("id")) for s in film.get("shots") or []})
+    if unknown:
+        raise ValueError(f"form_again: no such shots in this film: {', '.join(unknown)}")
+    out, said = copy.deepcopy(film), {"kept": [], "formed_again": [], "changed_lines": []}
+
+    def spoken(shot):
+        return [re.sub(r"\s+", " ", str(x.get("roman") or "")).strip() for x in shot.get("sentences") or []]
+    for k, shot in enumerate(out.get("shots") or []):
+        sid = str(shot.get("id"))
+        was = old.get(sid)
+        if sid in again:
+            said["formed_again"].append(sid)
+        elif was is None or spoken(was) != spoken(shot):
+            said["changed_lines"].append(sid)
+        else:
+            out["shots"][k] = copy.deepcopy(was)
+            said["kept"].append(sid)
+    return out, said
 
 
 def apply_fixes(chhaya: dict, fixes: dict) -> tuple:

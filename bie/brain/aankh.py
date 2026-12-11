@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 import numpy as np
@@ -396,6 +397,137 @@ def areas(rgb: np.ndarray, at: dict, cutter=None) -> dict:
     return out
 
 
+# ---- wheels (aankh 3) -------------------------------------------------------------------------------------------------
+# Navin on job b2 (10 December 2026): "turbine nhi ghumta". The dam's map named the turbine but cut nothing, and the
+# eyes' area for it was only the hub; a later run asked the AI's place step again for a part to cut, and with it came a
+# whole new film (job b3; Navin, 11 December: "Maine original mein bas teen changes karne ko bola tha"). A face-on wheel
+# is a round thing: its hub and its rim are rings around one centre, so code finds it from the pixels and the film's
+# own map keeps everything else.
+
+WHEEL = re.compile(r"(?i)\b(turbine|pahiya|chakki|wheel|pankha|rotor)\b")   # the words chhaya_film.Shadow.WHEEL turns
+WHEEL_ON_FLOW = 10.0             # percent: a named wheel this near the map's flow is one the flow turns (spin_wheels)
+WHEEL_WINDOW = 0.12              # the centre is looked for this far around the named point (share of the width)
+WHEEL_RING = 0.6                 # share of a ring's length that must be edge for the ring to count
+WHEEL_HUB = 2.0                  # a rim is at least this many times its hub's radius
+WHEEL_RIM = 1.2                  # rings this close to the outermost are one rim (blade tips inside a casing)
+WHEEL_ANGLES = 120
+
+
+def _ring_cover(gx: np.ndarray, gy: np.ndarray, cx: float, cy: float, radii: np.ndarray) -> np.ndarray:
+    """For each radius, the share of the ring around (cx, cy) that is a strong edge across the ring (a circle's edge
+    crosses every ray from its centre; a blade or a pipe's edge runs along some rays and crosses few)."""
+    h, w = gx.shape
+    a = np.linspace(0, 2 * np.pi, WHEEL_ANGLES, endpoint=False)
+    ca, sa = np.cos(a)[:, None], np.sin(a)[:, None]
+    xs, ys = cx + radii[None, :] * ca, cy + radii[None, :] * sa
+    inside = (xs >= 0) & (xs < w) & (ys >= 0) & (ys < h)
+    xi, yi = np.clip(xs.round().astype(int), 0, w - 1), np.clip(ys.round().astype(int), 0, h - 1)
+    across = np.abs(gx[yi, xi] * ca + gy[yi, xi] * sa)
+    across[~inside] = 0
+    across = np.maximum(across, np.maximum(np.roll(across, 1, axis=1), np.roll(across, -1, axis=1)))
+    strong = np.percentile(across[inside], 80) if inside.any() else 1.0
+    return ((across > strong) & inside).sum(0) / WHEEL_ANGLES
+
+
+def wheel(rgb: np.ndarray, at) -> dict | None:
+    """A face-on wheel around a named point (x, y in percent), or None: {"centre": [x, y] percent, "r": rim radius in
+    pixels, "hub": hub radius in pixels, "box": the rim's box in percent, "rings": [[radius, share], ...]}. The centre is
+    where the picture's edges point (each strong edge votes along its gradient, as Hough's circle centres), near the
+    point; the wheel is two rings around it, a hub and a rim at least twice as wide, each mostly edge; the rim is the
+    innermost of the outer rings (blade tips inside a casing: what turns is the blades)."""
+    p = _point(at)
+    if p is None:
+        return None
+    h, w = rgb.shape[:2]
+    g = rgb.astype(float).mean(axis=2) if rgb.ndim == 3 else rgb.astype(float)
+    gy, gx = np.gradient(g)
+    cx0, cy0 = p[0] / 100 * w, p[1] / 100 * h
+    rmin, rmax = max(6.0, 0.006 * w), 0.22 * h
+    win = WHEEL_WINDOW * w
+    x0, x1 = int(max(0, cx0 - win - rmax)), int(min(w, cx0 + win + rmax))
+    y0, y1 = int(max(0, cy0 - win - rmax)), int(min(h, cy0 + win + rmax))
+    if x1 - x0 < 8 or y1 - y0 < 8:
+        return None
+    sx, sy = gx[y0:y1, x0:x1], gy[y0:y1, x0:x1]
+    mag = np.hypot(sx, sy)
+    rows, cols = np.nonzero(mag > max(np.percentile(mag, 90), 1e-6))
+    ux, uy = sx[rows, cols] / mag[rows, cols], sy[rows, cols] / mag[rows, cols]
+    votes = np.zeros((y1 - y0, x1 - x0))
+    for r in np.arange(rmin, rmax, 2.0):
+        for sign in (1, -1):
+            vx, vy = (cols + sign * r * ux).round().astype(int), (rows + sign * r * uy).round().astype(int)
+            ok = (vx >= 0) & (vx < x1 - x0) & (vy >= 0) & (vy < y1 - y0)
+            np.add.at(votes, (vy[ok], vx[ok]), 1)
+    k5 = np.ones(5) / 5
+    votes = np.apply_along_axis(lambda v: np.convolve(v, k5, mode="same"), 0, votes)
+    votes = np.apply_along_axis(lambda v: np.convolve(v, k5, mode="same"), 1, votes)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    votes = np.where((np.abs(xx - cx0) <= win) & (np.abs(yy - cy0) <= win), votes, 0)
+    vy0, vx0 = divmod(int(np.argmax(votes)), votes.shape[1])
+    radii = np.arange(rmin, rmax, 1.0)
+    best = None
+    for dx in np.arange(-4.5, 4.6, 1.5):              # the vote's centre, set to the pixel where the rings are sharpest
+        for dy in np.arange(-4.5, 4.6, 1.5):
+            cx, cy = x0 + vx0 + dx, y0 + vy0 + dy
+            cover = _ring_cover(gx, gy, cx, cy, radii)
+            if best is None or cover.max() > best[0]:
+                best = (float(cover.max()), cx, cy, cover)
+    _, cx, cy, cover = best
+    rings = [i for i in range(1, len(cover) - 1)
+             if cover[i] >= WHEEL_RING and cover[i] >= cover[i - 1] and cover[i] >= cover[i + 1]]
+    if len(rings) < 2:
+        return None
+    outer = radii[rings[-1]]
+    rim = float(min(radii[i] for i in rings if radii[i] >= outer / WHEEL_RIM))
+    hubs = [float(radii[i]) for i in rings if radii[i] * WHEEL_HUB <= rim]
+    if not hubs or math.hypot(cx - cx0, cy - cy0) > rim:
+        return None                                    # no hub inside the rim, or the named point is not on this wheel
+    r = rim + 1.5                                      # the blade tips' last pixel
+    cx, cy = float(cx), float(cy)
+    return {"centre": [round(cx / w * 100, 2), round(cy / h * 100, 2)], "r": round(r, 1), "hub": round(max(hubs), 1),
+            "box": [round((cx - r) / w * 100, 2), round((cy - r) / h * 100, 2), round((cx + r) / w * 100, 2),
+                    round((cy + r) / h * 100, 2)],
+            "rings": [[round(float(radii[i]), 1), round(float(cover[i]), 2)] for i in rings]}
+
+
+def wheel_part(name: str, found: dict, size) -> dict:
+    """The map part for a wheel the eyes found: cut as a disc (``disc``: the cutter takes the box's inscribed circle,
+    not SAM's guess), with points on its hub and blades inside and just past its rim outside, for any cutter that
+    reads points."""
+    w, h = size
+    cx, cy = found["centre"][0] / 100 * w, found["centre"][1] / 100 * h
+    r = float(found["r"])
+
+    def pct(x, y):
+        return [round(min(max(x, 0), w - 1) / w * 100, 2), round(min(max(y, 0), h - 1) / h * 100, 2)]
+    turns = [k * math.pi / 2 + math.pi / 4 for k in range(4)]
+    return {"id": re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "wheel", "name": name, "seen": "front",
+            "looks": "the wheel the eyes found: its hub and rim, face-on", "box": found["box"], "disc": True,
+            "inside": [found["centre"]] + [pct(cx + 0.6 * r * math.cos(a), cy + 0.6 * r * math.sin(a)) for a in turns],
+            "outside": [pct(cx + 1.25 * r * math.cos(a), cy + 1.25 * r * math.sin(a)) for a in turns], "by": "aankh"}
+
+
+def wheels(world: dict, rgb: np.ndarray) -> tuple[list, list]:
+    """The parts a world's map lacks for the wheels its flow runs past (a named point that is a wheel, near the flow,
+    with no part of its name), found by the eyes; and what was looked for and not found."""
+    have = {re.sub(r"\s+", " ", str(p.get(k) or "").strip().lower()) for p in world.get("parts") or [] for k in ("id", "name")}
+    road = [q for q in ((world.get("flow") or {}).get("points") or []) if _point(q)]
+    added, missed = [], []
+    for name, v in (world.get("at") or {}).items():
+        p = _point(v)
+        key = re.sub(r"\s+", " ", str(name).strip().lower())
+        if not p or not WHEEL.search(str(name)) or key in have or \
+                not any(math.hypot(q[0] - p[0], q[1] - p[1]) <= WHEEL_ON_FLOW for q in road):
+            continue
+        have.add(key)
+        found = wheel(rgb, p)
+        if found:
+            added.append(wheel_part(str(name), found, (rgb.shape[1], rgb.shape[0])))
+        else:
+            missed.append(str(name))
+    return added, missed
+
+
 def look(path: str | Path) -> dict:
     """What the eyes read in a picture: faces (or None when they cannot look for faces), clear places for each size,
     and the busy map (for ``drawn``)."""
@@ -622,6 +754,16 @@ def lay(work: str | Path, folder: str | Path = SHELF) -> dict:
         used[pid] = dict(c, picture=pid)
     laid = apply_cards(dict(base, worlds=worlds), used)
     laid["cards"] = said
+    for name, w in (laid.get("worlds") or {}).items():   # aankh 3: the wheels the flow turns, found and cut by code
+        png = work / "pictures" / f"{w.get('picture')}.png"
+        if not png.exists() or not WHEEL.search(" ".join(map(str, w.get("at") or {}))):
+            continue
+        added, missed = wheels(w, load(png))
+        if added:
+            w["parts"] = list(w.get("parts") or []) + added
+            report.setdefault("wheels", []).extend({"world": name, "part": p["id"], "box": p["box"]} for p in added)
+        if missed:
+            report.setdefault("wheels_not_found", []).extend({"world": name, "name": m} for m in missed)
     (work / "maps.json").write_text(json.dumps(laid, ensure_ascii=False, indent=1), encoding="utf-8")
     report["faces_by_eyes"] = _detector() is not None
     report["sam"] = _SAM[0] is not None if _SAM else sam_cutter() is not None     # whether SAM cut any area this run

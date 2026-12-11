@@ -2107,3 +2107,22 @@ class TheBThreeLook(unittest.TestCase):
         arrow = self.text(30, "teer30")
         high = self.text(28, "patti28-a")
         self.assertGreaterEqual(arrow["points"][0][0] - high["points"][0][0], 4)
+
+
+class APassedFilmContinued(unittest.TestCase):
+    """Navin, 11 December 2026, on job b3: "Maine original mein bas teen changes karne ko bola tha ... Original was ok in
+    all other aspects": the shots of the film he passed stay as they were; only those his notes name take today's form."""
+
+    def test_only_the_named_shots_and_shots_whose_lines_changed_take_the_new_form(self):
+        def film(tag, lines=("Ek.", "Do.", "Teen.")):
+            return {"shots": [{"id": f"S{k + 1}", "visual": {"tag": tag}, "sentences": [{"roman": l}]}
+                              for k, l in enumerate(lines)]}
+        passed, now = film("passed"), film("today", ("Ek.", "Do.", "Teen  naya."))
+        out, said = chhaya_film.keep_shots(passed, now, ["S2"])
+        self.assertEqual([s["visual"]["tag"] for s in out["shots"]], ["passed", "today", "today"])
+        self.assertEqual(said, {"kept": ["S1"], "formed_again": ["S2"], "changed_lines": ["S3"]})
+        self.assertEqual(now["shots"][0]["visual"]["tag"], "today")                # the new form is not changed in place
+        out["shots"][0]["visual"]["tag"] = "x"
+        self.assertEqual(passed["shots"][0]["visual"]["tag"], "passed")            # nor is the passed one
+        with self.assertRaises(ValueError):
+            chhaya_film.keep_shots(passed, now, ["S9"])                            # a note naming no shot of this film

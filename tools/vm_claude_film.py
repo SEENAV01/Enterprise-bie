@@ -803,10 +803,11 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
     return target
 
 
-def code_form(work: Path, shadow: dict, question: dict) -> dict:
+def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = None, again=()) -> dict:
     """Padav 4: film.json written by BIE's code (``chhaya_film.write``) from the chhaya and the maker's maps, with the
     narrator's Devanagari from voices.json; placed.json from the maps' parts that act; the report keeps the gaps and
-    BIE's checks on the form."""
+    BIE's checks on the form. ``passed``: the form of a film Navin passed with notes, continued (``chhaya_film.keep_shots``:
+    its shots kept as they were, but those in ``again``)."""
     from bie.brain import chhaya_film
     import film_check
     maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {"worlds": {}}
@@ -842,6 +843,9 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
         said = prompts.get(picture) or prompts.get(re.sub(r"-\d+$", "", picture))
         if said:
             shot["visual"]["image_prompt"] = said
+    kept = None
+    if passed is not None:                           # a passed film continued: only the shots its notes name change
+        film, kept = chhaya_film.keep_shots(passed, film, again)
     (work / "film.json").write_text(json.dumps(film, ensure_ascii=False, indent=1), encoding="utf-8")
     placed = {}
     for shot in film["shots"]:
@@ -849,7 +853,7 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
         acting = {p["id"] for p in shot["visual"].get("parts") or []}
         for part in (world or {}).get("parts") or []:
             if part.get("id") in acting and part.get("box"):
-                where = {k: part[k] for k in ("inside", "outside", "box") if part.get(k)}
+                where = {k: part[k] for k in ("inside", "outside", "box", "disc") if part.get(k)}
                 placed.setdefault(shot["id"], {"parts": {}})["parts"][part["id"]] = where
     if placed:
         (work / "placed.json").write_text(json.dumps(placed, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -860,6 +864,8 @@ def code_form(work: Path, shadow: dict, question: dict) -> dict:
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
     if fixed:
         report["fixes"] = fixed
+    if kept is not None:
+        report["kept"] = kept
     # the chhaya's own exam (bie/brain/sawaal_banao.py, 9 December 2026): what each line's chhaya asks, checked on the
     # form against the eyes' areas, for every heading with no questions written by hand; sawaal.json is published
     try:
@@ -998,6 +1004,15 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 raise SystemExit(f"redo: steps among {', '.join(RESUMABLE)}")
             done = [x for x in done if x not in redo]   # job cx3b: the placement and the review again, the rest kept
             summary["resumed"] = {"from": args.resume_from, "done": list(done), **({"redo": redo} if redo else {})}
+        # Navin, 11 December 2026, on job b3 ("Maine original mein bas teen changes karne ko bola tha"): a film he passed
+        # with notes is continued, its taken-back form kept but for the shots the notes name (form_again)
+        again = [x.strip() for x in str(getattr(args, "form_again", "") or "").split(",") if x.strip()]
+        passed = None
+        if again:
+            if form != "code" or not getattr(args, "resume_from", "") or not (work / "film.json").exists():
+                raise SystemExit("form_again: only with form \"code\" and resume_from a film run that has its film.json")
+            passed = json.loads((work / "film.json").read_text(encoding="utf-8"))
+            summary["form_again"] = again
         # padav 5, kadam 3 (Navin's plan of 7 December: one run with the review step off): no review session, and a
         # review taken back from an earlier run is not used either; code's own form is built and published as it is
         no_review = bool(getattr(args, "no_review", False))
@@ -1132,9 +1147,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 summary["almaari"] = lay_cards(work, python, run)
         if form == "code" and "review" not in done:     # code writes the form from the chhaya and the maps
             with timed(summary, "code: form"):
-                written = code_form(work, shadow, question)
+                written = code_form(work, shadow, question, passed=passed, again=again)
             summary["form"].update(gaps=len(written["gaps"]), missing_voices=written["missing_voices"],
                                    checks=sum(len(v) for v in written["checks"].values()))
+            if written.get("kept"):                     # which shots of the passed film stayed, which were formed again
+                summary["form"]["kept"] = written["kept"]
             if written.get("sawaal"):                   # the chhaya's own exam: asked, passed and what failed
                 summary["sawaal"] = written["sawaal"]
 
