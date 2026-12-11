@@ -1,0 +1,497 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "f6ffa821d0ac18b2abdfd31abd86abcbed7c32bb",
+ "picture": "ph-patti",
+ "world": "pH ki patti",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean, softly lit picture of one long horizontal pH colour scale bar, seen exactly face-on and flat, on a plain soft light-grey background. The bar runs from x 10 to x 90 at y 66 to 76 and is made of 15 equal square tiles in one row with thin pale gaps between them, coloured from left to right: deep red, red, orange-red, orange, yellow-orange, yellow, yellow-green, green (the eighth tile, the exact middle, at x 50), green-teal, teal, sky blue, blue, deep blue, indigo, deep violet-blue. A matte printed-card look with a soft shadow under the bar. Above the bar the background is completely plain and empty from y 6 to y 62 (BIE draws its own dots, needles and numbers there); below the bar plain background. Where each place is, every one clearly apart and in view: the whole bar x 10 to 90, y 66 to 76; the first tile (most acidic) x 12.7 y 71; the sixth tile x 39.3 y 71; the eighth tile x 50 y 71; the ninth tile x 55.3 y 71; the last tile x 87.3 y 71; open space above the left tiles, toward the first tile, x 22 y 56; open space above the middle for dots x 50 y 36; open space above the sixth tile x 39 y 50, and above the ninth tile x 55 y 50 and x 55 y 58; the side with many dots x 18 y 44 and x 26 y 28; the side with few dots x 82 y 44 and x 74 y 28. No dots, no needles, no text, no letters, no numbers, no symbols, no tick marks, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      46.9,
+      33.3
+     ],
+     "box": [
+      29.7,
+      27.8,
+      64.1,
+      38.9
+     ],
+     "busy": 0.01
+    },
+    {
+     "at": [
+      32.8,
+      11.1
+     ],
+     "box": [
+      15.6,
+      5.6,
+      50.0,
+      16.7
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      79.7,
+      58.3
+     ],
+     "box": [
+      62.5,
+      52.8,
+      96.9,
+      63.9
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      35.9,
+      52.8
+     ],
+     "box": [
+      18.8,
+      47.2,
+      53.1,
+      58.3
+     ],
+     "busy": 0.013
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      23.4,
+      12.5
+     ],
+     "box": [
+      15.6,
+      8.3,
+      31.2,
+      16.7
+     ],
+     "busy": 0.005
+    },
+    {
+     "at": [
+      37.5,
+      31.9
+     ],
+     "box": [
+      29.7,
+      27.8,
+      45.3,
+      36.1
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      46.9,
+      59.7
+     ],
+     "box": [
+      39.1,
+      55.6,
+      54.7,
+      63.9
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      84.4,
+      51.4
+     ],
+     "box": [
+      76.6,
+      47.2,
+      92.2,
+      55.6
+     ],
+     "busy": 0.007
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      82.0,
+      45.8
+     ],
+     "box": [
+      78.1,
+      41.7,
+      85.9,
+      50.0
+     ],
+     "busy": 0.002
+    },
+    {
+     "at": [
+      49.2,
+      59.7
+     ],
+     "box": [
+      45.3,
+      55.6,
+      53.1,
+      63.9
+     ],
+     "busy": 0.003
+    },
+    {
+     "at": [
+      33.6,
+      31.9
+     ],
+     "box": [
+      29.7,
+      27.8,
+      37.5,
+      36.1
+     ],
+     "busy": 0.003
+    },
+    {
+     "at": [
+      30.5,
+      9.7
+     ],
+     "box": [
+      26.6,
+      5.6,
+      34.4,
+      13.9
+     ],
+     "busy": 0.004
+    }
+   ]
+  },
+  "at": {
+   "0 (bahut khatta)": [
+    9.1,
+    71
+   ],
+   "5": [
+    38.3,
+    71
+   ],
+   "7": [
+    50,
+    71
+   ],
+   "14": [
+    90.9,
+    71
+   ],
+   "pH ki patti": [
+    50,
+    75
+   ],
+   "baayein 0 ki taraf": [
+    20,
+    56
+   ],
+   "H⁺": [
+    50,
+    40
+   ],
+   "zyada wali taraf": [
+    16,
+    46
+   ],
+   "zyada": [
+    24,
+    30
+   ],
+   "kam wali taraf": [
+    84,
+    46
+   ],
+   "kam": [
+    76,
+    30
+   ],
+   "Lumen": [
+    36,
+    44
+   ],
+   "Stroma": [
+    60,
+    44
+   ],
+   "stroma ki sui 8 par": [
+    55.8,
+    60
+   ]
+  },
+  "parts": [
+   {
+    "id": "ph-patti",
+    "name": "pH ki patti",
+    "seen": "front",
+    "looks": "a long flat bar of 15 coloured square tiles, deep red at the left through yellow and green to violet at the right",
+    "box": [
+     5.5,
+     68,
+     94.5,
+     80.5
+    ],
+    "inside": [
+     [
+      9,
+      74
+     ],
+     [
+      30,
+      74
+     ],
+     [
+      50,
+      74
+     ],
+     [
+      70,
+      74
+     ],
+     [
+      91,
+      74
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      62
+     ],
+     [
+      50,
+      86
+     ],
+     [
+      3,
+      74
+     ],
+     [
+      97,
+      74
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "0 (bahut khatta)": {
+    "poly": [
+     [
+      11.6,
+      69.2
+     ],
+     [
+      11.7,
+      70.8
+     ],
+     [
+      11.7,
+      77.8
+     ],
+     [
+      11.6,
+      78.3
+     ],
+     [
+      6.4,
+      78.3
+     ],
+     [
+      6.4,
+      69.2
+     ]
+    ],
+    "box": [
+     6.4,
+     69.2,
+     11.7,
+     78.3
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "5": {
+    "poly": [
+     [
+      40.8,
+      69.2
+     ],
+     [
+      40.9,
+      69.4
+     ],
+     [
+      40.9,
+      78.1
+     ],
+     [
+      40.8,
+      78.3
+     ],
+     [
+      35.8,
+      78.3
+     ],
+     [
+      35.6,
+      73.9
+     ],
+     [
+      35.8,
+      69.2
+     ]
+    ],
+    "box": [
+     35.6,
+     69.2,
+     40.9,
+     78.3
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "7": {
+    "poly": [
+     [
+      52.5,
+      69.2
+     ],
+     [
+      52.5,
+      78.3
+     ],
+     [
+      52.3,
+      78.6
+     ],
+     [
+      48.9,
+      78.6
+     ],
+     [
+      47.3,
+      78.3
+     ],
+     [
+      47.3,
+      69.2
+     ]
+    ],
+    "box": [
+     47.3,
+     69.2,
+     52.5,
+     78.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "14": {
+    "poly": [
+     [
+      93.3,
+      69.2
+     ],
+     [
+      93.6,
+      69.7
+     ],
+     [
+      93.6,
+      75.6
+     ],
+     [
+      93.4,
+      78.3
+     ],
+     [
+      88.4,
+      78.3
+     ],
+     [
+      88.3,
+      78.1
+     ],
+     [
+      88.3,
+      69.4
+     ],
+     [
+      88.4,
+      69.2
+     ]
+    ],
+    "box": [
+     88.3,
+     69.2,
+     93.6,
+     78.3
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "pH ki patti": {
+    "poly": [
+     [
+      52.5,
+      69.2
+     ],
+     [
+      52.5,
+      78.3
+     ],
+     [
+      52.3,
+      78.6
+     ],
+     [
+      48.9,
+      78.6
+     ],
+     [
+      47.3,
+      78.3
+     ],
+     [
+      47.3,
+      69.2
+     ]
+    ],
+    "box": [
+     47.3,
+     69.2,
+     52.5,
+     78.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/ph-patti.jpg"
+}

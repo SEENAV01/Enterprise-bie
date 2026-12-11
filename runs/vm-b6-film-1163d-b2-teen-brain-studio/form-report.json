@@ -1,0 +1,22 @@
+{
+ "gaps": [],
+ "shots": 9,
+ "lines": 34,
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1: the image_prompt asks for a crowd of molecules or ions (\"...e lumen side, where H+ are many, x 27 y 73 and x 73...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S2: the image_prompt asks for a crowd of molecules or ions (\"...45 (the side where H+ are many), x 62 y 52, x 71 y...\"); the picture draws none, BIE moves a few over it: write that the space is left clear"
+  ]
+ },
+ "fixes": [
+  "line 2 badlaav: 'NADP⁺ electron lekar NADPH' -> 'NADP⁺ ne do electron liye; electron lena hi reduction hai'",
+  "line 33 raasta: 'lumen → membrane (stroma ki taraf)' -> 'lumen → Thylakoid membrane'"
+ ],
+ "sawaal": {
+  "asked": 20,
+  "passed": 20,
+  "failed": [],
+  "unchecked": 45
+ }
+}

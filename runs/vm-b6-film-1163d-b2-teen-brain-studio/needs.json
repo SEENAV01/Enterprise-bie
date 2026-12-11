@@ -1,0 +1,132 @@
+{
+ "FNR, stroma side": {
+  "names": [
+   "baingani enzyme",
+   "Electron",
+   "enzyme",
+   "e⁻",
+   "Fd",
+   "FNR",
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "lumen",
+   "NADP reductase = FNR",
+   "nadp+",
+   "NADPH",
+   "PS I",
+   "Stroma",
+   "Thylakoid membrane",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "electron PS I se Fd hokar FNR tak aate rehte",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Thylakoid (Figure 11.7)": {
+  "names": [
+   "FNR",
+   "High-Low patti",
+   "H⁺",
+   "H⁺ ki ginti",
+   "kam",
+   "kam wali taraf",
+   "lumen",
+   "lumen (andar)",
+   "lumen ka plus chinhon",
+   "membrane (stroma ki taraf)",
+   "NADPH",
+   "Paani",
+   "PQ",
+   "proton gradient",
+   "PS II ka paani",
+   "stroma",
+   "stroma (bahar, upar)",
+   "Thylakoid membrane",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Thylakoid membrane"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "roshni padti rahe to electron kadi par PS II se FNR tak halke chalte rehte",
+  "dive_from": "",
+  "turn_after": "Baandh"
+ },
+ "Baandh": {
+  "names": [
+   "Baandh ka paani",
+   "Baandh ki deewaar",
+   "bahar alag nali",
+   "bijli",
+   "daraar",
+   "deewaar",
+   "deewaar ka peeche upar ka paani",
+   "deewaar ke peeche upar ka paani",
+   "gate aur nali",
+   "meter ki bijli",
+   "neeche ka paani",
+   "pump",
+   "turbine"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jab gate khula ho, upar ka paani nali se turbine par neeche behta rehta",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "pH ki patti": {
+  "names": [
+   "0 (bahut khatta)",
+   "14",
+   "5",
+   "7",
+   "baayein 0 ki taraf",
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "Lumen",
+   "pH ki patti",
+   "Stroma",
+   "stroma ki sui 8 par",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "pH ki patti"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Nimbu": {
+  "names": [
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "Nimbu",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
