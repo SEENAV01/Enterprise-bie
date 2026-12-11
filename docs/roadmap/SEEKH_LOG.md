@@ -5229,7 +5229,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **What the text layer lacks:** a full-page OCR of 651 pages (tesseract, as an outside measure) found 4,597 words the
   text layer does not have: chemistry's tables printed as pictures (Table 2.6's electronic configurations, the Ksp and
   thermodynamic tables), physics' tables drawn as outlines (Table 8.1, Young's moduli; Table 9.1, densities; Table 11.1,
-  heat capacities), and the words on figures (the kidney's parts, "Shield Volcano" and "Cinder Cone"). The khakas' "pages
+  heat capacities), and the words on figures (the kidney's parts; the earth's layers on Geography 2's Figure 3.3,
+  "Lithosphere", "Mantle", "Core"). The khakas' "pages
   with no text" are read since 10 December (the hidden-glyph guards); what is left of them are full-page pictures.
 - **Changed in BIE (`books-pictures`):** each figure region of a page is read by OCR with the QA section's tesseract
   runner (`bie/qa/native_quality_v2/documents.py`, reused, not copied), and only the words no text-layer glyph covers
