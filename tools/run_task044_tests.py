@@ -33,7 +33,9 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_script_writer.py",      # the script writer's skill and self-check ("hubahu tumhare jaisi script")
        # the books' registers the writer's self-check runs (Raasta 2d ii; part 4, 11 December 2026: none ran in CI before)
        "tests/test_ank.py", "tests/test_hisaab.py", "tests/test_naam.py", "tests/test_taaza.py",
-       "tests/test_kitab_jaanch.py", "tests/test_tathya.py", "tests/test_mel.py")
+       "tests/test_kitab_jaanch.py", "tests/test_tathya.py", "tests/test_mel.py",
+       "tests/test_jeev.py",             # the scientific names, GBIF Backbone Taxonomy (part 5)
+       "tests/test_vm_tesseract.py")     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
 
 
 def main(argv=None):

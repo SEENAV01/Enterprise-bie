@@ -5360,3 +5360,43 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   passed-output suites 688 passed, 2 xfailed. No AI, ₹0.
 - **Not yet:** a sideways label's small raised or lowered marks stand on lines of their own (Physics 12's axis "J mol
   K" with "– –" and "1 1"); the periodic table's element cells are not a table yet.
+
+## 11 December 2026 (night): the books first, part 5 begins: scientific names, Navin's data decisions, the VM's own tesseract (PR `books-names`)
+
+- **What was missing:** the books print their organisms' names in italics, and nothing checked them: Biology 7 gives
+  *Rana tigrina* as the frog's only name (today *Hoplobatrachus tigerinus*), Biology 2 and 17 spell *Paramoecium*
+  (*Paramecium*), Biology 4 and 16 still say *Amphioxus* (*Branchiostoma*), and the film has no list of names to set in
+  italics. The data sources of part 5 waited on Navin's licence decisions, and the VM, which reads chapters for the
+  writer, had no tesseract for the page reader's OCR.
+- **Navin's card (11 December 2026):** VM OCR: "BIE khud laaye"; IUCN: "API nahi, source ke saath"; PB2002 and PREM:
+  "Haan, hawale ke saath"; winds: "NOAA lo". Recorded in `bie/toolbox/licence_policy.json` (version 2026-12-11.1):
+  PB2002 and PREM approved with their citations, the IUCN Red List and Copernicus ERA5 kept out, the GBIF Backbone
+  (CC BY 4.0) allowed with its credit by the policy as it stands.
+- **Changed in BIE (`books-names`):**
+  - `bie/brain/jeev.py` and `jeev_naam.json` (new): the names the books print in italics (BIE's survey of the biology
+    files' italic fonts, 1,707 italic words, each matched against the GBIF Backbone Taxonomy through GBIF's species
+    match API), 95 kept: exact matches at genus or species rank, with rank, status, kingdom to family and the books
+    that print them; English words that happen to be genera (Electron, Let, Indica) and the book's "Chameleon" (a plant
+    genus in GBIF; the book means the reptile *Chamaeleo*, a misprint already in `naam`) left out. `check(text)`: a
+    synonym (the current name is said beside the book's, which the exam keeps, S-14) and a binomial in the wrong case;
+    `names_in(text)`: where a text names a living thing, for the screen to set in italics (a genus the books also use
+    as a common noun, *Hippocampus*, is left out where it opens a sentence). Joined to the writer: `kitab_jaanch.by_code`
+    and the self-check's `names` and `book_names`;
+  - `tools/vm_tesseract.py` (new) and `tools/codex_vm.py`: the VM job runner gives each job a tesseract as
+    `BIE_TESSERACT`: the system's if there is one, else Ubuntu's own packages fetched with `apt-get download` (checked
+    against the archive's signed lists, as an install would be), unpacked with `dpkg-deb -x` into
+    `BIE_HOME/tools/tesseract` and run through a small wrapper; no root, nothing installed system-wide, made once. It
+    unpacks only on the VM itself (`BIE_HOME` = `/var/lib/bie`), never in a test or a CI runner; a machine where it
+    fails runs its jobs without OCR, as before, and the job's result says why;
+  - CI: `test_jeev` and `test_vm_tesseract` join the Task 044 lane.
+- **Measured:** of the 121 khaka faults whose words BIE's reading holds, 70 → 71 found by code (Biology 7's *Rana
+  tigrina*, now by the name register itself); on the 94 files the register finds 10: the three old names where each
+  is printed (*Paramoecium* 4, *Amphioxus* 2, *Rana tigrina* 2) and two binomials in the wrong case (Geography 14's
+  "homo sapiens"; Biology 1's exercise that asks which of "Mangifera Indica" and "Mangifera indica" is right). Tests:
+  the Task 044 lane 1,024 passed. No AI; GBIF's API is free;
+  ₹0. The VM's tesseract is IMPLEMENTED; it is INTEGRATED once a VM job's result shows `ocr: unpacked now`.
+- **Not yet:** most of the books' organisms are printed as genus names only, so species-level checks are few; "X
+  belongs to Y" claims against the classification; a gazetteer for place names; PB2002, PREM and the NOAA winds
+  fetched for the films that need them.
+- **Lesson kept:** a name is checked against the world's list, not against our memory; an English word that is
+  also a genus stays out unless the book means the organism.

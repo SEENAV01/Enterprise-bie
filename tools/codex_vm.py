@@ -459,8 +459,21 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
     out = home() / "runs" / job["id"]
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
+    env = dict(os.environ)
+    try:                                 # the page reader's OCR (Navin, 11 December 2026: "BIE khud laaye"), no root
+        if str(Path(__file__).resolve().parent) not in sys.path:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import vm_tesseract
+        on_vm = home().resolve() == Path("/var/lib/bie") or os.environ.get("BIE_OCR_UNPACK") == "1"
+        ocr = vm_tesseract.ensure(home(), unpack=on_vm)
+    except Exception as exc:             # a machine without apt still runs its jobs, without OCR
+        ocr = {"tesseract": "", "how": "failed", "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+    if ocr.get("tesseract"):
+        env["BIE_TESSERACT"] = ocr["tesseract"]
+    result["ocr"] = {k: ocr[k] for k in ("how", "version", "error") if ocr.get(k)}
     try:
-        done = subprocess.run(argv(job, out, python), cwd=ROOT, capture_output=True, text=True, timeout=RUN_TIMEOUT)
+        done = subprocess.run(argv(job, out, python), cwd=ROOT, capture_output=True, text=True, timeout=RUN_TIMEOUT,
+                              env=env)
         result["exit_code"] = done.returncode
         (out / "RUN_LOG.txt").write_text(done.stdout[-200000:], encoding="utf-8")     # annotations only; keys redacted
     except subprocess.TimeoutExpired:
