@@ -5252,3 +5252,33 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   tesseract yet: until it is installed there, BIE's real runs read pages as before.
 - **Lesson kept:** words read from a picture are kept apart from the text layer's (their own block numbers from 9001,
   the page's notes, never taught as figure words) and a number OCR could not read is marked, not guessed.
+
+## 11 December 2026 (night): the books first, part 3: drawn roots and fractions, charges beside a higher column, the balance check (PR `books-notation`)
+
+- **What was lost:** a root sign and a fraction's bar are drawn, not typed. Physics 5 read "the speed at the bottom is
+  2gh" for √(2gh), and "K = m v.v = mv²" with "1" and "2" on lines of their own for K = ½ m v·v = ½ mv²; Physics 7's
+  Newton's law came out as "F G" over "m₁m₂" over "r²". A small raised charge or exponent was judged against the whole
+  printed line, and a line that holds both columns stands at two heights: Chemistry 6's "ClO₄–" kept its dash, and
+  Physics 1's "4.700 × 102 cm" and "9.8 m s-2" kept their exponents on the line.
+- **Changed in BIE (`books-notation`):**
+  - a drawn root (a path rising to a flat stroke over glyphs) puts "√(" and ")" round the glyphs under it ("√3" for
+    one number); 110 on the 94 files, all in physics;
+  - a drawn fraction (a short rule with glyphs just above and below it, as wide as it and centred on it, beside a line
+    at its height) takes its two halves out of their own lines and stands in that line as "½" or "(a)/(b)": 647
+    ("K = ½ m v.v = ½ mv²", "(∆p)/(∆t)", "F G m₁m₂/r²", the unit factors "(1 in)/2.54cm"); a rule between a table's
+    rows is no fraction (nothing beside it at its height);
+  - a small digit or sign in a line is judged against the glyphs within 25 points of it, not the whole line:
+    "ClO₄⁻", "10²", "m s⁻²" (206 lines gained a raised charge or exponent; powers of ten written with a raised
+    exponent 769 → 807);
+  - every page's equations are checked by the ledger engine (`bie/brain/hisaab.py`, reused) and one that does not
+    balance as read is named in the page's notes, to be checked on the page image.
+- **Measured:** poppler's reading order agreeing 90.0 % → 90.2 % (95 pages better, 17 a little worse, the fractions'
+  halves now inside their line); the 28 layout checks still right; equations as read that do not balance 5 → 5 (the
+  same five: Chemistry 5's "CaCo₃" misprint, two of Chemistry 6's equations broken over two lines, two of Chemistry
+  7's exercises). Reading tests 47 → 51 (each new test fails on the old reader but one, which guards a table's rule);
+  the reader's, the passed-output and the ledger suites: 861 passed, 2 xfailed. No AI, ₹0.
+- **Not yet:** a root whose flat stroke starts after its first glyph ("20 √(² +10²)" for √(20² + 10²)); subscripts lost
+  from a fraction's halves (Bohr's 1/n₁² − 1/n₂² reads "1/n² − 1/n²"); charges the text layer never had (Chemistry
+  6's "Cl" for Cl⁻: the page image); the standard-state sign ⦵; equations printed as pictures (a mathematics reader).
+- **Lesson kept:** a sign the page draws is read from the drawing, and only where its shape and its place both fit
+  (a rule is a fraction only when its halves are as wide as it, centred on it, and a line stands beside it).

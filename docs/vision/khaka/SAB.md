@@ -30,14 +30,14 @@ Also from the reading, in `naye-vishay` (the project doc):
 
 | What is lost | Findings | BIE today |
 | --- | ---: | --- |
-| Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | part read (10 Dec: ⇌ drawn as two half-arrows, #379; the liquid's (l) and "-ol" printed as digits, 14 glyphs, #386; 11 Dec: nuclides in order, ³⁵₁₇Cl, 77 on the 94 files, #395); charges and ion formulas missing |
+| Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | part read (10 Dec: ⇌ drawn as two half-arrows, #379; the liquid's (l) and "-ol" printed as digits, 14 glyphs, #386; 11 Dec: nuclides in order, ³⁵₁₇Cl, 77 on the 94 files, #395; a small charge judged against the glyphs beside it, "ClO₄⁻", and every page's equations checked for balance, PR `books-notation`); charges the text layer never had missing |
 | Symbol-font Greek and broken font maps (µ→m, θ→q, a Bookman subset losing letters and the digit 4) | 36 | read (10 Dec: 19,014 hidden glyphs in 21 chapters, Physics 7 alone 17,980; numbered glyphs of fonts with no text map, 73,098, Chemistry 8 whole, #386) |
 | Two-column pages and reading order (worked problems scrambled, equation sides flipped) | 29 | read (11 Dec: the page in bands around a column divide found by a sweep; side columns, chapter titles, drop capitals; the 19 checked findings right, 12 before; PR `books-layout`); equation sides flipped: part 3 |
 | Figure labels and captions | 27 | read where printed on the picture (11 Dec: OCR of each figure region, words the text layer lacks kept as the figure's words; PR `books-pictures`); a map's place names missing |
 | Tables missing or scrambled | 25 | ruled tables read (11 Dec: cell by cell from their rules, records split, whole words to cells; the 9 checked tables right, 1 before; PR `books-layout`); tables printed as pictures: part 2; tables without rules: missing |
 | Equations printed as images | 17 | missing (11 Dec: tables printed as pictures read by OCR, PR `books-pictures`; equations need a mathematics reader: part 3) |
-| Minus signs, superscripts, subscripts, exponents | 17 | missing |
-| Degree signs read as zeros, √ and ½ lost | 14 | degrees read (10 Dec: 70 small raised o and 0 in Physics, Geography and Chemistry 1); √ and ½ missing |
+| Minus signs, superscripts, subscripts, exponents | 17 | read where printed small beside a column set higher (11 Dec: 206 lines, "4.700 × 10⁻³ km", "m s⁻²"; PR `books-notation`); subscripts in a fraction's halves missing |
+| Degree signs read as zeros, √ and ½ lost | 14 | degrees read (10 Dec: 70 small raised o and 0 in Physics, Geography and Chemistry 1); √ and ½ read from their drawing (11 Dec: 110 roots, 647 fractions, "K = ½ mv²", "√(2gh)"; PR `books-notation`) |
 | Whole pages with no text (OCR needed) | 8 | read (10 Dec: the outlined pages of Physics 7 and Chemistry 8 through the hidden-glyph guards, #386); full-page pictures' words through OCR (11 Dec, PR `books-pictures`) |
 | Formatting that carries meaning (italic binomials, bold, underlines) | 6 | missing |
 | Other (margin lines dropped, label runs, overprints, dingbats) | 73 | missing |

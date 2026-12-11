@@ -43,6 +43,8 @@ def make_pdf(pages, width=612, height=792):
             ops.append(f"{x0} {y0} m {x0} {y1} {x1} {y0} {x1} {y1} c S")
         for x0, y0, x1, y1 in page.get("rules", []):
             ops.append(f"{x0} {y0} m {x1} {y1} l S")
+        for points in page.get("paths", []):              # a stroke through several points (a drawn root sign)
+            ops.append(f"{points[0][0]} {points[0][1]} m " + " ".join(f"{x} {y} l" for x, y in points[1:]) + " S")
         stream = "\n".join(ops).encode("latin-1")
         content_ids.append(add(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream"))
         page_ids.append(add(None))
@@ -745,3 +747,38 @@ class WordsInPictures(unittest.TestCase):
                                                                                  enumerate(["Densities of some fluids at STP are", "shown in Table 9.1 below the text."])]
         read = self.page(text, self.fake([("Water", 130, 170), ("1.00", 260, 170), ("x", 290, 170), ("10°", 300, 170)]))
         self.assertIn("Water | 1.00 x 10^?", [p.text for p in read.pieces if p.kind == "table"])
+
+
+class DrawnSigns(unittest.TestCase):
+    """Part 3 of the books (Navin, 11 December 2026): a root sign and a fraction's bar are drawn, so the text layer has
+    the radicand and the two halves but no √ and no bar (Physics 5: "the speed at the bottom is 2gh" for √(2gh);
+    "K = m v.v = mv²" with "1" and "2" on lines of their own for K = ½ m v·v = ½ mv²)."""
+
+    def test_a_drawn_root_covers_its_radicand(self):
+        text = [(60, 600, 10, "the speed is"), (128, 600, 9, "2gh"), (150, 600, 10, "whatever the angle.")]
+        # the root: a short tick down, a long stroke up, then flat over "2gh" (PDF y counts up)
+        root = [(118, 597), (121, 594), (125, 609), (146, 609)]
+        page = blocks_of(make_pdf([{"text": text, "paths": [root]}]))[0]
+        self.assertEqual([b.text for b in page.blocks], ["the speed is √(2gh) whatever the angle."])
+        self.assertTrue(any("root signs" in note for note in page.reading))
+
+    def test_a_drawn_fraction_stands_in_its_line(self):
+        text = [(60, 600, 10, "K = m v.v ="), (126, 607, 10, "1"), (126, 593, 10, "2"), (136, 600, 10, "mv")]
+        page = blocks_of(make_pdf([{"text": text, "rules": [(125.5, 603.5, 132, 603.5)]}]))[0]
+        self.assertEqual([b.text for b in page.blocks], ["K = m v.v = ½ mv"])
+        self.assertEqual(len(page.absorbed), 2)                 # the "1" and "2" lines went into the equation's line
+
+    def test_a_rule_between_a_tables_rows_is_no_fraction(self):
+        text = [(126, 607, 10, "Mass"), (126, 593, 10, "Volume")]
+        page = blocks_of(make_pdf([{"text": text, "rules": [(124, 603.5, 160, 603.5)]}]))[0]
+        self.assertEqual([b.text for b in page.blocks], ["Mass", "Volume"])
+
+    def test_a_charge_beside_a_column_set_higher_is_raised(self):
+        # Chemistry 6, page 26: "conjugate base ions ClO₄⁻, Cl" printed on one line with the right column, which sits
+        # two points higher; the small raised "–" after ClO was judged against the whole line and stayed a dash.
+        dash = 60 + sum(HELVETICA.get(c, 556) for c in "base ions ClO") * 10 / 1000
+        comma = dash + HELVETICA["-"] * 6 / 1000
+        text = [(60, 600, 10, "base ions ClO"), (dash, 604, 6, "-"), (comma, 600, 10, ", Cl, within")]
+        text += [(300, 602, 10, "incorporated within the equilibrium constant")]
+        page = blocks_of(make_pdf([{"text": text}]))[0]
+        self.assertTrue(any("base ions ClO⁻, Cl, within" in b.text for b in page.blocks), [b.text for b in page.blocks])
