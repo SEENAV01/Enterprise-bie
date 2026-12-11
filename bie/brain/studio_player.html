@@ -849,8 +849,11 @@ const y=sy*.5625;
   const qcards=[...$('stage').querySelectorAll('.qcard')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
   const scene=[...$('world').querySelectorAll('svg text')].filter(e=>{const h=e.closest('[data-from]');return !(h&&h.style.opacity==='0');})
     .map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).concat(qcards);
+  // and off a part that turns (b6, the continued b2: "neeche ka paani = stroma" sat on the turning turbine's top)
+  const turning=[...$('stage').querySelectorAll('.part.p-spin .pb')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
   for(let i=0;i<shown.length;i++){for(let pass=0;pass<4;pass++){const a=shown[i].box.getBoundingClientRect();
       const b=[...fixed.map(l=>l.box.getBoundingClientRect()),...[...$('stage').querySelectorAll('.step')].map(e=>e.getBoundingClientRect()),
+               ...turning,
                ...scene,...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
         .find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
       if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;

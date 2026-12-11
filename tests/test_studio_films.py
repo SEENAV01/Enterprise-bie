@@ -3509,3 +3509,6 @@ class NamesKeepOffStrokes(unittest.TestCase):
         self.assertIn("const crossings=strokeSamples();", page)
         # read once in the stroke's own units, moved to the screen each frame
         self.assertIn("STROKE_PTS.set(p,pts)", page)
+        # and off a part that turns (b6: the dam's name on the turning turbine)
+        self.assertIn("querySelectorAll('.part.p-spin .pb')", page)
+        self.assertIn("...turning,", page)
