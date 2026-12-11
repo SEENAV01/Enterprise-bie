@@ -13,7 +13,7 @@ moving thing hidden under a word, a place's name sitting on a moving thing, a pa
 left (a copy left behind), and a line whose form moves something while the screen hardly changes.
 
 Out: OUT_DIR/frames/<line>-<second>.jpg (the film stage's frames, named as ``vm_claude_film.frames_of`` names them) and
-OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still, covering, hidden, places, copies; and the
+OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still, covering, crossed, hidden, places, copies; and the
 problems), the same shape as the
 watcher's watch.json, so the review reads it the same way. No sound and no MP4: the MP4 is made only when one is wanted
 (``film_watch``).
@@ -68,11 +68,18 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
       if (cs.display === 'none' || cs.visibility === 'hidden') return false; o *= +cs.opacity; } return o >= .5; };
   const sprites = [];
   (typeof actors !== 'undefined' ? actors : []).forEach(a => { if (a.kind === 'move' && a.items) sprites.push(...a.items); });
-  const words = [];
+  const words = [], wordg = [];
   document.querySelectorAll('#stage .pin,#stage .flab,#stage .bigw,#stage .qcard,#stage svg text,#stage g.skformula').forEach(e => {
     const r = e.getBoundingClientRect(), f = e.classList.contains('skformula'), t = f ? 'formula' : (e.textContent || '').trim();
     if (t.length < 2 || !r.width || !r.height || !shown(e) || e.closest('[data-mol]') || sprites.some(g => g.contains(e))) return;
-    words.push([t.slice(0, 40)].concat(R(r))); });
+    words.push([t.slice(0, 40)].concat(R(r))); const sg = e.closest('g.skg'); wordg.push(sg ? sg.dataset.id || '' : ''); });
+  // the form's arrows and lines as drawn (``data-stroke``), points along each in screen pixels
+  const strokes = [];
+  document.querySelectorAll('#stage g.skg path[data-stroke]').forEach(p => { if (!shown(p)) return;
+    let n = 0; try { n = p.getTotalLength(); } catch (e) { return; } const m = p.getScreenCTM(); if (!n || !m) return;
+    const pts = []; for (let i = 0; i <= 40; i++) { const q = p.getPointAtLength(n * i / 40);
+      pts.push([Math.round(m.a * q.x + m.c * q.y + m.e), Math.round(m.b * q.x + m.d * q.y + m.f)]); }
+    strokes.push([p.closest('g.skg').dataset.id || '', pts]); });
   const movers = [];
   (typeof actors !== 'undefined' ? actors : []).forEach((a, i) => { if (a.kind !== 'move' || !a.items) return;
     a.items.forEach(g => { if (+(g.style.opacity || 0) < .5) return; const r = g.getBoundingClientRect();
@@ -98,7 +105,7 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
       const box = {left: r.left, top: r.top, width: r.right - r.left, height: r.bottom - r.top};
       if (box.width && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight) things.push(R(box)); }); });
   const st = document.getElementById('stage');
-  return {words, movers, parts: ps, things, world: R(W), stage: st ? R(st.getBoundingClientRect()) : null}; }"""
+  return {words, wordg, strokes, movers, parts: ps, things, world: R(W), stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
   return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost,
@@ -206,6 +213,14 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             for k, v in runs.items():
                 best[k] = max(best.get(k, 0.0), v)
         line["covering"] = [list(k) for k, v in sorted(best.items()) if v + 1e-6 >= COVER_S]
+        runs, best = {}, {}
+        for see in here:                 # an arrow or a line through a word (job b2 continued, L30-L33)
+            now = set(film_faults.strokes_through_words(see.get("words") or [], see.get("wordg") or [],
+                                                        see.get("strokes") or []))
+            runs = {k: runs.get(k, 0.0) + step_s for k in now}
+            for k, v in runs.items():
+                best[k] = max(best.get(k, 0.0), v)
+        line["crossed"] = [list(k) for k, v in sorted(best.items()) if v + 1e-6 >= COVER_S]
         line["hidden"] = [list(x) for x in film_faults.hidden_long(
             [film_faults.hidden_movers(see.get("words") or [], see.get("movers") or []) for see in here], step_s)]
         line["places"] = [list(x) for x in film_faults.hidden_long(
@@ -244,6 +259,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             problems.append(f"{where}: the screen stays still for {line['still']} s")
         for a, b in line["covering"]:
             problems.append(f"{where}: words cover each other: {a} / {b}")
+        for w, sid in line.get("crossed") or []:
+            problems.append(f"{where}: the stroke {sid} runs through the word '{w}'")
         for word, s in line["hidden"]:
             problems.append(f"{where}: a moving thing stays hidden under '{word}' for {s} s")
         for word, s in line["places"]:

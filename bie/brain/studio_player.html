@@ -1236,6 +1236,8 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=
   else if(it.kind==='burst'){P.forEach(([x,y],i)=>{const bg=sv('g',{class:'bst'},g);bg.style.animationDelay=(i*.18).toFixed(2)+'s';
       for(let j=0;j<6;j++){const a=j/6*Math.PI*2;sv('line',{x1:x+Math.cos(a)*1,y1:y+Math.sin(a)*1,x2:x+Math.cos(a)*2.2,y2:y+Math.sin(a)*2.2,class:'sk '+st,style:'stroke-width:.35'},bg);}});return;}
   else if(it.kind==='dot')sv('circle',{cx:P[0][0],cy:P[0][1],r:.9,fill:st==='red'?'#ff6a55':st==='gold'?'#f2c75c':'#fff',class:'skdraw'},g);
+  // the form's arrows and lines, for the look's check that no stroke runs through a word (tools/film_faults.py)
+  if(/^(arrow|line|measure|steps)$/.test(it.kind))Array.from(g.childNodes).slice(from).forEach(n=>{if(n.tagName==='path')n.dataset.stroke='1';});
   if(it.text){const mid=it.kind==='measure'||it.kind==='line',a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
     const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);q.textContent=it.text;}
   skPaint(g,from,it.colour);

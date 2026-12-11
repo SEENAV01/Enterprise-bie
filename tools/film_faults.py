@@ -11,7 +11,9 @@ Each fault was seen in a real film and is caught here by code, so it cannot come
   "Plastoquinone PQH2");
 - a moving thing hidden under words: something the line moves stays under a word for a second or more (Codex test 2,
   line 38: the electron and H+ under "Inner side");
-- moves with no motion: the form moves something on a line, yet the screen hardly changes for most of it.
+- moves with no motion: the form moves something on a line, yet the screen hardly changes for most of it;
+- a stroke through a word: an arrow or a line of the form runs through a word that stands on the screen (job b2,
+  continued on 11 December 2026, L30-L33: the band's arrow through its own title "Electrochemical Potential Gradient").
 
 The film checks that were already there stay where they are (text outside the frame or under the subtitle, a still
 screen, a see-through part in ``film_look``; word cards, molecules in a museum look in ``film_check``; a spin that is not
@@ -59,6 +61,34 @@ def covering_words(words: list) -> list:
             if small and _inter(a[1:5], b[1:5]) / small >= COVER:
                 out.append(tuple(sorted((str(a[0]).strip()[:40], str(b[0]).strip()[:40]))))
     return sorted(set(out))
+
+
+STROKE_CORE = (0.12, 0.2)   # a stroke counts as through a word when it crosses the word's box less this share at each side
+                            # (across, down): one touching its edge or its first letter's tail is not through it
+
+
+def strokes_through_words(words: list, groups: list, strokes: list) -> list:
+    """(word, stroke) pairs where an arrow or a line runs through a word at one moment: ``words`` as for
+    ``covering_words``, ``groups`` the sketch each word belongs to ("" for none, aligned with ``words``), ``strokes``
+    [[sketch id, [[x, y], ...]], ...] in screen pixels, points along each drawn stroke. A word of the stroke's own sketch
+    (an arrow's label) is not counted."""
+    out = set()
+    for (text, x, y, w, h), group in zip(words, groups or [""] * len(words)):
+        if not str(text).strip() or w <= 0 or h <= 0:
+            continue
+        x0, x1 = x + w * STROKE_CORE[0], x + w * (1 - STROKE_CORE[0])
+        y0, y1 = y + h * STROKE_CORE[1], y + h * (1 - STROKE_CORE[1])
+        for sid, pts in strokes:
+            if group and str(sid) == str(group):
+                continue
+            pts = [q for q in pts if isinstance(q, (list, tuple)) and len(q) >= 2]
+            for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+                steps = max(1, int(math.hypot(bx - ax, by - ay) / 2))
+                if any(x0 <= ax + (bx - ax) * k / steps <= x1 and y0 <= ay + (by - ay) * k / steps <= y1
+                       for k in range(steps + 1)):
+                    out.add((str(text).strip()[:40], str(sid)))
+                    break
+    return sorted(out)
 
 
 def _core(box, share: float = 1 / 3):

@@ -1997,6 +1997,17 @@ class TheBTwoVerdict(unittest.TestCase):
     def line(self, n):
         return self.lines[n - 1]
 
+    def test_the_bands_arrow_keeps_off_the_bands_title(self):
+        # b2 continued (11 December 2026): on L30-L33 the band's arrow ran through "Electrochemical Potential Gradient"
+        arrow = next(x for x in self.line(30)["sketch"] if x["id"] == "teer30" and x["kind"] == "arrow")
+        title = next(x for s in self.lines[27:30] for x in s["sketch"] if x["kind"] == "text"
+                     and x.get("text") == "Electrochemical Potential Gradient")
+        (ax, ay), (bx, by) = arrow["points"]
+        self.assertEqual(ax, bx)                                            # still upright, beside the band
+        self.assertLess(by, ay)                                             # still toward Low
+        self.assertGreater(by, title["points"][0][1] + 2.8)                 # its head below the title
+        self.assertGreater(ay - by, 0.5 * (61.1 - 11.7))                    # most of its length kept
+
     def test_pq_takes_stromas_h_plus_and_nadph_is_made_at_fnr(self):
         # L16 "stroma mein PQ H⁺ pakde aur FNR par H⁺ NADPH mein jude", raasta "stroma → PQ; stroma → FNR"
         s = self.line(16)
