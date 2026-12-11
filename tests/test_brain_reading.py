@@ -461,3 +461,49 @@ class DegreeSigns(unittest.TestCase):
             before = line.text
             self.assertEqual(reading.degree_signs([line]), 0, before)
             self.assertEqual(line.text, before)
+
+
+class Nuclides(unittest.TestCase):
+    """Raasta 2d (i), nuclide notation: the mass number and the atomic number stand before the symbol, one over the
+    other; put back as marks in the order of their x they interleaved ("₁³₇⁵ Cl" for ³⁵₁₇Cl, "¹₆² C" for ¹²₆C) and the
+    white before them was lost ("example,¹⁴C"). On the books' 94 files the guard reads Chemistry 1's ¹²C lines,
+    Chemistry 2's isotopes and its answers (⁸¹₃₅Br, ³⁷₁₇Cl, ⁵⁶₂₆Fe³⁺), Physics' ²³⁵₉₂U and Biology's radioactive ¹⁴C, and
+    leaves powers ("10¹¹ Nm²") and a formula's own subscripts (C₂H₄Cl₂) alone."""
+
+    @staticmethod
+    def g(text, x0, x1, kind="full", space=False):
+        if kind == "up":
+            return reading.Glyph(text, x0, x1, 300, 306, 6.1, mark=True, space_after=space)
+        if kind == "down":
+            return reading.Glyph(text, x0, x1, 306, 312, 6.1, mark=True, space_after=space)
+        return reading.Glyph(text, x0, x1, 300, 312, 10.5, space_after=space)
+
+    def line(self, gs):
+        return reading.Line("p0007-b0001", reading.text_of(gs), gs, gs[0].x0, 300, gs[-1].x1, 312)
+
+    def test_the_numbers_stand_mass_then_atomic_number_against_the_symbol(self):
+        g = self.g
+        line = self.line([g("(", 95, 98), g("₁", 100.2, 103.2, "down"), g("³", 100, 103, "up"), g("₇", 103.2, 106.2, "down"),
+                          g("⁵", 103, 106, "up"), g("C", 109, 115), g("l", 115, 118), g(")", 118, 121)])
+        self.assertEqual(line.text, "(³₁⁵₇ Cl)")             # as the marks came back, by their x
+        self.assertEqual(reading.nuclides([line]), 1)
+        self.assertEqual(line.text, "(³⁵₁₇Cl)")
+
+    def test_the_white_before_a_nuclide_stays(self):
+        g = self.g
+        gs = [g(c, 60 + 5 * k, 64 + 5 * k) for k, c in enumerate("example")] + [g(",", 95, 97, space=True),
+              g("¹", 100, 103, "up"), g("⁴", 103, 106, "up"), g("C", 106.2, 112)]
+        line = self.line(gs)
+        self.assertEqual(line.text, "example,¹⁴C")
+        self.assertEqual(reading.nuclides([line]), 1)
+        self.assertEqual(line.text, "example, ¹⁴C")
+
+    def test_a_power_and_a_formulas_subscripts_stay(self):
+        g = self.g
+        power = self.line([g("1", 90, 95), g("0", 95, 100), g("¹", 100.2, 103.2, "up"), g("¹", 103.2, 106.2, "up", space=True),
+                           g("N", 109, 116), g("m", 116, 123)])
+        formula = self.line([g("C", 90, 97), g("₂", 97.2, 100.2, "down"), g("²", 100.6, 103.6, "up"), g("H", 104, 111),
+                             g("₄", 111.2, 114.2, "down")])
+        before = (power.text, formula.text)
+        self.assertEqual(reading.nuclides([power, formula]), 0)
+        self.assertEqual((power.text, formula.text), before)
