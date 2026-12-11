@@ -853,11 +853,17 @@ const y=sy*.5625;
   const turning=[...$('stage').querySelectorAll('.part.p-spin .pb')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
   for(let i=0;i<shown.length;i++){for(let pass=0;pass<4;pass++){const a=shown[i].box.getBoundingClientRect();
       const b=[...fixed.map(l=>l.box.getBoundingClientRect()),...[...$('stage').querySelectorAll('.step')].map(e=>e.getBoundingClientRect()),
-               ...turning,
                ...scene,...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
         .find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
       if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
       shown[i].box.style.top=top+'%';shown[i].lead.setAttribute('y2',top*.5625);}}
+  // a name a turning part would hide slides sideways off it, away from its middle (job b6b: pushed up and down, the
+  // small "neeche ka paani = stroma" left the frame on S9)
+  for(const l of shown){if(l.word)continue;const a=l.box.getBoundingClientRect();
+    const t=turning.find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);if(!t)continue;
+    const shift=((a.left+a.right)/2>=(t.left+t.right)/2?t.right-a.left+4:-(a.right-t.left+4))/SW0*100;
+    if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+shift)+'%';
+    else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-shift)+'%';}
   // a name keeps off the form's arrows and lines (job b2 continued, 11 December 2026, L4-L10: the arrow to "stroma side"
   // ran through FNR's small name on its enzyme): a name a stroke runs through slides off it, across the stroke
   const crossings=strokeSamples();
@@ -881,9 +887,10 @@ const y=sy*.5625;
     if(a.left<st.left+EDGE_GAP*SW)dx=st.left+EDGE_GAP*SW-a.left;else if(a.right>st.right-EDGE_GAP*SW)dx=st.right-EDGE_GAP*SW-a.right;
     if(dx){if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+dx/SW*100)+'%';
       else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-dx/SW*100)+'%';}
-    // and never off the top (job b1, 11.6.3d L5-L8: "Stroma" stood above the frame's top edge)
-    const dy=st.top+EDGE_GAP*SW-a.top;
-    if(dy>0&&l.box.style.top){const top=parseFloat(l.box.style.top)+dy/H*100;l.box.style.top=top+'%';
+    // and never off the top (job b1, 11.6.3d L5-L8: "Stroma" stood above the frame's top edge), nor off the bottom
+    // (job b6b: a name pushed down past the frame's foot was lost)
+    const dy=st.top+EDGE_GAP*SW-a.top,up=a.bottom-(st.bottom-EDGE_GAP*SW);
+    if((dy>0||up>0)&&l.box.style.top){const top=parseFloat(l.box.style.top)+(dy>0?dy:-up)/H*100;l.box.style.top=top+'%';
       if(!l.math&&!l.word&&!l.box.classList.contains('old'))l.lead.setAttribute('y2',top*.5625);}}}
 
 // --- arrows and effects (world space: they zoom with the picture) ----------------------------------------------------------
