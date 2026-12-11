@@ -134,8 +134,9 @@ write. Course: {course}. Language: {language}.
 
 {job}
 {work}/jaanch.json, when it is there, is what BIE's reading of the whole book found in this chapter, section by section:
-the book's errors and dated figures (checked on the page image), its traps, its qualifiers. Before you write a heading,
-read its section's items; BIE's check below lists them again. Teach an error right and keep the book's own word for the
+the book's errors and dated figures (checked on the page image), its traps, its qualifiers, and what BIE's code found in
+the chapter's own text (by_code: misprints, facts, references to cut figures, Summary and exercise words the chapter never
+teaches). Before you write a heading, read its section's items; BIE's check below lists them again. Teach an error right and keep the book's own word for the
 exam (S-14), meet a trap head on, keep a qualifier, give a dated figure today's value with its year; never tell the
 learner the book is wrong.
 For each heading, before you hand it over, run:
@@ -187,14 +188,16 @@ MONTHS = ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", 
 
 
 def write_jaanch(work: Path, chapter: dict) -> bool:
-    """The chapter's register from the reading of the whole book (``bie.brain.kitab_jaanch``: errors checked on the page
-    image, traps, qualifiers, by section) into the writer's work folder as jaanch.json, when the book has a khaka."""
+    """The chapter's register (``bie.brain.kitab_jaanch``) into the writer's work folder as jaanch.json: the reading of
+    the whole book when the book has a khaka (errors checked on the page image, traps, qualifiers, by section), and what
+    BIE's code finds in the chapter's own text (``by_code``, part 4: misprints, facts, references to cut items), for any
+    chapter that has items."""
     from bie.brain import kitab_jaanch
     code = kitab_jaanch.code_of(chapter)
-    if not code:
+    if not code and not chapter.get("items"):
         return False
-    (Path(work) / "jaanch.json").write_text(json.dumps(kitab_jaanch.register(code), ensure_ascii=False, indent=1),
-                                            encoding="utf-8")
+    (Path(work) / "jaanch.json").write_text(json.dumps(kitab_jaanch.register(code, chapter if chapter.get("items") else None),
+                                                       ensure_ascii=False, indent=1), encoding="utf-8")
     return True
 
 

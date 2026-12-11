@@ -78,6 +78,35 @@ class TheWritersHeading(unittest.TestCase):
             self.assertEqual(reg["code"], "kebo111")
             self.assertFalse(vm_claude.write_jaanch(Path(d) / "x", {"course": {"title": "Money and Banking"}}))
         self.assertIn("jaanch.json", vm_claude.TASK)
+        self.assertIn("by_code", vm_claude.TASK)
+
+    def test_code_findings_for_any_chapter_with_items(self):
+        # part 4: what BIE's code finds in the chapter map's own text reaches the writer, khaka or not
+        import vm_claude
+        chapter = {"course": {"title": "Money and Banking"}, "items": {
+            "p001-i1": {"kind": "paragraph", "content": "Photosyntesis in Orissa; Lemurs occur in India, Madagascar and "
+                                                       "Africa. See Table 9.1.", "zone": "body"}}}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(vm_claude.write_jaanch(Path(d), chapter))
+            reg = json.loads((Path(d) / "jaanch.json").read_text(encoding="utf-8"))
+        self.assertEqual(reg["code"], "")
+        self.assertEqual(reg["sections"], [])
+        self.assertIn("by_code", reg)
+
+    def test_by_code_on_chapter_11s_map(self):
+        # the khaka's items and the code's own, for one heading, on a chapter map shaped like the real one
+        from bie.brain import studio_script
+        chapter = {"course": {"title": "11. Photosynthesis in Higher Plants"}, "items": {
+            "p001-i1": {"kind": "heading", "content": "11.6 ELECTRON TRANSPORT", "zone": "body",
+                        "ncert_section": "11.6", "role": "heading"},
+            "p001-i2": {"kind": "paragraph", "content": "These electrons then move to a molecule of energy-rich NADP⁺. "
+                                                       "The photosyntesis rate (Table 12.1) rises.",
+                        "zone": "body", "ncert_section": "11.6", "teachable": True, "role": "teach"}}}
+        self.assertIn("11.6", [h["number"] for h in studio_script.headings(chapter)])
+        items = kj.for_heading(kj.register(kj.code_of(chapter), chapter), "11.6")
+        code = [it for it in items if it["kind"] == "code"]
+        self.assertEqual([it["label"] for it in code], ["tathya", "misprint", "reference"])
+        self.assertTrue(any(it["kind"] != "code" for it in items))      # the khaka's items are still there
 
 
 if __name__ == "__main__":

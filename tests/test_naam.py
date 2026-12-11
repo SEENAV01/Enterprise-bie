@@ -20,6 +20,19 @@ class Spellings(unittest.TestCase):
     def test_right_forms_pass(self):
         self.assertEqual(naam.check("the climactic scene; the spinal cord; Planck's law; Gondwana; New Guinea"), [])
 
+    def test_the_text_layers_misprints(self):
+        # part 4: misprints found by code in the books' reading and in poppler's text of the same page
+        found = naam.check("Photosyntesis needs light. Thererfore the coloumn rises; Bangarus (Krait); "
+                           "Now reaction takes place in either of the beakers.")
+        self.assertEqual([(f["kind"], f["says"]) for f in found],
+                         [("misprint", "Photosyntesis"), ("misprint", "Thererfore"), ("misprint", "coloumn"),
+                          ("spelling", "Bangarus"), ("spelling", "Now reaction takes place in either")])
+        self.assertIn("'photosynthesis'", found[0]["why"])
+        self.assertEqual(naam.check("Photosynthesis needs light; therefore the column rises. Now, reaction rates."), [])
+        for wrong, (right, where) in naam.MISPRINTS.items():
+            self.assertNotEqual(wrong, right.lower())
+            self.assertRegex(where, r"^ke[a-z]{2}\d(?:\d\d|an|gl|ps|a1)$")
+
 
 class Renamed(unittest.TestCase):
     def test_old_names(self):

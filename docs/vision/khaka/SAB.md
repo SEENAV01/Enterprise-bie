@@ -51,22 +51,22 @@ Chapter 11 was read and fixed by hand during its script work. The other subjects
 
 | Kind of check | Faults | Bio | Chem | Phy | Geo | BIE today |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| R5 fact register (sourced facts, species-verified pictures) | 81 | 24 | 8 | 14 | 35 | missing |
-| R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | name register `bie/brain/naam.py` (10 Dec): misprints, renamed places, synonyms, confused terms; binomials, taxonomy, IUPAC and the gazetteer still missing |
+| R5 fact register (sourced facts, species-verified pictures) | 81 | 24 | 8 | 14 | 35 | fact register `bie/brain/tathya.py` (11 Dec, PR `books-checks`): 22 facts with source; references to cut or renumbered items by code (`bie/brain/mel.py`); species-verified pictures missing (part 5) |
+| R6 names, terms, taxonomy (binomials in italics, IUPAC, synonyms) | 67 | 25 | 8 | 7 | 27 | name register `bie/brain/naam.py` (10 Dec): misprints, renamed places, synonyms, confused terms; 11 Dec: 90 text-layer misprints found by code; binomials, taxonomy, IUPAC and the gazetteer still missing (part 5's data) |
 | R2 numbers, units, dimensions (number engine, answer keys) | 67 | 8 | 16 | 29 | 14 | number engine `bie/brain/ank.py` (10 Dec): units, constants, book rounding, conversions, dimensions; answer keys still missing |
 | R14 film rules (colour conventions, sizes, views, no wrong-species picture) | 52 | 19 | 10 | 10 | 13 | some in the film rules; the book's colour key (`bie/brain/rang_kunji.py`, 10 Dec: from the golden film's look line, prompts fixed by code before drawing, the chhaya's kosh reported) |
-| R1 reading-layer checks (tables, labels) | 40 | 10 | 11 | 13 | 6 | missing (2d i) |
-| R10 model and its limits ("all", "always", model said as world fact) | 40 | 19 | 0 | 9 | 12 | missing |
+| R1 reading-layer checks (tables, labels) | 40 | 10 | 11 | 13 | 6 | read (11 Dec, parts 1 to 3: layout, ruled tables, words in pictures, roots, fractions, charges, the balance check); 11 Dec: text printed sideways read along its own baseline (PR `books-sideways`); underlines missing |
+| R10 model and its limits ("all", "always", model said as world fact) | 40 | 19 | 0 | 9 | 12 | qualifier register in `tathya` (11 Dec): 10 entries |
 | R13 truth from computation (simulation, laws, one data table drives the picture) | 36 | 6 | 10 | 14 | 6 | partly (RDKit molecules, counting rule) |
-| R7 claims store (the book against itself across chapters and subjects) | 26 | 7 | 5 | 4 | 10 | missing |
-| R8 inside one chapter (Summary against body, orphans of the 2023 cuts) | 25 | 15 | 1 | 4 | 5 | missing |
+| R7 claims store (the book against itself across chapters and subjects) | 26 | 7 | 5 | 4 | 10 | claims in `tathya` (11 Dec): 8 entries, each with where the other side is taught |
+| R8 inside one chapter (Summary against body, orphans of the 2023 cuts) | 25 | 15 | 1 | 4 | 5 | by code in `mel` (11 Dec): the Summary's words the body never uses, references to items the chapter never prints |
 | R4 dated facts and attribution ("then and now") | 24 | 9 | 2 | 1 | 12 | dated-facts register `bie/brain/taaza.py` (10 Dec): 15 entries with source and date, 13 of the predicted found in the books' own words; renamed places in `naam.py` |
-| R9 coverage and syllabus gaps (exercises asking what is not taught) | 20 | 8 | 0 | 6 | 6 | missing |
+| R9 coverage and syllabus gaps (exercises asking what is not taught) | 20 | 8 | 0 | 6 | 6 | by code in `mel` (11 Dec): the exercises' technical words the body never uses (about half real) |
 | R3 ledgers that balance (atoms, charge, energy, water, NADH totals) | 18 | 1 | 10 | 1 | 6 | ledger engine `bie/brain/hisaab.py` (10 Dec): atoms, charge, carriers, carbons; energy totals still missing |
-| R18 misprint and misconception lists for the writer | 15 | 0 | 3 | 5 | 7 | old `misconception_intelligence`, not joined |
-| R12 history and timeline claims | 10 | 1 | 1 | 3 | 5 | missing |
-| R16 sensitive language and pictures | 9 | 2 | 0 | 1 | 6 | missing |
-| R11 logic and causation (a trigger for every arrow, definitions) | 7 | 2 | 0 | 2 | 3 | missing |
+| R18 misprint and misconception lists for the writer | 15 | 0 | 3 | 5 | 7 | joined (11 Dec): misconceptions in `tathya` (7); every register's findings in the chapter's own text reach the writer per heading (`kitab_jaanch.by_code`, jaanch.json for any chapter) |
+| R12 history and timeline claims | 10 | 1 | 1 | 3 | 5 | history in `tathya` (11 Dec): 11 entries with source |
+| R16 sensitive language and pictures | 9 | 2 | 0 | 1 | 6 | sensitive words in `tathya` (11 Dec): 4, with the respectful word; pictures missing |
+| R11 logic and causation (a trigger for every arrow, definitions) | 7 | 2 | 0 | 2 | 3 | one entry in `tathya` (11 Dec); arrows' triggers belong to the film |
 | R15 library gates (living things, licensed micrographs, PDB) | 4 | 1 | 0 | 1 | 2 | licence check exists; libraries missing |
 | R17 Navin's policy decisions (exam word against science) | 2 | 2 | 0 | 0 | 0 | settled: NIYAM S-14 |
 | Other (kits for traits and counts, state symbols, safety, data checks) | 57 | 9 | 12 | 19 | 17 | missing |
