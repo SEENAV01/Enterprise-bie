@@ -813,6 +813,17 @@ function retireLabels(){labels.forEach(l=>{if(!l.math&&l.k<labelRound){if(l.movi
   labels=labels.filter(l=>!l.gone);}
 // a label whose place the camera has left (a question's push-in, a closer look) waits off the screen and comes back with
 // the place; r4m of 11.6.3b (24 November 2026) showed three labels squeezed on the bottom edge, their lines pointing out
+// the form's arrows and lines as drawn (``data-stroke``), points along each in screen pixels; a stroke's points are read once
+// in its own units and only moved to the screen each frame
+const STROKE_PTS=new WeakMap();
+function strokeSamples(){const out=[];
+  for(const p of $('stage').querySelectorAll('g.skg path[data-stroke]')){let o=1;
+    for(let x=p;x&&x.id!=='stage';x=x.parentElement){const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'){o=0;break;}o*=+cs.opacity;}
+    if(o<.5)continue;let pts=STROKE_PTS.get(p);
+    if(!pts){let n=0;try{n=p.getTotalLength();}catch(e){continue;}if(!n)continue;pts=[];
+      for(let i=0;i<=16;i++){const q=p.getPointAtLength(n*i/16);pts.push([q.x,q.y]);}STROKE_PTS.set(p,pts);}
+    const m=p.getScreenCTM();if(!m)continue;out.push(pts.map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]));}
+  return out;}
 function placeLabels(){const now=performance.now();for(const l of labels){const [sx,sy]=l.word?[l.x,l.y]:toScreen(l.x,l.y);   // a word card stays put on the screen
 const y=sy*.5625;
     const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&inView;
@@ -827,21 +838,41 @@ const y=sy*.5625;
   // keep label boxes apart: a later label that overlaps an earlier one moves down (its leader line follows). A wheel's
   // name sits fixed in its centre, so a pin that would cover it moves too (Photosynthesis q05, 21 November 2026: the
   // "6 H2O" pin sat on "Water-hisaab"); a few passes, so a label pushed onto another moves on past it.
-  const H=$('stage').getBoundingClientRect().height||1,shown=labels.filter(l=>l.box.style.opacity==='1'&&!l.math),
+  const H=$('stage').getBoundingClientRect().height||1,SW0=$('stage').getBoundingClientRect().width||1,
+    shown=labels.filter(l=>l.box.style.opacity==='1'&&!l.math),
     fixed=labels.filter(l=>l.box.style.opacity==='1'&&l.math);
   // a word card also keeps off the drawn scene's own words and the question card (job g1, 11.6.3a line 13: "Molecule
   // nahi mila" sat on the scene's "e- → ? → ADP")
   // every label keeps off the question card (kadam 3's rehearsal look, 11.6.3a line 7: the trying phosphate's name sat
-  // under "Toh socho ...?")
+  // under "Toh socho ...?"), and every name off the scene's own words (job b2's L4: "Thylakoid membrane" under the big
+  // "NADP reductase = FNR")
   const qcards=[...$('stage').querySelectorAll('.qcard')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
   const scene=[...$('world').querySelectorAll('svg text')].filter(e=>{const h=e.closest('[data-from]');return !(h&&h.style.opacity==='0');})
     .map(e=>e.getBoundingClientRect()).filter(r=>r.width>0).concat(qcards);
+  // and off a part that turns (b6, the continued b2: "neeche ka paani = stroma" sat on the turning turbine's top)
+  const turning=[...$('stage').querySelectorAll('.part.p-spin .pb')].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0);
   for(let i=0;i<shown.length;i++){for(let pass=0;pass<4;pass++){const a=shown[i].box.getBoundingClientRect();
       const b=[...fixed.map(l=>l.box.getBoundingClientRect()),...[...$('stage').querySelectorAll('.step')].map(e=>e.getBoundingClientRect()),
-               ...(shown[i].word?scene:qcards),...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
+               ...turning,
+               ...scene,...shown.slice(0,i).map(l=>l.box.getBoundingClientRect())]
         .find(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
       if(!b)break;const push=(shown[i].box.classList.contains('old')&&pass===0)?-(a.bottom-b.top+4)/H*100:(b.bottom-a.top+4)/H*100;const top=parseFloat(shown[i].box.style.top)+push;
       shown[i].box.style.top=top+'%';shown[i].lead.setAttribute('y2',top*.5625);}}
+  // a name keeps off the form's arrows and lines (job b2 continued, 11 December 2026, L4-L10: the arrow to "stroma side"
+  // ran through FNR's small name on its enzyme): a name a stroke runs through slides off it, across the stroke
+  const crossings=strokeSamples();
+  if(crossings.length)for(const l of shown){if(l.word)continue;const a=l.box.getBoundingClientRect();
+    const cx0=a.left+a.width*.1,cx1=a.right-a.width*.1,cy0=a.top+a.height*.15,cy1=a.bottom-a.height*.15;
+    for(const pts of crossings){let hit=null;
+      for(let i=1;i<pts.length&&!hit;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/3));
+        for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;if(x>cx0&&x<cx1&&y>cy0&&y<cy1){hit=[x,y,x1-x0,y1-y0];break;}}}
+      if(!hit)continue;const [hx,hy,dx,dy]=hit,c=[(a.left+a.right)/2,(a.top+a.bottom)/2];
+      if(Math.abs(dy)>=Math.abs(dx)){const shift=(hx<c[0]?hx-a.left+4:-(a.right-hx+4))/SW0*100;   // an upright stroke: sideways
+        if(l.box.style.left)l.box.style.left=(parseFloat(l.box.style.left)+shift)+'%';
+        else if(l.box.style.right)l.box.style.right=(parseFloat(l.box.style.right)-shift)+'%';}
+      else{const shift=(hy<c[1]?hy-a.top+4:-(a.bottom-hy+4))/H*100,top=parseFloat(l.box.style.top)+shift;   // a level one: up or down
+        l.box.style.top=top+'%';if(!l.math&&!l.box.classList.contains('old'))l.lead.setAttribute('y2',top*.5625);}
+      break;}}
   // a name never runs off the frame's edge (job k6's look, 11.6.3b: "bahar wali", "andar" and "Thylakoid membrane" were
   // cut by the left edge): a label that would, slides back inside, and keeps 2% of the frame clear of the edge (job k17:
   // "Thylakoid membrane" stood 4 px from the left edge from L30 to L40)
