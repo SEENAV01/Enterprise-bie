@@ -202,6 +202,13 @@ jobs:
           # the PYQ lab's mechanism checks (bie/brain/pyq_chem.py): RDKit, BSD-3-Clause, pinned as in pyproject's studio group
           python -m pip install 'rdkit==2026.9.1'
           python -m pip check
+      - name: Picture OCR for the page reader (tesseract, Apache-2.0; Navin's yes, 11 December 2026)
+        if: startsWith(inputs.mode, 'brain-')
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-eng >/dev/null
+          tesseract --version | head -1
       - name: Preview renderer tools for brain visual runs (Node, Chromium, Noto fonts, ffmpeg)
         if: inputs.mode == 'brain-visual' || inputs.mode == 'brain-chain'
         run: |
