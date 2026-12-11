@@ -16,6 +16,26 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 11 December 2026 · The books and the courses first, with full focus (binding)
+
+Navin, 11 December 2026, 13:25, after b2 continued passed ("Ok move ahead") and the talk on speed: "Lets do kitabo wala kaam
+and courses work with full focus and dedication before doing anything else in this way i feel you will do the best for our
+maksad and revolutionary invention takes full focus". This changes the order of 10 December in one way: the film line
+waits (the chapter-once design, the rest of Chapter 11's films), and Raasta 2d (half A) and 2c come first, each part of
+2d taking its tool from a course where one fits. The order, Claude's (NIYAM TG-7), each part measured on the books' 94
+files before and after:
+1. The page's layout: two-column reading order (29 findings) and tables (25), by the page's own lines (a plane sweep,
+   Geometric Algorithms), the page image where the lines do not say.
+2. Equations printed as images (17), pages with no text (8), figure labels and captions (27): OCR and layout detection
+   (Computer Vision), licence-checked, on the CPU.
+3. The rest of the chemistry notation (charges, ion formulas), minus signs, superscripts and subscripts, √ and ½, with
+   an equation grammar and balance check.
+4. The checks and registers still missing of the 18 kinds (2d ii) and the writer's misprint and misconception lists.
+5. The libraries and data (2d iii), each licence-checked, pinned and tested.
+6. The courses' own inventions for the film: one placement engine for words, names and arrows (Geometric Algorithms,
+   Computer Graphics) and a check of the screen's visual hierarchy (Visual Communication Design).
+Money, security, quality verdicts and licence and boundary decisions stay Navin's.
+
 ## Agreed on 10 December 2026 · The film line and the books and courses side by side (binding)
 
 Navin, 10 December 2026, after Claude's view that the books work has two halves (11:21, 11:28): "haan mai sehmat hun abhi wala
