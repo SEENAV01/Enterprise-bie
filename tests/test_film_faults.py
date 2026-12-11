@@ -152,6 +152,21 @@ class NamesRightAndReadable(unittest.TestCase):
         words = [["AB", 0, 0, 100, 20], ["BC", 95, 0, 100, 20], ["CD", 0, 300, 50, 20], ["CD", 5, 302, 50, 20]]
         self.assertEqual(film_faults.covering_words(words), [])
 
+    def test_a_stroke_through_a_word_is_named_and_one_by_it_or_its_own_label_is_not(self):
+        # b2 continued (11 December 2026, L30-L33): the band's arrow ran through its title
+        words = [["Electrochemical Potential Gradient", 10, 110, 240, 24], ["disha", 400, 300, 50, 20],
+                 ["FNR", 600, 200, 30, 16]]
+        groups = ["patti28-m", "teer30", ""]
+        through = [["teer30", [[96, 380], [96, 60]]]]                     # up through the title's middle
+        self.assertEqual(film_faults.strokes_through_words(words, groups, through),
+                         [("Electrochemical Potential Gradient", "teer30")])
+        beside = [["teer30", [[270, 380], [270, 60]]]]                    # past its end
+        self.assertEqual(film_faults.strokes_through_words(words, groups, beside), [])
+        own = [["teer30", [[380, 310], [470, 310]]]]                      # through its own label "disha"
+        self.assertEqual(film_faults.strokes_through_words(words, groups, own), [])
+        edge = [["teer4", [[600, 198], [640, 198]]]]                      # along FNR's top edge only
+        self.assertEqual(film_faults.strokes_through_words(words, groups, edge), [])
+
     def test_a_moving_thing_under_a_word_for_a_second(self):
         word = ["Lumen", 100, 100, 120, 30]
         under = [film_faults.hidden_movers([word], [[0, 115, 85, 60, 60]]) for _ in range(12)]   # its middle in the word

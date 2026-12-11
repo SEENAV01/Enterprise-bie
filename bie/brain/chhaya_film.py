@@ -3645,6 +3645,56 @@ class Writer:
         put(t, at, re.sub(r"[^a-z]", "", t.lower())[:6] or "w")
         return True
 
+    def standing_words(self, s: dict) -> list:
+        """The boxes (x0, y0, x1, y1) of the words earlier lines left standing on this picture, as the player draws
+        them: centred on their point and kept inside the frame."""
+        wiped = {u.get("id") for u in s["unsketch"]} | set(self.fading)
+        out = []
+        for (sid, _n, _k), (x, y, t) in getattr(self, "texts_here", {}).items():
+            t = str(t or "").strip()
+            if not t or sid in wiped:
+                continue
+            half = 0.55 * len(t) + 1.0
+            x0 = min(max(2.0, float(x) - half), 98.0 - 2 * half)
+            out.append((x0, float(y) - 2.8, x0 + 2 * half, float(y) + 2.8))
+        return out
+
+    def off_words(self, s: dict, a: list, b: list) -> tuple:
+        """An arrow kept off the words standing on its picture (job b2 continued, 11 December 2026, L30-L33: the band's
+        arrow ran through the band's own title, "Electrochemical Potential Gradient"): the end on a word's side stops
+        short of it; when less than half the arrow would be left, it stands beside the words it crossed. Only for an
+        arrow that stands beside something (the band's): an arrow between two named places keeps its ends (job cf5s,
+        L35: "kam se zyada" must start at kam), and the look reports a word it crosses."""
+        def at_end(q, d=3.0):              # a word where the arrow begins or ends names that end ("kam" → "zyada")
+            return any(q[0] - d <= e[0] <= q[2] + d and q[1] - d <= e[1] <= q[3] + d for e in (a, b))
+        boxes = [q for q in self.standing_words(s) if _crosses([a, b], q) and not at_end(q)]
+        if not boxes:
+            return a, b
+        length = math.hypot(b[0] - a[0], b[1] - a[1]) or 1.0
+        lo, hi = 0.0, 1.0                              # the part of a → b kept
+        for q in boxes:
+            inside = [k / 200 for k in range(201)
+                      if q[0] - 1.5 <= a[0] + (b[0] - a[0]) * k / 200 <= q[2] + 1.5
+                      and q[1] - 1.5 <= a[1] + (b[1] - a[1]) * k / 200 <= q[3] + 1.5]
+            if not inside:
+                continue
+            if (inside[0] + inside[-1]) / 2 > 0.5:     # the word by the head: the head stops short of it
+                hi = min(hi, inside[0] - 0.005)
+            else:                                      # by the tail: the tail starts past it
+                lo = max(lo, inside[-1] + 0.005)
+        na = [a[0] + (b[0] - a[0]) * lo, a[1] + (b[1] - a[1]) * lo]
+        nb = [a[0] + (b[0] - a[0]) * hi, a[1] + (b[1] - a[1]) * hi]
+        if math.hypot(nb[0] - na[0], nb[1] - na[1]) >= 0.5 * length and not any(_crosses([na, nb], q) for q in boxes):
+            return na, nb
+        right = max(q[2] for q in boxes) + 2.5
+        left = min(q[0] for q in boxes) - 2.5
+        dx = right - min(a[0], b[0]) if right <= 97 else left - max(a[0], b[0])
+        moved = [a[0] + dx, a[1]], [b[0] + dx, b[1]]
+        if 3 <= moved[0][0] <= 97 and 3 <= moved[1][0] <= 97 and \
+                not any(_crosses(list(moved), q) for q in self.standing_words(s)):
+            return moved
+        return a, b
+
     def arrow_line(self, s: dict, row: dict, world: dict, text: str, word: str) -> bool:
         """An arrow-and-force line whose dekhna draws an arrow along its road ("patti ke saath ek teer lumen se stroma ki
         taraf chale"; job b1, L30 moved an H⁺ the line never names): the arrow goes from the road's first place to its
@@ -3667,8 +3717,9 @@ class Writer:
             xs_ = [q[0] for q in poly]
             x_ = max(xs_) + 8.0 if max(xs_) < 70 else min(xs_) - 8.0
             a, b = [x_, first[1]], [x_, last[1]]
-        s["sketch"].append(sk(f"teer{row.get('n')}", "arrow", [[_clip(a[0], 3, 97), _clip(a[1], 6, BAND_TOP - 4)],
-                                                              [_clip(b[0], 3, 97), _clip(b[1], 6, BAND_TOP - 4)]],
+        a, b = [_clip(a[0], 3, 97), _clip(a[1], 6, BAND_TOP - 4)], [_clip(b[0], 3, 97), _clip(b[1], 6, BAND_TOP - 4)]
+        a, b = self.off_words(s, a, b)
+        s["sketch"].append(sk(f"teer{row.get('n')}", "arrow", [a, b],
                               "gold", on_word(text, row.get("shabd") or "") or word, hand=True))
         return True
 
