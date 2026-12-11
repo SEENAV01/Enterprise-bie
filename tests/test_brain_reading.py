@@ -20,8 +20,8 @@ HELVETICA = FONT_METRICS["Helvetica"][1]
 
 def make_pdf(pages, width=612, height=792):
     """A PDF with one Helvetica text object per (x, baseline y, size, text[, width]) (with a width, the line is justified
-    to it, as a book's column is), a curve per (x0, y0, x1, y1) box and a straight rule per (x0, y0, x1, y1); y counts
-    from the bottom of the page, as in PDF."""
+    to it, as a book's column is), one turned a quarter anticlockwise per "turned" (x, y, size, text), a curve per
+    (x0, y0, x1, y1) box and a straight rule per (x0, y0, x1, y1); y counts from the bottom of the page, as in PDF."""
     objects = []
 
     def add(body):
@@ -39,6 +39,8 @@ def make_pdf(pages, width=612, height=792):
                 natural = sum(HELVETICA.get(c, 556) for c in text) * size / 1000
                 spacing = f"{(justify[0] - natural) / text.count(' '):.3f} Tw "
             ops.append(f"BT /F1 {size} Tf {spacing}{x} {y} Td ({safe}) Tj ET")
+        for x, y, size, text in page.get("turned", []):      # text printed sideways, read from the bottom up
+            ops.append(f"BT /F1 {size} Tf 0 Tw 0 1 -1 0 {x} {y} Tm ({text}) Tj ET")
         for x0, y0, x1, y1 in page.get("curves", []):
             ops.append(f"{x0} {y0} m {x0} {y1} {x1} {y0} {x1} {y1} c S")
         for x0, y0, x1, y1 in page.get("rules", []):
@@ -782,3 +784,29 @@ class DrawnSigns(unittest.TestCase):
         text += [(300, 602, 10, "incorporated within the equilibrium constant")]
         page = blocks_of(make_pdf([{"text": text}]))[0]
         self.assertTrue(any("base ions ClO⁻, Cl, within" in b.text for b in page.blocks), [b.text for b in page.blocks])
+
+
+class Sideways(unittest.TestCase):
+    """Text printed at a right angle (part 4's reference check found Chemistry 3's periodic tables' captions lost)."""
+
+    def page(self):
+        lines = [(72, 700 - 14 * k, 10, t) for k, t in enumerate(PARAGRAPH)]
+        return {"text": lines, "turned": [(560, 200, 9, "Fig. 3.2 Long form of the Periodic Table"),
+                                          (40, 300, 8, "GROUP NUMBER")]}
+
+    def test_a_sideways_caption_is_read_as_a_caption(self):
+        page = blocks_of(make_pdf([self.page()]))[0]
+        captions = [b.text for b in page.blocks if b.kind == "caption"]
+        labels = [b.text for b in page.blocks if b.kind == "label"]
+        self.assertEqual(captions, ["Fig. 3.2 Long form of the Periodic Table"])
+        self.assertEqual(labels, ["GROUP NUMBER"])
+        self.assertEqual([b.text for b in page.blocks if b.kind == "text"][:1], [PARAGRAPH[0]])
+        self.assertTrue(any("printed sideways" in n for n in page.reading))
+
+    def test_no_letter_scraps_are_left(self):
+        page = blocks_of(make_pdf([self.page()]))[0]
+        self.assertFalse([b.text for b in page.blocks if len(b.text) <= 2])
+
+    def test_a_page_with_no_sideways_text_is_as_before(self):
+        page = blocks_of(make_pdf([{"text": [(72, 700 - 14 * k, 10, t) for k, t in enumerate(PARAGRAPH)]}]))[0]
+        self.assertFalse(any("sideways" in n for n in page.reading))

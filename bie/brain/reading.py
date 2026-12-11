@@ -1286,6 +1286,59 @@ def running_texts(pdf) -> set:
     return {k for k, count in seen.items() if count >= 3}
 
 
+# --- 6. text printed sideways (2d i; found by part 4's reference check, 11 December 2026)
+# A caption or a label printed at a right angle (Chemistry 3's periodic tables, "Fig. 3.2 Long form of the Periodic
+# Table ..."; Geography's "Figure 1.2: Location of India in the Eastern World") comes out of the text layer as scraps
+# of one or two letters ("B", "IIV"), and the chapter seemed to lack its figure. Its glyphs are read along their own
+# baseline, bottom to top or top to bottom as each glyph's matrix turns it; the lines they make stand as the page's
+# caption (Fig., Table) or as a figure's label, and the scraps go.
+SIDEWAYS_BLOCK = 8000       # block numbers from here on name lines printed sideways ("p0006-b8001")
+SIDE_LINE = 0.4             # glyphs whose baselines differ less than this share of their size stand on one line
+SIDE_SPACE = 0.25           # white along the line, as a share of the size, that is a space between words
+SIDE_BREAK = 3.0            # white this many sizes long ends a line
+SIDE_JOIN = 2.0             # a caption's next line stands within this many sizes of it
+
+
+def sideways(page) -> list:
+    """The page's lines printed sideways: [(text, (x0, top, x1, bottom), kind, chars)] in reading order; ``kind`` is
+    "caption" for a figure's or a table's caption, else "label"."""
+    chars = [c for c in page.chars if not c.get("upright", True) and str(c["text"]).strip() and c.get("matrix")]
+    groups: list = []
+    for c in sorted(chars, key=lambda c: (c["matrix"][1] > 0, c["matrix"][4])):
+        up = c["matrix"][1] > 0                 # turned anticlockwise: read from the bottom up
+        size = float(c.get("size") or abs(c["matrix"][1]) or 1.0)
+        g = next((g for g in groups if g["up"] == up and abs(g["x"] - c["matrix"][4]) <= SIDE_LINE * size), None)
+        if g is None:
+            g = {"up": up, "x": c["matrix"][4], "size": size, "chars": []}
+            groups.append(g)
+        g["chars"].append(c)
+    runs = []
+    for g in groups:
+        cs = sorted(g["chars"], key=lambda c: -float(c["top"]) if g["up"] else float(c["top"]))
+        run, text = [cs[0]], str(cs[0]["text"])
+        for a, b in zip(cs, cs[1:]):
+            gap = (float(a["top"]) - float(b["bottom"])) if g["up"] else (float(b["top"]) - float(a["bottom"]))
+            if gap > SIDE_BREAK * g["size"]:
+                runs.append((g, run, text))
+                run, text = [b], str(b["text"])
+                continue
+            text += (" " if gap > SIDE_SPACE * g["size"] else "") + str(b["text"])
+            run.append(b)
+        runs.append((g, run, text))
+    out = []
+    for g, run, text in sorted(runs, key=lambda r: (r[0]["x"] if r[0]["up"] else -r[0]["x"])):
+        box = (min(float(c["x0"]) for c in run), min(float(c["top"]) for c in run),
+               max(float(c["x1"]) for c in run), max(float(c["bottom"]) for c in run))
+        last = out[-1] if out else None
+        if last and last[2] == "caption" and abs(box[0] - last[1][2]) <= SIDE_JOIN * g["size"] \
+                and box[1] < last[1][3] and box[3] > last[1][1]:
+            out[-1] = (last[0] + " " + text, (min(last[1][0], box[0]), min(last[1][1], box[1]), max(last[1][2], box[2]),
+                                              max(last[1][3], box[3])), "caption", last[3] + run)
+            continue
+        out.append((text.strip(), box, "caption" if CAPTION.match(text.strip()) else "label", run))
+    return [r for r in out if len(r[0]) >= 2]
+
+
 def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=frozenset(), ocr=None) -> PageReading:
     """The page read by code. ``blocks`` are the text layer's (id, text[, box]) for this page. Pieces keep every id, add
     ``<id>.2`` (``.3`` ...) for the further parts of a cut line, and leave out absorbed marks-only lines. With ``ocr``
@@ -1299,6 +1352,13 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
 
     def norm(box):
         return (round(box[0] / width, 4), round(box[1] / height, 4), round(box[2] / width, 4), round(box[3] / height, 4))
+
+    sideway = sideways(page)             # text printed sideways: its scraps leave the lines; its lines come back below
+    scraps = []
+    if sideway:
+        turned = {(round(float(c["x0"]), 1), round(float(c["top"]), 1)) for *_, run in sideway for c in run}
+        scraps = [l for l in lines if l.glyphs and all((round(g.x0, 1), round(g.top, 1)) in turned for g in l.glyphs)]
+        lines = [l for l in lines if l not in scraps]
 
     sizes = Counter(round(g.size, 1) for line in lines for g in line.glyphs)
     body = sizes.most_common(1)[0][0] if sizes else 10.0
@@ -1625,7 +1685,8 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
                 del merged[at + 1]
                 absorbed[nxt.id] = heading.id
     if ocr is not None and regions:      # words printed as pictures: a table's rows under its caption, else figure words
-        found = picture_words(page, [l for l in lines if l.id not in running], regions, ocr)
+        # the scraps of sideways text still cover their place: OCR must not read them again as a picture's words
+        found = picture_words(page, [l for l in lines if l.id not in running] + scraps, regions, ocr)
         after = {}                       # a caption's id: the last piece put under it
         for k, (kind, text, box, caption) in enumerate(found):
             piece = Piece(f"p{number:04d}-b{PICTURE_BLOCK + k + 1:04d}", text, norm(box), kind)
@@ -1638,6 +1699,13 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             rows = sum(1 for kind, *_ in found if kind == "table")
             notes.append(f"{len(found)} lines of words printed as pictures read by OCR ({rows} table rows, "
                          f"{len(found) - rows} figure lines): check them against the page image")
+    if sideway:
+        for k, (text, box, kind, _) in enumerate(sideway):
+            merged.append(Piece(f"p{number:04d}-b{SIDEWAYS_BLOCK + k + 1:04d}", text, norm(box), kind))
+        for scrap in scraps:
+            absorbed[scrap.id] = f"p{number:04d}-b{SIDEWAYS_BLOCK + 1:04d}"
+        notes.append(f"{len(sideway)} lines printed sideways read along their own baseline "
+                     f"({sum(1 for r in sideway if r[2] == 'caption')} captions; {len(scraps)} scraps of them left out)")
     labels = [p for p in merged if p.kind == "label"]
     rest = [p for p in merged if p.kind != "label"]
     at = next((i + 1 for i, p in enumerate(rest) if p.kind == "caption"), None)
