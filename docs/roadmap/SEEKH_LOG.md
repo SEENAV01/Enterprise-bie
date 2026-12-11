@@ -5282,3 +5282,23 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   6's "Cl" for Cl⁻: the page image); the standard-state sign ⦵; equations printed as pictures (a mathematics reader).
 - **Lesson kept:** a sign the page draws is read from the drawing, and only where its shape and its place both fit
   (a rule is a fraction only when its halves are as wide as it, centred on it, and a line stands beside it).
+
+## 11 December 2026 (night): text printed sideways (PR `books-sideways`)
+
+- **What was lost:** part 4's reference check said Chemistry 3 never prints its Fig. 3.1, 3.2 and 3.3. The figures are
+  there; their captions are printed at a right angle, and the text layer gave them as scraps of one or two letters,
+  often backwards ("elbaT", "cidoireP"). The same on 13 files: Geography 1's "Figure 1.2 : Location of India in the
+  Eastern World", Biology 11's graph axis read as "sisehtnysotohp fo etaR", Chemistry 7's "Increasing strength of
+  oxidising agent" beside the electrode-potential table, which also broke three of its rows.
+- **Changed in BIE (`books-sideways`):** `bie/brain/reading.py` reads the glyphs a page prints turned (each glyph's
+  matrix says which way) along their own baseline, bottom to top or top to bottom, with a space where the white is a
+  word's; a caption's next sideways line joins it. A line so read stands as the page's caption (Fig., Table) or as a
+  figure's label, numbered from block 8000; the scraps leave the page (kept as absorbed ids) and still count as
+  covering their place, so OCR does not read them again.
+- **Measured** (the 94 files): 15 pages changed, on 13 files, all pages with sideways text; 5 sideways captions read
+  (Chemistry 3's three, Geography 1's and 2's), Chemistry 7's Table 7.1 read whole (the three broken rows now rows);
+  the reference check's "never prints" findings on Chemistry 3: 4 → 0. Poppler's reading order 90.2 % → 90.2 %; the
+  28 layout checks still right. Reading tests 51 → 54 (two of the three fail on the old reader); the reader's and the
+  passed-output suites 688 passed, 2 xfailed. No AI, ₹0.
+- **Not yet:** a sideways label's small raised or lowered marks stand on lines of their own (Physics 12's axis "J mol
+  K" with "– –" and "1 1"); the periodic table's element cells are not a table yet.
