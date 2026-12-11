@@ -5159,3 +5159,26 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   "14C"): the page image.
 - **Lesson kept:** a reading guard is run on all 94 files and every changed line is read before it is trusted; a rule
   that fixes the lines it was made for can break others.
+
+## 11 December 2026 (noon): b2 continued sent and passed; the MP4's halves; a place that empties (PRs #398, `khaali-empties`)
+
+- **Job b6c (with PR #397):** b2's five picture cards laid again (every area the same as b2's), the turbine found and
+  turning, exam 20 of 20, 14.0 minutes, ₹0. Checked beside b2's MP4: S8's "proton gradient" and S9's "neeche ka paani =
+  stroma" were missing. The VM had rendered the MP4 in two halves cut at S5, a picture not shown before; the second
+  half's browser never saw S2-S4, and S8 and S9 go back to their pictures. PR #398: the film is cut only where no
+  picture after the cut was on the screen before it (b2: at S2), else one browser plays it whole. The page was rendered
+  here in one browser (8.7 minutes), checked line by line beside b2 (only the noted lines and the earlier fixes differ;
+  the thylakoid's alive ripple is at another moment in each render) and sent. b3's MP4 of the night before was rendered
+  in two halves too and may have had the same loss.
+- **Navin, 12:53:** "Ok move ahead". His note: on L12 ("stroma ko H⁺ se aur khaali kar dete hain") the stroma was to
+  empty, but the H⁺ were seen gathering there; "ab nayi video mat banana bahut time lagta hai". The form wrote every
+  bharna-khaali line as filling (`gather`).
+- **Changed in BIE (`khaali-empties`):** a bharna-khaali line whose words empty ("khaali", "virale", "kam", "ghate",
+  "neeche") and do not fill: a few of the place's things leave it, each to where the line before sent them (L11's raasta
+  "stroma → PQ → lumen; stroma → FNR"), once, and the place's count is marked "H⁺ ↓". On b2's inputs L12 changes and no
+  other line of b2 or k18; locks b2 2 → 2 (20 of 20), k18 30 → 30 (42 of 42). No new film was made (his word).
+- **Navin, 12:53, on time:** "shayad PR ki wajah se time lagta hai na". From 07:28 to 12:47 the film took 5 h 20 min:
+  about 3 h of it were CI on five PRs (40-60 minutes each, one after another), 3 VM runs of 12-15 minutes, and Claude's
+  checks between them.
+- **Lesson kept:** a passed film's verbs are checked against what each line's words say, filling against emptying; and
+  a cut in a render is safe only when nothing after it depends on what came before it.

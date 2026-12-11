@@ -1997,6 +1997,17 @@ class TheBTwoVerdict(unittest.TestCase):
     def line(self, n):
         return self.lines[n - 1]
 
+    def test_a_place_that_empties_loses_its_things_and_never_gathers_them(self):
+        # Navin on b6c (11 December 2026, 12:53): "stroma ko H⁺ se khaali kar raha hai line mein ... par H⁺ wahi ikathe
+        # hote dikh rahe hain": L12 (bharna-khaali, "stroma ke H⁺ virale hote jaayein") gathered six H⁺ in the stroma
+        s = self.line(12)
+        hs = [m for m in s["moves"] if m["what"] == "H+"]
+        self.assertTrue(hs)
+        self.assertFalse(any(m.get("stay") for m in hs))                     # none stays: they leave
+        ends = {tuple(m["points"][-1]) for m in hs}
+        self.assertTrue(ends <= {tuple(self.thy["at"]["PQ"]), tuple(self.thy["at"]["FNR"])}, ends)   # where L11 sent them
+        self.assertTrue(any(x["kind"] == "text" and x.get("text") == "H⁺ ↓" for x in s["sketch"]))
+
     def test_the_bands_arrow_keeps_off_the_bands_title(self):
         # b2 continued (11 December 2026): on L30-L33 the band's arrow ran through "Electrochemical Potential Gradient"
         arrow = next(x for x in self.line(30)["sketch"] if x["id"] == "teer30" and x["kind"] == "arrow")
