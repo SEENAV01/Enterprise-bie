@@ -5100,3 +5100,62 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   passed.
 - **Lesson kept:** when Navin passes a film with notes, the next film continues that film; only what the notes ask is
   redone, and the MP4 is checked beside his passed one, line by line, before it is sent.
+
+## 11 December 2026 (morning): what "continue a passed film" means, and words kept off strokes (PRs #393, #394)
+
+- **Navin, 07:28, on the plan to keep every shot he had not named:** "mera matlb yeh katayi nhi tha ki jo sujhav tumne
+  mere sujhao se pehale sujhaye the jinhe pr mein theek bhi kiya wo na sujhao". So the lesson of PR #392 is corrected:
+  a passed film is continued by keeping its look (its pictures, plan, voice, English and maps); every fix in BIE's code
+  applies to its form, his notes and Claude's own earlier finds alike. `form_again` stays for when he asks for shots
+  to be kept as they were.
+- **Navin, 07:34:** four faults he remembered (L18 "dhalaan" under "proton gradient", L28 the band's title on "Low", L31
+  CHEMICAL out of the frame, L33 "ginti"'s arrow from outside the lumen). They were b3's (PR #391); on b2's own pictures
+  with today's code all four are right. Looking at those lines found one fault that was in b2 too: the band's arrow ran
+  through the band's title on L30-L33.
+- **Job b6 (b2 continued, the form by today's code, PR #392's wheel):** ₹0, no AI session, 15.3 minutes (eyes 0.75,
+  form 0.01, build 1.36, look 1.81, MP4 10.61 in two halves, redone once at the seam); the eyes found the turbine and
+  cut it as a disc, and it turns on S3 and S9; exam 20 of 20; the MP4 has no empty stage; every line the same length as
+  b2's. Line by line beside b2's MP4, the lines that differ are the dam (L13, L34), NADPH at FNR (L16), and the fixes of
+  PRs #387 and #391 (L7-L8, L28-L33).
+- **Changed in BIE:**
+  - `chhaya_film.off_words` (PR #393): the band's arrow stops short of a word standing on its side, or stands beside
+    the words it crossed; an arrow between two named places keeps its ends (job cf5s, L35: "kam se zyada" must start at
+    kam).
+  - `film_look` and `film_faults.strokes_through_words` (PR #393): the player marks the form's arrows and lines
+    (`data-stroke`); the look samples each drawn stroke on the screen and names an arrow or line that runs through a
+    word for 0.8 s or more.
+  - `studio_player.html` (PR #394): a name a stroke runs through slides off it, across the stroke; every name keeps off
+    the scene's own words and off a part that turns ("neeche ka paani = stroma" sat on the turning turbine's top).
+- **Measured on b2's own page (local, no AI):** look problems 19 → 7 (the two strokes through words, L4-L10's
+  arrow through FNR's small name and L30-L33's band arrow, and L4's "Thylakoid membrane" under "NADP reductase = FNR"
+  gone); locked films: only b2's `teer30` arrow changes, b2 2 → 2 (20 of 20), k18 30 → 30 (42 of 42), cf5s's exam floor
+  and disagreements unchanged. Left: five still-screen lines (as in b2) and L13's last 3.5 s, where the turbine turns and
+  the water flows but the whole frame changes little.
+- **Job b6b (with PRs #393 and #394), checked line by line beside b2's MP4 before sending:** ₹0, no AI, 12.1 minutes;
+  exam 20 of 20; the MP4 the same length as b2's, no empty stage; no stroke through a word. Two faults b2 did not have,
+  so it was not sent: L4's lit "Thylakoid membrane" had a jagged edge (the eyes, run again on b2's pictures, grew the
+  area where b2's own card had SAM's clean cut), and S9's "neeche ka paani = stroma" left the frame (pushed up and down
+  off the turning turbine). PR #397: a continued film lays the picture cards its earlier run wrote (`kept-cards`), and
+  a name slides sideways off a turning part and never past the frame's foot.
+- **Lesson kept:** a note from Navin is read for what he means, not for its narrowest form; when a reading leaves out
+  something he would want, ask before building on it.
+- **Lesson kept:** "the same maps" means the same files, not the same steps run again: anything a passed film used is
+  taken back, never made afresh, unless a note asks for it.
+
+## 11 December 2026 (morning): nuclides read in order (books half A, 2d i, PR #395)
+
+- **What the books lost:** a nuclide's mass number and atomic number stand before its symbol, one over the other. The
+  reader put them back as marks in the order of their x, so the two numbers interleaved ("₁³₇⁵ Cl" for ³⁵₁₇Cl, "¹₆² C"
+  for ¹²₆C, "²₉³₂⁵U" for ²³⁵₉₂U), and the white before them was lost ("example,¹⁴C").
+- **Changed in BIE:** `reading.nuclides` reads a stacked run of put-back digits right before an element's symbol as the
+  mass number, then the atomic number, against the symbol, and keeps the page's white before it. Powers ("10¹¹ Nm²"),
+  a formula's own subscripts (C₂H₄Cl₂: the numbers must stand one over the other) and the marks of the word before
+  stay; the white is judged on the page, not by the text layer's spaces (it spaces every mark: "C 2 H").
+- **Measured on the books' 94 files:** 77 nuclides read, every changed line checked: Chemistry 1 (¹²C, 5 lines),
+  Chemistry 2 (its isotopes and their answers: ³⁵₁₇Cl, ¹²₆C, ²₁D, ²⁴₁₂Mg, ⁵⁶₂₆Fe, ⁸¹₃₅Br, ⁵⁶₂₆Fe³⁺ and the book's own wrong
+  ³⁵₇₉Br), Physics (²³⁵₉₂U, 2), Biology ("radioactive ¹⁴C"); Chemistry part 2's carbon numbering gets its printed spaces
+  back. Three tries were needed: the first joined a power to the next symbol ("10¹¹Nm²") and a formula's subscript to a
+  stray mark ("C²₂H₄Cl₂"); both are now tests. Not yet: numbers the text layer never had (Chemistry 2's ¹⁴₆C has only
+  "14C"): the page image.
+- **Lesson kept:** a reading guard is run on all 94 files and every changed line is read before it is trusted; a rule
+  that fixes the lines it was made for can break others.
