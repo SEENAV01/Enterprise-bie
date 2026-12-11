@@ -35,7 +35,8 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_ank.py", "tests/test_hisaab.py", "tests/test_naam.py", "tests/test_taaza.py",
        "tests/test_kitab_jaanch.py", "tests/test_tathya.py", "tests/test_mel.py",
        "tests/test_jeev.py",             # the scientific names, GBIF Backbone Taxonomy (part 5)
-       "tests/test_vm_tesseract.py")     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
+       "tests/test_vm_tesseract.py",     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
+       "tests/test_screen_words.py")     # words a phone can read, in their thing's colour (part 6)
 
 
 def main(argv=None):

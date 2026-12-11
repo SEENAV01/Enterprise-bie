@@ -5400,3 +5400,53 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   fetched for the films that need them.
 - **Lesson kept:** a name is checked against the world's list, not against our memory; an English word that is
   also a genus stays out unless the book means the organism.
+
+## 11 December 2026 (night): part 6, step 1: words a phone can read, in their thing's colour, and who a character is (PR `screen-language`)
+
+- **What Navin asked (11 December 2026, evening, ROADMAP "Part 6 as Navin sees it"):** "screen par aane wale words thode
+  proper readable size mein ho; jis colour ki cheej hai us colour mein ho"; on Claude's demo: "yeh kaise pata chalega yeh
+  chalta phirta emoji ek electron hai".
+- **What was missing (measured on the passed films b2 and b6c, each line played in the browser, every word's size read
+  on the screen):** the MP4 is recorded at 1280 × 720 and a phone held sideways shows it 390 px tall (× 0.54). There,
+  115 of b6c's 189 words were under 12 px (median 10.4 px, smallest 7.1 px): every subtitle (2.6vh: 10.1 px), every
+  earlier name (1.5 % of the width: 10.4 px), the path badge (capped at 13 px: 7 px), the name tags (1.2 units). On the
+  page itself on a phone held upright, 142 of 155 were under 12 px. tall.html's two views (720 px wide) set their names
+  at 2.7 % of the width: 10.5 px on the phone. A name was white or gold whatever it named, and the proton and the
+  electron were a white and a blue ball marked only "+" and "−".
+- **Changed in BIE (`screen-language`):**
+  - `bie/brain/studio_player.html`: every word on the frame (names, earlier names, word cards, bubbles, labels, the
+    question card, the corner badges, the path, the board, the counter, the table) is at least 1.75 % of the frame's
+    width (12 px on a phone held sideways) and 12 px on any screen; the size caps no longer cut it back on the MP4's
+    frame; tall.html's views use the same sizes through one factor (`--rk: 1.78`, 1280 / 720) instead of their own; the
+    MP4's subtitle is 3.4vh (13.3 px on the phone), and narrows to leave the path badge its corner before the badge is
+    moved up onto the picture (b6c's L13: "pH ki patti" stood on the scale's 0); words drawn on the picture (`text.skt`)
+    grow to the floor on a small screen (`readable()`, a few times a second); name tags take the floor; a sprite is at
+    least 20 px across on any screen so its mark reads;
+  - a name takes the colour of what it names (`tint`): a moving thing's own colour from the kit (its glow or its single
+    atom, else the move's colour), a place's from the picture under the name's point (most of the 49 pixels round it
+    one clear colour), made light enough to read on the dark frame; grey, black and white things, words, formulas and
+    bubbles keep the plain colours; the pointer's ring stays gold (it stands on the thing itself);
+  - an earlier name pushed off a question card goes down when going up would take it off the frame (b6c's L8: the
+    larger card hid "Stroma"); a name keeps above the MP4's subtitle;
+  - `bie/brain/molecule_kit.json`: the proton carries "H⁺" on its body (was "+"), the electron "e⁻" in white on a
+    slightly larger blue body (was "−"); each has a `name` ("proton", "electron") that rides under it for a moment the
+    first time it comes on a shot without a name of its own (`meet`);
+  - `tests/test_screen_words.py` (new, in the Task 044 lane): the floors, the subtitle, the factor, the marks, and three
+    browser checks (the MP4's frame, tall.html's view, a phone held upright: sizes, the colour from a green picture and
+    none from a grey one, the electron's mark and name).
+- **Measured (each line of the film played in the browser, words read on the screen):**
+  - b6c's MP4 on a phone held sideways: words under 12 px 115 of 189 → 0 of 196; median 10.4 → 13.3 px; smallest
+    7.1 → 12.1 px; words on words 0 → 0;
+  - b2's MP4: 115 of 189 → 0 of 196; words on words 2 → 2 (the same H⁺ passing the word "charge" on S8);
+  - b6c's page on a phone held upright: 142 of 155 → 11 of 162 (the particles' marks at 11.2 px);
+  - the look check (`tools/film_look.py`, the whole film on the page's own clock): b6c 7 → 7 problems and b2 9 → 8,
+    the same ones (still screens, the landscape MP4 on a phone held upright, b2's S8 pair); its first run after the
+    change found a name under the larger subtitle on b6c's S8 ("proton gradient"), now kept above it; the words on a
+    phone held upright grew from 15.8' to 18.3' (the bar is 24': that screen's film is tall.html);
+  - the passed films' forms are not touched (k18 30 rules and 42 of 42, b2 20 of 20 stand); film, look and
+    passed-output suites 889 passed, 2 xfailed; the Task 044 lane 1,034 passed. No AI, ₹0.
+- **Not yet:** the landscape MP4 on a phone held upright stays small by nature (tall.html is that screen's film); the
+  names' colours are judged by Navin on the next film; step 2 (motion by the kind of line), step 3 (expressions,
+  bubbles and a character voice), step 4 (one placement engine), step 5 (the same kit in the games).
+- **Lesson kept:** size a word by the screen the learner holds, not by the screen it is made on: a 1280-pixel frame
+  shown on a phone is about half its size.

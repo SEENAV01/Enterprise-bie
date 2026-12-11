@@ -36,6 +36,34 @@ files before and after:
    Computer Graphics) and a check of the screen's visual hierarchy (Visual Communication Design).
 Money, security, quality verdicts and licence and boundary decisions stay Navin's.
 
+### Part 6 as Navin sees it (11 December 2026, evening, after Claude's demos of a membrane and an electron)
+
+His words, asked what he expects of the screen: "screen par aane wale words thode proper readable size mein ho; jis
+colour ki cheej hai us colour mein ho aur thoda dhyan kheenchne wale interactive style mein ho, thoda animative style
+mein"; arrows, rings, boundary marking, direction and movement, and the icons (a dialogue bubble, a bulb) "properly script
+ke hisab se use ho, thoda interactive animated lage"; for the oily layer that does not let H⁺ through, "oily effect ya
+membrane khud bole, I will not let you go, charge ka effect dikhe"; "activation of the electron, path follow". On Claude's
+demos (22:19 to 22:36): a line a thing says is a short English sentence, heard spoken in its feeling; the electron wakes
+"jaise koi admi soke uthta hai" and says "Subah ho gayi, mamu"; the gag must not take the electron's own work away ("subha
+ho gayi mamu ke chakkar mein electron hi gayab kyu kar diya"); and a walking character must be known for what it is ("yeh
+kaise pata chalega yeh chalta phirta emoji ek electron hai"). 22:36: the same talking characters will turn revision into
+games, quick light ones or on real pictures and 3D models ("bahut raaste khulte hai"). 22:39: "I have a big vision ... I
+hope you know better so do it go ahead and try to make games a fun way when their design ki baat aayengi".
+
+So part 6 is BIE's screen language, built once as a shared kit that the film player, the game player and the notes all
+draw from (reuse, not one kit per player), in this order:
+1. Words a phone can read, in the colour of the thing they name, and every character's identity first: its scientific
+   mark (e⁻, H⁺, ATP) large and readable on it, its name tagged where it first comes, as the narration names it.
+2. Motion by the kind of line the script says: a thing that stops another (bump, bounce back, the barrier's shimmer), a
+   path followed (a trail), a thing excited (a jump, a ring), a charge felt (a pulse).
+3. Characters' expressions (asleep, waking, firm, glad) and speech bubbles: a short English line with its feeling, spoken in
+   a character voice apart from the narrator's (a voice engine with a cost or a licence comes to Navin first).
+4. One placement engine so that words, names, arrows, bubbles and marks never land on one another.
+5. The same kit in the games, made fun when their design comes.
+Rules from his notes: a character's science comes first and the gag with it, never instead of it; every new way of showing
+is first checked by Claude in a real browser before Navin sees it. Every step is measured on the passed films (k18, b2) and
+may break none of their rules.
+
 ## Agreed on 10 December 2026 · The film line and the books and courses side by side (binding)
 
 Navin, 10 December 2026, after Claude's view that the books work has two halves (11:21, 11:28): "haan mai sehmat hun abhi wala
