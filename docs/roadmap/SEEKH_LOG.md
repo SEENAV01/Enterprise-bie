@@ -5131,8 +5131,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   gone); locked films: only b2's `teer30` arrow changes, b2 2 → 2 (20 of 20), k18 30 → 30 (42 of 42), cf5s's exam floor
   and disagreements unchanged. Left: five still-screen lines (as in b2) and L13's last 3.5 s, where the turbine turns and
   the water flows but the whole frame changes little.
+- **Job b6b (with PRs #393 and #394), checked line by line beside b2's MP4 before sending:** ₹0, no AI, 12.1 minutes;
+  exam 20 of 20; the MP4 the same length as b2's, no empty stage; no stroke through a word. Two faults b2 did not have,
+  so it was not sent: L4's lit "Thylakoid membrane" had a jagged edge (the eyes, run again on b2's pictures, grew the
+  area where b2's own card had SAM's clean cut), and S9's "neeche ka paani = stroma" left the frame (pushed up and down
+  off the turning turbine). PR #397: a continued film lays the picture cards its earlier run wrote (`kept-cards`), and
+  a name slides sideways off a turning part and never past the frame's foot.
 - **Lesson kept:** a note from Navin is read for what he means, not for its narrowest form; when a reading leaves out
   something he would want, ask before building on it.
+- **Lesson kept:** "the same maps" means the same files, not the same steps run again: anything a passed film used is
+  taken back, never made afresh, unless a note asks for it.
 
 ## 11 December 2026 (morning): nuclides read in order (books half A, 2d i, PR #395)
 
