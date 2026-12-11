@@ -42,6 +42,7 @@ SUB = str.maketrans("0123456789+-−–nxi", "₀₁₂₃₄₅₆₇₈₉₊�
 SUP = str.maketrans("0123456789+-−–nxi", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻ⁿˣⁱ")
 SMALL = 0.86            # a mark is at most this share of its line's type size (7.6 under 9.1; 6.1 under 10.5)
 MARK_SPACE = 1.0        # points of white after a mark that are a word space (the glyphs around a mark nearly touch)
+MARK_NEAR = 25.0        # points: a mark's height is judged against the full glyphs this close to it
 GAP = 12.0              # points of white inside a line that may be a gutter (a justified word space stays under ~7)
 JUSTIFIED = 1.3         # word spaces within this ratio of each other on a line are a justified line's stretched spaces
 STRETCH = 2.5           # type sizes: a justified line's word space is never wider than this (a gutter or a cell gap is)
@@ -427,6 +428,110 @@ def drawn_arrows(page, lines: list) -> int:
     return count
 
 
+# --- 0f. roots and fractions drawn with strokes (2d i, part 3; Navin, 11 December 2026: the books first)
+# A root sign and a fraction's bar are drawn, not typed: the text layer has the radicand and the two halves of a fraction
+# but no √ and no bar. Physics 5 read "the speed at the bottom is 2gh" for √(2gh) and "K = m v.v = mv²" with "1" and "2"
+# on lines of their own for K = ½ m v·v = ½ mv² (the khakas: √ and ½ lost, 14 findings with the degree signs). A root
+# is a drawn path that rises to a flat stroke over glyphs; the glyphs under the stroke get "√(" and ")" (one glyph: "√").
+# A fraction is a short drawn rule with glyphs just above and just below it, centred on it and as wide as it, beside a
+# line at its height: the two halves leave their own lines and stand in that line as "½" or "(a)/(b)".
+ROOT_BAR = 4.0              # points: the shortest flat stroke over a radicand
+ROOT_RISE = 3.0             # points: the stroke into the flat one rises at least this much
+FRACTION_BAR = (3.0, 80.0)  # points: a fraction's rule is this wide
+FRACTION_GAP = 6.0          # points: the halves stand at most this far above and below the rule
+FRACTION_FIT = (4.0, 3.0)   # points: the rule is as wide as the wider half to this, and each half centred on it to this
+FRACTION_BESIDE = 30.0      # points: the line the fraction belongs to has a glyph this close to the rule
+VULGAR = {("1", "2"): "½", ("1", "3"): "⅓", ("2", "3"): "⅔", ("1", "4"): "¼", ("3", "4"): "¾", ("1", "5"): "⅕",
+          ("1", "6"): "⅙", ("1", "8"): "⅛", ("3", "8"): "⅜", ("5", "8"): "⅝", ("7", "8"): "⅞"}
+
+
+def _wrap(text: str) -> str:
+    """A fraction's half as it stands inline: in brackets when it is more than one word or holds a sign."""
+    return text if re.fullmatch(r"[\w.′²³⁰-⁹₀-₉]+", text) else f"({text})"
+
+
+def drawn_roots(page, lines: list) -> int:
+    """Put √ before each radicand a drawn root sign covers; the number put in."""
+    count = 0
+    for c in list(getattr(page, "curves", []) or []):
+        pts = c.get("pts") or []
+        if len(pts) < 3:
+            continue
+        (x1, y1), (x2, y2), before = pts[-2], pts[-1], pts[-3]
+        if abs(y2 - y1) > 0.6 or x2 - x1 < ROOT_BAR or not (before[1] > y1 + ROOT_RISE and before[0] < x1):
+            continue
+        for line in lines:
+            under = sorted((g for g in line.glyphs if x1 - 0.5 <= (g.x0 + g.x1) / 2 <= x2 + 0.5 and y1 - 1 <= g.top <= y1 + 5),
+                           key=lambda g: g.x0)
+            if not under or any(g.text in ("√", "√(") for g in line.glyphs if g.x1 <= under[0].x0 + 0.1 and g.x0 >= x1 - 8):
+                continue
+            first, last = under[0], under[-1]
+            whole = len(under) > 1 and not re.fullmatch(r"\d+", text_of(under))
+            after = sorted((g for g in line.glyphs if g.x0 >= last.x1 - 0.1 and g is not last), key=lambda g: g.x0)
+            gap = (after[0].x0 - last.x1) if after else 0.0
+            added = [Glyph("√(" if whole else "√", first.x0 - 0.02, first.x0 - 0.01, first.top, first.bottom, first.size,
+                           font="drawn")]
+            if whole:
+                added.append(Glyph(")", last.x1 + 0.01, last.x1 + 0.02, last.top, last.bottom, last.size,
+                                   space_after=last.space_after or gap > 1.5, font="drawn"))
+                last.space_after = False
+            elif gap > 1.5:
+                last.space_after = True
+            line.glyphs = line.glyphs + added
+            line.text = text_of(line.glyphs)
+            line.changed = True
+            count += 1
+            break
+    return count
+
+
+def drawn_fractions(page, lines: list) -> dict:
+    """Put each drawn fraction into the line at its height as "½" or "(a)/(b)", taking its halves out of their own lines;
+    {id of a line left empty: id of the line it went into}."""
+    rules = []
+    for o in list(getattr(page, "lines", []) or []) + list(getattr(page, "rects", []) or []):
+        x0, x1, top, bottom = float(o["x0"]), float(o["x1"]), float(o["top"]), float(o["bottom"])
+        if bottom - top <= 1.2 and FRACTION_BAR[0] <= x1 - x0 <= FRACTION_BAR[1]:
+            rules.append((x0, x1, (top + bottom) / 2))
+    absorbed = {}
+    for a, b, y in sorted(rules, key=lambda r: (r[2], r[0])):
+        middle = (a + b) / 2
+
+        def half(above):
+            found = [(g, l) for l in lines for g in l.glyphs if a - 1 <= (g.x0 + g.x1) / 2 <= b + 1
+                     and (y - FRACTION_GAP <= g.bottom <= y + 0.5 if above else y - 0.5 <= g.top <= y + FRACTION_GAP)]
+            return found if len({l.id for _, l in found}) == 1 else []
+        top, low = half(True), half(False)
+        if not top or not low:
+            continue
+        spans = [(min(g.x0 for g, _ in h), max(g.x1 for g, _ in h)) for h in (top, low)]
+        wide = max(s[1] - s[0] for s in spans)
+        if abs((b - a) - wide) > FRACTION_FIT[0] or any(abs((s[0] + s[1]) / 2 - middle) > FRACTION_FIT[1] for s in spans):
+            continue
+        halves = {top[0][1].id, low[0][1].id}
+        home = [l for l in lines if l.id not in halves and l.glyphs and l.top - 1 <= y <= l.bottom + 1
+                and any(abs(g.x1 - a) <= FRACTION_BESIDE or abs(g.x0 - b) <= FRACTION_BESIDE for g in l.glyphs)]
+        if not home:
+            continue                      # a rule between a table's rows, or a fraction standing alone: left as it is
+        line = min(home, key=lambda l: min(min(abs(g.x1 - a), abs(g.x0 - b)) for g in l.glyphs))
+        up, down = text_of([g for g, _ in top]), text_of([g for g, _ in low])
+        text = VULGAR.get((up, down)) or f"{_wrap(up)}/{_wrap(down)}"
+        for h in (top, low):
+            source = h[0][1]
+            taken = {id(g) for g, _ in h}
+            source.glyphs = [g for g in source.glyphs if id(g) not in taken]
+            source.text = text_of(source.glyphs) if source.glyphs else ""
+            if not source.glyphs:
+                absorbed[source.id] = line.id
+        left = [g for g in line.glyphs if g.x1 <= a + 1]
+        if left:
+            max(left, key=lambda g: g.x1).space_after = True
+        line.glyphs = line.glyphs + [Glyph(text, a, b, line.top, line.bottom, line.size, space_after=True, font="drawn")]
+        line.text = text_of(line.glyphs)
+        line.changed = True
+    return absorbed
+
+
 # --- 1. subscripts and superscripts
 
 # --- 0c. letters printed as digits in chemistry (2d i: chemistry notation; Navin, 10 December 2026)
@@ -636,11 +741,15 @@ def attach_marks(lines: list, body: float) -> dict:
         if not full:
             continue
         size = statistics.median(g.size for g in full)
-        middle = statistics.median(g.middle for g in full)
         height = statistics.median(g.bottom - g.top for g in full)
         moved = []
         for i, g in enumerate(line.glyphs):
-            if g.text in MARKS and g.size <= SMALL * size + 0.05 and abs(g.middle - middle) > 0.15 * height:
+            if g.text not in MARKS or g.size > SMALL * size + 0.05:
+                continue
+            # the middle of the glyphs around the mark: two columns on one printed line can stand at different heights
+            near = [o for o in full if abs((o.x0 + o.x1) / 2 - (g.x0 + g.x1) / 2) <= MARK_NEAR]
+            middle = statistics.median(o.middle for o in near) if len(near) >= 2 else statistics.median(o.middle for o in full)
+            if abs(g.middle - middle) > 0.15 * height:
                 touching = any(_touches(g, o) for o in line.glyphs if o is not g)
                 other = None if touching else _host(g, [h for h in hosts if h is not line])
                 if other is not None and any(_touches(g, o) for o in other.glyphs):
@@ -1216,6 +1325,16 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     arrows = drawn_arrows(page, lines)
     if arrows:
         notes.append(f"{arrows} equilibrium arrows drawn as two half-arrows read as ⇌")
+    roots = drawn_roots(page, lines)
+    if roots:
+        notes.append(f"{roots} root signs drawn as strokes read as √")
+    halves = drawn_fractions(page, lines)
+    if halves:
+        absorbed.update(halves)
+        lines = [l for l in lines if l.glyphs]
+    fractions = sum(1 for l in lines for g in l.glyphs if g.font == "drawn" and ("/" in g.text or g.text in VULGAR.values()))
+    if fractions:
+        notes.append(f"{fractions} fractions drawn with a bar read inline (½, (a)/(b))")
     letters = state_letters(lines)
     if letters:
         notes.append(f"{letters} letters printed as digits read as letters (the liquid's (l), an alcohol's -ol)")
@@ -1525,6 +1644,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     if at is None:
         at = len(rest) - sum(1 for p in rest if p.kind == "running" and p.box[1] >= HEAD_SHARE)
     pieces = rest[:at] + labels + rest[at:]
+    from .hisaab import check as balance_check      # an equation as read that does not balance: a sign or a number lost
+    for finding in balance_check("\n".join(p.text for p in pieces if p.kind != "running"), whole_lines=True):
+        notes.append(f"{finding['why']} (as read; check it on the page image)")
     for kind, words in (("label", "figure words kept out of the text"), ("table", "table rows kept as rows"),
                         ("equation", "equations"), ("aside", "side-column lines")):
         count = sum(1 for p in pieces if p.kind == kind)
