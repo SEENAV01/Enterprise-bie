@@ -5223,3 +5223,31 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Lesson kept:** a reading change is measured on every page of the 94 files, against an outside reader and against
   the khakas' own findings, and every page where the outside reader agrees less is looked at before the change is
   trusted.
+
+## 11 December 2026 (night): the books first, part 2: words printed as pictures (PR `books-pictures`)
+
+- **What the text layer lacks:** a full-page OCR of 651 pages (tesseract, as an outside measure) found 4,597 words the
+  text layer does not have: chemistry's tables printed as pictures (Table 2.6's electronic configurations, the Ksp and
+  thermodynamic tables), physics' tables drawn as outlines (Table 8.1, Young's moduli; Table 9.1, densities; Table 11.1,
+  heat capacities), and the words on figures (the kidney's parts, "Shield Volcano" and "Cinder Cone"). The khakas' "pages
+  with no text" are read since 10 December (the hidden-glyph guards); what is left of them are full-page pictures.
+- **Changed in BIE (`books-pictures`):** each figure region of a page is read by OCR with the QA section's tesseract
+  runner (`bie/qa/native_quality_v2/documents.py`, reused, not copied), and only the words no text-layer glyph covers
+  are kept: under a "Table" caption they become the table's rows (columns where every line leaves white), standing
+  under the caption; else the figure's words (labels, never taught; specks of a drawing are left out). A power of ten
+  whose small digits OCR took for a sign is written "10^?", never a wrong number; the page's notes say the rows came
+  from OCR, and the page image stays the check. Where tesseract is not installed the page reads as before
+  (`BIE_PICTURE_OCR=0` turns it off).
+- **Measured:** of the 4,597 missing words, BIE's reading held 29.3 % before (the same words elsewhere on the page) and
+  63.8 % now; 417 pages gained picture words (410 table rows, 2,922 figure lines). Physics 8's Table 8.1 reads
+  "Aluminium | 2710 | 70 | 110 | 95" for all nine materials (one OCR slip: bone's 9.4 as "9A"); Table 11.1 its six solids.
+  Reading order unchanged (poppler agreement 90.0 % before and after; the 28 layout checks still right). The 94 files
+  took 22.5 minutes on two CPUs with OCR. Reading tests 42 → 47 (a fake OCR stands in for tesseract, so the tests do not
+  depend on the machine; they pass with OCR off too); the reader's and the passed-output suites: 845 passed, 2 xfailed.
+  No AI, ₹0.
+- **Not yet:** equations printed as small pictures (the regions under 36 points are an equation's band and are not read;
+  tesseract reads mathematics badly: part 3 needs a mathematics reader); a map's place names (Geography 1, chapter 1);
+  OCR slips in small digits (Ksp's "10713" for 10⁻¹³). The live brain runs (GitHub Actions) and the VM have no
+  tesseract yet: until it is installed there, BIE's real runs read pages as before.
+- **Lesson kept:** words read from a picture are kept apart from the text layer's (their own block numbers from 9001,
+  the page's notes, never taught as figure words) and a number OCR could not read is marked, not guessed.
