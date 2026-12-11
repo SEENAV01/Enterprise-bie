@@ -40,6 +40,8 @@ SUP = str.maketrans("0123456789+-−–nxi", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻�
 SMALL = 0.86            # a mark is at most this share of its line's type size (7.6 under 9.1; 6.1 under 10.5)
 MARK_SPACE = 1.0        # points of white after a mark that are a word space (the glyphs around a mark nearly touch)
 GAP = 12.0              # points of white inside a line that may be a gutter (a justified word space stays under ~7)
+JUSTIFIED = 1.3         # word spaces within this ratio of each other on a line are a justified line's stretched spaces
+STRETCH = 2.5           # type sizes: a justified line's word space is never wider than this (a gutter or a cell gap is)
 GUTTER_LINES = 3        # lines that must share a gutter before a line is cut there
 ASIDE_WIDTH = 0.33      # share of the page width: a side column narrower than this can be an aside (two text columns are wider)
 TABLE_CELL = 30         # characters: a row whose every cell is this short is a table row
@@ -758,7 +760,12 @@ def _inside(box, regions, pad: float = FIGURE_PAD, ruled=None) -> bool:
 def _gaps(line: Line) -> list:
     """The wide white gaps inside the line, leaving out the one after a list mark ("•   Living", "1.   Parenchyma")."""
     ordered = sorted(line.glyphs, key=lambda g: g.x0)
-    gaps = [(a.x1, b.x0) for a, b in zip(ordered, ordered[1:]) if b.x0 - a.x1 >= GAP]
+    spaces = [b.x0 - a.x1 for a, b in zip(ordered, ordered[1:]) if b.x0 - a.x1 > 1.0]
+
+    def stretched(width):               # a justified line's word spaces: two more as wide on the line, none very wide
+        return width <= STRETCH * line.size and sum(1 for w in spaces if width / JUSTIFIED <= w <= width * JUSTIFIED) >= 3
+
+    gaps = [(a.x1, b.x0) for a, b in zip(ordered, ordered[1:]) if b.x0 - a.x1 >= GAP and not stretched(b.x0 - a.x1)]
     if gaps and (LIST_MARK.match(text_of([g for g in ordered if g.x1 <= gaps[0][0] + 0.01]))
                  or SECTION_NUMBER.match(text_of([g for g in ordered if g.x1 <= gaps[0][0] + 0.01]))):
         gaps = gaps[1:]                 # "11.5   WHAT IS LIGHT REACTION?": a heading's number, not a column
@@ -790,13 +797,248 @@ def _cut(glyphs, edges) -> list:
     return [p for p in parts if p]
 
 
+# --- 2b. the column divide and the page's bands (2d i, the layout reader; Navin, 11 December 2026: "kitabo wala kaam")
+# Two-column pages were read by cutting each line at any white the lines shared, and the right column began where most of
+# its lines started. An indented list in the right column moved that start past the column's own edge ("diversity." of
+# Geography 2, chapter 1, page 6, went into the left column), and a run of answer options below the columns joined them (the
+# exercise "(iii) Which type of volcanic eruptions ..." of Geography 2, chapter 3, was read inside the right column). Now the divide
+# is the white the most lines share beside column text, a line is cut there only when no ink crosses it, and the page is
+# read in bands: the columns of a band one after the other, a line of text across the divide ends the band. Tables,
+# boxes, captions and a figure's words stand across the columns without ending them: the book's columns run on around
+# them (Table 11.2 of Geography 2, chapter 11, sits between the two halves of the left column's paragraph on Af climate).
+COLUMN_RUN = 15         # characters: a run of a line this long beside a wide gap is column text (a table's cells are shorter)
+DIVIDE_SHARE = 0.8      # the divide is where at least this share of the most-shared white lies
+DROP_CAP = 2.0          # a single capital this much larger than the text opens the chapter's first word
+CHAPTER_TITLE = 1.5     # a line with capitals this much larger than the text is a chapter's title (small capitals around them)
+PAGE_NUMBER = re.compile(r"^[\divxlc]+(?:\s*[-–]\s*[\divxlc]+)?$")
+ASIDE_RUN = 4           # characters: a side column's entries ("Chapter 11") are short runs
+COLUMN_NEAR = 30.0      # points up or down: a line crossing a divide counts against it only this close to the columns
+COLUMN_INDENT = 15.0    # points: a column's paragraphs start this far in from its edge, at most
+COLUMN_REACH = 40.0     # points: the white just beside a run of column text where a divide can lie
+BOX_LINE = 0.6          # share of a ruled box's width: a line of one run this long inside it is the box's text, not a cell
+
+
+def _runs(line: Line) -> list:
+    """The line's glyphs split at its wide white gaps (``_gaps``), left to right."""
+    return _cut(line.glyphs, [(a + b) / 2 for a, b in _gaps(line)])
+
+
+def column_divide(lines: list, run: int = COLUMN_RUN):
+    """(x0, x1) in points: the white between the page's two text columns, or None for a page of one column. Swept along
+    the page one point at a time: at each point, the runs of column text that end just before it and those that start just
+    after it (the smaller count of the two sides), less the lines with ink there; the divide is the band where that is
+    highest. The two columns' lines need not share a baseline, and an indented list or a box in the right column leaves
+    white past the column's edge, but the column's own lines have ink there. A page counts as two columns only when the
+    right column's lines start at one edge (centred equations and numbers at the margin do not) and, for text columns,
+    the left column's justified lines end at one edge (a table's short rows beside paragraph ends are no column)."""
+    ends, starts, ink, edges, rims = Counter(), Counter(), Counter(), Counter(), Counter()
+    beside = {"end": {}, "start": {}}       # x: the heights of the column lines whose white reaches it from each side
+
+    def reach(xs, line, side):
+        for x in xs:
+            beside[side].setdefault(x, []).append(line.middle)
+        return xs
+
+    for line in lines:
+        runs = _runs(line)
+        for k, piece in enumerate(runs):
+            if len(text_of(piece)) < run:
+                continue
+            x0, x1 = min(g.x0 for g in piece), max(g.x1 for g in piece)
+            after = min(g.x0 for g in runs[k + 1]) if k + 1 < len(runs) else math.inf
+            before = max(g.x1 for g in runs[k - 1]) if k else -math.inf
+            # the white beside the run: all of it up to the line's next run, or a reach where the line ends here
+            ends.update(reach(range(math.ceil(x1), math.floor(after if after < math.inf else x1 + COLUMN_REACH) + 1),
+                              line, "end"))
+            starts.update(reach(range(math.ceil(before if before > -math.inf else x0 - COLUMN_REACH), math.floor(x0) + 1),
+                                line, "start"))
+            edges[round(x0)] += 1
+            rims[round(x1)] += 1
+
+    def near(heights, y):
+        return heights is not None and any(abs(h - y) <= COLUMN_NEAR for h in heights)
+
+    for line in lines:            # ink counts only among column lines (a table or a box below them crosses no column)
+        covered = {x for g in line.glyphs for x in range(math.floor(g.x0) + 1, math.ceil(g.x1))}
+        ink.update(x for x in covered if near(beside["end"].get(x), line.middle) and near(beside["start"].get(x), line.middle))
+    score = {x: min(ends[x], starts[x]) - ink.get(x, 0) for x in ends if x in starts}
+    if not score or max(score.values()) < GUTTER_LINES:
+        return None
+    peak = max(score.values())
+    start = end = min(x for x, value in score.items() if value == peak)
+    while score.get(start - 1, -1) >= DIVIDE_SHARE * peak:
+        start -= 1
+    while score.get(end + 1, -1) >= DIVIDE_SHARE * peak:
+        end += 1
+    if max(sum(edges.get(x + d, 0) for d in range(int(COLUMN_INDENT) + 1))
+           for x in range(int(end), int(end + COLUMN_REACH) + 1)) < GUTTER_LINES:
+        return None                 # no column edge (its lines and indented first lines): centred lines, not a column
+    if run >= COLUMN_RUN and max(sum(rims.get(x + d, 0) for d in (-1, 0, 1))
+                                 for x in range(int(start - COLUMN_REACH), int(start) + 1)) < GUTTER_LINES:
+        return None                 # the left column's justified lines end at one edge; short lines alone are no column
+    return (float(start), float(end))
+
+
+# --- 2c. ruled tables cell by cell (2d i, the layout reader: "Tables missing or scrambled", 25 findings)
+# A table's text came out line by line across its columns: Table 6.1 of Geography 1, chapter 6, lists the disasters of each kind down
+# its columns ("Blizzards | Earthquakes | Floods | Plants and" was read as a row), Table 11.2 of Geography 2, chapter 11, puts three
+# climates in each ruled group, and Table 5.3 of Chemistry 5 is a triangle of bond enthalpies. The table's drawn rules
+# give its cells (pdfplumber's table finder, "lines" strategy); each glyph goes to the cell it stands in, and a ruled row
+# is split into the rows its columns line up on when they are records: every column with more than one line has the
+# same number of lines that line up with another column's, or one column of short keys has a line for each ("H", "C",
+# "Si" of a bond table). A column of lists (Table 6.1) stays one cell.
+TABLE_RULES = {"vertical_strategy": "lines", "horizontal_strategy": "lines"}
+ROW_LINE = 1.5          # points: lines of two cells whose feet lie this close share a row
+TABLE_KEY = 6           # characters: a key column's entries ("Si", "1.", "Af") are this short
+
+
+def ruled_tables(page, regions) -> list:
+    """[(x0, top, x1, bottom, [[cell box or None]])]: the tables drawn with rules that stand in the page's figure regions
+    (a page frame or a running head's rule is no table; a table beside a photograph shares its region)."""
+    if not regions:
+        return []
+    out = []
+    try:
+        found = page.find_tables(TABLE_RULES)
+    except Exception:                    # a damaged drawing: the page is read without its tables
+        return []
+    for table in found:
+        box = tuple(float(v) for v in table.bbox)
+        rows = [list(row.cells) for row in table.rows]
+        if len(rows) < 2 or max(len(r) for r in rows) < 2:
+            continue
+        if not _inside(box, regions, pad=FIGURE_PAD):
+            continue
+        out.append(box + (rows,))
+    return out
+
+
+def _cell_text(lines: list) -> str:
+    """A cell's lines joined: a word cut at a line's end by a hyphen joins the next line without a space."""
+    out = ""
+    for text in lines:
+        if not out:
+            out = text
+        elif out.endswith("-") and text[:1].islower():
+            out += text
+        else:
+            out += " " + text
+    return out
+
+
+def _words(glyphs) -> list:
+    """The glyphs in words, left to right: a word ends where the printed line had a space or the white is a word space."""
+    words, current = [], []
+    for g in sorted(glyphs, key=lambda g: g.x0):
+        if current and (current[-1].space_after or g.x0 - current[-1].x1 > 1.0):
+            words.append(current)
+            current = []
+        current.append(g)
+    return words + ([current] if current else [])
+
+
+def table_rows(cells: list, head: bool = False) -> list:
+    """The records of one ruled row: ``cells`` is per cell its lines [(foot, text, ...)] down the cell; each record is per
+    cell the lines that belong to it. The row's records when its columns line up (see the section's note), else the
+    one record of whole cells. A table's head is one record ("Sl." over "No." is one heading, "Sl. No.")."""
+    def lined(i, foot):
+        return any(abs(foot - item[0]) <= ROW_LINE for j, cell in enumerate(cells) if j != i for item in cell)
+
+    counts = [sum(1 for item in cell if lined(i, item[0])) for i, cell in enumerate(cells)]
+    k = max(counts, default=0)
+    records = k >= 2 and sum(1 for c in counts if c == k) >= 2 and all(c in (0, 1, k) for c in counts)
+    keys = k >= 2 and any(c == k and len(cell) == k and all(len(item[1]) <= TABLE_KEY for item in cell)
+                          for c, cell in zip(counts, cells))
+    later = [item[1] for i, cell in enumerate(cells) if counts[i] == k
+             for item in [it for it in cell if lined(i, it[0])][1:]]
+    wrapped = later and sum(1 for t in later if t[:1].islower() or t[:1] in "([") * 2 >= len(later)
+    if head or wrapped or not (records or keys):     # a row whose cells wrap ("Present in" / "some") is one record
+        return [[list(cell) for cell in cells]]
+    first = next(i for i, c in enumerate(counts) if c == k)
+    anchors = [item[0] for item in cells[first] if lined(first, item[0])]
+    rows = [[[] for _ in cells] for _ in anchors]
+    for i, cell in enumerate(cells):
+        at = 0
+        for item in cell:
+            near = min(range(len(anchors)), key=lambda a: abs(anchors[a] - item[0]))
+            if abs(anchors[near] - item[0]) <= ROW_LINE and lined(i, item[0]):
+                at = near
+            rows[at][i].append(item)
+    return [row for row in rows if any(row)]
+
+
+def side_divide(lines: list, width: float):
+    """The divide beside a side column of short entries (a unit page's or a chapter's list of contents beside its first
+    paragraph), or None. Found like a column divide from runs of a few characters; then the side's entries are the runs
+    that stop short of the text's edge, and the divide is kept only when one stack of them (a line or two apart) is
+    short and narrow, at least three of them starting at one edge (the rest wrapped under them), beside at least three
+    runs of column text, and no line crosses the white between the widest entry and the text."""
+    found = column_divide(lines, ASIDE_RUN)
+    if not found:
+        return None
+    low, high = _divide_core(found)
+    runs = [(min(g.x0 for g in run), max(g.x1 for g in run), len(text_of(run)), line.top, line.bottom,
+             bool(PAGE_NUMBER.match(text_of(run)))) for line in lines for run in _runs(line)]
+
+    def stack(entries):                 # the longest run of entries one under the other, a line or two apart
+        best, current = [], []
+        for r in sorted(entries, key=lambda r: r[3]):
+            if current and r[3] - current[-1][3] > COLUMN_NEAR:
+                current = []
+            current.append(r)
+            best = max(best, current, key=len)
+        return best
+
+    for side in ("l", "r"):
+        text = [r for r in runs if r[2] >= COLUMN_RUN and (r[0] >= low if side == "l" else r[1] <= high)]
+        if not text:
+            continue
+        edge = min(r[0] for r in text) if side == "l" else max(r[1] for r in text)
+        entries = stack([r for r in runs if (r[1] < edge - 1 if side == "l" else r[0] > edge + 1)])
+        if len(entries) < GUTTER_LINES:
+            continue
+        if sum(r[5] for r in entries) * 2 >= len(entries):
+            continue                    # a contents page's numbers: each belongs to its line ("Interior of the Earth | 21")
+        start = Counter(round(r[0]) for r in entries).most_common(1)[0][1]
+        if (statistics.median(r[2] for r in entries) > TABLE_CELL or start < GUTTER_LINES
+                or max(r[1] for r in entries) - min(r[0] for r in entries) > ASIDE_WIDTH * width):
+            continue
+        top, bottom = entries[0][3], entries[-1][4]
+        if sum(1 for r in text if r[4] >= top and r[3] <= bottom) < GUTTER_LINES:
+            continue
+        # the white runs from the side's widest word to the text's edge: an entry may run up to the text with only a
+        # word space between ("Structural Organisation in could be boredom")
+        near = [l for l in lines if l.bottom >= top and l.top <= bottom]
+        words = [(min(g.x0 for g in w), max(g.x1 for g in w)) for l in near for w in _words(l.glyphs)]
+        if side == "l":
+            white = (max([x1 for x0, x1 in words if x1 < edge - 2] + [max(r[1] for r in entries)]), edge)
+        else:
+            white = (edge, min([x0 for x0, x1 in words if x0 > edge + 2] + [min(r[0] for r in entries)]))
+        if white[1] - white[0] >= 2 and not any(side_of(l.glyphs, white) == "across" for l in near):
+            return white
+    return None
+
+
+def _divide_core(divide) -> tuple:
+    """The part of the divide that ink of either column never reaches (at least a point wide)."""
+    low, high = divide[0] + 0.5, divide[1] - 0.5
+    if high - low < 1.0:
+        middle = (divide[0] + divide[1]) / 2
+        low, high = middle - 0.5, middle + 0.5
+    return low, high
+
+
+def side_of(glyphs, divide) -> str:
+    """"l", "r", "both" (ink on each side, none in the divide) or "across" (ink in the divide)."""
+    low, high = _divide_core(divide)
+    if any(g.x0 < high and g.x1 > low for g in glyphs):
+        return "across"
+    left, right = any(g.x1 <= low for g in glyphs), any(g.x0 >= high for g in glyphs)
+    return "both" if left and right else ("l" if left else "r")
+
+
 def _extent(glyphs) -> tuple:
     return (min(g.x0 for g in glyphs), min(g.top for g in glyphs), max(g.x1 for g in glyphs), max(g.bottom for g in glyphs))
-
-
-def _crosses(parts, divide: float) -> bool:
-    """Does any part of a line run across the column divide?"""
-    return any(min(g.x0 for g in p) < divide - 1 and max(g.x1 for g in p) > divide + 1 for p in parts)
 
 
 def _running_key(text: str) -> str:
@@ -865,26 +1107,13 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)
-    bands = gutters([l for l in lines if l.id not in running])
+    body_lines = [l for l in lines if l.id not in running]
+    bands = gutters(body_lines)
+    divide = column_divide(body_lines) or side_divide(body_lines, width)
+    split = (divide[0] + divide[1]) / 2 if divide else None
 
-    # Where the right column starts beside each gutter (the x most of its lines start at), and how far down it runs.
-    starts_at = {}
-    for band in bands:
-        firsts, tops = Counter(), []
-        for line in lines:
-            if line.id in running:
-                continue
-            for a, b in _gaps(line):
-                if min(b, band[1]) - max(a, band[0]) >= 2:
-                    firsts[round(b)] += 1
-                    tops.append((line.top, line.bottom))
-        if firsts:
-            x, count = firsts.most_common(1)[0]
-            if count >= GUTTER_LINES:
-                starts_at[band] = (float(x), min(t for t, _ in tops) - 20, max(b for _, b in tops) + 20)
-
-    # Cut each line at a shared gutter, where one side of a gap is a figure's and the other is not, and where a word
-    # starts exactly at the right column's start although the left entry ran close to it (no wide gap).
+    # Cut each line at a shared gutter, where one side of a gap is a figure's and the other is not, and at the column
+    # divide when no ink crosses it (the white there can be narrower than a gutter's: a justified line ends close to it).
     parts_of = {}
     for line in lines:
         if line.id in running:
@@ -898,15 +1127,69 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             if any(min(b, gb) - max(a, ga) >= 2 for ga, gb in bands) or (
                     _inside(_extent(left), regions) != _inside(_extent(right), regions)):
                 cuts.append(middle)
-        ordered = sorted(line.glyphs, key=lambda g: g.x0)
-        for band, (start, top, bottom) in starts_at.items():
-            if not top <= line.top <= bottom or any(band[0] - 2 <= c <= start + 2 for c in cuts):
-                continue
-            for prev, g in zip(ordered, ordered[1:]):
-                if abs(g.x0 - start) <= 1.5 and (prev.space_after or g.x0 - prev.x1 >= 2) and ordered[0].x0 < band[0]:
-                    cuts.append((prev.x1 + g.x0) / 2)
-                    break
+        if divide and side_of(line.glyphs, divide) == "both":
+            cuts = [c for c in cuts if not divide[0] - 2 <= c <= divide[1] + 2] + [split]
         parts_of[line.id] = _cut(line.glyphs, sorted(cuts)) if cuts else [line.glyphs]
+
+    # Ruled tables cell by cell: each glyph of a part inside a table's rules goes to the cell it stands in (or the nearest
+    # one); the table's records stand where its first part was read, each one piece "cell | cell", the other parts' ids
+    # absorbed into their record. A caption inside the frame stays the caption.
+    def pid_of(line_id, k):
+        return line_id if k == 0 else f"{line_id}.{k + 1}"
+
+    grids, consumed, table_pieces = ruled_tables(page, regions), {}, {}
+    rank = {pid_of(line.id, k): (n, k) for n, line in enumerate(lines) for k in range(len(parts_of[line.id]))}
+    for t, grid in enumerate(grids):
+        boxes = [(r, c, box) for r, row in enumerate(grid[4]) for c, box in enumerate(row) if box]
+        if not boxes:
+            continue
+        placed = {}                   # (row, cell) -> {part id: [glyphs]}
+        for line in body_lines:
+            for k, part in enumerate(parts_of[line.id]):
+                if (line.id, k) in consumed or not _inside(_extent(part), [grid[:4]], pad=2.0) or CAPTION.match(text_of(part)):
+                    continue
+                for word in _words(part):      # a whole word to one cell: a rule drawn into "Homo" does not split it
+                    cx = (min(g.x0 for g in word) + max(g.x1 for g in word)) / 2
+                    cy = statistics.median((g.top + g.bottom) / 2 for g in word)
+                    r, c, _ = min(boxes, key=lambda b: (0 if b[2][0] <= cx <= b[2][2] and b[2][1] <= cy <= b[2][3] else 1,
+                                                        abs((b[2][0] + b[2][2]) / 2 - cx) + abs((b[2][1] + b[2][3]) / 2 - cy)))
+                    placed.setdefault((r, c), {}).setdefault(pid_of(line.id, k), []).extend(word)
+                consumed[(line.id, k)] = t
+        pieces_here, used, head = [], set(), True
+        for r, row in enumerate(grid[4]):
+            cells = [sorted(((max(g.bottom for g in gl), text_of(gl), pid, gl) for pid, gl in placed.get((r, c), {}).items()),
+                            key=lambda item: (item[0], rank[item[2]])) for c in range(len(row))]
+            if not any(cells):
+                continue
+            records, head = table_rows(cells, head), False
+            for record in records:
+                ids = sorted({item[2] for cell in record for item in cell}, key=rank.get)
+                text = " | ".join(_cell_text([item[1] for item in cell]) for cell in record)
+                free = [i for i in ids if i not in used]
+                if not free:                  # every line of it already names a record: it joins the last one
+                    last = pieces_here[-1]
+                    pieces_here[-1] = Piece(last.id, last.text + " " + text, last.box, "table")
+                    continue
+                pid = free[0]
+                used.add(pid)
+                glyphs = [g for cell in record for item in cell for g in item[3]]
+                pieces_here.append(Piece(pid, text, norm(_extent(glyphs)), "table"))
+                for other in ids:
+                    if other not in used:
+                        absorbed.setdefault(other, pid)
+        if pieces_here:
+            first = min((key for key, tt in consumed.items() if tt == t), key=lambda key: rank[pid_of(*key)])
+            table_pieces[first] = pieces_here
+            notes.append(f"a ruled table read cell by cell ({len(pieces_here)} rows)")
+    for key, value in list(absorbed.items()):
+        if value is not None and any(p.id == key for ps in table_pieces.values() for p in ps):
+            del absorbed[key]
+    grid_ids = {p.id for ps in table_pieces.values() for p in ps}
+
+    # the right column's own edge is a margin too: its lines' parts start there (a worked example beside a figure)
+    part_starts = Counter(round(min(g.x0 for g in part)) for line in body_lines for part in parts_of[line.id][1:]
+                          if abs(statistics.median(g.size for g in part) - body) <= 0.3)
+    margins = margins + [x for x, count in part_starts.items() if count >= GUTTER_LINES and x not in margins]
 
     def kind_of(glyphs, text, line_id, whole=False):
         if line_id in running:
@@ -920,12 +1203,13 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             return "equation"
         if whole and text.strip() in ZONES:
             return "heading"
-        if whole and len(text) <= HEADING_CHARS and (size >= TITLE * body or (
+        if whole and len(text) <= HEADING_CHARS and (size >= TITLE * body or max(g.size for g in glyphs) >= CHAPTER_TITLE * body or (
                 SECTION.match(text) and (size > body + 0.4 or _upper_share(text) >= 0.6))):
             return "heading"
-        if _inside(box, regions, pad=2.0, ruled=True):
-            return "table"
-        at_margin = whole and not small and any(abs(box[0] - m) <= 2 for m in margins)
+        ruled = [r for r in regions if len(r) > 4 and r[4] and _inside(box, [r], pad=2.0)]
+        if ruled and not (box[2] - box[0]) >= BOX_LINE * (ruled[0][2] - ruled[0][0]):
+            return "table"           # a line across most of its ruled box is the box's text (a worked example)
+        at_margin = not small and any(abs(box[0] - m) <= 2 for m in margins) and (whole or len(text) > LINE_LABEL_CHARS)
         if _inside(box, regions, ruled=False) and not at_margin and (
                 small or len(text) <= (LINE_LABEL_CHARS if whole else LABEL_CHARS)):
             return "label"
@@ -934,6 +1218,14 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     entries = []                # (line, piece, side box)
     for line in lines:
         parts = parts_of[line.id]
+        if any((line.id, k) in consumed for k in range(len(parts))):
+            for k, glyphs in enumerate(parts):
+                if (line.id, k) in table_pieces:
+                    entries += [(line, piece) for piece in table_pieces[(line.id, k)]]
+                elif (line.id, k) not in consumed:
+                    text = text_of(glyphs)
+                    entries.append((line, Piece(pid_of(line.id, k), text, norm(_extent(glyphs)), kind_of(glyphs, text, line.id))))
+            continue
         texts = [line.text] if len(parts) == 1 else [text_of(p) for p in parts]
         if len(parts) >= 2 and all(len(t) <= TABLE_CELL for t in texts) and line.id not in running:
             entries.append((line, Piece(line.id, " | ".join(texts), norm(_extent(line.glyphs)), "table")))
@@ -942,9 +1234,26 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             pid = line.id if k == 0 else f"{line.id}.{k + 1}"
             entries.append((line, Piece(pid, text, norm(_extent(glyphs)), kind_of(glyphs, text, line.id, len(parts) == 1))))
     rows = [i for i, (line, piece) in enumerate(entries) if piece.kind == "table" and len(parts_of[line.id]) > 1
-            and " | " in piece.text]
+            and " | " in piece.text and piece.id not in grid_ids]
+    order_of = {line.id: k for k, line in enumerate(body_lines)}
+
+    def beside_column_text(line):
+        """Is the line cut only at the divide, with a line of column text just above or below it ("Dykes" beside a
+        paragraph's last words "called sills.")?"""
+        if not divide or len(parts_of[line.id]) != 2 or side_of(line.glyphs, divide) != "both":
+            return False
+        k = order_of.get(line.id)
+        near = [body_lines[j] for j in (k - 1, k + 1) if k is not None and 0 <= j < len(body_lines)]
+        return any(abs(other.top - line.top) <= 2.5 * body and side_of(other.glyphs, divide) != "across"
+                   and any(len(text_of(p)) > TABLE_CELL for p in parts_of[other.id]) for other in near)
+
     for i in reversed(rows):            # a row of short cells with no such row next to it is one line, not a table
         line, piece = entries[i]
+        if beside_column_text(line):
+            parts = parts_of[line.id]    # the two columns' short ends: their parts, not a table row
+            entries[i:i + 1] = [(line, Piece(line.id if k == 0 else f"{line.id}.{k + 1}", text_of(p), norm(_extent(p)),
+                                             kind_of(p, text_of(p), line.id))) for k, p in enumerate(parts)]
+            continue
         if any(j in rows and abs(entries[j][0].top - line.top) <= 40 for j in (i - 1, i + 1)):
             continue
         if _inside(_extent(line.glyphs), regions, ruled=True):
@@ -957,63 +1266,68 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
         parts_of[line.id] = [line.glyphs]
         entries[i] = (line, Piece(line.id, line.text, norm(_extent(line.glyphs)), kind_of(line.glyphs, line.text, line.id, True)))
 
-    # Text columns: around each gutter, the lines that do not cross it are read left column first, right column next;
-    # a side of short entries beside longer text is an aside, read after the text.
-    ordered, used = [], set()
+    # The page in bands: a line of text across the divide (or a title) ends a band; inside a band the left column is read,
+    # then the right one. Tables, boxes, captions and a figure's words do not end a band (the columns run on around them):
+    # one that stands across the divide is read in the left column, at its place down the page. A side of short entries
+    # beside longer text is an aside, read after the text.
     flow = [e for e in entries if e[1].kind != "running"]
-    for band in bands:
-        middle = starts_at[band][0] - 1 if band in starts_at else (band[0] + band[1]) / 2
-        cut_rows = [i for i, (line, piece) in enumerate(flow) if i not in used and len(parts_of[line.id]) > 1
-                    and any(min(band[1], b) - max(band[0], a) >= 2 for a, b in _gaps(line))]
-        if not cut_rows or flow[cut_rows[0]][1].kind == "table":
+    out = []
+
+    def across(piece):
+        low, high = _divide_core(divide)
+        return piece.box[0] * width < high and piece.box[2] * width > low
+
+    def floats(piece):
+        return piece.kind in ("table", "caption", "label") or _inside(
+            (piece.box[0] * width, piece.box[1] * height, piece.box[2] * width, piece.box[3] * height), regions, pad=2.0)
+
+    def ends_band(line, piece):
+        if across(piece) and not floats(piece):
+            return True
+        big = line.size >= TITLE * body or max(g.size for g in line.glyphs) >= CHAPTER_TITLE * body
+        return len(parts_of[line.id]) == 1 and big and piece.kind in ("text", "heading")
+
+    groups, current = [], []
+    for entry in flow:
+        if divide and ends_band(*entry):
+            if current:
+                groups.append(current)
+            groups.append([entry])
+            current = []
+        else:
+            current.append(entry)
+    if current:
+        groups.append(current)
+    for group in groups:
+        if not divide or len(group) == 1:
+            out += [piece for _, piece in group]
             continue
-        start, end = min(cut_rows), max(cut_rows)
-        while start > 0 and not _crosses(parts_of[flow[start - 1][0].id], middle) and flow[start - 1][1].kind != "table":
-            start -= 1
-        while end < len(flow) - 1 and not _crosses(parts_of[flow[end + 1][0].id], middle) and flow[end + 1][1].kind != "table":
-            end += 1
-        zone = [i for i in range(start, end + 1) if i not in used]
-        if not zone:
-            continue
-        left = [i for i in zone if (flow[i][1].box[0] + flow[i][1].box[2]) / 2 * width < middle]
-        right = [i for i in zone if i not in left]
+        left = [i for i, (_, piece) in enumerate(group) if across(piece) or (piece.box[0] + piece.box[2]) / 2 * width < split]
+        right = [i for i in range(len(group)) if i not in left]
         for idx in (left, right):          # a side that is mostly a figure's words: its short words are the figure's too
-            kinds = [flow[i][1].kind for i in idx]
-            if kinds.count("label") * 2 >= len(kinds):
+            kinds = [group[i][1].kind for i in idx]
+            if kinds and kinds.count("label") * 2 >= len(kinds):
                 for i in idx:
-                    line, piece = flow[i]
+                    line, piece = group[i]
                     if piece.kind == "text" and len(piece.text) <= LABEL_CHARS:
-                        flow[i] = (line, Piece(piece.id, piece.text, piece.box, "label"))
-        texts = {side: [flow[i][1] for i in idx if flow[i][1].kind == "text"] for side, idx in (("l", left), ("r", right))}
-        if not texts["l"] or not texts["r"]:
-            used.update(zone)
-            ordered.append((zone[0], left + right))
-            continue
-        def narrow(ps):
-            return (max(p.box[2] for p in ps) - min(p.box[0] for p in ps)) <= ASIDE_WIDTH
-        short = {side: statistics.median(len(p.text) for p in ps) <= TABLE_CELL and narrow(ps) for side, ps in texts.items()}
+                        group[i] = (line, Piece(piece.id, piece.text, piece.box, "label"))
+        texts = {side: [group[i][1] for i in idx if group[i][1].kind == "text"] for side, idx in (("l", left), ("r", right))}
         order = left + right
-        if short["l"] and not short["r"]:
-            order = right + left
-        for side, idx in (("l", left), ("r", right)):
-            if short[side] and not short["r" if side == "l" else "l"]:
-                for i in idx:
-                    line, piece = flow[i]
-                    if piece.kind == "text":
-                        flow[i] = (line, Piece(piece.id, piece.text, piece.box, "aside"))
-        used.update(zone)
-        ordered.append((zone[0], order))
-        notes.append(f"two columns read one after the other ({len(left)} + {len(right)} lines)")
-    out, done = [], set()
-    starts = {start: order for start, order in ordered}
-    for i in range(len(flow)):
-        if i in starts:
-            for j in starts[i]:
-                out.append(flow[j][1])
-                done.add(j)
-        if i in used or i in done:
-            continue
-        out.append(flow[i][1])
+        if texts["l"] and texts["r"]:
+            def narrow(ps):
+                return (max(p.box[2] for p in ps) - min(p.box[0] for p in ps)) <= ASIDE_WIDTH
+            short = {side: statistics.median(len(p.text) for p in ps) <= TABLE_CELL and narrow(ps)
+                     for side, ps in texts.items()}
+            if short["l"] and not short["r"]:
+                order = right + left
+            for side, idx in (("l", left), ("r", right)):
+                if short[side] and not short["r" if side == "l" else "l"]:
+                    for i in idx:
+                        line, piece = group[i]
+                        if piece.kind == "text":
+                            group[i] = (line, Piece(piece.id, piece.text, piece.box, "aside"))
+            notes.append(f"two columns read one after the other ({len(left)} + {len(right)} lines)")
+        out += [group[i][1] for i in order]
     pieces = [e[1] for e in entries if e[1].kind == "running" and e[0].top < HEAD_SHARE * height] + out + [
         e[1] for e in entries if e[1].kind == "running" and e[0].top >= HEAD_SHARE * height]
     pieces = [Piece(p.id, PRIVATE.sub("", p.text).strip(), p.box, p.kind) for p in pieces]
@@ -1050,6 +1364,15 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             merged.remove(nxt)
             absorbed[nxt.id] = current.id
             current = joined
+    for cap in [p for p in merged if len(p.text) == 1 and p.text.isupper() and size_of.get(p.id, 0) >= DROP_CAP * body]:
+        at = merged.index(cap)           # a drop capital: "T" over "he ocean water is dynamic" is "The ocean water ..."
+        if at + 1 < len(merged) and merged[at + 1].kind == "text" and merged[at + 1].text[:1].islower() \
+                and merged[at + 1].box[1] <= cap.box[3] and merged[at + 1].box[0] >= cap.box[0]:
+            nxt = merged[at + 1]
+            merged[at] = Piece(nxt.id, cap.text + nxt.text, (cap.box[0], min(cap.box[1], nxt.box[1]), nxt.box[2], nxt.box[3]),
+                               "text")
+            del merged[at + 1]
+            absorbed[cap.id] = nxt.id
     for heading in [p for p in merged if p.kind == "heading"]:      # a heading set on two lines is one heading
         at = merged.index(heading)
         if at + 1 < len(merged):

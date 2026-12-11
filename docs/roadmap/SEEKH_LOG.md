@@ -5182,3 +5182,44 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   checks between them.
 - **Lesson kept:** a passed film's verbs are checked against what each line's words say, filling against emptying; and
   a cut in a render is safe only when nothing after it depends on what came before it.
+
+## 11 December 2026 (evening): the books first, part 1: the page's layout (PR `books-layout`)
+
+- **Navin, 13:25:** "Lets do kitabo wala kaam and courses work with full focus and dedication before doing anything else".
+  Part 1 of the agreed order: the page's layout, two-column reading order (29 findings in the khakas) and tables (25).
+- **Measured first:** the khakas had read the PDF's raw text layer; BIE's own reader (`bie/brain/reading.py`) already
+  read 13 of 28 checked findings right. Its columns were found by cutting each line at any white three lines shared,
+  and the right column began where most of its lines started. An indented list moved that start (Geography 2, chapter 1,
+  page 6: "diversity." read into the left column); answer options under the columns joined them (chapter 3, page 8:
+  "(iii) Which type of volcanic eruptions" read inside the right column); a chapter's title in the right half sat inside
+  a sentence (chapter 4, page 1); a drop capital stood apart from its word (chapter 13: "T" / "he ocean water"). Tables
+  came out line by line across their columns: Biology 1's Table 1.1 (a rule drawn into "Homo" split the names; mango's
+  ranks beside wheat's), Geography 1's Table 6.1 (lists of disasters read across), Chemistry 5's Table 5.3 (read column
+  by column).
+- **Changed in BIE (`books-layout`):**
+  - the column divide: a sweep along the page one point at a time, counting the runs of column text that end just
+    before each point and those that start just after it, less the lines with ink there (counted only among the
+    column lines, so a table below them does not count); kept only when the right column starts at one edge and the
+    left column's justified lines end at one;
+  - the page in bands: a line of text across the divide, or a chapter's title, ends a band; inside it the left column
+    is read, then the right; tables, boxes, captions and a figure's words do not end a band (the book's columns run on
+    around them) and stand where they are;
+  - a side column of short entries (a unit page's chapters, a chapter's contents) is found beside the first paragraph
+    and read after it, even with wrapped entries and one reaching close to the text; a contents page's numbers stay
+    with their lines;
+  - a justified line's stretched word spaces are no gutter; a drop capital joins its word;
+  - ruled tables read cell by cell from their drawn rules (pdfplumber's table finder, already BIE's PDF library, MIT):
+    each word goes to the cell it stands in; a ruled row is split into its records when its columns line up, not when
+    its cells wrap ("Present in" / "some") or hold lists (Table 6.1); a table's head is one record; a worked example's
+    box is text, not a table.
+- **Measured after:** the 28 checked findings 13 → 28 right. An outside measure, poppler's own reading order
+  (pdftotext): two consecutive lines of BIE's reading also consecutive in poppler's, 85.6 % → 90.1 % over 1,408
+  pages of the 94 files. Every page where it fell was looked at: contents pages and conversion tables, which poppler
+  reads across and BIE now reads down their columns, and equations beside figures (below). Reading tests 32 → 42; the
+  22 suites that use the reader: 689 passed; the passed-output suites: 151 passed. No AI, ₹0.
+- **Not yet:** equations printed near a figure are still taken for the figure's words (Physics 10, Example 10.7's
+  answer); small digits in a table row are read as superscripts (Geography 2, chapter 9: "5 km" as "⁵ km"); equations
+  and tables printed as pictures, and pages with no text (part 2); tables drawn without rules.
+- **Lesson kept:** a reading change is measured on every page of the 94 files, against an outside reader and against
+  the khakas' own findings, and every page where the outside reader agrees less is looked at before the change is
+  trusted.

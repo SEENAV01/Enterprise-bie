@@ -13,9 +13,15 @@ from bie.brain import reading, studio
 from bie.brain.pages import Block, Page, load_pages
 
 
+from pdfminer.fontmetrics import FONT_METRICS
+
+HELVETICA = FONT_METRICS["Helvetica"][1]
+
+
 def make_pdf(pages, width=612, height=792):
-    """A PDF with one Helvetica text object per (x, baseline y, size, text) and a curve per (x0, y0, x1, y1) box;
-    y counts from the bottom of the page, as in PDF."""
+    """A PDF with one Helvetica text object per (x, baseline y, size, text[, width]) (with a width, the line is justified
+    to it, as a book's column is), a curve per (x0, y0, x1, y1) box and a straight rule per (x0, y0, x1, y1); y counts
+    from the bottom of the page, as in PDF."""
     objects = []
 
     def add(body):
@@ -26,11 +32,17 @@ def make_pdf(pages, width=612, height=792):
     page_ids, content_ids = [], []
     for page in pages:
         ops = []
-        for x, y, size, text in page.get("text", []):
+        for x, y, size, text, *justify in page.get("text", []):
             safe = text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-            ops.append(f"BT /F1 {size} Tf {x} {y} Td ({safe}) Tj ET")
+            spacing = "0 Tw "                     # word spacing stays set from one text object to the next
+            if justify and text.count(" "):      # a justified line: its word spaces stretched to end at x + width
+                natural = sum(HELVETICA.get(c, 556) for c in text) * size / 1000
+                spacing = f"{(justify[0] - natural) / text.count(' '):.3f} Tw "
+            ops.append(f"BT /F1 {size} Tf {spacing}{x} {y} Td ({safe}) Tj ET")
         for x0, y0, x1, y1 in page.get("curves", []):
             ops.append(f"{x0} {y0} m {x0} {y1} {x1} {y0} {x1} {y1} c S")
+        for x0, y0, x1, y1 in page.get("rules", []):
+            ops.append(f"{x0} {y0} m {x1} {y1} l S")
         stream = "\n".join(ops).encode("latin-1")
         content_ids.append(add(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream"))
         page_ids.append(add(None))
@@ -507,3 +519,166 @@ class Nuclides(unittest.TestCase):
         before = (power.text, formula.text)
         self.assertEqual(reading.nuclides([power, formula]), 0)
         self.assertEqual((power.text, formula.text), before)
+
+
+LEFT = ["Every geographical phenomenon undergoes", "change through time and can be explained",
+        "temporally. The changes in landforms and", "vegetation have followed a definite course",
+        "of history. Many geographical features", "result from the decision making process",
+        "by different institutions at one point of", "time. It is possible to convert time to space."]
+RIGHT = ["forests, etc. will be identified, discussed", "and delimited. In the regional approach the",
+         "world is divided into regions at different", "levels and then all the phenomena in a",
+         "region are studied in a holistic manner", "searching for unity in"]
+
+
+def column(x, top, lines, width=210, step=13, last=True):
+    """A column's lines justified to ``width``, the paragraph's last line (``last``) left at its own length."""
+    return [(x, top - step * n, 10, line) + (() if last and n == len(lines) - 1 else (width,))
+            for n, line in enumerate(lines)]
+
+
+class Layout(unittest.TestCase):
+    """The layout reader (Navin, 11 December 2026: the books first; the khakas' 29 two-column findings): the page is read
+    in bands, the left column then the right one, around a divide the most lines leave white beside column text."""
+
+    def texts(self, page):
+        return [b.text for b in page.blocks if b.kind != "running"]
+
+    def test_a_short_line_beside_an_indented_list_stays_in_its_column(self):
+        # Geography 2, chapter 1, page 6: the right column's list items hang at 330, more of them than the column's own lines;
+        # the paragraph's last word "diversity." starts at the column's edge, 300, beside a line of the left column.
+        text = column(60, 700, LEFT)
+        text += column(300, 700, RIGHT)
+        text += [(300, 700 - 13 * 6, 10, "diversity.")]
+        items = ["(i) Geomorphology is devoted to the", "study of landforms and their evolution",
+                 "(ii) Climatology encompasses the study", "of the structure of the atmosphere"]
+        text += [(330, 700 - 13 * (8 + n), 10, line) for n, line in enumerate(items)]
+        read = self.texts(blocks_of(make_pdf([{"text": text}]))[0])
+        self.assertEqual(read[:len(LEFT)], LEFT)
+        self.assertEqual(read[read.index("searching for unity in") + 1], "diversity.")
+        self.assertEqual(read[-len(items):], items)
+
+    def test_answer_options_below_the_columns_are_read_in_their_own_order(self):
+        # Geography 2, chapter 3, page 8: under the two columns, an exercise of full-width questions with two options a line;
+        # the third question, wider than the page's middle, was read inside the right column.
+        text = column(60, 700, LEFT)
+        text += column(300, 700, RIGHT)
+        below = [(80, 560, 10, "(i) Which one of the following earthquake waves is more destructive?"),
+                 (100, 546, 10, "(a) P-waves"), (290, 546, 10, "(c) Surface waves"),
+                 (100, 532, 10, "(b) S-waves"), (290, 532, 10, "(d) None of the above"),
+                 (80, 518, 10, "(iii) Which type of volcanic eruptions have caused Deccan Trap formations?"),
+                 (100, 504, 10, "(a) Shield"), (290, 504, 10, "(c) Composite")]
+        read = self.texts(blocks_of(make_pdf([{"text": text + below}]))[0])
+        self.assertEqual(read[:len(LEFT) + len(RIGHT)], LEFT + RIGHT)
+        tail = read[len(LEFT) + len(RIGHT):]
+        self.assertEqual(tail[0], below[0][3])
+        self.assertLess(tail.index(below[5][3]), next(i for i, t in enumerate(tail) if "Shield" in t))
+        self.assertTrue(all("(i) Which" not in t and "(iii) Which" not in t for t in read[:len(LEFT) + len(RIGHT)]))
+
+    def test_two_columns_need_not_share_their_baselines(self):
+        # Geography 1, chapter 4, page 5: the right column's lines sit half a line lower than the left column's.
+        text = column(60, 700, LEFT)
+        text += column(300, 693, RIGHT)
+        read = self.texts(blocks_of(make_pdf([{"text": text}]))[0])
+        self.assertEqual(read, LEFT + RIGHT)
+
+    def test_the_columns_run_on_around_a_table_across_the_page(self):
+        # Geography 2, chapter 11, page 2: Table 11.2 stands across both columns; the left column's paragraph goes on below it
+        # and only then does the right column begin.
+        top, bottom = LEFT[:4], LEFT[4:]
+        text = column(60, 700, top, last=False)
+        text += column(300, 700, RIGHT[:4], last=False)
+        text += [(70, 618, 10, "Group"), (230, 618, 10, "Type"), (420, 618, 10, "Code"),
+                 (70, 600, 10, "Tropical"), (230, 600, 10, "Tropical wet"), (420, 600, 10, "Af")]
+        rules = [(60, 630, 540, 630), (60, 592, 540, 592), (60, 612, 540, 612),
+                 (60, 592, 60, 630), (220, 592, 220, 630), (410, 592, 410, 630), (540, 592, 540, 630)]
+        text += column(60, 570, bottom)
+        text += column(300, 570, RIGHT[4:])
+        page = blocks_of(make_pdf([{"text": text, "rules": rules}]))[0]
+        read = self.texts(page)
+        tables = [b.text for b in page.blocks if b.kind == "table"]
+        self.assertEqual(tables, ["Group | Type | Code", "Tropical | Tropical wet | Af"])
+        self.assertEqual([t for t in read if t not in tables], top + bottom + RIGHT)
+        self.assertLess(read.index(top[-1]), read.index(tables[0]))
+        self.assertLess(read.index(tables[-1]), read.index(bottom[0]))
+
+    def test_a_ruled_table_is_read_by_its_records_and_a_column_of_lists_stays_whole(self):
+        def table(cells_by_col, x0s):
+            text, n = [], 0
+            for x, col in zip(x0s, cells_by_col):
+                text += [(x + 6, 600 - 12 * i, 9, t) for i, t in enumerate(col)]
+            right, low = 540, 600 - 12 * max(len(c) for c in cells_by_col) - 4
+            rules = [(60, 626, right, 626), (60, 610, right, 610), (60, low, right, low)]
+            rules += [(x, low, x, 626) for x in x0s] + [(right, low, right, 626)]
+            head = [(x + 6, 614, 9, f"Head {i + 1}") for i, x in enumerate(x0s)]
+            return {"text": head + text, "rules": rules}
+
+        records = table([["Tropical wet", "Tropical monsoon", "Tropical dry"], ["Af", "Am", "Aw"],
+                         ["No dry season", "Short dry season", "Winter dry season"]], [60, 220, 380])
+        lists = table([["Blizzards", "Thunderstorms", "Lightening", "Tornadoes"], ["Earthquakes", "Landslides"],
+                       ["Floods", "Tidal Waves", "Tsunami"]], [60, 220, 380])
+        rows = [[b.text for b in blocks_of(make_pdf([pdf]))[0].blocks if b.kind == "table"] for pdf in (records, lists)]
+        self.assertEqual(rows[0], ["Head 1 | Head 2 | Head 3", "Tropical wet | Af | No dry season",
+                                   "Tropical monsoon | Am | Short dry season", "Tropical dry | Aw | Winter dry season"])
+        self.assertEqual(rows[1], ["Head 1 | Head 2 | Head 3",
+                                   "Blizzards Thunderstorms Lightening Tornadoes | Earthquakes Landslides | Floods Tidal Waves Tsunami"])
+
+    def test_a_chapter_title_beside_no_column_is_read_before_the_columns(self):
+        # Geography 2, chapter 4, page 1: the chapter's title stands in the right half above the columns.
+        text = [(320, 740, 18, "Distribution of Oceans")]
+        text += column(60, 700, LEFT)
+        text += column(300, 700, RIGHT)
+        page = blocks_of(make_pdf([{"text": text}]))[0]
+        self.assertEqual(self.texts(page), ["Distribution of Oceans"] + LEFT + RIGHT)
+        self.assertEqual(page.blocks[0].kind, "heading")
+
+    def test_a_rule_drawn_into_a_word_leaves_the_word_in_its_cell(self):
+        # Biology 1, Table 1.1: the rule between "Common Name" and "Biological Name" runs through the first letter of
+        # "Homo sapiens"; the whole word belongs to the cell it mostly stands in.
+        text = [(66, 614, 9, "Name"), (156, 614, 9, "Biological Name"), (66, 598, 9, "Man"), (148, 598, 9, "Homo sapiens")]
+        rules = [(60, 626, 300, 626), (60, 608, 300, 608), (60, 590, 300, 590),
+                 (60, 590, 60, 626), (151, 590, 151, 626), (300, 590, 300, 626)]
+        page = blocks_of(make_pdf([{"text": text, "rules": rules}]))[0]
+        self.assertEqual([b.text for b in page.blocks if b.kind == "table"], ["Name | Biological Name", "Man | Homo sapiens"])
+
+    def test_a_drop_capital_opens_its_word(self):
+        # Geography 2, chapter 13, page 1: a large "T" stands at the start of "he ocean water is dynamic".
+        text = [(60, 690, 30, "T")] + [(84, 700 - 13 * n, 10, line) for n, line in enumerate(
+            ["he ocean water is dynamic. Its physical", "characteristics like temperature and"])]
+        text += [(60, 674 - 13 * n, 10, line) for n, line in enumerate(LEFT[:3])]
+        page = blocks_of(make_pdf([{"text": text}]))[0]
+        self.assertEqual(self.texts(page)[0], "The ocean water is dynamic. Its physical")
+        self.assertIn(page.blocks[0].id, [b.id for b in page.blocks])
+
+    def test_a_contents_list_with_wrapped_entries_is_read_after_the_paragraph(self):
+        # Biology 5 and Physics 5, the chapter's first page: the list of sections on the left, some entries wrapped
+        # under themselves and one reaching further right than the rest, beside the first paragraph.
+        side = [(60, "5.1 The Root"), (60, "5.2 The Stem"), (60, "5.3 The Leaf"), (60, "5.4 The Inflorescence"),
+                (60, "5.5 Description of"), (80, "Some Families"), (60, "5.6 The Fruit")]
+        paragraph = ["The wide range in the structure of higher plants will never",
+                     "fail to fascinate us. Even though the angiosperms show such",
+                     "a large diversity in external structure or morphology, they",
+                     "are all characterised by presence of roots, stems, leaves,",
+                     "flowers and fruits. In chapters two and three we talked",
+                     "about classification of plants based on morphological and",
+                     "other characteristics. For any successful attempt at a",
+                     "classification and at understanding any higher plant we"]
+        text = [(x, 600 - 15 * n, 9, entry) for n, (x, entry) in enumerate(side)]
+        text += [(190, 604 - 13 * n, 10, line) for n, line in enumerate(paragraph)]
+        page = blocks_of(make_pdf([{"text": text}]))[0]
+        kinds = [(b.kind, b.text) for b in page.blocks]
+        self.assertEqual([t for k, t in kinds if k == "text"], paragraph)
+        self.assertEqual([t for k, t in kinds if k == "aside"], [entry for _, entry in side])
+
+    def test_a_contents_pages_numbers_stay_with_their_lines(self):
+        # Geography 2's contents page: the page numbers stand in a narrow column at the right; they are no side column
+        # to read after the titles, each belongs to its line.
+        rows = [("1. Geography as a Discipline", "2"), ("2. The Origin and Evolution of the Earth", "14"),
+                ("3. Interior of the Earth", "21"), ("4. Distribution of Oceans and Continents", "30"),
+                ("5. Geomorphic Processes", "37")]
+        text = []
+        for n, (title, number) in enumerate(rows):
+            text += [(80, 600 - 16 * n, 10, title), (500, 600 - 16 * n, 10, number)]
+        page = blocks_of(make_pdf([{"text": text}]))[0]
+        self.assertFalse([b for b in page.blocks if b.kind == "aside"])
+        read = " / ".join(b.text.replace(" | ", " / ") for b in page.blocks)
+        self.assertEqual(read, " / ".join(f"{title} / {number}" for title, number in rows))
