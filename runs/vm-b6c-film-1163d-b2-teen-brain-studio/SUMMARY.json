@@ -1,0 +1,139 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ch4-chhaya-1163-six-story-brain-studio",
+  "lines": 34,
+  "worlds": 5,
+  "things": 17
+ },
+ "form": {
+  "by": "code",
+  "shots": 9,
+  "worlds": 5,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 2
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-b2-film-1163d-fresh2-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 5,
+  "made": 5,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 5,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.32,
+  "code: form": 0.01,
+  "build 1": 1.7,
+  "look 1": 3.24,
+  "render mp4": 7.83,
+  "mp4": 0.53
+ },
+ "sawaal": {
+  "asked": 20,
+  "passed": 20,
+  "failed": [],
+  "unchecked": 45
+ },
+ "first_build": {
+  "problems": [
+   "S1: the image_prompt asks for a crowd of molecules or ions (\"...e lumen side, where H+ are many, x 27 y 73 and x 73...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S2: the image_prompt asks for a crowd of molecules or ions (\"...45 (the side where H+ are many), x 62 y 52, x 71 y...\"); the picture draws none, BIE moves a few over it: write that the space is left clear"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.3
+ },
+ "session_steps": 0,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 4,
+  "seam": 1.86,
+  "redone": false,
+  "minutes": [
+   6.77,
+   4.8
+  ]
+ },
+ "problems": [
+  "S1: the image_prompt asks for a crowd of molecules or ions (\"...e lumen side, where H+ are many, x 27 y 73 and x 73...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S2: the image_prompt asks for a crowd of molecules or ions (\"...45 (the side where H+ are many), x 62 y 52, x 71 y...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "line 13 (S3): the screen stays still for 3.5 s",
+  "line 19 (S5): the screen stays still for 5.0 s",
+  "line 20 (S5): the screen stays still for 5.0 s",
+  "line 22 (S6): the screen stays still for 3.5 s",
+  "line 24 (S7): the screen stays still for 3.5 s",
+  "line 25 (S7): the screen stays still for 6.0 s",
+  "on a phone held upright the line's thing is under 40' on 7 of 23 lines: line 1 34.7', line 19 34.7', line 21 30.4', line 24 35.9', line 25 34.7', line 32 30.4', line 33 34.1'",
+  "on a phone held upright the line's word is under 24' on 28 of 29 lines: line 3 21.9', line 4 17.7', line 5 17.7', line 6 17.7', line 7 17.7', line 8 17.7', line 9 17.7', line 10 17.7', line 11 16.4', line 13 21.9', line 17 22.5', line 18 21.9', line 19 22.5', line 20 21.9', line 21 17.7', line 22 21.9', line 23 17.7', line 24 17.7', line 25 17.7', line 26 17.7', line 27 17.7', line 28 17.7', line 29 17.7', line 30 17.7', line 31 17.7', line 32 17.7', line 33 17.7', line 34 17.7'"
+ ],
+ "film": "h11-6-3d",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "baandh",
+   "fnr-paas",
+   "nimbu",
+   "ph-patti",
+   "thylakoid-thaili"
+  ],
+  "ids": {
+   "baandh": "4cdfbe5d459fe4ccb42fc995f11f6d1d92153965",
+   "fnr-paas": "5faf0aaa18036ddc390dd86a6b36333a74a403b4",
+   "nimbu": "f0027e65aa38999a2591bde1e8e3c41a6ade9619",
+   "ph-patti": "f6ffa821d0ac18b2abdfd31abd86abcbed7c32bb",
+   "thylakoid-thaili": "433fefd02242f63666351953aec4236586fcd781"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 14.0
+}
