@@ -5324,7 +5324,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - CI: the registers' tests (`test_ank`, `test_hisaab`, `test_naam`, `test_taaza`, `test_kitab_jaanch`, and the new
     `test_tathya`, `test_mel`) join the Task 044 lane.
 - **Measured** (`p4/measure.py`: of the khaka faults that quote the book's words, the 121 whose words BIE's reading
-  of the 94 files holds, how many BIE's code flags at that place): 13 → 71. By kind: R5 facts 0 → 28 of 33, R7
+  of the 94 files holds, how many BIE's code flags at that place): 13 → 70. By kind: R5 facts 0 → 27 of 33, R7
   claims 0 → 7 of 7, R10 qualifiers 0 → 6 of 7, R12 history 0 → 5 of 6, R16 0 → 2 of 2, R18 0 → 3 of 5, R11 1 → 2 of
   2, R6 names 9 → 10 of 22. Most of these entries were written from the same khakas, so this shows the registers
   hold them and find them in BIE's own reading, not that they find new faults; the new faults come from the code
