@@ -30,7 +30,10 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_look_test.py",          # cutaway styles and the look test ("visuals asli banane the")
        "tests/test_film_parts.py",         # a picture's parts that move (routeS: "AI tasveer + SAM 2")
        "tests/test_aatma.py",              # aatma ki almaari: a passed film's ways, kept without its subject's words
-       "tests/test_script_writer.py")      # the script writer's skill and self-check ("hubahu tumhare jaisi script")
+       "tests/test_script_writer.py",      # the script writer's skill and self-check ("hubahu tumhare jaisi script")
+       # the books' registers the writer's self-check runs (Raasta 2d ii; part 4, 11 December 2026: none ran in CI before)
+       "tests/test_ank.py", "tests/test_hisaab.py", "tests/test_naam.py", "tests/test_taaza.py",
+       "tests/test_kitab_jaanch.py", "tests/test_tathya.py", "tests/test_mel.py")
 
 
 def main(argv=None):

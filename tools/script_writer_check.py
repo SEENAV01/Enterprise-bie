@@ -2,9 +2,9 @@
 writing moved from Codex to Claude; `.claude/skills/bie-script-writer`). Prints BIE's own problems
 (`studio_script.problems`, with the earlier headings of the same script as what was taught before), the voice measures
 the gold standard is measured by, with ``--before`` how much the heading grew since an earlier version (fix rounds that
-add sentences are patching), and the number, ledger, name and dated-fact registers' findings (``bie.brain.ank``,
-``bie.brain.hisaab``, ``bie.brain.naam``, ``bie.brain.taaza``) in what the heading says and shows and in the book's own
-text for it.
+add sentences are patching), and the number, ledger, name, dated-fact and fact registers' findings (``bie.brain.ank``,
+``bie.brain.hisaab``, ``bie.brain.naam``, ``bie.brain.taaza``, ``bie.brain.tathya``) in what the heading says and shows
+and in the book's own text for it, with what BIE's code found in the chapter's own text (``kitab_jaanch.by_code``).
 
     python3 tools/script_writer_check.py --script script.json --chapter chapter_map.json --heading 11.6.3 \
         [--before old_script.json] [--json out.json]
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, kitab_jaanch, naam, studio_script, taaza  # noqa: E402
+from bie.brain import ank, hisaab, kitab_jaanch, naam, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -68,8 +68,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
            "book_figure": [{"point": pid, "line": k, "why": why, "says": text}
                            for pid, k, why, text in studio_script.book_figure_lines(part)]}
     # what the reading of the whole book found wrong, loose or tricky in this heading's section (Raasta 2d, half A)
+    # and what BIE's code finds in the chapter's own text (part 4: misprints, facts, references to cut items)
     code = kitab_jaanch.code_of(chapter)
-    out["jaanch"] = kitab_jaanch.for_heading(kitab_jaanch.register(code), number, heads[n].get("title") or "") if code else []
+    out["jaanch"] = kitab_jaanch.for_heading(kitab_jaanch.register(code, chapter), number, heads[n].get("title") or "")
     # numbers, units, constants and equations, by code (bie.brain.ank and bie.brain.hisaab; registers R2 and R3): in what
     # the heading says and shows, and in the book's own text for this heading
     said = "\n".join(line for p in part.get("points") or [] for line in (p.get("says") or []) + [p.get("screen") or ""])
@@ -84,6 +85,10 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # dated facts (bie.brain.taaza; register R4): a value the book gives as current that has changed since
     out["dated"] = [{k: f[k] for k in ("kind", "says", "why")} for f in taaza.check(said)]
     out["book_dated"] = [{k: f[k] for k in ("kind", "says", "why")} for f in taaza.check(book)]
+    # facts, claims, qualifiers, history, sensitive words and misconceptions (bie.brain.tathya; registers R5, R7, R10,
+    # R11, R12, R16, R18): a book error copied into what the heading says, and the book's own for this heading
+    out["facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(said)]
+    out["book_facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(book)]
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -146,7 +151,12 @@ def main(argv=None) -> int:
             print(f" - [{f['kind']}] {f['why']}")
     for key, what in (("dated", "dated facts in what this heading says (say the current value too)"),
                       ("book_dated", "dated facts in the book's own text for this heading (keep the book's value for "
-                                     "the exam, S-14, and say the current one)")):
+                                     "the exam, S-14, and say the current one)"),
+                      ("facts", "facts, claims, qualifiers, history, sensitive words or misconceptions in what this "
+                                "heading says (a book error copied: say the right science)"),
+                      ("book_facts", "facts, claims, qualifiers, history, sensitive words or misconceptions in the book's "
+                                     "own text for this heading (teach it right, keep the book's word for the exam, S-14; "
+                                     "a hurtful word is replaced; never say the book is wrong)")):
         if result.get(key):
             print(f"{len(result[key])} {what}:")
             for f in result[key]:

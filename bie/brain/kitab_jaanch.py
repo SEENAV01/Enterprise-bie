@@ -14,6 +14,11 @@ no line tells the learner the book is wrong, and no caution line reaches the scr
 output; a claim the page image has not confirmed is never called a book error (JAANCH's lesson).
 
     python3 -m bie.brain.kitab_jaanch kebo111 [--heading 11.6.3]
+
+``by_code`` (part 4, 11 December 2026) adds what BIE's own checks find in the chapter map's text, for any chapter, with
+or without a khaka: the misprints, dated facts and the fact, claim, qualifier, history, sensitive-word and misconception
+registers per heading; the references to cut or renumbered items; the Summary's and the exercises' words the body never
+teaches.
 """
 from __future__ import annotations
 
@@ -44,6 +49,9 @@ HOW = {
              "exceptions",
     "sanvedan": "sensitive content: say it with care, no fear or blame",
     "hisaab": "numbers recomputed by code: use the recomputed values",
+    "code": "found by BIE's code in the chapter's own text (misprints, dated facts, the fact, claim, qualifier, history, "
+            "sensitive-word and misconception registers, references to cut or renumbered items): use the right form and "
+            "the right science; a reference to a cut figure is taught without pointing at it",
 }
 TITLE = re.compile(r"^# Khaka:\s*(?P<title>.+?)\s*\((?P<code>ke[a-z]{2}\d{3})\)\s*$")
 SECTION = re.compile(r"^###\s+(?P<title>.+?)\s*$")
@@ -156,15 +164,53 @@ def checked() -> dict:
     return out
 
 
-def register(code: str) -> dict:
-    """One chapter's register for the writer."""
-    c = chapters()[code]
+def by_code(chapter: dict) -> dict:
+    """What BIE's code finds in a chapter map's own text (part 4, 11 December 2026), for any book, with or without a
+    khaka: {"headings": {number: [item]}, "chapter": [item]}. Each heading's items run through the name register
+    (misprints, renamed places, confused terms; ``naam``), the dated facts (``taaza``) and the fact, claim, qualifier,
+    history, sensitive-word and misconception registers (``tathya``); the whole chapter's references, Summary and
+    exercises through ``mel`` (a reference goes to the heading of its item; the Summary's and the exercises' words
+    to the chapter). An item is {"kind": "code", "label": the finding's kind, "text": what it says and why}."""
+    from bie.brain import mel, naam, studio_script, taaza, tathya
+    items = chapter.get("items") or {}
+    heads = studio_script.headings(chapter)
+    head_of = {iid: h["number"] for h in heads for iid in h["items"]}
+    out: dict = {"headings": {}, "chapter": []}
+
+    def add(where: list, kind: str, says: str, why: str) -> None:
+        row = {"kind": "code", "label": kind, "text": f"'{says.strip()[:120]}': {why}"}
+        if row not in where:
+            where.append(row)
+    for h in heads:
+        text = "\n".join(str((items.get(i) or {}).get("content") or "") for i in h["items"])
+        found = naam.check(text) + taaza.check(text) + tathya.check(text)
+        for f in sorted(found, key=lambda f: f["start"]):
+            add(out["headings"].setdefault(h["number"], []), f["kind"], f["says"], f["why"])
+    ids: list = []
+    rows = mel.rows_of_chapter(chapter, ids)
+    number = next((int(h["number"].split(".")[0]) for h in heads if re.match(r"^\d+\.", h["number"] or "")), None)
+    for f in mel.references(rows, number):
+        head = head_of.get(ids[f["row"]] or "")
+        add(out["headings"].setdefault(head, []) if head else out["chapter"], f["kind"], f["says"], f["why"])
+    for f in mel.orphans(rows):
+        add(out["chapter"], f["kind"], f["says"], f["why"])
+    return out
+
+
+def register(code: str, chapter: dict | None = None) -> dict:
+    """One chapter's register for the writer: the khaka's (``code``) and, with a chapter map, what BIE's code finds in
+    the chapter's own text (``by_code``). Either may be empty."""
+    c = chapters()[code] if code else {"title": str(((chapter or {}).get("course") or {}).get("title") or "")
+                                       if isinstance((chapter or {}).get("course"), dict) else ""}
     # a claim the recheck found was ours (the book is right) never reaches the writer as an error
-    rows = [r for r in checked().get(code, []) if r["class"] != "Our mistake"]
-    return {"schema": SCHEMA, "code": code, "chapter": c["title"], "how": HOW,
-            "checked": rows, "sections": sections(code), "faults": faults(code),
-            "note": "Claude's reading of the book (docs/vision/khaka), not BIE output; book errors checked on the page "
-                    "image (JAANCH)."}
+    rows = [r for r in checked().get(code, []) if r["class"] != "Our mistake"] if code else []
+    out = {"schema": SCHEMA, "code": code, "chapter": c["title"], "how": HOW,
+           "checked": rows, "sections": sections(code) if code else [], "faults": faults(code) if code else [],
+           "note": "Claude's reading of the book (docs/vision/khaka), not BIE output; book errors checked on the page "
+                   "image (JAANCH). by_code: found by BIE's code in the chapter's own text."}
+    if chapter is not None:
+        out["by_code"] = by_code(chapter)
+    return out
 
 
 def code_of(chapter_map: dict) -> str:
@@ -211,6 +257,11 @@ def for_heading(reg: dict, heading: str, name: str = "") -> list:
                     for i, s in enumerate(reg.get("sections") or []) if not s["numbers"]), default=(0, -1))
         if best[0] >= min(2, len(words)) and best[0] > 0:
             add(reg["sections"][best[1]])
+    # what BIE's code found in this heading's own text (by_code)
+    for it in ((reg.get("by_code") or {}).get("headings") or {}).get(str(heading)) or []:
+        row = dict(it, section=str(heading))
+        if row not in out:
+            out.append(row)
     return out
 
 
