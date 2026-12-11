@@ -1502,8 +1502,54 @@ class Writer:
             self.gaps.append(f"line {row.get('n')}: bharna-khaali, but the map has none of the places {row.get('cheezein')}")
             return
         places = self.one_space(world, places[:2])
+        if self.EMPTIES.search(said + " " + norm(row.get("shabd"))) and not self.FILLS.search(said):
+            self.emptying(s, row, world, who, places[0], word)
+            return
         for name, target in places:
             self.gather(s, who, target, 6 if len(places) == 1 else 4, place=name)
+
+    EMPTIES = re.compile(r"\b(khaali|viral\w*|kam\b|ghat\w*|neeche|nikal\w*)")
+    FILLS = re.compile(r"\b(bhar\w*|jama|badh\w*|upar|ikath\w*|bheed)")
+
+    def emptying(self, s: dict, row: dict, world: dict, who: str, place: tuple, word: str) -> None:
+        """bharna-khaali that empties ("stroma ko H⁺ se aur khaali kar dete hain"; dekhna "stroma ke H⁺ virale hote
+        jaayein; stroma ka H⁺ level neeche"): a few of the place's things leave it, each to where the line before sent
+        them ("stroma → PQ → lumen; stroma → FNR") or out across its edge, and go; the place's count is marked going down.
+        Navin, 11 December 2026, on b6c: "stroma ko H⁺ se khaali kar raha hai line mein ... par H⁺ wahi ikathe hote dikh
+        rahe hain": the form had gathered them in the stroma."""
+        what = actor(who) or "H+"
+        name, target = place
+        poly = area_of(world, name) or self.area_at(world, target)
+        # a few of them, spread where the place is (a place the eyes did not outline: around its point)
+        starts = spots_in(poly, 4, near=into(poly, target)) if poly else \
+            [[target[0] + dx, target[1] + dy] for dx, dy in ((-7, 0), (6, -2), (-2, 3), (9, 2))]
+        ends = []
+        n = int(row.get("n") or 0)
+        for earlier in reversed(self.rows[:max(0, n - 1)][-3:]):    # where the lines just before took them from here
+            for leg in re.split(r";", str(earlier.get("raasta") or "")):
+                stops = [x.strip() for x in leg.split("→") if x.strip()]
+                if len(stops) >= 2 and bare(stops[0]) == bare(name):
+                    got = self.find(world, stops[1])
+                    if got:
+                        ends.append(list(got[0]))
+            if ends:
+                break
+        if not ends and poly:                                        # else out across its nearest edge
+            xs, ys = [q[0] for q in poly], [q[1] for q in poly]
+            ends = [[_clip(q[0]), _clip(min(ys) - 4 if q[1] - min(ys) < max(ys) - q[1] else max(ys) + 4, 4, BAND_TOP)]
+                    for q in starts]
+        for k, a in enumerate(starts[:4]):
+            b = ends[k % len(ends)] if ends else a
+            # each goes once: its trip takes most of the line (this line does not name where they go, rule E1)
+            s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "",
+                               "points": [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
+                               "count": 1, "ms": round(max(1600.0, 0.8 * seconds(self.text(row)) * 1000)) + 120 * k,
+                               "loop": False, "to": "", "by": "", "size": 1.6})
+        if poly or starts:                                           # the place's count going down, by the place
+            xs, ys = ([q[0] for q in poly], [q[1] for q in poly]) if poly else ([target[0]], [target[1] - 6])
+            at = [_clip((min(xs) + max(xs)) / 2), _clip(min(ys) + (4 if poly else 0), 6, BAND_TOP - 4)]
+            s["sketch"].append(sk(f"ginti{n}d", "text", [at], "gold", on_word(self.text(row), str(row.get("shabd") or ""))
+                                  or word, {"H+": "H⁺", "e-": "e⁻"}.get(what, what) + " ↓"))
 
     ATP_HEAD = re.compile(r"(?i)(\batp\s*synthase\b|\bc?f\s*[₁1]\b)")
     ATP_MADE = re.compile(r"\batp\b[^;.]{0,40}?\bban(a|e|ta|te|ti|na)?\b")
