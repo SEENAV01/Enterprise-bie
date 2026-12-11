@@ -682,3 +682,66 @@ class Layout(unittest.TestCase):
         self.assertFalse([b for b in page.blocks if b.kind == "aside"])
         read = " / ".join(b.text.replace(" | ", " / ") for b in page.blocks)
         self.assertEqual(read, " / ".join(f"{title} / {number}" for title, number in rows))
+
+
+class WordsInPictures(unittest.TestCase):
+    """Part 2 of the books (Navin, 11 December 2026): tables, equations and a figure's words printed as pictures or drawn
+    as outlines have no text layer (Physics 8's Table 8.1, Chemistry 2's Table 2.6, the kidney's parts in Biology 16).
+    The reader takes the words OCR finds in a figure region that no text-layer glyph covers. A fake OCR stands in for
+    tesseract here, so the tests do not depend on the machine."""
+
+    CURVES = [(120, 520, 470, 640)]           # a drawn region on the page (PDF y up): 152-272 points from the top
+
+    def page(self, text, ocr):
+        import io as _io
+        import pdfplumber
+        pdf = make_pdf([{"text": text, "curves": self.CURVES}])
+        with pdfplumber.open(_io.BytesIO(pdf)) as opened:
+            page = opened.pages[0]
+            blocks = [(l.id, l.text) for l in reading.page_lines(page, 1)]
+            return reading.read_page(page, 1, blocks, ocr=ocr)
+
+    @staticmethod
+    def fake(rows):
+        """An OCR that finds the given (text, x0, top) words, 10 points high, each 6 points a letter wide."""
+        def ocr(page, box):
+            return [(t, 92.0, x, top, x + 6 * len(t), top + 10) for t, x, top in rows]
+        return ocr
+
+    def test_a_tables_rows_drawn_as_a_picture_are_read_under_its_caption(self):
+        text = [(120, 652, 9, "Table 8.1 Moduli of some materials")] + [(60, 400 - 13 * n, 10, line) for n, line in enumerate(
+            ["From the data given in Table 8.1, metals have", "large moduli and need a large force to stretch",
+             "them by a little; rubber stretches far more."])]
+        words = [("Aluminium", 130, 170), ("2710", 260, 170), ("70", 360, 170),
+                 ("Copper", 130, 190), ("8890", 260, 190), ("110", 360, 190)]
+        read = self.page(text, self.fake(words))
+        pieces = [(p.kind, p.text) for p in read.pieces]
+        at = pieces.index(("caption", "Table 8.1 Moduli of some materials"))
+        self.assertEqual(pieces[at + 1:at + 3], [("table", "Aluminium | 2710 | 70"), ("table", "Copper | 8890 | 110")])
+        self.assertEqual([p.id for p in read.pieces if p.kind == "table"], ["p0001-b9001", "p0001-b9002"])
+        self.assertTrue(any("read by OCR" in note for note in read.notes))
+
+    def test_words_the_text_layer_already_has_are_not_read_twice(self):
+        text = [(130, 610, 10, "Glomerulus"), (60, 400, 10, "The kidney filters the blood.")]
+        # the text layer's "Glomerulus" sits at 130, 792 - 610 - 10 = 172 from the top
+        read = self.page(text, self.fake([("Glomerulus", 130, 172), ("Henle's loop", 300, 230)]))
+        labels = [p.text for p in read.pieces if p.kind == "label"]
+        self.assertEqual(labels.count("Glomerulus"), 1)
+        self.assertIn("Henle's loop", labels)
+
+    def test_without_ocr_the_page_reads_as_before(self):
+        text = [(120, 652, 9, "Table 8.1 Moduli of some materials")]
+        read = self.page(text, None)
+        self.assertFalse([p for p in read.pieces if p.id.endswith("9001")])
+        self.assertFalse(any("OCR" in note for note in read.notes))
+
+    def test_specks_of_a_drawing_are_not_figure_words(self):
+        read = self.page([(60, 400, 10, "The kidney filters the blood.")],
+                         self.fake([("Glomerulus", 130, 172), ("JN", 300, 230), ("la!)", 200, 200), ("105", 140, 250)]))
+        self.assertEqual(sorted(p.text for p in read.pieces if p.kind == "label"), ["105", "Glomerulus"])
+
+    def test_a_power_ocr_could_not_read_is_marked_not_guessed(self):
+        text = [(120, 652, 9, "Table 9.1 Densities of some common fluids")] + [(60, 400 - 13 * n, 10, line) for n, line in
+                                                                                 enumerate(["Densities of some fluids at STP are", "shown in Table 9.1 below the text."])]
+        read = self.page(text, self.fake([("Water", 130, 170), ("1.00", 260, 170), ("x", 290, 170), ("10°", 300, 170)]))
+        self.assertIn("Water | 1.00 x 10^?", [p.text for p in read.pieces if p.kind == "table"])

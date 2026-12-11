@@ -26,9 +26,12 @@ Water", or a title in large type), ``equation`` (a line with an arrow), ``captio
 """
 from __future__ import annotations
 
+import hashlib
 import io
 import math
+import os
 import re
+import shutil
 import statistics
 from collections import Counter
 from dataclasses import dataclass
@@ -1019,6 +1022,122 @@ def side_divide(lines: list, width: float):
     return None
 
 
+# --- 5. words printed as pictures (2d i, part 2: tables, equations and a figure's words drawn as a picture or as
+# outlines; Navin, 11 December 2026: the books first). The text layer has none of them: Physics 8's Table 8.1 (the
+# Young's moduli of nine materials) is drawn as outlines, Chemistry 2's Table 2.6 (electronic configurations) and
+# Chemistry 6's Ksp table are pictures, and the kidney's parts in Biology 16 are words on its picture. Each figure region
+# is read by OCR (tesseract, through the QA section's runner, `bie/qa/native_quality_v2/documents.py`), and only the
+# words no text-layer glyph covers are kept: under a "Table" caption they are rows, else the figure's words. OCR can
+# misread a superscript or a dash, so such rows say where they came from (the page's notes) and the page image stays the
+# check; a power of ten whose small digits OCR took for a sign is written "10^?" ("1.03 x 10^?"), never a wrong number. Where tesseract is not installed, the page is read as before and its notes say so.
+OCR_DPI = 200
+OCR_CONFIDENCE = 60.0       # per cent: a word OCR is less sure of is left out
+LABEL_CONFIDENCE = 75.0     # per cent: a figure's word, where a drawing's strokes are often read as letters
+OCR_COVERED = 2.0           # points around a text-layer glyph: an OCR word whose middle falls there is already read
+OCR_COLUMN_GAP = 8.0        # points of white that every row of a picture table leaves between two columns
+PICTURE_BLOCK = 9000        # block numbers from here on name words read from a page's pictures ("p0004-b9001")
+TABLE_CAPTION = re.compile(r"(?i)^table\s+[0-9]")
+UNREAD_POWER = re.compile(r"([x×]\s*10)[°º*”\"’']")   # "1.03 x 10°": OCR took the small 3 for a degree sign
+TABLE_CAPTION_GAP = 40.0    # points between a table's caption and the picture under it
+
+
+def ocr_reader():
+    """A function (page, box) -> [(text, confidence %, x0, top, x1, bottom)] that reads the box of the page by OCR, or
+    None where tesseract is not installed (``BIE_TESSERACT`` names another binary)."""
+    found = os.environ.get("BIE_TESSERACT") or shutil.which("tesseract")
+    if not found:
+        return None
+    path = os.path.realpath(found)
+    from bie.qa.native_quality_v2.documents import OCRRunner
+
+    with open(path, "rb") as binary:
+        runner = OCRRunner(executable=path, executable_sha256=hashlib.sha256(binary.read()).hexdigest())
+
+    def words(page, box):
+        image = page.crop(box).to_image(resolution=OCR_DPI).original.convert("L")
+        png = io.BytesIO()
+        image.save(png, format="PNG")
+        read, _ = runner.run(png.getvalue())
+        scale = image.width / (box[2] - box[0])
+        return [(w["text"], w["confidence_ppm"] / 10000, box[0] + w["box"][0] / scale, box[1] + w["box"][1] / scale,
+                 box[0] + w["box"][2] / scale, box[1] + w["box"][3] / scale) for w in read]
+    return words
+
+
+def _picture_lines(words) -> list:
+    """OCR words in lines down the picture, each line's words left to right (a line: middles within 0.6 of a word)."""
+    words = sorted(words, key=lambda w: (w[3] + w[5]) / 2)
+    high = statistics.median(w[5] - w[3] for w in words)
+    lines, current = [], []
+    for w in words:
+        if current and (w[3] + w[5]) / 2 - statistics.mean((c[3] + c[5]) / 2 for c in current) > 0.6 * high:
+            lines.append(current)
+            current = []
+        current.append(w)
+    return [sorted(line, key=lambda w: w[2]) for line in lines + [current]]
+
+
+def picture_rows(words) -> list:
+    """A picture table's rows "cell | cell": its lines, cut where every line leaves white (the columns)."""
+    cover = set()
+    for w in words:
+        cover.update(range(math.floor(w[2]), math.ceil(w[4]) + 1))
+    left, right = math.floor(min(w[2] for w in words)), math.ceil(max(w[4] for w in words))
+    cuts, start = [], None
+    for x in range(left, right + 1):
+        if x not in cover and start is None:
+            start = x
+        elif x in cover and start is not None:
+            if x - start >= OCR_COLUMN_GAP:
+                cuts.append((start + x) / 2)
+            start = None
+    rows = []
+    for line in _picture_lines(words):
+        cells = [[] for _ in range(len(cuts) + 1)]
+        for w in line:
+            cells[sum(1 for c in cuts if (w[2] + w[4]) / 2 > c)].append(w[0])
+        text = " | ".join(" ".join(c) for c in cells).strip()
+        rows.append((UNREAD_POWER.sub(r"\1^?", text), line))
+    return rows
+
+
+def picture_words(page, lines, regions, ocr) -> list:
+    """[(kind, text, box in points, caption line id or None)]: the words of the page's figure regions that the text
+    layer does not have, as table rows under a "Table" caption, else as the figure's words."""
+    glyphs = [(g.x0 - OCR_COVERED, g.top - OCR_COVERED, g.x1 + OCR_COVERED, g.bottom + OCR_COVERED)
+              for l in lines for g in l.glyphs]
+    out = []
+    for region in regions:
+        box = (max(0.0, region[0] - FIGURE_PAD), max(0.0, region[1] - FIGURE_PAD),
+               min(float(page.width), region[2] + FIGURE_PAD), min(float(page.height), region[3] + FIGURE_PAD))
+        try:
+            found = ocr(page, box)
+        except Exception:                # a picture OCR cannot read: the page keeps what the text layer gave
+            continue
+        new = [w for w in found if w[1] >= OCR_CONFIDENCE and any(c.isalnum() for c in w[0])
+               and not any(b[0] <= (w[2] + w[4]) / 2 <= b[2] and b[1] <= (w[3] + w[5]) / 2 <= b[3] for b in glyphs)]
+        if not new:
+            continue
+        caption = next((l for l in lines if TABLE_CAPTION.match(l.text) and box[1] - TABLE_CAPTION_GAP <= l.bottom <= box[1] + 2 * FIGURE_PAD
+                        and l.x0 < box[2] and l.x1 > box[0]), None)
+        if caption is not None:
+            for text, line in picture_rows(new):
+                out.append(("table", text, _union([w[2:6] for w in line]), caption.id))
+        else:                            # a figure's words: OCR's specks and scraps of a drawing are left out
+            words = [w for w in new if w[1] >= LABEL_CONFIDENCE and _wordlike(w[0])]
+            for line in _picture_lines(words) if words else []:
+                out.append(("label", " ".join(w[0] for w in line), _union([w[2:6] for w in line]), None))
+    return out
+
+
+def _wordlike(text: str) -> bool:
+    """A figure's word read by OCR: three letters or more and mostly letters ("Glomerulus", "Henle's"), or a number of
+    two digits or more ("105", "8.5")."""
+    letters = sum(c.isalpha() for c in text)
+    digits = sum(c.isdigit() for c in text)
+    return (letters >= 3 and letters >= 0.75 * len(text)) or (digits >= 2 and digits + text.count(".") == len(text))
+
+
 def _divide_core(divide) -> tuple:
     """The part of the divide that ink of either column never reaches (at least a point wide)."""
     low, high = divide[0] + 0.5, divide[1] - 0.5
@@ -1058,9 +1177,11 @@ def running_texts(pdf) -> set:
     return {k for k, count in seen.items() if count >= 3}
 
 
-def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=frozenset()) -> PageReading:
+def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=frozenset(), ocr=None) -> PageReading:
     """The page read by code. ``blocks`` are the text layer's (id, text[, box]) for this page. Pieces keep every id, add
-    ``<id>.2`` (``.3`` ...) for the further parts of a cut line, and leave out absorbed marks-only lines."""
+    ``<id>.2`` (``.3`` ...) for the further parts of a cut line, and leave out absorbed marks-only lines. With ``ocr``
+    (see ``ocr_reader``), the words of the page's pictures that the text layer lacks are added as pieces numbered from
+    ``PICTURE_BLOCK``."""
     width, height = float(page.width), float(page.height)
     lines = page_lines(page, number)
     if [(l.id, l.text) for l in lines] != [(b[0], b[1]) for b in blocks]:
@@ -1384,6 +1505,20 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
                                    (heading.box[0], heading.box[1], max(heading.box[2], nxt.box[2]), nxt.box[3]), "heading")
                 del merged[at + 1]
                 absorbed[nxt.id] = heading.id
+    if ocr is not None and regions:      # words printed as pictures: a table's rows under its caption, else figure words
+        found = picture_words(page, [l for l in lines if l.id not in running], regions, ocr)
+        after = {}                       # a caption's id: the last piece put under it
+        for k, (kind, text, box, caption) in enumerate(found):
+            piece = Piece(f"p{number:04d}-b{PICTURE_BLOCK + k + 1:04d}", text, norm(box), kind)
+            anchor = after.get(caption, caption)
+            at = next((i for i, p in enumerate(merged) if p.id == anchor), None) if caption else None
+            merged.insert(at + 1, piece) if at is not None else merged.append(piece)
+            if caption:
+                after[caption] = piece.id
+        if found:
+            rows = sum(1 for kind, *_ in found if kind == "table")
+            notes.append(f"{len(found)} lines of words printed as pictures read by OCR ({rows} table rows, "
+                         f"{len(found) - rows} figure lines): check them against the page image")
     labels = [p for p in merged if p.kind == "label"]
     rest = [p for p in merged if p.kind != "label"]
     at = next((i + 1 for i, p in enumerate(rest) if p.kind == "caption"), None)
@@ -1398,15 +1533,18 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     return PageReading(number, pieces, absorbed, notes)
 
 
-def read(pdf_bytes: bytes, blocks_by_page: dict) -> dict:
-    """{page number: PageReading}; ``blocks_by_page`` is {page: [(id, text, box)]} from the text layer."""
+def read(pdf_bytes: bytes, blocks_by_page: dict, *, ocr="auto") -> dict:
+    """{page number: PageReading}; ``blocks_by_page`` is {page: [(id, text, box)]} from the text layer. ``ocr``: "auto"
+    reads the pages' pictures where tesseract is installed (``BIE_PICTURE_OCR=0`` turns it off), None never does."""
     import pdfplumber
 
+    if ocr == "auto":
+        ocr = ocr_reader() if os.environ.get("BIE_PICTURE_OCR", "1") != "0" else None
     out = {}
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         repeated, heads = repeated_pictures(pdf), running_texts(pdf)
         for number, blocks in blocks_by_page.items():
-            out[number] = read_page(pdf.pages[number - 1], number, blocks, repeated=repeated, running_texts=heads)
+            out[number] = read_page(pdf.pages[number - 1], number, blocks, repeated=repeated, running_texts=heads, ocr=ocr)
     return out
 
 
