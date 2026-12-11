@@ -30,7 +30,7 @@ Also from the reading, in `naye-vishay` (the project doc):
 
 | What is lost | Findings | BIE today |
 | --- | ---: | --- |
-| Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | part read (10 Dec: ⇌ drawn as two half-arrows, #379; the liquid's (l) and "-ol" printed as digits, 14 glyphs, #386); charges, nuclides and ion formulas missing |
+| Chemistry notation (charges, ⇌, nuclide notation, ion formulas) | 37 | part read (10 Dec: ⇌ drawn as two half-arrows, #379; the liquid's (l) and "-ol" printed as digits, 14 glyphs, #386; 11 Dec: nuclides in order, ³⁵₁₇Cl, 77 on the 94 files, #395); charges and ion formulas missing |
 | Symbol-font Greek and broken font maps (µ→m, θ→q, a Bookman subset losing letters and the digit 4) | 36 | read (10 Dec: 19,014 hidden glyphs in 21 chapters, Physics 7 alone 17,980; numbered glyphs of fonts with no text map, 73,098, Chemistry 8 whole, #386) |
 | Two-column pages and reading order (worked problems scrambled, equation sides flipped) | 29 | missing |
 | Figure labels and captions | 27 | page images exist for figures (padav 2b), labels not read |
