@@ -3359,7 +3359,10 @@ class WordCardsKeepOffTheScene(unittest.TestCase):
     def test_the_player_counts_the_scenes_words_as_taken_places(self):
         page = vm_studio.PLAYER.read_text(encoding="utf-8")
         self.assertIn("querySelectorAll('svg text')", page)
-        self.assertIn("...(shown[i].word?scene:qcards)", page)
+        # since b2 continued (11 December 2026, L4: "Thylakoid membrane" under "NADP reductase = FNR") every name, not
+        # only a word card, keeps off the scene's words (scene holds the question cards too)
+        self.assertIn("...scene,...shown.slice(0,i)", page)
+        self.assertIn(".concat(qcards)", page)
         # kadam 3's rehearsal look (11.6.3a line 7): every label, not only a word card, keeps off the question card
         self.assertIn("const qcards=[...$('stage').querySelectorAll('.qcard')]", page)
 
@@ -3493,3 +3496,16 @@ class TheBOnePlayer(unittest.TestCase):
         self.assertTrue(studio_film.MAPPING.search("Nimbu ≈ pH 2"))
         self.assertTrue(studio_film.MAPPING.search("deewaar = membrane"))
         self.assertFalse(studio_film.MAPPING.search("Nimbu"))
+
+
+class NamesKeepOffStrokes(unittest.TestCase):
+    """b2 continued (11 December 2026, L4-L10): the arrow to "stroma side" ran through FNR's small name on its enzyme.
+    The player marks the form's arrows and lines and slides a name a stroke runs through off it, across the stroke."""
+
+    def test_the_player_marks_strokes_and_moves_names_off_them(self):
+        page = vm_studio.PLAYER.read_text(encoding="utf-8")
+        self.assertIn("n.dataset.stroke='1'", page)
+        self.assertIn("function strokeSamples()", page)
+        self.assertIn("const crossings=strokeSamples();", page)
+        # read once in the stroke's own units, moved to the screen each frame
+        self.assertIn("STROKE_PTS.set(p,pts)", page)
