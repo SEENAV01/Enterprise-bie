@@ -84,6 +84,7 @@ class Glyph:
     mark: bool = False          # a subscript or superscript put back by the reader
     source: str = ""            # the line a glyph came from, when two lines were joined (small capitals)
     font: str = ""              # the glyph's font (a Symbol font's letters are its own signs: "m" is µ)
+    lead: bool = False          # a mark that stands before its symbol (a nuclide's ¹⁴₆ of ¹⁴₆C), not after it
 
     @property
     def middle(self):
@@ -152,6 +153,8 @@ def text_of(glyphs) -> str:
         if b is None:
             break
         if b.mark:
+            if b.lead and not a.mark and a.text not in "([{" and b.x0 - a.x1 > MARK_SPACE:
+                out.append(" ")                 # "example, ¹⁴C": the white before a nuclide stays
             continue
         if a.mark:
             if b.x0 - a.x1 > MARK_SPACE:
@@ -528,6 +531,65 @@ def degree_signs(lines: list) -> int:
     return count
 
 
+# --- nuclides (2d i): a nuclide's mass number and atomic number stand before its symbol, one over the other (¹⁴₆C,
+# ³⁵₁₇Cl). The marks come back as glyphs in the order of their x, so the two numbers interleave ("₁³₇⁵ Cl" for ³⁵₁₇Cl,
+# "¹₆² C" for ¹²₆C; Chemistry 2, pages 7 and 41), and the white before them was lost ("example,¹⁴C"). A run of put-back
+# digits standing right before an element's symbol is read as its mass number (the raised ones) and then its atomic
+# number (the lowered ones), against the symbol.
+ELEMENTS = set("""H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr
+Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl
+Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og D T""".split())
+RAISED, LOWERED = set("⁰¹²³⁴⁵⁶⁷⁸⁹"), set("₀₁₂₃₄₅₆₇₈₉")
+NUCLIDE_GAP = 4.0       # points: the last number of a nuclide stands at most this far before its symbol
+
+
+def nuclides(lines: list) -> int:
+    """Put a nuclide's numbers in order before its symbol (mass number, then atomic number, then the symbol); the
+    number of nuclides so read."""
+    count = 0
+    for line in lines:
+        gs = sorted(line.glyphs, key=lambda g: g.x0)
+        hit = False
+        for i, g in enumerate(gs):
+            if g.mark or not g.text.isupper() or len(g.text) != 1:
+                continue
+            symbol = g.text + (gs[i + 1].text if i + 1 < len(gs) and gs[i + 1].text.islower() and not gs[i + 1].mark
+                               and len(gs[i + 1].text) == 1 else "")
+            if symbol not in ELEMENTS and g.text not in ELEMENTS:
+                continue
+            run = i
+            while run > 0 and gs[run - 1].mark and gs[run - 1].text in RAISED | LOWERED:
+                run -= 1
+            marks = gs[run:i]
+            if not marks or g.x0 - max(m.x1 for m in marks) > NUCLIDE_GAP:
+                continue
+            raised = [m for m in marks if m.text in RAISED]
+            if not raised:
+                continue                        # lowered digits alone before a capital: an earlier formula's (H₂O)
+            lowered = [m for m in marks if m.text in LOWERED]
+            if any(not any(min(m.x1, r.x1) - max(m.x0, r.x0) > 0.3 * (m.x1 - m.x0) for r in raised) for m in lowered):
+                continue                        # a nuclide's numbers stand one over the other; "C₂²H" is C₂ and a mark
+            if len(raised) == len(marks) and (marks[-1].space_after or g.x0 - marks[-1].x1 > MARK_SPACE):
+                continue                        # a mass number alone stands against its symbol ("10¹¹ Nm²": a power)
+            if run > 0:
+                prev = gs[run - 1]
+                # by the white on the page, not the text layer's space ("C 2 H" is C₂H: the layer spaces every mark)
+                if prev.mark or (prev.text not in "([{" and marks[0].x0 - prev.x1 <= 1.5):
+                    continue                    # the marks of what stands before ("kg⁻¹ K⁻¹", "10¹¹", x²A)
+            order = raised + [m for m in marks if m.text in LOWERED]
+            start, step = marks[0].x0, (g.x0 - 0.2 - marks[0].x0) / len(order)
+            for k, m in enumerate(order):
+                m.x0, m.x1, m.lead = start + k * step, start + (k + 0.9) * step, k == 0
+            for m in order:
+                m.space_after = False
+            count += 1
+            hit = True
+        if hit:
+            line.changed = True
+            line.text = text_of(line.glyphs)
+    return count
+
+
 def _marks_only(line: Line, body: float) -> bool:
     return (bool(line.glyphs) and all(g.text in MARKS or g.text in MARK_LETTERS for g in line.glyphs)
             and any(g.text in MARKS for g in line.glyphs) and line.size <= SMALL * body + 0.05)
@@ -797,6 +859,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     degrees = degree_signs(lines)
     if degrees:
         notes.append(f"{degrees} degree signs printed as a small raised o or 0 read as °")
+    nuclei = nuclides(lines)
+    if nuclei:
+        notes.append(f"{nuclei} nuclides read with their mass and atomic numbers in order before the symbol (³⁵₁₇Cl)")
     running = {l.id for l in lines if (l.top < HEAD_SHARE * height or l.top > FOOT_SHARE * height)
                and (_running_key(l.text) in running_texts or not _running_key(l.text))}
     regions = figure_regions(page, repeated)
