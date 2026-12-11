@@ -102,9 +102,11 @@ def encoder(target: Path, fps: int) -> subprocess.Popen:
 
 
 def split_shot(data: dict, share: float = SPLIT_AT) -> int | None:
-    """The shot to cut the film at: the start of a shot whose picture the film has not shown before (a return keeps
-    what the player remembers of its picture), nearest to ``share`` of the film by the lines' voice and silences; None
-    when no shot after the first is fresh or the film is too short to be worth two browsers."""
+    """The shot to cut the film at: the start of a shot from which on the film shows no picture it showed before (a
+    return keeps what the player remembers of its picture, the names earlier lines left on it, and the second half's
+    browser never saw them: job b6c, 11 December 2026, cut at S5, lost "proton gradient" on S8 and "neeche ka paani =
+    stroma" on S9), nearest to ``share`` of the film by the lines' voice and silences; None when no shot after the first
+    is such a start or the film is too short to be worth two browsers (then one browser plays it whole)."""
     shots = data.get("shots") or []
     starts, at = [], 0.0
     for shot in shots:
@@ -112,12 +114,11 @@ def split_shot(data: dict, share: float = SPLIT_AT) -> int | None:
         at += sum(float(s.get("dur") or 0) + float(s.get("after") or 0) for s in shot.get("sentences") or [])
     if len(shots) < 3 or at < 60:
         return None
-    seen, best = set(), None
-    for i, shot in enumerate(shots):
-        key = shot.get("img") or shot.get("svg") or shot.get("id")
-        fresh = key not in seen
-        seen.add(key)
-        if i and fresh and 0.2 <= starts[i] / at <= 0.8:
+    keys = [shot.get("img") or shot.get("svg") or shot.get("id") for shot in shots]
+    best = None
+    for i in range(1, len(shots)):
+        clean = not set(keys[:i]) & set(keys[i:])         # nothing after the cut was on the screen before it
+        if clean and 0.2 <= starts[i] / at <= 0.8:
             if best is None or abs(starts[i] / at - share) < abs(starts[best] / at - share):
                 best = i
     return best

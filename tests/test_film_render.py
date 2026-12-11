@@ -137,6 +137,17 @@ class TwoHalves(unittest.TestCase):
         self.assertIsNone(film_render.split_shot(self.data(("a", [20]), ("a", [20]), ("a", [30]))))   # no fresh shot
         self.assertIsNone(film_render.split_shot(self.data(("a", [10]), ("b", [10]), ("c", [10]))))   # too short
 
+    def test_no_picture_after_the_cut_returns_from_before_it(self):
+        # job b6c (11 December 2026): b2's pictures fnr, thy, baandh, thy, ph, nimbu, ph, thy, baandh were cut at the
+        # fresh ph (S5); S8 and S9 went back to thy and baandh, and their names from S2-S4 were gone in the second half
+        b2 = self.data(("fnr", [5, 8, 9, 6, 7, 6, 3, 6, 7, 8]), ("thy", [9, 5]), ("baandh", [9]), ("thy", [3, 7, 7, 8]),
+                       ("ph", [6, 7, 7]), ("nimbu", [8]), ("ph", [5, 5, 7, 3, 7]), ("thy", [8, 6, 2, 8, 7, 5]),
+                       ("baandh", [7]))
+        self.assertEqual(film_render.split_shot(b2), 1)            # only S1's picture never comes back: cut at S2
+        self.assertIsNone(film_render.split_shot(self.data(("a", [20]), ("b", [20]), ("a", [20]), ("b", [20]))))
+        later = self.data(("a", [20]), ("b", [20]), ("a", [20]), ("c", [20]), ("d", [20]), ("c", [20]))
+        self.assertEqual(film_render.split_shot(later), 3)         # from S4 on only c and d, never a or b
+
     def test_the_halves_join_on_one_clock(self):
         first = {"frames": 250, "ids": ["S1", "S2"], "events": [
             {"kind": "line", "t": 0.0, "shot": 0, "k": 0}, {"kind": "line", "t": 6000.0, "shot": 0, "k": 1},
