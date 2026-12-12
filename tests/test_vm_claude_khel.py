@@ -65,6 +65,26 @@ class Inputs(unittest.TestCase):
             self.assertIn(f"Read(/{secret}/**)", refused)
 
 
+class TheJob(unittest.TestCase):
+    def test_the_job_form(self):
+        import codex_vm
+        good = {"job": codex_vm.JOB_SCHEMA, "id": "kh1-khel-116", "section": "studio", "stage": "khel", "maker": "claude",
+                "from_run": "https://example.org/run", "film_from": "https://example.org/film", "videos": "h11-6",
+                "course": "NCERT Biology XI"}
+        self.assertEqual(codex_vm.validate(good)["stage"], "khel")
+        for bad in (dict(good, maker="codex"), {k: v for k, v in good.items() if k != "film_from"},
+                    {k: v for k, v in good.items() if k != "from_run"}, dict(good, videos="h11-6,h11-7"),
+                    dict(good, videos="h11-6-3a")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+        cmd = codex_vm.argv(codex_vm.validate(good), Path("/tmp/out"), python="py")
+        self.assertEqual(cmd[2:4], [str(ROOT / "tools" / "vm_claude.py"), "khel"])
+        self.assertEqual(cmd[cmd.index("--film-from") + 1], "https://example.org/film")
+        self.assertEqual(cmd[cmd.index("--videos") + 1], "h11-6")
+        self.assertEqual(vm_claude_khel.heading_number("h11-6"), "11.6")
+        self.assertEqual(vm_claude_khel.heading_number("11.6.3"), "11.6.3")
+
+
 class Stage(unittest.TestCase):
     def test_plan_check_world_page_play_review_and_publish(self):
         with tempfile.TemporaryDirectory() as tmp:
