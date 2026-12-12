@@ -111,6 +111,14 @@ class InThePassedFilms(unittest.TestCase):
         self.assertEqual({h for w, h in hows(18)}, {"gir", "jag"})
         self.assertIn(("e-", "jag"), hows(18))
         self.assertIn(("light", "gir"), hows(18))
+        # the H⁺ meets the oily layer's face and turns back there, not inside the layer (Claude's own check, 12 December)
+        from bie.brain.chhaya_film import in_poly
+        layer = kept["maps"]["worlds"]["Membrane ki tel jaisi parat"]["areas"]["Lipid parat"]["poly"]
+        for n in (35, 36):
+            road = next(m for m in lines[n - 1]["moves"] if m.get("how") == "rok")["points"]
+            self.assertFalse(in_poly(layer, road[1]), (n, road))
+            self.assertTrue(in_poly(layer, [road[1][0] + (road[1][0] - road[0][0]) * .08,
+                                            road[1][1] + (road[1][1] - road[0][1]) * .08]), (n, road))   # just at it
         with_moves = [s for s in lines if s["moves"]]
         self.assertGreaterEqual(sum(any(m.get("how") for m in s["moves"]) for s in with_moves), 16)   # of 21
 
