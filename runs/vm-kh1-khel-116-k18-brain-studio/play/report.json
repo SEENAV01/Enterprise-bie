@@ -1,0 +1,284 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "wrong_first": true,
+ "rounds": {
+  "1": {
+   "ended": false,
+   "res": {
+    "light1": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehli roshni kahan"
+    },
+    "fill": {
+     "how": "hint",
+     "why": false,
+     "label": "PS II ki khaali jagah"
+    },
+    "hwhere": {
+     "how": "hint",
+     "why": true,
+     "label": "Paani ke H⁺ kahan, kyon"
+    },
+    "next1": {
+     "how": "hint",
+     "why": false,
+     "label": "Acceptor ke baad kaun"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "light1": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehli roshni kahan"
+    },
+    "fill": {
+     "how": "hint",
+     "why": false,
+     "label": "PS II ki khaali jagah"
+    },
+    "hwhere": {
+     "how": "hint",
+     "why": true,
+     "label": "Paani ke H⁺ kahan, kyon"
+    },
+    "next1": {
+     "how": "hint",
+     "why": false,
+     "label": "Acceptor ke baad kaun"
+    },
+    "pqway": {
+     "how": "self",
+     "why": false,
+     "label": "PQ ka H⁺ safar"
+    },
+    "chain": {
+     "how": "hint",
+     "why": false,
+     "label": "b6f se PS I tak"
+    },
+    "light2": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri roshni kahan"
+    },
+    "why2": {
+     "how": "hint",
+     "why": true,
+     "label": "Doosri roshni kyon"
+    },
+    "nadph": {
+     "how": "hint",
+     "why": false,
+     "label": "NADPH ki tokri"
+    },
+    "grad": {
+     "how": "hint",
+     "why": false,
+     "label": "Dhalaan kisne banayi"
+    },
+    "wi": {
+     "how": "missed",
+     "why": false,
+     "label": "What if: membrane mein chhed"
+    },
+    "whyleak": {
+     "how": "hint",
+     "why": true,
+     "label": "Chhed se ATP kyon ruka"
+    },
+    "mend": {
+     "how": "hint",
+     "why": false,
+     "label": "Deewaar ki marammat"
+    },
+    "gate": {
+     "how": "hint",
+     "why": false,
+     "label": "H⁺ ka darwaza"
+    },
+    "whyatp": {
+     "how": "hint",
+     "why": true,
+     "label": "ATP kyon bana"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "light1": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehli roshni kahan"
+    },
+    "fill": {
+     "how": "hint",
+     "why": false,
+     "label": "PS II ki khaali jagah"
+    },
+    "hwhere": {
+     "how": "hint",
+     "why": true,
+     "label": "Paani ke H⁺ kahan, kyon"
+    },
+    "next1": {
+     "how": "hint",
+     "why": false,
+     "label": "Acceptor ke baad kaun"
+    },
+    "pqway": {
+     "how": "self",
+     "why": false,
+     "label": "PQ ka H⁺ safar"
+    },
+    "chain": {
+     "how": "hint",
+     "why": false,
+     "label": "b6f se PS I tak"
+    },
+    "light2": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri roshni kahan"
+    },
+    "why2": {
+     "how": "hint",
+     "why": true,
+     "label": "Doosri roshni kyon"
+    },
+    "nadph": {
+     "how": "hint",
+     "why": false,
+     "label": "NADPH ki tokri"
+    },
+    "grad": {
+     "how": "hint",
+     "why": false,
+     "label": "Dhalaan kisne banayi"
+    },
+    "gate": {
+     "how": "hint",
+     "why": false,
+     "label": "H⁺ ka darwaza"
+    },
+    "whyatp": {
+     "how": "hint",
+     "why": true,
+     "label": "ATP kyon bana"
+    },
+    "lamellae": {
+     "how": "hint",
+     "why": false,
+     "label": "Stroma lamellae mein kya bane"
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 10,
+   "miss": []
+  }
+ },
+ "stuck": [
+  "round 1: question 'pqway' not passed after 7 tries"
+ ],
+ "missing": [],
+ "errors": [],
+ "shots": [
+  "00_title.png",
+  "r1_01_light1.png",
+  "r1_01_light1_wrong.png",
+  "r1_02_fill.png",
+  "r1_02_fill_wrong.png",
+  "r1_03_hwhere.png",
+  "r1_03_hwhere_wrong.png",
+  "r1_04_next1.png",
+  "r1_04_next1_wrong.png",
+  "r1_05_pqway.png",
+  "r1_05_pqway_wrong.png",
+  "r1_end.png",
+  "r2_01_light1.png",
+  "r2_01_light1_wrong.png",
+  "r2_02_fill.png",
+  "r2_02_fill_wrong.png",
+  "r2_03_hwhere.png",
+  "r2_03_hwhere_wrong.png",
+  "r2_04_next1.png",
+  "r2_04_next1_wrong.png",
+  "r2_05_pqway.png",
+  "r2_05_pqway_wrong.png",
+  "r2_06_chain.png",
+  "r2_06_chain_wrong.png",
+  "r2_07_light2.png",
+  "r2_07_light2_wrong.png",
+  "r2_08_why2.png",
+  "r2_08_why2_wrong.png",
+  "r2_09_nadph.png",
+  "r2_09_nadph_wrong.png",
+  "r2_10_grad.png",
+  "r2_10_grad_wrong.png",
+  "r2_11_wi.png",
+  "r2_11_wi_wrong.png",
+  "r2_12_whyleak.png",
+  "r2_12_whyleak_wrong.png",
+  "r2_13_mend.png",
+  "r2_13_mend_wrong.png",
+  "r2_14_gate.png",
+  "r2_14_gate_wrong.png",
+  "r2_15_whyatp.png",
+  "r2_15_whyatp_wrong.png",
+  "r2_end.png",
+  "r3_01_light1.png",
+  "r3_01_light1_wrong.png",
+  "r3_02_fill.png",
+  "r3_02_fill_wrong.png",
+  "r3_03_hwhere.png",
+  "r3_03_hwhere_wrong.png",
+  "r3_04_next1.png",
+  "r3_04_next1_wrong.png",
+  "r3_05_pqway.png",
+  "r3_05_pqway_wrong.png",
+  "r3_06_chain.png",
+  "r3_06_chain_wrong.png",
+  "r3_07_light2.png",
+  "r3_07_light2_wrong.png",
+  "r3_08_why2.png",
+  "r3_08_why2_wrong.png",
+  "r3_09_nadph.png",
+  "r3_09_nadph_wrong.png",
+  "r3_10_grad.png",
+  "r3_10_grad_wrong.png",
+  "r3_11_gate.png",
+  "r3_11_gate_wrong.png",
+  "r3_12_whyatp.png",
+  "r3_12_whyatp_wrong.png",
+  "r3_13_lamellae.png",
+  "r3_13_lamellae_wrong.png",
+  "r3_end.png",
+  "c_01.png",
+  "c_02.png",
+  "c_03.png",
+  "c_04.png",
+  "c_05.png",
+  "c_06.png",
+  "c_07.png",
+  "c_08.png",
+  "c_09.png",
+  "c_10.png",
+  "c_end.png"
+ ],
+ "seconds": {
+  "1": 44.7,
+  "2": 108.6,
+  "3": 90.0,
+  "ch": 32.7
+ },
+ "ok": false
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "bie.khel-world/1",
+ "film_world": "Thylakoid (Figure 11.7)",
+ "light": true,
+ "places": [
+  {"id": "ps2", "name": "PS II", "film": "PS II", "aliases": ["P680", "Photosystem II"]},
+  {"id": "pq", "name": "PQ", "film": "PQ", "aliases": ["Plastoquinone", "H carrier"]},
+  {"id": "b6f", "name": "Cyt b6f", "film": "Cytochrome b6f", "aliases": ["Cytochrome b6f"]},
+  {"id": "pc", "name": "PC", "film": "PC", "aliases": ["Plastocyanin"]},
+  {"id": "ps1", "name": "PS I", "film": "PS I", "aliases": ["P700", "Photosystem I"]},
+  {"id": "fd", "name": "Fd", "film": "Fd", "aliases": ["Ferredoxin"]},
+  {"id": "fnr", "name": "FNR", "film": "FNR", "aliases": ["NADP reductase"]},
+  {"id": "cf0", "name": "CF₀", "at": [71.5, 71], "aliases": ["ATP synthase channel"]},
+  {"id": "cf1", "name": "CF₁", "at": [71, 88], "aliases": ["ATP synthase head"]},
+  {"id": "gap", "name": "gap", "at": [50, 72], "hidden": true},
+  {"id": "sky", "name": "sky", "at": [84, 4], "hidden": true}
+ ],
+ "regions": [
+  {"id": "lumen", "name": "Lumen", "film": "Lumen", "at": [[52, 58]]},
+  {"id": "stroma", "name": "Stroma", "film": "Stroma", "at": [[46, 18], [60, 90]]}
+ ],
+ "faces": {
+  "ps2": "ps2",
+  "b6f": "b6f",
+  "pc": "pc",
+  "ps1": "ps1",
+  "fd": "fd",
+  "fnr": "fnr",
+  "atps": "cf1",
+  "wall": [61, 73]
+ },
+ "cams": {
+  "ps2": ["ps2", "pq", "acc2", "home"],
+  "pump": ["pq", "b6f", "pc", "acc2"],
+  "chain": ["b6f", "pc", "ps1"],
+  "ps1": ["ps1", "fd", "fnr", "at_fd"],
+  "fnr": ["ps1", "fd", "fnr", "at_fd", "at_fnr", "sky"],
+  "atp": ["cf0", "cf1", "gap", "pc"]
+ },
+ "pair": {
+  "id": "duo",
+  "mark": "2e⁻",
+  "start": "home",
+  "spots": {
+   "home": [20, 52],
+   "acc2": [20, 14],
+   "on_pq": [30, 37],
+   "at_b6f": [38, 49],
+   "at_pc": [46, 61],
+   "at_ps1": [59, 49],
+   "at_fd": [66, 21],
+   "at_fnr": [76, 33]
+  }
+ },
+ "parts": [
+  {"id": "pq", "kind": "carrier", "at": [28.5, 43], "who": "pq", "face": [-1.5, 0.5]},
+  {"id": "cf1", "kind": "turn", "at": [71, 88]}
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "shots": [
+  {
+   "id": "khel",
+   "layers": [
+    {
+     "id": "cf1",
+     "box": [
+      68.122,
+      83.103,
+      74.282,
+      97.768
+     ],
+     "centre": [
+      71.15,
+      90.37
+     ],
+     "area": 0.38,
+     "score": 0.952,
+     "problems": [],
+     "file": "/var/lib/bie/runs/kh1-khel-116-k18/work/cut/khel-cf1.png"
+    },
+    {
+     "id": "pq",
+     "box": [
+      24.103,
+      39.745,
+      32.416,
+      46.865
+     ],
+     "centre": [
+      27.45,
+      43.52
+     ],
+     "area": 0.11,
+     "score": 0.568,
+     "problems": [],
+     "file": "/var/lib/bie/runs/kh1-khel-116-k18/work/cut/khel-pq.png"
+    }
+   ],
+   "plate": "/var/lib/bie/runs/kh1-khel-116-k18/work/cut/khel-plate.png",
+   "filled_by": "lama",
+   "seconds": 19.31
+  }
+ ],
+ "error": null,
+ "load_s": 13.1,
+ "fill": "lama"
+}
