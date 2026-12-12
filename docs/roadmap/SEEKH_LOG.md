@@ -5577,3 +5577,55 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured (waking):** film, look, passed-output and reader suites 1,017 passed, 2 xfailed; k18 30 of 30 and 42 of 42,
   b2 2 of 2 and 20 of 20 (the form does not change: the timing is the page's); look on k18's page 6 → 6 problems, the same six as the step-3 page; frames
   checked in the browser at 15 moments of L18, and the two lines recorded again with narration and voices for Navin.
+
+## 12 December 2026 (late morning): part 6, step 4: one placement engine (PR `placement`)
+
+- **What Navin asked (12 December 2026):** 09:41: "screen ke space mein har cheej properly placed ho khichdi na pake is
+  tarike se optimised ho ,baat khi ki ho rahi ho aur cheej khi ho aisa na ho"; the faults he named were of that kind,
+  "gubare ke andar bhi h plus bol diye aur bahar bhi dikh rahe" (job k12, L7) and "stroma mein kam h plus ho jaate hai aur
+  h plus ikkathe wahi hote dikh rahe" (b6c, L12). 10:13: "cheejen ek dusre par na chadhein iska matlb yeh nhi hai ki sab
+  kuchh ek dusre par chada do koi hissa dhak jaaye koi visual dhak jaaye". 10:47, on k18's L15: "jaise mitochondria mein
+  yeh teer mitochondria word ko dhak nhi rha aur teer ka purpose bhi satisfy ho rha hai" (a line that passes a word and
+  hides nothing is no fault).
+- **Changed in BIE:**
+  - `bie/brain/jagah.py` (new), the engine and its rules in one place:
+    - `claims`: what each line says of where its things are, read from its dekhna, badlaav and raasta clause by clause:
+      "in" ("lumen mein jama", "gubbare ke andar" as the line's own space, a road's last stop, "dono membrane ke beech"
+      as the space between), "never" ("stroma tak koi na pahunche"), "leaves" ("matrix se nikal kar", "stroma ko
+      khaali", "virale"); Hinglish forms of a place's name ("gubbara", "gubbare"), short names only as a road's stop,
+      never a relative word ("kam", "zyada") or a number on a scale;
+    - `settle`, one pass over a written film (`chhaya_film.write`, after the feelings): a thing the line puts in a place
+      ends well inside it (as deep as the place allows, moved at most a little when it is already in), a small part (a
+      protein) is reached at its own point, a thing the line sends elsewhere by name stays on its way, a place the line
+      empties keeps none; things that end side by side stand a gap apart, two that set off together go side by side, a
+      push moves aside whole; a name points inside what it names and its card keeps off the picture's small parts; a
+      bubble keeps off small parts, things and the arrows and lines standing there (a part the eyes outlined under 0.5 %
+      of the picture, a turbine's hub, is taken 3 wider all round; a name card's box as part 6's larger words draw it);
+    - the screen's judge (`judge_moment`, `place_faults`): the same three rules on the boxes `film_look` records.
+  - `bie/brain/chhaya_film.py`: `write` runs `jagah.settle`; a name that slides off a road stays within the place it names
+    (b2's L13 had slid up off the lower water).
+  - `bie/brain/studio_film.py` (`in_time`): a trip ends 0.2 s before its line's voice ends (k18's L24: the H⁺ dropped
+    into the lumen was still in the membrane when L25 began; L17's electron reached FNR only after its line).
+  - `bie/brain/studio_player.html`: a picture set aside small keeps no earlier names on it (k18's L15); a sketch's group
+    carries its kind.
+  - `tools/film_look.py`: records each thing's kind and whether it is a flow, the marks (icons, bubbles, clouds) and which
+    words are name cards; a line under a name card is not counted as through the word (Navin, 10:47).
+  - `tools/film_jagah.py` (new): the three rules judged on a look, with the second each fault was first seen;
+    `tools/page_again.py` (new): a film's page again from today's form with an old page's pictures and voice, so a placing
+    fix is seen on a passed film here before a VM run.
+  - `tests/test_jagah.py` (new, in the Task 044 lane); `test_chhaya_film` (b2's L12: the emptied stroma's H⁺ go to PQ and
+    FNR, now side by side there) and `test_bhaav` follow.
+- **Measured** (`tools/film_jagah.py` on `tools/film_look.py --steps`, each film's page made again by `tools/page_again.py`
+  from its passed run's pictures and voice, before and after):
+  - k18: 3 faults → 0 (L15 "andar wali" on the small mitochondrion's last ETS protein; L17 the electron still on its way
+    to FNR when the line ended; L24 the H⁺ still in the membrane when the line ended);
+  - b2: 4 → 1 (L2 two electrons on one road read as one; L12 two H⁺ on one point; L33 three pushed H⁺ one on the other
+    with one already there; L13 "neeche ka paani = stroma" pointing above the water, now at the water, its card still on
+    the turbine's base for 1.9 s: the eyes outlined only the turbine's hub);
+  - the check finds Navin's own example: job k12's L7, "3 of 8 H+ end outside Lumen" (the balloon), on k12's page;
+  - the passed floors hold (k18 30 of 30 and 42 of 42, b2 2 of 2 and 20 of 20); the look 6 → 6 on both pages (the same
+    still lines and phone sizes); film, look, passed-output and reader suites 1,035 passed, 2 xfailed.
+- **Not yet:** b6c's L12 ("stroma ke H⁺ virale") cannot be judged: the eyes outlined no stroma in b2's thylakoid; the
+  check runs here and not yet inside the VM's film job (film_look does not read the maps there); the player's own label
+  layout (placeLabels) does not yet know the marks and the picture's parts; things that a carrier takes in now stand side
+  by side at it.

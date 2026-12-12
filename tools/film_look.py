@@ -68,11 +68,15 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
       if (cs.display === 'none' || cs.visibility === 'hidden') return false; o *= +cs.opacity; } return o >= .5; };
   const sprites = [];
   (typeof actors !== 'undefined' ? actors : []).forEach(a => { if (a.kind === 'move' && a.items) sprites.push(...a.items); });
-  const words = [], wordg = [];
+  const words = [], wordg = [], wordc = [];
   document.querySelectorAll('#stage .pin,#stage .flab,#stage .bigw,#stage .qcard,#stage svg text,#stage g.skformula').forEach(e => {
     const r = e.getBoundingClientRect(), f = e.classList.contains('skformula'), t = f ? 'formula' : (e.textContent || '').trim();
     if (t.length < 2 || !r.width || !r.height || !shown(e) || e.closest('[data-mol]') || sprites.some(g => g.contains(e))) return;
-    words.push([t.slice(0, 40)].concat(R(r))); const sg = e.closest('g.skg'); wordg.push(sg ? sg.dataset.id || '' : ''); });
+    words.push([t.slice(0, 40)].concat(R(r))); const sg = e.closest('g.skg'); wordg.push(sg ? sg.dataset.id || '' : '');
+    // a name card (a pin, an arrow's label, the question card) lies on its own dark card above every stroke: a line
+    // that passes under it leaves it readable (Navin, 12 December 2026, on k18's L15: "teer mitochondria word ko dhak
+    // nhi rha aur teer ka purpose bhi satisfy ho rha hai")
+    wordc.push(e.matches('.pin,.flab,.qcard') ? 1 : 0); });
   // the form's arrows and lines as drawn (``data-stroke``), points along each in screen pixels
   const strokes = [];
   document.querySelectorAll('#stage g.skg path[data-stroke]').forEach(p => { if (!shown(p)) return;
@@ -104,8 +108,20 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
                             : g.getBoundingClientRect();
       const box = {left: r.left, top: r.top, width: r.right - r.left, height: r.bottom - r.top};
       if (box.width && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight) things.push(R(box)); }); });
+  // what each move is (its kind, when it was born on the page's clock, and whether it is a flow: one that loops, a crowd
+  // that mills about, or a trip held to go again and again through its line), for the place checks (part 6, step 4)
+  const kinds = {};
+  (typeof actors !== 'undefined' ? actors : []).forEach((a, i) => { if (a.kind === 'move' && a.items) kinds[i] = [a.what || '', Math.round(a.born || 0), a.loop || a.crowd || a.until ? 1 : 0]; });
+  // the marks a line draws that stand on the picture: icons, bubbles, written marks, clouds, rings, measures (not its
+  // arrows and lines, which are strokes, nor a lit area's outline)
+  const marks = [];
+  document.querySelectorAll('#stage g.skg').forEach(g => { const k = g.dataset.kind || '';
+    if (!k || ['arrow', 'line', 'area', 'steps', 'shake', 'sparkle', 'burst', 'text', 'formula'].includes(k) || !shown(g)) return;
+    const body = k === 'bubble' ? g.querySelector('rect') : g;      // a bubble's body, not its tail to the speaker
+    const r = (body || g).getBoundingClientRect(); if (r.width && r.height) marks.push([g.dataset.id || '', k].concat(R(r))); });
   const st = document.getElementById('stage');
-  return {words, wordg, strokes, movers, parts: ps, things, world: R(W), stage: st ? R(st.getBoundingClientRect()) : null}; }"""
+  return {words, wordg, wordc, strokes, movers, parts: ps, things, kinds, marks, world: R(W),
+          stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
   return {t: performance.now(), shot: s.shot, k: s.sentence, playing: s.playing, outside: a.outside, ghost: a.ghost,
@@ -155,7 +171,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             if not row["playing"] and film_t > 3:
                 break
         events = tab.evaluate("() => window.BIEFilm.events")
-        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, sentences: (s.sentences || []).map(t => ({text: t.text || '', "
+        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, place: s.place || '', sentences: (s.sentences || []).map(t => ({text: t.text || '', "
                             "dur: +t.dur || 0, moves: (t.moves || []).map(m => ({what: m.what || ''})), "
                             "acts: (t.acts || []).map(a => ({do: a.do || ''}))}))}))")
         ctx.close()
@@ -178,7 +194,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         ghost = sorted({x for r in here for x in r["ghost"]})
         shot = data[e["shot"]] if e.get("shot") is not None and e["shot"] < len(data) else {"id": "?", "sentences": []}
         text = (shot["sentences"][e["k"]] if e["k"] < len(shot["sentences"]) else {}).get("text", "")
-        lines.append({"n": n, "shot": shot["id"], "k": e["k"], "start": round(a, 2), "end": round(end, 2), "text": text,
+        lines.append({"n": n, "shot": shot["id"], "place": shot.get("place") or "", "k": e["k"], "start": round(a, 2),
+                      "start_pt": round(e["t"]), "end": round(end, 2), "text": text,
                       "outside": outside, "under": under, "ghost": ghost})
         order[n] = (a, end)
     # frames, named <line>-<second>.jpg, and motion per line from the frames themselves
@@ -215,7 +232,10 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         line["covering"] = [list(k) for k, v in sorted(best.items()) if v + 1e-6 >= COVER_S]
         runs, best = {}, {}
         for see in here:                 # an arrow or a line through a word (job b2 continued, L30-L33)
-            now = set(film_faults.strokes_through_words(see.get("words") or [], see.get("wordg") or [],
+            cards = see.get("wordc") or [0] * len(see.get("words") or [])
+            groups = see.get("wordg") or [""] * len(cards)
+            open_ = [(w, g) for w, g, c in zip(see.get("words") or [], groups, cards) if not c]
+            now = set(film_faults.strokes_through_words([w for w, _ in open_], [g for _, g in open_],
                                                         see.get("strokes") or []))
             runs = {k: runs.get(k, 0.0) + step_s for k in now}
             for k, v in runs.items():
@@ -288,7 +308,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
               "minutes": round((time.time() - started) / 60, 2)}
     (out / "look.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     if steps:
-        kept_steps = {line["n"]: [{"t": r["film_t"], "see": r.get("see") or {}} for r in rows
+        kept_steps = {line["n"]: [{"t": r["film_t"], "pt": round(r["t"]), "see": r.get("see") or {}} for r in rows
                                   if order[line["n"]][0] <= r["film_t"] < order[line["n"]][1]] for line in lines}
         (out / "steps.json").write_text(json.dumps(kept_steps, ensure_ascii=False), encoding="utf-8")
     return report

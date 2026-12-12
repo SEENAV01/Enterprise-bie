@@ -1032,7 +1032,7 @@ function strokeSamples(){const out=[];
   return out;}
 function placeLabels(){const now=performance.now();for(const l of labels){const [sx,sy]=l.word?[l.x,l.y]:toScreen(l.x,l.y);   // a word card stays put on the screen
 const y=sy*.5625;
-    const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&inView;
+    const inView=sx>=.5&&sx<=99.5&&sy>=.5&&sy<=99.5,on=now>=l.showAt&&cam.fade>=.98&&inView&&!(cam.aside&&l.k<labelRound&&!l.math&&!l.word);
     const right=sx<62,lx=right?sx+5:sx-5,ly=Math.max(3,Math.min(53,y-4));
     if(l.math||l.word){l.box.style.left=sx+'%';l.box.style.top=(sy/1)+'%';l.box.style.transform='translate(-50%,-50%)';l.dot.style.opacity=l.lead.style.opacity=0;}
     else if(l.box.classList.contains('old')){l.box.style.left=sx+'%';l.box.style.right='';l.box.style.top=sy+'%';
@@ -1306,6 +1306,9 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
     if(!(p.at>0))go();else setTimeout(go,p.at*1000);});}
   const zm=t.zoom||{},tr=t.shrink?[]:L.length?(t.track||[]).filter(c=>(c.scale||1)<=1.0001):(t.track||[]);
   // a picture sent away ("chhota hokar kinare jaaye", job k7 L15) shrinks into its corner and leaves room for what it points at
+  // ... and its names go with it: a picture set aside small keeps no names on it (part 6, step 4: k18's L15, "andar wali"
+  // in full size on the small mitochondrion hid its last ETS protein); a later line brings them back
+  cam.aside=!!t.shrink;
   if(t.shrink)camTo(t.shrink.x,t.shrink.y,Math.max(.2,Math.min(.95,t.shrink.scale)),1700);
   // a lean that would cut what the camera keeps comes as the light alone (light: 1, bie/brain/film_frame.py)
   else if(!L.length||L[0].at>0)if(!(tr[0]&&tr[0].at<.8))camTo(zm.x==null?50:zm.x,zm.y==null?50:zm.y,Math.min(TURN,Math.max(1,zm.scale||1)),1700,!!zm.light);
@@ -1434,7 +1437,7 @@ function ringPath(P){const n=P.length,f=v=>v.toFixed(2);if(n<4)return'M'+P.map(q
     d+=` C${f(a[0]+T[i][0]/3)} ${f(a[1]+T[i][1]/3)} ${f(b[0]-T[j][0]/3)} ${f(b[1]-T[j][1]/3)} ${f(b[0])} ${f(b[1])}`;}
   return d+'Z';}
 function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=host.querySelector('g.skg[data-id="'+CSS.escape(String(it.id||''))+'"]');
-  if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
+  if(!g){g=sv('g',{class:'skg'},host);g.dataset.id=String(it.id||'');g.dataset.kind=String(it.kind||'');}const st=it.style||'ink',P=(it.points||[]).map(q=>SK(q[0],q[1]));if(!P.length)return;
   const from=g.childNodes.length,hand=!!it.hand,AL=F.almaari||{};
   // aankh 2 (job k7): a named place lit as a whole: its outline drawn in and its inside softly filled; "chalk" lights
   // only the outline (a membrane, the skin of a space)

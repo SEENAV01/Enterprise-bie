@@ -2740,7 +2740,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "effects": effect_times(sentence.get("effects") or [], text,
                                                       clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "focus": sentence.get("focus") or [], "zoom": camera[k],
-                              "moves": woken(held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text)))),
+                              "moves": woken(in_time(held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text))),
+                                                     clip.get("dur") or max(2.5, 0.075 * len(text)))),
                               "grows": sentence.get("grows") or [],
                               "fuses": sentence.get("fuses") or [],
                               "bhaav": sentence.get("bhaav") or [],      # a thing's feeling at a turn (part 6, step 3)
@@ -3786,6 +3787,25 @@ def held(moves: list, seconds: float) -> list:
                 move["ms"] = int(round(0.6 * seconds * 1000))
             else:
                 move["hold"] = True
+        out.append(move)
+    return out
+
+
+def in_time(moves: list, seconds: float) -> list:
+    """A thing gets where its line puts it while the line is still on (part 6, step 4; the placement check of k18's L24
+    and b2's L11: an H⁺ the line drops into the lumen was still in the membrane when the next line began, its trip
+    4.8 s from its word in a line of that length): a trip that would end after its line's voice ends is made to end 0.2 s
+    before. A flow that loops or is held stays as it is."""
+    out = []
+    for move in moves:
+        move = dict(move)
+        if not move.get("loop") and not move.get("hold") and move.get("how") != "jag":
+            at = float(move.get("at") if move.get("at") is not None else 0.3)
+            ms = float(move.get("ms") or 2400)
+            count = max(1, min(12, int(move.get("count") or 1)))
+            last = at + ms / 1000 * (1 + 0.85 * (count - 1) / count)       # the last of a few leaves a little later
+            if last > seconds - 0.2 and seconds - 0.2 - at > 0.8:
+                move["ms"] = int(round(max(800.0, (seconds - 0.2 - at) * 1000 / (1 + 0.85 * (count - 1) / count))))
         out.append(move)
     return out
 

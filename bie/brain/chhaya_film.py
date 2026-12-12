@@ -4928,7 +4928,11 @@ def keep_words_off_roads(shots: list, kit=None, worlds=None) -> list:
                     continue
                 # a place's name moves only within the place (job k7, L10: "Intermembrane space" slid off the band onto
                 # the matrix)
-                own = area_of((worlds(shot) if worlds else None) or {}, pin["label"])
+                world_ = (worlds(shot) if worlds else None) or {}
+                own = area_of(world_, pin["label"])
+                if not own:          # "neeche ka paani = stroma": the place the name names, as the placement engine
+                    from bie.brain import jagah      # reads it (part 6, step 4; b2's L13 slid up off the lower water)
+                    own = area_of(world_, jagah._place(world_, str(pin["label"]).split("=")[0]) or "")
                 for dx, dy in ((0, 7), (0, -7), (half + 7, 0), (-half - 7, 0), (0, 11), (0, -11),
                                (half + 12, 0), (-half - 12, 0)):
                     at = (_clip(x + dx, half + 2, 98 - half), _clip(y + dy, 6, BAND_TOP - 4))
@@ -5060,9 +5064,11 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
           states: dict = None) -> tuple:
     """The film form for a chhaya on its maps (and the flip-books placed on its pictures, ``"S7|0": [frames]``), and a
     report: the gaps code could not fill, per line."""
+    from bie.brain import jagah                    # the placement engine (part 6, step 4) reads this module's helpers
     w = Writer(chhaya, maps, lines, flips, states)
     shots = w.shots()
     w.feelings(shots)
+    settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})
     for shot in shots:
@@ -5074,7 +5080,8 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
             "everyday places, soft natural light"), "shots": shots}
-    return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots)}
+    return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
+                  "jagah": settled}
 
 
 FIXABLE = ("badlaav", "raasta", "dekhna", "cheezein", "shabd")
