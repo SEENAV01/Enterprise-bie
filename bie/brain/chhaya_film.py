@@ -45,6 +45,10 @@ for _name, _what in ACTORS.items():
 MANNER_NAMES["H+"] |= {"h⁺"}
 MANNER_NAMES["e-"] |= {"e⁻"}
 NO_MANNER = {"water", "dot"}
+# who speaks a feeling (part 6, step 3): the kit thing's own voice (studio_voice.CHARACTER_VOICES), or the wall's
+CHARACTER = {"e-": "electron", "H+": "proton"}
+FEEL_GAP = 4                    # never two feelings within four lines: the science is the meal, the feeling its masala
+NO_FEELING = {"sawaal", "jawab", "exam", "galatfahmi", "matlab", "naya shabd"}   # nor where a word is the point
 COLOUR = {"e-": "blue", "H+": "gold", "light": "gold", "spark": "gold", "water": "blue", "ATP": "gold", "ADP": "gold",
           "Pi": "gold", "NADPH": "gold", "NADP+": "gold", "H2O": "blue"}
 # what a moving thing's vastu-kosh line says when it moves by itself
@@ -1196,6 +1200,64 @@ class Writer:
             mv["how"] = m["how"]
             if m["how"] in ("rok", "atak", "takra"):
                 self.to_the_wall(mv, s)
+
+    def feelings(self, shots: list) -> None:
+        """A feeling at a few turns of the film (part 6, step 3; Navin, 12 December 2026: "bhav har line par nahi ... main
+        thing is teaching the science fact ... yeh sabji mein masale ki tarah use hoga"): the lines whose moving thing has
+        a manner with a feeling in the kriya kosh (the wall that turns an H⁺ back: "I will not let you go!"; the electron
+        that wakes: "Subah ho gayi, mamu!"), the strongest turns first, never two within FEEL_GAP lines, each feeling
+        once in a film (a joke told twice is not one), not in the film's first two lines (they set the science) and never
+        on a question, an answer, an exam line, a misconception or a line that gives a word its meaning. The thing's own move is untouched: the feeling adds a face
+        (``bhaav``, drawn by the player), a bubble with the line, and the line in the thing's own voice after the teacher's."""
+        lines = [(row, s, shot) for row, (s, shot) in zip(self.rows, ((s, shot) for shot in shots for s in shot["sentences"]))]
+        found = []
+        for i, (row, s, shot) in enumerate(lines):
+            if i < 2 or NO_FEELING & set(self.kaam(row)) or s.get("bhaav"):
+                continue
+            for mv in s["moves"]:
+                feel = kriya_kosh.bhaav_of(mv.get("how") or "")
+                if feel and mv.get("what") in CHARACTER and len(mv.get("points") or []) >= 2:
+                    found.append((feel["rank"], i, mv, feel))
+                    break
+        chosen = []
+        for rank, i, mv, feel in sorted(found, key=lambda f: (f[0], f[1])):
+            if all(abs(i - j) >= FEEL_GAP and f["naam"] != feel["naam"] for j, _, f in chosen):
+                chosen.append((i, mv, feel))
+        for i, mv, feel in sorted(chosen, key=lambda c: c[0]):
+            row, s, shot = lines[i]
+            world = self.worlds.get(norm(shot.get("place") or "")) or {}
+            pts = mv["points"]
+            if feel["who"] == "wall":
+                k = len(pts) - 1 if len(pts) < 3 else max(range(len(pts)), key=lambda j: math.dist(pts[j], pts[0]))
+                a, c = pts[max(0, k - 1)], pts[k]
+                d = math.dist(a, c) or 1.0
+                ux, uy = (c[0] - a[0]) / d, (c[1] - a[1]) / d
+                side = 1 if c[0] < 50 else -1       # beside the ban where it turned (cannot_cross), along the wall
+                at = [_clip(c[0] + 3.5 * ux - 8 * side * uy), _clip(c[1] + 3.5 * uy + 8 * side * ux * 9 / 16, 6, BAND_TOP - 4)]
+            else:                    # the thing says it where its trip ends, and stays there to say it (after the line)
+                at = list(pts[-1])
+                if not mv.get("loop"):
+                    mv["stay"] = True
+            who = "wall" if feel["who"] == "wall" else CHARACTER[mv["what"]]
+            s["bhaav"] = [{"who": feel["who"], "what": mv["what"], "how": mv["how"], "face": feel["face"],
+                           "at": [round(at[0], 1), round(at[1], 1)], "line": feel["line"]}]
+            s["sketch"].append(sk(f"bhaav{row.get('n')}", "bubble", [at, self.feeling_bubble(at, world, s, feel["line"])],
+                                  "ink", "", feel["line"]))
+            s["voices"].append({"text": feel.get("bolna") or feel["line"], "who": who, "on": ""})
+
+    def feeling_bubble(self, at: list, world: dict, s: dict, line: str) -> list:
+        """Where a feeling's bubble goes: beside the thing and wholly inside the frame, above the subtitle's band (Claude's
+        browser check of step 3: the electron that woke at the top of k18's L18 had its bubble cut off above the frame),
+        off the line's other bubbles; else where a person's bubble would go."""
+        half = max(3.0, len(line) * 0.55 + 1.2)
+        taken = [x["points"][1] for x in s["sketch"] if x["kind"] == "bubble" and len(x.get("points") or []) > 1]
+        way = 1 if at[0] < 60 else -1
+        for dx, dy in ((14, -14), (-14, -14), (16, 12), (-16, 12), (0, -18), (0, 16), (22, 0), (-22, 0)):
+            c = [at[0] + way * dx, at[1] + dy]
+            if half + 2 <= c[0] <= 98 - half and 7 <= c[1] <= BAND_TOP - 5 and \
+                    all(abs(c[0] - b[0]) > half * 2 or abs(c[1] - b[1]) > 6 for b in taken):
+                return [round(c[0], 1), round(c[1], 1)]
+        return self.bubble_at(at, world, s, line)
 
     def to_the_wall(self, mv: dict, s: dict) -> None:
         """A thing turned back by a wall meets the wall's face, not its middle (Claude's own check of part 6 step 2, 12
@@ -5000,6 +5062,7 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     report: the gaps code could not fill, per line."""
     w = Writer(chhaya, maps, lines, flips, states)
     shots = w.shots()
+    w.feelings(shots)
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})
     for shot in shots:

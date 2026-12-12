@@ -103,5 +103,13 @@ def for_things(row: dict, line_text: str, names: dict) -> tuple:
     return said, line, named
 
 
+def bhaav_of(how: str) -> dict | None:
+    """The feeling at a manner's turn ({"who", "face", "line", "rank", ...}), or None (part 6, step 3)."""
+    for f, _, _ in families():
+        if f.get("how") == how and f.get("bhaav"):
+            return dict(f["bhaav"], naam=f["naam"])
+    return None
+
+
 def hows() -> list:
     return [f["how"] for f, _, _ in families() if f.get("how")]

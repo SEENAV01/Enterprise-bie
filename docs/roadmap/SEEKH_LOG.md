@@ -5523,3 +5523,57 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   from (40.0, 64.0) to (41.9, 64.9); the passed floors hold (k18 30 of 30 and 42 of 42, b2 2 of 2 and 20 of 20); film,
   look and passed-output suites 898 passed, 2 xfailed; the look check on k18 7 → 7, the same ones (the thing too
   small on a phone held upright 17 → 16 lines). Seen in the browser (frames of L35 and L36).
+
+## 12 December 2026 (morning): part 6, step 3: feelings at a few turns, said in a thing's own voice (PR `bhaav`)
+
+- **What Navin asked (11 and 12 December 2026):** the oily layer "khud bole, I will not let you go"; the electron wakes
+  "jaise koi admi soke uthta hai" and says "Subah ho gayi, mamu"; "usi bhav mein bolta sunai de"; 12 December, 06:58:
+  "bhav har line par nhi the main thing is teaching the science fact ... yeh sabji mein masale ki tarah use hoga".
+- **Changed in BIE:**
+  - `bie/brain/kriya_kosh.json`: six families carry a feeling (`bhaav`): who has it (the moving thing, or the wall that
+    turns it back), its face, a short line (Navin's own two; "I'm stuck!", "Made it!", "Ouch!", "I'm free!") and its
+    rank; `kriya_kosh.bhaav_of`;
+  - `bie/brain/chhaya_film.py` (`Writer.feelings`, `feeling_bubble`): a film takes a feeling only at its strongest turns,
+    never two within four lines, each once, not in its first two lines and never on a question, an answer, an exam
+    line, a misconception or a line that gives a word its meaning; the thing stays where its trip ends to say it; the
+    bubble sits beside it inside the frame; the wall's face stands beside the ban where it turned; the line goes into
+    the line's voices, after the teacher's line (2 December's rule);
+  - `bie/brain/studio_voice.py` (`CHARACTER_VOICES`, `character_say`): the electron, the proton and the wall each have a
+    Kokoro voice (MIT and Apache-2.0, already BIE's; no money, no new licence), English or Hindi as the line is written,
+    at their own pitch (the electron 1.3, the wall 0.82) with the tempo kept; `studio_film.CHARACTERS` join VOICE_WHO;
+    a feeling's bubble (Roman) is timed with its voice (maybe Devanagari);
+  - `bie/brain/studio_player.html` (`faceParts`, `expr`, `feel`, `feelStep`, `faceStep`): faces drawn on the thing's
+    body (asleep with z z, waking with an open mouth, awake and glad; firm; straining; hurt), the mark moved to its
+    shoulder and outlined while the face shows; the wall's face comes when it is hit, with a small shake;
+  - `bie/brain/sawaal.py`: a thing's feeling is not read as a story's people speaking (the golden chhaya reads back on
+    48 of 48 lines);
+  - `tests/test_bhaav.py` (new, in the Task 044 lane).
+- **Measured:** k18 takes 3 feelings in its 40 lines (L13 "I'm free!", L18 the electron wakes "Subah ho gayi, mamu!",
+  L36 the oily layer "I will not let you go!"), b2 1 in 34, the golden 11.6.3a 2 in 48; the passed floors hold (k18 30
+  of 30 and 42 of 42, b2 2 of 2 and 20 of 20, golden 48 of 48 read back); film, look, passed-output and reader suites
+  928 passed, 2 xfailed. The voices were made here with Kokoro (wall 1.59 s, electron 1.46 s) and the two lines
+  recorded with narration and voice for Navin; seen in the browser first (the bubble that first went off the frame's
+  top and the wall's face that first sat on the ban were both fixed before he saw them).
+- **Not yet:** Navin's verdict on the faces, the lines and the voices (his to give); faces for things other than the
+  electron and the proton; a feeling for the pump and the gate.
+- **Navin on the video (12 December 2026, 08:15):** "activation dikhana jagana thoda sa aur effect ho sakta hai"; with "I
+  will not let you go" he asked for the old red round ban, then (08:17): "tel jaisi parat mein yeh red icon already tha
+  my mistake" (it stands beside the wall's face; nothing changed for it).
+- **Claude's own check of the waking:** on k18's L18 the electron leapt 0.4 s into its trip, while the light that wakes it
+  reached it only later: the waking came before its cause.
+- **Changed in BIE (same PR):**
+  - `bie/brain/studio_film.py` (`woken`, after `word_times` and `held`): a thing that wakes (jag) wakes when what wakes
+    it gets there: the line's other move that ends where it starts, at the end of its trip (a held move at the end of
+    every trip); the thing comes a moment early so it is seen asleep (up to 1.1 s, never across an earlier hit), its
+    ``wake`` is the share of its trip it sleeps, and the trip leaves 2.2 s for what follows (on k18's L18: the electron
+    comes at 2.0 s, the light hits it at 3.1 s, wake 0.285);
+  - `bie/brain/studio_player.html`: the jag manner is asleep and breathing until ``wake``, then a flash where the light
+    strikes, a jolt, a trembling crouch, a leap with a double burst and a ring of sparks, and a glowing flight that leaves
+    sparks behind it (behind the thing, not over its face); new effects `flash`, `sparks`, `spark`; the face is startled
+    when hit (white eyes wide, brows high, an o mouth, a "!" over the head), overjoyed as it flies (happy eyes, a wide
+    open smile), glad where it stays;
+  - `tests/test_bhaav.py`: the waking's timing (held light, nothing in reach, a light gone before the electron came,
+    another manner) and, in the browser, asleep, then startled, then overjoyed, in that order.
+- **Measured (waking):** film, look, passed-output and reader suites 1,017 passed, 2 xfailed; k18 30 of 30 and 42 of 42,
+  b2 2 of 2 and 20 of 20 (the form does not change: the timing is the page's); look on k18's page 6 → 6 problems, the same six as the step-3 page; frames
+  checked in the browser at 15 moments of L18, and the two lines recorded again with narration and voices for Navin.

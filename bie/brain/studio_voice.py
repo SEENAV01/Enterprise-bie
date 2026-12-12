@@ -528,6 +528,12 @@ class Voice:
 
 
 SIDE_VOICES = {"man": "hm_omega", "man2": "hm_psi", "woman": "hf_beta", "woman2": "hf_alpha"}   # Kokoro's Hindi voices
+# a thing's own voice for its feeling (part 6, step 3; Navin, 11 December 2026: "usi bhav mein bolta sunai de"): a
+# Kokoro voice (MIT and Apache-2.0, already BIE's), English or Hindi as the line is written, at the thing's own pitch
+# (the electron small and quick, the oily wall deep and slow); pitch is changed by resampling at the same tempo
+CHARACTER_VOICES = {"electron": {"en": ("am_puck", "en-us"), "hi": ("hm_psi", "hi"), "pitch": 1.3, "speed": 1.08},
+                    "proton": {"en": ("am_echo", "en-us"), "hi": ("hm_psi", "hi"), "pitch": 1.15, "speed": 1.04},
+                    "wall": {"en": ("bm_lewis", "en-gb"), "hi": ("hm_omega", "hi"), "pitch": 0.82, "speed": 0.92}}
 _SIDE = {}
 
 
@@ -535,12 +541,28 @@ def side_say(text: str, who: str, *, fetch: bool = False, path: Path | None = No
     """A few words said aloud by a person in a story ("Nahi!", "Bravo!"), in one of Kokoro's Hindi voices, a little
     faster than the teacher; {"uri", "dur"} like ``Voice.say`` (Navin, 2 December 2026: sounds and dialogue that make a
     2D story lively)."""
+    if who in CHARACTER_VOICES:
+        return character_say(text, who, fetch=fetch, path=path)
     if "engine" not in _SIDE:
         _SIDE["engine"] = KokoroEngine("hi", "female", fetch=fetch, path=path)
     engine = _SIDE["engine"]
     engine.voice = SIDE_VOICES[who]
     samples, rate = engine.speak(text, 1.08)
     return clip(samples, rate)
+
+
+def character_say(text: str, who: str, *, fetch: bool = False, path: Path | None = None) -> dict:
+    """A thing's feeling said in its own voice: Hindi when the line is in Devanagari, else English; spoken slower by the
+    pitch and played faster by it, so the pitch moves and the tempo stays."""
+    spec = CHARACTER_VOICES[who]
+    lang = "hi" if re.search(r"[\u0900-\u097F]", text) else "en"
+    key = "character-" + lang
+    if key not in _SIDE:
+        _SIDE[key] = KokoroEngine(lang, "female", fetch=fetch, path=path)
+    engine = _SIDE[key]
+    engine.voice, engine.lang = spec[lang]
+    samples, rate = engine.speak(text, spec["speed"] / spec["pitch"])
+    return clip(samples, int(round(rate * spec["pitch"])))
 
 
 def clip(samples, rate: int) -> dict:

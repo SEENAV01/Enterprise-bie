@@ -505,19 +505,27 @@ const easeIn=v=>{v=Math.max(0,Math.min(1,v));return v*v;},easeOut=v=>{v=Math.max
 // where a road turns back on itself (the wall a thing is turned back from): the sharpest turn, or the road's end
 function turnOf(path){let best=1,low=-.3;const P=path.pts,n=P.length-1;for(let i=4;i<=n-4;i++){const ax=P[i][0]-P[i-4][0],ay=P[i][1]-P[i-4][1],
   bx=P[i+4][0]-P[i][0],by=P[i+4][1]-P[i][1],l=Math.hypot(ax,ay)*Math.hypot(bx,by);if(l<1e-6)continue;const c=(ax*bx+ay*by)/l;if(c<low){low=c;best=path.len[i]/path.total;}}return best;}
-// a secondary action where it happened: a ripple along a wall, a burst out, a gulp in, a star where two things hit
+// a secondary action where it happened: a ripple along a wall, a burst out, a gulp in, a star where two things hit, a
+// flash where light strikes, a ring of sparks flying out and the sparks a thing that took energy leaves behind it
 function fx(kind,p,colour,born,a){const c=colour||'#fff0c8',x=p[0],y=p[1],g=sv('g',{class:'fx-'+kind,opacity:0},wsvg);
   if(kind==='ripple')[0,1].forEach(()=>sv('ellipse',{cx:0,cy:0,rx:.6,ry:.3,fill:'none',stroke:c,'stroke-width':.55},g));
   else if(kind==='star'){for(let k=0;k<8;k++){const q=k*Math.PI/4;sv('line',{x1:Math.cos(q)*.9,y1:Math.sin(q)*.9,x2:Math.cos(q)*2.6,y2:Math.sin(q)*2.6,stroke:c,'stroke-width':.3,'stroke-linecap':'round'},g);}
     sv('circle',{cx:0,cy:0,r:1.1,fill:c,opacity:.8},g);}
+  else if(kind==='flash'){sv('circle',{cx:0,cy:0,r:1.7,fill:haloFill(c)},g);for(let k=0;k<12;k++){const q=k*Math.PI/6,o=k%2?3.3:4.5;
+    sv('line',{x1:Math.cos(q)*2,y1:Math.sin(q)*2,x2:Math.cos(q)*o,y2:Math.sin(q)*o,stroke:c,'stroke-width':.34,'stroke-linecap':'round'},g);}}
+  else if(kind==='sparks'){for(let k=0;k<10;k++)sv('circle',{cx:0,cy:0,r:.36,fill:c},g);}
+  else if(kind==='spark'){sv('circle',{cx:0,cy:0,r:.42,fill:c},g);wsvg.insertBefore(g,wsvg.firstChild);}   // behind the thing, not over its face
   else sv('circle',{cx:0,cy:0,r:1,fill:'none',stroke:c,'stroke-width':kind==='gulp'?.45:.5},g);
   g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${((a||0)*57.3+90).toFixed(1)})`);
-  actors.push({kind:'fx',fx:kind,g,born,ms:kind==='ripple'?1100:kind==='star'?650:800});}
+  actors.push({kind:'fx',fx:kind,g,born,ms:kind==='ripple'?1100:kind==='star'?650:kind==='flash'?620:kind==='spark'?650:800});}
 function fxStep(ac,t){const v=t/ac.ms;if(v<0){ac.g.setAttribute('opacity',0);return;}if(v>=1){if(ac.g.isConnected)ac.g.remove();return;}
   const kids=[...ac.g.children];
   if(ac.fx==='ripple')kids.forEach((e,j)=>{const w=Math.max(0,Math.min(1,v*1.25-j*.25));e.setAttribute('rx',(.6+7.4*easeOut(w)).toFixed(2));e.setAttribute('ry',(.3+1.5*easeOut(w)).toFixed(2));
     e.setAttribute('opacity',(w>0?(1-w)*.95:0).toFixed(2));});
-  else if(ac.fx==='star'){ac.g.setAttribute('transform',ac.g.getAttribute('transform').replace(/ scale\([^)]*\)/,'')+` scale(${(.6+.8*easeOut(v)).toFixed(2)})`);}
+  else if(ac.fx==='star'||ac.fx==='flash'){const k=ac.fx==='flash'?.45+1.3*easeOut(v):.6+.8*easeOut(v);ac.g.setAttribute('transform',ac.g.getAttribute('transform').replace(/ scale\([^)]*\)/,'')+` scale(${k.toFixed(2)})`);}
+  else if(ac.fx==='sparks')kids.forEach((e,j)=>{const q=j*Math.PI/5+.3,r=.9+6.2*easeOut(v);e.setAttribute('cx',(Math.cos(q)*r).toFixed(2));e.setAttribute('cy',(Math.sin(q)*r).toFixed(2));
+    e.setAttribute('r',(.36*(1-v)+.08).toFixed(2));});
+  else if(ac.fx==='spark')kids[0].setAttribute('r',(.42*(1-v)+.05).toFixed(2));
   else{const r=ac.fx==='gulp'?6.5-5.9*easeIn(v):.6+6*easeOut(v);kids[0].setAttribute('r',r.toFixed(2));}
   ac.g.setAttribute('opacity',(ac.fx==='gulp'?Math.sin(Math.PI*v):1-v).toFixed(2));}
 // once per trip of one item: the moment of contact, release or gulp
@@ -532,11 +540,18 @@ function manner(ac,i,u,cycle,now,loud=true){const h=ac.how,n=ac.items.length,M={
       if(h==='atak'){M.s=sT;M.sa=.74;M.sx=1.22;M.dx=reduced?0:.12*Math.sin(now/38+i);}
       else if(u<tH+.08){M.s=sT;M.sa=1-.36*Math.sin(Math.PI*w);M.sx=1+.36*Math.sin(Math.PI*w);}
       else{const v=(u-tH-.08)/(1-tH-.08);M.s=h==='takra'?sT-.07*Math.sin(Math.PI*v)*sT:sT<.97?sT+(1-sT)*easeOut(v):1-.45*easeOut(v);M.sa=1+.16*Math.max(0,1-v*3);}}}
-  else if(h==='jag'){if(u<.26){const w=u/.26;M.s=0;M.vert=true;
-      if(w<.38){M.sa=1-.3*(w/.38);M.sx=1+.22*(w/.38);}else{const v=(w-.38)/.62;M.dy=-5*Math.sin(Math.PI*v);M.sa=1+.25*Math.sin(Math.PI*v);M.sx=1-.12*Math.sin(Math.PI*v);
-        if(loud&&once(ac,i,cycle,'leap'))fx('burst',at(0),'#ffe38a',performance.now());}
-      M.halo=w<.38?0:.75;}
-    else{M.s=ease((u-.26)/.74);M.halo=.75-.45*((u-.26)/.74);}}
+  else if(h==='jag'){   // asleep and breathing until what wakes it gets there (wake), a flash and a jolt, a trembling crouch,
+    // then a leap off with a double burst and a ring of sparks, and a glowing flight that leaves sparks behind (Navin, 12
+    // December 2026: "activation dikhana jagana thoda sa aur effect ho sakta hai")
+    const d=u*ac.ms-ac.wake*ac.ms,rest=Math.max(600,ac.ms*(1-ac.wake)-520);M.vert=true;
+    if(d<0){M.s=0;M.j=.2;const b=reduced?0:Math.sin(now/520+i);M.sa=1+.05*b;M.sx=1-.04*b;}
+    else if(d<250){const v=Math.sin(Math.PI*d/250);M.s=0;M.j=0;M.dy=-1.5*v;M.sa=1+.22*v;M.sx=1-.14*v;M.halo=d/250;
+      if(loud&&once(ac,i,cycle,'hit'))fx('flash',at(0),'#fff6c8',performance.now());}
+    else if(d<520){const v=easeOut((d-250)/270);M.s=0;M.j=0;M.sa=1-.42*v;M.sx=1+.3*v;M.dy=.5*v;M.dx=reduced?0:.22*Math.sin(now/26+i);M.halo=.9;}
+    else{const f=Math.min(1,(d-520)/rest),k=Math.max(0,1-f*3);M.vert=false;M.s=1-Math.pow(1-f,2.4);M.sa=1+.5*k;M.sx=1-.22*k;M.j=1.3;
+      M.halo=.55+.4*(1-f)+(reduced?0:.12*Math.sin(now/90+i));
+      if(loud&&once(ac,i,cycle,'leap')){const p=at(0),t0=performance.now();fx('burst',p,'#ffe38a',t0);fx('burst',p,'#fff6c8',t0+150);fx('sparks',p,'#ffe38a',t0);}
+      if(loud&&f<.92&&!reduced&&once(ac,i,cycle,'sp'+Math.floor(d/80)))fx('spark',at(Math.max(0,M.s-.07)),'#ffe38a',performance.now());}}
   else if(h==='paar'||h==='pump'){const g0=.42,g1=.58;
     if(h==='pump'){if(u<.3)M.s=g0*easeOut(u/.3);else if(u<.5){M.s=g0;if(loud&&once(ac,i,cycle,'beat'))fx('gulp',at(.5),'#ffd27a',performance.now());M.sa=.85;M.sx=1.12;}
       else if(u<.64){const v=(u-.5)/.14;M.s=g0+(g1+.12-g0)*easeIn(v);M.sa=1.4;M.sx=.6;if(loud&&once(ac,i,cycle,'push'))fx('burst',at(.5),'#ffd27a',performance.now());}
@@ -566,12 +581,60 @@ function manner(ac,i,u,cycle,now,loud=true){const h=ac.how,n=ac.items.length,M={
 // thanda, charge) under each item
 function haloFill(c){const id='halo'+c.replace(/[^0-9a-f]/gi,'');if(!document.getElementById(id)){const d=wsvg.querySelector('defs')||wsvg.insertBefore(sv('defs',{}),wsvg.firstChild),gr=sv('radialGradient',{id},d);sv('stop',{offset:'0','stop-color':c,'stop-opacity':.9},gr);sv('stop',{offset:'.55','stop-color':c,'stop-opacity':.45},gr);sv('stop',{offset:'1','stop-color':c,'stop-opacity':0},gr);}return 'url(#'+id+')';}
 function mannerStart(ac,m){ac.how=HOWS.has(m.how)?m.how:'';ac.ev={};if(!ac.how)return;ac.turn=turnOf(ac.path);ac.tint=kitColour(m.what,m.colour)||'#fff0c8';
+  ac.wake=Math.max(0,Math.min(.7,m.wake!=null?+m.wake||0:.08));   // the share of a waking thing's trip it sleeps (the writer's woken_by)
   if(ac.how==='raasta'){ac.road=sv('path',{d:ac.path.pts.map((q,j)=>(j?'L':'M')+q[0].toFixed(2)+' '+q[1].toFixed(2)).join(''),fill:'none',stroke:ac.tint,'stroke-width':.32,
       'stroke-dasharray':'.2 1.1','stroke-linecap':'round',opacity:0,class:'road'},wsvg);wsvg.insertBefore(ac.road,wsvg.firstChild);}
   if(ac.how==='kheench'){ac.pull=[0,1,2].map(()=>sv('line',{stroke:ac.tint,'stroke-width':.18,'stroke-dasharray':'.5 .7',opacity:0},wsvg));}
   if(['jag','garam','thanda','charge'].includes(ac.how)){const hc=ac.how==='garam'?'#ff8a3c':ac.how==='thanda'?'#7fc4ff':ac.how==='charge'?(m.what==='e-'?'#7fb0ff':'#ffb35c'):'#ffe38a';
-    ac.halos=ac.items.map(g=>{const h=sv('circle',{r:ac.how==='charge'?3:4.2,fill:ac.how==='charge'?'none':haloFill(hc),stroke:hc,'stroke-width':ac.how==='charge'?.28:0,opacity:0,class:'halo'},wsvg);
+    ac.halos=ac.items.map(g=>{const h=sv('circle',{r:ac.how==='charge'?3:ac.how==='jag'?5.2:4.2,fill:ac.how==='charge'?'none':haloFill(hc),stroke:hc,'stroke-width':ac.how==='charge'?.28:0,opacity:0,class:'halo'},wsvg);
       wsvg.insertBefore(h,g);return h;});}}
+// ---- feelings (part 6, step 3; Navin, 12 December 2026: "bhav har line par nahi ... yeh sabji mein masale ki tarah use
+// hoga"): at a few turns the moving thing (or the wall that turns it back) shows a face: asleep and waking, firm, straining,
+// glad, hurt. The face is drawn on the thing's body and goes with it; the thing's mark moves to its shoulder while it
+// shows (it stays readable), the wall's face comes where it was hit. The line it says is a bubble (sketch) and its voice.
+function faceParts(g,r,wall){const f=sv('g',{class:'face'+(wall?' wallface':''),opacity:0},g),ink=wall?'#3a2a10':'#0d1b2a';
+  const eyes=[-1,1].map(s=>{const e=sv('g',{},f),white=sv('ellipse',{class:'eyewhite',cx:s*.42*r,cy:-.1*r,rx:(wall?.3:.27)*r,ry:(wall?.34:.32)*r,fill:'#fff',stroke:ink,'stroke-width':.06*r,opacity:wall?1:0},e);
+    const pw=(wall?.13:.12)*r,ph=(wall?.16:.17)*r,pupil=sv('ellipse',{class:'pupil',cx:s*.42*r,cy:-.08*r,rx:pw,ry:ph,fill:ink},e),lid=sv('path',{d:'',stroke:ink,'stroke-width':.09*r,fill:'none','stroke-linecap':'round'},e);
+    const brow=sv('path',{d:'',stroke:ink,'stroke-width':.1*r,fill:'none','stroke-linecap':'round'},e);return{s,white,pupil,pw,ph,lid,brow};});
+  const mouth=sv('path',{class:'mouth',d:'',stroke:ink,'stroke-width':.09*r,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},f);
+  const zs=[0,1,2].map(j=>{const z=sv('text',{x:(.7+j*.35)*r,y:(-.8-j*.45)*r,'font-size':(.45+j*.18)*r,'font-weight':800,fill:'#cfe3ff',opacity:0},f);z.textContent='z';return z;});
+  const bang=sv('text',{class:'bang',x:0,y:0,'font-size':1.15*r,'font-weight':900,'text-anchor':'middle',fill:'#ffd84a',stroke:ink,'stroke-width':.08*r,'paint-order':'stroke',opacity:0},f);bang.textContent='!';
+  return{f,eyes,mouth,zs,bang,r,ink,wall};}
+// one expression: open, shut, wide (startled, a "!" over the head), happy arcs; brows flat, firm (down to the middle), up or
+// high; mouth flat, smile, o, wide open, zigzag
+function expr(F,kind,now,pop=0){const r=F.r,shut=kind==='asleep',squeeze=kind==='strain'||kind==='ouch',wide=kind==='startle',joy=kind==='joy';
+  F.eyes.forEach(E=>{const x=E.s*.42*r;E.pupil.setAttribute('opacity',shut||squeeze||joy?0:1);E.white.setAttribute('opacity',F.wall||wide?1:0);
+    E.pupil.setAttribute('rx',(wide?.09*r:E.pw).toFixed(3));E.pupil.setAttribute('ry',(wide?.11*r:E.ph).toFixed(3));
+    E.lid.setAttribute('d',shut?`M${x-.16*r} ${-.05*r} Q${x} ${.08*r} ${x+.16*r} ${-.05*r}`:joy?`M${x-.16*r} ${0} Q${x} ${-.26*r} ${x+.16*r} ${0}`:squeeze?(kind==='ouch'?`M${x-.13*r} ${-.2*r} L${x+.13*r} ${.05*r} M${x+.13*r} ${-.2*r} L${x-.13*r} ${.05*r}`:`M${x-E.s*.15*r} ${-.2*r} L${x+E.s*.12*r} ${-.08*r} L${x-E.s*.15*r} ${.04*r}`):'');
+    E.brow.setAttribute('d',kind==='firm'||kind==='strain'?`M${x-E.s*.2*r} ${-.52*r} L${x+E.s*.18*r} ${-.38*r}`:wide?`M${x-.18*r} ${-.6*r} Q${x} ${-.82*r} ${x+.18*r} ${-.6*r}`:kind==='glad'||kind==='awake'||joy?`M${x-.16*r} ${-.44*r} Q${x} ${-.6*r} ${x+.16*r} ${-.44*r}`:'');});
+  const m=joy?`M${-.32*r} ${.2*r} Q0 ${.78*r} ${.32*r} ${.2*r} Z`:wide?`M0 ${.32*r} m${-.16*r} 0 a${.16*r} ${.21*r} 0 1 0 ${.32*r} 0 a${.16*r} ${.21*r} 0 1 0 ${-.32*r} 0`:
+    kind==='glad'||kind==='awake'?`M${-.28*r} ${.3*r} Q0 ${.58*r} ${.28*r} ${.3*r}`:kind==='waking'||kind==='ouch'?`M0 ${.3*r} m${-.12*r} 0 a${.12*r} ${.16*r} 0 1 0 ${.24*r} 0 a${.12*r} ${.16*r} 0 1 0 ${-.24*r} 0`:
+    kind==='strain'?`M${-.26*r} ${.36*r} l${.13*r} ${-.08*r} l${.13*r} ${.08*r} l${.13*r} ${-.08*r} l${.13*r} ${.08*r}`:kind==='firm'?`M${-.3*r} ${.38*r} L${.3*r} ${.34*r}`:`M${-.18*r} ${.36*r} L${.18*r} ${.36*r}`;
+  F.mouth.setAttribute('d',m);F.mouth.setAttribute('fill',joy?F.ink:'none');F.zs.forEach((z,j)=>{const v=((now/900)+j*.33)%1;z.setAttribute('opacity',shut?(Math.sin(Math.PI*v)*.95).toFixed(2):0);
+    z.setAttribute('transform',`translate(${(v*.3*r).toFixed(2)} ${(-v*.5*r).toFixed(2)})`);});
+  F.bang.setAttribute('opacity',wide?1:0);if(wide)F.bang.setAttribute('transform',`translate(${(-.5*r).toFixed(2)} ${(-1*r).toFixed(2)}) scale(${(1.5-.5*Math.min(1,pop*3)).toFixed(2)})`);}
+// a feeling on its line: the face on the thing that has it (the move this line gave it), or on the wall where it was hit
+function feel(b,now){const ac=[...actors].reverse().find(a=>a.kind==='move'&&a.what===b.what&&a.how===b.how);if(!ac)return;
+  if(b.who==='wall'){const g=sv('g',{class:'wallfeel',opacity:0},wsvg),F=faceParts(g,3.8,true);F.f.setAttribute('opacity',1);
+    const x=+b.at[0],y=+b.at[1]*.5625;g.setAttribute('transform',`translate(${x} ${y.toFixed(2)})`);actors.push({kind:'face',g,F,ac,face:b.face,born:now,x,y});return;}
+  const g=ac.items[0];if(!g)return;const c=g.querySelector('g[transform*="scale("]'),m=/scale\(([\d.]+)\)/.exec(c?c.getAttribute('transform'):''),k=m?+m[1]:MOL_SCALE;
+  const spec=KIT.molecules[b.what]||{};let rr=0;for(const q of spec.parts||[])if(q[0]==='a')rr=Math.max(rr,Math.hypot(q[2],q[3])+q[4]);
+  ac.F=faceParts(g,(rr||.5)*k,false);ac.feel=b.face;ac.mark=g.querySelector('[data-mol] text:not(.mtag text)')||[...g.querySelectorAll('text')].find(x=>!x.closest('g.mtag'));}
+// the face's expression through the trip: asleep until what wakes it gets there, startled when it is hit, overjoyed as it
+// flies and glad where it stays; firm, straining, glad or hurt from the moment it meets the wall or gets through
+function feelStep(ac,u,now){const F=ac.F;if(!F)return;let kind='',show=1,pop=0;
+  if(ac.feel==='wake'){const d=(u-ac.wake)*ac.ms;kind=d<0?'asleep':d<560?'startle':u<.97?'joy':'glad';pop=d>=0&&d<560?d/560:0;}
+  else if(ac.feel==='strain')kind=u<.5?'':'strain';
+  else if(ac.feel==='ouch')kind=u<.7?'':'ouch';
+  else if(ac.feel==='glad')kind=ac.how==='chhod'?'glad':u<.62?'':'glad';
+  show=kind?1:0;F.f.setAttribute('opacity',show);if(kind)expr(F,kind,now,pop);
+  if(ac.mark){ac.mark.setAttribute('transform',show?'translate(.55 -.55) scale(.55)':'');ac.mark.style.stroke=show?'#0d1b2a':'';
+    ac.mark.style.strokeWidth=show?'.12':'';ac.mark.style.paintOrder=show?'stroke':'';}}   // the mark on its shoulder, outlined so it reads off the body
+function faceStep(ac,now){const a=ac.ac,t=now-a.born,hit=a.ms*(a.how==='takra'?.7:.5);   // the wall's face comes when it is hit
+  if(t<hit-150){ac.g.setAttribute('opacity',0);return;}const v=Math.min(1,(t-hit+150)/300);ac.g.setAttribute('opacity',v.toFixed(2));
+  const shake=reduced?0:Math.sin((t-hit)/90)*.5*Math.max(0,1-(t-hit)/1400);
+  ac.g.setAttribute('transform',`translate(${(ac.x+shake).toFixed(2)} ${ac.y.toFixed(2)}) scale(${(.6+.4*easeOut(v)).toFixed(2)})`);
+  expr(ac.F,ac.face,now);}
 function addMove(m,born,until){if(m.what==='water')return addStream(m,born,until);let path=spline(m.points||[]);const n=Math.max(1,Math.min(12,m.count||1));const items=[],tails=[];const tc=(COL[m.colour]||COL.gold)[1];
   for(let i=0;i<n;i++){tails.push(TAIL.map((d,j)=>{const c=sv('circle',{r:(.62-j*.14).toFixed(2),fill:tc,class:'tail'},wsvg);c.style.opacity=0;return c;}));
     const g=pri(sprite(m.what,m.colour,wsvg),1);if(m.crowd&&!m.floor)sized(g,m.size);else floored(g,m.what,m.size);g.style.opacity=0;items.push(g);}
@@ -890,6 +953,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
         // a molecule never glides on a rail: it wanders a little as it goes, knocked about on every side (Navin, 24 November
         // 2026: cells, proteins and enzymes as they really move)
         const M=ac.how?manner(ac,i,u,rep?Math.floor(local/ac.ms):0,now):null;
+        if(i===0&&ac.F)feelStep(ac,rep?u%1:Math.min(1,u),now);
         const p=ac.path.at(M?M.s:ease(u)*.98+u*.02);if(i===0&&ac.rideL){ac.rideL.x=p[0];ac.rideL.y=p[1]/.5625;}const wob=Math.sin(now/180+i)*.25,jk=M?M.j:1,jx=reduced?0:jk*(.42*Math.sin(now/97+i*1.7)+.22*Math.sin(now/41+i*4.3)),
           jy=reduced?wob*.4:jk*(.3*Math.sin(now/83+i*2.9)+.16*Math.sin(now/37+i*1.1));
         const X=p[0]+jx+(M?M.dx:0),Y=p[1]+jy+(M?M.dy:0),sq=M&&(M.sa!==1||M.sx!==1||M.k!==1)?(()=>{const d=(M.vert?-Math.PI/2:p[2])*57.3;
@@ -904,7 +968,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
           l.setAttribute('x2',(X-Math.cos(a2)*(j===1?0:1.2)).toFixed(2));l.setAttribute('y2',(Y-Math.sin(a2)*(j===1?0:1.2)).toFixed(2));l.setAttribute('stroke-dashoffset',(-now/120%1.2).toFixed(2));
           l.setAttribute('opacity',(u<.95&&!(u>=1&&!rep)?.7:0).toFixed(2));});}if(ac.dim)g.style.opacity=(parseFloat(g.style.opacity)||0)*.3;if(ac.loop&&!ac.crowd){const h=hushOf(now);if(h<1)g.style.opacity=(parseFloat(g.style.opacity)||0)*h;}
         const seen=parseFloat(g.style.opacity)||0;(ac.tails[i]||[]).forEach((c,j)=>{const v=u-TAIL[j];if(v<0||v>=1||u>=1&&!rep){c.style.opacity=0;return;}
-          const q=ac.path.at(M?manner(ac,i,v,0,now,false).s:ease(v)*.98+v*.02);c.setAttribute('cx',q[0].toFixed(2));c.setAttribute('cy',(q[1]+wob*.4).toFixed(2));c.style.opacity=(seen*(.45-j*.13)*(ac.how==='raasta'||ac.how==='ghul'||ac.how==='tez'?1.7:1)).toFixed(3);});});}
+          const q=ac.path.at(M?manner(ac,i,v,0,now,false).s:ease(v)*.98+v*.02);c.setAttribute('cx',q[0].toFixed(2));c.setAttribute('cy',(q[1]+wob*.4).toFixed(2));c.style.opacity=(seen*(.45-j*.13)*(ac.how==='raasta'||ac.how==='ghul'||ac.how==='tez'||ac.how==='jag'?1.7:1)).toFixed(3);});});}
     else if(ac.kind==='grow'){const u=Math.min(1,t/ac.ms),off=ac.path.total*(1-ease(u));ac.tube.style.strokeDashoffset=off;ac.core.style.strokeDashoffset=off;
       const p=ac.path.at(ease(u));ac.tip.setAttribute('transform',`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)}) scale(${(1+.25*Math.sin(now/160)).toFixed(2)})`);ac.tip.style.opacity=u<1?1:.6;}
     else if(ac.kind==='fuse'){const u=Math.min(1,t/1000),d=6*(1-ease(u));ac.a.setAttribute('transform',`translate(${ac.x-d} ${ac.y})`);ac.b.setAttribute('transform',`translate(${ac.x+d} ${ac.y})`);
@@ -912,6 +976,7 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       ac.ring.setAttribute('r',(.5+v*6).toFixed(2));ac.ring.setAttribute('opacity',v>0&&v<1?(1-v).toFixed(2):0);}
     else if(ac.kind==='react')stepReact(ac,t,now);
     else if(ac.kind==='fx')fxStep(ac,t);
+    else if(ac.kind==='face')faceStep(ac,now);
     else if(ac.kind==='stream'){const grow=Math.max(0,Math.min(1,t/ac.ms)),gone=!ac.loop&&ac.until&&now>ac.until+800?Math.max(0,1-(now-ac.until-800)/700):1,
         op=(t<0?0:gone)*(ac.loop?hushOf(now):1),L=ac.path.total||100,flow=-(now-ac.born)/1000*L*.55;
       [ac.body,ac.shine,ac.foam].forEach((e,j)=>{e.style.opacity=(op*[.62,.85,.8][j]).toFixed(3);});
@@ -1252,7 +1317,7 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
   (t.pins||[]).forEach(p=>addLabel(p.t,p.x,p.y,p.w?'pin word':p.b?'pin new bubble':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m||p.b)}));fxAdd(t.arrows||[],t.effects||[],now);
-  handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
+  handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.bhaav||[]).forEach(b=>feel(b,now));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   {let c=0;(t.acts||[]).forEach((a,i)=>{const crowd=a.do==='nod'||a.do==='shake'||a.do==='swing';
     actors.push({kind:'act',a,born:now+(a.at!=null?a.at*1000:crowd?300+(c++)*280:400+i*1400),done:false});});}

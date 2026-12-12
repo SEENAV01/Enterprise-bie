@@ -652,7 +652,7 @@ class LivelyPeople(unittest.TestCase):
                       "kind:'swing'", "dreamEvent('say'", "@keyframes bubin"):
             self.assertIn(words, page)
         from bie.brain import studio_voice
-        self.assertEqual(set(studio_voice.SIDE_VOICES), set(studio_film.VOICE_WHO))
+        self.assertEqual(set(studio_voice.SIDE_VOICES) | set(studio_voice.CHARACTER_VOICES), set(studio_film.VOICE_WHO))   # + things' own voices (part 6)
         watch = (ROOT / "tools" / "film_watch.py").read_text(encoding="utf-8")
         self.assertIn("#ff00ff", watch)
         self.assertIn('e.get("kind") != "say"', watch)

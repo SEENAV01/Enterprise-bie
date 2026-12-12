@@ -100,7 +100,8 @@ SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "te
                 "burst",
                 "icon", "ring", "formula",   # the film cupboard's part 1 (bie/brain/film_almaari.py, 3 December 2026)
                 "area")      # a named place lit as a whole, its outline from BIE's eyes (aankh 2, job k7, 9 December 2026)
-VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
+CHARACTERS = ("electron", "proton", "wall")       # a thing's own voice for its feeling (part 6, step 3)
+VOICE_WHO = ("man", "man2", "woman", "woman2") + CHARACTERS   # people's side voices: Kokoro's Hindi voices
 SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk", "road")   # road: a journey's route, drawn faintly
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
@@ -2739,9 +2740,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "effects": effect_times(sentence.get("effects") or [], text,
                                                       clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "focus": sentence.get("focus") or [], "zoom": camera[k],
-                              "moves": held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text))),
+                              "moves": woken(held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text)))),
                               "grows": sentence.get("grows") or [],
                               "fuses": sentence.get("fuses") or [],
+                              "bhaav": sentence.get("bhaav") or [],      # a thing's feeling at a turn (part 6, step 3)
                               "reacts": timed(sentence.get("reacts") or [], text, clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "cycles": sentence.get("cycles") or [],
                               "step": _int(sentence.get("step")), "count": sentence.get("count") or {},
@@ -3365,8 +3367,9 @@ def finish_for_player(data: dict) -> dict:
             for v in t["voices"]:
                 v["at"] = round(at, 2)
                 for item in t.get("sketch") or []:
-                    if item.get("kind") == "bubble" and str(item.get("text") or "").strip() == str(v.get("text") or "").strip():
-                        item["at"] = v["at"]
+                    if item.get("kind") == "bubble" and (str(item.get("text") or "").strip() == str(v.get("text") or "").strip()
+                                                         or str(item.get("id") or "").startswith("bhaav") and v.get("who") in CHARACTERS):
+                        item["at"] = v["at"]                # a thing's feeling: its bubble in Roman, its voice maybe in Hindi
                 at += float(v.get("dur") or 1.0) + 0.2
             t["after"] = round(max(float(t.get("after") or 0), at - float(t.get("dur") or 0) + 0.35), 2)
             for q in t.get("sounds") or []:             # the crowd's murmur or applause comes with its words
@@ -3784,6 +3787,48 @@ def held(moves: list, seconds: float) -> list:
             else:
                 move["hold"] = True
         out.append(move)
+    return out
+
+
+WAKE_REACH = 8.0          # a move that ends this near where a waking thing starts is what wakes it
+WAKE_SEEN = 0.5           # the waking thing is seen asleep at least this long (s) before it is hit ...
+WAKE_ASLEEP = 1.1         # ... and comes up to this long before, if nothing hits it in between
+WAKE_AFTER = 2.2          # after the hit (s): the jolt, the crouch, the leap and a flight the eye can follow
+
+
+def woken(moves: list) -> list:
+    """A thing that wakes (``how`` "jag", part 6) wakes when what wakes it gets there (Navin, 12 December 2026, on step
+    3's video: "activation dikhana jagana thoda sa aur effect ho sakta hai"; Claude's own check of it: on k18's L18 the
+    electron leapt the moment it came, before the light that wakes it had reached it). What wakes it is the line's
+    other move that ends where it starts; it hits at the end of its trip, and a held move again at the end of every
+    trip. The waking thing comes a little before it is hit (seen asleep, up to WAKE_ASLEEP, with no hit in between),
+    ``wake`` is the share of its trip it sleeps, and the trip is long enough for WAKE_AFTER after the hit. Times are the
+    page's own (word_times, then held); a waking thing that nothing reaches keeps the player's short sleep."""
+    out = [dict(m) for m in moves]
+    for move in out:
+        pts = move.get("points") or []
+        if move.get("how") != "jag" or len(pts) < 2:
+            continue
+        begin = float(move.get("at") if move.get("at") is not None else 0.3)
+        hits = []
+        for m in out:
+            q = m.get("points") or []
+            if m is move or m.get("loop") or len(q) < 2 or math.dist(q[-1], pts[0]) > WAKE_REACH:
+                continue
+            at, trip = float(m.get("at") if m.get("at") is not None else 0.3), max(0.8, float(m.get("ms") or 2400) / 1000)
+            hits.append(at + trip)
+            while m.get("hold") and hits[-1] < begin + WAKE_SEEN + 1e-6:
+                hits.append(hits[-1] + trip)
+        later = [h for h in hits if h >= begin + WAKE_SEEN - 1e-6]
+        if not later:
+            continue
+        hit = min(later)
+        before = [h for h in hits if h < hit - 1e-6]
+        start = max(0.3, min(begin, hit - WAKE_ASLEEP), max(before, default=0.0) + 0.05)
+        ms = max(float(move.get("ms") or 2400), (hit - start + WAKE_AFTER) * 1000)
+        move["at"] = round(start, 2)
+        move["ms"] = int(round(ms))
+        move["wake"] = round((hit - start) * 1000 / ms, 3)
     return out
 
 
