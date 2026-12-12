@@ -16,6 +16,25 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 12 December 2026 · The game first, then the books (binding)
+
+Navin, 12 December 2026, on Claude's game demo v2 of 11.6 (Thylakoid ki factory, film look; every protein a character
+that says its NCERT line; the child decides before the world moves; a help ladder; rounds with names, from memory with a
+leak "what if", and mirrored; a final challenge): 21:01 "excellent work buddy I feel everything is fine". Asked whether BIE
+should make this game itself before the books and the courses or after them ("tumko to ek baar yeh bie se banane ke baad
+yeh phir aage kitabon wala kaam aur courses wala kaam pura karen ya tum btao"), on Claude's view that this is part 6's
+step 5 ("the same kit in the games"), his card (21:09): "Pehle game, phir kitabein". So, before the rest of 2c and 2d:
+1. **Part 1:** the khel player, the game form (`bie.khel/1`), its code checks and its page (`bie/brain/khel.py`,
+   `bie/brain/khel/`); the demo written as a form is the target example (`tests/fixtures/khel/demo-11.6/`), Claude's demo,
+   never in `passed_outputs`.
+2. **Part 2:** the game stage on the VM: the world from a film's map and pictures (places, faces, regions, cut parts),
+   the form written by the VM Claude from the section's book text, script and film map with BIE's checks, every line
+   voiced (Kokoro), a playtest bot that plays every round and the challenge, and the brain's review of the screenshots.
+3. **Proof:** 11.6 by BIE beside the demo, blind, for Navin; then 11.7, a section BIE's game rules never saw.
+Bigger game inventions (3D, games on real pictures, the saancha-kit) stay after the books and the courses, as he said
+("kitabon aur courses wala kaam khatam karne ke baad ... naye tools bhi code bhi bie mein judenge jisse ... behtar game
+banana asan hoga"). Money, security, quality verdicts and locking accepted examples stay his.
+
 ## Agreed on 11 December 2026 · The books and the courses first, with full focus (binding)
 
 Navin, 11 December 2026, 13:25, after b2 continued passed ("Ok move ahead") and the talk on speed: "Lets do kitabo wala kaam

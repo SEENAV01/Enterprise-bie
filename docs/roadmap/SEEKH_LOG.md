@@ -5638,3 +5638,41 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   Both floors back (cf5r 41 of 41, k7 29 of 29), k18 and b2 unchanged. Learned: before a film-lane merge, run every
   test file that touches the film code (`grep -l "chhaya_film|code_form|studio_film|_FLOOR|film_look|jagah|studio_player"
   tests/*.py`: 31 files), not a chosen list.
+
+## 12 December 2026 (night): part 6, step 5, part 1: the khel player, the game form and its checks (PR `khel-player`)
+
+- **What Navin asked (12 December 2026):** after an AI review of the three-look game, "show what these things mean on the
+  film type first game" and "what if every item in this film like PS 1, PS 2 act as an object character and the
+  dialogues help to memorise book exam language like the correct science statements". Claude's demo v2 did both; his
+  verdict (21:01): "excellent work buddy I feel everything is fine"; his card (21:09): "Pehle game, phir kitabein" (BIE
+  makes the same kind of game itself first).
+- **Taught (the demo, built and played by Claude before this PR):** 94 lines (16 of them the book's own words, checked
+  against kebo111 word for word), 9 speakers with their own Kokoro voices, 17 questions in round 1 (2 of them "why"),
+  the leak "what if" in round 2, a mirrored round 3, a 10-item challenge; played in a browser at 844×390 and 1180×820,
+  every round and wrong path, no errors; videos at a child's pace sent to Navin.
+- **Changed in BIE (IMPLEMENTED):**
+  - `bie/brain/khel.py` (new): the game form `bie.khel/1` and `problems(form, book)`: a book line must be the book's words
+    (elision marks, a figure's labels inside a sentence, words broken at a line's end and the register's misprints
+    allowed; one changed word fails), every speaker has a face, every question a hint, every wrong thing, option and gate
+    its own reason, a basket names what is missing, no process move without a question since the last one (an auto
+    replay says why), counts simulated per round (beads never made from nothing), a "why" question and a changed world
+    required, goals made by acts, a challenge blank is the book's sentence with its word filled in, caution words off the
+    screen (D1-06); `voices` (Kokoro through `studio_voice.character_say`, seven game voices added beside the film's);
+    `build`: one self-contained page.
+  - `bie/brain/khel/` (new): the player. `khel_art.js` draws molecules from the film's molecule kit (the same parts and
+    CPK colours; big molecules as pills), faces (asleep, awake, talking, glad, sad) and the travelling pair;
+    `khel_world.js` plays the world with ten general moves the form names (wake, light, hop, bring, split, carry, join,
+    flow, leak, seal) on the film's picture, mirror for round 3; `khel_core.js` plays the form's beats: the help ladder,
+    the side panel, the tray, pads and gates, the basket, captions, the rounds, the challenge and the score.
+  - `bie/brain/naam.py`: "accepter" → "acceptor" (kebo111; the khaka's typo list), so a quoted line may say it right.
+  - `tools/khel_check.py`, `tools/khel_build.py` (new); `tests/test_khel.py` (new, 20 tests, Task 044 lane);
+    `tests/fixtures/khel/demo-11.6/` (the demo as a form with its five pictures: Claude's demo, not BIE output).
+- **Measured:** the demo as a form: 0 problems with the book's text (5 book lines failed the first matcher: an elision
+  mark, figure labels, a broken "energy-packed", "NADPH + H⁺" against "NADPH+ H+", and the book's own "accepter"; all
+  matched after, and every book line with one word changed fails). The page 3.9 MB with 94 voices; played in Chromium at
+  844×390: round 1 (14 questions, all on its own), rounds 2 and 3 with wrong answers first (hint, shown example and
+  retry), the challenge with three mistakes kept for next time; 0 console errors.
+- **Not yet:** the game stage (part 2): the world built from a film run's map and pictures, the form written by a brain
+  from the section's inputs, the VM job; the film player does not yet draw from the same face and molecule code (the
+  game has its own copy of the molecule drawing; the film's own renderer moves into the shared kit in a later step,
+  checked on the passed films).

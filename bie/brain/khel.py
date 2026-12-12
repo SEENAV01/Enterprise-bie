@@ -1,0 +1,485 @@
+"""Part 6, step 5: the section's revision game (khel), on the section's own film picture (Navin, 12 December 2026).
+
+Navin's verdict on Claude's demo v2 of 11.6 ("excellent work buddy I feel everything is fine", 21:01) and his choice at
+21:09 ("Pehle game, phir kitabein"): BIE makes the same kind of game itself. The demo is the target, never copied: a game
+is a *form* (``bie.khel/1``) that a brain writes from the section's book text, script and film maps, that this module
+checks, voices and turns into one self-contained page played by the khel player (``bie/brain/khel/``).
+
+What a game is (the demo's lessons, kept as rules here):
+- every protein or thing with a part in the process is a character with a face; it wakes at its turn and says its NCERT
+  line on a card (``book``: the exact words, checked against the book), while its own voice says the meaning in Hinglish;
+- the child decides before the world moves: no process move without a question since the last one (a move the form
+  marks ``auto`` says why);
+- every wrong choice has its own reason (a drag's wrong thing, a choice's wrong option), and every question a hint;
+  help is a ladder (hint, a shown example, the same question changed), and own answers count more;
+- "why" questions at the main causal turns; round 1 with names and book lines, round 2 from memory with a "what if",
+  round 3 mirrored; a final challenge with no help (order, directions, the book's own sentence with a word missing, a
+  what-if), whose mistakes come first next time;
+- the counts on screen are the form's own: beads are taken, carried and dropped, never made from nothing.
+
+``problems(form, book_text)`` names everything wrong exactly; ``build(form, out_html, ...)`` writes the page.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+SCHEMA = "bie.khel/1"
+HERE = Path(__file__).resolve().parent
+PLAYER = HERE / "khel"
+KIT = HERE / "molecule_kit.json"
+ASKS = ("drag", "choose", "multi", "predict", "arrow", "gate", "basket")
+ACTS = {"wake": ("place",), "light": ("place",), "hop": ("to",), "bring": ("thing", "to"), "split": ("thing", "at"),
+        "carry": ("carrier", "to"), "join": ("at",), "flow": ("n", "from", "via", "to"), "leak": ("at", "n", "from", "to"),
+        "seal": ("at", "thing"), "cam": ()}
+MOVES = set(ACTS) - {"cam", "light"}
+# rule D1-06 (bie/brain/rulebook/visual_verbs.json): caution and fact-check words live in the records, never on screen
+OFF_SCREEN = ("मान लीजिए", "maan lijiye", "illustrative", "the source does not say", "source nahi kehta")
+# the game's own voices, added to BIE's character voices the way bie.brain.studio_voice adds them (Kokoro, free)
+VOICES = {
+    "deep": {"en": ("am_michael", "en-us"), "hi": ("hm_omega", "hi"), "pitch": 0.97, "speed": 1.0},
+    "bright": {"en": ("af_sky", "en-us"), "hi": ("hf_beta", "hi"), "pitch": 1.12, "speed": 1.06},
+    "quick": {"en": ("am_puck", "en-us"), "hi": ("hm_psi", "hi"), "pitch": 1.0, "speed": 1.1},
+    "low": {"en": ("am_onyx", "en-us"), "hi": ("hm_omega", "hi"), "pitch": 0.88, "speed": 1.0},
+    "warm": {"en": ("af_bella", "en-us"), "hi": ("hf_alpha", "hi"), "pitch": 0.96, "speed": 1.0},
+    "calm": {"en": ("af_nova", "en-us"), "hi": ("hf_beta", "hi"), "pitch": 0.92, "speed": 1.0},
+    "big": {"en": ("am_fenrir", "en-us"), "hi": ("hm_omega", "hi"), "pitch": 0.8, "speed": 0.95},
+}
+
+
+def norm(s: str) -> str:
+    """Book text and a quoted line compared as words: PDF hyphen breaks, quotes, spaces and super/subscripts do not
+    count, and "x + y" is "x+y" either way."""
+    s = unicodedata.normalize("NFKC", str(s or ""))
+    s = re.sub(r"-\s*\n\s*", "", s)
+    s = re.sub(r"[\u2018\u2019\u201c\u201d'\"`]", "", s)
+    s = s.replace("−", "-").replace("–", "-").replace("—", "-")
+    s = re.sub(r"[ \t]*\+[ \t]*", "+", s)   # within a line only: a label's "+" at a line end is not glued to the next line
+    s = re.sub(r"\s+", " ", s).strip().lower()
+    return s
+
+
+def _words(s: str) -> list:
+    """Words without inner hyphens ("energy-packed" broken at a line end reads "energypacked"), the books' misprints
+    read as the register's right forms (``bie.brain.naam.MISPRINTS``)."""
+    from .naam import MISPRINTS
+    out = []
+    for w in re.findall(r"[a-z0-9+\-]+", norm(s)):
+        w = w.replace("-", "") if len(w) > 2 else w
+        if w:
+            out.append(MISPRINTS.get(w, (w,))[0].lower() if w in MISPRINTS else w)
+    return out
+
+
+def _find(q: list, b: list, start: int = 0):
+    """Where the words q occur in b in order, from ``start``: figure labels printed in the middle of a sentence may sit
+    between them (at most 10 stray words in a gap, 24 in all). Returns the index after the last word, or -1."""
+    for i in range(start, len(b)):
+        if b[i] != q[0]:
+            continue
+        j, k, gap, stray = i + 1, 1, 0, 0
+        while j < len(b) and k < len(q):
+            if b[j] == q[k]:
+                k, gap = k + 1, 0
+            else:
+                gap, stray = gap + 1, stray + 1
+                if gap > 10 or stray > 24:
+                    break
+            j += 1
+        if k == len(q):
+            return j
+    return -1
+
+
+def in_book(quote: str, book_text: str) -> bool:
+    """True when the quote is the book's words: each part between elision marks (… or ...) found in order."""
+    b = _words(book_text)
+    parts = [_words(p) for p in re.split(r"\u2026|\.\.\.", unicodedata.normalize("NFC", str(quote or "")))]
+    parts = [p for p in parts if p]
+    if not parts:
+        return False
+    at = 0
+    for p in parts:
+        at = _find(p, b, at)
+        if at < 0:
+            return False
+    return True
+
+
+def _line_refs(form: dict) -> list:
+    """Every (where, line id) the form uses."""
+    out = []
+    for r in form.get("rounds") or []:
+        for i in r.get("intro") or []:
+            out.append((f"round {r.get('n')} intro", i))
+    for n, b in enumerate(form.get("beats") or []):
+        where = f"beat {n + 1}"
+        for k in ("say", "book", "eq", "q", "hint", "demo", "target"):
+            if b.get(k):
+                out.append((f"{where} {k}", b[k]))
+        if b.get("judge"):
+            out += [(f"{where} judge ok", b.get("ok")), (f"{where} judge no", b.get("no"))]
+        for k, v in (b.get("wrong") or {}).items():
+            out.append((f"{where} wrong {k}", v))
+        for k, v in (b.get("decoys") or {}).items():
+            out.append((f"{where} decoy {k}", v))
+        for k, v in (b.get("missing") or {}).items():
+            out.append((f"{where} missing {k}", v))
+        for o in b.get("options") or []:
+            if o.get("x"):
+                out.append((f"{where} option {o.get('id')}", o["x"]))
+    for q in form.get("challenge") or []:
+        for k in ("line", "after"):
+            if q.get(k):
+                out.append((f"challenge {q.get('key')} {k}", q[k]))
+    return out
+
+
+def _places(form: dict) -> set:
+    w = form.get("world") or {}
+    pair = w.get("pair") or {}
+    return set(w.get("places") or {}) | set(w.get("regions") or {}) | set((pair.get("spots") or {}))
+
+
+def _simulate(form: dict, n: int, problems: list):
+    """Counts through one round: what an act takes must be there."""
+    c = dict(form.get("counts") or {})
+    def take(region, k, where):
+        if region not in c:
+            problems.append(f"{where}: region {region!r} has no count (counts: {sorted(c)})")
+            return
+        if c[region] < k:
+            problems.append(f"{where}: takes {k} from {region} but round {n} has only {c[region]} there")
+        c[region] = max(0, c[region] - k)
+    def give(region, k, where):
+        if region not in c:
+            problems.append(f"{where}: region {region!r} has no count (counts: {sorted(c)})")
+            return
+        c[region] += k
+    for i, b in enumerate(form.get("beats") or []):
+        if b.get("rounds") and n not in b["rounds"]:
+            continue
+        for a in b.get("do") or []:
+            name, arg = next(iter(a.items()))
+            where = f"beat {i + 1} {name} (round {n})"
+            if name == "split":
+                for o in arg.get("out") or []:
+                    give(o.get("to"), int(o.get("n") or 0), where)
+            elif name == "carry" and arg.get("take"):
+                take(arg["take"].get("from"), int(arg["take"].get("n") or 0), where)
+                if arg.get("drop"):
+                    give(arg["drop"], int(arg["take"].get("n") or 0), where)
+            elif name == "join" and arg.get("take"):
+                take(arg["take"].get("from"), int(arg["take"].get("n") or 0), where)
+            elif name in ("flow", "leak"):
+                take(arg.get("from"), int(arg.get("n") or 0), where)
+                give(arg.get("to"), int(arg.get("n") or 0), where)
+    return c
+
+
+def problems(form: dict, book_text: str | None = None) -> list:
+    """Everything wrong with a game form, each named exactly so the writer can fix it without guessing."""
+    P = []
+    if form.get("schema") != SCHEMA:
+        P.append(f"schema must be {SCHEMA!r}")
+    for k in ("id", "title", "world", "cast", "lines", "rounds", "beats"):
+        if not form.get(k):
+            P.append(f"{k} is missing or empty")
+    if P:
+        return P
+    lines, cast, world = form["lines"], form["cast"], form["world"]
+    places, things = _places(form), set(form.get("things") or {})
+    pair = (world.get("pair") or {}).get("id")
+    faces = set(world.get("faces") or {}) | set(form.get("thing_faces") or {}) | ({pair} if pair else set())
+    faces |= {p.get("who", k) for k, p in (world.get("parts") or {}).items() if p.get("face")}
+    # lines: a speaker that exists and has a face; English on screen, Hinglish meaning, Devanagari for the voice
+    for lid, L in lines.items():
+        who = L.get("who")
+        if who not in cast:
+            P.append(f"line {lid}: speaker {who!r} is not in cast")
+        elif who not in faces:
+            P.append(f"line {lid}: speaker {who!r} has no face on the picture (world.faces, a carrier's face, thing_faces or the pair)")
+        for k in ("en", "hi", "dev"):
+            if not str(L.get(k) or "").strip():
+                P.append(f"line {lid}: {k} is empty")
+        if L.get("dev") and not re.search(r"[ऀ-ॿ]", L["dev"]):
+            P.append(f"line {lid}: dev must be written in Devanagari (it is what the voice says)")
+        text = " ".join(str(L.get(k) or "") for k in ("en", "hi", "dev")).lower()
+        for w in OFF_SCREEN:
+            if w.lower() in text:
+                P.append(f"line {lid}: {w!r} is a caution word; it belongs in the records, not on the screen (D1-06)")
+        if L.get("book"):
+            if book_text is not None and not in_book(L["en"], book_text):
+                P.append(f"line {lid}: book line is not the book's words: {L['en'][:90]!r}")
+        elif len(L.get("en") or "") > 190:
+            P.append(f"line {lid}: {len(L['en'])} characters is too long for a bubble (190 at most; a book line goes on a card)")
+    for where, lid in _line_refs(form):
+        if lid not in lines:
+            P.append(f"{where}: line {lid!r} does not exist")
+    # rounds
+    ns = [r.get("n") for r in form["rounds"]]
+    if len(set(ns)) != len(ns):
+        P.append(f"rounds: numbers repeat ({ns})")
+    if not any(r.get("names") for r in form["rounds"]):
+        P.append("rounds: the first round must show the names (names: true)")
+    if not any(r.get("mirror") for r in form["rounds"]):
+        P.append("rounds: one round should change the world (mirror: true) so answers are not remembered by place")
+    # beats
+    asks_by_round = {n: [] for n in ns}
+    for i, b in enumerate(form["beats"]):
+        where = f"beat {i + 1}"
+        kind = b.get("ask")
+        for n in (b.get("rounds") or ns):
+            if n not in ns:
+                P.append(f"{where}: round {n} does not exist")
+        if b.get("do"):
+            for a in b["do"]:
+                if not isinstance(a, dict) or len(a) != 1:
+                    P.append(f"{where}: each act is one {{name: args}} object")
+                    continue
+                name, arg = next(iter(a.items()))
+                if name not in ACTS:
+                    P.append(f"{where}: unknown act {name!r} (acts: {', '.join(ACTS)})")
+                    continue
+                if name == "cam":
+                    if arg not in (world.get("cams") or {}) and arg != "all":
+                        P.append(f"{where}: camera {arg!r} is not in world.cams")
+                    continue
+                for req in ACTS[name]:
+                    if req not in (arg or {}):
+                        P.append(f"{where}: {name} needs {req!r}")
+                for k in ("place", "to", "at", "via", "from", "drop", "rider_to"):
+                    v = (arg or {}).get(k)
+                    if isinstance(v, str) and v not in places:
+                        P.append(f"{where}: {name}.{k} {v!r} is not a place, region or pair spot")
+                for k in ("thing",):
+                    v = (arg or {}).get(k)
+                    if v and v not in things:
+                        P.append(f"{where}: {name}.{k} {v!r} is not in things")
+                if name == "carry" and arg.get("carrier") not in (world.get("parts") or {}):
+                    P.append(f"{where}: carry.carrier {arg.get('carrier')!r} is not a part of the world")
+                if name in ("flow", "leak") and arg.get("turn") and arg["turn"] not in (world.get("parts") or {}):
+                    P.append(f"{where}: {name}.turn {arg['turn']!r} is not a part of the world")
+        if not kind:
+            continue
+        if kind not in ASKS:
+            P.append(f"{where}: unknown question kind {kind!r} (kinds: {', '.join(ASKS)})")
+            continue
+        for k in ("key", "label", "q"):
+            if not b.get(k):
+                P.append(f"{where}: a question needs {k!r}")
+        if kind != "predict" and not b.get("hint"):
+            P.append(f"{where} ({b.get('key')}): every question needs a hint line")
+        for n in (b.get("rounds") or ns):
+            asks_by_round.setdefault(n, []).append(b.get("key"))
+        if kind == "drag":
+            right = b.get("right") or []
+            if not right:
+                P.append(f"{where} ({b.get('key')}): a drag needs right: [[thing, place], ...]")
+            for it, tg in right:
+                if tg not in places:
+                    P.append(f"{where} ({b.get('key')}): right place {tg!r} is not a place")
+            wrong = b.get("wrong") or {}
+            ok_items = {it for it, _ in right}
+            for it in b.get("tray") or []:
+                if it not in things:
+                    P.append(f"{where} ({b.get('key')}): tray thing {it!r} is not in things")
+                elif it not in ok_items and not (it in wrong or any(k.startswith(it + "@") for k in wrong)):
+                    P.append(f"{where} ({b.get('key')}): wrong thing {it!r} needs its own reason in wrong")
+            if not wrong:
+                P.append(f"{where} ({b.get('key')}): a drag needs wrong lines (a wrong place or thing says why)")
+            for k in wrong:
+                tg = k.split("@", 1)[1] if "@" in k else None
+                if tg and tg not in places:
+                    P.append(f"{where} ({b.get('key')}): wrong key {k!r} names an unknown place")
+        elif kind in ("choose", "multi", "predict"):
+            opts = b.get("options") or []
+            if len(opts) < 2:
+                P.append(f"{where} ({b.get('key')}): at least two options")
+            oks = [o for o in opts if o.get("ok")]
+            if kind == "multi" and not oks:
+                P.append(f"{where} ({b.get('key')}): a multi question needs at least one right option")
+            if kind in ("choose", "predict") and len(oks) != 1:
+                P.append(f"{where} ({b.get('key')}): exactly one right option ({len(oks)} now)")
+            if kind == "choose":
+                for o in opts:
+                    if not o.get("ok") and not o.get("x"):
+                        P.append(f"{where} ({b.get('key')}): wrong option {o.get('t')!r} needs its own reason (x)")
+            if b.get("why") and kind != "choose":
+                P.append(f"{where} ({b.get('key')}): a why question is a choose question")
+        elif kind in ("arrow", "gate"):
+            pads = {p.get("id") for p in b.get("pads") or []}
+            if len(pads) < 2:
+                P.append(f"{where} ({b.get('key')}): at least two pads")
+            right = b.get("right")
+            if kind == "arrow" and (not isinstance(right, list) or len(right) != 2 or not set(right) <= pads):
+                P.append(f"{where} ({b.get('key')}): an arrow's right is [from pad, to pad]")
+            if kind == "gate":
+                if right not in pads:
+                    P.append(f"{where} ({b.get('key')}): a gate's right is one pad id")
+                for p in pads - {right}:
+                    if p not in (b.get("wrong") or {}):
+                        P.append(f"{where} ({b.get('key')}): wrong gate {p!r} needs its own reason in wrong")
+        elif kind == "basket":
+            if b.get("at") not in places:
+                P.append(f"{where} ({b.get('key')}): basket.at {b.get('at')!r} is not a place")
+            need, tray = b.get("need") or [], b.get("tray") or []
+            if not need or not set(need) <= set(tray):
+                P.append(f"{where} ({b.get('key')}): need must be things from the tray")
+            for it in tray:
+                if it not in need and it not in (b.get("decoys") or {}):
+                    P.append(f"{where} ({b.get('key')}): decoy {it!r} needs its own reason in decoys")
+            for it in need:
+                if it not in (b.get("missing") or {}):
+                    P.append(f"{where} ({b.get('key')}): missing {it!r} needs its own line in missing")
+    # the child decides before the world moves
+    for n in ns:
+        asked = False
+        for i, b in enumerate(form["beats"]):
+            if b.get("rounds") and n not in b["rounds"]:
+                continue
+            if b.get("ask"):
+                asked = True
+            moves = [next(iter(a)) for a in (b.get("do") or []) if isinstance(a, dict) and a]
+            if any(m in MOVES for m in moves):
+                if not asked and not b.get("auto"):
+                    P.append(f"beat {i + 1} (round {n}): the world moves ({', '.join(moves)}) with no question since the last move; ask first, or mark the beat auto with a reason")
+                if b.get("auto") and not str(b.get("why_auto") or "").strip():
+                    P.append(f"beat {i + 1}: an auto move needs why_auto")
+                asked = False
+        _simulate(form, n, P)
+    # keys unique within a round; "why" questions at the causal turns
+    for n, keys in asks_by_round.items():
+        dup = {k for k in keys if keys.count(k) > 1}
+        if dup:
+            P.append(f"round {n}: question keys repeat: {sorted(dup)}")
+    if not any(b.get("why") for b in form["beats"]):
+        P.append("no why question: ask why at the main causal turns (why: true on a choose question)")
+    # goals are made by acts
+    outs = [v.get("out") for beat in form["beats"] for a in (beat.get("do") or []) if isinstance(a, dict)
+            for v in a.values() if isinstance(v, dict)]
+    made = {o.get("key") or o.get("label") for o in outs if isinstance(o, dict)}
+    for g in form.get("goals") or []:
+        if (g.get("key") or g.get("label")) not in made:
+            P.append(f"goal {g.get('label')!r} is never made by an act's out")
+    # the challenge: no help; a book blank is the book's own sentence
+    keys = [q.get("key") for q in form.get("challenge") or []]
+    if len(set(keys)) != len(keys):
+        P.append("challenge: keys repeat")
+    for q in form.get("challenge") or []:
+        t, w = q.get("t"), f"challenge {q.get('key')}"
+        if t == "order":
+            if len(q.get("items") or []) < 3:
+                P.append(f"{w}: order needs at least three items")
+        elif t in ("pick", "blank"):
+            o, a = q.get("o") or [], q.get("a")
+            if len(o) < 2 or not isinstance(a, int) or not 0 <= a < len(o):
+                P.append(f"{w}: needs options o and the right index a")
+            if t == "blank":
+                if "____" not in (q.get("p") or ""):
+                    P.append(f"{w}: a blank sentence has ____ where the word goes")
+                elif book_text is not None and o and isinstance(a, int) and 0 <= a < len(o) and not in_book(q["p"].replace("____", o[a]), book_text):
+                    P.append(f"{w}: with the right word filled in, the sentence is not the book's: {q['p'][:80]!r}")
+        else:
+            P.append(f"{w}: unknown kind {t!r} (order, pick, blank)")
+        if not q.get("label"):
+            P.append(f"{w}: needs a label")
+    return P
+
+
+def _data_uri(path: Path) -> str:
+    mime = {".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".mp3": "audio/mpeg",
+            ".svg": "image/svg+xml"}[path.suffix.lower()]
+    return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def _kit_subset(form: dict) -> dict:
+    kit = json.loads(KIT.read_text(encoding="utf-8"))
+    want = {"H+", "e-", "O"} | {t.get("what") for t in (form.get("things") or {}).values() if t.get("what")}
+    return {"elements": kit["elements"], "molecules": {k: v for k, v in kit["molecules"].items() if k in want}}
+
+
+def _terms(form: dict) -> list:
+    """Words marked on screen, and the place each one lights while it is spoken (round 1)."""
+    w = form["world"]
+    out = []
+    for k, p in (w.get("places") or {}).items():
+        for name in [p.get("name")] + list(p.get("aliases") or []):
+            if name:
+                out.append([name, k])
+    for k, r in (w.get("regions") or {}).items():
+        for name in [r.get("name")] + list(r.get("aliases") or []):
+            if name:
+                out.append([name, k])
+                out.append([name.lower(), k])
+    out += [[t, None] for t in form.get("terms_extra") or []]
+    seen, uniq = set(), []
+    for t in out:
+        if t[0] not in seen:
+            seen.add(t[0])
+            uniq.append(t)
+    return uniq
+
+
+def voices(form: dict, out_dir: Path, *, fetch: bool = False, only: set | None = None) -> dict:
+    """Every line in its speaker's own voice (Kokoro through BIE's character voices): {line id: (file, seconds)}."""
+    from . import studio_voice as sv
+    sv.CHARACTER_VOICES.update({k: v for k, v in VOICES.items() if k not in sv.CHARACTER_VOICES})
+    out_dir.mkdir(parents=True, exist_ok=True)
+    got = {}
+    for lid, L in form["lines"].items():
+        if only and lid not in only:
+            continue
+        voice = (form["cast"].get(L["who"]) or {}).get("voice") or "deep"
+        if voice not in sv.CHARACTER_VOICES:
+            raise ValueError(f"line {lid}: voice {voice!r} is not a character voice ({', '.join(sv.CHARACTER_VOICES)})")
+        said = sv.character_say(L["dev"], voice, fetch=fetch)
+        data = base64.b64decode(said["uri"].split(",", 1)[1])
+        f = out_dir / f"{lid}.mp3"
+        f.write_bytes(data)
+        got[lid] = (f, said["dur"])
+    return got
+
+
+def build(form: dict, out_html: Path, *, assets: Path, voice_dir: Path | None = None, kicker: str | None = None) -> dict:
+    """The game as one page: the player, the form, the world's pictures and every voice inside it. ``assets`` is the
+    folder the form's picture paths are relative to; ``voice_dir`` holds ``<line id>.mp3`` (a line without one plays
+    silently for its length)."""
+    form = json.loads(json.dumps(form))
+    w = form["world"]
+    w["picture"] = _data_uri(assets / w["picture"])
+    for p in (w.get("parts") or {}).values():
+        for k in ("src",):
+            if p.get(k):
+                p[k] = _data_uri(assets / p[k])
+        for sub in ("plate", "strip"):
+            if p.get(sub, {}).get("src"):
+                p[sub]["src"] = _data_uri(assets / p[sub]["src"])
+    spoken = 0
+    for lid, L in form["lines"].items():
+        L.pop("dev", None)
+        f = voice_dir / f"{lid}.mp3" if voice_dir else None
+        if f and f.exists():
+            L["f"] = _data_uri(f)
+            spoken += 1
+            if not L.get("d"):
+                L["d"] = round(f.stat().st_size / 6000, 2)   # 48 kbit/s; the player reads the real length when it decodes
+        else:
+            L["d"] = L.get("d") or round(max(1.6, len((L.get("hi") or L["en"]).split()) * .42), 2)
+    form["kit"] = _kit_subset(form)
+    form["terms"] = _terms(form)
+    if kicker is not None:
+        form.setdefault("title_card", {})["kicker"] = kicker
+    shell = (PLAYER / "khel_shell.html").read_text(encoding="utf-8")
+    page = (shell.replace("__TITLE__", form["title"].replace("<", "&lt;"))
+            .replace("/*__CSS__*/", (PLAYER / "khel.css").read_text(encoding="utf-8"))
+            .replace("/*__ART__*/", (PLAYER / "khel_art.js").read_text(encoding="utf-8"))
+            .replace("/*__WORLD__*/", (PLAYER / "khel_world.js").read_text(encoding="utf-8"))
+            .replace("/*__CORE__*/", (PLAYER / "khel_core.js").read_text(encoding="utf-8"))
+            .replace("/*__FORM__*/null", json.dumps(form, ensure_ascii=False).replace("<", "\\u003c")))
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(page, encoding="utf-8")
+    return {"page": str(out_html), "bytes": len(page.encode()), "lines": len(form["lines"]), "voiced": spoken}

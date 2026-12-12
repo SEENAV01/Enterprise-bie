@@ -79,6 +79,7 @@ MISPRINTS = {
     "varified": ("verified", "kegy209"), "toricelli": ("Torricelli", "keph202"), "cumulous": ("cumulus", "kegy210"),
     "strenghs": ("strengths", "keph201"), "temperare": ("temperature", "keph203"), "unstreched": ("unstretched", "keph206"),
     "crossection": ("cross-section", "keph202"), "oesophagous": ("oesophagus", "kebo107"),
+    "accepter": ("acceptor", "kebo111"),   # the khaka's typo list; a game quoting 11.6 says "acceptor" (part 6, step 5)
 }
 
 # old name -> (current name, year it changed); the book's name stays in brackets where the exam uses it

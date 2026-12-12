@@ -1,0 +1,2206 @@
+{
+ "schema": "bie.khel/1",
+ "id": "demo-11.6",
+ "made_by": "Claude's demo v2 (12 December 2026), not BIE output",
+ "section": "11.6",
+ "title": "Thylakoid ki factory",
+ "book_name": "NCERT · Biology XI · Ch 11",
+ "title_card": {
+  "kicker": "Claude's demo, not BIE output · NCERT XI, 11.6",
+  "text": "Ilu aur Milu (2 electron) ko kadi se le chalo. Har protein ek kirdaar hai: jab jaagta hai, apni book ki line bolta hai. Pehle tum faisla karo, phir factory chalegi.",
+  "legend": [
+   {
+    "kind": "pair",
+    "t": "Ilu + Milu = 2 e⁻"
+   },
+   {
+    "kind": "bead",
+    "t": "1 moti = 1 H⁺"
+   }
+  ],
+  "note": "asli membrane mein bahut saare hote hain"
+ },
+ "world": {
+  "picture": "pics/thylakoid.webp",
+  "size": [
+   1600,
+   900
+  ],
+  "paper": "#e6d8bc",
+  "light": true,
+  "places": {
+   "ps2": {
+    "x": 265,
+    "y": 395,
+    "r": 120,
+    "name": "PS II",
+    "label": [
+     262,
+     562
+    ],
+    "aliases": [
+     "PSII",
+     "photosystem II"
+    ]
+   },
+   "pq": {
+    "x": 450,
+    "y": 390,
+    "r": 62,
+    "name": "PQ",
+    "label": [
+     448,
+     466
+    ]
+   },
+   "b6f": {
+    "x": 598,
+    "y": 378,
+    "r": 88,
+    "name": "Cytochrome b6f",
+    "label": [
+     598,
+     246
+    ],
+    "aliases": [
+     "b6f"
+    ]
+   },
+   "pc": {
+    "x": 728,
+    "y": 468,
+    "r": 46,
+    "name": "PC",
+    "label": [
+     728,
+     532
+    ]
+   },
+   "ps1": {
+    "x": 930,
+    "y": 380,
+    "r": 112,
+    "name": "PS I",
+    "label": [
+     962,
+     246
+    ],
+    "aliases": [
+     "photosystem PS I"
+    ]
+   },
+   "fd": {
+    "x": 1058,
+    "y": 272,
+    "r": 44,
+    "name": "Fd",
+    "label": [
+     1058,
+     212
+    ]
+   },
+   "fnr": {
+    "x": 1213,
+    "y": 268,
+    "r": 66,
+    "name": "NADP reductase",
+    "label": [
+     1300,
+     350
+    ]
+   },
+   "atp-head": {
+    "x": 1172,
+    "y": 805,
+    "r": 80,
+    "name": "CF1",
+    "label": [
+     1310,
+     800
+    ],
+    "aliases": [
+     "ATP synthase"
+    ]
+   },
+   "atp-base": {
+    "x": 1143,
+    "y": 640,
+    "r": 50,
+    "name": "CF0",
+    "label": [
+     1240,
+     640
+    ]
+   },
+   "crack": {
+    "x": 800,
+    "y": 648,
+    "r": 70,
+    "hidden": true
+   }
+  },
+  "regions": {
+   "lumen": {
+    "name": "Lumen",
+    "label": [
+     1440,
+     476
+    ],
+    "at": [
+     1000,
+     560
+    ],
+    "points": [
+     [
+      1000,
+      560
+     ]
+    ],
+    "slots": [
+     [
+      560,
+      560
+     ],
+     [
+      635,
+      545
+     ],
+     [
+      815,
+      565
+     ],
+     [
+      890,
+      545
+     ],
+     [
+      965,
+      568
+     ],
+     [
+      1040,
+      548
+     ],
+     [
+      1245,
+      552
+     ],
+     [
+      1320,
+      570
+     ],
+     [
+      1395,
+      548
+     ],
+     [
+      1470,
+      566
+     ],
+     [
+      610,
+      590
+     ],
+     [
+      860,
+      590
+     ]
+    ]
+   },
+   "stroma": {
+    "name": "Stroma",
+    "label": [
+     92,
+     792
+    ],
+    "at": [
+     700,
+     160
+    ],
+    "points": [
+     [
+      700,
+      160
+     ],
+     [
+      1050,
+      790
+     ],
+     [
+      500,
+      800
+     ]
+    ],
+    "slots": [
+     [
+      470,
+      205
+     ],
+     [
+      560,
+      168
+     ],
+     [
+      650,
+      208
+     ],
+     [
+      745,
+      172
+     ],
+     [
+      520,
+      132
+     ],
+     [
+      700,
+      135
+     ],
+     [
+      880,
+      770
+     ],
+     [
+      960,
+      835
+     ],
+     [
+      1290,
+      868
+     ],
+     [
+      860,
+      860
+     ],
+     [
+      1010,
+      760
+     ],
+     [
+      1300,
+      780
+     ]
+    ]
+   }
+  },
+  "cams": {
+   "left": [
+    0,
+    60,
+    1100,
+    619
+   ],
+   "mid": [
+    400,
+    80,
+    1200,
+    675
+   ],
+   "right": [
+    640,
+    40,
+    960,
+    540
+   ],
+   "leak": [
+    300,
+    250,
+    1100,
+    619
+   ],
+   "atp": [
+    500,
+    281,
+    1100,
+    619
+   ]
+  },
+  "faces": {
+   "ps2": [
+    262,
+    300,
+    1.45
+   ],
+   "b6f": [
+    632,
+    392,
+    1.3
+   ],
+   "ps1": [
+    930,
+    314,
+    1.4
+   ],
+   "nadpr": [
+    1212,
+    262,
+    1.05
+   ],
+   "atp": [
+    1178,
+    800,
+    1.3
+   ],
+   "wall": [
+    540,
+    646,
+    1.35
+   ]
+  },
+  "parts": {
+   "pq": {
+    "kind": "carrier",
+    "who": "pq",
+    "src": "pics/pq.png",
+    "w": 116,
+    "h": 76,
+    "home": [
+     450,
+     390
+    ],
+    "face": [
+     -26,
+     -8,
+     0.64
+    ],
+    "plate": {
+     "src": "pics/pqcover.png",
+     "x": 392,
+     "y": 352,
+     "w": 116,
+     "h": 76
+    }
+   },
+   "atp-head": {
+    "kind": "turn",
+    "strip": {
+     "src": "pics/atp-spin.webp",
+     "n": 16,
+     "x": 1041,
+     "y": 731,
+     "w": 197,
+     "h": 137
+    },
+    "plate": {
+     "src": "pics/atpcover.png",
+     "x": 1041,
+     "y": 731,
+     "w": 197,
+     "h": 137
+    }
+   }
+  },
+  "pair": {
+   "id": "ilu",
+   "mark": "2e⁻",
+   "start": "ps2",
+   "spots": {
+    "ps2": [
+     262,
+     402
+    ],
+    "ps2up": [
+     335,
+     182
+    ],
+    "pq": [
+     445,
+     340
+    ],
+    "b6f": [
+     578,
+     312
+    ],
+    "ps1": [
+     930,
+     400
+    ],
+    "ps1up": [
+     858,
+     182
+    ],
+    "fnr": [
+     1213,
+     196
+    ]
+   }
+  }
+ },
+ "cast": {
+  "ilu": {
+   "name": "Ilu & Milu",
+   "colour": "#1c7ed6",
+   "voice": "electron"
+  },
+  "ps2": {
+   "name": "PS II",
+   "colour": "#2f9e44",
+   "voice": "deep"
+  },
+  "water": {
+   "name": "Water",
+   "colour": "#e03131",
+   "voice": "bright"
+  },
+  "pq": {
+   "name": "PQ",
+   "colour": "#e8590c",
+   "voice": "quick"
+  },
+  "b6f": {
+   "name": "Cytochrome b6f",
+   "colour": "#c2410c",
+   "voice": "low"
+  },
+  "ps1": {
+   "name": "PS I",
+   "colour": "#0c8599",
+   "voice": "warm"
+  },
+  "nadpr": {
+   "name": "NADP reductase",
+   "colour": "#7048e8",
+   "voice": "calm"
+  },
+  "atp": {
+   "name": "ATP synthase",
+   "colour": "#9c36b5",
+   "voice": "big"
+  },
+  "wall": {
+   "name": "Membrane",
+   "colour": "#087f5b",
+   "voice": "wall"
+  }
+ },
+ "things": {
+  "water": {
+   "what": "H2O",
+   "label": "H₂O"
+  },
+  "co2": {
+   "what": "CO2",
+   "label": "CO₂"
+  },
+  "nadph-x": {
+   "what": "NADPH",
+   "label": "NADPH",
+   "pill": "#1c7ed6"
+  },
+  "o2": {
+   "what": "O2",
+   "label": "O₂"
+  },
+  "nadp": {
+   "what": "NADP+",
+   "label": "NADP⁺",
+   "pill": "#1c7ed6"
+  },
+  "nad": {
+   "label": "NAD⁺",
+   "pill": "#868e96"
+  },
+  "atp-x": {
+   "what": "ATP",
+   "label": "ATP",
+   "pill": "#e8590c"
+  },
+  "h": {
+   "what": "H+",
+   "label": "H⁺"
+  },
+  "adp": {
+   "what": "ADP",
+   "label": "ADP + Pi",
+   "pill": "#e8590c"
+  },
+  "patch": {
+   "art": "patch",
+   "label": "Oily patch"
+  }
+ },
+ "thing_faces": {
+  "water": "water"
+ },
+ "counts": {
+  "lumen": 2,
+  "stroma": 5
+ },
+ "challenge_counts": {
+  "lumen": 6,
+  "stroma": 2
+ },
+ "meter": {
+  "a": "lumen",
+  "b": "stroma",
+  "label": "H⁺"
+ },
+ "goals": [
+  {
+   "label": "ATP",
+   "colour": "#e8590c"
+  },
+  {
+   "label": "NADPH",
+   "colour": "#1c7ed6"
+  }
+ ],
+ "terms_extra": [
+  "NADPH",
+  "NADP⁺",
+  "ATP",
+  "H⁺",
+  "protons",
+  "proton gradient",
+  "gradient",
+  "water",
+  "680 nm",
+  "700 nm",
+  "electrons"
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "title": "Round 1",
+   "sub": "naam ke saath, book ki lines",
+   "names": true,
+   "book": true,
+   "intro": [
+    "intro",
+    "r1"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Round 2",
+   "sub": "bina naam + chhed wala \"what if\"",
+   "intro": [
+    "r2"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Round 3",
+   "sub": "ulti duniya, bina naam",
+   "mirror": true,
+   "intro": [
+    "r3"
+   ]
+  }
+ ],
+ "lines": {
+  "intro": {
+   "who": "ilu",
+   "en": "We are Ilu and Milu, two electrons sitting in PS II. In the dark we sleep. Wake us up!",
+   "hi": "Hum Ilu aur Milu, PS II mein baithe do electron. Andhere mein hum sote hain. Humein jagao!",
+   "dev": "हम इलू और मिलू, पीएस टू में बैठे दो इलेक्ट्रॉन। अँधेरे में हम सोते हैं। हमें जगाओ!"
+  },
+  "q_light": {
+   "who": "ilu",
+   "en": "Which photosystem starts the chain? Give it light.",
+   "hi": "Kadi kaunsa photosystem shuru karta hai? Use roshni do.",
+   "dev": "कड़ी कौन सा फ़ोटोसिस्टम शुरू करता है? उसे रोशनी दो।",
+   "ask": true
+  },
+  "h_light": {
+   "who": "ilu",
+   "en": "The chain starts at the photosystem that splits water.",
+   "hi": "Kadi us photosystem se shuru hoti hai jo paani todta hai.",
+   "dev": "कड़ी उस फ़ोटोसिस्टम से शुरू होती है जो पानी तोड़ता है।"
+  },
+  "d_light": {
+   "who": "ps2",
+   "en": "Light falls on PS II first; its excited electrons start the chain.",
+   "hi": "Roshni pehle PS II par padti hai; uske excite hue electron kadi shuru karte hain.",
+   "dev": "रोशनी पहले पीएस टू पर पड़ती है; उसके एक्साइट हुए इलेक्ट्रॉन कड़ी शुरू करते हैं।"
+  },
+  "ok_wake": {
+   "who": "ilu",
+   "en": "Excited! We jump to the electron acceptor.",
+   "hi": "Excite ho gaye! Hum electron acceptor par kood gaye.",
+   "dev": "एक्साइट हो गए! हम इलेक्ट्रॉन एक्सेप्टर पर कूद गए।"
+  },
+  "b_p680": {
+   "who": "ps2",
+   "en": "In photosystem II the reaction centre chlorophyll a absorbs 680 nm wavelength of red light causing electrons to become excited and jump into an orbit farther from the atomic nucleus.",
+   "hi": "Mera reaction centre 680 nm ki laal roshni sokhta hai; electron excite hokar door uchhal jaate hain. Isliye mujhe P680 kehte hain.",
+   "dev": "मेरा रिएक्शन सेंटर छह सौ अस्सी नैनोमीटर की लाल रोशनी सोखता है; इलेक्ट्रॉन एक्साइट होकर दूर उछल जाते हैं। इसलिए मुझे पी छह सौ अस्सी कहते हैं।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_refill": {
+   "who": "ilu",
+   "en": "Which molecule supplies replacement electrons to PSII?",
+   "hi": "PS II se jo electron nikle, unki bharpai kis molecule se hogi? Pehle chuno.",
+   "dev": "पीएस टू से जो इलेक्ट्रॉन निकले, उनकी भरपाई किस मॉलिक्यूल से होगी? पहले चुनो।",
+   "ask": true
+  },
+  "h_refill": {
+   "who": "ps2",
+   "en": "It is split right here at PS II, on the lumen side, and gives off oxygen.",
+   "hi": "Woh yahin PS II ke paas, lumen ki taraf toot-ta hai, aur oxygen chhodta hai.",
+   "dev": "वह यहीं पीएस टू के पास, ल्यूमेन की तरफ़ टूटता है, और ऑक्सीजन छोड़ता है।"
+  },
+  "d_refill": {
+   "who": "ps2",
+   "en": "Water supplies replacement electrons to PSII.",
+   "hi": "Paani ke oxidation se electron milte hain, jo PS II ke khoye electron ki bharpai karte hain.",
+   "dev": "पानी के ऑक्सीडेशन से इलेक्ट्रॉन मिलते हैं, जो पीएस टू के खोए इलेक्ट्रॉन की भरपाई करते हैं।"
+  },
+  "x_co2": {
+   "who": "ps2",
+   "en": "CO₂ is used later, in the Calvin cycle. It gives no electrons here.",
+   "hi": "CO₂ baad mein Calvin cycle mein kaam aata hai. Yahan electron nahi deta.",
+   "dev": "सी ओ टू बाद में केल्विन साइकिल में काम आता है। यहाँ इलेक्ट्रॉन नहीं देता।"
+  },
+  "x_nadph": {
+   "who": "ps2",
+   "en": "NADPH is made at the end of the chain. It does not refill PS II.",
+   "hi": "NADPH to kadi ke aakhir mein banta hai. PS II ko nahi bharta.",
+   "dev": "एनएडीपीएच तो कड़ी के आख़िर में बनता है। पीएस टू को नहीं भरता।"
+  },
+  "x_o2": {
+   "who": "ps2",
+   "en": "O₂ comes out of splitting water. It gives no electrons.",
+   "hi": "O₂ to paani todne se nikalti hai. Woh electron nahi deti.",
+   "dev": "ओ टू तो पानी तोड़ने से निकलती है। वह इलेक्ट्रॉन नहीं देती।"
+  },
+  "q_products": {
+   "who": "ilu",
+   "en": "Water will be split. Besides electrons, what else comes out? Pick all, then Check.",
+   "hi": "Paani tootega. Electron ke alaawa aur kya niklega? Sab chuno, phir Check.",
+   "dev": "पानी टूटेगा। इलेक्ट्रॉन के अलावा और क्या निकलेगा? सब चुनो, फिर चेक।",
+   "ask": true
+  },
+  "h_products": {
+   "who": "water",
+   "en": "The book says: water is split into 2H⁺, [O] and electrons.",
+   "hi": "Book kehti hai: paani 2H⁺, [O] aur electron mein toot-ta hai.",
+   "dev": "किताब कहती है: पानी दो एच प्लस, ओ और इलेक्ट्रॉन में टूटता है।"
+  },
+  "q_side": {
+   "who": "ilu",
+   "en": "Where will these H⁺ collect: lumen or stroma?",
+   "hi": "Yeh H⁺ kahan jama honge: lumen mein ya stroma mein?",
+   "dev": "ये एच प्लस कहाँ जमा होंगे: ल्यूमेन में या स्ट्रोमा में?",
+   "ask": true
+  },
+  "h_side": {
+   "who": "ps2",
+   "en": "My water-splitting complex is on the inner side of the membrane.",
+   "hi": "Mera paani todne wala hissa membrane ki andar wali taraf hai.",
+   "dev": "मेरा पानी तोड़ने वाला हिस्सा मेम्ब्रेन की अंदर वाली तरफ़ है।"
+  },
+  "b_split": {
+   "who": "water",
+   "en": "The splitting of water is associated with the PS II; water is split into 2H⁺, [O] and electrons.",
+   "hi": "Paani PS II ke paas toot-ta hai: 2H⁺, [O] aur electron.",
+   "dev": "पानी पीएस टू के पास टूटता है: दो एच प्लस, ओ और इलेक्ट्रॉन।",
+   "book": "NCERT XI 11.6",
+   "eq": "2H₂O → 4H⁺ + O₂ + 4e⁻"
+  },
+  "b_lumen": {
+   "who": "water",
+   "en": "Since splitting of the water molecule takes place on the inner side of the membrane, the protons … accumulate within the lumen of the thylakoids.",
+   "hi": "Paani andar wali taraf toot-ta hai, isliye H⁺ lumen mein jama hote hain.",
+   "dev": "पानी अंदर वाली तरफ़ टूटता है, इसलिए एच प्लस ल्यूमेन में जमा होते हैं।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_next": {
+   "who": "ilu",
+   "en": "Carry us to the next carrier in the membrane.",
+   "hi": "Humein membrane ke agle carrier tak le chalo.",
+   "dev": "हमें मेम्ब्रेन के अगले कैरियर तक ले चलो।",
+   "ask": true
+  },
+  "h_next": {
+   "who": "ilu",
+   "en": "After PS II comes the H carrier, inside the membrane.",
+   "hi": "PS II ke baad membrane ke andar H carrier aata hai.",
+   "dev": "पीएस टू के बाद मेम्ब्रेन के अंदर एच कैरियर आता है।"
+  },
+  "d_next": {
+   "who": "pq",
+   "en": "Electrons go from PS II’s acceptor to PQ, the H carrier.",
+   "hi": "Electron PS II ke acceptor se PQ, yaani H carrier, ke paas jaate hain.",
+   "dev": "इलेक्ट्रॉन पीएस टू के एक्सेप्टर से पी क्यू, यानी एच कैरियर, के पास जाते हैं।"
+  },
+  "x_stop": {
+   "who": "ilu",
+   "en": "We cannot skip carriers: PS II → PQ → b6f → PC → PS I → NADP reductase.",
+   "hi": "Carrier chhod kar nahi kood sakte. Kram: PS II, PQ, b6f, PC, PS I, NADP reductase.",
+   "dev": "कैरियर छोड़ कर नहीं कूद सकते। क्रम: पीएस टू, पी क्यू, बी सिक्स एफ़, पी सी, पी एस वन, एनएडीपी रिडक्टेज़।"
+  },
+  "b_pq1": {
+   "who": "pq",
+   "en": "… this molecule removes a proton from the stroma while transporting an electron.",
+   "hi": "Main H carrier hoon: electron le jaate hue stroma se H⁺ bhi uthata hoon.",
+   "dev": "मैं एच कैरियर हूँ: इलेक्ट्रॉन ले जाते हुए स्ट्रोमा से एच प्लस भी उठाता हूँ।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_arrow": {
+   "who": "pq",
+   "en": "Draw the way I carry H⁺: from where, to where?",
+   "hi": "Teer banao: main H⁺ kahan se kahan le jaata hoon?",
+   "dev": "तीर बनाओ: मैं एच प्लस कहाँ से कहाँ ले जाता हूँ?",
+   "ask": true
+  },
+  "h_arrow": {
+   "who": "pq",
+   "en": "I pick H⁺ up on the outer side, the stroma, and let them go on the inner side.",
+   "hi": "Main H⁺ bahar ki taraf, stroma, se uthata hoon aur andar ki taraf chhodta hoon.",
+   "dev": "मैं एच प्लस बाहर की तरफ़, स्ट्रोमा, से उठाता हूँ और अंदर की तरफ़ छोड़ता हूँ।"
+  },
+  "d_arrow": {
+   "who": "pq",
+   "en": "Stroma → lumen: PQ carries H⁺ inward.",
+   "hi": "Stroma se lumen: PQ H⁺ ko andar le jaata hai.",
+   "dev": "स्ट्रोमा से ल्यूमेन: पी क्यू एच प्लस को अंदर ले जाता है।"
+  },
+  "b_pq2": {
+   "who": "pq",
+   "en": "When this molecule passes on its electron to the electron carrier on the inner side of the membrane, the proton is released into the inner side or the lumen side of the membrane.",
+   "hi": "Electron aage dete hi H⁺ lumen ki taraf chhoot jaata hai.",
+   "dev": "इलेक्ट्रॉन आगे देते ही एच प्लस ल्यूमेन की तरफ़ छूट जाता है।",
+   "book": "NCERT XI 11.6"
+  },
+  "b_ets": {
+   "who": "b6f",
+   "en": "The electrons are not used up as they pass through the electron transport chain, but are passed on to the pigments of photosystem PS I.",
+   "hi": "Electron raaste mein kharch nahi hote; aage PS I ko diye jaate hain.",
+   "dev": "इलेक्ट्रॉन रास्ते में ख़र्च नहीं होते; आगे पी एस वन को दिए जाते हैं।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_ps1": {
+   "who": "ilu",
+   "en": "Where do we go after b6f?",
+   "hi": "b6f ke baad hum kahan jaayein?",
+   "dev": "बी सिक्स एफ़ के बाद हम कहाँ जाएँ?",
+   "ask": true
+  },
+  "h_ps1": {
+   "who": "b6f",
+   "en": "A small carrier, PC, takes you through the lumen to the second photosystem.",
+   "hi": "Chhota carrier PC tumhe lumen se hote hue doosre photosystem tak le jaata hai.",
+   "dev": "छोटा कैरियर पी सी तुम्हें ल्यूमेन से होते हुए दूसरे फ़ोटोसिस्टम तक ले जाता है।"
+  },
+  "d_ps1": {
+   "who": "b6f",
+   "en": "b6f → PC → PS I.",
+   "hi": "b6f se PC, phir PS I.",
+   "dev": "बी सिक्स एफ़ से पी सी, फिर पी एस वन।"
+  },
+  "tired": {
+   "who": "ilu",
+   "en": "We reached PS I… but our energy is spent.",
+   "hi": "PS I tak aa gaye... par hamari energy kam ho gayi.",
+   "dev": "पी एस वन तक आ गए... पर हमारी एनर्जी कम हो गई।"
+  },
+  "q_why1": {
+   "who": "ilu",
+   "en": "Why do we need light again at PS I?",
+   "hi": "PS I par humein dobara roshni kyon chahiye?",
+   "dev": "पी एस वन पर हमें दोबारा रोशनी क्यों चाहिए?",
+   "ask": true
+  },
+  "h_why1": {
+   "who": "ps1",
+   "en": "Think of the Z scheme: through the chain the electrons move downhill.",
+   "hi": "Z scheme socho: chain mein electron neeche ki or jaate hain.",
+   "dev": "ज़ेड स्कीम सोचो: चेन में इलेक्ट्रॉन नीचे की ओर जाते हैं।"
+  },
+  "b_p700": {
+   "who": "ps1",
+   "en": "… electrons in the reaction centre of PS I are also excited when they receive red light of wavelength 700 nm and are transferred to another acceptor molecule that has a greater redox potential.",
+   "hi": "700 nm ki laal roshni se mere electron phir excite hote hain. Isliye mujhe P700 kehte hain.",
+   "dev": "सात सौ नैनोमीटर की लाल रोशनी से मेरे इलेक्ट्रॉन फिर एक्साइट होते हैं। इसलिए मुझे पी सात सौ कहते हैं।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_light2": {
+   "who": "ilu",
+   "en": "Give PS I its light.",
+   "hi": "PS I ko roshni do.",
+   "dev": "पी एस वन को रोशनी दो।",
+   "ask": true
+  },
+  "ok_jump2": {
+   "who": "ilu",
+   "en": "Second light, second jump!",
+   "hi": "Doosri roshni, doosri chhalaang!",
+   "dev": "दूसरी रोशनी, दूसरी छलाँग!"
+  },
+  "q_fnr": {
+   "who": "ilu",
+   "en": "Now take us to the enzyme that makes NADPH.",
+   "hi": "Ab humein us enzyme tak le chalo jo NADPH banata hai.",
+   "dev": "अब हमें उस एंज़ाइम तक ले चलो जो एनएडीपीएच बनाता है।",
+   "ask": true
+  },
+  "h_fnr": {
+   "who": "ilu",
+   "en": "It sits on the stroma side, just after PS I.",
+   "hi": "Woh PS I ke theek baad, stroma ki taraf baitha hai.",
+   "dev": "वह पी एस वन के ठीक बाद, स्ट्रोमा की तरफ़ बैठा है।"
+  },
+  "d_fnr": {
+   "who": "nadpr",
+   "en": "From PS I, electrons reach NADP reductase on the stroma side.",
+   "hi": "PS I se electron stroma ki taraf NADP reductase tak pahunchte hain.",
+   "dev": "पी एस वन से इलेक्ट्रॉन स्ट्रोमा की तरफ़ एनएडीपी रिडक्टेज़ तक पहुँचते हैं।"
+  },
+  "b_fnr": {
+   "who": "nadpr",
+   "en": "The NADP reductase enzyme is located on the stroma side of the membrane.",
+   "hi": "Main NADP reductase hoon. Membrane ki stroma wali taraf rehta hoon.",
+   "dev": "मैं एनएडीपी रिडक्टेज़ हूँ। मेम्ब्रेन की स्ट्रोमा वाली तरफ़ रहता हूँ।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_basket": {
+   "who": "nadpr",
+   "en": "Bring me everything I need to make NADPH, then press Make.",
+   "hi": "NADPH banane ke liye jo jo chahiye, sab laao. Phir Make dabao.",
+   "dev": "एनएडीपीएच बनाने के लिए जो जो चाहिए, सब लाओ। फिर मेक दबाओ।",
+   "ask": true
+  },
+  "m_h": {
+   "who": "nadpr",
+   "en": "Missing H⁺: protons are necessary for the reduction of NADP⁺.",
+   "hi": "H⁺ nahi hai: NADP⁺ ko NADPH banne ke liye proton chahiye.",
+   "dev": "एच प्लस नहीं है: एनएडीपी प्लस को एनएडीपीएच बनने के लिए प्रोटॉन चाहिए।"
+  },
+  "m_nadp": {
+   "who": "nadpr",
+   "en": "Missing NADP⁺: it is the molecule that gets reduced.",
+   "hi": "NADP⁺ nahi hai: wahi to reduce hokar NADPH banta hai.",
+   "dev": "एनएडीपी प्लस नहीं है: वही तो रिड्यूस होकर एनएडीपीएच बनता है।"
+  },
+  "x_nad": {
+   "who": "nadpr",
+   "en": "NAD⁺ belongs to respiration. Here it is NADP⁺.",
+   "hi": "NAD⁺ to respiration ka hai. Yahan NADP⁺ chahiye.",
+   "dev": "एनएडी प्लस तो रेस्पिरेशन का है। यहाँ एनएडीपी प्लस चाहिए।"
+  },
+  "x_atp": {
+   "who": "nadpr",
+   "en": "ATP is not an ingredient of NADPH.",
+   "hi": "ATP NADPH banane mein nahi lagta.",
+   "dev": "एटीपी एनएडीपीएच बनाने में नहीं लगता।"
+  },
+  "d_basket": {
+   "who": "nadpr",
+   "en": "NADP⁺ + 2e⁻ + H⁺ → NADPH",
+   "hi": "NADP⁺, do electron aur ek H⁺ milkar NADPH.",
+   "dev": "एनएडीपी प्लस, दो इलेक्ट्रॉन और एक एच प्लस मिलकर एनएडीपीएच।"
+  },
+  "b_nadph": {
+   "who": "nadpr",
+   "en": "… protons are necessary for the reduction of NADP⁺ to NADPH + H⁺. These protons are also removed from the stroma.",
+   "hi": "NADPH banne mein stroma ke H⁺ kharch hote hain, yaani stroma mein H⁺ ghatte hain.",
+   "dev": "एनएडीपीएच बनने में स्ट्रोमा के एच प्लस ख़र्च होते हैं, यानी स्ट्रोमा में एच प्लस घटते हैं।",
+   "book": "NCERT XI 11.6"
+  },
+  "bye": {
+   "who": "ilu",
+   "en": "NADPH is ready. We ride it to the Calvin cycle. Bye!",
+   "hi": "NADPH taiyaar. Hum ispe baith kar Calvin cycle chale. Bye!",
+   "dev": "एनएडीपीएच तैयार। हम इस पर बैठ कर केल्विन साइकिल चले। बाय!"
+  },
+  "b_gradient": {
+   "who": "wall",
+   "en": "Protons in the stroma decrease in number, while in the lumen there is accumulation of protons. This creates a proton gradient across the thylakoid membrane as well as a measurable decrease in pH in the lumen.",
+   "hi": "Stroma mein H⁺ kam, lumen mein zyada: yahi proton gradient hai, aur lumen ka pH gir jaata hai.",
+   "dev": "स्ट्रोमा में एच प्लस कम, ल्यूमेन में ज़्यादा: यही प्रोटॉन ग्रेडिएंट है, और ल्यूमेन का पी एच गिर जाता है।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_path": {
+   "who": "atp",
+   "en": "The lumen is packed with H⁺. Tap the way they flow out to make ATP.",
+   "hi": "Lumen H⁺ se bhara hai. Tap karke raasta banao: woh kahan se bahar jaayenge?",
+   "dev": "ल्यूमेन एच प्लस से भरा है। टैप करके रास्ता बनाओ: वे कहाँ से बाहर जाएँगे?",
+   "ask": true
+  },
+  "h_path": {
+   "who": "wall",
+   "en": "I am an oily wall; H⁺ cannot pass through me. Only a channel lets them out.",
+   "hi": "Main tel jaisi parat hoon; H⁺ mujhse nahi guzar sakte. Sirf ek channel unhe bahar jaane deta hai.",
+   "dev": "मैं तेल जैसी परत हूँ; एच प्लस मुझसे नहीं गुज़र सकते। सिर्फ़ एक चैनल उन्हें बाहर जाने देता है।"
+  },
+  "x_wallpath": {
+   "who": "wall",
+   "en": "Not through me! H⁺ leave only through the CF0 channel.",
+   "hi": "Mujhse nahi! H⁺ sirf CF0 channel se bahar jaate hain.",
+   "dev": "मुझसे नहीं! एच प्लस सिर्फ़ सीएफ़ ज़ीरो चैनल से बाहर जाते हैं।"
+  },
+  "d_path": {
+   "who": "atp",
+   "en": "Lumen → CF0 → stroma.",
+   "hi": "Lumen se CF0, phir stroma.",
+   "dev": "ल्यूमेन से सीएफ़ ज़ीरो, फिर स्ट्रोमा।"
+  },
+  "b_cf0": {
+   "who": "atp",
+   "en": "CF0 is embedded in the thylakoid membrane and forms a transmembrane channel that carries out facilitated diffusion of protons across the membrane.",
+   "hi": "Mera CF0 hissa membrane mein dhansa hai; woh channel hai jisse H⁺ bahar aate hain.",
+   "dev": "मेरा सीएफ़ ज़ीरो हिस्सा मेम्ब्रेन में धँसा है; वह चैनल है जिससे एच प्लस बाहर आते हैं।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_adp": {
+   "who": "atp",
+   "en": "Where is ATP made? Give ADP + Pi to that part.",
+   "hi": "ATP kahan banta hai? ADP aur Pi wahan do.",
+   "dev": "एटीपी कहाँ बनता है? एडीपी और पी आई वहाँ दो।",
+   "ask": true
+  },
+  "h_adp": {
+   "who": "atp",
+   "en": "It is my part that sticks out into the stroma.",
+   "hi": "Mera woh hissa jo stroma mein bahar nikla hai.",
+   "dev": "मेरा वह हिस्सा जो स्ट्रोमा में बाहर निकला है।"
+  },
+  "x_cf0": {
+   "who": "atp",
+   "en": "CF0 is only the channel in the membrane. ATP is made at CF1.",
+   "hi": "CF0 to sirf membrane ka channel hai. ATP CF1 par banta hai.",
+   "dev": "सीएफ़ ज़ीरो तो सिर्फ़ मेम्ब्रेन का चैनल है। एटीपी सीएफ़ वन पर बनता है।"
+  },
+  "d_adp": {
+   "who": "atp",
+   "en": "ATP is made at CF1, on the stroma side.",
+   "hi": "ATP CF1 par, stroma ki taraf banta hai.",
+   "dev": "एटीपी सीएफ़ वन पर, स्ट्रोमा की तरफ़ बनता है।"
+  },
+  "b_cf1": {
+   "who": "atp",
+   "en": "The other portion is called CF1 and protrudes on the outer surface of the thylakoid membrane on the side that faces the stroma.",
+   "hi": "Mera CF1 hissa bahar stroma ki taraf nikla hota hai.",
+   "dev": "मेरा सीएफ़ वन हिस्सा बाहर स्ट्रोमा की तरफ़ निकला होता है।",
+   "book": "NCERT XI 11.6"
+  },
+  "b_conf": {
+   "who": "atp",
+   "en": "The break down of the gradient provides enough energy to cause a conformational change in the CF1 particle of the ATP synthase, which makes the enzyme synthesise several molecules of energy-packed ATP.",
+   "hi": "Gradient tootne se CF1 ka aakaar badalta hai, aur ATP banta hai.",
+   "dev": "ग्रेडिएंट टूटने से सीएफ़ वन का आकार बदलता है, और एटीपी बनता है।",
+   "book": "NCERT XI 11.6"
+  },
+  "q_why2": {
+   "who": "atp",
+   "en": "Why did my CF1 turn?",
+   "hi": "Mera CF1 kyon ghooma?",
+   "dev": "मेरा सीएफ़ वन क्यों घूमा?",
+   "ask": true
+  },
+  "h_why2": {
+   "who": "atp",
+   "en": "Look at the H⁺ count: lumen versus stroma.",
+   "hi": "H⁺ ki ginti dekho: lumen banaam stroma.",
+   "dev": "एच प्लस की गिनती देखो: ल्यूमेन बनाम स्ट्रोमा।"
+  },
+  "b_break": {
+   "who": "atp",
+   "en": "It is the breakdown of this gradient that leads to the synthesis of ATP.",
+   "hi": "Isi gradient ke tootne se ATP banta hai.",
+   "dev": "इसी ग्रेडिएंट के टूटने से एटीपी बनता है।",
+   "book": "NCERT XI 11.6"
+  },
+  "target": {
+   "who": "atp",
+   "en": "Game target done: 1 ATP + 1 NADPH. This is our game’s target, not the ratio in which the cell makes them.",
+   "hi": "Game ka target poora: 1 ATP aur 1 NADPH. Yeh sirf game ka target hai; cell inhe isi anupaat mein nahi banata.",
+   "dev": "गेम का टारगेट पूरा: एक एटीपी और एक एनएडीपीएच। यह सिर्फ़ गेम का टारगेट है; सेल इन्हें इसी अनुपात में नहीं बनाता।"
+  },
+  "r2": {
+   "who": "ilu",
+   "en": "Round 2: no names this time. Same factory, from memory.",
+   "hi": "Round 2: is baar naam nahi. Wahi factory, yaad se.",
+   "dev": "राउंड टू: इस बार नाम नहीं। वही फ़ैक्टरी, याद से।"
+  },
+  "r3": {
+   "who": "ilu",
+   "en": "Round 3: the world is flipped. Trust the idea, not the place.",
+   "hi": "Round 3: duniya ulti ho gayi. Jagah par nahi, samajh par bharosa karo.",
+   "dev": "राउंड थ्री: दुनिया उल्टी हो गई। जगह पर नहीं, समझ पर भरोसा करो।"
+  },
+  "q_leak": {
+   "who": "wall",
+   "en": "What if I get a hole that lets H⁺ through? ATP production will…",
+   "hi": "Agar mujhme chhed ho jaaye jisse H⁺ nikal sakein, to ATP banna...?",
+   "dev": "अगर मुझमें छेद हो जाए जिससे एच प्लस निकल सकें, तो एटीपी बनना...?",
+   "ask": true
+  },
+  "run_leak": {
+   "who": "wall",
+   "en": "Let’s run it and see.",
+   "hi": "Chalao aur dekho.",
+   "dev": "चलाओ और देखो।"
+  },
+  "seen_leak": {
+   "who": "wall",
+   "en": "H⁺ rushed out through the hole. CF1 barely turned: less ATP.",
+   "hi": "H⁺ chhed se bahar bhaag gaye. CF1 mushkil se ghooma: ATP kam bana.",
+   "dev": "एच प्लस छेद से बाहर भाग गए। सीएफ़ वन मुश्किल से घूमा: एटीपी कम बना।"
+  },
+  "q_leakwhy": {
+   "who": "wall",
+   "en": "Why did ATP drop?",
+   "hi": "ATP kyon ghata?",
+   "dev": "एटीपी क्यों घटा?",
+   "ask": true
+  },
+  "h_leakwhy": {
+   "who": "wall",
+   "en": "Which way did the H⁺ leave this time?",
+   "hi": "Is baar H⁺ kis raaste se nikle?",
+   "dev": "इस बार एच प्लस किस रास्ते से निकले?"
+  },
+  "q_patch": {
+   "who": "wall",
+   "en": "Patch me with an oily layer.",
+   "hi": "Mujh par tel ki parat lagao.",
+   "dev": "मुझ पर तेल की परत लगाओ।",
+   "ask": true
+  },
+  "b_wall": {
+   "who": "wall",
+   "en": "Chemiosmosis requires a membrane, a proton pump, a proton gradient and ATP synthase.",
+   "hi": "Chemiosmosis ke liye chahiye: membrane, proton pump, proton gradient aur ATP synthase.",
+   "dev": "केमिऑस्मोसिस के लिए चाहिए: मेम्ब्रेन, प्रोटॉन पंप, प्रोटॉन ग्रेडिएंट और एटीपी सिंथेज़।",
+   "book": "NCERT XI 11.6"
+  },
+  "good": {
+   "who": "ilu",
+   "en": "Right, on your own!",
+   "hi": "Sahi, khud se!",
+   "dev": "सही, ख़ुद से!"
+  },
+  "good2": {
+   "who": "ilu",
+   "en": "Yes! That’s it.",
+   "hi": "Haan! Yahi.",
+   "dev": "हाँ! यही।"
+  },
+  "again": {
+   "who": "ilu",
+   "en": "Not quite. One more try.",
+   "hi": "Abhi nahi. Ek baar aur.",
+   "dev": "अभी नहीं। एक बार और।"
+  },
+  "watch": {
+   "who": "ilu",
+   "en": "Watch how it goes.",
+   "hi": "Dekho, aise hota hai.",
+   "dev": "देखो, ऐसे होता है।"
+  },
+  "yourturn": {
+   "who": "ilu",
+   "en": "Now a slightly changed one: you do it.",
+   "hi": "Ab thoda badla hua: tum karo.",
+   "dev": "अब थोड़ा बदला हुआ: तुम करो।"
+  },
+  "c_intro": {
+   "who": "ilu",
+   "en": "Final memory challenge. No help this time.",
+   "hi": "Aakhri yaad-challenge. Is baar koi madad nahi.",
+   "dev": "आख़िरी याद चैलेंज। इस बार कोई मदद नहीं।",
+   "ask": true
+  },
+  "c_last": {
+   "who": "ilu",
+   "en": "Last time you slipped here. Try it first.",
+   "hi": "Pichhli baar yahan galti hui thi. Pehle ise karo.",
+   "dev": "पिछली बार यहाँ ग़लती हुई थी। पहले इसे करो।",
+   "ask": true
+  },
+  "b_cyclic": {
+   "who": "ps1",
+   "en": "The cyclic flow hence, results only in the synthesis of ATP, but not of NADPH + H⁺.",
+   "hi": "Cyclic flow mein sirf ATP banta hai, NADPH nahi.",
+   "dev": "साइक्लिक फ़्लो में सिर्फ़ एटीपी बनता है, एनएडीपीएच नहीं।",
+   "book": "NCERT XI 11.6"
+  },
+  "c_done": {
+   "who": "ilu",
+   "en": "Challenge done! Answers you gave on your own count double.",
+   "hi": "Challenge poora! Jo jawab khud diye, unke double ank.",
+   "dev": "चैलेंज पूरा! जो जवाब ख़ुद दिए, उनके डबल अंक।",
+   "ask": true
+  },
+  "r1": {
+   "who": "ilu",
+   "en": "Round 1: names are on. You decide first, then the factory moves.",
+   "hi": "Round 1: naam dikhenge. Pehle tum faisla karo, phir factory chalegi.",
+   "dev": "राउंड वन: नाम दिखेंगे। पहले तुम फ़ैसला करो, फिर फ़ैक्टरी चलेगी।"
+  },
+  "h_light2": {
+   "who": "ps1",
+   "en": "The tired electrons are with me now. Shine on me.",
+   "hi": "Thake hue electron ab mere paas hain. Mujh par roshni daalo.",
+   "dev": "थके हुए इलेक्ट्रॉन अब मेरे पास हैं। मुझ पर रोशनी डालो।"
+  },
+  "h_basket": {
+   "who": "nadpr",
+   "en": "You already have two electrons. Bring the molecule that gets reduced, and one proton.",
+   "hi": "Do electron to aa gaye. Ab woh molecule laao jo reduce hoga, aur ek proton.",
+   "dev": "दो इलेक्ट्रॉन तो आ गए। अब वह मॉलिक्यूल लाओ जो रिड्यूस होगा, और एक प्रोटॉन।"
+  },
+  "x_pqback": {
+   "who": "pq",
+   "en": "I only carry H⁺ into the lumen. I never let them out.",
+   "hi": "Main H⁺ sirf lumen ke andar laata hoon. Bahar nahi nikaalta.",
+   "dev": "मैं एच प्लस सिर्फ़ ल्यूमेन के अंदर लाता हूँ। बाहर नहीं निकालता।"
+  },
+  "pred_ok": {
+   "who": "wall",
+   "en": "Your prediction was right.",
+   "hi": "Tumhara andaaza sahi tha.",
+   "dev": "तुम्हारा अंदाज़ा सही था।"
+  },
+  "pred_no": {
+   "who": "wall",
+   "en": "Your prediction did not match. Now you have seen why.",
+   "hi": "Andaaza nahi mila. Ab tumne dekh liya kyon.",
+   "dev": "अंदाज़ा नहीं मिला। अब तुमने देख लिया क्यों।"
+  },
+  "refill": {
+   "who": "wall",
+   "en": "Light runs the chain again, and the H⁺ push builds back up.",
+   "hi": "Roshni kadi ko phir chalati hai, aur H⁺ ka dhakka wapas ban jaata hai.",
+   "dev": "रोशनी कड़ी को फिर चलाती है, और एच प्लस का धक्का वापस बन जाता है।"
+  },
+  "c_order": {
+   "who": "ilu",
+   "en": "Put the stations of the chain in order.",
+   "hi": "Kadi ke station kram se lagao.",
+   "dev": "कड़ी के स्टेशन क्रम से लगाओ।",
+   "ask": true
+  },
+  "c_dir": {
+   "who": "ilu",
+   "en": "Which way do H⁺ move at each step?",
+   "hi": "Har kadam par H⁺ kis taraf jaate hain?",
+   "dev": "हर क़दम पर एच प्लस किस तरफ़ जाते हैं?",
+   "ask": true
+  },
+  "c_blank": {
+   "who": "ilu",
+   "en": "Fill in the book’s missing word.",
+   "hi": "Book ki line ka chhoota shabd bharo.",
+   "dev": "किताब की लाइन का छूटा शब्द भरो।",
+   "ask": true
+  },
+  "c_cyc": {
+   "who": "ps1",
+   "en": "What if electrons from me come back round to me, in a cycle?",
+   "hi": "Agar mere electron ghoom kar mere paas hi laut aayein, cycle mein, to?",
+   "dev": "अगर मेरे इलेक्ट्रॉन घूम कर मेरे पास ही लौट आएँ, साइकिल में, तो?",
+   "ask": true
+  }
+ },
+ "beats": [
+  {
+   "ask": "drag",
+   "key": "light",
+   "label": "Roshni PS II par",
+   "q": "q_light",
+   "cam": "left",
+   "focus": "ps2",
+   "items": [
+    "sun"
+   ],
+   "right": [
+    [
+     "sun",
+     "ps2"
+    ]
+   ],
+   "wrong": {
+    "*": "h_light"
+   },
+   "hint": "h_light",
+   "demo": "d_light"
+  },
+  {
+   "do": [
+    {
+     "wake": {
+      "place": "ps2",
+      "to": "ps2up",
+      "hole": true,
+      "wake_face": "ps2"
+     }
+    }
+   ]
+  },
+  {
+   "say": "ok_wake",
+   "mood": "joy"
+  },
+  {
+   "book": "b_p680"
+  },
+  {
+   "ask": "drag",
+   "key": "refill",
+   "label": "Paani PS II ki bharpai",
+   "q": "q_refill",
+   "cam": "left",
+   "focus": "ps2",
+   "tray": [
+    "water",
+    "co2",
+    "nadph-x",
+    "o2"
+   ],
+   "right": [
+    [
+     "water",
+     "ps2"
+    ]
+   ],
+   "wrong": {
+    "co2": "x_co2",
+    "nadph-x": "x_nadph",
+    "o2": "x_o2",
+    "water": "h_refill"
+   },
+   "hint": "h_refill",
+   "demo": "d_refill"
+  },
+  {
+   "do": [
+    {
+     "bring": {
+      "thing": "water",
+      "from": [
+       330,
+       600
+      ],
+      "to": [
+       300,
+       530
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "multi",
+   "key": "products",
+   "label": "Paani se H⁺ aur oxygen",
+   "q": "q_products",
+   "cam": "left",
+   "focus": "ps2",
+   "hint": "h_products",
+   "options": [
+    {
+     "id": "h",
+     "t": "H⁺ (protons)",
+     "ok": true
+    },
+    {
+     "id": "o",
+     "t": "Oxygen",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "CO₂",
+     "x": "x_co2"
+    },
+    {
+     "id": "a",
+     "t": "ATP",
+     "x": "x_atp"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "side",
+   "label": "Paani ke H⁺ lumen mein",
+   "q": "q_side",
+   "cam": "left",
+   "focus": "ps2",
+   "hint": "h_side",
+   "options": [
+    {
+     "id": "lumen",
+     "t": "Lumen (inner side)",
+     "ok": true
+    },
+    {
+     "id": "stroma",
+     "t": "Stroma (outer side)",
+     "x": "h_side"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "left"
+    },
+    {
+     "split": {
+      "thing": "water",
+      "at": [
+       258,
+       470
+      ],
+      "out": [
+       {
+        "what": "H+",
+        "n": 2,
+        "to": "lumen"
+       }
+      ],
+      "rise": "[O]",
+      "close": "ps2"
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_split"
+  },
+  {
+   "book": "b_lumen"
+  },
+  {
+   "say": "good2",
+   "rounds": [
+    2,
+    3
+   ]
+  },
+  {
+   "ask": "drag",
+   "key": "pq",
+   "label": "PS II se PQ",
+   "q": "q_next",
+   "cam": "left",
+   "focus": "pq",
+   "items": [
+    "pair"
+   ],
+   "right": [
+    [
+     "ilu",
+     "pq"
+    ]
+   ],
+   "wrong": {
+    "*": "x_stop"
+   },
+   "hint": "h_next",
+   "demo": "d_next"
+  },
+  {
+   "do": [
+    {
+     "hop": {
+      "to": "pq",
+      "wake_face": "pq"
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_pq1"
+  },
+  {
+   "ask": "arrow",
+   "key": "arrow",
+   "label": "PQ: stroma se lumen",
+   "q": "q_arrow",
+   "cam": "left",
+   "focus": "pq",
+   "pads": [
+    {
+     "id": "stroma",
+     "x": 450,
+     "y": 236,
+     "up": true,
+     "op": 0.45,
+     "label": "Stroma"
+    },
+    {
+     "id": "lumen",
+     "x": 450,
+     "y": 548,
+     "op": 0.45,
+     "label": "Lumen"
+    }
+   ],
+   "right": [
+    "stroma",
+    "lumen"
+   ],
+   "wrong": {
+    "*": "h_arrow"
+   },
+   "hint": "h_arrow",
+   "demo": "d_arrow"
+  },
+  {
+   "do": [
+    {
+     "carry": {
+      "carrier": "pq",
+      "take": {
+       "what": "H+",
+       "n": 2,
+       "from": "stroma"
+      },
+      "to": [
+       548,
+       400
+      ],
+      "drop": "lumen",
+      "rider_to": "b6f",
+      "wake_face": "b6f"
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_pq2"
+  },
+  {
+   "book": "b_ets"
+  },
+  {
+   "ask": "drag",
+   "key": "ps1",
+   "label": "b6f se PC se PS I",
+   "q": "q_ps1",
+   "cam": "mid",
+   "focus": "ps1",
+   "items": [
+    "pair"
+   ],
+   "right": [
+    [
+     "ilu",
+     "ps1"
+    ],
+    [
+     "ilu",
+     "pc"
+    ]
+   ],
+   "wrong": {
+    "*": "x_stop"
+   },
+   "hint": "h_ps1",
+   "demo": "d_ps1"
+  },
+  {
+   "do": [
+    {
+     "hop": {
+      "to": "ps1",
+      "via": [
+       [
+        650,
+        470
+       ],
+       "pc",
+       [
+        860,
+        470
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "tired",
+   "mood": "tired"
+  },
+  {
+   "ask": "choose",
+   "key": "why1",
+   "why": true,
+   "label": "Kyon: PS I par dobara roshni",
+   "q": "q_why1",
+   "cam": "mid",
+   "focus": "ps1",
+   "hint": "h_why1",
+   "options": [
+    {
+     "id": "a",
+     "t": "Down the chain the electrons lost energy; light excites them again.",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "PS I needs light to split water.",
+     "x": "again"
+    },
+    {
+     "id": "c",
+     "t": "Light makes ATP at PS I.",
+     "x": "again"
+    }
+   ]
+  },
+  {
+   "ask": "drag",
+   "key": "light2",
+   "label": "Roshni PS I par",
+   "q": "q_light2",
+   "cam": "mid",
+   "focus": "ps1",
+   "items": [
+    "sun"
+   ],
+   "right": [
+    [
+     "sun",
+     "ps1"
+    ]
+   ],
+   "wrong": {
+    "*": "h_light2"
+   },
+   "hint": "h_light2"
+  },
+  {
+   "do": [
+    {
+     "wake": {
+      "place": "ps1",
+      "to": "ps1up",
+      "wake_face": "ps1"
+     }
+    }
+   ]
+  },
+  {
+   "say": "ok_jump2",
+   "mood": "joy"
+  },
+  {
+   "book": "b_p700"
+  },
+  {
+   "ask": "drag",
+   "key": "fnr",
+   "label": "PS I se NADP reductase",
+   "q": "q_fnr",
+   "cam": "right",
+   "focus": "fnr",
+   "items": [
+    "pair"
+   ],
+   "right": [
+    [
+     "ilu",
+     "fnr"
+    ],
+    [
+     "ilu",
+     "fd"
+    ]
+   ],
+   "wrong": {
+    "*": "x_stop"
+   },
+   "hint": "h_fnr",
+   "demo": "d_fnr"
+  },
+  {
+   "do": [
+    {
+     "hop": {
+      "to": "fnr",
+      "via": [
+       "fd"
+      ],
+      "wake_face": "nadpr"
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_fnr"
+  },
+  {
+   "ask": "basket",
+   "key": "basket",
+   "label": "NADPH: NADP⁺ + 2e⁻ + H⁺",
+   "q": "q_basket",
+   "cam": "right",
+   "at": "fnr",
+   "at_also": [
+    "fd"
+   ],
+   "title": "NADP reductase ki tokri",
+   "have": [
+    "2e⁻ Ilu+Milu"
+   ],
+   "tray": [
+    "nadp",
+    "h",
+    "nad",
+    "atp-x"
+   ],
+   "need": [
+    "nadp",
+    "h"
+   ],
+   "decoys": {
+    "nad": "x_nad",
+    "atp-x": "x_atp"
+   },
+   "missing": {
+    "h": "m_h",
+    "nadp": "m_nadp"
+   },
+   "hint": "h_basket",
+   "demo": "d_basket",
+   "button": "Make NADPH"
+  },
+  {
+   "eq": "d_basket",
+   "rounds": [
+    1
+   ]
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "fnr",
+      "thing": "nadp",
+      "take": {
+       "what": "H+",
+       "n": 1,
+       "from": "stroma"
+      },
+      "out": {
+       "label": "NADPH",
+       "colour": "#1c7ed6"
+      },
+      "away": true
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_nadph"
+  },
+  {
+   "say": "bye",
+   "mood": "joy"
+  },
+  {
+   "cam": "all"
+  },
+  {
+   "book": "b_gradient"
+  },
+  {
+   "ask": "predict",
+   "key": "leakpredict",
+   "label": "Andaaza: chhed se ATP",
+   "q": "q_leak",
+   "cam": "leak",
+   "focus": "crack",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "down",
+     "t": "Go down",
+     "ok": true
+    },
+    {
+     "id": "up",
+     "t": "Go up"
+    },
+    {
+     "id": "same",
+     "t": "Stay the same"
+    }
+   ]
+  },
+  {
+   "say": "run_leak",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "do": [
+    {
+     "leak": {
+      "at": "crack",
+      "n": 3,
+      "from": "lumen",
+      "to": "stroma",
+      "turn": "atp-head"
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "say": "seen_leak",
+   "face": "sad",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "judge": "leakpredict",
+   "ok": "pred_ok",
+   "no": "pred_no",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "leakwhy",
+   "why": true,
+   "label": "Kyon: chhed se ATP kam",
+   "q": "q_leakwhy",
+   "cam": "leak",
+   "focus": "crack",
+   "hint": "h_leakwhy",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "H⁺ escaped through the hole instead of flowing through CF0, so CF1 did not turn.",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Light got in through the hole.",
+     "x": "again"
+    },
+    {
+     "id": "c",
+     "t": "ATP leaked out through the hole.",
+     "x": "again"
+    }
+   ]
+  },
+  {
+   "ask": "drag",
+   "key": "patch",
+   "label": "Chhed par tel ki parat",
+   "q": "q_patch",
+   "cam": "leak",
+   "focus": "crack",
+   "tray": [
+    "patch",
+    "water"
+   ],
+   "right": [
+    [
+     "patch",
+     "crack"
+    ]
+   ],
+   "wrong": {
+    "water": "q_patch",
+    "*": "q_patch"
+   },
+   "hint": "q_patch",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "do": [
+    {
+     "seal": {
+      "at": "crack",
+      "thing": "patch",
+      "wake_face": "wall"
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "book": "b_wall",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "say": "refill",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "left"
+    },
+    {
+     "light": {
+      "place": "ps2"
+     }
+    },
+    {
+     "bring": {
+      "thing": "water",
+      "from": [
+       330,
+       600
+      ],
+      "to": [
+       300,
+       530
+      ]
+     }
+    },
+    {
+     "split": {
+      "thing": "water",
+      "at": [
+       258,
+       470
+      ],
+      "out": [
+       {
+        "what": "H+",
+        "n": 2,
+        "to": "lumen"
+       }
+      ],
+      "rise": "[O]"
+     }
+    },
+    {
+     "carry": {
+      "carrier": "pq",
+      "take": {
+       "what": "H+",
+       "n": 2,
+       "from": "stroma"
+      },
+      "to": [
+       548,
+       400
+      ],
+      "drop": "lumen"
+     }
+    },
+    {
+     "cam": "all"
+    }
+   ],
+   "rounds": [
+    2
+   ],
+   "auto": true,
+   "why_auto": "Light keeps the chain running: this replay rebuilds the H⁺ push the leak lost; the child decided every one of these moves earlier in the round."
+  },
+  {
+   "ask": "gate",
+   "key": "path",
+   "label": "H⁺ ka raasta: CF0",
+   "q": "q_path",
+   "cam": "all",
+   "focus": "atp-base",
+   "pads": [
+    {
+     "id": "cf0",
+     "x": 1143,
+     "y": 640,
+     "r": 42,
+     "op": 0.12
+    },
+    {
+     "id": "wall",
+     "x": 800,
+     "y": 650,
+     "r": 42,
+     "op": 0.12,
+     "label": "Membrane"
+    },
+    {
+     "id": "pq",
+     "x": 450,
+     "y": 390,
+     "r": 42,
+     "op": 0.12
+    }
+   ],
+   "right": "cf0",
+   "wrong": {
+    "wall": "x_wallpath",
+    "pq": "x_pqback"
+   },
+   "from": [
+    1000,
+    560
+   ],
+   "show": [
+    [
+     1000,
+     560
+    ],
+    [
+     1143,
+     600
+    ],
+    [
+     1143,
+     720
+    ],
+    [
+     1250,
+     760
+    ]
+   ],
+   "hint": "h_path",
+   "demo": "d_path"
+  },
+  {
+   "book": "b_cf0"
+  },
+  {
+   "ask": "drag",
+   "key": "adp",
+   "label": "ATP CF1 par",
+   "q": "q_adp",
+   "cam": "atp",
+   "focus": "atp-head",
+   "tray": [
+    "adp"
+   ],
+   "right": [
+    [
+     "adp",
+     "atp-head"
+    ]
+   ],
+   "wrong": {
+    "adp@atp-base": "x_cf0",
+    "*": "h_adp"
+   },
+   "hint": "h_adp",
+   "demo": "d_adp"
+  },
+  {
+   "face": [
+    "atp",
+    "happy"
+   ]
+  },
+  {
+   "do": [
+    {
+     "flow": {
+      "n": 3,
+      "from": "lumen",
+      "via": "atp-base",
+      "to": "stroma",
+      "turn": "atp-head",
+      "thing": "adp",
+      "out": {
+       "label": "ATP",
+       "colour": "#e8590c",
+       "to": [
+        1368,
+        740
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "face": [
+    "atp",
+    "awake"
+   ]
+  },
+  {
+   "book": "b_cf1"
+  },
+  {
+   "ask": "choose",
+   "key": "why2",
+   "why": true,
+   "label": "Kyon: CF1 ghooma",
+   "q": "q_why2",
+   "cam": "atp",
+   "focus": "atp-head",
+   "hint": "h_why2",
+   "options": [
+    {
+     "id": "a",
+     "t": "H⁺ flowed from the crowded lumen through CF0 to the stroma; the gradient breaking down gave the energy.",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "ADP + Pi pushed it round.",
+     "x": "again"
+    },
+    {
+     "id": "c",
+     "t": "Light fell on it.",
+     "x": "again"
+    }
+   ]
+  },
+  {
+   "book": "b_conf"
+  },
+  {
+   "book": "b_break"
+  },
+  {
+   "target": "target"
+  }
+ ],
+ "challenge": [
+  {
+   "key": "order",
+   "t": "order",
+   "label": "Kadi ka kram",
+   "line": "c_order",
+   "p": "Tap the stations in the order the electrons visit them.",
+   "items": [
+    "PS II",
+    "PQ",
+    "Cytochrome b6f",
+    "PC",
+    "PS I",
+    "NADP reductase"
+   ]
+  },
+  {
+   "key": "d1",
+   "t": "pick",
+   "kind": "H⁺ ki disha",
+   "label": "Paani ke H⁺ kahan",
+   "line": "c_dir",
+   "p": "Water is split at PS II. Its H⁺ go into the…",
+   "o": [
+    "lumen",
+    "stroma"
+   ],
+   "a": 0
+  },
+  {
+   "key": "d2",
+   "t": "pick",
+   "kind": "H⁺ ki disha",
+   "label": "PQ H⁺ kidhar le jaata",
+   "p": "PQ carries H⁺ from…",
+   "o": [
+    "stroma → lumen",
+    "lumen → stroma"
+   ],
+   "a": 0
+  },
+  {
+   "key": "d3",
+   "t": "pick",
+   "kind": "H⁺ ki disha",
+   "label": "NADP reductase ke H⁺",
+   "p": "NADP reductase takes its H⁺ from the…",
+   "o": [
+    "stroma",
+    "lumen"
+   ],
+   "a": 0
+  },
+  {
+   "key": "d4",
+   "t": "pick",
+   "kind": "H⁺ ki disha",
+   "label": "ATP synthase mein H⁺",
+   "p": "Through ATP synthase, H⁺ flow from…",
+   "o": [
+    "lumen → stroma",
+    "stroma → lumen"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b1",
+   "t": "blank",
+   "label": "Book: water splitting",
+   "line": "c_blank",
+   "p": "The splitting of water is associated with the ____ ; water is split into 2H⁺, [O] and electrons.",
+   "o": [
+    "PS II",
+    "PS I",
+    "ATP synthase"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b2",
+   "t": "blank",
+   "label": "Book: CF1 ki taraf",
+   "p": "…CF1 and protrudes on the outer surface of the thylakoid membrane on the side that faces the ____.",
+   "o": [
+    "stroma",
+    "lumen",
+    "grana"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b3",
+   "t": "blank",
+   "label": "Book: PS I ki roshni",
+   "p": "…electrons in the reaction centre of PS I are also excited when they receive red light of wavelength ____ nm…",
+   "o": [
+    "700",
+    "680",
+    "450"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b4",
+   "t": "blank",
+   "label": "Book: ATP kis se",
+   "p": "It is the breakdown of this ____ that leads to the synthesis of ATP.",
+   "o": [
+    "gradient",
+    "membrane",
+    "water"
+   ],
+   "a": 0
+  },
+  {
+   "key": "cyc",
+   "t": "pick",
+   "why": true,
+   "kind": "what if",
+   "label": "Cyclic: sirf ATP",
+   "line": "c_cyc",
+   "p": "Cyclic flow: electrons from PS I come back to PS I. What is made?",
+   "o": [
+    "Only ATP",
+    "Only NADPH",
+    "Both ATP and NADPH"
+   ],
+   "a": 0,
+   "after": "b_cyclic"
+  }
+ ]
+}
