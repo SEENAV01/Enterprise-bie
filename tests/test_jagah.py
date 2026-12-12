@@ -108,6 +108,25 @@ class TheEngine(unittest.TestCase):
         s0, s1 = ms[2]["points"][0], ms[3]["points"][0]
         self.assertGreaterEqual(((s0[0] - s1[0]) ** 2 + (s0[1] - s1[1]) ** 2) ** 0.5, jagah.GAP - 0.01)
 
+    def test_a_thing_in_a_full_thin_place_stays_in_it(self):
+        """job k7's L14 (the exam's floor on main, 12 December 2026): an H⁺ of the band between two membranes was put
+        below the band to keep it apart from its neighbour."""
+        band = {"Intermembrane space": {"poly": [[60, 70], [95, 70], [95, 72.5], [60, 72.5]], "share": 1.0}}
+        maps = {"worlds": {"Balti": {"areas": band}}}
+        ms = [self.h([70, 40], [70 + 3.0 * k, 71.2]) for k in range(8)]
+        shots = self.film({"moves": ms})
+        jagah.settle(shots, self.chhaya("dikhe"), maps)
+        for m in shots[0]["sentences"][0]["moves"]:
+            self.assertTrue(70 <= m["points"][-1][1] <= 72.5, m["points"][-1])
+
+    def test_a_persons_bubble_stands_by_its_speaker(self):
+        """cf5r's L15: "Koi molecule hai hi nahi!" was moved off the people who said it."""
+        maps = self.maps()
+        bubble = {"id": "bol15", "kind": "bubble", "points": [[70, 60], [83, 44]], "text": "Koi molecule hai hi nahi!"}
+        shots = self.film({"sketch": [bubble]})
+        jagah.settle(shots, self.chhaya("dikhe"), maps)
+        self.assertEqual(shots[0]["sentences"][0]["sketch"][0]["points"][1], [83, 44])
+
     def test_a_push_moves_aside_whole_and_ends_where_it_stood(self):
         """b2's L33: three H⁺ pushed up and back, three apart, lay one on the other with an H⁺ already there."""
         trip = self.h([59, 52], [59, 52])

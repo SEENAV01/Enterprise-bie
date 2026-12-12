@@ -5629,3 +5629,12 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   check runs here and not yet inside the VM's film job (film_look does not read the maps there); the player's own label
   layout (placeLabels) does not yet know the marks and the picture's parts; things that a carrier takes in now stand side
   by side at it.
+- **Navin's verdict (11:42):** "hmm placement ab theek hai".
+- **Main's gate after the merge (Post-DIR canonical-regression, red):** two exam floors of `tests/test_imtihaan.py`, a
+  file the local suites of this PR did not run: cf5r's code form 40 < 41 (L15 "Koi molecule hai hi nahi!", a person's
+  bubble, moved off the people who said it) and k7's 28 < 29 (L14, an H⁺ in the thin band between the membranes moved
+  below the band to keep a gap from its neighbour). Fixed (PR `placement-floors`): only a feeling's bubble is moved; a
+  thing that stands in a place is spread only within it, and one that ends nearer the line's other place is left to it.
+  Both floors back (cf5r 41 of 41, k7 29 of 29), k18 and b2 unchanged. Learned: before a film-lane merge, run every
+  test file that touches the film code (`grep -l "chhaya_film|code_form|studio_film|_FLOOR|film_look|jagah|studio_player"
+  tests/*.py`: 31 files), not a chosen list.

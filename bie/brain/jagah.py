@@ -512,7 +512,12 @@ def settle(shots: list, chhaya: dict, maps: dict) -> list[str]:
                     end = m["points"][-1]
                     inside_ = in_poly(poly, end)
                     deep = inside_ and _edge(poly, end) >= _depth(poly) - 1e-6
-                    if c["how"] == "in" and not deep and not any(len(e) >= 3 and in_poly(e, end) for e in elsewhere):
+                    # a line that fills two places ("baayein lumen mein, daayein do membranes ke beech"): a thing that
+                    # ends nearer the other place (or on its edge) is that place's, and is left to it (job k7's L14: three
+                    # H⁺ on the thin band's edge were pulled into the lumen)
+                    here = 0.0 if inside_ else _edge(poly, end)
+                    theirs = [0.0 if in_poly(e, end) else _edge(e, end) for e in elsewhere if len(e) >= 3]
+                    if c["how"] == "in" and not deep and not any(d < max(1.5, here) for d in theirs):
                         taken = [q["points"][-1] for q in moves if q is not m] + staying
                         # one already inside goes only a little deeper, and only when there is room close by
                         got = _free_spot(poly, end, taken, reach=NEAR) if inside_ else _free_spot(poly, end, taken)
@@ -556,7 +561,9 @@ def settle(shots: list, chhaya: dict, maps: dict) -> list[str]:
                                  if sawaal_banao.INSIDE.search(k) and len(a.get("poly") or []) >= 3
                                  and in_poly(a["poly"], end)), [])
                     got = _free_spot(home, end, ends + staying) if home else None
-                    if not got:
+                    # a thing in a place stays in it: where the place has no room left, it stands a little close rather
+                    # than outside (job k7's L14: an H⁺ of the thin band between the membranes was put below it)
+                    if not got and not home:
                         for dx, dy in ((GAP, 0), (-GAP, 0), (0, GAP), (0, -GAP), (GAP, GAP), (-GAP, GAP), (GAP, -GAP),
                                        (-GAP, -GAP), (2 * GAP, 0), (-2 * GAP, 0)):
                             q = [_clip(end[0] + dx), _clip(end[1] + dy, 4, BAND_LIMIT)]
@@ -626,8 +633,8 @@ def settle(shots: list, chhaya: dict, maps: dict) -> list[str]:
             # 4 a bubble keeps off the picture's small parts and the things
             things = [m["points"][-1] for m in s.get("moves") or [] if len(m.get("points") or []) >= 2] + staying
             for x in s.get("sketch") or []:
-                if x.get("kind") != "bubble" or len(x.get("points") or []) < 2:
-                    continue
+                if x.get("kind") != "bubble" or len(x.get("points") or []) < 2 or not str(x.get("id") or "").startswith("bhaav"):
+                    continue      # a feeling's bubble only: a person's bubble stands by its speaker (bubble_at; cf5r's L15)
                 mouth, at = x["points"][0], x["points"][1]
 
                 def clear(c):
