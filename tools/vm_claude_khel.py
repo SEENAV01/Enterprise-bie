@@ -14,7 +14,8 @@ brain, BIE's code the hands:
    written in ``review.md``; BIE checks, builds and plays again.
 5. **Publish**: ``KHEL.html``, the two files, the built form, the world report, the play reports and the pictures.
 
-What Claude may do is what the film stage allows, with ``tools/khel_check.py`` as its one command (it only reads):
+What Claude may do is what the film stage allows, with ``tools/khel_check.py`` as its one command (it only reads;
+Navin's security yes for this stage and this command, 13 December 2026, on a card):
 read the repository and its work folder, write only in the work folder; this machine's sign-ins, keys, the chat copy,
 ``/etc`` and ``/root`` are refused, and so are Claude's demo of 11.6 and the files that hold it (``HOLD``), so the game
 is made from the heading.

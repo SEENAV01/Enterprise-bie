@@ -5699,7 +5699,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - `tools/khel_check.py`, `tools/khel_build.py`: the world plan and the film's folder (`--plan`, `--film`, `--cut`,
     `--world-only`); `bie/brain/khel.py`: a pad needs a place; the player: bubbles keep lightly off name chips.
   - `.claude/skills/bie-khel-maker/` (new): the maker's skill and the form's reference (examples from another chapter).
-  - `tools/vm_claude_khel.py` (new, not switched on): stage `khel` (plan, BIE's check and one round of fixing, cut,
+  - `tools/vm_claude_khel.py` (new): stage `khel` (plan, BIE's check and one round of fixing, cut,
     world where SAM runs, voices where Kokoro runs, page, play at phone and tablet size, review, build and play again,
     publish); Claude's demo and its tests held back from the maker.
   - Tests: `tests/test_khel_world.py` (16), `tests/test_vm_claude_khel.py` (4), Task 044 lane; they pass without OpenCV.
@@ -5707,6 +5707,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   of the hand's; 0 chip overlaps; 0 form problems with the demo's lines on the code-built world; played whole in
   Chromium at 844×390 (rounds 1 to 3 and the challenge, every question wrong once first): every question answered on
   the hint step, 0 stuck, 0 console errors; the same with the stand-in cuts (no cutter here).
-- **Not yet:** stage `khel` is not in the runner's stages: a new VM Claude stage and its one read-only command
-  (`tools/khel_check.py`) wait for Navin's security yes; SAM's cuts and areas on the VM not yet seen in a game; the
-  maker's own game not yet made (11.6, then 11.7).
+  - `tools/codex_vm.py`, `tools/vm_claude.py`: stage `khel` in the runner (maker claude, from_run, film_from, one
+    heading as a film id), with Navin's security yes on a card (13 December 2026) for the new VM Claude stage and its
+    one read-only command, `tools/khel_check.py`.
+- **Not yet:** SAM's cuts and areas on the VM not yet seen in a game; the maker's own game not yet made (11.6, then
+  11.7).

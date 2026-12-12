@@ -1052,7 +1052,7 @@ def main(argv=None) -> int:
         summary = vm_claude_tags.run_tags(args)
         print(json.dumps({k: summary.get(k) for k in ("status", "error", "minutes", "rounds")}, ensure_ascii=False))
         return 0 if summary["status"] in ("ok", "needs_fix") else 1
-    if args.stage == "khel":                     # tools/vm_claude_khel.py (part 6, step 5; Navin's security yes, <date>)
+    if args.stage == "khel":                     # tools/vm_claude_khel.py (part 6, step 5; Navin's security yes, 13 December 2026, on a card)
         import vm_claude_khel
         summary = vm_claude_khel.run_khel(args)
         print(json.dumps({k: summary.get(k) for k in ("status", "error", "minutes", "check")}, ensure_ascii=False))

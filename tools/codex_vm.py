@@ -87,7 +87,7 @@ CLAUDE_STAGES = ("script", "copy", "chapter",   # copy: a newer locked copy of t
                  "tags",    # tags: every line of one heading tagged with the sawaal-suchi; no command, BIE checks
                             # (Navin, 5 December 2026, 18:34: "Shuru karo"; tools/vm_claude_tags.py)
                  "khel")    # khel: a heading's game form and world plan by Claude, checked, built, voiced and played by
-                            # BIE; one read-only command, tools/khel_check.py (Navin's security yes, <date>;
+                            # BIE; one read-only command, tools/khel_check.py (Navin's security yes, 13 December 2026, on a card;
                             # tools/vm_claude_khel.py)
 # film with maker codex (Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar le aao"): the
 # same film stage, Codex read-only as its brain, the skill in its message (tools/film_brain.py)
