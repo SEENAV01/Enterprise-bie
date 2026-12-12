@@ -5450,3 +5450,60 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   bubbles and a character voice), step 4 (one placement engine), step 5 (the same kit in the games).
 - **Lesson kept:** size a word by the screen the learner holds, not by the screen it is made on: a 1280-pixel frame
   shown on a phone is about half its size.
+
+## 12 December 2026 (morning): part 6, step 2: the kriya kosh, how a line's verb makes its thing move (PR `kriya-kosh`)
+
+- **What Navin asked (12 December 2026, 05:59):** "tel jaisi parat aur electron jagta hai se maine to just ek idea diya
+  hai taaki tum aisi prakar se na jaane kitne interactive tareeke and hazaro effects based on verb in the script, kitabon
+  wale kaam, aur courses wale kaam se ijaad karke BIE ke code mein jod paao"; 06:25: such things "script ki line ke verb
+  and bhaav ke around hi design ho sakti hai ki film mein kya dikhega".
+- **What was missing:** a moving thing went along its road the same way whatever the line said: "H⁺ parat se takra kar
+  wapas laut" and "electron chamak kar upar uchhle" were both a glide on a curve. The writer's 17 kriya say what kind of
+  line it is; nothing read how the thing moves.
+- **From the books:** every verb of the 94 files' text counted with spaCy (en_core_web_sm 3.8, MIT; a measuring tool, not
+  added to BIE): 38,869 verb uses, 2,118 verbs. Their families are in `bie/brain/kriya_kosh.json` with each subject's
+  count: 33 families cover 9,986 uses (25.7 %); 22 of them, with 3,308 uses, now have a manner of their own, and 11 are
+  the kriya BIE's engines already draw (joining, breaking, turning, changing, growing, opening, shining, going, coming on,
+  going off). The rest are verbs that explain rather than happen (have, give, call, show, know, contain ...).
+- **From the courses:** each manner names its principle: animation (anticipation, squash and stretch, slow in and slow
+  out, follow-through, a secondary action), physics (gravity, an elastic bounce, a random walk, a field's pull, heat as
+  faster jiggling) and visual design (one main motion carries the line; the ripple, burst or gulp only says where).
+- **Changed in BIE:**
+  - `bie/brain/kriya_kosh.json` and `bie/brain/kriya_kosh.py` (new): the families (Hinglish words, the books' English
+    verbs, the manner, the principle, the books' count); `family_of`, `manner_of`, and `for_things`, which cuts the
+    line's dekhna into clauses and gives each thing the verb of its own clause, the subject carried over where Hindi
+    drops it ("roshni gire; electron chamak kar upar uchhle": the light falls, the electron leaps; "lumen mein H⁺ gine
+    jaayein aur unke plus chinh ek saath chamkein": the H⁺ show their charge); words in quotes are words put on the
+    screen, not what a thing does;
+  - `bie/brain/chhaya_film.py` (`Writer.manners`): the line's own moving things take their manner (`how`); a carrier's
+    move keeps its grip, water its stream, a needle's dot its scale, and only one traveller has its road drawn;
+  - `bie/brain/studio_player.html` (`manner`, `mannerStart`, `fx`): 22 manners: rok (runs at the wall, flattens, the
+    wall ripples, springs back the way it came), atak (stuck, shivering), jag (crouch, leap with a burst, a glow), paar
+    (squeezes thin through the gate and pops out), pump (waits, the pump beats, pushed through), sokh (shrinks into the
+    taker, a gulp), chhod (springs out of a burst), kheench (lines of pull, faster and faster, a snap), dhakel (a pulse
+    behind it, fast then slow), takra (a star where it hits, a recoil), phail (a random walk apart), jama (lands with a
+    bounce, piles up), gir (gravity and a bounce), uth (rises easing, swaying), kaamp, garam (a warm glow, harder
+    jiggling), thanda (a cold glow, slowing), ghul (fades, leaving grains), raasta (its road drawn ahead, a long trail),
+    charge (rings pulsing round it), tez and dheema; the body squashes, its name tag does not;
+  - `tests/test_kriya_kosh.py` (new, in the Task 044 lane): the kosh is whole, the player plays every manner, the books'
+    count, the passed films' lines, what must not be read as a verb (a quoted word, "jagah", "bhari balti", a word that
+    flies), the books' English, each thing its own clause, k18's form, and the browser (the wall ripples and the H⁺
+    springs back, the leap's burst, the gulp).
+- **Measured:**
+  - k18: of its 21 lines where things move, 16 now move as their verb says (0 before): rok on L35 and L36, atak on L34,
+    the light falls and the electron leaps on L18, raasta on L12, L17 and L21, chhod, jama and paar on the rest; b2:
+    6 of 20 (raasta, phail, chhod, jama, charge, dhakel);
+  - the 282 scene lines of the six films of 11.6.3 and k18: 129 lines' words say a manner (paar 25, raasta 24, chhod 15,
+    jama 13, rok 11, phail 9, jag 6, uth 6, ...); each was read by Claude and the misreadings fixed ("jagah", "bhari", "ud kar",
+    "virale kan", "bahut", "nikla");
+  - the passed films keep their floors: k18 30 of 30 problems and 42 of 42 in its exam, b2 2 of 2 and 20 of 20; film,
+    look and passed-output suites 898 passed, 2 xfailed; the Task 044 lane 1,043 passed. No AI, ₹0;
+  - every manner played in a real browser first (a test film of all 22, frames read by Claude), and k18's L18, L34,
+    L35 and L36 recorded before and after.
+  - the look check (`tools/film_look.py`, k18's whole film): 7 → 7 problems, the same ones (still screens, a stroke
+    through "Mitochondria", the landscape MP4 on a phone held upright).
+- **Not yet:** the feelings (step 3: a face, a bubble, a voice of its own, where the line has a turn); the six films'
+  other maps (their manners counted from their words, not yet seen in their films); the books' English scripts use the
+  same reader when they come.
+- **Lesson kept:** read a line's verb clause by clause and give it to the thing that clause names; a whole line has more
+  than one doer.

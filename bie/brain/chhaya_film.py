@@ -27,7 +27,7 @@ import copy
 import math
 import re
 
-from . import film_frame, studio_film
+from . import film_frame, kriya_kosh, studio_film
 
 MAP_SCHEMA = "bie.world-map/1"
 
@@ -37,6 +37,14 @@ ACTORS = {"electron": "e-", "e-": "e-", "h+": "H+", "proton": "H+", "roshni": "l
           "o2": "O2", "oxygen": "O2", "co2": "CO2", "glucose": "glucose", "energy ki chingari": "spark",
           "chingari": "spark", "baandh ka paani": "water", "hydrogen atom": "H", "h": "H", "o": "O", "rubp": "RuBP",
           "3-pga": "3-PGA", "g3p": "G3P", "pep": "PEP", "pyruvate": "pyruvate", "oaa": "OAA", "malate": "malate"}
+# the words that name a kit thing in a line (kriya kosh: each clause's verb goes to the thing it names), and the
+# things that take no manner (water keeps its stream; a needle's dot keeps its scale)
+MANNER_NAMES = {}
+for _name, _what in ACTORS.items():
+    MANNER_NAMES.setdefault(_what, set()).add(_name)
+MANNER_NAMES["H+"] |= {"h⁺"}
+MANNER_NAMES["e-"] |= {"e⁻"}
+NO_MANNER = {"water", "dot"}
 COLOUR = {"e-": "blue", "H+": "gold", "light": "gold", "spark": "gold", "water": "blue", "ATP": "gold", "ADP": "gold",
           "Pi": "gold", "NADPH": "gold", "NADP+": "gold", "H2O": "blue"}
 # what a moving thing's vastu-kosh line says when it moves by itself
@@ -1162,8 +1170,30 @@ class Writer:
         for r in s["reacts"]:
             if not float(r.get("size") or 0) and {i.get("what") for i in r.get("inputs") or []} <= small:
                 r["size"] = 2.4
+        self.manners(s, row, text)
         s["zoom"] = self.camera(s, row, world, kaam)
         return s
+
+    def manners(self, s: dict, row: dict, text: str) -> None:
+        """How the line's things move, as its own words say (part 6, step 2; Navin, 12 December 2026: "hazaro effects
+        based on verb in the script"): the kriya kosh's family (bie/brain/kriya_kosh.json) gives the line's moving
+        things their manner (``how``), which the player plays (a wall's ripple and a spring back for "takra kar laut",
+        a crouch and a leap for "uchhle", a squeeze through a gate for "nali se", ...). The line's own things only, a
+        carrier's move keeps its grip (E3), water keeps its stream, and the road is drawn for one traveller, not a crowd."""
+        said, line, named = kriya_kosh.for_things(row, text, MANNER_NAMES)
+        if not said and not line:
+            return
+        own = {actor(c) for c in row.get("cheezein") or []} - {""}
+        for mv in s["moves"]:
+            what = mv.get("what")
+            if mv.get("how") or mv.get("by") or what in NO_MANNER:
+                continue
+            if own and what not in own:
+                continue
+            m = said.get(what) or line
+            if not m or m["how"] == "raasta" and (mv.get("loop") or int(mv.get("count") or 1) > 1):
+                continue
+            mv["how"] = m["how"]
 
     # -- filling, counting and places in order (job k6, 11.6.3b, 8 December 2026: Navin's 3 of 10, "jyadatar baate bas
     # name card likha aa jata hai"; the chhaya asked for these and code had no hand for them) ----------------------------

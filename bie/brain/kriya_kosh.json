@@ -1,0 +1,852 @@
+{
+ "schema": "bie.kriya-kosh/1",
+ "version": "2026-12-12.1",
+ "why": "Part 6, step 2 (Navin, 12 December 2026: \"tel jaisi parat aur electron jagta hai se maine to just ek idea diya hai taaki tum aisi prakar se na jaane kitne interactive tareeke and hazaro effects based on verb in the script, kitabon wale kaam, aur courses wale kaam se ijaad karke BIE ke code mein jod paao\"). A line's verb says HOW its thing moves: the kosh is the verbs the books use for what happens (counted in the 94 files, `books`), grouped in families, each shown one way (`dikhana`) by a principle from the courses (`course`). The writer still picks a line's kriya (sawaal_suchi.json); code reads the family from the line's own words and gives its moving things their manner (`how`, played by bie/brain/studio_player.html). The same manners are the game player's. Families with an `engine` are the kriya the writer already picks (sawaal_suchi.json), drawn by their own engines; they are in the kosh so that its count of the books' verbs is whole.",
+ "how_it_is_used": "bie/brain/kriya_kosh.py: family_of(text) reads a scene line (dekhna, badlaav, raasta, the line) and returns the first family by `pehle` whose Hinglish words or English verbs it says; bie/brain/chhaya_film.py (Writer.manners) sets `how` on the line's moving things; the player plays it (manner()).",
+ "courses": {
+  "animation": "The twelve principles of animation (Thomas and Johnston, The Illusion of Life, 1981): anticipation before a big move, squash and stretch on impact, slow in and slow out, follow-through and overlap, arcs, secondary action, timing, exaggeration.",
+  "physics": "Physics-based motion (computer graphics and physics courses): gravity's slow-in, a spring's overshoot and settle, an elastic bounce, a random walk for diffusion, field lines and a pulse for a force at a distance.",
+  "design": "Visual communication design: motion is seen before colour and shape, so one main motion at a time carries the line's point; a secondary action (ring, ripple, trail) only says where it happened."
+ },
+ "families": [
+  {
+   "naam": "rokna-lautna",
+   "how": "rok",
+   "pehle": 1,
+   "dikhana": "the thing runs at the barrier, squashes flat on it, the barrier ripples where it was hit, and the thing springs back the way it came",
+   "course": "animation: squash on impact, stretch on the rebound; physics: an elastic bounce; design: the ripple says where",
+   "hinglish": "\\btakra\\w*\\b[^.;]{0,40}\\b(laut\\w*|wapas|waapas|phis\\w*)|\\bkoshish\\b[^.;]{0,40}\\b(laut\\w*|wapas|waapas)|\\bwapas\\s+uchh?a?l\\w*|\\b(rok\\w*|rokti|rokta|roke)\\b|\\bjaane\\s+(na|nahi)\\s+de\\w*|\\bpaar\\s+(na|nahi)\\s+(kar|ja|ho)\\w*",
+   "angrezi": [
+    "stop",
+    "block",
+    "prevent",
+    "resist",
+    "oppose",
+    "repel",
+    "rebound",
+    "bounce",
+    "obstruct",
+    "insulate",
+    "restrict",
+    "confine",
+    "retain",
+    "impede"
+   ],
+   "books": {
+    "physics": 114,
+    "geography": 43,
+    "biology": 25,
+    "chemistry": 15,
+    "other": 14
+   },
+   "books_all": 235
+  },
+  {
+   "naam": "atakna",
+   "how": "atak",
+   "pehle": 2,
+   "dikhana": "the thing comes up to the barrier, presses on it and stays stuck, shivering, the barrier rippling under it",
+   "course": "animation: a held squash with a small shiver (follow-through that cannot finish)",
+   "hinglish": "\\batak\\w*|\\bphans\\w*|\\bfans\\w*|\\bchipak\\s+ja\\w*",
+   "angrezi": [
+    "trap",
+    "stick",
+    "jam",
+    "lodge"
+   ],
+   "books": {
+    "biology": 10,
+    "other": 2
+   },
+   "books_all": 19
+  },
+  {
+   "naam": "jagna-uchhalna",
+   "how": "jag",
+   "pehle": 3,
+   "dikhana": "the thing crouches (squash), leaps up with a ring of light bursting round it, glows, and then goes its way",
+   "course": "animation: anticipation, then the leap (stretch) and a secondary ring; design: the burst marks the moment of energy taken",
+   "hinglish": "\\bjaag\\w*|\\bjag(e|a|ao|aao|aaye|aaya|ta|ti|te|na|aana|egi|ega|kar)\\b|\\buchh?a?l\\w*|\\butejit\\w*|\\bchamak\\s+kar\\s+upar|\\bexcit\\w*|\\bactivat\\w*",
+   "angrezi": [
+    "excite",
+    "activate",
+    "energise",
+    "energize",
+    "stimulate",
+    "awaken",
+    "jump",
+    "leap"
+   ],
+   "books": {
+    "biology": 45,
+    "geography": 3
+   },
+   "books_all": 56
+  },
+  {
+   "naam": "paar-karna",
+   "how": "paar",
+   "pehle": 4,
+   "dikhana": "the thing slows at the gate, squeezes thin through it and pops out on the other side with a small ring",
+   "course": "animation: squash and stretch through a gap, slow in and fast out",
+   "hinglish": "\\baar[- ]?paar\\b|\\bpaar\\s+(kar|ja|ho|nikal)\\w*|\\bghus\\w*|\\b(darwaze|darwaaze|chhed\\w*|channel|gate|nali)\\s+(se|mein)\\s+\\w*",
+   "angrezi": [
+    "cross",
+    "permeate",
+    "penetrate",
+    "enter",
+    "traverse",
+    "squeeze"
+   ],
+   "books": {
+    "geography": 41,
+    "biology": 30,
+    "physics": 19,
+    "chemistry": 12,
+    "other": 11
+   },
+   "books_all": 124
+  },
+  {
+   "naam": "pump-karna",
+   "how": "pump",
+   "pehle": 5,
+   "dikhana": "the thing waits at the pump, the pump beats, and each beat pushes one through against the slope",
+   "course": "animation: timing (a beat), anticipation before each push; physics: work against a gradient",
+   "hinglish": "\\bpump\\w*",
+   "angrezi": [
+    "pump"
+   ],
+   "books": {
+    "biology": 8
+   },
+   "books_all": 11
+  },
+  {
+   "naam": "sokhna",
+   "how": "sokh",
+   "pehle": 6,
+   "dikhana": "the thing goes into the taker and shrinks into it; the taker pulls in a ring and swells for a moment (a gulp)",
+   "course": "animation: follow-through on the taker (it swells as the thing goes in); design: the closing ring says taken",
+   "hinglish": "\\bsokh\\w*|\\bsoakh\\w*|\\bnigal\\w*|\\bkha\\s+ja\\w*|\\babsorb\\w*|\\bandar\\s+(le|khee?nch)\\w*",
+   "angrezi": [
+    "absorb",
+    "receive",
+    "accept",
+    "capture",
+    "consume",
+    "engulf",
+    "ingest",
+    "uptake"
+   ],
+   "books": {
+    "geography": 99,
+    "chemistry": 87,
+    "biology": 50,
+    "physics": 44,
+    "other": 18
+   },
+   "books_all": 302
+  },
+  {
+   "naam": "chhodna-nikalna",
+   "how": "chhod",
+   "pehle": 7,
+   "dikhana": "the giver swells, a ring bursts out of it and the thing springs out of the burst, growing to its size as it goes",
+   "course": "animation: anticipation (the giver swells), then the release; physics: an outward impulse",
+   "hinglish": "\\bchhod\\w*|\\bchhoot\\w*|\\bchhut\\w*|\\bnikal\\w*|\\bnikle\\b|\\bugal\\w*|\\bpaida\\s+ho\\w*|\\brelease\\w*|\\bemit\\w*",
+   "angrezi": [
+    "release",
+    "emit",
+    "secrete",
+    "liberate",
+    "discharge",
+    "radiate",
+    "evolve",
+    "excrete",
+    "eject",
+    "expel"
+   ],
+   "books": {
+    "chemistry": 104,
+    "biology": 93,
+    "geography": 52,
+    "physics": 41,
+    "other": 15
+   },
+   "books_all": 322
+  },
+  {
+   "naam": "kheenchna",
+   "how": "kheench",
+   "pehle": 8,
+   "dikhana": "lines of pull reach out from the puller; the thing starts slow and speeds up toward it, then snaps on with a flash",
+   "course": "physics: a force at a distance, field lines, acceleration (slow in, fast out); animation: the snap",
+   "hinglish": "\\bkhee?nch\\w*|\\baakarsh\\w*|\\battract\\w*|\\blapak\\w*|\\blapke\\w*",
+   "angrezi": [
+    "attract",
+    "pull"
+   ],
+   "books": {
+    "physics": 39,
+    "geography": 13,
+    "chemistry": 10,
+    "other": 4,
+    "biology": 4
+   },
+   "books_all": 73
+  },
+  {
+   "naam": "dhakelna",
+   "how": "dhakel",
+   "pehle": 9,
+   "dikhana": "a pulse rings out from behind the thing and it shoots off fast, slowing as it goes",
+   "course": "physics: an impulse (fast out, slow in); animation: exaggerated start",
+   "hinglish": "\\bdhakel\\w*|\\bdhakk\\w*|\\bdhakla\\w*|\\bpare\\s+hat\\w*|\\bfenk\\w*|\\bphenk\\w*|\\bpush\\w*|\\brepel\\w*",
+   "angrezi": [
+    "push",
+    "repel",
+    "drive",
+    "throw",
+    "force",
+    "exert",
+    "propel",
+    "shoot"
+   ],
+   "books": {
+    "physics": 111,
+    "geography": 38,
+    "other": 10,
+    "biology": 10,
+    "chemistry": 8
+   },
+   "books_all": 189
+  },
+  {
+   "naam": "takraana",
+   "how": "takra",
+   "pehle": 10,
+   "dikhana": "the thing hits, a star of light flashes where it hit and it recoils a little",
+   "course": "animation: squash on impact and a short recoil; design: the flash says where",
+   "hinglish": "\\btakra\\w*|\\bthokar\\w*|\\bbhid\\w*",
+   "angrezi": [
+    "collide",
+    "hit",
+    "strike",
+    "bombard",
+    "impinge",
+    "knock"
+   ],
+   "books": {
+    "physics": 44,
+    "chemistry": 14,
+    "geography": 11,
+    "other": 5
+   },
+   "books_all": 78
+  },
+  {
+   "naam": "failna",
+   "how": "phail",
+   "pehle": 11,
+   "dikhana": "the things wander apart along random little steps and end spread out (a random walk)",
+   "course": "physics: diffusion as a random walk; design: many small motions read as spreading",
+   "hinglish": "\\bfail\\w*|\\bphail\\w*|\\bbikhar\\w*|\\bvirale\\s+ho\\w*|\\bchhitar\\w*|\\bdiffus\\w*",
+   "angrezi": [
+    "spread",
+    "diffuse",
+    "scatter",
+    "distribute",
+    "disperse",
+    "dilute"
+   ],
+   "books": {
+    "geography": 43,
+    "physics": 24,
+    "chemistry": 21,
+    "biology": 19,
+    "other": 4
+   },
+   "books_all": 121
+  },
+  {
+   "naam": "jama-hona",
+   "how": "jama",
+   "pehle": 12,
+   "dikhana": "the things arrive one by one and settle with a small bounce, piling up where they stop",
+   "course": "physics: settling with a damped bounce; animation: overlapping action (each lands after the last)",
+   "hinglish": "\\bjama\\s+h\\w*|\\bjama\\s+ho\\w*|\\bdher\\w*|\\bikatth?\\w*|\\bekatth?\\w*|\\bbhar(e|ein|en|ta|te|ti|na|ne|kar)\\b|\\bbhar\\s+ja\\w*",
+   "angrezi": [
+    "accumulate",
+    "collect",
+    "deposit",
+    "settle",
+    "store",
+    "pile",
+    "concentrate",
+    "fill"
+   ],
+   "books": {
+    "geography": 75,
+    "chemistry": 62,
+    "biology": 58,
+    "physics": 43,
+    "other": 10
+   },
+   "books_all": 259
+  },
+  {
+   "naam": "girna",
+   "how": "gir",
+   "pehle": 13,
+   "dikhana": "the thing falls, faster and faster, and bounces once where it lands",
+   "course": "physics: gravity (slow in) and a damped bounce",
+   "hinglish": "\\bgir(e|ein|en|ta|te|ti|na|ne|kar|aaye|aye|i)?\\b|\\bneeche\\s+aa\\w*|\\butre\\w*|\\butar(e|ein|ta|te|ti|na|kar)\\b",
+   "angrezi": [
+    "fall",
+    "drop",
+    "sink",
+    "descend",
+    "precipitate"
+   ],
+   "books": {
+    "physics": 65,
+    "geography": 56,
+    "chemistry": 20,
+    "biology": 9,
+    "other": 4
+   },
+   "books_all": 160
+  },
+  {
+   "naam": "uthna-chadhna",
+   "how": "uth",
+   "pehle": 14,
+   "dikhana": "the thing rises, quick at first and easing as it gets up, swaying a little like something light",
+   "course": "physics: buoyancy (fast out, slow in) with a sway; animation: arcs",
+   "hinglish": "\\bchadh\\w*|\\bupar\\s+(uth|ja|aa|chal)\\w*|\\btair\\w*",
+   "angrezi": [
+    "rise",
+    "ascend",
+    "lift",
+    "float",
+    "climb",
+    "evaporate"
+   ],
+   "books": {
+    "geography": 59,
+    "physics": 40,
+    "biology": 25,
+    "chemistry": 6
+   },
+   "books_all": 147
+  },
+  {
+   "naam": "kaampna",
+   "how": "kaamp",
+   "pehle": 15,
+   "dikhana": "the thing shakes to and fro across its way as it goes (or where it stands)",
+   "course": "physics: oscillation (a sine across the path)",
+   "hinglish": "\\bkaamp\\w*|\\bkamp\\w*|\\bthartha\\w*|\\bhil\\w*|\\bdol\\w*|\\bjhool\\w*",
+   "angrezi": [
+    "vibrate",
+    "oscillate",
+    "shake",
+    "swing",
+    "tremble",
+    "quiver"
+   ],
+   "books": {
+    "physics": 37,
+    "geography": 7,
+    "chemistry": 5
+   },
+   "books_all": 57
+  },
+  {
+   "naam": "garam-hona",
+   "how": "garam",
+   "pehle": 16,
+   "dikhana": "a warm glow comes up round the thing and it jiggles harder, faster",
+   "course": "physics: heat is faster random motion; design: warm colour",
+   "hinglish": "\\bgaram\\w*|\\bgarmi\\b|\\bubal\\w*|\\bpighal\\w*|\\bjal\\s+(uth|ja|rah)\\w*|\\bjalte\\b|\\baag\\b|\\btap\\w*",
+   "angrezi": [
+    "heat",
+    "warm",
+    "boil",
+    "melt",
+    "burn",
+    "ignite"
+   ],
+   "books": {
+    "chemistry": 56,
+    "physics": 46,
+    "geography": 38,
+    "biology": 7,
+    "other": 1
+   },
+   "books_all": 155
+  },
+  {
+   "naam": "thanda-hona",
+   "how": "thanda",
+   "pehle": 17,
+   "dikhana": "a cold blue comes over the thing and it slows almost to a stop",
+   "course": "physics: cold is slower motion; design: cool colour",
+   "hinglish": "\\bthand\\w*|\\bbarf\\w*|\\bjam\\s+ja\\w*|\\bjam\\s+gay\\w*|\\bthithur\\w*",
+   "angrezi": [
+    "cool",
+    "freeze",
+    "condense",
+    "solidify",
+    "chill"
+   ],
+   "books": {
+    "geography": 42,
+    "physics": 33,
+    "chemistry": 24
+   },
+   "books_all": 107
+  },
+  {
+   "naam": "ghulna",
+   "how": "ghul",
+   "pehle": 18,
+   "dikhana": "the thing fades into what it dissolves in, leaving a trail of tiny grains that spread",
+   "course": "physics: dissolving as spreading of tiny grains; animation: secondary action",
+   "hinglish": "\\bghul\\w*|\\bmil\\s+ja\\w*|\\bdissolv\\w*",
+   "angrezi": [
+    "dissolve",
+    "mix",
+    "dilute",
+    "blend"
+   ],
+   "books": {
+    "chemistry": 41,
+    "geography": 8,
+    "biology": 2
+   },
+   "books_all": 60
+  },
+  {
+   "naam": "raasta-pakadna",
+   "how": "raasta",
+   "pehle": 19,
+   "dikhana": "the road it takes is drawn ahead of it as a glowing dotted line and the thing follows it, a trail behind",
+   "course": "animation: arcs and a follow-through trail; design: the drawn road guides the eye",
+   "hinglish": "\\bsafar\\w*|\\bguzar\\w*|\\bguzr\\w*|\\bkadi\\s+par\\b|\\bcarrier\\s+se\\s+carrier\\b|\\bek[- ]ek\\s+kar\\b|\\braasta\\s+(pakad|le|chal)\\w*|\\b(bah|beh)(e|ein|en|ta|ti|te|na|ne|kar)?\\b",
+   "angrezi": [
+    "travel",
+    "flow",
+    "transfer",
+    "transport",
+    "conduct",
+    "transmit",
+    "propagate",
+    "carry",
+    "pass",
+    "circulate"
+   ],
+   "books": {
+    "physics": 223,
+    "geography": 174,
+    "chemistry": 131,
+    "biology": 112,
+    "other": 27
+   },
+   "books_all": 677
+  },
+  {
+   "naam": "charge-ka-asar",
+   "how": "charge",
+   "pehle": 20,
+   "dikhana": "the thing's charge pulses round it as rings with its sign (+ or −)",
+   "course": "physics: a charge's field; design: a repeated pulse marks a property, not a move",
+   "hinglish": "\\bplus\\s+(chinh\\w*\\s+)?chamk\\w*|\\bplus\\s+chamke\\b|\\bcharge\\w*|\\bchinh\\w*\\s+(ek\\s+saath\\s+)?chamk\\w*",
+   "angrezi": [
+    "charge",
+    "ionise",
+    "ionize",
+    "polarise",
+    "polarize"
+   ],
+   "books": {
+    "chemistry": 64,
+    "biology": 8,
+    "physics": 4,
+    "other": 3
+   },
+   "books_all": 83
+  },
+  {
+   "naam": "tez-hona",
+   "how": "tez",
+   "pehle": 21,
+   "dikhana": "the thing starts slow and goes faster and faster, stretching with its speed, its trail growing long",
+   "course": "physics: acceleration (slow in, fast out); animation: stretch with speed (smear)",
+   "hinglish": "\\btez\\s+(ho|hot|chal|daud)\\w*|\\brafta?ar\\s+badh\\w*|\\bdaud\\w*|\\btezi\\s+se\\b",
+   "angrezi": [
+    "accelerate",
+    "speed",
+    "hasten",
+    "quicken",
+    "rush"
+   ],
+   "books": {
+    "physics": 31,
+    "biology": 3,
+    "geography": 3
+   },
+   "books_all": 46
+  },
+  {
+   "naam": "dheema-hona",
+   "how": "dheema",
+   "pehle": 22,
+   "dikhana": "the thing starts quick and slows, easing to rest, its trail shortening",
+   "course": "physics: deceleration, friction and damping (fast out, slow in)",
+   "hinglish": "\\bdheem\\w*|\\bdheere\\s+ho\\w*|\\brafta?ar\\s+ghat\\w*|\\bruk(ta|ti|te)\\s+ja\\w*",
+   "angrezi": [
+    "slow",
+    "decelerate",
+    "retard",
+    "damp",
+    "brake"
+   ],
+   "books": {
+    "physics": 9,
+    "geography": 6,
+    "biology": 2
+   },
+   "books_all": 27
+  },
+  {
+   "naam": "judna",
+   "engine": "judna: reacts and fuses (E4)",
+   "pehle": 30,
+   "dikhana": "the things come together and join with a flash; what is made stays",
+   "course": "animation: the snap of overlapping action",
+   "hinglish": "\\bjud\\w*|\\bjod\\w*|\\bmil\\s+kar\\b",
+   "angrezi": [
+    "add",
+    "attach",
+    "bind",
+    "bond",
+    "combine",
+    "conjugate",
+    "connect",
+    "couple",
+    "fix",
+    "fuse",
+    "incorporate",
+    "join",
+    "link",
+    "pair",
+    "react",
+    "unite"
+   ],
+   "books": {
+    "physics": 375,
+    "chemistry": 349,
+    "biology": 159,
+    "other": 83,
+    "geography": 64
+   },
+   "books_all": 1049
+  },
+  {
+   "naam": "banna",
+   "engine": "judna/roop badalna: a react's outputs appear with a sparkle",
+   "pehle": 31,
+   "dikhana": "what is made appears where it is made, with a sparkle",
+   "course": "design: the new thing is the brightest thing on the screen for a moment",
+   "hinglish": "\\bban(e|ein|ta|ti|te|na|kar)\\b|\\bpaida\\b",
+   "angrezi": [
+    "form",
+    "produce",
+    "generate",
+    "synthesise",
+    "synthesize",
+    "create",
+    "build",
+    "yield",
+    "make"
+   ],
+   "books": {
+    "chemistry": 458,
+    "biology": 412,
+    "geography": 279,
+    "physics": 232,
+    "other": 117
+   },
+   "books_all": 1501
+  },
+  {
+   "naam": "tootna",
+   "engine": "tootna: reacts split, unsketch shatter",
+   "pehle": 32,
+   "dikhana": "the thing cracks and its parts fly apart",
+   "course": "physics: fragments recoil; animation: anticipation (the crack) before the split",
+   "hinglish": "\\btoot\\w*|\\btod\\w*|\\balag\\s+ho\\w*|\\bbikhar\\w*",
+   "angrezi": [
+    "break",
+    "split",
+    "separate",
+    "divide",
+    "dissociate",
+    "decompose",
+    "hydrolyse",
+    "cleave",
+    "crack",
+    "fragment"
+   ],
+   "books": {
+    "biology": 115,
+    "chemistry": 92,
+    "geography": 74,
+    "physics": 51,
+    "other": 18
+   },
+   "books_all": 367
+  },
+  {
+   "naam": "ghoomna",
+   "engine": "ghoomna: acts spin and turn, effect spin",
+   "pehle": 33,
+   "dikhana": "the part turns round on itself (a wheel, a turbine, a planet's spin)",
+   "course": "physics: rotation; animation: secondary riders turning with it",
+   "hinglish": "\\bghoom\\w*|\\bghum\\w*|\\bchakkar\\b|\\bpalat\\w*",
+   "angrezi": [
+    "rotate",
+    "spin",
+    "revolve",
+    "turn",
+    "orbit",
+    "circulate",
+    "twist",
+    "cycle"
+   ],
+   "books": {
+    "physics": 105,
+    "chemistry": 23,
+    "geography": 12,
+    "other": 6,
+    "biology": 3
+   },
+   "books_all": 161
+  },
+  {
+   "naam": "roop-badalna",
+   "engine": "roop badalna: visual steps and morph (E2)",
+   "pehle": 34,
+   "dikhana": "the thing changes shape into the new thing in a few steps",
+   "course": "animation: a morph through in-betweens",
+   "hinglish": "\\broop\\s+badal\\w*|\\bbadal\\s+kar\\b|\\bmorph\\w*|\\bban\\s+jaa\\w*",
+   "angrezi": [
+    "become",
+    "change",
+    "convert",
+    "evolve",
+    "mutate",
+    "oxidise",
+    "oxidize",
+    "replace",
+    "transform",
+    "turn into",
+    "undergo"
+   ],
+   "books": {
+    "chemistry": 259,
+    "physics": 236,
+    "biology": 108,
+    "geography": 108,
+    "other": 38
+   },
+   "books_all": 754
+  },
+  {
+   "naam": "badhna-ghatna",
+   "engine": "bharna-khaali: levels, grows and the counter",
+   "pehle": 35,
+   "dikhana": "a level, a size or a count goes up or down, the number beside it",
+   "course": "design: a quantity shown as a level or a count, not a word",
+   "hinglish": "\\bbadh\\w*|\\bghat\\w*|\\bkam\\s+ho\\w*|\\bzyada\\s+ho\\w*|\\bfool\\w*|\\bsikud\\w*",
+   "angrezi": [
+    "increase",
+    "decrease",
+    "reduce",
+    "grow",
+    "expand",
+    "contract",
+    "compress",
+    "stretch",
+    "double",
+    "multiply",
+    "lower",
+    "raise",
+    "diminish",
+    "swell",
+    "shrink"
+   ],
+   "books": {
+    "chemistry": 297,
+    "physics": 270,
+    "geography": 192,
+    "biology": 126,
+    "other": 62
+   },
+   "books_all": 975
+  },
+  {
+   "naam": "khulna-band",
+   "engine": "khulna-band: acts open and tight",
+   "pehle": 36,
+   "dikhana": "a gate, a jaw or a pore opens or closes",
+   "course": "animation: a pose change with a hold",
+   "hinglish": "\\bkhul\\w*|\\bband\\s+ho\\w*|\\bkhol\\w*",
+   "angrezi": [
+    "open",
+    "close",
+    "seal",
+    "shut"
+   ],
+   "books": {
+    "biology": 20,
+    "chemistry": 18,
+    "physics": 15,
+    "other": 4
+   },
+   "books_all": 66
+  },
+  {
+   "naam": "chamakna",
+   "engine": "chamakna: glow, light, focus",
+   "pehle": 37,
+   "dikhana": "the thing lights up; everything else dims a little",
+   "course": "design: contrast puts the eye on one thing",
+   "hinglish": "\\bchamak\\w*|\\bjal\\s+uth\\w*|\\broshan\\b",
+   "angrezi": [
+    "glow",
+    "shine",
+    "illuminate",
+    "fluoresce",
+    "flash",
+    "light"
+   ],
+   "books": {
+    "chemistry": 4,
+    "geography": 3,
+    "biology": 2
+   },
+   "books_all": 15
+  },
+  {
+   "naam": "aana-jaana",
+   "engine": "aana-jaana: moves along a raasta (E1)",
+   "pehle": 38,
+   "dikhana": "the thing goes its way from one place to another",
+   "course": "animation: arcs and slow in and out",
+   "hinglish": "\\bchal\\w*|\\bja(ye|aye|aaye|ayein|aayein|ta|ti|te)\\b|\\baa(ye|yein|ta|ti|te)\\b|\\bpahunch\\w*",
+   "angrezi": [
+    "move",
+    "come",
+    "go",
+    "reach",
+    "arrive",
+    "leave",
+    "return",
+    "approach",
+    "migrate",
+    "shift"
+   ],
+   "books": {
+    "physics": 405,
+    "geography": 221,
+    "chemistry": 169,
+    "biology": 87,
+    "other": 53
+   },
+   "books_all": 942
+  },
+  {
+   "naam": "dikhna",
+   "engine": "dikhna: pins, words, a thing comes on the screen",
+   "pehle": 39,
+   "dikhana": "the thing appears where it is, named",
+   "course": "design: a thing enters before it acts",
+   "hinglish": "\\bdikh\\w*|\\bubhar\\w*|\\bsaamne\\s+aa\\w*",
+   "angrezi": [
+    "appear",
+    "arise",
+    "emerge",
+    "occur",
+    "develop",
+    "originate"
+   ],
+   "books": {
+    "geography": 230,
+    "biology": 128,
+    "physics": 124,
+    "chemistry": 121,
+    "other": 36
+   },
+   "books_all": 645
+  },
+  {
+   "naam": "mitna",
+   "engine": "mitna: words gone, unsketch fade or shatter",
+   "pehle": 40,
+   "dikhana": "the thing fades or is struck out",
+   "course": "design: what is wrong or gone leaves the screen",
+   "hinglish": "\\bmit\\w*|\\bgaayab\\w*|\\bgayab\\w*|\\bhat\\s+ja\\w*",
+   "angrezi": [
+    "disappear",
+    "vanish",
+    "fade",
+    "remove",
+    "lose",
+    "eliminate",
+    "destroy"
+   ],
+   "books": {
+    "chemistry": 54,
+    "physics": 50,
+    "geography": 37,
+    "biology": 36,
+    "other": 9
+   },
+   "books_all": 203
+  }
+ ],
+ "books": {
+  "files": 94,
+  "how": "spaCy en_core_web_sm 3.8 (MIT) on the reader's text of the 94 files (running heads and the reader's notes left out): every verb's lemma, counted by subject; a family's `books` is its English verbs' count by subject (each subject's 400 commonest verbs) and `books_all` its count over all the files",
+  "verbs": 38869,
+  "lemmas": 2118,
+  "in_the_kosh": 9986,
+  "with_a_manner": 3308,
+  "by_subject": {
+   "biology": {
+    "in_the_kosh": 1716,
+    "verbs": 6336
+   },
+   "chemistry": {
+    "in_the_kosh": 2524,
+    "verbs": 10202
+   },
+   "geography": {
+    "in_the_kosh": 2031,
+    "verbs": 6131
+   },
+   "other": {
+    "in_the_kosh": 554,
+    "verbs": 2052
+   },
+   "physics": {
+    "in_the_kosh": 2830,
+    "verbs": 10953
+   }
+  },
+  "the_rest": "verbs that explain rather than happen: have, give, call, use, show, take, know, find, contain, consider, represent, see, depend, write, define, calculate, describe, explain, mean, say, study ..."
+ }
+}
