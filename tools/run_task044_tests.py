@@ -36,7 +36,8 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_kitab_jaanch.py", "tests/test_tathya.py", "tests/test_mel.py",
        "tests/test_jeev.py",             # the scientific names, GBIF Backbone Taxonomy (part 5)
        "tests/test_vm_tesseract.py",     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
-       "tests/test_screen_words.py")     # words a phone can read, in their thing's colour (part 6)
+       "tests/test_screen_words.py",     # words a phone can read, in their thing's colour (part 6)
+       "tests/test_kriya_kosh.py")       # a line's verb says how its thing moves (part 6, step 2)
 
 
 def main(argv=None):
