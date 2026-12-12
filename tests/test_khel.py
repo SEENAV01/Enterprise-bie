@@ -171,6 +171,22 @@ class Page(unittest.TestCase):
         self.assertIn("H+", form["kit"]["molecules"])               # beads are the film kit's proton
         self.assertIn(["PS II", "ps2"], form["terms"])
 
+    def test_a_made_page_takes_todays_player(self):
+        # job kh1 (13 December 2026): a hidden book card still caught the taps over a pad; a page made before the fix
+        # gets today's player with its own form, pictures and voices
+        with tempfile.TemporaryDirectory() as tmp:
+            old = Path(tmp) / "OLD.html"
+            khel.build(demo(), old, assets=DEMO)
+            page = old.read_text(encoding="utf-8").replace(",#fx>.gone{pointer-events:none}", "{pointer-events:none}")
+            old.write_text(page, encoding="utf-8")
+            new = Path(tmp) / "NEW.html"
+            khel.rewrap(old, new, kicker="Khel A")
+            form = khel.form_of(new.read_text(encoding="utf-8"))
+            self.assertEqual(form["title_card"]["kicker"], "Khel A")
+            self.assertEqual(form["lines"], khel.form_of(page)["lines"])
+            self.assertNotIn(",#fx>.gone{pointer-events:none}", page)
+            self.assertIn(",#fx>.gone{pointer-events:none}", new.read_text(encoding="utf-8"))
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

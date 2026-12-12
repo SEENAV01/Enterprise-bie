@@ -309,7 +309,8 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
                    "sub_headings": [{"section": p.get("section"), "title": p.get("title")} for p in parts],
                    "film": args.film_from, "film_worlds": summary["film"]["worlds"]}
         (work / "heading.json").write_text(json.dumps(heading, ensure_ascii=False, indent=1), encoding="utf-8")
-        summary["heading"] = {"number": heading_number(args.videos), "parts": len(parts), "lines": book_md.count("\n\n") + 1 if book_md else 0}
+        summary["heading"] = {"number": heading_number(args.videos), "parts": len(parts),
+                              "book_paragraphs": book_md.count("\n\n") + 1 if book_md else 0}
         python = python if python is not None else (vm_studio.parts_python() or "")
         if python:
             import vm_claude_film

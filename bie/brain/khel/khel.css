@@ -12,7 +12,7 @@ button{font:inherit;color:inherit}
 .fw.mir text{transform-box:fill-box;transform-origin:center;transform:scaleX(-1)}
 #fx{pointer-events:none;z-index:3}
 #fx>*{pointer-events:auto}
-#fx>.bubble,#fx>.ghost,#fx>.hand,#fx>.drawn{pointer-events:none}
+#fx>.bubble,#fx>.ghost,#fx>.hand,#fx>.drawn,#fx>.gone{pointer-events:none}
 #hud{position:absolute;left:0;right:0;top:0;z-index:4;display:flex;align-items:center;gap:calc(var(--u)*.8);padding:calc(var(--u)*.7) calc(var(--u)*1);pointer-events:none;font-size:max(11px,calc(var(--u)*1.5));font-weight:800}
 #hud>*{pointer-events:auto}
 #screen{z-index:5;display:grid;place-items:center;pointer-events:none}

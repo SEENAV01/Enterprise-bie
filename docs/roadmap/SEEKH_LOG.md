@@ -5712,3 +5712,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
     one read-only command, `tools/khel_check.py`.
 - **Not yet:** SAM's cuts and areas on the VM not yet seen in a game; the maker's own game not yet made (11.6, then
   11.7).
+
+## 13 December 2026: job kh1, BIE's own game of 11.6, and what its play taught (PR `khel-fixes`)
+
+- **Run:** job kh1 (stage `khel`, Navin's security yes of 13 December; script fx11, picture and maps k18; Claude's demo
+  held back): 57.3 minutes, Rs 0, 14.0 M input and 0.19 M output tokens of the Claude plan (notional 14.04 USD); the
+  maker chose Figure 11.7's picture, wrote 132 lines (20 of them the book's own sentences, checked against the chapter),
+  16 questions, three rounds and a 10-question challenge; SAM cut both moving parts (PQ and the CF1 head) with LaMa's
+  plate; BIE's check 0 problems after the plan and after the review; the maker's review fixed 16 faults it saw in the
+  play's pictures. Tablet play clean both times; phone play stuck twice.
+- **Taught:** (1) a book card that has faded out still caught the taps over a pad (`#fx>*` gave every child of the
+  effects layer pointer events, over `.book.gone`), so the arrow "PQ ka H+ safar" could not be drawn at phone size
+  after a wrong try: every game had it, the demo's pads only never lay under its card; (2) five tray tiles run past a
+  phone's bottom; (3) a tester that crashes leaves no report.
+- **Changed in BIE (IMPLEMENTED):** the player: anything faded out (`.gone`) lets taps through; tray tiles sized so
+  every tile fits the screen's height; `khel.rewrap` and `khel.form_of`: a made game gets today's player with its own
+  form, pictures and voices; `tools/khel_play.py`: a round it cannot play is a finding with a picture, never a lost
+  report; test `test_a_made_page_takes_todays_player`.
+- **Measured:** kh1's own page, rewrapped, played at 844×390 with every question wrong once first: rounds 1 to 3 and
+  the challenge end, 0 stuck (round 1 stuck at "pqway" before), 0 console errors.
