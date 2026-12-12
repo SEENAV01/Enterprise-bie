@@ -5507,3 +5507,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   same reader when they come.
 - **Lesson kept:** read a line's verb clause by clause and give it to the thing that clause names; a whole line has more
   than one doer.
+
+## 12 December 2026 (morning): a wall's face, not its middle (PR `bounce-edge`)
+
+- **Found by Claude's own look at step 2's video (told to Navin, 07:10):** on k18's L35 and L36 the H⁺ turned back in
+  the middle of the oily layer, not at its face: the road's middle point is the layer's own point ("lumen → lipid
+  parat → wapas lumen"), so the bounce happened inside the wall.
+- **Changed:** `bie/brain/chhaya_film.py` (`Writer.to_the_wall`): for a thing turned back or stopped by a wall (rok,
+  atak, takra) the contact is the road's sharpest turn (or its end); the walls are the places the eyes outlined that hold
+  the contact and not the start; the contact moves to where the road first enters one of them, just outside its face.
+  The ban that stood where it turned (demo v2's lesson, `cannot_cross`) moves with it, 4 past the face, on the wall.
+  `tests/test_kriya_kosh.py`: L35 and L36 turn just outside the "Lipid parat" outline and just at it (fails on the old
+  code).
+- **Measured:** k18's L35 and L36 contact moved from (50, 44), inside the layer, to (57, 56) on its face; L34's stop
+  from (40.0, 64.0) to (41.9, 64.9); the passed floors hold (k18 30 of 30 and 42 of 42, b2 2 of 2 and 20 of 20); film,
+  look and passed-output suites 898 passed, 2 xfailed; the look check on k18 7 → 7, the same ones (the thing too
+  small on a phone held upright 17 → 16 lines). Seen in the browser (frames of L35 and L36).
