@@ -1,0 +1,391 @@
+"""Stage ``khel`` of the Claude maker: a heading's revision game made by BIE (part 6, step 5, part 2; Navin, 12 December
+2026, 21:09: "Pehle game, phir kitabein"). The plan he passed: BIE takes the heading's script, the book's lines and the
+film's picture and places, and fills the game form itself; he then plays it blind beside Claude's demo. Claude is the
+brain, BIE's code the hands:
+
+1. **Plan** (Claude, the ``bie-khel-maker`` skill): ``notes.md``, ``world-plan.json`` (bie.khel-world/1) and ``khel.json``
+   (bie.khel/1), until ``tools/khel_check.py`` finds nothing.
+2. **Build** (BIE): the moving parts cut from the film's picture (SAM + LaMa, ``tools/picture_parts_worker.py``), the
+   world built on it (``bie.brain.khel_world``: places by BIE's eyes, name chips, faces, bead slots, views, spin frames),
+   every line in its speaker's voice (Kokoro, free), one page (``tools/khel_build.py``).
+3. **Play** (BIE): ``tools/khel_play.py`` plays every round and the challenge like a learner, each question wrong once
+   first, at phone size, with a picture of every question; then once more at tablet size.
+4. **Review** (Claude, the same session): every picture looked at like a learner, faults fixed in the two files and
+   written in ``review.md``; BIE checks, builds and plays again.
+5. **Publish**: ``KHEL.html``, the two files, the built form, the world report, the play reports and the pictures.
+
+What Claude may do is what the film stage allows, with ``tools/khel_check.py`` as its one command (it only reads):
+read the repository and its work folder, write only in the work folder; this machine's sign-ins, keys, the chat copy,
+``/etc`` and ``/root`` are refused, and so are Claude's demo of 11.6 and the files that hold it (``HOLD``), so the game
+is made from the heading.
+
+Inputs: ``--from-run`` (the script run: script.json; chapter_map.json from it or ``--chapter-map``), ``--videos`` (the
+heading: its own lines and every sub-heading's, e.g. ``11.6``), ``--film-from`` (a film stage run: maps.json, its
+pictures, lines.md), ``--course``.
+"""
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for path in (str(ROOT), str(ROOT / "tools")):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+MAKER = "claude (Claude Code on Navin's Claude plan, the bie-khel-maker skill); built, voiced and played by BIE"
+# Claude's demo of 11.6 and everything that holds its form: held back from the maker of any heading (a test of BIE)
+HOLD = ("tests/fixtures/khel", "tests/test_khel.py", "tests/test_khel_world.py")
+PLAY_SIZES = ((844, 390), (1180, 820))
+PLAY_TIMEOUT = 2400
+CUT_TIMEOUT = 900
+BUILD_TIMEOUT = 1800
+PUBLISH = ("notes.md", "world-plan.json", "khel.json", "review.md", "check.txt", "KHEL.html", "KHEL.form.json",
+           "KHEL.world.json", "cut-request.json", "cut-result.json", "lines.md", "heading.json")
+
+PLAN = """Use the bie-khel-maker skill: read .claude/skills/bie-khel-maker/SKILL.md and references/form.md first.{hold}
+
+Make the revision game of heading {heading} ({title}) of {course}. Your work folder is {work}:
+- lines.md: the heading's script, every line, sub-heading by sub-heading;
+- book.md: the book's own paragraphs for these lines (word for word; book.txt is the whole chapter as BIE read it);
+- film/maps.json, film/pictures/, film/lines.md: the heading's film, its pictures and what is where on each;
+- heading.json: the heading, its sub-headings and the film it comes with.
+
+Write {work}/notes.md, {work}/world-plan.json and {work}/khel.json as the skill says (points in percent, "units":
+"percent"; the title card's kicker begins "BIE"), then run
+  {python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film
+and fix what it names until it prints 0 problem(s). Reply with one line: the picture you chose, how many questions,
+and the check's last line."""
+
+FIX = """BIE's check of your files still finds these problems ({work}/check.txt):
+
+{problems}
+
+Fix them in {work}/khel.json and {work}/world-plan.json, and run the check again until it prints 0 problem(s)."""
+
+REVIEW = """Step 2 of 2. BIE built your game ({work}/KHEL.html) and played it like a learner at phone size (844 x 390), each
+question answered wrongly once first: {work}/play/ holds a picture of every question as it was first asked
+("r<round>_<n>_<key>.png"), of each wrong try ("..._wrong.png"), of each round's end and of the challenge ("c_<n>.png");
+{work}/play/report.json says how each question was answered and what got stuck; {work}/play-tablet/report.json is the
+same played once at tablet size (1180 x 820). {world}
+
+Look at every picture as a learner would: is the thing the question is about in view, is a name, a face or a pad
+hidden under a bubble or a card, does the question make sense before its answer, does each wrong answer's line teach,
+does the book card say the book's sentence at the right moment, does anything on screen look broken. Fix what you see
+in {work}/khel.json and {work}/world-plan.json (a view, a place's point, a line, a question), run the check again until
+it prints 0 problem(s), and write {work}/review.md: each fault, the picture it was in, and what you changed. Reply
+with one line: how many faults you fixed."""
+
+
+def heading_parts(script: dict, heading: str) -> list:
+    """The script's parts of a heading and of its sub-headings, in the script's order."""
+    want = str(heading).strip()
+    return [p for p in script.get("parts") or [] if str(p.get("section") or "") == want
+            or str(p.get("section") or "").startswith(want + ".")]
+
+
+def lines_of(parts: list) -> str:
+    from bie.brain import studio_script
+    out = []
+    for part in parts:
+        out.append(f"## {part.get('section')} {part.get('title') or ''}".rstrip())
+        n = 0
+        for point in part.get("points") or []:
+            for said in studio_script.sentences(point):
+                n += 1
+                out.append(f"{n}. {said}")
+        out.append("")
+    return "\n".join(out)
+
+
+def book_of(parts: list, chapter: dict) -> tuple[str, str]:
+    """The book's paragraphs these parts teach (book.md), and the whole chapter as BIE read it (book.txt)."""
+    items = chapter.get("items") or {}
+    taught = list(dict.fromkeys(i for part in parts for point in part.get("points") or [] for i in point.get("teaches") or []
+                                if i in items))
+    if not taught:
+        sections = {str(p.get("section") or "") for p in parts}
+        taught = [i for i, item in items.items() if str(item.get("ncert_section") or "") in sections and item.get("content")]
+    book_md = "\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught)
+    book_txt = "\n\n".join(str(item.get("content") or "") for item in items.values())
+    return book_md, book_txt
+
+
+def film_files(source: str, folder: Path) -> dict:
+    """A film stage run's maps, pictures and lines put in ``folder`` (``film/``)."""
+    import io
+    import vm_studio
+    from PIL import Image
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "pictures").mkdir(exist_ok=True)
+    (folder / "maps.json").write_bytes(vm_studio.read_bytes(source, "maps.json"))
+    made = vm_studio.maybe_json(source, "made.json") or {}
+    got = []
+    for stem in made.get("pictures") or []:
+        try:
+            data = vm_studio.read_bytes(source, f"pictures/{stem}.jpg")
+        except Exception:                                # a picture the run did not publish
+            continue
+        Image.open(io.BytesIO(data)).convert("RGB").save(folder / "pictures" / f"{stem}.jpg", quality=95)
+        got.append(stem)
+    for name in ("lines.md", "film.json"):
+        try:
+            (folder / name).write_bytes(vm_studio.read_bytes(source, name))
+        except Exception:
+            pass
+    worlds = json.loads((folder / "maps.json").read_text(encoding="utf-8")).get("worlds") or {}
+    return {"from": source, "pictures": got, "worlds": sorted(worlds)}
+
+
+def command(task: str, work: Path, *, binary: str, python: str, env: dict, session: str = "") -> list:
+    """The Claude Code call for one step: the film stage's tools with khel_check in place of film_check, the demo held."""
+    import vm_claude
+    refused = vm_claude.refused(env)
+    for rel in HOLD:
+        path = ROOT / rel
+        refused += [f"Read(/{path}/**)", f"Read(/{path})"]
+    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", vm_claude.EFFORT, "--output-format", "json",
+           "--permission-mode", "dontAsk", "--add-dir", str(work),
+           "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
+           f"Edit(/{work}/**)", f"Bash({python} tools/khel_check.py *)",
+           "--disallowedTools", *refused]
+    if session:
+        cmd += ["--resume", session]
+    return cmd
+
+
+def check(work: Path, run=subprocess.run) -> list:
+    """BIE's own run of the maker's check; its problems (empty when clean), written to check.txt."""
+    if not (work / "khel.json").exists() or not (work / "world-plan.json").exists():
+        problems = ["khel.json or world-plan.json was not written"]
+    else:
+        done = run([sys.executable, "-B", str(ROOT / "tools" / "khel_check.py"), str(work / "khel.json"), "--book",
+                    str(work / "book.txt"), "--plan", str(work / "world-plan.json"), "--film", str(work / "film")],
+                   capture_output=True, text=True, timeout=600, cwd=str(ROOT))
+        lines = [x for x in (done.stdout or "").splitlines() if x.strip()]
+        problems = [x for x in lines if not x.endswith("problem(s)") and "problem(s) (" not in x]
+        if done.returncode != 0 and not problems:
+            problems = [(done.stderr or "the check failed").strip().splitlines()[-1][:300]]
+    (work / "check.txt").write_text("\n".join(problems) + ("\n" if problems else "0 problem(s)\n"), encoding="utf-8")
+    return problems
+
+
+def cut(work: Path, python: str, run=subprocess.run) -> dict:
+    """The plan's moving parts cut from the film's picture by the studio's cutter; its result written as cut-result.json."""
+    import vm_studio
+    from bie.brain import khel_world
+    sys.path.insert(0, str(ROOT / "tools"))
+    import khel_check
+    plan = json.loads((work / "world-plan.json").read_text(encoding="utf-8"))
+    if not plan.get("parts"):
+        return {"wanted": 0}
+    worlds = json.loads((work / "film" / "maps.json").read_text(encoding="utf-8")).get("worlds") or {}
+    fw = worlds.get(plan.get("film_world")) or {}
+    picture = khel_check.film_picture(work / "film", str(fw.get("picture") or ""))
+    folder = work / "cut"
+    folder.mkdir(exist_ok=True)
+    request = khel_world.cut_request(plan, picture, fw, folder)
+    (work / "cut-request.json").write_text(json.dumps(request, indent=1), encoding="utf-8")
+    report = {"wanted": len(plan["parts"])}
+    if not python:
+        report["error"] = "no cutting environment on this machine: the parts play as stand-in cuts"
+        return report
+    try:
+        run([python, "-B", str(ROOT / "tools" / "picture_parts_worker.py"), "--request", str(work / "cut-request.json"),
+             "--result", str(work / "cut-result.json")], env=vm_studio.parts_env(), timeout=CUT_TIMEOUT, check=False,
+            capture_output=True, text=True)
+    except subprocess.TimeoutExpired:
+        report["error"] = "the cutter timed out"
+    if (work / "cut-result.json").exists():
+        got, problems = khel_world.cut_from_result(json.loads((work / "cut-result.json").read_text(encoding="utf-8")))
+        report.update(cut=len(got["parts"]), problems=problems, plate=bool(got.get("plate")))
+    return report
+
+
+def build(work: Path, python: str, run=subprocess.run) -> dict:
+    """The world on the film's picture (in the cutting environment, where SAM gives the places' areas), then the page with
+    every voice (in BIE's own environment, where Kokoro speaks)."""
+    out = work / "KHEL.html"
+    common = ["--assets", str(work / "assets"), "--out", str(out), "--book", str(work / "book.txt")]
+    world = [python or sys.executable, "-B", str(ROOT / "tools" / "khel_build.py"), str(work / "khel.json"), *common,
+             "--plan", str(work / "world-plan.json"), "--film", str(work / "film"), "--world-only"]
+    if (work / "cut-result.json").exists():
+        world += ["--cut", str(work / "cut-result.json")]
+    import vm_studio
+    done = run(world, capture_output=True, text=True, timeout=BUILD_TIMEOUT, cwd=str(ROOT),
+               env=vm_studio.parts_env() if python else None)
+    if done.returncode != 0 or not (work / "KHEL.form.json").exists():
+        return {"ok": False, "error": ((done.stdout or "") + (done.stderr or "")).strip()[-600:]}
+    page = [sys.executable, "-B", str(ROOT / "tools" / "khel_build.py"), str(work / "KHEL.form.json"), *common,
+            "--voice", "--voice-dir", str(work / "voice")]
+    done = run(page, capture_output=True, text=True, timeout=BUILD_TIMEOUT, cwd=str(ROOT))
+    if done.returncode != 0 or not out.exists():
+        return {"ok": False, "error": ((done.stdout or "") + (done.stderr or "")).strip()[-600:]}
+    try:
+        report = json.loads((done.stdout or "").strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        report = {}
+    return {"ok": True, **report}
+
+
+def play(work: Path, python: str, run=subprocess.run) -> dict:
+    """The game played like a learner at phone size (wrong first, pictures of everything) and once at tablet size."""
+    got = {}
+    for (w, h), folder, extra in ((PLAY_SIZES[0], "play", ["--wrong", "--shots"]), (PLAY_SIZES[1], "play-tablet", [])):
+        shutil.rmtree(work / folder, ignore_errors=True)
+        try:
+            run([python or sys.executable, "-B", str(ROOT / "tools" / "khel_play.py"), str(work / "KHEL.html"), "--form",
+                 str(work / "KHEL.form.json"), "--out", str(work / folder), "--size", f"{w}x{h}", *extra],
+                capture_output=True, text=True, timeout=PLAY_TIMEOUT, cwd=str(ROOT))
+        except subprocess.TimeoutExpired:
+            got[folder] = {"ok": False, "stuck": ["the play-tester timed out"]}
+            continue
+        rep = work / folder / "report.json"
+        got[folder] = json.loads(rep.read_text(encoding="utf-8")) if rep.exists() else {"ok": False, "stuck": ["no report"]}
+    return {k: {x: v.get(x) for x in ("ok", "stuck", "missing", "errors", "seconds")} for k, v in got.items()}
+
+
+def publish(work: Path, out: Path) -> list:
+    from PIL import Image
+    done = []
+    for name in PUBLISH:
+        if (work / name).exists():
+            shutil.copy(work / name, out / name)
+            done.append(name)
+    for folder in ("play", "play-tablet"):
+        if not (work / folder).is_dir():
+            continue
+        (out / folder).mkdir(exist_ok=True)
+        for f in sorted((work / folder).iterdir()):
+            if f.suffix == ".png":
+                Image.open(f).convert("RGB").save(out / folder / (f.stem + ".jpg"), quality=80)
+            elif f.suffix == ".json":
+                shutil.copy(f, out / folder / f.name)
+        done.append(folder + "/")
+    return done
+
+
+def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None = None) -> dict:
+    import vm_claude
+    import vm_studio
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    summary = {"schema": "bie.studio-run/1", "section": "studio", "stage": "khel", "status": "failed", "maker": MAKER,
+               "model": f"{vm_claude.MODEL}, effort {vm_claude.EFFORT}", "cost": {"total_inr": 0.0}, "error": None,
+               "steps": [], "times": {}}
+    work = out / "work"
+    work.mkdir(exist_ok=True)
+    usage = {"input_tokens": 0, "output_tokens": 0}
+
+    def timed(name: str, t0: float):
+        summary["times"][name] = round((time.time() - t0) / 60, 2)
+
+    try:
+        if not args.from_run or not args.videos or not getattr(args, "film_from", ""):
+            raise SystemExit("studio khel: from_run (the script run), one heading in videos and film_from (its film run)")
+        chapter = vm_studio.read_json(args.chapter_map or args.from_run, "chapter_map.json")
+        script = vm_studio.read_json(args.from_run, "script.json")
+        parts = heading_parts(script, args.videos)
+        if not parts:
+            raise SystemExit(f"videos: the script has no heading {args.videos!r} (nor sub-headings of it)")
+        book_md, book_txt = book_of(parts, chapter)
+        (work / "lines.md").write_text(lines_of(parts), encoding="utf-8")
+        (work / "book.md").write_text(book_md, encoding="utf-8")
+        (work / "book.txt").write_text(book_txt, encoding="utf-8")
+        summary["film"] = film_files(args.film_from, work / "film")
+        heading = {"heading": args.videos, "title": parts[0].get("title") or "", "course": args.course or "",
+                   "sub_headings": [{"section": p.get("section"), "title": p.get("title")} for p in parts],
+                   "film": args.film_from, "film_worlds": summary["film"]["worlds"]}
+        (work / "heading.json").write_text(json.dumps(heading, ensure_ascii=False, indent=1), encoding="utf-8")
+        summary["heading"] = {"number": args.videos, "parts": len(parts), "lines": book_md.count("\n\n") + 1 if book_md else 0}
+        python = python if python is not None else (vm_studio.parts_python() or "")
+        if python:
+            import vm_claude_film
+            summary["tools"] = vm_claude_film.ensure_tools(python, run)
+        env = vm_claude.environment()
+        binary = binary or shutil.which("claude") or "claude"
+        session = ""
+        fill = dict(work=work, heading=args.videos, title=heading["title"], course=args.course or "the course",
+                    python=sys.executable, hold=" Claude's demo of 11.6 and the files that hold it are held back from you "
+                    "(a test): make the game from the heading.")
+
+        def step(name: str, task: str):
+            nonlocal session
+            cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session)
+            t0 = time.time()
+            try:
+                result = vm_claude.call_writer(cmd, env, run)
+            except vm_claude.Limit as stop:
+                raise SystemExit(f"the maker stopped at the plan's limit in step {name}: " + stop.text) from None
+            timed(f"claude: {name}", t0)
+            session = str(result.get("session_id") or session)
+            got = vm_claude.usage_of(result)
+            for k in usage:
+                usage[k] += got[k]
+            notional = result.get("total_cost_usd")
+            if isinstance(notional, (int, float)):
+                summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
+            summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
+                                     "turns": result.get("num_turns"), "usage": got})
+
+        step("plan", PLAN.format(**fill))
+        problems = check(work, run)
+        if problems:
+            step("fix", FIX.format(work=work, problems="\n".join(problems[:60])))
+            problems = check(work, run)
+        summary["check"] = {"after_plan": len(problems), "problems": problems[:40]}
+        if problems:
+            summary["status"] = "needs_fix"
+            raise SystemExit(f"the maker's files still have {len(problems)} problem(s) (check.txt)")
+        t0 = time.time()
+        summary["cut"] = cut(work, python, run)
+        timed("cut", t0)
+
+        def make(rounds: str) -> dict:
+            t1 = time.time()
+            built = build(work, python, run)
+            timed(f"build {rounds}", t1)
+            summary[f"build {rounds}"] = built
+            if not built.get("ok"):
+                return {"ok": False}
+            t1 = time.time()
+            played = play(work, python, run)
+            timed(f"play {rounds}", t1)
+            summary[f"play {rounds}"] = played
+            return {"ok": all(v.get("ok") for v in played.values())}
+
+        first = make("1")
+        world_notes = ""
+        if (work / "KHEL.world.json").exists():
+            found = json.loads((work / "KHEL.world.json").read_text(encoding="utf-8"))
+            notes = (found.get("cutter") or []) + (found.get("builder") or [])
+            world_notes = ("What BIE's world builder said: " + "; ".join(notes)) if notes else ""
+        if (work / "KHEL.html").exists():
+            step("review", REVIEW.format(work=work, world=world_notes))
+            problems = check(work, run)
+            if problems:
+                step("fix after review", FIX.format(work=work, problems="\n".join(problems[:60])))
+                problems = check(work, run)
+            summary["check"]["after_review"] = len(problems)
+            last = make("2") if not problems else {"ok": False}
+        else:
+            last = first
+        summary["status"] = "ok" if last.get("ok") and not problems else "needs_fix"
+    except SystemExit as exc:
+        summary["error"] = str(exc)
+        if summary["status"] != "needs_fix":
+            summary["status"] = "failed"
+    except Exception as exc:                             # the run's own fault: said, never hidden
+        summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+        summary["status"] = "failed"
+    finally:
+        summary["usage"] = usage
+        summary["published"] = publish(work, out)
+        summary["minutes"] = round((time.time() - started) / 60, 1)
+        (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    return summary

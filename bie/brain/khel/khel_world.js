@@ -247,6 +247,7 @@ window.KhelWorld = function (root, api, D, ART) {
       tween(ms, t => { const k = Math.sin(Math.PI * t); c.setAttribute('fill-opacity', .2 * k); c.setAttribute('stroke-opacity', .9 * k); }, ease.lin).then(() => c.remove());
     },
     labels(on) { st.labelsOn = on; L.kLabels.setAttribute('opacity', on ? 1 : 0); fitLabels(); },
+    chipRects() { if (!st.labelsOn || !L.kLabels) return []; return [...L.kLabels.querySelectorAll('[data-l]')].filter(g => g.style.display !== 'none').map(g => g.getBoundingClientRect()).filter(r => r.width > 0); },
     face(who, state) { setFace(who, state); },
     talk(who, on) { const f = st.faces[who]; if (!f) return; f.talk = on; if (on) setFace(who, 'talk'); else { f.state = ''; setFace(who, 'awake'); } },
     awake(who) { const f = st.faces[who]; return !!f && f.state !== 'sleep'; },

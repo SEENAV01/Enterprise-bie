@@ -5676,3 +5676,37 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   from the section's inputs, the VM job; the film player does not yet draw from the same face and molecule code (the
   game has its own copy of the molecule drawing; the film's own renderer moves into the shared kit in a later step,
   checked on the passed films).
+
+## 12 December 2026 (night): part 6, step 5, part 2: the game's world by code, the play-tester, the maker's skill and stage `khel` (PR `khel-world`)
+
+- **Taught (by building the demo's world again from the film's own map):** the film's named points are where its
+  arrows land, not where its things are (PS II's point is its top: the place must be the area's middle, 80 map units
+  lower); a view that zooms on its places alone loses the travelling pair standing above them (the pair could not be
+  dragged in round 1 once a name chip moved); a name chip above a speaker takes its bubble's space; a learner sees what
+  is still ticked, so a test that re-taps a ticked option fails where a child would not; a turning part made from one
+  photo streaks when its thin edge comes round, so it turns a short way and fades back.
+- **Changed in BIE (IMPLEMENTED):**
+  - `bie/brain/khel_world.py` (new): the world plan `bie.khel-world/1` and `build`: places from the film's map (or the
+    brain's point) at their thing's middle, sized by its area (the map's, else BIE's eyes); name chips beside them
+    covering no other place or chip, not above a speaker; faces on the speakers' upper part, sized by them; bead slots
+    spread inside each field's area(s), clear of places and the picture's edges; views round their places, their chips
+    and the pair's nearby spots, at most a phone's height (a taller group is named, to be split); the parts from the
+    studio's cutter (`cut_request`, `cut_from_result`), a stand-in cut along the area or a disc where it missed, spin
+    frames for a turning part (`spin_strip`); `place_form` turns the maker's percent points into map units and seats a
+    pad `at` a place; `plan_problems` names a wrong film name, a missing point, a view member, a pair start.
+  - `tools/khel_play.py` (new): the play-tester; the right and wrong answers read from the form, real mouse drags and
+    taps, each question wrong once first (the player's own wrong keys), pictures of every question, `report.json`.
+  - `tools/khel_check.py`, `tools/khel_build.py`: the world plan and the film's folder (`--plan`, `--film`, `--cut`,
+    `--world-only`); `bie/brain/khel.py`: a pad needs a place; the player: bubbles keep lightly off name chips.
+  - `.claude/skills/bie-khel-maker/` (new): the maker's skill and the form's reference (examples from another chapter).
+  - `tools/vm_claude_khel.py` (new, not switched on): stage `khel` (plan, BIE's check and one round of fixing, cut,
+    world where SAM runs, voices where Kokoro runs, page, play at phone and tablet size, review, build and play again,
+    publish); Claude's demo and its tests held back from the maker.
+  - Tests: `tests/test_khel_world.py` (16), `tests/test_vm_claude_khel.py` (4), Task 044 lane; they pass without OpenCV.
+- **Measured:** on k18's map of Figure 11.7 with no SAM (the CI case), all 10 places of the demo within 30 map units
+  of the hand's; 0 chip overlaps; 0 form problems with the demo's lines on the code-built world; played whole in
+  Chromium at 844×390 (rounds 1 to 3 and the challenge, every question wrong once first): every question answered on
+  the hint step, 0 stuck, 0 console errors; the same with the stand-in cuts (no cutter here).
+- **Not yet:** stage `khel` is not in the runner's stages: a new VM Claude stage and its one read-only command
+  (`tools/khel_check.py`) wait for Navin's security yes; SAM's cuts and areas on the VM not yet seen in a game; the
+  maker's own game not yet made (11.6, then 11.7).

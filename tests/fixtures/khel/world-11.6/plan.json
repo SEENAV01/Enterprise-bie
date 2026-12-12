@@ -1,0 +1,194 @@
+{
+ "schema": "bie.khel-world/1",
+ "film_world": "Thylakoid (Figure 11.7)",
+ "light": true,
+ "places": [
+  {
+   "id": "ps2",
+   "name": "PS II",
+   "film": "PS II",
+   "aliases": [
+    "PSII",
+    "photosystem II"
+   ]
+  },
+  {
+   "id": "pq",
+   "name": "PQ",
+   "film": "PQ"
+  },
+  {
+   "id": "b6f",
+   "name": "Cytochrome b6f",
+   "film": "Cytochrome b6f",
+   "aliases": [
+    "b6f"
+   ]
+  },
+  {
+   "id": "pc",
+   "name": "PC",
+   "film": "PC"
+  },
+  {
+   "id": "ps1",
+   "name": "PS I",
+   "film": "PS I",
+   "aliases": [
+    "photosystem PS I"
+   ]
+  },
+  {
+   "id": "fd",
+   "name": "Fd",
+   "film": "Fd"
+  },
+  {
+   "id": "fnr",
+   "name": "NADP reductase",
+   "film": "FNR"
+  },
+  {
+   "id": "atp-head",
+   "name": "CF1",
+   "at": [
+    73.2,
+    89.4
+   ],
+   "aliases": [
+    "ATP synthase"
+   ]
+  },
+  {
+   "id": "atp-base",
+   "name": "CF0",
+   "at": [
+    71.4,
+    71.1
+   ]
+  },
+  {
+   "id": "crack",
+   "name": "crack",
+   "at": [
+    50,
+    72
+   ],
+   "hidden": true
+  }
+ ],
+ "regions": [
+  {
+   "id": "lumen",
+   "name": "Lumen",
+   "film": "Lumen",
+   "at": [
+    [
+     62.5,
+     62
+    ]
+   ]
+  },
+  {
+   "id": "stroma",
+   "name": "Stroma",
+   "at": [
+    [
+     44,
+     18
+    ],
+    [
+     66,
+     88
+    ],
+    [
+     31,
+     89
+    ]
+   ],
+   "film": "Stroma"
+  }
+ ],
+ "faces": {
+  "ps2": "ps2",
+  "b6f": "b6f",
+  "ps1": "ps1",
+  "nadpr": "fnr",
+  "atp": "atp-head",
+  "wall": [
+   33.75,
+   71.8
+  ]
+ },
+ "cams": {
+  "left": [
+   "ps2",
+   "pq",
+   "b6f"
+  ],
+  "mid": [
+   "pq",
+   "b6f",
+   "pc",
+   "ps1"
+  ],
+  "right": [
+   "ps1",
+   "fd",
+   "fnr"
+  ],
+  "leak": [
+   "crack",
+   "b6f",
+   "pc"
+  ],
+  "atp": [
+   "atp-head",
+   "atp-base"
+  ]
+ },
+ "pair": {
+  "id": "ilu",
+  "mark": "2e⁻",
+  "start": "ps2",
+  "spots": {
+   "ps2": "ps2",
+   "ps2up": [
+    21,
+    20
+   ],
+   "pq": "pq",
+   "b6f": "b6f",
+   "ps1": "ps1",
+   "ps1up": [
+    53.6,
+    20
+   ],
+   "fnr": "fnr"
+  }
+ },
+ "parts": [
+  {
+   "id": "pq",
+   "kind": "carrier",
+   "at": [
+    28.5,
+    43
+   ],
+   "who": "pq",
+   "face": [
+    -1.6,
+    -0.9
+   ]
+  },
+  {
+   "id": "atp-head",
+   "kind": "turn",
+   "at": [
+    73.2,
+    89.4
+   ]
+  }
+ ],
+ "made_by": "Claude, as the brain's world plan would be (12 December 2026), for the builder's test; not BIE output"
+}

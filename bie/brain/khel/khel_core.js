@@ -265,6 +265,8 @@ window.Khel = (() => {
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
       for (const e of fx.querySelectorAll('.hintf, .basket')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
+      for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
     }
     placeBubble() {
@@ -286,7 +288,7 @@ window.Khel = (() => {
       const score = c => {
         let x = Math.max(l, Math.min(r - bw, c.x)), y = Math.max(top, Math.min(bot - bh, c.y));
         const moved = Math.abs(x - c.x) + Math.abs(y - c.y);
-        let o = 0; for (const a of avoid) o += Math.max(0, Math.min(x + bw, a[2]) - Math.max(x, a[0])) * Math.max(0, Math.min(y + bh, a[3]) - Math.max(y, a[1]));
+        let o = 0; for (const a of avoid) o += (a[4] ?? 1) * Math.max(0, Math.min(x + bw, a[2]) - Math.max(x, a[0])) * Math.max(0, Math.min(y + bh, a[3]) - Math.max(y, a[1]));
         return {x, y, cls: c.cls, bad: o + (c.cls === '' || c.cls === 'below' ? moved * 40 : 0) + (c.cls === 'dock' ? 400 : 0) + (c.cls === 'side' ? 150 : 0)};
       };
       const scored = cands.map(score);
