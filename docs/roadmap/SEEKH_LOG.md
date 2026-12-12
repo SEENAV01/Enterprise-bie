@@ -5556,3 +5556,24 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   top and the wall's face that first sat on the ban were both fixed before he saw them).
 - **Not yet:** Navin's verdict on the faces, the lines and the voices (his to give); faces for things other than the
   electron and the proton; a feeling for the pump and the gate.
+- **Navin on the video (12 December 2026, 08:15):** "activation dikhana jagana thoda sa aur effect ho sakta hai"; with "I
+  will not let you go" he asked for the old red round ban, then (08:17): "tel jaisi parat mein yeh red icon already tha
+  my mistake" (it stands beside the wall's face; nothing changed for it).
+- **Claude's own check of the waking:** on k18's L18 the electron leapt 0.4 s into its trip, while the light that wakes it
+  reached it only later: the waking came before its cause.
+- **Changed in BIE (same PR):**
+  - `bie/brain/studio_film.py` (`woken`, after `word_times` and `held`): a thing that wakes (jag) wakes when what wakes
+    it gets there: the line's other move that ends where it starts, at the end of its trip (a held move at the end of
+    every trip); the thing comes a moment early so it is seen asleep (up to 1.1 s, never across an earlier hit), its
+    ``wake`` is the share of its trip it sleeps, and the trip leaves 2.2 s for what follows (on k18's L18: the electron
+    comes at 2.0 s, the light hits it at 3.1 s, wake 0.285);
+  - `bie/brain/studio_player.html`: the jag manner is asleep and breathing until ``wake``, then a flash where the light
+    strikes, a jolt, a trembling crouch, a leap with a double burst and a ring of sparks, and a glowing flight that leaves
+    sparks behind it (behind the thing, not over its face); new effects `flash`, `sparks`, `spark`; the face is startled
+    when hit (white eyes wide, brows high, an o mouth, a "!" over the head), overjoyed as it flies (happy eyes, a wide
+    open smile), glad where it stays;
+  - `tests/test_bhaav.py`: the waking's timing (held light, nothing in reach, a light gone before the electron came,
+    another manner) and, in the browser, asleep, then startled, then overjoyed, in that order.
+- **Measured (waking):** film, look, passed-output and reader suites 1,017 passed, 2 xfailed; k18 30 of 30 and 42 of 42,
+  b2 2 of 2 and 20 of 20 (the form does not change: the timing is the page's); look on k18's page 6 → 6 problems, the same six as the step-3 page; frames
+  checked in the browser at 15 moments of L18, and the two lines recorded again with narration and voices for Navin.

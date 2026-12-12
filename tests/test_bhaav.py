@@ -120,6 +120,36 @@ class TheVoices(unittest.TestCase):
         self.assertEqual(said, [])
 
 
+class TheWaking(unittest.TestCase):
+    """Navin, 12 December 2026, on step 3's video: "activation dikhana jagana thoda sa aur effect ho sakta hai". The
+    electron wakes when the light that wakes it gets there (on k18's L18 it had leapt the moment it came, before the light
+    reached it), and then a flash, a jolt, a crouch, a leap with bursts and sparks and a glowing flight."""
+
+    LIGHT = {"what": "light", "points": [[22.5, 2.0], [16.5, 40.0]], "ms": 1400, "at": 0.3, "hold": True, "how": "gir"}
+    E = {"what": "e-", "points": [[16.5, 43.0], [17.0, 20.0]], "ms": 3854, "at": 2.5, "how": "jag", "stay": True}
+
+    def test_it_wakes_when_the_light_gets_there(self):
+        light, e = studio_film.woken([dict(self.LIGHT), dict(self.E)])
+        hit = e["at"] + e["wake"] * e["ms"] / 1000
+        self.assertAlmostEqual(hit, 3.1, places=2)                # the held light's arrival after it is seen asleep
+        self.assertEqual(e["at"], 2.0)                            # it comes a moment early, to be seen asleep
+        self.assertGreaterEqual(e["ms"] / 1000 - (hit - e["at"]), studio_film.WAKE_AFTER - 1e-6)
+        self.assertEqual(light, self.LIGHT)
+
+    def test_nothing_reaches_it_and_it_keeps_the_short_sleep(self):
+        far = dict(self.LIGHT, points=[[80.0, 2.0], [80.0, 40.0]])
+        self.assertNotIn("wake", studio_film.woken([far, dict(self.E)])[1])
+        gone = dict(self.LIGHT, hold=False)                       # the light came and went before the electron did
+        self.assertNotIn("wake", studio_film.woken([gone, dict(self.E)])[1])
+        quiet = dict(self.E, how="raasta")
+        self.assertNotIn("wake", studio_film.woken([dict(self.LIGHT), quiet])[1])
+
+    def test_the_page_times_it(self):
+        self.assertIn('"moves": woken(held(', (ROOT / "bie" / "brain" / "studio_film.py").read_text(encoding="utf-8"))
+        for piece in ("fx('flash'", "fx('sparks'", "fx('spark'", "'startle'", "'joy'", "ac.wake"):
+            self.assertIn(piece, PLAYER)
+
+
 class InTheBrowser(unittest.TestCase):
     def test_the_electron_wakes_with_a_face_and_the_wall_frowns_where_it_was_hit(self):
         try:
@@ -128,8 +158,8 @@ class InTheBrowser(unittest.TestCase):
             self.skipTest("playwright is not installed")
         sentences = [
             {"text": "jag", "en": "jag", "dur": 5, "zoom": {"x": 50, "y": 50, "scale": 1}, "pins": [],
-             "moves": [{"what": "e-", "points": [[30, 70], [40, 40]], "count": 1, "ms": 2600, "colour": "blue", "label": "",
-                        "how": "jag", "size": 2.0, "stay": True}],
+             "moves": [{"what": "e-", "points": [[30, 70], [40, 40]], "count": 1, "ms": 3000, "colour": "blue", "label": "",
+                        "how": "jag", "size": 2.0, "stay": True, "wake": 0.3}],
              "bhaav": [{"who": "thing", "what": "e-", "how": "jag", "face": "wake", "at": [40, 40], "line": "Subah ho gayi, mamu!"}]},
             {"text": "rok", "en": "rok", "dur": 5, "zoom": {"x": 50, "y": 50, "scale": 1}, "pins": [],
              "moves": [{"what": "H+", "points": [[20, 50], [48, 50], [22, 54]], "count": 1, "ms": 2600, "colour": "gold",
@@ -150,12 +180,14 @@ class InTheBrowser(unittest.TestCase):
                     tab.wait_for_function("!!window.BIEFilm", timeout=60000)
                     looks = []
                     tab.evaluate("() => { try { stop(); } catch (e) {} show(0, 0); }")
-                    for _ in range(14):
-                        tab.wait_for_timeout(250)
+                    for _ in range(24):
+                        tab.wait_for_timeout(150)
                         looks.append(tab.evaluate("""() => { const f = document.querySelector('#stage g.face:not(.wallface)');
-                            const z = f ? [...f.querySelectorAll('text')].filter(t => +t.getAttribute('opacity') > .2).length : -1;
-                            const pupil = f ? +f.querySelector('ellipse').getAttribute('opacity') : -1;
-                            return {shown: f ? +f.getAttribute('opacity') : 0, z, pupil}; }"""))
+                            if (!f) return {shown: 0};
+                            const z = [...f.querySelectorAll('text:not(.bang)')].filter(t => +t.getAttribute('opacity') > .2).length;
+                            const o = s => +f.querySelector(s).getAttribute('opacity');
+                            return {shown: +f.getAttribute('opacity'), z, pupil: o('.pupil'), white: o('.eyewhite'), bang: o('.bang'),
+                                    open: f.querySelector('.mouth').getAttribute('fill') !== 'none'}; }"""))
                     tab.evaluate("() => { try { stop(); } catch (e) {} show(0, 1); }")
                     tab.wait_for_timeout(300)
                     early = tab.evaluate("() => { const w = document.querySelector('#stage g.wallfeel'); return w ? +w.getAttribute('opacity') : -1; }")
@@ -165,8 +197,14 @@ class InTheBrowser(unittest.TestCase):
             except Exception as exc:
                 self.skipTest(f"no browser: {type(exc).__name__}")
         self.assertEqual(errors, [])
-        self.assertTrue(any(l["z"] > 0 and l["pupil"] == 0 for l in looks), looks)          # asleep: eyes shut, z z
-        self.assertTrue(any(l["shown"] == 1 and l["pupil"] == 1 for l in looks), looks)     # then awake
+        def first(test):
+            return next((i for i, l in enumerate(looks) if l["shown"] == 1 and test(l)), 99)
+        asleep = first(lambda l: l["z"] > 0 and l["pupil"] == 0)                             # eyes shut, z z
+        startled = first(lambda l: l["bang"] == 1 and l["white"] == 1 and l["pupil"] == 1)   # hit: eyes wide, "!"
+        joyful = first(lambda l: l["open"] and l["bang"] == 0)                               # flying: a wide open smile
+        self.assertLess(asleep, startled, looks)
+        self.assertLess(startled, joyful, looks)
+        self.assertLess(joyful, 99, looks)
         self.assertEqual(early, 0)                                                          # the wall frowns when hit
         self.assertGreater(late, .9)
 
