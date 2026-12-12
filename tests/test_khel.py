@@ -1,0 +1,192 @@
+"""Part 6, step 5: the section's revision game (bie.khel/1), its checks and its page (Navin, 12 December 2026)."""
+import copy
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from bie.brain import khel  # noqa: E402
+
+DEMO = ROOT / "tests" / "fixtures" / "khel" / "demo-11.6"
+
+# a few of the book's lines as pdftotext prints them: a figure's labels in the middle of a sentence, a word broken at
+# the line's end, the book's own misprint ("accepter")
+BOOK = """The electrons are not used up                            e- acceptor         NADPH
+                                                         -
+                                                 Light e acceptor
+as they pass through the electron transport                        ADP+iP    ATP              NADP +
+chain, but are passed on to the pigments of
+photosystem PS I. Simultaneously, electrons                         Electron
+in the reaction centre of PS I are also excited                    transport
+when they receive red light of wavelength 700
+nm and are transferred to another accepter
+molecule that has a greater redox potential.
+The splitting of water is associated with the PS II; water is split into 2H+, [O] and electrons.
+The break down of the gradient provides enough energy to cause a conformational change in the CF1 particle of the
+ATP synthase, which makes the enzyme catalyse the synthesis of several molecules of energy-
+packed ATP."""
+
+
+def demo():
+    return json.loads((DEMO / "khel.json").read_text(encoding="utf-8"))
+
+
+class BookLines(unittest.TestCase):
+    def test_the_books_words_through_labels_breaks_and_misprints(self):
+        self.assertTrue(khel.in_book("The electrons are not used up as they pass through the electron transport chain, "
+                                     "but are passed on to the pigments of photosystem PS I.", BOOK))
+        self.assertTrue(khel.in_book("… electrons in the reaction centre of PS I are also excited when they receive red light "
+                                     "of wavelength 700 nm and are transferred to another acceptor molecule", BOOK))
+        self.assertTrue(khel.in_book("… a conformational change in the CF1 particle of the ATP synthase, which makes the "
+                                     "enzyme catalyse the synthesis of several molecules of energy-packed ATP.", BOOK))
+        # an elision mark leaves words out; the parts must still come in the book's order
+        self.assertTrue(khel.in_book("The splitting of water … into 2H⁺, [O] and electrons.", BOOK))
+        self.assertFalse(khel.in_book("into 2H⁺, [O] and electrons … The splitting of water", BOOK))
+
+    def test_one_changed_word_is_not_the_book(self):
+        self.assertFalse(khel.in_book("The splitting of water is associated with the PS I", BOOK))
+        self.assertFalse(khel.in_book("electrons in the reaction centre of PS I are also excited when they receive red light "
+                                      "of wavelength 680 nm", BOOK))
+        self.assertFalse(khel.in_book("", BOOK))
+
+
+class TheDemoForm(unittest.TestCase):
+    def test_claudes_demo_has_no_problems(self):
+        self.assertEqual(khel.problems(demo()), [])
+
+    def test_it_is_labelled_as_a_demo(self):
+        f = demo()
+        self.assertIn("not BIE output", f["made_by"])
+        self.assertIn("not BIE output", f["title_card"]["kicker"])
+
+    def test_every_book_line_carries_the_book_and_every_question_a_hint(self):
+        f = demo()
+        books = [k for k, L in f["lines"].items() if L.get("book")]
+        self.assertGreaterEqual(len(books), 16)
+        for b in f["beats"]:
+            if b.get("ask") and b["ask"] != "predict":
+                self.assertTrue(b.get("hint"), b.get("key"))
+
+
+class Problems(unittest.TestCase):
+    def test_a_book_line_that_is_not_the_books_words(self):
+        f = demo()
+        f["lines"]["b_split"]["en"] = "The splitting of water is associated with the PS I."
+        self.assertTrue(any("b_split" in p and "not the book" in p for p in khel.problems(f, BOOK)))
+
+    def test_a_wrong_thing_needs_its_own_reason(self):
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("key") == "refill")
+        del beat["wrong"]["co2"]
+        self.assertTrue(any("'co2' needs its own reason" in p for p in khel.problems(f)))
+
+    def test_a_wrong_option_needs_its_own_reason(self):
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("key") == "why1")
+        del beat["options"][1]["x"]
+        self.assertTrue(any("needs its own reason (x)" in p for p in khel.problems(f)))
+
+    def test_the_child_decides_before_the_world_moves(self):
+        f = demo()
+        i = next(i for i, b in enumerate(f["beats"]) if b.get("key") == "pq")
+        del f["beats"][i]   # the hop to PQ now comes with no question since the split
+        self.assertTrue(any("no question since the last move" in p for p in khel.problems(f)))
+
+    def test_an_auto_move_says_why(self):
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("auto"))
+        beat["why_auto"] = ""
+        self.assertTrue(any("auto move needs why_auto" in p for p in khel.problems(f)))
+
+    def test_beads_are_never_made_from_nothing(self):
+        f = demo()
+        f["counts"]["stroma"] = 1   # the PQ trip takes two
+        self.assertTrue(any("takes 2 from stroma" in p for p in khel.problems(f)))
+
+    def test_every_speaker_has_a_face(self):
+        f = demo()
+        del f["world"]["faces"]["b6f"]
+        self.assertTrue(any("'b6f' has no face" in p for p in khel.problems(f)))
+
+    def test_unknown_names(self):
+        f = demo()
+        f["beats"].insert(1, {"do": [{"spin": {"part": "x"}}]})
+        f["beats"][0]["right"] = [["sun", "ps9"]]
+        P = khel.problems(f)
+        self.assertTrue(any("unknown act 'spin'" in p for p in P))
+        self.assertTrue(any("'ps9' is not a place" in p for p in P))
+        f = demo()
+        f["beats"][0]["hint"] = "nope"
+        self.assertTrue(any("line 'nope' does not exist" in p for p in khel.problems(f)))
+
+    def test_caution_words_stay_off_the_screen(self):
+        f = demo()
+        f["lines"]["intro"]["en"] += " (illustrative)"
+        self.assertTrue(any("caution word" in p for p in khel.problems(f)))
+
+    def test_a_why_question_and_a_changed_world_are_required(self):
+        f = demo()
+        for b in f["beats"]:
+            b.pop("why", None)
+        for r in f["rounds"]:
+            r.pop("mirror", None)
+        P = khel.problems(f)
+        self.assertIn("no why question: ask why at the main causal turns (why: true on a choose question)", P)
+        self.assertTrue(any("mirror: true" in p for p in P))
+
+    def test_a_challenge_blank_is_the_books_sentence(self):
+        f = demo()
+        f["challenge"] = [{"key": "b1", "t": "blank", "label": "x", "p": "The splitting of water is associated with the ____",
+                           "o": ["PS I", "PS II"], "a": 0}]
+        self.assertTrue(any("not the book's" in p for p in khel.problems(f, BOOK)))
+        f["challenge"][0]["a"] = 1
+        self.assertFalse(any("challenge" in p for p in khel.problems(f, BOOK)))
+
+    def test_a_goal_is_made_by_an_act(self):
+        f = demo()
+        f["goals"].append({"label": "Glucose"})
+        self.assertTrue(any("'Glucose' is never made" in p for p in khel.problems(f)))
+
+
+class Page(unittest.TestCase):
+    def test_the_page_holds_player_form_and_pictures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "GAME.html"
+            report = khel.build(demo(), out, assets=DEMO)
+            page = out.read_text(encoding="utf-8")
+        self.assertNotIn("/*__", page)
+        self.assertIn("Khel.start(KHEL_FORM)", page)
+        self.assertIn("data:image/webp;base64,", page)
+        self.assertEqual(report["voiced"], 0)
+        form = json.loads(re.search(r"const KHEL_FORM = (\{.*?\});\nKhel\.start", page, re.S).group(1))
+        self.assertNotIn("dev", form["lines"]["intro"])            # the Devanagari is for the voice only
+        self.assertGreater(form["lines"]["intro"]["d"], 1)          # an unvoiced line still has a length
+        self.assertIn("H+", form["kit"]["molecules"])               # beads are the film kit's proton
+        self.assertIn(["PS II", "ps2"], form["terms"])
+
+    def test_the_players_scripts_parse(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node is not installed")
+        for name in ("khel_art.js", "khel_world.js", "khel_core.js"):
+            src = (ROOT / "bie" / "brain" / "khel" / name).read_text(encoding="utf-8")
+            r = subprocess.run([node, "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=src,
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, name + r.stderr)
+
+    def test_the_world_knows_every_act_the_checks_allow(self):
+        src = (ROOT / "bie" / "brain" / "khel" / "khel_world.js").read_text(encoding="utf-8")
+        for act in khel.ACTS:
+            if act != "cam":
+                self.assertRegex(src, rf"\n    async {act}\(", act)
+
+
+if __name__ == "__main__":
+    unittest.main()

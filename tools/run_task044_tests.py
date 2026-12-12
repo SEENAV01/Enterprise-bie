@@ -39,7 +39,8 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_screen_words.py",     # words a phone can read, in their thing's colour (part 6)
        "tests/test_kriya_kosh.py",       # a line's verb says how its thing moves (part 6, step 2)
        "tests/test_bhaav.py",            # feelings at a few turns, said in a thing's own voice (part 6, step 3)
-       "tests/test_jagah.py")            # one placement engine: true places, nothing hidden, no heap (part 6, step 4)
+       "tests/test_jagah.py",            # one placement engine: true places, nothing hidden, no heap (part 6, step 4)
+       "tests/test_khel.py")             # the section's game on the film's picture, its checks and page (part 6, step 5)
 
 
 def main(argv=None):
