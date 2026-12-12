@@ -2005,7 +2005,9 @@ class TheBTwoVerdict(unittest.TestCase):
         self.assertTrue(hs)
         self.assertFalse(any(m.get("stay") for m in hs))                     # none stays: they leave
         ends = {tuple(m["points"][-1]) for m in hs}
-        self.assertTrue(ends <= {tuple(self.thy["at"]["PQ"]), tuple(self.thy["at"]["FNR"])}, ends)   # where L11 sent them
+        # where L11 sent them, side by side there, not one on the other (part 6, step 4: jagah.GAP)
+        sent = [tuple(self.thy["at"]["PQ"]), tuple(self.thy["at"]["FNR"])]
+        self.assertTrue(all(min(math.dist(e, q) for q in sent) <= 5.0 for e in ends), ends)
         self.assertTrue(any(x["kind"] == "text" and x.get("text") == "H⁺ ↓" for x in s["sketch"]))
 
     def test_the_bands_arrow_keeps_off_the_bands_title(self):

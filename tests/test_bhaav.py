@@ -145,7 +145,8 @@ class TheWaking(unittest.TestCase):
         self.assertNotIn("wake", studio_film.woken([dict(self.LIGHT), quiet])[1])
 
     def test_the_page_times_it(self):
-        self.assertIn('"moves": woken(held(', (ROOT / "bie" / "brain" / "studio_film.py").read_text(encoding="utf-8"))
+        page = (ROOT / "bie" / "brain" / "studio_film.py").read_text(encoding="utf-8")
+        self.assertIn("woken(in_time(held(", page.replace("\n", "").replace(" ", ""))
         for piece in ("fx('flash'", "fx('sparks'", "fx('spark'", "'startle'", "'joy'", "ac.wake"):
             self.assertIn(piece, PLAYER)
 
