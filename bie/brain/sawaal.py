@@ -239,7 +239,9 @@ def film_did(sentence: dict, background=()) -> dict:
     big = [w for w in words if w.get("do") in ("show", "split", "fly", "join")]
     if big:                                 # a new term, its meaning, or a claim said big ("APNE AAP NAHI")
         kaam.update({"naya shabd", "matlab", "daava"})
-    if sentence.get("voices") or any(s.get("kind") == "bubble" for s in sketches):
+    # a story's people speak; a thing's feeling at a turn (part 6, step 3: its bubble "bhaav..", its own voice) is not a story
+    people = [v for v in sentence.get("voices") or [] if v.get("who") not in ("electron", "proton", "wall")]
+    if people or any(s.get("kind") == "bubble" and not str(s.get("id") or "").startswith("bhaav") for s in sketches):
         kaam.add("kahani")
     if any(u.get("how") == "shatter" for u in gone) or \
             any(s.get("kind") == "cloud" and s.get("style") == "thought" for s in sketches):

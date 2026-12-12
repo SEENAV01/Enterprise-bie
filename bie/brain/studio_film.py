@@ -100,7 +100,8 @@ SKETCH_KINDS = ("line", "steps", "arrow", "measure", "cloud", "blob", "dot", "te
                 "burst",
                 "icon", "ring", "formula",   # the film cupboard's part 1 (bie/brain/film_almaari.py, 3 December 2026)
                 "area")      # a named place lit as a whole, its outline from BIE's eyes (aankh 2, job k7, 9 December 2026)
-VOICE_WHO = ("man", "man2", "woman", "woman2")   # the side voices of people in a story: Kokoro's Hindi voices
+CHARACTERS = ("electron", "proton", "wall")       # a thing's own voice for its feeling (part 6, step 3)
+VOICE_WHO = ("man", "man2", "woman", "woman2") + CHARACTERS   # people's side voices: Kokoro's Hindi voices
 SKETCH_STYLES = ("thought", "ink", "red", "gold", "chalk", "road")   # road: a journey's route, drawn faintly
 UNSKETCH = ("shatter", "fade")
 SOUNDS = ("water", "applause", "murmur", "match", "glass", "whoosh", "pop", "tick", "chime", "hum", "page", "pump")
@@ -2742,6 +2743,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "moves": held(said["moves"], clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "grows": sentence.get("grows") or [],
                               "fuses": sentence.get("fuses") or [],
+                              "bhaav": sentence.get("bhaav") or [],      # a thing's feeling at a turn (part 6, step 3)
                               "reacts": timed(sentence.get("reacts") or [], text, clip.get("dur") or max(2.5, 0.075 * len(text))),
                               "cycles": sentence.get("cycles") or [],
                               "step": _int(sentence.get("step")), "count": sentence.get("count") or {},
@@ -3365,8 +3367,9 @@ def finish_for_player(data: dict) -> dict:
             for v in t["voices"]:
                 v["at"] = round(at, 2)
                 for item in t.get("sketch") or []:
-                    if item.get("kind") == "bubble" and str(item.get("text") or "").strip() == str(v.get("text") or "").strip():
-                        item["at"] = v["at"]
+                    if item.get("kind") == "bubble" and (str(item.get("text") or "").strip() == str(v.get("text") or "").strip()
+                                                         or str(item.get("id") or "").startswith("bhaav") and v.get("who") in CHARACTERS):
+                        item["at"] = v["at"]                # a thing's feeling: its bubble in Roman, its voice maybe in Hindi
                 at += float(v.get("dur") or 1.0) + 0.2
             t["after"] = round(max(float(t.get("after") or 0), at - float(t.get("dur") or 0) + 0.35), 2)
             for q in t.get("sounds") or []:             # the crowd's murmur or applause comes with its words

@@ -39,7 +39,14 @@
     "chemistry": 15,
     "other": 14
    },
-   "books_all": 235
+   "books_all": 235,
+   "bhaav": {
+    "rank": 1,
+    "who": "wall",
+    "face": "firm",
+    "line": "I will not let you go!",
+    "lang": "en"
+   }
   },
   {
    "naam": "atakna",
@@ -58,7 +65,14 @@
     "biology": 10,
     "other": 2
    },
-   "books_all": 19
+   "books_all": 19,
+   "bhaav": {
+    "rank": 3,
+    "who": "thing",
+    "face": "strain",
+    "line": "I'm stuck!",
+    "lang": "en"
+   }
   },
   {
    "naam": "jagna-uchhalna",
@@ -81,7 +95,15 @@
     "biology": 45,
     "geography": 3
    },
-   "books_all": 56
+   "books_all": 56,
+   "bhaav": {
+    "rank": 2,
+    "who": "thing",
+    "face": "wake",
+    "line": "Subah ho gayi, mamu!",
+    "bolna": "सुबह हो गई, मामू!",
+    "lang": "hi"
+   }
   },
   {
    "naam": "paar-karna",
@@ -105,7 +127,14 @@
     "chemistry": 12,
     "other": 11
    },
-   "books_all": 124
+   "books_all": 124,
+   "bhaav": {
+    "rank": 4,
+    "who": "thing",
+    "face": "glad",
+    "line": "Made it!",
+    "lang": "en"
+   }
   },
   {
    "naam": "pump-karna",
@@ -174,7 +203,14 @@
     "physics": 41,
     "other": 15
    },
-   "books_all": 322
+   "books_all": 322,
+   "bhaav": {
+    "rank": 6,
+    "who": "thing",
+    "face": "glad",
+    "line": "I'm free!",
+    "lang": "en"
+   }
   },
   {
    "naam": "kheenchna",
@@ -243,7 +279,14 @@
     "geography": 11,
     "other": 5
    },
-   "books_all": 78
+   "books_all": 78,
+   "bhaav": {
+    "rank": 5,
+    "who": "thing",
+    "face": "ouch",
+    "line": "Ouch!",
+    "lang": "en"
+   }
   },
   {
    "naam": "failna",
@@ -848,5 +891,6 @@
    }
   },
   "the_rest": "verbs that explain rather than happen: have, give, call, use, show, take, know, find, contain, consider, represent, see, depend, write, define, calculate, describe, explain, mean, say, study ..."
- }
+ },
+ "bhaav": "Part 6, step 3 (Navin, 12 December 2026: \"yeh sabji mein masale ki tarah use hoga\"; \"main thing is teaching the science fact\"): a family's `bhaav` is the feeling at its turn, who has it (the moving thing, or the wall that turns it back), its face and a short line it says (Navin's own: \"I will not let you go!\" for the oily layer, \"Subah ho gayi, mamu!\" for the electron that wakes), spoken in its own voice after the teacher's line. A film takes a feeling only at its strongest turns (`rank`), never two within four lines and never on a question or an exam line, and the thing's science move goes on as before."
 }
