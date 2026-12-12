@@ -81,9 +81,15 @@ it prints 0 problem(s), and write {work}/review.md: each fault, the picture it w
 with one line: how many faults you fixed."""
 
 
+def heading_number(videos: str) -> str:
+    """A heading as the job names it (a film id, "h11-6") or as the book does ("11.6")."""
+    v = str(videos or "").strip()
+    return v[1:].replace("-", ".") if v.startswith("h") else v
+
+
 def heading_parts(script: dict, heading: str) -> list:
     """The script's parts of a heading and of its sub-headings, in the script's order."""
-    want = str(heading).strip()
+    want = heading_number(heading)
     return [p for p in script.get("parts") or [] if str(p.get("section") or "") == want
             or str(p.get("section") or "").startswith(want + ".")]
 
@@ -298,11 +304,11 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
         (work / "book.md").write_text(book_md, encoding="utf-8")
         (work / "book.txt").write_text(book_txt, encoding="utf-8")
         summary["film"] = film_files(args.film_from, work / "film")
-        heading = {"heading": args.videos, "title": parts[0].get("title") or "", "course": args.course or "",
+        heading = {"heading": heading_number(args.videos), "title": parts[0].get("title") or "", "course": args.course or "",
                    "sub_headings": [{"section": p.get("section"), "title": p.get("title")} for p in parts],
                    "film": args.film_from, "film_worlds": summary["film"]["worlds"]}
         (work / "heading.json").write_text(json.dumps(heading, ensure_ascii=False, indent=1), encoding="utf-8")
-        summary["heading"] = {"number": args.videos, "parts": len(parts), "lines": book_md.count("\n\n") + 1 if book_md else 0}
+        summary["heading"] = {"number": heading_number(args.videos), "parts": len(parts), "lines": book_md.count("\n\n") + 1 if book_md else 0}
         python = python if python is not None else (vm_studio.parts_python() or "")
         if python:
             import vm_claude_film
@@ -310,7 +316,7 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         session = ""
-        fill = dict(work=work, heading=args.videos, title=heading["title"], course=args.course or "the course",
+        fill = dict(work=work, heading=heading_number(args.videos), title=heading["title"], course=args.course or "the course",
                     python=sys.executable, hold=" Claude's demo of 11.6 and the files that hold it are held back from you "
                     "(a test): make the game from the heading.")
 
