@@ -1194,6 +1194,46 @@ class Writer:
             if not m or m["how"] == "raasta" and (mv.get("loop") or int(mv.get("count") or 1) > 1):
                 continue
             mv["how"] = m["how"]
+            if m["how"] in ("rok", "atak", "takra"):
+                self.to_the_wall(mv, s)
+
+    def to_the_wall(self, mv: dict, s: dict) -> None:
+        """A thing turned back by a wall meets the wall's face, not its middle (Claude's own check of part 6 step 2, 12
+        December 2026: on k18's L35 the H⁺ turned back inside the oily layer, because the road's middle point is the
+        layer's own point). The contact is the road's sharpest turn (or its end); the walls are the places the eyes
+        outlined that hold the contact and not the start; the contact moves to where the road first enters one of them.
+        A mark that stood where it turned (the ban of demo v2's lesson) moves with it, onto the wall just past the face."""
+        pts = [list(p) for p in mv.get("points") or []]
+        if len(pts) < 2:
+            return
+        k = len(pts) - 1
+        if len(pts) >= 3:
+            def turn(i):
+                ax, ay = pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]
+                bx, by = pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]
+                n = math.hypot(ax, ay) * math.hypot(bx, by)
+                return (ax * bx + ay * by) / n if n else 1.0
+            i = min(range(1, len(pts) - 1), key=turn)
+            if turn(i) < -0.3:
+                k = i
+        a, c = pts[k - 1], pts[k]
+        walls = [area["poly"] for area in ((self.cur_world or {}).get("areas") or {}).values()
+                 if len(area.get("poly") or []) >= 3 and in_poly(area["poly"], c) and not in_poly(area["poly"], a)]
+        steps = 80
+        for j in range(1, steps + 1):          # the first wall the road enters on its way (its face nearest the start)
+            q = [a[0] + (c[0] - a[0]) * j / steps, a[1] + (c[1] - a[1]) * j / steps]
+            if any(in_poly(wall, q) for wall in walls):
+                back = max(0, j - 2) / steps          # just outside its face, by half a step past rounding
+                pts[k] = [round(a[0] + (c[0] - a[0]) * back, 1), round(a[1] + (c[1] - a[1]) * back, 1)]
+                mv["points"] = pts
+                d = math.dist(a, pts[k]) or 1.0          # the ban stands 4 past the turn (cannot_cross), on the wall
+                on_wall = [_clip(pts[k][0] + 4 * (c[0] - a[0]) / math.dist(a, c)),
+                           _clip(pts[k][1] + 4 * (c[1] - a[1]) / math.dist(a, c), 4, BAND_TOP)] if d else pts[k]
+                for x in s.get("sketch") or []:
+                    if x.get("kind") == "icon" and x.get("icon") in ("x", "ban") and x.get("points") \
+                            and math.dist(x["points"][0], c) < 6.5:
+                        x["points"] = [[round(on_wall[0], 1), round(on_wall[1], 1)]] + [list(q) for q in x["points"][1:]]
+                return
 
     # -- filling, counting and places in order (job k6, 11.6.3b, 8 December 2026: Navin's 3 of 10, "jyadatar baate bas
     # name card likha aa jata hai"; the chhaya asked for these and code had no hand for them) ----------------------------
