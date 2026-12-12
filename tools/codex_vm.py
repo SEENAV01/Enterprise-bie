@@ -65,7 +65,8 @@ STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq
                  "film",       # one heading's film by the Claude maker, built by BIE (Navin, 2 December 2026, 22:47)
                  "student",    # the AI student: reads only a script run's script, answers the book's questions (padav 2a)
                  "reviewer",   # the blind second reviewer of a script run, heading by heading (design v2, padav 2a)
-                 "tags")       # the writer tags a heading's lines with the sawaal-suchi (design v2, padav 2; 5 December 2026)
+                 "tags",       # the writer tags a heading's lines with the sawaal-suchi (design v2, padav 2; 5 December 2026)
+                 "khel")       # a heading's revision game by the Claude maker, built by BIE (part 6, step 5; 12 December 2026)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
@@ -83,8 +84,11 @@ MAKERS = ("codex", "google", "openai", "claude")
 CLAUDE_STAGES = ("script", "copy", "chapter",   # copy: a newer locked copy of the taught chat (Navin, 27 November 2026)
                  "film",    # film: a heading's film planned and directed by Claude, built by BIE, pictures by Codex
                             # (Navin, 2 December 2026, 22:47: "yess for the claude film step"; tools/vm_claude_film.py)
-                 "tags")    # tags: every line of one heading tagged with the sawaal-suchi; no command, BIE checks
+                 "tags",    # tags: every line of one heading tagged with the sawaal-suchi; no command, BIE checks
                             # (Navin, 5 December 2026, 18:34: "Shuru karo"; tools/vm_claude_tags.py)
+                 "khel")    # khel: a heading's game form and world plan by Claude, checked, built, voiced and played by
+                            # BIE; one read-only command, tools/khel_check.py (Navin's security yes, 13 December 2026, on a card;
+                            # tools/vm_claude_khel.py)
 # film with maker codex (Navin, 3 December 2026: "claude vm ko aur chatgpt vm ko bhi apne saman barabar le aao"): the
 # same film stage, Codex read-only as its brain, the skill in its message (tools/film_brain.py)
 FILM_MAKERS = ("claude", "codex")
@@ -139,9 +143,15 @@ def validate(job: dict) -> dict:
                  "voice_from", "film_from", "chhaya"):
         if out.get(name) and not URL.match(str(out[name])):
             raise JobError(f"{name}: an https URL")
-    if out.get("film_from") and not (out["section"] == "studio" and out.get("stage") == "book"
+    if out.get("film_from") and not (out["section"] == "studio" and out.get("stage") in ("book", "khel")
                                      and re.fullmatch(r"[A-Za-z0-9_-]{1,40}", str(out.get("videos") or ""))):
-        raise JobError("film_from: only for studio book, with one heading in videos (the film's own heading)")
+        raise JobError("film_from: only for studio book or khel, with one heading in videos (the film's own heading)")
+    # khel: one heading's game (its sub-headings with it) by the Claude maker, played on the picture of its film run
+    if out["section"] == "studio" and out.get("stage") == "khel" and (
+            out["maker"] != "claude" or not out.get("from_run") or not out.get("film_from")
+            or not re.fullmatch(r"h[0-9]+(-[0-9]+){0,3}", str(out.get("videos") or ""))):
+        raise JobError("studio khel: maker claude, from_run (the script run), film_from (the heading's film run) and one "
+                       "heading in videos as a film id (for example h11-6: heading 11.6 and its sub-headings)")
     if out["section"] == "image" and not out.get("prompts"):
         raise JobError("prompts: needed for image")
     if out["section"] == "look" and not out.get("request"):
@@ -300,7 +310,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         if job.get("stage") == "film":       # the film stage's brain: Claude Code, or Codex read-only
             cmd += ["--brain", job.get("maker") or "claude"]
         for name in ("chapter_map", "from_run", "course", "language", "videos", "resume_from", "redo", "chhaya", "form",
-                     "form_again"):
+                     "form_again", "film_from"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("fresh"):

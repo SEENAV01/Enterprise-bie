@@ -312,6 +312,9 @@ def problems(form: dict, book_text: str | None = None) -> list:
                 P.append(f"{where} ({b.get('key')}): a why question is a choose question")
         elif kind in ("arrow", "gate"):
             pads = {p.get("id") for p in b.get("pads") or []}
+            for p in b.get("pads") or []:
+                if not all(isinstance(p.get(k), (int, float)) for k in ("x", "y")):
+                    P.append(f"{where} ({b.get('key')}): pad {p.get('id')!r} needs a place (at: a place, region or spot) or x and y")
             if len(pads) < 2:
                 P.append(f"{where} ({b.get('key')}): at least two pads")
             right = b.get("right")
