@@ -141,12 +141,14 @@ so nothing here is a ready answer for your heading.
 [{"key": "order", "t": "order", "label": "Kadi ka kram", "line": "c_order", "p": "Tap them in order.",
   "items": ["Complex I", "UQ", "Complex III"]},
  {"key": "d1", "t": "pick", "kind": "H⁺ ki disha", "label": "...", "p": "Complex I pumps H⁺ into the…",
-  "o": ["intermembrane space", "matrix"], "a": 0},
+  "o": ["intermembrane space", "matrix", "outer membrane"], "a": 0},
  {"key": "b1", "t": "blank", "label": "Book: ...", "p": "<the book's sentence with ____ for one word>",
   "o": ["<right>", "<wrong>", "<wrong>"], "a": 0},
  {"key": "wi", "t": "pick", "why": true, "kind": "what if", "label": "...", "p": "<what if ...?>",
-  "o": ["...", "..."], "a": 0, "after": "<a book line said after>"}]
+  "o": ["...", "...", "..."], "a": 0, "after": "<a book line said after>"}]
 ```
 
-`items` are in the right order. A `blank`, with its right word put in, must be the book's sentence. Directions,
-blanks and what-ifs: a few each (the demo had one order, four directions, four blanks, one what-if).
+`items` are in the right order. A `blank`, with its right word put in, must be the book's sentence, and that
+sentence a book card shown in the play. Every pick and blank has three options at least, each a real mistake; a pick's
+answer is said in the play (a what-if is reasoned, so it may be new). Directions, blanks and what-ifs: a few each (the
+demo had one order, four directions, four blanks, one what-if).

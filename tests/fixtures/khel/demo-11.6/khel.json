@@ -817,9 +817,9 @@
   },
   "q_light2": {
    "who": "ilu",
-   "en": "Give PS I its light.",
-   "hi": "PS I ko roshni do.",
-   "dev": "पी एस वन को रोशनी दो।",
+   "en": "The tired electrons are here now. Which photosystem needs the light this time? Drag it there.",
+   "hi": "Thake hue electrons ab yahan hain. Is baar roshni kis photosystem ko chahiye? Wahan le jao.",
+   "dev": "थके हुए इलेक्ट्रॉन अब यहाँ हैं। इस बार रोशनी किस फोटोसिस्टम को चाहिए? वहाँ ले जाओ।",
    "ask": true
   },
   "ok_jump2": {
@@ -2195,7 +2195,8 @@
    "p": "Water is split at PS II. Its H⁺ go into the…",
    "o": [
     "lumen",
-    "stroma"
+    "stroma",
+    "thylakoid membrane"
    ],
    "a": 0
   },
@@ -2207,7 +2208,8 @@
    "p": "PQ carries H⁺ from…",
    "o": [
     "stroma → lumen",
-    "lumen → stroma"
+    "lumen → stroma",
+    "water → lumen"
    ],
    "a": 0
   },
@@ -2219,7 +2221,8 @@
    "p": "NADP reductase takes its H⁺ from the…",
    "o": [
     "stroma",
-    "lumen"
+    "lumen",
+    "split water"
    ],
    "a": 0
   },
@@ -2231,7 +2234,8 @@
    "p": "Through ATP synthase, H⁺ flow from…",
    "o": [
     "lumen → stroma",
-    "stroma → lumen"
+    "stroma → lumen",
+    "lumen → cytoplasm"
    ],
    "a": 0
   },

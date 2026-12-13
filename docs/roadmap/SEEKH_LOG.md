@@ -5834,13 +5834,28 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   (it is 11.4's, kebo111 line 247; it had only 11.7's text); "no help ladder" (the player's ladder is hint, then the
   right move shown and the options reshuffled; Claude's dump for the reviewer had left out the shown-example lines,
   now fixed); "no worked answer after two misses" on a choose question (the right option is lit for 2.2 s).
-- **Changed in BIE (IMPLEMENTED):** `khel.problems`: a book card is shown once a round (kh2 fails it, kh1 and kh3 and
-  the demo fixture pass). Test `test_a_book_card_is_shown_once_a_round`.
+- **Navin's card (13 December 2026):** of the fixes, "Jawab na batana" and "Challenge sikhaya hua hi"; for the length,
+  "Sirf bekaar sawaal hatao" (cut what asks nothing, no cap). A second reviewer inside stage `khel` was offered and not
+  chosen.
+- **Changed in BIE (IMPLEMENTED):** `khel.problems` refuses: a book card twice in one round; a stem or hint that names
+  the right place or thing and no wrong one (a drag), or says the right option's own words (a choose or multi); a
+  question whose right answer the game said since the last question (every right option, for multi); a challenge
+  pick whose answer the play never said (a what-if excepted); a book blank whose words around the gap were on no book
+  card in the play; a challenge pick or blank with fewer than three options. Words are compared as content words (a
+  place by its name or a numbered alias such as P680). The maker's skill rules 17-20 (no handed-over answer, no echo
+  and no empty question, the challenge only what the play taught, no line against another) and the form reference's
+  challenge example. The demo fixture given its own fixes (its "Give PS I its light." and four two-way picks), so it
+  passes. Tests: a book card once a round, a handed-over answer, an echo, the challenge taught (each fails on the old
+  code).
+- **Measured:** on today's games the new checks find kh1 9 problems (2 handed-over, 5 two-option items, 2 blanks
+  never shown), kh2 11 (the book card twice, 5 handed-over or echo, 3 two-option picks, "ketose", 1 blank never
+  shown), kh3 17 (7 handed-over, 8 two-option items, "intermembrane space", 1 blank never shown); the second reviewer's
+  verified findings of these kinds are all among them. Not caught by code (left to rule 20 and the maker's review):
+  one line against another, a stem's category ("which light reaction?") not holding for an option.
 - **Taught:** PR #421's rules moved kh3 the way they meant to (every exam point asked: 9 to 16 of 20; the book's
   model; the true degree), and doubled the game's length; what a code check cannot see (a hint that names the answer
   in other words, a line that contradicts another, a question that asks what was just shown) a second reader finds.
-  What to do with the rest (giveaways, the challenge testing only what play taught, believable wrong options, a
-  second reader in the stage, length) is Navin's to choose.
+  What to do with it was Navin's to choose (above).
 
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
