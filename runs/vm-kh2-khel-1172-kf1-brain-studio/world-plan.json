@@ -1,0 +1,31 @@
+{
+ "schema": "bie.khel-world/1",
+ "film_world": "stroma-rubisco",
+ "light": false,
+ "places": [
+  {"id": "rubisco", "name": "RuBisCO", "film": "rubisco", "r": 140},
+  {"id": "site", "name": "active site", "at": [54, 46], "hidden": true},
+  {"id": "co2", "name": "CO₂", "at": [13, 27], "r": 30},
+  {"id": "rubp", "name": "RuBP", "at": [36, 29], "r": 90, "label": [36, 33.3], "aliases": ["ribulose-1,5-bisphosphate"]},
+  {"id": "pga", "name": "3-PGA", "at": [39, 70], "aliases": ["3-phosphoglyceric acid"]},
+  {"id": "tp", "name": "Triose phosphate", "at": [14, 61], "aliases": ["triose phosphates"]},
+  {"id": "out", "name": "Sucrose, starch", "at": [26, 88], "r": 30, "aliases": ["sucrose", "starch"]}
+ ],
+ "regions": [
+  {"id": "co2_pool", "name": "CO₂ pool", "at": [[13, 27]], "bead": "CO2", "r": 8},
+  {"id": "rubp_pool", "name": "RuBP pool", "at": [[36, 29]], "bead": "RuBP", "r": 11},
+  {"id": "pga_pool", "name": "3-PGA pool", "at": [[39, 70]], "bead": "3-PGA", "r": 9},
+  {"id": "tp_pool", "name": "Triose phosphate pool", "at": [[14, 61]], "bead": "G3P", "r": 9},
+  {"id": "store", "name": "Sugar store", "at": [[26, 88]], "bead": "G3P", "r": 7}
+ ],
+ "faces": {"rubisco": "rubisco", "co2": "co2", "rubp": "rubp", "pga": "pga", "tp": "tp"},
+ "face_scale": {"rubp": 1.1},
+ "cams": {
+  "fix": ["co2", "rubp", "rubisco", "co2_pool", "rubp_pool"],
+  "carbox": ["rubp", "rubisco", "site", "pga", "pga_pool"],
+  "reduce": ["pga", "tp", "pga_pool", "tp_pool"],
+  "regen": ["tp", "rubp", "tp_pool", "rubp_pool"],
+  "exit": ["tp", "out", "tp_pool", "store"]
+ },
+ "parts": []
+}

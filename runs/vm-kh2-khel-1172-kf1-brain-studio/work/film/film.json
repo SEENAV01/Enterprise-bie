@@ -1,0 +1,861 @@
+{
+ "title": "11.7.2b · Carboxylation: Calvin cycle ka pehla kadam (31 lines)",
+ "look": "Stroma ivory; RuBisCO: large subunits deep emerald green, small subunits pale lime; molecules as BIE's ball-and-stick kit (carbon grey, oxygen red, hydrogen white, phosphorus orange); carbon beads grey, the new carbon from CO2 gold in every count and ring; proteins and molecules in their structural-biology shapes, matte and natural; the leaf, the field and the shop as real photographs in natural light.",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Wahi milan",
+   "key": "Pehla kadam: RuBP aur CO₂ ka judna.",
+   "covers": [],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside the stroma of a chloroplast, seen from a three-quarter oblique angle slightly above. The ivory stroma fills the whole picture as a calm, faintly granular fluid. One large RuBisCO enzyme stands right of centre (x 54 to 86, y 16 to 70), whole and fully in view with clear ivory stroma on every side of it: its true structure, a big compact barrel of eight large subunits in deep emerald green arranged as four pairs around a central axis, capped at the top and at the bottom by a ring of four small subunits in pale lime, its folded protein surface soft and slightly irregular. On its left face, at x 56 y 44, one active site: a clear open cleft between two large subunits, facing left into the open stroma, empty. The whole left part of the picture (x 4 to 50, y 4 to 82) is open, empty ivory stroma, and the stroma above the enzyme (y 3 to 14) and below it (y 72 to 100) is open and empty too. Soft even light, every part sharp, no glow, no light rays. No loose molecules, ions, ribosomes or other proteins. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "place": "Stroma",
+   "aside": false,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""},
+   "enter": "",
+   "enter_at": {"x": -1, "y": -1},
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Pehla kadam wahi milan hai jo humne pichhli baar gina tha: RuBP aur CO₂ ka judna.",
+     "voice": "पहला कदम वही मिलन है जो हमने पिछली बार गिना था: आरयूबीपी और सीओटू का जुड़ना।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [],
+     "reacts": [
+      {"inputs": [{"what": "RuBP", "from": [8, 50], "came": "Calvin chakkar se, stroma mein", "road": []},
+                  {"what": "CO2", "from": [34, 5], "came": "hawa se, patti ke andar", "road": []}],
+       "at": [53, 46], "outputs": [{"what": "RuBP", "to": [51, 47]}, {"what": "CO2", "to": [55, 44]}],
+       "label": "", "ms": 3200, "loop": false, "leave": 0, "size": 1.8}
+     ],
+     "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 26, "y": 72, "groups": [{"n": 5, "label": "RuBP", "colour": "#9aa3ab"}, {"n": 1, "label": "CO₂", "colour": "#e8b23a"}],
+               "then": [{"n": 6, "label": "6 carbon", "colour": "#9aa3ab"}]},
+     "teaches": [], "beyond": "", "part": "prerequisite", "real_time": "", "to_step": -1,
+     "words": [], "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "Hawa ki gas",
+   "key": "CO₂ hawa mein udti phirti gas hai.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of one fresh green bean leaf on its thin stem, in bright morning sunlight, outdoors. The leaf is large, whole and sharp at the left of centre (x 18 to 58, y 28 to 76), seen from slightly above so its flat upper surface and veins show, with open air all around it. Behind it, softly out of focus, a wide green field of young crop plants and a few distant trees across the lower part of the picture (y 54 to 100). Above and to the right of the leaf, a clear pale blue sky with open, empty air (x 56 to 96, y 4 to 50, and above the leaf y 4 to 24). Natural daylight, natural colours, shallow depth of field. No people, no insects, no loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "place": "Hari patti",
+   "aside": false,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""},
+   "enter": "zoom_out",
+   "enter_at": {"x": 34, "y": 46},
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "CO₂ ek gas hai jo hawa mein udti phirti hai.",
+     "voice": "सीओटू एक गैस है जो हवा में उड़ती फिरती है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "CO2", "colour": "", "label": "", "points": [[60, 12], [70, 22], [64, 32], [78, 40], [88, 28]],
+       "count": 2, "ms": 6500, "loop": true, "to": "", "by": "", "size": 1.5},
+      {"what": "CO2", "colour": "", "label": "", "points": [[92, 10], [82, 18], [86, 32], [72, 14]],
+       "count": 1, "ms": 6000, "loop": true, "to": "", "by": "", "size": 1.3}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [], "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "title": "Carbon pakka bandha: carboxylation",
+   "key": "Carboxylation: CO₂ ka carbon RuBP se judkar do 3-PGA mein fix hota hai.",
+   "covers": [0],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside the stroma of a chloroplast, seen from a three-quarter oblique angle slightly above. The ivory stroma fills the whole picture as a calm, faintly granular fluid. One large RuBisCO enzyme stands right of centre (x 54 to 86, y 16 to 70), whole and fully in view with clear ivory stroma on every side of it: its true structure, a big compact barrel of eight large subunits in deep emerald green arranged as four pairs around a central axis, capped at the top and at the bottom by a ring of four small subunits in pale lime, its folded protein surface soft and slightly irregular. On its left face, at x 56 y 44, one active site: a clear open cleft between two large subunits, facing left into the open stroma, empty. The whole left part of the picture (x 4 to 50, y 4 to 82) is open, empty ivory stroma, and the stroma above the enzyme (y 3 to 14) and below it (y 72 to 100) is open and empty too. Soft even light, every part sharp, no glow, no light rays. No loose molecules, ions, ribosomes or other proteins. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {"x": 34, "y": 46},
+   "place": "Patti ka stroma",
+   "aside": false,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""},
+   "enter": "",
+   "enter_at": {"x": -1, "y": -1},
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Is kadam mein uska carbon ek molecule mein pakka bandh jaata hai.",
+     "voice": "इस कदम में उसका कार्बन एक मॉलिक्यूल में पक्का बंध जाता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 54, "y": 46,"scale": 1.2},
+     "moves": [
+      {"what": "RuBP", "colour": "", "label": "", "points": [[8, 52], [30, 50], [51, 47]],
+       "count": 1, "ms": 2200, "loop": false, "to": "molecule", "by": "", "size": 1.6, "stay": true},
+      {"what": "CO2", "colour": "", "label": "", "points": [[40, 4], [48, 22], [55, 44]],
+       "count": 1, "ms": 3400, "loop": false, "to": "molecule", "by": "", "size": 1.6, "stay": true}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "taala", "kind": "icon", "points": [[46, 38]], "colour": "", "icon": "lock", "hand": false, "size": 4, "text": "", "style": "gold", "on": "pakka"},
+      {"id": "ghera", "kind": "ring", "points": [[54, 46], [60, 46]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "bandh"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Gas ke carbon ko aise pakka baandh dena hi CO₂ fixation hai, jise hum pehle mil chuke hain.",
+     "voice": "गैस के कार्बन को ऐसे पक्का बांध देना ही सीओटू फिक्सेशन है, जिसे हम पहले मिल चुके हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "CO2", "colour": "", "label": "", "points": [[10, 58], [18, 66], [12, 74], [24, 70], [32, 60]],
+       "count": 2, "ms": 6000, "loop": false, "to": "", "by": "", "size": 1.4}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "prerequisite", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "CO₂ FIXATION", "do": "show", "on": "fixation", "x": 26, "y": 22, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Ab is kadam ka naam samjho: carboxyl ek chhota group hai, COOH, jo CO₂ se banta hai.",
+     "voice": "अब इस कदम का नाम समझो: कार्बोक्सिल एक छोटा ग्रुप है, सीओओएच, जो सीओटू से बनता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 48, "y": 40, "scale": 1.1},
+     "moves": [],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "CO₂ FIXATION", "do": "gone", "on": "", "x": 26, "y": 22, "parts": [], "to": [], "colour": ""},
+      {"text": "CARBOXYL", "do": "show", "on": "carboxyl", "x": 26, "y": 22, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "cooh", "kind": "formula", "points": [[40, 30]], "colour": "", "icon": "", "hand": false, "text": "\\ce{COOH}", "style": "gold", "on": "COOH"},
+      {"id": "teer5", "kind": "arrow", "points": [[53, 41], [44, 33]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "banta"}
+     ],
+     "unsketch": [
+      {"id": "taala", "how": "fade", "on": ""},
+      {"id": "ghera", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Molecule par CO₂ jodkar yeh carboxyl group banana, isi ko carboxylation kehte hain.",
+     "voice": "मॉलिक्यूल पर सीओटू जोड़कर यह कार्बोक्सिल ग्रुप बनाना, इसी को कार्बोक्सिलेशन कहते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 52, "y": 44, "scale": 1.15},
+     "moves": [],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "CARBOXYL", "do": "gone", "on": "", "x": 26, "y": 22, "parts": [], "to": [], "colour": ""},
+      {"text": "CARBOXYLATION", "do": "show", "on": "carboxylation", "x": 26, "y": 22, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "ghera6", "kind": "ring", "points": [[53, 46], [60, 46]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "jodkar"}
+     ],
+     "unsketch": [
+      {"id": "teer5", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Toh carboxylation mein CO₂ ka carbon ek stable organic intermediate mein fix ho jaata hai.",
+     "voice": "तो कार्बोक्सिलेशन में सीओटू का कार्बन एक स्टेबल ऑर्गेनिक इंटरमीडिएट में फिक्स हो जाता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "STABLE", "do": "show", "on": "stable", "x": 18, "y": 31, "parts": [], "to": [], "colour": ""},
+      {"text": "ORGANIC", "do": "show", "on": "organic", "x": 18, "y": 38, "parts": [], "to": [], "colour": ""},
+      {"text": "INTERMEDIATE", "do": "show", "on": "intermediate", "x": 19, "y": 45, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "taala7", "kind": "icon", "points": [[46, 38]], "colour": "", "icon": "lock", "hand": false, "size": 4, "text": "", "style": "gold", "on": "fix"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Stable yaani tikau, jo turant na toote.",
+     "voice": "स्टेबल यानी टिकाऊ, जो तुरंत न टूटे।",
+     "pins": [{"label": "Stable = tikau", "x": 50, "y": 12, "card": true, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 54, "y": 46,"scale": 1.15},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ghadi", "kind": "icon", "points": [[44, 54]], "colour": "", "icon": "clock", "hand": false, "size": 5, "text": "", "style": "gold", "on": "turant"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "tick", "on": "turant"}], "voices": []
+    },
+    {
+     "roman": "Organic yaani jeevon mein banne wala carbon compound, jisme carbon aam taur par doosre carbon aur hydrogen se juda hota hai; CO₂ jaisa inorganic nahi.",
+     "voice": "ऑर्गेनिक यानी जीवों में बनने वाला कार्बन कंपाउंड, जिसमें कार्बन आम तौर पर दूसरे कार्बन और हाइड्रोजन से जुड़ा होता है; सीओटू जैसा इनऑर्गेनिक नहीं।",
+     "pins": [{"label": "Organic = carbon compound", "x": 50, "y": 12, "card": true, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "CO2", "colour": "", "label": "", "points": [[5, 80], [12, 72], [19, 67]],
+       "count": 1, "ms": 3500, "loop": false, "to": "inorganic", "by": "", "size": 1.5}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "cc", "kind": "formula", "points": [[38, 52]], "colour": "", "icon": "", "hand": false, "text": "\\ce{C-C}", "style": "gold", "on": "doosre"},
+      {"id": "ch", "kind": "formula", "points": [[38, 60]], "colour": "", "icon": "", "hand": false, "text": "\\ce{C-H}", "style": "gold", "on": "hydrogen"},
+      {"id": "galat9", "kind": "icon", "points": [[24, 63]], "colour": "#d83a2e", "icon": "x", "hand": false, "size": 4, "text": "", "style": "red", "on": "inorganic"},
+      {"id": "inorg", "kind": "text", "points": [[27, 72]], "colour": "", "icon": "", "hand": false, "text": "inorganic", "style": "red", "on": "inorganic"}
+     ],
+     "unsketch": [
+      {"id": "ghadi", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Intermediate yaani beech ka padaav, aakhri manzil nahi.",
+     "voice": "इंटरमीडिएट यानी बीच का पड़ाव, आखिरी मंज़िल नहीं।",
+     "pins": [{"label": "Intermediate = beech ka padaav", "x": 50, "y": 12, "card": true, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "padaav", "kind": "ring", "points": [[53, 46], [60, 46]], "colour": "#e8b23a", "icon": "", "hand": true, "text": "", "style": "gold", "on": "padaav"},
+      {"id": "padaavt", "kind": "text", "points": [[44, 52]], "colour": "", "icon": "", "hand": false, "text": "padaav", "style": "gold", "on": "padaav"},
+      {"id": "raah", "kind": "arrow", "points": [[50, 56], [36, 66], [18, 72]], "colour": "", "icon": "", "hand": true, "text": "", "style": "road", "on": "manzil"},
+      {"id": "manzil", "kind": "icon", "points": [[14, 68]], "colour": "#c0392b", "icon": "map-pin", "hand": false, "size": 4, "text": "", "style": "gold", "on": "manzil"},
+      {"id": "manzilt", "kind": "text", "points": [[17, 78]], "colour": "", "icon": "", "hand": false, "text": "aakhri manzil", "style": "ink", "on": "manzil"}
+     ],
+     "unsketch": [
+      {"id": "cc", "how": "fade", "on": ""},
+      {"id": "ch", "how": "fade", "on": ""},
+      {"id": "galat9", "how": "fade", "on": ""},
+      {"id": "inorg", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Ise tikau kyun kaha?",
+     "voice": "इसे टिकाऊ क्यों कहा?",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 54, "y": 46,"scale": 1.15},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "CARBOXYLATION", "do": "gone", "on": "", "x": 26, "y": 22, "parts": [], "to": [], "colour": ""},
+      {"text": "STABLE", "do": "gone", "on": "", "x": 18, "y": 31, "parts": [], "to": [], "colour": ""},
+      {"text": "ORGANIC", "do": "gone", "on": "", "x": 18, "y": 38, "parts": [], "to": [], "colour": ""},
+      {"text": "INTERMEDIATE", "do": "gone", "on": "", "x": 19, "y": 45, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "sawaal11", "kind": "icon", "points": [[46, 36]], "colour": "", "icon": "circle-question-mark", "hand": false, "size": 5, "text": "", "style": "gold", "on": "kyun"}
+     ],
+     "unsketch": [
+      {"id": "padaav", "how": "fade", "on": ""},
+      {"id": "padaavt", "how": "fade", "on": ""},
+      {"id": "raah", "how": "fade", "on": ""},
+      {"id": "manzil", "how": "fade", "on": ""},
+      {"id": "manzilt", "how": "fade", "on": ""},
+      {"id": "taala7", "how": "fade", "on": ""},
+      {"id": "ghera6", "how": "fade", "on": ""},
+      {"id": "cooh", "how": "fade", "on": ""}
+     ],
+     "board": {"add": ["Tikau kyun kaha?"], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Ise tikau isliye kaha, kyunki RuBP aur CO₂ milkar pehle chhe carbon ka ek molecule banate hain.",
+     "voice": "इसे टिकाऊ इसलिए कहा, क्योंकि आरयूबीपी और सीओटू मिलकर पहले छह कार्बन का एक मॉलिक्यूल बनाते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 54, "y": 46,"scale": 1.25},
+     "moves": [], "grows": [], "fuses": [],
+     "reacts": [
+      {"inputs": [{"what": "RuBP", "from": [51, 47], "came": "Calvin chakkar se, stroma mein", "road": [], "held": true},
+                  {"what": "CO2", "from": [55, 44], "came": "hawa se, patti ke andar", "road": [], "held": true}],
+       "at": [53, 46], "outputs": [{"what": "RuBP", "to": [51, 47]}, {"what": "CO2", "to": [55, 44]}],
+       "label": "", "ms": 3000, "loop": false, "leave": 0, "size": 1.8}
+     ],
+     "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 26, "y": 72, "groups": [{"n": 5, "label": "RuBP", "colour": "#9aa3ab"}, {"n": 1, "label": "CO₂", "colour": "#e8b23a"}],
+               "then": [{"n": 6, "label": "chhe carbon", "colour": "#9aa3ab"}]},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "chhe", "kind": "ring", "points": [[53, 46], [61, 46]], "colour": "#e8b23a", "icon": "", "hand": true, "text": "", "style": "gold", "on": "chhe"}
+     ],
+     "unsketch": [{"id": "sawaal11", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": "Tikau kyun kaha?"}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Woh molecule pal bhar bhi nahi tikta, aur turant teen-teen carbon ke do hisson mein toot jaata hai.",
+     "voice": "वह मॉलिक्यूल पल भर भी नहीं टिकता, और तुरंत तीन-तीन कार्बन के दो हिस्सों में टूट जाता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 46, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [],
+     "reacts": [
+      {"inputs": [{"what": "RuBP", "from": [51, 47], "came": "", "road": [], "held": true},
+                  {"what": "CO2", "from": [55, 44], "came": "", "road": [], "held": true}],
+       "at": [53, 46], "outputs": [{"what": "molecule", "to": [34, 30]}, {"what": "molecule", "to": [34, 60]}],
+       "label": "", "ms": 2400, "loop": false, "leave": 1.2, "size": 1.6}
+     ],
+     "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 26, "y": 72, "groups": [{"n": 6, "label": "chhe carbon", "colour": "#9aa3ab"}],
+               "then": [{"n": 3, "label": "teen carbon", "colour": "#9aa3ab"}, {"n": 3, "label": "teen carbon", "colour": "#9aa3ab"}]},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "1 second se bhi kam", "to_step": -1,
+     "words": [], "sketch": [],
+     "unsketch": [{"id": "chhe", "how": "shatter", "on": "toot"}],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "pop", "on": "toot"}], "voices": []
+    },
+    {
+     "roman": "Yahi tikau hissa 3-PGA hai, aur ek RuBP aur ek CO₂ se iske do molecule bante hain.",
+     "voice": "यही टिकाऊ हिस्सा थ्री पीजीए है, और एक आरयूबीपी और एक सीओटू से इसके दो मॉलिक्यूल बनते हैं।",
+     "pins": [],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 48, "y": 46, "scale": 1.15},
+     "moves": [], "grows": [], "fuses": [],
+     "reacts": [
+      {"inputs": [{"what": "RuBP", "from": [8, 50], "came": "Calvin chakkar se, stroma mein", "road": []},
+                  {"what": "CO2", "from": [40, 4], "came": "hawa se, patti ke andar", "road": []}],
+       "at": [53, 46], "outputs": [{"what": "3-PGA", "to": [34, 30]}, {"what": "3-PGA", "to": [34, 60]}],
+       "label": "", "ms": 3200, "loop": false, "leave": 0, "size": 1.7}
+     ],
+     "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 26, "y": 72, "groups": [{"n": 5, "label": "ek RuBP", "colour": "#9aa3ab"}, {"n": 1, "label": "ek CO₂", "colour": "#e8b23a"}],
+               "then": [{"n": 3, "label": "3-PGA", "colour": "#9aa3ab"}, {"n": 3, "label": "3-PGA", "colour": "#9aa3ab"}]},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "title": "3-PGA ka naam",
+   "key": "3-PGA: teen carbon, teesre par phosphate, pehle par COOH.",
+   "covers": [0],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside the ivory stroma of a chloroplast: two identical molecules of 3-phosphoglyceric acid (3-PGA) floating in the clear ivory fluid, each drawn as a large, exact ball-and-stick model in the standard model-kit colours (carbon dark grey, oxygen red, hydrogen white, phosphorus orange), seen face-on so that every atom is in view and none hides another, matte natural surfaces as in a university biology textbook illustration. Each molecule, from left to right: a carboxyl group on the first carbon (one red oxygen up-left joined by a double bond, one red oxygen down-left carrying one white hydrogen); then a straight row of exactly three dark grey carbon atoms; the middle carbon carries one white hydrogen above it and one red oxygen below it with one white hydrogen; the third carbon carries two white hydrogens above it and, down-right, one red oxygen that joins one orange phosphorus atom, which carries three more red oxygens (above, right and below it). The upper molecule spans x 16 to 74 and y 16 to 46, its three carbons in a row at y 30 (x 28, 39 and 50), its phosphorus at x 64 y 34. The lower molecule is the same and the same size, spanning x 26 to 84 and y 52 to 80, its carbons at y 66 (x 38, 49 and 60), its phosphorus at x 74 y 70. Clear ivory fluid all around; the top 12 % and the bottom 15 % of the picture empty. Soft even light, every atom sharp, no glow. Nothing else: no proteins, no other molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {"x": 34, "y": 30},
+   "place": "3-PGA paas se",
+   "aside": false,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""},
+   "enter": "",
+   "enter_at": {"x": -1, "y": -1},
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Ab 3-PGA ka naam todo: poora naam 3-phosphoglyceric acid hai, aur glyceric acid teen carbon ka ek acid hai.",
+     "voice": "अब थ्री पीजीए का नाम तोड़ो: पूरा नाम थ्री फॉस्फोग्लिसरिक एसिड है, और ग्लिसरिक एसिड तीन कार्बन का एक एसिड है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 40, "y": 28, "scale": 1.15},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "3-PHOSPHOGLYCERIC ACID", "do": "show", "on": "poora", "x": 50, "y": 6, "parts": [], "to": [], "colour": ""},
+      {"text": "3-PHOSPHOGLYCERIC ACID", "do": "split", "on": "glyceric", "x": 50, "y": 6, "parts": ["3-", "PHOSPHO", "GLYCERIC ACID"], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "n1", "kind": "text", "points": [[28.5, 30]], "colour": "", "icon": "", "hand": false, "text": "1", "style": "gold", "on": "teen"},
+      {"id": "n2", "kind": "text", "points": [[38.5, 30]], "colour": "", "icon": "", "hand": false, "text": "2", "style": "gold", "on": "teen"},
+      {"id": "n3", "kind": "text", "points": [[43, 31]], "colour": "", "icon": "", "hand": false, "text": "3", "style": "gold", "on": "teen"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Phospho yaani us par ek phosphate laga hai, aur shuru ka 3 batata hai ki phosphate teesre carbon par baitha hai.",
+     "voice": "फॉस्फो यानी उस पर एक फॉस्फेट लगा है, और शुरू का थ्री बताता है कि फॉस्फेट तीसरे कार्बन पर बैठा है।",
+     "pins": [
+      {"label": "Phosphate", "x": 59, "y": 30, "card": false, "bubble": false}
+     ],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "PHOSPHO", "do": "fly", "on": "phospho", "x": 50, "y": 6, "parts": [], "to": [77, 44], "colour": ""},
+      {"text": "3-", "do": "fly", "on": "teesre", "x": 50, "y": 6, "parts": [], "to": [41, 17], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "ringp", "kind": "ring", "points": [[59, 30], [65, 30]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "phosphate"},
+      {"id": "ring3", "kind": "ring", "points": [[46, 24], [49, 24]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "teesre"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Aur ise acid isliye kehte hain, kyunki isme COOH group hai.",
+     "voice": "और इसे एसिड इसलिए कहते हैं, क्योंकि इसमें सीओओएच ग्रुप है।",
+     "pins": [{"label": "COOH group", "x": 21, "y": 24, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 28, "y": 28, "scale": 1.15},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ringc", "kind": "ring", "points": [[22, 24], [27, 24]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "COOH"}
+     ],
+     "unsketch": [
+      {"id": "ringp", "how": "fade", "on": ""},
+      {"id": "ring3", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Do PGA mein se sirf ek ka COOH naye CO₂ se aata hai; doosre ka COOH RuBP ke apne carbon se banta hai.",
+     "voice": "दो पीजीए में से सिर्फ एक का सीओओएच नए सीओटू से आता है; दूसरे का सीओओएच आरयूबीपी के अपने कार्बन से बनता है।",
+     "pins": [{"label": "RuBP ka carbon", "x": 35, "y": 66, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 48, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "CO2", "colour": "", "label": "", "points": [[8, 6], [14, 12], [24, 23]],
+       "count": 1, "ms": 2600, "loop": false, "to": "COOH", "by": "", "size": 1.6}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "naya", "kind": "ring", "points": [[25, 24], [28, 24]], "colour": "#e8b23a", "icon": "", "hand": true, "text": "", "style": "gold", "on": "naye"},
+      {"id": "nayat", "kind": "text", "points": [[12, 46]], "colour": "", "icon": "", "hand": false, "text": "naye CO₂ se", "style": "gold", "on": "naye"},
+      {"id": "purana", "kind": "ring", "points": [[33, 66], [38, 66]], "colour": "#b8bec4", "icon": "", "hand": true, "text": "", "style": "ink", "on": "RuBP"}
+     ],
+     "unsketch": [
+      {"id": "ringc", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "title": "Sabse zaroori kadam aur RuBisCO",
+   "key": "RuBisCO yeh kadam tez karta hai; CO₂ ki jagah O₂ bhi jod sakta hai.",
+   "covers": [0],
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside the stroma of a chloroplast, seen from a three-quarter oblique angle slightly above. The ivory stroma fills the whole picture as a calm, faintly granular fluid. One large RuBisCO enzyme stands right of centre (x 54 to 86, y 16 to 70), whole and fully in view with clear ivory stroma on every side of it: its true structure, a big compact barrel of eight large subunits in deep emerald green arranged as four pairs around a central axis, capped at the top and at the bottom by a ring of four small subunits in pale lime, its folded protein surface soft and slightly irregular. On its left face, at x 56 y 44, one active site: a clear open cleft between two large subunits, facing left into the open stroma, empty. The whole left part of the picture (x 4 to 50, y 4 to 82) is open, empty ivory stroma, and the stroma above the enzyme (y 3 to 14) and below it (y 72 to 100) is open and empty too. Soft even light, every part sharp, no glow, no light rays. No loose molecules, ions, ribosomes or other proteins. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [
+     {"id": "rubisco", "name": "RuBisCO enzyme", "looks": "the large deep emerald green barrel of the RuBisCO enzyme right of centre, capped top and bottom by pale lime small subunits",
+      "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "place": "Stroma",
+   "aside": false,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""},
+   "enter": "zoom_out",
+   "enter_at": {"x": 34, "y": 30},
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Yeh poore chakkar ka sabse zaroori, yaani most crucial, kadam hai.",
+     "voice": "यह पूरे चक्कर का सबसे ज़रूरी, यानी मोस्ट क्रूशियल, कदम है।",
+     "pins": [{"label": "Most crucial kadam", "x": 50, "y": 12, "card": true, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "chakkar", "kind": "arrow", "points": [[27.8, 26.1], [33.5, 34.5], [34.8, 47.3], [31.1, 58.6], [24, 63], [16.9, 58.6], [13.2, 47.3], [14.5, 34.5], [20.2, 26.1]],
+       "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "chakkar"},
+      {"id": "k2", "kind": "dot", "points": [[33.5, 53.5]], "colour": "#b9b29a", "icon": "", "hand": false, "text": "", "style": "ink", "on": "chakkar"},
+      {"id": "k3", "kind": "dot", "points": [[14.5, 53.5]], "colour": "#b9b29a", "icon": "", "hand": false, "text": "", "style": "ink", "on": "chakkar"},
+      {"id": "k1", "kind": "icon", "points": [[24, 25]], "colour": "#e8b23a", "icon": "star", "hand": false, "size": 4, "text": "", "style": "gold", "on": "zaroori"},
+      {"id": "k1t", "kind": "text", "points": [[24, 18]], "colour": "", "icon": "", "hand": false, "text": "1 · Carboxylation", "style": "gold", "on": "zaroori"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "chime", "on": "crucial"}], "voices": []
+    },
+    {
+     "roman": "Kyunki Calvin cycle mein CO₂ yahin pehli baar kisi molecule mein judti hai; C₃ paudhon mein yahi hawa ke carbon ki pehli pakad hai.",
+     "voice": "क्योंकि केल्विन साइकिल में सीओटू यहीं पहली बार किसी मॉलिक्यूल में जुड़ती है; सी थ्री पौधों में यही हवा के कार्बन की पहली पकड़ है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 40, "y": 40, "scale": 1.05},
+     "moves": [
+      {"what": "CO2", "colour": "", "label": "", "points": [[24, 4], [24, 23], [40, 30], [54, 44]],
+       "count": 1, "ms": 3600, "loop": false, "to": "molecule", "by": "", "size": 1.6}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "use", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "patta", "kind": "icon", "points": [[12, 76]], "colour": "#3f8f3a", "icon": "leaf", "hand": false, "size": 4, "text": "", "style": "gold", "on": "paudhon"},
+      {"id": "pakadt", "kind": "text", "points": [[28, 76]], "colour": "", "icon": "", "hand": false, "text": "C₃ paudhe: pehli pakad", "style": "gold", "on": "pakad"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Par yeh milan apne aap bahut dheere hota hai, isliye ek enzyme ise tez karta hai.",
+     "voice": "पर यह मिलन अपने आप बहुत धीरे होता है, इसलिए एक एंज़ाइम इसे तेज़ करता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [{"part": "rubisco", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ret", "kind": "icon", "points": [[22, 38]], "colour": "", "icon": "hourglass", "hand": false, "size": 6, "text": "", "style": "gold", "on": "dheere"},
+      {"id": "rett", "kind": "text", "points": [[22, 50]], "colour": "", "icon": "", "hand": false, "text": "apne aap: bahut dheere", "style": "ink", "on": "dheere"},
+      {"id": "bijli", "kind": "icon", "points": [[46, 38]], "colour": "#e8b23a", "icon": "zap", "hand": false, "size": 5, "text": "", "style": "gold", "on": "tez"}
+     ],
+     "unsketch": [
+      {"id": "chakkar", "how": "fade", "on": ""},
+      {"id": "k1", "how": "fade", "on": ""},
+      {"id": "k1t", "how": "fade", "on": ""},
+      {"id": "k2", "how": "fade", "on": ""},
+      {"id": "k3", "how": "fade", "on": ""},
+      {"id": "patta", "how": "fade", "on": ""},
+      {"id": "pakadt", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Enzyme ek protein hai jo reaction ko tez karata hai aur khud nahi badalta; aise naam aksar -ase par khatam hote hain.",
+     "voice": "एंज़ाइम एक प्रोटीन है जो रिएक्शन को तेज़ कराता है और खुद नहीं बदलता; ऐसे नाम अक्सर एज़ पर खत्म होते हैं।",
+     "pins": [
+      {"label": "Protein", "x": 82, "y": 46, "card": false, "bubble": false},
+      {"label": "Enzyme ka naam: ...-ase", "x": 50, "y": 12, "card": true, "bubble": false}
+     ],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 66, "y": 44, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "prerequisite", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "sahi22", "kind": "icon", "points": [[20, 74]], "colour": "#3f8f3a", "icon": "check", "hand": false, "size": 3, "text": "", "style": "gold", "on": "badalta"},
+      {"id": "badalta", "kind": "text", "points": [[32, 74]], "colour": "", "icon": "", "hand": false, "text": "khud nahi badalta", "style": "ink", "on": "badalta"}
+     ],
+     "unsketch": [
+      {"id": "ret", "how": "fade", "on": ""},
+      {"id": "rett", "how": "fade", "on": ""},
+      {"id": "bijli", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Enzyme ke is tez karaane ko kehte hain ki reaction catalysed hua; yahan reaction RuBP carboxylase se catalysed hota hai.",
+     "voice": "एंज़ाइम के इस तेज़ कराने को कहते हैं कि रिएक्शन कैटलाइज़्ड हुआ; यहाँ रिएक्शन आरयूबीपी कार्बोक्सिलेज़ से कैटलाइज़्ड होता है।",
+     "pins": [
+      {"label": "RuBP carboxylase", "x": 74, "y": 26, "card": false, "bubble": false},
+      {"label": "Catalysed = enzyme se tez hua", "x": 50, "y": 12, "card": true, "bubble": false}
+     ],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 62, "y": 40, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "bijli23", "kind": "icon", "points": [[46, 38]], "colour": "#e8b23a", "icon": "zap", "hand": false, "size": 5, "text": "", "style": "gold", "on": "catalysed"}
+     ],
+     "unsketch": [
+      {"id": "sahi22", "how": "fade", "on": ""},
+      {"id": "badalta", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Naam hi kaam batata hai: RuBP par carboxylation karne wala, aur aakhir ka -ase yaani enzyme.",
+     "voice": "नाम ही काम बताता है: आरयूबीपी पर कार्बोक्सिलेशन करने वाला, और आखिर का एज़ यानी एंज़ाइम।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [{"part": "rubisco", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "RuBP CARBOXYLASE", "do": "show", "on": "naam", "x": 30, "y": 24, "parts": [], "to": [], "colour": ""},
+      {"text": "RuBP CARBOXYLASE", "do": "split", "on": "carboxylation", "x": 38, "y": 24, "parts": ["RuBP", "CARBOXYL", "-ASE"], "to": [], "colour": ""},
+      {"text": "-ASE", "do": "fly", "on": "enzyme", "x": 38, "y": 24, "parts": [], "to": [62, 16], "colour": ""}
+     ],
+     "sketch": [],
+     "unsketch": [
+      {"id": "bijli23", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Par iska poora naam isse bhi lamba hai; aisa kyun?",
+     "voice": "पर इसका पूरा नाम इससे भी लंबा है; ऐसा क्यों?",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 66, "y": 40, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "sawaal25", "kind": "icon", "points": [[44, 20]], "colour": "", "icon": "circle-question-mark", "hand": false, "size": 4, "text": "", "style": "gold", "on": "kyun"}
+     ],
+     "unsketch": [], "board": {"add": ["Poora naam lamba kyun?"], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Poora naam isliye lamba hai, kyunki yahi enzyme RuBP par CO₂ ki jagah O₂ bhi jod sakta hai.",
+     "voice": "पूरा नाम इसलिए लंबा है, क्योंकि यही एंज़ाइम आरयूबीपी पर सीओटू की जगह ओटू भी जोड़ सकता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 54, "y": 46,"scale": 1.2},
+     "moves": [], "grows": [], "fuses": [],
+     "reacts": [
+      {"inputs": [{"what": "RuBP", "from": [8, 50], "came": "Calvin chakkar se, stroma mein", "road": []},
+                  {"what": "O2", "from": [50, 3], "came": "thylakoid se, paani tootne se", "road": []}],
+       "at": [53, 46], "outputs": [{"what": "RuBP", "to": [51, 47]}, {"what": "O2", "to": [55, 44]}],
+       "label": "", "ms": 3600, "loop": false, "leave": 0, "size": 1.8}
+     ],
+     "cycles": [],
+     "acts": [{"part": "rubisco", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "co2raah", "kind": "arrow", "points": [[22, 66], [48, 52]], "colour": "", "icon": "", "hand": false, "text": "", "style": "thought", "on": "jagah"},
+      {"id": "co2t", "kind": "text", "points": [[20, 72]], "colour": "", "icon": "", "hand": false, "text": "CO₂ ki jagah", "style": "thought", "on": "jagah"}
+     ],
+     "unsketch": [
+      {"id": "sawaal25", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": "Poora naam lamba kyun?"}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "O₂ jodne ki is kaabiliyat ko oxygenation activity kehte hain.",
+     "voice": "ओटू जोड़ने की इस काबिलियत को ऑक्सीजनेशन एक्टिविटी कहते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 54, "y": 42, "scale": 1.15},
+     "moves": [
+      {"what": "O2", "colour": "", "label": "", "points": [[50, 3], [52, 20], [55, 44]],
+       "count": 1, "ms": 2600, "loop": false, "to": "O₂", "by": "", "size": 1.6}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "OXYGENATION", "do": "show", "on": "oxygenation", "x": 26, "y": 34, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "o2ghera", "kind": "ring", "points": [[55, 44], [59, 44]], "colour": "#e8b23a", "icon": "", "hand": true, "text": "", "style": "gold", "on": "jodne"}
+     ],
+     "unsketch": [
+      {"id": "co2raah", "how": "fade", "on": ""},
+      {"id": "co2t", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Isliye ise RuBP carboxylase-oxygenase kehna zyada sahi hai, aur chhote mein RuBisCO.",
+     "voice": "इसलिए इसे आरयूबीपी कार्बोक्सिलेज़ ऑक्सीजनेज़ कहना ज़्यादा सही है, और छोटे में रूबिस्को।",
+     "pins": [{"label": "RuBisCO", "x": 70, "y": 62, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [{"part": "rubisco", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "RuBP CARBOXYLASE-", "do": "join", "on": "carboxylase", "x": 27, "y": 24, "parts": ["RuBP", "CARBOXYL", "-ASE"], "to": [], "colour": ""},
+      {"text": "OXYGENASE", "do": "join", "on": "oxygenase", "x": 25, "y": 32, "parts": ["OXYGENATION"], "to": [], "colour": ""}
+     ],
+     "sketch": [], "unsketch": [{"id": "o2ghera", "how": "fade", "on": ""}], "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "chime", "on": "RuBisCO"}], "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "title": "Har hari patti mein",
+   "key": "RuBisCO dharti ka sabse zyada protein; O₂ ka nuksaan aage photorespiration mein.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of one fresh green bean leaf on its thin stem, in bright morning sunlight, outdoors. The leaf is large, whole and sharp at the left of centre (x 18 to 58, y 28 to 76), seen from slightly above so its flat upper surface and veins show, with open air all around it. Behind it, softly out of focus, a wide green field of young crop plants and a few distant trees across the lower part of the picture (y 54 to 100). Above and to the right of the leaf, a clear pale blue sky with open, empty air (x 56 to 96, y 4 to 50, and above the leaf y 4 to 24). Natural daylight, natural colours, shallow depth of field. No people, no insects, no loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [],
+    "steps": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "place": "Hari patti",
+   "aside": false,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "Patti ke andar: RuBisCO", "on": [1], "shot": "S1", "corner": "top-right"},
+   "enter": "zoom_out",
+   "enter_at": {"x": 34, "y": 46},
+   "mood": "calm",
+   "sentences": [
+    {
+     "roman": "Dekho, RuBisCO dharti par sabse zyada paya jaane wala protein hai; har hari patti mein yeh bhara hota hai.",
+     "voice": "देखो, रूबिस्को धरती पर सबसे ज़्यादा पाया जाने वाला प्रोटीन है; हर हरी पत्ती में यह भरा होता है।",
+     "pins": [
+      {"label": "Hari patti", "x": 34, "y": 46, "card": false, "bubble": false},
+      {"label": "RuBisCO: dharti ka sabse zyada protein", "x": 50, "y": 12, "card": true, "bubble": false}
+     ],
+     "arrows": [],
+     "effects": [
+      {"type": "glow", "x0": 11, "x1": 60, "y0": 15, "y1": 78},
+      {"type": "glow", "x0": 4, "x1": 96, "y0": 64, "y1": 82}
+     ],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [], "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "O₂ judne se kya nuksaan hota hai, yeh aage photorespiration mein dekhenge.",
+     "voice": "ओटू जुड़ने से क्या नुकसान होता है, यह आगे फोटोरेस्पिरेशन में देखेंगे।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [], "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [], "beyond": "", "part": "use", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "o2j", "kind": "text", "points": [[66, 12]], "colour": "", "icon": "", "hand": false, "text": "O₂ judna", "style": "gold", "on": "judne"},
+      {"id": "t1", "kind": "arrow", "points": [[66, 16], [74, 25]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "nuksaan"},
+      {"id": "q30", "kind": "icon", "points": [[77, 28]], "colour": "", "icon": "circle-question-mark", "hand": false, "size": 4, "text": "", "style": "gold", "on": "nuksaan"},
+      {"id": "t2", "kind": "arrow", "points": [[79, 32], [84, 38]], "colour": "", "icon": "", "hand": true, "text": "", "style": "gold", "on": "aage"},
+      {"id": "aage", "kind": "text", "points": [[80, 43]], "colour": "", "icon": "", "hand": false, "text": "Aage: photorespiration", "style": "gold", "on": "photorespiration"}
+     ],
+     "unsketch": [], "board": {"add": ["O₂ judne se nuksaan?"], "lit": ""}, "sounds": [], "voices": []
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "title": "Dukaan: naya rupaya",
+   "key": "Har CO₂ ek naya rupaya, jo poonji (RuBP) ke saath judta hai.",
+   "covers": [],
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, a close view of the wooden counter of a small Indian grocery shop (kirana) in warm daylight. On the counter right of centre (x 52 to 76, y 38 to 72) an open red cloth money pouch with a drawstring (a thaili), its open mouth at the top facing the viewer (around x 60 y 44), full of silver coins, a few coins showing at its mouth. On the counter at the left, at x 26 y 58, one shiny new gold-coloured coin lying flat and alone, whole and fully in view, with clear empty counter all around it. The counter between the coin and the pouch is clear. Behind the counter, softly out of focus, wooden shelves of packets and glass jars. The bottom 15 % of the picture is plain wooden counter. No people, no hands. No text, no letters, no numbers, no logos anywhere, nothing written on the coins or packets.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "scene3d": "",
+    "parts": [
+     {"id": "sikka", "name": "CO₂ = naya rupaya", "looks": "the single shiny new gold-coloured coin lying flat and alone on the wooden counter at the left",
+      "seen": "", "state": 0, "whole_from": "", "fill_from": [-9, 0]}
+    ],
+    "steps": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "place": "Dukaan",
+   "aside": true,
+   "split": {"left": "", "right": ""},
+   "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""},
+   "enter": "",
+   "enter_at": {"x": -1, "y": -1},
+   "mood": "warm",
+   "sentences": [
+    {
+     "roman": "Dukaan mein yeh naya paisa aane ka kadam hai: har CO₂ ek naya rupaya hai jo poonji ke saath judta hai.",
+     "voice": "दुकान में यह नया पैसा आने का कदम है: हर सीओटू एक नया रुपया है जो पूंजी के साथ जुड़ता है।",
+     "pins": [
+      {"label": "Poonji = RuBP", "x": 68, "y": 62, "card": false, "bubble": false}
+     ],
+     "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [{"part": "sikka", "do": "go", "toward": [65, 42], "turns": 0, "rider": "", "with_part": "", "follow": false}],
+     "step": 0,
+     "count": {"x": 50, "y": 16, "groups": [{"n": 5, "label": "poonji", "colour": "#c0c6cc"}, {"n": 1, "label": "naya rupaya", "colour": "#e8b23a"}],
+               "then": [{"n": 6, "label": "6 rupaye", "colour": "#c0c6cc"}]},
+     "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [], "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "chime", "on": "judta"}], "voices": []
+    }
+   ]
+  }
+ ]
+}

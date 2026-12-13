@@ -1,0 +1,275 @@
+{
+ "size": [
+  1180,
+  820
+ ],
+ "wrong_first": false,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "self",
+     "why": false,
+     "label": "Chakkar kahan"
+    },
+    "co2_in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ RuBisCO par"
+    },
+    "carb_out": {
+     "how": "self",
+     "why": false,
+     "label": "RuBP + CO₂ → ?"
+    },
+    "crucial": {
+     "how": "self",
+     "why": true,
+     "label": "Zaroori kadam"
+    },
+    "name": {
+     "how": "self",
+     "why": false,
+     "label": "RuBisCO ka naam"
+    },
+    "reduce_in": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ki tokri"
+    },
+    "red_out": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction se kya"
+    },
+    "red_cost": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "why_red": {
+     "how": "self",
+     "why": true,
+     "label": "Reduction naam"
+    },
+    "split56": {
+     "how": "self",
+     "why": false,
+     "label": "5 wapas, 1 bahar"
+    },
+    "regen_in": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration mein"
+    },
+    "regen_cost": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "exit_way": {
+     "how": "self",
+     "why": false,
+     "label": "Kamaai ka raasta"
+    },
+    "never": {
+     "how": "self",
+     "why": true,
+     "label": "RuBP khatam nahi"
+    },
+    "bill": {
+     "how": "self",
+     "why": false,
+     "label": "Poora bill"
+    },
+    "extra": {
+     "how": "self",
+     "why": true,
+     "label": "Zyada ATP kaun"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "self",
+     "why": false,
+     "label": "Chakkar kahan"
+    },
+    "co2_in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ RuBisCO par"
+    },
+    "carb_out": {
+     "how": "self",
+     "why": false,
+     "label": "RuBP + CO₂ → ?"
+    },
+    "crucial": {
+     "how": "self",
+     "why": true,
+     "label": "Zaroori kadam"
+    },
+    "reduce_in": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ki tokri"
+    },
+    "red_out": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction se kya"
+    },
+    "why_red": {
+     "how": "self",
+     "why": true,
+     "label": "Reduction naam"
+    },
+    "wi": {
+     "how": "self",
+     "why": false,
+     "label": "What if: sab bahar"
+    },
+    "wi_why": {
+     "how": "self",
+     "why": true,
+     "label": "Chakkar ruka"
+    },
+    "regen_in": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration mein"
+    },
+    "exit": {
+     "how": "self",
+     "why": false,
+     "label": "Kamaai kidhar"
+    },
+    "never": {
+     "how": "self",
+     "why": true,
+     "label": "RuBP khatam nahi"
+    },
+    "bill": {
+     "how": "self",
+     "why": false,
+     "label": "Poora bill"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "self",
+     "why": false,
+     "label": "Chakkar kahan"
+    },
+    "co2_in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ RuBisCO par"
+    },
+    "carb_out": {
+     "how": "self",
+     "why": false,
+     "label": "RuBP + CO₂ → ?"
+    },
+    "crucial": {
+     "how": "self",
+     "why": true,
+     "label": "Zaroori kadam"
+    },
+    "name": {
+     "how": "self",
+     "why": false,
+     "label": "RuBisCO ka naam"
+    },
+    "reduce_in": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ki tokri"
+    },
+    "red_out": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction se kya"
+    },
+    "red_cost": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "why_red": {
+     "how": "self",
+     "why": true,
+     "label": "Reduction naam"
+    },
+    "split56": {
+     "how": "self",
+     "why": false,
+     "label": "5 wapas, 1 bahar"
+    },
+    "regen_in": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration mein"
+    },
+    "regen_cost": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "exit": {
+     "how": "self",
+     "why": false,
+     "label": "Kamaai kidhar"
+    },
+    "never": {
+     "how": "self",
+     "why": true,
+     "label": "RuBP khatam nahi"
+    },
+    "bill": {
+     "how": "self",
+     "why": false,
+     "label": "Poora bill"
+    },
+    "extra": {
+     "how": "self",
+     "why": true,
+     "label": "Zyada ATP kaun"
+    },
+    "c4": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ mein bhi?"
+    },
+    "glu": {
+     "how": "self",
+     "why": false,
+     "label": "Ek glucose ka bill"
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 11,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [],
+ "seconds": {
+  "1": 63.7,
+  "2": 69.4,
+  "3": 62.9,
+  "ch": 34.1
+ },
+ "ok": true
+}
