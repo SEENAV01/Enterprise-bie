@@ -372,6 +372,18 @@ def problems(form: dict, book_text: str | None = None) -> list:
                     P.append(f"beat {i + 1}: an auto move needs why_auto")
                 asked = False
         _simulate(form, n, P)
+    # a book card once a round: job kh2 (13 December 2026) showed "Regeneration of the CO₂ acceptor ... RuBP is crucial"
+    # twice in round 2, once after the what-if and again after regeneration (found by the second AI reviewer)
+    for n in ns:
+        shown = {}
+        for i, b in enumerate(form["beats"]):
+            if not b.get("book") or (b.get("rounds") and n not in b["rounds"]):
+                continue
+            text = " ".join(str((lines.get(b["book"]) or {}).get("en") or b["book"]).lower().split())
+            if text in shown:
+                P.append(f"beat {i + 1} (round {n}): the same book card as beat {shown[text] + 1}; a book card is shown once a round")
+            else:
+                shown[text] = i
     # keys unique within a round; "why" questions at the causal turns
     for n, keys in asks_by_round.items():
         dup = {k for k in keys if keys.count(k) > 1}

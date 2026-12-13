@@ -112,6 +112,20 @@ class Problems(unittest.TestCase):
         f["lines"][beat["hint"]]["en"] = f["lines"][beat["q"]]["en"].upper()   # the same words, another line
         self.assertTrue(any("(side): the hint" in p and "the question said again" in p for p in khel.problems(f)))
 
+    def test_a_book_card_is_shown_once_a_round(self):
+        # job kh2 (13 December 2026): the same book card twice in round 2, found by the second AI reviewer
+        f = demo()
+        self.assertFalse(any("the same book card" in p for p in khel.problems(f)))
+        first = next(b for b in f["beats"] if b.get("book") and not b.get("rounds"))
+        f["beats"].append({"book": first["book"]})
+        self.assertTrue(any("the same book card as beat" in p for p in khel.problems(f)))
+        f = demo()
+        first = next(b for b in f["beats"] if b.get("book") and not b.get("rounds"))
+        rounds = [r["n"] for r in f["rounds"]]
+        first["rounds"] = rounds[:1]
+        f["beats"].append({"book": first["book"], "rounds": rounds[1:]})   # once in each round: fine
+        self.assertFalse(any("the same book card" in p for p in khel.problems(f)))
+
     def test_the_child_decides_before_the_world_moves(self):
         f = demo()
         i = next(i for i, b in enumerate(f["beats"]) if b.get("key") == "pq")
