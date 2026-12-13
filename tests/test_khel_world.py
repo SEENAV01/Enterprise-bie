@@ -239,6 +239,27 @@ class TypedBeads(unittest.TestCase):
         self.assertTrue(any("bead 'sugar' is not in BIE's molecule kit" in p for p in khel_world.plan_problems(plan, FILM)))
 
 
+class OpenGround(unittest.TestCase):
+    def test_two_pools_on_open_ground_keep_their_beads_apart(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            pic = Path(t) / "plain.png"
+            Image.new("RGB", (1600, 900), (236, 226, 204)).save(pic)       # an empty field, like open stroma
+            plan = {"schema": khel_world.PLAN, "film_world": "x", "places": [{"id": "enz", "name": "RuBisCO", "at": [70, 50]}],
+                    "regions": [{"id": "co2", "name": "CO2", "at": [[15, 30]], "bead": "CO2"},
+                                {"id": "atp", "name": "ATP", "at": [[15, 75]], "bead": "ATP", "r": 6}],
+                    "faces": {"enz": "enz"}, "cams": {}}
+            self.assertEqual(khel_world.plan_problems(plan, {}), [])
+            w = khel_world.build(plan, pic, film_world={}, cutter=False)
+        co2, atp = w["regions"]["co2"]["slots"], w["regions"]["atp"]["slots"]
+        self.assertGreaterEqual(len(co2), 8)
+        self.assertGreaterEqual(len(atp), 6)
+        for x, y in co2:
+            self.assertLessEqual(math.hypot(x - 240, y - 270), 8 / 100 * 1600 + 1)
+        for x, y in atp:
+            self.assertLessEqual(math.hypot(x - 240, y - 675), 6 / 100 * 1600 + 1)
+
+
 class ThePlanChecks(unittest.TestCase):
     def test_each_fault_is_named(self):
         bad = copy.deepcopy(PLAN)

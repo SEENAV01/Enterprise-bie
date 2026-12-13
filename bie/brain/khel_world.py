@@ -26,6 +26,7 @@ CHIP_H = 38.0
 OWN_AREA = 6.0        # percent of the frame: an area bigger than this is a field (stroma, lumen), not one thing
 CAM_MIN_W = 760.0     # map units: a view never zooms in past about twice
 PAIR_NEAR = 260.0     # map units: a pair spot this near a view's place is in that view
+POOL_R = 8.0          # percent of the width: a pool on open ground holds its beads this near its point
 PHONE_H = 720         # map units: the most of the picture's height a phone in landscape shows with the whole width
 EDGE, EDGE_TOP = 60.0, 150.0   # beads keep off the picture's edges (the top one has the score bar over it)
 
@@ -196,6 +197,15 @@ def build(plan: dict, picture: Path, *, film_world: dict | None = None, cutter=N
         rest = {k: v for k, v in rp.items() if k not in ra}
         if rest:
             ra.update(aankh.areas(rgb, rest, cutter))
+        # a point on open ground has no area of its own (the eyes grow none over the plain field it stands on): its
+        # beads wait in a disc round it (``r``, percent of the width), so two pools on one open field stay apart
+        # (job kf1's RuBisCO picture: open stroma left of the enzyme)
+        for k, q in rp.items():
+            if k not in ra:
+                rad = float(r.get("r") or POOL_R) / 100 * 1600
+                ra[k] = {"poly": [[(q[0] * UX + rad * math.cos(t * math.pi / 12)) / UX, (q[1] * UY + rad * math.sin(t * math.pi / 12)) / UY]
+                                  for t in range(24)],
+                         "box": [(q[0] * UX - rad) / UX, (q[1] * UY - rad) / UY, (q[0] * UX + rad) / UX, (q[1] * UY + rad) / UY]}
         cands = []
         for k, a in ra.items():
             poly = [units(q) for q in a["poly"]]

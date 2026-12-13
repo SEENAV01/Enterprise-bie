@@ -54,6 +54,18 @@ class Inputs(unittest.TestCase):
         self.assertNotIn("Earlier", book_md)
         self.assertIn("Later text.", book_txt)              # the whole chapter, for the book-line check
 
+    def test_a_brain_made_film_gets_a_map_from_its_own_records(self):
+        # job kf1 (11.7.2b, 13 December 2026): a film the brain made itself publishes no maps.json
+        film = {"shots": [{"id": "S1", "visual": {"type": "cutaway"}, "sentences": [{"pins": [{"label": "active site", "at": [53, 46]}]}]},
+                          {"id": "S5", "visual": {"type": "cutaway", "same_as": "S1"}, "sentences": []}]}
+        pictures = {"shots": {"S1": "stroma-rubisco"}}
+        placed = {"S5": {"parts": {"rubisco": {"inside": [[62, 40], [78, 58]], "box": [48, 5, 94, 90]}}}}
+        maps = vm_claude_khel.film_maps(film, pictures, placed, ["stroma-rubisco", "patti-hawa"])
+        w = maps["worlds"]["stroma-rubisco"]
+        self.assertEqual(w["picture"], "stroma-rubisco")
+        self.assertEqual(w["at"], {"rubisco": [70.0, 49.0], "active site": [53, 46]})
+        self.assertEqual(maps["worlds"]["patti-hawa"]["at"], {})
+
     def test_the_maker_runs_only_the_check_and_never_sees_the_demo(self):
         cmd = vm_claude_khel.command("task", Path("/w"), binary="claude", python="/py", env={"CLAUDE_CONFIG_DIR": "/c"})
         allowed = cmd[cmd.index("--allowedTools") + 1:cmd.index("--disallowedTools")]
