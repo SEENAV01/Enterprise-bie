@@ -27,6 +27,8 @@ window.Khel = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   let LINES = {}, F = null;
 
+  const bytesOf = uri => { const s = atob(uri.slice(uri.indexOf(',') + 1)), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a.buffer; };
+
   /* ---------------- sound: synthesized effects, a soft music bed, the characters' recorded lines ---------------- */
   const AU = {
     ctx: null, on: true, buf: {}, cur: null,
@@ -50,7 +52,10 @@ window.Khel = (() => {
       Object.keys(LINES).forEach(id => {
         if (this.buf[id] || !LINES[id].f) return;
         this.buf[id] = 'loading';
-        fetch(LINES[id].f).then(r => r.arrayBuffer()).then(a => this.ctx.decodeAudioData(a)).then(b => { this.buf[id] = b; }).catch(() => { this.buf[id] = null; });
+        // a voice inside the page is read from its own text: the artifact viewer's content policy refuses fetch() of a
+        // data: address, so in the viewer every voice failed and the characters spoke without sound (Navin, 13 December)
+        const f = LINES[id].f, bytes = f.startsWith('data:') ? Promise.resolve().then(() => bytesOf(f)) : fetch(f).then(r => r.arrayBuffer());
+        bytes.then(a => this.ctx.decodeAudioData(a)).then(b => { this.buf[id] = b; }).catch(() => { this.buf[id] = null; });
       });
     },
     tone(type, f0, f1, dur, vol = .3, at = 0) {

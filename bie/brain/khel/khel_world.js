@@ -105,8 +105,8 @@ window.KhelWorld = function (root, api, D, ART) {
       g.style.display = off ? 'none' : '';
     });
   }
-  function addBead(region, x, y) {
-    const g = el('g', {}, L.kBeads); g.innerHTML = ART.bead();
+  function addBead(region, x, y, what) {
+    const kind = what || (REG[region] || {}).bead, g = el('g', {}, L.kBeads); g.innerHTML = kind && kind !== 'H+' ? ART.molecule(kind, .82) : ART.bead();
     const b = {g, x, y, id: ++uid, ph: Math.random() * 6}; setXY(g, x, y); st.beads[region].push(b); if (svg) setTimeout(fitItems, 900); return b;
   }
   function slots(region) { return (REG[region] || {}).slots || [[800, 450]]; }
@@ -359,7 +359,7 @@ window.KhelWorld = function (root, api, D, ART) {
       if (it) { it.busy = true; await moveTo(it.g, it, p, 550, 10); }
       flash(p[0], p[1], 90); dropThing(thing);
       if (rise) riseMark(rise, p[0] + 30, p[1] - 30);
-      for (const o of out || []) for (let i = 0; i < o.n; i++) addBead(o.to, p[0] + (i - (o.n - 1) / 2) * 36, p[1] + 10);
+      for (const o of out || []) for (let i = 0; i < o.n; i++) addBead(o.to, p[0] + (i - (o.n - 1) / 2) * 36, p[1] + 10, o.what);
       await Promise.all((out || []).map(o => layout(o.to, 800)));
       if (close) await unmark('hole:' + close);
     },

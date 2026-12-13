@@ -401,7 +401,11 @@ def _data_uri(path: Path) -> str:
 
 def _kit_subset(form: dict) -> dict:
     kit = json.loads(KIT.read_text(encoding="utf-8"))
-    want = {"H+", "e-", "O"} | {t.get("what") for t in (form.get("things") or {}).values() if t.get("what")}
+    want = {"H+", "e-", "O"} | {t.get("what") for t in (form.get("things") or {}).values() if t.get("what")} | \
+        {r.get("bead") for r in ((form.get("world") or {}).get("regions") or {}).values() if r.get("bead")} | \
+        {o.get("what") for b in form.get("beats") or [] for a in b.get("do") or [] if isinstance(a, dict)
+         for v in a.values() if isinstance(v, dict) for o in (v.get("out") if isinstance(v.get("out"), list) else [])
+         if isinstance(o, dict) and o.get("what")}
     return {"elements": kit["elements"], "molecules": {k: v for k, v in kit["molecules"].items() if k in want}}
 
 
