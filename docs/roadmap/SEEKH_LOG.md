@@ -5785,7 +5785,8 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   lines to 132).
 - **Changed in BIE (IMPLEMENTED):** `khel.problems`: wrong options of a choose or multi question may not share one
   reason line (A's three why questions fail it, B passes); the demo fixture's why questions given their own reasons;
-  the maker's skill rules 11-16 (every exam point asked, a reason on every wrong answer, one-breath success lines, the
-  book's names on chips, the true degree in a what-if, light enough to finish).
-- **Not yet:** the book-name rule and the success-line length are the maker's to keep (a code check for chip names
-  misfires: the book's text has no figure labels, so PQ, PC and Fd are not found in it); measured on 11.7.2's game.
+  the maker's skill rules 11-14 (every exam point asked, a reason on every wrong answer, one-breath success lines, the
+  true degree in a what-if). Navin (10:21) did not agree to two of Claude's five: a cap on the game's length and the
+  book's names forced on the chips; they are left out. His order: an independent AI review of A and B first, then the
+  fixes, then another AI's review.
+- **Not yet:** the independent review; measured on 11.7.2's game.

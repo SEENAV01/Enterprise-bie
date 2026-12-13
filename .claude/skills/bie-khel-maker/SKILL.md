@@ -64,7 +64,8 @@ Claude's demo of 11.6 and its files are held back from you: make the game from t
 
 Navin played BIE's game of 11.6 beside Claude's demo, blind: "in terms of look and feel and experience both are same
 and awesome, the flow of knowledge retrieval for revision is slightly different ... some is good in b some is good in
-A". BIE's game was better for revision; the demo was better in five ways. Keep both:
+A". BIE's game was better for revision; the demo was better in some ways. Keep both (Navin did not want a cap on the
+game's length or the book's names forced on the chips: 10:21):
 
 11. **Every exam point is asked, not only shown.** Each step's product gets a question ("water is split: what else
     comes out?") and each "where" fact gets one ("where is ATP made: CF₁ or CF₀?"); a book card alone is not retrieval.
@@ -75,31 +76,5 @@ A". BIE's game was better for revision; the demo was better in five ways. Keep b
     is not the wrong answer's line said again.
 13. **A success line is one breath, lively.** After a right step: one short line, about 80 characters or less, in the
     character's voice ("Second light, second jump!"); the explanation belongs to the book card or the next question.
-14. **The book's own names on screen.** A chip shows the name the book uses where it has one (NADP reductase, not
-    FNR; Cytochrome b6f, not Cyt b6f); a short form only where the book has none (the figure's PQ, PC, Fd), and the
-    long form in `aliases`.
-15. **A what-if answer says the true degree.** "ATP will go down" for a small leak, not "no ATP"; say "none" only
+14. **A what-if answer says the true degree.** "ATP will go down" for a small leak, not "no ATP"; say "none" only
     where the science says none.
-16. **Light enough to finish.** About 90 to 110 lines and 12 to 14 questions in round 1; a long heading keeps its side
-    topics for rounds 2 and 3 and the challenge.
-
-## Steps
-
-1. Read the script, the book and the film's lines. Write `notes.md`: the process in order (who does what, where, to
-   what), the book's sentences you will use (each with its paragraph), the wrong ideas a learner is likely to have
-   (each becomes a wrong option or a wrong thing with its answer), the causal turns for "why", the what-if for round 2.
-2. Choose the film picture the process plays on (`film/maps.json`: the world whose picture holds the most of the
-   process; the film's own names are its places). Look at the picture itself (`film/pictures/`): a film the brain made
-   names few points, so give each place you need its own `at` where the thing is drawn, and put stations of a process
-   that the picture does not draw (a pool of molecules, a step of a cycle) on open ground, where their things and
-   beads can be seen. Write `world-plan.json` (see `references/form.md`).
-3. Write `khel.json` with `"units": "percent"` (your points are percents of the picture, as in the maps).
-4. Run the check until it prints `0 problem(s)`:
-   `{python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film`
-   Fix what it names; never weaken a line to pass (a book line that fails is copied again from `book.md`, word for
-   word).
-5. (Later step) BIE builds and plays the game and gives you `play/` (a picture of every question as first asked, of
-   each wrong try and of each round's end) and `play/report.json`. Look at every picture as a learner: is the right
-   thing in view, is a name or a face hidden under a bubble, does the question make sense before the answer, does a
-   wrong answer's line teach. Fix `khel.json` and `world-plan.json`, run the check again, and write `review.md`: each
-   fault you saw, the picture it was in, and what you changed.
