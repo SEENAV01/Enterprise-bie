@@ -5731,3 +5731,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   report; test `test_a_made_page_takes_todays_player`.
 - **Measured:** kh1's own page, rewrapped, played at 844×390 with every question wrong once first: rounds 1 to 3 and
   the challenge end, 0 stuck (round 1 stuck at "pqway" before), 0 console errors.
+
+## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
+
+- **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`
+  (`test_actual_native_evaluation_and_cold_reuse`: `RecoveryError: stale, expired or superseded lease fence`), a test
+  the PR never touched. `evaluate_durable` stopped the lease's heartbeat before storing the take, so on a loaded runner
+  a store slower than the lease's rest (TTL 3 s, a beat every 1 s) let the lease lapse before completion.
+  Reproduced here with the CI's own acoustic runtime (eSpeak, PocketSphinx, ffmpeg) and a store slowed to 3.5 s: the
+  same error.
+- **Changed in BIE:** the take is stored inside the heartbeat (and not at all once the work is cancelled or a beat
+  failed); test `test_a_slow_store_keeps_its_lease`.
+- **Measured:** with the slow store, 0 → 1 runs complete; the H3 audio suites (88 tests) pass.

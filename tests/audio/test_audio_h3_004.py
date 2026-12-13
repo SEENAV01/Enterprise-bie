@@ -33,6 +33,17 @@ class DurablePipelineTests(DurableCase):
             second=evaluate_durable(self.mix,self.sync,**opts)
         self.assertEqual(first['artifact_ref'],second['artifact_ref']);self.assertTrue(second['signature_reverified'])
         self.assertEqual(second['native_evaluations'],0)
+    def test_a_slow_store_keeps_its_lease(self):
+        # 13 December 2026 (CI, PR #417): the take was stored after the heartbeat had stopped, so a store slower than
+        # the lease's rest let it lapse and completion failed with "stale, expired or superseded lease fence"
+        import bie.audio.durable_pipeline as pipeline
+        real=pipeline.AudioArtifactStore.put
+        def slow(store,*a,**kw):
+            time.sleep(3.5);return real(store,*a,**kw)
+        opts=self.options(durable_policy=DurablePolicy(lease_ttl_seconds=3,heartbeat_seconds=1))
+        with patch.object(pipeline.AudioArtifactStore,'put',slow):
+            first=evaluate_durable(self.mix,self.sync,**opts)
+        self.assertEqual(first['native_evaluations'],1);self.assertFalse(first['cache_hit'])
     def test_qa_adopts_actual_signed_result(self):
         with patch('bie.audio.durable_pipeline.issue_evaluation',side_effect=self.fixed_measured_receipt):
             result,report,captions=audit_durable_mix(self.mix,self.sync,**self.options())
