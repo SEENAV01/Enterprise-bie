@@ -1,0 +1,255 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "khel",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-khel-maker skill); built, voiced and played by BIE",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "Picture `stroma-rubisco`; 22 questions (11, 13 and 14 asked in rounds 1–3) plus 11 challenge items; check's last line: `0 problem(s)`.",
+   "turns": 48,
+   "usage": {
+    "input_tokens": 6680575,
+    "output_tokens": 163203
+   },
+   "minutes": 24.23
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote all 40 lines to `out-3.json`.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 112074,
+    "output_tokens": 5336
+   },
+   "minutes": 0.79
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote 38 lines (all 38 input ids) to `out-4.json`.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 112494,
+    "output_tokens": 5818
+   },
+   "minutes": 0.86
+  },
+  {
+   "step": "boli",
+   "reply": "Wrote 44 lines to `out-1.json`, each with its Hinglish and Devanagari.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 112904,
+    "output_tokens": 5930
+   },
+   "minutes": 0.87
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote 41 lines to `out-2.json`, one for every line id in the input.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 112893,
+    "output_tokens": 5795
+   },
+   "minutes": 0.87
+  },
+  {
+   "step": "review",
+   "reply": "I fixed 5 faults and the check prints `0 problem(s)`; one fix sets `\"as\": \"balance\"` on the three bills despite your \"don't choose mechanisms\", because BIE's code assigns counted baskets to the balance but never writes that choice into `as_by_round`, so the bills played as plain baskets that asked no numbers and round 3 got stuck on a \"Make\" button the hint button covers (details and the other fixes in `review.md`).",
+   "turns": 50,
+   "usage": {
+    "input_tokens": 7624852,
+    "output_tokens": 34599
+   },
+   "minutes": 5.42
+  },
+  {
+   "step": "boli 2",
+   "reply": "I wrote 1 line to `out-1.json`.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 99320,
+    "output_tokens": 481
+   },
+   "minutes": 0.11
+  }
+ ],
+ "times": {
+  "claude: plan": 24.23,
+  "boli": 0.87,
+  "cut": 0.0,
+  "build 1": 5.35,
+  "play 1": 1.96,
+  "claude: review": 5.42,
+  "boli 2": 0.11,
+  "build 2": 0.37,
+  "play 2": 1.58
+ },
+ "film": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-kf1-film-1172b-for-khel-brain-studio",
+  "pictures": [
+   "dukaan-thaili",
+   "patti-hawa",
+   "pga-paas",
+   "stroma-rubisco"
+  ],
+  "worlds": [
+   "dukaan-thaili",
+   "patti-hawa",
+   "pga-paas",
+   "stroma-rubisco"
+  ],
+  "maps_from": "the film's own records"
+ },
+ "heading": {
+  "number": "11.7.2",
+  "parts": 1,
+  "book_paragraphs": 11
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "notional_usd": 18.233,
+ "boli": {
+  "lines": 159,
+  "written": 159,
+  "calls": 4,
+  "errors": []
+ },
+ "check": {
+  "after_plan": 0,
+  "problems": [],
+  "after_review": 0
+ },
+ "cut": {
+  "wanted": 0
+ },
+ "build 1": {
+  "ok": true,
+  "page": "/var/lib/bie/runs/kh4-khel-1172-jod/work/KHEL.html",
+  "bytes": 9230482,
+  "lines": 159,
+  "voiced": 159
+ },
+ "play 1": {
+  "play": {
+   "ok": false,
+   "stuck": [
+    "round 3: the play-tester stopped: TimeoutError: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".basket .mk\")\n  -     - locator resolved to <button type=\"button\" class=\"btn mk\">Make</button>\n  -   - attempting click action\n"
+   ],
+   "missing": [],
+   "errors": [
+    "round 1: Error: <circle> attribute r: A negative value is not valid. (\"-3.72896001066389\")",
+    "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-4.1862504367394955\")",
+    "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-8.127603172184067\")"
+   ],
+   "seconds": {
+    "1": 97.5,
+    "2": 95.5,
+    "ch": 76.1,
+    "all": 116.9
+   }
+  },
+  "play-tablet": {
+   "ok": false,
+   "stuck": [
+    "round 1: question 'earn' not passed after 7 tries",
+    "round 2: question 'earn' not passed after 7 tries",
+    "round 3: question 'earn' not passed after 7 tries"
+   ],
+   "missing": [],
+   "errors": [
+    "round 1: Error: <circle> attribute r: A negative value is not valid. (\"-37.9803856278368\")",
+    "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-62.808842031983545\")",
+    "round 3: Error: <circle> attribute r: A negative value is not valid. (\"-61.88554150659547\")"
+   ],
+   "seconds": {
+    "1": 65.3,
+    "2": 63.0,
+    "3": 64.9,
+    "ch": 69.4,
+    "all": 88.1
+   }
+  }
+ },
+ "boli 2": {
+  "lines": 1,
+  "written": 1,
+  "calls": 1,
+  "errors": []
+ },
+ "build 2": {
+  "ok": true,
+  "page": "/var/lib/bie/runs/kh4-khel-1172-jod/work/KHEL.html",
+  "bytes": 9246217,
+  "lines": 159,
+  "voiced": 159
+ },
+ "play 2": {
+  "play": {
+   "ok": true,
+   "stuck": [],
+   "missing": [],
+   "errors": [],
+   "seconds": {
+    "1": 74.5,
+    "2": 74.2,
+    "3": 83.1,
+    "ch": 57.6,
+    "all": 93.6
+   }
+  },
+  "play-tablet": {
+   "ok": false,
+   "stuck": [],
+   "missing": [],
+   "errors": [
+    "round 1: Error: <circle> attribute r: A negative value is not valid. (\"-110.27117875176319\")",
+    "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-76.75660675689838\")",
+    "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-3.728959575203284\")",
+    "round 3: Error: <circle> attribute r: A negative value is not valid. (\"-70.3219363131635\")"
+   ],
+   "seconds": {
+    "1": 47.8,
+    "2": 44.4,
+    "3": 49.9,
+    "ch": 47.8,
+    "all": 60.6
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 14855112,
+  "output_tokens": 221162
+ },
+ "published": [
+  "notes.md",
+  "world-plan.json",
+  "khel.json",
+  "review.md",
+  "check.txt",
+  "KHEL.html",
+  "KHEL.form.json",
+  "KHEL.world.json",
+  "lines.md",
+  "heading.json",
+  "play/",
+  "play-tablet/"
+ ],
+ "minutes": 40.1
+}

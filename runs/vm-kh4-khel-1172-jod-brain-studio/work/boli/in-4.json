@@ -1,0 +1,162 @@
+{
+ "h_cyc": {
+  "who": "ATP",
+  "en": "You need ATP without adding NADPH. Of the light reaction's two electron routes, which makes only one of the two?"
+ },
+ "x_cy_non": {
+  "who": "ATP",
+  "en": "Non-cyclic makes ATP and NADPH together, so by itself it cannot close a gap in ATP alone."
+ },
+ "x_cy_water": {
+  "who": "ATP",
+  "en": "Splitting water gives electrons, H⁺ and O₂. It is not a route that adds ATP alone."
+ },
+ "d_cyc": {
+  "who": "ATP",
+  "en": "Cyclic photophosphorylation: its electrons come back round to PS I, so it makes ATP and no NADPH."
+ },
+ "b_cyclic": {
+  "who": "ATP",
+  "en": "It is probably to meet this difference in number of ATP and NADPH used in the dark reaction that the cyclic phosphorylation takes place.",
+  "book": true
+ },
+ "q_turns": {
+  "who": "Triose phosphate",
+  "en": "One glucose has six carbons. How many turns of the cycle make one glucose?"
+ },
+ "h_turns": {
+  "who": "Triose phosphate",
+  "en": "Each turn fixes one CO₂, and each CO₂ brings one carbon."
+ },
+ "x_tn_1": {
+  "who": "Triose phosphate",
+  "en": "One turn fixes just one CO₂, one carbon: a sixth of a glucose."
+ },
+ "x_tn_12": {
+  "who": "Triose phosphate",
+  "en": "Twelve turns fix twelve carbons: enough for two glucose."
+ },
+ "x_tn_3": {
+  "who": "Triose phosphate",
+  "en": "Three turns fix three carbons: one of me, half a glucose."
+ },
+ "d_turns": {
+  "who": "Triose phosphate",
+  "en": "Six turns: six CO₂, six carbons, one glucose."
+ },
+ "b_turns": {
+  "who": "Triose phosphate",
+  "en": "To make one molecule of glucose 6 turns of the cycle are required.",
+  "book": true
+ },
+ "q_glu": {
+  "who": "ATP",
+  "en": "Then what does one glucose cost the cycle in all?"
+ },
+ "h_glu": {
+  "who": "ATP",
+  "en": "Take one turn's bill and multiply it by the turns one glucose needs."
+ },
+ "x_gl_12": {
+  "who": "ATP",
+  "en": "That counts reduction's ATP only. Regeneration adds 6 more."
+ },
+ "x_gl_one": {
+  "who": "ATP",
+  "en": "That is the bill for one CO₂, one turn. A glucose takes six turns."
+ },
+ "x_gl_18": {
+  "who": "ATP",
+  "en": "NADPH is 2 per turn, not 3: six turns use 12."
+ },
+ "d_glu": {
+  "who": "ATP",
+  "en": "Six turns × (3 ATP + 2 NADPH) = 18 ATP and 12 NADPH."
+ },
+ "s_glu": {
+  "who": "ATP",
+  "en": "In go 6 CO₂, 18 ATP and 12 NADPH; out come one glucose, 18 ADP and 12 NADP⁺. The spent ones go back to the thylakoid to be charged by light."
+ },
+ "q_free": {
+  "who": "RuBisCO",
+  "en": "Of the three stages, which spends no ATP and no NADPH at all?"
+ },
+ "h_free": {
+  "who": "RuBisCO",
+  "en": "Which stage only joins a gas onto a molecule that is already charged with energy?"
+ },
+ "x_fr_red": {
+  "who": "RuBisCO",
+  "en": "Reduction spends 2 ATP and 2 NADPH for each CO₂."
+ },
+ "x_fr_gen": {
+  "who": "RuBisCO",
+  "en": "Regeneration spends 1 ATP for each CO₂, to rebuild RuBP."
+ },
+ "d_free": {
+  "who": "RuBisCO",
+  "en": "Carboxylation: joining CO₂ costs nothing, because RuBP already carries energy."
+ },
+ "s_free": {
+  "who": "RuBisCO",
+  "en": "Joining CO₂ to RuBP is downhill: RuBP already holds energy from regeneration's ATP. I only make it go fast."
+ },
+ "q_pot": {
+  "who": "Triose phosphate",
+  "en": "A potato grows deep in dark soil. Where was the sugar for its starch made?"
+ },
+ "h_pot": {
+  "who": "Triose phosphate",
+  "en": "Which part of the plant has light, and so ATP and NADPH, to run this cycle?"
+ },
+ "x_pt_soil": {
+  "who": "Triose phosphate",
+  "en": "In the dark a potato makes no ATP or NADPH, so it cannot run this cycle."
+ },
+ "x_pt_root": {
+  "who": "Triose phosphate",
+  "en": "Water and minerals bring no carbon. The carbon came from CO₂ fixed in a leaf."
+ },
+ "d_pot": {
+  "who": "Triose phosphate",
+  "en": "In a leaf: triose phosphate became sucrose, travelled down, and was stored as starch in the potato."
+ },
+ "q_plants": {
+  "who": "RuBisCO",
+  "en": "In which plants does this cycle run?"
+ },
+ "h_plants": {
+  "who": "RuBisCO",
+  "en": "C₄ plants first catch CO₂ in another molecule. Where does that carbon go in the end?"
+ },
+ "x_pl_c3": {
+  "who": "RuBisCO",
+  "en": "C₄ plants catch CO₂ another way first, but in the end they too hand it to this cycle."
+ },
+ "x_pl_c4": {
+  "who": "RuBisCO",
+  "en": "C₃ plants run it too: their first product, 3-PGA, comes straight from it."
+ },
+ "d_plants": {
+  "who": "RuBisCO",
+  "en": "In all photosynthetic plants: C₄ plants too pass their CO₂ to this cycle in the end."
+ },
+ "b_all": {
+  "who": "RuBisCO",
+  "en": "Let us at the outset understand very clearly that the Calvin pathway occurs in all photosynthetic plants; it does not matter whether they have C₃ or C₄ (or any other) pathways.",
+  "book": true
+ },
+ "s_end": {
+  "who": "RuBP",
+  "en": "Three CO₂ in, one triose phosphate out, and all three of us back. Used every turn, rebuilt every turn: that is why I never run out."
+ },
+ "c_order": {
+  "who": "RuBisCO",
+  "en": "Tap the three stages in the order the cycle runs them."
+ },
+ "b_dark": {
+  "who": "ATP",
+  "en": "…immediately after light becomes unavailable, the biosynthetic process continues for some time, and then stops.",
+  "book": true
+ }
+}

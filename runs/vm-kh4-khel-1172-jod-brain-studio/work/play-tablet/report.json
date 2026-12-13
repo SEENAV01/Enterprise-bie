@@ -1,0 +1,237 @@
+{
+ "size": [
+  1180,
+  820
+ ],
+ "wrong_first": false,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "gas": {
+     "how": "self",
+     "why": false,
+     "label": "Kaunsi gas fix hoti hai"
+    },
+    "split": {
+     "how": "self",
+     "why": false,
+     "label": "6-carbon ka kya hota hai"
+    },
+    "name": {
+     "how": "self",
+     "why": true,
+     "label": "RuBisCO naam kyon"
+    },
+    "redbill": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "redout": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction se kya nikla"
+    },
+    "whyred": {
+     "how": "self",
+     "why": true,
+     "label": "Reduction naam kyon"
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Kitne triose phosphate wapas"
+    },
+    "genbill": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "earn": {
+     "how": "self",
+     "why": false,
+     "label": "Kamaai kahan jaati hai"
+    },
+    "cobill": {
+     "how": "self",
+     "why": false,
+     "label": "Har CO₂ ka bill"
+    },
+    "cyclic": {
+     "how": "self",
+     "why": true,
+     "label": "Extra ATP kahan se"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "acceptor": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ acceptor kaun"
+    },
+    "gas": {
+     "how": "self",
+     "why": false,
+     "label": "Kaunsi gas fix hoti hai"
+    },
+    "split": {
+     "how": "self",
+     "why": false,
+     "label": "6-carbon ka kya hota hai"
+    },
+    "crux": {
+     "how": "self",
+     "why": true,
+     "label": "Sabse zaroori kadam kyon"
+    },
+    "redbill": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "redout": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction se kya nikla"
+    },
+    "eat": {
+     "how": "self",
+     "why": false,
+     "label": "What if: sab bahar"
+    },
+    "skipped": {
+     "how": "self",
+     "why": false,
+     "label": "Kaunsa kadam chhoota"
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Kitne triose phosphate wapas"
+    },
+    "genbill": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "earn": {
+     "how": "self",
+     "why": false,
+     "label": "Kamaai kahan jaati hai"
+    },
+    "turns": {
+     "how": "self",
+     "why": false,
+     "label": "Ek glucose, kitne turns"
+    },
+    "glucose": {
+     "how": "self",
+     "why": false,
+     "label": "Ek glucose ka bill"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "self",
+     "why": false,
+     "label": "Cycle kahan chalta hai"
+    },
+    "gas": {
+     "how": "self",
+     "why": false,
+     "label": "Kaunsi gas fix hoti hai"
+    },
+    "stable": {
+     "how": "self",
+     "why": false,
+     "label": "Stable intermediate kaun"
+    },
+    "redbill": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "redout": {
+     "how": "self",
+     "why": false,
+     "label": "Reduction se kya nikla"
+    },
+    "whyred": {
+     "how": "self",
+     "why": true,
+     "label": "Reduction naam kyon"
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Kitne triose phosphate wapas"
+    },
+    "genbill": {
+     "how": "self",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "earn": {
+     "how": "self",
+     "why": false,
+     "label": "Kamaai kahan jaati hai"
+    },
+    "cobill": {
+     "how": "self",
+     "why": false,
+     "label": "Har CO₂ ka bill"
+    },
+    "cyclic": {
+     "how": "self",
+     "why": true,
+     "label": "Extra ATP kahan se"
+    },
+    "free": {
+     "how": "self",
+     "why": false,
+     "label": "Muft kadam kaunsa"
+    },
+    "potato": {
+     "how": "self",
+     "why": false,
+     "label": "Aaloo ka starch kahan bana"
+    },
+    "plants": {
+     "how": "self",
+     "why": false,
+     "label": "Kin paudhon mein"
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 11,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [
+  "round 1: Error: <circle> attribute r: A negative value is not valid. (\"-110.27117875176319\")",
+  "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-76.75660675689838\")",
+  "round 2: Error: <circle> attribute r: A negative value is not valid. (\"-3.728959575203284\")",
+  "round 3: Error: <circle> attribute r: A negative value is not valid. (\"-70.3219363131635\")"
+ ],
+ "shots": [],
+ "seconds": {
+  "1": 47.8,
+  "2": 44.4,
+  "3": 49.9,
+  "ch": 47.8,
+  "all": 60.6
+ },
+ "parallel": true,
+ "ok": false
+}

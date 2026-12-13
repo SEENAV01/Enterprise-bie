@@ -1,0 +1,2819 @@
+{
+ "schema": "bie.khel/1",
+ "id": "khel-11.7.2",
+ "section": "11.7.2",
+ "title": "The Calvin Cycle",
+ "title_card": {
+  "kicker": "BIE · XI, 11.7.2",
+  "text": "Help RuBisCO, RuBP, ATP and NADPH run the Calvin cycle in the stroma.\nFix 3 CO₂, earn 1 triose phosphate, and get every RuBP back.",
+  "legend": [
+   {
+    "kind": "bead",
+    "t": "1 molecule = 1 bead"
+   }
+  ],
+  "note": "3 turns are played together (3 CO₂) so the counts stay whole; the leaf runs one turn per CO₂, and 6 turns make 1 glucose"
+ },
+ "cast": {
+  "rubisco": {
+   "name": "RuBisCO",
+   "colour": "#2b8a3e",
+   "voice": "big"
+  },
+  "rubp": {
+   "name": "RuBP",
+   "colour": "#37b24d",
+   "voice": "warm"
+  },
+  "pga": {
+   "name": "3-PGA",
+   "colour": "#d6336c",
+   "voice": "deep"
+  },
+  "atp": {
+   "name": "ATP",
+   "colour": "#e8590c",
+   "voice": "quick"
+  },
+  "nadph": {
+   "name": "NADPH",
+   "colour": "#1c7ed6",
+   "voice": "calm"
+  },
+  "tp": {
+   "name": "Triose phosphate",
+   "colour": "#7048e8",
+   "voice": "bright"
+  }
+ },
+ "things": {
+  "co2": {
+   "what": "CO2",
+   "label": "CO₂"
+  },
+  "o2": {
+   "what": "O2",
+   "label": "O₂"
+  },
+  "h2o": {
+   "what": "H2O",
+   "label": "H₂O"
+  },
+  "c6": {
+   "label": "6-carbon (unstable)",
+   "pill": "#868e96"
+  },
+  "atp": {
+   "what": "ATP",
+   "label": "ATP",
+   "pill": "#e8590c"
+  },
+  "nadph": {
+   "what": "NADPH",
+   "label": "NADPH",
+   "pill": "#1c7ed6"
+  },
+  "adp": {
+   "what": "ADP",
+   "label": "ADP",
+   "pill": "#f08c00"
+  },
+  "nadp": {
+   "what": "NADP+",
+   "label": "NADP⁺",
+   "pill": "#4dabf7"
+  },
+  "pga": {
+   "what": "3-PGA",
+   "label": "3-PGA",
+   "pill": "#d6336c"
+  },
+  "tps": {
+   "what": "G3P",
+   "label": "Triose phosphate",
+   "pill": "#7048e8"
+  },
+  "atp6": {
+   "what": "ATP",
+   "label": "6 ATP",
+   "pill": "#e8590c"
+  },
+  "nadph6": {
+   "what": "NADPH",
+   "label": "6 NADPH",
+   "pill": "#1c7ed6"
+  },
+  "atp3": {
+   "what": "ATP",
+   "label": "3 ATP",
+   "pill": "#e8590c"
+  }
+ },
+ "terms_extra": [
+  "Carboxylation",
+  "Reduction",
+  "Regeneration",
+  "carboxylation",
+  "reduction",
+  "regeneration"
+ ],
+ "counts": {
+  "air_pool": 3,
+  "rubp_pool": 3,
+  "pga_pool": 0,
+  "tp_pool": 0
+ },
+ "goals": [
+  {
+   "label": "Triose phosphate",
+   "colour": "#7048e8"
+  }
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "title": "Round 1",
+   "sub": "naam ke saath",
+   "names": true,
+   "book": true,
+   "intro": [
+    "r1"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Round 2",
+   "sub": "bina naam + what if",
+   "intro": [
+    "r2"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Round 3",
+   "sub": "ulti duniya",
+   "mirror": true,
+   "intro": [
+    "r3"
+   ]
+  }
+ ],
+ "lines": {
+  "r1": {
+   "who": "rubp",
+   "en": "I am RuBP, this cycle's capital. Each CO₂ caught uses up one of me, yet a leaf never runs out of me. Play a turn and find out why.",
+   "hi": "Main RuBP hoon, is cycle ki poonji. Har pakde gaye CO₂ par mera ek hissa kharch hota hai, phir bhi leaf mein main kabhi khatam nahi hota. Ek turn khelo aur jaano kyun.",
+   "dev": "मैं आरयूबीपी हूँ, इस साइकिल की पूँजी। हर पकड़े गए सीओटू पर मेरा एक हिस्सा खर्च होता है, फिर भी लीफ़ में मैं कभी ख़त्म नहीं होता। एक टर्न खेलो और जानो क्यों।"
+  },
+  "r2": {
+   "who": "rubisco",
+   "en": "Round 2: no names on the map now. Play the turn from memory, and try one 'what if' on the way.",
+   "hi": "Round 2: ab map par koi naam nahi. Turn yaad se khelo, aur raste mein ek 'what if' bhi try karo.",
+   "dev": "राउंड टू: अब मैप पर कोई नाम नहीं। टर्न याद से खेलो, और रास्ते में एक 'व्हाट इफ़' भी ट्राई करो।"
+  },
+  "r3": {
+   "who": "tp",
+   "en": "Round 3: the world is flipped left to right. Find each step by what it does, not by where it sat.",
+   "hi": "Round 3: duniya left-right ulat gayi hai. Har step ko uske kaam se pehchano, uski jagah se nahi.",
+   "dev": "राउंड थ्री: दुनिया लेफ़्ट-राइट उलट गई है। हर स्टेप को उसके काम से पहचानो, उसकी जगह से नहीं।"
+  },
+  "t_goal": {
+   "who": "rubp",
+   "en": "Target for these three turns: fix 3 CO₂, send out 1 triose phosphate as sugar, and get all 3 RuBP back.",
+   "hi": "In teen turns ka target: 3 CO₂ fix karo, 1 triose phosphate sugar ban kar bahar bhejo, aur teeno RuBP wapas pao.",
+   "dev": "इन तीन टर्न्स का टारगेट: तीन सीओटू फ़िक्स करो, एक ट्रायोज़ फ़ॉस्फ़ेट शुगर बनकर बाहर भेजो, और तीनों आरयूबीपी वापस पाओ।"
+  },
+  "watch": {
+   "who": "rubp",
+   "en": "Watch once, then it is your turn.",
+   "hi": "Ek baar dekho, phir tumhari baari.",
+   "dev": "एक बार देखो, फिर तुम्हारी बारी।"
+  },
+  "yourturn": {
+   "who": "rubp",
+   "en": "Now you try it.",
+   "hi": "Ab tum karke dekho.",
+   "dev": "अब तुम करके देखो।"
+  },
+  "q_acc": {
+   "who": "rubisco",
+   "en": "Before we start: which molecule is this cycle's CO₂ acceptor?",
+   "ask": true,
+   "hi": "Shuru karne se pehle: is cycle ka CO₂ acceptor kaun sa molecule hai?",
+   "dev": "शुरू करने से पहले: इस साइकिल का सीओटू एक्सेप्टर कौन सा मॉलिक्यूल है?"
+  },
+  "h_acc": {
+   "who": "rubisco",
+   "en": "The acceptor is used up each time CO₂ joins it, and has to be rebuilt every turn.",
+   "hi": "Har baar CO₂ judne par acceptor kharch ho jata hai, aur har turn use dobara banana padta hai.",
+   "dev": "हर बार सीओटू जुड़ने पर एक्सेप्टर खर्च हो जाता है, और हर टर्न उसे दोबारा बनाना पड़ता है।"
+  },
+  "x_acc_pga": {
+   "who": "rubisco",
+   "en": "3-PGA is the first product, made only after CO₂ has been caught.",
+   "hi": "3-PGA pehla product hai, jo CO₂ pakde jaane ke baad hi banta hai.",
+   "dev": "थ्री पी जी ए पहला प्रोडक्ट है, जो सीओटू पकड़े जाने के बाद ही बनता है।"
+  },
+  "x_acc_rub": {
+   "who": "rubisco",
+   "en": "I am the enzyme that joins them. I am not used up, so I need no rebuilding.",
+   "hi": "Main woh enzyme hoon jo inhe jodta hai. Main kharch nahi hota, isliye mujhe dobara banana nahi padta.",
+   "dev": "मैं वो एंज़ाइम हूँ जो इन्हें जोड़ता है। मैं खर्च नहीं होता, इसलिए मुझे दोबारा बनाना नहीं पड़ता।"
+  },
+  "d_acc": {
+   "who": "rubisco",
+   "en": "RuBP: it takes up the CO₂, and the cycle rebuilds it every turn.",
+   "hi": "RuBP: yeh CO₂ leta hai, aur cycle har turn ise dobara banati hai.",
+   "dev": "आरयूबीपी: यह सीओटू लेता है, और साइकिल हर टर्न इसे दोबारा बनाती है।"
+  },
+  "q_where": {
+   "who": "rubisco",
+   "en": "Where in the chloroplast do I, and this whole cycle, work?",
+   "ask": true,
+   "hi": "Chloroplast mein main, aur yeh poori cycle, kahan kaam karti hai?",
+   "dev": "क्लोरोप्लास्ट में मैं, और यह पूरी साइकिल, कहाँ काम करती है?"
+  },
+  "h_where": {
+   "who": "rubisco",
+   "en": "The thylakoids release their ATP and NADPH on their outer side. I work where those land.",
+   "hi": "Thylakoids apna ATP aur NADPH apni bahar wali side par chhodte hain. Main wahin kaam karta hoon jahan woh girte hain.",
+   "dev": "थायलाकॉइड्स अपना एटीपी और एनएडीपीएच अपनी बाहर वाली साइड पर छोड़ते हैं। मैं वहीं काम करता हूँ जहाँ वो गिरते हैं।"
+  },
+  "x_wh_lumen": {
+   "who": "rubisco",
+   "en": "The lumen is inside the thylakoid sacs, where H⁺ pile up. No sugar is made in there.",
+   "hi": "Lumen thylakoid ki thailiyon ke andar hai, jahan H⁺ jama hote hain. Wahan sugar nahi banti.",
+   "dev": "ल्यूमेन थायलाकॉइड की थैलियों के अंदर है, जहाँ एच प्लस जमा होते हैं। वहाँ शुगर नहीं बनती।"
+  },
+  "x_wh_mem": {
+   "who": "rubisco",
+   "en": "The membrane traps light and makes ATP and NADPH; it hands them out to me, outside.",
+   "hi": "Membrane light pakadti hai aur ATP aur NADPH banati hai; phir unhe bahar mujhe de deti hai.",
+   "dev": "मेम्ब्रेन लाइट पकड़ती है और एटीपी और एनएडीपीएच बनाती है; फिर उन्हें बाहर मुझे दे देती है।"
+  },
+  "d_where": {
+   "who": "rubisco",
+   "en": "In the stroma, the fluid around the thylakoids, where CO₂, ATP and NADPH all meet.",
+   "hi": "Stroma mein, thylakoids ke aas-paas ke fluid mein, jahan CO₂, ATP aur NADPH teeno milte hain.",
+   "dev": "स्ट्रोमा में, थायलाकॉइड्स के आस-पास के फ़्लूइड में, जहाँ सीओटू, एटीपी और एनएडीपीएच तीनों मिलते हैं।"
+  },
+  "b_stroma": {
+   "who": "rubisco",
+   "en": "In stroma, enzymatic reactions synthesise sugar, which in turn forms starch.",
+   "book": "11.4",
+   "hi": "Stroma mein enzymes ki reactions sugar banati hain, aur us sugar se starch banta hai.",
+   "dev": "स्ट्रोमा में एंज़ाइम्स की रिएक्शन्स शुगर बनाती हैं, और उस शुगर से स्टार्च बनता है।"
+  },
+  "c_hi": {
+   "who": "rubisco",
+   "en": "I am RuBisCO, the enzyme in this stroma. Three RuBP wait by me. I fix a gas from the air onto each, if you bring the right one.",
+   "hi": "Main RuBisCO hoon, is stroma ka enzyme. Mere paas teen RuBP intezaar kar rahe hain. Sahi gas lao, to main hawa ki woh gas har ek par fix kar doon.",
+   "dev": "मैं रूबिस्को हूँ, इस स्ट्रोमा का एंज़ाइम। मेरे पास तीन आरयूबीपी इंतज़ार कर रहे हैं। सही गैस लाओ, तो मैं हवा की वो गैस हर एक पर फ़िक्स कर दूँ।"
+  },
+  "q_gas": {
+   "who": "rubisco",
+   "en": "Which of these do I fix onto RuBP in this cycle? Send it to me.",
+   "ask": true,
+   "hi": "Is cycle mein main inme se kise RuBP par fix karta hoon? Use mere paas bhejo.",
+   "dev": "इस साइकिल में मैं इनमें से किसे आरयूबीपी पर फ़िक्स करता हूँ? उसे मेरे पास भेजो।"
+  },
+  "h_gas": {
+   "who": "rubisco",
+   "en": "Sugar is built from carbon. Which of these three brings a carbon atom?",
+   "hi": "Sugar carbon se banti hai. In teeno mein se kaun carbon atom laata hai?",
+   "dev": "शुगर कार्बन से बनती है। इन तीनों में से कौन कार्बन एटम लाता है?"
+  },
+  "w_o2": {
+   "who": "rubisco",
+   "en": "I can join O₂ to RuBP too; that is my oxygenation activity. But O₂ brings no carbon for sugar.",
+   "hi": "Main O₂ ko bhi RuBP se jod sakta hoon; yeh meri oxygenation activity hai. Par O₂ sugar ke liye carbon nahi laati.",
+   "dev": "मैं ओटू को भी आरयूबीपी से जोड़ सकता हूँ; यह मेरी ऑक्सीजनेशन एक्टिविटी है। पर ओटू शुगर के लिए कार्बन नहीं लाती।"
+  },
+  "w_h2o": {
+   "who": "rubisco",
+   "en": "Water takes part in this step too, but it brings no carbon, so it is not what I fix. Sugar's carbon comes from another gas.",
+   "hi": "Paani bhi is step mein hissa leta hai, par carbon nahi laata, isliye main use fix nahi karta. Sugar ka carbon kisi aur gas se aata hai.",
+   "dev": "पानी भी इस स्टेप में हिस्सा लेता है, पर कार्बन नहीं लाता, इसलिए मैं उसे फ़िक्स नहीं करता। शुगर का कार्बन किसी और गैस से आता है।"
+  },
+  "w_gas_any": {
+   "who": "rubisco",
+   "en": "Bring it to me, the enzyme. A pool of molecules cannot fix anything by itself.",
+   "hi": "Ise mere paas lao, enzyme ke paas. Molecules ka dher apne aap kuch fix nahi kar sakta.",
+   "dev": "इसे मेरे पास लाओ, एंज़ाइम के पास। मॉलिक्यूल्स का ढेर अपने आप कुछ फ़िक्स नहीं कर सकता।"
+  },
+  "d_gas": {
+   "who": "rubisco",
+   "en": "CO₂ comes to me and joins RuBP. Its carbon is what this cycle fixes.",
+   "hi": "CO₂ mere paas aakar RuBP se judti hai. Iska carbon hi yeh cycle fix karti hai.",
+   "dev": "सीओटू मेरे पास आकर आरयूबीपी से जुड़ती है। इसका कार्बन ही यह साइकिल फ़िक्स करती है।"
+  },
+  "s_join": {
+   "who": "rubisco",
+   "en": "Three CO₂ joined three RuBP on me. Each pair made one 6-carbon molecule: RuBP's 5 carbons plus the 1 from CO₂.",
+   "hi": "Mujh par teen CO₂ teen RuBP se jud gaye. Har jodi ne ek 6-carbon molecule banaya: RuBP ke 5 carbon plus CO₂ ka 1.",
+   "dev": "मुझ पर तीन सीओटू तीन आरयूबीपी से जुड़ गए। हर जोड़ी ने एक सिक्स-कार्बन मॉलिक्यूल बनाया: आरयूबीपी के पाँच कार्बन प्लस सीओटू का एक।"
+  },
+  "q_c6": {
+   "who": "rubisco",
+   "en": "This 6-carbon molecule is not stable. What does each one turn into?",
+   "ask": true,
+   "hi": "Yeh 6-carbon molecule stable nahi hai. Har ek kis cheez mein badalta hai?",
+   "dev": "यह सिक्स-कार्बन मॉलिक्यूल स्टेबल नहीं है। हर एक किस चीज़ में बदलता है?"
+  },
+  "h_c6": {
+   "who": "rubisco",
+   "en": "The first product Calvin found had 3 carbons. How many of those fit in 6?",
+   "hi": "Calvin ko jo pehla product mila, usme 3 carbon the. 6 mein aise kitne aate hain?",
+   "dev": "केल्विन को जो पहला प्रोडक्ट मिला, उसमें तीन कार्बन थे। छह में ऐसे कितने आते हैं?"
+  },
+  "x_c6_glu": {
+   "who": "rubisco",
+   "en": "Glucose is far off: it takes six turns of the cycle. Right now the 6-carbon molecule simply breaks.",
+   "hi": "Glucose abhi bahut door hai: usme cycle ke chhe turn lagte hain. Abhi to 6-carbon molecule bas toot jata hai.",
+   "dev": "ग्लूकोज़ अभी बहुत दूर है: उसमें साइकिल के छह टर्न लगते हैं। अभी तो सिक्स-कार्बन मॉलिक्यूल बस टूट जाता है।"
+  },
+  "x_c6_back": {
+   "who": "rubisco",
+   "en": "The join does not undo itself. Once CO₂ is fixed, that RuBP is RuBP no more.",
+   "hi": "Yeh jod apne aap nahi khulta. Ek baar CO₂ fix ho gayi, to woh RuBP ab RuBP nahi raha.",
+   "dev": "यह जोड़ अपने आप नहीं खुलता। एक बार सीओटू फ़िक्स हो गई, तो वो आरयूबीपी अब आरयूबीपी नहीं रहा।"
+  },
+  "x_c6_three": {
+   "who": "rubisco",
+   "en": "Count again: the first product Calvin found was not a 2-carbon piece.",
+   "hi": "Phir se gino: Calvin ka pehla product 2-carbon wala tukda nahi tha.",
+   "dev": "फिर से गिनो: केल्विन का पहला प्रोडक्ट टू-कार्बन वाला टुकड़ा नहीं था।"
+  },
+  "d_c6": {
+   "who": "rubisco",
+   "en": "Each 6-carbon molecule breaks at once into two 3-PGA. So 3 RuBP and 3 CO₂ give 6 3-PGA.",
+   "hi": "Har 6-carbon molecule turant do 3-PGA mein toot jata hai. To 3 RuBP aur 3 CO₂ se 6 3-PGA bante hain.",
+   "dev": "हर सिक्स-कार्बन मॉलिक्यूल तुरंत दो थ्री पी जी ए में टूट जाता है। तो तीन आरयूबीपी और तीन सीओटू से छह थ्री पी जी ए बनते हैं।"
+  },
+  "q_stable": {
+   "who": "rubisco",
+   "en": "Carboxylation fixes CO₂ into a stable organic intermediate. Which molecule here is that?",
+   "ask": true,
+   "hi": "Carboxylation CO₂ ko ek stable organic intermediate mein fix karta hai. Yahan woh molecule kaun sa hai?",
+   "dev": "कार्बोक्सिलेशन सीओटू को एक स्टेबल ऑर्गेनिक इंटरमीडिएट में फ़िक्स करता है। यहाँ वो मॉलिक्यूल कौन सा है?"
+  },
+  "h_stable": {
+   "who": "rubisco",
+   "en": "Stable means it does not fall apart. Which one stays whole after the break, as the first product Calvin found?",
+   "hi": "Stable matlab jo bikhre nahi. Tootne ke baad kaun poora bana rehta hai, Calvin ka pehla product?",
+   "dev": "स्टेबल मतलब जो बिखरे नहीं। टूटने के बाद कौन पूरा बना रहता है, केल्विन का पहला प्रोडक्ट?"
+  },
+  "x_st_c6": {
+   "who": "rubisco",
+   "en": "That one breaks the moment it forms, so it is not stable.",
+   "hi": "Woh to bante hi toot jata hai, isliye stable nahi hai.",
+   "dev": "वो तो बनते ही टूट जाता है, इसलिए स्टेबल नहीं है।"
+  },
+  "x_st_rubp": {
+   "who": "rubisco",
+   "en": "RuBP is the acceptor: it was there before the fixing, waiting for CO₂.",
+   "hi": "RuBP acceptor hai: woh fixing se pehle hi wahan tha, CO₂ ka intezaar karte hue.",
+   "dev": "आरयूबीपी एक्सेप्टर है: वो फ़िक्सिंग से पहले ही वहाँ था, सीओटू का इंतज़ार करते हुए।"
+  },
+  "x_st_tp": {
+   "who": "rubisco",
+   "en": "Triose phosphate comes later, after reduction. Carboxylation stops at an acid.",
+   "hi": "Triose phosphate baad mein aata hai, reduction ke baad. Carboxylation ek acid par ruk jata hai.",
+   "dev": "ट्रायोज़ फ़ॉस्फ़ेट बाद में आता है, रिडक्शन के बाद। कार्बोक्सिलेशन एक एसिड पर रुक जाता है।"
+  },
+  "d_stable": {
+   "who": "rubisco",
+   "en": "3-PGA: it stays whole, so carboxylation's CO₂ ends up fixed in it.",
+   "hi": "3-PGA: yeh poora bana rehta hai, isliye carboxylation ki CO₂ isi mein fix hoti hai.",
+   "dev": "थ्री पी जी ए: यह पूरा बना रहता है, इसलिए कार्बोक्सिलेशन की सीओटू इसी में फ़िक्स होती है।"
+  },
+  "s_pga": {
+   "who": "pga",
+   "en": "Six of us 3-PGA now: 3 carbons each, a phosphate at one end and an acid group at the other. One RuBP and one CO₂ gave two of us.",
+   "hi": "Ab hum chhe 3-PGA hain: har ek mein 3 carbon, ek sire par phosphate aur doosre par acid group. Ek RuBP aur ek CO₂ se hum do bane.",
+   "dev": "अब हम छह थ्री पी जी ए हैं: हर एक में तीन कार्बन, एक सिरे पर फ़ॉस्फ़ेट और दूसरे पर एसिड ग्रुप। एक आरयूबीपी और एक सीओटू से हम दो बने।"
+  },
+  "b_pga": {
+   "who": "rubisco",
+   "en": "This reaction is catalysed by the enzyme RuBP carboxylase which results in the formation of two molecules of 3-PGA.",
+   "book": "11.7.2",
+   "hi": "Yeh reaction enzyme RuBP carboxylase chalata hai, aur isse 3-PGA ke do molecule bante hain.",
+   "dev": "यह रिएक्शन एंज़ाइम आरयूबीपी कार्बोक्सिलेज़ चलाता है, और इससे थ्री पी जी ए के दो मॉलिक्यूल बनते हैं।"
+  },
+  "b_def": {
+   "who": "rubisco",
+   "en": "Carboxylation is the fixation of CO₂ into a stable organic intermediate.",
+   "book": "11.7.2",
+   "hi": "Carboxylation matlab CO₂ ko ek stable organic intermediate mein fix karna.",
+   "dev": "कार्बोक्सिलेशन मतलब सीओटू को एक स्टेबल ऑर्गेनिक इंटरमीडिएट में फ़िक्स करना।"
+  },
+  "q_name": {
+   "who": "rubisco",
+   "en": "Why is my full name RuBP carboxylase-oxygenase?",
+   "ask": true,
+   "hi": "Mera poora naam RuBP carboxylase-oxygenase kyun hai?",
+   "dev": "मेरा पूरा नाम आर यू बी पी कार्बोक्सिलेज़-ऑक्सीजिनेज़ क्यों है?"
+  },
+  "h_name": {
+   "who": "rubisco",
+   "en": "-ase means enzyme. A carboxylase adds CO₂. What would an oxygenase add?",
+   "hi": "-ase ka matlab enzyme. Carboxylase CO₂ jodta hai. To oxygenase kya jodega?",
+   "dev": "एज़ का मतलब एंज़ाइम। कार्बोक्सिलेज़ सीओटू जोड़ता है। तो ऑक्सीजिनेज़ क्या जोड़ेगा?"
+  },
+  "x_nm_rel": {
+   "who": "rubisco",
+   "en": "I release no O₂. The O₂ of photosynthesis came from splitting water in the light reaction.",
+   "hi": "Main koi O₂ nahi chhodta. Photosynthesis ki O₂ light reaction mein paani tootne se aayi thi.",
+   "dev": "मैं कोई ओटू नहीं छोड़ता। फोटोसिंथेसिस की ओटू लाइट रिएक्शन में पानी टूटने से आई थी।"
+  },
+  "x_nm_need": {
+   "who": "rubisco",
+   "en": "I need no O₂ to fix CO₂. O₂ only competes with CO₂ for my grip on RuBP.",
+   "hi": "CO₂ fix karne ke liye mujhe O₂ nahi chahiye. O₂ to bas RuBP par meri pakad ke liye CO₂ se ladti hai.",
+   "dev": "सीओटू फिक्स करने के लिए मुझे ओटू नहीं चाहिए। ओटू तो बस आर यू बी पी पर मेरी पकड़ के लिए सीओटू से लड़ती है।"
+  },
+  "d_name": {
+   "who": "rubisco",
+   "en": "Besides CO₂, I can join O₂ to RuBP: that is my oxygenation activity. So: carboxylase-oxygenase, RuBisCO.",
+   "hi": "CO₂ ke alawa main O₂ ko bhi RuBP se jod sakta hoon: yahi meri oxygenation activity hai. Isliye: carboxylase-oxygenase, RuBisCO.",
+   "dev": "सीओटू के अलावा मैं ओटू को भी आर यू बी पी से जोड़ सकता हूँ: यही मेरी ऑक्सीजिनेशन एक्टिविटी है। इसलिए: कार्बोक्सिलेज़-ऑक्सीजिनेज़, रूबिस्को।"
+  },
+  "b_name": {
+   "who": "rubisco",
+   "en": "Since this enzyme also has an oxygenation activity it would be more correct to call it RuBP carboxylase-oxygenase or RuBisCO.",
+   "book": "11.7.2",
+   "hi": "Yeh enzyme oxygenation bhi karta hai, isliye ise RuBP carboxylase-oxygenase ya RuBisCO kehna zyada sahi hai.",
+   "dev": "यह एंज़ाइम ऑक्सीजिनेशन भी करता है, इसलिए इसे आर यू बी पी कार्बोक्सिलेज़-ऑक्सीजिनेज़ या रूबिस्को कहना ज़्यादा सही है।"
+  },
+  "q_crux": {
+   "who": "rubisco",
+   "en": "Why is carboxylation called the most crucial step of the cycle?",
+   "ask": true,
+   "hi": "Carboxylation ko cycle ka sabse zaroori step kyun kehte hain?",
+   "dev": "कार्बोक्सिलेशन को साइकिल का सबसे ज़रूरी स्टेप क्यों कहते हैं?"
+  },
+  "h_crux": {
+   "who": "rubisco",
+   "en": "Follow the carbon of any sugar back. Where did it first enter the cycle?",
+   "hi": "Kisi bhi sugar ke carbon ko peeche tak follow karo. Woh cycle mein sabse pehle kahan aaya?",
+   "dev": "किसी भी शुगर के कार्बन को पीछे तक फॉलो करो। वह साइकिल में सबसे पहले कहाँ आया?"
+  },
+  "x_cx_atp": {
+   "who": "rubisco",
+   "en": "Carboxylation spends no ATP and no NADPH at all. The spending happens in reduction and regeneration.",
+   "hi": "Carboxylation mein na ATP kharch hota hai na NADPH. Kharcha reduction aur regeneration mein hota hai.",
+   "dev": "कार्बोक्सिलेशन में न एटीपी खर्च होता है न एनएडीपीएच। खर्चा रिडक्शन और रीजनरेशन में होता है।"
+  },
+  "x_cx_sugar": {
+   "who": "rubisco",
+   "en": "No sugar is made here. Triose phosphate, the sugar, is made in reduction.",
+   "hi": "Yahan koi sugar nahi banti. Triose phosphate, yaani sugar, reduction mein banti hai.",
+   "dev": "यहाँ कोई शुगर नहीं बनती। ट्रायोज़ फॉस्फेट, यानी शुगर, रिडक्शन में बनती है।"
+  },
+  "d_crux": {
+   "who": "rubisco",
+   "en": "Here CO₂ from the air is fixed for the first time; every carbon in the sugar enters at this step.",
+   "hi": "Yahin hawa ki CO₂ pehli baar fix hoti hai; sugar ka har carbon isi step par andar aata hai.",
+   "dev": "यहीं हवा की सीओटू पहली बार फिक्स होती है; शुगर का हर कार्बन इसी स्टेप पर अंदर आता है।"
+  },
+  "b_crucial": {
+   "who": "rubisco",
+   "en": "Carboxylation is the most crucial step of the Calvin cycle where CO₂ is utilised for the carboxylation of RuBP.",
+   "book": "11.7.2",
+   "hi": "Calvin cycle ka sabse zaroori step carboxylation hai, jahan CO₂ RuBP ke carboxylation mein lagti hai.",
+   "dev": "केल्विन साइकिल का सबसे ज़रूरी स्टेप कार्बोक्सिलेशन है, जहाँ सीओटू आर यू बी पी के कार्बोक्सिलेशन में लगती है।"
+  },
+  "n_hi": {
+   "who": "nadph",
+   "en": "ATP and I, NADPH, come from the thylakoid, charged by light. These 3-PGA are acids; turning them into sugar costs us.",
+   "hi": "ATP aur main, NADPH, thylakoid se aate hain, light se charge hokar. Yeh 3-PGA acid hain; inhe sugar banane mein hamara kharcha hota hai.",
+   "dev": "एटीपी और मैं, एनएडीपीएच, थायलाकॉइड से आते हैं, लाइट से चार्ज होकर। ये थ्री पी जी ए एसिड हैं; इन्हें शुगर बनाने में हमारा खर्चा होता है।"
+  },
+  "q_redbill": {
+   "who": "nadph",
+   "en": "Six 3-PGA must become sugar. Put on the pan exactly what reduction spends on them.",
+   "ask": true,
+   "hi": "Chhah 3-PGA ko sugar banna hai. Taraazu par theek utna rakho jitna reduction inpar kharch karta hai.",
+   "dev": "छह थ्री पी जी ए को शुगर बनना है। तराज़ू पर ठीक उतना रखो जितना रिडक्शन इनपर खर्च करता है।"
+  },
+  "h_redbill": {
+   "who": "nadph",
+   "en": "Each 3-PGA needs one phosphate from one carrier and one load of electrons from the other. Now count for six.",
+   "hi": "Har 3-PGA ko ek carrier se ek phosphate aur doosre se ek load electrons chahiye. Ab chhah ke liye gino.",
+   "dev": "हर थ्री पी जी ए को एक कैरियर से एक फॉस्फेट और दूसरे से एक लोड इलेक्ट्रॉन चाहिए। अब छह के लिए गिनो।"
+  },
+  "x_rb_adp": {
+   "who": "nadph",
+   "en": "ADP is ATP already spent. It has no phosphate to spare.",
+   "hi": "ADP to pehle se kharch hua ATP hai. Uske paas dene ko phosphate nahi.",
+   "dev": "एडीपी तो पहले से खर्च हुआ एटीपी है। उसके पास देने को फॉस्फेट नहीं।"
+  },
+  "x_rb_nadp": {
+   "who": "nadph",
+   "en": "NADP⁺ is NADPH already emptied. It has no electrons left to give.",
+   "hi": "NADP⁺ to pehle se khaali hua NADPH hai. Uske paas dene ko electrons nahi bache.",
+   "dev": "एनएडीपी प्लस तो पहले से खाली हुआ एनएडीपीएच है। उसके पास देने को इलेक्ट्रॉन नहीं बचे।"
+  },
+  "m_rb_atp": {
+   "who": "nadph",
+   "en": "Short of ATP: each 3-PGA first takes a phosphate from one ATP.",
+   "hi": "ATP kam hai: har 3-PGA pehle ek ATP se ek phosphate leta hai.",
+   "dev": "एटीपी कम है: हर थ्री पी जी ए पहले एक एटीपी से एक फॉस्फेट लेता है।"
+  },
+  "m_rb_nadph": {
+   "who": "nadph",
+   "en": "Short of NADPH: each 3-PGA then takes electrons and hydrogen from one NADPH.",
+   "hi": "NADPH kam hai: har 3-PGA phir ek NADPH se electrons aur hydrogen leta hai.",
+   "dev": "एनएडीपीएच कम है: हर थ्री पी जी ए फिर एक एनएडीपीएच से इलेक्ट्रॉन और हाइड्रोजन लेता है।"
+  },
+  "e_rb_atp": {
+   "who": "nadph",
+   "en": "Too many ATP: here it is one per 3-PGA. The third ATP of each CO₂ is spent later, in regeneration.",
+   "hi": "ATP zyada ho gaye: yahan har 3-PGA par ek hi lagta hai. Har CO₂ ka teesra ATP baad mein, regeneration mein lagta hai.",
+   "dev": "एटीपी ज़्यादा हो गए: यहाँ हर थ्री पी जी ए पर एक ही लगता है। हर सीओटू का तीसरा एटीपी बाद में, रीजनरेशन में लगता है।"
+  },
+  "e_rb_nadph": {
+   "who": "nadph",
+   "en": "Too many NADPH: one per 3-PGA is all reduction takes.",
+   "hi": "NADPH zyada ho gaye: reduction har 3-PGA par bas ek leta hai.",
+   "dev": "एनएडीपीएच ज़्यादा हो गए: रिडक्शन हर थ्री पी जी ए पर बस एक लेता है।"
+  },
+  "d_redbill": {
+   "who": "nadph",
+   "en": "Six ATP and six NADPH: one of each for every 3-PGA.",
+   "hi": "Chhah ATP aur chhah NADPH: har 3-PGA ke liye dono ka ek-ek.",
+   "dev": "छह एटीपी और छह एनएडीपीएच: हर थ्री पी जी ए के लिए दोनों का एक-एक।"
+  },
+  "s_red": {
+   "who": "atp",
+   "en": "Right bill: one ATP and one NADPH went into each 3-PGA, six of each, because every 3-PGA is changed on its own.",
+   "hi": "Sahi bill: har 3-PGA mein ek ATP aur ek NADPH gaya, dono chhah-chhah, kyunki har 3-PGA alag se badalta hai.",
+   "dev": "सही बिल: हर थ्री पी जी ए में एक एटीपी और एक एनएडीपीएच गया, दोनों छह-छह, क्योंकि हर थ्री पी जी ए अलग से बदलता है।"
+  },
+  "q_redout": {
+   "who": "nadph",
+   "en": "Reduction is done. What comes out of it? Tick every one.",
+   "ask": true,
+   "hi": "Reduction ho gaya. Isse kya-kya nikalta hai? Sab par tick karo.",
+   "dev": "रिडक्शन हो गया। इससे क्या-क्या निकलता है? सब पर टिक करो।"
+  },
+  "h_redout": {
+   "who": "nadph",
+   "en": "Each 3-PGA became a 3-carbon sugar, and each carrier left behind its emptied form.",
+   "hi": "Har 3-PGA ek 3-carbon sugar ban gaya, aur har carrier apna khaali roop chhod gaya.",
+   "dev": "हर थ्री पी जी ए एक थ्री-कार्बन शुगर बन गया, और हर कैरियर अपना खाली रूप छोड़ गया।"
+  },
+  "x_out_nad": {
+   "who": "nadph",
+   "en": "NAD⁺ is not ours. The carrier of photosynthesis is NADP⁺, with the extra phosphate.",
+   "hi": "NAD⁺ hamara nahi hai. Photosynthesis ka carrier NADP⁺ hai, ek extra phosphate ke saath.",
+   "dev": "एनएडी प्लस हमारा नहीं है। फोटोसिंथेसिस का कैरियर एनएडीपी प्लस है, एक एक्स्ट्रा फॉस्फेट के साथ।"
+  },
+  "x_out_co2": {
+   "who": "nadph",
+   "en": "No CO₂ leaves. Every carbon fixed stays on in the sugar.",
+   "hi": "Koi CO₂ bahar nahi jaati. Fix hua har carbon sugar mein hi rehta hai.",
+   "dev": "कोई सीओटू बाहर नहीं जाती। फिक्स हुआ हर कार्बन शुगर में ही रहता है।"
+  },
+  "d_redout": {
+   "who": "nadph",
+   "en": "Out come triose phosphate, ADP and NADP⁺. No NAD⁺, and no CO₂.",
+   "hi": "Nikalte hain triose phosphate, ADP aur NADP⁺. Na NAD⁺, na CO₂.",
+   "dev": "निकलते हैं ट्रायोज़ फॉस्फेट, एडीपी और एनएडीपी प्लस। न एनएडी प्लस, न सीओटू।"
+  },
+  "s_tp": {
+   "who": "tp",
+   "en": "I am triose phosphate, six of me: a 3-carbon sugar with a phosphate. The spent ATP and NADPH leave as ADP and NADP⁺.",
+   "hi": "Main triose phosphate hoon, chhah: phosphate wali 3-carbon sugar. Kharch hue ATP aur NADPH, ADP aur NADP⁺ banke nikalte hain.",
+   "dev": "मैं ट्रायोज़ फॉस्फेट हूँ, छह: फॉस्फेट वाली थ्री-कार्बन शुगर। खर्च हुए एटीपी और एनएडीपीएच, एडीपी और एनएडीपी प्लस बनके निकलते हैं।"
+  },
+  "q_whyred": {
+   "who": "tp",
+   "en": "Why is this step named reduction?",
+   "ask": true,
+   "hi": "Is step ka naam reduction kyun hai?",
+   "dev": "इस स्टेप का नाम रिडक्शन क्यों है?"
+  },
+  "h_whyred": {
+   "who": "tp",
+   "en": "In chemistry, reduction means gaining something tiny with a negative charge. What did each 3-PGA gain?",
+   "hi": "Chemistry mein reduction matlab negative charge wali koi chhoti si cheez paana. Har 3-PGA ko kya mila?",
+   "dev": "केमिस्ट्री में रिडक्शन मतलब नेगेटिव चार्ज वाली कोई छोटी सी चीज़ पाना। हर थ्री पी जी ए को क्या मिला?"
+  },
+  "x_wr_atp": {
+   "who": "tp",
+   "en": "Adding phosphate is phosphorylation, ATP's part. The step's name comes from what NADPH gives.",
+   "hi": "Phosphate jodna phosphorylation hai, ATP ka kaam. Step ka naam NADPH ke diye se aata hai.",
+   "dev": "फॉस्फेट जोड़ना फॉस्फोरिलेशन है, एटीपी का काम। स्टेप का नाम एनएडीपीएच के दिए से आता है।"
+  },
+  "x_wr_c": {
+   "who": "tp",
+   "en": "No carbon was lost: six 3-PGA and six triose phosphate hold the same 18 carbons.",
+   "hi": "Koi carbon nahi khoya: chhah 3-PGA aur chhah triose phosphate mein wahi 18 carbon hain.",
+   "dev": "कोई कार्बन नहीं खोया: छह थ्री पी जी ए और छह ट्रायोज़ फॉस्फेट में वही अठारह कार्बन हैं।"
+  },
+  "x_wr_small": {
+   "who": "tp",
+   "en": "Each of us is still 3 carbons. Reduction is about a gain, not a smaller molecule.",
+   "hi": "Hum mein se har ek ab bhi 3 carbon ka hai. Reduction kuch paane ki baat hai, chhote molecule ki nahi.",
+   "dev": "हम में से हर एक अब भी तीन कार्बन का है। रिडक्शन कुछ पाने की बात है, छोटे मॉलिक्यूल की नहीं।"
+  },
+  "d_whyred": {
+   "who": "tp",
+   "en": "NADPH gave each 3-PGA electrons with hydrogen. Gaining electrons is called reduction.",
+   "hi": "NADPH ne har 3-PGA ko hydrogen ke saath electrons diye. Electrons paane ko reduction kehte hain.",
+   "dev": "एनएडीपीएच ने हर थ्री पी जी ए को हाइड्रोजन के साथ इलेक्ट्रॉन दिए। इलेक्ट्रॉन पाने को रिडक्शन कहते हैं।"
+  },
+  "b_red": {
+   "who": "nadph",
+   "en": "The steps involve utilisation of 2 molecules of ATP for phosphorylation and two of NADPH for reduction per CO₂ molecule fixed.",
+   "book": "11.7.2",
+   "hi": "Har fix hue CO₂ par 2 ATP phosphorylation mein aur 2 NADPH reduction mein lagte hain.",
+   "dev": "हर फिक्स हुए सीओटू पर दो एटीपी फॉस्फोरिलेशन में और दो एनएडीपीएच रिडक्शन में लगते हैं।"
+  },
+  "q_eat": {
+   "who": "rubp",
+   "en": "What if all 6 triose phosphate went out as sugar this turn, and none came back?",
+   "ask": true,
+   "hi": "Agar is round saare 6 triose phosphate sugar banke nikal jaayein, aur koi wapas na aaye, to?",
+   "dev": "अगर इस राउंड सारे छह ट्रायोज़ फॉस्फेट शुगर बनके निकल जाएँ, और कोई वापस न आए, तो?"
+  },
+  "wi_stuck": {
+   "who": "rubisco",
+   "en": "The next CO₂ that drifts in will find nothing to be fixed onto: the RuBP pool is empty.",
+   "hi": "Agli CO₂ jo andar aayegi, use judne ke liye kuch nahi milega: RuBP ka pool khaali hai.",
+   "dev": "अगली सीओटू जो अंदर आएगी, उसे जुड़ने के लिए कुछ नहीं मिलेगा: आर यू बी पी का पूल खाली है।"
+  },
+  "j_eat_ok": {
+   "who": "rubp",
+   "en": "Right. The sugar came out once, but the capital went with it, so the cycle stopped.",
+   "hi": "Sahi. Sugar ek baar to nikli, par poonji bhi saath chali gayi, isliye cycle ruk gayi.",
+   "dev": "सही। शुगर एक बार तो निकली, पर पूँजी भी साथ चली गई, इसलिए साइकिल रुक गई।"
+  },
+  "j_eat_no": {
+   "who": "rubp",
+   "en": "Not so. With all six gone, no RuBP was rebuilt, so the next CO₂ found no acceptor and the cycle stopped.",
+   "hi": "Aisa nahi. Saare chhah chale gaye to koi RuBP dobara nahi bana, agli CO₂ ko koi acceptor nahi mila aur cycle ruk gayi.",
+   "dev": "ऐसा नहीं। सारे छह चले गए तो कोई आर यू बी पी दोबारा नहीं बना, अगली सीओटू को कोई एक्सेप्टर नहीं मिला और साइकिल रुक गई।"
+  },
+  "q_skip": {
+   "who": "rubisco",
+   "en": "That turn skipped one stage. Which one?",
+   "ask": true,
+   "hi": "Is turn mein ek stage chhoot gaya. Kaun sa?",
+   "dev": "इस टर्न में एक स्टेज छूट गया। कौन सा?"
+  },
+  "h_skip": {
+   "who": "rubisco",
+   "en": "The turn kept all the earning and lost the capital. Which stage hands the capital back?",
+   "hi": "Turn ne saari kamaai rakh li aur poonji kho di. Kaun sa stage poonji wapas deta hai?",
+   "dev": "टर्न ने सारी कमाई रख ली और पूँजी खो दी। कौन सा स्टेज पूँजी वापस देता है?"
+  },
+  "x_sk_red": {
+   "who": "rubisco",
+   "en": "Reduction did run: that is how the 3-PGA became triose phosphate.",
+   "hi": "Reduction to chala tha: usi se 3-PGA triose phosphate bana.",
+   "dev": "रिडक्शन तो चला था: उसी से थ्री पी जी ए ट्रायोज़ फॉस्फेट बना।"
+  },
+  "x_sk_carb": {
+   "who": "rubisco",
+   "en": "Carboxylation did run: that is how the 3-PGA were made in the first place.",
+   "hi": "Carboxylation to chala tha: usi se 3-PGA sabse pehle bane the.",
+   "dev": "कार्बोक्सिलेशन तो चला था: उसी से थ्री पी जी ए सबसे पहले बने थे।"
+  },
+  "d_skip": {
+   "who": "rubisco",
+   "en": "Regeneration was skipped: no triose phosphate went back to rebuild RuBP.",
+   "hi": "Regeneration chhoot gaya: koi triose phosphate RuBP dobara banane wapas nahi gaya.",
+   "dev": "रीजेनरेशन छूट गया: कोई ट्रायोज़ फॉस्फेट आरयूबीपी दोबारा बनाने वापस नहीं गया।"
+  },
+  "b_regen": {
+   "who": "rubp",
+   "en": "Regeneration of the CO₂ acceptor molecule RuBP is crucial if the cycle is to continue uninterrupted.",
+   "book": "11.7.2",
+   "hi": "CO₂ pakadne wala RuBP dobara banna zaroori hai, tabhi cycle bina ruke chalta rehta hai.",
+   "dev": "सीओटू पकड़ने वाला आरयूबीपी दोबारा बनना ज़रूरी है, तभी साइकिल बिना रुके चलता रहता है।"
+  },
+  "wi_mend": {
+   "who": "rubp",
+   "en": "Let us rewind: the six triose phosphate come back, and this time we play the turn the right way.",
+   "hi": "Chalo peeche chalte hain: chhe triose phosphate wapas aate hain, aur is baar turn sahi tarah khelte hain.",
+   "dev": "चलो पीछे चलते हैं: छह ट्रायोज़ फॉस्फेट वापस आते हैं, और इस बार टर्न सही तरह खेलते हैं।"
+  },
+  "q_back": {
+   "who": "rubp",
+   "en": "All 3 of me were used up; my pool is empty. Of these 6 triose phosphate, how many must come back to rebuild 3 RuBP?",
+   "ask": true,
+   "hi": "Mere teeno kharch ho gaye; mera pool khaali hai. In 6 triose phosphate mein se kitne wapas aayein ki 3 RuBP ban jaayein?",
+   "dev": "मेरे तीनों ख़र्च हो गए; मेरा पूल ख़ाली है। इन छह ट्रायोज़ फॉस्फेट में से कितने वापस आएँ कि तीन आरयूबीपी बन जाएँ?"
+  },
+  "h_back": {
+   "who": "rubp",
+   "en": "Count carbons: three RuBP need fifteen, and each triose phosphate brings three.",
+   "hi": "Carbon gino: teen RuBP ko pandrah chahiye, aur har triose phosphate teen laata hai.",
+   "dev": "कार्बन गिनो: तीन आरयूबीपी को पंद्रह चाहिए, और हर ट्रायोज़ फॉस्फेट तीन लाता है।"
+  },
+  "x_bk_6": {
+   "who": "rubp",
+   "en": "All six back would leave nothing to earn: the cycle would fix carbon and send out no sugar.",
+   "hi": "Chhe ke chhe wapas gaye to kamaai kuch nahi bachegi: cycle carbon pakdega par sugar bahar nahi bhejega.",
+   "dev": "छह के छह वापस गए तो कमाई कुछ नहीं बचेगी: साइकिल कार्बन पकड़ेगा पर शुगर बाहर नहीं भेजेगा।"
+  },
+  "x_bk_3": {
+   "who": "rubp",
+   "en": "Three bring only 9 carbons, but three RuBP need fifteen.",
+   "hi": "Teen sirf 9 carbon laate hain, par teen RuBP ko pandrah chahiye.",
+   "dev": "तीन सिर्फ़ नौ कार्बन लाते हैं, पर तीन आरयूबीपी को पंद्रह चाहिए।"
+  },
+  "x_bk_1": {
+   "who": "rubp",
+   "en": "One brings only 3 carbons. One is the earning, not the capital.",
+   "hi": "Ek sirf 3 carbon laata hai. Ek to kamaai hai, poonji nahi.",
+   "dev": "एक सिर्फ़ तीन कार्बन लाता है। एक तो कमाई है, पूँजी नहीं।"
+  },
+  "d_back": {
+   "who": "rubp",
+   "en": "Five: 5 × 3 = 15 carbons, just enough for three 5-carbon RuBP. One is left over.",
+   "hi": "Paanch: 5 × 3 = 15 carbon, teen 5-carbon RuBP ke liye bilkul poore. Ek bach jaata hai.",
+   "dev": "पाँच: पाँच गुणा तीन, पंद्रह कार्बन, तीन पाँच-कार्बन आरयूबीपी के लिए बिल्कुल पूरे। एक बच जाता है।"
+  },
+  "q_genbill": {
+   "who": "atp",
+   "en": "Turning 5 triose phosphate into 3 RuBP has a cost too. Put that cost on the pan.",
+   "ask": true,
+   "hi": "5 triose phosphate ko 3 RuBP banane ka bhi kharcha hai. Woh kharcha palde par rakho.",
+   "dev": "पाँच ट्रायोज़ फॉस्फेट को तीन आरयूबीपी बनाने का भी ख़र्चा है। वह ख़र्चा पलड़े पर रखो।"
+  },
+  "h_genbill": {
+   "who": "atp",
+   "en": "RuBP has two phosphates, triose phosphate only one. What adds the missing one, and how many times?",
+   "hi": "RuBP mein do phosphate hain, triose phosphate mein sirf ek. Kami wala kaun jodta hai, aur kitni baar?",
+   "dev": "आरयूबीपी में दो फॉस्फेट हैं, ट्रायोज़ फॉस्फेट में सिर्फ़ एक। कमी वाला कौन जोड़ता है, और कितनी बार?"
+  },
+  "x_gb_nadph": {
+   "who": "atp",
+   "en": "No NADPH here. NADPH is spent only in reduction.",
+   "hi": "Yahan NADPH nahi. NADPH sirf reduction mein kharch hota hai.",
+   "dev": "यहाँ एनएडीपीएच नहीं। एनएडीपीएच सिर्फ़ रिडक्शन में ख़र्च होता है।"
+  },
+  "x_gb_co2": {
+   "who": "atp",
+   "en": "No new CO₂. RuBP is rebuilt only from carbon already caught.",
+   "hi": "Naya CO₂ nahi. RuBP sirf pehle se pakde carbon se dobara banta hai.",
+   "dev": "नया सीओटू नहीं। आरयूबीपी सिर्फ़ पहले से पकड़े कार्बन से दोबारा बनता है।"
+  },
+  "x_gb_adp": {
+   "who": "atp",
+   "en": "ADP is ATP already spent. It has no phosphate to give.",
+   "hi": "ADP to kharch ho chuka ATP hai. Uske paas dene ko phosphate nahi.",
+   "dev": "एडीपी तो ख़र्च हो चुका एटीपी है। उसके पास देने को फॉस्फेट नहीं।"
+  },
+  "m_gb_atp": {
+   "who": "atp",
+   "en": "Short: each of the 3 RuBP needs one phosphate from one ATP.",
+   "hi": "Kam hai: 3 RuBP mein se har ek ko ek ATP se ek phosphate chahiye.",
+   "dev": "कम है: तीन आरयूबीपी में से हर एक को एक एटीपी से एक फॉस्फेट चाहिए।"
+  },
+  "e_gb_atp": {
+   "who": "atp",
+   "en": "Too many: one ATP per RuBP is enough, 3 in all.",
+   "hi": "Zyada hai: har RuBP ko ek ATP kaafi hai, kul 3.",
+   "dev": "ज़्यादा है: हर आरयूबीपी को एक एटीपी काफ़ी है, कुल तीन।"
+  },
+  "d_genbill": {
+   "who": "atp",
+   "en": "Three ATP: one gives each RuBP its second phosphate.",
+   "hi": "Teen ATP: har ek RuBP ko uska doosra phosphate deta hai.",
+   "dev": "तीन एटीपी: हर एक आरयूबीपी को उसका दूसरा फॉस्फेट देता है।"
+  },
+  "s_rubp": {
+   "who": "rubp",
+   "en": "All 3 of me are back! Five triose phosphate gave fifteen carbons for three 5-carbon RuBP, and 3 ATP gave each its second phosphate, leaving 3 ADP.",
+   "hi": "Hum teeno RuBP wapas aa gaye! Paanch triose phosphate ne pandrah carbon diye, teen 5-carbon RuBP ke liye, aur 3 ATP ne har ek ko doosra phosphate diya, peeche bache 3 ADP.",
+   "dev": "हम तीनों आर यू बी पी वापस आ गए! पाँच ट्रायोज़ फ़ॉस्फ़ेट ने पंद्रह कार्बन दिए, तीन फ़ाइव-कार्बन आर यू बी पी के लिए, और तीन एटीपी ने हर एक को दूसरा फ़ॉस्फ़ेट दिया, पीछे बचे तीन एडीपी।"
+  },
+  "b_regen2": {
+   "who": "atp",
+   "en": "The regeneration steps require one ATP for phosphorylation to form RuBP.",
+   "book": "11.7.2",
+   "hi": "RuBP dobara banane mein phosphate jodne ke liye ek ATP lagta hai.",
+   "dev": "आरयूबीपी दोबारा बनाने में फॉस्फेट जोड़ने के लिए एक एटीपी लगता है।"
+  },
+  "q_earn": {
+   "who": "tp",
+   "en": "One triose phosphate is left over. Send it where it belongs.",
+   "ask": true,
+   "hi": "Ek triose phosphate bach gaya. Use uski sahi jagah bhejo.",
+   "dev": "एक ट्रायोज़ फॉस्फेट बच गया। उसे उसकी सही जगह भेजो।"
+  },
+  "h_earn": {
+   "who": "tp",
+   "en": "This one is the cycle's earning. Where does a plant send or keep its sugar?",
+   "hi": "Yeh cycle ki kamaai hai. Paudha apni sugar kahan bhejta ya rakhta hai?",
+   "dev": "यह साइकिल की कमाई है। पौधा अपनी शुगर कहाँ भेजता या रखता है?"
+  },
+  "x_earn_rubp": {
+   "who": "tp",
+   "en": "RuBP is already whole again: the five rebuilt all three. This spare one is not needed there.",
+   "hi": "RuBP to phir se poora ho gaya: paanch ne teeno bana diye. Is bache hue ki wahan zaroorat nahi.",
+   "dev": "आरयूबीपी तो फिर से पूरा हो गया: पाँच ने तीनों बना दिए। इस बचे हुए की वहाँ ज़रूरत नहीं।"
+  },
+  "x_earn_pga": {
+   "who": "tp",
+   "en": "Sugar does not turn back into an acid. 3-PGA was the step before me.",
+   "hi": "Sugar wapas acid nahi banti. 3-PGA to mujhse pehle wala step tha.",
+   "dev": "शुगर वापस एसिड नहीं बनती। थ्री पी जी ए तो मुझसे पहले वाला स्टेप था।"
+  },
+  "d_earn": {
+   "who": "tp",
+   "en": "The spare triose phosphate goes out to become sucrose and starch.",
+   "hi": "Bacha hua triose phosphate bahar jaakar sucrose aur starch banta hai.",
+   "dev": "बचा हुआ ट्रायोज़ फॉस्फेट बाहर जाकर सुक्रोज़ और स्टार्च बनता है।"
+  },
+  "s_earn": {
+   "who": "tp",
+   "en": "I am the earning! From me the plant makes sucrose to send around, and starch to store. Three CO₂ came in; my 3 carbons go out.",
+   "hi": "Main hoon kamaai! Mujhse paudha sucrose banata hai sab jagah bhejne ke liye, aur starch rakhne ke liye. Teen CO₂ aaye; mere 3 carbon bahar jaate hain.",
+   "dev": "मैं हूँ कमाई! मुझसे पौधा सुक्रोज़ बनाता है सब जगह भेजने के लिए, और स्टार्च रखने के लिए। तीन सीओटू आए; मेरे तीन कार्बन बाहर जाते हैं।"
+  },
+  "q_cobill": {
+   "who": "atp",
+   "en": "This turn spent 9 ATP and 6 NADPH on 3 CO₂. Put the bill for just 1 CO₂ on the pan.",
+   "ask": true,
+   "hi": "Is turn ne 3 CO₂ par 9 ATP aur 6 NADPH kharch kiye. Sirf 1 CO₂ ka bill palde par rakho.",
+   "dev": "इस टर्न ने तीन सीओटू पर नौ एटीपी और छह एनएडीपीएच ख़र्च किए। सिर्फ़ एक सीओटू का बिल पलड़े पर रखो।"
+  },
+  "h_cobill": {
+   "who": "atp",
+   "en": "Share the turn's spending equally among the 3 CO₂ that came in.",
+   "hi": "Turn ka kharcha aaye hue 3 CO₂ mein barabar baanto.",
+   "dev": "टर्न का ख़र्चा आए हुए तीन सीओटू में बराबर बाँटो।"
+  },
+  "x_cb_adp": {
+   "who": "atp",
+   "en": "ADP is the spent form. A bill counts the charged ATP that goes in.",
+   "hi": "ADP kharch hua roop hai. Bill mein andar jaane wala chaarj ATP gina jaata hai.",
+   "dev": "एडीपी ख़र्च हुआ रूप है। बिल में अंदर जाने वाला चार्ज एटीपी गिना जाता है।"
+  },
+  "x_cb_nadp": {
+   "who": "atp",
+   "en": "NADP⁺ is the emptied form. A bill counts the NADPH that goes in.",
+   "hi": "NADP⁺ khaali roop hai. Bill mein andar jaane wala NADPH gina jaata hai.",
+   "dev": "एनएडीपी प्लस ख़ाली रूप है। बिल में अंदर जाने वाला एनएडीपीएच गिना जाता है।"
+  },
+  "m_cb_atp": {
+   "who": "atp",
+   "en": "Short of ATP: you counted reduction's 2 but not regeneration's 1.",
+   "hi": "ATP kam hai: tumne reduction ke 2 gine, par regeneration ka 1 nahi.",
+   "dev": "एटीपी कम है: तुमने रिडक्शन के दो गिने, पर रीजेनरेशन का एक नहीं।"
+  },
+  "m_cb_nadph": {
+   "who": "atp",
+   "en": "Short of NADPH: one CO₂ makes two 3-PGA, and each takes one NADPH.",
+   "hi": "NADPH kam hai: ek CO₂ se do 3-PGA bante hain, aur har ek ko ek NADPH lagta hai.",
+   "dev": "एनएडीपीएच कम है: एक सीओटू से दो थ्री पी जी ए बनते हैं, और हर एक को एक एनएडीपीएच लगता है।"
+  },
+  "e_cb_atp": {
+   "who": "atp",
+   "en": "Too many ATP: per CO₂ it is 2 in reduction and 1 in regeneration.",
+   "hi": "ATP zyada hai: har CO₂ par 2 reduction mein aur 1 regeneration mein.",
+   "dev": "एटीपी ज़्यादा है: हर सीओटू पर दो रिडक्शन में और एक रीजेनरेशन में।"
+  },
+  "e_cb_nadph": {
+   "who": "atp",
+   "en": "Too many NADPH: per CO₂ only reduction spends them, two of them.",
+   "hi": "NADPH zyada hai: har CO₂ par sirf reduction inhe kharch karta hai, do.",
+   "dev": "एनएडीपीएच ज़्यादा है: हर सीओटू पर सिर्फ़ रिडक्शन इन्हें ख़र्च करता है, दो।"
+  },
+  "d_cobill": {
+   "who": "atp",
+   "en": "3 ATP and 2 NADPH for each CO₂ fixed.",
+   "hi": "Har pakde gaye CO₂ ke liye 3 ATP aur 2 NADPH.",
+   "dev": "हर पकड़े गए सीओटू के लिए तीन एटीपी और दो एनएडीपीएच।"
+  },
+  "b_bill": {
+   "who": "atp",
+   "en": "Hence for every CO₂ molecule entering the Calvin cycle, 3 molecules of ATP and 2 of NADPH are required.",
+   "book": "11.7.2",
+   "hi": "Isliye Calvin cycle mein aane wale har CO₂ ke liye 3 ATP aur 2 NADPH chahiye.",
+   "dev": "इसलिए कैल्विन साइकिल में आने वाले हर सीओटू के लिए तीन एटीपी और दो एनएडीपीएच चाहिए।"
+  },
+  "q_cyc": {
+   "who": "atp",
+   "en": "So 3 ATP but only 2 NADPH per CO₂. Which light-reaction route most likely makes up the extra ATP?",
+   "ask": true,
+   "hi": "To har CO₂ par 3 ATP par sirf 2 NADPH. Light reaction ka kaun sa raasta shayad extra ATP poora karta hai?",
+   "dev": "तो हर सीओटू पर तीन एटीपी पर सिर्फ़ दो एनएडीपीएच। लाइट रिएक्शन का कौन सा रास्ता शायद एक्स्ट्रा एटीपी पूरा करता है?"
+  },
+  "h_cyc": {
+   "who": "atp",
+   "en": "You need ATP without adding NADPH. Of the light reaction's two electron routes, which makes only one of the two?",
+   "hi": "Tumhe NADPH badhaye bina ATP chahiye. Light reaction ke do electron raaston mein se kaunsa dono mein se sirf ek banata hai?",
+   "dev": "तुम्हें एनएडीपीएच बढ़ाए बिना एटीपी चाहिए। लाइट रिएक्शन के दो इलेक्ट्रॉन रास्तों में से कौन सा दोनों में से सिर्फ़ एक बनाता है?"
+  },
+  "x_cy_non": {
+   "who": "atp",
+   "en": "Non-cyclic makes ATP and NADPH together, so by itself it cannot close a gap in ATP alone.",
+   "hi": "Non-cyclic ATP aur NADPH dono saath banata hai, isliye akele ATP ki kami poori nahi kar sakta.",
+   "dev": "नॉन-साइक्लिक एटीपी और एनएडीपीएच दोनों साथ बनाता है, इसलिए अकेले एटीपी की कमी पूरी नहीं कर सकता।"
+  },
+  "x_cy_water": {
+   "who": "atp",
+   "en": "Splitting water gives electrons, H⁺ and O₂. It is not a route that adds ATP alone.",
+   "hi": "Paani tootne se electrons, H⁺ aur O₂ milte hain. Yeh akele ATP badhane wala raasta nahi hai.",
+   "dev": "पानी टूटने से इलेक्ट्रॉन्स, एच प्लस और ओटू मिलते हैं। यह अकेले एटीपी बढ़ाने वाला रास्ता नहीं है।"
+  },
+  "d_cyc": {
+   "who": "atp",
+   "en": "Cyclic photophosphorylation: its electrons come back round to PS I, so it makes ATP and no NADPH.",
+   "hi": "Cyclic photophosphorylation: iske electrons ghoom kar PS I par laut aate hain, isliye yeh ATP banata hai, NADPH nahi.",
+   "dev": "साइक्लिक फ़ोटोफ़ॉस्फ़ोरिलेशन: इसके इलेक्ट्रॉन्स घूमकर पी एस वन पर लौट आते हैं, इसलिए यह एटीपी बनाता है, एनएडीपीएच नहीं।"
+  },
+  "b_cyclic": {
+   "who": "atp",
+   "en": "It is probably to meet this difference in number of ATP and NADPH used in the dark reaction that the cyclic phosphorylation takes place.",
+   "book": "11.7.2",
+   "hi": "Dark reaction mein ATP aur NADPH alag ginti mein lagte hain; shayad yahi fark poora karne ke liye cyclic phosphorylation hota hai.",
+   "dev": "डार्क रिएक्शन में एटीपी और एनएडीपीएच अलग गिनती में लगते हैं; शायद यही फ़र्क पूरा करने के लिए साइक्लिक फ़ॉस्फ़ोरिलेशन होता है।"
+  },
+  "q_turns": {
+   "who": "tp",
+   "en": "One glucose has six carbons. How many turns of the cycle make one glucose?",
+   "ask": true,
+   "hi": "Ek glucose mein chhe carbon hote hain. Ek glucose ke liye cycle ke kitne chakkar lagte hain?",
+   "dev": "एक ग्लूकोज़ में छह कार्बन होते हैं। एक ग्लूकोज़ के लिए साइकिल के कितने चक्कर लगते हैं?"
+  },
+  "h_turns": {
+   "who": "tp",
+   "en": "Each turn fixes one CO₂, and each CO₂ brings one carbon.",
+   "hi": "Har chakkar ek CO₂ fix karta hai, aur har CO₂ ek carbon laata hai.",
+   "dev": "हर चक्कर एक सीओटू फ़िक्स करता है, और हर सीओटू एक कार्बन लाता है।"
+  },
+  "x_tn_1": {
+   "who": "tp",
+   "en": "One turn fixes just one CO₂, one carbon: a sixth of a glucose.",
+   "hi": "Ek chakkar sirf ek CO₂ fix karta hai, ek carbon: glucose ka chhatha hissa.",
+   "dev": "एक चक्कर सिर्फ़ एक सीओटू फ़िक्स करता है, एक कार्बन: ग्लूकोज़ का छठा हिस्सा।"
+  },
+  "x_tn_12": {
+   "who": "tp",
+   "en": "Twelve turns fix twelve carbons: enough for two glucose.",
+   "hi": "Baarah chakkar baarah carbon fix karte hain: do glucose ke liye kaafi.",
+   "dev": "बारह चक्कर बारह कार्बन फ़िक्स करते हैं: दो ग्लूकोज़ के लिए काफ़ी।"
+  },
+  "x_tn_3": {
+   "who": "tp",
+   "en": "Three turns fix three carbons: one of me, half a glucose.",
+   "hi": "Teen chakkar teen carbon fix karte hain: ek main, yaani aadha glucose.",
+   "dev": "तीन चक्कर तीन कार्बन फ़िक्स करते हैं: एक मैं, यानी आधा ग्लूकोज़।"
+  },
+  "d_turns": {
+   "who": "tp",
+   "en": "Six turns: six CO₂, six carbons, one glucose.",
+   "hi": "Chhe chakkar: chhe CO₂, chhe carbon, ek glucose.",
+   "dev": "छह चक्कर: छह सीओटू, छह कार्बन, एक ग्लूकोज़।"
+  },
+  "b_turns": {
+   "who": "tp",
+   "en": "To make one molecule of glucose 6 turns of the cycle are required.",
+   "book": "11.7.2",
+   "hi": "Ek glucose molecule banane ke liye cycle ke 6 chakkar chahiye.",
+   "dev": "एक ग्लूकोज़ मॉलिक्यूल बनाने के लिए साइकिल के छह चक्कर चाहिए।"
+  },
+  "q_glu": {
+   "who": "atp",
+   "en": "Then what does one glucose cost the cycle in all?",
+   "ask": true,
+   "hi": "To ek glucose cycle ko kul kitne mein padta hai?",
+   "dev": "तो एक ग्लूकोज़ साइकिल को कुल कितने में पड़ता है?"
+  },
+  "h_glu": {
+   "who": "atp",
+   "en": "Take one turn's bill and multiply it by the turns one glucose needs.",
+   "hi": "Ek chakkar ka bill lo aur use ek glucose ke chakkaron se guna karo.",
+   "dev": "एक चक्कर का बिल लो और उसे एक ग्लूकोज़ के चक्करों से गुणा करो।"
+  },
+  "x_gl_12": {
+   "who": "atp",
+   "en": "That counts reduction's ATP only. Regeneration adds 6 more.",
+   "hi": "Yeh sirf reduction ka ATP hai. Regeneration 6 aur jodta hai.",
+   "dev": "यह सिर्फ़ रिडक्शन का एटीपी है। रीजनरेशन छह और जोड़ता है।"
+  },
+  "x_gl_one": {
+   "who": "atp",
+   "en": "That is the bill for one CO₂, one turn. A glucose takes six turns.",
+   "hi": "Yeh ek CO₂, ek chakkar ka bill hai. Glucose ko chhe chakkar lagte hain.",
+   "dev": "यह एक सीओटू, एक चक्कर का बिल है। ग्लूकोज़ को छह चक्कर लगते हैं।"
+  },
+  "x_gl_18": {
+   "who": "atp",
+   "en": "NADPH is 2 per turn, not 3: six turns use 12.",
+   "hi": "NADPH har chakkar mein 2 lagta hai, 3 nahi: chhe chakkar mein 12.",
+   "dev": "एनएडीपीएच हर चक्कर में दो लगता है, तीन नहीं: छह चक्कर में बारह।"
+  },
+  "d_glu": {
+   "who": "atp",
+   "en": "Six turns × (3 ATP + 2 NADPH) = 18 ATP and 12 NADPH.",
+   "hi": "Chhe chakkar × (3 ATP + 2 NADPH) = 18 ATP aur 12 NADPH.",
+   "dev": "छह चक्कर गुणा तीन एटीपी और दो एनएडीपीएच, यानी अठारह एटीपी और बारह एनएडीपीएच।"
+  },
+  "s_glu": {
+   "who": "atp",
+   "en": "In go 6 CO₂, 18 ATP and 12 NADPH; out come one glucose, 18 ADP and 12 NADP⁺. The spent ones go back to the thylakoid to be charged by light.",
+   "hi": "Andar jaate hain 6 CO₂, 18 ATP aur 12 NADPH; bahar aate hain ek glucose, 18 ADP aur 12 NADP⁺. Khaali wale thylakoid laut kar light se phir charge hote hain.",
+   "dev": "अंदर जाते हैं छह सीओटू, अठारह एटीपी और बारह एनएडीपीएच; बाहर आते हैं एक ग्लूकोज़, अठारह एडीपी और बारह एनएडीपी प्लस। ख़ाली वाले थायलाकॉइड लौटकर लाइट से फिर चार्ज होते हैं।"
+  },
+  "q_free": {
+   "who": "rubisco",
+   "en": "Of the three stages, which spends no ATP and no NADPH at all?",
+   "ask": true,
+   "hi": "Teen stages mein se kaunsi bilkul ATP aur NADPH kharch nahi karti?",
+   "dev": "तीन स्टेजेस में से कौन सी बिल्कुल एटीपी और एनएडीपीएच ख़र्च नहीं करती?"
+  },
+  "h_free": {
+   "who": "rubisco",
+   "en": "Which stage only joins a gas onto a molecule that is already charged with energy?",
+   "hi": "Kaunsi stage bas ek gas ko aise molecule se jodti hai jo pehle se energy se charged hai?",
+   "dev": "कौन सी स्टेज बस एक गैस को ऐसे मॉलिक्यूल से जोड़ती है जो पहले से एनर्जी से चार्ज्ड है?"
+  },
+  "x_fr_red": {
+   "who": "rubisco",
+   "en": "Reduction spends 2 ATP and 2 NADPH for each CO₂.",
+   "hi": "Reduction har CO₂ par 2 ATP aur 2 NADPH kharch karta hai.",
+   "dev": "रिडक्शन हर सीओटू पर दो एटीपी और दो एनएडीपीएच ख़र्च करता है।"
+  },
+  "x_fr_gen": {
+   "who": "rubisco",
+   "en": "Regeneration spends 1 ATP for each CO₂, to rebuild RuBP.",
+   "hi": "Regeneration har CO₂ par 1 ATP kharch karta hai, RuBP dobara banane ke liye.",
+   "dev": "रीजनरेशन हर सीओटू पर एक एटीपी ख़र्च करता है, आर यू बी पी दोबारा बनाने के लिए।"
+  },
+  "d_free": {
+   "who": "rubisco",
+   "en": "Carboxylation: joining CO₂ costs nothing, because RuBP already carries energy.",
+   "hi": "Carboxylation: CO₂ jodne mein kuch kharch nahi, kyunki RuBP pehle se energy liye hai.",
+   "dev": "कार्बोक्सिलेशन: सीओटू जोड़ने में कुछ ख़र्च नहीं, क्योंकि आर यू बी पी पहले से एनर्जी लिए है।"
+  },
+  "s_free": {
+   "who": "rubisco",
+   "en": "Joining CO₂ to RuBP is downhill: RuBP already holds energy from regeneration's ATP. I only make it go fast.",
+   "hi": "CO₂ ko RuBP se jodna dhalaan jaisa hai: RuBP mein regeneration ke ATP ki energy pehle se hai. Main bas ise tez karta hoon.",
+   "dev": "सीओटू को आर यू बी पी से जोड़ना ढलान जैसा है: आर यू बी पी में रीजनरेशन के एटीपी की एनर्जी पहले से है। मैं बस इसे तेज़ करता हूँ।"
+  },
+  "q_pot": {
+   "who": "tp",
+   "en": "A potato grows deep in dark soil. Where was the sugar for its starch made?",
+   "ask": true,
+   "hi": "Aalu andheri mitti mein gehre ugta hai. Uske starch ki sugar kahan bani thi?",
+   "dev": "आलू अँधेरी मिट्टी में गहरे उगता है। उसके स्टार्च की शुगर कहाँ बनी थी?"
+  },
+  "h_pot": {
+   "who": "tp",
+   "en": "Which part of the plant has light, and so ATP and NADPH, to run this cycle?",
+   "hi": "Plant ke kis hisse mein light hai, aur isliye yeh cycle chalane ke liye ATP aur NADPH?",
+   "dev": "प्लांट के किस हिस्से में लाइट है, और इसलिए यह साइकिल चलाने के लिए एटीपी और एनएडीपीएच?"
+  },
+  "x_pt_soil": {
+   "who": "tp",
+   "en": "In the dark a potato makes no ATP or NADPH, so it cannot run this cycle.",
+   "hi": "Andhere mein aalu ATP ya NADPH nahi banata, isliye yeh cycle nahi chala sakta.",
+   "dev": "अँधेरे में आलू एटीपी या एनएडीपीएच नहीं बनाता, इसलिए यह साइकिल नहीं चला सकता।"
+  },
+  "x_pt_root": {
+   "who": "tp",
+   "en": "Water and minerals bring no carbon. The carbon came from CO₂ fixed in a leaf.",
+   "hi": "Paani aur minerals carbon nahi laate. Carbon patti mein fix hue CO₂ se aaya.",
+   "dev": "पानी और मिनरल्स कार्बन नहीं लाते। कार्बन पत्ती में फ़िक्स हुए सीओटू से आया।"
+  },
+  "d_pot": {
+   "who": "tp",
+   "en": "In a leaf: triose phosphate became sucrose, travelled down, and was stored as starch in the potato.",
+   "hi": "Patti mein: triose phosphate sucrose bana, neeche gaya, aur aalu mein starch ban kar jama hua.",
+   "dev": "पत्ती में: ट्रायोज़ फ़ॉस्फ़ेट सुक्रोज़ बना, नीचे गया, और आलू में स्टार्च बनकर जमा हुआ।"
+  },
+  "q_plants": {
+   "who": "rubisco",
+   "en": "In which plants does this cycle run?",
+   "ask": true,
+   "hi": "Yeh cycle kin plants mein chalta hai?",
+   "dev": "यह साइकिल किन प्लांट्स में चलता है?"
+  },
+  "h_plants": {
+   "who": "rubisco",
+   "en": "C₄ plants first catch CO₂ in another molecule. Where does that carbon go in the end?",
+   "hi": "C₄ plants pehle CO₂ ko ek doosre molecule mein pakadte hain. Aakhir mein woh carbon kahan jaata hai?",
+   "dev": "सी फ़ोर प्लांट्स पहले सीओटू को एक दूसरे मॉलिक्यूल में पकड़ते हैं। आख़िर में वो कार्बन कहाँ जाता है?"
+  },
+  "x_pl_c3": {
+   "who": "rubisco",
+   "en": "C₄ plants catch CO₂ another way first, but in the end they too hand it to this cycle.",
+   "hi": "C₄ plants pehle CO₂ doosre tareeke se pakadte hain, par aakhir mein woh bhi ise isi cycle ko dete hain.",
+   "dev": "सी फ़ोर प्लांट्स पहले सीओटू दूसरे तरीक़े से पकड़ते हैं, पर आख़िर में वो भी इसे इसी साइकिल को देते हैं।"
+  },
+  "x_pl_c4": {
+   "who": "rubisco",
+   "en": "C₃ plants run it too: their first product, 3-PGA, comes straight from it.",
+   "hi": "C₃ plants bhi ise chalate hain: unka pehla product, 3-PGA, seedha isi se aata hai.",
+   "dev": "सी थ्री प्लांट्स भी इसे चलाते हैं: उनका पहला प्रोडक्ट, थ्री पी जी ए, सीधा इसी से आता है।"
+  },
+  "d_plants": {
+   "who": "rubisco",
+   "en": "In all photosynthetic plants: C₄ plants too pass their CO₂ to this cycle in the end.",
+   "hi": "Sabhi photosynthesis karne wale plants mein: C₄ plants bhi aakhir mein apna CO₂ isi cycle ko dete hain.",
+   "dev": "सभी फ़ोटोसिंथेसिस करने वाले प्लांट्स में: सी फ़ोर प्लांट्स भी आख़िर में अपना सीओटू इसी साइकिल को देते हैं।"
+  },
+  "b_all": {
+   "who": "rubisco",
+   "en": "Let us at the outset understand very clearly that the Calvin pathway occurs in all photosynthetic plants; it does not matter whether they have C₃ or C₄ (or any other) pathways.",
+   "book": "11.7.2",
+   "hi": "Shuru mein hi saaf samajh lo: Calvin pathway sabhi photosynthesis karne wale plants mein hota hai, chahe unka pathway C₃ ho, C₄ ho ya koi aur.",
+   "dev": "शुरू में ही साफ़ समझ लो: कैल्विन पाथवे सभी फ़ोटोसिंथेसिस करने वाले प्लांट्स में होता है, चाहे उनका पाथवे सी थ्री हो, सी फ़ोर हो या कोई और।"
+  },
+  "s_end": {
+   "who": "rubp",
+   "en": "Three CO₂ in, one triose phosphate out, and all three of us back. Used every turn, rebuilt every turn: that is why I never run out.",
+   "hi": "Teen CO₂ andar, ek triose phosphate bahar, aur hum teeno wapas. Har chakkar mein kharch, har chakkar mein phir bana: isliye main kabhi khatam nahi hota.",
+   "dev": "तीन सीओटू अंदर, एक ट्रायोज़ फ़ॉस्फ़ेट बाहर, और हम तीनों वापस। हर चक्कर में ख़र्च, हर चक्कर में फिर बना: इसलिए मैं कभी ख़त्म नहीं होता।"
+  },
+  "c_order": {
+   "who": "rubisco",
+   "en": "Tap the three stages in the order the cycle runs them.",
+   "hi": "Teeno stages ko usi order mein tap karo jismein cycle unhe chalata hai.",
+   "dev": "तीनों स्टेजेस को उसी ऑर्डर में टैप करो जिसमें साइकिल उन्हें चलाता है।"
+  },
+  "b_dark": {
+   "who": "atp",
+   "en": "…immediately after light becomes unavailable, the biosynthetic process continues for some time, and then stops.",
+   "book": "11.7",
+   "hi": "…light hat-te hi banane ka kaam kuch der chalta rehta hai, phir ruk jaata hai.",
+   "dev": "…लाइट हटते ही बनाने का काम कुछ देर चलता रहता है, फिर रुक जाता है।"
+  }
+ },
+ "beats": [
+  {
+   "ask": "choose",
+   "key": "acceptor",
+   "label": "CO₂ acceptor kaun",
+   "q": "q_acc",
+   "hint": "h_acc",
+   "demo": "d_acc",
+   "cam": "fix",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "RuBP",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "3-PGA",
+     "x": "x_acc_pga"
+    },
+    {
+     "id": "c",
+     "t": "RuBisCO",
+     "x": "x_acc_rub"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "where",
+   "label": "Cycle kahan chalta hai",
+   "q": "q_where",
+   "hint": "h_where",
+   "demo": "d_where",
+   "cam": "all",
+   "focus": "rubisco",
+   "rounds": [
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "Stroma",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Thylakoid lumen",
+     "x": "x_wh_lumen"
+    },
+    {
+     "id": "c",
+     "t": "Thylakoid membrane",
+     "x": "x_wh_mem"
+    }
+   ]
+  },
+  {
+   "book": "b_stroma",
+   "rounds": [
+    3
+   ]
+  },
+  {
+   "target": "t_goal"
+  },
+  {
+   "cam": "fix"
+  },
+  {
+   "say": "c_hi",
+   "rounds": [
+    1
+   ]
+  },
+  {
+   "ask": "drag",
+   "key": "gas",
+   "label": "Kaunsi gas fix hoti hai",
+   "q": "q_gas",
+   "hint": "h_gas",
+   "demo": "d_gas",
+   "cam": "fix",
+   "focus": "rubisco",
+   "tray": [
+    "co2",
+    "o2",
+    "h2o"
+   ],
+   "right": [
+    [
+     "co2",
+     "rubisco"
+    ]
+   ],
+   "wrong": {
+    "o2": "w_o2",
+    "h2o": "w_h2o",
+    "*": "w_gas_any"
+   },
+   "as_by_round": {
+    "1": "drag",
+    "2": "launcher",
+    "3": "sling"
+   }
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "rubisco",
+      "take": {
+       "what": "CO2",
+       "n": 3,
+       "from": "air_pool"
+      }
+     }
+    },
+    {
+     "join": {
+      "at": "rubisco",
+      "take": {
+       "what": "RuBP",
+       "n": 3,
+       "from": "rubp_pool"
+      }
+     }
+    },
+    {
+     "bring": {
+      "thing": "c6",
+      "from": [
+       896.0,
+       270.0
+      ],
+      "to": "rubisco"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_join"
+  },
+  {
+   "ask": "choose",
+   "key": "split",
+   "label": "6-carbon ka kya hota hai",
+   "q": "q_c6",
+   "hint": "h_c6",
+   "demo": "d_c6",
+   "cam": "split",
+   "focus": "rubisco",
+   "rounds": [
+    1,
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "Two 3-PGA, 3 carbons each",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Glucose, a 6-carbon sugar",
+     "x": "x_c6_glu"
+    },
+    {
+     "id": "c",
+     "t": "RuBP and CO₂ again",
+     "x": "x_c6_back"
+    },
+    {
+     "id": "d",
+     "t": "Three pieces of 2 carbons",
+     "x": "x_c6_three"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "stable",
+   "label": "Stable intermediate kaun",
+   "q": "q_stable",
+   "hint": "h_stable",
+   "demo": "d_stable",
+   "cam": "split",
+   "focus": "rubisco",
+   "rounds": [
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "3-PGA",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "The 6-carbon molecule",
+     "x": "x_st_c6"
+    },
+    {
+     "id": "c",
+     "t": "RuBP",
+     "x": "x_st_rubp"
+    },
+    {
+     "id": "d",
+     "t": "Triose phosphate",
+     "x": "x_st_tp"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "c6",
+      "at": "rubisco",
+      "out": [
+       {
+        "what": "3-PGA",
+        "n": 6,
+        "to": "pga_pool"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_pga"
+  },
+  {
+   "book": "b_pga",
+   "rounds": [
+    1
+   ]
+  },
+  {
+   "book": "b_def",
+   "rounds": [
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "why": true,
+   "key": "name",
+   "label": "RuBisCO naam kyon",
+   "q": "q_name",
+   "hint": "h_name",
+   "demo": "d_name",
+   "cam": "fix",
+   "focus": "rubisco",
+   "rounds": [
+    1
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "I can also join O₂ to RuBP, not only CO₂",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "I release O₂ while fixing CO₂",
+     "x": "x_nm_rel"
+    },
+    {
+     "id": "c",
+     "t": "I need O₂ before I can fix CO₂",
+     "x": "x_nm_need"
+    }
+   ]
+  },
+  {
+   "book": "b_name",
+   "rounds": [
+    1
+   ]
+  },
+  {
+   "ask": "choose",
+   "why": true,
+   "key": "crux",
+   "label": "Sabse zaroori kadam kyon",
+   "q": "q_crux",
+   "hint": "h_crux",
+   "demo": "d_crux",
+   "cam": "fix",
+   "focus": "rubisco",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "Here CO₂ from the air is first fixed into the cycle's molecules",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "It spends the most ATP of the three steps",
+     "x": "x_cx_atp"
+    },
+    {
+     "id": "c",
+     "t": "It is the step that makes the sugar",
+     "x": "x_cx_sugar"
+    }
+   ]
+  },
+  {
+   "book": "b_crucial",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "cam": "reduce"
+  },
+  {
+   "say": "n_hi"
+  },
+  {
+   "ask": "basket",
+   "as": "balance",
+   "key": "redbill",
+   "label": "Reduction ka bill",
+   "q": "q_redbill",
+   "hint": "h_redbill",
+   "demo": "d_redbill",
+   "cam": "reduce",
+   "at": "pga",
+   "title": "6 × 3-PGA ka bill",
+   "have": [
+    "6 × 3-PGA"
+   ],
+   "tray": [
+    "atp",
+    "nadph",
+    "adp",
+    "nadp"
+   ],
+   "need_n": {
+    "atp": 6,
+    "nadph": 6
+   },
+   "decoys": {
+    "adp": "x_rb_adp",
+    "nadp": "x_rb_nadp"
+   },
+   "missing": {
+    "atp": "m_rb_atp",
+    "nadph": "m_rb_nadph"
+   },
+   "extra": {
+    "atp": "e_rb_atp",
+    "nadph": "e_rb_nadph"
+   },
+   "as_by_round": {
+    "1": "balance",
+    "2": "balance",
+    "3": "balance"
+   }
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "pga",
+      "thing": "atp6",
+      "take": {
+       "what": "3-PGA",
+       "n": 6,
+       "from": "pga_pool"
+      }
+     }
+    },
+    {
+     "join": {
+      "at": "pga",
+      "thing": "nadph6"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_red"
+  },
+  {
+   "ask": "multi",
+   "key": "redout",
+   "label": "Reduction se kya nikla",
+   "q": "q_redout",
+   "hint": "h_redout",
+   "demo": "d_redout",
+   "cam": "reduce",
+   "focus": "pga",
+   "options": [
+    {
+     "id": "a",
+     "t": "Triose phosphate",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "ADP",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "NADP⁺",
+     "ok": true
+    },
+    {
+     "id": "d",
+     "t": "NAD⁺",
+     "x": "x_out_nad"
+    },
+    {
+     "id": "e",
+     "t": "CO₂",
+     "x": "x_out_co2"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "pga",
+      "at": "pga",
+      "out": [
+       {
+        "what": "G3P",
+        "n": 6,
+        "to": "tp_pool"
+       }
+      ]
+     }
+    },
+    {
+     "join": {
+      "at": "pga",
+      "out": {
+       "label": "6 ADP + 6 NADP⁺",
+       "colour": "#868e96"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_tp"
+  },
+  {
+   "ask": "choose",
+   "why": true,
+   "key": "whyred",
+   "label": "Reduction naam kyon",
+   "q": "q_whyred",
+   "hint": "h_whyred",
+   "demo": "d_whyred",
+   "cam": "reduce",
+   "focus": "tp",
+   "rounds": [
+    1,
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "NADPH added electrons, with hydrogen",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "ATP added a phosphate",
+     "x": "x_wr_atp"
+    },
+    {
+     "id": "c",
+     "t": "Carbon atoms were taken away",
+     "x": "x_wr_c"
+    },
+    {
+     "id": "d",
+     "t": "The molecules got smaller",
+     "x": "x_wr_small"
+    }
+   ]
+  },
+  {
+   "book": "b_red",
+   "rounds": [
+    1,
+    3
+   ]
+  },
+  {
+   "cam": "all",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "predict",
+   "key": "eat",
+   "label": "What if: sab bahar",
+   "q": "q_eat",
+   "cam": "all",
+   "focus": "rubp",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "More sugar now, then the cycle stops: no RuBP to catch the next CO₂",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "More sugar on every turn from now on"
+    },
+    {
+     "id": "c",
+     "t": "RuBisCO makes new RuBP from CO₂ alone"
+    },
+    {
+     "id": "d",
+     "t": "Nothing changes, because RuBP is never used up"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "exit",
+      "take": {
+       "what": "G3P",
+       "n": 6,
+       "from": "tp_pool"
+      }
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "say": "wi_stuck",
+   "face": "sad",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "judge": "eat",
+   "ok": "j_eat_ok",
+   "no": "j_eat_no",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "skipped",
+   "label": "Kaunsa kadam chhoota",
+   "q": "q_skip",
+   "hint": "h_skip",
+   "demo": "d_skip",
+   "cam": "all",
+   "focus": "rubp",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "Regeneration",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Reduction",
+     "x": "x_sk_red"
+    },
+    {
+     "id": "c",
+     "t": "Carboxylation",
+     "x": "x_sk_carb"
+    }
+   ]
+  },
+  {
+   "book": "b_regen",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "say": "wi_mend",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "tps",
+      "at": "exit",
+      "out": [
+       {
+        "what": "G3P",
+        "n": 6,
+        "to": "tp_pool"
+       }
+      ]
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ],
+   "auto": true,
+   "why_auto": "Replay: the what-if is undone, and the six triose phosphate it sent out are put back so the turn can be played the right way."
+  },
+  {
+   "cam": "regen"
+  },
+  {
+   "ask": "choose",
+   "key": "back",
+   "label": "Kitne triose phosphate wapas",
+   "q": "q_back",
+   "hint": "h_back",
+   "demo": "d_back",
+   "cam": "regen",
+   "focus": "tp",
+   "options": [
+    {
+     "id": "a",
+     "t": "5",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "6",
+     "x": "x_bk_6"
+    },
+    {
+     "id": "c",
+     "t": "3",
+     "x": "x_bk_3"
+    },
+    {
+     "id": "d",
+     "t": "1",
+     "x": "x_bk_1"
+    }
+   ]
+  },
+  {
+   "ask": "basket",
+   "as": "balance",
+   "key": "genbill",
+   "label": "Regeneration ka bill",
+   "q": "q_genbill",
+   "hint": "h_genbill",
+   "demo": "d_genbill",
+   "cam": "regen",
+   "at": "rubp",
+   "title": "5 triose phosphate → 3 RuBP",
+   "have": [
+    "5 triose phosphate"
+   ],
+   "tray": [
+    "atp",
+    "nadph",
+    "co2",
+    "adp"
+   ],
+   "need_n": {
+    "atp": 3
+   },
+   "decoys": {
+    "nadph": "x_gb_nadph",
+    "co2": "x_gb_co2",
+    "adp": "x_gb_adp"
+   },
+   "missing": {
+    "atp": "m_gb_atp"
+   },
+   "extra": {
+    "atp": "e_gb_atp"
+   },
+   "as_by_round": {
+    "1": "balance",
+    "2": "balance",
+    "3": "balance"
+   }
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "rubp",
+      "thing": "atp3",
+      "take": {
+       "what": "G3P",
+       "n": 5,
+       "from": "tp_pool"
+      }
+     }
+    },
+    {
+     "split": {
+      "thing": "tps",
+      "at": "rubp",
+      "out": [
+       {
+        "what": "RuBP",
+        "n": 3,
+        "to": "rubp_pool"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_rubp",
+   "face": "happy"
+  },
+  {
+   "book": "b_regen2",
+   "rounds": [
+    1
+   ]
+  },
+  {
+   "book": "b_regen",
+   "rounds": [
+    1,
+    3
+   ]
+  },
+  {
+   "ask": "gate",
+   "key": "earn",
+   "label": "Kamaai kahan jaati hai",
+   "q": "q_earn",
+   "hint": "h_earn",
+   "demo": "d_earn",
+   "cam": "earn",
+   "from": "tp",
+   "token": "tps",
+   "pads": [
+    {
+     "id": "exit",
+     "label": "Sucrose, starch",
+     "x": 192.0,
+     "y": 783.0
+    },
+    {
+     "id": "rubp",
+     "label": "RuBP",
+     "x": 400.0,
+     "y": 252.0
+    },
+    {
+     "id": "pga",
+     "label": "3-PGA",
+     "x": 608.0,
+     "y": 693.0
+    }
+   ],
+   "right": "exit",
+   "wrong": {
+    "rubp": "x_earn_rubp",
+    "pga": "x_earn_pga"
+   },
+   "show": [
+    [
+     288.0,
+     594.0
+    ],
+    [
+     192.0,
+     783.0
+    ]
+   ],
+   "as_by_round": {
+    "1": "gate",
+    "2": "switch",
+    "3": "gate"
+   }
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "exit",
+      "take": {
+       "what": "G3P",
+       "n": 1,
+       "from": "tp_pool"
+      },
+      "out": {
+       "label": "Triose phosphate",
+       "colour": "#7048e8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_earn",
+   "face": "happy"
+  },
+  {
+   "ask": "basket",
+   "as": "balance",
+   "key": "cobill",
+   "label": "Har CO₂ ka bill",
+   "q": "q_cobill",
+   "hint": "h_cobill",
+   "demo": "d_cobill",
+   "cam": "all",
+   "rounds": [
+    1,
+    3
+   ],
+   "at": "rubisco",
+   "title": "1 CO₂ ka bill",
+   "have": [
+    "1 CO₂ fixed"
+   ],
+   "tray": [
+    "atp",
+    "nadph",
+    "adp",
+    "nadp"
+   ],
+   "need_n": {
+    "atp": 3,
+    "nadph": 2
+   },
+   "decoys": {
+    "adp": "x_cb_adp",
+    "nadp": "x_cb_nadp"
+   },
+   "missing": {
+    "atp": "m_cb_atp",
+    "nadph": "m_cb_nadph"
+   },
+   "extra": {
+    "atp": "e_cb_atp",
+    "nadph": "e_cb_nadph"
+   },
+   "as_by_round": {
+    "1": "balance",
+    "3": "balance"
+   }
+  },
+  {
+   "book": "b_bill",
+   "rounds": [
+    1,
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "why": true,
+   "key": "cyclic",
+   "label": "Extra ATP kahan se",
+   "q": "q_cyc",
+   "hint": "h_cyc",
+   "demo": "d_cyc",
+   "cam": "all",
+   "focus": "atp",
+   "rounds": [
+    1,
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "Cyclic photophosphorylation: ATP, but no NADPH",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Non-cyclic photophosphorylation: ATP and NADPH together",
+     "x": "x_cy_non"
+    },
+    {
+     "id": "c",
+     "t": "Splitting more water",
+     "x": "x_cy_water"
+    }
+   ]
+  },
+  {
+   "book": "b_cyclic",
+   "rounds": [
+    1,
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "turns",
+   "label": "Ek glucose, kitne turns",
+   "q": "q_turns",
+   "hint": "h_turns",
+   "demo": "d_turns",
+   "cam": "all",
+   "focus": "tp",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "6",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "1",
+     "x": "x_tn_1"
+    },
+    {
+     "id": "c",
+     "t": "12",
+     "x": "x_tn_12"
+    },
+    {
+     "id": "d",
+     "t": "3",
+     "x": "x_tn_3"
+    }
+   ]
+  },
+  {
+   "book": "b_turns",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "glucose",
+   "label": "Ek glucose ka bill",
+   "q": "q_glu",
+   "hint": "h_glu",
+   "demo": "d_glu",
+   "cam": "all",
+   "focus": "atp",
+   "rounds": [
+    2
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "18 ATP and 12 NADPH",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "12 ATP and 12 NADPH",
+     "x": "x_gl_12"
+    },
+    {
+     "id": "c",
+     "t": "3 ATP and 2 NADPH",
+     "x": "x_gl_one"
+    },
+    {
+     "id": "d",
+     "t": "18 ATP and 18 NADPH",
+     "x": "x_gl_18"
+    }
+   ]
+  },
+  {
+   "say": "s_glu",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "free",
+   "label": "Muft kadam kaunsa",
+   "q": "q_free",
+   "hint": "h_free",
+   "demo": "d_free",
+   "cam": "all",
+   "focus": "rubisco",
+   "rounds": [
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "Carboxylation",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Reduction",
+     "x": "x_fr_red"
+    },
+    {
+     "id": "c",
+     "t": "Regeneration",
+     "x": "x_fr_gen"
+    }
+   ]
+  },
+  {
+   "say": "s_free",
+   "rounds": [
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "potato",
+   "label": "Aaloo ka starch kahan bana",
+   "q": "q_pot",
+   "hint": "h_pot",
+   "demo": "d_pot",
+   "cam": "all",
+   "focus": "exit",
+   "rounds": [
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "In a leaf, then sent down as sucrose",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "In the potato, from CO₂ in the soil",
+     "x": "x_pt_soil"
+    },
+    {
+     "id": "c",
+     "t": "In the roots, from water and minerals",
+     "x": "x_pt_root"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "plants",
+   "label": "Kin paudhon mein",
+   "q": "q_plants",
+   "hint": "h_plants",
+   "demo": "d_plants",
+   "cam": "all",
+   "focus": "rubisco",
+   "rounds": [
+    3
+   ],
+   "options": [
+    {
+     "id": "a",
+     "t": "In every photosynthetic plant, C₃ or C₄",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Only in C₃ plants",
+     "x": "x_pl_c3"
+    },
+    {
+     "id": "c",
+     "t": "Only in C₄ plants",
+     "x": "x_pl_c4"
+    }
+   ]
+  },
+  {
+   "book": "b_all",
+   "rounds": [
+    3
+   ]
+  },
+  {
+   "say": "s_end",
+   "face": "happy"
+  }
+ ],
+ "challenge": [
+  {
+   "key": "order",
+   "t": "order",
+   "label": "Teen kadam, kram mein",
+   "line": "c_order",
+   "p": "Tap the three stages in the order the cycle runs them.",
+   "items": [
+    "Carboxylation",
+    "Reduction",
+    "Regeneration"
+   ]
+  },
+  {
+   "key": "where",
+   "t": "pick",
+   "kind": "kahan",
+   "label": "Cycle kahan chalta hai",
+   "p": "The Calvin cycle runs in the chloroplast's…",
+   "o": [
+    "stroma",
+    "thylakoid lumen",
+    "thylakoid membrane"
+   ],
+   "a": 0
+  },
+  {
+   "key": "acceptor",
+   "t": "pick",
+   "kind": "kaun",
+   "label": "CO₂ acceptor kaun",
+   "p": "The CO₂ acceptor of the cycle is…",
+   "o": [
+    "RuBP",
+    "3-PGA",
+    "RuBisCO"
+   ],
+   "a": 0
+  },
+  {
+   "key": "free",
+   "t": "pick",
+   "kind": "kharcha",
+   "label": "Muft kadam kaunsa",
+   "p": "The stage that spends no ATP and no NADPH is…",
+   "o": [
+    "carboxylation",
+    "reduction",
+    "regeneration"
+   ],
+   "a": 0
+  },
+  {
+   "key": "perco2",
+   "t": "pick",
+   "kind": "ginti",
+   "label": "Har CO₂ ka bill",
+   "p": "For every CO₂ fixed, the cycle spends…",
+   "o": [
+    "3 ATP and 2 NADPH",
+    "2 ATP and 2 NADPH",
+    "3 ATP and 3 NADPH"
+   ],
+   "a": 0
+  },
+  {
+   "key": "glucose",
+   "t": "pick",
+   "kind": "ginti",
+   "label": "Ek glucose ka bill",
+   "p": "One glucose costs the cycle…",
+   "o": [
+    "18 ATP and 12 NADPH",
+    "12 ATP and 12 NADPH",
+    "18 ATP and 18 NADPH"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_co2",
+   "t": "blank",
+   "kind": "khaali jagah",
+   "label": "Line: carboxylation kya hai",
+   "p": "Carboxylation is the fixation of ____ into a stable organic intermediate.",
+   "o": [
+    "CO₂",
+    "O₂",
+    "RuBP"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_pga",
+   "t": "blank",
+   "kind": "khaali jagah",
+   "label": "Line: RuBP carboxylase ka product",
+   "p": "This reaction is catalysed by the enzyme RuBP carboxylase which results in the formation of two molecules of ____.",
+   "o": [
+    "3-PGA",
+    "triose phosphate",
+    "RuBP"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_unint",
+   "t": "blank",
+   "kind": "khaali jagah",
+   "label": "Line: regeneration kyon zaroori",
+   "p": "Regeneration of the CO₂ acceptor molecule RuBP is crucial if the cycle is to continue ____.",
+   "o": [
+    "uninterrupted",
+    "in darkness",
+    "without ATP"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_atp",
+   "t": "blank",
+   "kind": "khaali jagah",
+   "label": "Line: regeneration ka kharcha",
+   "p": "The regeneration steps require one ____ for phosphorylation to form RuBP.",
+   "o": [
+    "ATP",
+    "NADPH",
+    "CO₂"
+   ],
+   "a": 0
+  },
+  {
+   "key": "wi_light",
+   "t": "pick",
+   "why": true,
+   "kind": "what if",
+   "label": "What if: roshni band",
+   "p": "What if the light goes off? The cycle…",
+   "o": [
+    "runs a short while on the ATP and NADPH left, then stops",
+    "stops at that very instant",
+    "goes on as long as CO₂ is there"
+   ],
+   "a": 0,
+   "after": "b_dark"
+  }
+ ],
+ "world": {
+  "picture": "pics/stroma-rubisco.jpg",
+  "size": [
+   1600,
+   900
+  ],
+  "paper": "#ecdbc1",
+  "light": false,
+  "places": {
+   "rubisco": {
+    "x": 1142.4,
+    "y": 519.8,
+    "r": 140.0,
+    "name": "RuBisCO",
+    "aliases": [
+     "RuBP carboxylase-oxygenase",
+     "RuBP carboxylase"
+    ],
+    "label": [
+     1142.4,
+     733.4
+    ]
+   },
+   "air": {
+    "x": 672.0,
+    "y": 225.0,
+    "r": 30.0,
+    "name": "CO₂",
+    "label": [
+     672.0,
+     281.0
+    ]
+   },
+   "rubp": {
+    "x": 400.0,
+    "y": 252.0,
+    "r": 30.0,
+    "name": "RuBP",
+    "label": [
+     400.0,
+     308.0
+    ]
+   },
+   "atp": {
+    "x": 464.0,
+    "y": 468.0,
+    "r": 30.0,
+    "name": "ATP",
+    "label": [
+     464.0,
+     524.0
+    ]
+   },
+   "nadph": {
+    "x": 688.0,
+    "y": 450.0,
+    "r": 30.0,
+    "name": "NADPH",
+    "label": [
+     688.0,
+     506.0
+    ]
+   },
+   "pga": {
+    "x": 608.0,
+    "y": 693.0,
+    "r": 30.0,
+    "name": "3-PGA",
+    "aliases": [
+     "3-phosphoglycerate"
+    ],
+    "label": [
+     608.0,
+     749.0
+    ]
+   },
+   "tp": {
+    "x": 288.0,
+    "y": 594.0,
+    "r": 30.0,
+    "name": "Triose phosphate",
+    "label": [
+     288.0,
+     650.0
+    ]
+   },
+   "exit": {
+    "x": 192.0,
+    "y": 783.0,
+    "r": 36.0,
+    "name": "Sucrose, starch",
+    "label": [
+     192.0,
+     845.0
+    ]
+   }
+  },
+  "regions": {
+   "air_pool": {
+    "name": "CO₂",
+    "at": [
+     672.0,
+     225.0
+    ],
+    "points": [
+     [
+      672.0,
+      225.0
+     ]
+    ],
+    "slots": [
+     [
+      737.0,
+      232.0
+     ],
+     [
+      679.0,
+      290.0
+     ]
+    ],
+    "bead": "CO2"
+   },
+   "rubp_pool": {
+    "name": "RuBP",
+    "at": [
+     400.0,
+     252.0
+    ],
+    "points": [
+     [
+      400.0,
+      252.0
+     ]
+    ],
+    "slots": [
+     [
+      475.0,
+      269.0
+     ],
+     [
+      301.0,
+      211.0
+     ],
+     [
+      417.0,
+      153.0
+     ],
+     [
+      359.0,
+      327.0
+     ],
+     [
+      359.0,
+      153.0
+     ],
+     [
+      475.0,
+      153.0
+     ],
+     [
+      475.0,
+      211.0
+     ],
+     [
+      301.0,
+      269.0
+     ],
+     [
+      301.0,
+      327.0
+     ],
+     [
+      417.0,
+      327.0
+     ],
+     [
+      475.0,
+      327.0
+     ]
+    ],
+    "bead": "RuBP"
+   },
+   "pga_pool": {
+    "name": "3-PGA",
+    "at": [
+     608.0,
+     693.0
+    ],
+    "points": [
+     [
+      608.0,
+      693.0
+     ]
+    ],
+    "slots": [
+     [
+      675.0,
+      702.0
+     ],
+     [
+      501.0,
+      644.0
+     ],
+     [
+      559.0,
+      818.0
+     ],
+     [
+      617.0,
+      586.0
+     ],
+     [
+      733.0,
+      644.0
+     ],
+     [
+      501.0,
+      760.0
+     ],
+     [
+      617.0,
+      760.0
+     ],
+     [
+      559.0,
+      586.0
+     ],
+     [
+      675.0,
+      586.0
+     ],
+     [
+      675.0,
+      644.0
+     ],
+     [
+      501.0,
+      702.0
+     ],
+     [
+      733.0,
+      702.0
+     ],
+     [
+      559.0,
+      760.0
+     ],
+     [
+      675.0,
+      760.0
+     ]
+    ],
+    "bead": "3-PGA"
+   },
+   "tp_pool": {
+    "name": "Triose phosphate",
+    "at": [
+     288.0,
+     594.0
+    ],
+    "points": [
+     [
+      288.0,
+      594.0
+     ]
+    ],
+    "slots": [
+     [
+      355.0,
+      603.0
+     ],
+     [
+      181.0,
+      545.0
+     ],
+     [
+      297.0,
+      487.0
+     ],
+     [
+      239.0,
+      661.0
+     ],
+     [
+      413.0,
+      545.0
+     ],
+     [
+      297.0,
+      719.0
+     ],
+     [
+      239.0,
+      487.0
+     ],
+     [
+      355.0,
+      487.0
+     ],
+     [
+      355.0,
+      545.0
+     ],
+     [
+      181.0,
+      603.0
+     ],
+     [
+      413.0,
+      603.0
+     ],
+     [
+      181.0,
+      661.0
+     ],
+     [
+      297.0,
+      661.0
+     ],
+     [
+      355.0,
+      661.0
+     ]
+    ],
+    "bead": "G3P"
+   }
+  },
+  "cams": {
+   "fix": [
+    67,
+    78,
+    1430,
+    720
+   ],
+   "split": [
+    297,
+    282,
+    1170,
+    616
+   ],
+   "reduce": [
+    9,
+    370,
+    896,
+    528
+   ],
+   "regen": [
+    0,
+    76,
+    760,
+    720
+   ],
+   "earn": [
+    2,
+    180,
+    797,
+    720
+   ],
+   "all": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  },
+  "faces": {
+   "rubisco": [
+    1142.4,
+    425.9,
+    1.45
+   ],
+   "rubp": [
+    400.0,
+    237.0,
+    1.1
+   ],
+   "atp": [
+    464.0,
+    453.0,
+    1.1
+   ],
+   "nadph": [
+    688.0,
+    435.0,
+    1.1
+   ],
+   "pga": [
+    608.0,
+    678.0,
+    1.1
+   ],
+   "tp": [
+    288.0,
+    579.0,
+    1.1
+   ]
+  },
+  "parts": {}
+ },
+ "jod": {
+  "schema": "bie.khel-jod/1",
+  "how": "khel_jod.choose",
+  "count": {
+   "balance": 8,
+   "drag": 1,
+   "gate": 2,
+   "launcher": 1,
+   "sling": 1,
+   "switch": 1
+  }
+ }
+}

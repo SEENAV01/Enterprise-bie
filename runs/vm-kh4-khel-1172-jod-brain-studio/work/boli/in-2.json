@@ -1,0 +1,165 @@
+{
+ "q_name": {
+  "who": "RuBisCO",
+  "en": "Why is my full name RuBP carboxylase-oxygenase?"
+ },
+ "h_name": {
+  "who": "RuBisCO",
+  "en": "-ase means enzyme. A carboxylase adds CO₂. What would an oxygenase add?"
+ },
+ "x_nm_rel": {
+  "who": "RuBisCO",
+  "en": "I release no O₂. The O₂ of photosynthesis came from splitting water in the light reaction."
+ },
+ "x_nm_need": {
+  "who": "RuBisCO",
+  "en": "I need no O₂ to fix CO₂. O₂ only competes with CO₂ for my grip on RuBP."
+ },
+ "d_name": {
+  "who": "RuBisCO",
+  "en": "Besides CO₂, I can join O₂ to RuBP: that is my oxygenation activity. So: carboxylase-oxygenase, RuBisCO."
+ },
+ "b_name": {
+  "who": "RuBisCO",
+  "en": "Since this enzyme also has an oxygenation activity it would be more correct to call it RuBP carboxylase-oxygenase or RuBisCO.",
+  "book": true
+ },
+ "q_crux": {
+  "who": "RuBisCO",
+  "en": "Why is carboxylation called the most crucial step of the cycle?"
+ },
+ "h_crux": {
+  "who": "RuBisCO",
+  "en": "Follow the carbon of any sugar back. Where did it first enter the cycle?"
+ },
+ "x_cx_atp": {
+  "who": "RuBisCO",
+  "en": "Carboxylation spends no ATP and no NADPH at all. The spending happens in reduction and regeneration."
+ },
+ "x_cx_sugar": {
+  "who": "RuBisCO",
+  "en": "No sugar is made here. Triose phosphate, the sugar, is made in reduction."
+ },
+ "d_crux": {
+  "who": "RuBisCO",
+  "en": "Here CO₂ from the air is fixed for the first time; every carbon in the sugar enters at this step."
+ },
+ "b_crucial": {
+  "who": "RuBisCO",
+  "en": "Carboxylation is the most crucial step of the Calvin cycle where CO₂ is utilised for the carboxylation of RuBP.",
+  "book": true
+ },
+ "n_hi": {
+  "who": "NADPH",
+  "en": "ATP and I, NADPH, come from the thylakoid, charged by light. These 3-PGA are acids; turning them into sugar costs us."
+ },
+ "q_redbill": {
+  "who": "NADPH",
+  "en": "Six 3-PGA must become sugar. Put on the pan exactly what reduction spends on them."
+ },
+ "h_redbill": {
+  "who": "NADPH",
+  "en": "Each 3-PGA needs one phosphate from one carrier and one load of electrons from the other. Now count for six."
+ },
+ "x_rb_adp": {
+  "who": "NADPH",
+  "en": "ADP is ATP already spent. It has no phosphate to spare."
+ },
+ "x_rb_nadp": {
+  "who": "NADPH",
+  "en": "NADP⁺ is NADPH already emptied. It has no electrons left to give."
+ },
+ "m_rb_atp": {
+  "who": "NADPH",
+  "en": "Short of ATP: each 3-PGA first takes a phosphate from one ATP."
+ },
+ "m_rb_nadph": {
+  "who": "NADPH",
+  "en": "Short of NADPH: each 3-PGA then takes electrons and hydrogen from one NADPH."
+ },
+ "e_rb_atp": {
+  "who": "NADPH",
+  "en": "Too many ATP: here it is one per 3-PGA. The third ATP of each CO₂ is spent later, in regeneration."
+ },
+ "e_rb_nadph": {
+  "who": "NADPH",
+  "en": "Too many NADPH: one per 3-PGA is all reduction takes."
+ },
+ "d_redbill": {
+  "who": "NADPH",
+  "en": "Six ATP and six NADPH: one of each for every 3-PGA."
+ },
+ "s_red": {
+  "who": "ATP",
+  "en": "Right bill: one ATP and one NADPH went into each 3-PGA, six of each, because every 3-PGA is changed on its own."
+ },
+ "q_redout": {
+  "who": "NADPH",
+  "en": "Reduction is done. What comes out of it? Tick every one."
+ },
+ "h_redout": {
+  "who": "NADPH",
+  "en": "Each 3-PGA became a 3-carbon sugar, and each carrier left behind its emptied form."
+ },
+ "x_out_nad": {
+  "who": "NADPH",
+  "en": "NAD⁺ is not ours. The carrier of photosynthesis is NADP⁺, with the extra phosphate."
+ },
+ "x_out_co2": {
+  "who": "NADPH",
+  "en": "No CO₂ leaves. Every carbon fixed stays on in the sugar."
+ },
+ "d_redout": {
+  "who": "NADPH",
+  "en": "Out come triose phosphate, ADP and NADP⁺. No NAD⁺, and no CO₂."
+ },
+ "s_tp": {
+  "who": "Triose phosphate",
+  "en": "I am triose phosphate, six of me: a 3-carbon sugar with a phosphate. The spent ATP and NADPH leave as ADP and NADP⁺."
+ },
+ "q_whyred": {
+  "who": "Triose phosphate",
+  "en": "Why is this step named reduction?"
+ },
+ "h_whyred": {
+  "who": "Triose phosphate",
+  "en": "In chemistry, reduction means gaining something tiny with a negative charge. What did each 3-PGA gain?"
+ },
+ "x_wr_atp": {
+  "who": "Triose phosphate",
+  "en": "Adding phosphate is phosphorylation, ATP's part. The step's name comes from what NADPH gives."
+ },
+ "x_wr_c": {
+  "who": "Triose phosphate",
+  "en": "No carbon was lost: six 3-PGA and six triose phosphate hold the same 18 carbons."
+ },
+ "x_wr_small": {
+  "who": "Triose phosphate",
+  "en": "Each of us is still 3 carbons. Reduction is about a gain, not a smaller molecule."
+ },
+ "d_whyred": {
+  "who": "Triose phosphate",
+  "en": "NADPH gave each 3-PGA electrons with hydrogen. Gaining electrons is called reduction."
+ },
+ "b_red": {
+  "who": "NADPH",
+  "en": "The steps involve utilisation of 2 molecules of ATP for phosphorylation and two of NADPH for reduction per CO₂ molecule fixed.",
+  "book": true
+ },
+ "q_eat": {
+  "who": "RuBP",
+  "en": "What if all 6 triose phosphate went out as sugar this turn, and none came back?"
+ },
+ "wi_stuck": {
+  "who": "RuBisCO",
+  "en": "The next CO₂ that drifts in will find nothing to be fixed onto: the RuBP pool is empty."
+ },
+ "j_eat_ok": {
+  "who": "RuBP",
+  "en": "Right. The sugar came out once, but the capital went with it, so the cycle stopped."
+ },
+ "j_eat_no": {
+  "who": "RuBP",
+  "en": "Not so. With all six gone, no RuBP was rebuilt, so the next CO₂ found no acceptor and the cycle stopped."
+ }
+}

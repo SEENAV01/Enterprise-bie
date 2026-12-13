@@ -1,0 +1,325 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "wrong_first": true,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "gas": {
+     "how": "hint",
+     "why": false,
+     "label": "Kaunsi gas fix hoti hai"
+    },
+    "split": {
+     "how": "hint",
+     "why": false,
+     "label": "6-carbon ka kya hota hai"
+    },
+    "name": {
+     "how": "hint",
+     "why": true,
+     "label": "RuBisCO naam kyon"
+    },
+    "redbill": {
+     "how": "hint",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "redout": {
+     "how": "hint",
+     "why": false,
+     "label": "Reduction se kya nikla"
+    },
+    "whyred": {
+     "how": "hint",
+     "why": true,
+     "label": "Reduction naam kyon"
+    },
+    "back": {
+     "how": "hint",
+     "why": false,
+     "label": "Kitne triose phosphate wapas"
+    },
+    "genbill": {
+     "how": "hint",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "earn": {
+     "how": "hint",
+     "why": false,
+     "label": "Kamaai kahan jaati hai"
+    },
+    "cobill": {
+     "how": "hint",
+     "why": false,
+     "label": "Har CO₂ ka bill"
+    },
+    "cyclic": {
+     "how": "hint",
+     "why": true,
+     "label": "Extra ATP kahan se"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "acceptor": {
+     "how": "hint",
+     "why": false,
+     "label": "CO₂ acceptor kaun"
+    },
+    "gas": {
+     "how": "hint",
+     "why": false,
+     "label": "Kaunsi gas fix hoti hai"
+    },
+    "split": {
+     "how": "hint",
+     "why": false,
+     "label": "6-carbon ka kya hota hai"
+    },
+    "crux": {
+     "how": "hint",
+     "why": true,
+     "label": "Sabse zaroori kadam kyon"
+    },
+    "redbill": {
+     "how": "hint",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "redout": {
+     "how": "hint",
+     "why": false,
+     "label": "Reduction se kya nikla"
+    },
+    "eat": {
+     "how": "missed",
+     "why": false,
+     "label": "What if: sab bahar"
+    },
+    "skipped": {
+     "how": "hint",
+     "why": false,
+     "label": "Kaunsa kadam chhoota"
+    },
+    "back": {
+     "how": "hint",
+     "why": false,
+     "label": "Kitne triose phosphate wapas"
+    },
+    "genbill": {
+     "how": "hint",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "earn": {
+     "how": "hint",
+     "why": false,
+     "label": "Kamaai kahan jaati hai"
+    },
+    "turns": {
+     "how": "hint",
+     "why": false,
+     "label": "Ek glucose, kitne turns"
+    },
+    "glucose": {
+     "how": "hint",
+     "why": false,
+     "label": "Ek glucose ka bill"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "hint",
+     "why": false,
+     "label": "Cycle kahan chalta hai"
+    },
+    "gas": {
+     "how": "hint",
+     "why": false,
+     "label": "Kaunsi gas fix hoti hai"
+    },
+    "stable": {
+     "how": "hint",
+     "why": false,
+     "label": "Stable intermediate kaun"
+    },
+    "redbill": {
+     "how": "hint",
+     "why": false,
+     "label": "Reduction ka bill"
+    },
+    "redout": {
+     "how": "hint",
+     "why": false,
+     "label": "Reduction se kya nikla"
+    },
+    "whyred": {
+     "how": "hint",
+     "why": true,
+     "label": "Reduction naam kyon"
+    },
+    "back": {
+     "how": "hint",
+     "why": false,
+     "label": "Kitne triose phosphate wapas"
+    },
+    "genbill": {
+     "how": "hint",
+     "why": false,
+     "label": "Regeneration ka bill"
+    },
+    "earn": {
+     "how": "hint",
+     "why": false,
+     "label": "Kamaai kahan jaati hai"
+    },
+    "cobill": {
+     "how": "hint",
+     "why": false,
+     "label": "Har CO₂ ka bill"
+    },
+    "cyclic": {
+     "how": "hint",
+     "why": true,
+     "label": "Extra ATP kahan se"
+    },
+    "free": {
+     "how": "hint",
+     "why": false,
+     "label": "Muft kadam kaunsa"
+    },
+    "potato": {
+     "how": "hint",
+     "why": false,
+     "label": "Aaloo ka starch kahan bana"
+    },
+    "plants": {
+     "how": "hint",
+     "why": false,
+     "label": "Kin paudhon mein"
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 11,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [
+  "00_title.png",
+  "c_01.png",
+  "c_02.png",
+  "c_03.png",
+  "c_04.png",
+  "c_05.png",
+  "c_06.png",
+  "c_07.png",
+  "c_08.png",
+  "c_09.png",
+  "c_10.png",
+  "c_11.png",
+  "c_end.png",
+  "r1_01_gas.png",
+  "r1_01_gas_wrong.png",
+  "r1_02_split.png",
+  "r1_02_split_wrong.png",
+  "r1_03_name.png",
+  "r1_03_name_wrong.png",
+  "r1_04_redbill.png",
+  "r1_04_redbill_wrong.png",
+  "r1_05_redout.png",
+  "r1_05_redout_wrong.png",
+  "r1_06_whyred.png",
+  "r1_06_whyred_wrong.png",
+  "r1_07_back.png",
+  "r1_07_back_wrong.png",
+  "r1_08_genbill.png",
+  "r1_08_genbill_wrong.png",
+  "r1_09_earn.png",
+  "r1_09_earn_wrong.png",
+  "r1_10_cobill.png",
+  "r1_10_cobill_wrong.png",
+  "r1_11_cyclic.png",
+  "r1_11_cyclic_wrong.png",
+  "r1_end.png",
+  "r2_01_acceptor.png",
+  "r2_01_acceptor_wrong.png",
+  "r2_02_gas.png",
+  "r2_02_gas_wrong.png",
+  "r2_03_split.png",
+  "r2_03_split_wrong.png",
+  "r2_04_crux.png",
+  "r2_04_crux_wrong.png",
+  "r2_05_redbill.png",
+  "r2_05_redbill_wrong.png",
+  "r2_06_redout.png",
+  "r2_06_redout_wrong.png",
+  "r2_07_eat.png",
+  "r2_07_eat_wrong.png",
+  "r2_08_skipped.png",
+  "r2_08_skipped_wrong.png",
+  "r2_09_back.png",
+  "r2_09_back_wrong.png",
+  "r2_10_genbill.png",
+  "r2_10_genbill_wrong.png",
+  "r2_11_earn.png",
+  "r2_11_earn_wrong.png",
+  "r2_12_turns.png",
+  "r2_12_turns_wrong.png",
+  "r2_13_glucose.png",
+  "r2_13_glucose_wrong.png",
+  "r2_end.png",
+  "r3_01_where.png",
+  "r3_01_where_wrong.png",
+  "r3_02_gas.png",
+  "r3_02_gas_wrong.png",
+  "r3_03_stable.png",
+  "r3_03_stable_wrong.png",
+  "r3_04_redbill.png",
+  "r3_04_redbill_wrong.png",
+  "r3_05_redout.png",
+  "r3_05_redout_wrong.png",
+  "r3_06_whyred.png",
+  "r3_06_whyred_wrong.png",
+  "r3_07_back.png",
+  "r3_07_back_wrong.png",
+  "r3_08_genbill.png",
+  "r3_08_genbill_wrong.png",
+  "r3_09_earn.png",
+  "r3_09_earn_wrong.png",
+  "r3_10_cobill.png",
+  "r3_10_cobill_wrong.png",
+  "r3_11_cyclic.png",
+  "r3_11_cyclic_wrong.png",
+  "r3_12_free.png",
+  "r3_12_free_wrong.png",
+  "r3_13_potato.png",
+  "r3_13_potato_wrong.png",
+  "r3_14_plants.png",
+  "r3_14_plants_wrong.png",
+  "r3_end.png"
+ ],
+ "seconds": {
+  "1": 74.5,
+  "2": 74.2,
+  "3": 83.1,
+  "ch": 57.6,
+  "all": 93.6
+ },
+ "parallel": true,
+ "ok": true
+}

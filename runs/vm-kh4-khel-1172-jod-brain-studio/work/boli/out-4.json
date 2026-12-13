@@ -1,0 +1,158 @@
+{
+ "h_cyc": {
+  "hi": "Tumhe NADPH badhaye bina ATP chahiye. Light reaction ke do electron raaston mein se kaunsa dono mein se sirf ek banata hai?",
+  "dev": "तुम्हें एनएडीपीएच बढ़ाए बिना एटीपी चाहिए। लाइट रिएक्शन के दो इलेक्ट्रॉन रास्तों में से कौन सा दोनों में से सिर्फ़ एक बनाता है?"
+ },
+ "x_cy_non": {
+  "hi": "Non-cyclic ATP aur NADPH dono saath banata hai, isliye akele ATP ki kami poori nahi kar sakta.",
+  "dev": "नॉन-साइक्लिक एटीपी और एनएडीपीएच दोनों साथ बनाता है, इसलिए अकेले एटीपी की कमी पूरी नहीं कर सकता।"
+ },
+ "x_cy_water": {
+  "hi": "Paani tootne se electrons, H⁺ aur O₂ milte hain. Yeh akele ATP badhane wala raasta nahi hai.",
+  "dev": "पानी टूटने से इलेक्ट्रॉन्स, एच प्लस और ओटू मिलते हैं। यह अकेले एटीपी बढ़ाने वाला रास्ता नहीं है।"
+ },
+ "d_cyc": {
+  "hi": "Cyclic photophosphorylation: iske electrons ghoom kar PS I par laut aate hain, isliye yeh ATP banata hai, NADPH nahi.",
+  "dev": "साइक्लिक फ़ोटोफ़ॉस्फ़ोरिलेशन: इसके इलेक्ट्रॉन्स घूमकर पी एस वन पर लौट आते हैं, इसलिए यह एटीपी बनाता है, एनएडीपीएच नहीं।"
+ },
+ "b_cyclic": {
+  "hi": "Dark reaction mein ATP aur NADPH alag ginti mein lagte hain; shayad yahi fark poora karne ke liye cyclic phosphorylation hota hai.",
+  "dev": "डार्क रिएक्शन में एटीपी और एनएडीपीएच अलग गिनती में लगते हैं; शायद यही फ़र्क पूरा करने के लिए साइक्लिक फ़ॉस्फ़ोरिलेशन होता है।"
+ },
+ "q_turns": {
+  "hi": "Ek glucose mein chhe carbon hote hain. Ek glucose ke liye cycle ke kitne chakkar lagte hain?",
+  "dev": "एक ग्लूकोज़ में छह कार्बन होते हैं। एक ग्लूकोज़ के लिए साइकिल के कितने चक्कर लगते हैं?"
+ },
+ "h_turns": {
+  "hi": "Har chakkar ek CO₂ fix karta hai, aur har CO₂ ek carbon laata hai.",
+  "dev": "हर चक्कर एक सीओटू फ़िक्स करता है, और हर सीओटू एक कार्बन लाता है।"
+ },
+ "x_tn_1": {
+  "hi": "Ek chakkar sirf ek CO₂ fix karta hai, ek carbon: glucose ka chhatha hissa.",
+  "dev": "एक चक्कर सिर्फ़ एक सीओटू फ़िक्स करता है, एक कार्बन: ग्लूकोज़ का छठा हिस्सा।"
+ },
+ "x_tn_12": {
+  "hi": "Baarah chakkar baarah carbon fix karte hain: do glucose ke liye kaafi.",
+  "dev": "बारह चक्कर बारह कार्बन फ़िक्स करते हैं: दो ग्लूकोज़ के लिए काफ़ी।"
+ },
+ "x_tn_3": {
+  "hi": "Teen chakkar teen carbon fix karte hain: ek main, yaani aadha glucose.",
+  "dev": "तीन चक्कर तीन कार्बन फ़िक्स करते हैं: एक मैं, यानी आधा ग्लूकोज़।"
+ },
+ "d_turns": {
+  "hi": "Chhe chakkar: chhe CO₂, chhe carbon, ek glucose.",
+  "dev": "छह चक्कर: छह सीओटू, छह कार्बन, एक ग्लूकोज़।"
+ },
+ "b_turns": {
+  "hi": "Ek glucose molecule banane ke liye cycle ke 6 chakkar chahiye.",
+  "dev": "एक ग्लूकोज़ मॉलिक्यूल बनाने के लिए साइकिल के छह चक्कर चाहिए।"
+ },
+ "q_glu": {
+  "hi": "To ek glucose cycle ko kul kitne mein padta hai?",
+  "dev": "तो एक ग्लूकोज़ साइकिल को कुल कितने में पड़ता है?"
+ },
+ "h_glu": {
+  "hi": "Ek chakkar ka bill lo aur use ek glucose ke chakkaron se guna karo.",
+  "dev": "एक चक्कर का बिल लो और उसे एक ग्लूकोज़ के चक्करों से गुणा करो।"
+ },
+ "x_gl_12": {
+  "hi": "Yeh sirf reduction ka ATP hai. Regeneration 6 aur jodta hai.",
+  "dev": "यह सिर्फ़ रिडक्शन का एटीपी है। रीजनरेशन छह और जोड़ता है।"
+ },
+ "x_gl_one": {
+  "hi": "Yeh ek CO₂, ek chakkar ka bill hai. Glucose ko chhe chakkar lagte hain.",
+  "dev": "यह एक सीओटू, एक चक्कर का बिल है। ग्लूकोज़ को छह चक्कर लगते हैं।"
+ },
+ "x_gl_18": {
+  "hi": "NADPH har chakkar mein 2 lagta hai, 3 nahi: chhe chakkar mein 12.",
+  "dev": "एनएडीपीएच हर चक्कर में दो लगता है, तीन नहीं: छह चक्कर में बारह।"
+ },
+ "d_glu": {
+  "hi": "Chhe chakkar × (3 ATP + 2 NADPH) = 18 ATP aur 12 NADPH.",
+  "dev": "छह चक्कर गुणा तीन एटीपी और दो एनएडीपीएच, यानी अठारह एटीपी और बारह एनएडीपीएच।"
+ },
+ "s_glu": {
+  "hi": "Andar jaate hain 6 CO₂, 18 ATP aur 12 NADPH; bahar aate hain ek glucose, 18 ADP aur 12 NADP⁺. Khaali wale thylakoid laut kar light se phir charge hote hain.",
+  "dev": "अंदर जाते हैं छह सीओटू, अठारह एटीपी और बारह एनएडीपीएच; बाहर आते हैं एक ग्लूकोज़, अठारह एडीपी और बारह एनएडीपी प्लस। ख़ाली वाले थायलाकॉइड लौटकर लाइट से फिर चार्ज होते हैं।"
+ },
+ "q_free": {
+  "hi": "Teen stages mein se kaunsi bilkul ATP aur NADPH kharch nahi karti?",
+  "dev": "तीन स्टेजेस में से कौन सी बिल्कुल एटीपी और एनएडीपीएच ख़र्च नहीं करती?"
+ },
+ "h_free": {
+  "hi": "Kaunsi stage bas ek gas ko aise molecule se jodti hai jo pehle se energy se charged hai?",
+  "dev": "कौन सी स्टेज बस एक गैस को ऐसे मॉलिक्यूल से जोड़ती है जो पहले से एनर्जी से चार्ज्ड है?"
+ },
+ "x_fr_red": {
+  "hi": "Reduction har CO₂ par 2 ATP aur 2 NADPH kharch karta hai.",
+  "dev": "रिडक्शन हर सीओटू पर दो एटीपी और दो एनएडीपीएच ख़र्च करता है।"
+ },
+ "x_fr_gen": {
+  "hi": "Regeneration har CO₂ par 1 ATP kharch karta hai, RuBP dobara banane ke liye.",
+  "dev": "रीजनरेशन हर सीओटू पर एक एटीपी ख़र्च करता है, आर यू बी पी दोबारा बनाने के लिए।"
+ },
+ "d_free": {
+  "hi": "Carboxylation: CO₂ jodne mein kuch kharch nahi, kyunki RuBP pehle se energy liye hai.",
+  "dev": "कार्बोक्सिलेशन: सीओटू जोड़ने में कुछ ख़र्च नहीं, क्योंकि आर यू बी पी पहले से एनर्जी लिए है।"
+ },
+ "s_free": {
+  "hi": "CO₂ ko RuBP se jodna dhalaan jaisa hai: RuBP mein regeneration ke ATP ki energy pehle se hai. Main bas ise tez karta hoon.",
+  "dev": "सीओटू को आर यू बी पी से जोड़ना ढलान जैसा है: आर यू बी पी में रीजनरेशन के एटीपी की एनर्जी पहले से है। मैं बस इसे तेज़ करता हूँ।"
+ },
+ "q_pot": {
+  "hi": "Aalu andheri mitti mein gehre ugta hai. Uske starch ki sugar kahan bani thi?",
+  "dev": "आलू अँधेरी मिट्टी में गहरे उगता है। उसके स्टार्च की शुगर कहाँ बनी थी?"
+ },
+ "h_pot": {
+  "hi": "Plant ke kis hisse mein light hai, aur isliye yeh cycle chalane ke liye ATP aur NADPH?",
+  "dev": "प्लांट के किस हिस्से में लाइट है, और इसलिए यह साइकिल चलाने के लिए एटीपी और एनएडीपीएच?"
+ },
+ "x_pt_soil": {
+  "hi": "Andhere mein aalu ATP ya NADPH nahi banata, isliye yeh cycle nahi chala sakta.",
+  "dev": "अँधेरे में आलू एटीपी या एनएडीपीएच नहीं बनाता, इसलिए यह साइकिल नहीं चला सकता।"
+ },
+ "x_pt_root": {
+  "hi": "Paani aur minerals carbon nahi laate. Carbon patti mein fix hue CO₂ se aaya.",
+  "dev": "पानी और मिनरल्स कार्बन नहीं लाते। कार्बन पत्ती में फ़िक्स हुए सीओटू से आया।"
+ },
+ "d_pot": {
+  "hi": "Patti mein: triose phosphate sucrose bana, neeche gaya, aur aalu mein starch ban kar jama hua.",
+  "dev": "पत्ती में: ट्रायोज़ फ़ॉस्फ़ेट सुक्रोज़ बना, नीचे गया, और आलू में स्टार्च बनकर जमा हुआ।"
+ },
+ "q_plants": {
+  "hi": "Yeh cycle kin plants mein chalta hai?",
+  "dev": "यह साइकिल किन प्लांट्स में चलता है?"
+ },
+ "h_plants": {
+  "hi": "C₄ plants pehle CO₂ ko ek doosre molecule mein pakadte hain. Aakhir mein woh carbon kahan jaata hai?",
+  "dev": "सी फ़ोर प्लांट्स पहले सीओटू को एक दूसरे मॉलिक्यूल में पकड़ते हैं। आख़िर में वो कार्बन कहाँ जाता है?"
+ },
+ "x_pl_c3": {
+  "hi": "C₄ plants pehle CO₂ doosre tareeke se pakadte hain, par aakhir mein woh bhi ise isi cycle ko dete hain.",
+  "dev": "सी फ़ोर प्लांट्स पहले सीओटू दूसरे तरीक़े से पकड़ते हैं, पर आख़िर में वो भी इसे इसी साइकिल को देते हैं।"
+ },
+ "x_pl_c4": {
+  "hi": "C₃ plants bhi ise chalate hain: unka pehla product, 3-PGA, seedha isi se aata hai.",
+  "dev": "सी थ्री प्लांट्स भी इसे चलाते हैं: उनका पहला प्रोडक्ट, थ्री पी जी ए, सीधा इसी से आता है।"
+ },
+ "d_plants": {
+  "hi": "Sabhi photosynthesis karne wale plants mein: C₄ plants bhi aakhir mein apna CO₂ isi cycle ko dete hain.",
+  "dev": "सभी फ़ोटोसिंथेसिस करने वाले प्लांट्स में: सी फ़ोर प्लांट्स भी आख़िर में अपना सीओटू इसी साइकिल को देते हैं।"
+ },
+ "b_all": {
+  "hi": "Shuru mein hi saaf samajh lo: Calvin pathway sabhi photosynthesis karne wale plants mein hota hai, chahe unka pathway C₃ ho, C₄ ho ya koi aur.",
+  "dev": "शुरू में ही साफ़ समझ लो: कैल्विन पाथवे सभी फ़ोटोसिंथेसिस करने वाले प्लांट्स में होता है, चाहे उनका पाथवे सी थ्री हो, सी फ़ोर हो या कोई और।"
+ },
+ "s_end": {
+  "hi": "Teen CO₂ andar, ek triose phosphate bahar, aur hum teeno wapas. Har chakkar mein kharch, har chakkar mein phir bana: isliye main kabhi khatam nahi hota.",
+  "dev": "तीन सीओटू अंदर, एक ट्रायोज़ फ़ॉस्फ़ेट बाहर, और हम तीनों वापस। हर चक्कर में ख़र्च, हर चक्कर में फिर बना: इसलिए मैं कभी ख़त्म नहीं होता।"
+ },
+ "c_order": {
+  "hi": "Teeno stages ko usi order mein tap karo jismein cycle unhe chalata hai.",
+  "dev": "तीनों स्टेजेस को उसी ऑर्डर में टैप करो जिसमें साइकिल उन्हें चलाता है।"
+ },
+ "b_dark": {
+  "hi": "…light hat-te hi banane ka kaam kuch der chalta rehta hai, phir ruk jaata hai.",
+  "dev": "…लाइट हटते ही बनाने का काम कुछ देर चलता रहता है, फिर रुक जाता है।"
+ }
+}

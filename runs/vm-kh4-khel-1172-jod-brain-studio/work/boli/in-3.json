@@ -1,0 +1,165 @@
+{
+ "q_skip": {
+  "who": "RuBisCO",
+  "en": "That turn skipped one stage. Which one?"
+ },
+ "h_skip": {
+  "who": "RuBisCO",
+  "en": "The turn kept all the earning and lost the capital. Which stage hands the capital back?"
+ },
+ "x_sk_red": {
+  "who": "RuBisCO",
+  "en": "Reduction did run: that is how the 3-PGA became triose phosphate."
+ },
+ "x_sk_carb": {
+  "who": "RuBisCO",
+  "en": "Carboxylation did run: that is how the 3-PGA were made in the first place."
+ },
+ "d_skip": {
+  "who": "RuBisCO",
+  "en": "Regeneration was skipped: no triose phosphate went back to rebuild RuBP."
+ },
+ "b_regen": {
+  "who": "RuBP",
+  "en": "Regeneration of the CO₂ acceptor molecule RuBP is crucial if the cycle is to continue uninterrupted.",
+  "book": true
+ },
+ "wi_mend": {
+  "who": "RuBP",
+  "en": "Let us rewind: the six triose phosphate come back, and this time we play the turn the right way."
+ },
+ "q_back": {
+  "who": "RuBP",
+  "en": "All 3 of me were used up; my pool is empty. Of these 6 triose phosphate, how many must come back to rebuild 3 RuBP?"
+ },
+ "h_back": {
+  "who": "RuBP",
+  "en": "Count carbons: three RuBP need fifteen, and each triose phosphate brings three."
+ },
+ "x_bk_6": {
+  "who": "RuBP",
+  "en": "All six back would leave nothing to earn: the cycle would fix carbon and send out no sugar."
+ },
+ "x_bk_3": {
+  "who": "RuBP",
+  "en": "Three bring only 9 carbons, but three RuBP need fifteen."
+ },
+ "x_bk_1": {
+  "who": "RuBP",
+  "en": "One brings only 3 carbons. One is the earning, not the capital."
+ },
+ "d_back": {
+  "who": "RuBP",
+  "en": "Five: 5 × 3 = 15 carbons, just enough for three 5-carbon RuBP. One is left over."
+ },
+ "q_genbill": {
+  "who": "ATP",
+  "en": "Turning 5 triose phosphate into 3 RuBP has a cost too. Put that cost on the pan."
+ },
+ "h_genbill": {
+  "who": "ATP",
+  "en": "RuBP has two phosphates, triose phosphate only one. What adds the missing one, and how many times?"
+ },
+ "x_gb_nadph": {
+  "who": "ATP",
+  "en": "No NADPH here. NADPH is spent only in reduction."
+ },
+ "x_gb_co2": {
+  "who": "ATP",
+  "en": "No new CO₂. RuBP is rebuilt only from carbon already caught."
+ },
+ "x_gb_adp": {
+  "who": "ATP",
+  "en": "ADP is ATP already spent. It has no phosphate to give."
+ },
+ "m_gb_atp": {
+  "who": "ATP",
+  "en": "Short: each of the 3 RuBP needs one phosphate from one ATP."
+ },
+ "e_gb_atp": {
+  "who": "ATP",
+  "en": "Too many: one ATP per RuBP is enough, 3 in all."
+ },
+ "d_genbill": {
+  "who": "ATP",
+  "en": "Three ATP: one gives each RuBP its second phosphate."
+ },
+ "s_rubp": {
+  "who": "RuBP",
+  "en": "All 3 of me are back! The fifteen carbons of five triose phosphate were rearranged into three 5-carbon RuBP, and ATP gave each its second phosphate."
+ },
+ "b_regen2": {
+  "who": "ATP",
+  "en": "The regeneration steps require one ATP for phosphorylation to form RuBP.",
+  "book": true
+ },
+ "q_earn": {
+  "who": "Triose phosphate",
+  "en": "One triose phosphate is left over. Send it where it belongs."
+ },
+ "h_earn": {
+  "who": "Triose phosphate",
+  "en": "This one is the cycle's earning. Where does a plant send or keep its sugar?"
+ },
+ "x_earn_rubp": {
+  "who": "Triose phosphate",
+  "en": "RuBP is already whole again: the five rebuilt all three. This spare one is not needed there."
+ },
+ "x_earn_pga": {
+  "who": "Triose phosphate",
+  "en": "Sugar does not turn back into an acid. 3-PGA was the step before me."
+ },
+ "d_earn": {
+  "who": "Triose phosphate",
+  "en": "The spare triose phosphate goes out to become sucrose and starch."
+ },
+ "s_earn": {
+  "who": "Triose phosphate",
+  "en": "I am the earning! From me the plant makes sucrose to send around, and starch to store. Three CO₂ came in; my 3 carbons go out."
+ },
+ "q_cobill": {
+  "who": "ATP",
+  "en": "This turn spent 9 ATP and 6 NADPH on 3 CO₂. Put the bill for just 1 CO₂ on the pan."
+ },
+ "h_cobill": {
+  "who": "ATP",
+  "en": "Share the turn's spending equally among the 3 CO₂ that came in."
+ },
+ "x_cb_adp": {
+  "who": "ATP",
+  "en": "ADP is the spent form. A bill counts the charged ATP that goes in."
+ },
+ "x_cb_nadp": {
+  "who": "ATP",
+  "en": "NADP⁺ is the emptied form. A bill counts the NADPH that goes in."
+ },
+ "m_cb_atp": {
+  "who": "ATP",
+  "en": "Short of ATP: you counted reduction's 2 but not regeneration's 1."
+ },
+ "m_cb_nadph": {
+  "who": "ATP",
+  "en": "Short of NADPH: one CO₂ makes two 3-PGA, and each takes one NADPH."
+ },
+ "e_cb_atp": {
+  "who": "ATP",
+  "en": "Too many ATP: per CO₂ it is 2 in reduction and 1 in regeneration."
+ },
+ "e_cb_nadph": {
+  "who": "ATP",
+  "en": "Too many NADPH: per CO₂ only reduction spends them, two of them."
+ },
+ "d_cobill": {
+  "who": "ATP",
+  "en": "3 ATP and 2 NADPH for each CO₂ fixed."
+ },
+ "b_bill": {
+  "who": "ATP",
+  "en": "Hence for every CO₂ molecule entering the Calvin cycle, 3 molecules of ATP and 2 of NADPH are required.",
+  "book": true
+ },
+ "q_cyc": {
+  "who": "ATP",
+  "en": "So 3 ATP but only 2 NADPH per CO₂. Which light-reaction route most likely makes up the extra ATP?"
+ }
+}
