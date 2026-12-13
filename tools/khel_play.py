@@ -110,7 +110,16 @@ def play(page: Path, form: dict, out: Path, *, size=(844, 390), wrong=False, sho
                 if R == ns[0] and shots:
                     pg.screenshot(path=str(out / "00_title.png"))
                     report["shots"].append("00_title.png")
-                _round(pg, R, plan, form, out, report, wrong=wrong, shots=shots, limit=round_seconds)
+                try:
+                    _round(pg, R, plan, form, out, report, wrong=wrong, shots=shots, limit=round_seconds)
+                except Exception as exc:          # a round the tester could not play is a finding, never a lost report
+                    report["stuck"].append(f"round {R}: the play-tester stopped: {type(exc).__name__}: {str(exc)[:200]}")
+                    report["rounds"].setdefault(str(R), {"ended": False})
+                    try:
+                        pg.screenshot(path=str(out / f"r{R}_stopped.png"))
+                        report["shots"].append(f"r{R}_stopped.png")
+                    except Exception:
+                        pass
                 report["errors"] += [f"round {R}: {e}" for e in errs[:10]]
                 pg.close()
             b.close()

@@ -476,13 +476,38 @@ def build(form: dict, out_html: Path, *, assets: Path, voice_dir: Path | None = 
     form["terms"] = _terms(form)
     if kicker is not None:
         form.setdefault("title_card", {})["kicker"] = kicker
+    page = _page(form)
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(page, encoding="utf-8")
+    return {"page": str(out_html), "bytes": len(page.encode()), "lines": len(form["lines"]), "voiced": spoken}
+
+
+FORM_START, FORM_END = "const KHEL_FORM = ", ";\nKhel.start(KHEL_FORM);"
+
+
+def form_of(page_html: str) -> dict:
+    """The form (with its pictures and voices inside) a built page carries."""
+    a = page_html.index(FORM_START) + len(FORM_START)
+    return json.loads(page_html[a:page_html.index(FORM_END, a)])
+
+
+def rewrap(old_html: Path, out_html: Path, *, kicker: str | None = None) -> dict:
+    """A page built earlier, played by today's player: its form, pictures and voices kept as they are (a player fix
+    reaches a made game without making its world or voices again)."""
+    form = form_of(old_html.read_text(encoding="utf-8"))
+    if kicker is not None:
+        form.setdefault("title_card", {})["kicker"] = kicker
+    page = _page(form)
+    out_html.parent.mkdir(parents=True, exist_ok=True)
+    out_html.write_text(page, encoding="utf-8")
+    return {"page": str(out_html), "bytes": len(page.encode()), "lines": len(form["lines"])}
+
+
+def _page(form: dict) -> str:
     shell = (PLAYER / "khel_shell.html").read_text(encoding="utf-8")
-    page = (shell.replace("__TITLE__", form["title"].replace("<", "&lt;"))
+    return (shell.replace("__TITLE__", form["title"].replace("<", "&lt;"))
             .replace("/*__CSS__*/", (PLAYER / "khel.css").read_text(encoding="utf-8"))
             .replace("/*__ART__*/", (PLAYER / "khel_art.js").read_text(encoding="utf-8"))
             .replace("/*__WORLD__*/", (PLAYER / "khel_world.js").read_text(encoding="utf-8"))
             .replace("/*__CORE__*/", (PLAYER / "khel_core.js").read_text(encoding="utf-8"))
             .replace("/*__FORM__*/null", json.dumps(form, ensure_ascii=False).replace("<", "\\u003c")))
-    out_html.parent.mkdir(parents=True, exist_ok=True)
-    out_html.write_text(page, encoding="utf-8")
-    return {"page": str(out_html), "bytes": len(page.encode()), "lines": len(form["lines"]), "voiced": spoken}

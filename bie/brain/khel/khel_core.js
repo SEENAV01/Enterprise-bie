@@ -373,7 +373,10 @@ window.Khel = (() => {
       if (!list) { if (t) t.remove(); return; }
       if (!t) { t = document.createElement('div'); t.className = 'tray'; fx.appendChild(t); }
       t.dataset.side = side; t.style.width = this.trayW() + 'px';
-      t.innerHTML = list.map(k => `<div class="tile" data-item="${esc(k)}"><span class="ti">${this.v.thingSvg(k)}</span><span class="tl">${esc((F.things[k] || {}).label || k)}</span></div>`).join('');
+      // every tile in view: on a phone held sideways five tiles of the usual size run past the bottom (job kh1)
+      const room = frame.clientHeight - hud.offsetHeight - 22 - (list.length - 1) * 6, each = room / Math.max(1, list.length);
+      const pic = Math.max(24, Math.min((this.trayW() - 4) / 1.35, each - 22));
+      t.innerHTML = list.map(k => `<div class="tile" data-item="${esc(k)}"><span class="ti" style="height:${pic.toFixed(1)}px;aspect-ratio:auto">${this.v.thingSvg(k)}</span><span class="tl">${esc((F.things[k] || {}).label || k)}</span></div>`).join('');
     }
     hintBtn(label) {
       const inPanel = fx.querySelector('.panel .hint');
