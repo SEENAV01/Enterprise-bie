@@ -5731,3 +5731,16 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   report; test `test_a_made_page_takes_todays_player`.
 - **Measured:** kh1's own page, rewrapped, played at 844×390 with every question wrong once first: rounds 1 to 3 and
   the challenge end, 0 stuck (round 1 stuck at "pqway" before), 0 console errors.
+
+## 13 December 2026 (morning): the games were silent in the artifact viewer (PR `khel-voice`)
+
+- **Taught:** Navin played Khel A and Khel B (the blind pair of 11.6) and heard no character speak. In the real viewer
+  (the artifact emulator) all 94 and 132 voices failed: the viewer's content policy refuses `fetch()` of a `data:`
+  address, and the player fetched every voice that way (Playwright on a plain page has no such policy, so every play
+  test passed). Claude's demo artifact of 12 December was silent there too.
+- **Changed in BIE (IMPLEMENTED):** the player reads a voice inside the page from its own text (base64 to bytes, then
+  the audio decoder); a test keeps it so.
+- **Measured:** in the real viewer, Khel A 94 of 94 voices and Khel B 132 of 132 loaded (0 before), a voice playing
+  ten seconds after Round 1 starts, 0 console errors; both artifacts republished at the same links.
+- **Not yet:** every new kind of page is checked in the real viewer, with sound, before Navin sees it (the play tests
+  run on a plain page).

@@ -187,6 +187,13 @@ class Page(unittest.TestCase):
             self.assertNotIn(",#fx>.gone{pointer-events:none}", page)
             self.assertIn(",#fx>.gone{pointer-events:none}", new.read_text(encoding="utf-8"))
 
+    def test_voices_inside_the_page_are_never_fetched(self):
+        # Navin, 13 December 2026: "dono hi artifact mein awaaz kyu nahi hai": the artifact viewer's content policy
+        # refuses fetch() of a data: address, so every voice failed there; the player reads them from its own text
+        src = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        self.assertIn("f.startsWith('data:') ? Promise.resolve().then(() => bytesOf(f))", src)
+        self.assertNotIn("fetch(LINES[id].f)", src)
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:
