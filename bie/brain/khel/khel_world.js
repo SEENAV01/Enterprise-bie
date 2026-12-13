@@ -246,13 +246,6 @@ window.KhelWorld = function (root, api, D, ART) {
       const c = el('ellipse', {cx: p[0], cy: p[1], rx: big ? 260 : Math.max(60, P[id].r * .9), ry: big ? 70 : Math.max(55, P[id].r * .8), fill: color || '#fff3a0', 'fill-opacity': 0, stroke: color || '#ffe066', 'stroke-width': 5, 'stroke-opacity': 0}, L.kRings);
       tween(ms, t => { const k = Math.sin(Math.PI * t); c.setAttribute('fill-opacity', (color ? .16 : .2) * k); c.setAttribute('stroke-opacity', .9 * k); }, ease.lin).then(() => c.remove());
     },
-    // where a place's name chip is on the screen (frame pixels), or null when it is not shown
-    chipAt(id) {
-      const g = L.kLabels && st.labelsOn ? L.kLabels.querySelector(`[data-l="${id}"]`) : null;
-      if (!g || g.style.display === 'none') return null;
-      const r = g.getBoundingClientRect(), f = root.getBoundingClientRect();
-      return r.width ? {x: r.left - f.left + r.width / 2, y: r.top - f.top + r.height / 2} : null;
-    },
     // a place's name chip lit in a colour for a moment, with a little bounce (false when the chip is not on screen)
     lightChip(id, color, ms = 1500) {
       const g = L.kLabels && st.labelsOn ? L.kLabels.querySelector(`[data-l="${id}"]`) : null;

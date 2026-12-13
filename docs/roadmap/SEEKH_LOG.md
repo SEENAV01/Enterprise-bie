@@ -5952,6 +5952,10 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   default), its thing glows ("glow"), a small spark hops from the word to the thing ("hop"), or to the name chip, which
   then lights ("chiphop"). On "Ek br sabhi try karke dekhein" all four were sent; each plays round 1 clean, and the chip
   and chip-hop pages load 159 of 159 voices in the viewer with 0 console errors.
+- **Navin's choice (22:22):** "Haan naam patti hi shi hai kyuki chingari se to aisa lag rha hai jaise kuchh len den ho
+  rha hai". Taught: in a game where things move only when they are carried, any motion from a word to a thing reads as
+  a transfer; a link is shown by colour and timing, never by something travelling. The name chip is kept (the thing
+  glows where its chip is not on screen); the glow, spark and spark-to-chip choices are removed.
 
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 

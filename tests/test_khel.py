@@ -341,6 +341,8 @@ class Page(unittest.TestCase):
         self.assertIn("emerge(b, who)", core)                     # the soap bubble from the mouth
         self.assertIn("link(place)", core)                         # a key word lights its thing, nothing drawn across
         self.assertNotIn("thread(place", core)
+        self.assertIn("lightChip(place, col", core)                # Navin, 22:22: "naam patti hi shi hai"
+        self.assertNotIn("hopdot", core)                           # a hopping spark reads as a transfer
         self.assertNotIn("flyWords", core)                         # no word by word
         self.assertIn("F.book_style !== 'card'", core)              # a book line is said, not carded, unless asked
         self.assertIn("#fx .bubble.air{background:transparent", css)

@@ -309,26 +309,17 @@ window.Khel = (() => {
       go();
       return () => { on = false; w.remove(); };
     }
-    /* a key word and its thing, linked as the word is said, with nothing drawn across the picture (Navin, 13 December
-       2026, on the dashed thread: "yeh wala effect shi ni lga ... kheechdi bhi na pakaye, dekhne mein achha bhi lage,
-       simple bhi ho aur kuchh dhake bhi na"): the word gives a little jump and, in the same colour at the same moment,
-       the thing's name chip lights up ("chip"), or the thing glows ("glow"), or a small spark hops from the word to the
-       thing ("hop") or to its name chip, which then lights ("chiphop"); the form's link_style chooses, the chip by
-       default (Navin, 22:20: "Ek br sabhi try karke dekhein"). */
+    /* a key word and its thing, linked as the word is said, with nothing drawn across the picture: the word gives a
+       little jump and, in its colour at the same moment, the thing's name chip lights up and bounces (the thing glows
+       where its chip is not on screen). Navin, 13 December 2026, 22:04, on a dashed thread: "kheechdi bhi na pakaye ...
+       simple bhi ho aur kuchh dhake bhi na"; 22:22, of four tried: "naam patti hi shi hai kyuki chingari se to aisa lag
+       rha hai jaise kuchh len den ho rha hai" (in a game where things move only when they are carried, a spark hopping
+       from a word reads as a transfer). */
     link(place) {
       const term = fx.querySelector(`.bubble:not(.gone) b.term[data-t="${CSS.escape(place)}"]`); if (!term || FAST) return;
-      const col = getComputedStyle(term).color, how = F.link_style || 'chip';
+      const col = getComputedStyle(term).color;
       term.classList.remove('lit'); void term.offsetWidth; term.classList.add('lit');
-      if (how === 'hop' || how === 'chiphop') {
-        const fr = frame.getBoundingClientRect(), r = term.getBoundingClientRect(), P = (F.world.places || {})[place], R = (F.world.regions || {})[place];
-        const at = P ? [P.x, P.y] : R ? R.at : null; if (!at) return;
-        const chip = how === 'chiphop' ? this.v.chipAt(place) : null;
-        const a = {x: r.left - fr.left + r.width / 2, y: r.top - fr.top}, z = chip || this.v.px(at[0], at[1]);
-        const d = document.createElement('i'); d.className = 'hopdot'; d.style.background = col; d.style.boxShadow = `0 0 10px ${col}, 0 0 4px #fff`; fx.appendChild(d);
-        const h = Math.min(90, Math.hypot(z.x - a.x, z.y - a.y) * .35);
-        tween(420, t => { d.style.transform = `translate(${a.x + (z.x - a.x) * t}px, ${a.y + (z.y - a.y) * t - h * 4 * t * (1 - t)}px)`; }, ease.inOut)
-          .then(() => { d.remove(); if (!chip || !this.v.lightChip(place, col, 1300)) this.v.highlight(place, 1100, col); });
-      } else if (how === 'glow' || !this.v.lightChip(place, col, 1600)) this.v.highlight(place, 1600, col);
+      if (!this.v.lightChip(place, col, 1600)) this.v.highlight(place, 1600, col);
     }
     refreshCaptions() { if (this.bubbleId) this.bubble(this.bubbleId); if (this.bookId) this.bookCard(this.bookId); if (this.panelSpec) this.panelText(); }
     // what a bubble must not cover: pads, the place the answer goes, the thing being moved, the hint button, a basket
