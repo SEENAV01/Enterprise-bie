@@ -1,0 +1,573 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "wrong_first": true,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "light2": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehli roshni kis par"
+    },
+    "nm680": {
+     "how": "hint",
+     "why": false,
+     "label": "P680 ki wavelength"
+    },
+    "next": {
+     "how": "hint",
+     "why": false,
+     "label": "Acceptor ke baad kaun (PQ)"
+    },
+    "hdir": {
+     "how": "hint",
+     "why": false,
+     "label": "PQ ke H⁺ ki disha"
+    },
+    "used": {
+     "how": "hint",
+     "why": false,
+     "label": "Kadi mein electron kharch?"
+    },
+    "light1": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri roshni kis par"
+    },
+    "nm700": {
+     "how": "hint",
+     "why": false,
+     "label": "P700 ki wavelength"
+    },
+    "why2": {
+     "how": "hint",
+     "why": true,
+     "label": "Doosra dhakka kyon"
+    },
+    "fill1": {
+     "how": "hint",
+     "why": false,
+     "label": "PS I ki jagah kaun bhare"
+    },
+    "bag": {
+     "how": "hint",
+     "why": false,
+     "label": "NADPH ke liye kya (NADP⁺)"
+    },
+    "hfnr": {
+     "how": "hint",
+     "why": false,
+     "label": "FNR ke H⁺ kahan se"
+    },
+    "zname": {
+     "how": "hint",
+     "why": false,
+     "label": "Z scheme naam kyon"
+    },
+    "water": {
+     "how": "hint",
+     "why": false,
+     "label": "PS II ko kaun bhare"
+    },
+    "wout": {
+     "how": "hint",
+     "why": false,
+     "label": "Paani tootne se kya nikla"
+    },
+    "wside": {
+     "how": "hint",
+     "why": false,
+     "label": "Paani ke H⁺, O₂ kahan"
+    },
+    "count": {
+     "how": "hint",
+     "why": false,
+     "label": "2H₂O ki ginti"
+    },
+    "three": {
+     "how": "hint",
+     "why": false,
+     "label": "Gradient ke teen kaaran"
+    },
+    "gate": {
+     "how": "hint",
+     "why": false,
+     "label": "H⁺ ka bahar raasta (CF₀)"
+    },
+    "adp": {
+     "how": "hint",
+     "why": false,
+     "label": "ATP kahan bane (CF₁)"
+    },
+    "whyatp": {
+     "how": "hint",
+     "why": true,
+     "label": "CF₁ ATP kyon banaye"
+    },
+    "name": {
+     "how": "hint",
+     "why": false,
+     "label": "Non-cyclic naam"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "light2": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehli roshni kis par"
+    },
+    "nm680": {
+     "how": "hint",
+     "why": false,
+     "label": "P680 ki wavelength"
+    },
+    "next": {
+     "how": "hint",
+     "why": false,
+     "label": "Acceptor ke baad kaun (PQ)"
+    },
+    "hdir": {
+     "how": "hint",
+     "why": false,
+     "label": "PQ ke H⁺ ki disha"
+    },
+    "used": {
+     "how": "hint",
+     "why": false,
+     "label": "Kadi mein electron kharch?"
+    },
+    "light1": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri roshni kis par"
+    },
+    "nm700": {
+     "how": "hint",
+     "why": false,
+     "label": "P700 ki wavelength"
+    },
+    "why2": {
+     "how": "hint",
+     "why": true,
+     "label": "Doosra dhakka kyon"
+    },
+    "fill1": {
+     "how": "hint",
+     "why": false,
+     "label": "PS I ki jagah kaun bhare"
+    },
+    "bag": {
+     "how": "hint",
+     "why": false,
+     "label": "NADPH ke liye kya (NADP⁺)"
+    },
+    "hfnr": {
+     "how": "hint",
+     "why": false,
+     "label": "FNR ke H⁺ kahan se"
+    },
+    "zname": {
+     "how": "hint",
+     "why": false,
+     "label": "Z scheme naam kyon"
+    },
+    "water": {
+     "how": "hint",
+     "why": false,
+     "label": "PS II ko kaun bhare"
+    },
+    "wout": {
+     "how": "hint",
+     "why": false,
+     "label": "Paani tootne se kya nikla"
+    },
+    "wside": {
+     "how": "hint",
+     "why": false,
+     "label": "Paani ke H⁺, O₂ kahan"
+    },
+    "count": {
+     "how": "hint",
+     "why": false,
+     "label": "2H₂O ki ginti"
+    },
+    "three": {
+     "how": "hint",
+     "why": false,
+     "label": "Gradient ke teen kaaran"
+    },
+    "ph": {
+     "how": "hint",
+     "why": false,
+     "label": "Lumen ka pH"
+    },
+    "leak": {
+     "how": "missed",
+     "why": false,
+     "label": "What if: daraar"
+    },
+    "leakwhy": {
+     "how": "hint",
+     "why": true,
+     "label": "Daraar se ATP kyon ghata"
+    },
+    "seal": {
+     "how": "hint",
+     "why": false,
+     "label": "Daraar band karo"
+    },
+    "gate": {
+     "how": "hint",
+     "why": false,
+     "label": "H⁺ ka bahar raasta (CF₀)"
+    },
+    "adp": {
+     "how": "hint",
+     "why": false,
+     "label": "ATP kahan bane (CF₁)"
+    },
+    "whyatp": {
+     "how": "hint",
+     "why": true,
+     "label": "CF₁ ATP kyon banaye"
+    },
+    "name": {
+     "how": "hint",
+     "why": false,
+     "label": "Non-cyclic naam"
+    },
+    "chemi": {
+     "how": "hint",
+     "why": false,
+     "label": "Chemiosmosis ki 4 cheezein"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "light2": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehli roshni kis par"
+    },
+    "nm680": {
+     "how": "hint",
+     "why": false,
+     "label": "P680 ki wavelength"
+    },
+    "next": {
+     "how": "hint",
+     "why": false,
+     "label": "Acceptor ke baad kaun (PQ)"
+    },
+    "hdir": {
+     "how": "hint",
+     "why": false,
+     "label": "PQ ke H⁺ ki disha"
+    },
+    "used": {
+     "how": "hint",
+     "why": false,
+     "label": "Kadi mein electron kharch?"
+    },
+    "light1": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri roshni kis par"
+    },
+    "nm700": {
+     "how": "hint",
+     "why": false,
+     "label": "P700 ki wavelength"
+    },
+    "why2": {
+     "how": "hint",
+     "why": true,
+     "label": "Doosra dhakka kyon"
+    },
+    "fill1": {
+     "how": "hint",
+     "why": false,
+     "label": "PS I ki jagah kaun bhare"
+    },
+    "bag": {
+     "how": "hint",
+     "why": false,
+     "label": "NADPH ke liye kya (NADP⁺)"
+    },
+    "hfnr": {
+     "how": "hint",
+     "why": false,
+     "label": "FNR ke H⁺ kahan se"
+    },
+    "zname": {
+     "how": "hint",
+     "why": false,
+     "label": "Z scheme naam kyon"
+    },
+    "water": {
+     "how": "hint",
+     "why": false,
+     "label": "PS II ko kaun bhare"
+    },
+    "wout": {
+     "how": "hint",
+     "why": false,
+     "label": "Paani tootne se kya nikla"
+    },
+    "wside": {
+     "how": "hint",
+     "why": false,
+     "label": "Paani ke H⁺, O₂ kahan"
+    },
+    "count": {
+     "how": "hint",
+     "why": false,
+     "label": "2H₂O ki ginti"
+    },
+    "three": {
+     "how": "hint",
+     "why": false,
+     "label": "Gradient ke teen kaaran"
+    },
+    "gate": {
+     "how": "hint",
+     "why": false,
+     "label": "H⁺ ka bahar raasta (CF₀)"
+    },
+    "adp": {
+     "how": "hint",
+     "why": false,
+     "label": "ATP kahan bane (CF₁)"
+    },
+    "whyatp": {
+     "how": "hint",
+     "why": true,
+     "label": "CF₁ ATP kyon banaye"
+    },
+    "name": {
+     "how": "hint",
+     "why": false,
+     "label": "Non-cyclic naam"
+    },
+    "cyl": {
+     "how": "hint",
+     "why": false,
+     "label": "Cyclic: roshni kis par"
+    },
+    "cyway": {
+     "how": "hint",
+     "why": false,
+     "label": "Cyclic: electron kahan"
+    },
+    "cymake": {
+     "how": "hint",
+     "why": false,
+     "label": "Cyclic se kya bane"
+    },
+    "cywhere": {
+     "how": "hint",
+     "why": false,
+     "label": "Cyclic kahan (stroma lamellae)"
+    },
+    "cy680": {
+     "how": "hint",
+     "why": false,
+     "label": "680 nm se aage"
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 16,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [
+  "00_title.png",
+  "r1_01_light2.png",
+  "r1_01_light2_wrong.png",
+  "r1_02_nm680.png",
+  "r1_02_nm680_wrong.png",
+  "r1_03_next.png",
+  "r1_03_next_wrong.png",
+  "r1_04_hdir.png",
+  "r1_04_hdir_wrong.png",
+  "r1_05_used.png",
+  "r1_05_used_wrong.png",
+  "r1_06_light1.png",
+  "r1_06_light1_wrong.png",
+  "r1_07_nm700.png",
+  "r1_07_nm700_wrong.png",
+  "r1_08_why2.png",
+  "r1_08_why2_wrong.png",
+  "r1_09_fill1.png",
+  "r1_09_fill1_wrong.png",
+  "r1_10_bag.png",
+  "r1_10_bag_wrong.png",
+  "r1_11_hfnr.png",
+  "r1_11_hfnr_wrong.png",
+  "r1_12_zname.png",
+  "r1_12_zname_wrong.png",
+  "r1_13_water.png",
+  "r1_13_water_wrong.png",
+  "r1_14_wout.png",
+  "r1_14_wout_wrong.png",
+  "r1_15_wside.png",
+  "r1_15_wside_wrong.png",
+  "r1_16_count.png",
+  "r1_16_count_wrong.png",
+  "r1_17_three.png",
+  "r1_17_three_wrong.png",
+  "r1_18_gate.png",
+  "r1_18_gate_wrong.png",
+  "r1_19_adp.png",
+  "r1_19_adp_wrong.png",
+  "r1_20_whyatp.png",
+  "r1_20_whyatp_wrong.png",
+  "r1_21_name.png",
+  "r1_21_name_wrong.png",
+  "r1_end.png",
+  "r2_01_light2.png",
+  "r2_01_light2_wrong.png",
+  "r2_02_nm680.png",
+  "r2_02_nm680_wrong.png",
+  "r2_03_next.png",
+  "r2_03_next_wrong.png",
+  "r2_04_hdir.png",
+  "r2_04_hdir_wrong.png",
+  "r2_05_used.png",
+  "r2_05_used_wrong.png",
+  "r2_06_light1.png",
+  "r2_06_light1_wrong.png",
+  "r2_07_nm700.png",
+  "r2_07_nm700_wrong.png",
+  "r2_08_why2.png",
+  "r2_08_why2_wrong.png",
+  "r2_09_fill1.png",
+  "r2_09_fill1_wrong.png",
+  "r2_10_bag.png",
+  "r2_10_bag_wrong.png",
+  "r2_11_hfnr.png",
+  "r2_11_hfnr_wrong.png",
+  "r2_12_zname.png",
+  "r2_12_zname_wrong.png",
+  "r2_13_water.png",
+  "r2_13_water_wrong.png",
+  "r2_14_wout.png",
+  "r2_14_wout_wrong.png",
+  "r2_15_wside.png",
+  "r2_15_wside_wrong.png",
+  "r2_16_count.png",
+  "r2_16_count_wrong.png",
+  "r2_17_three.png",
+  "r2_17_three_wrong.png",
+  "r2_18_ph.png",
+  "r2_18_ph_wrong.png",
+  "r2_19_leak.png",
+  "r2_19_leak_wrong.png",
+  "r2_20_leakwhy.png",
+  "r2_20_leakwhy_wrong.png",
+  "r2_21_seal.png",
+  "r2_21_seal_wrong.png",
+  "r2_22_gate.png",
+  "r2_22_gate_wrong.png",
+  "r2_23_adp.png",
+  "r2_23_adp_wrong.png",
+  "r2_24_whyatp.png",
+  "r2_24_whyatp_wrong.png",
+  "r2_25_name.png",
+  "r2_25_name_wrong.png",
+  "r2_26_chemi.png",
+  "r2_26_chemi_wrong.png",
+  "r2_end.png",
+  "r3_01_light2.png",
+  "r3_01_light2_wrong.png",
+  "r3_02_nm680.png",
+  "r3_02_nm680_wrong.png",
+  "r3_03_next.png",
+  "r3_03_next_wrong.png",
+  "r3_04_hdir.png",
+  "r3_04_hdir_wrong.png",
+  "r3_05_used.png",
+  "r3_05_used_wrong.png",
+  "r3_06_light1.png",
+  "r3_06_light1_wrong.png",
+  "r3_07_nm700.png",
+  "r3_07_nm700_wrong.png",
+  "r3_08_why2.png",
+  "r3_08_why2_wrong.png",
+  "r3_09_fill1.png",
+  "r3_09_fill1_wrong.png",
+  "r3_10_bag.png",
+  "r3_10_bag_wrong.png",
+  "r3_11_hfnr.png",
+  "r3_11_hfnr_wrong.png",
+  "r3_12_zname.png",
+  "r3_12_zname_wrong.png",
+  "r3_13_water.png",
+  "r3_13_water_wrong.png",
+  "r3_14_wout.png",
+  "r3_14_wout_wrong.png",
+  "r3_15_wside.png",
+  "r3_15_wside_wrong.png",
+  "r3_16_count.png",
+  "r3_16_count_wrong.png",
+  "r3_17_three.png",
+  "r3_17_three_wrong.png",
+  "r3_18_gate.png",
+  "r3_18_gate_wrong.png",
+  "r3_19_adp.png",
+  "r3_19_adp_wrong.png",
+  "r3_20_whyatp.png",
+  "r3_20_whyatp_wrong.png",
+  "r3_21_name.png",
+  "r3_21_name_wrong.png",
+  "r3_22_cyl.png",
+  "r3_22_cyl_wrong.png",
+  "r3_23_cyway.png",
+  "r3_23_cyway_wrong.png",
+  "r3_24_cymake.png",
+  "r3_24_cymake_wrong.png",
+  "r3_25_cywhere.png",
+  "r3_25_cywhere_wrong.png",
+  "r3_26_cy680.png",
+  "r3_26_cy680_wrong.png",
+  "r3_end.png",
+  "c_01.png",
+  "c_02.png",
+  "c_03.png",
+  "c_04.png",
+  "c_05.png",
+  "c_06.png",
+  "c_07.png",
+  "c_08.png",
+  "c_09.png",
+  "c_10.png",
+  "c_11.png",
+  "c_12.png",
+  "c_13.png",
+  "c_14.png",
+  "c_15.png",
+  "c_16.png",
+  "c_end.png"
+ ],
+ "seconds": {
+  "1": 131.3,
+  "2": 150.3,
+  "3": 149.0,
+  "ch": 54.2
+ },
+ "ok": true
+}

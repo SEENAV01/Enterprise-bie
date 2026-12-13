@@ -1,0 +1,405 @@
+{
+ "size": [
+  1180,
+  820
+ ],
+ "wrong_first": false,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "light2": {
+     "how": "self",
+     "why": false,
+     "label": "Pehli roshni kis par"
+    },
+    "nm680": {
+     "how": "self",
+     "why": false,
+     "label": "P680 ki wavelength"
+    },
+    "next": {
+     "how": "self",
+     "why": false,
+     "label": "Acceptor ke baad kaun (PQ)"
+    },
+    "hdir": {
+     "how": "self",
+     "why": false,
+     "label": "PQ ke H⁺ ki disha"
+    },
+    "used": {
+     "how": "self",
+     "why": false,
+     "label": "Kadi mein electron kharch?"
+    },
+    "light1": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri roshni kis par"
+    },
+    "nm700": {
+     "how": "self",
+     "why": false,
+     "label": "P700 ki wavelength"
+    },
+    "why2": {
+     "how": "self",
+     "why": true,
+     "label": "Doosra dhakka kyon"
+    },
+    "fill1": {
+     "how": "self",
+     "why": false,
+     "label": "PS I ki jagah kaun bhare"
+    },
+    "bag": {
+     "how": "self",
+     "why": false,
+     "label": "NADPH ke liye kya (NADP⁺)"
+    },
+    "hfnr": {
+     "how": "self",
+     "why": false,
+     "label": "FNR ke H⁺ kahan se"
+    },
+    "zname": {
+     "how": "self",
+     "why": false,
+     "label": "Z scheme naam kyon"
+    },
+    "water": {
+     "how": "self",
+     "why": false,
+     "label": "PS II ko kaun bhare"
+    },
+    "wout": {
+     "how": "self",
+     "why": false,
+     "label": "Paani tootne se kya nikla"
+    },
+    "wside": {
+     "how": "self",
+     "why": false,
+     "label": "Paani ke H⁺, O₂ kahan"
+    },
+    "count": {
+     "how": "self",
+     "why": false,
+     "label": "2H₂O ki ginti"
+    },
+    "three": {
+     "how": "self",
+     "why": false,
+     "label": "Gradient ke teen kaaran"
+    },
+    "gate": {
+     "how": "self",
+     "why": false,
+     "label": "H⁺ ka bahar raasta (CF₀)"
+    },
+    "adp": {
+     "how": "self",
+     "why": false,
+     "label": "ATP kahan bane (CF₁)"
+    },
+    "whyatp": {
+     "how": "self",
+     "why": true,
+     "label": "CF₁ ATP kyon banaye"
+    },
+    "name": {
+     "how": "self",
+     "why": false,
+     "label": "Non-cyclic naam"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "light2": {
+     "how": "self",
+     "why": false,
+     "label": "Pehli roshni kis par"
+    },
+    "nm680": {
+     "how": "self",
+     "why": false,
+     "label": "P680 ki wavelength"
+    },
+    "next": {
+     "how": "self",
+     "why": false,
+     "label": "Acceptor ke baad kaun (PQ)"
+    },
+    "hdir": {
+     "how": "self",
+     "why": false,
+     "label": "PQ ke H⁺ ki disha"
+    },
+    "used": {
+     "how": "self",
+     "why": false,
+     "label": "Kadi mein electron kharch?"
+    },
+    "light1": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri roshni kis par"
+    },
+    "nm700": {
+     "how": "self",
+     "why": false,
+     "label": "P700 ki wavelength"
+    },
+    "why2": {
+     "how": "self",
+     "why": true,
+     "label": "Doosra dhakka kyon"
+    },
+    "fill1": {
+     "how": "self",
+     "why": false,
+     "label": "PS I ki jagah kaun bhare"
+    },
+    "bag": {
+     "how": "self",
+     "why": false,
+     "label": "NADPH ke liye kya (NADP⁺)"
+    },
+    "hfnr": {
+     "how": "self",
+     "why": false,
+     "label": "FNR ke H⁺ kahan se"
+    },
+    "zname": {
+     "how": "self",
+     "why": false,
+     "label": "Z scheme naam kyon"
+    },
+    "water": {
+     "how": "self",
+     "why": false,
+     "label": "PS II ko kaun bhare"
+    },
+    "wout": {
+     "how": "self",
+     "why": false,
+     "label": "Paani tootne se kya nikla"
+    },
+    "wside": {
+     "how": "self",
+     "why": false,
+     "label": "Paani ke H⁺, O₂ kahan"
+    },
+    "count": {
+     "how": "self",
+     "why": false,
+     "label": "2H₂O ki ginti"
+    },
+    "three": {
+     "how": "self",
+     "why": false,
+     "label": "Gradient ke teen kaaran"
+    },
+    "ph": {
+     "how": "self",
+     "why": false,
+     "label": "Lumen ka pH"
+    },
+    "leak": {
+     "how": "self",
+     "why": false,
+     "label": "What if: daraar"
+    },
+    "leakwhy": {
+     "how": "self",
+     "why": true,
+     "label": "Daraar se ATP kyon ghata"
+    },
+    "seal": {
+     "how": "self",
+     "why": false,
+     "label": "Daraar band karo"
+    },
+    "gate": {
+     "how": "self",
+     "why": false,
+     "label": "H⁺ ka bahar raasta (CF₀)"
+    },
+    "adp": {
+     "how": "self",
+     "why": false,
+     "label": "ATP kahan bane (CF₁)"
+    },
+    "whyatp": {
+     "how": "self",
+     "why": true,
+     "label": "CF₁ ATP kyon banaye"
+    },
+    "name": {
+     "how": "self",
+     "why": false,
+     "label": "Non-cyclic naam"
+    },
+    "chemi": {
+     "how": "self",
+     "why": false,
+     "label": "Chemiosmosis ki 4 cheezein"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "light2": {
+     "how": "self",
+     "why": false,
+     "label": "Pehli roshni kis par"
+    },
+    "nm680": {
+     "how": "self",
+     "why": false,
+     "label": "P680 ki wavelength"
+    },
+    "next": {
+     "how": "self",
+     "why": false,
+     "label": "Acceptor ke baad kaun (PQ)"
+    },
+    "hdir": {
+     "how": "self",
+     "why": false,
+     "label": "PQ ke H⁺ ki disha"
+    },
+    "used": {
+     "how": "self",
+     "why": false,
+     "label": "Kadi mein electron kharch?"
+    },
+    "light1": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri roshni kis par"
+    },
+    "nm700": {
+     "how": "self",
+     "why": false,
+     "label": "P700 ki wavelength"
+    },
+    "why2": {
+     "how": "self",
+     "why": true,
+     "label": "Doosra dhakka kyon"
+    },
+    "fill1": {
+     "how": "self",
+     "why": false,
+     "label": "PS I ki jagah kaun bhare"
+    },
+    "bag": {
+     "how": "self",
+     "why": false,
+     "label": "NADPH ke liye kya (NADP⁺)"
+    },
+    "hfnr": {
+     "how": "self",
+     "why": false,
+     "label": "FNR ke H⁺ kahan se"
+    },
+    "zname": {
+     "how": "self",
+     "why": false,
+     "label": "Z scheme naam kyon"
+    },
+    "water": {
+     "how": "self",
+     "why": false,
+     "label": "PS II ko kaun bhare"
+    },
+    "wout": {
+     "how": "self",
+     "why": false,
+     "label": "Paani tootne se kya nikla"
+    },
+    "wside": {
+     "how": "self",
+     "why": false,
+     "label": "Paani ke H⁺, O₂ kahan"
+    },
+    "count": {
+     "how": "self",
+     "why": false,
+     "label": "2H₂O ki ginti"
+    },
+    "three": {
+     "how": "self",
+     "why": false,
+     "label": "Gradient ke teen kaaran"
+    },
+    "gate": {
+     "how": "self",
+     "why": false,
+     "label": "H⁺ ka bahar raasta (CF₀)"
+    },
+    "adp": {
+     "how": "self",
+     "why": false,
+     "label": "ATP kahan bane (CF₁)"
+    },
+    "whyatp": {
+     "how": "self",
+     "why": true,
+     "label": "CF₁ ATP kyon banaye"
+    },
+    "name": {
+     "how": "self",
+     "why": false,
+     "label": "Non-cyclic naam"
+    },
+    "cyl": {
+     "how": "self",
+     "why": false,
+     "label": "Cyclic: roshni kis par"
+    },
+    "cyway": {
+     "how": "self",
+     "why": false,
+     "label": "Cyclic: electron kahan"
+    },
+    "cymake": {
+     "how": "self",
+     "why": false,
+     "label": "Cyclic se kya bane"
+    },
+    "cywhere": {
+     "how": "self",
+     "why": false,
+     "label": "Cyclic kahan (stroma lamellae)"
+    },
+    "cy680": {
+     "how": "self",
+     "why": false,
+     "label": "680 nm se aage"
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 16,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [],
+ "seconds": {
+  "1": 79.6,
+  "2": 91.5,
+  "3": 85.8,
+  "ch": 48.2
+ },
+ "ok": true
+}

@@ -1,0 +1,38 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/kh3-khel-116-ab/work/cut",
+ "shots": [
+  {
+   "id": "khel",
+   "image": "/var/lib/bie/runs/kh3-khel-116-ab/work/film/pictures/thylakoid-kadi.jpg",
+   "parts": [
+    {
+     "id": "pq",
+     "inside": [
+      [
+       27.5,
+       43.5
+      ]
+     ],
+     "outside": [],
+     "box": [],
+     "moves": true,
+     "molecule": false
+    },
+    {
+     "id": "cf1",
+     "inside": [
+      [
+       71,
+       88
+      ]
+     ],
+     "outside": [],
+     "box": [],
+     "moves": false,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

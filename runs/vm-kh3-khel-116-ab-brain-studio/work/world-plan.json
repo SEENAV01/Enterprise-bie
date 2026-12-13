@@ -1,0 +1,64 @@
+{
+ "schema": "bie.khel-world/1",
+ "film_world": "Thylakoid (Figure 11.7)",
+ "light": true,
+ "places": [
+  {"id": "ps2", "name": "PS II", "film": "PS II", "aliases": ["Photosystem II", "P680"]},
+  {"id": "wsc", "name": "Water splitting", "at": [16, 54], "r": 40, "label": [8, 55], "aliases": ["water splitting complex"]},
+  {"id": "pq", "name": "PQ", "film": "PQ", "label": [26, 50.5], "aliases": ["Plastoquinone"]},
+  {"id": "b6f", "name": "Cytochrome b₆f", "film": "Cytochrome b6f", "label": [37.5, 27.8], "aliases": ["b₆f", "cytochromes"]},
+  {"id": "pc", "name": "PC", "film": "PC", "aliases": ["Plastocyanin"]},
+  {"id": "ps1", "name": "PS I", "film": "PS I", "aliases": ["Photosystem I", "P700"]},
+  {"id": "fd", "name": "Fd", "film": "Fd", "aliases": ["Ferredoxin"]},
+  {"id": "fnr", "name": "FNR", "film": "FNR", "aliases": ["NADP reductase"]},
+  {"id": "cf0", "name": "CF₀", "at": [71.5, 71], "r": 45},
+  {"id": "cf1", "name": "CF₁", "at": [71, 88], "r": 70, "label": [79.5, 86], "aliases": ["ATP synthase"]},
+  {"id": "gap", "name": "Crack", "at": [40, 70.5], "r": 40, "hidden": true},
+  {"id": "zz-top", "name": "zz-top", "at": [50, -204.4], "r": 2000, "hidden": true},
+  {"id": "zz-bot", "name": "zz-bot", "at": [50, 310], "r": 2000, "hidden": true},
+  {"id": "zz-low-l", "name": "zz-low-l", "at": [-81.25, 297.8], "r": 2000, "hidden": true},
+  {"id": "zz-low-r", "name": "zz-low-r", "at": [191.25, 297.8], "r": 2000, "hidden": true},
+  {"id": "zz-side-l", "name": "zz-side-l", "at": [-112.5, 50], "r": 2000, "hidden": true},
+  {"id": "zz-side-r", "name": "zz-side-r", "at": [212.5, 50], "r": 2000, "hidden": true}
+ ],
+ "regions": [
+  {"id": "lumen", "name": "Lumen", "film": "Lumen", "at": [[50, 58]], "label": [88, 60]},
+  {"id": "stroma", "name": "Stroma", "film": "Stroma", "at": [[46, 18], [55, 85]], "r": 4, "label": [50, 6]}
+ ],
+ "faces": {
+  "ps2": "ps2",
+  "wsc": "wsc",
+  "b6f": "b6f",
+  "pc": "pc",
+  "ps1": "ps1",
+  "fnr": "fnr",
+  "cf1": "cf1",
+  "wall": [50, 72]
+ },
+ "cams": {
+  "ps2": ["ps2", "wsc", "a2"],
+  "mid": ["ps2", "pq", "b6f", "a2"],
+  "chain": ["pq", "b6f", "pc", "ps1"],
+  "ps1": ["pc", "ps1", "fd", "fnr"],
+  "cycle": ["fd", "b6f", "pc", "ps1"],
+  "atp": ["cf0", "cf1", "gap"]
+ },
+ "pair": {
+  "id": "duo",
+  "mark": "2e⁻",
+  "start": "ps2",
+  "spots": {
+   "ps2": [17, 45],
+   "a2": [21, 21],
+   "pq": [28.5, 35.5],
+   "b6f": "b6f",
+   "pc": "pc",
+   "ps1": [58, 47],
+   "fd": [62, 24]
+  }
+ },
+ "parts": [
+  {"id": "pq", "kind": "carrier", "at": [27.5, 43.5], "who": "pq", "face": [-1.4, -1.6]},
+  {"id": "cf1", "kind": "turn", "at": [71, 88]}
+ ]
+}
