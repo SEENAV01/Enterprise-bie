@@ -5732,6 +5732,44 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured:** kh1's own page, rewrapped, played at 844×390 with every question wrong once first: rounds 1 to 3 and
   the challenge end, 0 stuck (round 1 stuck at "pqway" before), 0 console errors.
 
+## 13 December 2026 (morning): the games were silent in the artifact viewer (PR `khel-voice`)
+
+- **Taught:** Navin played Khel A and Khel B (the blind pair of 11.6) and heard no character speak. In the real viewer
+  (the artifact emulator) all 94 and 132 voices failed: the viewer's content policy refuses `fetch()` of a `data:`
+  address, and the player fetched every voice that way (Playwright on a plain page has no such policy, so every play
+  test passed). Claude's demo artifact of 12 December was silent there too.
+- **Changed in BIE (IMPLEMENTED):** the player reads a voice inside the page from its own text (base64 to bytes, then
+  the audio decoder); a test keeps it so.
+- **Measured:** in the real viewer, Khel A 94 of 94 voices and Khel B 132 of 132 loaded (0 before), a voice playing
+  ten seconds after Round 1 starts, 0 console errors; both artifacts republished at the same links.
+- **Not yet:** every new kind of page is checked in the real viewer, with sound, before Navin sees it (the play tests
+  run on a plain page).
+
+## 13 December 2026: a field's beads may be any molecule (PR `khel-beads`)
+
+- **Taught (before 11.7.2's game, a cycle the game rules never saw):** the world drew every bead as H⁺, so a game of
+  the Calvin cycle could not show a pool of CO₂ or ATP waiting in its field.
+- **Changed in BIE (IMPLEMENTED):** a world plan's region may name its `bead` (a molecule of BIE's kit; the check names
+  one that is not); a split's out beads are drawn as their own `what`; the page's kit carries them; the maker's
+  reference says so; test `TypedBeads`.
+- **Measured:** the demo's stroma as a CO₂ field draws CO₂ molecules, 0 console errors; the passed floors of the khel
+  tests hold.
+
+## 13 December 2026: job kf1 (11.7.2b's film, for 11.7.2's game) and a game on a brain-made film's picture (PR `khel-film-maps`)
+
+- **Run:** job kf1 (Navin, 08:04: option 1, the film first, then the game on the same world): the film stage as it
+  is, 53.8 minutes, Rs 0; 4 pictures (RuBisCO in open stroma, a leaf, two 3-PGA molecules, a shop's purse), 7 shots,
+  played; not shown to Navin (the film line waits).
+- **Taught:** a film the brain made itself (no code form) publishes no `maps.json`, so stage `khel` had no worlds to
+  build on; and its best picture for the cycle is one enzyme on open ground, where the eyes grow no area, so a pool of
+  CO₂ or ATP placed there would hold all its beads on one slot.
+- **Changed in BIE (IMPLEMENTED):** `vm_claude_khel.film_maps`: one world per picture from the film's own records
+  (cut parts' middles, pins with points); the maker's skill: look at the picture and give each place its own point,
+  stations the picture does not draw go on open ground; `khel_world`: a pool on open ground holds its beads in a disc
+  round its point (`r`, 8 % of the width by default). Tests `test_a_brain_made_film_gets_a_map_from_its_own_records`,
+  `OpenGround`.
+- **Measured:** kf1's records give its RuBisCO picture the point `rubisco` [70, 49]; two pools on a plain field keep
+  8 and 6+ slots inside their own discs.
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

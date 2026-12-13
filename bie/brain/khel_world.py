@@ -16,6 +16,7 @@ picture 1600 x 900), as the khel player reads it.
 """
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -25,6 +26,7 @@ CHIP_H = 38.0
 OWN_AREA = 6.0        # percent of the frame: an area bigger than this is a field (stroma, lumen), not one thing
 CAM_MIN_W = 760.0     # map units: a view never zooms in past about twice
 PAIR_NEAR = 260.0     # map units: a pair spot this near a view's place is in that view
+POOL_R = 8.0          # percent of the width: a pool on open ground holds its beads this near its point
 PHONE_H = 720         # map units: the most of the picture's height a phone in landscape shows with the whole width
 EDGE, EDGE_TOP = 60.0, 150.0   # beads keep off the picture's edges (the top one has the score bar over it)
 
@@ -75,6 +77,10 @@ def plan_problems(plan: dict, film_world: dict | None = None) -> list:
         ids.add(r.get("id"))
         if not r.get("id") or not r.get("name") or not [q for q in r.get("at") or [] if _pt(q)]:
             P.append(f"region {r.get('id')}: needs id, name and at: [[x, y], ...] (one point per side)")
+    kit = set(json.loads((Path(__file__).resolve().parent / "molecule_kit.json").read_text(encoding="utf-8"))["molecules"])
+    for r in plan.get("regions") or []:
+        if r.get("bead") and r["bead"] not in kit:
+            P.append(f"region {r.get('id')}: bead {r['bead']!r} is not in BIE's molecule kit ({', '.join(sorted(kit))})")
     for part in plan.get("parts") or []:
         if part.get("kind") not in ("carrier", "turn") or not _pt(part.get("at")) or not part.get("id"):
             P.append(f"part {part.get('id')}: needs id, kind carrier or turn, and at [x, y]")
@@ -191,6 +197,15 @@ def build(plan: dict, picture: Path, *, film_world: dict | None = None, cutter=N
         rest = {k: v for k, v in rp.items() if k not in ra}
         if rest:
             ra.update(aankh.areas(rgb, rest, cutter))
+        # a point on open ground has no area of its own (the eyes grow none over the plain field it stands on): its
+        # beads wait in a disc round it (``r``, percent of the width), so two pools on one open field stay apart
+        # (job kf1's RuBisCO picture: open stroma left of the enzyme)
+        for k, q in rp.items():
+            if k not in ra:
+                rad = float(r.get("r") or POOL_R) / 100 * 1600
+                ra[k] = {"poly": [[(q[0] * UX + rad * math.cos(t * math.pi / 12)) / UX, (q[1] * UY + rad * math.sin(t * math.pi / 12)) / UY]
+                                  for t in range(24)],
+                         "box": [(q[0] * UX - rad) / UX, (q[1] * UY - rad) / UY, (q[0] * UX + rad) / UX, (q[1] * UY + rad) / UY]}
         cands = []
         for k, a in ra.items():
             poly = [units(q) for q in a["poly"]]
@@ -215,6 +230,8 @@ def build(plan: dict, picture: Path, *, film_world: dict | None = None, cutter=N
         if not slots:
             slots = [units(q) for q in r["at"]]
         world["regions"][r["id"]] = {"name": r["name"], "at": start, "points": [units(q) for q in r["at"]], "slots": slots}
+        if r.get("bead"):                         # what this field's beads are (H⁺ unless the plan says): CO₂, ATP...
+            world["regions"][r["id"]]["bead"] = r["bead"]
         if _pt(r.get("label")):
             world["regions"][r["id"]]["label"] = units(r["label"])
         boxes[r["id"]] = [min(s[0] for s in slots) - 30, min(s[1] for s in slots) - 30, max(s[0] for s in slots) + 30, max(s[1] for s in slots) + 30]
