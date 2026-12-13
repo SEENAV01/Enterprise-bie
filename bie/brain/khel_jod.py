@@ -20,6 +20,7 @@ from __future__ import annotations
 import hashlib
 
 POOLS = {"drag": ("drag", "sling", "launcher"), "basket": ("basket", "catch"), "gate": ("gate", "switch")}
+PLAIN = ("drag", "basket", "gate")
 
 
 def _seed(text: str) -> int:
@@ -55,6 +56,9 @@ def choose(form: dict) -> dict:
         if b.get("as"):
             out[b["key"]] = {str(n): b["as"] for n in (b.get("rounds") or rounds)}
             continue
+        if len(ways) == 1 and ways[0] not in PLAIN:    # one way only, and not the plain one (a counted basket: the balance)
+            out[b["key"]] = {str(n): ways[0] for n in (b.get("rounds") or rounds)}
+            continue
         if len(ways) < 2:
             continue
         got, last = {}, None
@@ -74,7 +78,7 @@ def apply(form: dict) -> dict:
     chosen = choose(form)
     for b in form.get("beats") or []:
         ways = chosen.get(b.get("key"))
-        if ways and any(w not in ("drag", "basket", "gate") for w in ways.values()):
+        if ways and any(w not in PLAIN for w in ways.values()):
             b["as_by_round"] = ways
         else:
             b.pop("as_by_round", None)

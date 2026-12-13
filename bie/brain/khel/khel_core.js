@@ -18,7 +18,8 @@ window.Khel = (() => {
   };
   const tween = (ms, fn, e = ease.inOut) => new Promise(res => {
     const t0 = performance.now(); ms = Math.max(16, ms * SPEED);
-    const step = now => { const t = Math.min(1, (now - t0) / ms); fn(e(t), t); if (t < 1) requestAnimationFrame(step); else res(); };
+    // a frame's time can be a little before the tween began (job kh4: a circle's radius went negative at 4x speed)
+    const step = now => { const t = Math.max(0, Math.min(1, (now - t0) / ms)); fn(e(t), t); if (t < 1) requestAnimationFrame(step); else res(); };
     requestAnimationFrame(step);
   });
   let NS = 'khel';
