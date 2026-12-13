@@ -5789,4 +5789,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   true degree in a what-if). Navin (10:21) did not agree to two of Claude's five: a cap on the game's length and the
   book's names forced on the chips; they are left out. His order: an independent AI review of A and B first, then the
   fixes, then another AI's review.
-- **Not yet:** the independent review; measured on 11.7.2's game.
+- **The independent review (13 December):** a separate AI reviewer, blind, with the book's text: "Game B is the better
+  revision tool, and it is not close." Its findings beyond Claude's: both games say PS I lifts "the same electrons"
+  again (the book: "The electrons needed to replace those removed from photosystem I are provided by photosystem
+  II"); B's target reads as a ratio; B's "No ATP" overstated; neither asks the Z scheme's order or what
+  photophosphorylation means; B should take A's products question, ADP to CF₁, the 700 nm blank and the NAD⁺ decoy.
+  Two of its claims were wrong and are left out (the book cards do play after round 1; the challenge does shuffle).
+- **Navin on the fixes (a to e):** "option 1" (all), with one doubt on (e), the one-breath success line: "gyan ka
+  hona, reasoning ka hona to achhi baat hai na". He is right: the line keeps the fact and its reason (B's way), lively,
+  with no length squeeze.
+- **Changed in BIE (IMPLEMENTED):** `khel.problems` refuses a hint that is the question, or a wrong answer's line,
+  said again (the demo had 7 such questions, BIE's kh1 none; the demo fixture given 10 lines of its own so it passes);
+  the maker's skill: rule 13 rewritten (the fact and its reason), rule 15 (the science the book's way: PS I's
+  electrons replaced from PS II, CF₁'s conformational change, no ratio), rule 16 (the book card after the answer),
+  and rule 11's list for a heading like 11.6 (products, CF₁ against CF₀, 680 and 700 nm, the NAD⁺ decoy, the
+  gradient's three causes, the Z scheme, photophosphorylation, cyclic flow). Tests: wrong options sharing one
+  reason, a hint said again (fails on the old code).
+- **Not yet:** measured on BIE's next games (kh2 of 11.7.2, kh3 of 11.6 again), then another AI's review.

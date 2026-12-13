@@ -73,8 +73,24 @@ game's length or the book's names forced on the chips: 10:21):
     sub-headings (a round-3 or challenge question for a side topic such as cyclic flow).
 12. **A reason on every wrong answer.** Each wrong option, thing, place and pad says why it is wrong, in its own
     words; never one shared "try again" (BIE's check refuses wrong options that share one line). Hints climb: a hint
-    is not the wrong answer's line said again.
-13. **A success line is one breath, lively.** After a right step: one short line, about 80 characters or less, in the
-    character's voice ("Second light, second jump!"); the explanation belongs to the book card or the next question.
+    is not the wrong answer's line said again (BIE's check refuses a hint that is the question, or a wrong answer's
+    line, said again).
+13. **A success line keeps the fact and its reason.** After a right step the character says what just happened and
+    why, in its own lively voice: "Its H⁺ came from the stroma, so the stroma has fewer H⁺ now." Never only a cheer
+    ("Well done!", "Second jump!"); no length squeeze beyond rule 10's bubble. Navin, 13 December 2026: "gyan ka
+    hona, reasoning ka hona to achhi baat hai".
 14. **A what-if answer says the true degree.** "ATP will go down" for a small leak, not "no ATP"; say "none" only
     where the science says none.
+15. **The science is told the book's way.** Where the book gives a model, use it, even when a simpler story is
+    tempting: in 11.6 the electrons PS I sends on are replaced by electrons from PS II (the book: "The electrons needed
+    to replace those removed from photosystem I are provided by photosystem II"), so no line says PS I lifts "the same
+    electrons" again; the gradient's breakdown causes "a conformational change in the CF₁ particle"; and the game's
+    target is never said or shown as the cell's ratio (rule 8).
+16. **The book card comes after the answer.** Ask first; the book's sentence for a step is shown once the learner has
+    answered, as its proof. A book card said just before the question it answers gives the answer away.
+
+For a heading like 11.6 or 11.7, rule 11 means at least these are asked: each step's products (water split: O₂, H⁺ and
+electrons), where each thing happens (ATP at CF₁, not CF₀; which side H⁺ collect on), the numbers the exam asks (680 and
+700 nm), the look-alikes learners mix up (NAD⁺ beside NADP⁺ as a decoy), the classic groupings (the three causes of the
+proton gradient, as one question), the heading's named schemes and definitions (the Z scheme's order, what
+photophosphorylation means) and its side topics (cyclic and non-cyclic flow).

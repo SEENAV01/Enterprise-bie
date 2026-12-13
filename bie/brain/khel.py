@@ -273,6 +273,18 @@ def problems(form: dict, book_text: str | None = None) -> list:
                 P.append(f"{where}: a question needs {k!r}")
         if kind != "predict" and not b.get("hint"):
             P.append(f"{where} ({b.get('key')}): every question needs a hint line")
+        # Navin's blind A/B of 13 December 2026: the demo's hint was often its wrong answer's line, or the question, said
+        # again; help climbs (a wrong answer says why it is wrong, the hint helps a step further), it does not repeat
+        hint = b.get("hint")
+        if hint:
+            said = lambda lid: " ".join(str((lines.get(lid) or {}).get("en") or "").lower().split()) if isinstance(lid, str) else ""
+            if hint == b.get("q") or (said(hint) and said(hint) == said(b.get("q"))):
+                P.append(f"{where} ({b.get('key')}): the hint {hint!r} is the question said again; a hint helps a step further")
+            wrong_lines = [o.get("x") for o in b.get("options") or [] if not o.get("ok")]
+            for k in ("wrong", "decoys", "missing"):
+                wrong_lines += list((b.get(k) or {}).values())
+            if any(w == hint or (said(w) and said(w) == said(hint)) for w in wrong_lines if w):
+                P.append(f"{where} ({b.get('key')}): the hint {hint!r} is also a wrong answer's line; a wrong answer says why it is wrong, the hint helps a step further")
         for n in (b.get("rounds") or ns):
             asks_by_round.setdefault(n, []).append(b.get("key"))
         if kind == "drag":
