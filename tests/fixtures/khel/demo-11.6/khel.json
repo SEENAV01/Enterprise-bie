@@ -1193,6 +1193,102 @@
    "hi": "Agar mere electron ghoom kar mere paas hi laut aayein, cycle mein, to?",
    "dev": "अगर मेरे इलेक्ट्रॉन घूम कर मेरे पास ही लौट आएँ, साइकिल में, तो?",
    "ask": true
+  },
+  "x_why1_water": {
+   "who": "ps1",
+   "en": "No. Water is split at PS II, not here. I make no O₂.",
+   "hi": "Nahi. Paani PS II par tootta hai, yahan nahi. Main O₂ nahi banata.",
+   "dev": "नहीं। पानी पीएस टू पर टूटता है, यहाँ नहीं। मैं ओ टू नहीं बनाता।"
+  },
+  "x_why1_atp": {
+   "who": "ps1",
+   "en": "No. ATP is made at CF₁ of ATP synthase, not by light at PS I.",
+   "hi": "Nahi. ATP, ATP synthase ke CF₁ par banta hai, PS I ki roshni se nahi.",
+   "dev": "नहीं। एटीपी, एटीपी सिंथेज़ के सीएफ़ वन पर बनता है, पीएस वन की रोशनी से नहीं।"
+  },
+  "x_leak_light": {
+   "who": "wall",
+   "en": "Light does not reach CF₁ through a hole. The H⁺ simply left the wrong way.",
+   "hi": "Chhed se roshni CF₁ tak nahi jaati. H⁺ bas galat raaste nikal gaye.",
+   "dev": "छेद से रोशनी सीएफ़ वन तक नहीं जाती। एच प्लस बस ग़लत रास्ते निकल गए।"
+  },
+  "x_leak_atp": {
+   "who": "atp",
+   "en": "ATP was not made, so none could leak. No H⁺ flowed through my CF0.",
+   "hi": "ATP bana hi nahi, to nikalta kaise? Mere CF0 se H⁺ beh hi nahi.",
+   "dev": "एटीपी बना ही नहीं, तो निकलता कैसे? मेरे सीएफ़ ज़ीरो से एच प्लस बहे ही नहीं।"
+  },
+  "x_why2_adp": {
+   "who": "atp",
+   "en": "ADP + Pi are what I join. They do not turn me; the H⁺ flow does.",
+   "hi": "ADP + Pi ko main jodta hoon. Woh mujhe nahi ghumate; H⁺ ka bahav ghumata hai.",
+   "dev": "ए डी पी और पी आई को मैं जोड़ता हूँ। वो मुझे नहीं घुमाते; एच प्लस का बहाव घुमाता है।"
+  },
+  "x_why2_light": {
+   "who": "atp",
+   "en": "Light falls on the photosystems, not on me. My energy comes from the H⁺ gradient.",
+   "hi": "Roshni photosystems par padti hai, mujh par nahi. Meri energy H⁺ gradient se aati hai.",
+   "dev": "रोशनी फ़ोटोसिस्टम पर पड़ती है, मुझ पर नहीं। मेरी एनर्जी एच प्लस ग्रेडिएंट से आती है।"
+  },
+  "x_light_ps1": {
+   "who": "ilu",
+   "en": "PS I splits no water, so our chain cannot begin there.",
+   "hi": "PS I paani nahi todta, isliye hamari chain wahan se shuru nahi ho sakti.",
+   "dev": "पीएस वन पानी नहीं तोड़ता, इसलिए हमारी चेन वहाँ से शुरू नहीं हो सकती।"
+  },
+  "x_no_centre": {
+   "who": "ilu",
+   "en": "That part has no reaction centre to catch light. It cannot lift us.",
+   "hi": "Us hisse mein roshni pakadne wala reaction centre nahi hai. Woh humein upar nahi utha sakta.",
+   "dev": "उस हिस्से में रोशनी पकड़ने वाला रिएक्शन सेंटर नहीं है। वह हमें ऊपर नहीं उठा सकता।"
+  },
+  "x_refill_place": {
+   "who": "ps2",
+   "en": "Right molecule, wrong place. Water is split here at PS II, so bring it to me.",
+   "hi": "Molecule sahi, jagah galat. Paani yahin PS II par tootta hai, isliye mere paas lao.",
+   "dev": "मॉलिक्यूल सही, जगह ग़लत। पानी यहीं पीएस टू पर टूटता है, इसलिए मेरे पास लाओ।"
+  },
+  "x_side_stroma": {
+   "who": "ps2",
+   "en": "No. Water is split on the inner side, so its H⁺ are let go in the lumen, not the stroma.",
+   "hi": "Nahi. Paani andar ki taraf tootta hai, isliye uske H⁺ lumen mein chhootte hain, stroma mein nahi.",
+   "dev": "नहीं। पानी अंदर की तरफ़ टूटता है, इसलिए उसके एच प्लस ल्यूमेन में छूटते हैं, स्ट्रोमा में नहीं।"
+  },
+  "x_arrow_back": {
+   "who": "pq",
+   "en": "That is backwards. H⁺ pile up in the lumen: I carry them in, not out.",
+   "hi": "Yeh ulta hai. H⁺ lumen mein jama hote hain: main unhe andar le jaata hoon, bahar nahi.",
+   "dev": "यह उल्टा है। एच प्लस ल्यूमेन में जमा होते हैं: मैं उन्हें अंदर ले जाता हूँ, बाहर नहीं।"
+  },
+  "x_light2_ps2": {
+   "who": "ps1",
+   "en": "PS II already sent these electrons on. The tired ones are with me now.",
+   "hi": "PS II yeh electron pehle hi aage bhej chuka hai. Thake hue electron ab mere paas hain.",
+   "dev": "पीएस टू यह इलेक्ट्रॉन पहले ही आगे भेज चुका है। थके हुए इलेक्ट्रॉन अब मेरे पास हैं।"
+  },
+  "h_patch": {
+   "who": "wall",
+   "en": "H⁺ slip out through my crack. Only something oily can seal a membrane.",
+   "hi": "Meri daraar se H⁺ nikal rahe hain. Membrane ko sirf koi tel jaisi cheez band kar sakti hai.",
+   "dev": "मेरी दरार से एच प्लस निकल रहे हैं। मेम्ब्रेन को सिर्फ़ कोई तेल जैसी चीज़ बंद कर सकती है।"
+  },
+  "x_patch_water": {
+   "who": "wall",
+   "en": "Water cannot seal me: H⁺ move easily through water. An oily layer keeps them out.",
+   "hi": "Paani mujhe band nahi kar sakta: H⁺ paani mein aasani se chalte hain. Tel ki parat unhe rokti hai.",
+   "dev": "पानी मुझे बंद नहीं कर सकता: एच प्लस पानी में आसानी से चलते हैं। तेल की परत उन्हें रोकती है।"
+  },
+  "x_patch_place": {
+   "who": "wall",
+   "en": "No crack there. Put the patch where the H⁺ are leaking out.",
+   "hi": "Wahan daraar nahi hai. Parat wahan lagao jahan se H⁺ nikal rahe hain.",
+   "dev": "वहाँ दरार नहीं है। परत वहाँ लगाओ जहाँ से एच प्लस निकल रहे हैं।"
+  },
+  "x_adp_place": {
+   "who": "atp",
+   "en": "That part makes no ATP. ATP is made only at ATP synthase.",
+   "hi": "Woh hissa ATP nahi banata. ATP sirf ATP synthase par banta hai.",
+   "dev": "वह हिस्सा एटीपी नहीं बनाता। एटीपी सिर्फ़ एटीपी सिंथेज़ पर बनता है।"
   }
  },
  "beats": [
@@ -1213,7 +1309,8 @@
     ]
    ],
    "wrong": {
-    "*": "h_light"
+    "sun@ps1": "x_light_ps1",
+    "*": "x_no_centre"
    },
    "hint": "h_light",
    "demo": "d_light"
@@ -1260,7 +1357,7 @@
     "co2": "x_co2",
     "nadph-x": "x_nadph",
     "o2": "x_o2",
-    "water": "h_refill"
+    "water": "x_refill_place"
    },
    "hint": "h_refill",
    "demo": "d_refill"
@@ -1330,7 +1427,7 @@
     {
      "id": "stroma",
      "t": "Stroma (outer side)",
-     "x": "h_side"
+     "x": "x_side_stroma"
     }
    ]
   },
@@ -1436,7 +1533,7 @@
     "lumen"
    ],
    "wrong": {
-    "*": "h_arrow"
+    "*": "x_arrow_back"
    },
    "hint": "h_arrow",
    "demo": "d_arrow"
@@ -1536,12 +1633,12 @@
     {
      "id": "b",
      "t": "PS I needs light to split water.",
-     "x": "again"
+     "x": "x_why1_water"
     },
     {
      "id": "c",
      "t": "Light makes ATP at PS I.",
-     "x": "again"
+     "x": "x_why1_atp"
     }
    ]
   },
@@ -1562,7 +1659,8 @@
     ]
    ],
    "wrong": {
-    "*": "h_light2"
+    "sun@ps2": "x_light2_ps2",
+    "*": "x_no_centre"
    },
    "hint": "h_light2"
   },
@@ -1785,12 +1883,12 @@
     {
      "id": "b",
      "t": "Light got in through the hole.",
-     "x": "again"
+     "x": "x_leak_light"
     },
     {
      "id": "c",
      "t": "ATP leaked out through the hole.",
-     "x": "again"
+     "x": "x_leak_atp"
     }
    ]
   },
@@ -1812,10 +1910,10 @@
     ]
    ],
    "wrong": {
-    "water": "q_patch",
-    "*": "q_patch"
+    "water": "x_patch_water",
+    "*": "x_patch_place"
    },
-   "hint": "q_patch",
+   "hint": "h_patch",
    "rounds": [
     2
    ]
@@ -1993,7 +2091,7 @@
    ],
    "wrong": {
     "adp@atp-base": "x_cf0",
-    "*": "h_adp"
+    "*": "x_adp_place"
    },
    "hint": "h_adp",
    "demo": "d_adp"
@@ -2053,12 +2151,12 @@
     {
      "id": "b",
      "t": "ADP + Pi pushed it round.",
-     "x": "again"
+     "x": "x_why2_adp"
     },
     {
      "id": "c",
      "t": "Light fell on it.",
-     "x": "again"
+     "x": "x_why2_light"
     }
    ]
   },
