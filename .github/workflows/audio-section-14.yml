@@ -42,6 +42,7 @@ jobs:
       PYTHONDONTWRITEBYTECODE: '1'
       BIE_CANONICAL_AUDIO_INTEGRATION: '1'
       BIE_GAME_CI_SUPERVISOR: '1'
+      BIE_SECTION17_CHROMIUM: /opt/bie-game-chromium/chrome
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -69,6 +70,23 @@ jobs:
           ldconfig -p | grep -E 'libpocketsphinx\.so\.3|libsphinxbase\.so\.3'
       - name: Install approved Section 15 isolated browser profile
         run: bash .integration/tools/setup_game_ci.sh
+      # 13 December 2026: this workflow last ran on 26 September; the canonical regression it runs has since grown QA,
+      # Section 17 media and browser suites that need the same profile as the Post-DIR gate (QA profile, ffmpeg, a
+      # D-Bus session), so its first run after that (PR #419) failed before any audio change could be judged.
+      - name: Install scoped QA profile without downgrading canonical PDF dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bie-ci-setup"
+          python -m pip install -r requirements-qa-section16-validation.txt
+          python -m pip check
+      - name: Provision native Section 17 media tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          command -v ffmpeg
+          command -v ffprobe
+          test -x "$BIE_SECTION17_CHROMIUM"
       - name: Verify all AUDIO modules import from canonical source
         run: |
           python - <<'PY'
@@ -94,9 +112,15 @@ jobs:
       - name: Complete canonical regression including AUDIO
         run: |
           set -euo pipefail
-          unset DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS
+          command -v dbus-run-session
+          unset DBUS_SESSION_BUS_ADDRESS DBUS_SYSTEM_BUS_ADDRESS DBUS_STARTER_ADDRESS DBUS_STARTER_BUS_TYPE
           mkdir -p "$RUNNER_TEMP/audio14-evidence"
+          dbus-run-session -- bash -s <<'BASH'
+          set -euo pipefail
+          BIE_SECTION17_CHROMIUM="$(readlink -f /usr/bin/chromium)"
+          export BIE_SECTION17_CHROMIUM
           python -B scripts/integrated_check.py --output-dir "$RUNNER_TEMP/audio14-evidence" 2>&1 | tee "$RUNNER_TEMP/audio14-evidence/run.log"
+          BASH
       - name: Enforce AUDIO and canonical regression gates
         run: |
           python - <<'PY'
@@ -111,6 +135,10 @@ jobs:
           if s.get('tests_run',0) < 9298:raise SystemExit('CANONICAL_COUNT_TOO_LOW:'+str(s))
           print(json.dumps({'audio':counts,'canonical':s,'product_accepted':False},indent=2))
           PY
+      - name: Surface failure summary as annotations
+        # logs and artifacts are not readable from the cloud workspace; annotations are (Task 037B)
+        if: failure()
+        run: python3 -B tools/ci_failure_annotation.py "Audio Section 14 canonical-regression" "$RUNNER_TEMP/audio14-evidence" "$RUNNER_TEMP/bie-ci-setup"
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

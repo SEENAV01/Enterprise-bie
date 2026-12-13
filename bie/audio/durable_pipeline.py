@@ -87,11 +87,16 @@ def evaluate_durable(mixed, sync, *, root, run_id, job_id, revision, runtime,
             if heartbeat.failure is not None:
                 raise AudioError('DURABLE_LEASE_HEARTBEAT_FAILED') from heartbeat.failure
             raise
+        # Storing is still the owner's work: the lease keeps beating while the take is written, so a slow disk
+        # (a loaded CI runner, 13 December 2026: "stale, expired or superseded lease fence" at completion) cannot let
+        # it lapse between the last beat and the completion.
+        ref = None
+        if heartbeat.failure is None and not heartbeat.cancel.is_set() and not (cancellation is not None and cancellation.is_set()):
+            ref = store.put(request,mixed.wav_bytes,receipt,trust)
     if heartbeat.failure is not None:
         raise AudioError('DURABLE_LEASE_HEARTBEAT_FAILED') from heartbeat.failure
     if heartbeat.cancel.is_set() or (cancellation is not None and cancellation.is_set()):
         raise AudioError('DURABLE_CANCELLED')
-    ref = store.put(request,mixed.wav_bytes,receipt,trust)
     # A stale owner might have created an immutable orphan, but cannot commit
     # a job result. Orphan garbage collection is explicitly not implemented.
     encoded = canonical(ref).decode()

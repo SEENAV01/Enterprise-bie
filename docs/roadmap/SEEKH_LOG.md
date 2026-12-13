@@ -5770,6 +5770,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   `OpenGround`.
 - **Measured:** kf1's records give its RuBisCO picture the point `rubisco` [70, 49]; two pools on a plain field keep
   8 and 6+ slots inside their own discs.
+
 ## 13 December 2026 (10:01): Navin's blind A/B of 11.6, BIE's game beside Claude's demo (PR `khel-ab-seekh`)
 
 - **Verdict:** Khel A (Claude's demo v2) and Khel B (BIE's job kh1), both on today's player: "in terms of look and feel
@@ -5806,3 +5807,17 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   gradient's three causes, the Z scheme, photophosphorylation, cyclic flow). Tests: wrong options sharing one
   reason, a hint said again (fails on the old code).
 - **Not yet:** measured on BIE's next games (kh2 of 11.7.2, kh3 of 11.6 again), then another AI's review.
+
+## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
+
+- **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`
+  (`test_actual_native_evaluation_and_cold_reuse`: `RecoveryError: stale, expired or superseded lease fence`), a test
+  the PR never touched. `evaluate_durable` stopped the lease's heartbeat before storing the take, so on a loaded runner
+  a store slower than the lease's rest (TTL 3 s, a beat every 1 s) let the lease lapse before completion.
+  Reproduced here with the CI's own acoustic runtime (eSpeak, PocketSphinx, ffmpeg) and a store slowed to 3.5 s: the
+  same error.
+- **Changed in BIE:** the take is stored inside the heartbeat (and not at all once the work is cancelled or a beat
+  failed); the existing test `test_actual_native_evaluation_and_cold_reuse` now stores through a 3.5 s slow store (a
+  new test would break the gates' pinned audio count, 82 files and 1,684 tests, and their annotation said only "No
+  failing evidence receipt found").
+- **Measured:** with the slow store, 0 → 1 runs complete; the whole audio suite passes (1,684 tests).

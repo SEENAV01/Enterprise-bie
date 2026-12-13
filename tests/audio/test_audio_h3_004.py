@@ -26,8 +26,15 @@ class DurablePipelineTests(DurableCase):
     def test_actual_native_evaluation_and_cold_reuse(self):
         # Actual unpatched waveform evaluation. Short lease exercises heartbeats
         # on the local recognizer; no live voice or acceptance claim.
+        # A store slower than the lease's rest must not let it lapse (13 December 2026, CI on PR #417: the take was
+        # stored after the heartbeat stopped, "stale, expired or superseded lease fence" at completion).
+        import bie.audio.durable_pipeline as pipeline
+        real=pipeline.AudioArtifactStore.put
+        def slow(store,*a,**kw):
+            time.sleep(3.5);return real(store,*a,**kw)
         opts=self.options(durable_policy=DurablePolicy(lease_ttl_seconds=3,heartbeat_seconds=1))
-        first=evaluate_durable(self.mix,self.sync,**opts)
+        with patch.object(pipeline.AudioArtifactStore,'put',slow):
+            first=evaluate_durable(self.mix,self.sync,**opts)
         self.assertEqual(first['native_evaluations'],1);self.assertFalse(first['cache_hit'])
         with patch('bie.audio.durable_pipeline.issue_evaluation',side_effect=AssertionError('native must not rerun')):
             second=evaluate_durable(self.mix,self.sync,**opts)
