@@ -54,6 +54,8 @@ class Choose(unittest.TestCase):
         basket = next(b for b in f["beats"] if b.get("key") == "basket")
         basket["need_n"] = {"nadp": 1, "h": 2}
         self.assertEqual(khel_jod.pool(basket, f), ("balance",))
+        # job kh4: a counted basket was left plain, and the review had to write "as" itself
+        self.assertEqual(set(khel_jod.choose(f)["basket"].values()), {"balance"})
 
     def test_a_gate_without_a_start_stays_a_gate(self):
         f = demo()

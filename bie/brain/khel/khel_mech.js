@@ -216,7 +216,10 @@ window.KhelMech = function (K) {
     const spawn = () => {
       floats.forEach(f => f.d.remove());
       const W = frame.clientWidth, H = frame.clientHeight, top = (document.getElementById('hud')?.offsetHeight || 40) + 40;
-      const list = shuffle((b.tray || []).filter(k => !have.has(k))), lane = (H - top - 70) / Math.max(1, list.length);
+      // the floats stay above the basket, so its button is never under one (job kh4: the play-tester could not press it)
+      const bx = fx.querySelector('.basket')?.getBoundingClientRect(), r0 = frame.getBoundingClientRect();
+      const floor = bx ? Math.max(top + 60, bx.top - r0.top - 46) : H - 70;
+      const list = shuffle((b.tray || []).filter(k => !have.has(k))), lane = (floor - top) / Math.max(1, list.length);
       const x0 = side === 'right' ? 70 : run.trayW() + 70, x1 = side === 'right' ? W - run.trayW() - 70 : W - 70;
       floats = list.map((k, i) => {
         const d = thingDiv(run, k, 'float'); d.dataset.item = k;

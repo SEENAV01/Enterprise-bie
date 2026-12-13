@@ -5899,6 +5899,30 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Not yet:** a game made end to end on the new stage (the next job, 11.7.2 again); Navin's look at the card beside
   the spoken book line.
 
+## 13 December 2026 (evening): job kh4, the new stage measured (PR `khel-kh4-fixes`)
+
+- **Run:** 11.7.2's game again from kh2's inputs, Rs 0. Stage minutes 40.1 against kh2's 66.2:
+  | step | kh2 | kh4 |
+  |---|---|---|
+  | maker's plan | 23.8 (49 turns, 5.3M in, 161k out) | 24.2 (48 turns, 6.7M in, 163k out) |
+  | language step | (in the plan) | 0.9 (4 calls at once, 159 lines) |
+  | first build | 11.9 (two jobs on the machine) | 5.4 |
+  | plays | 10.6 + 9.5 | 2.0 + 1.6 |
+  | review | 9.8 (109 turns, 12.1M in) | 5.4 (50 turns, 7.6M in) |
+  The game: 22 questions over three rounds and 11 challenge items (kh2: 21 question beats, 16 challenge items); the
+  gas question played as a drag, a launcher and a sling round by round; three counted bills on the balance; the
+  leftover triose phosphate's way as a railway switch.
+- **Taught:** writing English only did not shorten the plan: its 163k output tokens are the maker's own thinking at
+  xhigh, not the Devanagari it no longer writes. The plan is now 60 % of the stage; what cuts it further (code-made
+  question drafts, or the maker's effort) is the next measure, and the effort is Navin's.
+- **Faults found and fixed (IMPLEMENTED):** the tablet's console showed a circle's radius below zero: a frame's time can
+  fall before a tween began, and at the tester's 4x speed the fraction went far below zero; tweens now clamp it. A
+  basket's button sat under a float in round 3 (the play-tester waited 30 s): floats now stay above the basket. The jod
+  engine left a counted basket plain (its only way, the balance, was one way and skipped); the review wrote "as" by
+  hand; a single non-plain way is now assigned. Test: a counted basket is on the balance in every round.
+- **Measured after the fixes:** kh4's page on the fixed player: phone (wrong first, pictures) 58.5 s and tablet 82.4 s,
+  both clean; 159 of 159 voices in the artifact viewer, 0 console errors.
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`
