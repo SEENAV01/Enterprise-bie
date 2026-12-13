@@ -308,6 +308,12 @@ def problems(form: dict, book_text: str | None = None) -> list:
                 for o in opts:
                     if not o.get("ok") and not o.get("x"):
                         P.append(f"{where} ({b.get('key')}): wrong option {o.get('t')!r} needs its own reason (x)")
+            if kind in ("choose", "multi"):
+                # Navin's blind A/B of 13 December 2026: the demo's "why" questions answered every wrong option with one
+                # "Not quite. One more try."; BIE's game gave each its own reason, and that is what teaches
+                xs = [o.get("x") for o in opts if not o.get("ok") and o.get("x")]
+                for x in sorted({x for x in xs if xs.count(x) > 1}):
+                    P.append(f"{where} ({b.get('key')}): wrong options share one reason ({x!r}); each wrong option says why it is wrong")
             if b.get("why") and kind != "choose":
                 P.append(f"{where} ({b.get('key')}): a why question is a choose question")
         elif kind in ("arrow", "gate"):

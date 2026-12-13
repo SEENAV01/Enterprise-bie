@@ -5770,3 +5770,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   `OpenGround`.
 - **Measured:** kf1's records give its RuBisCO picture the point `rubisco` [70, 49]; two pools on a plain field keep
   8 and 6+ slots inside their own discs.
+## 13 December 2026 (10:01): Navin's blind A/B of 11.6, BIE's game beside Claude's demo (PR `khel-ab-seekh`)
+
+- **Verdict:** Khel A (Claude's demo v2) and Khel B (BIE's job kh1), both on today's player: "in terms of look and feel
+  and experience both are same and awesome, the flow of knowledge retrieval for revision is slightly different in both
+  games like the questions asked and the revision script for every successful step some is good in b some is good in
+  A"; he named them right and asked for Claude's unbiased inspection.
+- **Claude's count against NCERT 11.6:** B better for revision: 5 why questions to 3, a reason on every wrong option
+  (the demo's three why questions answered every wrong option "Not quite. One more try."), the gradient's three causes
+  asked as one question, 11.6.2's cyclic flow and stroma lamellae in round 3, the H-carrier reason, both water
+  equations, Fd in the order, a hint ladder. A better: short lively success lines (A's longest 60 characters, B's
+  57-95), two retrieval questions (what water's splitting gives; ATP at CF₁ not CF₀), the book's names on chips (B
+  showed "FNR" and "Cyt b6f"), an honest what-if ("ATP will go down"; B said "No ATP" for tiny holes), lighter (94
+  lines to 132).
+- **Changed in BIE (IMPLEMENTED):** `khel.problems`: wrong options of a choose or multi question may not share one
+  reason line (A's three why questions fail it, B passes); the demo fixture's why questions given their own reasons;
+  the maker's skill rules 11-16 (every exam point asked, a reason on every wrong answer, one-breath success lines, the
+  book's names on chips, the true degree in a what-if, light enough to finish).
+- **Not yet:** the book-name rule and the success-line length are the maker's to keep (a code check for chip names
+  misfires: the book's text has no figure labels, so PQ, PC and Fd are not found in it); measured on 11.7.2's game.

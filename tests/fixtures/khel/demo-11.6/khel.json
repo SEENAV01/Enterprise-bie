@@ -1193,6 +1193,42 @@
    "hi": "Agar mere electron ghoom kar mere paas hi laut aayein, cycle mein, to?",
    "dev": "अगर मेरे इलेक्ट्रॉन घूम कर मेरे पास ही लौट आएँ, साइकिल में, तो?",
    "ask": true
+  },
+  "x_why1_water": {
+   "who": "ps1",
+   "en": "No. Water is split at PS II, not here. I make no O₂.",
+   "hi": "Nahi. Paani PS II par tootta hai, yahan nahi. Main O₂ nahi banata.",
+   "dev": "नहीं। पानी पीएस टू पर टूटता है, यहाँ नहीं। मैं ओ टू नहीं बनाता।"
+  },
+  "x_why1_atp": {
+   "who": "ps1",
+   "en": "No. ATP is made at CF₁ of ATP synthase, not by light at PS I.",
+   "hi": "Nahi. ATP, ATP synthase ke CF₁ par banta hai, PS I ki roshni se nahi.",
+   "dev": "नहीं। एटीपी, एटीपी सिंथेज़ के सीएफ़ वन पर बनता है, पीएस वन की रोशनी से नहीं।"
+  },
+  "x_leak_light": {
+   "who": "wall",
+   "en": "Light does not reach CF₁ through a hole. The H⁺ simply left the wrong way.",
+   "hi": "Chhed se roshni CF₁ tak nahi jaati. H⁺ bas galat raaste nikal gaye.",
+   "dev": "छेद से रोशनी सीएफ़ वन तक नहीं जाती। एच प्लस बस ग़लत रास्ते निकल गए।"
+  },
+  "x_leak_atp": {
+   "who": "atp",
+   "en": "ATP was not made, so none could leak. No H⁺ flowed through my CF0.",
+   "hi": "ATP bana hi nahi, to nikalta kaise? Mere CF0 se H⁺ beh hi nahi.",
+   "dev": "एटीपी बना ही नहीं, तो निकलता कैसे? मेरे सीएफ़ ज़ीरो से एच प्लस बहे ही नहीं।"
+  },
+  "x_why2_adp": {
+   "who": "atp",
+   "en": "ADP + Pi are what I join. They do not turn me; the H⁺ flow does.",
+   "hi": "ADP + Pi ko main jodta hoon. Woh mujhe nahi ghumate; H⁺ ka bahav ghumata hai.",
+   "dev": "ए डी पी और पी आई को मैं जोड़ता हूँ। वो मुझे नहीं घुमाते; एच प्लस का बहाव घुमाता है।"
+  },
+  "x_why2_light": {
+   "who": "atp",
+   "en": "Light falls on the photosystems, not on me. My energy comes from the H⁺ gradient.",
+   "hi": "Roshni photosystems par padti hai, mujh par nahi. Meri energy H⁺ gradient se aati hai.",
+   "dev": "रोशनी फ़ोटोसिस्टम पर पड़ती है, मुझ पर नहीं। मेरी एनर्जी एच प्लस ग्रेडिएंट से आती है।"
   }
  },
  "beats": [
@@ -1536,12 +1572,12 @@
     {
      "id": "b",
      "t": "PS I needs light to split water.",
-     "x": "again"
+     "x": "x_why1_water"
     },
     {
      "id": "c",
      "t": "Light makes ATP at PS I.",
-     "x": "again"
+     "x": "x_why1_atp"
     }
    ]
   },
@@ -1785,12 +1821,12 @@
     {
      "id": "b",
      "t": "Light got in through the hole.",
-     "x": "again"
+     "x": "x_leak_light"
     },
     {
      "id": "c",
      "t": "ATP leaked out through the hole.",
-     "x": "again"
+     "x": "x_leak_atp"
     }
    ]
   },
@@ -2053,12 +2089,12 @@
     {
      "id": "b",
      "t": "ADP + Pi pushed it round.",
-     "x": "again"
+     "x": "x_why2_adp"
     },
     {
      "id": "c",
      "t": "Light fell on it.",
-     "x": "again"
+     "x": "x_why2_light"
     }
    ]
   },

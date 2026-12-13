@@ -60,6 +60,29 @@ Claude's demo of 11.6 and its files are held back from you: make the game from t
 10. **Short lines.** A bubble is read in a breath: at most 190 characters, one idea. English on the screen, Hinglish
     (`hi`) for the captions, Devanagari (`dev`) for the voice; the three say the same thing.
 
+## What Navin's blind A/B of 11.6 taught (13 December 2026)
+
+Navin played BIE's game of 11.6 beside Claude's demo, blind: "in terms of look and feel and experience both are same
+and awesome, the flow of knowledge retrieval for revision is slightly different ... some is good in b some is good in
+A". BIE's game was better for revision; the demo was better in five ways. Keep both:
+
+11. **Every exam point is asked, not only shown.** Each step's product gets a question ("water is split: what else
+    comes out?") and each "where" fact gets one ("where is ATP made: CF₁ or CF₀?"); a book card alone is not retrieval.
+    Ask the classic exam groupings as one question (the three causes of the proton gradient), and cover the heading's
+    sub-headings (a round-3 or challenge question for a side topic such as cyclic flow).
+12. **A reason on every wrong answer.** Each wrong option, thing, place and pad says why it is wrong, in its own
+    words; never one shared "try again" (BIE's check refuses wrong options that share one line). Hints climb: a hint
+    is not the wrong answer's line said again.
+13. **A success line is one breath, lively.** After a right step: one short line, about 80 characters or less, in the
+    character's voice ("Second light, second jump!"); the explanation belongs to the book card or the next question.
+14. **The book's own names on screen.** A chip shows the name the book uses where it has one (NADP reductase, not
+    FNR; Cytochrome b6f, not Cyt b6f); a short form only where the book has none (the figure's PQ, PC, Fd), and the
+    long form in `aliases`.
+15. **A what-if answer says the true degree.** "ATP will go down" for a small leak, not "no ATP"; say "none" only
+    where the science says none.
+16. **Light enough to finish.** About 90 to 110 lines and 12 to 14 questions in round 1; a long heading keeps its side
+    topics for rounds 2 and 3 and the challenge.
+
 ## Steps
 
 1. Read the script, the book and the film's lines. Write `notes.md`: the process in order (who does what, where, to
