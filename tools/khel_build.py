@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from bie.brain import khel, khel_world  # noqa: E402
+from bie.brain import khel, khel_jod, khel_world  # noqa: E402
 
 
 def main(argv=None) -> int:
@@ -58,6 +58,7 @@ def main(argv=None) -> int:
             print("\n".join(found))
             print(f"{len(found)} problem(s): not built")
             return 1
+        form = khel_jod.apply(form)              # how each question is played, round by round: chosen by code
         Path(f"{stem}.form.json").write_text(json.dumps(form, ensure_ascii=False, indent=1), encoding="utf-8")
         if args.world_only:                      # the studio machine builds the world where SAM runs, the page where the voice does
             print(json.dumps({"form": f"{stem}.form.json", "found": found}, ensure_ascii=False))
@@ -68,9 +69,8 @@ def main(argv=None) -> int:
         print(f"{len(problems)} problem(s): not built")
         return 1
     voice_dir = args.voice_dir or args.out.parent / "voice"
-    if args.voice:
-        have = {p.stem for p in voice_dir.glob("*.mp3")} if voice_dir.exists() else set()
-        khel.voices(form, voice_dir, only={k for k in form["lines"] if k not in have} or {"__none__"})
+    if args.voice:                               # only the lines with no voice yet, or whose words changed
+        khel.voices(form, voice_dir, only=khel.stale_voices(form, voice_dir))
     report = khel.build(form, args.out, assets=args.assets, voice_dir=voice_dir, kicker=args.kicker)
     print(json.dumps(report))
     return 0

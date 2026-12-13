@@ -1,11 +1,15 @@
 /* BIE khel: the section's revision game, played from a game form (bie.khel/1).
-   Every protein or thing with a part in the process is a character with a face; it says its NCERT line on a card while
-   its voice says the meaning. The child decides before the world moves. Help is a ladder: a hint, then a shown example,
+   Every protein or thing with a part in the process is a character with a face; its words come out of its mouth one by
+   one as it speaks, the key words in their own colours (tap one: its thing lights up on the picture). A book line is
+   said the same way, or shown on a card (the form's book_style); no line or label names the book (Navin, 13 December
+   2026). The child decides before the world moves. Help is a ladder: a hint, then a shown example,
    then the same question again changed. Round 1 with names and book lines, round 2 from memory (plus the form's "what
    if"), round 3 in a mirrored world; a final challenge with no help, whose mistakes come first next time. Own answers
    score 2, hinted 1, shown 0; "why" answers count double. */
 window.Khel = (() => {
-  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const FAST = /[?&]fast=1/.test(location.search);   // tests only: lines are skipped quickly, moves run at 4x
+  const SPEED = FAST ? .25 : 1;
+  const wait = ms => new Promise(r => setTimeout(r, ms * SPEED));
   const ease = {
     inOut: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
     out: t => 1 - Math.pow(1 - t, 3),
@@ -13,11 +17,10 @@ window.Khel = (() => {
     lin: t => t
   };
   const tween = (ms, fn, e = ease.inOut) => new Promise(res => {
-    const t0 = performance.now();
+    const t0 = performance.now(); ms = Math.max(16, ms * SPEED);
     const step = now => { const t = Math.min(1, (now - t0) / ms); fn(e(t), t); if (t < 1) requestAnimationFrame(step); else res(); };
     requestAnimationFrame(step);
   });
-  const FAST = /[?&]fast=1/.test(location.search);   // tests only: lines are skipped quickly
   let NS = 'khel';
   const store = {
     get(k, d) { try { const v = localStorage.getItem(NS + ':' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -129,8 +132,13 @@ window.Khel = (() => {
   const ACT_AFTER = {carry: 'pump', join: 'sparkle', flow: 'sparkle'};
 
   /* ---------------- frame ---------------- */
-  let view = null, frame, fx, hud, screen, run = null, WHO = {}, TERMS = [], TERM_RE = /$^/;
-  const mark = s => esc(s).replace(TERM_RE, '<b class="term">$1</b>');
+  let view = null, frame, fx, hud, screen, run = null, WHO = {}, TERMS = [], TERM_RE = /$^/, TERM_C = {}, MECH = null;
+  // a key word in the colour of what it names: a speaker's own colour, else one of these, the same all game long
+  const PAL = ['#0b7285', '#c2255c', '#5f3dc4', '#d9480f', '#2b8a3e', '#1864ab', '#a61e4d', '#862e9c', '#e67700', '#087f5b'];
+  const mark = s => esc(s).replace(TERM_RE, (m0, w) => {
+    const t = TERMS.find(x => x[0] === w) || [w, null], key = t[1] || w;
+    return `<b class="term" data-t="${esc(t[1] || '')}" style="--tc:${TERM_C[key] || '#0b5f56'}">${w}</b>`;
+  });
   function fit() {
     if (!frame) return;
     const W = window.innerWidth, H = window.innerHeight;
@@ -146,7 +154,10 @@ window.Khel = (() => {
     WHO = Object.fromEntries(Object.entries(form.cast || {}).map(([k, c]) => [k, {n: c.name, c: c.colour || '#1f7a72'}]));
     TERMS = form.terms || [];
     if (TERMS.length) TERM_RE = new RegExp('(' + TERMS.map(t => t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|') + ')', 'g');
+    let pi = 0;
+    for (const [w, place] of TERMS) { const key = place || w; if (!TERM_C[key]) TERM_C[key] = (WHO[key] && WHO[key].c) || PAL[pi++ % PAL.length]; }
     frame = document.getElementById('frame'); fx = document.getElementById('fx'); hud = document.getElementById('hud'); screen = document.getElementById('screen');
+    MECH = window.KhelMech ? window.KhelMech({fx, frame, AU, wait, tween, ease, shuffle, esc, form: () => F, fast: FAST}) : null;
     window.addEventListener('resize', () => { fit(); if (view) view.resize(); if (run) run.relayout(); });
     document.getElementById('rotateOk').onclick = () => { store.set('rotateOk', true); fit(); };
     fit();
@@ -251,14 +262,44 @@ window.Khel = (() => {
       if (!id) { if (b) b.classList.add('gone'); this.bubbleId = null; return; }
       const L = LINES[id], w = WHO[L.who] || {n: '', c: '#1f7a72'};
       if (!b) { b = document.createElement('div'); b.className = 'bubble'; fx.appendChild(b); }
-      if (this.bubbleId !== id) this.bPick = null;
-      this.bubbleId = id; b.classList.remove('gone');
+      const fresh = this.bubbleId !== id;
+      if (fresh) this.bPick = null;
+      this.bubbleId = id; b.classList.remove('gone'); b.classList.toggle('bk', !!o.book);
       b.style.setProperty('--wc', w.c);
       b.innerHTML = `${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}<span class="en">${mark(L.en)}</span>${this.cc ? `<span class="hi">${esc(L.hi)}</span>` : ''}`;
       this.placeBubble();
+      if (fresh && !o.still) this.flyWords(b, L.who, L.d || 2);
       cancelAnimationFrame(this.bRaf);
       const follow = () => { this.placeBubble(); if (this.alive && !b.classList.contains('gone')) this.bRaf = requestAnimationFrame(follow); };
       this.bRaf = requestAnimationFrame(follow);
+    }
+    // the words come out of the speaker's mouth one by one, in time with the voice (a key word as one piece)
+    flyWords(b, who, dur) {
+      const en = b.querySelector('.en'); if (!en || FAST) return;
+      const units = [];
+      const walk = node => {
+        for (const ch of [...node.childNodes]) {
+          if (ch.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            for (const w of ch.textContent.split(/(\s+)/)) {
+              if (!w) continue;
+              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); continue; }
+              const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; frag.appendChild(sp); units.push(sp);
+            }
+            ch.replaceWith(frag);
+          } else if (ch.nodeType === 1 && ch.matches('b.term')) { ch.classList.add('w'); units.push(ch); } else if (ch.nodeType === 1) walk(ch);
+        }
+      };
+      walk(en);
+      const a = this.v.anchorOf(who), fr = frame.getBoundingClientRect(), br = b.getBoundingClientRect();
+      const from = a || {x: br.left - fr.left + 20, y: br.bottom - fr.top + 30};
+      const step = Math.max(55, Math.min(380, dur * 820 / Math.max(1, units.length)));
+      units.forEach((u, i) => {
+        const r = u.getBoundingClientRect();
+        u.style.setProperty('--fx', (from.x - (r.left - fr.left + r.width / 2)).toFixed(0) + 'px');
+        u.style.setProperty('--fy', (from.y - (r.top - fr.top + r.height / 2)).toFixed(0) + 'px');
+        u.style.animationDelay = Math.round(i * step) + 'ms'; u.classList.add('fly');
+      });
     }
     refreshCaptions() { if (this.bubbleId) this.bubble(this.bubbleId); if (this.bookId) this.bookCard(this.bookId); if (this.panelSpec) this.panelText(); }
     // what a bubble must not cover: pads, the place the answer goes, the thing being moved, the hint button, a basket
@@ -269,7 +310,8 @@ window.Khel = (() => {
       if (c && c.demoTarget && w) { const p = F.world.places[c.demoTarget]; if (p) { const q = v.px(p.x, p.y), r = Math.max(30, p.r * sc); out.push([q.x - r, q.y - r, q.x + r, q.y + r]); } }
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
-      for (const e of fx.querySelectorAll('.hintf, .basket')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      if (this.mechRect) out.push(this.mechRect);   // a sling or launcher on the stage
+      for (const e of fx.querySelectorAll('.hintf, .basket, .scale')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
       // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
       for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
@@ -307,6 +349,7 @@ window.Khel = (() => {
     /* --- a book line: the exact NCERT words on a card; the speaker says what they mean --- */
     async book(id, o = {}) {
       const L = LINES[id]; if (!L) return;
+      if (F.book_style === 'speech') { AU.sfx('book'); await this.say(id, Object.assign({book: true}, o)); return; }
       const g = this.gen;
       AU.sfx('book');
       this.bookCard(id);
@@ -329,7 +372,7 @@ window.Khel = (() => {
       if (!c) { c = document.createElement('div'); c.className = 'book'; fx.appendChild(c); }
       this.bookId = id; c.classList.remove('gone');
       c.style.setProperty('--wc', w.c);
-      c.innerHTML = `<div class="bh">${L.book ? `<span class="ncert">${esc(F.book_name || 'NCERT')}</span>` : '<span class="ncert eqk">Yaad rakho</span>'}${this.names || this.inCh ? `<span class="who">${esc(w.n)} says</span>` : ''}<button class="nx" type="button">Aage ▸</button></div>
+      c.innerHTML = `<div class="bh"><span class="ncert${L.book ? '' : ' eqk'}">Yaad rakho</span>${this.names || this.inCh ? `<span class="who">${esc(w.n)} says</span>` : ''}<button class="nx" type="button">Aage ▸</button></div>
         <blockquote>${mark(L.en)}</blockquote>${L.eq ? `<div class="eq">${esc(L.eq)}</div>` : ''}${this.cc ? `<p class="hi">${esc(L.hi)}</p>` : ''}`;
       c.querySelector('.nx').onclick = () => { this.skip = true; AU.stop(); if (this.nextRes) { const f = this.nextRes; this.nextRes = null; f(); } };
       const p = this.v.anchorOf(L.who), H = frame.clientHeight;
@@ -405,8 +448,10 @@ window.Khel = (() => {
         line.innerHTML = `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fffdf2" stroke-width="16" stroke-linecap="round"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#f08c00" stroke-width="8" stroke-linecap="round"/><circle cx="${b.x}" cy="${b.y}" r="9" fill="#f08c00"/>`;
       };
       const down = e => {
+        const tm = e.target.closest('b.term');
+        if (tm && !tm.closest('.panel, button')) { e.preventDefault(); AU.init(); AU.sfx('tap'); if (tm.dataset.t) this.v.highlight(tm.dataset.t, 1600); tm.classList.remove('lit'); void tm.offsetWidth; tm.classList.add('lit'); return; }
         if (!this.want) return;
-        if (e.target.closest('.hb, .card, .panel, .book, .hintf, .basket, button')) return;
+        if (e.target.closest('.hb, .card, .panel, .book, .hintf, .basket, .scale, .float, button')) return;
         const p = pos(e), w = this.want;
         if (w.mode === 'pads') {
           const pd = near(padsPx(), p, 1.1);
@@ -496,10 +541,11 @@ window.Khel = (() => {
           if (r.ok) {
             this.record(spec);
             AU.sfx('good');
+            this.cheer(spec);
             if (spec.level === 0 && !spec.quietOk && LINES.good && Math.random() < .5) this.say(Math.random() < .5 || !LINES.good2 ? 'good' : 'good2', {noLight: true}).catch(() => { });
             return ans;
           }
-          AU.sfx('bad'); frame.classList.remove('shake'); void frame.offsetWidth; frame.classList.add('shake');
+          AU.sfx('bad'); frame.classList.remove('shake'); void frame.offsetWidth; frame.classList.add('shake'); this.streak = 0;
           this.mistakes.push(spec.key);
           if (r.act) await r.act();
           this.live(g);
@@ -511,6 +557,20 @@ window.Khel = (() => {
           this.reprompt(spec);
         }
       } finally { clearTimeout(helpT); this.helpOn = false; this.hintBtn(null); await qd.catch(() => { }); }
+    }
+    cheer(spec) {
+      const who = this.whoOf(spec.q);
+      if (who && !this.isPair(who) && this.v.hasFace(who)) { this.v.face(who, 'happy'); setTimeout(() => { if (this.v.awake(who)) this.v.face(who, 'awake'); }, 1500); }
+      const star = hud.querySelector('#hOwn'), fr = frame.getBoundingClientRect();
+      if (spec.level === 0 && star) {
+        const r = star.getBoundingClientRect(), x = r.left - fr.left + r.width / 2, y = r.top - fr.top + r.height / 2;
+        for (let i = 0; i < 10; i++) { const s = document.createElement('i'); s.className = 'spark'; fx.appendChild(s); const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 40; tween(600, t => { s.style.transform = `translate(${x + Math.cos(a) * d * t}px, ${y + Math.sin(a) * d * t}px) scale(${1 - t})`; s.style.opacity = 1 - t; }, ease.out).then(() => s.remove()); }
+      }
+      this.streak = spec.level === 0 ? (this.streak || 0) + 1 : 0;
+      if (this.streak >= 3) {
+        const t = document.createElement('div'); t.className = 'streak'; t.textContent = `🔥 ${this.streak} lagatar khud se!`; fx.appendChild(t);
+        tween(1500, k => { t.style.opacity = k < .15 ? k / .15 : k > .8 ? (1 - k) / .2 : 1; t.style.transform = `translate(-50%, ${-20 * k}px) scale(${k < .15 ? .6 + k * 2.6 : 1})`; }, ease.lin).then(() => t.remove());
+      }
     }
     reprompt(spec) { if (spec.panel) this.panelText(); else this.bubble(spec.q); this.hintBtn(spec.hintOn ? (spec.level ? '👀 Dikhao' : '💡 Hint') : null); }
     async ladder(spec, level) {
@@ -672,8 +732,8 @@ window.Khel = (() => {
         else if (b.book) await this.book(b.book);
         else if (b.eq) { this.bookCard(b.eq); await this.say(b.eq, {keep: true, noBubble: true}); await wait(FAST ? 100 : 1600); this.bookCard(null); }
         else if (b.ask) {
-          const k = b.ask;
-          const a = k === 'drag' ? await this.dragAsk(b) : k === 'arrow' || k === 'gate' ? await this.padAsk(b) : k === 'basket' ? await this.basketAsk(b) : await this.chooseAsk(b);
+          const k = b.ask, style = (b.as_by_round || {})[String(n)] || b.as, mech = style && MECH && MECH[style];
+          const a = mech ? await mech(this, b) : k === 'drag' ? await this.dragAsk(b) : k === 'arrow' || k === 'gate' ? await this.padAsk(b) : k === 'basket' ? await this.basketAsk(b) : await this.chooseAsk(b);
           if (k === 'predict') { this.picks[b.key] = a.opt; const op = b.options.find((o, i) => (o.id || String(i)) === a.opt); this.res[n][b.key].how = op && op.ok ? 'self' : 'missed'; }
         }
         else if (b.judge) { const op = (F.beats.find(x => x.key === b.judge) || {options: []}).options.find((o, i) => (o.id || String(i)) === this.picks[b.judge]); await this.say(op && op.ok ? b.ok : b.no); }

@@ -4,13 +4,17 @@ film's picture and places, and fills the game form itself; he then plays it blin
 brain, BIE's code the hands:
 
 1. **Plan** (Claude, the ``bie-khel-maker`` skill): ``notes.md``, ``world-plan.json`` (bie.khel-world/1) and ``khel.json``
-   (bie.khel/1), until ``tools/khel_check.py`` finds nothing.
+   (bie.khel/1) with every line in English only, until ``tools/khel_check.py --en-only`` finds nothing.
+1b. **Boli** (Claude, a few calls at once, medium effort): every line's Hinglish caption and Devanagari voice text, from
+   its English (the plan wrote all three before: about half of what it wrote, in one long call; job kh2's plan took
+   24 of its 66 minutes). BIE merges them and checks the whole form.
 2. **Build** (BIE): the moving parts cut from the film's picture (SAM + LaMa, ``tools/picture_parts_worker.py``), the
    world built on it (``bie.brain.khel_world``: places by BIE's eyes, name chips, faces, bead slots, views, spin frames),
    every line in its speaker's voice (Kokoro, free), one page (``tools/khel_build.py``).
 3. **Play** (BIE): ``tools/khel_play.py`` plays every round and the challenge like a learner, each question wrong once
-   first, at phone size, with a picture of every question; then once more at tablet size.
-4. **Review** (Claude, the same session): every picture looked at like a learner, faults fixed in the two files and
+   first, at phone size, with a picture of every question; and at tablet size; both sizes and every round at once (job
+   kh2 spent 20 of its 66 minutes playing one part after another). The pictures are laid nine to a sheet.
+4. **Review** (Claude, the same session): the sheets looked at like a learner, faults fixed in the two files and
    written in ``review.md``; BIE checks, builds and plays again.
 5. **Publish**: ``KHEL.html``, the two files, the built form, the world report, the play reports and the pictures.
 
@@ -57,8 +61,9 @@ Make the revision game of heading {heading} ({title}) of {course}. Your work fol
 - heading.json: the heading, its sub-headings and the film it comes with.
 
 Write {work}/notes.md, {work}/world-plan.json and {work}/khel.json as the skill says (points in percent, "units":
-"percent"; the title card's kicker begins "BIE"), then run
-  {python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film
+"percent"; the title card's kicker begins "BIE"). Write every line's "en" (and its "who", "ask", "book") but leave out
+"hi" and "dev": BIE's language step writes them after your check passes. Then run
+  {python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film --en-only
 and fix what it names until it prints 0 problem(s). Reply with one line: the picture you chose, how many questions,
 and the check's last line."""
 
@@ -70,14 +75,18 @@ Fix them in {work}/khel.json and {work}/world-plan.json, and run the check again
 
 REVIEW = """Step 2 of 2. BIE built your game ({work}/KHEL.html) and played it like a learner at phone size (844 x 390), each
 question answered wrongly once first: {work}/play/ holds a picture of every question as it was first asked
-("r<round>_<n>_<key>.png"), of each wrong try ("..._wrong.png"), of each round's end and of the challenge ("c_<n>.png");
-{work}/play/report.json says how each question was answered and what got stuck; {work}/play-tablet/report.json is the
-same played once at tablet size (1180 x 820). {world}
+("r<round>_<n>_<key>.png"), of each wrong try ("..._wrong.png"), of each round's end and of the challenge ("c_<n>.png"),
+laid nine to a sheet in {work}/play/sheet-<n>.jpg, each picture labelled with its name: look at the sheets, and open a
+single picture only where a sheet is not clear enough. {work}/play/report.json says how each question was answered and
+what got stuck; {work}/play-tablet/report.json is the same played once at tablet size (1180 x 820). BIE's code chose how
+each question is played in each round (a drag may be a sling or a launcher, a basket a catch, a gate a railway switch:
+KHEL.form.json's "as_by_round"); judge what you see, but do not choose the mechanisms. {world}
 
 Look at every picture as a learner would: is the thing the question is about in view, is a name, a face or a pad
 hidden under a bubble or a card, does the question make sense before its answer, does each wrong answer's line teach,
 does the book card say the book's sentence at the right moment, does anything on screen look broken. Fix what you see
-in {work}/khel.json and {work}/world-plan.json (a view, a place's point, a line, a question), run the check again until
+in {work}/khel.json and {work}/world-plan.json (a view, a place's point, a line, a question; a line whose English you
+change keeps its "hi" and "dev": BIE's language step writes them again), run the check again (with --en-only) until
 it prints 0 problem(s), and write {work}/review.md: each fault, the picture it was in, and what you changed. Reply
 with one line: how many faults you fixed."""
 
@@ -185,14 +194,30 @@ def film_files(source: str, folder: Path) -> dict:
     return {"from": source, "pictures": got, "worlds": sorted(maps.get("worlds") or {}), "maps_from": how}
 
 
-def command(task: str, work: Path, *, binary: str, python: str, env: dict, session: str = "") -> list:
+BOLI = """You are BIE's language step for a revision game. {inp} holds lines the game's characters say: each line's
+speaker ("who") and its English ("en"); a line with "book": true is the book's own sentence, shown on the screen.
+For every line write its Hinglish and its Devanagari, and save them as JSON in {out}, exactly this shape, every line
+id of the input and nothing else: {{"<line id>": {{"hi": "...", "dev": "..."}}}}.
+- "hi": the same thing in simple spoken Hinglish in Latin letters, for the captions; science words stay as written in
+  the English (CO₂, RuBP, 3-PGA, ATP, NADPH, H⁺, PS II); a book line's meaning said simply, not word for word.
+- "dev": that Hinglish written in Devanagari for the voice; every English science word as it is said (ATP एटीपी,
+  NADPH एनएडीपीएच, CO₂ सीओटू, H⁺ एच प्लस, PS II पी एस टू, 3-PGA थ्री पी जी ए), a number as a word where it reads better.
+- The three say the same thing and are about as long as the English. Never name the book (no "kitaab", "NCERT",
+  "किताब"); no caution words ("maan lijiye", "illustrative", "मान लीजिए").
+Write only {out}. Reply with one line: how many lines you wrote."""
+BOLI_CHUNK = 40
+BOLI_EFFORT = "medium"     # a helper's work, as the chat copy's question runs at "low"; the maker keeps Navin's "xhigh"
+BOLI_WORKERS = 4
+
+
+def command(task: str, work: Path, *, binary: str, python: str, env: dict, session: str = "", effort: str = "") -> list:
     """The Claude Code call for one step: the film stage's tools with khel_check in place of film_check, the demo held."""
     import vm_claude
     refused = vm_claude.refused(env)
     for rel in HOLD:
         path = ROOT / rel
         refused += [f"Read(/{path}/**)", f"Read(/{path})"]
-    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", vm_claude.EFFORT, "--output-format", "json",
+    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", effort or vm_claude.EFFORT, "--output-format", "json",
            "--permission-mode", "dontAsk", "--add-dir", str(work),
            "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
            f"Edit(/{work}/**)", f"Bash({python} tools/khel_check.py *)",
@@ -202,13 +227,14 @@ def command(task: str, work: Path, *, binary: str, python: str, env: dict, sessi
     return cmd
 
 
-def check(work: Path, run=subprocess.run) -> list:
+def check(work: Path, run=subprocess.run, en_only: bool = False) -> list:
     """BIE's own run of the maker's check; its problems (empty when clean), written to check.txt."""
     if not (work / "khel.json").exists() or not (work / "world-plan.json").exists():
         problems = ["khel.json or world-plan.json was not written"]
     else:
         done = run([sys.executable, "-B", str(ROOT / "tools" / "khel_check.py"), str(work / "khel.json"), "--book",
-                    str(work / "book.txt"), "--plan", str(work / "world-plan.json"), "--film", str(work / "film")],
+                    str(work / "book.txt"), "--plan", str(work / "world-plan.json"), "--film", str(work / "film"),
+                    *(["--en-only"] if en_only else [])],
                    capture_output=True, text=True, timeout=600, cwd=str(ROOT))
         lines = [x for x in (done.stdout or "").splitlines() if x.strip()]
         problems = [x for x in lines if not x.endswith("problem(s)") and "problem(s) (" not in x]
@@ -216,6 +242,55 @@ def check(work: Path, run=subprocess.run) -> list:
             problems = [(done.stderr or "the check failed").strip().splitlines()[-1][:300]]
     (work / "check.txt").write_text("\n".join(problems) + ("\n" if problems else "0 problem(s)\n"), encoding="utf-8")
     return problems
+
+
+def boli(work: Path, call) -> dict:
+    """Every line's Hinglish and Devanagari written from its English, a few calls at once (``call(task)`` runs one Claude
+    call and returns its result); a line whose English changed since it was last written is written again. Merged into
+    khel.json; ``boli/said.json`` keeps the English each line's words were written for."""
+    from concurrent.futures import ThreadPoolExecutor
+    form = json.loads((work / "khel.json").read_text(encoding="utf-8"))
+    folder = work / "boli"
+    folder.mkdir(exist_ok=True)
+    said_path = folder / "said.json"
+    said = json.loads(said_path.read_text(encoding="utf-8")) if said_path.exists() else {}
+    cast, lines = form.get("cast") or {}, form.get("lines") or {}
+    todo = [lid for lid, L in lines.items() if not str(L.get("hi") or "").strip() or not str(L.get("dev") or "").strip()
+            or (lid in said and said[lid] != L.get("en"))]
+    if not todo:
+        return {"lines": 0}
+    chunks = [todo[i:i + BOLI_CHUNK] for i in range(0, len(todo), BOLI_CHUNK)]
+
+    def one(n: int, ids: list):
+        inp, out = folder / f"in-{n}.json", folder / f"out-{n}.json"
+        out.unlink(missing_ok=True)
+        inp.write_text(json.dumps({lid: {"who": (cast.get(lines[lid].get("who")) or {}).get("name") or lines[lid].get("who"),
+                                         "en": lines[lid].get("en"), **({"book": True} if lines[lid].get("book") else {})}
+                                   for lid in ids}, ensure_ascii=False, indent=1), encoding="utf-8")
+        try:
+            return call(BOLI.format(inp=inp, out=out))
+        except SystemExit as exc:                        # a call that failed: its lines stay empty, the check names them
+            return {"error": str(exc)[:200]}
+
+    with ThreadPoolExecutor(min(BOLI_WORKERS, len(chunks))) as pool:
+        results = list(pool.map(lambda a: one(*a), enumerate(chunks, 1)))
+    written = 0
+    for n, ids in enumerate(chunks, 1):
+        out = folder / f"out-{n}.json"
+        try:
+            got = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        except ValueError:
+            got = {}
+        for lid in ids:
+            w = got.get(lid) if isinstance(got, dict) else None
+            if isinstance(w, dict) and str(w.get("hi") or "").strip() and str(w.get("dev") or "").strip():
+                lines[lid]["hi"], lines[lid]["dev"] = w["hi"], w["dev"]
+                said[lid] = lines[lid].get("en")
+                written += 1
+    (work / "khel.json").write_text(json.dumps(form, ensure_ascii=False, indent=1), encoding="utf-8")
+    said_path.write_text(json.dumps(said, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"lines": len(todo), "written": written, "calls": len(chunks),
+            "errors": [r["error"] for r in results if isinstance(r, dict) and r.get("error")]}
 
 
 def cut(work: Path, python: str, run=subprocess.run) -> dict:
@@ -277,20 +352,52 @@ def build(work: Path, python: str, run=subprocess.run) -> dict:
 
 
 def play(work: Path, python: str, run=subprocess.run) -> dict:
-    """The game played like a learner at phone size (wrong first, pictures of everything) and once at tablet size."""
-    got = {}
-    for (w, h), folder, extra in ((PLAY_SIZES[0], "play", ["--wrong", "--shots"]), (PLAY_SIZES[1], "play-tablet", [])):
+    """The game played like a learner at phone size (wrong first, pictures of everything) and at tablet size, both at
+    once and every round at once; then the phone's pictures laid nine to a sheet for the review."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(size, folder, extra):
         shutil.rmtree(work / folder, ignore_errors=True)
         try:
             run([python or sys.executable, "-B", str(ROOT / "tools" / "khel_play.py"), str(work / "KHEL.html"), "--form",
-                 str(work / "KHEL.form.json"), "--out", str(work / folder), "--size", f"{w}x{h}", *extra],
-                capture_output=True, text=True, timeout=PLAY_TIMEOUT, cwd=str(ROOT))
+                 str(work / "KHEL.form.json"), "--out", str(work / folder), "--size", f"{size[0]}x{size[1]}", "--parallel",
+                 *extra], capture_output=True, text=True, timeout=PLAY_TIMEOUT, cwd=str(ROOT))
         except subprocess.TimeoutExpired:
-            got[folder] = {"ok": False, "stuck": ["the play-tester timed out"]}
-            continue
+            return folder, {"ok": False, "stuck": ["the play-tester timed out"]}
         rep = work / folder / "report.json"
-        got[folder] = json.loads(rep.read_text(encoding="utf-8")) if rep.exists() else {"ok": False, "stuck": ["no report"]}
+        return folder, json.loads(rep.read_text(encoding="utf-8")) if rep.exists() else {"ok": False, "stuck": ["no report"]}
+
+    with ThreadPoolExecutor(2) as pool:
+        got = dict(pool.map(lambda a: one(*a), ((PLAY_SIZES[0], "play", ["--wrong", "--shots"]),
+                                                (PLAY_SIZES[1], "play-tablet", []))))
+    sheets(work / "play")
     return {k: {x: v.get(x) for x in ("ok", "stuck", "missing", "errors", "seconds")} for k, v in got.items()}
+
+
+def sheets(folder: Path, per: int = 9, cols: int = 3, width: int = 560) -> list:
+    """The play's pictures nine to a sheet, each labelled with its file name (the review read 60 to 80 pictures one by
+    one before: job kh2's review took 109 turns)."""
+    from PIL import Image, ImageDraw
+    if not folder.is_dir():
+        return []
+    for old in folder.glob("sheet-*.jpg"):
+        old.unlink()
+    shots = sorted(p for p in folder.glob("*.png"))
+    made = []
+    for n in range(0, len(shots), per):
+        group = [Image.open(p).convert("RGB") for p in shots[n:n + per]]
+        h = max(round(im.height * width / im.width) for im in group) + 26
+        rows = (len(group) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * (width + 8) + 8, rows * (h + 8) + 8), "#202a30")
+        draw = ImageDraw.Draw(sheet)
+        for i, (im, path) in enumerate(zip(group, shots[n:n + per])):
+            x, y = 8 + (i % cols) * (width + 8), 8 + (i // cols) * (h + 8)
+            sheet.paste(im.resize((width, round(im.height * width / im.width))), (x, y + 26))
+            draw.text((x + 4, y + 6), path.name, fill="#ffe066")
+        out = folder / f"sheet-{n // per + 1:02d}.jpg"
+        sheet.save(out, quality=86)
+        made.append(out)
+    return made
 
 
 def publish(work: Path, out: Path) -> list:
@@ -359,6 +466,21 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
                     python=sys.executable, hold=" Claude's demo of 11.6 and the files that hold it are held back from you "
                     "(a test): make the game from the heading.")
 
+        import threading
+        lock = threading.Lock()
+
+        def account(name: str, result: dict, t0: float):
+            got = vm_claude.usage_of(result)
+            with lock:
+                for k in usage:
+                    usage[k] += got[k]
+                notional = result.get("total_cost_usd")
+                if isinstance(notional, (int, float)):
+                    summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
+                summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
+                                         "turns": result.get("num_turns"), "usage": got,
+                                         "minutes": round((time.time() - t0) / 60, 2)})
+
         def step(name: str, task: str):
             nonlocal session
             cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session)
@@ -369,20 +491,37 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
                 raise SystemExit(f"the maker stopped at the plan's limit in step {name}: " + stop.text) from None
             timed(f"claude: {name}", t0)
             session = str(result.get("session_id") or session)
-            got = vm_claude.usage_of(result)
-            for k in usage:
-                usage[k] += got[k]
-            notional = result.get("total_cost_usd")
-            if isinstance(notional, (int, float)):
-                summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
-            summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
-                                     "turns": result.get("num_turns"), "usage": got})
+            account(name, result, t0)
+
+        def language(name: str):
+            def call(task: str) -> dict:                 # a fresh call each, in parallel, at the helper's effort
+                t0 = time.time()
+                try:
+                    result = vm_claude.call_writer(command(task, work, binary=binary, python=sys.executable, env=env,
+                                                           effort=BOLI_EFFORT), env, run)
+                except vm_claude.Limit as stop:
+                    raise SystemExit("the plan's limit: " + stop.text) from None
+                account(name, result, t0)
+                return result
+            t0 = time.time()
+            summary[name] = boli(work, call)
+            timed(name, t0)
+
+        def full_check(after: str) -> list:
+            problems = check(work, run)
+            if problems:
+                step(f"fix after {after}", FIX.format(work=work, problems="\n".join(problems[:60])))
+                problems = check(work, run)
+            return problems
 
         step("plan", PLAN.format(**fill))
-        problems = check(work, run)
+        problems = check(work, run, en_only=True)
         if problems:
             step("fix", FIX.format(work=work, problems="\n".join(problems[:60])))
-            problems = check(work, run)
+            problems = check(work, run, en_only=True)
+        if not problems:
+            language("boli")
+            problems = full_check("boli")
         summary["check"] = {"after_plan": len(problems), "problems": problems[:40]}
         if problems:
             summary["status"] = "needs_fix"
@@ -412,10 +551,13 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
             world_notes = ("What BIE's world builder said: " + "; ".join(notes)) if notes else ""
         if (work / "KHEL.html").exists():
             step("review", REVIEW.format(work=work, world=world_notes))
-            problems = check(work, run)
+            problems = check(work, run, en_only=True)
             if problems:
                 step("fix after review", FIX.format(work=work, problems="\n".join(problems[:60])))
-                problems = check(work, run)
+                problems = check(work, run, en_only=True)
+            if not problems:
+                language("boli 2")                         # the lines the review rewrote
+                problems = full_check("boli 2")
             summary["check"]["after_review"] = len(problems)
             last = make("2") if not problems else {"ok": False}
         else:

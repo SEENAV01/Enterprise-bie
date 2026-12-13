@@ -47,7 +47,7 @@ so nothing here is a ready answer for your heading.
 ```json
 {"schema": "bie.khel/1", "units": "percent", "id": "<heading>", "section": "<heading number>",
  "title": "...", "book_name": "NCERT · Biology XI · Ch 14",
- "title_card": {"kicker": "BIE · NCERT XI, <heading>", "text": "<two lines: who the learner helps, what to do>",
+ "title_card": {"kicker": "BIE · XI, <heading>", "text": "<two lines: who the learner helps, what to do>",
                 "legend": [{"kind": "pair", "t": "Duo = 2 e⁻"}, {"kind": "bead", "t": "1 moti = 1 H⁺"}],
                 "note": "<the honest note: the game's target is not the cell's ratio>"},
  "cast": {"duo": {"name": "Duo", "colour": "#1c7ed6", "voice": "electron"},
@@ -85,7 +85,11 @@ so nothing here is a ready answer for your heading.
 "eq_x": {"who": "c1", "en": "NADH → NAD⁺ + H⁺ + 2e⁻", "hi": "...", "dev": "...", "eq": "NADH → NAD⁺ + H⁺ + 2e⁻"}
 ```
 
-- `en` on screen, `hi` the captions, `dev` the voice (Devanagari; numbers and symbols written as spoken words).
+- `en` on screen, `hi` the captions, `dev` the voice (Devanagari; numbers and symbols written as spoken words). In the
+  game stage you write `en` only and check with `--en-only`: BIE's language step writes `hi` and `dev` after your check
+  passes, and again for any line whose `en` you change.
+- No line, label or title names the book ("the book says", "NCERT", "kitaab"): the character says it in its own words
+  (BIE's check refuses it; a `book` line is the book's own sentence and is exempt).
 - `book`: the line's `en` is the book's own sentence (code checks it against the chapter; `…` may leave words out,
   in order). A line without `book` shows "Yaad rakho" on its card when it is a card.
 - `ask: true` on question lines. At most 190 characters in `en` and in `hi`.
@@ -133,7 +137,12 @@ so nothing here is a ready answer for your heading.
     and `"show": [[60, 62], "base", [80, 84]]` (the way shown when the answer is shown).
   - `basket`: `"at": "c4"`, `"title": "..."`, `"have": ["2e⁻ Duo"]`, `"tray": [...]`, `"need": [...]`,
     `"decoys": {"<thing>": "<line>"}` (each wrong thing), `"missing": {"<thing>": "<line>"}` (each needed thing),
-    `"button": "Make water"`.
+    `"button": "Make water"`. When the number matters (3 ATP and 2 NADPH per CO₂), give `"need_n": {"atp": 3,
+    "nadph": 2}` and `"extra": {"<thing>": "<line>"}` (said when too many are put on): it is played on a balance.
+- How a question is played is BIE's code's choice, round by round (`bie/brain/khel_jod.py`: a drag of a thing may be a
+  sling or a launcher, a basket a catch, a gate with `from` a railway switch; written as `as_by_round` in the built
+  form). Write the question's shape and answers; to let the code choose, put the things a drag moves in `things`, give
+  a gate its `from`, and give counts as `need_n`. Do not write `as` unless a mechanism is the only fair way to ask.
 
 ### challenge (no help; mistakes come first next time)
 

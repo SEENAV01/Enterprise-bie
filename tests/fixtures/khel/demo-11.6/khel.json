@@ -6,8 +6,8 @@
  "title": "Thylakoid ki factory",
  "book_name": "NCERT · Biology XI · Ch 11",
  "title_card": {
-  "kicker": "Claude's demo, not BIE output · NCERT XI, 11.6",
-  "text": "Ilu aur Milu (2 electron) ko kadi se le chalo. Har protein ek kirdaar hai: jab jaagta hai, apni book ki line bolta hai. Pehle tum faisla karo, phir factory chalegi.",
+  "kicker": "Claude's demo, not BIE output · XI, 11.6",
+  "text": "Ilu aur Milu (2 electron) ko kadi se le chalo. Har protein ek kirdaar hai: jab jaagta hai, apni pakki baat bolta hai. Pehle tum faisla karo, phir factory chalegi.",
   "legend": [
    {
     "kind": "pair",
@@ -673,9 +673,9 @@
   },
   "h_products": {
    "who": "water",
-   "en": "The book says: water is split into 2H⁺, [O] and electrons.",
-   "hi": "Book kehti hai: paani 2H⁺, [O] aur electron mein toot-ta hai.",
-   "dev": "किताब कहती है: पानी दो एच प्लस, ओ और इलेक्ट्रॉन में टूटता है।"
+   "en": "Water is H₂O. Share out its two H and one O, and remember what PS II's empty centre pulls out of it.",
+   "hi": "Paani H₂O hai. Uske do H aur ek O baanto, aur yaad karo PS II ka khaali centre usmein se kya kheenchta hai.",
+   "dev": "पानी एच टू ओ है। उसके दो एच और एक ओ बाँटो, और याद करो पी एस टू का ख़ाली सेंटर उसमें से क्या खींचता है।"
   },
   "q_side": {
    "who": "ilu",
@@ -1182,9 +1182,9 @@
   },
   "c_blank": {
    "who": "ilu",
-   "en": "Fill in the book’s missing word.",
-   "hi": "Book ki line ka chhoota shabd bharo.",
-   "dev": "किताब की लाइन का छूटा शब्द भरो।",
+   "en": "Fill in the missing word.",
+   "hi": "Chhoota shabd bharo.",
+   "dev": "छूटा शब्द भरो।",
    "ask": true
   },
   "c_cyc": {

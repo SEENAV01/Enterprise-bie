@@ -6,6 +6,8 @@ Prints every problem, one per line, each named exactly so the writer can fix it 
 any. With ``--book`` (the chapter's text as BIE read it) every ``book`` line must be the book's own words, and every
 challenge blank, with its right word filled in, must be the book's sentence.
 
+With ``--en-only`` the lines' Hinglish (``hi``) and Devanagari (``dev``) may still be empty: BIE's language step writes them
+after the plan (``tools/vm_claude_khel.py``, the ``boli`` step).
 With ``--plan`` (the brain's world plan, bie.khel-world/1) and ``--film`` (the film run's folder: ``maps.json`` and
 ``pictures/``), the world is built by code first (``bie.brain.khel_world``: places on the picture, name chips, faces,
 bead slots, views; the parts as boxes, since the cutter runs only on the studio machine), the form's percent points are
@@ -62,6 +64,8 @@ def main(argv=None) -> int:
     ap.add_argument("--book", type=Path)
     ap.add_argument("--plan", type=Path)
     ap.add_argument("--film", type=Path)
+    ap.add_argument("--en-only", action="store_true",
+                    help="the lines' English only: their Hinglish and Devanagari are written later by BIE's language step")
     args = ap.parse_args(argv)
     form = json.loads(args.form.read_text(encoding="utf-8"))
     book = args.book.read_text(encoding="utf-8") if args.book else None
@@ -72,7 +76,7 @@ def main(argv=None) -> int:
             return 1
         form, problems = with_world(form, json.loads(args.plan.read_text(encoding="utf-8")), args.film)
     if form.get("world"):
-        problems += khel.problems(form, book)
+        problems += khel.problems(form, book, voice_text=not args.en_only)
     elif not problems:
         problems.append("world is missing: give the form a world, or check it with --plan and --film")
     for p in problems:
