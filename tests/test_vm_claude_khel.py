@@ -97,6 +97,50 @@ class TheJob(unittest.TestCase):
         self.assertEqual(vm_claude_khel.heading_number("11.6.3"), "11.6.3")
 
 
+class Language(unittest.TestCase):
+    """The language step: the maker writes each line's English; BIE's helper calls write its Hinglish and Devanagari."""
+
+    def test_hinglish_and_devanagari_are_written_from_the_english(self):
+        import re
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            form = json.loads(json.dumps(FORM))
+            for L in form["lines"].values():
+                L.pop("hi", None)
+                L.pop("dev", None)
+            (work / "khel.json").write_text(json.dumps(form, ensure_ascii=False), encoding="utf-8")
+            calls = []
+
+            def call(task):                          # the helper: writes every line it is given
+                calls.append(task)
+                inp = Path(re.search(r"(\S+in-\d+\.json) holds", task).group(1))
+                out = Path(re.search(r"save them as JSON in (\S+out-\d+\.json)", task).group(1))
+                got = json.loads(inp.read_text(encoding="utf-8"))
+                out.write_text(json.dumps({k: {"hi": "Hinglish " + k, "dev": "देवनागरी"} for k in got}, ensure_ascii=False),
+                               encoding="utf-8")
+                return {"result": "ok"}
+
+            rep = vm_claude_khel.boli(work, call)
+            self.assertEqual(rep["written"], len(form["lines"]))
+            self.assertEqual(len(calls), -(-len(form["lines"]) // vm_claude_khel.BOLI_CHUNK))
+            made = json.loads((work / "khel.json").read_text(encoding="utf-8"))
+            self.assertTrue(all(L["hi"] and L["dev"] for L in made["lines"].values()))
+            self.assertEqual(vm_claude_khel.boli(work, call), {"lines": 0})           # nothing new: no call
+            lid = next(iter(made["lines"]))
+            made["lines"][lid]["en"] += " Again."                                  # the review rewrote one line
+            (work / "khel.json").write_text(json.dumps(made, ensure_ascii=False), encoding="utf-8")
+            calls.clear()
+            self.assertEqual(vm_claude_khel.boli(work, call)["written"], 1)
+            self.assertEqual(len(calls), 1)
+
+    def test_the_maker_writes_english_and_checks_it_alone(self):
+        self.assertIn("--en-only", vm_claude_khel.PLAN)
+        self.assertIn('leave out\n"hi" and "dev"', vm_claude_khel.PLAN)
+        cmd = vm_claude_khel.command("t", Path("/w"), binary="claude", python="/py", env={"CLAUDE_CONFIG_DIR": "/c"},
+                                     effort=vm_claude_khel.BOLI_EFFORT)
+        self.assertEqual(cmd[cmd.index("--effort") + 1], "medium")
+
+
 class Stage(unittest.TestCase):
     def test_plan_check_world_page_play_review_and_publish(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -157,7 +201,8 @@ class Stage(unittest.TestCase):
             summary = vm_claude_khel.run_khel(args, run=fake_run, binary="claude", python="")
             self.assertEqual(summary["status"], "ok", summary.get("error"))
             self.assertEqual(steps, ["plan", "review"])
-            self.assertEqual(played, ["play", "play-tablet", "play", "play-tablet"])
+            self.assertEqual(sorted(played), ["play", "play", "play-tablet", "play-tablet"])   # both sizes at once
+            self.assertTrue((out / "work" / "play" / "sheet-01.jpg").exists())
             self.assertEqual(summary["check"], {"after_plan": 0, "problems": [], "after_review": 0})
             self.assertIn("stand-in", json.dumps(json.loads((out / "KHEL.world.json").read_text(encoding="utf-8"))))
             for name in ("KHEL.html", "khel.json", "world-plan.json", "review.md", "notes.md", "KHEL.form.json",

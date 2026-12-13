@@ -164,6 +164,74 @@ class Problems(unittest.TestCase):
         self.assertTrue(any("challenge m2: 2 options" in p for p in P))
         self.assertTrue(any("challenge m3: the book's words around its gap" in p for p in P))
 
+    def test_no_line_or_label_names_the_book(self):
+        # Navin, 13 December 2026: "Never mention book name when explaining something"
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("ask") == "choose")
+        f["lines"][beat["q"]]["en"] = "The book calls this the most crucial step. Why?"
+        f["title_card"]["kicker"] = "BIE · NCERT XI, 11.6"
+        P = khel.problems(f)
+        self.assertTrue(any(f"line {beat['q']}: names the book ('book')" in p for p in P))
+        self.assertTrue(any("title_card.kicker: names the book ('NCERT')" in p for p in P))
+        f = demo()   # a book line is the book's own sentence: it may hold any word
+        book = next(b["book"] for b in f["beats"] if b.get("book"))
+        f["lines"][book]["en"] += " (book)"
+        self.assertFalse(any(f"line {book}: names the book" in p for p in khel.problems(f)))
+
+    def test_a_question_can_be_played_another_way(self):
+        # Navin, 13 December 2026: a sling, a launcher, a catch, a balance, a railway switch
+        f = demo()
+        refill = next(b for b in f["beats"] if b.get("key") == "refill")
+        basket = next(b for b in f["beats"] if b.get("key") == "basket")
+        gate = next(b for b in f["beats"] if b.get("key") == "path")
+        refill["as"], basket["as"], gate["as"] = "sling", "catch", "switch"
+        self.assertEqual(khel.problems(f), [])
+        refill["as"] = "catch"
+        self.assertTrue(any("(refill): a drag cannot be played as 'catch'" in p for p in khel.problems(f)))
+        refill["as"] = "sling"
+        del gate["from"]
+        self.assertTrue(any("(path): a switch needs from" in p for p in khel.problems(f)))
+        f = demo()
+        basket = next(b for b in f["beats"] if b.get("key") == "basket")
+        basket["as"], basket["need_n"] = "balance", {"nadp": 1, "h": 2}
+        self.assertTrue(any("(basket): extra 'h' needs its own line" in p for p in khel.problems(f)))
+        basket["need_n"] = {"nadp": 0}
+        self.assertTrue(any("a balance needs need_n" in p for p in khel.problems(f)))
+
+    def test_hinglish_and_devanagari_may_wait_for_the_language_step(self):
+        f = demo()
+        for L in f["lines"].values():
+            L["hi"], L["dev"] = "", ""
+        self.assertTrue(any(": hi is empty" in p for p in khel.problems(f)))
+        self.assertFalse(any(": hi is empty" in p or ": dev is empty" in p for p in khel.problems(f, voice_text=False)))
+
+    def test_a_line_with_new_words_gets_a_new_voice(self):
+        # job kh2: the review rewrote lines and the second build kept their old voices (0.4 minutes)
+        f = demo()
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            self.assertEqual(khel.stale_voices(f, t), set(f["lines"]))
+            for lid in f["lines"]:
+                (t / f"{lid}.mp3").write_bytes(b"x")
+                (t / f"{lid}.said").write_text(khel.voice_key(f, lid), encoding="utf-8")
+            self.assertEqual(khel.stale_voices(f, t), set())
+            lid = next(iter(f["lines"]))
+            f["lines"][lid]["dev"] += " नया"
+            self.assertEqual(khel.stale_voices(f, t), {lid})
+
+    def test_the_play_tester_plays_each_round_with_its_own_mechanism(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import khel_play
+        f = demo()
+        refill = next(b for b in f["beats"] if b.get("key") == "refill")
+        refill["as_by_round"] = {"1": "sling", "2": "drag", "3": "launcher"}
+        self.assertEqual(khel_play.answers(f, 1)["refill"][0], [("sling", "water", "ps2", True)])
+        self.assertEqual(khel_play.answers(f, 2)["refill"][0], [("drag", "water", "ps2")])
+        self.assertEqual(khel_play.answers(f, 3)["refill"][0], [("launcher", "water", "ps2", True)])
+        basket = next(b for b in f["beats"] if b.get("key") == "basket")
+        basket["as"] = "catch"
+        self.assertEqual(khel_play.answers(f, 1)["basket"][0], [("catch", ["nadp", "h"])])
+
     def test_the_child_decides_before_the_world_moves(self):
         f = demo()
         i = next(i for i, b in enumerate(f["beats"]) if b.get("key") == "pq")
@@ -269,7 +337,7 @@ class Page(unittest.TestCase):
         node = shutil.which("node")
         if not node:
             self.skipTest("node is not installed")
-        for name in ("khel_art.js", "khel_world.js", "khel_core.js"):
+        for name in ("khel_art.js", "khel_world.js", "khel_mech.js", "khel_core.js"):
             src = (ROOT / "bie" / "brain" / "khel" / name).read_text(encoding="utf-8")
             r = subprocess.run([node, "-e", "new Function(require('fs').readFileSync(0,'utf8'))"], input=src,
                                capture_output=True, text=True)

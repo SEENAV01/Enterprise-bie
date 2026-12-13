@@ -5857,6 +5857,48 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   in other words, a line that contradicts another, a question that asks what was just shown) a second reader finds.
   What to do with it was Navin's to choose (above).
 
+## 13 December 2026 (afternoon): mechanisms, interactive text and a faster game stage (PR `khel-mechanisms`)
+
+- **Navin on kh2 (14:46):** "can it be more animative and effects"; "Never mention book name when explaining something
+  agar yeh muh se nikalke screen par ek ek karke likhe jaaye explain karne wale word"; "Jahan pe koi cheej kisi ko
+  pahunchani hai wahan pe mechanism daalke like gulel jaisi cheej se molecule shi nishane par lagana ya gun ke andar shi
+  molecule bharke shoot karna"; "Ek game banane mein 66 mint lag gaye ... Bhule to nhi jo na hmara asli maksad kaam best
+  karna seekhana hai hmare bie system ko wo bhi kam time mein". (14:59) "card looks boring interactive text with
+  important words text in different colour will help to recall things more"; "with limited effects and mechanism we can
+  design games in different possible combinations so that student does not feel the same even playing and revising 500
+  games topic"; "i can afford a time of one book in 3 days maximum everything included". His card: "Sab ek saath".
+- **Where kh2's 66 minutes went:** the maker 34 (plan 23.8 with 49 turns, review 9.8 with 109 turns), playing 20 (phone
+  then tablet, one part after another, twice), voices 11.9 (two jobs sharing the machine; kh1 alone 3.6). The maker
+  wrote every line three times: of kh2's 56K line characters, 31K were Hinglish and Devanagari.
+- **Changed in BIE (IMPLEMENTED):**
+  - the player: a line's words fly out of its speaker's mouth one by one in time with the voice, key words in the
+    colour of what they name (a speaker's own colour, else a fixed palette; things' names now marked too), a tapped key
+    word lights its thing; `book_style: "speech"` says a book line in a bubble, `"card"` keeps the card; no card says
+    "NCERT"; a right answer lights the asker's face and sparks at the score, three in a row cheer;
+  - five mechanisms (`bie/brain/khel/khel_mech.js`), each the same question with the same answers: sling (load, pull
+    back, let go; the pull aims where it lands), launcher (load the chamber, aim, fire), catch (the things float past;
+    catch the right ones), balance (`need_n` counts on a scale, `extra` lines for too many), railway switch (a gate's
+    tracks from its `from`); hits flash and spark, misses fall and reload;
+  - the jod engine (`bie/brain/khel_jod.py`): each question's mechanism round by round (`as_by_round`), another one each
+    round, every one a shape allows before one repeats, the start set by the game's own id, deterministic; applied by
+    `tools/khel_build.py` to the built form; the sun and the electrons' pair are never shot;
+  - checks: no line, label or title names the book; a question is played only as its shape allows, a switch needs a
+    start, a balance its counts and their lines;
+  - voices: each voice file keeps the words it was made for (`.said`); a line the review rewrote is voiced again;
+  - the stage: the maker writes English only (`khel_check.py --en-only`), BIE's language step writes the Hinglish and
+    Devanagari in parallel calls (40 lines each, medium effort; the maker keeps Navin's Opus at xhigh), again for the
+    lines the review rewrote; both sizes and every round played at once (`khel_play.py --parallel`, moves 4x in the
+    tester only); the pictures nine to a sheet for the review.
+  - Tests: `tests/test_khel_jod.py` (choices, rounds, pools, round 1 of the demo played in a browser with its
+    mechanisms), the book rule, the mechanisms' checks, English-only checking, stale voices, the tester's per-round
+    plan, the language step's merge and rewrite.
+- **Measured:** the demo game's phone play-test, wrong first with pictures: 5 min 49 s one part after another (old
+  player and tester) → 77 s (every part at once). The jod engine on today's games: the demo 2 slings, 2 launchers, 2
+  catches, 2 switches; kh2 2 / 2 / 2 / 1; kh3 2 / 3 / 2 / 1. The book rule finds kh2's 3 lines ("The book calls ...",
+  "The book says ...") and kh3's 1. The whole stage's time and the maker's tokens are measured on the next job.
+- **Not yet:** a game made end to end on the new stage (the next job, 11.7.2 again); Navin's look at the card beside
+  the spoken book line.
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

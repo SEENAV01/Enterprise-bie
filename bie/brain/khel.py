@@ -32,6 +32,12 @@ HERE = Path(__file__).resolve().parent
 PLAYER = HERE / "khel"
 KIT = HERE / "molecule_kit.json"
 ASKS = ("drag", "choose", "multi", "predict", "arrow", "gate", "basket")
+# how a question is played (its "as"; Navin, 13 December 2026: gulel, bandook, and more): the same question, the same
+# answers, another mechanism in the player (bie/brain/khel/khel_mech.js)
+STYLES = {"drag": ("sling", "launcher"), "basket": ("catch", "balance"), "gate": ("switch",)}
+BOOK_STYLES = ("card", "speech")
+# no line, label or title names the book (Navin, 13 December 2026: "Never mention book name when explaining something")
+BOOK_NAME = re.compile(r"\bbook\b|\bncert\b|\btextbook|\bkitaab|\bkitab\b|किताब|पुस्तक", re.I)
 ACTS = {"wake": ("place",), "light": ("place",), "hop": ("to",), "bring": ("thing", "to"), "split": ("thing", "at"),
         "carry": ("carrier", "to"), "join": ("at",), "flow": ("n", "from", "via", "to"), "leak": ("at", "n", "from", "to"),
         "seal": ("at", "thing"), "cam": ()}
@@ -128,6 +134,8 @@ def _line_refs(form: dict) -> list:
             out.append((f"{where} decoy {k}", v))
         for k, v in (b.get("missing") or {}).items():
             out.append((f"{where} missing {k}", v))
+        for k, v in (b.get("extra") or {}).items():
+            out.append((f"{where} extra {k}", v))
         for o in b.get("options") or []:
             if o.get("x"):
                 out.append((f"{where} option {o.get('id')}", o["x"]))
@@ -309,8 +317,9 @@ def _simulate(form: dict, n: int, problems: list):
     return c
 
 
-def problems(form: dict, book_text: str | None = None) -> list:
-    """Everything wrong with a game form, each named exactly so the writer can fix it without guessing."""
+def problems(form: dict, book_text: str | None = None, *, voice_text: bool = True) -> list:
+    """Everything wrong with a game form, each named exactly so the writer can fix it without guessing. With
+    ``voice_text=False`` a line's Hinglish and Devanagari may still be empty (BIE's language step writes them)."""
     P = []
     if form.get("schema") != SCHEMA:
         P.append(f"schema must be {SCHEMA!r}")
@@ -331,7 +340,7 @@ def problems(form: dict, book_text: str | None = None) -> list:
             P.append(f"line {lid}: speaker {who!r} is not in cast")
         elif who not in faces:
             P.append(f"line {lid}: speaker {who!r} has no face on the picture (world.faces, a carrier's face, thing_faces or the pair)")
-        for k in ("en", "hi", "dev"):
+        for k in ("en", "hi", "dev") if voice_text else ("en",):
             if not str(L.get(k) or "").strip():
                 P.append(f"line {lid}: {k} is empty")
         if L.get("dev") and not re.search(r"[ऀ-ॿ]", L["dev"]):
@@ -345,6 +354,15 @@ def problems(form: dict, book_text: str | None = None) -> list:
                 P.append(f"line {lid}: book line is not the book's words: {L['en'][:90]!r}")
         elif len(L.get("en") or "") > 190:
             P.append(f"line {lid}: {len(L['en'])} characters is too long for a bubble (190 at most; a book line goes on a card)")
+        if not L.get("book") and BOOK_NAME.search(text):
+            P.append(f"line {lid}: names the book ({BOOK_NAME.search(text).group(0)!r}); the character says it in its own words, "
+                     "never \"the book says\" (Navin, 13 December 2026)")
+    card = form.get("title_card") or {}
+    for k in ("kicker", "text", "note"):
+        if BOOK_NAME.search(str(card.get(k) or "")):
+            P.append(f"title_card.{k}: names the book ({BOOK_NAME.search(str(card[k])).group(0)!r}); no label names it")
+    if form.get("book_style") not in (None, *BOOK_STYLES):
+        P.append(f"book_style {form.get('book_style')!r}: one of {', '.join(BOOK_STYLES)}")
     for where, lid in _line_refs(form):
         if lid not in lines:
             P.append(f"{where}: line {lid!r} does not exist")
@@ -397,6 +415,20 @@ def problems(form: dict, book_text: str | None = None) -> list:
         if kind not in ASKS:
             P.append(f"{where}: unknown question kind {kind!r} (kinds: {', '.join(ASKS)})")
             continue
+        style = b.get("as")
+        styles = ({style} | set((b.get("as_by_round") or {}).values())) - {None, kind}
+        for st in sorted(styles):
+            if st not in STYLES.get(kind, ()):
+                P.append(f"{where} ({b.get('key')}): a {kind} cannot be played as {st!r} (it can be: "
+                         f"{', '.join(STYLES.get(kind, ())) or 'only itself'})")
+        if styles & {"sling", "launcher"}:
+            for it, _ in b.get("right") or []:
+                if it != "sun" and it not in things:
+                    P.append(f"{where} ({b.get('key')}): a sling or launcher shoots things; {it!r} is not in things")
+        if "switch" in styles and b.get("from") is None:
+            P.append(f"{where} ({b.get('key')}): a switch needs from (where its track starts: a place, region or [x, y])")
+        if "switch" in styles and b.get("token") and b["token"] not in things:
+            P.append(f"{where} ({b.get('key')}): switch token {b['token']!r} is not in things")
         for k in ("key", "label", "q"):
             if not b.get(k):
                 P.append(f"{where}: a question needs {k!r}")
@@ -410,7 +442,7 @@ def problems(form: dict, book_text: str | None = None) -> list:
             if hint == b.get("q") or (said(hint) and said(hint) == said(b.get("q"))):
                 P.append(f"{where} ({b.get('key')}): the hint {hint!r} is the question said again; a hint helps a step further")
             wrong_lines = [o.get("x") for o in b.get("options") or [] if not o.get("ok")]
-            for k in ("wrong", "decoys", "missing"):
+            for k in ("wrong", "decoys", "missing", "extra"):
                 wrong_lines += list((b.get(k) or {}).values())
             if any(w == hint or (said(w) and said(w) == said(hint)) for w in wrong_lines if w):
                 P.append(f"{where} ({b.get('key')}): the hint {hint!r} is also a wrong answer's line; a wrong answer says why it is wrong, the hint helps a step further")
@@ -476,7 +508,14 @@ def problems(form: dict, book_text: str | None = None) -> list:
         elif kind == "basket":
             if b.get("at") not in places:
                 P.append(f"{where} ({b.get('key')}): basket.at {b.get('at')!r} is not a place")
-            need, tray = b.get("need") or [], b.get("tray") or []
+            need_n = b.get("need_n") or {}
+            if "balance" in styles or need_n:
+                if not need_n or not all(isinstance(v, int) and v >= 1 for v in need_n.values()):
+                    P.append(f"{where} ({b.get('key')}): a balance needs need_n: {{thing: how many (1 or more)}}")
+                for it in need_n:
+                    if it not in (b.get("extra") or {}):
+                        P.append(f"{where} ({b.get('key')}): extra {it!r} needs its own line (said when too many are put on)")
+            need, tray = b.get("need") or list(need_n), b.get("tray") or []
             if not need or not set(need) <= set(tray):
                 P.append(f"{where} ({b.get('key')}): need must be things from the tray")
             for it in tray:
@@ -583,6 +622,9 @@ def _terms(form: dict) -> list:
             if name:
                 out.append([name, k])
                 out.append([name.lower(), k])
+    for k, t in (form.get("things") or {}).items():
+        if t.get("label") and len(t["label"]) > 1:
+            out.append([t["label"], None])
     out += [[t, None] for t in form.get("terms_extra") or []]
     seen, uniq = set(), []
     for t in out:
@@ -592,14 +634,32 @@ def _terms(form: dict) -> list:
     return uniq
 
 
+def voice_key(form: dict, lid: str) -> str:
+    """What a line's voice file says, in whose voice: a file made for other words is made again."""
+    L = form["lines"][lid]
+    return f"{(form['cast'].get(L['who']) or {}).get('voice') or 'deep'}|{L.get('dev') or ''}"
+
+
+def stale_voices(form: dict, out_dir: Path) -> set:
+    """The lines whose voice file is missing, or was made for other words (a line the review rewrote kept its old
+    voice before: job kh2, 13 December 2026, rebuilt in 0.4 minutes)."""
+    out = set()
+    for lid in form["lines"]:
+        f, said = out_dir / f"{lid}.mp3", out_dir / f"{lid}.said"
+        if not f.exists() or not said.exists() or said.read_text(encoding="utf-8") != voice_key(form, lid):
+            out.add(lid)
+    return out
+
+
 def voices(form: dict, out_dir: Path, *, fetch: bool = False, only: set | None = None) -> dict:
-    """Every line in its speaker's own voice (Kokoro through BIE's character voices): {line id: (file, seconds)}."""
+    """Every line in its speaker's own voice (Kokoro through BIE's character voices): {line id: (file, seconds)}. Each
+    file has a ``.said`` beside it naming the words and the voice it was made for."""
     from . import studio_voice as sv
     sv.CHARACTER_VOICES.update({k: v for k, v in VOICES.items() if k not in sv.CHARACTER_VOICES})
     out_dir.mkdir(parents=True, exist_ok=True)
     got = {}
     for lid, L in form["lines"].items():
-        if only and lid not in only:
+        if only is not None and lid not in only:
             continue
         voice = (form["cast"].get(L["who"]) or {}).get("voice") or "deep"
         if voice not in sv.CHARACTER_VOICES:
@@ -608,6 +668,7 @@ def voices(form: dict, out_dir: Path, *, fetch: bool = False, only: set | None =
         data = base64.b64decode(said["uri"].split(",", 1)[1])
         f = out_dir / f"{lid}.mp3"
         f.write_bytes(data)
+        (out_dir / f"{lid}.said").write_text(voice_key(form, lid), encoding="utf-8")
         got[lid] = (f, said["dur"])
     return got
 
@@ -674,5 +735,6 @@ def _page(form: dict) -> str:
             .replace("/*__CSS__*/", (PLAYER / "khel.css").read_text(encoding="utf-8"))
             .replace("/*__ART__*/", (PLAYER / "khel_art.js").read_text(encoding="utf-8"))
             .replace("/*__WORLD__*/", (PLAYER / "khel_world.js").read_text(encoding="utf-8"))
+            .replace("/*__MECH__*/", (PLAYER / "khel_mech.js").read_text(encoding="utf-8"))
             .replace("/*__CORE__*/", (PLAYER / "khel_core.js").read_text(encoding="utf-8"))
             .replace("/*__FORM__*/null", json.dumps(form, ensure_ascii=False).replace("<", "\\u003c")))

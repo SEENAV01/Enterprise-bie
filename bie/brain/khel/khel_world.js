@@ -294,6 +294,13 @@ window.KhelWorld = function (root, api, D, ART) {
       const col = kind === 'bad' ? '#e03131' : kind === 'demo' ? '#f08c00' : '#2f9e44';
       const d = points.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
       const g = el('g', {}, L.kPath);
+      if (kind === 'rail') {   // a railway track: sleepers under two rails (the switch mechanism)
+        el('path', {d, fill: 'none', stroke: '#6b4423', 'stroke-width': 30, 'stroke-dasharray': '8 14', opacity: .9}, g);
+        el('path', {d, fill: 'none', stroke: '#adb5bd', 'stroke-width': 20, opacity: .95}, g);
+        el('path', {d, fill: 'none', stroke: '#495057', 'stroke-width': 12}, g);
+        el('path', {d, fill: 'none', stroke: '#ced4da', 'stroke-width': 4}, g);
+        return () => g.remove();
+      }
       el('path', {d, fill: 'none', stroke: '#fffdf2', 'stroke-width': 20, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .85}, g);
       const line = el('path', {d, fill: 'none', stroke: col, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': kind === 'bad' ? '18 12' : ''}, g);
       const [a, b] = points.slice(-2), ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;

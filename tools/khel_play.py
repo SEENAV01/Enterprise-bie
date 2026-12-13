@@ -8,6 +8,11 @@ basket's ``need``, the challenge's ``items`` order and ``a``). ``--wrong`` first
 wrong thing, place, option or pad the form gives a reason for), to walk the help ladder. ``--shots`` saves a picture of
 every question as it is first asked, of each wrong try, and of each round's end, for the review step.
 
+A question played as a mechanism (its ``as``: a sling, a launcher, a catch, a balance, a switch) is played with that
+mechanism's own gestures: the sling pulled back so it lands on the right place, the launcher aimed and fired, the right
+floating things tapped, the right number of each put on the scale, the switch's track tapped. ``--parallel`` plays the
+rounds and the challenge at once, each in its own browser, and writes one report.
+
 ``report.json`` holds, per round, the ladder each question was answered on (``Khel.run.res``), the questions that got
 stuck, the challenge's misses, the page's console errors, and the seconds each round took. A game passes when every
 round ends, nothing is stuck and the console is clean (exit code 0).
@@ -18,6 +23,8 @@ import argparse
 import functools
 import http.server
 import json
+import shutil
+import subprocess
 import sys
 import threading
 import time
@@ -26,10 +33,13 @@ from pathlib import Path
 STUCK_TRIES = 6
 
 
-def answers(form: dict) -> dict:
-    """{question key: (right action, [wrong actions])} from the form's beats."""
+def answers(form: dict, rnd=None) -> dict:
+    """{question key: (right action, [wrong actions])} from the form's beats, for round ``rnd`` (a question can be played
+    with another mechanism in each round: its ``as_by_round``)."""
     out = {}
     for b in form.get("beats") or []:
+        style = (b.get("as_by_round") or {}).get(str(rnd)) or b.get("as")
+        b = dict(b, **{"as": style}) if style else {k: v for k, v in b.items() if k != "as"}
         kind, key = b.get("ask"), b.get("key")
         if not kind or not key:
             continue
@@ -51,6 +61,10 @@ def answers(form: dict) -> dict:
                 if other:
                     wrong.append([("drag", right[0][1], other[0])])
             act = right
+            if b.get("as") in ("sling", "launcher"):          # the same answers, shot instead of dragged
+                tray = bool(b.get("tray"))
+                act = [(b["as"], it, tg, tray) for _, it, tg in act]
+                wrong = [[(b["as"], it, tg, tray) for _, it, tg in w] for w in wrong]
         elif kind in ("choose", "predict"):
             opts = b.get("options") or []
             act = [("opt", next((o.get("id") for o in opts if o.get("ok")), None))]
@@ -68,6 +82,14 @@ def answers(form: dict) -> dict:
         elif kind == "gate":
             act = [("gate", b.get("right"))]
             wrong = [[("gate", p)] for p in (b.get("wrong") or {})][:1]
+        elif kind == "basket" and b.get("as") == "catch":
+            act = [("catch", list(b.get("need") or []))]
+            decoy = next(iter(b.get("decoys") or {}), None)
+            wrong = [[("catch", [decoy], True)]] if decoy else []
+        elif kind == "basket" and b.get("as") == "balance":
+            act = [("balance", dict(b.get("need_n") or {}))]
+            decoy = next(iter(b.get("decoys") or {}), None)
+            wrong = [[("balance", {decoy: 1}, True)]] if decoy else [[("balance", {})]]
         elif kind == "basket":
             act = [("basket", list(b.get("need") or []), b.get("at"))]
             decoy = next(iter(b.get("decoys") or {}), None)
@@ -218,8 +240,41 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                             drag(s, t)
                             ready(25)
                 pg.click(".basket .mk")
+            elif k in ("sling", "launcher"):
+                if a[3]:                                     # load from the tray: a tap on the thing
+                    pg.click(f'.tray .tile[data-item="{a[1]}"]')
+                    time.sleep(.3)
+                m, t = pg.evaluate("Khel.run.mech"), target(a[2])
+                if not m or not t:
+                    report["missing"].append(f"round {R}: the {k} or {a[2]!r} not on the screen")
+                    return False
+                if k == "sling":
+                    L = (m["launch"]["x"] + fr[0], m["launch"]["y"] + fr[1])
+                    drag(L, (L[0] - (t[0] - L[0]) / m["K"], L[1] - (t[1] - L[1]) / m["K"]))
+                else:
+                    pg.mouse.click(*t)
+                ready(20)
+            elif k == "catch":
+                for it in a[1]:
+                    el = pg.query_selector(f'#fx .float[data-item="{it}"]')
+                    if not el:
+                        report["missing"].append(f"round {R}: floating {it!r} not on the screen")
+                        return False
+                    el.click(force=True)
+                    ready(20)
+                if len(a) < 3:                               # a wrong tap is the whole try
+                    pg.click(".basket .mk")
+            elif k == "balance":
+                for it, n in a[1].items():
+                    for _ in range(n):
+                        pg.click(f'.scale .row1[data-k="{it}"] .pl')
+                        time.sleep(.08)
+                if len(a) < 3:
+                    pg.click(".scale .mk")
         return True
 
+    if R != "ch":
+        plan = answers(form, R)
     t0 = time.time()
     pg.click(f'[data-r="{R}"]')
     tag = f"r{R}" if R != "ch" else "c"
@@ -306,6 +361,44 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
     report["seconds"][str(R)] = round(time.time() - t0, 1)
 
 
+def play_parallel(page: Path, form_path: Path, out: Path, *, size=(844, 390), wrong=False, shots=False) -> dict:
+    """Every round and the challenge played at once, each in its own browser (job kh2 spent 20 of its 66 minutes playing
+    one part after another), and one report written as ``play`` writes it."""
+    form = json.loads(form_path.read_text(encoding="utf-8"))
+    parts = [str(r["n"]) for r in form.get("rounds") or []] + (["ch"] if form.get("challenge") else [])
+    out.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    procs = {p: subprocess.Popen([sys.executable, "-B", str(Path(__file__).resolve()), str(page), "--form", str(form_path),
+                                  "--out", str(out / f".part-{p}"), "--size", f"{size[0]}x{size[1]}", "--rounds", p,
+                                  *(["--wrong"] if wrong else []), *(["--shots"] if shots else [])],
+                                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True) for p in parts}
+    report = {"size": list(size), "wrong_first": wrong, "rounds": {}, "stuck": [], "missing": [], "errors": [], "shots": [],
+              "seconds": {}, "parallel": True}
+    for p, proc in procs.items():
+        _, err = proc.communicate()
+        part = out / f".part-{p}"
+        rep = part / "report.json"
+        if not rep.exists():
+            report["stuck"].append(f"part {p}: no report ({(err or '').strip().splitlines()[-1:] or ['?']})")
+            continue
+        got = json.loads(rep.read_text(encoding="utf-8"))
+        report["rounds"].update(got.get("rounds") or {})
+        report["seconds"].update(got.get("seconds") or {})
+        for k in ("stuck", "missing", "errors"):
+            report[k] += got.get(k) or []
+        for name in got.get("shots") or []:
+            if (part / name).exists() and not (out / name).exists():
+                shutil.move(str(part / name), str(out / name))
+                report["shots"].append(name)
+        shutil.rmtree(part, ignore_errors=True)
+    report["seconds"]["all"] = round(time.time() - t0, 1)
+    report["shots"].sort()
+    report["ok"] = not report["stuck"] and not report["errors"] and not report["missing"] and len(report["rounds"]) == len(parts) \
+        and all(v.get("ended") for v in report["rounds"].values())
+    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    return report
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("page", type=Path)
@@ -314,11 +407,16 @@ def main(argv=None) -> int:
     ap.add_argument("--size", default="844x390")
     ap.add_argument("--wrong", action="store_true")
     ap.add_argument("--shots", action="store_true")
-    ap.add_argument("--rounds", help="comma-separated round numbers (default: all, and the challenge)")
+    ap.add_argument("--rounds", help="comma-separated round numbers, or ch for the challenge (default: all, and the challenge)")
+    ap.add_argument("--parallel", action="store_true", help="play the rounds and the challenge at once")
     args = ap.parse_args(argv)
     form = json.loads(args.form.read_text(encoding="utf-8"))
     w, h = (int(v) for v in args.size.lower().split("x"))
-    rounds = [int(x) for x in args.rounds.split(",")] if args.rounds else None
+    if args.parallel and not args.rounds:
+        rep = play_parallel(args.page.resolve(), args.form.resolve(), args.out, size=(w, h), wrong=args.wrong, shots=args.shots)
+        print(json.dumps({k: rep[k] for k in ("ok", "stuck", "missing", "errors", "seconds")}, ensure_ascii=False))
+        return 0 if rep["ok"] else 1
+    rounds = [x if x == "ch" else int(x) for x in args.rounds.split(",")] if args.rounds else None
     rep = play(args.page.resolve(), form, args.out, size=(w, h), wrong=args.wrong, shots=args.shots, rounds=rounds)
     print(json.dumps({k: rep[k] for k in ("ok", "stuck", "missing", "errors", "seconds")}, ensure_ascii=False))
     return 0 if rep["ok"] else 1
