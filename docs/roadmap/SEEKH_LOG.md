@@ -5770,3 +5770,39 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   `OpenGround`.
 - **Measured:** kf1's records give its RuBisCO picture the point `rubisco` [70, 49]; two pools on a plain field keep
   8 and 6+ slots inside their own discs.
+## 13 December 2026 (10:01): Navin's blind A/B of 11.6, BIE's game beside Claude's demo (PR `khel-ab-seekh`)
+
+- **Verdict:** Khel A (Claude's demo v2) and Khel B (BIE's job kh1), both on today's player: "in terms of look and feel
+  and experience both are same and awesome, the flow of knowledge retrieval for revision is slightly different in both
+  games like the questions asked and the revision script for every successful step some is good in b some is good in
+  A"; he named them right and asked for Claude's unbiased inspection.
+- **Claude's count against NCERT 11.6:** B better for revision: 5 why questions to 3, a reason on every wrong option
+  (the demo's three why questions answered every wrong option "Not quite. One more try."), the gradient's three causes
+  asked as one question, 11.6.2's cyclic flow and stroma lamellae in round 3, the H-carrier reason, both water
+  equations, Fd in the order, a hint ladder. A better: short lively success lines (A's longest 60 characters, B's
+  57-95), two retrieval questions (what water's splitting gives; ATP at CF₁ not CF₀), the book's names on chips (B
+  showed "FNR" and "Cyt b6f"), an honest what-if ("ATP will go down"; B said "No ATP" for tiny holes), lighter (94
+  lines to 132).
+- **Changed in BIE (IMPLEMENTED):** `khel.problems`: wrong options of a choose or multi question may not share one
+  reason line (A's three why questions fail it, B passes); the demo fixture's why questions given their own reasons;
+  the maker's skill rules 11-14 (every exam point asked, a reason on every wrong answer, one-breath success lines, the
+  true degree in a what-if). Navin (10:21) did not agree to two of Claude's five: a cap on the game's length and the
+  book's names forced on the chips; they are left out. His order: an independent AI review of A and B first, then the
+  fixes, then another AI's review.
+- **The independent review (13 December):** a separate AI reviewer, blind, with the book's text: "Game B is the better
+  revision tool, and it is not close." Its findings beyond Claude's: both games say PS I lifts "the same electrons"
+  again (the book: "The electrons needed to replace those removed from photosystem I are provided by photosystem
+  II"); B's target reads as a ratio; B's "No ATP" overstated; neither asks the Z scheme's order or what
+  photophosphorylation means; B should take A's products question, ADP to CF₁, the 700 nm blank and the NAD⁺ decoy.
+  Two of its claims were wrong and are left out (the book cards do play after round 1; the challenge does shuffle).
+- **Navin on the fixes (a to e):** "option 1" (all), with one doubt on (e), the one-breath success line: "gyan ka
+  hona, reasoning ka hona to achhi baat hai na". He is right: the line keeps the fact and its reason (B's way), lively,
+  with no length squeeze.
+- **Changed in BIE (IMPLEMENTED):** `khel.problems` refuses a hint that is the question, or a wrong answer's line,
+  said again (the demo had 7 such questions, BIE's kh1 none; the demo fixture given 10 lines of its own so it passes);
+  the maker's skill: rule 13 rewritten (the fact and its reason), rule 15 (the science the book's way: PS I's
+  electrons replaced from PS II, CF₁'s conformational change, no ratio), rule 16 (the book card after the answer),
+  and rule 11's list for a heading like 11.6 (products, CF₁ against CF₀, 680 and 700 nm, the NAD⁺ decoy, the
+  gradient's three causes, the Z scheme, photophosphorylation, cyclic flow). Tests: wrong options sharing one
+  reason, a hint said again (fails on the old code).
+- **Not yet:** measured on BIE's next games (kh2 of 11.7.2, kh3 of 11.6 again), then another AI's review.

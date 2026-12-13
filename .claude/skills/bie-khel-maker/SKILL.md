@@ -60,23 +60,37 @@ Claude's demo of 11.6 and its files are held back from you: make the game from t
 10. **Short lines.** A bubble is read in a breath: at most 190 characters, one idea. English on the screen, Hinglish
     (`hi`) for the captions, Devanagari (`dev`) for the voice; the three say the same thing.
 
-## Steps
+## What Navin's blind A/B of 11.6 taught (13 December 2026)
 
-1. Read the script, the book and the film's lines. Write `notes.md`: the process in order (who does what, where, to
-   what), the book's sentences you will use (each with its paragraph), the wrong ideas a learner is likely to have
-   (each becomes a wrong option or a wrong thing with its answer), the causal turns for "why", the what-if for round 2.
-2. Choose the film picture the process plays on (`film/maps.json`: the world whose picture holds the most of the
-   process; the film's own names are its places). Look at the picture itself (`film/pictures/`): a film the brain made
-   names few points, so give each place you need its own `at` where the thing is drawn, and put stations of a process
-   that the picture does not draw (a pool of molecules, a step of a cycle) on open ground, where their things and
-   beads can be seen. Write `world-plan.json` (see `references/form.md`).
-3. Write `khel.json` with `"units": "percent"` (your points are percents of the picture, as in the maps).
-4. Run the check until it prints `0 problem(s)`:
-   `{python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film`
-   Fix what it names; never weaken a line to pass (a book line that fails is copied again from `book.md`, word for
-   word).
-5. (Later step) BIE builds and plays the game and gives you `play/` (a picture of every question as first asked, of
-   each wrong try and of each round's end) and `play/report.json`. Look at every picture as a learner: is the right
-   thing in view, is a name or a face hidden under a bubble, does the question make sense before the answer, does a
-   wrong answer's line teach. Fix `khel.json` and `world-plan.json`, run the check again, and write `review.md`: each
-   fault you saw, the picture it was in, and what you changed.
+Navin played BIE's game of 11.6 beside Claude's demo, blind: "in terms of look and feel and experience both are same
+and awesome, the flow of knowledge retrieval for revision is slightly different ... some is good in b some is good in
+A". BIE's game was better for revision; the demo was better in some ways. Keep both (Navin did not want a cap on the
+game's length or the book's names forced on the chips: 10:21):
+
+11. **Every exam point is asked, not only shown.** Each step's product gets a question ("water is split: what else
+    comes out?") and each "where" fact gets one ("where is ATP made: CF₁ or CF₀?"); a book card alone is not retrieval.
+    Ask the classic exam groupings as one question (the three causes of the proton gradient), and cover the heading's
+    sub-headings (a round-3 or challenge question for a side topic such as cyclic flow).
+12. **A reason on every wrong answer.** Each wrong option, thing, place and pad says why it is wrong, in its own
+    words; never one shared "try again" (BIE's check refuses wrong options that share one line). Hints climb: a hint
+    is not the wrong answer's line said again (BIE's check refuses a hint that is the question, or a wrong answer's
+    line, said again).
+13. **A success line keeps the fact and its reason.** After a right step the character says what just happened and
+    why, in its own lively voice: "Its H⁺ came from the stroma, so the stroma has fewer H⁺ now." Never only a cheer
+    ("Well done!", "Second jump!"); no length squeeze beyond rule 10's bubble. Navin, 13 December 2026: "gyan ka
+    hona, reasoning ka hona to achhi baat hai".
+14. **A what-if answer says the true degree.** "ATP will go down" for a small leak, not "no ATP"; say "none" only
+    where the science says none.
+15. **The science is told the book's way.** Where the book gives a model, use it, even when a simpler story is
+    tempting: in 11.6 the electrons PS I sends on are replaced by electrons from PS II (the book: "The electrons needed
+    to replace those removed from photosystem I are provided by photosystem II"), so no line says PS I lifts "the same
+    electrons" again; the gradient's breakdown causes "a conformational change in the CF₁ particle"; and the game's
+    target is never said or shown as the cell's ratio (rule 8).
+16. **The book card comes after the answer.** Ask first; the book's sentence for a step is shown once the learner has
+    answered, as its proof. A book card said just before the question it answers gives the answer away.
+
+For a heading like 11.6 or 11.7, rule 11 means at least these are asked: each step's products (water split: O₂, H⁺ and
+electrons), where each thing happens (ATP at CF₁, not CF₀; which side H⁺ collect on), the numbers the exam asks (680 and
+700 nm), the look-alikes learners mix up (NAD⁺ beside NADP⁺ as a decoy), the classic groupings (the three causes of the
+proton gradient, as one question), the heading's named schemes and definitions (the Z scheme's order, what
+photophosphorylation means) and its side topics (cyclic and non-cyclic flow).

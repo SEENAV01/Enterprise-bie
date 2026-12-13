@@ -93,6 +93,25 @@ class Problems(unittest.TestCase):
         del beat["options"][1]["x"]
         self.assertTrue(any("needs its own reason (x)" in p for p in khel.problems(f)))
 
+    def test_wrong_options_never_share_one_reason(self):
+        # Navin's blind A/B (13 December 2026): one "Not quite. One more try." for every wrong option teaches nothing
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("key") == "why1")
+        wrong = [o for o in beat["options"] if not o.get("ok")]
+        wrong[1]["x"] = wrong[0]["x"]
+        self.assertTrue(any("wrong options share one reason" in p for p in khel.problems(f)))
+
+    def test_a_hint_is_not_a_wrong_answer_or_the_question_said_again(self):
+        # the same A/B: help climbs; a hint that repeats the wrong answer's line, or the question, helps no further
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("key") == "arrow")
+        beat["wrong"]["*"] = beat["hint"]
+        self.assertTrue(any("(arrow): the hint" in p and "also a wrong answer's line" in p for p in khel.problems(f)))
+        f = demo()
+        beat = next(b for b in f["beats"] if b.get("key") == "side")
+        f["lines"][beat["hint"]]["en"] = f["lines"][beat["q"]]["en"].upper()   # the same words, another line
+        self.assertTrue(any("(side): the hint" in p and "the question said again" in p for p in khel.problems(f)))
+
     def test_the_child_decides_before_the_world_moves(self):
         f = demo()
         i = next(i for i, b in enumerate(f["beats"]) if b.get("key") == "pq")
