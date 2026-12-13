@@ -1,7 +1,7 @@
 /* BIE khel: the section's revision game, played from a game form (bie.khel/1).
    Every protein or thing with a part in the process is a character with a face; its line leaves its mouth in a soap
-   bubble that pops into the text, with no box around it, the key words in their own colours and tied to their things
-   by threads while they are said (tap one: its thing lights up). A book line is said the same way (a card only when the
+   bubble that pops into the text, with no box around it, the key words in their own colours, each lighting its thing
+   in the same colour as it is said (tap one: its thing lights up). A book line is said the same way (a card only when the
    form's book_style is "card"); no line or label names the book (Navin, 13 December 2026). The child decides before the world moves. Help is a ladder: a hint, then a shown example,
    then the same question again changed. Round 1 with names and book lines, round 2 from memory (plus the form's "what
    if"), round 3 in a mirrored world; a final challenge with no help, whose mistakes come first next time. Own answers
@@ -258,7 +258,7 @@ window.Khel = (() => {
       while ((m = TERM_RE.exec(text))) {
         const t = TERMS.find(x => x[0] === m[1]); if (!t || !t[1] || seen.has(t[1])) continue; seen.add(t[1]);
         const at = m.index / n * dur * 1000, place = t[1];
-        setTimeout(() => { if (this.alive) { this.v.highlight(place, 1500); this.thread(place); } }, at + (FAST ? 0 : 380));
+        setTimeout(() => { if (this.alive) this.link(place); }, at + (FAST ? 0 : 380));
       }
     }
     bubble(id, o = {}) {
@@ -281,7 +281,7 @@ window.Khel = (() => {
        nhi lag rha pura text hi shi hai"; "the sentence appears to come from mouth of the object with sound bubble type
        effect". So a line is said with no box: the whole sentence leaves the speaker's mouth in a soap bubble that pops
        where the text stands, sound rings come from the mouth while it speaks, and in the rounds with names each key
-       word, as it is said, is tied to its thing on the picture by a thread of its own colour. */
+       word, as it is said, lights its thing on the picture in its own colour (link, below). */
     emerge(b, who) {
       if (FAST) return;
       const a = this.v.anchorOf(who), fr = frame.getBoundingClientRect(), br = b.getBoundingClientRect();
@@ -309,31 +309,26 @@ window.Khel = (() => {
       go();
       return () => { on = false; w.remove(); };
     }
-    thread(place, ms = 2200) {   // a key word tied to its thing while it is said
+    /* a key word and its thing, linked as the word is said, with nothing drawn across the picture (Navin, 13 December
+       2026, on the dashed thread: "yeh wala effect shi ni lga ... kheechdi bhi na pakaye, dekhne mein achha bhi lage,
+       simple bhi ho aur kuchh dhake bhi na"): the word gives a little jump and, in the same colour at the same moment,
+       the thing's name chip lights up ("chip"), or the thing glows ("glow"), or a small spark hops from the word to the
+       thing ("hop") or to its name chip, which then lights ("chiphop"); the form's link_style chooses, the chip by
+       default (Navin, 22:20: "Ek br sabhi try karke dekhein"). */
+    link(place) {
       const term = fx.querySelector(`.bubble:not(.gone) b.term[data-t="${CSS.escape(place)}"]`); if (!term || FAST) return;
-      let s = fx.querySelector('svg.threads');
-      if (!s) { s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'threads'); fx.appendChild(s); }
-      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); s.appendChild(g);
-      const col = getComputedStyle(term).color, P = (F.world.places || {})[place], R = (F.world.regions || {})[place];
-      const at = P ? [P.x, P.y] : R ? R.at : null; if (!at) { g.remove(); return; }
-      const t0 = performance.now();
-      const draw = now => {
-        const k = (now - t0) / ms; if (k >= 1 || !term.isConnected) { g.remove(); return; }
-        const fr = frame.getBoundingClientRect(), r = term.getBoundingClientRect(), q = this.v.px(at[0], at[1]);
-        s.setAttribute('viewBox', `0 0 ${fr.width} ${fr.height}`);
-        // from the word's top to a thing above it, from its bottom to one below, bending away from the text
-        const up = q.y < r.top - fr.top, x1 = r.left - fr.left + r.width / 2, y1 = up ? r.top - fr.top - 2 : r.bottom - fr.top + 2;
-        const op = Math.min(1, Math.min(k, 1 - k) * 6);
-        const rr = P ? Math.max(24, P.r * this.v.scale() * .6) : 40;
-        const cy = up ? Math.min(y1, q.y) - 30 : Math.max(y1, q.y) + 36;
-        const d = `M${x1} ${y1} Q${(x1 + q.x) / 2} ${cy} ${q.x} ${q.y}`, rk = rr * (1 + .08 * Math.sin(now / 120));
-        g.innerHTML = `<g opacity="${op}"><path d="${d}" stroke="#fff" stroke-width="8" fill="none" opacity=".75" stroke-linecap="round"/>` +
-          `<path d="${d}" stroke="${col}" stroke-width="4.5" fill="none" stroke-dasharray="9 7" stroke-dashoffset="${-now / 30}" stroke-linecap="round"/>` +
-          `<circle cx="${q.x}" cy="${q.y}" r="${rk}" fill="${col}" fill-opacity=".14" stroke="#fff" stroke-width="9" stroke-opacity=".7"/>` +
-          `<circle cx="${q.x}" cy="${q.y}" r="${rk}" fill="none" stroke="${col}" stroke-width="5"/></g>`;
-        requestAnimationFrame(draw);
-      };
-      requestAnimationFrame(draw);
+      const col = getComputedStyle(term).color, how = F.link_style || 'chip';
+      term.classList.remove('lit'); void term.offsetWidth; term.classList.add('lit');
+      if (how === 'hop' || how === 'chiphop') {
+        const fr = frame.getBoundingClientRect(), r = term.getBoundingClientRect(), P = (F.world.places || {})[place], R = (F.world.regions || {})[place];
+        const at = P ? [P.x, P.y] : R ? R.at : null; if (!at) return;
+        const chip = how === 'chiphop' ? this.v.chipAt(place) : null;
+        const a = {x: r.left - fr.left + r.width / 2, y: r.top - fr.top}, z = chip || this.v.px(at[0], at[1]);
+        const d = document.createElement('i'); d.className = 'hopdot'; d.style.background = col; d.style.boxShadow = `0 0 10px ${col}, 0 0 4px #fff`; fx.appendChild(d);
+        const h = Math.min(90, Math.hypot(z.x - a.x, z.y - a.y) * .35);
+        tween(420, t => { d.style.transform = `translate(${a.x + (z.x - a.x) * t}px, ${a.y + (z.y - a.y) * t - h * 4 * t * (1 - t)}px)`; }, ease.inOut)
+          .then(() => { d.remove(); if (!chip || !this.v.lightChip(place, col, 1300)) this.v.highlight(place, 1100, col); });
+      } else if (how === 'glow' || !this.v.lightChip(place, col, 1600)) this.v.highlight(place, 1600, col);
     }
     refreshCaptions() { if (this.bubbleId) this.bubble(this.bubbleId); if (this.bookId) this.bookCard(this.bookId); if (this.panelSpec) this.panelText(); }
     // what a bubble must not cover: pads, the place the answer goes, the thing being moved, the hint button, a basket

@@ -339,7 +339,8 @@ class Page(unittest.TestCase):
         core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
         css = (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8")
         self.assertIn("emerge(b, who)", core)                     # the soap bubble from the mouth
-        self.assertIn("thread(place", core)                        # a key word tied to its thing
+        self.assertIn("link(place)", core)                         # a key word lights its thing, nothing drawn across
+        self.assertNotIn("thread(place", core)
         self.assertNotIn("flyWords", core)                         # no word by word
         self.assertIn("F.book_style !== 'card'", core)              # a book line is said, not carded, unless asked
         self.assertIn("#fx .bubble.air{background:transparent", css)

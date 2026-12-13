@@ -5944,6 +5944,14 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   replay: a faded line's key word lay over an option). Test: the player's line has no box and comes out of the mouth.
 - **Measured:** kh4 on the new player: phone and tablet, each question wrong first, clean (62.7 s and 71.2 s); in the
   artifact viewer 159 of 159 voices, 0 console errors.
+- **Navin on the thread (22:04):** "Yaar yeh dashed line ho ya seedhi rekha yeh wala effect shi ni lga mujhe, can you try
+  something else jo kheechdi bhi na pakaye, dekhne mein achha bhi lage, simple bhi ho aur kuchh dhake bhi na". Taught: a
+  line drawn across the picture is clutter however thin; the link is made by colour and timing, not by drawing.
+- **Changed (IMPLEMENTED):** the thread is gone; as a key word is said it gives a little jump and, in its colour at the
+  same moment, its thing is shown one of four ways (`link_style`): its name chip lights and bounces ("chip", the
+  default), its thing glows ("glow"), a small spark hops from the word to the thing ("hop"), or to the name chip, which
+  then lights ("chiphop"). On "Ek br sabhi try karke dekhein" all four were sent; each plays round 1 clean, and the chip
+  and chip-hop pages load 159 of 159 voices in the viewer with 0 console errors.
 
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
