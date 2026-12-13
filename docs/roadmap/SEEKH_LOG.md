@@ -5744,3 +5744,13 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   ten seconds after Round 1 starts, 0 console errors; both artifacts republished at the same links.
 - **Not yet:** every new kind of page is checked in the real viewer, with sound, before Navin sees it (the play tests
   run on a plain page).
+
+## 13 December 2026: a field's beads may be any molecule (PR `khel-beads`)
+
+- **Taught (before 11.7.2's game, a cycle the game rules never saw):** the world drew every bead as H⁺, so a game of
+  the Calvin cycle could not show a pool of CO₂ or ATP waiting in its field.
+- **Changed in BIE (IMPLEMENTED):** a world plan's region may name its `bead` (a molecule of BIE's kit; the check names
+  one that is not); a split's out beads are drawn as their own `what`; the page's kit carries them; the maker's
+  reference says so; test `TypedBeads`.
+- **Measured:** the demo's stroma as a CO₂ field draws CO₂ molecules, 0 console errors; the passed floors of the khel
+  tests hold.

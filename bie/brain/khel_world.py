@@ -16,6 +16,7 @@ picture 1600 x 900), as the khel player reads it.
 """
 from __future__ import annotations
 
+import json
 import math
 from pathlib import Path
 
@@ -75,6 +76,10 @@ def plan_problems(plan: dict, film_world: dict | None = None) -> list:
         ids.add(r.get("id"))
         if not r.get("id") or not r.get("name") or not [q for q in r.get("at") or [] if _pt(q)]:
             P.append(f"region {r.get('id')}: needs id, name and at: [[x, y], ...] (one point per side)")
+    kit = set(json.loads((Path(__file__).resolve().parent / "molecule_kit.json").read_text(encoding="utf-8"))["molecules"])
+    for r in plan.get("regions") or []:
+        if r.get("bead") and r["bead"] not in kit:
+            P.append(f"region {r.get('id')}: bead {r['bead']!r} is not in BIE's molecule kit ({', '.join(sorted(kit))})")
     for part in plan.get("parts") or []:
         if part.get("kind") not in ("carrier", "turn") or not _pt(part.get("at")) or not part.get("id"):
             P.append(f"part {part.get('id')}: needs id, kind carrier or turn, and at [x, y]")
@@ -215,6 +220,8 @@ def build(plan: dict, picture: Path, *, film_world: dict | None = None, cutter=N
         if not slots:
             slots = [units(q) for q in r["at"]]
         world["regions"][r["id"]] = {"name": r["name"], "at": start, "points": [units(q) for q in r["at"]], "slots": slots}
+        if r.get("bead"):                         # what this field's beads are (H⁺ unless the plan says): CO₂, ATP...
+            world["regions"][r["id"]]["bead"] = r["bead"]
         if _pt(r.get("label")):
             world["regions"][r["id"]]["label"] = units(r["label"])
         boxes[r["id"]] = [min(s[0] for s in slots) - 30, min(s[1] for s in slots) - 30, max(s[0] for s in slots) + 30, max(s[1] for s in slots) + 30]

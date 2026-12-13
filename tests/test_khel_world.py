@@ -223,6 +223,22 @@ class TheCheckTool(unittest.TestCase):
         self.assertEqual(khel.problems(placed, None), [])
 
 
+class TypedBeads(unittest.TestCase):
+    """A field's beads may be any molecule of the kit (a cycle's CO₂ or ATP pool), H⁺ when the plan says nothing."""
+
+    def test_a_field_of_co2_beads(self):
+        plan = copy.deepcopy(PLAN)
+        plan["regions"][1]["bead"] = "CO2"
+        self.assertEqual(khel_world.plan_problems(plan, FILM), [])
+        world = khel_world.build(plan, DEMO / "pics" / "thylakoid.webp", film_world=FILM, cutter=False)
+        self.assertEqual(world["regions"]["stroma"]["bead"], "CO2")
+        self.assertNotIn("bead", world["regions"]["lumen"])
+        form = dict(FORM, world=world)
+        self.assertIn("CO2", khel._kit_subset(form)["molecules"])
+        plan["regions"][1]["bead"] = "sugar"
+        self.assertTrue(any("bead 'sugar' is not in BIE's molecule kit" in p for p in khel_world.plan_problems(plan, FILM)))
+
+
 class ThePlanChecks(unittest.TestCase):
     def test_each_fault_is_named(self):
         bad = copy.deepcopy(PLAN)

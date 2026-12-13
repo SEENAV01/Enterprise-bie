@@ -27,8 +27,9 @@ so nothing here is a ready answer for your heading.
 - `places`: everything the learner drops on, taps or watches. `film`: the film map's own name for it (its point and
   area come from the map; code puts the place at the middle of the thing). Without `film`, give `at`. `hidden`: a place
   with no name on screen (a crack that appears later). `aliases`: other names the lines use.
-- `regions`: the fields beads wait in (a side of a membrane). One point per separate piece (`at`: the fields above and
-  below a sac are one region with two points). `film` when the map names its area.
+- `regions`: the fields beads wait in (a side of a membrane, a pool of molecules). One point per separate piece (`at`:
+  the fields above and below a sac are one region with two points). `film` when the map names its area. `bead`: what
+  this field's beads are, a name from BIE's molecule kit (`CO2`, `ATP`, `RuBP`...); H⁺ when it is not given.
 - `faces`: who speaks from where: a place id (the face sits on the upper part of that thing) or a point. Every speaker
   in `cast` needs a face: here, a moving part's `face`, a thing's face (`thing_faces` in the form), or the pair.
 - `cams`: views, each a group of places (and regions) that must be in view together. A view taller than about four
