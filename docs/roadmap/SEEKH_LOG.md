@@ -5741,5 +5741,7 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   Reproduced here with the CI's own acoustic runtime (eSpeak, PocketSphinx, ffmpeg) and a store slowed to 3.5 s: the
   same error.
 - **Changed in BIE:** the take is stored inside the heartbeat (and not at all once the work is cancelled or a beat
-  failed); test `test_a_slow_store_keeps_its_lease`.
-- **Measured:** with the slow store, 0 → 1 runs complete; the H3 audio suites (88 tests) pass.
+  failed); the existing test `test_actual_native_evaluation_and_cold_reuse` now stores through a 3.5 s slow store (a
+  new test would break the gates' pinned audio count, 82 files and 1,684 tests, and their annotation said only "No
+  failing evidence receipt found").
+- **Measured:** with the slow store, 0 → 1 runs complete; the whole audio suite passes (1,684 tests).
