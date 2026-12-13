@@ -1,0 +1,31 @@
+{
+ "pictures": [
+  {
+   "id": "stroma-rubisco",
+   "prompt": "16:9 photoreal structural-biology close-up inside the stroma of a chloroplast, seen from a three-quarter oblique angle slightly above. The ivory stroma fills the whole picture as a calm, faintly granular fluid. One large RuBisCO enzyme stands right of centre (x 54 to 86, y 16 to 70), whole and fully in view with clear ivory stroma on every side of it: its true structure, a big compact barrel of eight large subunits in deep emerald green arranged as four pairs around a central axis, capped at the top and at the bottom by a ring of four small subunits in pale lime, its folded protein surface soft and slightly irregular. On its left face, at x 56 y 44, one active site: a clear open cleft between two large subunits, facing left into the open stroma, empty. The whole left part of the picture (x 4 to 50, y 4 to 82) is open, empty ivory stroma, and the stroma above the enzyme (y 3 to 14) and below it (y 72 to 100) is open and empty too. Soft even light, every part sharp, no glow, no light rays. No loose molecules, ions, ribosomes or other proteins. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "grid": false
+  },
+  {
+   "id": "patti-hawa",
+   "prompt": "16:9 real photograph of one fresh green bean leaf on its thin stem, in bright morning sunlight, outdoors. The leaf is large, whole and sharp at the left of centre (x 18 to 58, y 28 to 76), seen from slightly above so its flat upper surface and veins show, with open air all around it. Behind it, softly out of focus, a wide green field of young crop plants and a few distant trees across the lower part of the picture (y 54 to 100). Above and to the right of the leaf, a clear pale blue sky with open, empty air (x 56 to 96, y 4 to 50, and above the leaf y 4 to 24). Natural daylight, natural colours, shallow depth of field. No people, no insects, no loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "grid": false
+  },
+  {
+   "id": "pga-paas",
+   "prompt": "16:9 photoreal structural-biology close-up inside the ivory stroma of a chloroplast: two identical molecules of 3-phosphoglyceric acid (3-PGA) floating in the clear ivory fluid, each drawn as a large, exact ball-and-stick model in the standard model-kit colours (carbon dark grey, oxygen red, hydrogen white, phosphorus orange), seen face-on so that every atom is in view and none hides another, matte natural surfaces as in a university biology textbook illustration. Each molecule, from left to right: a carboxyl group on the first carbon (one red oxygen up-left joined by a double bond, one red oxygen down-left carrying one white hydrogen); then a straight row of exactly three dark grey carbon atoms; the middle carbon carries one white hydrogen above it and one red oxygen below it with one white hydrogen; the third carbon carries two white hydrogens above it and, down-right, one red oxygen that joins one orange phosphorus atom, which carries three more red oxygens (above, right and below it). The upper molecule spans x 16 to 74 and y 16 to 46, its three carbons in a row at y 30 (x 28, 39 and 50), its phosphorus at x 64 y 34. The lower molecule is the same and the same size, spanning x 26 to 84 and y 52 to 80, its carbons at y 66 (x 38, 49 and 60), its phosphorus at x 74 y 70. Clear ivory fluid all around; the top 12 % and the bottom 15 % of the picture empty. Soft even light, every atom sharp, no glow. Nothing else: no proteins, no other molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "grid": false
+  },
+  {
+   "id": "dukaan-thaili",
+   "prompt": "16:9 real photograph, a close view of the wooden counter of a small Indian grocery shop (kirana) in warm daylight. On the counter right of centre (x 52 to 76, y 38 to 72) an open red cloth money pouch with a drawstring (a thaili), its open mouth at the top facing the viewer (around x 60 y 44), full of silver coins, a few coins showing at its mouth. On the counter at the left, at x 26 y 58, one shiny new gold-coloured coin lying flat and alone, whole and fully in view, with clear empty counter all around it. The counter between the coin and the pouch is clear. Behind the counter, softly out of focus, wooden shelves of packets and glass jars. The bottom 15 % of the picture is plain wooden counter. No people, no hands. No text, no letters, no numbers, no logos anywhere, nothing written on the coins or packets.",
+   "grid": false
+  }
+ ],
+ "shots": {
+  "S1": "stroma-rubisco",
+  "S2": "patti-hawa",
+  "S4": "pga-paas",
+  "S7": "dukaan-thaili"
+ },
+ "depth": ["S2"]
+}
