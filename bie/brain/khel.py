@@ -144,6 +144,135 @@ def _places(form: dict) -> set:
     return set(w.get("places") or {}) | set(w.get("regions") or {}) | set((pair.get("spots") or {}))
 
 
+# Navin's card after the second AI review (13 December 2026): "Jawab na batana" (a question or hint must not hand over
+# its answer) and "Challenge sikhaya hua hi" (the challenge asks only what the play taught, each item with three
+# options at least). Words are compared as content words: small words dropped, a plural "s" dropped, CO₂ read as co2.
+_STOP = set("""the a an of in on to and or is are was were be been it its this that these those what which who whom how
+why where when for by with from at as into out up down not no all any one two three only just so then than more less
+our your my me we but you they them their he she his her do does did make makes made get gets go goes going here
+there each every same other some own very too also can will would""".split())
+_SUB = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "01234567890123456789  ")
+
+
+def _cw(s) -> list:
+    """Content words, in order."""
+    s = unicodedata.normalize("NFKC", str(s or "")).translate(_SUB).lower()
+    out = []
+    for w in re.findall(r"[a-z]+|[0-9]+", s):
+        if w in _STOP or (len(w) < 3 and not w.isdigit()):
+            continue
+        out.append(w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w)
+    return out
+
+
+def _says_name(text, names) -> bool:
+    """True when the text says one of the names whole ("PS I" is not said by "PS II" or by "I")."""
+    t = " " + " ".join(re.findall(r"[a-z]+|[0-9]+", unicodedata.normalize("NFKC", str(text or "")).translate(_SUB).lower())) + " "
+    for n in names:
+        w = re.findall(r"[a-z]+|[0-9]+", unicodedata.normalize("NFKC", str(n or "")).translate(_SUB).lower())
+        if w and " " + " ".join(w) + " " in t:
+            return True
+    return False
+
+
+def _giveaways(form: dict) -> list:
+    """Questions and hints that hand over the answer, and questions that ask what the game has just said (kh2 and kh3,
+    13 December 2026: "PS I needs its own light. Drag the sunlight to it."; "Why did I have to stop?" right after the
+    board said "no RuBP is left to hold it")."""
+    P, lines, world = [], form.get("lines") or {}, form.get("world") or {}
+    places, things = world.get("places") or {}, form.get("things") or {}
+    said = lambda lid: str((lines.get(lid) or {}).get("en") or "") if isinstance(lid, str) else ""
+    # a place by its name, or a name with a number in it (P680); a looser alias ("ATP synthase") may name a whole
+    pnames = lambda pl: [places.get(pl, {}).get("name")] + [a for a in places.get(pl, {}).get("aliases") or [] if re.search(r"\d", a)]
+    tnames = lambda t: [(things.get(t) or {}).get("label"), (things.get(t) or {}).get("what")]
+    ns = [r.get("n") for r in form.get("rounds") or []]
+    for i, b in enumerate(form.get("beats") or []):
+        kind, where = b.get("ask"), f"beat {i + 1} ({b.get('key')})"
+        texts = (("question", said(b.get("q"))), ("hint", said(b.get("hint"))))
+        if kind in ("choose", "multi"):
+            opts = b.get("options") or []
+            wrong = {w for o in opts if not o.get("ok") for w in _cw(o.get("t"))}
+            for o in opts:
+                own = sorted(set(_cw(o.get("t"))) - wrong) if o.get("ok") else []
+                for part, text in texts:
+                    if own and set(own) <= set(_cw(text)):
+                        P.append(f"{where}: the {part} already says the right option's own words {own} ({o.get('t')!r}); "
+                                 "it may point the way, never hand over the answer")
+        elif kind == "drag":
+            right, wrong = b.get("right") or [], b.get("wrong") or {}
+            rp, rt = {pl for _, pl in right}, {t for t, _ in right}
+            wp = {k.split("@", 1)[1] for k in wrong if "@" in k} - rp
+            wt = set(b.get("tray") or []) - rt
+            for part, text in texts:
+                if wp and any(_says_name(text, pnames(p)) for p in rp) and not any(_says_name(text, pnames(p)) for p in wp):
+                    P.append(f"{where}: the {part} names the right place {sorted(rp)} and no wrong one; the child "
+                             "must find where it goes")
+                if wt and any(_says_name(text, tnames(t)) for t in rt) and not any(_says_name(text, tnames(t)) for t in wt):
+                    P.append(f"{where}: the {part} names the right thing {sorted(rt)} and no other in the tray; the "
+                             "child must find what goes")
+    # a choose or multi question whose right answer the game said since the last question (every right option, for multi)
+    for n in ns:
+        heard = []
+        for i, b in enumerate(form.get("beats") or []):
+            if b.get("rounds") and n not in b["rounds"]:
+                continue
+            if b.get("ask") in ("choose", "multi"):
+                opts = b.get("options") or []
+                wrong = {w for o in opts if not o.get("ok") for w in _cw(o.get("t"))}
+                h = {w[:5] for text in heard for w in _cw(text)}
+                owns = [sorted(set(_cw(o.get("t"))) - wrong) for o in opts if o.get("ok")]
+                if owns and all(own and all(w[:5] in h for w in own) for own in owns):
+                    P.append(f"beat {i + 1} ({b.get('key')}, round {n}): asks what the game has just said "
+                             f"({', '.join(' '.join(o) for o in owns)}); ask something the child must recall")
+            if b.get("ask"):
+                heard = []
+                continue
+            heard += [said(b.get(k)) for k in ("say", "book", "eq", "target") if b.get(k)]
+            if b.get("judge"):
+                heard += [said(b.get("ok")), said(b.get("no"))]
+    return P
+
+
+def _challenge_taught(form: dict) -> list:
+    """The challenge asks only what the play taught: a pick's answer is said in the play (a what-if is reasoned, not
+    recalled), a blank's words around the gap were on a book card in the play, and every item has three options at
+    least (kh2 asked "ketose", kh3 the mitochondria's "intermembrane space", neither said in the play; two options are
+    a coin toss)."""
+    P, lines, world = [], form.get("lines") or {}, form.get("world") or {}
+    said = lambda lid: str((lines.get(lid) or {}).get("en") or "") if isinstance(lid, str) else ""
+    heard = set()
+    for where, lid in _line_refs(form):
+        if not where.startswith("challenge"):
+            heard |= set(_cw(said(lid)))
+    for b in form.get("beats") or []:
+        for o in b.get("options") or []:
+            heard |= set(_cw(o.get("t")))
+    for p in (world.get("places") or {}).values():
+        heard |= set(_cw(p.get("name"))) | {w for a in p.get("aliases") or [] for w in _cw(a)}
+    for t in (form.get("things") or {}).values():
+        heard |= set(_cw(t.get("label"))) | set(_cw(t.get("what")))
+    cards = [" ".join(_cw(said(b["book"]))) for b in form.get("beats") or [] if isinstance(b.get("book"), str)]
+    for q in form.get("challenge") or []:
+        t, w, o, a = q.get("t"), f"challenge {q.get('key')}", q.get("o") or [], q.get("a")
+        if t not in ("pick", "blank") or not isinstance(a, int) or not 0 <= a < len(o):
+            continue
+        if len(o) < 3:
+            P.append(f"{w}: {len(o)} options; a challenge item has three at least (two are a coin toss)")
+        if t == "pick" and q.get("kind") != "what if":
+            unheard = [x for x in _cw(o[a]) if x not in heard]
+            if unheard:
+                P.append(f"{w}: its answer {o[a]!r} is never said in the play ({', '.join(unheard)}); the challenge "
+                         "asks what the play taught")
+        if t == "blank":
+            before, ans = _cw((q.get("p") or "").split("____")[0]), _cw(o[a])
+            words = _cw((q.get("p") or "").replace("____", o[a]))
+            near = " ".join(words[max(0, len(before) - 4):len(before) + len(ans) + 4])
+            if near and not any(near in c for c in cards):
+                P.append(f"{w}: the book's words around its gap ({near!r}) are on no book card in the play; a blank is "
+                         "a card the child has seen, with one word gone")
+    return P
+
+
 def _simulate(form: dict, n: int, problems: list):
     """Counts through one round: what an act takes must be there."""
     c = dict(form.get("counts") or {})
@@ -372,6 +501,18 @@ def problems(form: dict, book_text: str | None = None) -> list:
                     P.append(f"beat {i + 1}: an auto move needs why_auto")
                 asked = False
         _simulate(form, n, P)
+    # a book card once a round: job kh2 (13 December 2026) showed "Regeneration of the CO₂ acceptor ... RuBP is crucial"
+    # twice in round 2, once after the what-if and again after regeneration (found by the second AI reviewer)
+    for n in ns:
+        shown = {}
+        for i, b in enumerate(form["beats"]):
+            if not b.get("book") or (b.get("rounds") and n not in b["rounds"]):
+                continue
+            text = " ".join(str((lines.get(b["book"]) or {}).get("en") or b["book"]).lower().split())
+            if text in shown:
+                P.append(f"beat {i + 1} (round {n}): the same book card as beat {shown[text] + 1}; a book card is shown once a round")
+            else:
+                shown[text] = i
     # keys unique within a round; "why" questions at the causal turns
     for n, keys in asks_by_round.items():
         dup = {k for k in keys if keys.count(k) > 1}
@@ -408,6 +549,8 @@ def problems(form: dict, book_text: str | None = None) -> list:
             P.append(f"{w}: unknown kind {t!r} (order, pick, blank)")
         if not q.get("label"):
             P.append(f"{w}: needs a label")
+    P += _giveaways(form)
+    P += _challenge_taught(form)
     return P
 
 

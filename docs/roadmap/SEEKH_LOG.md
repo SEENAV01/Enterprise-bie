@@ -5808,6 +5808,55 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   reason, a hint said again (fails on the old code).
 - **Not yet:** measured on BIE's next games (kh2 of 11.7.2, kh3 of 11.6 again), then another AI's review.
 
+## 13 December 2026: jobs kh2 and kh3, and a second AI's review (PR `khel-review-seekh`)
+
+- **Run:** both jobs at once on the VM, Rs 0 each, the khel maker on Opus with PR #421's rules. kh2, 11.7.2 (a heading
+  the game rules never saw), on kf1's RuBisCO picture: 159 lines, 21 question beats, a 16-item challenge, BIE's check
+  0 problems, 66.2 minutes; its first play stuck in round 1 (a panel option never shown) and the maker's review fixed
+  it, the second play clean on phone and tablet. kh3, 11.6 again from kh1's inputs: 202 lines (kh1 132), 31 question
+  beats (kh1 16), 3 why questions (kh1 4), a 16-item challenge (kh1 10), 76.2 minutes; the play-tester's phone
+  time per round 131 / 150 / 149 s (kh1 45 / 109 / 90 s). In the artifact viewer at 844 x 390: 159 of 159 and 202 of
+  202 voices decoded, a voice playing in round 1, 0 console errors.
+- **The second review (Navin's order, 10:21: "dusre se"):** Claude Sonnet 5.5 as a subagent, a different model from
+  the first reviewer (Opus); blind for 11.6 (labels drawn at random: P was kh3, Q was kh1), the book's text beside.
+  11.6: "P is the better revision tool, and the difference is clear on coverage": P asks about 16 of 20 exam points,
+  Q about 9 (Q misses the Z scheme, photophosphorylation's meaning, the lumen's pH, the respiration contrast, ATP and
+  NADPH used in the stroma); P tells PS I's electrons the book's way, Q says light lifts "the same Duo"; P's "ATP goes
+  down", Q's "No ATP" for tiny holes. P's cost: length (about 73 asks over three rounds, 16 challenge items), stems
+  that name the answer (P52, P102, P221), hints that give it (P20, P38, P232), two items only the challenge tests
+  (respiration's intermembrane space; photophosphorylation's meaning), a typo ("you electrons"). 11.7.2: every
+  number right, no contradiction of the book, wrong-answer reasons and success lines "very good"; retrieval "only
+  fair": stems and hints that give the answer, the what-if's why question asks what the board just showed and its
+  wrong options have no reasons, "which light reaction" offered two options that are not light reactions, one line
+  says RuBP joins CO2 "easily" and another "far too slowly", the same book card twice in round 2, two-option
+  challenge picks, "ketose" tested and never taught.
+- **Checked before believed:** three of Sonnet's claims were wrong and are left out: a book card "not in the book"
+  (it is 11.4's, kebo111 line 247; it had only 11.7's text); "no help ladder" (the player's ladder is hint, then the
+  right move shown and the options reshuffled; Claude's dump for the reviewer had left out the shown-example lines,
+  now fixed); "no worked answer after two misses" on a choose question (the right option is lit for 2.2 s).
+- **Navin's card (13 December 2026):** of the fixes, "Jawab na batana" and "Challenge sikhaya hua hi"; for the length,
+  "Sirf bekaar sawaal hatao" (cut what asks nothing, no cap). A second reviewer inside stage `khel` was offered and not
+  chosen.
+- **Changed in BIE (IMPLEMENTED):** `khel.problems` refuses: a book card twice in one round; a stem or hint that names
+  the right place or thing and no wrong one (a drag), or says the right option's own words (a choose or multi); a
+  question whose right answer the game said since the last question (every right option, for multi); a challenge
+  pick whose answer the play never said (a what-if excepted); a book blank whose words around the gap were on no book
+  card in the play; a challenge pick or blank with fewer than three options. Words are compared as content words (a
+  place by its name or a numbered alias such as P680). The maker's skill rules 17-20 (no handed-over answer, no echo
+  and no empty question, the challenge only what the play taught, no line against another) and the form reference's
+  challenge example. The demo fixture given its own fixes (its "Give PS I its light." and four two-way picks), so it
+  passes. Tests: a book card once a round, a handed-over answer, an echo, the challenge taught (each fails on the old
+  code).
+- **Measured:** on today's games the new checks find kh1 9 problems (2 handed-over, 5 two-option items, 2 blanks
+  never shown), kh2 11 (the book card twice, 5 handed-over or echo, 3 two-option picks, "ketose", 1 blank never
+  shown), kh3 17 (7 handed-over, 8 two-option items, "intermembrane space", 1 blank never shown); the second reviewer's
+  verified findings of these kinds are all among them. Not caught by code (left to rule 20 and the maker's review):
+  one line against another, a stem's category ("which light reaction?") not holding for an option.
+- **Taught:** PR #421's rules moved kh3 the way they meant to (every exam point asked: 9 to 16 of 20; the book's
+  model; the true degree), and doubled the game's length; what a code check cannot see (a hint that names the answer
+  in other words, a line that contradicts another, a question that asks what was just shown) a second reader finds.
+  What to do with it was Navin's to choose (above).
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

@@ -94,3 +94,29 @@ electrons), where each thing happens (ATP at CF₁, not CF₀; which side H⁺ c
 700 nm), the look-alikes learners mix up (NAD⁺ beside NADP⁺ as a decoy), the classic groupings (the three causes of the
 proton gradient, as one question), the heading's named schemes and definitions (the Z scheme's order, what
 photophosphorylation means) and its side topics (cyclic and non-cyclic flow).
+
+## What the second AI review of kh2 and kh3 taught (13 December 2026)
+
+A different model reviewed BIE's games of 11.7.2 (kh2) and 11.6 (kh3, blind beside kh1). The rules above worked (kh3
+asked about 16 of 11.6's 20 exam points to kh1's 9), but some questions asked nothing. Navin chose (card, 13 December
+2026): "Jawab na batana", "Challenge sikhaya hua hi", and for length "Sirf bekaar sawaal hatao" (no cap):
+
+17. **A question never hands over its answer.** The stem does not name the right place or thing ("PS I needs its own
+    light. Drag the sunlight to it." asks nothing: "The tired electrons are here. Which photosystem needs light now?");
+    the right option does not repeat the stem's words when no wrong option does ("3 ATP, only 2 NADPH: which flow makes
+    up the extra ATP?" with "Cyclic: ATP, but no NADPH"); a hint points the way (a cause, a count, a picture from life)
+    and never says the answer, even in other words ("Hint: a patch closes a hole", "it is numbered II", "a cycle ends
+    where it began"). The shown example (`demo`) is where the answer is given. BIE's check refuses a stem or hint that
+    names the right place or thing and no wrong one, or says the right option's own words.
+18. **Ask what the child must recall, not what the game just said.** A question right after a line, card or judge
+    that states its answer is an echo ("Why did the cycle stop?" right after "no RuBP is left to hold CO₂"); after a
+    what-if, ask a new step of the reasoning or move on (BIE's check refuses an echo). A question that only moves a
+    named thing onto a named place, or repeats another, is cut: this is how a game stays as long as it needs and no
+    longer.
+19. **The challenge asks only what the play taught.** Every pick's answer was said in the play (a what-if is reasoned,
+    so it may be new); every book blank is a card the child saw in the play, with one word gone; every item has three
+    options at least, each a mistake a learner really makes ("lumen / stroma / thylakoid membrane", never "unstable"
+    for "a stable ____ intermediate"). A word from another heading ("ketose", "intermembrane space") is first taught
+    in the play or left out. BIE's check refuses each of these.
+20. **One line never contradicts another.** Read the game through once as the child hears it: "RuBP joins CO₂ easily"
+    and "alone I join CO₂ far too slowly" cannot both be said (one of them is wrong, and rule 15 holds for each).

@@ -112,6 +112,58 @@ class Problems(unittest.TestCase):
         f["lines"][beat["hint"]]["en"] = f["lines"][beat["q"]]["en"].upper()   # the same words, another line
         self.assertTrue(any("(side): the hint" in p and "the question said again" in p for p in khel.problems(f)))
 
+    def test_a_book_card_is_shown_once_a_round(self):
+        # job kh2 (13 December 2026): the same book card twice in round 2, found by the second AI reviewer
+        f = demo()
+        self.assertFalse(any("the same book card" in p for p in khel.problems(f)))
+        first = next(b for b in f["beats"] if b.get("book") and not b.get("rounds"))
+        f["beats"].append({"book": first["book"]})
+        self.assertTrue(any("the same book card as beat" in p for p in khel.problems(f)))
+        f = demo()
+        first = next(b for b in f["beats"] if b.get("book") and not b.get("rounds"))
+        rounds = [r["n"] for r in f["rounds"]]
+        first["rounds"] = rounds[:1]
+        f["beats"].append({"book": first["book"], "rounds": rounds[1:]})   # once in each round: fine
+        self.assertFalse(any("the same book card" in p for p in khel.problems(f)))
+
+    def test_a_question_or_hint_does_not_hand_over_the_answer(self):
+        # Navin's card after the second AI review (13 December 2026): "Jawab na batana"
+        self.assertFalse(any("hand over" in p or "must find" in p or "just said" in p for p in khel.problems(demo())))
+        f = demo()   # kh3's "PS I needs its own light. Drag the sunlight to it."
+        beat = next(b for b in f["beats"] if b.get("key") == "light2")
+        f["lines"][beat["q"]]["en"] = "PS I needs its own light. Drag the sunlight to it."
+        self.assertTrue(any("(light2): the question names the right place ['ps1'] and no wrong one" in p for p in khel.problems(f)))
+        f["lines"][beat["q"]]["en"] = "PS I or PS II: which one needs the light now?"   # both named: still a question
+        self.assertFalse(any("(light2): the question names" in p for p in khel.problems(f)))
+        f = demo()   # a hint that says the right option's own words
+        beat = next(b for b in f["beats"] if b.get("ask") == "choose" and b.get("hint"))
+        right = next(o["t"] for o in beat["options"] if o.get("ok"))
+        f["lines"][beat["hint"]]["en"] = "Think: " + right
+        self.assertTrue(any(f"({beat['key']}): the hint already says the right option's own words" in p for p in khel.problems(f)))
+
+    def test_a_question_does_not_ask_what_was_just_said(self):
+        # kh2: "Why did I have to stop?" right after the board said that no RuBP was left to hold CO₂
+        f = demo()
+        i, beat = next((i, b) for i, b in enumerate(f["beats"]) if b.get("ask") == "choose" and not b.get("rounds"))
+        right = next(o["t"] for o in beat["options"] if o.get("ok"))
+        f["lines"]["say_echo"] = {"who": f["lines"][beat["q"]]["who"], "en": "Remember: " + right, "hi": "x", "dev": "याद रखो"}
+        f["beats"].insert(i, {"say": "say_echo"})
+        self.assertTrue(any(f"({beat['key']}, round" in p and "asks what the game has just said" in p for p in khel.problems(f)))
+
+    def test_the_challenge_asks_only_what_the_play_taught(self):
+        # Navin's card after the second AI review (13 December 2026): "Challenge sikhaya hua hi"
+        f = demo()
+        self.assertFalse(any("coin toss" in p or "never said in the play" in p or "no book card" in p for p in khel.problems(f)))
+        f["challenge"].append({"key": "m1", "t": "pick", "label": "x", "p": "In respiration, H⁺ pile up in the mitochondria's…",
+                               "o": ["intermembrane space", "matrix", "lumen"], "a": 0})
+        f["challenge"].append({"key": "m2", "t": "pick", "label": "x", "p": "H⁺ from water go into the…", "o": ["lumen", "stroma"], "a": 0})
+        f["challenge"].append({"key": "m3", "t": "blank", "label": "x", "o": ["light", "oxygen", "NADPH"], "a": 0,
+                               "p": "Photo-phosphorylation is the synthesis of ATP from ADP and inorganic phosphate in the presence of ____."})
+        P = khel.problems(f)
+        self.assertTrue(any("challenge m1: its answer 'intermembrane space' is never said in the play" in p for p in P))
+        self.assertTrue(any("challenge m2: 2 options" in p for p in P))
+        self.assertTrue(any("challenge m3: the book's words around its gap" in p for p in P))
+
     def test_the_child_decides_before_the_world_moves(self):
         f = demo()
         i = next(i for i, b in enumerate(f["beats"]) if b.get("key") == "pq")
@@ -163,7 +215,7 @@ class Problems(unittest.TestCase):
     def test_a_challenge_blank_is_the_books_sentence(self):
         f = demo()
         f["challenge"] = [{"key": "b1", "t": "blank", "label": "x", "p": "The splitting of water is associated with the ____",
-                           "o": ["PS I", "PS II"], "a": 0}]
+                           "o": ["PS I", "PS II", "NADP reductase"], "a": 0}]
         self.assertTrue(any("not the book's" in p for p in khel.problems(f, BOOK)))
         f["challenge"][0]["a"] = 1
         self.assertFalse(any("challenge" in p for p in khel.problems(f, BOOK)))
