@@ -122,14 +122,46 @@ def book_of(parts: list, chapter: dict) -> tuple[str, str]:
     return book_md, book_txt
 
 
+def film_maps(film: dict, pictures: dict, placed: dict, stems: list) -> dict:
+    """A map for a film the brain made itself (no code form, so no maps.json; job kf1, 11.7.2b, 13 December 2026): one
+    world per picture, named by the picture, holding what the film's own records name on it: each cut part (the middle
+    of the points the placement put inside it) and each pin or label with a point. The maker names the rest by looking
+    at the picture (a place with ``at``)."""
+    shots = {s.get("id"): s for s in film.get("shots") or []}
+    of = dict((pictures or {}).get("shots") or {})
+    for sid, shot in shots.items():                       # a shot drawn on another shot's picture
+        same = (shot.get("visual") or {}).get("same_as")
+        if sid not in of and same in of:
+            of[sid] = of[same]
+    worlds = {}
+    for stem in stems:
+        worlds[stem] = {"picture": stem, "at": {}, "areas": {}, "from": "the film's own records (no code map)"}
+    for sid, stem in of.items():
+        stem = str(stem).rsplit(".", 1)[0]
+        if stem not in worlds:
+            continue
+        at = worlds[stem]["at"]
+        for name, part in ((placed.get(sid) or {}).get("parts") or {}).items():
+            pts = [q for q in part.get("inside") or [] if isinstance(q, list) and len(q) == 2]
+            if pts:
+                at.setdefault(name, [round(sum(q[0] for q in pts) / len(pts), 1), round(sum(q[1] for q in pts) / len(pts), 1)])
+        for sentence in (shots.get(sid) or {}).get("sentences") or []:
+            for pin in sentence.get("pins") or []:
+                name, point = pin.get("label") or pin.get("text") or pin.get("name"), pin.get("at") or pin.get("point")
+                if name and isinstance(point, list) and len(point) == 2:
+                    at.setdefault(str(name), list(point))
+    return {"worlds": {k: v for k, v in worlds.items()}}
+
+
 def film_files(source: str, folder: Path) -> dict:
-    """A film stage run's maps, pictures and lines put in ``folder`` (``film/``)."""
+    """A film stage run's maps, pictures and lines put in ``folder`` (``film/``); a film the brain made itself gets a
+    map from its own records (``film_maps``)."""
     import io
     import vm_studio
     from PIL import Image
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "pictures").mkdir(exist_ok=True)
-    (folder / "maps.json").write_bytes(vm_studio.read_bytes(source, "maps.json"))
+    maps = vm_studio.maybe_json(source, "maps.json")
     made = vm_studio.maybe_json(source, "made.json") or {}
     got = []
     for stem in made.get("pictures") or []:
@@ -144,8 +176,13 @@ def film_files(source: str, folder: Path) -> dict:
             (folder / name).write_bytes(vm_studio.read_bytes(source, name))
         except Exception:
             pass
-    worlds = json.loads((folder / "maps.json").read_text(encoding="utf-8")).get("worlds") or {}
-    return {"from": source, "pictures": got, "worlds": sorted(worlds)}
+    how = "the film's code map"
+    if not (maps or {}).get("worlds"):
+        maps = film_maps(vm_studio.maybe_json(source, "film.json") or {}, vm_studio.maybe_json(source, "pictures.json") or {},
+                         vm_studio.maybe_json(source, "placed.json") or {}, got)
+        how = "the film's own records"
+    (folder / "maps.json").write_text(json.dumps(maps, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"from": source, "pictures": got, "worlds": sorted(maps.get("worlds") or {}), "maps_from": how}
 
 
 def command(task: str, work: Path, *, binary: str, python: str, env: dict, session: str = "") -> list:

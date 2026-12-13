@@ -29,7 +29,9 @@ so nothing here is a ready answer for your heading.
   with no name on screen (a crack that appears later). `aliases`: other names the lines use.
 - `regions`: the fields beads wait in (a side of a membrane, a pool of molecules). One point per separate piece (`at`:
   the fields above and below a sac are one region with two points). `film` when the map names its area. `bead`: what
-  this field's beads are, a name from BIE's molecule kit (`CO2`, `ATP`, `RuBP`...); H⁺ when it is not given.
+  this field's beads are, a name from BIE's molecule kit (`CO2`, `ATP`, `RuBP`...); H⁺ when it is not given. A pool on
+  open ground (no area of its own on the picture, such as a patch of empty stroma) holds its beads in a disc round its
+  point: `r`, percent of the picture's width (8 when not given); keep pools on one open field apart.
 - `faces`: who speaks from where: a place id (the face sits on the upper part of that thing) or a point. Every speaker
   in `cast` needs a face: here, a moving part's `face`, a thing's face (`thing_faces` in the form), or the pair.
 - `cams`: views, each a group of places (and regions) that must be in view together. A view taller than about four

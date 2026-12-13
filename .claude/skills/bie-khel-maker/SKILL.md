@@ -66,7 +66,10 @@ Claude's demo of 11.6 and its files are held back from you: make the game from t
    what), the book's sentences you will use (each with its paragraph), the wrong ideas a learner is likely to have
    (each becomes a wrong option or a wrong thing with its answer), the causal turns for "why", the what-if for round 2.
 2. Choose the film picture the process plays on (`film/maps.json`: the world whose picture holds the most of the
-   process; the film's own names are its places). Write `world-plan.json` (see `references/form.md`).
+   process; the film's own names are its places). Look at the picture itself (`film/pictures/`): a film the brain made
+   names few points, so give each place you need its own `at` where the thing is drawn, and put stations of a process
+   that the picture does not draw (a pool of molecules, a step of a cycle) on open ground, where their things and
+   beads can be seen. Write `world-plan.json` (see `references/form.md`).
 3. Write `khel.json` with `"units": "percent"` (your points are percents of the picture, as in the maps).
 4. Run the check until it prints `0 problem(s)`:
    `{python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film`

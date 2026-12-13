@@ -5754,3 +5754,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   reference says so; test `TypedBeads`.
 - **Measured:** the demo's stroma as a CO₂ field draws CO₂ molecules, 0 console errors; the passed floors of the khel
   tests hold.
+
+## 13 December 2026: job kf1 (11.7.2b's film, for 11.7.2's game) and a game on a brain-made film's picture (PR `khel-film-maps`)
+
+- **Run:** job kf1 (Navin, 08:04: option 1, the film first, then the game on the same world): the film stage as it
+  is, 53.8 minutes, Rs 0; 4 pictures (RuBisCO in open stroma, a leaf, two 3-PGA molecules, a shop's purse), 7 shots,
+  played; not shown to Navin (the film line waits).
+- **Taught:** a film the brain made itself (no code form) publishes no `maps.json`, so stage `khel` had no worlds to
+  build on; and its best picture for the cycle is one enzyme on open ground, where the eyes grow no area, so a pool of
+  CO₂ or ATP placed there would hold all its beads on one slot.
+- **Changed in BIE (IMPLEMENTED):** `vm_claude_khel.film_maps`: one world per picture from the film's own records
+  (cut parts' middles, pins with points); the maker's skill: look at the picture and give each place its own point,
+  stations the picture does not draw go on open ground; `khel_world`: a pool on open ground holds its beads in a disc
+  round its point (`r`, 8 % of the width by default). Tests `test_a_brain_made_film_gets_a_map_from_its_own_records`,
+  `OpenGround`.
+- **Measured:** kf1's records give its RuBisCO picture the point `rubisco` [70, 49]; two pools on a plain field keep
+  8 and 6+ slots inside their own discs.
