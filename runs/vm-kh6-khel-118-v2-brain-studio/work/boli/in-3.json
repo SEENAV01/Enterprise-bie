@@ -1,0 +1,165 @@
+{
+ "q_c4name": {
+  "who": "PEPcase",
+  "en": "Why is this path called the C₄ pathway?"
+ },
+ "x_c4n_4co2": {
+  "who": "PEPcase",
+  "en": "I fix one CO₂ at a time; the 4 counts something else."
+ },
+ "x_c4n_cells": {
+  "who": "Bundle sheath cell",
+  "en": "Only two kinds of cells work here, mesophyll and bundle sheath."
+ },
+ "h_c4name": {
+  "who": "Mesophyll cell",
+  "en": "C₃ plants are named after their first product, 3-PGA, with its 3 carbons."
+ },
+ "q_nosugar": {
+  "who": "Mesophyll cell",
+  "en": "This 4-carbon acid was made right here in me. So why can't I turn its CO₂ into sugar myself?"
+ },
+ "x_ns_carbon": {
+  "who": "PEPcase",
+  "en": "The carbon count is not the block; something is missing in the mesophyll."
+ },
+ "x_ns_light": {
+  "who": "Mesophyll cell",
+  "en": "Light reaches me well, and my chloroplasts catch it. Light is not what I lack."
+ },
+ "h_nosugar": {
+  "who": "RuBisCO",
+  "en": "The Calvin cycle's first step needs one special enzyme. Is it in the mesophyll?"
+ },
+ "b_lack": {
+  "who": "Mesophyll cell",
+  "en": "It is important to register that the mesophyll cells lack RuBisCO enzyme.",
+  "book": true
+ },
+ "q_acids": {
+  "who": "Mesophyll cell",
+  "en": "Before the trip, I turn OAA into another 4-carbon acid. Tick each one it can become."
+ },
+ "x_ac_pyr": {
+  "who": "Mesophyll cell",
+  "en": "Pyruvate has only 3 carbons; it is what comes back later, not what goes."
+ },
+ "x_ac_pga": {
+  "who": "RuBisCO",
+  "en": "3-PGA is my product in the bundle sheath; the mesophyll does not make it."
+ },
+ "h_acids": {
+  "who": "PEPcase",
+  "en": "One is the sour acid of unripe apples; the other is an amino acid."
+ },
+ "q_whymal": {
+  "who": "Bundle sheath cell",
+  "en": "Why change OAA into malic acid before sending it?"
+ },
+ "x_wm_more": {
+  "who": "Bundle sheath cell",
+  "en": "Both have 4 carbons; changing one into the other adds none."
+ },
+ "x_wm_big": {
+  "who": "Plasmodesmata",
+  "en": "Size is not the issue for us. Think which one stays the same over the whole trip."
+ },
+ "h_whymal": {
+  "who": "Mesophyll cell",
+  "en": "A traveller must arrive as it left. Which of the two is likely to change on the way?"
+ },
+ "s_mal": {
+  "who": "Malic acid",
+  "en": "I am malic acid: four carbons, one of them the carbon just caught from the air. I am steady enough to travel."
+ },
+ "q_route": {
+  "who": "Malic acid",
+  "en": "RuBisCO waits in the next cell. Which way do I go?"
+ },
+ "w_route_air": {
+  "who": "Mesophyll cell",
+  "en": "Malic acid is dissolved in the cells' water; it cannot drift off into the air spaces."
+ },
+ "w_route_vein": {
+  "who": "Bundle sheath cell",
+  "en": "The vein does not ferry malic acid between these two cells; it goes straight from cell to cell."
+ },
+ "h_route": {
+  "who": "Plasmodesmata",
+  "en": "The two cells' insides are joined: look along the wall they share."
+ },
+ "d_route": {
+  "who": "Plasmodesmata",
+  "en": "Through us: tiny channels across the wall that join the insides of the two cells."
+ },
+ "b_malic": {
+  "who": "Malic acid",
+  "en": "It then forms other 4-carbon compounds like malic acid or aspartic acid in the mesophyll cells itself, which are transported to the bundle sheath cells.",
+  "book": true
+ },
+ "s_pd": {
+  "who": "Plasmodesmata",
+  "en": "Malic acid crossed through us, cell to cell, without ever going out into the air."
+ },
+ "q_split": {
+  "who": "Bundle sheath cell",
+  "en": "Malic acid has reached my chloroplast, and here it breaks. Tick what comes out."
+ },
+ "x_sp_o2": {
+  "who": "RuBisCO",
+  "en": "No O₂ comes out of this break, and good: O₂ is what I grab by mistake."
+ },
+ "x_sp_glu": {
+  "who": "RuBisCO",
+  "en": "Sugar comes later, from my Calvin cycle, not from this break."
+ },
+ "x_sp_pep": {
+  "who": "PEPcase",
+  "en": "PEP is remade only back in the mesophyll, from what returns there."
+ },
+ "h_split": {
+  "who": "Bundle sheath cell",
+  "en": "Four carbons go in. One leaves as a gas; the three left make a smaller acid."
+ },
+ "b_decarb": {
+  "who": "Bundle sheath cell",
+  "en": "In the bundle sheath cells these C₄ acids are broken down to release CO₂ and a 3-carbon molecule.",
+  "book": true
+ },
+ "s_pyr": {
+  "who": "Pyruvate",
+  "en": "I am pyruvate, three carbons. My fourth carbon just left as CO₂, and it stays here near RuBisCO."
+ },
+ "q_decarb": {
+  "who": "Bundle sheath cell",
+  "en": "Taking CO₂ off a molecule, as just happened here, is called what?"
+ },
+ "x_dc_carb": {
+  "who": "PEPcase",
+  "en": "Carboxylation adds CO₂; that was my job in the mesophyll. Here CO₂ is taken off."
+ },
+ "x_dc_regen": {
+  "who": "Mesophyll cell",
+  "en": "Regeneration remakes the starting molecule, PEP; that happens back in me."
+ },
+ "x_dc_pr": {
+  "who": "RuBisCO",
+  "en": "Photorespiration is me grabbing O₂ by mistake; it is not this break."
+ },
+ "h_decarb": {
+  "who": "Bundle sheath cell",
+  "en": "PEPcase added CO₂ in the mesophyll. This is that step run backwards."
+ },
+ "q_back": {
+  "who": "Pyruvate",
+  "en": "Now where must I go, to be turned back into the CO₂ catcher?"
+ },
+ "w_back_rub": {
+  "who": "RuBisCO",
+  "en": "I take CO₂, not pyruvate. Here you would just sit unused."
+ },
+ "w_back_vein": {
+  "who": "Bundle sheath cell",
+  "en": "The vein does not carry you back; you return cell to cell."
+ }
+}

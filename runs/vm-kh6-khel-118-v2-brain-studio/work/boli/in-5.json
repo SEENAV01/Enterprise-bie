@@ -1,0 +1,151 @@
+{
+ "h_mend": {
+  "who": "Mesophyll cell",
+  "en": "Undo whatever stopped first."
+ },
+ "s_mend": {
+  "who": "RuBisCO",
+  "en": "CO₂ is arriving inside malic acid again. My cycle is back at work!"
+ },
+ "q_benefit": {
+  "who": "RuBisCO",
+  "en": "With CO₂ crowded round me, what do I avoid?"
+ },
+ "x_bn_rubp": {
+  "who": "RuBisCO",
+  "en": "I still need RuBP every time; CO₂ joins onto RuBP."
+ },
+ "x_bn_atp": {
+  "who": "Mesophyll cell",
+  "en": "The Calvin cycle still costs 3 ATP and 2 NADPH for every CO₂."
+ },
+ "h_benefit": {
+  "who": "RuBisCO",
+  "en": "My full name ends in ‘oxygenase’. What else could I grab besides CO₂?"
+ },
+ "q_twocells": {
+  "who": "Bundle sheath cell",
+  "en": "Two cells, two enzymes. Tick every true sentence."
+ },
+ "x_tc_meso": {
+  "who": "PEPcase",
+  "en": "I live in the mesophyll! It is RuBisCO the mesophyll lacks."
+ },
+ "x_tc_bs": {
+  "who": "Bundle sheath cell",
+  "en": "No PEPcase in me; I am rich in RuBisCO instead."
+ },
+ "h_twocells": {
+  "who": "Mesophyll cell",
+  "en": "One cell catches CO₂, the other makes sugar; each keeps only the enzyme for its own job."
+ },
+ "q_where3": {
+  "who": "RuBisCO",
+  "en": "Where does the Calvin cycle run: in a C₃ leaf, and in a C₄ leaf?"
+ },
+ "x_w3_swap": {
+  "who": "Mesophyll cell",
+  "en": "That is the wrong way round: in a C₄ leaf, I lack RuBisCO."
+ },
+ "x_w3_all": {
+  "who": "Bundle sheath cell",
+  "en": "Not in a C₄ leaf: only cells with RuBisCO, like me, can run it."
+ },
+ "h_where3": {
+  "who": "RuBisCO",
+  "en": "The cycle runs wherever RuBisCO is. Where is it in each leaf?"
+ },
+ "b_where": {
+  "who": "RuBisCO",
+  "en": "… the Calvin pathway occurs in all the mesophyll cells of the C₃ plants? In the C₄ plants it does not take place in the mesophyll cells but does so only in the bundle sheath cells.",
+  "book": true
+ },
+ "q_division": {
+  "who": "Mesophyll cell",
+  "en": "Why does a C₄ leaf keep PEPcase in one cell and RuBisCO in the other?"
+ },
+ "x_dv_one": {
+  "who": "PEPcase",
+  "en": "Cells hold many enzymes; the split is about where the CO₂ is."
+ },
+ "x_dv_sugar": {
+  "who": "RuBisCO",
+  "en": "Sugar is made in the bundle sheath, by my Calvin cycle, not in the mesophyll."
+ },
+ "h_division": {
+  "who": "Thick wall",
+  "en": "Ask two things: where does air's CO₂ arrive, and where can it be kept from escaping?"
+ },
+ "q_bill": {
+  "who": "RuBisCO",
+  "en": "Add up the whole bill: what does a C₄ leaf spend to fix one CO₂ into sugar?"
+ },
+ "k2_adp": {
+  "who": "PEPcase",
+  "en": "ADP is what is left after ATP is spent; it pays for nothing."
+ },
+ "m2_atp": {
+  "who": "RuBisCO",
+  "en": "Not enough ATP yet: count my Calvin cycle's share and the price of remaking PEP."
+ },
+ "m2_nadph": {
+  "who": "RuBisCO",
+  "en": "NADPH is missing: my Calvin cycle needs it to reduce every CO₂."
+ },
+ "e2_atp": {
+  "who": "Mesophyll cell",
+  "en": "Too much ATP: the bill is 3 for the Calvin cycle plus 2 for PEP."
+ },
+ "e2_nadph": {
+  "who": "PEPcase",
+  "en": "Too much NADPH. What making malic acid spends comes back when it breaks; only the Calvin cycle's 2 count."
+ },
+ "h_bill": {
+  "who": "Mesophyll cell",
+  "en": "Add the Calvin cycle's own cost to the price of remaking one PEP."
+ },
+ "d_bill": {
+  "who": "RuBisCO",
+  "en": "Five ATP and two NADPH for each CO₂: three ATP and two NADPH for me, two ATP to remake PEP."
+ },
+ "q_glucose": {
+  "who": "RuBisCO",
+  "en": "One glucose needs 6 CO₂. What does a C₄ leaf spend for it, against a C₃ leaf?"
+ },
+ "x_gl_swap": {
+  "who": "PEPcase",
+  "en": "That is the wrong way round: remaking PEP makes C₄ the dearer one."
+ },
+ "x_gl_same": {
+  "who": "Mesophyll cell",
+  "en": "A C₃ leaf has no PEP to remake, so it spends only 3 ATP per CO₂."
+ },
+ "h_glucose": {
+  "who": "RuBisCO",
+  "en": "Multiply the bill for one CO₂ by six, for each kind of leaf."
+ },
+ "q_worth": {
+  "who": "Mesophyll cell",
+  "en": "C₄ costs more ATP. Why does it still win in hot, dry fields?"
+ },
+ "x_wo_co2": {
+  "who": "Thick wall",
+  "en": "Hot air holds no extra CO₂; the trick is keeping the CO₂ in, behind me."
+ },
+ "x_wo_water": {
+  "who": "Mesophyll cell",
+  "en": "Every plant needs water; C₄ plants just lose less of it."
+ },
+ "h_worth": {
+  "who": "Mesophyll cell",
+  "en": "In heat a plant half-closes its pores to save water. What does that do to CO₂, and who fixes that?"
+ },
+ "t_end": {
+  "who": "RuBisCO",
+  "en": "Round done: one CO₂ caught twice, carried in and handed to the Calvin cycle, and PEP made again for the next."
+ },
+ "c_order": {
+  "who": "PEPcase",
+  "en": "Put the Hatch and Slack cycle in order, starting from the first catch of CO₂."
+ }
+}

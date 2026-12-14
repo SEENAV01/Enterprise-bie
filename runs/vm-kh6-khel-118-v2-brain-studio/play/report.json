@@ -1,0 +1,535 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "wrong_first": true,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ paudhe kahan"
+    },
+    "main": {
+     "how": "hint",
+     "why": false,
+     "label": "Sugar ka raasta"
+    },
+    "special": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ ki paanch khaasiyat"
+    },
+    "kranz": {
+     "how": "hint",
+     "why": true,
+     "label": "Kranz ka matlab"
+    },
+    "bstraits": {
+     "how": "hint",
+     "why": false,
+     "label": "Bundle sheath ki khaasiyat"
+    },
+    "co2in": {
+     "how": "hint",
+     "why": false,
+     "label": "CO₂ kis cell mein"
+    },
+    "hco3": {
+     "how": "hint",
+     "why": false,
+     "label": "PEPcase kya pakadta"
+    },
+    "acceptor": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla CO₂ grahi"
+    },
+    "pepcarbons": {
+     "how": "hint",
+     "why": false,
+     "label": "PEP ke carbon"
+    },
+    "enzyme": {
+     "how": "hint",
+     "why": false,
+     "label": "Pakad ka enzyme"
+    },
+    "product": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla product"
+    },
+    "nosugar": {
+     "how": "hint",
+     "why": true,
+     "label": "Mesophyll mein sugar kyon nahi"
+    },
+    "acids": {
+     "how": "hint",
+     "why": false,
+     "label": "OAA se kaunse acid"
+    },
+    "route": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid ka raasta"
+    },
+    "split": {
+     "how": "hint",
+     "why": false,
+     "label": "Malic acid tootkar"
+    },
+    "back": {
+     "how": "hint",
+     "why": false,
+     "label": "Pyruvate kahan jaaye"
+    },
+    "pepcost": {
+     "how": "hint",
+     "why": false,
+     "label": "PEP dobara: kharcha"
+    },
+    "cyclic": {
+     "how": "hint",
+     "why": true,
+     "label": "Cyclic kyon"
+    },
+    "who": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri pakad kaun"
+    },
+    "twice": {
+     "how": "hint",
+     "why": false,
+     "label": "Do baar pakad"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "co2in": {
+     "how": "hint",
+     "why": false,
+     "label": "CO₂ kis cell mein"
+    },
+    "hco3": {
+     "how": "hint",
+     "why": false,
+     "label": "PEPcase kya pakadta"
+    },
+    "acceptor": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla CO₂ grahi"
+    },
+    "product": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla product"
+    },
+    "nosugar": {
+     "how": "hint",
+     "why": true,
+     "label": "Mesophyll mein sugar kyon nahi"
+    },
+    "acids": {
+     "how": "hint",
+     "why": false,
+     "label": "OAA se kaunse acid"
+    },
+    "whymal": {
+     "how": "hint",
+     "why": true,
+     "label": "Malic acid kyon"
+    },
+    "route": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid ka raasta"
+    },
+    "split": {
+     "how": "hint",
+     "why": false,
+     "label": "Malic acid tootkar"
+    },
+    "back": {
+     "how": "hint",
+     "why": false,
+     "label": "Pyruvate kahan jaaye"
+    },
+    "pepcost": {
+     "how": "hint",
+     "why": false,
+     "label": "PEP dobara: kharcha"
+    },
+    "who": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri pakad kaun"
+    },
+    "whatif": {
+     "how": "missed",
+     "why": false,
+     "label": "What if: PEPcase band"
+    },
+    "wall": {
+     "how": "hint",
+     "why": true,
+     "label": "Hawa ki CO₂ seedhe kyon nahi"
+    },
+    "mend": {
+     "how": "hint",
+     "why": false,
+     "label": "Chakkar phir kaise"
+    },
+    "benefit": {
+     "how": "hint",
+     "why": true,
+     "label": "RuBisCO ka fayda"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "c4plants": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ paudhe pehchano",
+     "inTime": true
+    },
+    "identify": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ patti ki pehchaan",
+     "inTime": true
+    },
+    "co2in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ kis cell mein",
+     "inTime": true
+    },
+    "hco3": {
+     "how": "hint",
+     "why": false,
+     "label": "PEPcase kya pakadta",
+     "inTime": true
+    },
+    "acceptor": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla CO₂ grahi",
+     "inTime": true
+    },
+    "enzyme": {
+     "how": "hint",
+     "why": false,
+     "label": "Pakad ka enzyme",
+     "inTime": true
+    },
+    "product": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla product",
+     "inTime": true
+    },
+    "c4name": {
+     "how": "hint",
+     "why": true,
+     "label": "C₄ naam kyon",
+     "inTime": true
+    },
+    "acids": {
+     "how": "hint",
+     "why": false,
+     "label": "OAA se kaunse acid",
+     "inTime": true
+    },
+    "route": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid ka raasta",
+     "inTime": true
+    },
+    "split": {
+     "how": "hint",
+     "why": false,
+     "label": "Malic acid tootkar",
+     "inTime": true
+    },
+    "decarb": {
+     "how": "hint",
+     "why": false,
+     "label": "Is kadam ka naam",
+     "inTime": true
+    },
+    "back": {
+     "how": "hint",
+     "why": false,
+     "label": "Pyruvate kahan jaaye",
+     "inTime": true
+    },
+    "pepcost": {
+     "how": "hint",
+     "why": false,
+     "label": "PEP dobara: kharcha",
+     "inTime": true
+    },
+    "cyclic": {
+     "how": "hint",
+     "why": true,
+     "label": "Cyclic kyon",
+     "inTime": true
+    },
+    "who": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri pakad kaun",
+     "inTime": true
+    },
+    "twice": {
+     "how": "hint",
+     "why": false,
+     "label": "Do baar pakad",
+     "inTime": true
+    },
+    "twocells": {
+     "how": "hint",
+     "why": false,
+     "label": "Do cell, do enzyme",
+     "inTime": true
+    },
+    "where3": {
+     "how": "hint",
+     "why": false,
+     "label": "Calvin cycle kahan",
+     "inTime": true
+    },
+    "division": {
+     "how": "hint",
+     "why": true,
+     "label": "Kaam ka bantwaara",
+     "inTime": true
+    },
+    "bill": {
+     "how": "hint",
+     "why": false,
+     "label": "Ek CO₂ ka bill",
+     "inTime": true
+    },
+    "glucose": {
+     "how": "hint",
+     "why": false,
+     "label": "Ek glucose ka kharcha",
+     "inTime": true
+    },
+    "worth": {
+     "how": "hint",
+     "why": true,
+     "label": "Mehenga phir bhi kyon",
+     "inTime": true
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 14,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [
+  "00_title.png",
+  "c_01.png",
+  "c_02.png",
+  "c_03.png",
+  "c_04.png",
+  "c_05.png",
+  "c_06.png",
+  "c_07.png",
+  "c_08.png",
+  "c_09.png",
+  "c_10.png",
+  "c_11.png",
+  "c_12.png",
+  "c_13.png",
+  "c_14.png",
+  "c_end.png",
+  "r1_01_where.png",
+  "r1_01_where_wrong.png",
+  "r1_02_main.png",
+  "r1_02_main_wrong.png",
+  "r1_03_special.png",
+  "r1_03_special_wrong.png",
+  "r1_04_kranz.png",
+  "r1_04_kranz_wrong.png",
+  "r1_05_bstraits.png",
+  "r1_05_bstraits_wrong.png",
+  "r1_06_co2in.png",
+  "r1_06_co2in_wrong.png",
+  "r1_07_hco3.png",
+  "r1_07_hco3_wrong.png",
+  "r1_08_acceptor.png",
+  "r1_08_acceptor_wrong.png",
+  "r1_09_pepcarbons.png",
+  "r1_09_pepcarbons_wrong.png",
+  "r1_10_enzyme.png",
+  "r1_10_enzyme_wrong.png",
+  "r1_11_product.png",
+  "r1_11_product_wrong.png",
+  "r1_12_nosugar.png",
+  "r1_12_nosugar_wrong.png",
+  "r1_13_acids.png",
+  "r1_13_acids_wrong.png",
+  "r1_14_route.png",
+  "r1_14_route_wrong.png",
+  "r1_15_split.png",
+  "r1_15_split_wrong.png",
+  "r1_16_back.png",
+  "r1_16_back_wrong.png",
+  "r1_17_pepcost.png",
+  "r1_17_pepcost_wrong.png",
+  "r1_18_cyclic.png",
+  "r1_18_cyclic_wrong.png",
+  "r1_19_who.png",
+  "r1_19_who_wrong.png",
+  "r1_20_twice.png",
+  "r1_20_twice_wrong.png",
+  "r1_end.png",
+  "r1_eq1.png",
+  "r1_eq1_done.png",
+  "r1_eq2.png",
+  "r1_eq2_done.png",
+  "r1_eq3.png",
+  "r1_eq3_done.png",
+  "r1_eq4.png",
+  "r1_eq4_done.png",
+  "r1_eq5.png",
+  "r1_eq5_done.png",
+  "r1_eq6.png",
+  "r1_eq6_done.png",
+  "r2_01_co2in.png",
+  "r2_01_co2in_wrong.png",
+  "r2_02_hco3.png",
+  "r2_02_hco3_wrong.png",
+  "r2_03_acceptor.png",
+  "r2_03_acceptor_wrong.png",
+  "r2_04_product.png",
+  "r2_04_product_wrong.png",
+  "r2_05_nosugar.png",
+  "r2_05_nosugar_wrong.png",
+  "r2_06_acids.png",
+  "r2_06_acids_wrong.png",
+  "r2_07_whymal.png",
+  "r2_07_whymal_wrong.png",
+  "r2_08_route.png",
+  "r2_08_route_wrong.png",
+  "r2_09_split.png",
+  "r2_09_split_wrong.png",
+  "r2_10_back.png",
+  "r2_10_back_wrong.png",
+  "r2_11_pepcost.png",
+  "r2_11_pepcost_wrong.png",
+  "r2_12_who.png",
+  "r2_12_who_wrong.png",
+  "r2_13_whatif.png",
+  "r2_13_whatif_wrong.png",
+  "r2_14_wall.png",
+  "r2_14_wall_wrong.png",
+  "r2_15_mend.png",
+  "r2_15_mend_wrong.png",
+  "r2_16_benefit.png",
+  "r2_16_benefit_wrong.png",
+  "r2_end.png",
+  "r2_eq1.png",
+  "r2_eq1_done.png",
+  "r2_eq2.png",
+  "r2_eq2_done.png",
+  "r2_eq3.png",
+  "r2_eq3_done.png",
+  "r2_eq4.png",
+  "r2_eq4_done.png",
+  "r2_eq5.png",
+  "r2_eq5_done.png",
+  "r2_eq6.png",
+  "r2_eq6_done.png",
+  "r3_01_c4plants.png",
+  "r3_01_c4plants_wrong.png",
+  "r3_02_identify.png",
+  "r3_02_identify_wrong.png",
+  "r3_03_co2in.png",
+  "r3_03_co2in_wrong.png",
+  "r3_04_hco3.png",
+  "r3_04_hco3_wrong.png",
+  "r3_05_acceptor.png",
+  "r3_05_acceptor_wrong.png",
+  "r3_06_enzyme.png",
+  "r3_06_enzyme_wrong.png",
+  "r3_07_product.png",
+  "r3_07_product_wrong.png",
+  "r3_08_c4name.png",
+  "r3_08_c4name_wrong.png",
+  "r3_09_acids.png",
+  "r3_09_acids_wrong.png",
+  "r3_10_route.png",
+  "r3_10_route_wrong.png",
+  "r3_11_split.png",
+  "r3_11_split_wrong.png",
+  "r3_12_decarb.png",
+  "r3_12_decarb_wrong.png",
+  "r3_13_back.png",
+  "r3_13_back_wrong.png",
+  "r3_14_pepcost.png",
+  "r3_14_pepcost_wrong.png",
+  "r3_15_cyclic.png",
+  "r3_15_cyclic_wrong.png",
+  "r3_16_who.png",
+  "r3_16_who_wrong.png",
+  "r3_17_twice.png",
+  "r3_17_twice_wrong.png",
+  "r3_18_twocells.png",
+  "r3_18_twocells_wrong.png",
+  "r3_19_where3.png",
+  "r3_19_where3_wrong.png",
+  "r3_20_division.png",
+  "r3_20_division_wrong.png",
+  "r3_21_bill.png",
+  "r3_21_bill_wrong.png",
+  "r3_22_glucose.png",
+  "r3_22_glucose_wrong.png",
+  "r3_23_worth.png",
+  "r3_23_worth_wrong.png",
+  "r3_end.png",
+  "r3_eq1.png",
+  "r3_eq1_done.png",
+  "r3_eq2.png",
+  "r3_eq2_done.png",
+  "r3_eq3.png",
+  "r3_eq3_done.png",
+  "r3_eq4.png",
+  "r3_eq4_done.png",
+  "r3_eq5.png",
+  "r3_eq5_done.png",
+  "r3_eq6.png",
+  "r3_eq6_done.png"
+ ],
+ "seconds": {
+  "1": 118.9,
+  "2": 111.2,
+  "3": 124.7,
+  "ch": 73.3,
+  "all": 131.1
+ },
+ "parallel": true,
+ "reactions": 18,
+ "ok": true
+}

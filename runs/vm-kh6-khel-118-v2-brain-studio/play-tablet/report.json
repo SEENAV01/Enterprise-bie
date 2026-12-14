@@ -1,0 +1,361 @@
+{
+ "size": [
+  1180,
+  820
+ ],
+ "wrong_first": false,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "where": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ paudhe kahan"
+    },
+    "main": {
+     "how": "self",
+     "why": false,
+     "label": "Sugar ka raasta"
+    },
+    "special": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ ki paanch khaasiyat"
+    },
+    "kranz": {
+     "how": "self",
+     "why": true,
+     "label": "Kranz ka matlab"
+    },
+    "bstraits": {
+     "how": "self",
+     "why": false,
+     "label": "Bundle sheath ki khaasiyat"
+    },
+    "co2in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ kis cell mein"
+    },
+    "hco3": {
+     "how": "self",
+     "why": false,
+     "label": "PEPcase kya pakadta"
+    },
+    "acceptor": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla CO₂ grahi"
+    },
+    "pepcarbons": {
+     "how": "self",
+     "why": false,
+     "label": "PEP ke carbon"
+    },
+    "enzyme": {
+     "how": "self",
+     "why": false,
+     "label": "Pakad ka enzyme"
+    },
+    "product": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla product"
+    },
+    "nosugar": {
+     "how": "self",
+     "why": true,
+     "label": "Mesophyll mein sugar kyon nahi"
+    },
+    "acids": {
+     "how": "self",
+     "why": false,
+     "label": "OAA se kaunse acid"
+    },
+    "route": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid ka raasta"
+    },
+    "split": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid tootkar"
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Pyruvate kahan jaaye"
+    },
+    "pepcost": {
+     "how": "self",
+     "why": false,
+     "label": "PEP dobara: kharcha"
+    },
+    "cyclic": {
+     "how": "self",
+     "why": true,
+     "label": "Cyclic kyon"
+    },
+    "who": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri pakad kaun"
+    },
+    "twice": {
+     "how": "self",
+     "why": false,
+     "label": "Do baar pakad"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "co2in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ kis cell mein"
+    },
+    "hco3": {
+     "how": "self",
+     "why": false,
+     "label": "PEPcase kya pakadta"
+    },
+    "acceptor": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla CO₂ grahi"
+    },
+    "product": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla product"
+    },
+    "nosugar": {
+     "how": "self",
+     "why": true,
+     "label": "Mesophyll mein sugar kyon nahi"
+    },
+    "acids": {
+     "how": "self",
+     "why": false,
+     "label": "OAA se kaunse acid"
+    },
+    "whymal": {
+     "how": "self",
+     "why": true,
+     "label": "Malic acid kyon"
+    },
+    "route": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid ka raasta"
+    },
+    "split": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid tootkar"
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Pyruvate kahan jaaye"
+    },
+    "pepcost": {
+     "how": "self",
+     "why": false,
+     "label": "PEP dobara: kharcha"
+    },
+    "who": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri pakad kaun"
+    },
+    "whatif": {
+     "how": "self",
+     "why": false,
+     "label": "What if: PEPcase band"
+    },
+    "wall": {
+     "how": "self",
+     "why": true,
+     "label": "Hawa ki CO₂ seedhe kyon nahi"
+    },
+    "mend": {
+     "how": "self",
+     "why": false,
+     "label": "Chakkar phir kaise"
+    },
+    "benefit": {
+     "how": "self",
+     "why": true,
+     "label": "RuBisCO ka fayda"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "c4plants": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ paudhe pehchano",
+     "inTime": true
+    },
+    "identify": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ patti ki pehchaan",
+     "inTime": true
+    },
+    "co2in": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ kis cell mein",
+     "inTime": true
+    },
+    "hco3": {
+     "how": "self",
+     "why": false,
+     "label": "PEPcase kya pakadta",
+     "inTime": true
+    },
+    "acceptor": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla CO₂ grahi",
+     "inTime": true
+    },
+    "enzyme": {
+     "how": "self",
+     "why": false,
+     "label": "Pakad ka enzyme",
+     "inTime": true
+    },
+    "product": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla product",
+     "inTime": true
+    },
+    "c4name": {
+     "how": "self",
+     "why": true,
+     "label": "C₄ naam kyon",
+     "inTime": true
+    },
+    "acids": {
+     "how": "self",
+     "why": false,
+     "label": "OAA se kaunse acid",
+     "inTime": true
+    },
+    "route": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid ka raasta",
+     "inTime": true
+    },
+    "split": {
+     "how": "self",
+     "why": false,
+     "label": "Malic acid tootkar",
+     "inTime": true
+    },
+    "decarb": {
+     "how": "self",
+     "why": false,
+     "label": "Is kadam ka naam",
+     "inTime": true
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Pyruvate kahan jaaye",
+     "inTime": true
+    },
+    "pepcost": {
+     "how": "self",
+     "why": false,
+     "label": "PEP dobara: kharcha",
+     "inTime": true
+    },
+    "cyclic": {
+     "how": "self",
+     "why": true,
+     "label": "Cyclic kyon",
+     "inTime": true
+    },
+    "who": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri pakad kaun",
+     "inTime": true
+    },
+    "twice": {
+     "how": "self",
+     "why": false,
+     "label": "Do baar pakad",
+     "inTime": true
+    },
+    "twocells": {
+     "how": "self",
+     "why": false,
+     "label": "Do cell, do enzyme",
+     "inTime": true
+    },
+    "where3": {
+     "how": "self",
+     "why": false,
+     "label": "Calvin cycle kahan",
+     "inTime": true
+    },
+    "division": {
+     "how": "self",
+     "why": true,
+     "label": "Kaam ka bantwaara",
+     "inTime": true
+    },
+    "bill": {
+     "how": "self",
+     "why": false,
+     "label": "Ek CO₂ ka bill",
+     "inTime": true
+    },
+    "glucose": {
+     "how": "self",
+     "why": false,
+     "label": "Ek glucose ka kharcha",
+     "inTime": true
+    },
+    "worth": {
+     "how": "self",
+     "why": true,
+     "label": "Mehenga phir bhi kyon",
+     "inTime": true
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 14,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [],
+ "seconds": {
+  "1": 71.4,
+  "2": 64.3,
+  "3": 74.4,
+  "ch": 63.0,
+  "all": 80.5
+ },
+ "parallel": true,
+ "reactions": 18,
+ "ok": true
+}

@@ -1,0 +1,166 @@
+{
+ "w_back_bs": {
+  "who": "Bundle sheath cell",
+  "en": "Staying in me, you never become PEP again. The enzymes for that are elsewhere."
+ },
+ "w_back_pd": {
+  "who": "Plasmodesmata",
+  "en": "Through us, yes, but where to? Drop pyruvate in the cell beyond us."
+ },
+ "w_back_any": {
+  "who": "Pyruvate",
+  "en": "Not there. Think where the CO₂ catcher is needed."
+ },
+ "h_back": {
+  "who": "PEPcase",
+  "en": "Go back to where the very first catch of CO₂ happens."
+ },
+ "d_back": {
+  "who": "Mesophyll cell",
+  "en": "Back to me, through the plasmodesmata: here pyruvate is remade into PEP."
+ },
+ "q_cost": {
+  "who": "Pyruvate",
+  "en": "To become PEP again I need energy. Pay what it costs to remake one PEP."
+ },
+ "k_nadph": {
+  "who": "RuBisCO",
+  "en": "NADPH brings electrons for reducing, not energy for this step; remaking PEP is paid in ATP."
+ },
+ "k_adp": {
+  "who": "PEPcase",
+  "en": "ADP is spent ATP; it has no energy left to give."
+ },
+ "m_atp": {
+  "who": "Pyruvate",
+  "en": "Without ATP's energy I cannot climb back up to PEP."
+ },
+ "e_atp": {
+  "who": "Mesophyll cell",
+  "en": "Too many! Two ATP remake one PEP; more is wasted."
+ },
+ "h_cost": {
+  "who": "Mesophyll cell",
+  "en": "Per CO₂ a C₄ leaf spends 5 ATP in all, and the Calvin cycle uses 3 of them."
+ },
+ "d_cost": {
+  "who": "Mesophyll cell",
+  "en": "Two ATP for one PEP: that is the extra price a C₄ leaf pays for every CO₂."
+ },
+ "q_cyclic": {
+  "who": "PEPcase",
+  "en": "Why is the Hatch and Slack pathway called a cyclic process?"
+ },
+ "x_cy_ring": {
+  "who": "Bundle sheath cell",
+  "en": "The ring round the vein is the Kranz wreath of cells; cyclic means something else."
+ },
+ "x_cy_day": {
+  "who": "RuBisCO",
+  "en": "Day and night are not the reason; this cycle turns all day long, again and again."
+ },
+ "h_cyclic": {
+  "who": "Mesophyll cell",
+  "en": "Follow PEP: it was used up at the start. Where did the last step leave us?"
+ },
+ "b_back": {
+  "who": "PEPcase",
+  "en": "The 3-carbon molecule is transported back to the mesophyll where it is converted to PEP again, thus, completing the cycle.",
+  "book": true
+ },
+ "b_cyclic": {
+  "who": "PEPcase",
+  "en": "This pathway that has been named the Hatch and Slack Pathway, is again a cyclic process.",
+  "book": true
+ },
+ "s_pep": {
+  "who": "PEPcase",
+  "en": "One PEP went out and one came back: my pool is full again for the next CO₂."
+ },
+ "q_who": {
+  "who": "Bundle sheath cell",
+  "en": "The freed CO₂ is collecting in my chloroplast. Who fixes it now?"
+ },
+ "x_who_pep": {
+  "who": "Bundle sheath cell",
+  "en": "I lack PEPcase; it works only out in the mesophyll."
+ },
+ "x_who_leak": {
+  "who": "Thick wall",
+  "en": "Not past me! My thick walls let very little gas out, so the CO₂ stays in."
+ },
+ "h_who": {
+  "who": "Bundle sheath cell",
+  "en": "The Calvin cycle's first step happens in me. Which enzyme makes that step?"
+ },
+ "b_calvin": {
+  "who": "RuBisCO",
+  "en": "The CO₂ released in the bundle sheath cells enters the C₃ or the Calvin pathway, a pathway common to all plants.",
+  "book": true
+ },
+ "b_rich": {
+  "who": "Bundle sheath cell",
+  "en": "The bundle sheath cells are … rich in an enzyme Ribulose bisphosphate carboxylase-oxygenase (RuBisCO), but lack PEPcase.",
+  "book": true
+ },
+ "s_rub": {
+  "who": "RuBisCO",
+  "en": "One CO₂ plus one RuBP gave two 3-PGA. From here my Calvin cycle goes on to sugar, inside the bundle sheath."
+ },
+ "q_twice": {
+  "who": "RuBisCO",
+  "en": "Think of this one CO₂'s whole trip. How many times was it fixed, and how much carbon was lost?"
+ },
+ "x_tw_once": {
+  "who": "PEPcase",
+  "en": "Count the catchers: I fixed it first, then RuBisCO fixed it again."
+ },
+ "x_tw_lost": {
+  "who": "Mesophyll cell",
+  "en": "The carbon caught here is the very one freed in the bundle sheath; only its place changed."
+ },
+ "h_twice": {
+  "who": "RuBisCO",
+  "en": "Count the enzymes that grabbed it, and ask: did any carbon leave the leaf?"
+ },
+ "q_whatif": {
+  "who": "Mesophyll cell",
+  "en": "What if PEPcase in the mesophyll stopped working? What would happen to the Calvin cycle in the bundle sheath?"
+ },
+ "j_ok": {
+  "who": "RuBisCO",
+  "en": "You saw it coming. The stored CO₂ is used up and no C₄ acid brings more, so my cycle nearly stops."
+ },
+ "j_no": {
+  "who": "RuBisCO",
+  "en": "Look: the stored CO₂ is used up and no C₄ acid brings more. My cycle has nearly stopped."
+ },
+ "q_wall": {
+  "who": "RuBisCO",
+  "en": "The air around the leaf is full of CO₂. Why can't I simply take it from there?"
+ },
+ "x_wl_air": {
+  "who": "Thick wall",
+  "en": "Air always holds CO₂; the trouble is getting it through me."
+ },
+ "x_wl_join": {
+  "who": "RuBisCO",
+  "en": "I join CO₂ very well; it just has to reach me first."
+ },
+ "h_wall": {
+  "who": "Thick wall",
+  "en": "Look at the edge of the bundle sheath. What is special about me?"
+ },
+ "q_mend": {
+  "who": "Bundle sheath cell",
+  "en": "How can my Calvin cycle start again?"
+ },
+ "x_md_rubp": {
+  "who": "RuBisCO",
+  "en": "I have RuBP; without CO₂, more RuBP changes nothing."
+ },
+ "x_md_holes": {
+  "who": "Thick wall",
+  "en": "Holes would let some air CO₂ in, but the CO₂ we collect would leak out too."
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "b_bs": {
+  "who": "Thick wall",
+  "en": "The bundle sheath cells may form several layers around the vascular bundles; they are characterised by having a large number of chloroplasts, thick walls impervious to gaseous exchange and no intercellular spaces.",
+  "book": true
+ },
+ "q_co2in": {
+  "who": "RuBisCO",
+  "en": "Air's CO₂ has come in through a stomatal pore. Which cell catches it first? Send it there."
+ },
+ "w_co2_bs": {
+  "who": "Thick wall",
+  "en": "Thud! My thick walls are impervious to gaseous exchange: hardly any of air's CO₂ gets in through me."
+ },
+ "w_co2_rub": {
+  "who": "RuBisCO",
+  "en": "I would love it, but I sit behind the bundle sheath's thick wall. Another cell must catch it first."
+ },
+ "w_co2_vein": {
+  "who": "Bundle sheath cell",
+  "en": "The vein carries water and food; it does not catch CO₂ from the air."
+ },
+ "w_co2_pd": {
+  "who": "Plasmodesmata",
+  "en": "We join the insides of two cells; air's CO₂ does not start its trip with us."
+ },
+ "w_co2_any": {
+  "who": "Mesophyll cell",
+  "en": "That spot catches nothing. Aim at a cell."
+ },
+ "h_co2in": {
+  "who": "Plasmodesmata",
+  "en": "Which cells touch the leaf's air spaces, and which one is walled in tight?"
+ },
+ "d_co2in": {
+  "who": "Mesophyll cell",
+  "en": "Here, into me! I sit next to the air spaces, so air's CO₂ reaches me first."
+ },
+ "s_co2in": {
+  "who": "Mesophyll cell",
+  "en": "Got it! The outer mesophyll meets air's CO₂ first; the bundle sheath's thick wall keeps the air out."
+ },
+ "q_hco3": {
+  "who": "PEPcase",
+  "en": "In the cell's water, CO₂ changes form before I can catch it. Which form do I catch?"
+ },
+ "x_hco3_co2": {
+  "who": "PEPcase",
+  "en": "Close, but plain CO₂ first dissolves in the cell's water; I catch its dissolved form."
+ },
+ "x_hco3_o2": {
+  "who": "RuBisCO",
+  "en": "O₂ is what I sometimes grab by mistake. PEPcase never takes O₂."
+ },
+ "h_hco3": {
+  "who": "Mesophyll cell",
+  "en": "Soda water fizzes with CO₂: dissolved in water, it becomes an ion with a minus charge."
+ },
+ "d_hco3": {
+  "who": "PEPcase",
+  "en": "This one: HCO₃⁻, bicarbonate, the form CO₂ takes in the cell's water."
+ },
+ "s_m1": {
+  "who": "Mesophyll cell",
+  "en": "The CO₂ is inside me now, dissolved in my water as HCO₃⁻."
+ },
+ "q_acc": {
+  "who": "PEPcase",
+  "en": "I hold HCO₃⁻ now. Which molecule do I fix it onto?"
+ },
+ "x_acc_rubp": {
+  "who": "RuBisCO",
+  "en": "RuBP is my partner in the bundle sheath. The mesophyll has no RuBisCO, so RuBP is no use here."
+ },
+ "x_acc_pyr": {
+  "who": "PEPcase",
+  "en": "Pyruvate cannot take CO₂; it has to be remade into my partner first."
+ },
+ "x_acc_oaa": {
+  "who": "Mesophyll cell",
+  "en": "OAA is what comes out after fixing; it cannot take another CO₂."
+ },
+ "h_acc": {
+  "who": "Mesophyll cell",
+  "en": "It has 3 carbons and a phosphate, and it waits right here in the mesophyll."
+ },
+ "d_acc": {
+  "who": "PEPcase",
+  "en": "PEP, phosphoenol pyruvate: my 3-carbon partner, waiting here in the mesophyll."
+ },
+ "q_pepc": {
+  "who": "PEPcase",
+  "en": "How many carbons does PEP have?"
+ },
+ "x_pepc_4": {
+  "who": "PEPcase",
+  "en": "Four is what PEP has after it takes one CO₂: that is the product, not PEP."
+ },
+ "x_pepc_5": {
+  "who": "RuBisCO",
+  "en": "Five carbons is my RuBP, the Calvin cycle's catcher, not PEP."
+ },
+ "h_pepc": {
+  "who": "Mesophyll cell",
+  "en": "Work back from the product: it has 4 carbons, and one of them came from CO₂."
+ },
+ "b_acceptor": {
+  "who": "PEPcase",
+  "en": "The primary CO₂ acceptor is a 3-carbon molecule phosphoenol pyruvate (PEP) and is present in the mesophyll cells.",
+  "book": true
+ },
+ "q_enz": {
+  "who": "Mesophyll cell",
+  "en": "Which enzyme fixes HCO₃⁻ onto PEP?"
+ },
+ "x_enz_rub": {
+  "who": "Bundle sheath cell",
+  "en": "RuBisCO is not in the mesophyll at all; it works inside me, the bundle sheath."
+ },
+ "x_enz_pep": {
+  "who": "PEPcase",
+  "en": "PEP is the molecule that takes the CO₂; the enzyme that speeds the catch is a different thing."
+ },
+ "h_enz": {
+  "who": "Mesophyll cell",
+  "en": "It works only in the mesophyll; the other big enzyme waits in the bundle sheath."
+ },
+ "b_enzyme": {
+  "who": "PEPcase",
+  "en": "The enzyme responsible for this fixation is PEP carboxylase or PEPcase.",
+  "book": true
+ },
+ "q_prod": {
+  "who": "Mesophyll cell",
+  "en": "HCO₃⁻ meets PEP at the enzyme. What comes out?"
+ },
+ "x_prod_pga": {
+  "who": "RuBisCO",
+  "en": "3-PGA is what I make in the Calvin cycle, a 3-carbon acid. This catch makes a 4-carbon one."
+ },
+ "x_prod_rubp": {
+  "who": "Bundle sheath cell",
+  "en": "RuBP is not made by this catch; it is RuBisCO's 5-carbon partner, here in me."
+ },
+ "x_prod_mal": {
+  "who": "Mesophyll cell",
+  "en": "Malic acid comes a step later, made from the first product."
+ },
+ "h_prod": {
+  "who": "PEPcase",
+  "en": "Count: PEP's 3 carbons plus 1 from CO₂. The very first product has that many."
+ },
+ "d_prod": {
+  "who": "PEPcase",
+  "en": "OAA, oxaloacetic acid: 3 carbons of PEP plus 1 from CO₂ make this 4-carbon acid."
+ },
+ "b_oaa": {
+  "who": "Mesophyll cell",
+  "en": "The C₄ acid OAA is formed in the mesophyll cells.",
+  "book": true
+ },
+ "s_m2": {
+  "who": "PEPcase",
+  "en": "Three carbons of PEP plus one from CO₂: a 4-carbon acid. My catch is done!"
+ }
+}

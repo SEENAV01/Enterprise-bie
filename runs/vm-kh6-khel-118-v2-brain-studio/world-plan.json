@@ -1,0 +1,19 @@
+{"schema": "bie.khel-world/1", "film_world": "do-cells", "light": false,
+ "places": [
+   {"id": "meso", "name": "Mesophyll cell", "at": [13, 46], "r": 60, "aliases": ["mesophyll", "Mesophyll"]},
+   {"id": "pepcase", "name": "PEPcase", "at": [27, 37], "r": 55},
+   {"id": "regen", "name": "Regeneration", "at": [26, 66], "r": 50, "hidden": true},
+   {"id": "pd", "name": "Plasmodesmata", "at": [42, 49], "r": 70, "aliases": ["plasmodesmata"]},
+   {"id": "bs", "name": "Bundle sheath cell", "at": [55, 74], "r": 70, "aliases": ["bundle sheath", "Bundle sheath"]},
+   {"id": "decarb", "name": "Decarboxylation", "at": [61, 49], "r": 50, "hidden": true},
+   {"id": "rubisco", "name": "RuBisCO", "at": [77, 44], "r": 60},
+   {"id": "wall", "name": "Thick wall", "at": [44, 14], "hidden": true, "wall": true,
+    "paths": [[[42.5, 6], [42.5, 26]], [[42.5, 73], [43, 87]], [[42.5, 6], [93, 4]], [[43, 87], [93, 87]], [[93, 4], [93, 87]]]}],
+ "regions": [
+   {"id": "air", "name": "Air space", "at": [[20, 92]], "r": 5, "bead": "CO2"},
+   {"id": "pool", "name": "PEP", "at": [[20, 30]], "r": 5, "bead": "PEP"},
+   {"id": "bsco2", "name": "Stored CO₂", "at": [[65, 40]], "r": 4, "bead": "CO2"}],
+ "faces": {"meso": "meso", "pepcase": "pepcase", "pd": "pd", "bs": "bs", "rubisco": [72, 51], "wall": [44, 20]},
+ "cams": {"meso": ["meso", "pepcase", "regen", "pd"],
+          "sheath": ["pd", "decarb", "rubisco", "bsco2", "bs"],
+          "path": ["pepcase", "pd", "decarb"]}}

@@ -1,0 +1,255 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "khel",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-khel-maker skill); built, voiced and played by BIE",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "Picture: `do-cells` (mesophyll cell, plasmodesmata, thick-walled bundle sheath with RuBisCO). 35 questions (20, 16 and 23 asked in rounds 1–3) plus a 14-item challenge. Check's last line: `0 problem(s)`",
+   "turns": 64,
+   "usage": {
+    "input_tokens": 8188040,
+    "output_tokens": 187815
+   },
+   "minutes": 27.23
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote 41 lines to `out-3.json`, one for each line id in the input, each with its Hinglish and Devanagari.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 112196,
+    "output_tokens": 5308
+   },
+   "minutes": 0.81
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote 41 lines to out-4.json, one for every line id in the input; the check that the file loads and the ids match couldn't run because the shell was blocked.",
+   "turns": 4,
+   "usage": {
+    "input_tokens": 155120,
+    "output_tokens": 5752
+   },
+   "minutes": 0.87
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote 40 lines to `out-2.json`. I couldn't run the automatic check that the file loads and its line ids match the input, because the shell was blocked; I checked the ids by hand.",
+   "turns": 4,
+   "usage": {
+    "input_tokens": 156590,
+    "output_tokens": 6634
+   },
+   "minutes": 0.96
+  },
+  {
+   "step": "boli",
+   "reply": "I wrote 40 lines to `out-1.json`, one for each line id in the input. I couldn't run the script that matches the ids because the shell was blocked, so I compared them by hand.",
+   "turns": 4,
+   "usage": {
+    "input_tokens": 156558,
+    "output_tokens": 6626
+   },
+   "minutes": 0.98
+  },
+  {
+   "step": "boli",
+   "reply": "37 lines likhi, `out-5.json` mein save ho gayi hain.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 106905,
+    "output_tokens": 5342
+   },
+   "minutes": 0.73
+  },
+  {
+   "step": "review",
+   "reply": "I fixed 9 faults, and the check prints `0 problem(s)`. Round 3 still needs a fresh play before it counts as reviewed: the tester's click timed out, so round 3 has no pictures. The tablet run also stopped before the challenge; on the phone the challenge played 14 of 14. Two faults were serious: a hint bubble showed broken HTML, and a name chip on the bundle sheath said \"Vascular bundle\". The other seven fixes, and how the HTML bug can recur from other place or region names, are in `review.md`.",
+   "turns": 63,
+   "usage": {
+    "input_tokens": 16499080,
+    "output_tokens": 45408
+   },
+   "minutes": 7.32
+  },
+  {
+   "step": "boli 2",
+   "reply": "1 line written to `out-1.json`.",
+   "turns": 3,
+   "usage": {
+    "input_tokens": 99286,
+    "output_tokens": 360
+   },
+   "minutes": 0.1
+  }
+ ],
+ "times": {
+  "claude: plan": 27.23,
+  "boli": 1.53,
+  "cut": 0.0,
+  "build 1": 6.48,
+  "play 1": 2.51,
+  "claude: review": 7.32,
+  "boli 2": 0.1,
+  "build 2": 0.29,
+  "play 2": 2.22
+ },
+ "film": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-kf2-film-118h-for-khel-brain-studio",
+  "pictures": [
+   "c3-c4",
+   "do-cells",
+   "garam-khet",
+   "madhumakhi",
+   "makka-patti",
+   "pepcase",
+   "rubisco"
+  ],
+  "worlds": [
+   "c3-c4",
+   "do-cells",
+   "garam-khet",
+   "madhumakhi",
+   "makka-patti",
+   "pepcase",
+   "rubisco"
+  ],
+  "maps_from": "the film's own records"
+ },
+ "heading": {
+  "number": "11.8",
+  "parts": 1,
+  "book_paragraphs": 16
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "notional_usd": 23.4901,
+ "boli": {
+  "lines": 197,
+  "written": 197,
+  "calls": 5,
+  "errors": []
+ },
+ "check": {
+  "after_plan": 0,
+  "problems": [],
+  "after_review": 0
+ },
+ "cut": {
+  "wanted": 0
+ },
+ "build 1": {
+  "ok": true,
+  "page": "/var/lib/bie/runs/kh6-khel-118-v2/work/KHEL.html",
+  "bytes": 11008493,
+  "lines": 197,
+  "voiced": 197
+ },
+ "play 1": {
+  "play": {
+   "ok": false,
+   "stuck": [
+    "round 3: the play-tester stopped: TimeoutError: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-r=\\\"3\\\"]\")\n  -     - locator resolved to <button class=\"rb\" data-r=\"3\">…</button>\n  -   - attempting click action\n  -    "
+   ],
+   "missing": [],
+   "errors": [],
+   "seconds": {
+    "1": 127.7,
+    "2": 117.3,
+    "ch": 84.8,
+    "all": 149.2
+   }
+  },
+  "play-tablet": {
+   "ok": false,
+   "stuck": [
+    "round 3: the play-tester stopped: TimeoutError: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-r=\\\"3\\\"]\")\n  -     - locator resolved to <button class=\"rb\" data-r=\"3\">…</button>\n  -   - attempting click action\n  -    ",
+    "round ch: the play-tester stopped: TimeoutError: Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-r=\\\"ch\\\"]\")\n  -     - locator resolved to <button data-r=\"ch\" class=\"rb ch\">…</button>\n  -   - attempting click action\n  "
+   ],
+   "missing": [],
+   "errors": [],
+   "seconds": {
+    "1": 82.2,
+    "2": 77.6,
+    "all": 102.3
+   }
+  }
+ },
+ "boli 2": {
+  "lines": 1,
+  "written": 1,
+  "calls": 1,
+  "errors": []
+ },
+ "build 2": {
+  "ok": true,
+  "page": "/var/lib/bie/runs/kh6-khel-118-v2/work/KHEL.html",
+  "bytes": 10928750,
+  "lines": 195,
+  "voiced": 195
+ },
+ "play 2": {
+  "play": {
+   "ok": true,
+   "stuck": [],
+   "missing": [],
+   "errors": [],
+   "seconds": {
+    "1": 118.9,
+    "2": 111.2,
+    "3": 124.7,
+    "ch": 73.3,
+    "all": 131.1
+   }
+  },
+  "play-tablet": {
+   "ok": true,
+   "stuck": [],
+   "missing": [],
+   "errors": [],
+   "seconds": {
+    "1": 71.4,
+    "2": 64.3,
+    "3": 74.4,
+    "ch": 63.0,
+    "all": 80.5
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 25473775,
+  "output_tokens": 263245
+ },
+ "published": [
+  "notes.md",
+  "world-plan.json",
+  "khel.json",
+  "review.md",
+  "check.txt",
+  "KHEL.html",
+  "KHEL.form.json",
+  "KHEL.world.json",
+  "lines.md",
+  "heading.json",
+  "play/",
+  "play-tablet/"
+ ],
+ "minutes": 48.0
+}

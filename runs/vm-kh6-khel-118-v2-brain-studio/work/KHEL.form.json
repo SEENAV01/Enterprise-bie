@@ -1,0 +1,3902 @@
+{
+ "schema": "bie.khel/1",
+ "id": "11.8",
+ "section": "11.8",
+ "title": "11.8 The C₄ Pathway: one CO₂, caught twice",
+ "book_name": "NCERT · Biology XI · Ch 11",
+ "title_card": {
+  "kicker": "BIE · XI, 11.8",
+  "text": "Inside a maize leaf, help PEPcase and RuBisCO pass one CO₂ from the air to the Calvin cycle. You decide every step before it happens.",
+  "legend": [
+   {
+    "kind": "bead",
+    "t": "1 moti = 1 molecule (CO₂ or PEP)"
+   }
+  ],
+  "note": "Game target: 1 OAA and 1 CO₂ handed to the Calvin cycle, in one turn. A real leaf runs this turn again and again, in every cell pair, all day long."
+ },
+ "cast": {
+  "meso": {
+   "name": "Mesophyll cell",
+   "colour": "#74b816",
+   "voice": "warm"
+  },
+  "pepcase": {
+   "name": "PEPcase",
+   "colour": "#e8590c",
+   "voice": "bright"
+  },
+  "pd": {
+   "name": "Plasmodesmata",
+   "colour": "#1098ad",
+   "voice": "quick"
+  },
+  "wall": {
+   "name": "Thick wall",
+   "colour": "#a0522d",
+   "voice": "wall"
+  },
+  "bs": {
+   "name": "Bundle sheath cell",
+   "colour": "#2b8a3e",
+   "voice": "deep"
+  },
+  "rubisco": {
+   "name": "RuBisCO",
+   "colour": "#5c940d",
+   "voice": "big"
+  },
+  "mal": {
+   "name": "Malic acid",
+   "colour": "#d6336c",
+   "voice": "calm"
+  },
+  "pyr": {
+   "name": "Pyruvate",
+   "colour": "#1c7ed6",
+   "voice": "electron"
+  }
+ },
+ "thing_faces": {
+  "mal": "mal",
+  "pyr": "pyr"
+ },
+ "things": {
+  "co2": {
+   "what": "CO2",
+   "label": "CO₂"
+  },
+  "o2": {
+   "what": "O2",
+   "label": "O₂"
+  },
+  "hco3": {
+   "what": "HCO3-",
+   "label": "HCO₃⁻",
+   "pill": "#4dabf7"
+  },
+  "pep": {
+   "what": "PEP",
+   "label": "PEP",
+   "pill": "#f59f00"
+  },
+  "oaa": {
+   "what": "OAA",
+   "label": "OAA",
+   "pill": "#9c36b5"
+  },
+  "mal": {
+   "what": "malate",
+   "label": "Malic acid",
+   "pill": "#d6336c"
+  },
+  "asp": {
+   "what": "aspartate",
+   "label": "Aspartic acid",
+   "pill": "#7048e8"
+  },
+  "pyr": {
+   "what": "pyruvate",
+   "label": "Pyruvate",
+   "pill": "#1c7ed6"
+  },
+  "rubp": {
+   "what": "RuBP",
+   "label": "RuBP",
+   "pill": "#2f9e44"
+  },
+  "pga": {
+   "what": "3-PGA",
+   "label": "3-PGA",
+   "pill": "#66a80f"
+  },
+  "glucose": {
+   "what": "glucose",
+   "label": "Glucose",
+   "pill": "#f08c00"
+  },
+  "atp": {
+   "what": "ATP",
+   "label": "ATP",
+   "pill": "#e8590c"
+  },
+  "nadph": {
+   "what": "NADPH",
+   "label": "NADPH",
+   "pill": "#5f3dc4"
+  },
+  "adp": {
+   "what": "ADP",
+   "label": "ADP",
+   "pill": "#868e96"
+  },
+  "o_sorghum": {
+   "label": "Sorghum"
+  },
+  "o_sugarcane": {
+   "label": "Sugarcane"
+  },
+  "o_wheat": {
+   "label": "Wheat"
+  },
+  "o_rice": {
+   "label": "Rice"
+  },
+  "o_bean": {
+   "label": "Bean"
+  }
+ },
+ "counts": {
+  "air": 4,
+  "pool": 1,
+  "bsco2": 2
+ },
+ "challenge_counts": {
+  "air": 4,
+  "pool": 1,
+  "bsco2": 2
+ },
+ "goals": [
+  {
+   "key": "oaa",
+   "label": "OAA",
+   "colour": "#9c36b5"
+  },
+  {
+   "key": "calvin",
+   "label": "CO₂ to Calvin cycle",
+   "colour": "#2f9e44"
+  }
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "title": "Round 1",
+   "sub": "naam ke saath",
+   "names": true,
+   "book": true,
+   "intro": [
+    "r1a",
+    "r1b"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Round 2",
+   "sub": "bina naam + what if",
+   "intro": [
+    "r2"
+   ],
+   "twist": "raat"
+  },
+  {
+   "n": 3,
+   "title": "Round 3",
+   "sub": "ulti duniya",
+   "mirror": true,
+   "intro": [
+    "r3"
+   ],
+   "twist": "ghadi"
+  }
+ ],
+ "lines": {
+  "r1a": {
+   "who": "meso",
+   "en": "Welcome inside a maize leaf! I am a mesophyll cell, and my big green neighbour is a bundle sheath cell.",
+   "hi": "Maize ki patti ke andar aapka swagat hai! Main mesophyll cell hoon, aur mera bada hara padosi bundle sheath cell hai.",
+   "dev": "मेज़ की पत्ती के अंदर आपका स्वागत है! मैं मीज़ोफ़िल सेल हूँ, और मेरा बड़ा हरा पड़ोसी बंडल शीथ सेल है।"
+  },
+  "r1b": {
+   "who": "rubisco",
+   "en": "I am RuBisCO, deep in the bundle sheath. I start sugar-making, but only when CO₂ reaches me. Help us pass one CO₂ along!",
+   "hi": "Main RuBisCO hoon, bundle sheath ke andar gehraai mein. Main sugar banana shuru karta hoon, par tabhi jab CO₂ mujh tak pahunche. Ek CO₂ aage pahunchane mein hamari madad karo!",
+   "dev": "मैं रूबिस्को हूँ, बंडल शीथ के अंदर गहराई में। मैं शुगर बनाना शुरू करता हूँ, पर तभी जब सीओटू मुझ तक पहुँचे। एक सीओटू आगे पहुँचाने में हमारी मदद करो!"
+  },
+  "r2": {
+   "who": "bs",
+   "en": "Round 2: no names now. Pass one CO₂ along from memory, and then we test a what-if.",
+   "hi": "Round 2: ab naam nahi dikhenge. Yaad se ek CO₂ aage pahunchao, phir ek what-if test karenge.",
+   "dev": "राउंड टू: अब नाम नहीं दिखेंगे। याद से एक सीओटू आगे पहुँचाओ, फिर एक व्हाट-इफ़ टेस्ट करेंगे।"
+  },
+  "r3": {
+   "who": "pd",
+   "en": "Round 3: the leaf is flipped, left for right. Find every cell and channel again by what it does.",
+   "hi": "Round 3: patti ulat gayi hai, left ki jagah right. Har cell aur channel ko uske kaam se phir dhoondho.",
+   "dev": "राउंड थ्री: पत्ती उलट गई है, लेफ़्ट की जगह राइट। हर सेल और चैनल को उसके काम से फिर ढूँढो।"
+  },
+  "q_where": {
+   "who": "meso",
+   "en": "C₄ plants like maize grow best in which kind of place?",
+   "ask": true,
+   "hi": "Maize jaise C₄ plants kis tarah ki jagah mein sabse achha ugte hain?",
+   "dev": "मेज़ जैसे सी फ़ोर प्लांट्स किस तरह की जगह में सबसे अच्छा उगते हैं?"
+  },
+  "x_where_cool": {
+   "who": "meso",
+   "en": "In cool, wet places C₃ plants do well; the C₄ way pays off where plants struggle to keep water.",
+   "hi": "Thandi, geeli jagah mein C₃ plants achha karte hain; C₄ ka tareeka wahan kaam aata hai jahan paani bachana mushkil ho.",
+   "dev": "ठंडी, गीली जगह में सी थ्री प्लांट्स अच्छा करते हैं; सी फ़ोर का तरीका वहाँ काम आता है जहाँ पानी बचाना मुश्किल हो।"
+  },
+  "x_where_shade": {
+   "who": "rubisco",
+   "en": "In shade the light is weak, and C₄ plants work best in strong light.",
+   "hi": "Chhaanv mein roshni kamzor hoti hai, aur C₄ plants tez roshni mein sabse achha kaam karte hain.",
+   "dev": "छाँव में रोशनी कमज़ोर होती है, और सी फ़ोर प्लांट्स तेज़ रोशनी में सबसे अच्छा काम करते हैं।"
+  },
+  "h_where": {
+   "who": "meso",
+   "en": "Think of a maize field in the middle of a hot Indian summer.",
+   "hi": "Garmi ke beech mein, tapti Indian summer mein maize ke khet ke baare mein socho.",
+   "dev": "गर्मी के बीच में, तपती इंडियन समर में मेज़ के खेत के बारे में सोचो।"
+  },
+  "b_tropics": {
+   "who": "meso",
+   "en": "Plants that are adapted to dry tropical regions have the C₄ pathway mentioned earlier.",
+   "book": "NCERT XI 11.8",
+   "hi": "Jo plants sookhe garam tropical ilaakon ke hisaab se dhale hain, unmein C₄ pathway hota hai.",
+   "dev": "जो प्लांट्स सूखे गरम ट्रॉपिकल इलाक़ों के हिसाब से ढले हैं, उनमें सी फ़ोर पाथवे होता है।"
+  },
+  "q_main": {
+   "who": "rubisco",
+   "en": "C₄ plants first catch CO₂ into a 4-carbon acid. Which pathway then makes their sugar?",
+   "ask": true,
+   "hi": "C₄ plants pehle CO₂ ko ek 4-carbon acid mein pakadte hain. Phir unki sugar kaun sa pathway banata hai?",
+   "dev": "सी फ़ोर प्लांट्स पहले सीओटू को एक फ़ोर-कार्बन एसिड में पकड़ते हैं। फिर उनकी शुगर कौन सा पाथवे बनाता है?"
+  },
+  "x_main_c4": {
+   "who": "pepcase",
+   "en": "My C₄ steps only catch CO₂ and carry it in; they make no sugar.",
+   "hi": "Mere C₄ steps sirf CO₂ pakadte hain aur andar le jaate hain; woh sugar nahi banate.",
+   "dev": "मेरे सी फ़ोर स्टेप्स सिर्फ़ सीओटू पकड़ते हैं और अंदर ले जाते हैं; वो शुगर नहीं बनाते।"
+  },
+  "x_main_pr": {
+   "who": "rubisco",
+   "en": "Photorespiration wastes carbon and energy in light; it makes no sugar at all.",
+   "hi": "Photorespiration roshni mein carbon aur energy barbaad karta hai; woh bilkul sugar nahi banata.",
+   "dev": "फ़ोटोरेस्पिरेशन रोशनी में कार्बन और एनर्जी बर्बाद करता है; वो बिल्कुल शुगर नहीं बनाता।"
+  },
+  "h_main": {
+   "who": "rubisco",
+   "en": "Sugar is made by one and the same cycle in every green plant.",
+   "hi": "Har hare plant mein sugar ek hi cycle se banti hai.",
+   "dev": "हर हरे प्लांट में शुगर एक ही साइकिल से बनती है।"
+  },
+  "b_main": {
+   "who": "rubisco",
+   "en": "Though these plants have the C₄ oxaloacetic acid as the first CO₂ fixation product they use the C₃ pathway or the Calvin cycle as the main biosynthetic pathway.",
+   "book": "NCERT XI 11.8",
+   "hi": "In plants mein CO₂ pakadne ka pehla product C₄ oxaloacetic acid hota hai, phir bhi sugar banane ka main raasta C₃ pathway yaani Calvin cycle hi hai.",
+   "dev": "इन प्लांट्स में सीओटू पकड़ने का पहला प्रोडक्ट सी फ़ोर ऑक्सालोएसिटिक एसिड होता है, फिर भी शुगर बनाने का मेन रास्ता सी थ्री पाथवे यानी कैल्विन साइकिल ही है।"
+  },
+  "q_special": {
+   "who": "meso",
+   "en": "C₄ plants are special. Tick every way they are special.",
+   "ask": true,
+   "hi": "C₄ plants khaas hain. Har woh baat tick karo jis wajah se woh khaas hain.",
+   "dev": "सी फ़ोर प्लांट्स ख़ास हैं। हर वो बात टिक करो जिस वजह से वो ख़ास हैं।"
+  },
+  "x_sp_water": {
+   "who": "meso",
+   "en": "No: C₄ plants are adapted to dry places, and they keep their pores less open to save water.",
+   "hi": "Nahi: C₄ plants sookhi jagah ke liye dhale hain, aur paani bachane ke liye apne pores kam khole rakhte hain.",
+   "dev": "नहीं: सी फ़ोर प्लांट्स सूखी जगह के लिए ढले हैं, और पानी बचाने के लिए अपने पोर्स कम खोले रखते हैं।"
+  },
+  "x_sp_calvin": {
+   "who": "rubisco",
+   "en": "No: their sugar is still made by my Calvin cycle; the C₄ steps only feed me CO₂.",
+   "hi": "Nahi: unki sugar ab bhi meri Calvin cycle se hi banti hai; C₄ steps bas mujhe CO₂ khilaate hain.",
+   "dev": "नहीं: उनकी शुगर अब भी मेरी कैल्विन साइकिल से ही बनती है; सी फ़ोर स्टेप्स बस मुझे सीओटू खिलाते हैं।"
+  },
+  "h_special": {
+   "who": "meso",
+   "en": "Five are true: one is inside the leaf, two are about sun and heat, one about a wasteful process, one about growth.",
+   "hi": "Paanch sahi hain: ek patti ke andar ki baat, do dhoop aur garmi ki, ek ek barbaadi wale process ki, ek growth ki.",
+   "dev": "पाँच सही हैं: एक पत्ती के अंदर की बात, दो धूप और गर्मी की, एक एक बर्बादी वाले प्रोसेस की, एक ग्रोथ की।"
+  },
+  "b_special": {
+   "who": "meso",
+   "en": "C₄ plants are special: They have a special type of leaf anatomy, they tolerate higher temperatures, they show a response to high light intensities, they lack a process called photorespiration and have greater productivity of biomass.",
+   "book": "NCERT XI 11.8",
+   "hi": "C₄ plants khaas hain: unki patti ki banawat khaas hai, woh zyada garmi seh lete hain, tez roshni mein achha kaam karte hain, unmein photorespiration nahi hota, aur woh zyada biomass banate hain.",
+   "dev": "सी फ़ोर प्लांट्स ख़ास हैं: उनकी पत्ती की बनावट ख़ास है, वो ज़्यादा गर्मी सह लेते हैं, तेज़ रोशनी में अच्छा काम करते हैं, उनमें फ़ोटोरेस्पिरेशन नहीं होता, और वो ज़्यादा बायोमास बनाते हैं।"
+  },
+  "q_c4plants": {
+   "who": "meso",
+   "en": "Maize is a C₄ plant. Which of these are C₄ too?",
+   "ask": true,
+   "hi": "Maize ek C₄ plant hai. Inmein se aur kaun C₄ hain?",
+   "dev": "मेज़ एक सी फ़ोर प्लांट है। इनमें से और कौन सी फ़ोर हैं?"
+  },
+  "x_c4_wheat": {
+   "who": "meso",
+   "en": "Wheat is a C₃ plant of the cool season; its leaf has no Kranz wreath.",
+   "hi": "Wheat thande mausam ka C₃ plant hai; uski patti mein Kranz wreath nahi hota.",
+   "dev": "व्हीट ठंडे मौसम का सी थ्री प्लांट है; उसकी पत्ती में क्रांज़ रीथ नहीं होता।"
+  },
+  "x_c4_rice": {
+   "who": "rubisco",
+   "en": "Rice is a C₃ plant; its first product is 3-PGA, not a 4-carbon acid.",
+   "hi": "Rice ek C₃ plant hai; uska pehla product 3-PGA hai, 4-carbon acid nahi.",
+   "dev": "राइस एक सी थ्री प्लांट है; उसका पहला प्रोडक्ट थ्री पी जी ए है, फ़ोर-कार्बन एसिड नहीं।"
+  },
+  "x_c4_bean": {
+   "who": "bs",
+   "en": "Bean is C₃: its mesophyll has two kinds of cells, and its bundle sheath is small and pale.",
+   "hi": "Bean C₃ hai: uske mesophyll mein do tarah ke cells hain, aur uska bundle sheath chhota aur feeka hai.",
+   "dev": "बीन सी थ्री है: उसके मीज़ोफ़िल में दो तरह के सेल्स हैं, और उसका बंडल शीथ छोटा और फीका है।"
+  },
+  "h_c4plants": {
+   "who": "meso",
+   "en": "Two tall crops that shoot up fast in hot fields; the other three are C₃.",
+   "hi": "Do lambi faslein jo garam kheton mein tezi se badhti hain; baaki teen C₃ hain.",
+   "dev": "दो लंबी फ़सलें जो गरम खेतों में तेज़ी से बढ़ती हैं; बाक़ी तीन सी थ्री हैं।"
+  },
+  "q_identify": {
+   "who": "bs",
+   "en": "You cut thin vertical sections of many leaves. What under the microscope tells you a leaf is C₄?",
+   "ask": true,
+   "hi": "Tumne kai pattiyon ke patle vertical section kaate. Microscope mein kya dekh kar pata chalega ki patti C₄ hai?",
+   "dev": "तुमने कई पत्तियों के पतले वर्टिकल सेक्शन काटे। माइक्रोस्कोप में क्या देखकर पता चलेगा कि पत्ती सी फ़ोर है?"
+  },
+  "x_id_pore": {
+   "who": "meso",
+   "en": "Every leaf has stomatal pores; they do not tell C₃ from C₄.",
+   "hi": "Har patti mein stomatal pores hote hain; unse C₃ aur C₄ ka farak pata nahi chalta.",
+   "dev": "हर पत्ती में स्टोमेटल पोर्स होते हैं; उनसे सी थ्री और सी फ़ोर का फ़र्क़ पता नहीं चलता।"
+  },
+  "x_id_meso": {
+   "who": "pepcase",
+   "en": "Both C₃ and C₄ leaves have green mesophyll; that alone tells nothing.",
+   "hi": "C₃ aur C₄ dono pattiyon mein hara mesophyll hota hai; sirf usse kuch pata nahi chalta.",
+   "dev": "सी थ्री और सी फ़ोर दोनों पत्तियों में हरा मीज़ोफ़िल होता है; सिर्फ़ उससे कुछ पता नहीं चलता।"
+  },
+  "x_id_out": {
+   "who": "bs",
+   "en": "From outside you cannot be sure; the difference is inside the leaf.",
+   "hi": "Bahar se dekh kar pakka nahi keh sakte; farak patti ke andar hai.",
+   "dev": "बाहर से देखकर पक्का नहीं कह सकते; फ़र्क़ पत्ती के अंदर है।"
+  },
+  "h_identify": {
+   "who": "bs",
+   "en": "Look for the wreath.",
+   "hi": "Wreath ko dhoondho.",
+   "dev": "रीथ को ढूँढो।"
+  },
+  "b_identify": {
+   "who": "bs",
+   "en": "The presence of the bundle sheath would help you identify the C₄ plants.",
+   "book": "NCERT XI 11.8",
+   "hi": "Bundle sheath ka hona dekh kar tum C₄ plants pehchaan sakte ho.",
+   "dev": "बंडल शीथ का होना देखकर तुम सी फ़ोर प्लांट्स पहचान सकते हो।"
+  },
+  "b_kranz": {
+   "who": "bs",
+   "en": "The particularly large cells around the vascular bundles of the C₄ plants are called bundle sheath cells, and the leaves which have such anatomy are said to have ‘Kranz’ anatomy.",
+   "book": "NCERT XI 11.8",
+   "hi": "C₄ plants mein vascular bundles ke chaaron taraf ke khaas bade cells bundle sheath cells kehlaate hain, aur aisi banawat wali pattiyon ko 'Kranz' anatomy wali kehte hain.",
+   "dev": "सी फ़ोर प्लांट्स में वैस्कुलर बंडल्स के चारों तरफ़ के ख़ास बड़े सेल्स बंडल शीथ सेल्स कहलाते हैं, और ऐसी बनावट वाली पत्तियों को 'क्रांज़' एनाटॉमी वाली कहते हैं।"
+  },
+  "q_kranz": {
+   "who": "bs",
+   "en": "‘Kranz’ is a German word. What does it mean, and why does it suit a C₄ leaf?",
+   "ask": true,
+   "hi": "'Kranz' ek German shabd hai. Iska matlab kya hai, aur yeh C₄ patti par kyun fit baithta hai?",
+   "dev": "'क्रांज़' एक जर्मन शब्द है। इसका मतलब क्या है, और यह सी फ़ोर पत्ती पर क्यों फ़िट बैठता है?"
+  },
+  "x_kranz_thick": {
+   "who": "wall",
+   "en": "My walls are thick, yes, but Kranz names the ring-like arrangement of the cells, not their walls.",
+   "hi": "Haan, meri deewarein moti hain, par Kranz cells ke ring jaise arrangement ka naam hai, deewaron ka nahi.",
+   "dev": "हाँ, मेरी दीवारें मोटी हैं, पर क्रांज़ सेल्स के रिंग जैसे अरेंजमेंट का नाम है, दीवारों का नहीं।"
+  },
+  "x_kranz_green": {
+   "who": "bs",
+   "en": "I am very green, yes, but Kranz is about how cells like me are arranged, not our colour.",
+   "hi": "Haan, main bahut hara hoon, par Kranz is baare mein hai ki mere jaise cells kaise saje hain, hamare rang ke baare mein nahi.",
+   "dev": "हाँ, मैं बहुत हरा हूँ, पर क्रांज़ इस बारे में है कि मेरे जैसे सेल्स कैसे सजे हैं, हमारे रंग के बारे में नहीं।"
+  },
+  "h_kranz": {
+   "who": "bs",
+   "en": "Look at how the big green cells are arranged round the vein: what shape do they make?",
+   "hi": "Dekho bade hare cells vein ke chaaron taraf kaise saje hain: woh kaun si shape banate hain?",
+   "dev": "देखो बड़े हरे सेल्स वेन के चारों तरफ़ कैसे सजे हैं: वो कौन सी शेप बनाते हैं?"
+  },
+  "b_wreath": {
+   "who": "bs",
+   "en": "‘Kranz’ means ‘wreath’ and is a reflection of the arrangement of cells.",
+   "book": "NCERT XI 11.8",
+   "hi": "'Kranz' ka matlab hai 'wreath', yaani maala, aur yeh naam cells ke saje hone ke tareeke ko dikhata hai.",
+   "dev": "'क्रांज़' का मतलब है 'रीथ', यानी माला, और यह नाम सेल्स के सजे होने के तरीक़े को दिखाता है।"
+  },
+  "q_bstraits": {
+   "who": "bs",
+   "en": "Tick what is true of bundle sheath cells like me.",
+   "ask": true,
+   "hi": "Mere jaise bundle sheath cells ke baare mein jo sach hai, use tick karo.",
+   "dev": "मेरे जैसे बंडल शीथ सेल्स के बारे में जो सच है, उसे टिक करो।"
+  },
+  "x_bst_air": {
+   "who": "bs",
+   "en": "Not between us! We bundle sheath cells sit packed tight, with no gaps for air.",
+   "hi": "Hamare beech nahi! Hum bundle sheath cells kas ke sate hote hain, hawa ke liye koi gap nahi.",
+   "dev": "हमारे बीच नहीं! हम बंडल शीथ सेल्स कसकर सटे होते हैं, हवा के लिए कोई गैप नहीं।"
+  },
+  "x_bst_pep": {
+   "who": "bs",
+   "en": "No PEPcase in me; it works out in the mesophyll.",
+   "hi": "Mujhmein PEPcase nahi hai; woh bahar mesophyll mein kaam karta hai.",
+   "dev": "मुझमें पेपकेस नहीं है; वो बाहर मीज़ोफ़िल में काम करता है।"
+  },
+  "h_bstraits": {
+   "who": "bs",
+   "en": "Think what helps a cell keep CO₂ in and make lots of sugar.",
+   "hi": "Socho kya cheez ek cell ko CO₂ andar rakhne aur khoob sugar banane mein madad karti hai.",
+   "dev": "सोचो क्या चीज़ एक सेल को सीओटू अंदर रखने और ख़ूब शुगर बनाने में मदद करती है।"
+  },
+  "b_bs": {
+   "who": "wall",
+   "en": "The bundle sheath cells may form several layers around the vascular bundles; they are characterised by having a large number of chloroplasts, thick walls impervious to gaseous exchange and no intercellular spaces.",
+   "book": "NCERT XI 11.8",
+   "hi": "Bundle sheath cells vascular bundles ke chaaron taraf kai layers bana sakti hain; inmein bahut saare chloroplasts hote hain, deewarein moti hoti hain jinse gas ka aana-jaana nahi hota, aur cells ke beech koi khaali jagah nahi hoti.",
+   "dev": "बंडल शीथ सेल्स वैस्कुलर बंडल्स के चारों तरफ़ कई लेयर्स बना सकती हैं; इनमें बहुत सारे क्लोरोप्लास्ट होते हैं, दीवारें मोटी होती हैं जिनसे गैस का आना-जाना नहीं होता, और सेल्स के बीच कोई ख़ाली जगह नहीं होती।"
+  },
+  "q_co2in": {
+   "who": "rubisco",
+   "en": "Air's CO₂ has come in through a stomatal pore. Which cell catches it first? Send it there.",
+   "ask": true,
+   "hi": "Hawa ki CO₂ stomata ke chhed se andar aa gayi hai. Ise sabse pehle kaunsi cell pakadti hai? Use wahin bhejo.",
+   "dev": "हवा की सीओटू स्टोमेटा के छेद से अंदर आ गई है। इसे सबसे पहले कौन सी सेल पकड़ती है? उसे वहीं भेजो।"
+  },
+  "w_co2_bs": {
+   "who": "wall",
+   "en": "Thud! My thick walls are impervious to gaseous exchange: hardly any of air's CO₂ gets in through me.",
+   "hi": "Dhap! Meri moti deewarein gas ko aane-jaane nahi deti: hawa ki CO₂ mujhse hokar mushkil se hi andar aati hai.",
+   "dev": "धप! मेरी मोटी दीवारें गैस को आने-जाने नहीं देतीं: हवा की सीओटू मुझसे होकर मुश्किल से ही अंदर आती है।"
+  },
+  "w_co2_rub": {
+   "who": "rubisco",
+   "en": "I would love it, but I sit behind the bundle sheath's thick wall. Another cell must catch it first.",
+   "hi": "Mujhe toh bahut achha lagta, par main bundle sheath ki moti deewar ke peeche baitha hun. Ise pehle koi aur cell pakdegi.",
+   "dev": "मुझे तो बहुत अच्छा लगता, पर मैं बंडल शीथ की मोटी दीवार के पीछे बैठा हूँ। इसे पहले कोई और सेल पकड़ेगी।"
+  },
+  "w_co2_pd": {
+   "who": "pd",
+   "en": "We join the insides of two cells; air's CO₂ does not start its trip with us.",
+   "hi": "Hum do cells ke andar ko jodte hain; hawa ki CO₂ apna safar humse shuru nahi karti.",
+   "dev": "हम दो सेल्स के अंदर को जोड़ते हैं; हवा की सीओटू अपना सफ़र हमसे शुरू नहीं करती।"
+  },
+  "w_co2_any": {
+   "who": "meso",
+   "en": "That spot catches nothing. Aim at a cell.",
+   "hi": "Yeh jagah kuch nahi pakadti. Kisi cell par nishana lagao.",
+   "dev": "यह जगह कुछ नहीं पकड़ती। किसी सेल पर निशाना लगाओ।"
+  },
+  "h_co2in": {
+   "who": "pd",
+   "en": "Which cells touch the leaf's air spaces, and which one is walled in tight?",
+   "hi": "Kaunsi cells patti ki hawa wali jagahon ko chhooti hain, aur kaunsi kaskar band hai?",
+   "dev": "कौन सी सेल्स पत्ती की हवा वाली जगहों को छूती हैं, और कौन सी कसकर बंद है?"
+  },
+  "d_co2in": {
+   "who": "meso",
+   "en": "Here, into me! I sit next to the air spaces, so air's CO₂ reaches me first.",
+   "hi": "Yahan, mere andar! Main hawa wali jagahon ke paas baithi hun, isliye hawa ki CO₂ sabse pehle mujh tak pahunchti hai.",
+   "dev": "यहाँ, मेरे अंदर! मैं हवा वाली जगहों के पास बैठी हूँ, इसलिए हवा की सीओटू सबसे पहले मुझ तक पहुँचती है।"
+  },
+  "s_co2in": {
+   "who": "meso",
+   "en": "Got it! The outer mesophyll meets air's CO₂ first; the bundle sheath's thick wall keeps the air out.",
+   "hi": "Pakad liya! Bahar wali mesophyll hawa ki CO₂ se sabse pehle milti hai; bundle sheath ki moti deewar hawa ko bahar rakhti hai.",
+   "dev": "पकड़ लिया! बाहर वाली मीज़ोफ़िल हवा की सीओटू से सबसे पहले मिलती है; बंडल शीथ की मोटी दीवार हवा को बाहर रखती है।"
+  },
+  "q_hco3": {
+   "who": "pepcase",
+   "en": "In the cell's water, CO₂ changes form before I can catch it. Which form do I catch?",
+   "ask": true,
+   "hi": "Cell ke paani mein, mere pakadne se pehle CO₂ apna roop badal leti hai. Main kaunsa roop pakadta hun?",
+   "dev": "सेल के पानी में, मेरे पकड़ने से पहले सीओटू अपना रूप बदल लेती है। मैं कौन सा रूप पकड़ता हूँ?"
+  },
+  "x_hco3_co2": {
+   "who": "pepcase",
+   "en": "Close, but plain CO₂ first dissolves in the cell's water; I catch its dissolved form.",
+   "hi": "Kareeb ho, par saadi CO₂ pehle cell ke paani mein ghulti hai; main uska ghula hua roop pakadta hun.",
+   "dev": "क़रीब हो, पर सादी सीओटू पहले सेल के पानी में घुलती है; मैं उसका घुला हुआ रूप पकड़ता हूँ।"
+  },
+  "x_hco3_o2": {
+   "who": "rubisco",
+   "en": "O₂ is what I sometimes grab by mistake. PEPcase never takes O₂.",
+   "hi": "O₂ toh main kabhi-kabhi galti se pakad leta hun. PEPcase kabhi O₂ nahi leta.",
+   "dev": "ओटू तो मैं कभी-कभी ग़लती से पकड़ लेता हूँ। पेपकेस कभी ओटू नहीं लेता।"
+  },
+  "h_hco3": {
+   "who": "meso",
+   "en": "Soda water fizzes with CO₂: dissolved in water, it becomes an ion with a minus charge.",
+   "hi": "Soda water CO₂ se bulbule chhodta hai: paani mein ghulkar yeh minus charge wala ion ban jaati hai.",
+   "dev": "सोडा वॉटर सीओटू से बुलबुले छोड़ता है: पानी में घुलकर यह माइनस चार्ज वाला आयन बन जाती है।"
+  },
+  "d_hco3": {
+   "who": "pepcase",
+   "en": "This one: HCO₃⁻, bicarbonate, the form CO₂ takes in the cell's water.",
+   "hi": "Yeh wala: HCO₃⁻, bicarbonate, cell ke paani mein CO₂ ka yahi roop hota hai.",
+   "dev": "यह वाला: एच सी ओ थ्री माइनस, बाइकार्बोनेट, सेल के पानी में सीओटू का यही रूप होता है।"
+  },
+  "s_m1": {
+   "who": "meso",
+   "en": "The CO₂ is inside me now, dissolved in my water as HCO₃⁻.",
+   "hi": "CO₂ ab mere andar hai, mere paani mein HCO₃⁻ banke ghuli hui.",
+   "dev": "सीओटू अब मेरे अंदर है, मेरे पानी में एच सी ओ थ्री माइनस बनके घुली हुई।"
+  },
+  "q_acc": {
+   "who": "pepcase",
+   "en": "I hold HCO₃⁻ now. Which molecule do I fix it onto?",
+   "ask": true,
+   "hi": "Ab mere paas HCO₃⁻ hai. Ise main kis molecule par fix karun?",
+   "dev": "अब मेरे पास एच सी ओ थ्री माइनस है। इसे मैं किस मॉलिक्यूल पर फ़िक्स करूँ?"
+  },
+  "x_acc_rubp": {
+   "who": "rubisco",
+   "en": "RuBP is my partner in the bundle sheath. The mesophyll has no RuBisCO, so RuBP is no use here.",
+   "hi": "RuBP bundle sheath mein mera partner hai. Mesophyll mein RuBisCO hai hi nahi, isliye yahan RuBP kisi kaam ka nahi.",
+   "dev": "आर यू बी पी बंडल शीथ में मेरा पार्टनर है। मीज़ोफ़िल में रुबिस्को है ही नहीं, इसलिए यहाँ आर यू बी पी किसी काम का नहीं।"
+  },
+  "x_acc_pyr": {
+   "who": "pepcase",
+   "en": "Pyruvate cannot take CO₂; it has to be remade into my partner first.",
+   "hi": "Pyruvate CO₂ nahi le sakta; use pehle dobara mera partner banna padta hai.",
+   "dev": "पाइरुवेट सीओटू नहीं ले सकता; उसे पहले दोबारा मेरा पार्टनर बनना पड़ता है।"
+  },
+  "x_acc_oaa": {
+   "who": "meso",
+   "en": "OAA is what comes out after fixing; it cannot take another CO₂.",
+   "hi": "OAA toh fix hone ke baad nikalta hai; woh aur CO₂ nahi le sakta.",
+   "dev": "ओ ए ए तो फ़िक्स होने के बाद निकलता है; वह और सीओटू नहीं ले सकता।"
+  },
+  "h_acc": {
+   "who": "meso",
+   "en": "It has 3 carbons and a phosphate, and it waits right here in the mesophyll.",
+   "hi": "Ismein 3 carbon aur ek phosphate hai, aur yeh yahin mesophyll mein intezaar karta hai.",
+   "dev": "इसमें तीन कार्बन और एक फ़ॉस्फ़ेट है, और यह यहीं मीज़ोफ़िल में इंतज़ार करता है।"
+  },
+  "d_acc": {
+   "who": "pepcase",
+   "en": "PEP, phosphoenol pyruvate: my 3-carbon partner, waiting here in the mesophyll.",
+   "hi": "PEP, phosphoenol pyruvate: mera 3-carbon partner, yahin mesophyll mein intezaar karta hua.",
+   "dev": "पी ई पी, फ़ॉस्फ़ोइनॉल पाइरुवेट: मेरा थ्री कार्बन पार्टनर, यहीं मीज़ोफ़िल में इंतज़ार करता हुआ।"
+  },
+  "q_pepc": {
+   "who": "pepcase",
+   "en": "How many carbons does PEP have?",
+   "ask": true,
+   "hi": "PEP mein kitne carbon hote hain?",
+   "dev": "पी ई पी में कितने कार्बन होते हैं?"
+  },
+  "x_pepc_4": {
+   "who": "pepcase",
+   "en": "Four is what PEP has after it takes one CO₂: that is the product, not PEP.",
+   "hi": "Chaar toh tab hote hain jab PEP ek CO₂ le leta hai: woh product hai, PEP nahi.",
+   "dev": "चार तो तब होते हैं जब पी ई पी एक सीओटू ले लेता है: वह प्रोडक्ट है, पी ई पी नहीं।"
+  },
+  "x_pepc_5": {
+   "who": "rubisco",
+   "en": "Five carbons is my RuBP, the Calvin cycle's catcher, not PEP.",
+   "hi": "Paanch carbon toh mere RuBP mein hain, Calvin cycle ka pakadne wala, PEP mein nahi.",
+   "dev": "पाँच कार्बन तो मेरे आर यू बी पी में हैं, केल्विन साइकिल का पकड़ने वाला, पी ई पी में नहीं।"
+  },
+  "h_pepc": {
+   "who": "meso",
+   "en": "Work back from the product: it has 4 carbons, and one of them came from CO₂.",
+   "hi": "Product se ulta chalo: usmein 4 carbon hain, aur unmein se ek CO₂ se aaya.",
+   "dev": "प्रोडक्ट से उल्टा चलो: उसमें चार कार्बन हैं, और उनमें से एक सीओटू से आया।"
+  },
+  "b_acceptor": {
+   "who": "pepcase",
+   "en": "The primary CO₂ acceptor is a 3-carbon molecule phosphoenol pyruvate (PEP) and is present in the mesophyll cells.",
+   "book": "NCERT XI 11.8",
+   "hi": "CO₂ ko sabse pehle lene wala 3-carbon molecule phosphoenol pyruvate (PEP) hai, aur yeh mesophyll cells mein hota hai.",
+   "dev": "सीओटू को सबसे पहले लेने वाला थ्री कार्बन मॉलिक्यूल फ़ॉस्फ़ोइनॉल पाइरुवेट, यानी पी ई पी, है, और यह मीज़ोफ़िल सेल्स में होता है।"
+  },
+  "q_enz": {
+   "who": "meso",
+   "en": "Which enzyme fixes HCO₃⁻ onto PEP?",
+   "ask": true,
+   "hi": "Kaunsa enzyme HCO₃⁻ ko PEP par fix karta hai?",
+   "dev": "कौन सा एंज़ाइम एच सी ओ थ्री माइनस को पी ई पी पर फ़िक्स करता है?"
+  },
+  "x_enz_rub": {
+   "who": "bs",
+   "en": "RuBisCO is not in the mesophyll at all; it works inside me, the bundle sheath.",
+   "hi": "RuBisCO mesophyll mein hai hi nahi; woh mere andar, bundle sheath mein kaam karta hai.",
+   "dev": "रुबिस्को मीज़ोफ़िल में है ही नहीं; वह मेरे अंदर, बंडल शीथ में काम करता है।"
+  },
+  "x_enz_pep": {
+   "who": "pepcase",
+   "en": "PEP is the molecule that takes the CO₂; the enzyme that speeds the catch is a different thing.",
+   "hi": "PEP toh woh molecule hai jo CO₂ leta hai; pakad ko tez karne wala enzyme alag cheez hai.",
+   "dev": "पी ई पी तो वह मॉलिक्यूल है जो सीओटू लेता है; पकड़ को तेज़ करने वाला एंज़ाइम अलग चीज़ है।"
+  },
+  "h_enz": {
+   "who": "meso",
+   "en": "It works only in the mesophyll; the other big enzyme waits in the bundle sheath.",
+   "hi": "Yeh sirf mesophyll mein kaam karta hai; doosra bada enzyme bundle sheath mein intezaar karta hai.",
+   "dev": "यह सिर्फ़ मीज़ोफ़िल में काम करता है; दूसरा बड़ा एंज़ाइम बंडल शीथ में इंतज़ार करता है।"
+  },
+  "b_enzyme": {
+   "who": "pepcase",
+   "en": "The enzyme responsible for this fixation is PEP carboxylase or PEPcase.",
+   "book": "NCERT XI 11.8",
+   "hi": "Is fixation ka kaam PEP carboxylase, yaani PEPcase enzyme karta hai.",
+   "dev": "इस फ़िक्सेशन का काम पी ई पी कार्बोक्सिलेज़, यानी पेपकेस एंज़ाइम करता है।"
+  },
+  "q_prod": {
+   "who": "meso",
+   "en": "HCO₃⁻ meets PEP at the enzyme. What comes out?",
+   "ask": true,
+   "hi": "Enzyme par HCO₃⁻ PEP se milta hai. Bahar kya nikalta hai?",
+   "dev": "एंज़ाइम पर एच सी ओ थ्री माइनस पी ई पी से मिलता है। बाहर क्या निकलता है?"
+  },
+  "x_prod_pga": {
+   "who": "rubisco",
+   "en": "3-PGA is what I make in the Calvin cycle, a 3-carbon acid. This catch makes a 4-carbon one.",
+   "hi": "3-PGA toh main Calvin cycle mein banata hun, ek 3-carbon acid. Yeh pakad 4-carbon wala banati hai.",
+   "dev": "थ्री पी जी ए तो मैं केल्विन साइकिल में बनाता हूँ, एक थ्री कार्बन एसिड। यह पकड़ फ़ोर कार्बन वाला बनाती है।"
+  },
+  "x_prod_rubp": {
+   "who": "bs",
+   "en": "RuBP is not made by this catch; it is RuBisCO's 5-carbon partner, here in me.",
+   "hi": "RuBP is pakad se nahi banta; woh RuBisCO ka 5-carbon partner hai, yahan mere andar.",
+   "dev": "आर यू बी पी इस पकड़ से नहीं बनता; वह रुबिस्को का फ़ाइव कार्बन पार्टनर है, यहाँ मेरे अंदर।"
+  },
+  "x_prod_mal": {
+   "who": "meso",
+   "en": "Malic acid comes a step later, made from the first product.",
+   "hi": "Malic acid ek step baad aata hai, pehle product se banta hai.",
+   "dev": "मैलिक एसिड एक स्टेप बाद आता है, पहले प्रोडक्ट से बनता है।"
+  },
+  "h_prod": {
+   "who": "pepcase",
+   "en": "Count: PEP's 3 carbons plus 1 from CO₂. The very first product has that many.",
+   "hi": "Gino: PEP ke 3 carbon plus CO₂ ka 1. Sabse pehle product mein utne hi hote hain.",
+   "dev": "गिनो: पी ई पी के तीन कार्बन प्लस सीओटू का एक। सबसे पहले प्रोडक्ट में उतने ही होते हैं।"
+  },
+  "d_prod": {
+   "who": "pepcase",
+   "en": "OAA, oxaloacetic acid: 3 carbons of PEP plus 1 from CO₂ make this 4-carbon acid.",
+   "hi": "OAA, oxaloacetic acid: PEP ke 3 carbon plus CO₂ ka 1 milkar yeh 4-carbon acid banate hain.",
+   "dev": "ओ ए ए, ऑक्ज़ैलोएसिटिक एसिड: पी ई पी के तीन कार्बन प्लस सीओटू का एक मिलकर यह फ़ोर कार्बन एसिड बनाते हैं।"
+  },
+  "b_oaa": {
+   "who": "meso",
+   "en": "The C₄ acid OAA is formed in the mesophyll cells.",
+   "book": "NCERT XI 11.8",
+   "hi": "C₄ acid OAA mesophyll cells mein banta hai.",
+   "dev": "सी फ़ोर एसिड ओ ए ए मीज़ोफ़िल सेल्स में बनता है।"
+  },
+  "s_m2": {
+   "who": "pepcase",
+   "en": "Three carbons of PEP plus one from CO₂: a 4-carbon acid. My catch is done!",
+   "hi": "PEP ke teen carbon plus CO₂ ka ek: ek 4-carbon acid. Meri pakad poori hui!",
+   "dev": "पी ई पी के तीन कार्बन प्लस सीओटू का एक: एक फ़ोर कार्बन एसिड। मेरी पकड़ पूरी हुई!"
+  },
+  "q_c4name": {
+   "who": "pepcase",
+   "en": "Why is this path called the C₄ pathway?",
+   "ask": true,
+   "hi": "Is raaste ko C₄ pathway kyun kehte hain?",
+   "dev": "इस रास्ते को सी फ़ोर पाथवे क्यों कहते हैं?"
+  },
+  "x_c4n_4co2": {
+   "who": "pepcase",
+   "en": "I fix one CO₂ at a time; the 4 counts something else.",
+   "hi": "Main ek baar mein ek hi CO₂ pakadta hoon; yeh 4 kuch aur ginta hai.",
+   "dev": "मैं एक बार में एक ही सीओटू पकड़ता हूँ; यह चार कुछ और गिनता है।"
+  },
+  "x_c4n_cells": {
+   "who": "bs",
+   "en": "Only two kinds of cells work here, mesophyll and bundle sheath.",
+   "hi": "Yahan sirf do tarah ki cells kaam karti hain, mesophyll aur bundle sheath.",
+   "dev": "यहाँ सिर्फ़ दो तरह की सेल्स काम करती हैं, मीज़ोफ़िल और बंडल शीथ।"
+  },
+  "h_c4name": {
+   "who": "meso",
+   "en": "C₃ plants are named after their first product, 3-PGA, with its 3 carbons.",
+   "hi": "C₃ plants ka naam unke pehle product 3-PGA par hai, jismein 3 carbon hote hain.",
+   "dev": "सी थ्री प्लांट्स का नाम उनके पहले प्रोडक्ट थ्री पी जी ए पर है, जिसमें तीन कार्बन होते हैं।"
+  },
+  "q_nosugar": {
+   "who": "meso",
+   "en": "This 4-carbon acid was made right here in me. So why can't I turn its CO₂ into sugar myself?",
+   "ask": true,
+   "hi": "Yeh 4-carbon acid yahin mujhmein bana. To main iske CO₂ ko khud sugar kyun nahi bana sakti?",
+   "dev": "यह फ़ोर कार्बन एसिड यहीं मुझमें बना। तो मैं इसके सीओटू को ख़ुद शुगर क्यों नहीं बना सकती?"
+  },
+  "x_ns_carbon": {
+   "who": "pepcase",
+   "en": "The carbon count is not the block; something is missing in the mesophyll.",
+   "hi": "Carbon ki ginti rukawat nahi hai; mesophyll mein kuch aur kam hai.",
+   "dev": "कार्बन की गिनती रुकावट नहीं है; मीज़ोफ़िल में कुछ और कम है।"
+  },
+  "x_ns_light": {
+   "who": "meso",
+   "en": "Light reaches me well, and my chloroplasts catch it. Light is not what I lack.",
+   "hi": "Roshni mujh tak achhe se aati hai, aur mere chloroplast use pakad lete hain. Roshni ki kami nahi hai.",
+   "dev": "रोशनी मुझ तक अच्छे से आती है, और मेरे क्लोरोप्लास्ट उसे पकड़ लेते हैं। रोशनी की कमी नहीं है।"
+  },
+  "h_nosugar": {
+   "who": "rubisco",
+   "en": "The Calvin cycle's first step needs one special enzyme. Is it in the mesophyll?",
+   "hi": "Calvin cycle ke pehle step ko ek khaas enzyme chahiye. Kya woh mesophyll mein hai?",
+   "dev": "कैल्विन साइकिल के पहले स्टेप को एक ख़ास एंज़ाइम चाहिए। क्या वह मीज़ोफ़िल में है?"
+  },
+  "b_lack": {
+   "who": "meso",
+   "en": "It is important to register that the mesophyll cells lack RuBisCO enzyme.",
+   "book": "NCERT XI 11.8",
+   "hi": "Yeh yaad rakhna zaroori hai ki mesophyll cells mein RuBisCO enzyme hota hi nahi.",
+   "dev": "यह याद रखना ज़रूरी है कि मीज़ोफ़िल सेल्स में रूबिस्को एंज़ाइम होता ही नहीं।"
+  },
+  "q_acids": {
+   "who": "meso",
+   "en": "Before the trip, I turn OAA into another 4-carbon acid. Tick each one it can become.",
+   "ask": true,
+   "hi": "Safar se pehle main OAA ko ek doosre 4-carbon acid mein badalti hoon. Har woh tick karo jo yeh ban sakta hai.",
+   "dev": "सफ़र से पहले मैं ओ ए ए को एक दूसरे फ़ोर कार्बन एसिड में बदलती हूँ। हर वह टिक करो जो यह बन सकता है।"
+  },
+  "x_ac_pyr": {
+   "who": "meso",
+   "en": "Pyruvate has only 3 carbons; it is what comes back later, not what goes.",
+   "hi": "Pyruvate mein sirf 3 carbon hain; yeh baad mein wapas aata hai, jaata nahi.",
+   "dev": "पाइरुवेट में सिर्फ़ तीन कार्बन हैं; यह बाद में वापस आता है, जाता नहीं।"
+  },
+  "x_ac_pga": {
+   "who": "rubisco",
+   "en": "3-PGA is my product in the bundle sheath; the mesophyll does not make it.",
+   "hi": "3-PGA mera product hai bundle sheath mein; mesophyll ise nahi banata.",
+   "dev": "थ्री पी जी ए मेरा प्रोडक्ट है बंडल शीथ में; मीज़ोफ़िल इसे नहीं बनाता।"
+  },
+  "h_acids": {
+   "who": "pepcase",
+   "en": "One is the sour acid of unripe apples; the other is an amino acid.",
+   "hi": "Ek kachche seb ka khatta acid hai; doosra ek amino acid hai.",
+   "dev": "एक कच्चे सेब का खट्टा एसिड है; दूसरा एक अमीनो एसिड है।"
+  },
+  "q_whymal": {
+   "who": "bs",
+   "en": "Why change OAA into malic acid before sending it?",
+   "ask": true,
+   "hi": "Bhejne se pehle OAA ko malic acid mein kyun badalte hain?",
+   "dev": "भेजने से पहले ओ ए ए को मैलिक एसिड में क्यों बदलते हैं?"
+  },
+  "x_wm_more": {
+   "who": "bs",
+   "en": "Both have 4 carbons; changing one into the other adds none.",
+   "hi": "Dono mein 4 carbon hain; ek ko doosre mein badalne se koi carbon nahi judta.",
+   "dev": "दोनों में चार कार्बन हैं; एक को दूसरे में बदलने से कोई कार्बन नहीं जुड़ता।"
+  },
+  "x_wm_big": {
+   "who": "pd",
+   "en": "Size is not the issue for us. Think which one stays the same over the whole trip.",
+   "hi": "Hamare liye size masla nahi hai. Socho, poore safar mein kaun waisa hi rehta hai.",
+   "dev": "हमारे लिए साइज़ मसला नहीं है। सोचो, पूरे सफ़र में कौन वैसा ही रहता है।"
+  },
+  "h_whymal": {
+   "who": "meso",
+   "en": "A traveller must arrive as it left. Which of the two is likely to change on the way?",
+   "hi": "Musafir ko waisa hi pahunchna chahiye jaisa chala tha. In dono mein se raaste mein kaun badal sakta hai?",
+   "dev": "मुसाफ़िर को वैसा ही पहुँचना चाहिए जैसा चला था। इन दोनों में से रास्ते में कौन बदल सकता है?"
+  },
+  "s_mal": {
+   "who": "mal",
+   "en": "I am malic acid: four carbons, one of them the carbon just caught from the air. I am steady enough to travel.",
+   "hi": "Main malic acid hoon: chaar carbon, unmein ek abhi hawa se pakda gaya carbon. Main safar ke liye kaafi tikau hoon.",
+   "dev": "मैं मैलिक एसिड हूँ: चार कार्बन, उनमें एक अभी हवा से पकड़ा गया कार्बन। मैं सफ़र के लिए काफ़ी टिकाऊ हूँ।"
+  },
+  "q_route": {
+   "who": "mal",
+   "en": "RuBisCO waits in the next cell. Which way do I go?",
+   "ask": true,
+   "hi": "RuBisCO agli cell mein intezaar kar raha hai. Main kis raaste jaaun?",
+   "dev": "रूबिस्को अगली सेल में इंतज़ार कर रहा है। मैं किस रास्ते जाऊँ?"
+  },
+  "w_route_air": {
+   "who": "meso",
+   "en": "Malic acid is dissolved in the cells' water; it cannot drift off into the air spaces.",
+   "hi": "Malic acid cells ke paani mein ghula hai; yeh hawa ki jagahon mein ud nahi sakta.",
+   "dev": "मैलिक एसिड सेल्स के पानी में घुला है; यह हवा की जगहों में उड़ नहीं सकता।"
+  },
+  "w_route_pep": {
+   "who": "pepcase",
+   "en": "Back to me? I only catch CO₂. Your carbon is meant for RuBisCO, in the next cell.",
+   "hi": "Phir se mere paas? Main to sirf CO₂ pakadta hoon. Tumhara carbon RuBisCO ke liye hai, agle cell mein.",
+   "dev": "फिर से मेरे पास? मैं तो सिर्फ़ सीओटू पकड़ता हूँ। तुम्हारा कार्बन रूबिस्को के लिए है, अगले सेल में।"
+  },
+  "h_route": {
+   "who": "pd",
+   "en": "The two cells' insides are joined: look along the wall they share.",
+   "hi": "Dono cells ke andar ke hisse jude hain: unki saanjhi deewar ke saath dekho.",
+   "dev": "दोनों सेल्स के अंदर के हिस्से जुड़े हैं: उनकी साँझी दीवार के साथ देखो।"
+  },
+  "d_route": {
+   "who": "pd",
+   "en": "Through us: tiny channels across the wall that join the insides of the two cells.",
+   "hi": "Humse hokar: deewar ke aar-paar chhote channel jo dono cells ke andar ko jodte hain.",
+   "dev": "हमसे होकर: दीवार के आर-पार छोटे चैनल जो दोनों सेल्स के अंदर को जोड़ते हैं।"
+  },
+  "b_malic": {
+   "who": "mal",
+   "en": "It then forms other 4-carbon compounds like malic acid or aspartic acid in the mesophyll cells itself, which are transported to the bundle sheath cells.",
+   "book": "NCERT XI 11.8",
+   "hi": "Phir mesophyll cells mein hi malic acid ya aspartic acid jaise 4-carbon compounds bante hain, jo bundle sheath cells tak bheje jaate hain.",
+   "dev": "फिर मीज़ोफ़िल सेल्स में ही मैलिक एसिड या एस्पार्टिक एसिड जैसे फ़ोर कार्बन कंपाउंड्स बनते हैं, जो बंडल शीथ सेल्स तक भेजे जाते हैं।"
+  },
+  "s_pd": {
+   "who": "pd",
+   "en": "Malic acid crossed through us, cell to cell, without ever going out into the air.",
+   "hi": "Malic acid humse hokar cell se cell gaya, kabhi hawa mein bahar nahi nikla.",
+   "dev": "मैलिक एसिड हमसे होकर सेल से सेल गया, कभी हवा में बाहर नहीं निकला।"
+  },
+  "q_split": {
+   "who": "bs",
+   "en": "Malic acid has reached my chloroplast, and here it breaks. Tick what comes out.",
+   "ask": true,
+   "hi": "Malic acid mere chloroplast tak pahunch gaya, aur yahan yeh tootta hai. Jo nikalta hai, tick karo.",
+   "dev": "मैलिक एसिड मेरे क्लोरोप्लास्ट तक पहुँच गया, और यहाँ यह टूटता है। जो निकलता है, टिक करो।"
+  },
+  "x_sp_o2": {
+   "who": "rubisco",
+   "en": "No O₂ comes out of this break, and good: O₂ is what I grab by mistake.",
+   "hi": "Is tootne se O₂ nahi nikalti, aur achha hai: O₂ hi main galti se pakad leta hoon.",
+   "dev": "इस टूटने से ओटू नहीं निकलती, और अच्छा है: ओटू ही मैं ग़लती से पकड़ लेता हूँ।"
+  },
+  "x_sp_glu": {
+   "who": "rubisco",
+   "en": "Sugar comes later, from my Calvin cycle, not from this break.",
+   "hi": "Sugar baad mein aati hai, mere Calvin cycle se, is tootne se nahi.",
+   "dev": "शुगर बाद में आती है, मेरे कैल्विन साइकिल से, इस टूटने से नहीं।"
+  },
+  "x_sp_pep": {
+   "who": "pepcase",
+   "en": "PEP is remade only back in the mesophyll, from what returns there.",
+   "hi": "PEP sirf wapas mesophyll mein banta hai, jo wahan lautta hai usse.",
+   "dev": "पेप सिर्फ़ वापस मीज़ोफ़िल में बनता है, जो वहाँ लौटता है उससे।"
+  },
+  "h_split": {
+   "who": "bs",
+   "en": "Four carbons go in. One leaves as a gas; the three left make a smaller acid.",
+   "hi": "Chaar carbon andar jaate hain. Ek gas bankar nikalta hai; bache teen ek chhota acid banate hain.",
+   "dev": "चार कार्बन अंदर जाते हैं। एक गैस बनकर निकलता है; बचे तीन एक छोटा एसिड बनाते हैं।"
+  },
+  "b_decarb": {
+   "who": "bs",
+   "en": "In the bundle sheath cells these C₄ acids are broken down to release CO₂ and a 3-carbon molecule.",
+   "book": "NCERT XI 11.8",
+   "hi": "Bundle sheath cells mein yeh C₄ acids toot kar CO₂ aur ek 3-carbon molecule dete hain.",
+   "dev": "बंडल शीथ सेल्स में ये सी फ़ोर एसिड्स टूट कर सीओटू और एक थ्री कार्बन मॉलिक्यूल देते हैं।"
+  },
+  "s_pyr": {
+   "who": "pyr",
+   "en": "I am pyruvate, three carbons. My fourth carbon just left as CO₂, and it stays here near RuBisCO.",
+   "hi": "Main pyruvate hoon, teen carbon. Mera chautha carbon abhi CO₂ bankar nikla, aur woh yahin RuBisCO ke paas rehta hai.",
+   "dev": "मैं पाइरुवेट हूँ, तीन कार्बन। मेरा चौथा कार्बन अभी सीओटू बनकर निकला, और वह यहीं रूबिस्को के पास रहता है।"
+  },
+  "q_decarb": {
+   "who": "bs",
+   "en": "Taking CO₂ off a molecule, as just happened here, is called what?",
+   "ask": true,
+   "hi": "Kisi molecule se CO₂ hatana, jaise abhi yahan hua, kya kehlata hai?",
+   "dev": "किसी मॉलिक्यूल से सीओटू हटाना, जैसे अभी यहाँ हुआ, क्या कहलाता है?"
+  },
+  "x_dc_carb": {
+   "who": "pepcase",
+   "en": "Carboxylation adds CO₂; that was my job in the mesophyll. Here CO₂ is taken off.",
+   "hi": "Carboxylation CO₂ jodta hai; woh mesophyll mein mera kaam tha. Yahan CO₂ hataya jaata hai.",
+   "dev": "कार्बोक्सिलेशन सीओटू जोड़ता है; वह मीज़ोफ़िल में मेरा काम था। यहाँ सीओटू हटाया जाता है।"
+  },
+  "x_dc_regen": {
+   "who": "meso",
+   "en": "Regeneration remakes the starting molecule, PEP; that happens back in me.",
+   "hi": "Regeneration shuru wala molecule PEP dobara banata hai; woh wapas mujhmein hota hai.",
+   "dev": "रीजनरेशन शुरू वाला मॉलिक्यूल पेप दोबारा बनाता है; वह वापस मुझमें होता है।"
+  },
+  "x_dc_pr": {
+   "who": "rubisco",
+   "en": "Photorespiration is me grabbing O₂ by mistake; it is not this break.",
+   "hi": "Photorespiration matlab main galti se O₂ pakad leta hoon; yeh woh tootna nahi hai.",
+   "dev": "फ़ोटोरेस्पिरेशन मतलब मैं ग़लती से ओटू पकड़ लेता हूँ; यह वह टूटना नहीं है।"
+  },
+  "h_decarb": {
+   "who": "bs",
+   "en": "PEPcase added CO₂ in the mesophyll. This is that step run backwards.",
+   "hi": "PEPcase ne mesophyll mein CO₂ joda tha. Yeh wahi step ulta chal raha hai.",
+   "dev": "पेप केस ने मीज़ोफ़िल में सीओटू जोड़ा था। यह वही स्टेप उल्टा चल रहा है।"
+  },
+  "q_back": {
+   "who": "pyr",
+   "en": "Now where must I go, to be turned back into the CO₂ catcher?",
+   "ask": true,
+   "hi": "Ab mujhe kahan jaana hai, taaki main wapas CO₂ pakadne wala ban sakoon?",
+   "dev": "अब मुझे कहाँ जाना है, ताकि मैं वापस सीओटू पकड़ने वाला बन सकूँ?"
+  },
+  "w_back_rub": {
+   "who": "rubisco",
+   "en": "I take CO₂, not pyruvate. Here you would just sit unused.",
+   "hi": "Main CO₂ leta hoon, pyruvate nahi. Yahan tum bas bekaar pade rahoge.",
+   "dev": "मैं सीओटू लेता हूँ, पाइरुवेट नहीं। यहाँ तुम बस बेकार पड़े रहोगे।"
+  },
+  "w_back_bs": {
+   "who": "bs",
+   "en": "Staying in me, you never become PEP again. The enzymes for that are elsewhere.",
+   "hi": "Mere andar rehkar tum kabhi PEP nahi ban paoge. Uske enzymes kahin aur hain.",
+   "dev": "मेरे अंदर रहकर तुम कभी पी ई पी नहीं बन पाओगे। उसके एंज़ाइम्स कहीं और हैं।"
+  },
+  "w_back_pd": {
+   "who": "pd",
+   "en": "Through us, yes, but where to? Drop pyruvate in the cell beyond us.",
+   "hi": "Haan, hamare through, par jaana kahan hai? Pyruvate ko hamare paar wali cell mein chhodo.",
+   "dev": "हाँ, हमारे थ्रू, पर जाना कहाँ है? पाइरूवेट को हमारे पार वाली सेल में छोड़ो।"
+  },
+  "w_back_any": {
+   "who": "pyr",
+   "en": "Not there. Think where the CO₂ catcher is needed.",
+   "hi": "Wahan nahi. Socho, CO₂ pakadne wale ki zaroorat kahan hai.",
+   "dev": "वहाँ नहीं। सोचो, सीओटू पकड़ने वाले की ज़रूरत कहाँ है।"
+  },
+  "h_back": {
+   "who": "pepcase",
+   "en": "Go back to where the very first catch of CO₂ happens.",
+   "hi": "Wapas wahan jao jahan CO₂ ki sabse pehli pakad hoti hai.",
+   "dev": "वापस वहाँ जाओ जहाँ सीओटू की सबसे पहली पकड़ होती है।"
+  },
+  "d_back": {
+   "who": "meso",
+   "en": "Back to me, through the plasmodesmata: here pyruvate is remade into PEP.",
+   "hi": "Plasmodesmata ke through wapas mere paas: yahan pyruvate phir se PEP banta hai.",
+   "dev": "प्लाज़्मोडेस्मेटा के थ्रू वापस मेरे पास: यहाँ पाइरूवेट फिर से पी ई पी बनता है।"
+  },
+  "q_cost": {
+   "who": "pyr",
+   "en": "To become PEP again I need energy. Pay what it costs to remake one PEP.",
+   "ask": true,
+   "hi": "Phir se PEP banne ke liye mujhe energy chahiye. Ek PEP banane ki keemat chukao.",
+   "dev": "फिर से पी ई पी बनने के लिए मुझे एनर्जी चाहिए। एक पी ई पी बनाने की कीमत चुकाओ।"
+  },
+  "k_nadph": {
+   "who": "rubisco",
+   "en": "NADPH brings electrons for reducing, not energy for this step; remaking PEP is paid in ATP.",
+   "hi": "NADPH reduction ke liye electrons laata hai, is step ki energy nahi; PEP ATP se banta hai.",
+   "dev": "एनएडीपीएच रिडक्शन के लिए इलेक्ट्रॉन्स लाता है, इस स्टेप की एनर्जी नहीं; पी ई पी एटीपी से बनता है।"
+  },
+  "k_adp": {
+   "who": "pepcase",
+   "en": "ADP is spent ATP; it has no energy left to give.",
+   "hi": "ADP toh kharch hua ATP hai; uske paas dene ko energy bachi hi nahi.",
+   "dev": "एडीपी तो खर्च हुआ एटीपी है; उसके पास देने को एनर्जी बची ही नहीं।"
+  },
+  "m_atp": {
+   "who": "pyr",
+   "en": "Without ATP's energy I cannot climb back up to PEP.",
+   "hi": "ATP ki energy ke bina main wapas PEP tak nahi chadh sakta.",
+   "dev": "एटीपी की एनर्जी के बिना मैं वापस पी ई पी तक नहीं चढ़ सकता।"
+  },
+  "e_atp": {
+   "who": "meso",
+   "en": "Too many! Two ATP remake one PEP; more is wasted.",
+   "hi": "Bahut zyada! Do ATP se ek PEP banta hai; usse zyada bekaar hai.",
+   "dev": "बहुत ज़्यादा! दो एटीपी से एक पी ई पी बनता है; उससे ज़्यादा बेकार है।"
+  },
+  "h_cost": {
+   "who": "meso",
+   "en": "Per CO₂ a C₄ leaf spends 5 ATP in all, and the Calvin cycle uses 3 of them.",
+   "hi": "Har CO₂ par C₄ patti kul 5 ATP kharch karti hai, aur unmein se 3 Calvin cycle leta hai.",
+   "dev": "हर सीओटू पर सी फोर पत्ती कुल पाँच एटीपी खर्च करती है, और उनमें से तीन केल्विन साइकिल लेता है।"
+  },
+  "d_cost": {
+   "who": "meso",
+   "en": "Two ATP for one PEP: that is the extra price a C₄ leaf pays for every CO₂.",
+   "hi": "Ek PEP ke liye do ATP: yahi extra keemat hai jo C₄ patti har CO₂ ke liye chukati hai.",
+   "dev": "एक पी ई पी के लिए दो एटीपी: यही एक्स्ट्रा कीमत है जो सी फोर पत्ती हर सीओटू के लिए चुकाती है।"
+  },
+  "q_cyclic": {
+   "who": "pepcase",
+   "en": "Why is the Hatch and Slack pathway called a cyclic process?",
+   "ask": true,
+   "hi": "Hatch and Slack pathway ko cyclic process kyun kehte hain?",
+   "dev": "हैच एंड स्लैक पाथवे को साइक्लिक प्रोसेस क्यों कहते हैं?"
+  },
+  "x_cy_ring": {
+   "who": "bs",
+   "en": "The ring round the vein is the Kranz wreath of cells; cyclic means something else.",
+   "hi": "Vein ke chaaron taraf wala ghera Kranz cells ka haar hai; cyclic ka matlab kuch aur hai.",
+   "dev": "वेन के चारों तरफ़ वाला घेरा क्रांज़ सेल्स का हार है; साइक्लिक का मतलब कुछ और है।"
+  },
+  "x_cy_day": {
+   "who": "rubisco",
+   "en": "Day and night are not the reason; this cycle turns all day long, again and again.",
+   "hi": "Din aur raat wajah nahi hain; yeh cycle poore din baar-baar ghoomti rehti hai.",
+   "dev": "दिन और रात वजह नहीं हैं; यह साइकिल पूरे दिन बार-बार घूमती रहती है।"
+  },
+  "h_cyclic": {
+   "who": "meso",
+   "en": "Follow PEP: it was used up at the start. Where did the last step leave us?",
+   "hi": "PEP ka peecha karo: shuru mein woh kharch ho gaya tha. Aakhri step ne hamein kahan chhoda?",
+   "dev": "पी ई पी का पीछा करो: शुरू में वो खर्च हो गया था। आख़िरी स्टेप ने हमें कहाँ छोड़ा?"
+  },
+  "b_back": {
+   "who": "pepcase",
+   "en": "The 3-carbon molecule is transported back to the mesophyll where it is converted to PEP again, thus, completing the cycle.",
+   "book": "NCERT XI 11.8",
+   "hi": "Teen carbon wala molecule wapas mesophyll mein jaata hai, wahan phir PEP banta hai, aur cycle poori hoti hai.",
+   "dev": "तीन कार्बन वाला मॉलिक्यूल वापस मीज़ोफ़िल में जाता है, वहाँ फिर पी ई पी बनता है, और साइकिल पूरी होती है।"
+  },
+  "b_cyclic": {
+   "who": "pepcase",
+   "en": "This pathway that has been named the Hatch and Slack Pathway, is again a cyclic process.",
+   "book": "NCERT XI 11.8",
+   "hi": "Is raaste ko Hatch and Slack pathway kehte hain, aur yeh bhi ek cyclic process hai.",
+   "dev": "इस रास्ते को हैच एंड स्लैक पाथवे कहते हैं, और यह भी एक साइक्लिक प्रोसेस है।"
+  },
+  "s_pep": {
+   "who": "pepcase",
+   "en": "One PEP went out and one came back: my pool is full again for the next CO₂.",
+   "hi": "Ek PEP gaya aur ek wapas aaya: agle CO₂ ke liye mera bhandar phir bhar gaya.",
+   "dev": "एक पी ई पी गया और एक वापस आया: अगले सीओटू के लिए मेरा भंडार फिर भर गया।"
+  },
+  "q_who": {
+   "who": "bs",
+   "en": "The freed CO₂ is collecting in my chloroplast. Who fixes it now?",
+   "ask": true,
+   "hi": "Chhoota hua CO₂ mere chloroplast mein jama ho raha hai. Ab ise fix kaun karega?",
+   "dev": "छूटा हुआ सीओटू मेरे क्लोरोप्लास्ट में जमा हो रहा है। अब इसे फ़िक्स कौन करेगा?"
+  },
+  "x_who_pep": {
+   "who": "bs",
+   "en": "I lack PEPcase; it works only out in the mesophyll.",
+   "hi": "Mere paas PEPcase nahi hai; woh sirf bahar mesophyll mein kaam karta hai.",
+   "dev": "मेरे पास पेपकेस नहीं है; वो सिर्फ़ बाहर मीज़ोफ़िल में काम करता है।"
+  },
+  "x_who_leak": {
+   "who": "wall",
+   "en": "Not past me! My thick walls let very little gas out, so the CO₂ stays in.",
+   "hi": "Mere paar nahi! Meri moti deewarein bahut kam gas bahar jaane deti hain, toh CO₂ andar hi rehta hai.",
+   "dev": "मेरे पार नहीं! मेरी मोटी दीवारें बहुत कम गैस बाहर जाने देती हैं, तो सीओटू अंदर ही रहता है।"
+  },
+  "h_who": {
+   "who": "bs",
+   "en": "The Calvin cycle's first step happens in me. Which enzyme makes that step?",
+   "hi": "Calvin cycle ka pehla step mere andar hota hai. Woh step kaun sa enzyme karta hai?",
+   "dev": "केल्विन साइकिल का पहला स्टेप मेरे अंदर होता है। वो स्टेप कौन सा एंज़ाइम करता है?"
+  },
+  "b_calvin": {
+   "who": "rubisco",
+   "en": "The CO₂ released in the bundle sheath cells enters the C₃ or the Calvin pathway, a pathway common to all plants.",
+   "book": "NCERT XI 11.8",
+   "hi": "Bundle sheath mein chhoota CO₂ C₃ yaani Calvin pathway mein jaata hai, jo sabhi paudhon mein hota hai.",
+   "dev": "बंडल शीथ में छूटा सीओटू सी थ्री यानी केल्विन पाथवे में जाता है, जो सभी पौधों में होता है।"
+  },
+  "b_rich": {
+   "who": "bs",
+   "en": "The bundle sheath cells are … rich in an enzyme Ribulose bisphosphate carboxylase-oxygenase (RuBisCO), but lack PEPcase.",
+   "book": "NCERT XI 11.8",
+   "hi": "Bundle sheath cells mein RuBisCO enzyme bahut hota hai, par PEPcase nahi hota.",
+   "dev": "बंडल शीथ सेल्स में रूबिस्को एंज़ाइम बहुत होता है, पर पेपकेस नहीं होता।"
+  },
+  "s_rub": {
+   "who": "rubisco",
+   "en": "One CO₂ plus one RuBP gave two 3-PGA. From here my Calvin cycle goes on to sugar, inside the bundle sheath.",
+   "hi": "Ek CO₂ aur ek RuBP se do 3-PGA bane. Yahan se mera Calvin cycle bundle sheath ke andar sugar tak jaata hai.",
+   "dev": "एक सीओटू और एक आर यू बी पी से दो थ्री पी जी ए बने। यहाँ से मेरा केल्विन साइकिल बंडल शीथ के अंदर शुगर तक जाता है।"
+  },
+  "q_twice": {
+   "who": "rubisco",
+   "en": "Think of this one CO₂'s whole trip. How many times was it fixed, and how much carbon was lost?",
+   "ask": true,
+   "hi": "Is ek CO₂ ka poora safar socho. Yeh kitni baar fix hua, aur kitna carbon kho gaya?",
+   "dev": "इस एक सीओटू का पूरा सफ़र सोचो। यह कितनी बार फ़िक्स हुआ, और कितना कार्बन खो गया?"
+  },
+  "x_tw_once": {
+   "who": "pepcase",
+   "en": "Count the catchers: I fixed it first, then RuBisCO fixed it again.",
+   "hi": "Pakadne walon ko gino: pehle maine fix kiya, phir RuBisCO ne dobara fix kiya.",
+   "dev": "पकड़ने वालों को गिनो: पहले मैंने फ़िक्स किया, फिर रूबिस्को ने दोबारा फ़िक्स किया।"
+  },
+  "x_tw_lost": {
+   "who": "meso",
+   "en": "The carbon caught here is the very one freed in the bundle sheath; only its place changed.",
+   "hi": "Yahan pakda carbon wahi hai jo bundle sheath mein chhoota; sirf uski jagah badli.",
+   "dev": "यहाँ पकड़ा कार्बन वही है जो बंडल शीथ में छूटा; सिर्फ़ उसकी जगह बदली।"
+  },
+  "h_twice": {
+   "who": "rubisco",
+   "en": "Count the enzymes that grabbed it, and ask: did any carbon leave the leaf?",
+   "hi": "Ise pakadne wale enzymes gino, aur poochho: kya koi carbon patti se bahar gaya?",
+   "dev": "इसे पकड़ने वाले एंज़ाइम्स गिनो, और पूछो: क्या कोई कार्बन पत्ती से बाहर गया?"
+  },
+  "q_whatif": {
+   "who": "meso",
+   "en": "What if PEPcase in the mesophyll stopped working? What would happen to the Calvin cycle in the bundle sheath?",
+   "ask": true,
+   "hi": "Agar mesophyll mein PEPcase kaam karna band kar de toh? Bundle sheath ke Calvin cycle ka kya hoga?",
+   "dev": "अगर मीज़ोफ़िल में पेपकेस काम करना बंद कर दे तो? बंडल शीथ के केल्विन साइकिल का क्या होगा?"
+  },
+  "j_ok": {
+   "who": "rubisco",
+   "en": "You saw it coming. The stored CO₂ is used up and no C₄ acid brings more, so my cycle nearly stops.",
+   "hi": "Tumne pehle hi bhaanp liya. Jama CO₂ khatam, koi C₄ acid aur nahi laata, toh meri cycle lagbhag ruk jaati hai.",
+   "dev": "तुमने पहले ही भाँप लिया। जमा सीओटू ख़त्म, कोई सी फोर एसिड और नहीं लाता, तो मेरी साइकिल लगभग रुक जाती है।"
+  },
+  "j_no": {
+   "who": "rubisco",
+   "en": "Look: the stored CO₂ is used up and no C₄ acid brings more. My cycle has nearly stopped.",
+   "hi": "Dekho: jama CO₂ khatam ho gaya aur koi C₄ acid aur nahi laata. Meri cycle lagbhag ruk gayi hai.",
+   "dev": "देखो: जमा सीओटू ख़त्म हो गया और कोई सी फोर एसिड और नहीं लाता। मेरी साइकिल लगभग रुक गई है।"
+  },
+  "q_wall": {
+   "who": "rubisco",
+   "en": "The air around the leaf is full of CO₂. Why can't I simply take it from there?",
+   "ask": true,
+   "hi": "Patti ke aas-paas ki hawa CO₂ se bhari hai. Main seedha wahan se kyun nahi le sakta?",
+   "dev": "पत्ती के आस-पास की हवा सीओटू से भरी है। मैं सीधा वहाँ से क्यों नहीं ले सकता?"
+  },
+  "x_wl_air": {
+   "who": "wall",
+   "en": "Air always holds CO₂; the trouble is getting it through me.",
+   "hi": "Hawa mein CO₂ toh hamesha hota hai; mushkil use mere paar laane ki hai.",
+   "dev": "हवा में सीओटू तो हमेशा होता है; मुश्किल उसे मेरे पार लाने की है।"
+  },
+  "x_wl_join": {
+   "who": "rubisco",
+   "en": "I join CO₂ very well; it just has to reach me first.",
+   "hi": "Main CO₂ ko bahut achhe se jodta hoon; bas use pehle mujh tak pahunchna hai.",
+   "dev": "मैं सीओटू को बहुत अच्छे से जोड़ता हूँ; बस उसे पहले मुझ तक पहुँचना है।"
+  },
+  "h_wall": {
+   "who": "wall",
+   "en": "Look at the edge of the bundle sheath. What is special about me?",
+   "hi": "Bundle sheath ke kinare ko dekho. Mujhmein khaas kya hai?",
+   "dev": "बंडल शीथ के किनारे को देखो। मुझमें ख़ास क्या है?"
+  },
+  "q_mend": {
+   "who": "bs",
+   "en": "How can my Calvin cycle start again?",
+   "ask": true,
+   "hi": "Mera Calvin cycle phir se kaise shuru ho sakta hai?",
+   "dev": "मेरा केल्विन साइकिल फिर से कैसे शुरू हो सकता है?"
+  },
+  "x_md_rubp": {
+   "who": "rubisco",
+   "en": "I have RuBP; without CO₂, more RuBP changes nothing.",
+   "hi": "Mere paas RuBP hai; CO₂ ke bina aur RuBP se kuch nahi badlega.",
+   "dev": "मेरे पास आर यू बी पी है; सीओटू के बिना और आर यू बी पी से कुछ नहीं बदलेगा।"
+  },
+  "x_md_holes": {
+   "who": "wall",
+   "en": "Holes would let some air CO₂ in, but the CO₂ we collect would leak out too.",
+   "hi": "Chhed hawa ka thoda CO₂ andar aane denge, par hamara jama kiya CO₂ bhi bahar nikal jaayega.",
+   "dev": "छेद हवा का थोड़ा सीओटू अंदर आने देंगे, पर हमारा जमा किया सीओटू भी बाहर निकल जाएगा।"
+  },
+  "h_mend": {
+   "who": "meso",
+   "en": "Undo whatever stopped first.",
+   "hi": "Jo cheez sabse pehle ruki thi, use theek karo.",
+   "dev": "जो चीज़ सबसे पहले रुकी थी, उसे ठीक करो।"
+  },
+  "s_mend": {
+   "who": "rubisco",
+   "en": "CO₂ is arriving inside malic acid again. My cycle is back at work!",
+   "hi": "CO₂ phir se malic acid ke andar aa rahi hai. Meri cycle phir se kaam par hai!",
+   "dev": "सीओटू फिर से मैलिक एसिड के अंदर आ रही है। मेरी साइकिल फिर से काम पर है!"
+  },
+  "q_benefit": {
+   "who": "rubisco",
+   "en": "With CO₂ crowded round me, what do I avoid?",
+   "ask": true,
+   "hi": "Jab mere chaaron taraf CO₂ bhari ho, tab main kis cheez se bachta hoon?",
+   "dev": "जब मेरे चारों तरफ़ सीओटू भरी हो, तब मैं किस चीज़ से बचता हूँ?"
+  },
+  "x_bn_rubp": {
+   "who": "rubisco",
+   "en": "I still need RuBP every time; CO₂ joins onto RuBP.",
+   "hi": "Mujhe har baar RuBP chahiye hi; CO₂ RuBP se hi judti hai.",
+   "dev": "मुझे हर बार आर यू बी पी चाहिए ही; सीओटू आर यू बी पी से ही जुड़ती है।"
+  },
+  "x_bn_atp": {
+   "who": "meso",
+   "en": "The Calvin cycle still costs 3 ATP and 2 NADPH for every CO₂.",
+   "hi": "Calvin cycle ko har CO₂ ke liye ab bhi 3 ATP aur 2 NADPH lagte hain.",
+   "dev": "केल्विन साइकिल को हर सीओटू के लिए अब भी तीन एटीपी और दो एनएडीपीएच लगते हैं।"
+  },
+  "h_benefit": {
+   "who": "rubisco",
+   "en": "My full name ends in ‘oxygenase’. What else could I grab besides CO₂?",
+   "hi": "Mera poora naam 'oxygenase' par khatam hota hai. CO₂ ke alawa main aur kya pakad sakta hoon?",
+   "dev": "मेरा पूरा नाम 'ऑक्सीजिनेस' पर ख़त्म होता है। सीओटू के अलावा मैं और क्या पकड़ सकता हूँ?"
+  },
+  "q_twocells": {
+   "who": "bs",
+   "en": "Two cells, two enzymes. Tick every true sentence.",
+   "ask": true,
+   "hi": "Do cells, do enzymes. Har sahi baat par tick lagao.",
+   "dev": "दो सेल्स, दो एंज़ाइम्स। हर सही बात पर टिक लगाओ।"
+  },
+  "x_tc_meso": {
+   "who": "pepcase",
+   "en": "I live in the mesophyll! It is RuBisCO the mesophyll lacks.",
+   "hi": "Main to mesophyll mein rehta hoon! Mesophyll mein RuBisCO nahi hota.",
+   "dev": "मैं तो मीज़ोफ़िल में रहता हूँ! मीज़ोफ़िल में रूबिस्को नहीं होता।"
+  },
+  "x_tc_bs": {
+   "who": "bs",
+   "en": "No PEPcase in me; I am rich in RuBisCO instead.",
+   "hi": "Mujhmein PEPcase nahi hai; mere paas to RuBisCO bharpoor hai.",
+   "dev": "मुझमें पेपकेस नहीं है; मेरे पास तो रूबिस्को भरपूर है।"
+  },
+  "h_twocells": {
+   "who": "meso",
+   "en": "One cell catches CO₂, the other makes sugar; each keeps only the enzyme for its own job.",
+   "hi": "Ek cell CO₂ pakadta hai, doosra sugar banata hai; har ek sirf apne kaam ka enzyme rakhta hai.",
+   "dev": "एक सेल सीओटू पकड़ता है, दूसरा शुगर बनाता है; हर एक सिर्फ़ अपने काम का एंज़ाइम रखता है।"
+  },
+  "q_where3": {
+   "who": "rubisco",
+   "en": "Where does the Calvin cycle run: in a C₃ leaf, and in a C₄ leaf?",
+   "ask": true,
+   "hi": "Calvin cycle kahaan chalti hai: C₃ leaf mein, aur C₄ leaf mein?",
+   "dev": "केल्विन साइकिल कहाँ चलती है: सी थ्री लीफ़ में, और सी फोर लीफ़ में?"
+  },
+  "x_w3_swap": {
+   "who": "meso",
+   "en": "That is the wrong way round: in a C₄ leaf, I lack RuBisCO.",
+   "hi": "Yeh ulta ho gaya: C₄ leaf mein mere paas RuBisCO nahi hota.",
+   "dev": "यह उल्टा हो गया: सी फोर लीफ़ में मेरे पास रूबिस्को नहीं होता।"
+  },
+  "x_w3_all": {
+   "who": "bs",
+   "en": "Not in a C₄ leaf: only cells with RuBisCO, like me, can run it.",
+   "hi": "C₄ leaf mein nahi: ise sirf wahi cells chala sakte hain jinmein RuBisCO ho, jaise main.",
+   "dev": "सी फोर लीफ़ में नहीं: इसे सिर्फ़ वही सेल्स चला सकते हैं जिनमें रूबिस्को हो, जैसे मैं।"
+  },
+  "h_where3": {
+   "who": "rubisco",
+   "en": "The cycle runs wherever RuBisCO is. Where is it in each leaf?",
+   "hi": "Cycle wahin chalti hai jahaan RuBisCO hai. Har leaf mein woh kahaan hai?",
+   "dev": "साइकिल वहीं चलती है जहाँ रूबिस्को है। हर लीफ़ में वह कहाँ है?"
+  },
+  "b_where": {
+   "who": "rubisco",
+   "en": "… the Calvin pathway occurs in all the mesophyll cells of the C₃ plants? In the C₄ plants it does not take place in the mesophyll cells but does so only in the bundle sheath cells.",
+   "book": "NCERT XI 11.8",
+   "hi": "C₃ plants mein Calvin pathway saare mesophyll cells mein chalta hai. C₄ plants mein yeh mesophyll cells mein nahi, sirf bundle sheath cells mein chalta hai.",
+   "dev": "सी थ्री प्लांट्स में केल्विन पाथवे सारे मीज़ोफ़िल सेल्स में चलता है। सी फोर प्लांट्स में यह मीज़ोफ़िल सेल्स में नहीं, सिर्फ़ बंडल शीथ सेल्स में चलता है।"
+  },
+  "q_division": {
+   "who": "meso",
+   "en": "Why does a C₄ leaf keep PEPcase in one cell and RuBisCO in the other?",
+   "ask": true,
+   "hi": "C₄ leaf PEPcase ek cell mein aur RuBisCO doosre cell mein kyon rakhti hai?",
+   "dev": "सी फोर लीफ़ पेपकेस एक सेल में और रूबिस्को दूसरे सेल में क्यों रखती है?"
+  },
+  "x_dv_one": {
+   "who": "pepcase",
+   "en": "Cells hold many enzymes; the split is about where the CO₂ is.",
+   "hi": "Cells mein bahut saare enzymes hote hain; yeh batwara is baat ka hai ki CO₂ kahaan hai.",
+   "dev": "सेल्स में बहुत सारे एंज़ाइम्स होते हैं; यह बँटवारा इस बात का है कि सीओटू कहाँ है।"
+  },
+  "x_dv_sugar": {
+   "who": "rubisco",
+   "en": "Sugar is made in the bundle sheath, by my Calvin cycle, not in the mesophyll.",
+   "hi": "Sugar bundle sheath mein banti hai, meri Calvin cycle se, mesophyll mein nahi.",
+   "dev": "शुगर बंडल शीथ में बनती है, मेरी केल्विन साइकिल से, मीज़ोफ़िल में नहीं।"
+  },
+  "h_division": {
+   "who": "wall",
+   "en": "Ask two things: where does air's CO₂ arrive, and where can it be kept from escaping?",
+   "hi": "Do baatein poochho: hawa ki CO₂ kahaan pahunchti hai, aur use bhaagne se kahaan roka ja sakta hai?",
+   "dev": "दो बातें पूछो: हवा की सीओटू कहाँ पहुँचती है, और उसे भागने से कहाँ रोका जा सकता है?"
+  },
+  "q_bill": {
+   "who": "rubisco",
+   "en": "Add up the whole bill: what does a C₄ leaf spend to fix one CO₂ into sugar?",
+   "ask": true,
+   "hi": "Poora bill jodo: ek CO₂ ko sugar mein fix karne ke liye C₄ leaf kya kharch karti hai?",
+   "dev": "पूरा बिल जोड़ो: एक सीओटू को शुगर में फ़िक्स करने के लिए सी फोर लीफ़ क्या ख़र्च करती है?"
+  },
+  "k2_adp": {
+   "who": "pepcase",
+   "en": "ADP is what is left after ATP is spent; it pays for nothing.",
+   "hi": "ADP to ATP kharch hone ke baad bachta hai; isse kuch bhi pay nahi hota.",
+   "dev": "एडीपी तो एटीपी ख़र्च होने के बाद बचता है; इससे कुछ भी पे नहीं होता।"
+  },
+  "m2_atp": {
+   "who": "rubisco",
+   "en": "Not enough ATP yet: count my Calvin cycle's share and the price of remaking PEP.",
+   "hi": "Abhi ATP kam hai: meri Calvin cycle ka hissa aur PEP dobara banane ki keemat gino.",
+   "dev": "अभी एटीपी कम है: मेरी केल्विन साइकिल का हिस्सा और पेप दोबारा बनाने की क़ीमत गिनो।"
+  },
+  "m2_nadph": {
+   "who": "rubisco",
+   "en": "NADPH is missing: my Calvin cycle needs it to reduce every CO₂.",
+   "hi": "NADPH gayab hai: har CO₂ ko reduce karne ke liye meri Calvin cycle ko yeh chahiye.",
+   "dev": "एनएडीपीएच ग़ायब है: हर सीओटू को रिड्यूस करने के लिए मेरी केल्विन साइकिल को यह चाहिए।"
+  },
+  "e2_atp": {
+   "who": "meso",
+   "en": "Too much ATP: the bill is 3 for the Calvin cycle plus 2 for PEP.",
+   "hi": "ATP zyada ho gaya: bill hai Calvin cycle ke 3 plus PEP ke 2.",
+   "dev": "एटीपी ज़्यादा हो गया: बिल है केल्विन साइकिल के तीन प्लस पेप के दो।"
+  },
+  "e2_nadph": {
+   "who": "pepcase",
+   "en": "Too much NADPH. What making malic acid spends comes back when it breaks; only the Calvin cycle's 2 count.",
+   "hi": "NADPH zyada ho gaya. Malic acid banane mein jo lagta hai, woh uske tootne par wapas mil jaata hai; sirf Calvin cycle ke 2 ginte hain.",
+   "dev": "एनएडीपीएच ज़्यादा हो गया। मैलिक एसिड बनाने में जो लगता है, वह उसके टूटने पर वापस मिल जाता है; सिर्फ़ केल्विन साइकिल के दो गिनते हैं।"
+  },
+  "h_bill": {
+   "who": "meso",
+   "en": "Add the Calvin cycle's own cost to the price of remaking one PEP.",
+   "hi": "Calvin cycle ka apna kharch ek PEP dobara banane ki keemat mein jodo.",
+   "dev": "केल्विन साइकिल का अपना ख़र्च एक पेप दोबारा बनाने की क़ीमत में जोड़ो।"
+  },
+  "d_bill": {
+   "who": "rubisco",
+   "en": "Five ATP and two NADPH for each CO₂: three ATP and two NADPH for me, two ATP to remake PEP.",
+   "hi": "Har CO₂ ke liye paanch ATP aur do NADPH: teen ATP aur do NADPH mere liye, do ATP PEP dobara banane ke liye.",
+   "dev": "हर सीओटू के लिए पाँच एटीपी और दो एनएडीपीएच: तीन एटीपी और दो एनएडीपीएच मेरे लिए, दो एटीपी पेप दोबारा बनाने के लिए।"
+  },
+  "q_glucose": {
+   "who": "rubisco",
+   "en": "One glucose needs 6 CO₂. What does a C₄ leaf spend for it, against a C₃ leaf?",
+   "ask": true,
+   "hi": "Ek glucose ke liye 6 CO₂ chahiye. Iske liye C₄ leaf kitna kharch karti hai, aur C₃ leaf kitna?",
+   "dev": "एक ग्लूकोज़ के लिए छह सीओटू चाहिए। इसके लिए सी फोर लीफ़ कितना ख़र्च करती है, और सी थ्री लीफ़ कितना?"
+  },
+  "x_gl_swap": {
+   "who": "pepcase",
+   "en": "That is the wrong way round: remaking PEP makes C₄ the dearer one.",
+   "hi": "Yeh ulta ho gaya: PEP dobara banane ki wajah se C₄ hi mehenga padta hai.",
+   "dev": "यह उल्टा हो गया: पेप दोबारा बनाने की वजह से सी फोर ही महँगा पड़ता है।"
+  },
+  "x_gl_same": {
+   "who": "meso",
+   "en": "A C₃ leaf has no PEP to remake, so it spends only 3 ATP per CO₂.",
+   "hi": "C₃ leaf ko koi PEP dobara nahi banana padta, isliye woh har CO₂ par sirf 3 ATP kharch karti hai.",
+   "dev": "सी थ्री लीफ़ को कोई पेप दोबारा नहीं बनाना पड़ता, इसलिए वह हर सीओटू पर सिर्फ़ तीन एटीपी ख़र्च करती है।"
+  },
+  "h_glucose": {
+   "who": "rubisco",
+   "en": "Multiply the bill for one CO₂ by six, for each kind of leaf.",
+   "hi": "Har tarah ki leaf ke liye, ek CO₂ ke bill ko chhe se guna karo.",
+   "dev": "हर तरह की लीफ़ के लिए, एक सीओटू के बिल को छह से गुणा करो।"
+  },
+  "q_worth": {
+   "who": "meso",
+   "en": "C₄ costs more ATP. Why does it still win in hot, dry fields?",
+   "ask": true,
+   "hi": "C₄ mein ATP zyada lagta hai. Phir bhi garam, sookhe kheton mein yeh kyon jeetti hai?",
+   "dev": "सी फोर में एटीपी ज़्यादा लगता है। फिर भी गरम, सूखे खेतों में यह क्यों जीतती है?"
+  },
+  "x_wo_co2": {
+   "who": "wall",
+   "en": "Hot air holds no extra CO₂; the trick is keeping the CO₂ in, behind me.",
+   "hi": "Garam hawa mein koi extra CO₂ nahi hoti; asli trick hai CO₂ ko andar, mere peechhe rok kar rakhna.",
+   "dev": "गरम हवा में कोई एक्स्ट्रा सीओटू नहीं होती; असली ट्रिक है सीओटू को अंदर, मेरे पीछे रोक कर रखना।"
+  },
+  "x_wo_water": {
+   "who": "meso",
+   "en": "Every plant needs water; C₄ plants just lose less of it.",
+   "hi": "Har plant ko paani chahiye; C₄ plants bas usse kam khote hain.",
+   "dev": "हर प्लांट को पानी चाहिए; सी फोर प्लांट्स बस उसे कम खोते हैं।"
+  },
+  "h_worth": {
+   "who": "meso",
+   "en": "In heat a plant half-closes its pores to save water. What does that do to CO₂, and who fixes that?",
+   "hi": "Garmi mein plant paani bachane ke liye apne pores aadhe band kar leta hai. Isse CO₂ par kya asar padta hai, aur use kaun theek karta hai?",
+   "dev": "गर्मी में प्लांट पानी बचाने के लिए अपने पोर्स आधे बंद कर लेता है। इससे सीओटू पर क्या असर पड़ता है, और उसे कौन ठीक करता है?"
+  },
+  "t_end": {
+   "who": "rubisco",
+   "en": "Round done: one CO₂ caught twice, carried in and handed to the Calvin cycle, and PEP made again for the next.",
+   "hi": "Round poora: ek CO₂ do baar pakdi gayi, andar le jaayi gayi aur Calvin cycle ko di gayi, aur agli baar ke liye PEP phir se ban gaya.",
+   "dev": "राउंड पूरा: एक सीओटू दो बार पकड़ी गई, अंदर ले जाई गई और केल्विन साइकिल को दी गई, और अगली बार के लिए पेप फिर से बन गया।"
+  },
+  "c_order": {
+   "who": "pepcase",
+   "en": "Put the Hatch and Slack cycle in order, starting from the first catch of CO₂.",
+   "hi": "Hatch and Slack cycle ko sahi kram mein lagao, CO₂ ki pehli pakad se shuru karke.",
+   "dev": "हैच एंड स्लैक साइकिल को सही क्रम में लगाओ, सीओटू की पहली पकड़ से शुरू करके।"
+  }
+ },
+ "beats": [
+  {
+   "ask": "choose",
+   "key": "where",
+   "label": "C₄ paudhe kahan",
+   "rounds": [
+    1
+   ],
+   "q": "q_where",
+   "hint": "h_where",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Dry tropical regions",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Cool, wet hill slopes",
+     "x": "x_where_cool"
+    },
+    {
+     "id": "c",
+     "t": "Shady forest floors",
+     "x": "x_where_shade"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth"
+   }
+  },
+  {
+   "book": "b_tropics"
+  },
+  {
+   "ask": "choose",
+   "key": "main",
+   "label": "Sugar ka raasta",
+   "rounds": [
+    1
+   ],
+   "q": "q_main",
+   "hint": "h_main",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "The Calvin cycle (C₃ pathway)",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "The C₄ steps alone",
+     "x": "x_main_c4"
+    },
+    {
+     "id": "c",
+     "t": "Photorespiration",
+     "x": "x_main_pr"
+    }
+   ],
+   "as_by_round": {
+    "1": "debate"
+   }
+  },
+  {
+   "book": "b_main"
+  },
+  {
+   "ask": "multi",
+   "key": "special",
+   "label": "C₄ ki paanch khaasiyat",
+   "rounds": [
+    1
+   ],
+   "q": "q_special",
+   "hint": "h_special",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "A special type of leaf anatomy",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "They tolerate higher temperatures",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "They respond to high light intensities",
+     "ok": true
+    },
+    {
+     "id": "d",
+     "t": "They lack photorespiration",
+     "ok": true
+    },
+    {
+     "id": "e",
+     "t": "Greater productivity of biomass",
+     "ok": true
+    },
+    {
+     "id": "f",
+     "t": "They need more water",
+     "x": "x_sp_water"
+    },
+    {
+     "id": "g",
+     "t": "They make sugar without the Calvin cycle",
+     "x": "x_sp_calvin"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth"
+   }
+  },
+  {
+   "book": "b_special"
+  },
+  {
+   "ask": "multi",
+   "key": "c4plants",
+   "label": "C₄ paudhe pehchano",
+   "rounds": [
+    3
+   ],
+   "q": "q_c4plants",
+   "hint": "h_c4plants",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Sorghum",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Sugarcane",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "Wheat",
+     "x": "x_c4_wheat"
+    },
+    {
+     "id": "d",
+     "t": "Rice",
+     "x": "x_c4_rice"
+    },
+    {
+     "id": "e",
+     "t": "Bean",
+     "x": "x_c4_bean"
+    }
+   ],
+   "as_by_round": {
+    "3": "catch"
+   },
+   "need": [
+    "o_sorghum",
+    "o_sugarcane"
+   ],
+   "tray": [
+    "o_sorghum",
+    "o_sugarcane",
+    "o_wheat",
+    "o_rice",
+    "o_bean"
+   ],
+   "decoys": {
+    "o_wheat": "x_c4_wheat",
+    "o_rice": "x_c4_rice",
+    "o_bean": "x_c4_bean"
+   },
+   "at": null,
+   "title": "C₄ paudhe pehchano",
+   "button": "Ho gaya ✓"
+  },
+  {
+   "ask": "choose",
+   "key": "identify",
+   "label": "C₄ patti ki pehchaan",
+   "rounds": [
+    3
+   ],
+   "q": "q_identify",
+   "hint": "h_identify",
+   "cam": "all",
+   "proof": "b_identify",
+   "options": [
+    {
+     "id": "a",
+     "t": "A large, green bundle sheath round each vein",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Stomatal pores on its surface",
+     "x": "x_id_pore"
+    },
+    {
+     "id": "c",
+     "t": "Green mesophyll cells",
+     "x": "x_id_meso"
+    },
+    {
+     "id": "d",
+     "t": "Nothing: only the plant's outside tells",
+     "x": "x_id_out"
+    }
+   ],
+   "as_by_round": {
+    "3": "sachjhooth"
+   }
+  },
+  {
+   "book": "b_identify",
+   "rounds": [
+    3
+   ]
+  },
+  {
+   "book": "b_kranz"
+  },
+  {
+   "ask": "choose",
+   "key": "kranz",
+   "why": true,
+   "label": "Kranz ka matlab",
+   "rounds": [
+    1
+   ],
+   "q": "q_kranz",
+   "hint": "h_kranz",
+   "focus": "bs",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Wreath: the large cells sit in a ring round each vein",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Thick: the cells have thick walls",
+     "x": "x_kranz_thick"
+    },
+    {
+     "id": "c",
+     "t": "Green: the cells are full of chloroplasts",
+     "x": "x_kranz_green"
+    }
+   ],
+   "as_by_round": {
+    "1": "debate"
+   }
+  },
+  {
+   "book": "b_wreath"
+  },
+  {
+   "ask": "multi",
+   "key": "bstraits",
+   "label": "Bundle sheath ki khaasiyat",
+   "rounds": [
+    1
+   ],
+   "q": "q_bstraits",
+   "hint": "h_bstraits",
+   "focus": "bs",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "A large number of chloroplasts",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Thick walls impervious to gaseous exchange",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "No intercellular spaces",
+     "ok": true
+    },
+    {
+     "id": "d",
+     "t": "They may form several layers round the vascular bundle",
+     "ok": true
+    },
+    {
+     "id": "e",
+     "t": "Many air spaces between them",
+     "x": "x_bst_air",
+     "fix": {
+      "word": "Many",
+      "right": "No",
+      "wrong": [
+       "Few",
+       "Large"
+      ]
+     }
+    },
+    {
+     "id": "f",
+     "t": "PEPcase to catch CO₂",
+     "x": "x_bst_pep"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth"
+   }
+  },
+  {
+   "book": "b_bs"
+  },
+  {
+   "ask": "drag",
+   "key": "co2in",
+   "label": "CO₂ kis cell mein",
+   "q": "q_co2in",
+   "hint": "h_co2in",
+   "demo": "d_co2in",
+   "cam": "all",
+   "tray": [
+    "co2"
+   ],
+   "right": [
+    [
+     "co2",
+     "meso"
+    ],
+    [
+     "co2",
+     "pepcase"
+    ]
+   ],
+   "wrong": {
+    "@bs": "w_co2_bs",
+    "@rubisco": "w_co2_rub",
+    "@pd": "w_co2_pd",
+    "*": "w_co2_any"
+   },
+   "as_by_round": {
+    "1": "sling",
+    "2": "launcher",
+    "3": "sling"
+   }
+  },
+  {
+   "say": "s_co2in",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "hco3",
+   "label": "PEPcase kya pakadta",
+   "q": "q_hco3",
+   "hint": "h_hco3",
+   "demo": "d_hco3",
+   "focus": "pepcase",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "HCO₃⁻",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "CO₂",
+     "x": "x_hco3_co2"
+    },
+    {
+     "id": "c",
+     "t": "O₂",
+     "x": "x_hco3_o2"
+    }
+   ],
+   "as_by_round": {
+    "1": "conveyor",
+    "2": "launcher",
+    "3": "conveyor"
+   },
+   "right": [
+    [
+     "hco3",
+     "pepcase"
+    ]
+   ],
+   "tray": [
+    "hco3",
+    "co2",
+    "o2"
+   ],
+   "wrong": {
+    "co2": "x_hco3_co2",
+    "o2": "x_hco3_o2"
+   }
+  },
+  {
+   "do": [
+    {
+     "cam": "meso"
+    },
+    {
+     "join": {
+      "at": "meso",
+      "take": {
+       "what": "CO2",
+       "n": 1,
+       "from": "air"
+      },
+      "eq": {
+       "left": [
+        [
+         1,
+         "CO2"
+        ],
+        [
+         1,
+         "H2O"
+        ]
+       ],
+       "right": [
+        [
+         1,
+         "HCO3-"
+        ],
+        [
+         1,
+         "H+"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_m1"
+  },
+  {
+   "ask": "choose",
+   "key": "acceptor",
+   "label": "Pehla CO₂ grahi",
+   "q": "q_acc",
+   "hint": "h_acc",
+   "demo": "d_acc",
+   "focus": "pepcase",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "PEP",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "RuBP",
+     "x": "x_acc_rubp"
+    },
+    {
+     "id": "c",
+     "t": "Pyruvate",
+     "x": "x_acc_pyr"
+    },
+    {
+     "id": "d",
+     "t": "OAA",
+     "x": "x_acc_oaa"
+    }
+   ],
+   "as_by_round": {
+    "1": "launcher",
+    "2": "sling",
+    "3": "sachjhooth"
+   },
+   "right": [
+    [
+     "pep",
+     "pepcase"
+    ]
+   ],
+   "tray": [
+    "pep",
+    "rubp",
+    "pyr",
+    "oaa"
+   ],
+   "wrong": {
+    "rubp": "x_acc_rubp",
+    "pyr": "x_acc_pyr",
+    "oaa": "x_acc_oaa"
+   }
+  },
+  {
+   "ask": "choose",
+   "key": "pepcarbons",
+   "label": "PEP ke carbon",
+   "rounds": [
+    1
+   ],
+   "q": "q_pepc",
+   "hint": "h_pepc",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "3 carbons",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "4 carbons",
+     "x": "x_pepc_4"
+    },
+    {
+     "id": "c",
+     "t": "5 carbons",
+     "x": "x_pepc_5"
+    }
+   ],
+   "as_by_round": {
+    "1": "debate"
+   }
+  },
+  {
+   "book": "b_acceptor"
+  },
+  {
+   "ask": "choose",
+   "key": "enzyme",
+   "label": "Pakad ka enzyme",
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "q_enz",
+   "hint": "h_enz",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "PEP carboxylase (PEPcase)",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "RuBisCO",
+     "x": "x_enz_rub"
+    },
+    {
+     "id": "c",
+     "t": "PEP itself",
+     "x": "x_enz_pep"
+    }
+   ],
+   "as_by_round": {
+    "1": "debate",
+    "3": "sachjhooth"
+   }
+  },
+  {
+   "book": "b_enzyme"
+  },
+  {
+   "ask": "choose",
+   "key": "product",
+   "label": "Pehla product",
+   "q": "q_prod",
+   "hint": "h_prod",
+   "demo": "d_prod",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "OAA",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "3-PGA",
+     "x": "x_prod_pga"
+    },
+    {
+     "id": "c",
+     "t": "RuBP",
+     "x": "x_prod_rubp"
+    },
+    {
+     "id": "d",
+     "t": "Malic acid",
+     "x": "x_prod_mal"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth",
+    "2": "debate",
+    "3": "sachjhooth"
+   }
+  },
+  {
+   "do": [
+    {
+     "join": {
+      "at": "pepcase",
+      "thing": "hco3",
+      "take": {
+       "what": "PEP",
+       "n": 1,
+       "from": "pool"
+      },
+      "out": {
+       "key": "oaa",
+       "label": "OAA",
+       "colour": "#9c36b5"
+      },
+      "eq": {
+       "left": [
+        [
+         1,
+         "PEP"
+        ],
+        [
+         1,
+         "HCO3-"
+        ]
+       ],
+       "right": [
+        [
+         1,
+         "OAA"
+        ],
+        [
+         1,
+         "Pi"
+        ],
+        [
+         1,
+         "H+"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_oaa"
+  },
+  {
+   "say": "s_m2",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "c4name",
+   "why": true,
+   "label": "C₄ naam kyon",
+   "rounds": [
+    3
+   ],
+   "q": "q_c4name",
+   "hint": "h_c4name",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "Its first product, OAA, has 4 carbons",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "It fixes 4 CO₂ at a time",
+     "x": "x_c4n_4co2"
+    },
+    {
+     "id": "c",
+     "t": "It runs in 4 kinds of cells",
+     "x": "x_c4n_cells"
+    }
+   ],
+   "as_by_round": {
+    "3": "debate"
+   }
+  },
+  {
+   "ask": "choose",
+   "key": "nosugar",
+   "why": true,
+   "label": "Mesophyll mein sugar kyon nahi",
+   "rounds": [
+    1,
+    2
+   ],
+   "q": "q_nosugar",
+   "hint": "h_nosugar",
+   "cam": "meso",
+   "proof": "b_lack",
+   "options": [
+    {
+     "id": "a",
+     "t": "The mesophyll lacks RuBisCO, so the Calvin cycle cannot run there",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Its carbons are too many to become sugar",
+     "x": "x_ns_carbon"
+    },
+    {
+     "id": "c",
+     "t": "No light reaches the mesophyll",
+     "x": "x_ns_light"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth",
+    "2": "debate"
+   }
+  },
+  {
+   "book": "b_lack"
+  },
+  {
+   "ask": "multi",
+   "key": "acids",
+   "label": "OAA se kaunse acid",
+   "q": "q_acids",
+   "hint": "h_acids",
+   "focus": "meso",
+   "cam": "meso",
+   "options": [
+    {
+     "id": "a",
+     "t": "Malic acid",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Aspartic acid",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "Pyruvate",
+     "x": "x_ac_pyr"
+    },
+    {
+     "id": "d",
+     "t": "3-PGA",
+     "x": "x_ac_pga"
+    }
+   ],
+   "as_by_round": {
+    "1": "catch",
+    "2": "sachjhooth",
+    "3": "catch"
+   },
+   "need": [
+    "mal",
+    "asp"
+   ],
+   "tray": [
+    "mal",
+    "asp",
+    "pyr",
+    "pga"
+   ],
+   "decoys": {
+    "pyr": "x_ac_pyr",
+    "pga": "x_ac_pga"
+   },
+   "at": "meso",
+   "title": "OAA se kaunse acid",
+   "button": "Ho gaya ✓"
+  },
+  {
+   "ask": "choose",
+   "key": "whymal",
+   "why": true,
+   "label": "Malic acid kyon",
+   "rounds": [
+    2
+   ],
+   "q": "q_whymal",
+   "hint": "h_whymal",
+   "cam": "path",
+   "options": [
+    {
+     "id": "a",
+     "t": "OAA changes quickly; malic acid travels steadily",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Malic acid carries more carbons",
+     "x": "x_wm_more"
+    },
+    {
+     "id": "c",
+     "t": "OAA is too big for the channels",
+     "x": "x_wm_big"
+    }
+   ],
+   "as_by_round": {
+    "2": "debate"
+   }
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "oaa",
+      "at": "pepcase",
+      "out": [],
+      "eq": {
+       "left": [
+        [
+         1,
+         "OAA"
+        ],
+        [
+         1,
+         "NADPH"
+        ],
+        [
+         1,
+         "H+"
+        ]
+       ],
+       "right": [
+        [
+         1,
+         "malate"
+        ],
+        [
+         1,
+         "NADP+"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "bring": {
+      "thing": "mal",
+      "from": "pepcase",
+      "to": [
+       544.0,
+       522.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_mal"
+  },
+  {
+   "ask": "gate",
+   "key": "route",
+   "label": "Malic acid ka raasta",
+   "q": "q_route",
+   "hint": "h_route",
+   "demo": "d_route",
+   "cam": "path",
+   "from": [
+    544.0,
+    522.0
+   ],
+   "pads": [
+    {
+     "id": "pd",
+     "x": 672.0,
+     "y": 441.0
+    },
+    {
+     "id": "air",
+     "x": 320.0,
+     "y": 828.0
+    },
+    {
+     "id": "pepcase",
+     "x": 432.0,
+     "y": 333.0
+    }
+   ],
+   "right": "pd",
+   "wrong": {
+    "air": "w_route_air",
+    "pepcase": "w_route_pep"
+   },
+   "show": [
+    [
+     544.0,
+     522.0
+    ],
+    [
+     672.0,
+     441.0
+    ],
+    [
+     976.0,
+     441.0
+    ]
+   ],
+   "as_by_round": {
+    "1": "switch",
+    "2": "switch",
+    "3": "switch"
+   }
+  },
+  {
+   "do": [
+    {
+     "cam": "path"
+    },
+    {
+     "bring": {
+      "thing": "mal",
+      "from": [
+       544.0,
+       522.0
+      ],
+      "to": "decarb"
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_malic"
+  },
+  {
+   "say": "s_pd"
+  },
+  {
+   "ask": "multi",
+   "key": "split",
+   "label": "Malic acid tootkar",
+   "q": "q_split",
+   "hint": "h_split",
+   "focus": "bs",
+   "cam": "sheath",
+   "options": [
+    {
+     "id": "a",
+     "t": "CO₂",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Pyruvate",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "O₂",
+     "x": "x_sp_o2"
+    },
+    {
+     "id": "d",
+     "t": "Glucose",
+     "x": "x_sp_glu"
+    },
+    {
+     "id": "e",
+     "t": "PEP",
+     "x": "x_sp_pep"
+    }
+   ],
+   "as_by_round": {
+    "1": "catch",
+    "2": "sachjhooth",
+    "3": "catch"
+   },
+   "need": [
+    "co2",
+    "pyr"
+   ],
+   "tray": [
+    "co2",
+    "pyr",
+    "o2",
+    "glucose",
+    "pep"
+   ],
+   "decoys": {
+    "o2": "x_sp_o2",
+    "glucose": "x_sp_glu",
+    "pep": "x_sp_pep"
+   },
+   "at": "bs",
+   "title": "Malic acid tootkar",
+   "button": "Ho gaya ✓"
+  },
+  {
+   "do": [
+    {
+     "cam": "sheath"
+    },
+    {
+     "split": {
+      "thing": "mal",
+      "at": "decarb",
+      "out": [
+       {
+        "what": "CO2",
+        "n": 1,
+        "to": "bsco2"
+       }
+      ],
+      "eq": {
+       "left": [
+        [
+         1,
+         "malate"
+        ],
+        [
+         1,
+         "NADP+"
+        ]
+       ],
+       "right": [
+        [
+         1,
+         "pyruvate"
+        ],
+        [
+         1,
+         "CO2"
+        ],
+        [
+         1,
+         "NADPH"
+        ],
+        [
+         1,
+         "H+"
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "bring": {
+      "thing": "pyr",
+      "from": "decarb",
+      "to": [
+       976.0,
+       513.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_decarb"
+  },
+  {
+   "say": "s_pyr"
+  },
+  {
+   "ask": "choose",
+   "key": "decarb",
+   "label": "Is kadam ka naam",
+   "rounds": [
+    3
+   ],
+   "q": "q_decarb",
+   "hint": "h_decarb",
+   "cam": "sheath",
+   "options": [
+    {
+     "id": "a",
+     "t": "Decarboxylation",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Carboxylation",
+     "x": "x_dc_carb"
+    },
+    {
+     "id": "c",
+     "t": "Regeneration",
+     "x": "x_dc_regen"
+    },
+    {
+     "id": "d",
+     "t": "Photorespiration",
+     "x": "x_dc_pr"
+    }
+   ],
+   "as_by_round": {
+    "3": "debate"
+   }
+  },
+  {
+   "ask": "drag",
+   "key": "back",
+   "label": "Pyruvate kahan jaaye",
+   "q": "q_back",
+   "hint": "h_back",
+   "demo": "d_back",
+   "cam": "all",
+   "tray": [
+    "pyr"
+   ],
+   "right": [
+    [
+     "pyr",
+     "meso"
+    ],
+    [
+     "pyr",
+     "pepcase"
+    ]
+   ],
+   "wrong": {
+    "@rubisco": "w_back_rub",
+    "@bs": "w_back_bs",
+    "@pd": "w_back_pd",
+    "*": "w_back_any"
+   },
+   "as_by_round": {
+    "1": "launcher",
+    "2": "sling",
+    "3": "launcher"
+   }
+  },
+  {
+   "do": [
+    {
+     "cam": "path"
+    },
+    {
+     "bring": {
+      "thing": "pyr",
+      "from": [
+       976.0,
+       513.0
+      ],
+      "to": "regen"
+     }
+    }
+   ]
+  },
+  {
+   "ask": "basket",
+   "key": "pepcost",
+   "label": "PEP dobara: kharcha",
+   "q": "q_cost",
+   "hint": "h_cost",
+   "demo": "d_cost",
+   "cam": "meso",
+   "at": "regen",
+   "title": "Remake 1 PEP",
+   "have": [
+    "Pyruvate"
+   ],
+   "tray": [
+    "atp",
+    "nadph",
+    "adp"
+   ],
+   "need_n": {
+    "atp": 2
+   },
+   "decoys": {
+    "nadph": "k_nadph",
+    "adp": "k_adp"
+   },
+   "missing": {
+    "atp": "m_atp"
+   },
+   "extra": {
+    "atp": "e_atp"
+   },
+   "makes": "PEP",
+   "button": "Pay",
+   "as_by_round": {
+    "1": "balance",
+    "2": "balance",
+    "3": "balance"
+   }
+  },
+  {
+   "do": [
+    {
+     "cam": "meso"
+    },
+    {
+     "split": {
+      "thing": "pyr",
+      "at": "regen",
+      "out": [
+       {
+        "what": "PEP",
+        "n": 1,
+        "to": "pool"
+       }
+      ],
+      "eq": {
+       "left": [
+        [
+         1,
+         "pyruvate"
+        ],
+        [
+         2,
+         "ATP"
+        ],
+        [
+         1,
+         "H2O"
+        ]
+       ],
+       "right": [
+        [
+         1,
+         "PEP"
+        ],
+        [
+         2,
+         "ADP"
+        ],
+        [
+         1,
+         "Pi"
+        ],
+        [
+         2,
+         "H+"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "cyclic",
+   "why": true,
+   "label": "Cyclic kyon",
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "q_cyclic",
+   "hint": "h_cyclic",
+   "cam": "meso",
+   "proof": "b_back",
+   "options": [
+    {
+     "id": "a",
+     "t": "Its CO₂ catcher, PEP, is made again at the end",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "It runs in a ring round the vein",
+     "x": "x_cy_ring"
+    },
+    {
+     "id": "c",
+     "t": "It follows the cycle of day and night",
+     "x": "x_cy_day"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth",
+    "3": "debate"
+   }
+  },
+  {
+   "book": "b_back"
+  },
+  {
+   "book": "b_cyclic"
+  },
+  {
+   "say": "s_pep",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "who",
+   "label": "Doosri pakad kaun",
+   "q": "q_who",
+   "hint": "h_who",
+   "focus": "bs",
+   "cam": "sheath",
+   "proof": "b_rich",
+   "options": [
+    {
+     "id": "a",
+     "t": "RuBisCO",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "PEPcase",
+     "x": "x_who_pep"
+    },
+    {
+     "id": "c",
+     "t": "No one: it leaks back out to the air",
+     "x": "x_who_leak"
+    }
+   ],
+   "as_by_round": {
+    "1": "debate",
+    "2": "sachjhooth",
+    "3": "debate"
+   }
+  },
+  {
+   "do": [
+    {
+     "cam": "sheath"
+    },
+    {
+     "join": {
+      "at": "rubisco",
+      "thing": "rubp",
+      "take": {
+       "what": "CO2",
+       "n": 1,
+       "from": "bsco2"
+      },
+      "out": {
+       "key": "calvin",
+       "label": "2 × 3-PGA",
+       "colour": "#2f9e44"
+      },
+      "eq": {
+       "left": [
+        [
+         1,
+         "RuBP"
+        ],
+        [
+         1,
+         "CO2"
+        ],
+        [
+         1,
+         "H2O"
+        ]
+       ],
+       "right": [
+        [
+         2,
+         "3-PGA"
+        ]
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "book": "b_calvin"
+  },
+  {
+   "book": "b_rich"
+  },
+  {
+   "say": "s_rub",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "twice",
+   "label": "Do baar pakad",
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "q_twice",
+   "hint": "h_twice",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Fixed twice; no carbon lost",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Fixed once; no carbon lost",
+     "x": "x_tw_once"
+    },
+    {
+     "id": "c",
+     "t": "Fixed twice; one carbon lost",
+     "x": "x_tw_lost"
+    }
+   ],
+   "as_by_round": {
+    "1": "sachjhooth",
+    "3": "debate"
+   }
+  },
+  {
+   "ask": "predict",
+   "key": "whatif",
+   "label": "What if: PEPcase band",
+   "rounds": [
+    2
+   ],
+   "q": "q_whatif",
+   "cam": "all",
+   "try": "▶ PEPcase band karo",
+   "options": [
+    {
+     "id": "a",
+     "t": "It would nearly stop: its CO₂ supply ends",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "It would go on: RuBisCO takes CO₂ straight from the air"
+    },
+    {
+     "id": "c",
+     "t": "It would speed up: no one else uses the CO₂"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "sheath"
+    },
+    {
+     "join": {
+      "at": "rubisco",
+      "thing": "rubp",
+      "take": {
+       "what": "CO2",
+       "n": 2,
+       "from": "bsco2"
+      }
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "judge": "whatif",
+   "ok": "j_ok",
+   "no": "j_no",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "wall",
+   "why": true,
+   "label": "Hawa ki CO₂ seedhe kyon nahi",
+   "rounds": [
+    2
+   ],
+   "q": "q_wall",
+   "hint": "h_wall",
+   "cam": "sheath",
+   "proof": "b_bs",
+   "options": [
+    {
+     "id": "a",
+     "t": "The bundle sheath's thick walls are impervious to gaseous exchange",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "The air holds no CO₂ in a hot field",
+     "x": "x_wl_air"
+    },
+    {
+     "id": "c",
+     "t": "RuBisCO cannot join CO₂ at all",
+     "x": "x_wl_join"
+    }
+   ],
+   "as_by_round": {
+    "2": "sachjhooth"
+   }
+  },
+  {
+   "ask": "choose",
+   "key": "mend",
+   "label": "Chakkar phir kaise",
+   "rounds": [
+    2
+   ],
+   "q": "q_mend",
+   "hint": "h_mend",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Get PEPcase working, so C₄ acids bring CO₂ in again",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Add more RuBP",
+     "x": "x_md_rubp"
+    },
+    {
+     "id": "c",
+     "t": "Punch holes in the thick wall",
+     "x": "x_md_holes"
+    }
+   ],
+   "as_by_round": {
+    "2": "debate"
+   }
+  },
+  {
+   "do": [
+    {
+     "cam": "all"
+    },
+    {
+     "join": {
+      "at": "meso",
+      "take": {
+       "what": "CO2",
+       "n": 1,
+       "from": "air"
+      }
+     }
+    },
+    {
+     "join": {
+      "at": "pepcase",
+      "thing": "hco3",
+      "take": {
+       "what": "PEP",
+       "n": 1,
+       "from": "pool"
+      },
+      "out": {
+       "key": "oaa",
+       "label": "OAA",
+       "colour": "#9c36b5"
+      }
+     }
+    },
+    {
+     "split": {
+      "thing": "oaa",
+      "at": "pepcase",
+      "out": []
+     }
+    },
+    {
+     "bring": {
+      "thing": "mal",
+      "from": "pepcase",
+      "to": "decarb"
+     }
+    },
+    {
+     "split": {
+      "thing": "mal",
+      "at": "decarb",
+      "out": [
+       {
+        "what": "CO2",
+        "n": 1,
+        "to": "bsco2"
+       }
+      ]
+     }
+    },
+    {
+     "bring": {
+      "thing": "pyr",
+      "from": "decarb",
+      "to": "regen"
+     }
+    },
+    {
+     "split": {
+      "thing": "pyr",
+      "at": "regen",
+      "out": [
+       {
+        "what": "PEP",
+        "n": 1,
+        "to": "pool"
+       }
+      ]
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "say": "s_mend",
+   "mood": "joy",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "benefit",
+   "why": true,
+   "label": "RuBisCO ka fayda",
+   "rounds": [
+    2
+   ],
+   "q": "q_benefit",
+   "hint": "h_benefit",
+   "cam": "sheath",
+   "options": [
+    {
+     "id": "a",
+     "t": "Grabbing O₂, so photorespiration is avoided",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Needing RuBP",
+     "x": "x_bn_rubp"
+    },
+    {
+     "id": "c",
+     "t": "Spending ATP and NADPH",
+     "x": "x_bn_atp"
+    }
+   ],
+   "as_by_round": {
+    "2": "sachjhooth"
+   }
+  },
+  {
+   "ask": "multi",
+   "key": "twocells",
+   "label": "Do cell, do enzyme",
+   "rounds": [
+    3
+   ],
+   "q": "q_twocells",
+   "hint": "h_twocells",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Mesophyll cells lack RuBisCO",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Bundle sheath cells are rich in RuBisCO",
+     "ok": true
+    },
+    {
+     "id": "c",
+     "t": "Bundle sheath cells lack PEPcase",
+     "ok": true
+    },
+    {
+     "id": "d",
+     "t": "Mesophyll cells lack PEPcase",
+     "x": "x_tc_meso",
+     "fix": {
+      "word": "PEPcase",
+      "right": "RuBisCO",
+      "wrong": [
+       "PEP",
+       "chloroplasts"
+      ]
+     }
+    },
+    {
+     "id": "e",
+     "t": "Bundle sheath cells are rich in PEPcase",
+     "x": "x_tc_bs",
+     "fix": {
+      "word": "PEPcase",
+      "right": "RuBisCO",
+      "wrong": [
+       "PEP",
+       "ATP"
+      ]
+     }
+    }
+   ],
+   "as_by_round": {
+    "3": "sachjhooth"
+   }
+  },
+  {
+   "ask": "choose",
+   "key": "where3",
+   "label": "Calvin cycle kahan",
+   "rounds": [
+    3
+   ],
+   "q": "q_where3",
+   "hint": "h_where3",
+   "cam": "all",
+   "proof": "b_where",
+   "options": [
+    {
+     "id": "a",
+     "t": "C₃: all mesophyll cells; C₄: only bundle sheath cells",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "C₃: only bundle sheath cells; C₄: all mesophyll cells",
+     "x": "x_w3_swap"
+    },
+    {
+     "id": "c",
+     "t": "Both: every green cell",
+     "x": "x_w3_all"
+    }
+   ],
+   "as_by_round": {
+    "3": "sachjhooth"
+   }
+  },
+  {
+   "book": "b_where",
+   "rounds": [
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "division",
+   "why": true,
+   "label": "Kaam ka bantwaara",
+   "rounds": [
+    3
+   ],
+   "q": "q_division",
+   "hint": "h_division",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Air's CO₂ reaches the mesophyll first, and freed CO₂ collects inside the thick-walled bundle sheath",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "A cell can hold only one enzyme",
+     "x": "x_dv_one"
+    },
+    {
+     "id": "c",
+     "t": "So that sugar is made in the mesophyll",
+     "x": "x_dv_sugar"
+    }
+   ],
+   "as_by_round": {
+    "3": "debate"
+   }
+  },
+  {
+   "ask": "basket",
+   "key": "bill",
+   "label": "Ek CO₂ ka bill",
+   "rounds": [
+    3
+   ],
+   "q": "q_bill",
+   "hint": "h_bill",
+   "demo": "d_bill",
+   "cam": "sheath",
+   "at": "rubisco",
+   "title": "Bill for one CO₂",
+   "have": [
+    "1 CO₂"
+   ],
+   "tray": [
+    "atp",
+    "nadph",
+    "adp"
+   ],
+   "need_n": {
+    "atp": 5,
+    "nadph": 2
+   },
+   "decoys": {
+    "adp": "k2_adp"
+   },
+   "missing": {
+    "atp": "m2_atp",
+    "nadph": "m2_nadph"
+   },
+   "extra": {
+    "atp": "e2_atp",
+    "nadph": "e2_nadph"
+   },
+   "makes": "1 CO₂ into sugar",
+   "button": "Taulo",
+   "as_by_round": {
+    "3": "balance"
+   }
+  },
+  {
+   "ask": "choose",
+   "key": "glucose",
+   "label": "Ek glucose ka kharcha",
+   "rounds": [
+    3
+   ],
+   "q": "q_glucose",
+   "hint": "h_glucose",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "C₄: 30 ATP + 12 NADPH; C₃: 18 ATP + 12 NADPH",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "C₄: 18 ATP + 12 NADPH; C₃: 30 ATP + 12 NADPH",
+     "x": "x_gl_swap"
+    },
+    {
+     "id": "c",
+     "t": "Both: 30 ATP + 12 NADPH",
+     "x": "x_gl_same"
+    }
+   ],
+   "as_by_round": {
+    "3": "debate"
+   }
+  },
+  {
+   "ask": "choose",
+   "key": "worth",
+   "why": true,
+   "label": "Mehenga phir bhi kyon",
+   "rounds": [
+    3
+   ],
+   "q": "q_worth",
+   "hint": "h_worth",
+   "cam": "all",
+   "options": [
+    {
+     "id": "a",
+     "t": "Its pores stay half shut, yet CO₂ still crowds round RuBisCO",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Hot fields have more CO₂ in the air",
+     "x": "x_wo_co2"
+    },
+    {
+     "id": "c",
+     "t": "C₄ plants need no water at all",
+     "x": "x_wo_water"
+    }
+   ],
+   "as_by_round": {
+    "3": "sachjhooth"
+   }
+  },
+  {
+   "target": "t_end"
+  }
+ ],
+ "challenge": [
+  {
+   "key": "order",
+   "t": "order",
+   "label": "Chakkar ka kram",
+   "line": "c_order",
+   "p": "Tap them in order.",
+   "items": [
+    "Fixation by PEPcase",
+    "OAA to malic acid",
+    "Transport to bundle sheath",
+    "Decarboxylation",
+    "Pyruvate back to mesophyll",
+    "Regeneration of PEP"
+   ],
+   "as": "factory"
+  },
+  {
+   "key": "d1",
+   "t": "pick",
+   "kind": "Disha",
+   "label": "Malic acid ki disha",
+   "p": "Malic acid travels from the…",
+   "o": [
+    "mesophyll to the bundle sheath",
+    "bundle sheath to the mesophyll",
+    "bundle sheath to the vein"
+   ],
+   "a": 0
+  },
+  {
+   "key": "d2",
+   "t": "pick",
+   "kind": "Disha",
+   "label": "Pyruvate ki disha",
+   "p": "Pyruvate travels from the…",
+   "o": [
+    "bundle sheath to the mesophyll",
+    "mesophyll to the bundle sheath",
+    "bundle sheath to the vein"
+   ],
+   "a": 0
+  },
+  {
+   "key": "d3",
+   "t": "pick",
+   "kind": "Kahan",
+   "label": "Pehli pakad kahan",
+   "p": "Air's CO₂ is first fixed in the…",
+   "o": [
+    "mesophyll cells",
+    "bundle sheath cells",
+    "vascular bundle"
+   ],
+   "a": 0
+  },
+  {
+   "key": "d4",
+   "t": "pick",
+   "kind": "Kahan",
+   "label": "C₄ mein Calvin kahan",
+   "p": "In a C₄ leaf, the Calvin cycle runs in the…",
+   "o": [
+    "bundle sheath cells only",
+    "mesophyll cells only",
+    "both kinds of cells"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b1",
+   "t": "blank",
+   "label": "Line poori karo: CO₂ grahi",
+   "p": "The primary CO₂ acceptor is a ____ molecule phosphoenol pyruvate (PEP) and is present in the mesophyll cells.",
+   "o": [
+    "3-carbon",
+    "4-carbon",
+    "5-carbon"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b2",
+   "t": "blank",
+   "label": "Line poori karo: Kranz",
+   "p": "‘Kranz’ means ‘____’ and is a reflection of the arrangement of cells.",
+   "o": [
+    "wreath",
+    "sheath",
+    "bundle"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b3",
+   "t": "blank",
+   "label": "Line poori karo: mesophyll",
+   "p": "It is important to register that the mesophyll cells lack ____ enzyme.",
+   "o": [
+    "RuBisCO",
+    "PEPcase",
+    "PEP"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b4",
+   "t": "blank",
+   "label": "Line poori karo: deewaar",
+   "p": "The bundle sheath cells may form several layers around the vascular bundles; they are characterised by having a large number of chloroplasts, ____ walls impervious to gaseous exchange and no intercellular spaces.",
+   "o": [
+    "thick",
+    "thin",
+    "leaky"
+   ],
+   "a": 0
+  },
+  {
+   "key": "k1",
+   "t": "pick",
+   "kind": "Pehchaan",
+   "label": "C₄ paudha",
+   "p": "Which of these is a C₄ plant?",
+   "o": [
+    "Sugarcane",
+    "Wheat",
+    "Bean"
+   ],
+   "a": 0
+  },
+  {
+   "key": "k2",
+   "t": "pick",
+   "kind": "Pehla product",
+   "label": "C₄ ka pehla product",
+   "p": "In C₄ plants, the first stable product of CO₂ fixation is…",
+   "o": [
+    "OAA, a 4-carbon acid",
+    "3-PGA, a 3-carbon acid",
+    "PEP, a 3-carbon molecule"
+   ],
+   "a": 0
+  },
+  {
+   "key": "k3",
+   "t": "pick",
+   "kind": "Kharcha",
+   "label": "Ek CO₂ ka kharcha",
+   "p": "For each CO₂, a C₄ leaf spends…",
+   "o": [
+    "5 ATP and 2 NADPH",
+    "3 ATP and 2 NADPH",
+    "2 ATP and 5 NADPH"
+   ],
+   "a": 0
+  },
+  {
+   "key": "wi1",
+   "t": "pick",
+   "why": true,
+   "kind": "what if",
+   "label": "What if: patli deewaar",
+   "p": "What if the bundle sheath walls let gases through as easily as mesophyll walls do?",
+   "o": [
+    "The freed CO₂ would leak out, and less would collect near RuBisCO",
+    "RuBisCO would get more CO₂ from the air and work better",
+    "Nothing would change; the walls play no part"
+   ],
+   "a": 0,
+   "after": "b_bs"
+  },
+  {
+   "key": "wi2",
+   "t": "pick",
+   "why": true,
+   "kind": "what if",
+   "label": "What if: PEP na bane",
+   "p": "What if the mesophyll could no longer remake PEP from pyruvate?",
+   "o": [
+    "PEP would run out, and the first catch of CO₂ would stop",
+    "Nothing: pyruvate would catch CO₂ instead",
+    "RuBisCO would start working in the mesophyll"
+   ],
+   "a": 0,
+   "after": "b_back"
+  }
+ ],
+ "world": {
+  "picture": "pics/do-cells.jpg",
+  "size": [
+   1600,
+   900
+  ],
+  "paper": "#dfd7ca",
+  "light": false,
+  "places": {
+   "meso": {
+    "x": 208.0,
+    "y": 414.0,
+    "r": 60.0,
+    "name": "Mesophyll cell",
+    "aliases": [
+     "mesophyll",
+     "Mesophyll"
+    ],
+    "label": [
+     208.0,
+     500.0
+    ]
+   },
+   "pepcase": {
+    "x": 432.0,
+    "y": 333.0,
+    "r": 55.0,
+    "name": "PEPcase",
+    "label": [
+     432.0,
+     414.0
+    ]
+   },
+   "regen": {
+    "x": 416.0,
+    "y": 594.0,
+    "r": 50.0,
+    "name": "Regeneration",
+    "hidden": true
+   },
+   "pd": {
+    "x": 672.0,
+    "y": 441.0,
+    "r": 70.0,
+    "name": "Plasmodesmata",
+    "aliases": [
+     "plasmodesmata"
+    ],
+    "label": [
+     672.0,
+     537.0
+    ]
+   },
+   "bs": {
+    "x": 857.6,
+    "y": 634.1,
+    "r": 116.6,
+    "name": "Bundle sheath cell",
+    "aliases": [
+     "bundle sheath",
+     "Bundle sheath"
+    ],
+    "label": [
+     857.6,
+     761.3
+    ]
+   },
+   "decarb": {
+    "x": 976.0,
+    "y": 441.0,
+    "r": 50.0,
+    "name": "Decarboxylation",
+    "hidden": true
+   },
+   "rubisco": {
+    "x": 1135.2,
+    "y": 407.7,
+    "r": 140.0,
+    "name": "RuBisCO",
+    "label": [
+     1135.2,
+     566.0
+    ]
+   },
+   "wall": {
+    "x": 704.0,
+    "y": 126.0,
+    "r": 50.0,
+    "name": "Thick wall",
+    "hidden": true,
+    "wall": true,
+    "paths": [
+     [
+      [
+       680.0,
+       54.0
+      ],
+      [
+       680.0,
+       234.0
+      ]
+     ],
+     [
+      [
+       680.0,
+       657.0
+      ],
+      [
+       688.0,
+       783.0
+      ]
+     ],
+     [
+      [
+       680.0,
+       54.0
+      ],
+      [
+       1488.0,
+       36.0
+      ]
+     ],
+     [
+      [
+       688.0,
+       783.0
+      ],
+      [
+       1488.0,
+       783.0
+      ]
+     ],
+     [
+      [
+       1488.0,
+       36.0
+      ],
+      [
+       1488.0,
+       783.0
+      ]
+     ]
+    ]
+   }
+  },
+  "regions": {
+   "air": {
+    "name": "Air space",
+    "at": [
+     320.0,
+     828.0
+    ],
+    "points": [
+     [
+      320.0,
+      828.0
+     ]
+    ],
+    "slots": [
+     [
+      292.0,
+      807.8
+     ],
+     [
+      1510.0,
+      749.8
+     ],
+     [
+      930.0,
+      807.8
+     ],
+     [
+      582.0,
+      749.8
+     ],
+     [
+      1220.0,
+      807.8
+     ],
+     [
+      60.0,
+      691.8
+     ],
+     [
+      756.0,
+      807.8
+     ],
+     [
+      176.0,
+      749.8
+     ],
+     [
+      466.0,
+      807.8
+     ],
+     [
+      1394.0,
+      807.8
+     ],
+     [
+      60.0,
+      807.8
+     ],
+     [
+      1046.0,
+      807.8
+     ],
+     [
+      698.0,
+      749.8
+     ],
+     [
+      640.0,
+      807.8
+     ]
+    ],
+    "bead": "CO2"
+   },
+   "pool": {
+    "name": "PEP",
+    "at": [
+     320.0,
+     270.0
+    ],
+    "points": [
+     [
+      320.0,
+      270.0
+     ]
+    ],
+    "slots": [
+     [
+      292.0,
+      266.0
+     ],
+     [
+      640.0,
+      614.0
+     ],
+     [
+      60.0,
+      614.0
+     ],
+     [
+      640.0,
+      208.0
+     ],
+     [
+      408.0,
+      498.0
+     ],
+     [
+      60.0,
+      324.0
+     ],
+     [
+      466.0,
+      150.0
+     ],
+     [
+      234.0,
+      556.0
+     ],
+     [
+      176.0,
+      150.0
+     ],
+     [
+      524.0,
+      324.0
+     ],
+     [
+      118.0,
+      440.0
+     ],
+     [
+      524.0,
+      556.0
+     ],
+     [
+      292.0,
+      150.0
+     ],
+     [
+      176.0,
+      266.0
+     ]
+    ],
+    "bead": "PEP"
+   },
+   "bsco2": {
+    "name": "Stored CO₂",
+    "at": [
+     1040.0,
+     360.0
+    ],
+    "points": [
+     [
+      1040.0,
+      360.0
+     ]
+    ],
+    "slots": [
+     [
+      1121.8,
+      214.4
+     ],
+     [
+      1179.8,
+      214.4
+     ]
+    ],
+    "bead": "CO2"
+   }
+  },
+  "cams": {
+   "meso": [
+    9,
+    228,
+    872,
+    466
+   ],
+   "sheath": [
+    436,
+    134,
+    1102,
+    697
+   ],
+   "path": [
+    224,
+    220,
+    950,
+    396
+   ],
+   "all": [
+    0,
+    0,
+    1600,
+    900
+   ]
+  },
+  "faces": {
+   "meso": [
+    208.0,
+    384.0,
+    1.04
+   ],
+   "pepcase": [
+    432.0,
+    305.5,
+    0.96
+   ],
+   "pd": [
+    672.0,
+    406.0,
+    1.22
+   ],
+   "bs": [
+    857.6,
+    583.4,
+    1.45
+   ],
+   "rubisco": [
+    1152.0,
+    459.0,
+    1.2
+   ],
+   "wall": [
+    704.0,
+    180.0,
+    1.2
+   ]
+  },
+  "parts": {}
+ },
+ "challenge_style": "tez",
+ "jod": {
+  "schema": "bie.khel-jod/1",
+  "how": "khel_jod.apply",
+  "count": {
+   "balance": 4,
+   "catch": 5,
+   "conveyor": 2,
+   "debate": 16,
+   "launcher": 5,
+   "sachjhooth": 19,
+   "sling": 4,
+   "switch": 3
+  },
+  "twists": {
+   "2": "raat",
+   "3": "ghadi"
+  },
+  "challenge": "tez",
+  "domino": false
+ }
+}
