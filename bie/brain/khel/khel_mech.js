@@ -23,7 +23,8 @@
 window.KhelPerson = `<svg viewBox="-30 -46 60 92" aria-hidden="true"><g class="pb">
   <g class="leg l"><path d="M-5 8 L-7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g><g class="leg r"><path d="M5 8 L7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g>
   <rect x="-10" y="-17" width="20" height="26" rx="7" fill="#1c7ed6" stroke="#0b4f8a" stroke-width="2"/>
-  <g class="jd"><path d="M-11 -17 L11 -17 L16 21 L-16 21Z" fill="#212529" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M-1 -17 V21" stroke="#495057" stroke-width="1.2"/><path d="M-3.5 -17 H-0.6 V-8 H-3.5Z M0.6 -17 H3.5 V-8 H0.6Z" fill="#fff" stroke="#adb5bd" stroke-width=".6"/></g>
+  <g class="jd"><path d="M-11 -17 L11 -17 L17 23 L-17 23Z" fill="#212529" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 -17 V3" stroke="#495057" stroke-width="1.2"/><path d="M-3.5 -17 H-0.6 V-8 H-3.5Z M0.6 -17 H3.5 V-8 H0.6Z" fill="#fff" stroke="#adb5bd" stroke-width=".6"/></g>
+  <g class="jd jtxt"><text x="0" y="15" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="900" fill="#ffd43b" textLength="29" lengthAdjust="spacingAndGlyphs">JUDGE</text></g>
   <g class="arm l"><path d="M-10 -12 L-20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/><path class="jd" d="M-10 -12 L-16.5 -2.5" stroke="#212529" stroke-width="7.5" stroke-linecap="round"/></g>
   <g class="arm r"><path d="M10 -12 L20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/><path class="jd" d="M10 -12 L16.5 -2.5" stroke="#212529" stroke-width="7.5" stroke-linecap="round"/>
     <g class="jd"><path d="M19.5 2.5 L26 -8" stroke="#7a4a21" stroke-width="2.6" stroke-linecap="round"/><rect x="21" y="-12.5" width="10" height="6.5" rx="1.6" fill="#8a5300" stroke="#5c3b1e" stroke-width="1" transform="rotate(-32 26 -9)"/></g></g>
@@ -134,7 +135,7 @@ window.KhelMech = function (K) {
       const s = fxSvg(), l = L(), q = p || l, gx = l.x + (side === 'right' ? 62 : -62);
       run.mechRect = [Math.min(l.x - 70, gx - 26), l.y - 70, Math.max(l.x + 70, gx + 26), H()];
       feet(guy, gx, H() - 4, side === 'right');   // the slinger stands by his sling
-      s.innerHTML = `${ringSvg(rs)}<g class="slingY"><path d="M${l.x} ${l.y + 80} L${l.x} ${l.y + 30} M${l.x} ${l.y + 30} L${l.x - 30} ${l.y - 18} M${l.x} ${l.y + 30} L${l.x + 30} ${l.y - 18}" stroke="#7a4a21" stroke-width="13" stroke-linecap="round" fill="none"/>
+      s.innerHTML = `${ringSvg(rs, run)}<g class="slingY"><path d="M${l.x} ${l.y + 80} L${l.x} ${l.y + 30} M${l.x} ${l.y + 30} L${l.x - 30} ${l.y - 18} M${l.x} ${l.y + 30} L${l.x + 30} ${l.y - 18}" stroke="#7a4a21" stroke-width="13" stroke-linecap="round" fill="none"/>
         <path d="M${l.x - 30} ${l.y - 18} L${q.x} ${q.y} L${l.x + 30} ${l.y - 18}" stroke="#c0392b" stroke-width="5" fill="none"/></g>
         ${p ? (() => { const land = {x: l.x - (p.x - l.x) * K(), y: l.y - (p.y - l.y) * K()}, h = Math.hypot(land.x - l.x, land.y - l.y) * .22;
           let d = ''; for (let i = 0; i <= 24; i++) { const t = i / 24, x = l.x + (land.x - l.x) * t, y = l.y + (land.y - l.y) * t - h * 4 * t * (1 - t); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
@@ -225,7 +226,7 @@ window.KhelMech = function (K) {
       const m = {x: o.x + Math.cos(ang * Math.PI / 180) * 88, y: o.y + Math.sin(ang * Math.PI / 180) * 88};
       const g = G(); feet(guy, g.x, g.y, side === 'right');
       run.mechRect = [Math.min(o.x - 60, g.x - 26), o.y - 100, Math.max(o.x + 110, g.x + 26), H()];
-      s.innerHTML = `${ringSvg(rs)}<line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#fffdf2" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity=".95"/>
+      s.innerHTML = `${ringSvg(rs, run)}<line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#fffdf2" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity=".95"/>
         <line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#e8590c" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
         <g transform="translate(${q.x} ${q.y})" class="xhair"><circle r="17" fill="none" stroke="#fffdf2" stroke-width="6"/><circle r="17" fill="none" stroke="#e8590c" stroke-width="3"/>
           <path d="M-26 0 H-9 M9 0 H26 M0 -26 V-9 M0 9 V26" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><circle r="2.5" fill="#e8590c"/></g>
@@ -325,7 +326,11 @@ window.KhelMech = function (K) {
     }
     return out.slice(0, 5);
   };
-  const ringSvg = list => list.map(t => `<g class="aimring"><circle cx="${t.x}" cy="${t.y}" r="${Math.max(24, t.r * .8)}" fill="rgba(255,253,242,.14)" stroke="#fffdf2" stroke-width="5" stroke-dasharray="9 7"/><circle cx="${t.x}" cy="${t.y}" r="${Math.max(24, t.r * .8)}" fill="none" stroke="#1c7ed6" stroke-width="2.5" stroke-dasharray="9 7"/></g>`).join('');
+  // each ring carries its place's name (Navin, 14 December 2026, after kh6: "gulel ya gun mein jin spots ke options diye gaye
+  // hai jinme se chunna hai, un spots ke naam to do unke sath"), unless the picture's own name chip already shows it
+  const ringName = (run, t) => { const p = ((F().world || {}).places || {})[t.id] || {}; return p.name && (!run.names || !p.label) ? p.name : ''; };
+  const ringSvg = (list, run) => list.map(t => { const R = Math.max(24, t.r * .8), n = run ? ringName(run, t) : '', H = frame.clientHeight, below = t.y + R + 18 < H - 8;
+    return `<g class="aimring"><circle cx="${t.x}" cy="${t.y}" r="${R}" fill="rgba(255,253,242,.14)" stroke="#fffdf2" stroke-width="5" stroke-dasharray="9 7"/><circle cx="${t.x}" cy="${t.y}" r="${R}" fill="none" stroke="#1c7ed6" stroke-width="2.5" stroke-dasharray="9 7"/>${n ? `<text class="ringname" x="${t.x}" y="${below ? t.y + R + 17 : t.y - R - 8}" text-anchor="middle">${esc(n)}</text>` : ''}</g>`; }).join('');
   const kitOf = k => (((F().kit || {}).molecules || {})[((F().things || {})[k] || {}).what] || {});
   const rise = (x, y, text) => {
     const d = document.createElement('div'); d.className = 'risetag'; d.textContent = text; fx.appendChild(d);
