@@ -6057,6 +6057,23 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 14 December 2026 (late): the game's own facts, marked, checked by code and kept (PR `khel-naya`)
+
+- **Navin,** after the list of what the 11.8 game had added beyond its script and book (formulas and reactions he had
+  asked for; nine small facts and examples in hints and wrong-answer reasons): "sach mein B mein soch samajh ke bahut
+  achhi achhi cheejen judi hai"; the game keeps thinking as it does; "game se nikli baatein bhi script mein add ho
+  jaayein"; notes come last (script, film, game, notes); and no AI time for checking them ("I cannot afford 40-50
+  minute for just jaanch purpose on a single game"; the whole 11.8 job was 48 minutes, of which the AI review was 7).
+- **Taught:** a format that asks a reason for every wrong option makes the maker think on the concept, and that
+  thinking is worth keeping; it is kept by marking it and writing it down, and checked by what code already knows.
+- **Changed in BIE (IMPLEMENTED):** a line carries `"naya": true` when its fact, example or number is the maker's own
+  (skill rule 25, form.md); `khel.problems` runs `naam`, `taaza`, `tathya` and `ank` on each naya line and names any
+  finding (a book line cannot be naya); `khel.naya_record` and the stage's publish write `NAYA.md` (each new fact, who
+  says it) for the heading's script record and its living notes.
+- **Measured:** on the passed 11.8 game's 177 lines (all as if naya) the registers find nothing: no false alarm, no
+  added time beyond a second; a planted "stroma of dark reactions" is caught. Tests: the game and stage suites, 91 OK.
+  INTEGRATED when the next VM game publishes a NAYA.md.
+
 ## 14 December 2026 (evening): the khakas' faults the code had missed (PR `books-khaka-50`)
 
 - **Navin's card (after kh6 passed):** "Haan, khaka se shuru": the books' work begins with the khaka faults BIE's code

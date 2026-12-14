@@ -141,6 +141,26 @@ class Language(unittest.TestCase):
         self.assertEqual(cmd[cmd.index("--effort") + 1], "medium")
 
 
+class TheGamesOwnFacts(unittest.TestCase):
+    def test_publish_writes_naya_md(self):
+        # Navin, 14 December 2026: the game's own facts go to the heading's script record and its notes
+        import gzip
+        form = json.loads(gzip.decompress((ROOT / "tests" / "fixtures" / "passed_outputs" / "khel" / "kh6-118.json.gz")
+                                          .read_bytes()))["form"]
+        wheat = next(k for k in form["lines"] if k.startswith("x_c4_wheat"))
+        form["lines"][wheat]["naya"] = True
+        with tempfile.TemporaryDirectory() as t:
+            work, out = Path(t) / "work", Path(t) / "out"
+            work.mkdir()
+            out.mkdir()
+            (work / "KHEL.form.json").write_text(json.dumps(form), encoding="utf-8")
+            done = vm_claude_khel.publish(work, out)
+            self.assertIn("NAYA.md", done)
+            text = (out / "NAYA.md").read_text(encoding="utf-8")
+            self.assertIn(wheat, text)
+            self.assertIn("cool season", text)
+
+
 class Stage(unittest.TestCase):
     def test_plan_check_world_page_play_review_and_publish(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -50,7 +50,7 @@ PLAY_TIMEOUT = 2400
 CUT_TIMEOUT = 900
 BUILD_TIMEOUT = 1800
 PUBLISH = ("notes.md", "world-plan.json", "khel.json", "review.md", "check.txt", "KHEL.html", "KHEL.form.json",
-           "KHEL.world.json", "cut-request.json", "cut-result.json", "lines.md", "heading.json")
+           "KHEL.world.json", "cut-request.json", "cut-result.json", "lines.md", "heading.json", "NAYA.md")
 
 PLAN = """Use the bie-khel-maker skill: read .claude/skills/bie-khel-maker/SKILL.md and references/form.md first.{hold}
 
@@ -402,6 +402,15 @@ def sheets(folder: Path, per: int = 9, cols: int = 3, width: int = 560) -> list:
 
 def publish(work: Path, out: Path) -> list:
     from PIL import Image
+    from bie.brain import khel
+    form = work / "KHEL.form.json"
+    if form.exists():                     # the game's own facts, for the heading's script record and its notes
+        try:
+            got = json.loads(form.read_text(encoding="utf-8"))
+            (work / "NAYA.md").write_text(khel.naya_record(got, (got.get("title_card") or {}).get("title", "")),
+                                          encoding="utf-8")
+        except (OSError, ValueError):
+            pass
     done = []
     for name in PUBLISH:
         if (work / name).exists():
