@@ -241,10 +241,21 @@ window.KhelWorld = function (root, api, D, ART) {
       for (const t of targets) { const p = P[t]; if (p) ring(p.x, p.y, p.r, L.kRings); }
     },
     // a soft spotlight on a place while its name is spoken
-    highlight(id, ms = 1500) {
+    highlight(id, ms = 1500, color = null) {
       const big = !!REG[id], p = big ? REG[id].at : P[id] ? [P[id].x, P[id].y] : null; if (!p) return;
-      const c = el('ellipse', {cx: p[0], cy: p[1], rx: big ? 260 : Math.max(60, P[id].r * .9), ry: big ? 70 : Math.max(55, P[id].r * .8), fill: '#fff3a0', 'fill-opacity': 0, stroke: '#ffe066', 'stroke-width': 5, 'stroke-opacity': 0}, L.kRings);
-      tween(ms, t => { const k = Math.sin(Math.PI * t); c.setAttribute('fill-opacity', .2 * k); c.setAttribute('stroke-opacity', .9 * k); }, ease.lin).then(() => c.remove());
+      const c = el('ellipse', {cx: p[0], cy: p[1], rx: big ? 260 : Math.max(60, P[id].r * .9), ry: big ? 70 : Math.max(55, P[id].r * .8), fill: color || '#fff3a0', 'fill-opacity': 0, stroke: color || '#ffe066', 'stroke-width': 5, 'stroke-opacity': 0}, L.kRings);
+      tween(ms, t => { const k = Math.sin(Math.PI * t); c.setAttribute('fill-opacity', (color ? .16 : .2) * k); c.setAttribute('stroke-opacity', .9 * k); }, ease.lin).then(() => c.remove());
+    },
+    // a place's name chip lit in a colour for a moment, with a little bounce (false when the chip is not on screen)
+    lightChip(id, color, ms = 1500) {
+      const g = L.kLabels && st.labelsOn ? L.kLabels.querySelector(`[data-l="${id}"]`) : null;
+      if (!g || g.style.display === 'none') return false;
+      const inner = g.firstElementChild, rect = g.querySelector('rect'), base = inner.getAttribute('transform') || '';
+      const f0 = rect.getAttribute('fill'), o0 = rect.getAttribute('fill-opacity');
+      rect.setAttribute('fill', color); rect.setAttribute('fill-opacity', 1);
+      tween(ms, t => { const k = t < .25 ? Math.sin(Math.PI * t / .25) : 0; inner.setAttribute('transform', `${base} scale(${1 + .22 * k})`); }, ease.lin)
+        .then(() => { inner.setAttribute('transform', base); rect.setAttribute('fill', f0); rect.setAttribute('fill-opacity', o0); });
+      return true;
     },
     labels(on) { st.labelsOn = on; L.kLabels.setAttribute('opacity', on ? 1 : 0); fitLabels(); },
     chipRects() { if (!st.labelsOn || !L.kLabels) return []; return [...L.kLabels.querySelectorAll('[data-l]')].filter(g => g.style.display !== 'none').map(g => g.getBoundingClientRect()).filter(r => r.width > 0); },

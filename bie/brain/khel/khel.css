@@ -146,13 +146,11 @@ b.term{color:#0b5f56;background:linear-gradient(transparent 60%,#c9f2e9 60%);fon
 #rotate .btn{margin-top:12px}
 @media(max-height:430px){.rb small{font-size:.82em}}
 @media(prefers-reduced-motion:reduce){#frame.shake{animation:none}.opt.show{animation:none}}
-/* interactive text: words out of the speaker's mouth, key words in their own colours (Navin, 13 December 2026) */
+/* interactive text: key words in their own colours (Navin, 13 December 2026) */
 b.term{color:var(--tc,#0b5f56);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--tc,#0b5f56) 22%,transparent) 62%)}
 .bubble b.term{pointer-events:auto;cursor:pointer}
-b.term.lit{animation:tlit .7s ease}
-@keyframes tlit{40%{transform:scale(1.25)}}
-.w.fly{display:inline-block;animation:wfly .44s cubic-bezier(.2,.9,.3,1.25) both}
-@keyframes wfly{from{transform:translate(var(--fx,0),var(--fy,30px)) scale(.2) rotate(-12deg);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tlit{35%{transform:translateY(-4px) scale(1.18)}}
 .bubble.bk{border-style:double;border-width:5px;font-size:max(12.5px,calc(var(--u)*1.7))}
 .bubble.bk .en{font-family:Georgia,"Times New Roman",serif;font-weight:700}
 .bubble.bk .en b.term{font-family:Nunito,sans-serif}
@@ -178,3 +176,26 @@ b.term.lit{animation:tlit .7s ease}
 #fx .scale .row1 button{width:34px;height:34px;border-radius:50%;border:0;background:#e9f7f3;color:#1f7a72;font-weight:900;font-size:20px;cursor:pointer}
 #fx .scale .row1 b{min-width:22px;text-align:center}
 #fx .scale .mk{margin-top:auto}
+/* a line with no box: dark words with a white halo, out of the mouth in a soap bubble (Navin, 13 December 2026) */
+#fx .bubble.air{background:transparent;border:0;box-shadow:none;padding:2px 4px;max-width:min(calc(var(--u)*44),60%);font-size:max(13.5px,calc(var(--u)*1.85));line-height:1.24;font-weight:900;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px rgba(255,255,255,.95),0 0 12px rgba(255,255,255,.8)}
+#fx .bubble.air::after{display:none}
+#fx .bubble.air .who{font-size:.68em;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#fx .bubble.air b.term{background:none}
+#fx .bubble.air .hi{border-top:0;color:#3b3226;font-weight:800}
+#fx .bubble.air.bk .en{font-family:Georgia,"Times New Roman",serif}
+#fx .bubble.air.bk .en::before{content:"“";color:var(--wc);font-size:1.3em;line-height:0}
+#fx .bubble.air.bk .en::after{content:"”";color:var(--wc);font-size:1.3em;line-height:0}
+#fx .bubble.hid{opacity:0!important;transition:none}
+#fx .bubble.popin{animation:airpop .42s cubic-bezier(.2,1.5,.4,1)}
+@keyframes airpop{from{transform:scale(.55);opacity:.2}to{transform:none;opacity:1}}
+#fx .soap{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.22) 11% 45%,color-mix(in srgb,var(--wc,#1f7a72) 18%,transparent) 72%,color-mix(in srgb,var(--wc,#1f7a72) 50%,transparent) 100%);box-shadow:inset 0 0 14px rgba(255,255,255,.55),0 0 0 2px color-mix(in srgb,var(--wc,#1f7a72) 40%,transparent)}
+#fx .soap.pop{animation:soappop .28s ease-out forwards}
+@keyframes soappop{to{scale:1.45;opacity:0}}
+#fx .waves{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}
+#fx .waves i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid var(--wc,#1f7a72);opacity:0;animation:wave 1.1s ease-out infinite}
+#fx .waves i:nth-child(2){animation-delay:.36s}#fx .waves i:nth-child(3){animation-delay:.72s}
+@keyframes wave{0%{transform:scale(.4);opacity:.85}100%{transform:scale(2.4);opacity:0}}
+/* a faded or not yet popped line catches no tap, and a question's panel is always above a line (job kh4's replay: a
+   faded line's key word lay over an option and took its tap) */
+#fx .bubble.gone b.term,#fx .bubble.hid b.term{pointer-events:none}
+#fx .panel{z-index:3}

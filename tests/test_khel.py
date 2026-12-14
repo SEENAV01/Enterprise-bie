@@ -333,6 +333,21 @@ class Page(unittest.TestCase):
         self.assertIn("f.startsWith('data:') ? Promise.resolve().then(() => bytesOf(f))", src)
         self.assertNotIn("fetch(LINES[id].f)", src)
 
+    def test_a_line_has_no_box_and_comes_out_of_the_mouth(self):
+        # Navin on kh4 (13 December 2026): "aisa background card na dikhe", "pura text hi shi hai", "the sentence appears
+        # to come from mouth of the object with sound bubble type effect"
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        css = (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8")
+        self.assertIn("emerge(b, who)", core)                     # the soap bubble from the mouth
+        self.assertIn("link(place)", core)                         # a key word lights its thing, nothing drawn across
+        self.assertNotIn("thread(place", core)
+        self.assertIn("lightChip(place, col", core)                # Navin, 22:22: "naam patti hi shi hai"
+        self.assertNotIn("hopdot", core)                           # a hopping spark reads as a transfer
+        self.assertNotIn("flyWords", core)                         # no word by word
+        self.assertIn("F.book_style !== 'card'", core)              # a book line is said, not carded, unless asked
+        self.assertIn("#fx .bubble.air{background:transparent", css)
+        self.assertIn("#fx .bubble.gone b.term", css)              # a faded line takes no tap
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

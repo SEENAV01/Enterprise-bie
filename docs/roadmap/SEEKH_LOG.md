@@ -5923,6 +5923,40 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **Measured after the fixes:** kh4's page on the fixed player: phone (wrong first, pictures) 58.5 s and tablet 82.4 s,
   both clean; 159 of 159 voices in the artifact viewer, 0 console errors.
 
+## 13 December 2026 (night): a line with no box, out of the mouth in a bubble (PR `khel-text-air`)
+
+- **Navin's verdict on kh4's two pages (card answer):** "mujhe to dono hi card wale lage yaar, aise hi card aata hai sab
+  dhak jata hai ... bol Hinglish mein raha hai par aa English mein raha hai muh se ek ek word to wo ajeeb hi lag raha hai
+  aur text to English mein hi aana chahiye; mera kehna yeh tha ki text interactive, important word in a different
+  colour, aisa background card na dikhe, aur ek ek karke word achha nahi lag raha, pura text hi sahi hai". On Claude's
+  four stills of one moment (A no box, B a subtitle strip, C no box with threads from word to thing, the box now): "theek
+  hai C ya B but cannot it be innovative animation sahit like the sentence appears to come from mouth of the object with
+  sound bubble type effect".
+- **Taught:** Claude's "words out of the mouth" was the wrong reading: he meant the sentence, whole, and no box. The box
+  itself was the fault (it covers the picture), and a spoken Hinglish line beside English words arriving one by one
+  reads as out of step.
+- **Changed in BIE (IMPLEMENTED):** a line has no box: dark words with a white halo that read on any part of a picture,
+  key words in their colours; the whole sentence leaves the speaker's mouth in a soap bubble that grows, travels and pops
+  where the text stands (a soft blow and pop); sound rings come from the mouth while it speaks; in the rounds with names
+  each key word, as it is said, is tied to its thing by a dashed thread of its colour with a ring on the thing (never on
+  a question line, so no answer is shown); a book line is said the same way, in quotation marks, unless a form asks for a
+  card; word by word removed. A faded or unpopped line takes no tap, and a question's panel is above any line (kh4's
+  replay: a faded line's key word lay over an option). Test: the player's line has no box and comes out of the mouth.
+- **Measured:** kh4 on the new player: phone and tablet, each question wrong first, clean (62.7 s and 71.2 s); in the
+  artifact viewer 159 of 159 voices, 0 console errors.
+- **Navin on the thread (22:04):** "Yaar yeh dashed line ho ya seedhi rekha yeh wala effect shi ni lga mujhe, can you try
+  something else jo kheechdi bhi na pakaye, dekhne mein achha bhi lage, simple bhi ho aur kuchh dhake bhi na". Taught: a
+  line drawn across the picture is clutter however thin; the link is made by colour and timing, not by drawing.
+- **Changed (IMPLEMENTED):** the thread is gone; as a key word is said it gives a little jump and, in its colour at the
+  same moment, its thing is shown one of four ways (`link_style`): its name chip lights and bounces ("chip", the
+  default), its thing glows ("glow"), a small spark hops from the word to the thing ("hop"), or to the name chip, which
+  then lights ("chiphop"). On "Ek br sabhi try karke dekhein" all four were sent; each plays round 1 clean, and the chip
+  and chip-hop pages load 159 of 159 voices in the viewer with 0 console errors.
+- **Navin's choice (22:22):** "Haan naam patti hi shi hai kyuki chingari se to aisa lag rha hai jaise kuchh len den ho
+  rha hai". Taught: in a game where things move only when they are carried, any motion from a word to a thing reads as
+  a transfer; a link is shown by colour and timing, never by something travelling. The name chip is kept (the thing
+  glows where its chip is not on screen); the glow, spark and spark-to-chip choices are removed.
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

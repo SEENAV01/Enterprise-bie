@@ -1,8 +1,8 @@
 /* BIE khel: the section's revision game, played from a game form (bie.khel/1).
-   Every protein or thing with a part in the process is a character with a face; its words come out of its mouth one by
-   one as it speaks, the key words in their own colours (tap one: its thing lights up on the picture). A book line is
-   said the same way, or shown on a card (the form's book_style); no line or label names the book (Navin, 13 December
-   2026). The child decides before the world moves. Help is a ladder: a hint, then a shown example,
+   Every protein or thing with a part in the process is a character with a face; its line leaves its mouth in a soap
+   bubble that pops into the text, with no box around it, the key words in their own colours, each lighting its thing
+   in the same colour as it is said (tap one: its thing lights up). A book line is said the same way (a card only when the
+   form's book_style is "card"); no line or label names the book (Navin, 13 December 2026). The child decides before the world moves. Help is a ladder: a hint, then a shown example,
    then the same question again changed. Round 1 with names and book lines, round 2 from memory (plus the form's "what
    if"), round 3 in a mirrored world; a final challenge with no help, whose mistakes come first next time. Own answers
    score 2, hinted 1, shown 0; "why" answers count double. */
@@ -91,7 +91,8 @@ window.Khel = (() => {
         spin: () => { const c = this.ctx, t = c.currentTime; const o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(60, t); o.frequency.exponentialRampToValueAtTime(240, t + 1.6); o.frequency.exponentialRampToValueAtTime(90, t + 2.6); f.type = 'lowpass'; f.frequency.value = 700; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.12, t + .3); g.gain.exponentialRampToValueAtTime(.001, t + 2.7); o.connect(f); f.connect(g); g.connect(this.fx); o.start(t); o.stop(t + 2.8); },
         sparkle: () => { for (let i = 0; i < 6; i++) T('sine', 1800 + Math.random() * 1600, 2400 + Math.random() * 1200, .12, .07, i * .06); },
         win: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => T('triangle', f, f, .35, .16, i * .12)); },
-        book: () => { T('sine', 660, 660, .12, .1); T('sine', 990, 990, .18, .08, .08); }
+        book: () => { T('sine', 660, 660, .12, .1); T('sine', 990, 990, .18, .08, .08); },
+        blow: () => { N(.32, 500, 1400, .1, 0, 2.5); T('sine', 300, 620, .3, .06); }
       }[name] || (() => { }))();
     },
     music(on) {
@@ -243,7 +244,9 @@ window.Khel = (() => {
       else this.v.talk(who, true);
       if (!o.noBubble) this.bubble(id, o);
       if (this.names && !o.noLight && !L.ask) this.lightTerms(L.en, L.d || 2);
+      const quiet = this.waves(who);
       await AU.say(id);
+      quiet();
       if (!this.isPair(who)) this.v.talk(who, false);
       if (o.face && !this.isPair(who)) { this.v.face(who, o.face); setTimeout(() => { if (this.v.awake(who)) this.v.face(who, 'awake'); }, 1600); }
       this.live(g);
@@ -255,7 +258,7 @@ window.Khel = (() => {
       while ((m = TERM_RE.exec(text))) {
         const t = TERMS.find(x => x[0] === m[1]); if (!t || !t[1] || seen.has(t[1])) continue; seen.add(t[1]);
         const at = m.index / n * dur * 1000, place = t[1];
-        setTimeout(() => { if (this.alive) this.v.highlight(place, 1500); }, at);
+        setTimeout(() => { if (this.alive) this.link(place); }, at + (FAST ? 0 : 380));
       }
     }
     bubble(id, o = {}) {
@@ -265,42 +268,58 @@ window.Khel = (() => {
       if (!b) { b = document.createElement('div'); b.className = 'bubble'; fx.appendChild(b); }
       const fresh = this.bubbleId !== id;
       if (fresh) this.bPick = null;
-      this.bubbleId = id; b.classList.remove('gone'); b.classList.toggle('bk', !!o.book);
+      this.bubbleId = id; b.classList.remove('gone'); b.classList.toggle('bk', !!o.book); b.classList.toggle('air', F.text_style !== 'box');
       b.style.setProperty('--wc', w.c);
       b.innerHTML = `${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}<span class="en">${mark(L.en)}</span>${this.cc ? `<span class="hi">${esc(L.hi)}</span>` : ''}`;
       this.placeBubble();
-      if (fresh && !o.still) this.flyWords(b, L.who, L.d || 2);
+      if (fresh && !o.still && F.text_style !== 'box') this.emerge(b, L.who);
       cancelAnimationFrame(this.bRaf);
       const follow = () => { this.placeBubble(); if (this.alive && !b.classList.contains('gone')) this.bRaf = requestAnimationFrame(follow); };
       this.bRaf = requestAnimationFrame(follow);
     }
-    // the words come out of the speaker's mouth one by one, in time with the voice (a key word as one piece)
-    flyWords(b, who, dur) {
-      const en = b.querySelector('.en'); if (!en || FAST) return;
-      const units = [];
-      const walk = node => {
-        for (const ch of [...node.childNodes]) {
-          if (ch.nodeType === 3) {
-            const frag = document.createDocumentFragment();
-            for (const w of ch.textContent.split(/(\s+)/)) {
-              if (!w) continue;
-              if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); continue; }
-              const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w; frag.appendChild(sp); units.push(sp);
-            }
-            ch.replaceWith(frag);
-          } else if (ch.nodeType === 1 && ch.matches('b.term')) { ch.classList.add('w'); units.push(ch); } else if (ch.nodeType === 1) walk(ch);
-        }
-      };
-      walk(en);
+    /* Navin, 13 December 2026, on kh4: "card looks boring ... aisa background card na dikhe"; "ek ek karke word achha
+       nhi lag rha pura text hi shi hai"; "the sentence appears to come from mouth of the object with sound bubble type
+       effect". So a line is said with no box: the whole sentence leaves the speaker's mouth in a soap bubble that pops
+       where the text stands, sound rings come from the mouth while it speaks, and in the rounds with names each key
+       word, as it is said, lights its thing on the picture in its own colour (link, below). */
+    emerge(b, who) {
+      if (FAST) return;
       const a = this.v.anchorOf(who), fr = frame.getBoundingClientRect(), br = b.getBoundingClientRect();
-      const from = a || {x: br.left - fr.left + 20, y: br.bottom - fr.top + 30};
-      const step = Math.max(55, Math.min(380, dur * 820 / Math.max(1, units.length)));
-      units.forEach((u, i) => {
-        const r = u.getBoundingClientRect();
-        u.style.setProperty('--fx', (from.x - (r.left - fr.left + r.width / 2)).toFixed(0) + 'px');
-        u.style.setProperty('--fy', (from.y - (r.top - fr.top + r.height / 2)).toFixed(0) + 'px');
-        u.style.animationDelay = Math.round(i * step) + 'ms'; u.classList.add('fly');
+      const to = {x: br.left - fr.left + br.width / 2, y: br.top - fr.top + br.height / 2};
+      const from = a || {x: to.x, y: to.y + 50}, big = Math.max(40, Math.min(br.width * .8, br.height * 2.4, 200));
+      const s = document.createElement('i'); s.className = 'soap'; s.style.setProperty('--wc', b.style.getPropertyValue('--wc')); fx.appendChild(s);
+      b.classList.add('hid'); AU.sfx('blow');
+      const g = this.bubbleId;
+      tween(360, t => {
+        const d = 16 + (big - 16) * t;
+        s.style.width = s.style.height = d + 'px';
+        s.style.transform = `translate(${from.x + (to.x - from.x) * t - d / 2}px, ${from.y + (to.y - from.y) * t - d / 2 - 26 * Math.sin(Math.PI * t)}px)`;
+      }, ease.out).then(() => {
+        s.classList.add('pop'); setTimeout(() => s.remove(), 300);
+        if (this.bubbleId !== g) return;
+        AU.sfx('pop'); b.classList.remove('hid'); b.classList.add('popin'); setTimeout(() => b.classList.remove('popin'), 450);
       });
+    }
+    waves(who) {   // sound rings from the speaker's mouth while it speaks
+      if (FAST || this.isPair(who)) return () => { };
+      const w = document.createElement('div'); w.className = 'waves'; w.innerHTML = '<i></i><i></i><i></i>';
+      w.style.setProperty('--wc', (WHO[who] || {c: '#1f7a72'}).c); fx.appendChild(w);
+      let on = true;
+      const go = () => { if (!on) return; const a = this.v.anchorOf(who); w.style.display = a ? '' : 'none'; if (a) w.style.transform = `translate(${a.x}px, ${a.y + 14}px)`; requestAnimationFrame(go); };
+      go();
+      return () => { on = false; w.remove(); };
+    }
+    /* a key word and its thing, linked as the word is said, with nothing drawn across the picture: the word gives a
+       little jump and, in its colour at the same moment, the thing's name chip lights up and bounces (the thing glows
+       where its chip is not on screen). Navin, 13 December 2026, 22:04, on a dashed thread: "kheechdi bhi na pakaye ...
+       simple bhi ho aur kuchh dhake bhi na"; 22:22, of four tried: "naam patti hi shi hai kyuki chingari se to aisa lag
+       rha hai jaise kuchh len den ho rha hai" (in a game where things move only when they are carried, a spark hopping
+       from a word reads as a transfer). */
+    link(place) {
+      const term = fx.querySelector(`.bubble:not(.gone) b.term[data-t="${CSS.escape(place)}"]`); if (!term || FAST) return;
+      const col = getComputedStyle(term).color;
+      term.classList.remove('lit'); void term.offsetWidth; term.classList.add('lit');
+      if (!this.v.lightChip(place, col, 1600)) this.v.highlight(place, 1600, col);
     }
     refreshCaptions() { if (this.bubbleId) this.bubble(this.bubbleId); if (this.bookId) this.bookCard(this.bookId); if (this.panelSpec) this.panelText(); }
     // what a bubble must not cover: pads, the place the answer goes, the thing being moved, the hint button, a basket
@@ -350,7 +369,7 @@ window.Khel = (() => {
     /* --- a book line: the exact NCERT words on a card; the speaker says what they mean --- */
     async book(id, o = {}) {
       const L = LINES[id]; if (!L) return;
-      if (F.book_style === 'speech') { AU.sfx('book'); await this.say(id, Object.assign({book: true}, o)); return; }
+      if (F.book_style !== 'card') { AU.sfx('book'); await this.say(id, Object.assign({book: true}, o)); return; }
       const g = this.gen;
       AU.sfx('book');
       this.bookCard(id);
