@@ -867,12 +867,12 @@ window.Khel = (() => {
       if (id) this.sjAt = id;
       const rows = [...pn.querySelectorAll('[data-sj]')]; if (!rows.length) return;
       const row = (this.sjAt && rows.find(r => r.dataset.sj === this.sjAt)) || rows.find(r => !r.classList.contains('done')) || rows[0];
-      if (!g) { g = document.createElement('div'); g.className = 'person sjp'; g.innerHTML = PERSON + '<div class="psay"></div>'; fx.appendChild(g); }
+      if (!g) { g = document.createElement('div'); g.className = 'person sjp judge'; g.innerHTML = PERSON + '<div class="psay"></div>'; fx.appendChild(g); }   // a judge (Navin, 18:42)
       const r = pn.getBoundingClientRect(), q = row.getBoundingClientRect(), f = frame.getBoundingClientRect(), onRight = pn.dataset.side === 'right';
       g.style.left = ((onRight ? r.left - 21 : r.right + 21) - f.left) + 'px'; g.style.top = Math.min(f.height - 4, Math.max(q.top - f.top + 30, q.bottom - f.top)) + 'px';
       g.classList.toggle('flip', !onRight);
       if (kind) {
-        g.classList.remove('yes', 'no'); void g.offsetWidth; g.classList.add(kind);
+        g.classList.remove('yes', 'no'); void g.offsetWidth; g.classList.add(kind); AU.sfx('gavel');   // his gavel comes down
         const b = g.querySelector('.psay'); b.textContent = kind === 'yes' ? 'Yess! 💪' : 'No! ✋'; b.className = 'psay on ' + kind;
         setTimeout(() => { g.classList.remove(kind); b.className = 'psay'; }, FAST ? 100 : 1300);
       }

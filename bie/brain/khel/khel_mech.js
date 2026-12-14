@@ -17,12 +17,18 @@
    the molecule on his back, the catcher by the basket, the hand at the belt, the gunner and the slinger, and the one on
    the true-or-false card (khel_core.js); and he walks the flags on the level screen. 17:36: "abhi jo aadmi wala system hai
    wo pasand nahi aaya ... permanent hi aadmi jagah jagah ghum raha hai": he no longer roams the picture. Faces right; the
-   CSS poses (walk, carry, reach, throw, hold, pull, kick, yes, no) move his arms and legs. */
+   CSS poses (walk, carry, reach, throw, hold, pull, kick, yes, no) move his arms and legs. With the class "judge" he wears
+   a judge's robe, bands and wig and holds a gavel (Navin, 18:42: on the true-or-false card "the aadmi will be in a judge
+   costume"); the parts marked "jd" show only then. */
 window.KhelPerson = `<svg viewBox="-30 -46 60 92" aria-hidden="true"><g class="pb">
   <g class="leg l"><path d="M-5 8 L-7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g><g class="leg r"><path d="M5 8 L7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g>
   <rect x="-10" y="-17" width="20" height="26" rx="7" fill="#1c7ed6" stroke="#0b4f8a" stroke-width="2"/>
-  <g class="arm l"><path d="M-10 -12 L-20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g><g class="arm r"><path d="M10 -12 L20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="jd"><path d="M-11 -17 L11 -17 L16 21 L-16 21Z" fill="#212529" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/><path d="M-1 -17 V21" stroke="#495057" stroke-width="1.2"/><path d="M-3.5 -17 H-0.6 V-8 H-3.5Z M0.6 -17 H3.5 V-8 H0.6Z" fill="#fff" stroke="#adb5bd" stroke-width=".6"/></g>
+  <g class="arm l"><path d="M-10 -12 L-20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/><path class="jd" d="M-10 -12 L-16.5 -2.5" stroke="#212529" stroke-width="7.5" stroke-linecap="round"/></g>
+  <g class="arm r"><path d="M10 -12 L20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/><path class="jd" d="M10 -12 L16.5 -2.5" stroke="#212529" stroke-width="7.5" stroke-linecap="round"/>
+    <g class="jd"><path d="M19.5 2.5 L26 -8" stroke="#7a4a21" stroke-width="2.6" stroke-linecap="round"/><rect x="21" y="-12.5" width="10" height="6.5" rx="1.6" fill="#8a5300" stroke="#5c3b1e" stroke-width="1" transform="rotate(-32 26 -9)"/></g></g>
   <circle cx="0" cy="-30" r="13" fill="#ffd8a8" stroke="#7a4a21" stroke-width="2.5"/><path d="M-13 -36 Q0 -50 13 -36 Q8 -44 0 -45 Q-8 -44 -13 -36Z" fill="#5c3b1e"/>
+  <g class="jd" fill="#f1f3f5" stroke="#adb5bd" stroke-width="1"><path d="M-14.5 -31 Q-15 -47 0 -46.5 Q15 -47 14.5 -31 Q10 -41 0 -41.5 Q-10 -41 -14.5 -31Z"/><circle cx="-14" cy="-28" r="3.6"/><circle cx="-14.5" cy="-21.5" r="3.6"/><circle cx="-13.5" cy="-15" r="3.4"/><circle cx="14" cy="-28" r="3.6"/><circle cx="14.5" cy="-21.5" r="3.6"/><circle cx="13.5" cy="-15" r="3.4"/></g>
   <circle cx="-4.5" cy="-31" r="2" fill="#1d1a16"/><circle cx="4.5" cy="-31" r="2" fill="#1d1a16"/>
   <path class="mo" d="M-5 -24 Q0 -20 5 -24" stroke="#1d1a16" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path class="my" d="M-6 -25 Q0 -15 6 -25Z" fill="#a61e4d" stroke="#1d1a16" stroke-width="1.5" stroke-linejoin="round"/>

@@ -490,6 +490,11 @@ class Page(unittest.TestCase):
         self.assertIn("act(guy, 'throw', 450)", mech)
         self.assertIn("this.sjGuy('no', id)", core)                  # the one on the true-or-false card
         self.assertIn("this.sjGuy('yes', id)", core)
+        # 18:42: keep both, the one on the true-or-false card in a judge's costume, his gavel down on each verdict
+        self.assertIn("g.className = 'person sjp judge'", core)
+        self.assertIn("AU.sfx('gavel');   // his gavel comes down", core)
+        self.assertEqual(mech.count('class="jd"'), 5)                 # robe and bands, two sleeves, gavel, wig
+        self.assertIn("#fx .person.judge .jd{display:inline}", (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8"))
         self.assertIn("levelMap(final) {", core)
         self.assertIn("await this.levelMap(true)", core)             # at the round's end
         self.assertIn("await this.levelMap(false)", core)            # halfway through a round
