@@ -6087,6 +6087,10 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   - a level screen of its own, halfway through a round of six questions or more and at its end: the round's questions
     as flags along a snaking path, cleared ones ✅, the friend walking flag by flag to the last one cleared and
     cheering ("Level 9 / 20"; "Aage ▸" or on its own after a few seconds).
+- **Navin, 18:42,** asked whether the friend and the button faces together were too much on true-or-false: "keep both,
+  the aadmi will be in a judge costume". Changed (PR `khel-judge`): the friend there wears a black robe, white bands and
+  a white wig and holds a gavel (`jd` parts of the one friend, shown with the class `judge`); on each verdict the gavel
+  comes down three times with the gavel's sound, with his "No! ✋" or "Yess! 💪".
 
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 

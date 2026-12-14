@@ -354,6 +354,11 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 #fx .person.kick .pb{animation:bkick .3s ease-out}
 @keyframes bkick{30%{transform:translateX(-8px) rotate(-6deg)}}
 /* on the true-or-false card: smaller, at the card's edge by the statement just marked */
+/* the judge on the true-or-false card (Navin, 18:42): robe, bands, wig and a gavel that comes down on each verdict */
+#fx .person .jd{display:none}
+#fx .person.judge .jd{display:inline}
+#fx .person.judge.yes .arm.r,#fx .person.judge.no .arm.r{animation:jbang .3s ease-in 3}
+@keyframes jbang{0%{rotate:0deg}45%{rotate:-115deg}100%{rotate:8deg}}
 #fx .person.sjp{width:38px;height:58px;transform:translate(-50%,-100%);transition:left .25s,top .25s;z-index:7}
 #fx .person.sjp svg{width:38px;height:58px}
 #fx .person .psay{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.5);opacity:0;white-space:nowrap;font-weight:900;font-size:15px;padding:3px 10px;border-radius:99px;transition:opacity .2s,transform .2s}
