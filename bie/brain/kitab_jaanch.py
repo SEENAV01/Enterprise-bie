@@ -170,7 +170,10 @@ def by_code(chapter: dict) -> dict:
     (misprints, renamed places, confused terms; ``naam``), the scientific names (``jeev``), the dated facts (``taaza``) and the fact, claim, qualifier,
     history, sensitive-word and misconception registers (``tathya``); the whole chapter's references, Summary and
     exercises through ``mel`` (a reference goes to the heading of its item; the Summary's and the exercises' words
-    to the chapter). An item is {"kind": "code", "label": the finding's kind, "text": what it says and why}."""
+    to the chapter; ``mel.reaches`` too, with the book's contents where BIE has read the book: "Unit 12", "the
+    preceding chapter", a promise the chapter does not keep, a recall of what a section never said, two counts for one
+    set, a mark the voice loses, a repeated sentence). An item is {"kind": "code", "label": the finding's kind, "text":
+    what it says and why}."""
     from bie.brain import jeev, mel, naam, studio_script, taaza, tathya
     items = chapter.get("items") or {}
     heads = studio_script.headings(chapter)
@@ -189,7 +192,10 @@ def by_code(chapter: dict) -> dict:
     ids: list = []
     rows = mel.rows_of_chapter(chapter, ids)
     number = next((int(h["number"].split(".")[0]) for h in heads if re.match(r"^\d+\.", h["number"] or "")), None)
-    for f in mel.references(rows, number):
+    # a sentence that points elsewhere, checked where it points: the book's contents (when BIE has read the book),
+    # the chapter's own promises, recalls, counts and marks (mel.reaches, 14 December 2026)
+    book = mel.book_of(code_of(chapter))
+    for f in mel.references(rows, number) + mel.reaches(rows, number, book):
         head = head_of.get(ids[f["row"]] or "")
         add(out["headings"].setdefault(head, []) if head else out["chapter"], f["kind"], f["says"], f["why"])
     for f in mel.orphans(rows):

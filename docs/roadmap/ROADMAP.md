@@ -16,6 +16,32 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
+
+After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers
+other subjects, so "game ko bhi apne najariye mein shamil rakhna including scripts living book and films for the
+subjects"; another subject "may get need more or different type of game and gameplay mechanisms"; for physics,
+economics or history "we will have more world like setup with characters in it and it may a story type game mechanism,
+it can be 3d (but rendering mein time na lage) ya phir bahut hi behatar dhang se interactive way 2d".
+- **The script is the root.** It holds a heading's everything: from zero, prerequisites, reasoning and logic, extra
+  gyan, applications in the real world, the reasons and the words explained; it stays bound to the book's concepts and
+  lays the foundation for advanced study. The living book notes are extra gyan's best home.
+- **The game revises from every angle without a question for every fact:** where the child picks C₄ plants' features,
+  the bubbles carry the script's chain (they tolerate heat → why: no photorespiration → what photorespiration is → how
+  PEPcase keeps it away); a separate question or mechanism only where the extra gyan needs one.
+- **Each subject's own world and ways**, built with that subject's first scripts and films (half B): characters and
+  story where the subject is people, choices and their results; a game runs live in the browser, so 3D adds no render
+  wait (it must stay light enough for a phone); the shared ways (true-or-false, debate, scale) carry over.
+- **Decided (his, 14 December 2026).** Shown what the 11.8 game had added beyond its script and book (formulas and
+  reactions he had asked for; nine small facts and examples in its hints and wrong-answer reasons, all right), he
+  found them good thinking (22:21: "game jaise ban raha hai waise hi bnega to hi shi rahega"): the game keeps making
+  its own reasons and examples. The order is **script → film → game → notes** (22:43: notes last), so the game's new
+  facts reach the living notes; they are also written into the heading's script record, for a later version of the
+  heading (22:52). They are checked by BIE's code only, which takes seconds; no AI time is added for them (23:3x: "I
+  cannot afford 40-50 minute for just jaanch purpose on a single game"), and the game stage's AI review is to be
+  removed once code catches what it catches. Later, with the script writer: "why not" contrasts for the likely wrong
+  answers ("wheat is a cool-season crop"), written into the script itself, measured for length.
+
 ## Agreed on 12 December 2026 · The game first, then the books (binding)
 
 Navin, 12 December 2026, on Claude's game demo v2 of 11.6 (Thylakoid ki factory, film look; every protein a character
