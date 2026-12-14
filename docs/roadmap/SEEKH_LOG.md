@@ -6030,6 +6030,23 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   world's bring, split and join after an answer are slower and pause where things meet; every question shows a short
   directive ("👆 Gola chuno, phir 💥 Chalao") until the learner's first touch.
 - **Measured:** the check page on it: phone, wrong first, clean (61.5 s); tablet clean (45.3 s). Game suites 89 OK.
+- **Run kh6** (11.8's game again on PRs #428 and #429; Rs 0, 56.9 minutes, the stage 48.0): plan 27.2 (64 turns, 188 k
+  out; kh5 20.9), language step 1.5 (195 lines), review 7.3. The maker wrote 6 reactions, a wall, 6 proofs, 3 fixes,
+  2 shops and a what-if's try; 35 questions, 59 asked over the rounds (20, 16, 23; kh5 13, 7, 11) and a 14-item
+  challenge; code played 58 of them with a mechanism. Status ok; the first play stopped at round 3's button (the click
+  started the round but the tester waited 30 s): the tester now starts a round once more only if it did not start.
+  Its review found a player fault: the formula went into a word's HTML when a region's id equalled a molecule's label
+  (`data-t="pep"`); formulas now go into the plain words before the key words are marked. The equation got a soft
+  backing (a face behind it made the formulas hard to read).
+- **Navin, 15:46,** after three rounds of the check page: the catch and true-or-false good; true-or-false as
+  chor-sipahi: an emoji on each, and "agar galat chuna to jo sahi hai wo cunning smile karta dikhe"; the debate, the
+  arrow and the conveyor not noticed in play; the what-if came but "iska mechanism kya sabit karta hai samajh nahi
+  aaya". Changed: each way's name pops in the first time it comes in a round ("⚖️ Behas", "🏭 Conveyor belt", ...) and
+  leads its directive; true-or-false rows wear faces (😶, a caught lie 😳, an honest one 😇; a lie that fooled the
+  learner smirks 😏, an honest one called a liar 😢), its tag "🕵️ Chor pakdo"; a debate shows VS; a what-if says the
+  guess back and what the test is, and the judge shows "✅ Tumhara andaaza sahi nikla" or "❌ Andaaza galat nikla".
+- **Measured:** kh6's page on it: phone, wrong first, clean (89.9 s, 18 reactions), tablet clean (54.1 s); 195 of 195
+  voices in the viewer, 0 errors.
 
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 

@@ -402,7 +402,8 @@ class Page(unittest.TestCase):
         for snd in ("shoot:", "clink:", "catch:", "whistle:", "cheer:"):
             self.assertIn(snd, core)
         self.assertIn("arg && arg.eq ? await this.react(arg.eq, arg.at)", core)
-        self.assertIn("this.fm(id, mark(L.en))", core)
+        self.assertIn("this.fm(id, L.en)", core)
+        self.assertIn("return mark(text).replace(/\\uE000", core)       # formulas go in before the words are marked (job kh6)
         for face in ("surprised:", "worried:", "proud:", "excited:", "thinking:"):
             self.assertIn(face, art)
         self.assertIn("emote(who, ch)", core)
@@ -468,6 +469,11 @@ class Page(unittest.TestCase):
         self.assertIn("const buggy = id =>", mech)
         self.assertIn("deal.className = 'deal'", mech)
         self.assertIn("direct(kind) {", core)
+        # 15:46: each way named as it comes; chor-sipahi faces on true-or-false; a what-if that says what it tests
+        self.assertIn("t.className = 'waypop'", core)
+        self.assertIn("'😏' : '😢'", core)
+        self.assertIn("cap.className = 'trycap'", core)
+        self.assertIn("Tumhara andaaza sahi nikla", core)
         self.assertIn("this.direct(style || k)", core)
 
     def test_the_players_scripts_parse(self):

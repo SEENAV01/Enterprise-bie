@@ -236,7 +236,7 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 #fx .fireBtn:disabled{filter:grayscale(.8);opacity:.6}
 #frame.kick{animation:kick .18s}
 @keyframes kick{0%{transform:translate(0,0)}40%{transform:translate(0,3px)}100%{transform:translate(0,0)}}
-#fx .eq{position:absolute;left:50%;top:calc(var(--hudh, 44px) + 8px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:auto;max-width:94%;transition:opacity .4s}
+#fx .eq{position:absolute;left:50%;top:calc(var(--hudh, 44px) + 8px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:auto;max-width:94%;transition:opacity .4s;background:rgba(255,253,242,.86);border-radius:16px;padding:6px 12px;box-shadow:0 4px 16px rgba(0,0,0,.18)}   /* job kh6: a face behind the formulas made them hard to read */
 #fx .eq.gone{opacity:0}
 #fx .eq .eqrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px}
 #fx .eq .eql,#fx .eq .eqr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -296,3 +296,13 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 #fx .dir{position:absolute;left:50%;top:calc(var(--hudh) + 6px);transform:translateX(-50%);z-index:6;pointer-events:none;background:#fff9db;color:#8a5300;border:2px solid #f08c00;font-weight:900;font-size:max(13px,calc(var(--u)*1.55));padding:5px 14px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.2);white-space:nowrap;animation:pin .3s,dirpulse 1.6s .3s infinite}
 @keyframes dirpulse{50%{box-shadow:0 4px 12px rgba(0,0,0,.2),0 0 0 6px rgba(240,140,0,.22)}}
 @media(prefers-reduced-motion:reduce){#fx .dir{animation:none}#fx .buggy .wh{animation:none}}
+/* Navin, 14 December 2026, 15:46: each way named as it comes; chor-sipahi faces; a what-if that says what it tests */
+#fx .waypop{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;font-weight:900;font-size:max(26px,calc(var(--u)*4));color:#fff;background:linear-gradient(180deg,#7048e8,#5f3dc4);padding:10px 26px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:airpop .35s;transition:opacity .45s,transform .45s;white-space:nowrap}
+#fx .waypop.gone{opacity:0;transform:translate(-50%,-80%)}
+#fx .trycap{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:6;max-width:88%;text-align:center;background:#f3f0ff;border:2px solid #7048e8;color:#3b2c85;font-weight:800;font-size:max(13px,calc(var(--u)*1.6));padding:6px 14px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);line-height:1.3}
+#fx .verdict{position:absolute;left:50%;top:calc(var(--hudh) + 8px);transform:translateX(-50%);z-index:7;font-weight:900;font-size:max(15px,calc(var(--u)*2));padding:8px 18px;border-radius:99px;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:airpop .35s;white-space:nowrap}
+#fx .verdict.ok{background:#ebfbee;color:#2b8a3e;border:3px solid #2f9e44}
+#fx .verdict.no{background:#fff5f5;color:#c92a2a;border:3px solid #e03131}
+.sj .sjf{font-style:normal;font-size:1.5em;line-height:1;flex:none}
+.sj.smirk{animation:nope .45s;border-color:#e8590c}
+.panel .vs{align-self:center;font-weight:900;color:#c2255c;font-size:13px;letter-spacing:2px;margin:-2px 0}
