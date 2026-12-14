@@ -232,6 +232,27 @@ class Problems(unittest.TestCase):
         basket["as"] = "catch"
         self.assertEqual(khel_play.answers(f, 1)["basket"][0], [("catch", ["nadp", "h"])])
 
+    def test_twists_and_challenge_styles_are_known_ones(self):
+        f = demo()
+        f["rounds"][1]["twist"], f["challenge_style"] = "raat", "boss"
+        next(q for q in f["challenge"] if q["t"] == "order")["as"] = "domino"
+        self.assertEqual(khel.problems(f), [])
+        f["rounds"][1]["twist"], f["challenge_style"] = "toofan", "race"
+        P = khel.problems(f)
+        self.assertTrue(any("twist 'toofan'" in p for p in P))
+        self.assertTrue(any("challenge_style 'race'" in p for p in P))
+
+    def test_the_play_tester_marks_true_and_false(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import khel_play
+        f = demo()
+        b = next(b for b in f["beats"] if b.get("ask") == "choose")
+        b["as_by_round"] = {"1": "sachjhooth"}
+        act, wrong = khel_play.answers(f, 1)[b["key"]]
+        ok = next(o["id"] for o in b["options"] if o.get("ok"))
+        self.assertEqual(act[0][0:2], ("sj", ok))
+        self.assertEqual(wrong[0][0][0], "sjbad")
+
     def test_the_child_decides_before_the_world_moves(self):
         f = demo()
         i = next(i for i, b in enumerate(f["beats"]) if b.get("key") == "pq")

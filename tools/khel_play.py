@@ -41,6 +41,14 @@ def answers(form: dict, rnd=None) -> dict:
         style = (b.get("as_by_round") or {}).get(str(rnd)) or b.get("as")
         b = dict(b, **{"as": style}) if style else {k: v for k, v in b.items() if k != "as"}
         kind, key = b.get("ask"), b.get("key")
+        if kind == "choose" and style in ("sling", "launcher", "conveyor") and b.get("right"):
+            kind = "drag"                                # a choose question played as a delivery: its things are its options
+        if kind == "choose" and style == "sachjhooth" and key:
+            opts = b.get("options") or []
+            ok = next((o.get("id") for o in opts if o.get("ok")), None)
+            bad = [o.get("id") for o in opts if not o.get("ok")]
+            out[key] = ([("sj", ok, bad[:2])], [[("sjbad", bad[0])]] if bad else [])
+            continue
         if not kind or not key:
             continue
         wrong = []
@@ -65,6 +73,9 @@ def answers(form: dict, rnd=None) -> dict:
                 tray = bool(b.get("tray"))
                 act = [(b["as"], it, tg, tray) for _, it, tg in act]
                 wrong = [[(b["as"], it, tg, tray) for _, it, tg in w] for w in wrong]
+            if b.get("as") == "conveyor":                     # the right thing tapped on the belt
+                act = [("conveyor", it) for _, it, _ in act]
+                wrong = [[("conveyor", k)] for k in (b.get("tray") or []) if k in (b.get("wrong") or {})][:1]
         elif kind in ("choose", "predict"):
             opts = b.get("options") or []
             act = [("opt", next((o.get("id") for o in opts if o.get("ok")), None))]
@@ -254,6 +265,21 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                 else:
                     pg.mouse.click(*t)
                 ready(20)
+            elif k == "conveyor":
+                el = pg.query_selector(f'#fx .rider[data-item="{a[1]}"]')
+                if not el:
+                    report["missing"].append(f"round {R}: {a[1]!r} not on the belt")
+                    return False
+                el.click(force=True)
+                ready(20)
+            elif k == "sj":                                  # the true statement marked true, the others false
+                for o in [a[1], *a[2]]:
+                    b = pg.query_selector(f'.panel [data-sj="{o}"] [data-v="{"s" if o == a[1] else "j"}"]:not([disabled])')
+                    if b:
+                        b.click()
+                        time.sleep(.15)
+            elif k == "sjbad":
+                pg.click(f'.panel [data-sj="{a[1]}"] [data-v="s"]')
             elif k == "catch":
                 for it in a[1]:
                     el = pg.query_selector(f'#fx .float[data-item="{it}"]')

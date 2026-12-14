@@ -199,3 +199,33 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
    faded line's key word lay over an option and took its tap) */
 #fx .bubble.gone b.term,#fx .bubble.hid b.term{pointer-events:none}
 #fx .panel{z-index:3}
+/* the remaining ways (Navin, 14 December 2026: "kam tukde, bahut saare jod" done in full) */
+#fx .belt{position:absolute;left:0;right:0;height:52px;pointer-events:none;z-index:1;background:repeating-linear-gradient(90deg,#495057 0 20px,#343a40 20px 40px);border-top:4px solid #868e96;border-bottom:4px solid #212529;opacity:.92}
+.opt.deb{align-items:flex-start}
+.opt.deb .av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}
+.opt.deb .sp{color:var(--ac)}
+.why.db{background:#e8590c}.why.sjt{background:#5f3dc4}
+.sj{display:flex;align-items:center;gap:6px;border:2px solid #d8cfbd;background:#fff;border-radius:calc(var(--u)*1.1);padding:calc(var(--u)*.5) calc(var(--u)*.8);font-weight:800;line-height:1.25}
+.sj>span{flex:1;min-width:0}
+.sj.done{border-color:#2f9e44;background:#ebfbee}
+.sj.show{box-shadow:0 0 0 3px #ffd43b}
+.sjb{border:0;border-radius:99px;padding:4px 10px;font-weight:900;cursor:pointer;background:#e9ecef;color:#343a40}
+.sjb.s.on{background:#2f9e44;color:#fff}.sjb.j.on{background:#e03131;color:#fff}
+.sjb:disabled{opacity:.55;cursor:default}
+#world>.night{pointer-events:none;background:radial-gradient(circle at var(--tx,50%) var(--ty,50%),transparent 0 70px,rgba(8,12,34,.55) 120px,rgba(6,9,28,.86) 190px);transition:background .15s}
+#hud .clock{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:conic-gradient(#e03131 calc(var(--k,0)*360deg),#fffdf7 0);font-size:16px;box-shadow:0 0 0 2px #fffdf7}
+#hud .clock i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(224,49,49,.85) calc(var(--k,0)*360deg),transparent 0)}
+#hud .clock.late{animation:tlit .6s ease 2}
+.card.chq .boss{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:900}
+.card.chq .boss .bf{font-size:30px;display:inline-block}
+.card.chq .boss .bf.hit{animation:bhit .5s ease}.card.chq .boss .bf.laugh{animation:blaugh .6s ease}
+@keyframes bhit{30%{transform:translateX(-8px) rotate(-14deg) scale(.85);filter:brightness(2)}60%{transform:translateX(6px) rotate(8deg)}}
+@keyframes blaugh{25%,75%{transform:translateY(-6px) scale(1.15)}50%{transform:translateY(0)}}
+.card.chq .boss .hp{flex:1;height:12px;border-radius:99px;background:#ffe3e3;overflow:hidden}
+.card.chq .boss .hp i{display:block;height:100%;background:linear-gradient(90deg,#e03131,#f76707);transition:width .4s}
+.card.chq .boss .hearts{color:#e03131;letter-spacing:2px}
+.card.chq .tez{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:900;color:#e67700}
+.card.chq .tez .tb{flex:1;height:10px;border-radius:99px;background:#fff3bf;overflow:hidden}
+.card.chq .tez .tb i{display:block;height:100%;width:100%;background:#fab005}
+.seq.domino .slot{border-radius:6px;min-height:58px;display:inline-grid;place-items:center;transform-origin:bottom right;transition:transform .35s cubic-bezier(.5,0,.8,.4)}
+.seq.domino .slot.fall{transform:rotate(18deg) translate(5px,2px);filter:brightness(.93);box-shadow:-3px 3px 0 rgba(0,0,0,.18)}

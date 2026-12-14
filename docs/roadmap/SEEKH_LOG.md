@@ -5957,6 +5957,34 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a transfer; a link is shown by colour and timing, never by something travelling. The name chip is kept (the thing
   glows where its chip is not on screen); the glow, spark and spark-to-chip choices are removed.
 
+## 14 December 2026: the whole table of ways, chosen by code (PR `khel-jod-full`)
+
+- **Navin (06:14), quoting Claude's own table** (six kinds of work, each with three or four ways, "code har topic ke
+  liye alag jod chunega"): "I was talking about this point of yours have you done this". Claude's honest count: 13 of
+  the 22 ways built (6 new, the rest older), the jod engine choosing for three kinds only, no memory between topics, and
+  option questions never a mechanism (so kh4 had mechanisms on 5 of 22 questions); Claude had called the work "sab ek
+  saath" done when this part was not. Taught: say what is not done, in the same message as what is.
+- **His order (07:19):** the game's remaining part ("ek do game ka ek do pr ka"), then the books' work in full, then
+  the courses in full ("ek kaam pehle niptega to dusra kaam bhi focus se hoga"), then the saancha-kit, then the film
+  line.
+- **Changed in BIE (IMPLEMENTED):** a conveyor (the things ride a belt; tap the right one to send it); for why and
+  recall questions a debate (two characters each say an option; tap the one who is right; the wrong one changes each
+  try) and true-or-false (each statement marked; a wrong mark is a wrong answer with that option's own reason); later
+  rounds' twists: the dark with a torch that follows the finger and the speaker, and a clock on every question (answers
+  in time counted at the round's end); the challenge as a boss fight (a health bar falls with each right answer, a heart
+  goes with each wrong one) or a fast round (a time bar, quick answers counted), and its order as dominoes that tip in
+  turn; a choose question whose every option is a thing's label and whose focus is a place becomes a delivery (its
+  options the tray, their reasons the wrong lines). The jod engine chooses all of it: each question round by round, at
+  least three mechanisms a round (filling with debates and true-or-false), the twists, the challenge style and the
+  dominoes, from the heading's place in the book (weights 37, 7, 1, so neighbouring headings never open alike).
+  Checks: a way only where the shape allows it, a known twist and challenge style. The play-tester plays each way.
+  Tests: why questions argued or judged, options as things becoming deliveries, three a round, neighbours differing,
+  the tester's true-or-false.
+- **Measured:** the Calvin game (kh4's form) on the full jod: balance 8, debate 2, true-or-false 2, conveyor 1, launcher
+  1, switch 1, the clock in round 2 and the dark in round 3, dominoes in the challenge; phone (69.4 s) and tablet (79.4
+  s), each question wrong first, clean. A key word of a faded line had taken an option's tap here too, because the
+  branch began before PR #425's fix: merged in, then clean.
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

@@ -139,10 +139,16 @@ so nothing here is a ready answer for your heading.
     `"decoys": {"<thing>": "<line>"}` (each wrong thing), `"missing": {"<thing>": "<line>"}` (each needed thing),
     `"button": "Make water"`. When the number matters (3 ATP and 2 NADPH per CO₂), give `"need_n": {"atp": 3,
     "nadph": 2}` and `"extra": {"<thing>": "<line>"}` (said when too many are put on): it is played on a balance.
-- How a question is played is BIE's code's choice, round by round (`bie/brain/khel_jod.py`: a drag of a thing may be a
-  sling or a launcher, a basket a catch, a gate with `from` a railway switch; written as `as_by_round` in the built
-  form). Write the question's shape and answers; to let the code choose, put the things a drag moves in `things`, give
-  a gate its `from`, and give counts as `need_n`. Do not write `as` unless a mechanism is the only fair way to ask.
+- How a game is played is BIE's code's choice (`bie/brain/khel_jod.py`), round by round, at least three questions a
+  round with a mechanism: a drag of a thing may be a sling, a launcher or a conveyor; a choose question whose every
+  option is a thing's exact label and whose `focus` is a place (where the thing goes) may be any of these too; a why or
+  recall question may be a debate of two characters or true-or-false statements; a basket a catch (a balance with
+  `need_n`); a gate with `from` a railway switch; each later round gets a twist (the dark with a torch, or a clock); the
+  challenge a style (a boss, a fast round) and its order as dominoes. Written as `as_by_round`, `twist`,
+  `challenge_style` and a challenge order's `as` in the built form. Write the question's shape and answers; to let the
+  code choose, put the things a question is about in `things` with the labels its options use, give a gate its `from`,
+  counts as `need_n`, and every wrong option its own reason (a debate says it, a true-false marks it). Do not write `as`
+  unless a mechanism is the only fair way to ask.
 
 ### challenge (no help; mistakes come first next time)
 
