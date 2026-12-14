@@ -402,7 +402,8 @@ class Page(unittest.TestCase):
         for snd in ("shoot:", "clink:", "catch:", "whistle:", "cheer:"):
             self.assertIn(snd, core)
         self.assertIn("arg && arg.eq ? await this.react(arg.eq, arg.at)", core)
-        self.assertIn("this.fm(id, mark(L.en))", core)
+        self.assertIn("this.fm(id, L.en)", core)
+        self.assertIn("return mark(text).replace(/\\uE000", core)       # formulas go in before the words are marked (job kh6)
         for face in ("surprised:", "worried:", "proud:", "excited:", "thinking:"):
             self.assertIn(face, art)
         self.assertIn("emote(who, ch)", core)
@@ -457,6 +458,28 @@ class Page(unittest.TestCase):
         wrong["fix"] = {"word": wrong["t"].split()[0], "right": "a", "wrong": ["b"]}
         P = khel.problems(f, voice_text=False)
         self.assertFalse([p for p in P if "must be a book line" in p or "fix" in p])
+
+    def test_navins_notes_after_playing_a_round(self):
+        # Navin, 14 December 2026, 15:19: rings to choose among for the gun and the sling; the switch's thing in a buggy;
+        # the shop's deal not too fast to follow; a short directive for a first-time player
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        mech = (ROOT / "bie" / "brain" / "khel" / "khel_mech.js").read_text(encoding="utf-8")
+        self.assertIn("const rings = (run, b) =>", mech)
+        self.assertEqual(mech.count("rs = rings(run, b)"), 2)        # the sling and the gun
+        self.assertIn("const buggy = id =>", mech)
+        self.assertIn("deal.className = 'deal'", mech)
+        self.assertIn("direct(kind) {", core)
+        # 15:46: each way named as it comes; chor-sipahi faces on true-or-false; a what-if that says what it tests
+        self.assertIn("t.className = 'waypop'", core)
+        self.assertIn("'😏' : '😢'", core)
+        self.assertIn("cap.className = 'trycap'", core)
+        self.assertIn("Tumhara andaaza sahi nikla", core)
+        # 16:03: a cartoon friend who walks level by level, "No!" and "Yess!"; the dark retired
+        self.assertIn("buddyInit(n) {", core)
+        self.assertIn("this.buddyDo('yes')", core)
+        self.assertIn("this.buddyDo('no')", core)
+        self.assertIn("if (kind === 'raat' && false)", core)
+        self.assertIn("this.direct(style || k)", core)
 
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")

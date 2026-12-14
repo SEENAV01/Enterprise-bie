@@ -6015,6 +6015,48 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **For speed (Navin's 08:07 question):** the plan is still the biggest step: 60 % of the game stage, and in kf2 35.3
   of 78 minutes; its time is the model's written tokens (mostly its own thinking at xhigh), not the reading.
 
+## 14 December 2026 (15:19): Navin plays a round of the check page (PR `khel-mech-v4`)
+
+- **Navin, 15:19:** "gun mein jagah ke liye shoot karne mein bacha confuse ho jaayega; multiple round circles jahan aim
+  karna hai, bacha unme se sahi jagah ko shoot karega; yahi principle teer ya gulel wale ke liye bhi"; "railway track
+  mein molecule ... ek chhoti buggy mein jaati dikhe ya ek chhota human being icon kamar par laadke le jata dikhe";
+  "tarazu wala sahi chunne par wo molecule itni fast swap hote dikhate hai, samajh nahi aata hua kya"; "pehli baar game
+  khelne wale ko pata nahi hota ki karna kya hai, to chhote directive dena sahi rahega, jaise teer dabao". 15:20: he saw
+  the sling, the gun, the switch and true-or-false; the other ways were in later rounds.
+- **Changed in BIE (IMPLEMENTED):** the gun and the sling show rings at the places a shot may go (the right place, the
+  wrong places the question names, else the nearest others; which is right only the hint shows); the gun's cross-hair
+  jumps into a ring it nears, a sling shot near a ring lands in it; the switch's thing rides a little buggy whose wheels
+  turn, more slowly; a balanced scale shows the deal in words ("Pyruvate + 2 ATP → PEP") and holds it 2.4 s; the
+  world's bring, split and join after an answer are slower and pause where things meet; every question shows a short
+  directive ("👆 Gola chuno, phir 💥 Chalao") until the learner's first touch.
+- **Measured:** the check page on it: phone, wrong first, clean (61.5 s); tablet clean (45.3 s). Game suites 89 OK.
+- **Run kh6** (11.8's game again on PRs #428 and #429; Rs 0, 56.9 minutes, the stage 48.0): plan 27.2 (64 turns, 188 k
+  out; kh5 20.9), language step 1.5 (195 lines), review 7.3. The maker wrote 6 reactions, a wall, 6 proofs, 3 fixes,
+  2 shops and a what-if's try; 35 questions, 59 asked over the rounds (20, 16, 23; kh5 13, 7, 11) and a 14-item
+  challenge; code played 58 of them with a mechanism. Status ok; the first play stopped at round 3's button (the click
+  started the round but the tester waited 30 s): the tester now starts a round once more only if it did not start.
+  Its review found a player fault: the formula went into a word's HTML when a region's id equalled a molecule's label
+  (`data-t="pep"`); formulas now go into the plain words before the key words are marked. The equation got a soft
+  backing (a face behind it made the formulas hard to read).
+- **Navin, 15:46,** after three rounds of the check page: the catch and true-or-false good; true-or-false as
+  chor-sipahi: an emoji on each, and "agar galat chuna to jo sahi hai wo cunning smile karta dikhe"; the debate, the
+  arrow and the conveyor not noticed in play; the what-if came but "iska mechanism kya sabit karta hai samajh nahi
+  aaya". Changed: each way's name pops in the first time it comes in a round ("⚖️ Behas", "🏭 Conveyor belt", ...) and
+  leads its directive; true-or-false rows wear faces (😶, a caught lie 😳, an honest one 😇; a lie that fooled the
+  learner smirks 😏, an honest one called a liar 😢), its tag "🕵️ Chor pakdo"; a debate shows VS; a what-if says the
+  guess back and what the test is, and the judge shows "✅ Tumhara andaaza sahi nikla" or "❌ Andaaza galat nikla".
+- **Measured:** kh6's page on it: phone, wrong first, clean (89.9 s, 18 reactions), tablet clean (54.1 s); 195 of 195
+  voices in the viewer, 0 errors.
+- **Navin, 16:03** (the final challenge played too): round 2's dark ("sirf kuchh hi hissa dikhta hai khali"; his card:
+  remove it, after asking why it was there: it was one of the round twists for variety and recall from memory, and its
+  purpose never showed); for true-or-false a cartoon person who says "No" with a shake at a wrong choice and "Yess" with
+  a fist pump at a right one; "pura gameplay hi ek prakar se levels hai, har sawal hi level hai alag alag mechanism ka",
+  the person walking to the next level's flag where things moved. Changed: the dark retired (the player ignores
+  "raat"; code gives only the last round the clock); the saathi, a small cartoon friend, walks each round level by
+  level to the place of each question (or beside its panel), plants a level flag there, says "No! ✋" with a shake and
+  a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
+  Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
+
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 
 - **Navin, 13:09:** "gun ki seekh se mera matlab tha ki jaise gun ke mechanism mein maine baat karke innovation laya

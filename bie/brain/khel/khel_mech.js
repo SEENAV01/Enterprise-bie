@@ -87,6 +87,7 @@ window.KhelMech = function (K) {
     // where the sling stands along the bottom: by the tray, in the middle, or across. A pull under 18 px is no shot, so a
     // right target close beside the sling could not be hit (job kh5: RuBisCO above the sling, the play-tester stuck);
     // it stands where every right target needs a real pull (MIND away), else where they are farthest.
+    let rs = [];
     const MIND = 170, X = {near: () => side === 'right' ? W() - run.trayW() - 96 : run.trayW() + 96,
       mid: () => side === 'right' ? (W() - run.trayW()) / 2 : run.trayW() + (W() - run.trayW()) / 2,
       far: () => side === 'right' ? 96 : W() - 96};
@@ -106,7 +107,7 @@ window.KhelMech = function (K) {
     const drawSling = (p) => {
       const s = fxSvg(), l = L(), q = p || l;
       run.mechRect = [l.x - 70, l.y - 70, l.x + 70, H()];
-      s.innerHTML = `<g class="slingY"><path d="M${l.x} ${l.y + 80} L${l.x} ${l.y + 30} M${l.x} ${l.y + 30} L${l.x - 30} ${l.y - 18} M${l.x} ${l.y + 30} L${l.x + 30} ${l.y - 18}" stroke="#7a4a21" stroke-width="13" stroke-linecap="round" fill="none"/>
+      s.innerHTML = `${ringSvg(rs)}<g class="slingY"><path d="M${l.x} ${l.y + 80} L${l.x} ${l.y + 30} M${l.x} ${l.y + 30} L${l.x - 30} ${l.y - 18} M${l.x} ${l.y + 30} L${l.x + 30} ${l.y - 18}" stroke="#7a4a21" stroke-width="13" stroke-linecap="round" fill="none"/>
         <path d="M${l.x - 30} ${l.y - 18} L${q.x} ${q.y} L${l.x + 30} ${l.y - 18}" stroke="#c0392b" stroke-width="5" fill="none"/></g>
         ${p ? (() => { const land = {x: l.x - (p.x - l.x) * K(), y: l.y - (p.y - l.y) * K()}, h = Math.hypot(land.x - l.x, land.y - l.y) * .22;
           let d = ''; for (let i = 0; i <= 24; i++) { const t = i / 24, x = l.x + (land.x - l.x) * t, y = l.y + (land.y - l.y) * t - h * 4 * t * (1 - t); d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
@@ -119,7 +120,7 @@ window.KhelMech = function (K) {
       show: async () => {
         run.panel(null);
         await run.frameFor(b.cam, b.tray ? side : null, b.tray ? run.trayW() : 0);
-        stand();
+        stand(); rs = rings(run, b);
         ld = loader(run, b, side, L, load);
         drawSling(null); if (ammo) load(ammo); else run.mech = {kind: 'sling', launch: L(), K: K(), loaded: null};
         st = {down: e => {
@@ -137,7 +138,9 @@ window.KhelMech = function (K) {
             window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
             const q = st.q; st.q = null;
             if (!q || Math.hypot(q.x - l.x, q.y - l.y) < 18) { drawSling(null); return; }
-            const land = {x: l.x - (q.x - l.x) * K(), y: l.y - (q.y - l.y) * K()};
+            let land = {x: l.x - (q.x - l.x) * K(), y: l.y - (q.y - l.y) * K()};
+            const ring = rs.find(t => Math.hypot(t.x - land.x, t.y - land.y) < Math.max(24, t.r * .8) * 1.6);
+            if (ring) land = {x: ring.x, y: ring.y};   // a shot near a ring goes into it
             const flier = pouch; pouch = null; drawSling(null); AU.sfx('shoot');
             const tg0 = nearestTarget(run, land), good0 = tg0 && right.some(([i, t]) => (i === '*' || i === ammo) && t === tg0.id);
             const h = Math.hypot(land.x - q.x, land.y - q.y) * .22, arcPts = Array.from({length: 25}, (_, i) => { const t = i / 24; return {x: q.x + (land.x - q.x) * t, y: q.y + (land.y - q.y) * t - h * 4 * t * (1 - t)}; });
@@ -183,14 +186,14 @@ window.KhelMech = function (K) {
   function launcher(run, b) {
     const right = b.right || [], [demoItem, demoTarget] = right[0] || [];
     const side = run.sideFor(b.focus, b.cam), W = () => frame.clientWidth, H = () => frame.clientHeight;
-    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, shell = null, st = null, ld = null, btn = null, busy = false, aim = null;
+    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, shell = null, st = null, ld = null, btn = null, busy = false, aim = null, rs = [];
     const B = () => ({x: side === 'right' ? W() - run.trayW() - 80 : run.trayW() + 80, y: H() - 46});
     const home = () => ({x: B().x + (side === 'right' ? -170 : 170), y: H() * .55});   // beside the gun, off the talk
     const draw = () => {
       const s = fxSvg(), o = B(), q = aim || home(), ang = Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI;
       const m = {x: o.x + Math.cos(ang * Math.PI / 180) * 88, y: o.y + Math.sin(ang * Math.PI / 180) * 88};
       run.mechRect = [o.x - 60, o.y - 100, o.x + 110, H()];
-      s.innerHTML = `<line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#fffdf2" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity=".95"/>
+      s.innerHTML = `${ringSvg(rs)}<line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#fffdf2" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity=".95"/>
         <line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#e8590c" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
         <g transform="translate(${q.x} ${q.y})" class="xhair"><circle r="17" fill="none" stroke="#fffdf2" stroke-width="6"/><circle r="17" fill="none" stroke="#e8590c" stroke-width="3"/>
           <path d="M-26 0 H-9 M9 0 H26 M0 -26 V-9 M0 9 V26" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><circle r="2.5" fill="#e8590c"/></g>
@@ -201,7 +204,11 @@ window.KhelMech = function (K) {
       if (btn) { btn.disabled = !ammo || busy; btn.style.left = (side === 'right' ? o.x - 160 : o.x + 64) + 'px'; btn.style.top = (o.y - 24) + 'px'; }
       run.mech = Object.assign(run.mech || {kind: 'launcher'}, {base: o, aim: q, loaded: ammo});
     };
-    const aimAt = p => { aim = {x: Math.max(8, Math.min(W() - 8, p.x)), y: Math.max(8, Math.min(H() - 60, p.y))}; draw(); };
+    const aimAt = p => {
+      const ring = rs.find(t => Math.hypot(t.x - p.x, t.y - p.y) < Math.max(24, t.r * .8) * 1.5);
+      aim = ring ? {x: ring.x, y: ring.y} : {x: Math.max(8, Math.min(W() - 8, p.x)), y: Math.max(8, Math.min(H() - 60, p.y))};
+      draw();
+    };
     const load = id => { ammo = id; shell?.remove(); shell = thingDiv(run, id, 'pouch'); AU.sfx('pump'); run.mech = {kind: 'launcher'}; draw(); };
     const fire = async () => {
       if (!run.want || !ammo || !shell || busy) return;
@@ -223,7 +230,7 @@ window.KhelMech = function (K) {
       show: async () => {
         run.panel(null);
         await run.frameFor(b.cam, b.tray ? side : null, b.tray ? run.trayW() : 0);
-        ld = loader(run, b, side, B, load);
+        ld = loader(run, b, side, B, load); rs = rings(run, b);
         btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fireBtn'; btn.textContent = '💥 Chalao'; fx.appendChild(btn);
         btn.addEventListener('pointerdown', e => { e.stopPropagation(); });
         btn.onclick = e => { e.stopPropagation(); AU.init(); fire(); };
@@ -268,6 +275,24 @@ window.KhelMech = function (K) {
     }
     return null;
   };
+  /* where a shot may go: the right place and the wrong places the question names (and, if fewer than three, the nearest
+     other places on the screen), each a ring the learner chooses among (Navin, 14 December 2026, 15:19: "gun mein jagah
+     ke liye shoot karne mein bacha confuse ho jaayega ... multiple round circles jahan aim karna hai, bacha unme se sahi
+     jagah ko shoot karega; yahi principle gulel wale ke liye bhi"). Which one is right only the hint shows. */
+  const rings = (run, b) => {
+    const all = run.v.targets(), by = Object.fromEntries(all.map(t => [t.id, t]));
+    const want = new Set((b.right || []).map(([, t]) => t));
+    for (const k of Object.keys(b.wrong || {})) { const t = k.includes('@') ? k.split('@')[1] : ''; if (t && t !== '*') want.add(t); }
+    const W = frame.clientWidth, H = frame.clientHeight, on = t => t.x > 30 && t.x < W - 30 && t.y > 50 && t.y < H - 30;
+    let out = [...want].map(id => by[id]).filter(t => t && on(t));
+    if (out.length < 3) {
+      const r0 = out[0] || {x: W / 2, y: H / 2};
+      out = out.concat(all.filter(t => !want.has(t.id) && on(t) && !(((F().world || {}).places || {})[t.id] || {}).wall)
+        .sort((a, z) => Math.hypot(a.x - r0.x, a.y - r0.y) - Math.hypot(z.x - r0.x, z.y - r0.y)).slice(0, 3 - out.length));
+    }
+    return out.slice(0, 5);
+  };
+  const ringSvg = list => list.map(t => `<g class="aimring"><circle cx="${t.x}" cy="${t.y}" r="${Math.max(24, t.r * .8)}" fill="rgba(255,253,242,.14)" stroke="#fffdf2" stroke-width="5" stroke-dasharray="9 7"/><circle cx="${t.x}" cy="${t.y}" r="${Math.max(24, t.r * .8)}" fill="none" stroke="#1c7ed6" stroke-width="2.5" stroke-dasharray="9 7"/></g>`).join('');
   const kitOf = k => (((F().kit || {}).molecules || {})[((F().things || {})[k] || {}).what] || {});
   const rise = (x, y, text) => {
     const d = document.createElement('div'); d.className = 'risetag'; d.textContent = text; fx.appendChild(d);
@@ -382,7 +407,12 @@ window.KhelMech = function (K) {
           await tween(fast ? 50 : 500, t => { tilt = tilt * (1 - t); el.querySelector('svg > g').setAttribute('transform', `rotate(${tilt})`); });
           tilt = 0; draw(); const r = el.getBoundingClientRect(), r0 = frame.getBoundingClientRect(); hit(r.left - r0.left + r.width / 2, r.top - r0.top + 70, true);
           const sp = document.createElement('div'); sp.className = 'stamp'; sp.textContent = b.makes ? `✅ Sauda pakka: ${b.makes}` : '✅ Sauda pakka!'; el.appendChild(sp); AU.sfx('stamp');
-          await wait(fast ? 50 : 500); cleanup(); return {ok: true};
+          // the deal in words, slowly (Navin, 15:19: "itni fast swap hote dikhate hai, samajh nahi aata hua kya")
+          const paid = Object.entries(want).map(([k, v]) => `${v} ${(F().things[k] || {}).label || k}`).join(' + ');
+          const deal = document.createElement('div'); deal.className = 'deal';
+          deal.innerHTML = `<b>${esc((b.have || [''])[0])}</b> + <i>${esc(paid)}</i> → <b>${esc(b.makes || '✓')}</b>`; el.appendChild(deal);
+          await wait(fast ? 60 : 2400);
+          await wait(fast ? 50 : 300); cleanup(); return {ok: true};
         }
         tilt = less ? -12 : 12; draw();
         return {ok: false, line: less ? (missing[less] || b.hint) : (extra[more] || b.hint)};
@@ -397,14 +427,20 @@ window.KhelMech = function (K) {
   /* ---- railway kaanta: set the point; the thing runs down the chosen track ---- */
   function railSwitch(run, b) {
     const pads = b.pads.map(p => Object.assign({}, p, {label: run.names ? p.label : ''}));
-    const from = run.v.pt(b.from), token = b.token || null;
+    const who = (((F().lines || {})[b.q]) || {}).who;
+    const from = run.v.pt(b.from), token = b.token || ((F().thing_faces || {})[who] && (F().things || {})[(F().thing_faces || {})[who]] ? F().thing_faces[who] : null);
+    // the thing rides a little buggy along the track, its wheels turning (Navin, 14 December 2026, 15:19: "railway track
+    // mein molecule ... ek chhoti buggy mein jaati dikhe")
+    const buggy = id => { const d = document.createElement('div'); d.className = 'buggy';
+      d.innerHTML = `<div class="cargo">${id ? run.v.ghost(id) : ''}</div><svg viewBox="-60 -10 120 50"><rect x="-50" y="-6" width="100" height="26" rx="8" fill="#f08c00" stroke="#fffdf2" stroke-width="4"/><rect x="-40" y="-2" width="80" height="6" rx="3" fill="#ffd8a8"/><g class="wh"><circle cx="-30" cy="26" r="11" fill="#343a40" stroke="#fffdf2" stroke-width="3"/><path d="M-30 17 V35 M-39 26 H-21" stroke="#adb5bd" stroke-width="2.5"/></g><g class="wh"><circle cx="30" cy="26" r="11" fill="#343a40" stroke="#fffdf2" stroke-width="3"/><path d="M30 17 V35 M21 26 H39" stroke="#adb5bd" stroke-width="2.5"/></g></svg>`;
+      fx.appendChild(d); return d; };
     const rails = () => { const rm = pads.map(p => run.v.path([from, [p.x, p.y]], 'rail')); return () => rm.forEach(f => f()); };
     let unrail = null;
     const ride = async (to, good) => {
       const a = run.v.px(from[0], from[1]), z = run.v.px(to.x, to.y);
-      const d = token ? thingDiv(run, token, 'rider') : null;
+      const d = buggy(token);
       AU.sfx('whistle');
-      if (d) await tween(fast ? 80 : 900, t => place(d, a.x + (z.x - a.x) * t, a.y + (z.y - a.y) * t, .7), ease.inOut);
+      if (d) await tween(fast ? 80 : 1500, t => place(d, a.x + (z.x - a.x) * t, a.y + (z.y - a.y) * t, .75), ease.inOut);
       hit(z.x, z.y, good);
       if (d && !good) {   // the wrong track's end: the rider is lost there (what a wrong way does, not only a cross)
         AU.sfx('thud'); rise(z.x, z.y - 30, '❓ bhatak gaya');

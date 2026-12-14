@@ -362,7 +362,10 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
     if R != "ch":
         plan = answers(form, R)
     t0 = time.time()
-    pg.click(f'[data-r="{R}"]')
+    try:
+        pg.click(f'[data-r="{R}"]', timeout=10000)
+    except Exception:          # job kh6: the click started round 3 but the tester waited 30 s on it; start it once if not
+        pg.evaluate("r => { if (document.querySelector('#screen .card.title')) document.querySelector(`[data-r=\"${r}\"]`)?.click(); }", str(R))
     tag = f"r{R}" if R != "ch" else "c"
     if R != "ch":
         seen = {}

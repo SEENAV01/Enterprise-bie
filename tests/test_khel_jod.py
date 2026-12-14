@@ -107,7 +107,7 @@ class Choose(unittest.TestCase):
             f = demo()
             f["section"] = sec
             f = khel_jod.apply(f)
-            self.assertEqual(set(f["jod"]["twists"]), {"2", "3"})
+            self.assertEqual(f["jod"]["twists"], {"3": "ghadi"})    # the dark retired (Navin, 14 December 2026, 16:03)
             seen.add((tuple(sorted(f["jod"]["twists"].items())), f["challenge_style"], f["jod"]["domino"]))
             self.assertEqual(khel.problems(f), [])
         self.assertGreaterEqual(len(seen), 3)

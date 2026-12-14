@@ -237,10 +237,10 @@ def choose(form: dict) -> dict:
 
 
 def twists(form: dict) -> dict:
-    """{round: twist} for the rounds after the first: the dark or the clock, alternating, the start by the heading."""
+    """{round: twist}: the clock on the last round (the dark, "raat", is retired: Navin, 14 December 2026, 16:03: "sirf
+    kuchh hi hissa dikhta hai khali"; his card: "Hata do")."""
     rounds = [r.get("n") for r in form.get("rounds") or []]
-    start = _seed(form)
-    return {str(n): TWISTS[(start + j) % len(TWISTS)] for j, n in enumerate(rounds[1:], 1)}
+    return {str(rounds[-1]): "ghadi"} if len(rounds) > 1 else {}
 
 
 def challenge_style(form: dict) -> tuple:
