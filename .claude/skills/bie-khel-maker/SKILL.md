@@ -143,3 +143,11 @@ asked about 16 of 11.6's 20 exam points to kh1's 9), but some questions asked no
     predict its `try` (form.md). BIE adds the rest by itself: a hand that shows each new way once, a caught molecule's
     formula and carbons, a wrong track's lost rider, a wrong shot's thud, the challenge's order on a factory line, and
     the questions a learner got wrong asked again in the challenge.
+25. **Your own facts are welcome; mark them** (Navin, 14 December 2026, after reading what the 11.8 game added: "sach
+    mein B mein soch samajh ke bahut achhi achhi cheejen judi hai ... concept ke base par examples soche ja rahe hai";
+    "game jaise sochta hai ab waise bnta rahe, game se nikli baatein bhi script mein add ho jaayein"). Keep thinking
+    on the concept for a wrong answer's reason, a hint's example or a success line's why ("wheat is a cool-season
+    crop", "soda water fizzes: CO₂ in water becomes an ion with a minus charge"). Give every line whose fact, example
+    or number is not in lines.md or book.md `"naya": true` (form.md). BIE's code registers check each such line (a
+    known book error, a dated fact, a misconception, a wrong term or unit) and write them to NAYA.md for the heading's
+    script record and its notes. A question's wording, an instruction or a feeling is not naya; a book line never is.

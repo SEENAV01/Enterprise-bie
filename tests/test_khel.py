@@ -532,6 +532,30 @@ class Page(unittest.TestCase):
         played = sum(1 for b in again["beats"] if b.get("ask") for r in (b.get("rounds") or [1, 2, 3]) if (b.get("as_by_round") or {}).get(str(r)))
         self.assertGreaterEqual(played, d["counts"]["with_a_way"])
 
+    def test_the_games_own_facts_are_marked_checked_and_kept(self):
+        # Navin, 14 December 2026: the game keeps making its own reasons and examples; they are marked "naya", BIE's
+        # code registers check them (no AI), and NAYA.md takes them to the heading's script record and its notes
+        import copy, gzip
+        form = json.loads(gzip.decompress((ROOT / "tests" / "fixtures" / "passed_outputs" / "khel" / "kh6-118.json.gz")
+                                          .read_bytes()))["form"]
+        self.assertEqual(khel.naya(form), [])
+        self.assertIn("added nothing of its own", khel.naya_record(form))
+        f = copy.deepcopy(form)
+        wheat = next(k for k in f["lines"] if k.startswith("x_c4_wheat"))
+        f["lines"][wheat]["naya"] = True                       # "Wheat is a C₃ plant of the cool season..."
+        self.assertEqual(khel.problems(f, voice_text=False), [])
+        self.assertEqual([x["id"] for x in khel.naya(f)], [wheat])
+        self.assertIn("cool season", khel.naya_record(f, "11.8"))
+        f["lines"][wheat]["en"] = "The grana is the site of light reactions and the stroma of dark reactions."
+        self.assertTrue(any(p.startswith(f"line {wheat} (naya): term") for p in khel.problems(f, voice_text=False)))
+        book = next(k for k, L in f["lines"].items() if L.get("book"))
+        f["lines"][book]["naya"] = True
+        self.assertIn(f"line {book}: a book line is the book's own sentence, so it cannot be naya (the maker's own)",
+                      khel.problems(f, voice_text=False))
+        skill = (ROOT / ".claude" / "skills" / "bie-khel-maker" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("25. **Your own facts are welcome; mark them**", skill)
+        self.assertIn('"heading.json", "NAYA.md")', (ROOT / "tools" / "vm_claude_khel.py").read_text(encoding="utf-8"))
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

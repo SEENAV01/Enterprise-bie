@@ -18,6 +18,10 @@ What a game is (the demo's lessons, kept as rules here):
 - the counts on screen are the form's own: beads are taken, carried and dropped, never made from nothing.
 
 ``problems(form, book_text)`` names everything wrong exactly; ``build(form, out_html, ...)`` writes the page.
+``naya(form)`` lists the lines the maker marked as its own (a fact, an example or a reason that is not in the heading's
+script or book: Navin, 14 December 2026, "game jaise sochta hai ab waise bnta rahe, game se nikli baatein bhi script mein
+add ho jaayein"); BIE's code registers check each (seconds, no AI) and ``naya_record`` writes them for the heading's
+script record and its living notes, which come last (script, film, game, notes).
 """
 from __future__ import annotations
 
@@ -323,6 +327,36 @@ def _simulate(form: dict, n: int, problems: list):
     return c
 
 
+def naya_faults(text: str) -> list:
+    """What BIE's code registers say about a fact the maker wrote itself: a known book error, a dated fact, a
+    misconception, a confused term, a misprint, a number or unit slip (``naam``, ``taaza``, ``tathya``, ``ank``). Code
+    only: seconds, no AI (Navin, 14 December 2026: no AI time for this)."""
+    from bie.brain import ank, naam, taaza, tathya
+    out = []
+    for f in naam.check(text) + taaza.check(text) + tathya.check(text) + ank.check(text, formulas=False):
+        out.append(f"{f.get('kind', '?')}: {str(f.get('says', ''))[:60]!r}: {str(f.get('why', ''))[:160]}")
+    return out
+
+
+def naya(form: dict) -> list:
+    """The lines the maker marked as its own (``"naya": true``), in the form's order: [{"id", "who", "en"}]."""
+    return [{"id": lid, "who": L.get("who", ""), "en": L.get("en", "")}
+            for lid, L in (form.get("lines") or {}).items() if L.get("naya")]
+
+
+def naya_record(form: dict, heading: str = "") -> str:
+    """The game's own new facts as a page for the heading's script record and its living notes: each line, who says
+    it, and that BIE's code registers found nothing in it (a game with a fault there does not pass its check)."""
+    got = naya(form)
+    head = f"# The game's own facts{(' — ' + heading) if heading else ''}\n\n"
+    if not got:
+        return head + "The game added nothing of its own: every line is the heading's script or book.\n"
+    body = "\n".join(f"- `{x['id']}` ({x['who']}): {x['en']}" for x in got)
+    return (head + "Facts, examples and reasons the game's maker wrote that are not in the heading's script or book. "
+            "BIE's code registers checked each (no AI). They go into the heading's script record, for a later version of "
+            "the heading, and into its living notes, which are made last (script, film, game, notes).\n\n" + body + "\n")
+
+
 def problems(form: dict, book_text: str | None = None, *, voice_text: bool = True) -> list:
     """Everything wrong with a game form, each named exactly so the writer can fix it without guessing. With
     ``voice_text=False`` a line's Hinglish and Devanagari may still be empty (BIE's language step writes them)."""
@@ -360,6 +394,11 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
                 P.append(f"line {lid}: book line is not the book's words: {L['en'][:90]!r}")
         elif len(L.get("en") or "") > 190:
             P.append(f"line {lid}: {len(L['en'])} characters is too long for a bubble (190 at most; a book line goes on a card)")
+        if L.get("naya"):
+            if L.get("book"):
+                P.append(f"line {lid}: a book line is the book's own sentence, so it cannot be naya (the maker's own)")
+            for f in naya_faults(L.get("en") or ""):
+                P.append(f"line {lid} (naya): {f}")
         if not L.get("book") and BOOK_NAME.search(text):
             P.append(f"line {lid}: names the book ({BOOK_NAME.search(text).group(0)!r}); the character says it in its own words, "
                      "never \"the book says\" (Navin, 13 December 2026)")

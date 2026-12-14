@@ -98,6 +98,9 @@ so nothing here is a ready answer for your heading.
 - `book`: the line's `en` is the book's own sentence (code checks it against the chapter; `…` may leave words out,
   in order). A line without `book` shows "Yaad rakho" on its card when it is a card.
 - `ask: true` on question lines. At most 190 characters in `en` and in `hi`.
+- `naya: true` on a line whose fact, example or number is your own: not in lines.md (the script) or book.md (SKILL rule
+  25). BIE's code registers check it, and NAYA.md carries it to the heading's script record and notes. Never on a
+  `book` line.
 
 ### beats (in order; `rounds: [2]` limits a beat to those rounds)
 
