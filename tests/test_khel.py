@@ -369,6 +369,24 @@ class Page(unittest.TestCase):
         self.assertIn("#fx .bubble.air{background:transparent", css)
         self.assertIn("#fx .bubble.gone b.term", css)              # a faded line takes no tap
 
+    def test_what_job_kh5_found_in_the_player_is_fixed(self):
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        mech = (ROOT / "bie" / "brain" / "khel" / "khel_mech.js").read_text(encoding="utf-8")
+        world = (ROOT / "bie" / "brain" / "khel" / "khel_world.js").read_text(encoding="utf-8")
+        # the sling stands where its right target needs a real pull (RuBisCO beside it could not be shot)
+        self.assertIn("const MIND = 170", mech)
+        self.assertRegex(mech, r"await run\.frameFor\(b\.cam, b\.tray \? side : null, b\.tray \? run\.trayW\(\) : 0\);\s+stand\(\);")
+        # the conveyor's belt runs where it hides less of the screen
+        self.assertIn("y = beltY()", mech)
+        # a basket's or scale's own title shows in a round without names unless it names what it needs
+        self.assertIn("boxTitle(b, plain)", core)
+        self.assertIn("run.boxTitle(b, 'Taraazu')", mech)
+        self.assertIn("run.boxTitle(b, 'Tokri')", mech)
+        self.assertIn("this.boxTitle(b, 'Tokri')", core)
+        self.assertNotIn("names ? (b.title", core + mech)
+        # a pill's face sits above its name
+        self.assertIn("ART.small((D.things || {})[k]) ? -2 : -40", world)
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

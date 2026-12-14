@@ -667,6 +667,13 @@ window.Khel = (() => {
       const it = this.v.items().find(i => i.id === item); return it ? {x: it.x, y: it.y} : {x: 60, y: 60};
     }
     tgtPx(id) { const p = this.v.pt(id); return this.v.px(p[0], p[1]); }
+    boxTitle(b, plain) {   // a basket's or a scale's own title, in every round; in a round without names only when it names nothing it needs (job kh5: round 3's scale said "Taraazu", not "Bill for one CO₂")
+      const t = b.title || '';
+      if (!t) return plain;
+      if (this.names) return t;
+      const low = t.toLowerCase();
+      return (b.need || []).some(k => { const n = String(((F.things || {})[k] || {}).label || k).toLowerCase(); return n && low.includes(n); }) ? plain : t;
+    }
     trayW() { return Math.max(70, Math.min(96, frame.clientHeight * .2)); }
     panelW() { return Math.min(frame.clientWidth * .42, Math.max(250, frame.clientWidth * .34), 380); }
     wrongLine(map, item, target) { map = map || {}; return map[`${item}@${target}`] || map[item] || map[`@${target}`] || map['*'] || (LINES.again ? 'again' : null); }
@@ -762,7 +769,7 @@ window.Khel = (() => {
         let box = fx.querySelector('.basket');
         if (!box) { box = document.createElement('div'); box.className = 'basket'; fx.appendChild(box); }
         box.dataset.side = side; box.style.setProperty('--tw', this.trayW() + 'px');
-        box.innerHTML = `<div class="bt">${esc(this.names ? (b.title || 'Tokri') : 'Tokri')}</div><div class="bi">${(b.have || []).map(h => `<span class="chip e">${esc(h)}</span>`).join('')}${[...have].map(k => `<span class="chip">${esc((F.things[k] || {}).label || k)}</span>`).join('')}</div><button class="btn mk" type="button">${esc(b.button || 'Make')}</button>`;
+        box.innerHTML = `<div class="bt">${esc(this.boxTitle(b, 'Tokri'))}</div><div class="bi">${(b.have || []).map(h => `<span class="chip e">${esc(h)}</span>`).join('')}${[...have].map(k => `<span class="chip">${esc((F.things[k] || {}).label || k)}</span>`).join('')}</div><button class="btn mk" type="button">${esc(b.button || 'Make')}</button>`;
         box.querySelector('.mk').onclick = () => this.give({make: true});
         this.tray(list.filter(k => !have.has(k)), side);
       };

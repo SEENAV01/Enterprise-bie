@@ -84,7 +84,25 @@ window.KhelMech = function (K) {
     const side = run.sideFor(b.focus, b.cam), W = () => frame.clientWidth, H = () => frame.clientHeight;
     const MAXP = 150, K = () => Math.max(frame.clientWidth, frame.clientHeight) * 1.05 / MAXP;   // a full pull reaches across the frame
     let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, pouch = null, bands = null, aimLine = null, st = null;
-    const L = () => ({x: side === 'right' ? W() - run.trayW() - 96 : run.trayW() + 96, y: H() - 92});
+    // where the sling stands along the bottom: by the tray, in the middle, or across. A pull under 18 px is no shot, so a
+    // right target close beside the sling could not be hit (job kh5: RuBisCO above the sling, the play-tester stuck);
+    // it stands where every right target needs a real pull (MIND away), else where they are farthest.
+    const MIND = 170, X = {near: () => side === 'right' ? W() - run.trayW() - 96 : run.trayW() + 96,
+      mid: () => side === 'right' ? (W() - run.trayW()) / 2 : run.trayW() + (W() - run.trayW()) / 2,
+      far: () => side === 'right' ? 96 : W() - 96};
+    let at = 'near';
+    const L = () => ({x: X[at](), y: H() - 92});
+    const stand = () => {
+      const ts = [];
+      for (const [, t] of right) { try { if (t) ts.push(run.tgtPx(t)); } catch (e) { /* not a place */ } }
+      let best = 'near', most = -1;
+      for (const k of ['near', 'mid', 'far']) {
+        at = k; const l = L(), d = ts.length ? Math.min(...ts.map(t => Math.hypot(t.x - l.x, t.y - l.y))) : Infinity;
+        if (d >= MIND) { best = k; break; }
+        if (d > most) { most = d; best = k; }
+      }
+      at = best;
+    };
     const drawSling = (p) => {
       const s = fxSvg(), l = L(), q = p || l;
       run.mechRect = [l.x - 70, l.y - 70, l.x + 70, H()];
@@ -101,6 +119,7 @@ window.KhelMech = function (K) {
       show: async () => {
         run.panel(null);
         await run.frameFor(b.cam, b.tray ? side : null, b.tray ? run.trayW() : 0);
+        stand();
         ld = loader(run, b, side, L, load);
         drawSling(null); if (ammo) load(ammo); else run.mech = {kind: 'sling', launch: L(), K: K(), loaded: null};
         st = {down: e => {
@@ -212,7 +231,7 @@ window.KhelMech = function (K) {
       let x = fx.querySelector('.basket');
       if (!x) { x = document.createElement('div'); x.className = 'basket'; fx.appendChild(x); }
       x.dataset.side = side; x.style.setProperty('--tw', run.trayW() + 'px');
-      x.innerHTML = `<div class="bt">${esc(run.names ? (b.title || 'Tokri') : 'Tokri')}</div><div class="bi">${(b.have || []).map(h => `<span class="chip e">${esc(h)}</span>`).join('')}${[...have].map(k => `<span class="chip">${esc((F().things[k] || {}).label || k)}</span>`).join('')}</div><button class="btn mk" type="button">${esc(b.button || 'Make')}</button>`;
+      x.innerHTML = `<div class="bt">${esc(run.boxTitle(b, 'Tokri'))}</div><div class="bi">${(b.have || []).map(h => `<span class="chip e">${esc(h)}</span>`).join('')}${[...have].map(k => `<span class="chip">${esc((F().things[k] || {}).label || k)}</span>`).join('')}</div><button class="btn mk" type="button">${esc(b.button || 'Make')}</button>`;
       x.querySelector('.mk').onclick = () => run.give({make: true});
       return x;
     };
@@ -273,7 +292,7 @@ window.KhelMech = function (K) {
       if (!el) { el = document.createElement('div'); el.className = 'scale'; fx.appendChild(el); }
       el.dataset.side = side;
       const lab = k => esc((F().things[k] || {}).label || k);
-      el.innerHTML = `<div class="bt">${esc(run.names ? (b.title || 'Taraazu') : 'Taraazu')}</div>
+      el.innerHTML = `<div class="bt">${esc(run.boxTitle(b, 'Taraazu'))}</div>
         <svg viewBox="-150 -40 300 150"><g transform="rotate(${tilt})"><rect x="-130" y="-6" width="260" height="10" rx="5" fill="#7a4a21"/>
           <g transform="translate(-110 0) rotate(${-tilt})"><path d="M-40 60 L40 60 L30 75 L-30 75Z" fill="#adb5bd"/><path d="M0 0 L-38 60 M0 0 L38 60" stroke="#868e96" stroke-width="2"/>
             <text y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#15202b">${esc((b.have || ['?'])[0])}</text></g>
@@ -340,9 +359,16 @@ window.KhelMech = function (K) {
   function conveyor(run, b) {
     const right = b.right || [], [demoItem, demoTarget] = right[0] || [], to = demoTarget;
     let riders = [], raf = 0, last = 0, belt = null;
+    const beltY = () => {   // along the bottom, or along the top when the bottom would hide more of what is on the screen: names, faces, beads, things (job kh5: the belt hid the air's CO₂)
+      const H = frame.clientHeight, f = frame.getBoundingClientRect(), low = H - 54, high = 100;
+      const els = [...document.querySelectorAll('#kLabels > g, #kBeads > g, #kItems > g, .cface')]
+        .filter(e => +getComputedStyle(e.closest('#kLabels') || e).opacity > .05);
+      const on = y => els.filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom - f.top > y - 30 && r.top - f.top < y + 30 && r.right > f.left && r.left < f.right; }).length;
+      return on(high) < on(low) ? high : low;
+    };
     const lay = () => {
       riders.forEach(r => r.d.remove()); belt?.remove();
-      const W = frame.clientWidth, H = frame.clientHeight, y = H - 54, list = shuffle(b.tray || [demoItem]);
+      const W = frame.clientWidth, y = beltY(), list = shuffle(b.tray || [demoItem]);
       belt = document.createElement('div'); belt.className = 'belt'; belt.style.top = (y - 26) + 'px'; fx.appendChild(belt);
       const gap = W / Math.max(3, list.length);
       riders = list.map((k, i) => {
