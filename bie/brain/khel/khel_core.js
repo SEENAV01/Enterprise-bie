@@ -230,7 +230,24 @@ window.Khel = (() => {
       const r = this.res[this.s.round] || {}; set('#hOwn', '★ ' + Object.values(r).filter(x => x.how === 'self').length);
       hud.querySelector('#hCC').classList.toggle('on', this.cc);
     }
-    quit() { this.stopAll(); this.inCh = false; this.title(); }
+    quit() { this.stopAll(); this.twist(null); this.inCh = false; this.title(); }
+    /* a round's twist, chosen by BIE's code (khel_jod): "raat", the picture in the dark with a torch that follows the
+       finger and the speaker; "ghadi", a clock on every question (answers in time are counted). Names gone and the
+       mirrored world are the rounds' own (names: false, mirror: true). */
+    twist(kind) {
+      document.getElementById('world').querySelector('.night')?.remove();
+      this.clock = kind === 'ghadi'; this.torch = null;
+      hud.querySelector('#hClock')?.remove();
+      if (kind === 'raat') {
+        const n = document.createElement('div'); n.className = 'night'; document.getElementById('world').appendChild(n);
+        const at = (x, y) => { n.style.setProperty('--tx', x + 'px'); n.style.setProperty('--ty', y + 'px'); };
+        at(frame.clientWidth / 2, frame.clientHeight / 2);
+        this.torch = at;
+        if (!this.torchBound) { this.torchBound = true; frame.addEventListener('pointermove', e => { if (this.torch) { const r = frame.getBoundingClientRect(); this.torch(e.clientX - r.left, e.clientY - r.top); } }); }
+        AU.sfx('back');
+      }
+      if (kind === 'ghadi') { const c = document.createElement('span'); c.id = 'hClock'; c.className = 'clock'; c.innerHTML = '<i></i>⏱'; hud.querySelector('#hOwn')?.before(c); }
+    }
     stopAll() { this.gen = (this.gen || 0) + 1; AU.stop(); if (this.want) { this.want.cancel(); this.want = null; } AU.music(false); }
     live(g) { if (g !== this.gen) throw new Error('stale'); }
     whoOf(id) { return (LINES[id] || {}).who; }
@@ -243,6 +260,7 @@ window.Khel = (() => {
       if (this.isPair(who)) { if (o.mood) this.v.mood(o.mood); }
       else this.v.talk(who, true);
       if (!o.noBubble) this.bubble(id, o);
+      if (this.torch) { const a = this.v.anchorOf(who); if (a) this.torch(a.x, a.y + 30); }
       if (this.names && !o.noLight && !L.ask) this.lightTerms(L.en, L.d || 2);
       const quiet = this.waves(who);
       await AU.say(id);
@@ -421,14 +439,32 @@ window.Khel = (() => {
     panelText() {
       const p = fx.querySelector('.panel'), spec = this.panelSpec; if (!p || !spec) return;
       const L = LINES[spec.q], w = WHO[L.who] || {n: ''};
-      const opts = spec.order.map(o => `<button class="opt${spec.sel && spec.sel.has(o.id) ? ' sel' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}">${spec.multi ? '<i></i>' : ''}<span>${mark(o.t)}</span></button>`).join('');
-      p.innerHTML = `<div class="ph">${spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : ''}${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}</div>
+      const shown = spec.shown ? spec.order.filter(o => spec.shown.includes(o.id)) : spec.order;
+      let opts;
+      if (spec.style === 'debate') {          // two characters argue; tap the one who is right
+        opts = shown.map((o, i) => { const c = WHO[spec.voices[i]] || {n: '?', c: '#1f7a72'};
+          return `<button class="opt deb${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}" style="--ac:${esc(c.c)}"><i class="av">${esc((c.n || '?').slice(0, 1))}</i><span><b class="sp">${esc(c.n)}:</b> “${mark(o.t)}”</span></button>`; }).join('');
+      } else if (spec.style === 'sachjhooth') {   // each statement marked true or false
+        opts = shown.map(o => { const m = spec.marks[o.id];
+          return `<div class="sj${m ? ' done' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-sj="${esc(o.id)}"><span>${mark(o.t)}</span><button type="button" class="sjb s${m === 's' ? ' on' : ''}" data-v="s"${m ? ' disabled' : ''}>Sach</button><button type="button" class="sjb j${m === 'j' ? ' on' : ''}" data-v="j"${m ? ' disabled' : ''}>Jhooth</button></div>`; }).join('');
+      } else opts = shown.map(o => `<button class="opt${spec.sel && spec.sel.has(o.id) ? ' sel' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}">${spec.multi ? '<i></i>' : ''}<span>${mark(o.t)}</span></button>`).join('');
+      const tag = spec.style === 'debate' ? '<span class="why db">Behas: kaun sahi?</span>' : spec.style === 'sachjhooth' ? '<span class="why sjt">Sach ya jhooth?</span>' : spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : '';
+      p.innerHTML = `<div class="ph">${tag}${spec.why && spec.style ? '<span class="why">Kyon?</span>' : ''}${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}</div>
         <p class="q">${mark(L.en)}</p>${this.cc ? `<p class="hi">${esc(L.hi)}</p>` : ''}<div class="opts">${opts}</div>
         <div class="pf">${spec.multi ? '<button class="btn chk" type="button">Check</button>' : ''}<button class="hint" type="button" hidden>💡 Hint</button></div>`;
       p.querySelectorAll('[data-o]').forEach(b => b.onclick = () => this.pick(b.dataset.o));
+      p.querySelectorAll('[data-sj] .sjb').forEach(b => b.onclick = () => this.sjMark(b.closest('[data-sj]').dataset.sj, b.dataset.v));
       const chk = p.querySelector('.chk'); if (chk) chk.onclick = () => this.give({check: true});
       p.querySelector('.hint').onclick = () => this.give({hint: true});
       this.hintBtn(spec.hintOn ? (spec.level ? '👀 Dikhao' : '💡 Hint') : null);
+    }
+    sjMark(id, v) {   // sach/jhooth: a right mark stays, a wrong one is a wrong answer
+      const spec = this.panelSpec; if (!spec || !this.want) return;
+      AU.init(); AU.sfx('tap');
+      const o = spec.order.find(x => x.id === id), truth = o && o.ok ? 's' : 'j';
+      if (v !== truth) { this.give({opt: o && o.ok ? '__said_false' : id}); return; }
+      spec.marks[id] = v; AU.sfx('pop'); this.panelText();
+      if (spec.shown.every(x => spec.marks[x])) this.give({opt: spec.order.find(x => x.ok).id});
     }
     pick(id) {
       const spec = this.panelSpec; if (!spec || !this.want) return;
@@ -550,6 +586,14 @@ window.Khel = (() => {
       const qd = this.say(spec.q, {keep: true, noBubble: !!spec.panel});
       this.helpOn = false;
       const helpT = setTimeout(() => { if (g === this.gen) { this.helpOn = true; spec.hintOn = true; this.hintBtn(spec.level ? '👀 Dikhao' : '💡 Hint'); } }, this.names ? 9000 : 15000);
+      const t0 = performance.now(), LIMIT = 25000, ring = hud.querySelector('#hClock i');
+      let tick = 0;
+      const clockT = this.clock ? setInterval(() => {
+        const k = Math.min(1, (performance.now() - t0) / LIMIT);
+        if (ring) ring.style.setProperty('--k', k.toFixed(3));
+        if (k > .8 && tick++ % 4 === 0) AU.sfx('tap');
+        if (k >= 1) { clearInterval(clockT); hud.querySelector('#hClock')?.classList.add('late'); }
+      }, 250) : 0;
       try {
         for (;;) {
           const ans = await this.answer(spec.mode, spec.wantExtra || {});
@@ -576,7 +620,11 @@ window.Khel = (() => {
           this.live(g);
           this.reprompt(spec);
         }
-      } finally { clearTimeout(helpT); this.helpOn = false; this.hintBtn(null); await qd.catch(() => { }); }
+      } finally {
+        clearTimeout(helpT); clearInterval(clockT); this.helpOn = false; this.hintBtn(null);
+        if (this.clock) { const r = (this.res[this.s.round] || {})[spec.key]; if (r) r.inTime = performance.now() - t0 < LIMIT; hud.querySelector('#hClock')?.classList.remove('late'); if (ring) ring.style.setProperty('--k', 0); }
+        await qd.catch(() => { });
+      }
     }
     cheer(spec) {
       const who = this.whoOf(spec.q);
@@ -641,10 +689,17 @@ window.Khel = (() => {
         vary: () => { if (trayList) { trayList = shuffle(trayList); this.tray(trayList, side); } }
       }));
     }
-    chooseAsk(b) {
+    chooseAsk(b, style = null) {
       const side = b.side || this.sideFor(b.focus, b.cam), multi = b.ask === 'multi', predict = b.ask === 'predict';
       const opts = b.options.map((o, i) => Object.assign({id: o.id || String(i)}, o));
-      const spec = Object.assign({mode: 'choose', panel: true}, b, {multi, predict, side, order: shuffle(opts), sel: new Set()});
+      const spec = Object.assign({mode: 'choose', panel: true}, b, {multi, predict, side, order: shuffle(opts), sel: new Set(), style});
+      const wrongs = opts.filter(o => !o.ok), right = opts.find(o => o.ok);
+      if (style === 'debate') {            // the right option and one wrong one, each said by a character (not the asker)
+        const asker = (LINES[b.q] || {}).who, others = Object.keys(WHO).filter(k => k !== asker && !this.isPair(k));
+        spec.wi = 0; spec.voices = [others[0] || asker, others[1] || others[0] || asker];
+        spec.shown = [right.id, wrongs[0].id]; spec.order = shuffle(opts);
+      }
+      if (style === 'sachjhooth') { spec.marks = {}; spec.shown = [right.id, ...wrongs.slice(0, 2).map(o => o.id)]; }
       spec.show = async () => { this.tray(null); this.bubble(null); await this.frameFor(b.cam, side, this.panelW()); this.panel(spec); };
       spec.check = async ans => {
         if (predict) { if (ans.opt == null) return {soft: true}; this.markOpt(ans.opt, 'on'); await wait(400); this.panel(null); return {ok: true}; }
@@ -663,7 +718,12 @@ window.Khel = (() => {
         return {ok: false, line: (op && op.x) || (LINES.again ? 'again' : null)};
       };
       spec.demoRun = async () => { spec.reveal = new Set(opts.filter(x => x.ok).map(x => x.id)); this.panelText(); await wait(2200); };
-      spec.vary = () => { spec.order = shuffle(opts); spec.sel = new Set(); spec.reveal = null; this.panelText(); };
+      spec.vary = () => {
+        spec.order = shuffle(opts); spec.sel = new Set(); spec.reveal = null;
+        if (style === 'debate' && wrongs.length > 1) { spec.wi = (spec.wi + 1) % wrongs.length; spec.shown = [right.id, wrongs[spec.wi].id]; }
+        if (style === 'sachjhooth') spec.marks = {};
+        this.panelText();
+      };
       return this.ask(spec).then(a => { this.panel(null); return a; });
     }
     markOpt(id, kind) { const b = fx.querySelector(`.panel [data-o="${CSS.escape(id)}"]`); if (b) b.classList.add(kind); }
@@ -735,6 +795,7 @@ window.Khel = (() => {
         await this.v.act('reset', {counts: F.counts || {}, mirror: !!this.R.mirror});
         this.drawHud();
         this.v.labels(this.names);
+        this.twist(this.R.twist);
         AU.music(true);
         await wait(300);
         for (const id of this.R.intro || []) await this.say(id, {mood: 'sleep'});
@@ -752,7 +813,9 @@ window.Khel = (() => {
         else if (b.book) await this.book(b.book);
         else if (b.eq) { this.bookCard(b.eq); await this.say(b.eq, {keep: true, noBubble: true}); await wait(FAST ? 100 : 1600); this.bookCard(null); }
         else if (b.ask) {
-          const k = b.ask, style = (b.as_by_round || {})[String(n)] || b.as, mech = style && MECH && MECH[style];
+          const k = b.ask, style = (b.as_by_round || {})[String(n)] || b.as;
+          if (style === 'debate' || style === 'sachjhooth') { await this.chooseAsk(b, style); continue; }
+          const mech = style && MECH && MECH[style];
           const a = mech ? await mech(this, b) : k === 'drag' ? await this.dragAsk(b) : k === 'arrow' || k === 'gate' ? await this.padAsk(b) : k === 'basket' ? await this.basketAsk(b) : await this.chooseAsk(b);
           if (k === 'predict') { this.picks[b.key] = a.opt; const op = b.options.find((o, i) => (o.id || String(i)) === a.opt); this.res[n][b.key].how = op && op.ok ? 'self' : 'missed'; }
         }
@@ -776,7 +839,7 @@ window.Khel = (() => {
       this.drawHud(); this.live(this.gen);
     }
     roundEnd(n) {
-      AU.sfx('win'); this.hideAll();
+      AU.sfx('win'); this.hideAll(); this.twist(null);
       const r = this.res[n] || {}, rows = Object.entries(r);
       const pts = rows.reduce((a, [, x]) => a + (x.how === 'self' ? 2 : x.how === 'hint' ? 1 : 0) * (x.why ? 2 : 1), 0);
       const max = rows.reduce((a, [, x]) => a + 2 * (x.why ? 2 : 1), 0);
@@ -790,6 +853,7 @@ window.Khel = (() => {
       screen.innerHTML = `<div class="card end"><div class="kicker">${esc(this.R.title || 'Round ' + n)} poora${goals ? ' · game target: ' + esc(goals) : ''}</div>
         <div class="eh"><h2>${own === rows.length ? 'Sab khud se!' : `${own} / ${rows.length} khud se`}</h2>
         <div class="score"><span>${pts}</span> / ${max} ank <small>khud = 2, hint = 1, dekh kar = 0; "kyon" wale double</small></div></div>
+        ${this.R.twist === 'ghadi' ? `<div class="miss">⏱ Samay par: ${rows.filter(([, x]) => x.inTime).length} / ${rows.length}</div>` : ''}
         <div class="steps">${rows.map(([, x]) => `<div>${icon(x.how)}<span>${esc(x.label)}${x.why ? ' <em>kyon</em>' : ''}</span></div>`).join('')}</div>
         <div class="row"><button class="btn" id="nx">${next ? esc((F.rounds[i + 1] || {}).title || 'Round ' + next) : 'Aakhri challenge'}</button><button class="btn alt" id="ag">Phir se</button><button class="btn alt" id="mn">Menu</button></div></div>`;
       screen.querySelector('#nx').onclick = () => next ? this.round(next) : this.challenge();
@@ -806,6 +870,9 @@ window.Khel = (() => {
       const last = store.get('miss', []).filter(k => Q[k]);
       const order = [...last, ...Object.keys(Q).filter(k => !last.includes(k))];
       const got = {}, missNow = [];
+      const style = F.challenge_style || 'plain', n = Object.keys(Q).length;
+      this.boss = style === 'boss' ? {hp: n, max: n, hearts: 3} : null;
+      this.tez = style === 'tez' ? {start: performance.now(), ms: n * 9000, fast: 0} : null;
       try {
         AU.music(true);
         if (LINES.c_intro) await this.say('c_intro');
@@ -814,16 +881,22 @@ window.Khel = (() => {
           this.live(g);
           const q = Q[k];
           if (q.line && LINES[q.line]) await this.say(q.line, {keep: true}).catch(() => { });
+          const q0 = performance.now();
           const ok = q.t === 'order' ? await this.chOrder(q) : await this.chPick(q);
           this.live(g);
           got[k] = ok; if (!ok) missNow.push(k);
+          if (this.tez && ok && performance.now() - q0 < 9000) this.tez.fast++;
+          if (this.boss) { if (ok) this.boss.hp--; else this.boss.hearts = Math.max(0, this.boss.hearts - 1); }
           screen.innerHTML = '';
           if (q.after && LINES[q.after]) await this.book(q.after);
         }
         store.set('miss', missNow);
         const pts = Object.entries(got).reduce((a, [k, ok]) => a + (ok ? 2 * (Q[k].why ? 2 : 1) : 0), 0), max = Object.keys(Q).reduce((a, k) => a + 2 * (Q[k].why ? 2 : 1), 0);
         if (LINES.c_done) await this.say('c_done').catch(() => { });
-        screen.innerHTML = `<div class="card end"><div class="kicker">Aakhri challenge · bina madad</div><h2>${pts} / ${max} ank</h2>
+        const won = this.boss ? (this.boss.hp <= 0 ? '<div class="miss good">💥 Bhool-bhoot haar gaya!</div>' : `<div class="miss">Bhool-bhoot ke ${this.boss.hp} hisse bache: agli baar!</div>`) : '';
+        const fast = this.tez ? `<div class="miss">⚡ Tez jawab: ${this.tez.fast} / ${n}</div>` : '';
+        this.boss = null; this.tez = null;
+        screen.innerHTML = `<div class="card end"><div class="kicker">Aakhri challenge · bina madad</div><h2>${pts} / ${max} ank</h2>${won}${fast}
           <div class="steps">${Object.entries(got).map(([k, ok]) => `<div>${ok ? '<b class="k s">★ sahi</b>' : '<b class="k d">✗ galat</b>'}<span>${esc(Q[k].label)}${Q[k].why ? ' <em>kyon</em>' : ''}</span></div>`).join('')}</div>
           ${missNow.length ? `<div class="miss"><b>Agli baar yeh pehle poochhe jaayenge:</b> ${missNow.map(k => esc(Q[k].label)).join(' · ')}</div>` : '<div class="miss good">Sab sahi! Agli baar poora challenge naye kram mein.</div>'}
           <div class="row"><button class="btn" id="ag">Phir challenge</button><button class="btn alt" id="mn">Menu</button></div></div>`;
@@ -831,21 +904,38 @@ window.Khel = (() => {
         screen.querySelector('#mn').onclick = () => { this.inCh = false; this.title(); };
       } catch (e) { if (e.message !== 'stale') { console.error(e); throw e; } }
     }
-    chCard(html) { this.bubble(null); screen.innerHTML = `<div class="card chq">${html}</div>`; return screen.querySelector('.card'); }
+    chCard(html) {
+      this.bubble(null);
+      const B = this.boss, T = this.tez;
+      const head = B ? `<div class="boss"><span class="bf">👾</span><span class="bn">Bhool-bhoot</span><span class="hp"><i style="width:${(100 * B.hp / B.max).toFixed(0)}%"></i></span><span class="hearts">${'❤'.repeat(B.hearts)}${'♡'.repeat(3 - B.hearts)}</span></div>`
+        : T ? `<div class="tez"><span>⚡ Tez round</span><span class="tb"><i></i></span></div>` : '';
+      screen.innerHTML = `<div class="card chq${B ? ' bossy' : ''}">${head}${html}</div>`;
+      if (T) { const bar = screen.querySelector('.tez .tb i'); const step = () => { if (!this.tez || !bar.isConnected) return; bar.style.width = (100 * Math.max(0, 1 - (performance.now() - T.start) / T.ms)).toFixed(1) + '%'; requestAnimationFrame(step); }; step(); }
+      return screen.querySelector('.card');
+    }
+    chHit(ok) {   // the boss takes a hit, or laughs
+      const c = screen.querySelector('.card.chq'); if (!c || !this.boss) return;
+      const bf = c.querySelector('.boss .bf'); if (!bf) return;
+      bf.classList.remove('hit', 'laugh'); void bf.offsetWidth; bf.classList.add(ok ? 'hit' : 'laugh');
+      const hp = c.querySelector('.boss .hp i'); if (hp && ok) hp.style.width = (100 * Math.max(0, this.boss.hp - 1) / this.boss.max).toFixed(0) + '%';
+      AU.sfx(ok ? 'zap' : 'bad');
+    }
     chOrder(q) {
       return new Promise((res, rej) => {
-        const g = this.gen, seq = [], items = shuffle(q.items); let wrong = false;
+        const g = this.gen, seq = [], items = shuffle(q.items), domino = q.as === 'domino'; let wrong = false;
+        // domino (khel_jod): the tiles stand in a row; a complete row falls tile by tile, a wrong tile stops the fall
+        const topple = upto => screen.querySelectorAll('.seq .slot').forEach((el, i) => { if (i < upto) setTimeout(() => { el.classList.add('fall'); AU.sfx('tap'); if (i === upto - 1 && upto === q.items.length) AU.sfx('good'); }, 250 + i * 260); });
         const draw = () => {
-          const c = this.chCard(`<div class="kicker">Challenge · kram</div><p class="q">${esc(q.p || 'Put these in order.')}</p>
-            <div class="seq">${q.items.map((_, i) => `<span class="slot${seq[i] ? ' on' : ''}${seq[i] && seq[i] !== q.items[i] ? ' bad' : ''}">${seq[i] ? esc(seq[i]) : i + 1}</span>`).join('<i>→</i>')}</div>
+          const c = this.chCard(`<div class="kicker">Challenge · ${domino ? 'domino' : 'kram'}</div><p class="q">${esc(q.p || 'Put these in order.')}</p>
+            <div class="seq${domino ? ' domino' : ''}">${q.items.map((_, i) => `<span class="slot${seq[i] ? ' on' : ''}${seq[i] && seq[i] !== q.items[i] ? ' bad' : ''}">${seq[i] ? esc(seq[i]) : i + 1}</span>`).join('<i>→</i>')}</div>
             <div class="opts grid">${items.map(t => `<button class="opt" data-t="${esc(t)}" ${seq.includes(t) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`);
           c.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
             if (g !== this.gen) return rej(new Error('stale'));
             const t = b.dataset.t, i = seq.length;
             AU.init(); AU.sfx('tap');
-            if (t !== q.items[i]) { wrong = true; AU.sfx('bad'); seq.push(...q.items.slice(i)); draw(); setTimeout(() => res(false), 2200); return; }
+            if (t !== q.items[i]) { wrong = true; AU.sfx('bad'); seq.push(...q.items.slice(i)); draw(); if (domino) topple(i); this.chHit(false); setTimeout(() => res(false), 2200); return; }
             seq.push(t); draw();
-            if (seq.length === q.items.length) { AU.sfx('good'); setTimeout(() => res(!wrong), 900); }
+            if (seq.length === q.items.length) { if (domino) topple(seq.length); else AU.sfx('good'); this.chHit(true); setTimeout(() => res(!wrong), domino ? 600 + seq.length * 260 : 900); }
           });
         };
         draw();
@@ -863,7 +953,7 @@ window.Khel = (() => {
           c.querySelectorAll('[data-i]').forEach(x => { x.disabled = true; if (opts[+x.dataset.i].ok) x.classList.add('ok'); });
           if (!o.ok) b.classList.add('bad');
           if (q.t === 'blank') { const bl = c.querySelector('.blank'); if (bl) { bl.textContent = q.o[q.a]; bl.classList.add('ok'); } }
-          AU.sfx(o.ok ? 'good' : 'bad');
+          AU.sfx(o.ok ? 'good' : 'bad'); this.chHit(o.ok);
           setTimeout(() => res(o.ok), o.ok ? 1100 : 2200);
         });
       });

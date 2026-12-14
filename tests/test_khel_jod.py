@@ -34,7 +34,7 @@ class Choose(unittest.TestCase):
     def test_every_mechanism_comes_before_one_repeats(self):
         f = demo()
         got = khel_jod.apply(copy.deepcopy(f))["jod"]["count"]
-        for style in ("sling", "launcher", "catch", "switch"):
+        for style in ("sling", "launcher", "conveyor", "catch", "switch"):
             self.assertGreaterEqual(got.get(style, 0), 1, got)
 
     def test_light_and_the_electrons_are_never_shot(self):
@@ -67,10 +67,48 @@ class Choose(unittest.TestCase):
         firsts = set()
         for gid in ("11.6", "11.7.2", "12.3", "8.4", "5.2", "19.1"):
             f = demo()
-            f["id"] = gid
+            f["section"] = gid
             ways = khel_jod.choose(f)
             firsts.add(tuple(ways[k].get("1") for k in sorted(ways)))
         self.assertGreater(len(firsts), 1)
+
+    def test_why_questions_are_also_argued_or_judged_true_or_false(self):
+        # Navin, 14 December 2026: the table of six kinds of work, done in full
+        f = khel_jod.apply(demo())
+        ways = {w for b in f["beats"] if b.get("why") for w in (b.get("as_by_round") or {}).values()}
+        self.assertTrue(ways & {"debate", "sachjhooth"}, ways)
+
+    def test_a_question_whose_options_are_things_can_be_a_delivery(self):
+        f = demo()
+        b = next(b for b in f["beats"] if b.get("ask") == "choose")
+        b["focus"] = "ps2"
+        b["options"] = [{"id": "a", "t": "H₂O", "ok": True}, {"id": "b", "t": "CO₂", "x": "x_where"},
+                        {"id": "c", "t": "O₂", "x": "x_where"}]
+        f["things"]["water"]["label"] = "H₂O"
+        d = khel_jod.as_delivery(b, f)
+        self.assertIsNotNone(d)
+        self.assertEqual(d["right"], [["water", "ps2"]])
+        self.assertIn("sling", khel_jod.pool(b, f))
+
+    def test_every_round_has_three_mechanisms(self):
+        f = khel_jod.apply(demo())
+        for r in f["rounds"]:
+            n = str(r["n"])
+            got = [b["key"] for b in f["beats"] if (b.get("as_by_round") or {}).get(n) not in (None, *khel_jod.PLAIN)]
+            self.assertGreaterEqual(len(got), 3, (n, got))
+
+    def test_twists_and_the_challenge_change_from_heading_to_heading(self):
+        seen = set()
+        for sec in ("11.5", "11.6", "11.7", "11.8"):
+            f = demo()
+            f["section"] = sec
+            f = khel_jod.apply(f)
+            self.assertEqual(set(f["jod"]["twists"]), {"2", "3"})
+            seen.add((tuple(sorted(f["jod"]["twists"].items())), f["challenge_style"], f["jod"]["domino"]))
+            self.assertEqual(khel.problems(f), [])
+        self.assertGreaterEqual(len(seen), 3)
+        a, b = khel_jod.apply(dict(demo(), section="11.6")), khel_jod.apply(dict(demo(), section="11.7"))
+        self.assertNotEqual((a["jod"]["twists"], a["challenge_style"]), (b["jod"]["twists"], b["challenge_style"]))
 
     def test_the_chosen_game_passes_the_checks(self):
         f = khel_jod.apply(demo())

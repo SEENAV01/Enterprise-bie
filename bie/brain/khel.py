@@ -34,7 +34,10 @@ KIT = HERE / "molecule_kit.json"
 ASKS = ("drag", "choose", "multi", "predict", "arrow", "gate", "basket")
 # how a question is played (its "as"; Navin, 13 December 2026: gulel, bandook, and more): the same question, the same
 # answers, another mechanism in the player (bie/brain/khel/khel_mech.js)
-STYLES = {"drag": ("sling", "launcher"), "basket": ("catch", "balance"), "gate": ("switch",)}
+STYLES = {"drag": ("sling", "launcher", "conveyor"), "basket": ("catch", "balance"), "gate": ("switch",),
+          "choose": ("debate", "sachjhooth", "sling", "launcher", "conveyor")}
+TWISTS = ("raat", "ghadi")                 # a round's twist besides the rounds' own (names gone, the mirrored world)
+CHALLENGE_STYLES = ("plain", "boss", "tez")
 BOOK_STYLES = ("card", "speech")
 # no line, label or title names the book (Navin, 13 December 2026: "Never mention book name when explaining something")
 BOOK_NAME = re.compile(r"\bbook\b|\bncert\b|\btextbook|\bkitaab|\bkitab\b|किताब|पुस्तक", re.I)
@@ -374,6 +377,14 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
         P.append("rounds: the first round must show the names (names: true)")
     if not any(r.get("mirror") for r in form["rounds"]):
         P.append("rounds: one round should change the world (mirror: true) so answers are not remembered by place")
+    for r in form["rounds"]:
+        if r.get("twist") not in (None, *TWISTS):
+            P.append(f"round {r.get('n')}: twist {r.get('twist')!r} is not one of {', '.join(TWISTS)}")
+    if form.get("challenge_style") not in (None, *CHALLENGE_STYLES):
+        P.append(f"challenge_style {form.get('challenge_style')!r}: one of {', '.join(CHALLENGE_STYLES)}")
+    for q in form.get("challenge") or []:
+        if q.get("as") not in (None, "domino") or (q.get("as") == "domino" and q.get("t") != "order"):
+            P.append(f"challenge {q.get('key')}: as {q.get('as')!r} (only an order can be a domino)")
     # beats
     asks_by_round = {n: [] for n in ns}
     for i, b in enumerate(form["beats"]):
@@ -421,10 +432,17 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
             if st not in STYLES.get(kind, ()):
                 P.append(f"{where} ({b.get('key')}): a {kind} cannot be played as {st!r} (it can be: "
                          f"{', '.join(STYLES.get(kind, ())) or 'only itself'})")
-        if styles & {"sling", "launcher"}:
+        if styles & {"sling", "launcher", "conveyor"}:
+            if kind == "choose" and not (b.get("right") and b.get("tray")):
+                P.append(f"{where} ({b.get('key')}): a choose question played as a delivery needs right and tray (BIE's "
+                         "code writes them when every option is a thing)")
             for it, _ in b.get("right") or []:
                 if it != "sun" and it not in things:
-                    P.append(f"{where} ({b.get('key')}): a sling or launcher shoots things; {it!r} is not in things")
+                    P.append(f"{where} ({b.get('key')}): a sling, launcher or conveyor sends things; {it!r} is not in things")
+        if "conveyor" in styles and len({t for _, t in b.get("right") or []}) != 1:
+            P.append(f"{where} ({b.get('key')}): a conveyor sends to one place; right names {len({t for _, t in b.get('right') or []})}")
+        if styles & {"debate", "sachjhooth"} and len([o for o in b.get("options") or [] if not o.get("ok")]) < 1:
+            P.append(f"{where} ({b.get('key')}): a debate or true-false needs a wrong option")
         if "switch" in styles and b.get("from") is None:
             P.append(f"{where} ({b.get('key')}): a switch needs from (where its track starts: a place, region or [x, y])")
         if "switch" in styles and b.get("token") and b["token"] not in things:

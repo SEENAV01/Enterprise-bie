@@ -124,7 +124,9 @@ asked about 16 of 11.6's 20 exam points to kh1's 9), but some questions asked no
     13 December 2026: "Never mention book name when explaining something"); it says the thing in its own words, which
     come out of its mouth word by word on the screen, the key words in their own colours. BIE's check refuses it.
 22. **The mechanisms are BIE's choice.** Write each question's shape and answers; BIE's code plays a drag of a thing as
-    a sling or a launcher, a basket as a catch (a balance when `need_n` gives counts), a gate with a `from` as a railway
-    switch, a different one in each round (Navin: "even with limited effects and mechanism we can design games in
+    a sling, a launcher or a conveyor (a choose question whose options are things' labels, with a place as its
+    `focus`, too), a why question as a debate or true-or-false, a basket as a catch (a balance when `need_n` gives
+    counts), a gate with a `from` as a railway switch, the later rounds in the dark or against a clock, the challenge
+    as a boss fight or a fast round, a different one in each round (Navin: "even with limited effects and mechanism we can design games in
     different possible combinations"). Your time goes on what to ask; write `en` only, BIE's language step writes the
     Hinglish and the voice.

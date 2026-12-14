@@ -4,7 +4,10 @@
    A question keeps its shape and its answers (a drag's right/wrong, a basket's need/decoys/missing, a gate's pads); the
    form's `as` says how it is played:
      drag   -> "sling" (load, pull back, let go: the thing flies where the pull aims), "launcher" (load the chamber, aim,
-               fire), or the plain drag;
+               fire), "conveyor" (the things ride a belt: tap the right one and it is sent to the place), or the plain drag;
+     choose -> the same delivery ways when every option is a thing (BIE's code gives it right, tray and wrong), or
+               "debate" (two characters each say an option: tap the one who is right) and "sachjhooth" (mark each
+               statement true or false), played in the panel (khel_core.js);
      basket -> "catch" (the things float past: catch the right ones), "balance" (put the right number of each on the
                scale's pan until it balances), or the plain basket;
      gate   -> "switch" (a railway point: set it, and the thing runs down that track), or the plain gate.
@@ -333,5 +336,47 @@ window.KhelMech = function (K) {
     })).finally(() => { unrail?.(); unrail = null; run.spots(null); run.mech = null; });
   }
 
-  return {sling, launcher, catch: catcher, balance, switch: railSwitch};
+  /* ---- conveyor: the things ride a belt; tap the right one and it is sent to the place ---- */
+  function conveyor(run, b) {
+    const right = b.right || [], [demoItem, demoTarget] = right[0] || [], to = demoTarget;
+    let riders = [], raf = 0, last = 0, belt = null;
+    const lay = () => {
+      riders.forEach(r => r.d.remove()); belt?.remove();
+      const W = frame.clientWidth, H = frame.clientHeight, y = H - 54, list = shuffle(b.tray || [demoItem]);
+      belt = document.createElement('div'); belt.className = 'belt'; belt.style.top = (y - 26) + 'px'; fx.appendChild(belt);
+      const gap = W / Math.max(3, list.length);
+      riders = list.map((k, i) => {
+        const d = thingDiv(run, k, 'float rider'); d.dataset.item = k;
+        const r = {k, d, x: gap * (i + .5), y};
+        d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (run.want) send(r); });
+        return r;
+      });
+      const step = now => {
+        const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+        belt.style.backgroundPositionX = (fast ? 0 : (now / 25) % 40) + 'px';
+        for (const r of riders) { if (!fast && !r.busy) { r.x += 34 * dt; if (r.x > W + 30) r.x = -30; } if (!r.busy) place(r.d, r.x, r.y, .62); }
+        raf = requestAnimationFrame(step);
+      };
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
+    };
+    const send = async r => {
+      r.busy = true; const z = run.tgtPx(to); AU.sfx('whoosh');
+      await flyArc(r.d, {x: r.x, y: r.y}, z, 90, 520);
+      hit(z.x, z.y, right.some(([i, t]) => (i === '*' || i === r.k) && t === to));
+      r.d.style.opacity = 0; run.give({item: r.k, target: to});
+    };
+    const spec = Object.assign({mode: 'mech', wantExtra: {items: []}}, b, {demoItem, demoTarget,
+      show: async () => { run.panel(null); run.tray(null); await run.frameFor(b.cam, null, 0); lay(); run.v.glow([], [to]); run.mech = {kind: 'conveyor'}; },
+      check: async ans => {
+        if (right.some(([i, t]) => (i === '*' || i === ans.item) && t === ans.target)) { cleanup(); run.bubble(null); return {ok: true}; }
+        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); lay(); }};
+      },
+      demoRun: async () => { const r = riders.find(x => x.k === demoItem); if (r) { r.d.classList.add('glowing'); await wait(fast ? 50 : 1200); r.d.classList.remove('glowing'); } },
+      vary: () => lay()
+    });
+    const cleanup = () => { cancelAnimationFrame(raf); riders.forEach(r => r.d.remove()); riders = []; belt?.remove(); belt = null; run.v.glow([], []); run.mech = null; };
+    return run.ask(spec).finally(cleanup);
+  }
+
+  return {sling, launcher, catch: catcher, balance, switch: railSwitch, conveyor};
 };
