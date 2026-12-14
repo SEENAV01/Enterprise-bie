@@ -28,6 +28,7 @@ window.Khel = (() => {
     set(k, v) { try { localStorage.setItem(NS + ':' + k, JSON.stringify(v)); } catch (e) { } }
   };
   const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const PERSON = window.KhelPerson || '';   // the cartoon friend (khel_mech.js draws him)
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   let LINES = {}, F = null;
 
@@ -251,14 +252,14 @@ window.Khel = (() => {
         set('#mA', a); set('#mB', b);
         const f = hud.querySelector('#mFill'); if (f) f.style.width = (Math.max(0, Math.min(8, a - b + 4)) / 8 * 100) + '%';
       }
-      const lv = !this.inCh && this.s.round && this.buddyEl && this.levels && this.levels.length ? ` · 🚩 ${Math.min(this.level + 1, this.levels.length)}/${this.levels.length}` : '';
+      const lv = !this.inCh && this.s.round && this.levels && this.levels.length ? ` · 🚩 ${Math.min(this.level + 1, this.levels.length)}/${this.levels.length}` : '';
       set('#hRound', this.inCh ? 'Challenge' : this.s.round ? (this.R.title || `Round ${this.s.round}`) + lv : '');
       hud.querySelector('#hRound').hidden = !this.s.round && !this.inCh;
       (F.goals || []).forEach((g, i) => hud.querySelector('#g' + i)?.classList.toggle('done', !!this.s.made[g.key || g.label]));
       const r = this.res[this.s.round] || {}; set('#hOwn', '★ ' + Object.values(r).filter(x => x.how === 'self').length);
       hud.querySelector('#hCC').classList.toggle('on', this.cc);
     }
-    quit() { this.stopAll(); this.twist(null); this.inCh = false; fx.querySelector('.buddy')?.remove(); fx.querySelector('.lvl')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); this.buddyEl = null; this.title(); }
+    quit() { this.stopAll(); this.twist(null); this.inCh = false; fx.querySelector('.lmap')?.remove(); fx.querySelector('.person.sjp')?.remove(); this.levels = null; this.title(); }
     /* a round's twist, chosen by BIE's code (khel_jod): "raat", the picture in the dark with a torch that follows the
        finger and the speaker; "ghadi", a clock on every question (answers in time are counted). Names gone and the
        mirrored world are the rounds' own (names: false, mirror: true). */
@@ -377,7 +378,7 @@ window.Khel = (() => {
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
       if (this.mechRect) out.push(this.mechRect);   // a sling or launcher on the stage
-      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir, .buddy, .lvl')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir, .person')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
       // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
       for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
@@ -457,7 +458,7 @@ window.Khel = (() => {
     async frameFor(cam, side, w) { this.setIns(side, w); await this.v.camera(cam || 'all', this.ins); }
     panel(spec) {
       let p = fx.querySelector('.panel');
-      if (!spec) { if (p) p.remove(); this.panelSpec = null; return; }
+      if (!spec) { if (p) p.remove(); this.panelSpec = null; fx.querySelector('.person.sjp')?.remove(); return; }
       if (!p) { p = document.createElement('div'); p.className = 'panel'; fx.appendChild(p); }
       this.panelSpec = spec;
       p.dataset.side = spec.side; p.style.setProperty('--wc', (WHO[LINES[spec.q].who] || {c: '#1f7a72'}).c); p.style.width = this.panelW() + 'px';
@@ -476,13 +477,16 @@ window.Khel = (() => {
         const fixRow = o => { const f = o.fix, done = (spec.fixed || {})[o.id];
           const txt = mark(o.t).replace(esc(f.word), done ? `<b class="fixed">${esc(f.right)}</b>` : `<s class="fixw">${esc(f.word)}</s>`);
           return `<div class="sj done fix${done ? ' ok' : ''}" data-sj="${esc(o.id)}"><span>${txt}</span>${done ? '<em class="nowtrue">✓ ab sach</em>' : `<span class="fixq">Sahi shabd?</span>${shuffle([f.right, ...(f.wrong || [])]).map(w => `<button type="button" class="fxb" data-w="${esc(w)}">${esc(w)}</button>`).join('')}`}</div>`; };
-        // chor-sipahi (Navin, 14 December 2026, 15:46): each statement a face; a caught lie 😳, an honest one 😇; a lie that
-        // fooled the learner smirks 😏, an honest one called a liar is hurt 😢
-        const face = o => spec.sjFace && spec.sjFace[o.id] ? spec.sjFace[o.id] : spec.marks[o.id] ? (spec.marks[o.id] === 'j' ? '😳' : '😇') : '😶';
+        // a face on each of the two buttons, Sach and Jhooth (Navin, 14 December 2026, 17:40: "just emoji on sach and
+        // jhuth: agar galat chunav ho to dusre wala cunning smile de, aur sahi chuna to dusre wala emoji kuchh reaction
+        // de"; chor-sipahi was only his example of the feeling, not words for the screen)
+        const face = (o, v) => { const f = spec.sjBtn && spec.sjBtn.id === o.id ? spec.sjBtn[v] : null, m = spec.marks[o.id];
+          return f || (m ? (m === v ? '😄' : '😖') : '🙂'); };
         opts = shown.map(o => { if (o.fix && !o.ok && spec.marks[o.id] === 'j' && (spec.fixing === o.id || (spec.fixed || {})[o.id])) return fixRow(o); const m = spec.marks[o.id];
-          return `<div class="sj${m ? ' done' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}${spec.sjFace && spec.sjFace[o.id] ? ' smirk' : ''}" data-sj="${esc(o.id)}"><i class="sjf">${face(o)}</i><span>${mark(o.t)}</span><button type="button" class="sjb s${m === 's' ? ' on' : ''}" data-v="s"${m ? ' disabled' : ''}>Sach</button><button type="button" class="sjb j${m === 'j' ? ' on' : ''}" data-v="j"${m ? ' disabled' : ''}>Jhooth</button></div>`; }).join('');
+          const btn = (v, w) => `<button type="button" class="sjb ${v}${m === v ? ' on' : ''}${spec.sjBtn && spec.sjBtn.id === o.id && spec.sjBtn[v] === '😏' ? ' sly' : ''}" data-v="${v}"${m ? ' disabled' : ''}><i class="sjf">${face(o, v)}</i>${w}</button>`;
+          return `<div class="sj${m ? ' done' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}${spec.sjBtn && spec.sjBtn.id === o.id && !m ? ' smirk' : ''}" data-sj="${esc(o.id)}"><span>${mark(o.t)}</span>${btn('s', 'Sach')}${btn('j', 'Jhooth')}</div>`; }).join('');
       } else opts = shown.map(o => `<button class="opt${spec.sel && spec.sel.has(o.id) ? ' sel' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}">${spec.multi ? '<i></i>' : ''}<span>${mark(o.t)}</span></button>`).join('');
-      const tag = spec.style === 'debate' ? '<span class="why db">⚖️ Behas: kaun sahi?</span>' : spec.style === 'sachjhooth' ? '<span class="why sjt">🕵️ Chor pakdo: kaun jhooth bol raha hai?</span>' : spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : '';
+      const tag = spec.style === 'debate' ? '<span class="why db">⚖️ Behas: kaun sahi?</span>' : spec.style === 'sachjhooth' ? '<span class="why sjt">Sach ya jhooth?</span>' : spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : '';
       p.innerHTML = `<div class="ph">${tag}${spec.why && spec.style ? '<span class="why">Kyon?</span>' : ''}${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}</div>
         <p class="q">${mark(L.en)}</p>${this.cc ? `<p class="hi">${esc(L.hi)}</p>` : ''}<div class="opts">${opts}</div>
         <div class="pf">${spec.multi && spec.style !== 'sachjhooth' ? '<button class="btn chk" type="button">Check</button>' : ''}<button class="hint" type="button" hidden>💡 Hint</button></div>`;
@@ -490,6 +494,7 @@ window.Khel = (() => {
       p.querySelectorAll('[data-sj] .sjb').forEach(b => b.onclick = () => this.sjMark(b.closest('[data-sj]').dataset.sj, b.dataset.v));
       p.querySelectorAll('[data-sj] .fxb').forEach(b => b.onclick = () => this.sjFix(b.closest('[data-sj]').dataset.sj, b.dataset.w));
       const chk = p.querySelector('.chk'); if (chk) chk.onclick = () => this.give({check: true});
+      this.sjGuy();
       p.querySelector('.hint').onclick = () => this.give({hint: true});
       this.hintBtn(spec.hintOn ? (spec.level ? '👀 Dikhao' : '💡 Hint') : null);
     }
@@ -498,19 +503,19 @@ window.Khel = (() => {
       AU.init(); AU.sfx('tap');
       const o = spec.order.find(x => x.id === id), truth = o && o.ok ? 's' : 'j';
       if (v !== truth) {
-        spec.sjFace = {[id]: truth === 'j' ? '😏' : '😢'}; AU.sfx(truth === 'j' ? 'smirk' : 'back'); this.panelText();
-        setTimeout(() => { if (spec.sjFace) { spec.sjFace = null; if (this.panelSpec === spec) this.panelText(); } }, FAST ? 100 : 2200);
+        spec.sjBtn = {id, [truth]: '😏'}; AU.sfx('smirk'); this.panelText(); this.sjGuy('no', id);   // the right one smiles slyly
+        setTimeout(() => { if (spec.sjBtn) { spec.sjBtn = null; if (this.panelSpec === spec) this.panelText(); } }, FAST ? 100 : 2200);
         this.give(spec.multi ? {sjBad: id} : {opt: o && o.ok ? '__said_false' : id}); return;
       }
-      spec.marks[id] = v; AU.sfx('pop');
-      if (v === 'j' && o.fix) spec.fixing = id;   // a false statement is then made true (Navin, 14 December 2026)
+      spec.marks[id] = v; spec.sjBtn = null; AU.sfx('pop');   // the right one beams, the other one is beaten 😖
+      if (v === 'j' && o.fix) spec.fixing = id; else setTimeout(() => this.sjGuy('yes', id), 0);   // a false statement is then made true (Navin, 14 December 2026)
       this.panelText(); this.sjDone();
     }
     sjFix(id, w) {
       const spec = this.panelSpec; if (!spec || !this.want) return;
       const o = spec.order.find(x => x.id === id); if (!o || !o.fix) return;
       AU.init();
-      if (w === o.fix.right) { spec.fixed = spec.fixed || {}; spec.fixed[id] = true; spec.fixing = null; AU.sfx('sparkle'); this.panelText(); this.sjDone(); }
+      if (w === o.fix.right) { spec.fixed = spec.fixed || {}; spec.fixed[id] = true; spec.fixing = null; AU.sfx('sparkle'); this.panelText(); this.sjGuy('yes', id); this.sjDone(); }
       else { AU.sfx('bad'); const r = fx.querySelector(`.panel [data-sj="${CSS.escape(id)}"]`); if (r) { r.classList.remove('nope'); void r.offsetWidth; r.classList.add('nope'); } }
     }
     sjDone() {
@@ -645,7 +650,6 @@ window.Khel = (() => {
       spec.level = 0; this.cur = spec;
       await spec.show();
       this.live(g);
-      if (!this.inCh) this.buddyTo(spec).catch(() => { });
       const qd = this.say(spec.q, {keep: true, noBubble: !!spec.panel});
       this.helpOn = false;
       const helpT = setTimeout(() => { if (g === this.gen) { this.helpOn = true; spec.hintOn = true; this.hintBtn(spec.level ? '👀 Dikhao' : '💡 Hint'); const aw = this.whoOf(spec.q); if (aw && this.v.hasFace(aw)) this.emote(aw, '🤔'); } }, this.names ? 9000 : 15000);
@@ -668,13 +672,12 @@ window.Khel = (() => {
           if (r.ok) {
             this.record(spec);
             AU.sfx('good');
-            if (!this.inCh && this.buddyEl) { this.buddyDo('yes'); if (this.curFlag) { this.curFlag.classList.add('done'); this.curFlag.textContent = '✅' + (this.level + 1); } this.level++; this.lvlDraw(); }
+            if (!this.inCh && this.levels) { this.level++; this.drawHud(); }
             this.cheer(spec);
             if (spec.level === 0 && !spec.quietOk && LINES.good && Math.random() < .5) this.say(Math.random() < .5 || !LINES.good2 ? 'good' : 'good2', {noLight: true}).catch(() => { });
             return ans;
           }
           AU.sfx('bad'); frame.classList.remove('shake'); void frame.offsetWidth; frame.classList.add('shake'); this.streak = 0;
-          if (!this.inCh) this.buddyDo('no');
           this.mistakes.push(spec.key); spec.wrongs = (spec.wrongs || 0) + 1;
           if (spec.key && !this.inCh) { this.missedQ.add(spec.key); store.set('missq', [...this.missedQ]); }
           if (r.act) await r.act();
@@ -801,7 +804,7 @@ window.Khel = (() => {
        jaise tumne teer dabao mein diya tha") */
     direct(kind) {
       const NAME = {launcher: '🎯 Gun', sling: '🪨 Gulel', conveyor: '🏭 Conveyor belt', catch: '🧺 Pakdo', balance: '🛒 Dukaan', switch: '🚂 Railway',
-        debate: '⚖️ Behas', sachjhooth: '🕵️ Sach ya Jhooth', arrow: '✏️ Raasta kheencho', predict: '🔮 Kya hoga agar'};
+        debate: '⚖️ Behas', sachjhooth: '👍👎 Sach ya Jhooth', arrow: '✏️ Raasta kheencho', predict: '🔮 Kya hoga agar'};
       const DO = {launcher: '👆 Gola chuno, phir 💥 Chalao', sling: '👆 Patthar peeche kheecho, gole par chhodo', conveyor: '👆 Belt par sahi wala tap karo',
         catch: '👆 Sahi wale pakdo, phir Ho gaya', balance: '👆 + se sikke rakho, phir tolo', switch: '👆 Sahi patri tap karo',
         debate: '👆 Jo sahi bol raha hai, use tap karo', sachjhooth: '👆 Har line par Sach ya Jhooth', arrow: '👆 Ek gole se doosre gole tak kheecho',
@@ -818,46 +821,61 @@ window.Khel = (() => {
       frame.addEventListener('pointerdown', off, true); this.dirOff = off;
     }
     undirect() { if (this.dirOff) frame.removeEventListener('pointerdown', this.dirOff, true); this.dirOff = null; this.dirEl?.remove(); this.dirEl = null; }
-    /* the saathi: a small cartoon friend who walks the round level by level, to the place of each question, says "No!"
-       with a shake of the head at a wrong answer and "Yess!" with a fist pump at a right one (Navin, 14 December 2026,
-       16:03: "sahi chunne par entusiasm mein animation ke sath jaise muthi bheenchke kehte hai Yess"; "pura gameplay hi
-       ek prakar se levels hai, har sawal hi level hai alag alag mechanism ka"; "aadmi waha chalke pahunch jaaye") */
-    buddyInit(n) {
-      fx.querySelector('.buddy')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); fx.querySelector('.lvl')?.remove();
-      this.levels = F.beats.filter(b => b.ask && (!b.rounds || b.rounds.includes(n))).map(b => b.key); this.level = 0;
-      const d = document.createElement('div'); d.className = 'buddy';
-      d.innerHTML = `<div class="bsay"></div><svg viewBox="-30 -46 60 92"><g class="bbody"><circle cx="0" cy="-30" r="13" fill="#ffd8a8" stroke="#7a4a21" stroke-width="2.5"/><path d="M-13 -36 Q0 -50 13 -36 Q8 -44 0 -45 Q-8 -44 -13 -36Z" fill="#5c3b1e"/><circle cx="-4.5" cy="-31" r="2" fill="#1d1a16"/><circle cx="4.5" cy="-31" r="2" fill="#1d1a16"/><path class="bm" d="M-5 -24 Q0 -20 5 -24" stroke="#1d1a16" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <rect x="-10" y="-17" width="20" height="26" rx="7" fill="#1c7ed6" stroke="#0b4f8a" stroke-width="2"/>
-        <g class="arm l"><path d="M-10 -12 L-20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g><g class="arm r"><path d="M10 -12 L20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g>
-        <g class="leg l"><path d="M-5 8 L-7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g><g class="leg r"><path d="M5 8 L7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g></g></svg>`;
-      fx.appendChild(d); this.buddyEl = d; this.bpos = {x: frame.clientWidth * .5, y: frame.clientHeight - 50}; this.buddyPlace(this.bpos);
-      this.lvlDraw();
+    /* levels: every question of a round is a level (Navin, 14 December 2026, 16:03); they are shown on a screen of
+       their own in the middle of a round and at its end, the cartoon friend walking from flag to flag (17:36: "yeh level
+       jhande wala system game ke beech mein alag se ek screen par dikha sakte hai ... aadmi har jhande par pahunche";
+       the friend no longer roams the picture: "permanent hi aadmi jagah jagah ghum raha hai" was not liked) */
+    levelsInit(n) { this.levels = F.beats.filter(b => b.ask && (!b.rounds || b.rounds.includes(n))).map(b => b.key); this.level = 0; this.halfMap = false; this.drawHud(); }
+    levelMap(final) {
+      const N = (this.levels || []).length; if (!N) return Promise.resolve();
+      const done = Math.min(this.level, N), from = Math.min(final ? (this.mapAt || 0) : 0, done);
+      return new Promise(res => {
+        const d = document.createElement('div'); d.className = 'lmap';
+        // the flags snake across the board, row by row (a board game's path), in percent of the board
+        const per = Math.min(8, N), rows = Math.ceil(N / per), pts = [];
+        for (let i = 0; i < N; i++) { const r = Math.floor(i / per), c = i % per, cc = r % 2 ? per - 1 - c : c;
+          pts.push({x: per > 1 ? 8 + cc * 84 / (per - 1) : 50, y: rows > 1 ? 30 + r * 58 / (rows - 1) : 62}); }
+        const path = pts.map((q, i) => (i ? 'L' : 'M') + q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join(' '), at = pts[Math.max(0, from - 1)];
+        d.innerHTML = `<div class="lmh">${final ? '🎉 Round poora!' : '🚩 Aadha raasta paar!'}<b>Level ${done} / ${N}</b></div>
+          <div class="lmb"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${path}" fill="none" stroke="#c9b48a" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+          ${pts.map((q, i) => `<span class="lf${i < done ? ' ok' : ''}" style="left:${q.x}%;top:${q.y}%">${i < done ? '✅' : '🚩'}<i>${i + 1}</i></span>`).join('')}
+          <div class="person lmp${from < done ? ' walk' : ''}" style="left:${at.x}%;top:${at.y}%">${PERSON}</div></div>
+          <button class="btn lgo" type="button">Aage ▸</button>`;
+        fx.appendChild(d); AU.sfx('pop');
+        const P = d.querySelector('.lmp'), go = () => { if (!d.isConnected) return; d.remove(); res(); };
+        d.querySelector('.lgo').onclick = () => { AU.init(); go(); };
+        // the friend walks from the flag he last stood on to the last one cleared, one flag at a time, and cheers
+        (async () => {
+          for (let i = Math.max(1, from); i < done; i++) {
+            if (!d.isConnected) return;
+            const a = pts[i - 1], b = pts[i]; P.classList.toggle('flip', b.x < a.x);
+            await tween(FAST ? 10 : 230, t => { P.style.left = (a.x + (b.x - a.x) * t) + '%'; P.style.top = (a.y + (b.y - a.y) * t) + '%'; }, ease.inOut);
+            AU.sfx('tap');
+          }
+          P.classList.remove('walk'); P.classList.add('yes'); this.mapAt = done;
+          setTimeout(go, FAST ? 60 : 2400);
+        })();
+      });
     }
-    lvlDraw() { this.drawHud(); }   // the level shows in the round's own chip: "Round 1 · 🚩 6/20"
-    buddyPlace(p) { if (this.buddyEl) this.buddyEl.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`; }
-    async buddyTo(spec) {
-      const d = this.buddyEl; if (!d) return;
-      const W = frame.clientWidth, H = frame.clientHeight, pl = spec.demoTarget || spec.focus || spec.at, f = frame.getBoundingClientRect();
-      let q = null, onPlace = false;
-      const pn = [...fx.querySelectorAll('.panel, .scale, .basket')].find(e => e.getBoundingClientRect().width > 0 && !e.classList.contains('gone'));
-      if (pn) { const r = pn.getBoundingClientRect(); q = {x: pn.dataset.side === 'right' || r.left - f.left > W / 2 ? r.left - f.left - 34 : r.right - f.left + 34, y: Math.min(H - 8, r.bottom - f.top)}; }
-      else if (pl && (F.world.places || {})[pl]) { const t = this.v.px(F.world.places[pl].x, F.world.places[pl].y); q = {x: t.x - 46, y: t.y + 58}; onPlace = true; }
-      else { const a = this.v.anchorOf(this.whoOf(spec.q)); if (a) q = {x: a.x - 50, y: a.y + 90}; }
-      if (!q) q = {x: W * .5, y: H - 12};
-      q = {x: Math.max(26, Math.min(W - 26, q.x)), y: Math.max(110, Math.min(H - 6, q.y))};
-      // a level flag where this question happens; the friend walks there
-      this.curFlag = null;
-      if (onPlace) { const fl = document.createElement('div'); fl.className = 'lflag'; fl.textContent = '🚩' + (this.level + 1); fl.style.transform = `translate(${q.x + 18}px, ${Math.max(46, q.y - 70)}px)`; fx.appendChild(fl); this.curFlag = fl; }
-      [...fx.querySelectorAll('.lflag.done')].slice(0, -2).forEach(x => x.remove());
-      const a = {...this.bpos}; this.bpos = q; d.classList.add('walk');
-      await tween(FAST ? 40 : Math.min(1400, 300 + Math.hypot(q.x - a.x, q.y - a.y) * 2.2), t => this.buddyPlace({x: a.x + (q.x - a.x) * t, y: a.y + (q.y - a.y) * t - 10 * Math.abs(Math.sin(t * Math.PI * 4))}), ease.inOut);
-      d.classList.remove('walk');
-    }
-    buddyDo(kind) {
-      const d = this.buddyEl; if (!d) return;
-      d.classList.remove('yes', 'no'); void d.offsetWidth; d.classList.add(kind);
-      const b = d.querySelector('.bsay'); b.textContent = kind === 'yes' ? 'Yess! 💪' : 'No! ✋'; b.className = 'bsay on ' + kind;
-      setTimeout(() => { d.classList.remove(kind); b.className = 'bsay'; }, FAST ? 100 : 1300);
+    /* the friend on the true-or-false card: he stands at the card's edge by the statement just marked, and says "No!" or
+       "Yess!" with his whole body (Navin, 16:03 and 17:36: "sach jhooth wale task option card ke upar aadmi with emotions
+       actions") */
+    sjGuy(kind, id) {
+      const pn = fx.querySelector('.panel'), spec = this.panelSpec; let g = fx.querySelector('.person.sjp');
+      if (!pn || !spec || spec.style !== 'sachjhooth') { g?.remove(); return; }
+      if (this.sjSpec !== spec) { this.sjSpec = spec; this.sjAt = null; }
+      if (id) this.sjAt = id;
+      const rows = [...pn.querySelectorAll('[data-sj]')]; if (!rows.length) return;
+      const row = (this.sjAt && rows.find(r => r.dataset.sj === this.sjAt)) || rows.find(r => !r.classList.contains('done')) || rows[0];
+      if (!g) { g = document.createElement('div'); g.className = 'person sjp'; g.innerHTML = PERSON + '<div class="psay"></div>'; fx.appendChild(g); }
+      const r = pn.getBoundingClientRect(), q = row.getBoundingClientRect(), f = frame.getBoundingClientRect(), onRight = pn.dataset.side === 'right';
+      g.style.left = ((onRight ? r.left - 21 : r.right + 21) - f.left) + 'px'; g.style.top = Math.min(f.height - 4, Math.max(q.top - f.top + 30, q.bottom - f.top)) + 'px';
+      g.classList.toggle('flip', !onRight);
+      if (kind) {
+        g.classList.remove('yes', 'no'); void g.offsetWidth; g.classList.add(kind);
+        const b = g.querySelector('.psay'); b.textContent = kind === 'yes' ? 'Yess! 💪' : 'No! ✋'; b.className = 'psay on ' + kind;
+        setTimeout(() => { g.classList.remove(kind); b.className = 'psay'; }, FAST ? 100 : 1300);
+      }
     }
     /* a what-if: the learner guesses first, then makes it happen ("karke dekho") and watches */
     tryIt(b) {
@@ -1044,12 +1062,13 @@ window.Khel = (() => {
         this.drawHud();
         this.v.labels(this.names);
         this.twist(this.R.twist);
-        this.buddyInit(n);
+        this.levelsInit(n); this.mapAt = 0;
         AU.music(true);
         await wait(300);
         for (const id of this.R.intro || []) await this.say(id, {mood: 'sleep'});
         await this.beats(F.beats, n);
         this.live(g);
+        await this.levelMap(true); this.live(g);
         this.roundEnd(n);
       } catch (e) { if (e.message !== 'stale') { console.error(e); throw e; } }
     }
@@ -1067,6 +1086,7 @@ window.Khel = (() => {
           if (style === 'debate' || style === 'sachjhooth') { await this.chooseAsk(b, style); continue; }
           const mech = style && MECH && MECH[style];
           const a = mech ? await mech(this, b) : k === 'drag' ? await this.dragAsk(b) : k === 'arrow' || k === 'gate' ? await this.padAsk(b) : k === 'basket' ? await this.basketAsk(b) : await this.chooseAsk(b);
+          if (!this.inCh && this.levels && !this.halfMap && this.levels.length >= 6 && this.level >= Math.ceil(this.levels.length / 2)) { this.halfMap = true; await this.levelMap(false); this.mapAt = this.level; }
           if (k === 'predict') { this.picks[b.key] = a.opt; const op = b.options.find((o, i) => (o.id || String(i)) === a.opt); this.res[n][b.key].how = op && op.ok ? 'self' : 'missed'; await this.tryIt(b); }
         }
         else if (b.judge) {
@@ -1097,7 +1117,6 @@ window.Khel = (() => {
     }
     roundEnd(n) {
       AU.sfx('win'); this.hideAll(); this.twist(null);
-      if (this.buddyEl) { this.buddyDo('yes'); setTimeout(() => { fx.querySelector('.buddy')?.remove(); fx.querySelector('.lvl')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); this.buddyEl = null; }, FAST ? 50 : 1300); }
       const r = this.res[n] || {}, rows = Object.entries(r);
       const pts = rows.reduce((a, [, x]) => a + (x.how === 'self' ? 2 : x.how === 'hint' ? 1 : 0) * (x.why ? 2 : 1), 0);
       const max = rows.reduce((a, [, x]) => a + 2 * (x.why ? 2 : 1), 0);
@@ -1122,7 +1141,7 @@ window.Khel = (() => {
     /* --- the final challenge: no help; mistakes come back first next time --- */
     async challenge() {
       this.stopAll(); const g = this.gen;
-      fx.querySelector('.buddy')?.remove(); fx.querySelector('.lvl')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); this.buddyEl = null;
+      fx.querySelector('.lmap')?.remove(); this.levels = null;
       screen.innerHTML = ''; this.hideAll(); this.inCh = true; this.s = {round: 0, made: {}};
       await this.v.act('reset', {counts: F.challenge_counts || F.counts || {}, mirror: false}); this.v.labels(false); this.drawHud();
       const Q = Object.fromEntries((F.challenge || []).map(q => [q.key, q]));

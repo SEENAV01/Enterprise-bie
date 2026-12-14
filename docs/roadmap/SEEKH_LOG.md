@@ -6057,6 +6057,37 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 14 December 2026 (17:36): the friend inside the ways, the levels on their own screen (PR `khel-person`)
+
+- **Navin, 17:36,** after playing kh6 on the v4 player: "abhi jo aadmi wala system hai wo pasand nahi aaya, wo hata do";
+  the person only where a person belongs: the railway ("bogi mein molecule ... ya aadmi apni kamar par laadke"), on the
+  true-or-false card with emotions and actions, to catch the floating molecules and at the belt, and "gun ya gulel
+  aadmi ke haath se chhutva sako to theek"; not "permanent hi aadmi jagah jagah ghum raha hai"; the level flags "game
+  ke beech mein alag se ek screen par ... ki game ke itne level paar ho chuke, aadmi har jhande par pahunche".
+- **Navin, 17:40:** "chor sipahi wala sach jhooth bhi tum samjhe nahi theek se ... maine chor sipahi wala udaharan
+  samjhane ke liye diya tha ... tumne to uske upar hi chor sipahi likh diya; just emoji on sach and jhuth: agar galat
+  chunav ho to dusre wala cunning smile de, aur sahi chuna to dusre wala emoji kuchh reaction de".
+- **Taught:** an example Navin gives says how a thing should feel, not words for the screen; a character earns its
+  place where it does the way's own work (carries, catches, throws, fires), and one that walks about on its own only
+  covers the picture; progress is best shown as a pause between questions, not drawn over the science.
+- **Changed in BIE (IMPLEMENTED):**
+  - the roaming friend and the flags on the picture removed (the round's chip still says "🚩 6/20");
+  - one cartoon friend (`window.KhelPerson`, khel_mech.js) with poses walk, carry, reach, throw, hold, pull, kick, yes
+    and no, made for one way and removed with it;
+  - railway: by turns the buggy and a porter who walks the track with the molecule on his back; at the wrong end he
+    shakes his head ("❓ bhatak gaya"), at the right one he puts it down and cheers;
+  - catch: he waits beside the basket, runs under the tapped molecule, jumps and catches it, carries it back over his
+    head and tosses it in; a decoy slips from his hands and he says no;
+  - belt: the tapped rider jumps into his hands and he throws it to the place;
+  - gun and sling: he stands at them, hands on; a pull leans him back and the shot leaves his hand; the gun kicks him;
+    a hit makes him cheer, a miss shake his head;
+  - true-or-false: he stands at the card's edge by the statement just marked ("No! ✋", "Yess! 💪", words over the
+    picture, not the card); a face on each button, 🙂 at rest; a wrong pick makes the right one smile slyly 😏, a
+    right pick beams 😄 and beats the other one 😖; the "🕵️ Chor pakdo" tag and the row faces removed;
+  - a level screen of its own, halfway through a round of six questions or more and at its end: the round's questions
+    as flags along a snaking path, cleared ones ✅, the friend walking flag by flag to the last one cleared and
+    cheering ("Level 9 / 20"; "Aage ▸" or on its own after a few seconds).
+
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 
 - **Navin, 13:09:** "gun ki seekh se mera matlab tha ki jaise gun ke mechanism mein maine baat karke innovation laya

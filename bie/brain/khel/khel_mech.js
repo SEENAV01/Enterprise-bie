@@ -13,6 +13,21 @@
      gate   -> "switch" (a railway point: set it, and the thing runs down that track), or the plain gate.
    Every answer still arrives as the plain question's answer ({item, target}, {make}, {gate}), so the help ladder, the
    wrong lines and the play-tester work the same way. */
+/* the cartoon friend (Navin, 14 December 2026). He works only inside a way, where a person would: the railway porter with
+   the molecule on his back, the catcher by the basket, the hand at the belt, the gunner and the slinger, and the one on
+   the true-or-false card (khel_core.js); and he walks the flags on the level screen. 17:36: "abhi jo aadmi wala system hai
+   wo pasand nahi aaya ... permanent hi aadmi jagah jagah ghum raha hai": he no longer roams the picture. Faces right; the
+   CSS poses (walk, carry, reach, throw, hold, pull, kick, yes, no) move his arms and legs. */
+window.KhelPerson = `<svg viewBox="-30 -46 60 92" aria-hidden="true"><g class="pb">
+  <g class="leg l"><path d="M-5 8 L-7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g><g class="leg r"><path d="M5 8 L7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g>
+  <rect x="-10" y="-17" width="20" height="26" rx="7" fill="#1c7ed6" stroke="#0b4f8a" stroke-width="2"/>
+  <g class="arm l"><path d="M-10 -12 L-20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g><g class="arm r"><path d="M10 -12 L20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g>
+  <circle cx="0" cy="-30" r="13" fill="#ffd8a8" stroke="#7a4a21" stroke-width="2.5"/><path d="M-13 -36 Q0 -50 13 -36 Q8 -44 0 -45 Q-8 -44 -13 -36Z" fill="#5c3b1e"/>
+  <circle cx="-4.5" cy="-31" r="2" fill="#1d1a16"/><circle cx="4.5" cy="-31" r="2" fill="#1d1a16"/>
+  <path class="mo" d="M-5 -24 Q0 -20 5 -24" stroke="#1d1a16" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path class="my" d="M-6 -25 Q0 -15 6 -25Z" fill="#a61e4d" stroke="#1d1a16" stroke-width="1.5" stroke-linejoin="round"/>
+  <path class="mn" d="M-5 -21 Q0 -26 5 -21" stroke="#1d1a16" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>`;
+
 window.KhelMech = function (K) {
   const {fx, frame, AU, wait, tween, ease, shuffle, esc, form, fast} = K;
   const F = () => form();
@@ -49,6 +64,11 @@ window.KhelMech = function (K) {
     const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t - h * 4 * t * (1 - t);
     place(d, x, y, 1, t * 540);
   }, ease.lin);
+  // the friend: made for one way and removed with it; feet() stands him with his feet at (x, y), facing left if flip
+  const person = cls => { const d = document.createElement('div'); d.className = 'person ' + (cls || ''); d.innerHTML = window.KhelPerson || ''; fx.appendChild(d); return d; };
+  const feet = (d, x, y, flip) => { if (!d) return; d.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`; if (flip !== undefined) d.classList.toggle('flip', !!flip); };
+  const act = (d, k, ms = 1300) => { if (!d) return; d.classList.remove(k); void d.offsetWidth; d.classList.add(k); if (ms) setTimeout(() => d.classList.remove(k), fast ? 80 : ms); };
+  let railN = 0;   // the railway's rider: the porter, then the buggy, by turns
   const hit = (x, y, good) => { ring(x, y, good ? '#b2f2bb' : '#ffa8a8'); sparks(x, y, good ? '#ffd43b' : '#ff8787', good ? 16 : 8); AU.sfx(good ? 'pop' : 'crack'); };
 
   /* the loading tray shared by the sling and the launcher: drag (or tap) a thing into the pouch or chamber */
@@ -83,7 +103,7 @@ window.KhelMech = function (K) {
     const right = b.right || [], [demoItem, demoTarget] = right[0] || [];
     const side = run.sideFor(b.focus, b.cam), W = () => frame.clientWidth, H = () => frame.clientHeight;
     const MAXP = 150, K = () => Math.max(frame.clientWidth, frame.clientHeight) * 1.05 / MAXP;   // a full pull reaches across the frame
-    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, pouch = null, bands = null, aimLine = null, st = null;
+    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, pouch = null, bands = null, aimLine = null, st = null, guy = null;
     // where the sling stands along the bottom: by the tray, in the middle, or across. A pull under 18 px is no shot, so a
     // right target close beside the sling could not be hit (job kh5: RuBisCO above the sling, the play-tester stuck);
     // it stands where every right target needs a real pull (MIND away), else where they are farthest.
@@ -105,8 +125,9 @@ window.KhelMech = function (K) {
       at = best;
     };
     const drawSling = (p) => {
-      const s = fxSvg(), l = L(), q = p || l;
-      run.mechRect = [l.x - 70, l.y - 70, l.x + 70, H()];
+      const s = fxSvg(), l = L(), q = p || l, gx = l.x + (side === 'right' ? 62 : -62);
+      run.mechRect = [Math.min(l.x - 70, gx - 26), l.y - 70, Math.max(l.x + 70, gx + 26), H()];
+      feet(guy, gx, H() - 4, side === 'right');   // the slinger stands by his sling
       s.innerHTML = `${ringSvg(rs)}<g class="slingY"><path d="M${l.x} ${l.y + 80} L${l.x} ${l.y + 30} M${l.x} ${l.y + 30} L${l.x - 30} ${l.y - 18} M${l.x} ${l.y + 30} L${l.x + 30} ${l.y - 18}" stroke="#7a4a21" stroke-width="13" stroke-linecap="round" fill="none"/>
         <path d="M${l.x - 30} ${l.y - 18} L${q.x} ${q.y} L${l.x + 30} ${l.y - 18}" stroke="#c0392b" stroke-width="5" fill="none"/></g>
         ${p ? (() => { const land = {x: l.x - (p.x - l.x) * K(), y: l.y - (p.y - l.y) * K()}, h = Math.hypot(land.x - l.x, land.y - l.y) * .22;
@@ -120,14 +141,14 @@ window.KhelMech = function (K) {
       show: async () => {
         run.panel(null);
         await run.frameFor(b.cam, b.tray ? side : null, b.tray ? run.trayW() : 0);
-        stand(); rs = rings(run, b);
+        stand(); rs = rings(run, b); guy = guy || person('hold');
         ld = loader(run, b, side, L, load);
         drawSling(null); if (ammo) load(ammo); else run.mech = {kind: 'sling', launch: L(), K: K(), loaded: null};
         st = {down: e => {
           if (!run.want || !ammo || !pouch) return;
           const r0 = frame.getBoundingClientRect(), p = {x: e.clientX - r0.left, y: e.clientY - r0.top}, l = L();
           if (Math.hypot(p.x - l.x, p.y - l.y) > 80) return;
-          e.preventDefault(); e.stopPropagation(); AU.sfx('stretch');
+          e.preventDefault(); e.stopPropagation(); AU.sfx('stretch'); guy?.classList.add('pull');
           const mv = ev => {
             let q = {x: ev.clientX - r0.left, y: ev.clientY - r0.top}, dx = q.x - l.x, dy = q.y - l.y, m = Math.hypot(dx, dy);
             if (m > MAXP) { dx *= MAXP / m; dy *= MAXP / m; } q = {x: l.x + dx, y: l.y + dy};
@@ -136,8 +157,9 @@ window.KhelMech = function (K) {
           };
           const up = async () => {
             window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
-            const q = st.q; st.q = null;
+            const q = st.q; st.q = null; guy?.classList.remove('pull');
             if (!q || Math.hypot(q.x - l.x, q.y - l.y) < 18) { drawSling(null); return; }
+            act(guy, 'throw', 450);   // let go from his hand
             let land = {x: l.x - (q.x - l.x) * K(), y: l.y - (q.y - l.y) * K()};
             const ring = rs.find(t => Math.hypot(t.x - land.x, t.y - land.y) < Math.max(24, t.r * .8) * 1.6);
             if (ring) land = {x: ring.x, y: ring.y};   // a shot near a ring goes into it
@@ -148,12 +170,13 @@ window.KhelMech = function (K) {
             if (wall) {
               const stop = wall.at; await flyArc(flier, q, stop, h * .6, 420); AU.sfx('thud'); hit(stop.x, stop.y, false);
               await tween(fast ? 40 : 380, t => place(flier, stop.x, stop.y + 70 * t, .62 * (1 - .4 * t))); flier.remove();
-              run.give({item: ammo, target: tg0.id}); return;
+              act(guy, 'no'); run.give({item: ammo, target: tg0.id}); return;
             }
             await flyArc(flier, q, land, h, 650);
             const tg = nearestTarget(run, land);
-            if (!tg) { hit(land.x, land.y, false); flier.remove(); load(ammo); return; }      // missed everything: try again
-            flier.remove(); hit(tg.x, tg.y, right.some(([i, t]) => (i === '*' || i === ammo) && t === tg.id));
+            if (!tg) { hit(land.x, land.y, false); flier.remove(); act(guy, 'no'); load(ammo); return; }      // missed everything: try again
+            const good = right.some(([i, t]) => (i === '*' || i === ammo) && t === tg.id);
+            flier.remove(); hit(tg.x, tg.y, good); act(guy, good ? 'yes' : 'no');
             run.give({item: ammo, target: tg.id});
           };
           window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
@@ -173,7 +196,7 @@ window.KhelMech = function (K) {
       },
       vary: () => { if (ld && ld.list) ld.draw(); }
     });
-    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; pouch?.remove(); pouch = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
+    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; pouch?.remove(); pouch = null; guy?.remove(); guy = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
     return run.ask(spec).finally(cleanup);
   }
 
@@ -186,13 +209,16 @@ window.KhelMech = function (K) {
   function launcher(run, b) {
     const right = b.right || [], [demoItem, demoTarget] = right[0] || [];
     const side = run.sideFor(b.focus, b.cam), W = () => frame.clientWidth, H = () => frame.clientHeight;
-    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, shell = null, st = null, ld = null, btn = null, busy = false, aim = null, rs = [];
-    const B = () => ({x: side === 'right' ? W() - run.trayW() - 80 : run.trayW() + 80, y: H() - 46});
+    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, shell = null, st = null, ld = null, btn = null, busy = false, aim = null, rs = [], guy = null;
+    // the gun stands a little out from the tray; the gunner stands between them, hands on it
+    const B = () => ({x: side === 'right' ? W() - run.trayW() - 114 : run.trayW() + 114, y: H() - 46});
+    const G = () => ({x: B().x + (side === 'right' ? 70 : -70), y: H() - 4});
     const home = () => ({x: B().x + (side === 'right' ? -170 : 170), y: H() * .55});   // beside the gun, off the talk
     const draw = () => {
       const s = fxSvg(), o = B(), q = aim || home(), ang = Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI;
       const m = {x: o.x + Math.cos(ang * Math.PI / 180) * 88, y: o.y + Math.sin(ang * Math.PI / 180) * 88};
-      run.mechRect = [o.x - 60, o.y - 100, o.x + 110, H()];
+      const g = G(); feet(guy, g.x, g.y, side === 'right');
+      run.mechRect = [Math.min(o.x - 60, g.x - 26), o.y - 100, Math.max(o.x + 110, g.x + 26), H()];
       s.innerHTML = `${ringSvg(rs)}<line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#fffdf2" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity=".95"/>
         <line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#e8590c" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
         <g transform="translate(${q.x} ${q.y})" class="xhair"><circle r="17" fill="none" stroke="#fffdf2" stroke-width="6"/><circle r="17" fill="none" stroke="#e8590c" stroke-width="3"/>
@@ -213,24 +239,25 @@ window.KhelMech = function (K) {
     const fire = async () => {
       if (!run.want || !ammo || !shell || busy) return;
       busy = true; const o = B(), q = aim || home(), flier = shell; shell = null; draw();
-      AU.sfx('shoot'); frame.classList.remove('kick'); void frame.offsetWidth; frame.classList.add('kick');
+      AU.sfx('shoot'); frame.classList.remove('kick'); void frame.offsetWidth; frame.classList.add('kick'); act(guy, 'kick', 350);
       const tg0 = nearestTarget(run, q), good0 = tg0 && right.some(([i, x]) => (i === '*' || i === ammo) && x === tg0.id);
       const line = Array.from({length: 25}, (_, i) => ({x: o.x + (q.x - o.x) * i / 24, y: o.y + (q.y - o.y) * i / 24}));
       const wall = !good0 && tg0 ? wallOn(run, line.slice(3, -2), tg0.id) : null;
       const end = wall ? wall.at : q;
       await tween(fast ? 60 : Math.max(260, Math.hypot(end.x - o.x, end.y - o.y) * .9), k => place(flier, o.x + (end.x - o.x) * k, o.y + (end.y - o.y) * k, .5 + .4 * k), ease.lin);
-      if (wall) { AU.sfx('thud'); hit(end.x, end.y, false); await tween(fast ? 40 : 380, t => place(flier, end.x, end.y + 70 * t, .9 * (1 - .4 * t))); flier.remove(); busy = false; run.give({item: ammo, target: tg0.id}); return; }
+      if (wall) { AU.sfx('thud'); hit(end.x, end.y, false); await tween(fast ? 40 : 380, t => place(flier, end.x, end.y + 70 * t, .9 * (1 - .4 * t))); flier.remove(); busy = false; act(guy, 'no'); run.give({item: ammo, target: tg0.id}); return; }
       flier.remove(); busy = false;
       const tg = nearestTarget(run, q);
-      if (!tg) { hit(q.x, q.y, false); load(ammo); return; }
-      hit(tg.x, tg.y, right.some(([i, x]) => (i === '*' || i === ammo) && x === tg.id));
+      if (!tg) { hit(q.x, q.y, false); act(guy, 'no'); load(ammo); return; }
+      const good = right.some(([i, x]) => (i === '*' || i === ammo) && x === tg.id);
+      hit(tg.x, tg.y, good); act(guy, good ? 'yes' : 'no');
       run.give({item: ammo, target: tg.id});
     };
     const spec = Object.assign({mode: 'mech', wantExtra: {items: []}}, b, {demoItem, demoTarget,
       show: async () => {
         run.panel(null);
         await run.frameFor(b.cam, b.tray ? side : null, b.tray ? run.trayW() : 0);
-        ld = loader(run, b, side, B, load); rs = rings(run, b);
+        ld = loader(run, b, side, B, load); rs = rings(run, b); guy = guy || person('hold');
         btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fireBtn'; btn.textContent = '💥 Chalao'; fx.appendChild(btn);
         btn.addEventListener('pointerdown', e => { e.stopPropagation(); });
         btn.onclick = e => { e.stopPropagation(); AU.init(); fire(); };
@@ -254,7 +281,7 @@ window.KhelMech = function (K) {
       demoRun: async () => { if (!demoItem) return; if (ammo !== demoItem) load(demoItem); run.v.glow([], [demoTarget]); aimAt(run.tgtPx(demoTarget)); await wait(fast ? 100 : 1400); },
       vary: () => { if (ld && ld.list) ld.draw(); }
     });
-    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; shell?.remove(); shell = null; btn?.remove(); btn = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
+    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; shell?.remove(); shell = null; btn?.remove(); btn = null; guy?.remove(); guy = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
     return run.ask(spec).finally(cleanup);
   }
 
@@ -302,7 +329,14 @@ window.KhelMech = function (K) {
   /* ---- pakdo: the things float past; catch the ones the basket needs ---- */
   function catcher(run, b) {
     const side = run.sideFor(b.at, b.cam), have = new Set(), need = b.need || [], decoys = b.decoys || {}, missing = b.missing || {};
-    let floats = [], raf = 0, last = 0;
+    let floats = [], raf = 0, last = 0, guy = null;
+    // the catcher waits beside the basket; a tap sends him running under that thing: he jumps, catches it, and carries it
+    // back over his head into the basket (Navin, 17:36: "hawa mein udte molecule pakadne ke liye")
+    // he waits in the strip between the basket and the frame's edge, clear of the directive chip in the middle
+    const home = () => { const W = frame.clientWidth, m = (run.trayW() + 14) / 2;
+      return {x: side === 'right' ? W - m : m, y: frame.clientHeight - 6}; };
+    const runTo = async (from, x) => { guy.classList.add('walk'); feet(guy, from, home().y, x < from);
+      await tween(fast ? 40 : Math.min(650, 180 + Math.abs(x - from) * 1.1), t => feet(guy, from + (x - from) * t, home().y), ease.inOut); guy.classList.remove('walk'); };
     const box = () => {
       let x = fx.querySelector('.basket');
       if (!x) { x = document.createElement('div'); x.className = 'basket'; fx.appendChild(x); }
@@ -338,7 +372,7 @@ window.KhelMech = function (K) {
     };
     const tap = f => run.give({item: f.k, target: b.at, float: f});
     const spec = Object.assign({}, b, {mode: 'mech', wantExtra: {items: []}, demoTarget: b.at,
-      show: async () => { run.panel(null); await run.frameFor(b.cam, side, run.trayW()); box(); spawn(); run.mech = {kind: 'catch'}; },
+      show: async () => { run.panel(null); await run.frameFor(b.cam, side, run.trayW()); box(); spawn(); guy = guy || person(); feet(guy, home().x, home().y, side === 'left'); run.mech = {kind: 'catch'}; },
       check: async ans => {
         if (ans.make) {
           const miss = need.find(k => !have.has(k));
@@ -346,13 +380,24 @@ window.KhelMech = function (K) {
           return {ok: false, line: missing[miss] || b.hint};
         }
         const f = ans.float, p = f ? {x: f.x, y: f.y} : run.tgtPx(b.at);
+        const W = frame.clientWidth, h = home(), gx = f ? Math.max(26, Math.min(W - 26, f.x)) : h.x;
         if (decoys[ans.item]) {
-          hit(p.x, p.y, false);
+          if (f && guy) { await runTo(h.x, gx); act(guy, 'reach', 420); await wait(fast ? 30 : 200); }
+          hit(p.x, p.y, false); act(guy, 'no');
           if (f) { f.d.classList.remove('slip'); void f.d.offsetWidth; f.d.classList.add('slip'); }   // it slips out of the hand
+          if (f && guy) runTo(gx, h.x);
           return {ok: false, line: decoys[ans.item]};
         }
-        if (f) { floats = floats.filter(x => x !== f); const bx = fx.querySelector('.basket').getBoundingClientRect(), r0 = frame.getBoundingClientRect();
-          await flyArc(f.d, p, {x: bx.left - r0.left + bx.width / 2, y: bx.top - r0.top + 30}, 60, 450); f.d.remove(); }
+        if (f) { floats = floats.filter(x => x !== f); const bx = fx.querySelector('.basket').getBoundingClientRect(), r0 = frame.getBoundingClientRect(), Z = {x: bx.left - r0.left + bx.width / 2, y: bx.top - r0.top + 30};
+          if (guy) {
+            await runTo(h.x, gx); guy.classList.add('reach');
+            const top = {x: gx, y: h.y - 76}; await flyArc(f.d, p, top, 20, 300); AU.sfx('catch');
+            guy.classList.add('walk'); feet(guy, gx, h.y, h.x < gx);
+            await tween(fast ? 40 : Math.min(650, 180 + Math.abs(h.x - gx) * 1.1), t => { const x = gx + (h.x - gx) * t; feet(guy, x, h.y); place(f.d, x, h.y - 76, .8); }, ease.inOut);
+            guy.classList.remove('walk', 'reach'); act(guy, 'throw', 450);
+            await flyArc(f.d, {x: h.x, y: h.y - 76}, Z, 50, 320); act(guy, 'yes');
+          } else await flyArc(f.d, p, Z, 60, 450);
+          f.d.remove(); }
         have.add(ans.item); AU.sfx('catch'); hit(p.x, p.y, true); box();
         const km = kitOf(ans.item), fm = km.formula || '', nC = (/^C(\d*)(?![a-z])/.exec(fm) || [])[1];
         if (fm) rise(p.x, p.y - 20, `${km.shown || fm.replace(/([+-])(\d*)$/, '').replace(/\d/g, dd => '₀₁₂₃₄₅₆₇₈₉'[+dd])} · ${nC === undefined ? 0 : (nC || 1)}C`);   // what it is, in its own atoms
@@ -361,7 +406,7 @@ window.KhelMech = function (K) {
       demoRun: async () => { for (const k of need) if (!have.has(k)) { const f = floats.find(x => x.k === k); if (f) { f.d.classList.add('glowing'); await wait(fast ? 50 : 900); f.d.classList.remove('glowing'); } } },
       vary: () => spawn()
     });
-    const cleanup = () => { cancelAnimationFrame(raf); floats.forEach(f => f.d.remove()); floats = []; fx.querySelector('.basket')?.remove(); run.mech = null; };
+    const cleanup = () => { cancelAnimationFrame(raf); floats.forEach(f => f.d.remove()); floats = []; fx.querySelector('.basket')?.remove(); guy?.remove(); guy = null; run.mech = null; };
     return run.ask(spec).finally(cleanup);
   }
 
@@ -434,10 +479,21 @@ window.KhelMech = function (K) {
     const buggy = id => { const d = document.createElement('div'); d.className = 'buggy';
       d.innerHTML = `<div class="cargo">${id ? run.v.ghost(id) : ''}</div><svg viewBox="-60 -10 120 50"><rect x="-50" y="-6" width="100" height="26" rx="8" fill="#f08c00" stroke="#fffdf2" stroke-width="4"/><rect x="-40" y="-2" width="80" height="6" rx="3" fill="#ffd8a8"/><g class="wh"><circle cx="-30" cy="26" r="11" fill="#343a40" stroke="#fffdf2" stroke-width="3"/><path d="M-30 17 V35 M-39 26 H-21" stroke="#adb5bd" stroke-width="2.5"/></g><g class="wh"><circle cx="30" cy="26" r="11" fill="#343a40" stroke="#fffdf2" stroke-width="3"/><path d="M30 17 V35 M21 26 H39" stroke="#adb5bd" stroke-width="2.5"/></g></svg>`;
       fx.appendChild(d); return d; };
+    // or a porter carries it on his back, walking the track (Navin, 17:36: "ya aadmi apni kamar par laadke"); by turns
+    const porter = !!token && (F().things || {})[token] && railN++ % 2 === 0;
+    const carrier = id => { const d = person('walk carry porter'), c = document.createElement('div'); c.className = 'pcargo'; c.innerHTML = run.v.ghost(id); d.prepend(c); return d; };
     const rails = () => { const rm = pads.map(p => run.v.path([from, [p.x, p.y]], 'rail')); return () => rm.forEach(f => f()); };
     let unrail = null;
     const ride = async (to, good) => {
       const a = run.v.px(from[0], from[1]), z = run.v.px(to.x, to.y);
+      if (porter) {
+        const d = carrier(token); AU.sfx('hop');
+        await tween(fast ? 80 : 1900, t => feet(d, a.x + (z.x - a.x) * t, a.y + (z.y - a.y) * t + 14, z.x < a.x), ease.inOut);
+        d.classList.remove('walk', 'carry'); hit(z.x, z.y, good);
+        if (good) { d.querySelector('.pcargo')?.remove(); act(d, 'yes'); await wait(fast ? 60 : 900); }
+        else { AU.sfx('thud'); act(d, 'no'); rise(z.x, z.y - 60, '❓ bhatak gaya'); await wait(fast ? 60 : 900); await tween(fast ? 40 : 400, t => { d.style.opacity = 1 - t; }); }
+        d.remove(); return;
+      }
       const d = buggy(token);
       AU.sfx('whistle');
       if (d) await tween(fast ? 80 : 1500, t => place(d, a.x + (z.x - a.x) * t, a.y + (z.y - a.y) * t, .75), ease.inOut);
@@ -465,7 +521,10 @@ window.KhelMech = function (K) {
   /* ---- conveyor: the things ride a belt; tap the right one and it is sent to the place ---- */
   function conveyor(run, b) {
     const right = b.right || [], [demoItem, demoTarget] = right[0] || [], to = demoTarget;
-    let riders = [], raf = 0, last = 0, belt = null;
+    let riders = [], raf = 0, last = 0, belt = null, guy = null, gy = 0;
+    // the belt's hand stands on the belt (or under it, when it runs along the top): the tapped thing jumps into his hands
+    // and he throws it to the place (Navin, 17:36: "conveyor belt ... ke liye use karenge")
+    const gx = () => Math.max(40, frame.clientWidth * .18);   // left of the directive chip (bottom middle)
     const beltY = () => {   // along the bottom, or along the top when the bottom would hide more of what is on the screen: names, faces, beads, things (job kh5: the belt hid the air's CO₂)
       const H = frame.clientHeight, f = frame.getBoundingClientRect(), low = H - 54, high = 100;
       const els = [...document.querySelectorAll('#kLabels > g, #kBeads > g, #kItems > g, .cface')]
@@ -477,6 +536,7 @@ window.KhelMech = function (K) {
       riders.forEach(r => r.d.remove()); belt?.remove();
       const W = frame.clientWidth, y = beltY(), list = shuffle(b.tray || [demoItem]);
       belt = document.createElement('div'); belt.className = 'belt'; belt.style.top = (y - 26) + 'px'; fx.appendChild(belt);
+      guy = guy || person(); gy = y > frame.clientHeight / 2 ? y - 22 : y + 104; feet(guy, gx(), gy); guy.classList.toggle('under', gy > y);
       const gap = W / Math.max(3, list.length);
       riders = list.map((k, i) => {
         const d = thingDiv(run, k, 'float rider'); d.dataset.item = k;
@@ -493,8 +553,13 @@ window.KhelMech = function (K) {
       cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
     };
     const send = async r => {
-      r.busy = true; const z = run.tgtPx(to); AU.sfx('catch'); AU.sfx('whoosh');
-      await flyArc(r.d, {x: r.x, y: r.y}, z, 90, 520);
+      r.busy = true; const z = run.tgtPx(to); AU.sfx('catch');
+      if (guy) {
+        const hp = {x: gx(), y: gy - 78}; guy.classList.add('reach'); guy.classList.toggle('flip', z.x < hp.x);
+        await flyArc(r.d, {x: r.x, y: r.y}, hp, 30, 300); guy.classList.remove('reach'); act(guy, 'throw', 450); AU.sfx('whoosh');
+        await flyArc(r.d, hp, z, 90, 520);
+      } else { AU.sfx('whoosh'); await flyArc(r.d, {x: r.x, y: r.y}, z, 90, 520); }
+      act(guy, right.some(([i, t]) => (i === '*' || i === r.k) && t === to) ? 'yes' : 'no');
       hit(z.x, z.y, right.some(([i, t]) => (i === '*' || i === r.k) && t === to));
       r.d.style.opacity = 0; run.give({item: r.k, target: to});
     };
@@ -507,7 +572,7 @@ window.KhelMech = function (K) {
       demoRun: async () => { const r = riders.find(x => x.k === demoItem); if (r) { r.d.classList.add('glowing'); await wait(fast ? 50 : 1200); r.d.classList.remove('glowing'); } },
       vary: () => lay()
     });
-    const cleanup = () => { cancelAnimationFrame(raf); riders.forEach(r => r.d.remove()); riders = []; belt?.remove(); belt = null; run.v.glow([], []); run.mech = null; };
+    const cleanup = () => { cancelAnimationFrame(raf); riders.forEach(r => r.d.remove()); riders = []; belt?.remove(); belt = null; guy?.remove(); guy = null; run.v.glow([], []); run.mech = null; };
     return run.ask(spec).finally(cleanup);
   }
 

@@ -303,34 +303,75 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 #fx .verdict{position:absolute;left:50%;top:calc(var(--hudh) + 8px);transform:translateX(-50%);z-index:7;font-weight:900;font-size:max(15px,calc(var(--u)*2));padding:8px 18px;border-radius:99px;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:airpop .35s;white-space:nowrap}
 #fx .verdict.ok{background:#ebfbee;color:#2b8a3e;border:3px solid #2f9e44}
 #fx .verdict.no{background:#fff5f5;color:#c92a2a;border:3px solid #e03131}
-.sj .sjf{font-style:normal;font-size:1.5em;line-height:1;flex:none}
+/* 17:40: a face on each button; a wrong pick makes the right one smile slyly, a right pick beats the other one */
+.sjb .sjf{font-style:normal;font-size:1.35em;line-height:1;margin-right:4px;vertical-align:-3px;display:inline-block}
+.sjb.sly .sjf{animation:sly .5s ease-in-out 3}
+@keyframes sly{50%{transform:scale(1.35) rotate(-10deg)}}
+.sjb.sly{background:#fff3bf;color:#7a4a00;opacity:1}
 .sj.smirk{animation:nope .45s;border-color:#e8590c}
 .panel .vs{align-self:center;font-weight:900;color:#c2255c;font-size:13px;letter-spacing:2px;margin:-2px 0}
-/* Navin, 14 December 2026, 16:03: the saathi, a cartoon friend who walks level by level; "No!" and "Yess!" */
-#fx .buddy{position:absolute;left:0;top:0;width:52px;height:80px;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-#fx .buddy svg{width:52px;height:80px;overflow:visible}
-#fx .buddy .bbody{animation:bbreath 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+/* Navin, 14 December 2026, 16:03 and 17:36: the cartoon friend works inside a way (the railway porter, the catcher, the
+   belt's hand, the gunner, the slinger, the one on the true-or-false card) and walks the flags on the level screen; he no
+   longer roams the picture. Faces right; .flip faces left. */
+#fx .person{position:absolute;left:0;top:0;width:46px;height:70px;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+#fx .person svg{position:relative;width:46px;height:70px;overflow:visible}
+#fx .person.flip svg{transform:scaleX(-1)}
+#fx .person .pb{animation:bbreath 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes bbreath{50%{transform:scaleY(1.03)}}
-#fx .buddy .leg,#fx .buddy .arm{transform-box:fill-box}
-#fx .buddy .leg{transform-origin:50% 0}
-#fx .buddy .arm{transform-origin:100% 0}
-#fx .buddy .arm.r{transform-origin:0 0}
-#fx .buddy.walk .leg.l{animation:bstep .32s ease-in-out infinite}
-#fx .buddy.walk .leg.r{animation:bstep .32s ease-in-out infinite reverse}
+#fx .person .leg,#fx .person .arm{transform-box:fill-box;transition:rotate .18s}
+#fx .person .leg{transform-origin:50% 0}
+#fx .person .arm.l{transform-origin:100% 0}
+#fx .person .arm.r{transform-origin:0 0}
+#fx .person .my,#fx .person .mn{display:none}
+#fx .person.yes .mo,#fx .person.no .mo{display:none}
+#fx .person.yes .my,#fx .person.no .mn{display:inline}
+#fx .person.walk .leg.l{animation:bstep .32s ease-in-out infinite}
+#fx .person.walk .leg.r{animation:bstep .32s ease-in-out infinite reverse}
 @keyframes bstep{0%{rotate:-22deg}50%{rotate:22deg}100%{rotate:-22deg}}
-#fx .buddy.yes .bbody{animation:byes .65s ease-out 2}
+#fx .person.yes .pb{animation:byes .65s ease-out 2}
 @keyframes byes{30%{transform:translateY(-14px)}60%{transform:translateY(0)}}
-#fx .buddy.yes .arm.r{animation:bpump .32s ease-in-out 4}
+#fx .person.yes .arm.r{animation:bpump .32s ease-in-out 4}
 @keyframes bpump{50%{rotate:-140deg}}
-#fx .buddy.no .bbody{animation:bno .5s ease-in-out 2}
+#fx .person.no .pb{animation:bno .5s ease-in-out 2}
 @keyframes bno{25%{rotate:-8deg}75%{rotate:8deg}}
-#fx .buddy.no .arm.l{animation:bwave .25s ease-in-out 4}
+#fx .person.no .arm.l{animation:bwave .25s ease-in-out 4}
 @keyframes bwave{50%{rotate:70deg}}
-#fx .buddy .bsay{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.5);opacity:0;white-space:nowrap;font-weight:900;font-size:15px;padding:3px 10px;border-radius:99px;transition:opacity .2s,transform .2s}
-#fx .buddy .bsay.on{opacity:1;transform:translateX(-50%) scale(1)}
-#fx .buddy .bsay.yes{background:#2f9e44;color:#fff}
-#fx .buddy .bsay.no{background:#e03131;color:#fff}
-#fx .lflag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font-weight:900;font-size:14px;color:#8a5300;text-shadow:0 0 3px #fff,0 0 6px #fff;animation:airpop .35s}
-#fx .lflag.done{color:#2b8a3e;opacity:.8}
-#fx .lvl{position:absolute;left:118px;top:9px;z-index:6;pointer-events:none;background:#fff9db;color:#8a5300;border:2px solid #f08c00;font-weight:900;font-size:13px;padding:3px 10px;border-radius:99px}
-@media(prefers-reduced-motion:reduce){#fx .buddy *{animation:none!important}}
+/* the porter: the load on his back, both hands up behind to hold it, bent a little */
+#fx .person.carry .pb{rotate:7deg}
+#fx .person.carry .arm.l{rotate:150deg}#fx .person.carry .arm.r{rotate:-150deg}
+#fx .person .pcargo{position:absolute;left:50%;top:-30px;width:66px;height:46px;transform:translateX(-50%)}
+#fx .person .pcargo svg{width:100%;height:100%;position:static}
+/* arms up to catch, with a little jump */
+#fx .person.reach .arm.l{rotate:124deg}#fx .person.reach .arm.r{rotate:-124deg}
+#fx .person.reach .pb{animation:bjump .4s ease-out}
+@keyframes bjump{40%{transform:translateY(-18px)}}
+/* a throw: the right arm swings over */
+#fx .person.throw .arm.r{animation:bthrow .45s ease-out}
+@keyframes bthrow{0%{rotate:-170deg}60%{rotate:-30deg}100%{rotate:-55deg}}
+/* holding the gun or the sling: hands forward; a pull leans back; a shot kicks */
+#fx .person.hold .arm.r{rotate:-55deg}#fx .person.hold .arm.l{rotate:-105deg}
+#fx .person.pull .pb{rotate:-12deg}
+#fx .person.kick .pb{animation:bkick .3s ease-out}
+@keyframes bkick{30%{transform:translateX(-8px) rotate(-6deg)}}
+/* on the true-or-false card: smaller, at the card's edge by the statement just marked */
+#fx .person.sjp{width:38px;height:58px;transform:translate(-50%,-100%);transition:left .25s,top .25s;z-index:7}
+#fx .person.sjp svg{width:38px;height:58px}
+#fx .person .psay{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.5);opacity:0;white-space:nowrap;font-weight:900;font-size:15px;padding:3px 10px;border-radius:99px;transition:opacity .2s,transform .2s}
+#fx .person .psay.on{opacity:1;transform:translateX(-50%) scale(1)}
+#fx .person .psay.yes{background:#2f9e44;color:#fff}
+#fx .person .psay.no{background:#e03131;color:#fff}
+#fx .person.sjp .psay{left:auto;right:55%;bottom:72%;transform:scale(.5);transform-origin:100% 100%}
+#fx .person.sjp .psay.on{transform:scale(1)}
+#fx .person.sjp.flip .psay{right:auto;left:55%;transform-origin:0 100%}
+/* the level screen: the round's questions as flags along a path; the friend walks to the last one cleared */
+#fx .lmap{position:absolute;inset:0;z-index:9;background:rgba(16,32,29,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:calc(var(--hudh) + 6px) 16px 14px;animation:airpop .3s}
+#fx .lmap .lmh{color:#fff;font-weight:900;font-size:max(18px,calc(var(--u)*2.6));text-align:center}
+#fx .lmap .lmh b{display:inline-block;margin-left:10px;color:#2b2100;background:#ffd43b;border-radius:99px;padding:1px 12px}
+#fx .lmap .lmb{position:relative;width:min(94%,780px);flex:1;max-height:62%;min-height:130px;background:linear-gradient(180deg,#f8f0dc,#eadbb8);border:4px solid #8a5300;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#fx .lmap .lmb>svg{position:absolute;inset:0;width:100%;height:100%}
+#fx .lmap .lf{position:absolute;transform:translate(-50%,-100%);font-size:max(18px,calc(var(--u)*2.6));line-height:1;text-align:center}
+#fx .lmap .lf i{display:block;font-style:normal;font-size:11px;font-weight:900;color:#8a5300}
+#fx .lmap .lf.ok i{color:#2b8a3e}
+#fx .lmap .person.lmp{transform:translate(-70%,-100%);z-index:2}
+#fx .lmap .lgo{min-width:120px}
+@media(prefers-reduced-motion:reduce){#fx .person *{animation:none!important}}

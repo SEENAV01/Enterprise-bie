@@ -469,17 +469,36 @@ class Page(unittest.TestCase):
         self.assertIn("const buggy = id =>", mech)
         self.assertIn("deal.className = 'deal'", mech)
         self.assertIn("direct(kind) {", core)
-        # 15:46: each way named as it comes; chor-sipahi faces on true-or-false; a what-if that says what it tests
+        # 15:46: each way named as it comes; a what-if that says what it tests
         self.assertIn("t.className = 'waypop'", core)
-        self.assertIn("'😏' : '😢'", core)
         self.assertIn("cap.className = 'trycap'", core)
         self.assertIn("Tumhara andaaza sahi nikla", core)
-        # 16:03: a cartoon friend who walks level by level, "No!" and "Yess!"; the dark retired
-        self.assertIn("buddyInit(n) {", core)
-        self.assertIn("this.buddyDo('yes')", core)
-        self.assertIn("this.buddyDo('no')", core)
-        self.assertIn("if (kind === 'raat' && false)", core)
+        # 17:40: the faces are on the Sach and Jhooth buttons themselves (chor-sipahi was only his example): a wrong pick
+        # makes the right button smile slyly, a right pick beats the other one; no "chor" words on the screen
+        self.assertIn("spec.sjBtn = {id, [truth]: '😏'}", core)
+        self.assertIn("(m === v ? '😄' : '😖')", core)
+        self.assertNotIn("Chor pakdo", core)
+        self.assertNotIn("🕵", core)
+        self.assertNotIn('class="sjf">${face(o)}', core)
+        # 17:36: the roaming friend is gone; the friend works only inside a way, and the levels have their own screen
+        for gone in ("buddyInit", "buddyTo", "buddyDo", "lflag", "this.curFlag"):
+            self.assertNotIn(gone, core)
+        self.assertIn("window.KhelPerson = `<svg", mech)
+        self.assertIn("const carrier = id =>", mech)                 # the railway porter, by turns with the buggy
+        self.assertIn("railN++ % 2 === 0", mech)
+        self.assertEqual(mech.count("guy = guy || person("), 4)       # the slinger, the gunner, the catcher, the belt's hand
+        self.assertIn("act(guy, 'throw', 450)", mech)
+        self.assertIn("this.sjGuy('no', id)", core)                  # the one on the true-or-false card
+        self.assertIn("this.sjGuy('yes', id)", core)
+        self.assertIn("levelMap(final) {", core)
+        self.assertIn("await this.levelMap(true)", core)             # at the round's end
+        self.assertIn("await this.levelMap(false)", core)            # halfway through a round
+        self.assertIn("if (kind === 'raat' && false)", core)          # 16:03: the dark retired
         self.assertIn("this.direct(style || k)", core)
+        css = (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8")
+        for pose in ("walk", "carry", "reach", "throw", "hold", "pull", "kick", "yes", "no"):
+            self.assertIn(f"#fx .person.{pose} ", css, pose)
+        self.assertNotIn(".buddy", css)
 
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
