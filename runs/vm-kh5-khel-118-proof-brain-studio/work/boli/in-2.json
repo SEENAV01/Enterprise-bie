@@ -1,0 +1,167 @@
+{
+ "h_4c": {
+  "who": "PEPcase",
+  "en": "Add the catcher's carbons to the one that CO₂ brings."
+ },
+ "d_4c": {
+  "who": "PEPcase",
+  "en": "Four carbons: three from PEP and one from CO₂. That is OAA, oxaloacetic acid."
+ },
+ "b_oaa": {
+  "who": "PEPcase",
+  "en": "The C₄ acid OAA is formed in the mesophyll cells.",
+  "book": true
+ },
+ "q_mal": {
+  "who": "PEPcase",
+  "en": "OAA changes before it leaves this cell. What does it become?"
+ },
+ "x_m_pga": {
+  "who": "PEPcase",
+  "en": "3-PGA needs RuBisCO, and this cell has none."
+ },
+ "x_m_glu": {
+  "who": "Mesophyll cell",
+  "en": "No sugar is made in me. I only catch CO₂ and pass it on."
+ },
+ "x_m_pyr": {
+  "who": "PEPcase",
+  "en": "Pyruvate is what is left after the CO₂ is set free, later, next door."
+ },
+ "h_mal": {
+  "who": "PEPcase",
+  "en": "One of them is the sour acid of an unripe apple."
+ },
+ "d_mal": {
+  "who": "PEPcase",
+  "en": "Malic acid, or aspartic acid. Both still hold all four carbons."
+ },
+ "s_mal": {
+  "who": "Malic acid",
+  "en": "OAA changes fast, so the carbon now rides in me, malic acid. I am steady enough for the trip."
+ },
+ "q_road": {
+  "who": "Malic acid",
+  "en": "I must get into the bundle sheath cell. Which way do I go?"
+ },
+ "x_road_air": {
+  "who": "Malic acid",
+  "en": "Out in the air space I would be lost. I travel inside, from one cell's fluid to the other's."
+ },
+ "x_road_xy": {
+  "who": "Malic acid",
+  "en": "Xylem carries water up from the roots. It is not a road between these two cells."
+ },
+ "h_road": {
+  "who": "Malic acid",
+  "en": "Stay inside living cells all the way: the road runs through the wall the two cells share."
+ },
+ "d_road": {
+  "who": "Plasmodesmata",
+  "en": "Through us, the plasmodesmata: tiny channels across the wall that join the two cells' insides."
+ },
+ "s_pd": {
+  "who": "Plasmodesmata",
+  "en": "Plasmo means the cell's living fluid, desmata means bonds. We join the two cells' fluid through the wall."
+ },
+ "b_mal": {
+  "who": "Malic acid",
+  "en": "It then forms other 4-carbon compounds like malic acid or aspartic acid in the mesophyll cells itself, which are transported to the bundle sheath cells.",
+  "book": true
+ },
+ "q_split": {
+  "who": "Bundle sheath cell",
+  "en": "Malic acid is inside me now. What happens to it here?"
+ },
+ "x_sp_rubp": {
+  "who": "RuBisCO",
+  "en": "I take CO₂, not a whole acid. The acid must give its CO₂ up first."
+ },
+ "x_sp_sugar": {
+  "who": "Bundle sheath cell",
+  "en": "Sugar comes only from the Calvin cycle. Malic acid just carries the carbon."
+ },
+ "x_sp_back": {
+  "who": "Bundle sheath cell",
+  "en": "Then no CO₂ would ever reach RuBisCO, and the whole trip would be wasted."
+ },
+ "h_split": {
+  "who": "Bundle sheath cell",
+  "en": "Think of a bee at its hive: it empties what it carried."
+ },
+ "d_split": {
+  "who": "Bundle sheath cell",
+  "en": "It breaks: the CO₂ comes free inside me, and a 3-carbon piece is left over."
+ },
+ "s_split": {
+  "who": "Bundle sheath cell",
+  "en": "That was decarboxylation: CO₂ taken off the acid. My thick walls hold it in, so CO₂ piles up inside me."
+ },
+ "b_split": {
+  "who": "Bundle sheath cell",
+  "en": "In the bundle sheath cells these C₄ acids are broken down to release CO₂ and a 3-carbon molecule.",
+  "book": true
+ },
+ "q_rubp": {
+  "who": "RuBisCO",
+  "en": "The freed CO₂ is beside me. Which molecule do I join it to?"
+ },
+ "x_r_pep": {
+  "who": "Bundle sheath cell",
+  "en": "PEP is the mesophyll's catcher. I lack PEPcase, so PEP is no use to me."
+ },
+ "x_r_pyr": {
+  "who": "Pyruvate",
+  "en": "Not me! I am the leftover, heading back to the mesophyll to be rebuilt."
+ },
+ "x_r_pc": {
+  "who": "PEPcase",
+  "en": "I am in the other cell, behind the thick wall. The freed CO₂ is in the bundle sheath."
+ },
+ "x_r_mc": {
+  "who": "Mesophyll cell",
+  "en": "I have no RuBisCO, so the second catch cannot happen in me."
+ },
+ "x_r_any": {
+  "who": "RuBisCO",
+  "en": "Bring my partner to me. I make the second catch."
+ },
+ "h_rubp": {
+  "who": "RuBisCO",
+  "en": "My partner has five carbons, and the Calvin cycle builds it again and again."
+ },
+ "d_rubp": {
+  "who": "RuBisCO",
+  "en": "RuBP, five carbons. I join the CO₂ to it, and two 3-PGA come out."
+ },
+ "s_rubp": {
+  "who": "RuBisCO",
+  "en": "The CO₂ joined RuBP and became two 3-PGA. From here the Calvin cycle builds sugar, in this cell only."
+ },
+ "b_calvin": {
+  "who": "RuBisCO",
+  "en": "The CO₂ released in the bundle sheath cells enters the C₃ or the Calvin pathway, a pathway common to all plants.",
+  "book": true
+ },
+ "b_rich": {
+  "who": "Bundle sheath cell",
+  "en": "The bundle sheath cells are … rich in an enzyme Ribulose bisphosphate carboxylase-oxygenase (RuBisCO), but lack PEPcase.",
+  "book": true
+ },
+ "q_twice": {
+  "who": "RuBisCO",
+  "en": "Count this carbon's catches since it left the air. How many times has it been fixed?"
+ },
+ "x_tw_once": {
+  "who": "PEPcase",
+  "en": "I fixed it first, into OAA, back in the mesophyll."
+ },
+ "x_tw_three": {
+  "who": "Bundle sheath cell",
+  "en": "Decarboxylation set the CO₂ free. Setting free is the opposite of fixing."
+ },
+ "h_twice": {
+  "who": "RuBisCO",
+  "en": "Count the enzymes that joined it to a molecule."
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "bie.khel-world/1",
+ "film_world": "do-cells",
+ "light": false,
+ "places": [
+  {"id": "mc", "name": "Mesophyll cell", "at": [17, 55], "label": [8, 40], "aliases": ["Mesophyll"]},
+  {"id": "pepcase", "name": "PEPcase", "at": [27, 38], "aliases": ["PEP carboxylase"]},
+  {"id": "pd", "name": "Plasmodesmata", "at": [42, 49]},
+  {"id": "bsc", "name": "Bundle sheath cell", "at": [54, 70], "label": [54, 84], "aliases": ["Bundle sheath"]},
+  {"id": "rubisco", "name": "RuBisCO", "at": [87, 61], "label": [79, 72]},
+  {"id": "xylem", "name": "Xylem", "at": [96, 45], "hidden": true, "r": 60},
+  {"id": "g1", "name": "Ground", "at": [46, 93], "hidden": true, "r": 140},
+  {"id": "g2", "name": "Ground", "at": [63, 93], "hidden": true, "r": 140},
+  {"id": "g3", "name": "Ground", "at": [80, 93], "hidden": true, "r": 140},
+  {"id": "g4", "name": "Ground", "at": [95, 93], "hidden": true, "r": 140}
+ ],
+ "regions": [
+  {"id": "air", "name": "Air space", "bead": "CO2", "at": [[20, 92]], "r": 7},
+  {"id": "atp", "name": "ATP in the mesophyll", "bead": "ATP", "at": [[22, 68]], "r": 6},
+  {"id": "bs", "name": "CO₂ in the bundle sheath", "bead": "CO2", "at": [[66, 45]], "r": 6}
+ ],
+ "faces": {"mc": "mc", "pepcase": "pepcase", "pd": "pd", "bsc": "bsc", "rubisco": "rubisco", "wall": [66, 86]},
+ "cams": {
+  "meso": ["mc", "pepcase", "air", "pd"],
+  "trip": ["pepcase", "pd", "bsc", "bs"],
+  "bs": ["pd", "bsc", "rubisco", "bs"],
+  "back": ["rubisco", "pd", "mc", "pepcase"],
+  "road": ["air", "pepcase", "pd", "xylem"],
+  "span": ["mc", "pd", "bsc", "xylem"],
+  "cycle": ["pepcase", "pd", "rubisco", "bs"]
+ },
+ "parts": []
+}

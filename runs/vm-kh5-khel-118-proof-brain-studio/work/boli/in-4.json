@@ -1,0 +1,162 @@
+{
+ "d2_way": {
+  "who": "Malic acid",
+  "en": "From the mesophyll into the bundle sheath, through the plasmodesmata."
+ },
+ "s2_n2": {
+  "who": "Bundle sheath cell",
+  "en": "The acid broke inside me and set its CO₂ free, right where the sugar work happens."
+ },
+ "q2_enz": {
+  "who": "Bundle sheath cell",
+  "en": "The CO₂ is free inside me. Which enzyme makes the second catch?"
+ },
+ "x2e_pc": {
+  "who": "Bundle sheath cell",
+  "en": "I lack PEPcase. It works only in the mesophyll."
+ },
+ "x2e_none": {
+  "who": "Bundle sheath cell",
+  "en": "Nothing turns into sugar by itself. An enzyme must fix the CO₂ first."
+ },
+ "h2_enz": {
+  "who": "Bundle sheath cell",
+  "en": "Its full name says it can join CO₂ or O₂ to its partner."
+ },
+ "d2_enz": {
+  "who": "RuBisCO",
+  "en": "Me, RuBisCO. This cell is rich in me, and has no PEPcase."
+ },
+ "s2_n3": {
+  "who": "RuBisCO",
+  "en": "Second catch done: the CO₂ is in the Calvin cycle now."
+ },
+ "q2_ret": {
+  "who": "Pyruvate",
+  "en": "Draw my way back: from where the acid broke to where I become the catcher again."
+ },
+ "x2r_back": {
+  "who": "Pyruvate",
+  "en": "Backwards. That is the acid's way in; I am going the other way, out."
+ },
+ "x2r_vein": {
+  "who": "Pyruvate",
+  "en": "The vein carries water and sugar away. I go back to the cell that needs me."
+ },
+ "x2r_any": {
+  "who": "Pyruvate",
+  "en": "Start where the acid broke, and end where PEP is needed."
+ },
+ "h2_ret": {
+  "who": "Pyruvate",
+  "en": "I must go where the first catch of CO₂ happens."
+ },
+ "d2_ret": {
+  "who": "Pyruvate",
+  "en": "From the bundle sheath back to the mesophyll. There I become PEP again."
+ },
+ "s2_n4": {
+  "who": "Mesophyll cell",
+  "en": "PEP is back with me, paid for with ATP."
+ },
+ "w_pred": {
+  "who": "RuBisCO",
+  "en": "What if PEPcase stopped working in the mesophyll? What happens to the Calvin cycle in the bundle sheath?"
+ },
+ "w_stop": {
+  "who": "PEPcase",
+  "en": "I have stopped. Out here, no CO₂ is caught now."
+ },
+ "j_ok": {
+  "who": "RuBisCO",
+  "en": "Right. I used up the CO₂ inside, and no new CO₂ came in. The Calvin cycle nearly stops."
+ },
+ "j_no": {
+  "who": "RuBisCO",
+  "en": "Not quite. I used up the CO₂ inside, and no new CO₂ came in, so the Calvin cycle nearly stops."
+ },
+ "q2_wall": {
+  "who": "Thick wall",
+  "en": "RuBisCO sits right here, and the air is full of CO₂. Why can't it simply take the air's CO₂?"
+ },
+ "x2wl_fix": {
+  "who": "RuBisCO",
+  "en": "I can fix CO₂ all day, whenever enough of it reaches me."
+ },
+ "x2wl_hot": {
+  "who": "Thick wall",
+  "en": "The air still has CO₂ on hot days. The trouble is getting it through me."
+ },
+ "h2_wall": {
+  "who": "Thick wall",
+  "en": "Remember the three marks of a bundle sheath cell; one of them is about its walls."
+ },
+ "d2_wall": {
+  "who": "Thick wall",
+  "en": "My walls are thick, impervious to gaseous exchange. CO₂ gets in mostly locked inside the C₄ acid."
+ },
+ "s2_mend": {
+  "who": "PEPcase",
+  "en": "I am working again. CO₂ comes in inside the C₄ acid, and the pool by RuBisCO fills up again."
+ },
+ "t2": {
+  "who": "Bundle sheath cell",
+  "en": "Without PEPcase I starve of CO₂; with it, CO₂ piles up inside my thick walls. We two need each other."
+ },
+ "q3_pep": {
+  "who": "PEPcase",
+  "en": "Learners often mix up PEP and PEPcase. Which is which?"
+ },
+ "x3p_swap": {
+  "who": "PEPcase",
+  "en": "Swapped. An enzyme helps a reaction and stays unchanged; PEP itself changes when it takes the CO₂."
+ },
+ "x3p_same": {
+  "who": "PEPcase",
+  "en": "Two different things: PEP is a 3-carbon molecule, and I am a protein."
+ },
+ "h3_pep": {
+  "who": "PEPcase",
+  "en": "An enzyme is not used up by the reaction it helps."
+ },
+ "q3_4c": {
+  "who": "Malic acid",
+  "en": "Count carbons. Tick every molecule of this trip that has four."
+ },
+ "x34_pep": {
+  "who": "PEPcase",
+  "en": "PEP has three. It reaches four only after catching CO₂."
+ },
+ "x34_pyr": {
+  "who": "Malic acid",
+  "en": "Pyruvate has three: it is what is left of me after my CO₂ leaves."
+ },
+ "x34_rubp": {
+  "who": "RuBisCO",
+  "en": "RuBP has five carbons. It is my partner in the Calvin cycle."
+ },
+ "h3_4c": {
+  "who": "Malic acid",
+  "en": "Three from the catcher, plus one from CO₂."
+ },
+ "q3_where": {
+  "who": "RuBisCO",
+  "en": "In a C₄ leaf like this one, where does the Calvin cycle run?"
+ },
+ "x3w_meso": {
+  "who": "Mesophyll cell",
+  "en": "That is a C₃ leaf. In a C₄ leaf I lack RuBisCO, so the Calvin cycle cannot run in me."
+ },
+ "x3w_both": {
+  "who": "Bundle sheath cell",
+  "en": "The work is split, not shared: one cell catches, the other builds sugar."
+ },
+ "h3_where": {
+  "who": "RuBisCO",
+  "en": "Follow the CO₂ to the cell rich in me."
+ },
+ "q3_c3": {
+  "who": "Mesophyll cell",
+  "en": "And in a C₃ leaf, such as wheat or rice, where does the Calvin cycle run?"
+ }
+}

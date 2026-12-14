@@ -1,0 +1,257 @@
+{
+ "size": [
+  844,
+  390
+ ],
+ "wrong_first": true,
+ "rounds": {
+  "1": {
+   "ended": false,
+   "res": {
+    "bs3": {
+     "how": "hint",
+     "why": false,
+     "label": "Bundle sheath: teen nishaan"
+    },
+    "kranz": {
+     "how": "hint",
+     "why": false,
+     "label": "Kranz ka matlab"
+    },
+    "acc": {
+     "how": "hint",
+     "why": false,
+     "label": "Pehla pakadne wala"
+    },
+    "hco3": {
+     "how": "hint",
+     "why": false,
+     "label": "PEPcase kya jodta hai"
+    },
+    "c4": {
+     "how": "hint",
+     "why": false,
+     "label": "OAA ke carbon"
+    },
+    "mal": {
+     "how": "hint",
+     "why": false,
+     "label": "OAA kya banta hai"
+    },
+    "road": {
+     "how": "hint",
+     "why": false,
+     "label": "Raasta: plasmodesmata"
+    },
+    "split": {
+     "how": "hint",
+     "why": false,
+     "label": "Bundle sheath mein kya hota hai"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "first": {
+     "how": "hint",
+     "why": true,
+     "label": "Pehli pakad mesophyll mein kyon"
+    },
+    "nosugar": {
+     "how": "hint",
+     "why": true,
+     "label": "Mesophyll sugar kyon nahi"
+    },
+    "way": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ acid ki disha"
+    },
+    "enz": {
+     "how": "hint",
+     "why": false,
+     "label": "Doosri pakad kiski"
+    },
+    "ret": {
+     "how": "hint",
+     "why": false,
+     "label": "Pyruvate ki disha"
+    },
+    "w_pred": {
+     "how": "missed",
+     "why": false,
+     "label": "Andaaza: PEPcase band"
+    },
+    "wall": {
+     "how": "hint",
+     "why": true,
+     "label": "Hawa ki CO₂ seedhe kyon nahi"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "pepname": {
+     "how": "hint",
+     "why": false,
+     "label": "PEP ya PEPcase",
+     "inTime": true
+    },
+    "four": {
+     "how": "hint",
+     "why": false,
+     "label": "Chaar carbon wale",
+     "inTime": true
+    },
+    "where4": {
+     "how": "hint",
+     "why": false,
+     "label": "Calvin cycle kahan (C₄)",
+     "inTime": true
+    },
+    "where3": {
+     "how": "hint",
+     "why": false,
+     "label": "Calvin cycle kahan (C₃)",
+     "inTime": true
+    },
+    "bill": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ ka bill (har CO₂)",
+     "inTime": true
+    },
+    "glu": {
+     "how": "hint",
+     "why": false,
+     "label": "Ek glucose ka bill",
+     "inTime": true
+    },
+    "five": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ ki paanch baatein",
+     "inTime": true
+    },
+    "trop": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ paudhe kahan",
+     "inTime": true
+    },
+    "plants": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ paudhe pehchano",
+     "inTime": true
+    },
+    "look": {
+     "how": "hint",
+     "why": false,
+     "label": "Bahar se pehchan?",
+     "inTime": true
+    },
+    "name4": {
+     "how": "hint",
+     "why": false,
+     "label": "C₄ ka 4",
+     "inTime": true
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 12,
+   "miss": []
+  }
+ },
+ "stuck": [
+  "round 1: question 'rubp' not passed after 7 tries"
+ ],
+ "missing": [],
+ "errors": [],
+ "shots": [
+  "00_title.png",
+  "c_01.png",
+  "c_02.png",
+  "c_03.png",
+  "c_04.png",
+  "c_05.png",
+  "c_06.png",
+  "c_07.png",
+  "c_08.png",
+  "c_09.png",
+  "c_10.png",
+  "c_11.png",
+  "c_12.png",
+  "c_end.png",
+  "r1_01_bs3.png",
+  "r1_01_bs3_wrong.png",
+  "r1_02_kranz.png",
+  "r1_02_kranz_wrong.png",
+  "r1_03_acc.png",
+  "r1_03_acc_wrong.png",
+  "r1_04_hco3.png",
+  "r1_04_hco3_wrong.png",
+  "r1_05_c4.png",
+  "r1_05_c4_wrong.png",
+  "r1_06_mal.png",
+  "r1_06_mal_wrong.png",
+  "r1_07_road.png",
+  "r1_07_road_wrong.png",
+  "r1_08_split.png",
+  "r1_08_split_wrong.png",
+  "r1_09_rubp.png",
+  "r1_09_rubp_wrong.png",
+  "r1_end.png",
+  "r2_01_first.png",
+  "r2_01_first_wrong.png",
+  "r2_02_nosugar.png",
+  "r2_02_nosugar_wrong.png",
+  "r2_03_way.png",
+  "r2_03_way_wrong.png",
+  "r2_04_enz.png",
+  "r2_04_enz_wrong.png",
+  "r2_05_ret.png",
+  "r2_05_ret_wrong.png",
+  "r2_06_w_pred.png",
+  "r2_06_w_pred_wrong.png",
+  "r2_07_wall.png",
+  "r2_07_wall_wrong.png",
+  "r2_end.png",
+  "r3_01_pepname.png",
+  "r3_01_pepname_wrong.png",
+  "r3_02_four.png",
+  "r3_02_four_wrong.png",
+  "r3_03_where4.png",
+  "r3_03_where4_wrong.png",
+  "r3_04_where3.png",
+  "r3_04_where3_wrong.png",
+  "r3_05_bill.png",
+  "r3_05_bill_wrong.png",
+  "r3_06_glu.png",
+  "r3_06_glu_wrong.png",
+  "r3_07_five.png",
+  "r3_07_five_wrong.png",
+  "r3_08_trop.png",
+  "r3_08_trop_wrong.png",
+  "r3_09_plants.png",
+  "r3_09_plants_wrong.png",
+  "r3_10_look.png",
+  "r3_10_look_wrong.png",
+  "r3_11_name4.png",
+  "r3_11_name4_wrong.png",
+  "r3_end.png"
+ ],
+ "seconds": {
+  "1": 65.4,
+  "2": 52.5,
+  "3": 62.8,
+  "ch": 55.6,
+  "all": 71.3
+ },
+ "parallel": true,
+ "ok": false
+}

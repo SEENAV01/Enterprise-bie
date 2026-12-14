@@ -1,0 +1,165 @@
+{
+ "d_twice": {
+  "who": "RuBisCO",
+  "en": "Twice: PEPcase fixed it in the mesophyll, and I fixed it again here. Not one carbon was lost."
+ },
+ "q_back": {
+  "who": "Pyruvate",
+  "en": "I am the 3-carbon leftover. Where am I made into PEP again?"
+ },
+ "x_b_bsc": {
+  "who": "Bundle sheath cell",
+  "en": "Not in me. This cell has no PEPcase, so it has no use for PEP."
+ },
+ "x_b_rub": {
+  "who": "RuBisCO",
+  "en": "I use RuBP, not PEP. My partner is rebuilt by the Calvin cycle."
+ },
+ "x_b_any": {
+  "who": "Pyruvate",
+  "en": "That is not where I am needed. Take me to the cell that needs a fresh catcher."
+ },
+ "h_back": {
+  "who": "Pyruvate",
+  "en": "Think of the empty bee: where does it fly to fill up again?"
+ },
+ "d_back": {
+  "who": "Pyruvate",
+  "en": "Back to the mesophyll, where the air's CO₂ is caught. There I become PEP again."
+ },
+ "q_price": {
+  "who": "Mesophyll cell",
+  "en": "Turning pyruvate back into PEP costs energy. Put the price for one CO₂ on the scale."
+ },
+ "x_p_nadph": {
+  "who": "Mesophyll cell",
+  "en": "NADPH pays for the Calvin cycle's steps. Rebuilding PEP is paid in another coin."
+ },
+ "x_p_co2": {
+  "who": "Mesophyll cell",
+  "en": "CO₂ is what PEP will catch next, not what pays for it."
+ },
+ "x_p_miss": {
+  "who": "Mesophyll cell",
+  "en": "Nothing paid yet. Rebuilding PEP needs energy."
+ },
+ "x_p_extra": {
+  "who": "Mesophyll cell",
+  "en": "Too much. The price is two of them for each CO₂ caught."
+ },
+ "h_price": {
+  "who": "Mesophyll cell",
+  "en": "It is paid in energy, not in reducing power: two units for each CO₂."
+ },
+ "d_price": {
+  "who": "Mesophyll cell",
+  "en": "2 ATP for each CO₂: that is the extra price of the C₄ way."
+ },
+ "s_price": {
+  "who": "Mesophyll cell",
+  "en": "Two ATP spent for this one CO₂. That extra cost makes the C₄ way dearer than the C₃ way."
+ },
+ "q_cycle": {
+  "who": "Mesophyll cell",
+  "en": "This pathway counts as a cycle. Why?"
+ },
+ "x_cy_co2": {
+  "who": "RuBisCO",
+  "en": "The CO₂ goes one way, from the air to me. It is the catcher that comes back."
+ },
+ "x_cy_turns": {
+  "who": "Bundle sheath cell",
+  "en": "Only the mesophyll catches from the air. I never do PEPcase's job."
+ },
+ "h_cycle": {
+  "who": "Mesophyll cell",
+  "en": "Ask what was used up at the start, and what you just made."
+ },
+ "d_cycle": {
+  "who": "Mesophyll cell",
+  "en": "PEP, the catcher, is made again at the end, so the same steps can run all day."
+ },
+ "b_regen": {
+  "who": "Mesophyll cell",
+  "en": "The 3-carbon molecule is transported back to the mesophyll where it is converted to PEP again, thus, completing the cycle.",
+  "book": true
+ },
+ "b_hs": {
+  "who": "Mesophyll cell",
+  "en": "This pathway that has been named the Hatch and Slack Pathway, is again a cyclic process.",
+  "book": true
+ },
+ "t1": {
+  "who": "Mesophyll cell",
+  "en": "One CO₂ handed to the Calvin cycle, and PEP back in place for the next one: one turn of the Hatch and Slack pathway."
+ },
+ "q2_first": {
+  "who": "Mesophyll cell",
+  "en": "RuBisCO is next door. Why must I be the one to catch the air's CO₂?"
+ },
+ "x2f_sugar": {
+  "who": "Mesophyll cell",
+  "en": "I make no sugar at all. I only catch CO₂ and pass it on."
+ },
+ "x2f_harm": {
+  "who": "Bundle sheath cell",
+  "en": "CO₂ does me no harm. I need it badly; I just cannot get much straight from the air."
+ },
+ "h2_first": {
+  "who": "Mesophyll cell",
+  "en": "Which of us touches the air spaces, and which one is walled in?"
+ },
+ "d2_first": {
+  "who": "Mesophyll cell",
+  "en": "The air's CO₂ meets me first. The bundle sheath's thick walls let little gas in, so I catch it and send it in."
+ },
+ "s2_n1": {
+  "who": "PEPcase",
+  "en": "Caught. The carbon sits in OAA, then in malic acid, ready to travel."
+ },
+ "q2_nosugar": {
+  "who": "Mesophyll cell",
+  "en": "I have just caught CO₂ myself. Why can't I make sugar from it right here?"
+ },
+ "x2n_chl": {
+  "who": "Mesophyll cell",
+  "en": "I do have chloroplasts. What I lack is the enzyme that starts the Calvin cycle."
+ },
+ "x2n_big": {
+  "who": "PEPcase",
+  "en": "Size is not the problem. Sugar is built only by the Calvin cycle, and its first enzyme is missing here."
+ },
+ "h2_nosugar": {
+  "who": "Mesophyll cell",
+  "en": "Which enzyme starts the Calvin cycle, and which cell is rich in it?"
+ },
+ "d2_nosugar": {
+  "who": "Mesophyll cell",
+  "en": "I lack RuBisCO, so the Calvin cycle cannot run in me. I can only catch and pass on."
+ },
+ "b2_lack": {
+  "who": "Mesophyll cell",
+  "en": "It is important to register that the mesophyll cells lack RuBisCO enzyme.",
+  "book": true
+ },
+ "q2_way": {
+  "who": "Malic acid",
+  "en": "Draw my way: from the cell where I was made to the cell where I give up my CO₂."
+ },
+ "x2w_back": {
+  "who": "Malic acid",
+  "en": "Backwards. I am made in the mesophyll and go into the bundle sheath."
+ },
+ "x2w_vein": {
+  "who": "Malic acid",
+  "en": "The vein is not my stop. I cross straight into the bundle sheath through the shared wall."
+ },
+ "x2w_any": {
+  "who": "Malic acid",
+  "en": "Start at the cell that made me, and end where my CO₂ is set free."
+ },
+ "h2_way": {
+  "who": "Malic acid",
+  "en": "I was made where the first catch happened."
+ }
+}

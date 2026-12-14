@@ -1,0 +1,208 @@
+{
+ "size": [
+  1180,
+  820
+ ],
+ "wrong_first": false,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "bs3": {
+     "how": "self",
+     "why": false,
+     "label": "Bundle sheath: teen nishaan"
+    },
+    "kranz": {
+     "how": "self",
+     "why": false,
+     "label": "Kranz ka matlab"
+    },
+    "acc": {
+     "how": "self",
+     "why": false,
+     "label": "Pehla pakadne wala"
+    },
+    "hco3": {
+     "how": "self",
+     "why": false,
+     "label": "PEPcase kya jodta hai"
+    },
+    "c4": {
+     "how": "self",
+     "why": false,
+     "label": "OAA ke carbon"
+    },
+    "mal": {
+     "how": "self",
+     "why": false,
+     "label": "OAA kya banta hai"
+    },
+    "road": {
+     "how": "self",
+     "why": false,
+     "label": "Raasta: plasmodesmata"
+    },
+    "split": {
+     "how": "self",
+     "why": false,
+     "label": "Bundle sheath mein kya hota hai"
+    },
+    "rubp": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri pakad: RuBP"
+    },
+    "twice": {
+     "how": "self",
+     "why": false,
+     "label": "Kitni baar pakdi"
+    },
+    "back": {
+     "how": "self",
+     "why": false,
+     "label": "Pyruvate kahan lautta"
+    },
+    "price": {
+     "how": "self",
+     "why": false,
+     "label": "PEP ka daam"
+    },
+    "cycle": {
+     "how": "self",
+     "why": true,
+     "label": "Cycle kyon"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "first": {
+     "how": "self",
+     "why": true,
+     "label": "Pehli pakad mesophyll mein kyon"
+    },
+    "nosugar": {
+     "how": "self",
+     "why": true,
+     "label": "Mesophyll sugar kyon nahi"
+    },
+    "way": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ acid ki disha"
+    },
+    "enz": {
+     "how": "self",
+     "why": false,
+     "label": "Doosri pakad kiski"
+    },
+    "ret": {
+     "how": "self",
+     "why": false,
+     "label": "Pyruvate ki disha"
+    },
+    "w_pred": {
+     "how": "self",
+     "why": false,
+     "label": "Andaaza: PEPcase band"
+    },
+    "wall": {
+     "how": "self",
+     "why": true,
+     "label": "Hawa ki CO₂ seedhe kyon nahi"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "pepname": {
+     "how": "self",
+     "why": false,
+     "label": "PEP ya PEPcase",
+     "inTime": true
+    },
+    "four": {
+     "how": "self",
+     "why": false,
+     "label": "Chaar carbon wale",
+     "inTime": true
+    },
+    "where4": {
+     "how": "self",
+     "why": false,
+     "label": "Calvin cycle kahan (C₄)",
+     "inTime": true
+    },
+    "where3": {
+     "how": "self",
+     "why": false,
+     "label": "Calvin cycle kahan (C₃)",
+     "inTime": true
+    },
+    "bill": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ ka bill (har CO₂)",
+     "inTime": true
+    },
+    "glu": {
+     "how": "self",
+     "why": false,
+     "label": "Ek glucose ka bill",
+     "inTime": true
+    },
+    "five": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ ki paanch baatein",
+     "inTime": true
+    },
+    "trop": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ paudhe kahan",
+     "inTime": true
+    },
+    "plants": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ paudhe pehchano",
+     "inTime": true
+    },
+    "look": {
+     "how": "self",
+     "why": false,
+     "label": "Bahar se pehchan?",
+     "inTime": true
+    },
+    "name4": {
+     "how": "self",
+     "why": false,
+     "label": "C₄ ka 4",
+     "inTime": true
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 12,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [],
+ "seconds": {
+  "1": 39.8,
+  "2": 31.5,
+  "3": 38.0,
+  "ch": 50.3,
+  "all": 56.3
+ },
+ "parallel": true,
+ "ok": true
+}
