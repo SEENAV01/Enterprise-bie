@@ -5985,6 +5985,36 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   s), each question wrong first, clean. A key word of a faded line had taken an option's tap here too, because the
   branch began before PR #425's fix: merged in, then clean.
 
+## 14 December 2026 (morning): jobs kf2 and kh5, 11.8's game, the proof on a new heading (PR `khel-kh5-fixes`)
+
+- **Navin, 07:19:** the game's remaining part first ("ek do game ka ek do pr ka"); 08:07: the plans take most of the
+  time, "without degrading quality ultra fast karne ka kuchh socha hai".
+- **Run kf2** (the film of 11.8h, only for its pictures and maps; Rs 0, 78 minutes): plan 35.3 minutes (83 turns,
+  16.98 M in, 250 k out), Codex's pictures 6.1 (7 of 7), place 8.1, review 11.6. needs_fix for the film's own look
+  (words over words on line 16, two still screens, the phone held upright under 24 px on 33 lines); the film is not
+  shown now (the film line waits).
+- **Run kh5** (11.8's game from script fx11 and kf2's pictures; Rs 0, 47.9 minutes, the stage 39.7): plan 20.9
+  (55 turns, 146 k out), language step 1.5 (207 lines, 6 calls at once), first build 5.5, plays 1.3, review 8.8
+  (64 turns), second build and play 1.5. The game: 31 questions over three rounds (13, 7, 11) and a 12-item challenge;
+  the jod engine gave balance 2, true-or-false 4, debate 2, conveyor 1, launcher 1, sling 1, switch 1, the dark in
+  round 2, the clock in round 3, a fast challenge. The maker's review fixed 11 faults in the form itself (the air's
+  CO₂ under the bundle sheath, the CO₂ pile shown as one bead, a pad off the screen, first-person options in another
+  character's mouth in a debate, a badge that went stale) and listed three for the code.
+- **Taught:** the review moved RuBisCO's point beside where the sling stands; a pull under 18 px is no shot, so a
+  right target close to the sling cannot be hit, and the phone's second play stuck on round 1's RuBP (reproduced
+  here). The other three were the review's: a pill's face over its name ("Mal☺cid"), round 3's scale titled
+  "Taraazu" (a round without names hid every title), the conveyor's belt over the bottom band.
+- **Changed in BIE (IMPLEMENTED):** the sling stands by the tray, in the middle or across, wherever each right target
+  needs a real pull (170 px away), else where they are farthest; the belt runs along the bottom or the top, wherever it
+  hides fewer names, faces, beads and things on the screen; a basket's or scale's own title shows in every round,
+  except in a round without names when it names something it needs (`boxTitle`); a pill's face sits above its name.
+  Test: `test_what_job_kh5_found_in_the_player_is_fixed`.
+- **Measured:** kh5's page on the fixed player: phone, each question wrong first, clean (54.5 s; before: stuck on
+  RuBP), tablet clean (45.4 s); the sling stood in the middle for RuBP; 207 of 207 voices in the artifact viewer, 0
+  console errors. The Calvin game (full jod) and 11.6's kh3 game replayed on it, wrong first: clean. Game suites 77 OK.
+- **For speed (Navin's 08:07 question):** the plan is still the biggest step: 60 % of the game stage, and in kf2 35.3
+  of 78 minutes; its time is the model's written tokens (mostly its own thinking at xhigh), not the reading.
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

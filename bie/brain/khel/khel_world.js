@@ -124,7 +124,7 @@ window.KhelWorld = function (root, api, D, ART) {
     const g = el('g', {'data-item': k}, L.kItems); g.innerHTML = ART.thing((D.things || {})[k]);
     st.items[k] = {g, x, y, ph: Math.random() * 6}; setXY(g, x, y);
     const who = Object.keys(D.thingFaces || {}).find(w => D.thingFaces[w] === k);
-    if (who) makeFace(who, g, 0, -2, .62);
+    if (who) makeFace(who, g, 0, ART.small((D.things || {})[k]) ? -2 : -40, .62);   // a pill's face sits above its name, not on it (job kh5: "Mal☺cid")
     return st.items[k];
   }
   function dropThing(k) { const it = st.items[k]; if (!it) return; it.g.remove(); delete st.items[k]; const who = Object.keys(D.thingFaces || {}).find(w => D.thingFaces[w] === k); if (who) delete st.faces[who]; }
