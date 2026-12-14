@@ -270,10 +270,9 @@ def apply(form: dict) -> dict:
             r["twist"] = tw[str(r.get("n"))]
     style, domino = challenge_style(form)
     form.setdefault("challenge_style", style)
-    if domino:
-        for q in form.get("challenge") or []:
-            if q.get("t") == "order":
-                q.setdefault("as", "domino")
+    for q in form.get("challenge") or []:       # the order as dominoes, or on a factory line (14 December 2026)
+        if q.get("t") == "order":
+            q.setdefault("as", "domino" if domino else "factory")
     count = {}
     for ways in chosen.values():
         for w in ways.values():

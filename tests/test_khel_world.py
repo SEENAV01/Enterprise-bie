@@ -260,6 +260,25 @@ class OpenGround(unittest.TestCase):
             self.assertLessEqual(math.hypot(x - 240, y - 675), 6 / 100 * 1600 + 1)
 
 
+class Walls(unittest.TestCase):
+    def test_a_walls_lines_reach_the_world_in_picture_units(self):
+        # Navin, 14 December 2026: a wrong shot hits the thick wall the heading teaches; a right one is never stopped
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as t:
+            pic = Path(t) / "plain.png"
+            Image.new("RGB", (1600, 900), (236, 226, 204)).save(pic)
+            plan = {"schema": khel_world.PLAN, "film_world": "x", "places": [
+                {"id": "enz", "name": "RuBisCO", "at": [70, 50]},
+                {"id": "w", "name": "Wall", "at": [42, 70], "hidden": True, "wall": True,
+                 "paths": [[[42, 0], [42, 42]], [[42, 56], [42, 100]]], "thick": 30}],
+                    "regions": [], "faces": {"enz": "enz"}, "cams": {}}
+            w = khel_world.build(plan, pic, film_world={}, cutter=False)
+        wall = w["places"]["w"]
+        self.assertTrue(wall["wall"] and wall["hidden"])
+        self.assertEqual(wall["paths"], [[[672.0, 0.0], [672.0, 378.0]], [[672.0, 504.0], [672.0, 900.0]]])
+        self.assertEqual(wall["thick"], 30.0)
+
+
 class ThePlanChecks(unittest.TestCase):
     def test_each_fault_is_named(self):
         bad = copy.deepcopy(PLAN)

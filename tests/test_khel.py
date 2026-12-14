@@ -432,6 +432,32 @@ class Page(unittest.TestCase):
                 self.assertEqual(m["formula"], CalcMolFormula(Chem.MolFromSmiles(m["smiles"])), name)
         self.assertEqual((kit["HCO3-"]["formula"], kit["aspartate"]["formula"]), ("CHO3-", "C4H7NO4"))
 
+    def test_every_way_teaches_what_it_shows(self):
+        # Navin, 14 December 2026 (13:09, 13:17): each mechanism made playful and smooth, and made to teach
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        mech = (ROOT / "bie" / "brain" / "khel" / "khel_mech.js").read_text(encoding="utf-8")
+        for bit in ("teach(kind)", "localStorage.getItem('khel:how:'", "tryIt(b)", "proofPick(proof)", "sjFix(id, w)",
+                    "againItem(key)", "'🔁 pehle galti hui thi'", "factory = q.as === 'factory'", "await this.tryIt(b)"):
+            self.assertIn(bit, core)
+        for bit in ("const wallOn = (run, pts, land)", "AU.sfx('thud')", "const coin = row =>", "Sauda pakka", "classList.add('slip')",
+                    "'❓ bhatak gaya'", "run.s.round", "rise(p.x, p.y - 20"):
+            self.assertIn(bit, mech)
+
+    def test_a_proof_and_a_fix_are_checked(self):
+        f = demo()
+        b = next(x for x in f["beats"] if x.get("ask") == "choose" and [o for o in x.get("options") or [] if not o.get("ok")])
+        b["proof"] = b["q"]                                     # a question line is not the book's sentence
+        wrong = next(o for o in b["options"] if not o.get("ok"))
+        wrong["fix"] = {"word": "zzz", "right": "a", "wrong": ["b"]}
+        P = khel.problems(f, voice_text=False)
+        self.assertTrue([p for p in P if "must be a book line" in p])
+        self.assertTrue([p for p in P if "fix.word 'zzz' is not in its option" in p])
+        book = next(x["book"] for x in f["beats"] if x.get("book"))
+        b["proof"] = book
+        wrong["fix"] = {"word": wrong["t"].split()[0], "right": "a", "wrong": ["b"]}
+        P = khel.problems(f, voice_text=False)
+        self.assertFalse([p for p in P if "must be a book line" in p or "fix" in p])
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

@@ -202,5 +202,17 @@ class MoreMechanisms(unittest.TestCase):
         self.assertEqual(act, [("sjm", [None])])                 # the options have no ids here: the true one, by its id
         self.assertEqual(wrong, [[("sjbad", None)]])
 
+    def test_the_challenges_order_is_dominoes_or_a_factory_line(self):
+        seen = set()
+        for sec in ("11.6", "11.7", "11.8", "12.1"):
+            f = demo()
+            f["section"] = sec
+            for q in f.get("challenge") or []:
+                q.pop("as", None)
+            khel_jod.apply(f)
+            seen |= {q.get("as") for q in f.get("challenge") or [] if q.get("t") == "order"}
+        self.assertEqual(seen - {None}, {"domino", "factory"})
+
+
 if __name__ == "__main__":
     unittest.main()

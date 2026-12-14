@@ -137,3 +137,9 @@ asked about 16 of 11.6's 20 exam points to kh1's 9), but some questions asked no
 23. **A reaction is shown with its formulas.** Where the world makes a molecule from others (a join or a split the
     heading teaches), give the act its `eq` (form.md); BIE balances it with the kit's formulas and shows a molecule's
     formula after its name the first time a character says it, so never write formulas into the lines yourself.
+24. **Every way teaches what it shows** (Navin, 14 December 2026: "increase the playness engageness interactive
+    learning experience ... boring bhi na feel ho ... completely put the concept in his mind"). Where the heading has
+    them, give the world its walls, a debate its `proof`, a false statement its `fix`, a scale what it `makes` and a
+    predict its `try` (form.md). BIE adds the rest by itself: a hand that shows each new way once, a caught molecule's
+    formula and carbons, a wrong track's lost rider, a wrong shot's thud, the challenge's order on a factory line, and
+    the questions a learner got wrong asked again in the challenge.

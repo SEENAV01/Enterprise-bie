@@ -6015,6 +6015,37 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **For speed (Navin's 08:07 question):** the plan is still the biggest step: 60 % of the game stage, and in kf2 35.3
   of 78 minutes; its time is the model's written tokens (mostly its own thinking at xhigh), not the reading.
 
+## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
+
+- **Navin, 13:09:** "gun ki seekh se mera matlab tha ki jaise gun ke mechanism mein maine baat karke innovation laya
+  usi tarah se baaki mechanisms mein innovation lagane ke liye tum socho to increase the playness engageness
+  interactive learning experience; the learner ko boring bhi na feel ho khelna smooth ho aur maksad hai ... to make
+  learner revise learn and completely put the concept in his mind". 13:17, on Claude's table of ideas: "implement
+  everything that you can before sending 11.8 khel on vm".
+- **Taught:** the gun got better because its move became the science's move and showed its result; the same holds for
+  every way: a wrong choice should show what it does, not only a cross; a learner should prove and fix, not only pick.
+- **Changed in BIE (IMPLEMENTED):**
+  - a hand shows each new way once per device (sling, gun, belt, catch, scale, switch, debate, true-or-false, arrow);
+  - catch: a caught molecule shows its formula and carbon count; a wrong one slips out of the hand; each later round
+    floats 30 % faster;
+  - switch: the wrong track's rider is lost there ("❓ bhatak gaya"); every wrong delivery lands with a thud;
+  - walls: a hidden place with `wall` and `paths` (the plan's percent, gaps open); a wrong sling or gun shot that
+    crosses it hits it with a thud and falls; a right shot is never stopped (`khel_world` carries the lines through);
+  - scale as a shop: each coin flies into the pan with a clink, a balanced scale is stamped "✅ Sauda pakka", `makes`
+    names what the price buys ("Pyruvate → PEP");
+  - predict: the guess first, then "▶ Ab karke dekho" (or the form's `try`) makes it happen;
+  - debate: a gavel; with `proof` the winner is proved by one of three of the game's book sentences; the one who argued
+    wrong owns it in its own reason when the learner was right first time;
+  - true-or-false: a false statement with `fix` is made true by swapping its word;
+  - arrow: the one who travels rides the way the learner drew;
+  - challenge: its order as dominoes or on a factory line (stations stamped one by one), chosen by the heading's place;
+    up to three questions answered wrong in the rounds come back once more ("🔁 pehle galti hui thi") until right;
+  - checks (`proof` a book line, `fix` on a wrong option with its word in it, a factory line only for an order), the
+    tester (tries, proves, fixes, passes a repeated mistake), the maker's skill (rule 24, form.md).
+- **Measured:** the check page (kh5's form with test reactions, a wall, a proof, a fix and a shop): phone, each
+  question wrong first, clean (66.0 s), tablet clean (49.8 s); a sling shot at RuBisCO from the mesophyll hits the wall
+  (thud before the miss); the Calvin game, 11.6's kh3 and kh5's page replayed: clean. Game suites 88 OK.
+
 ## 14 December 2026 (noon): Navin's sudhaar on 11.8's game (PR `khel-mech-v2`)
 
 - **Navin, card:** "Achha hai, kuch sudhaar". Length: "questions to revise the script of the heading or the video part

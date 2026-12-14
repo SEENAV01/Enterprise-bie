@@ -96,6 +96,10 @@ window.Khel = (() => {
         // Navin, 14 December 2026: "shoot sound", "hurray sound"; each mechanism's own sound
         shoot: () => { N(.16, 3200, 700, .38, 0, .9); T('sine', 170, 45, .28, .45); T('square', 95, 40, .14, .12); },
         stretch: () => T('sawtooth', 110, 240, .32, .05),
+        thud: () => { T('sine', 120, 50, .22, .4); N(.12, 400, 150, .2); },
+        gavel: () => { T('square', 220, 90, .09, .25); N(.08, 1200, 400, .25); T('sine', 160, 80, .18, .2, .02); },
+        coin: () => { T('triangle', 1975, 1975, .07, .14); T('triangle', 2637, 2637, .16, .12, .06); },
+        stamp: () => { T('square', 140, 70, .12, .22); N(.1, 900, 300, .2); },
         clink: () => { T('triangle', 1760, 1720, .16, .16); T('sine', 2637, 2600, .22, .09, .02); },
         catch: () => { T('sine', 660, 990, .08, .2); T('sine', 990, 1320, .1, .15, .06); },
         whistle: () => { T('sine', 1420, 1500, .45, .11); T('sine', 1780, 1880, .42, .07, .04); N(.3, 320, 220, .12, .42); },
@@ -197,7 +201,7 @@ window.Khel = (() => {
     constructor(v) {
       this.v = v; this.alive = true; this.cc = store.get('cc', false);
       this.s = {round: 0, made: {}};
-      this.res = {}; this.mistakes = [];
+      this.res = {}; this.mistakes = []; this.missedQ = new Set(store.get('missq', []));
       this.bindHud(); this.bindInput();
     }
     get R() { return (F.rounds || []).find(r => r.n === this.s.round) || {}; }
@@ -466,7 +470,10 @@ window.Khel = (() => {
         opts = shown.map((o, i) => { const c = WHO[spec.voices[i]] || {n: '?', c: '#1f7a72'};
           return `<button class="opt deb${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}" style="--ac:${esc(c.c)}"><i class="av">${esc((c.n || '?').slice(0, 1))}</i><span><b class="sp">${esc(c.n)}:</b> “${mark(o.t)}”</span></button>`; }).join('');
       } else if (spec.style === 'sachjhooth') {   // each statement marked true or false
-        opts = shown.map(o => { const m = spec.marks[o.id];
+        const fixRow = o => { const f = o.fix, done = (spec.fixed || {})[o.id];
+          const txt = mark(o.t).replace(esc(f.word), done ? `<b class="fixed">${esc(f.right)}</b>` : `<s class="fixw">${esc(f.word)}</s>`);
+          return `<div class="sj done fix${done ? ' ok' : ''}" data-sj="${esc(o.id)}"><span>${txt}</span>${done ? '<em class="nowtrue">✓ ab sach</em>' : `<span class="fixq">Sahi shabd?</span>${shuffle([f.right, ...(f.wrong || [])]).map(w => `<button type="button" class="fxb" data-w="${esc(w)}">${esc(w)}</button>`).join('')}`}</div>`; };
+        opts = shown.map(o => { if (o.fix && !o.ok && spec.marks[o.id] === 'j' && (spec.fixing === o.id || (spec.fixed || {})[o.id])) return fixRow(o); const m = spec.marks[o.id];
           return `<div class="sj${m ? ' done' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-sj="${esc(o.id)}"><span>${mark(o.t)}</span><button type="button" class="sjb s${m === 's' ? ' on' : ''}" data-v="s"${m ? ' disabled' : ''}>Sach</button><button type="button" class="sjb j${m === 'j' ? ' on' : ''}" data-v="j"${m ? ' disabled' : ''}>Jhooth</button></div>`; }).join('');
       } else opts = shown.map(o => `<button class="opt${spec.sel && spec.sel.has(o.id) ? ' sel' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}">${spec.multi ? '<i></i>' : ''}<span>${mark(o.t)}</span></button>`).join('');
       const tag = spec.style === 'debate' ? '<span class="why db">Behas: kaun sahi?</span>' : spec.style === 'sachjhooth' ? '<span class="why sjt">Sach ya jhooth?</span>' : spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : '';
@@ -475,6 +482,7 @@ window.Khel = (() => {
         <div class="pf">${spec.multi && spec.style !== 'sachjhooth' ? '<button class="btn chk" type="button">Check</button>' : ''}<button class="hint" type="button" hidden>💡 Hint</button></div>`;
       p.querySelectorAll('[data-o]').forEach(b => b.onclick = () => this.pick(b.dataset.o));
       p.querySelectorAll('[data-sj] .sjb').forEach(b => b.onclick = () => this.sjMark(b.closest('[data-sj]').dataset.sj, b.dataset.v));
+      p.querySelectorAll('[data-sj] .fxb').forEach(b => b.onclick = () => this.sjFix(b.closest('[data-sj]').dataset.sj, b.dataset.w));
       const chk = p.querySelector('.chk'); if (chk) chk.onclick = () => this.give({check: true});
       p.querySelector('.hint').onclick = () => this.give({hint: true});
       this.hintBtn(spec.hintOn ? (spec.level ? '👀 Dikhao' : '💡 Hint') : null);
@@ -484,8 +492,21 @@ window.Khel = (() => {
       AU.init(); AU.sfx('tap');
       const o = spec.order.find(x => x.id === id), truth = o && o.ok ? 's' : 'j';
       if (v !== truth) { this.give(spec.multi ? {sjBad: id} : {opt: o && o.ok ? '__said_false' : id}); return; }
-      spec.marks[id] = v; AU.sfx('pop'); this.panelText();
-      if (spec.shown.every(x => spec.marks[x])) {
+      spec.marks[id] = v; AU.sfx('pop');
+      if (v === 'j' && o.fix) spec.fixing = id;   // a false statement is then made true (Navin, 14 December 2026)
+      this.panelText(); this.sjDone();
+    }
+    sjFix(id, w) {
+      const spec = this.panelSpec; if (!spec || !this.want) return;
+      const o = spec.order.find(x => x.id === id); if (!o || !o.fix) return;
+      AU.init();
+      if (w === o.fix.right) { spec.fixed = spec.fixed || {}; spec.fixed[id] = true; spec.fixing = null; AU.sfx('sparkle'); this.panelText(); this.sjDone(); }
+      else { AU.sfx('bad'); const r = fx.querySelector(`.panel [data-sj="${CSS.escape(id)}"]`); if (r) { r.classList.remove('nope'); void r.offsetWidth; r.classList.add('nope'); } }
+    }
+    sjDone() {
+      const spec = this.panelSpec; if (!spec || !this.want) return;
+      const fixedAll = spec.shown.every(x => { const o = spec.order.find(y => y.id === x); return !(o && o.fix && !o.ok) || (spec.fixed || {})[x]; });
+      if (spec.shown.every(x => spec.marks[x]) && fixedAll) {
         // a tick question marked statement by statement (Navin, 14 December 2026): every true one is its answer
         if (spec.multi) { spec.sel = new Set(spec.order.filter(x => x.ok).map(x => x.id)); this.give({check: true}); }
         else this.give({opt: spec.order.find(x => x.ok).id});
@@ -515,8 +536,10 @@ window.Khel = (() => {
       if (!b) { b = document.createElement('button'); b.className = 'hintf'; b.type = 'button'; b.onclick = () => this.give({hint: true}); fx.appendChild(b); }
       b.textContent = label;
       // beside a gun or a sling standing at the bottom right, the button goes to the left (job kh5: the gun hid "Dikhao")
-      const rr = this.ins.r ? this.ins.r + 10 : 10, mr = this.mechRect, fw = frame.clientWidth;
-      if (mr && mr[2] > fw - rr - 150 && mr[0] < fw - rr) { b.style.right = ''; b.style.left = ((this.ins.l || 0) + 10) + 'px'; }
+      const rr = this.ins.r ? this.ins.r + 10 : 10, fw = frame.clientWidth, fh = frame.clientHeight, f = frame.getBoundingClientRect();
+      const spot = [fw - rr - 150, fh - 60, fw - rr, fh], over = r => r && r[0] < spot[2] && r[2] > spot[0] && r[1] < spot[3] && r[3] > spot[1];
+      const blocks = [this.mechRect, ...[...fx.querySelectorAll('.scale, .basket')].map(e => { const q = e.getBoundingClientRect(); return [q.left - f.left, q.top - f.top, q.right - f.left, q.bottom - f.top]; })];
+      if (blocks.some(over)) { b.style.right = ''; b.style.left = ((this.ins.l || 0) + 10) + 'px'; }   // a scale, a basket or a gun there: the other corner
       else { b.style.left = ''; b.style.right = rr + 'px'; }
     }
     spots(list) { this.v.pads(list); this.spotList = list; }
@@ -639,7 +662,8 @@ window.Khel = (() => {
             return ans;
           }
           AU.sfx('bad'); frame.classList.remove('shake'); void frame.offsetWidth; frame.classList.add('shake'); this.streak = 0;
-          this.mistakes.push(spec.key);
+          this.mistakes.push(spec.key); spec.wrongs = (spec.wrongs || 0) + 1;
+          if (spec.key && !this.inCh) { this.missedQ.add(spec.key); store.set('missq', [...this.missedQ]); }
           if (r.act) await r.act();
           this.live(g);
           if (r.line) { const ww = this.whoOf(r.line); if (ww && this.v.hasFace(ww)) this.emote(ww, Math.random() < .5 ? '😟' : '❗'); await this.say(r.line, {face: 'worried', mood: 'worried'}); }
@@ -725,13 +749,14 @@ window.Khel = (() => {
       const g = this.gen;
       const term = ([n, k]) => { const nm = spName(k), f = fmla(k); return `<span class="sp">${n > 1 ? `<em>${n}</em>` : ''}<b>${esc(nm)}</b>${f && f !== nm ? `<i>${esc(f)}</i>` : ''}</span>`; };
       const side = list => list.map(term).join('<span class="pl">+</span>');
+      fx.querySelectorAll('.eq').forEach(x => x.remove());   // one reaction on the screen at a time
       const d = document.createElement('div'); d.className = 'eq';
       d.innerHTML = `<div class="eqrow"><span class="eql">${side(eq.left)}</span><button class="eqgo" type="button" aria-label="Reaction">→</button><span class="eqr">${eq.right.map(() => '<span class="sp q"><b>?</b></span>').join('<span class="pl">+</span>')}</span></div><div class="eqtip">👆 Teer dabao: reaction chalao</div>`;
       fx.appendChild(d); AU.sfx('pop');
       if (at && this.v.hasFace(at)) { this.v.face(at, 'excited'); this.emote(at, '🤩'); }
       const key = JSON.stringify(eq); this.eqSeen = this.eqSeen || {};
       const again = this.eqSeen[key] === this.s.round; this.eqSeen[key] = this.s.round;   // once a round the child makes it; a repeat plays itself
-      if (again) { d.querySelector('.eqtip')?.remove(); await wait(FAST ? 60 : 700); }
+      if (again) { d.querySelector('.eqtip')?.remove(); d.querySelector('.eqgo').disabled = true; await wait(FAST ? 60 : 700); }
       else await new Promise(res => { d.querySelector('.eqgo').onclick = () => { AU.init(); res(); }; });
       this.live(g);
       d.querySelector('.eqgo').disabled = true; d.querySelector('.eqtip')?.remove();
@@ -744,6 +769,40 @@ window.Khel = (() => {
         if (at && this.v.hasFace(at)) this.emote(at, '🎉');
         return wait(FAST ? 80 : 1700).then(() => { d.classList.add('gone'); setTimeout(() => d.remove(), 400); });
       };
+    }
+    /* the first time a learner meets a way of playing, a hand shows how, once per device (Navin, 14 December 2026:
+       "khelna smooth ho") */
+    teach(kind) {
+      const HOW = {sling: '👆 Patthar ko peeche kheecho aur chhodo: jahan nishaan, wahan girega', launcher: '👆 Screen chhoo kar nishana lagao, phir 💥 Chalao dabao',
+        conveyor: '👆 Belt par sahi wale ko tap karo', catch: '👆 Tairte hue sahi wale tap karke pakdo, phir Ho gaya', balance: '👆 + dabakar sikke rakho, phir Taulo',
+        switch: '👆 Patri chuno: gaadi usi par chalegi', debate: '⚖️ Dono ki suno, jo sahi hai uspar tap karo', sachjhooth: '👆 Har baat par Sach ya Jhooth dabao',
+        arrow: '👆 Ungli se ek jagah se doosri tak raasta kheecho'};
+      if (!kind || !HOW[kind] || FAST) return;
+      try { if (localStorage.getItem('khel:how:' + kind)) return; localStorage.setItem('khel:how:' + kind, '1'); } catch (e) { }
+      const d = document.createElement('div'); d.className = 'how'; d.textContent = HOW[kind]; fx.appendChild(d);
+      setTimeout(() => { d.classList.add('gone'); setTimeout(() => d.remove(), 500); }, 3600);
+    }
+    /* a what-if: the learner guesses first, then makes it happen ("karke dekho") and watches */
+    tryIt(b) {
+      return new Promise(res => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tryit'; btn.textContent = b.try || '▶ Ab karke dekho'; fx.appendChild(btn);
+        btn.onclick = () => { AU.init(); AU.sfx('stamp'); btn.remove(); res(); };
+      });
+    }
+    /* a debate's proof: which of the book's own sentences settles it */
+    proofPick(proof) {
+      const others = shuffle(F.beats.filter(x => x.book && x.book !== proof && LINES[x.book]).map(x => x.book)).filter((v, i, a) => a.indexOf(v) === i).slice(0, 2);
+      const ids = shuffle([proof, ...others]);
+      return new Promise(res => {
+        const d = document.createElement('div'); d.className = 'proof';
+        d.innerHTML = `<div class="pt">⚖️ Faisle ka saboot chuno</div>${ids.map(id => `<button type="button" class="pc" data-p="${esc(id)}">“${mark(LINES[id].en)}”</button>`).join('')}`;
+        fx.appendChild(d);
+        d.querySelectorAll('[data-p]').forEach(bt => bt.onclick = () => {
+          AU.init();
+          if (bt.dataset.p === proof) { bt.classList.add('ok'); AU.sfx('gavel'); setTimeout(() => { d.remove(); res(); }, FAST ? 60 : 900); }
+          else { bt.classList.add('bad'); AU.sfx('bad'); setTimeout(() => bt.classList.remove('bad'), 600); }
+        });
+      });
     }
     /* a feeling over a face for a moment: 💡 ❗ 😟 ⭐ 🎉 🤔 (Navin, 14 December 2026: "emoji mein bhaav bhi jod paao") */
     emote(who, ch) {
@@ -805,7 +864,11 @@ window.Khel = (() => {
           return {ok: false, line: (xo && xo.x) || null};
         }
         const op = opts.find(x => x.id === ans.opt);
-        if (op && op.ok) { this.markOpt(ans.opt, 'ok'); await wait(450); this.panel(null); return {ok: true}; }
+        if (op && op.ok) {
+          this.markOpt(ans.opt, 'ok');
+          if (style === 'debate') { AU.sfx('gavel'); if (b.proof && LINES[b.proof]) await this.proofPick(b.proof); }
+          await wait(450); this.panel(null); return {ok: true};
+        }
         this.markOpt(ans.opt, 'bad');
         return {ok: false, line: (op && op.x) || (LINES.again ? 'again' : null)};
       };
@@ -813,10 +876,15 @@ window.Khel = (() => {
       spec.vary = () => {
         spec.order = shuffle(opts); spec.sel = new Set(); spec.reveal = null;
         if (style === 'debate' && wrongs.length > 1) { spec.wi = (spec.wi + 1) % wrongs.length; spec.shown = [right.id, wrongs[spec.wi].id]; }
-        if (style === 'sachjhooth') spec.marks = {};
+        if (style === 'sachjhooth') { spec.marks = {}; spec.fixed = {}; spec.fixing = null; }
         this.panelText();
       };
-      return this.ask(spec).then(a => { this.panel(null); return a; });
+      return this.ask(spec).then(async a => {
+        this.panel(null);
+        // the one who argued wrong owns it, in its own reason (Navin: "the learner ko boring bhi na feel ho ... concept mind mein")
+        if (style === 'debate' && !spec.wrongs) { const lo = opts.find(o => o.id === spec.shown.find(x => x !== right.id)); if (lo && lo.x && LINES[lo.x]) await this.say(lo.x).catch(() => { }); }
+        return a;
+      });
     }
     markOpt(id, kind) { const b = fx.querySelector(`.panel [data-o="${CSS.escape(id)}"]`); if (b) b.classList.add(kind); }
     padAsk(b) {
@@ -842,7 +910,15 @@ window.Khel = (() => {
         vary: () => { this.spots(pads); }
       })).then(async a => {
         if (gate && okPath) { this.v.pads([pads.find(q => q.id === b.right)]); this.v.padMark(b.right, 'ok'); const rm = this.v.path(okPath, 'ok'); await wait(1300); rm(); }
-        else if (!gate) { const a1 = pads.find(q => q.id === b.right[0]), z = pads.find(q => q.id === b.right[1]); const rm = this.v.path([[a1.x, a1.y], [z.x, z.y]], 'ok'); await wait(700); rm(); }
+        else if (!gate) {
+          const a1 = pads.find(q => q.id === b.right[0]), z = pads.find(q => q.id === b.right[1]); const rm = this.v.path([[a1.x, a1.y], [z.x, z.y]], 'ok');
+          // the one who travels rides the way the learner drew (Navin, 14 December 2026)
+          const tk = b.token || (F.thing_faces || {})[this.whoOf(b.q)];
+          if (tk && (F.things || {})[tk]) { const g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = this.v.ghost(tk); fx.appendChild(g); const A = this.v.px(a1.x, a1.y), Z = this.v.px(z.x, z.y); AU.sfx('whoosh');
+            await tween(FAST ? 60 : 900, t => { g.style.transform = `translate(${A.x + (Z.x - A.x) * t}px, ${A.y + (Z.y - A.y) * t - 30 * Math.sin(Math.PI * t)}px)`; }, ease.inOut); g.remove(); }
+          else await wait(700);
+          rm();
+        }
         this.spots(null); return a;
       });
     }
@@ -906,10 +982,11 @@ window.Khel = (() => {
         else if (b.eq) { this.bookCard(b.eq); await this.say(b.eq, {keep: true, noBubble: true}); await wait(FAST ? 100 : 1600); this.bookCard(null); }
         else if (b.ask) {
           const k = b.ask, style = (b.as_by_round || {})[String(n)] || b.as;
+          this.teach(style || (k === 'arrow' ? 'arrow' : null));
           if (style === 'debate' || style === 'sachjhooth') { await this.chooseAsk(b, style); continue; }
           const mech = style && MECH && MECH[style];
           const a = mech ? await mech(this, b) : k === 'drag' ? await this.dragAsk(b) : k === 'arrow' || k === 'gate' ? await this.padAsk(b) : k === 'basket' ? await this.basketAsk(b) : await this.chooseAsk(b);
-          if (k === 'predict') { this.picks[b.key] = a.opt; const op = b.options.find((o, i) => (o.id || String(i)) === a.opt); this.res[n][b.key].how = op && op.ok ? 'self' : 'missed'; }
+          if (k === 'predict') { this.picks[b.key] = a.opt; const op = b.options.find((o, i) => (o.id || String(i)) === a.opt); this.res[n][b.key].how = op && op.ok ? 'self' : 'missed'; await this.tryIt(b); }
         }
         else if (b.judge) { const op = (F.beats.find(x => x.key === b.judge) || {options: []}).options.find((o, i) => (o.id || String(i)) === this.picks[b.judge]); await this.say(op && op.ok ? b.ok : b.no); }
         else if (b.do) for (const a of b.do) await this.doAct(a);
@@ -963,6 +1040,9 @@ window.Khel = (() => {
       const Q = Object.fromEntries((F.challenge || []).map(q => [q.key, q]));
       const last = store.get('miss', []).filter(k => Q[k]);
       const order = [...last, ...Object.keys(Q).filter(k => !last.includes(k))];
+      // a question the learner got wrong in the rounds comes back once more (Navin, 14 December 2026: "revise learn and
+      // completely put the concept in his mind")
+      for (const k of [...this.missedQ].slice(-3)) { const q = this.againItem(k); if (q) { Q[q.key] = q; order.push(q.key); } }
       const got = {}, missNow = [];
       const style = F.challenge_style || 'plain', n = Object.keys(Q).length;
       this.boss = style === 'boss' ? {hp: n, max: n, hearts: 3} : null;
@@ -984,7 +1064,9 @@ window.Khel = (() => {
           screen.innerHTML = '';
           if (q.after && LINES[q.after]) await this.book(q.after);
         }
-        store.set('miss', missNow);
+        store.set('miss', missNow.filter(k => !k.startsWith('again:')));
+        for (const k of Object.keys(got)) if (k.startsWith('again:') && got[k]) this.missedQ.delete(k.slice(6));
+        store.set('missq', [...this.missedQ]);
         const pts = Object.entries(got).reduce((a, [k, ok]) => a + (ok ? 2 * (Q[k].why ? 2 : 1) : 0), 0), max = Object.keys(Q).reduce((a, k) => a + 2 * (Q[k].why ? 2 : 1), 0);
         if (LINES.c_done) await this.say('c_done').catch(() => { });
         const won = this.boss ? (this.boss.hp <= 0 ? '<div class="miss good">💥 Bhool-bhoot haar gaya!</div>' : `<div class="miss">Bhool-bhoot ke ${this.boss.hp} hisse bache: agli baar!</div>`) : '';
@@ -997,6 +1079,15 @@ window.Khel = (() => {
         screen.querySelector('#ag').onclick = () => this.challenge();
         screen.querySelector('#mn').onclick = () => { this.inCh = false; this.title(); };
       } catch (e) { if (e.message !== 'stale') { console.error(e); throw e; } }
+    }
+    againItem(key) {
+      const b = F.beats.find(x => x.key === key); if (!b || !LINES[b.q]) return null;
+      const label = th => ((F.things || {})[th] || {}).label || th;
+      let o = null;
+      if (b.ask === 'choose' && !b.right) { const r = b.options.find(x => x.ok), w = shuffle(b.options.filter(x => !x.ok)).slice(0, 2); if (r && w.length) o = [r.t, ...w.map(x => x.t)]; }
+      else if ((b.ask === 'drag' || b.ask === 'choose') && b.right && b.tray) { const r = b.right[0][0], w = shuffle(b.tray.filter(x => x !== r)).slice(0, 2); if (w.length) o = [label(r), ...w.map(label)]; }
+      if (!o) return null;
+      return {key: 'again:' + key, t: 'pick', p: LINES[b.q].en, o, a: 0, label: (b.label || key) + ' (dobara)', kind: '🔁 pehle galti hui thi'};
     }
     chCard(html) {
       this.bubble(null);
@@ -1016,19 +1107,20 @@ window.Khel = (() => {
     }
     chOrder(q) {
       return new Promise((res, rej) => {
-        const g = this.gen, seq = [], items = shuffle(q.items), domino = q.as === 'domino'; let wrong = false;
+        const g = this.gen, seq = [], items = shuffle(q.items), domino = q.as === 'domino', factory = q.as === 'factory'; let wrong = false;
         // domino (khel_jod): the tiles stand in a row; a complete row falls tile by tile, a wrong tile stops the fall
         const topple = upto => screen.querySelectorAll('.seq .slot').forEach((el, i) => { if (i < upto) setTimeout(() => { el.classList.add('fall'); AU.sfx('tap'); if (i === upto - 1 && upto === q.items.length) AU.sfx('good'); }, 250 + i * 260); });
         const draw = () => {
-          const c = this.chCard(`<div class="kicker">Challenge · ${domino ? 'domino' : 'kram'}</div><p class="q">${esc(q.p || 'Put these in order.')}</p>
-            <div class="seq${domino ? ' domino' : ''}">${q.items.map((_, i) => `<span class="slot${seq[i] ? ' on' : ''}${seq[i] && seq[i] !== q.items[i] ? ' bad' : ''}">${seq[i] ? esc(seq[i]) : i + 1}</span>`).join('<i>→</i>')}</div>
+          // factory (khel_jod): each step goes onto the line at its own station and is stamped; the line rolls on
+          const c = this.chCard(`<div class="kicker">Challenge · ${domino ? 'domino' : factory ? 'factory line' : 'kram'}</div><p class="q">${esc(q.p || 'Put these in order.')}</p>
+            <div class="seq${domino ? ' domino' : ''}${factory ? ' factory' : ''}">${q.items.map((_, i) => `<span class="slot${seq[i] ? ' on' : ''}${seq[i] && seq[i] !== q.items[i] ? ' bad' : ''}${factory && i === seq.length ? ' next' : ''}">${factory ? `<b class="st">⚙️ ${i + 1}</b>` : ''}${seq[i] ? esc(seq[i]) : factory ? '' : i + 1}</span>`).join(factory ? '' : '<i>→</i>')}</div>
             <div class="opts grid">${items.map(t => `<button class="opt" data-t="${esc(t)}" ${seq.includes(t) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`);
           c.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
             if (g !== this.gen) return rej(new Error('stale'));
             const t = b.dataset.t, i = seq.length;
             AU.init(); AU.sfx('tap');
             if (t !== q.items[i]) { wrong = true; AU.sfx('bad'); seq.push(...q.items.slice(i)); draw(); if (domino) topple(i); this.chHit(false); setTimeout(() => res(false), 2200); return; }
-            seq.push(t); draw();
+            seq.push(t); draw(); if (factory) AU.sfx('stamp');
             if (seq.length === q.items.length) { if (domino) topple(seq.length); else AU.sfx('good'); this.chHit(true); setTimeout(() => res(!wrong), domino ? 600 + seq.length * 260 : 900); }
           });
         };

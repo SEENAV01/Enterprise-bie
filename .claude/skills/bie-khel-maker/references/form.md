@@ -27,6 +27,11 @@ so nothing here is a ready answer for your heading.
 - `places`: everything the learner drops on, taps or watches. `film`: the film map's own name for it (its point and
   area come from the map; code puts the place at the middle of the thing). Without `film`, give `at`. `hidden`: a place
   with no name on screen (a crack that appears later). `aliases`: other names the lines use.
+- A barrier the heading teaches (a thick cell wall, a membrane that gases cannot cross) is a hidden place with
+  `"wall": true` and its lines in percent, gaps left open where things do cross: `{"id": "bswall", "name": "Bundle
+  sheath wall", "at": [42, 70], "hidden": true, "wall": true, "paths": [[[42, 0], [42, 42]], [[42, 56], [42, 100]]]}`.
+  A wrong shot (sling or gun) that crosses it hits it with a thud and falls (Navin, 14 December 2026: the play's move is
+  the science's move); a right shot is never stopped.
 - `regions`: the fields beads wait in (a side of a membrane, a pool of molecules). One point per separate piece (`at`:
   the fields above and below a sac are one region with two points). `film` when the map names its area. `bead`: what
   this field's beads are, a name from BIE's molecule kit (`CO2`, `ATP`, `RuBP`...); H⁺ when it is not given. A pool on
@@ -118,6 +123,15 @@ so nothing here is a ready answer for your heading.
     "out": {"label": "ATP", "colour": "#e8590c", "to": [85, 82]}}}`: beads flow through a place, turning a part,
     and make an output.
   - `{"leak": {"at": "gap", "n": 3, "from": "ims", "to": "matrix", "turn": "head"}}`: beads leak through a crack.
+  - What makes a way teach (Navin, 14 December 2026, 13:09; all optional, all checked):
+    - a why or recall question BIE may argue as a debate: `"proof": "<a book line's id>"`, the book's own sentence that
+      settles it; after the right speaker is chosen the learner picks it from three of the game's book lines, then the
+      one who argued wrong owns it in its own reason (`x`);
+    - a wrong statement one word away from true: `"fix": {"word": "bundle sheath", "right": "mesophyll", "wrong":
+      ["xylem", "guard"]}` on that option; marked false in a true-or-false, the learner then swaps the word to make it
+      true (`word` must be in the option's text);
+    - a basket with counts (the scale, played as a shop): `"makes": "PEP"`, what the price buys;
+    - a predict: `"try": "▶ PEPcase band karo"`, the button the learner presses to make it happen after guessing.
   - A join or a split that is a reaction the heading teaches carries it as `"eq"`, written with molecules of BIE's kit
     and counts: `{"join": {"at": "pepcase", "thing": "pep", ..., "eq": {"left": [[1, "PEP"], [1, "HCO3-"]],
     "right": [[1, "OAA"], [1, "Pi"], [1, "H+"]]}}}`. The child taps its arrow and the products come with a cheer
