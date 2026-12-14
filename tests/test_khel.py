@@ -458,6 +458,18 @@ class Page(unittest.TestCase):
         P = khel.problems(f, voice_text=False)
         self.assertFalse([p for p in P if "must be a book line" in p or "fix" in p])
 
+    def test_navins_notes_after_playing_a_round(self):
+        # Navin, 14 December 2026, 15:19: rings to choose among for the gun and the sling; the switch's thing in a buggy;
+        # the shop's deal not too fast to follow; a short directive for a first-time player
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        mech = (ROOT / "bie" / "brain" / "khel" / "khel_mech.js").read_text(encoding="utf-8")
+        self.assertIn("const rings = (run, b) =>", mech)
+        self.assertEqual(mech.count("rs = rings(run, b)"), 2)        # the sling and the gun
+        self.assertIn("const buggy = id =>", mech)
+        self.assertIn("deal.className = 'deal'", mech)
+        self.assertIn("direct(kind) {", core)
+        self.assertIn("this.direct(style || k)", core)
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

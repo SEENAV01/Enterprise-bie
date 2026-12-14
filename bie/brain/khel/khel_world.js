@@ -367,14 +367,14 @@ window.KhelWorld = function (root, api, D, ART) {
     async bring({thing, from, to}) {
       const a = from ? pt(from) : pt(to), b = pt(to);
       const it = addThing(thing, a[0], a[1] + (from ? 0 : 70)); it.g.setAttribute('opacity', 0); it.busy = true;
-      fade(it.g, 1, 300);
-      await moveTo(it.g, it, b, 600, 20); it.busy = false;
+      fade(it.g, 1, 400);
+      await moveTo(it.g, it, b, 950, 20); it.busy = false;
       const who = Object.keys(D.thingFaces || {}).find(w => D.thingFaces[w] === thing); if (who) setFace(who, 'awake');
     },
     // a thing breaks at a place: n beads go to a region, a small mark rises, an empty place closes
     async split({thing, at, out, rise, close}) {
       const p = pt(at), it = st.items[thing];
-      if (it) { it.busy = true; await moveTo(it.g, it, p, 550, 10); }
+      if (it) { it.busy = true; await moveTo(it.g, it, p, 900, 10); await wait(350); }
       flash(p[0], p[1], 90); dropThing(thing);
       if (rise) riseMark(rise, p[0] + 30, p[1] - 30);
       for (const o of out || []) for (let i = 0; i < o.n; i++) addBead(o.to, p[0] + (i - (o.n - 1) / 2) * 36, p[1] + 10, o.what);
@@ -410,14 +410,15 @@ window.KhelWorld = function (root, api, D, ART) {
       const p = pt(at), up = [p[0], p[1] - 62];
       const it = thing ? addThing(thing, p[0] + 120, p[1] - 110) : null; if (it) it.busy = true;
       const bs = take ? takeBeads(take.from, take.n, p) : []; bs.forEach(b => { b.busy = true; });
-      await Promise.all([it ? moveTo(it.g, it, up, 650, 40) : null, ...bs.map(b => moveTo(b.g, b, up, 750, 60))]);
+      await Promise.all([it ? moveTo(it.g, it, up, 1050, 40) : null, ...bs.map(b => moveTo(b.g, b, up, 1150, 60))]);
+      await wait(400);   // they meet, and stay a moment before they become one (Navin: "samajh nahi aata hua kya")
       flash(up[0], up[1], 120); if (thing) dropThing(thing); bs.forEach(b => b.g.remove());
       if (take) layout(take.from, 500);
       if (!out) return;
       const nb = badge(out.label, out.colour || '#1c7ed6', up[0], up[1] - 15);
-      await tween(450, t => setXY(nb, up[0], up[1] - 15 - 30 * t, .1 + .9 * ease.back(t)), ease.lin);
+      await tween(700, t => setXY(nb, up[0], up[1] - 15 - 30 * t, .1 + .9 * ease.back(t)), ease.lin);
       burst(up[0], up[1] - 45, '#a5d8ff', 12, 90);
-      await wait(500);
+      await wait(1100);
       if (away && PAIR) {
         const a = [up[0], up[1] - 45];
         await tween(1300, t => { const x = a[0] + 480 * t * (st.mir ? 1 : 1), y = a[1] - 300 * t; setXY(nb, x, y); st.px = x; st.py = y - 44; setXY(L.kPair, st.px, st.py); }, ease.inOut);

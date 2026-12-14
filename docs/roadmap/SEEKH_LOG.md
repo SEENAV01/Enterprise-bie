@@ -6015,6 +6015,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **For speed (Navin's 08:07 question):** the plan is still the biggest step: 60 % of the game stage, and in kf2 35.3
   of 78 minutes; its time is the model's written tokens (mostly its own thinking at xhigh), not the reading.
 
+## 14 December 2026 (15:19): Navin plays a round of the check page (PR `khel-mech-v4`)
+
+- **Navin, 15:19:** "gun mein jagah ke liye shoot karne mein bacha confuse ho jaayega; multiple round circles jahan aim
+  karna hai, bacha unme se sahi jagah ko shoot karega; yahi principle teer ya gulel wale ke liye bhi"; "railway track
+  mein molecule ... ek chhoti buggy mein jaati dikhe ya ek chhota human being icon kamar par laadke le jata dikhe";
+  "tarazu wala sahi chunne par wo molecule itni fast swap hote dikhate hai, samajh nahi aata hua kya"; "pehli baar game
+  khelne wale ko pata nahi hota ki karna kya hai, to chhote directive dena sahi rahega, jaise teer dabao". 15:20: he saw
+  the sling, the gun, the switch and true-or-false; the other ways were in later rounds.
+- **Changed in BIE (IMPLEMENTED):** the gun and the sling show rings at the places a shot may go (the right place, the
+  wrong places the question names, else the nearest others; which is right only the hint shows); the gun's cross-hair
+  jumps into a ring it nears, a sling shot near a ring lands in it; the switch's thing rides a little buggy whose wheels
+  turn, more slowly; a balanced scale shows the deal in words ("Pyruvate + 2 ATP → PEP") and holds it 2.4 s; the
+  world's bring, split and join after an answer are slower and pause where things meet; every question shows a short
+  directive ("👆 Gola chuno, phir 💥 Chalao") until the learner's first touch.
+- **Measured:** the check page on it: phone, wrong first, clean (61.5 s); tablet clean (45.3 s). Game suites 89 OK.
+
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 
 - **Navin, 13:09:** "gun ki seekh se mera matlab tha ki jaise gun ke mechanism mein maine baat karke innovation laya

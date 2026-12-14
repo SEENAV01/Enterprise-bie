@@ -284,3 +284,15 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 .seq.factory .slot.next{border-color:#f08c00;box-shadow:0 0 0 3px rgba(240,140,0,.35)}
 .seq.factory .slot.on{background:#ebfbee;border-style:solid;border-color:#2f9e44;animation:airpop .3s}
 .seq.factory .slot.bad{background:#fff5f5;border-color:#e03131}
+/* Navin, 14 December 2026, 15:19: rings to choose from, a buggy on the track, the deal in words, a directive each time */
+#fx .buggy{position:absolute;left:0;top:0;width:120px;height:96px;pointer-events:none;z-index:4;display:flex;flex-direction:column;align-items:center}
+#fx .buggy .cargo{width:84px;height:56px;margin-bottom:-14px}
+#fx .buggy .cargo svg{width:100%;height:100%}
+#fx .buggy>svg{width:120px;height:50px}
+#fx .buggy .wh{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+.scale .deal{text-align:center;font-weight:900;font-size:max(14px,calc(var(--u)*1.8));color:#15202b;background:#fff9db;border:2px solid #f08c00;border-radius:10px;padding:6px 8px;animation:airpop .4s}
+.scale .deal i{font-style:normal;color:#e8590c}
+.scale .deal b{color:#2b8a3e}
+#fx .dir{position:absolute;left:50%;top:calc(var(--hudh) + 6px);transform:translateX(-50%);z-index:6;pointer-events:none;background:#fff9db;color:#8a5300;border:2px solid #f08c00;font-weight:900;font-size:max(13px,calc(var(--u)*1.55));padding:5px 14px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.2);white-space:nowrap;animation:pin .3s,dirpulse 1.6s .3s infinite}
+@keyframes dirpulse{50%{box-shadow:0 4px 12px rgba(0,0,0,.2),0 0 0 6px rgba(240,140,0,.22)}}
+@media(prefers-reduced-motion:reduce){#fx .dir{animation:none}#fx .buggy .wh{animation:none}}

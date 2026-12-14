@@ -374,7 +374,7 @@ window.Khel = (() => {
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
       if (this.mechRect) out.push(this.mechRect);   // a sling or launcher on the stage
-      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
       // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
       for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
@@ -674,7 +674,7 @@ window.Khel = (() => {
           this.reprompt(spec);
         }
       } finally {
-        clearTimeout(helpT); clearInterval(clockT); this.helpOn = false; this.hintBtn(null);
+        clearTimeout(helpT); clearInterval(clockT); this.helpOn = false; this.hintBtn(null); this.undirect();
         if (this.clock) { const r = (this.res[this.s.round] || {})[spec.key]; if (r) r.inTime = performance.now() - t0 < LIMIT; hud.querySelector('#hClock')?.classList.remove('late'); if (ring) ring.style.setProperty('--k', 0); }
         await qd.catch(() => { });
       }
@@ -782,6 +782,22 @@ window.Khel = (() => {
       const d = document.createElement('div'); d.className = 'how'; d.textContent = HOW[kind]; fx.appendChild(d);
       setTimeout(() => { d.classList.add('gone'); setTimeout(() => d.remove(), 500); }, 3600);
     }
+    /* a short directive for what to do now, on every question until the learner's first touch (Navin, 14 December
+       2026, 15:19: "pehli baar game khelne wale ko pata nahi hota ki karna kya hai to chhote directive dena sahi rahega,
+       jaise tumne teer dabao mein diya tha") */
+    direct(kind) {
+      const DO = {launcher: '👆 Gola chuno, phir 💥 Chalao', sling: '👆 Patthar peeche kheecho, gole par chhodo', conveyor: '👆 Belt par sahi wala tap karo',
+        catch: '👆 Sahi wale pakdo, phir Ho gaya', balance: '👆 + se sikke rakho, phir tolo', switch: '👆 Sahi patri tap karo',
+        debate: '👆 Jo sahi bol raha hai, use tap karo', sachjhooth: '👆 Har line par Sach ya Jhooth', arrow: '👆 Ek gole se doosre gole tak kheecho',
+        gate: '👆 Sahi raasta tap karo', drag: '👆 Molecule ko sahi jagah tak kheecho', basket: '👆 Sahi cheezein tokri mein daalo',
+        choose: '👆 Sahi jawab tap karo', multi: '👆 Saare sahi chuno, phir Check', predict: '👆 Pehle andaaza lagao'};
+      this.undirect();
+      if (!DO[kind]) return;
+      const d = document.createElement('div'); d.className = 'dir'; d.textContent = DO[kind]; fx.appendChild(d); this.dirEl = d;
+      const off = e => { if (e.target.closest && e.target.closest('.hb')) return; frame.removeEventListener('pointerdown', off, true); setTimeout(() => this.undirect(), 250); };
+      frame.addEventListener('pointerdown', off, true); this.dirOff = off;
+    }
+    undirect() { if (this.dirOff) frame.removeEventListener('pointerdown', this.dirOff, true); this.dirOff = null; this.dirEl?.remove(); this.dirEl = null; }
     /* a what-if: the learner guesses first, then makes it happen ("karke dekho") and watches */
     tryIt(b) {
       return new Promise(res => {
@@ -982,7 +998,7 @@ window.Khel = (() => {
         else if (b.eq) { this.bookCard(b.eq); await this.say(b.eq, {keep: true, noBubble: true}); await wait(FAST ? 100 : 1600); this.bookCard(null); }
         else if (b.ask) {
           const k = b.ask, style = (b.as_by_round || {})[String(n)] || b.as;
-          this.teach(style || (k === 'arrow' ? 'arrow' : null));
+          this.teach(style || (k === 'arrow' ? 'arrow' : null)); this.direct(style || k);
           if (style === 'debate' || style === 'sachjhooth') { await this.chooseAsk(b, style); continue; }
           const mech = style && MECH && MECH[style];
           const a = mech ? await mech(this, b) : k === 'drag' ? await this.dragAsk(b) : k === 'arrow' || k === 'gate' ? await this.padAsk(b) : k === 'basket' ? await this.basketAsk(b) : await this.chooseAsk(b);
