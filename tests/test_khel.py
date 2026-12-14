@@ -474,6 +474,11 @@ class Page(unittest.TestCase):
         self.assertIn("'😏' : '😢'", core)
         self.assertIn("cap.className = 'trycap'", core)
         self.assertIn("Tumhara andaaza sahi nikla", core)
+        # 16:03: a cartoon friend who walks level by level, "No!" and "Yess!"; the dark retired
+        self.assertIn("buddyInit(n) {", core)
+        self.assertIn("this.buddyDo('yes')", core)
+        self.assertIn("this.buddyDo('no')", core)
+        self.assertIn("if (kind === 'raat' && false)", core)
         self.assertIn("this.direct(style || k)", core)
 
     def test_the_players_scripts_parse(self):

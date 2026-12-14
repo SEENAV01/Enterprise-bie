@@ -251,13 +251,14 @@ window.Khel = (() => {
         set('#mA', a); set('#mB', b);
         const f = hud.querySelector('#mFill'); if (f) f.style.width = (Math.max(0, Math.min(8, a - b + 4)) / 8 * 100) + '%';
       }
-      set('#hRound', this.inCh ? 'Challenge' : this.s.round ? (this.R.title || `Round ${this.s.round}`) : '');
+      const lv = !this.inCh && this.s.round && this.buddyEl && this.levels && this.levels.length ? ` · 🚩 ${Math.min(this.level + 1, this.levels.length)}/${this.levels.length}` : '';
+      set('#hRound', this.inCh ? 'Challenge' : this.s.round ? (this.R.title || `Round ${this.s.round}`) + lv : '');
       hud.querySelector('#hRound').hidden = !this.s.round && !this.inCh;
       (F.goals || []).forEach((g, i) => hud.querySelector('#g' + i)?.classList.toggle('done', !!this.s.made[g.key || g.label]));
       const r = this.res[this.s.round] || {}; set('#hOwn', '★ ' + Object.values(r).filter(x => x.how === 'self').length);
       hud.querySelector('#hCC').classList.toggle('on', this.cc);
     }
-    quit() { this.stopAll(); this.twist(null); this.inCh = false; this.title(); }
+    quit() { this.stopAll(); this.twist(null); this.inCh = false; fx.querySelector('.buddy')?.remove(); fx.querySelector('.lvl')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); this.buddyEl = null; this.title(); }
     /* a round's twist, chosen by BIE's code (khel_jod): "raat", the picture in the dark with a torch that follows the
        finger and the speaker; "ghadi", a clock on every question (answers in time are counted). Names gone and the
        mirrored world are the rounds' own (names: false, mirror: true). */
@@ -265,7 +266,7 @@ window.Khel = (() => {
       document.getElementById('world').querySelector('.night')?.remove();
       this.clock = kind === 'ghadi'; this.torch = null;
       hud.querySelector('#hClock')?.remove();
-      if (kind === 'raat') {
+      if (kind === 'raat' && false) {   // retired: the dark hid the picture more than it helped recall (Navin, 16:03)
         const n = document.createElement('div'); n.className = 'night'; document.getElementById('world').appendChild(n);
         const at = (x, y) => { n.style.setProperty('--tx', x + 'px'); n.style.setProperty('--ty', y + 'px'); };
         at(frame.clientWidth / 2, frame.clientHeight / 2);
@@ -376,7 +377,7 @@ window.Khel = (() => {
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
       if (this.mechRect) out.push(this.mechRect);   // a sling or launcher on the stage
-      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir, .buddy, .lvl')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
       // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
       for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
@@ -644,6 +645,7 @@ window.Khel = (() => {
       spec.level = 0; this.cur = spec;
       await spec.show();
       this.live(g);
+      if (!this.inCh) this.buddyTo(spec).catch(() => { });
       const qd = this.say(spec.q, {keep: true, noBubble: !!spec.panel});
       this.helpOn = false;
       const helpT = setTimeout(() => { if (g === this.gen) { this.helpOn = true; spec.hintOn = true; this.hintBtn(spec.level ? '👀 Dikhao' : '💡 Hint'); const aw = this.whoOf(spec.q); if (aw && this.v.hasFace(aw)) this.emote(aw, '🤔'); } }, this.names ? 9000 : 15000);
@@ -666,11 +668,13 @@ window.Khel = (() => {
           if (r.ok) {
             this.record(spec);
             AU.sfx('good');
+            if (!this.inCh && this.buddyEl) { this.buddyDo('yes'); if (this.curFlag) { this.curFlag.classList.add('done'); this.curFlag.textContent = '✅' + (this.level + 1); } this.level++; this.lvlDraw(); }
             this.cheer(spec);
             if (spec.level === 0 && !spec.quietOk && LINES.good && Math.random() < .5) this.say(Math.random() < .5 || !LINES.good2 ? 'good' : 'good2', {noLight: true}).catch(() => { });
             return ans;
           }
           AU.sfx('bad'); frame.classList.remove('shake'); void frame.offsetWidth; frame.classList.add('shake'); this.streak = 0;
+          if (!this.inCh) this.buddyDo('no');
           this.mistakes.push(spec.key); spec.wrongs = (spec.wrongs || 0) + 1;
           if (spec.key && !this.inCh) { this.missedQ.add(spec.key); store.set('missq', [...this.missedQ]); }
           if (r.act) await r.act();
@@ -814,6 +818,47 @@ window.Khel = (() => {
       frame.addEventListener('pointerdown', off, true); this.dirOff = off;
     }
     undirect() { if (this.dirOff) frame.removeEventListener('pointerdown', this.dirOff, true); this.dirOff = null; this.dirEl?.remove(); this.dirEl = null; }
+    /* the saathi: a small cartoon friend who walks the round level by level, to the place of each question, says "No!"
+       with a shake of the head at a wrong answer and "Yess!" with a fist pump at a right one (Navin, 14 December 2026,
+       16:03: "sahi chunne par entusiasm mein animation ke sath jaise muthi bheenchke kehte hai Yess"; "pura gameplay hi
+       ek prakar se levels hai, har sawal hi level hai alag alag mechanism ka"; "aadmi waha chalke pahunch jaaye") */
+    buddyInit(n) {
+      fx.querySelector('.buddy')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); fx.querySelector('.lvl')?.remove();
+      this.levels = F.beats.filter(b => b.ask && (!b.rounds || b.rounds.includes(n))).map(b => b.key); this.level = 0;
+      const d = document.createElement('div'); d.className = 'buddy';
+      d.innerHTML = `<div class="bsay"></div><svg viewBox="-30 -46 60 92"><g class="bbody"><circle cx="0" cy="-30" r="13" fill="#ffd8a8" stroke="#7a4a21" stroke-width="2.5"/><path d="M-13 -36 Q0 -50 13 -36 Q8 -44 0 -45 Q-8 -44 -13 -36Z" fill="#5c3b1e"/><circle cx="-4.5" cy="-31" r="2" fill="#1d1a16"/><circle cx="4.5" cy="-31" r="2" fill="#1d1a16"/><path class="bm" d="M-5 -24 Q0 -20 5 -24" stroke="#1d1a16" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="-10" y="-17" width="20" height="26" rx="7" fill="#1c7ed6" stroke="#0b4f8a" stroke-width="2"/>
+        <g class="arm l"><path d="M-10 -12 L-20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g><g class="arm r"><path d="M10 -12 L20 2" stroke="#ffd8a8" stroke-width="5" stroke-linecap="round"/></g>
+        <g class="leg l"><path d="M-5 8 L-7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g><g class="leg r"><path d="M5 8 L7 30" stroke="#343a40" stroke-width="6" stroke-linecap="round"/></g></g></svg>`;
+      fx.appendChild(d); this.buddyEl = d; this.bpos = {x: frame.clientWidth * .5, y: frame.clientHeight - 50}; this.buddyPlace(this.bpos);
+      this.lvlDraw();
+    }
+    lvlDraw() { this.drawHud(); }   // the level shows in the round's own chip: "Round 1 · 🚩 6/20"
+    buddyPlace(p) { if (this.buddyEl) this.buddyEl.style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`; }
+    async buddyTo(spec) {
+      const d = this.buddyEl; if (!d) return;
+      const W = frame.clientWidth, H = frame.clientHeight, pl = spec.demoTarget || spec.focus || spec.at, f = frame.getBoundingClientRect();
+      let q = null, onPlace = false;
+      const pn = [...fx.querySelectorAll('.panel, .scale, .basket')].find(e => e.getBoundingClientRect().width > 0 && !e.classList.contains('gone'));
+      if (pn) { const r = pn.getBoundingClientRect(); q = {x: pn.dataset.side === 'right' || r.left - f.left > W / 2 ? r.left - f.left - 34 : r.right - f.left + 34, y: Math.min(H - 8, r.bottom - f.top)}; }
+      else if (pl && (F.world.places || {})[pl]) { const t = this.v.px(F.world.places[pl].x, F.world.places[pl].y); q = {x: t.x - 46, y: t.y + 58}; onPlace = true; }
+      else { const a = this.v.anchorOf(this.whoOf(spec.q)); if (a) q = {x: a.x - 50, y: a.y + 90}; }
+      if (!q) q = {x: W * .5, y: H - 12};
+      q = {x: Math.max(26, Math.min(W - 26, q.x)), y: Math.max(110, Math.min(H - 6, q.y))};
+      // a level flag where this question happens; the friend walks there
+      this.curFlag = null;
+      if (onPlace) { const fl = document.createElement('div'); fl.className = 'lflag'; fl.textContent = '🚩' + (this.level + 1); fl.style.transform = `translate(${q.x + 18}px, ${Math.max(46, q.y - 70)}px)`; fx.appendChild(fl); this.curFlag = fl; }
+      [...fx.querySelectorAll('.lflag.done')].slice(0, -2).forEach(x => x.remove());
+      const a = {...this.bpos}; this.bpos = q; d.classList.add('walk');
+      await tween(FAST ? 40 : Math.min(1400, 300 + Math.hypot(q.x - a.x, q.y - a.y) * 2.2), t => this.buddyPlace({x: a.x + (q.x - a.x) * t, y: a.y + (q.y - a.y) * t - 10 * Math.abs(Math.sin(t * Math.PI * 4))}), ease.inOut);
+      d.classList.remove('walk');
+    }
+    buddyDo(kind) {
+      const d = this.buddyEl; if (!d) return;
+      d.classList.remove('yes', 'no'); void d.offsetWidth; d.classList.add(kind);
+      const b = d.querySelector('.bsay'); b.textContent = kind === 'yes' ? 'Yess! 💪' : 'No! ✋'; b.className = 'bsay on ' + kind;
+      setTimeout(() => { d.classList.remove(kind); b.className = 'bsay'; }, FAST ? 100 : 1300);
+    }
     /* a what-if: the learner guesses first, then makes it happen ("karke dekho") and watches */
     tryIt(b) {
       return new Promise(res => {
@@ -999,6 +1044,7 @@ window.Khel = (() => {
         this.drawHud();
         this.v.labels(this.names);
         this.twist(this.R.twist);
+        this.buddyInit(n);
         AU.music(true);
         await wait(300);
         for (const id of this.R.intro || []) await this.say(id, {mood: 'sleep'});
@@ -1051,6 +1097,7 @@ window.Khel = (() => {
     }
     roundEnd(n) {
       AU.sfx('win'); this.hideAll(); this.twist(null);
+      if (this.buddyEl) { this.buddyDo('yes'); setTimeout(() => { fx.querySelector('.buddy')?.remove(); fx.querySelector('.lvl')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); this.buddyEl = null; }, FAST ? 50 : 1300); }
       const r = this.res[n] || {}, rows = Object.entries(r);
       const pts = rows.reduce((a, [, x]) => a + (x.how === 'self' ? 2 : x.how === 'hint' ? 1 : 0) * (x.why ? 2 : 1), 0);
       const max = rows.reduce((a, [, x]) => a + 2 * (x.why ? 2 : 1), 0);
@@ -1075,6 +1122,7 @@ window.Khel = (() => {
     /* --- the final challenge: no help; mistakes come back first next time --- */
     async challenge() {
       this.stopAll(); const g = this.gen;
+      fx.querySelector('.buddy')?.remove(); fx.querySelector('.lvl')?.remove(); fx.querySelectorAll('.lflag').forEach(f => f.remove()); this.buddyEl = null;
       screen.innerHTML = ''; this.hideAll(); this.inCh = true; this.s = {round: 0, made: {}};
       await this.v.act('reset', {counts: F.challenge_counts || F.counts || {}, mirror: false}); this.v.labels(false); this.drawHud();
       const Q = Object.fromEntries((F.challenge || []).map(q => [q.key, q]));

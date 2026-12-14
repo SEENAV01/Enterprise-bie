@@ -6047,6 +6047,15 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   guess back and what the test is, and the judge shows "✅ Tumhara andaaza sahi nikla" or "❌ Andaaza galat nikla".
 - **Measured:** kh6's page on it: phone, wrong first, clean (89.9 s, 18 reactions), tablet clean (54.1 s); 195 of 195
   voices in the viewer, 0 errors.
+- **Navin, 16:03** (the final challenge played too): round 2's dark ("sirf kuchh hi hissa dikhta hai khali"; his card:
+  remove it, after asking why it was there: it was one of the round twists for variety and recall from memory, and its
+  purpose never showed); for true-or-false a cartoon person who says "No" with a shake at a wrong choice and "Yess" with
+  a fist pump at a right one; "pura gameplay hi ek prakar se levels hai, har sawal hi level hai alag alag mechanism ka",
+  the person walking to the next level's flag where things moved. Changed: the dark retired (the player ignores
+  "raat"; code gives only the last round the clock); the saathi, a small cartoon friend, walks each round level by
+  level to the place of each question (or beside its panel), plants a level flag there, says "No! ✋" with a shake and
+  a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
+  Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 

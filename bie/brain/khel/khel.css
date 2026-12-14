@@ -306,3 +306,31 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 .sj .sjf{font-style:normal;font-size:1.5em;line-height:1;flex:none}
 .sj.smirk{animation:nope .45s;border-color:#e8590c}
 .panel .vs{align-self:center;font-weight:900;color:#c2255c;font-size:13px;letter-spacing:2px;margin:-2px 0}
+/* Navin, 14 December 2026, 16:03: the saathi, a cartoon friend who walks level by level; "No!" and "Yess!" */
+#fx .buddy{position:absolute;left:0;top:0;width:52px;height:80px;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+#fx .buddy svg{width:52px;height:80px;overflow:visible}
+#fx .buddy .bbody{animation:bbreath 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bbreath{50%{transform:scaleY(1.03)}}
+#fx .buddy .leg,#fx .buddy .arm{transform-box:fill-box}
+#fx .buddy .leg{transform-origin:50% 0}
+#fx .buddy .arm{transform-origin:100% 0}
+#fx .buddy .arm.r{transform-origin:0 0}
+#fx .buddy.walk .leg.l{animation:bstep .32s ease-in-out infinite}
+#fx .buddy.walk .leg.r{animation:bstep .32s ease-in-out infinite reverse}
+@keyframes bstep{0%{rotate:-22deg}50%{rotate:22deg}100%{rotate:-22deg}}
+#fx .buddy.yes .bbody{animation:byes .65s ease-out 2}
+@keyframes byes{30%{transform:translateY(-14px)}60%{transform:translateY(0)}}
+#fx .buddy.yes .arm.r{animation:bpump .32s ease-in-out 4}
+@keyframes bpump{50%{rotate:-140deg}}
+#fx .buddy.no .bbody{animation:bno .5s ease-in-out 2}
+@keyframes bno{25%{rotate:-8deg}75%{rotate:8deg}}
+#fx .buddy.no .arm.l{animation:bwave .25s ease-in-out 4}
+@keyframes bwave{50%{rotate:70deg}}
+#fx .buddy .bsay{position:absolute;left:50%;bottom:100%;transform:translateX(-50%) scale(.5);opacity:0;white-space:nowrap;font-weight:900;font-size:15px;padding:3px 10px;border-radius:99px;transition:opacity .2s,transform .2s}
+#fx .buddy .bsay.on{opacity:1;transform:translateX(-50%) scale(1)}
+#fx .buddy .bsay.yes{background:#2f9e44;color:#fff}
+#fx .buddy .bsay.no{background:#e03131;color:#fff}
+#fx .lflag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;font-weight:900;font-size:14px;color:#8a5300;text-shadow:0 0 3px #fff,0 0 6px #fff;animation:airpop .35s}
+#fx .lflag.done{color:#2b8a3e;opacity:.8}
+#fx .lvl{position:absolute;left:118px;top:9px;z-index:6;pointer-events:none;background:#fff9db;color:#8a5300;border:2px solid #f08c00;font-weight:900;font-size:13px;padding:3px 10px;border-radius:99px}
+@media(prefers-reduced-motion:reduce){#fx .buddy *{animation:none!important}}
