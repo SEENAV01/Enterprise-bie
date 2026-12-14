@@ -32,8 +32,15 @@ it can be 3d (but rendering mein time na lage) ya phir bahut hi behatar dhang se
 - **Each subject's own world and ways**, built with that subject's first scripts and films (half B): characters and
   story where the subject is people, choices and their results; a game runs live in the browser, so 3D adds no render
   wait (it must stay light enough for a phone); the shared ways (true-or-false, debate, scale) carry over.
-- **Open, his to decide:** whether notes, films and games may add anything that is not in the script or the book (his
-  view, 22:00: what the game covers should be part of the script and the text).
+- **Decided (his, 14 December 2026).** Shown what the 11.8 game had added beyond its script and book (formulas and
+  reactions he had asked for; nine small facts and examples in its hints and wrong-answer reasons, all right), he
+  found them good thinking (22:21: "game jaise ban raha hai waise hi bnega to hi shi rahega"): the game keeps making
+  its own reasons and examples. The order is **script → film → game → notes** (22:43: notes last), so the game's new
+  facts reach the living notes; they are also written into the heading's script record, for a later version of the
+  heading (22:52). They are checked by BIE's code only, which takes seconds; no AI time is added for them (23:3x: "I
+  cannot afford 40-50 minute for just jaanch purpose on a single game"), and the game stage's AI review is to be
+  removed once code catches what it catches. Later, with the script writer: "why not" contrasts for the likely wrong
+  answers ("wheat is a cool-season crop"), written into the script itself, measured for length.
 
 ## Agreed on 12 December 2026 · The game first, then the books (binding)
 
