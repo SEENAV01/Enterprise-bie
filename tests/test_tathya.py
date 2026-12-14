@@ -61,5 +61,20 @@ class Register(unittest.TestCase):
         self.assertEqual([f["key"] for f in tathya.check(text, kinds=("sanvedan",))], ["deaf_mute"])
 
 
+    def test_the_khakas_last_facts(self):
+        # 14 December 2026: the faults the registers had missed, each in the book's own words
+        cases = {"The human body is composed of billions of cells to perform various functions.": "billions_cells",
+                 "mist contains more moisture than the fog": "fog_mist", "Fogs are drier than mist": "fog_mist",
+                 "most of the cyclones originate between 10°-15° north latitudes during the monsoon season":
+                     "cyclone_monsoon",
+                 "as we proceed from the equator towards the poles, rainfall goes on decreasing steadily": "rain_steadily",
+                 "The vertical motion refers to tides.": "waves_tides_axes",
+                 "Repeated activation of the muscles can lead to the accumulation of lactic acid due to anaerobic "
+                 "breakdown of glycogen in them, causing fatigue.": "lactic_fatigue"}
+        for text, key in cases.items():
+            self.assertEqual([f["key"] for f in tathya.check(text)], [key], text)
+        self.assertEqual(tathya.check("The human body is made of about 37 trillion cells."), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -157,6 +157,16 @@ class TheConstantChecks(unittest.TestCase):
         self.assertEqual([k for k, _ in found], ["two_values"])
 
 
+class KelvinsCapital(unittest.TestCase):
+    def test_a_small_k_for_kelvin(self):
+        # keph101 and kech101's SI tables: "kg m² s⁻² k⁻¹"; kech101: "The Kelvin, symbol k"
+        for text in ("which is equal to kg m² s⁻² k⁻¹, where", "equal to kgm²s⁻²k⁻¹ where",
+                     "The Kelvin, symbol k, is the SI unit"):
+            self.assertEqual([f["kind"] for f in ank.check(text, formulas=False)], ["unit_case"], text)
+        for text in ("in the unit J K⁻¹", "5 kJ mol⁻¹ and 3 km s⁻¹"):
+            self.assertEqual([f["kind"] for f in ank.unit_case(text)], [], text)
+
+
 class WhatTheRealBooksTaught(unittest.TestCase):
     """Each case was a wrong finding on the 64 chapters' text layer (10 December 2026), or a right one to keep."""
 
@@ -172,8 +182,10 @@ class WhatTheRealBooksTaught(unittest.TestCase):
             self.assertEqual(ank.check(text, formulas=False), [], text)
 
     def test_kept(self):
-        # keph202: "104 atm" from 104 × 10⁵ Pa; keph203: two values of water's specific heat; keph101: the e misprint
-        self.assertEqual([f["kind"] for f in ank.check("104.01 × 10⁵ Pa\n≈ 104 atm", formulas=False)], [])
+        # keph202: "104 atm" from 104 × 10⁵ Pa; keph203: two values of water's specific heat; keph101: the e misprint.
+        # 14 December 2026: the book layer breaks the chain before its "≈"; the khaka counts the step a fault, so it is
+        # found there too (an "=" on the next line is still left alone, test_left_alone)
+        self.assertEqual([f["kind"] for f in ank.check("104.01 × 10⁵ Pa\n≈ 104 atm", formulas=False)], ["conversion"])
         self.assertEqual([f["kind"] for f in ank.check("104.01 × 10⁵ Pa ≈ 104 atm")], ["conversion"])
         found = ank.check("The specific heat of water is 4.18 × 10³ J kg⁻¹ K⁻¹. ... specific heat of water "
                           "= 4186 J kg⁻¹ K⁻¹.")

@@ -263,6 +263,31 @@ ENTRIES: tuple[Entry, ...] = (
     Entry("big_bang_explosion", "bhram", r"\bbig\s+bang\b" + _gap(40) + r"\b(?:was\s+an?\s+)?explosion\b",
           "the Big Bang was not an explosion into space; space itself began expanding everywhere at once",
           "NASA, 'What is the Big Bang?'", "kegy202"),
+    # 14 December 2026: the khakas' faults the registers had missed
+    Entry("billions_cells", "tathya", r"\bhuman\s+body\s+is\s+(?:composed|made)\s+(?:up\s+)?of\s+billions\s+of\s+cells\b",
+          "the human body has about 30 to 37 trillion cells (3.7 × 10¹³), a thousand times 'billions'",
+          "Bianconi et al., Annals of Human Biology 40, 463 (2013)", "kebo107"),
+    Entry("fog_mist", "tathya", r"\bmist\s+contains\s+more\s+moisture\s+than\s+(?:the\s+)?fog\b|\bfogs?\s+(?:are|is)\s+"
+                                r"drier\s+than\s+mists?\b",
+          "fog is the denser of the two: in fog one sees less than 1 km, in mist 1 km or more", "WMO, International Cloud "
+          "Atlas (fog and mist)", "kegy210"),
+    Entry("cyclone_monsoon", "tathya", r"\bcyclones?\s+originate\b[^.?!]{0,60}\bduring\s+the\s+monsoon\s+season\b",
+          "in the north Indian Ocean most tropical cyclones form before (April to June) and after (October to December) "
+          "the south-west monsoon; during the monsoon mostly depressions form", "India Meteorological Department, "
+          "Cyclone eAtlas", "kegy106"),
+    Entry("rain_steadily", "shart", r"\btowards\s+the\s+poles\b[^.?!]{0,40}\brainfall\s+goes\s+on\s+decreasing\s+steadily\b",
+          "rainfall falls from the equator to the dry subtropical belts near 30°, rises again in the mid-latitude "
+          "westerlies, and falls again towards the poles: not steadily", "Barry and Chorley, Atmosphere, Weather and "
+          "Climate (global precipitation by latitude)", "kegy210"),
+    Entry("waves_tides_axes", "shart", r"\bhorizontal\s+motion\s+refers\s+to\s+the\s+ocean\s+currents\s+and\s+waves\b|"
+                                       r"\bvertical\s+motion\s+refers\s+to\s+tides\b",
+          "a wave moves the water up and down in circles, and the tide also moves water sideways (tidal currents); "
+          "'horizontal' and 'vertical' are only the main direction of each", "NOAA Ocean Service, 'What is a tidal "
+          "current?' and the tides tutorial", "kegy213"),
+    Entry("lactic_fatigue", "bhram", r"\baccumulation\s+of\s+lactic\s+acid\b[^.?!]{0,80}\bcausing\s+fatigue\b",
+          "lactate is not the cause of fatigue (the muscle burns it as fuel); fatigue comes from many changes, among "
+          "them phosphate and H⁺ build-up; the exam keeps the book's line", "Robergs, Ghiasvand and Parker, Am. J. "
+          "Physiol. 287, R502 (2004); Brooks, Cell Metabolism 27, 757 (2018)", "kebo117"),
     Entry("centrifugal", "bhram", r"\bcentrifugal\s+force\s+(?:pushes|throws|pulls)\b",
           "in the ground frame there is no outward force; the body tends to go straight, and the inward (centripetal) "
           "force bends its path", "NCERT Physics 11, Motion in a Plane", "keph103"),

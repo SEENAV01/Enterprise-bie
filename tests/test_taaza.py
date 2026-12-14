@@ -43,5 +43,14 @@ class TheBooksOwnWords(unittest.TestCase):
             self.assertRegex(d.as_of, r"^\d{4}(-\d{2})?$")
 
 
+    def test_the_khakas_last_dated_facts(self):
+        # 14 December 2026: kebo113's kinetin, kegy213's Durgaduani, kegy106's Bill that became the Act
+        for text, key in (("Kinetin does not occur naturally in plants.", "kinetin_natural"),
+                          ("A 3 MW tidal power project at Durgaduani in Sunderbans of West Bengal is under way.", "durgaduani"),
+                          ("The Disaster Management Bill, 2005, defines disaster as a catastrophe", "dm_bill")):
+            self.assertEqual([f["key"] for f in taaza.check(text)], [key], text)
+        self.assertEqual(taaza.check("The Disaster Management Act, 2005"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

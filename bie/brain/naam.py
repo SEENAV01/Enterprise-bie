@@ -39,6 +39,7 @@ SPELLINGS = {
     r"\bchameleon\s*\(\s*tree\s+lizard\s*\)": ("Chamaeleo (the chameleon, a tree lizard)", "kebo104"),
     r"\bnow\s+reaction\s+takes\s+place\s+in\s+either\b": ("No reaction takes place in either", "kech201"),
     r"\biraver\b": ("Irrawaddy", "kegy204"),
+    r"\biron\s+power\b": ("iron powder (hair dye from 'indigo and minerals like iron powder')", "kech101"),
 }
 
 # misprints of ordinary and technical words in the books' text layer (part 4, 11 December 2026): found by code in BIE's
@@ -90,6 +91,9 @@ RENAMED = {
     "Madras": ("Chennai", 1996), "Calcutta": ("Kolkata", 2001), "Ministry of Environment and Forests": (
         "Ministry of Environment, Forest and Climate Change", 2014), "MoEF": ("MoEFCC", 2014),
     "Planning Commission": ("NITI Aayog", 2015),
+    # Tamil Nadu's notification of 27 June 2007 made the sanctuary and park the Anamalai Tiger Reserve (kegy214)
+    "Indira Gandhi National Park": ("Anamalai Tiger Reserve", 2007),
+    "Indira Gandhi Wildlife Sanctuary": ("Anamalai Tiger Reserve", 2007),
 }
 # a name that is still used in a narrower sense, or for something else, is left out (Madras University; Bombay duck)
 RENAMED_KEEP = re.compile(r"(?i)\b(?:(?:madras|bombay|calcutta)\s+(?:university|high\s+court|regiment|presidency|school|"
@@ -133,6 +137,27 @@ TERM_RULES = [
     (r"(?i)\bxanthophylls?\s+and\s+carotenoids\b", "xanthophylls are carotenoids (carotenes and xanthophylls) (kebo111)"),
     (r"(?i)\bmycoplasma\s+and\s+pplo\b", "Mycoplasma and PPLO are one organism under two names (kebo108)"),
     (r"(?i)\bav\s+bundle\s+and\s+(?:the\s+)?bundle\s+of\s+his\b", "the AV bundle is the bundle of His (kebo115)"),
+    # 14 December 2026: the khakas' R6 faults the register had missed, each with where the right word comes from
+    (r"(?i)\bunipolar\b[^.?!]{0,60}\bembryonic\b",
+     "the adult body has (pseudo-)unipolar neurons too: the sensory neurons of the dorsal root ganglia; they are not "
+     "only embryonic (kebo118; Purves et al., Neuroscience, 6th ed., ch. 1)"),
+    (r"(?i)\b(?:24|twenty[- ]four)[- ]hours?\s*\(?\s*diurnal\s*\)?\s*rhythms?\b|\bdiurnal\s+rhythms?\b",
+     "a body rhythm of about 24 hours is a circadian rhythm; 'diurnal' means active by day (kebo119; Guyton and Hall, "
+     "Textbook of Medical Physiology, the pineal gland)"),
+    (r"(?i)\b(?:factor\s+label|unit\s+factor)\s+method\b[^.?!]{0,40}\bdimensional\s+analysis\b",
+     "here 'dimensional analysis' means the unit-factor method of converting units; physics uses the same words for "
+     "checking an equation's dimensions, so say 'unit-factor method' (kech101; Physics 11, Chapter 1)"),
+    (r"(?i)\bisoelectronic\s+species\b",
+     "isoelectronic here means the same number of electrons (atoms and ions: O²⁻, F⁻, Na⁺, Mg²⁺); for molecules IUPAC "
+     "means the same number of atoms and of valence electrons (CO and N₂), so say which (kech103; IUPAC Gold Book)"),
+    (r"(?i)(?<!green\s)(?<!green-)\bblue\s+algae\b",
+     "blue-green algae are cyanobacteria: bacteria, not algae (kegy202; NCERT Biology 11, Chapter 2)"),
+    (r"(?i)\bSarada\b[^.?!]{0,60}\bUttar\s+Pradesh\b",
+     "the Sarada (Kali) where the Shiwaliks meet the India–Nepal border is in Uttarakhand, a state since 9 November 2000 "
+     "(kegy205; Uttar Pradesh Reorganisation Act, 2000)"),
+    (r"(?i)(?<!be\s)\bmore\s+elastic\b(?![^.?!]{0,80}\bmisnomer\b)",
+     "in physics 'more elastic' means a larger modulus: it stretches less for the same load (steel more than rubber), "
+     "the opposite of daily speech; the chapter's own Points to Ponder say so (keph201)"),
 ]
 
 
@@ -173,7 +198,31 @@ def renamed(text: str) -> list[dict]:
 
 def term_rules(text: str) -> list[dict]:
     return [{"kind": "term", "says": m.group(0).strip(), "start": m.start(), "why": why}
-            for rx, why in TERM_RULES for m in re.finditer(rx, text)]
+            for rx, why in TERM_RULES for m in re.finditer(rx, text)] + misnomers(text)
+
+
+# a conventional name the books themselves call misleading, used bare as a place's job: kebo108's "the grana ... the site
+# of light reactions and the stroma of dark reactions" teaches that a part of the cell works in the dark. Photosynthesis's
+# own chapter, and a script that explains the name, use it with its caveat; a text that gives the caveat is left alone.
+MISNOMERS = [
+    (r"(?i)\b(?:site|seat|place)\s+of\s+(?:the\s+)?dark\s+reactions?\b|\bstroma\s+(?:of|for)\s+(?:the\s+)?dark\s+reactions?\b",
+     r"(?i)misnomer|by\s+convention|construed|misleading|darkness\s+(?:is\s+)?not|not\s+(?:in|need)\s+(?:the\s+)?dark|"
+     r"raat[- ]only|night[- ]only|light[- ]independent",
+     "say the Calvin cycle or the biosynthetic (light-independent) phase: it needs no darkness, and the book's own "
+     "Photosynthesis chapter says the name 'dark reaction' must not be taken to mean darkness (kebo108; NCERT Biology "
+     "11, Chapter 11)"),
+]
+
+
+def misnomers(text: str) -> list[dict]:
+    out = []
+    for rx, caveat, why in MISNOMERS:
+        if re.search(caveat, text):
+            continue
+        # the term in quotation marks is the book naming it, not using it ("struggling to understand the 'dark reaction'")
+        out += [{"kind": "term", "says": m.group(0), "start": m.start(), "why": why} for m in re.finditer(rx, text)
+                if not re.search(r"[‘'\"“]\s*$", text[max(0, m.start() - 2):m.start()])]
+    return out
 
 
 def book_terms(book: str) -> dict:

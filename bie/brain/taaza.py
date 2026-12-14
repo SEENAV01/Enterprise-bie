@@ -76,6 +76,19 @@ DATED: tuple[Dated, ...] = (
           "a dust devil)", "2020", "Australian Bureau of Meteorology", "kegy209"),
     Dated("states_uts", r"\b(?:29|twenty[ -]nine)\s+states\b|\b(?:7|seven)\s+union\s+territories\b",
           "India has 28 states and 8 union territories (since 26 January 2020)", "2020", "Government of India", "kegy101"),
+    # 14 December 2026: the khakas' R4 and R12 faults the register had missed
+    Dated("kinetin_natural", r"\bkinetin\s+does\s+not\s+occur\s+naturally\b",
+          "kinetin has since been found in nature: cells form it from damaged DNA, and it is in plant tissues and in "
+          "the DNA of cells", "1997", "Barciszewski et al., FEBS Letters 414, 457 (1997); 'Kinetin — 45 years on', "
+          "Plant Science 148, 37 (1999)", "kebo113"),
+    Dated("durgaduani", r"\bDurgaduani\b[^.?!]{0,80}\b(?:under\s+way|underway|coming\s+up|being\s+set\s+up)\b",
+          "no tidal power plant was built in the Sundarbans: West Bengal's tidal projects there were cancelled for their "
+          "high capital cost, and India has no tidal power plant", "2020",
+          "MNRE's reply in Parliament, reported by Energetica India (9 March 2020) and Offshore Energy (31 March 2020)",
+          "kegy213"),
+    Dated("dm_bill", r"\bDisaster\s+Management\s+Bill\b",
+          "it is the Disaster Management Act, 2005 (Act No. 53 of 2005, in force since 23 December 2005)", "2005",
+          "Government of India, The Disaster Management Act, 2005", "kegy106"),
 )
 
 

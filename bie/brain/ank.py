@@ -599,7 +599,9 @@ def conversions(text: str, numbers: list[Number]) -> list[dict]:
         if any(t in (a.unit.text, b.unit.text) for t in ("°C", "°", "oC")):
             continue
         gap = text[a.end:b.start]
-        if not re.fullmatch(r"[ \t]*(?:=|≈|≅|\(|i\.e\.,?|or|,[ \t]*i\.e\.,?)[ \t]*", gap):
+        # on one line, or a chain the book breaks before its "≈" ("= 104.01 × 10⁵ Pa" / "≈ 104 atm", keph202; the khaka's
+        # fault, 14 December 2026); an "=" on the next line may start another quantity ("10 cm" / "= 0.5 m")
+        if not re.fullmatch(r"[ \t]*(?:=|≈|≅|\(|i\.e\.,?|or|,[ \t]*i\.e\.,?)[ \t]*|[ \t]*\n[ \t]*≈[ \t]*", gap):
             continue
         sa, sb = a.si, b.si
         spread = max([v for k, v in UNIT_SPREAD.items() if re.search(rf"\b\w?{k}\b", a.unit.text + " " + b.unit.text)]
@@ -919,6 +921,20 @@ def formula_slips(text: str, symbols: dict | None = None) -> list[dict]:
 
 
 # --- everything together
+# kelvin printed as a small k inside a unit ("kg m² s⁻² k⁻¹", both Class 11 books' SI tables) or named so ("The Kelvin,
+# symbol k"): k is the prefix kilo (10³); the kelvin's symbol is K (SI Brochure, 9th ed., BIPM 2019, Table 2)
+KELVIN_SMALL = re.compile(r"(?:\b(?:kg|mol|J|W|N|Pa|m|s|A)\s*(?:⁻?[¹²³⁴])?\s*)\bk(?=⁻[¹²³])|"
+                          r"(?<![A-Za-z])(?:kg|mol|J|m|s)(?:⁻?[¹²³⁴])?k(?=⁻[¹²³])|"
+                          r"\b[Kk]elvin\s*,?\s*symbol\s+k\b")
+
+
+def unit_case(text: str) -> list[dict]:
+    """A unit symbol in the wrong case: the kelvin printed as "k" (a lost capital the screen would copy)."""
+    return [{"kind": "unit_case", "says": m.group(0), "start": m.start(),
+             "why": "R2 unit symbol: the kelvin's symbol is K; a small k is the prefix kilo (10³). Show K on the screen "
+                    "(SI Brochure, 9th edition, BIPM 2019)"} for m in KELVIN_SMALL.finditer(text)]
+
+
 def check(text: str, symbols: dict | None = None, formulas: bool = True) -> list[dict]:
     """All the number findings for a text (a chapter's items or a script's lines), in reading order. ``formulas``:
     also check formulas in running text; off for a book's text layer, which loses the subscripts formulas need
@@ -932,6 +948,7 @@ def check(text: str, symbols: dict | None = None, formulas: bool = True) -> list
     out += groupings(numbers)
     out += lost_superscripts(numbers)
     out += dimension_slips(text)
+    out += unit_case(text)
     if formulas:
         out += formula_slips(text, symbols)
     return sorted(out, key=lambda f: f["start"])
