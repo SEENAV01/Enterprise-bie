@@ -16,6 +16,25 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
+
+After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers
+other subjects, so "game ko bhi apne najariye mein shamil rakhna including scripts living book and films for the
+subjects"; another subject "may get need more or different type of game and gameplay mechanisms"; for physics,
+economics or history "we will have more world like setup with characters in it and it may a story type game mechanism,
+it can be 3d (but rendering mein time na lage) ya phir bahut hi behatar dhang se interactive way 2d".
+- **The script is the root.** It holds a heading's everything: from zero, prerequisites, reasoning and logic, extra
+  gyan, applications in the real world, the reasons and the words explained; it stays bound to the book's concepts and
+  lays the foundation for advanced study. The living book notes are extra gyan's best home.
+- **The game revises from every angle without a question for every fact:** where the child picks C₄ plants' features,
+  the bubbles carry the script's chain (they tolerate heat → why: no photorespiration → what photorespiration is → how
+  PEPcase keeps it away); a separate question or mechanism only where the extra gyan needs one.
+- **Each subject's own world and ways**, built with that subject's first scripts and films (half B): characters and
+  story where the subject is people, choices and their results; a game runs live in the browser, so 3D adds no render
+  wait (it must stay light enough for a phone); the shared ways (true-or-false, debate, scale) carry over.
+- **Open, his to decide:** whether notes, films and games may add anything that is not in the script or the book (his
+  view, 22:00: what the game covers should be part of the script and the text).
+
 ## Agreed on 12 December 2026 · The game first, then the books (binding)
 
 Navin, 12 December 2026, on Claude's game demo v2 of 11.6 (Thylakoid ki factory, film look; every protein a character

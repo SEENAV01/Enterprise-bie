@@ -6057,6 +6057,52 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 14 December 2026 (evening): the khakas' faults the code had missed (PR `books-khaka-50`)
+
+- **Navin's card (after kh6 passed):** "Haan, khaka se shuru": the books' work begins with the khaka faults BIE's code
+  did not yet find (of the 121 whose words BIE's reading of the 94 files holds, 72 found today; part 5 had said 71).
+- **Taught:** most of what the code missed was a sentence pointing somewhere ("in Unit 12", "Chapter 8", "the preceding
+  chapter", "later in the chapter", "Recall, in Section 13.1.1"): it is checked where it points, against the chapter
+  itself or the book's own contents, not against a list of known faults. A check that has to be told each fault
+  (a register entry) still has a job: it carries a known book error to every script that might copy it.
+- **Changed in BIE (IMPLEMENTED; general checks, any chapter):**
+  - `mel.reaches` (the writer gets it through `kitab_jaanch.by_code`): "Unit N" and "Chapter N" against the book's
+    contents (a number the book does not have; a chapter about something else while another is about what the
+    sentence names), "the preceding/next chapter" whose text never names the sentence's term, a promise ("we discuss
+    damped and forced oscillations later in the chapter") the chapter never keeps, a recall of what a section never
+    said ("determinate"), two counts for one set ("five oceans" ... "these four large oceans"), a mark on the page the
+    voice loses ("the underlined zeroes"), a sentence reopened with eleven words of the one before (the dialysis
+    sentence), and "From Eqs. (10.15) and (10.16)" right after the section's own (10.19) and (10.20);
+  - the books' contents (`bie/brain/kitab_suchi.json.gz`, 164 KB, made by `tools/kitab_suchi.py` from BIE's reading of
+    the five Class 11 books: each chapter's number, name, heading words and every word it uses; a title in small
+    capitals that the text layer split in two lines is joined back: "SOLAR RADIATION HEAT BALANCE AND TEMPERATURE");
+  - `ank`: the kelvin printed as a small k ("kg m² s⁻² k⁻¹", "The Kelvin, symbol k": both books' SI tables), and a
+    pascal-to-atmosphere step the book breaks before its "≈" ("104.01 × 10⁵ Pa ≈ 104 atm", 102.6 atm; an "=" on the
+    next line is still left alone).
+- **Register entries from the khakas, each with its source** (they find only what they were told, and guard scripts):
+  nine terms (`naam`: the stroma "of dark reactions" where no caveat is given, unipolar neurons "embryonic", a 24-hour
+  "diurnal" rhythm, "dimensional analysis" for the unit-factor method, "isoelectronic species", "blue algae", the
+  Sarada "in Uttar Pradesh", "more elastic", "iron power"), a renamed park (Anamalai Tiger Reserve, 2007), three dated
+  facts (`taaza`: kinetin occurs naturally, Durgaduani's tidal plant never built, the Disaster Management Act 2005),
+  six facts, qualifiers and misconceptions (`tathya`: "billions of cells", fog and mist, cyclones "during the monsoon
+  season", rainfall "decreasing steadily", waves horizontal and tides vertical, lactic acid "causing fatigue").
+- **Measured** (`p4/measure.py`, the khaka faults whose words BIE's reading holds): 72 → 102 of 121; general checks
+  72 → 83, register entries 83 → 102. On all 94 files the general checks give 17 findings (8 references, promises,
+  recalls, counts, repeats and stale numbers, and 9 marks the voice loses), each read: all right, and all but the marks
+  already in the khakas: they find no new fault the khakas missed. The register entries give 37 findings, each read:
+  right (the five "isoelectronic species" are notes on the word's two senses). Passed outputs: the scripts', films' and
+  registers' suites 730 tests OK; one earlier decision changed on purpose (`test_ank`: the book layer's "≈ 104 atm" is
+  now found, as the khaka counts it). No AI, ₹0.
+- **Not yet (19 of 121):** six belong to the film and its pictures (a hierarchy drawn upside down, wrong-species
+  pictures and micrographs, book errors spoken, a "Mean Max." label, electron paths drawn in the quantum part);
+  thirteen need the meaning read, not a pattern: "Table 11.1" for a map that was removed, "break" for the monsoon's
+  onset, the retreating and north-east monsoon mixed, degrees of freedom counted two ways, "sin(150)" for sin(15°) and
+  "q" for θ, "some lower plants" against "plants", perihelion tides "much greater", Fundy's two heights and "bulge" for
+  range, Carbon's row read as graphite, convection called "terrestrial radiation", a photon's "mass", the normal force
+  as the weight's "reaction", an ambiguous MCQ.
+- **Lesson kept:** check a pointer where it points; a register entry is a reminder of a known fault, not a finder, and
+  the two are counted apart.
+
 ## 14 December 2026 (17:36): the friend inside the ways, the levels on their own screen (PR `khel-person`)
 
 - **Navin, 17:36,** after playing kh6 on the v4 player: "abhi jo aadmi wala system hai wo pasand nahi aaya, wo hata do";
