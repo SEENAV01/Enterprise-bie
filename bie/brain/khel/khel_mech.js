@@ -126,20 +126,19 @@ window.KhelMech = function (K) {
           if (!run.want || !ammo || !pouch) return;
           const r0 = frame.getBoundingClientRect(), p = {x: e.clientX - r0.left, y: e.clientY - r0.top}, l = L();
           if (Math.hypot(p.x - l.x, p.y - l.y) > 80) return;
-          e.preventDefault(); e.stopPropagation();
+          e.preventDefault(); e.stopPropagation(); AU.sfx('stretch');
           const mv = ev => {
             let q = {x: ev.clientX - r0.left, y: ev.clientY - r0.top}, dx = q.x - l.x, dy = q.y - l.y, m = Math.hypot(dx, dy);
             if (m > MAXP) { dx *= MAXP / m; dy *= MAXP / m; } q = {x: l.x + dx, y: l.y + dy};
             drawSling(q);
-            const land = {x: l.x - dx * K(), y: l.y - dy * K()}, tg = nearestTarget(run, land); run.v.hover(tg ? tg.id : null);
-            st.q = q;
+            st.q = q;   // no place lights up while aiming: only the hint shows where (Navin, 14 December 2026)
           };
           const up = async () => {
-            window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); run.v.hover(null);
+            window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
             const q = st.q; st.q = null;
             if (!q || Math.hypot(q.x - l.x, q.y - l.y) < 18) { drawSling(null); return; }
             const land = {x: l.x - (q.x - l.x) * K(), y: l.y - (q.y - l.y) * K()};
-            const flier = pouch; pouch = null; drawSling(null); AU.sfx('whoosh');
+            const flier = pouch; pouch = null; drawSling(null); AU.sfx('shoot');
             await flyArc(flier, q, land, Math.hypot(land.x - q.x, land.y - q.y) * .22, 650);
             const tg = nearestTarget(run, land);
             if (!tg) { hit(land.x, land.y, false); flier.remove(); load(ammo); return; }      // missed everything: try again
@@ -163,35 +162,48 @@ window.KhelMech = function (K) {
       },
       vary: () => { if (ld && ld.list) ld.draw(); }
     });
-    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; pouch?.remove(); pouch = null; clearSvg(); run.tray(null); run.mech = null; run.mechRect = null; };
+    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; pouch?.remove(); pouch = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
     return run.ask(spec).finally(cleanup);
   }
 
-  /* ---- launcher: load the chamber, aim, fire ---- */
+  /* ---- bandook (gun): load it, aim it, fire. Navin, 14 December 2026, on 11.8's game: "gun ko handle karne mein
+     pareshani ho rahi hai, also shoot sound and the dashed line should always be there taaki player exact place par
+     shoot kar sake, kahan shoot karna hai wo hint se hi aaye, aur jab shoot ho to shoot sound ke sath molecule waha
+     pahunche". So: a dashed line runs from the muzzle to a cross-hair all the time; a touch or a drag anywhere moves the
+     cross-hair there and leaves it (a touch never fires); the Chalao button fires; the shot flies down the line to the
+     cross-hair and lands on the place under it; no place lights up while aiming (only the hint shows where). ---- */
   function launcher(run, b) {
     const right = b.right || [], [demoItem, demoTarget] = right[0] || [];
     const side = run.sideFor(b.focus, b.cam), W = () => frame.clientWidth, H = () => frame.clientHeight;
-    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, shell = null, ang = -60, st = null, ld = null;
+    let ammo = b.tray ? null : (b.items && b.items[0]) || demoItem, shell = null, st = null, ld = null, btn = null, busy = false, aim = null;
     const B = () => ({x: side === 'right' ? W() - run.trayW() - 80 : run.trayW() + 80, y: H() - 46});
-    const draw = (aim) => {
-      const s = fxSvg(), o = B();
+    const home = () => ({x: B().x + (side === 'right' ? -170 : 170), y: H() * .55});   // beside the gun, off the talk
+    const draw = () => {
+      const s = fxSvg(), o = B(), q = aim || home(), ang = Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI;
+      const m = {x: o.x + Math.cos(ang * Math.PI / 180) * 88, y: o.y + Math.sin(ang * Math.PI / 180) * 88};
       run.mechRect = [o.x - 60, o.y - 100, o.x + 110, H()];
-      if (aim) ang = Math.atan2(aim.y - o.y, aim.x - o.x) * 180 / Math.PI;
-      s.innerHTML = `${aim ? `<line x1="${o.x}" y1="${o.y}" x2="${aim.x}" y2="${aim.y}" stroke="#ff6b6b" stroke-width="3" stroke-dasharray="10 8" opacity=".85"/><circle cx="${aim.x}" cy="${aim.y}" r="14" fill="none" stroke="#ff6b6b" stroke-width="3"/>` : ''}
+      s.innerHTML = `<line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#fffdf2" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round" opacity=".95"/>
+        <line x1="${m.x}" y1="${m.y}" x2="${q.x}" y2="${q.y}" stroke="#e8590c" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+        <g transform="translate(${q.x} ${q.y})" class="xhair"><circle r="17" fill="none" stroke="#fffdf2" stroke-width="6"/><circle r="17" fill="none" stroke="#e8590c" stroke-width="3"/>
+          <path d="M-26 0 H-9 M9 0 H26 M0 -26 V-9 M0 9 V26" stroke="#e8590c" stroke-width="3" stroke-linecap="round"/><circle r="2.5" fill="#e8590c"/></g>
         <g transform="translate(${o.x} ${o.y})"><rect x="-44" y="10" width="88" height="26" rx="10" fill="#495057"/>
-        <g transform="rotate(${ang})"><rect x="0" y="-15" width="86" height="30" rx="12" fill="#343a40" stroke="#fffdf2" stroke-width="3"/><rect x="70" y="-19" width="20" height="38" rx="6" fill="#f08c00"/></g>
+        <g class="barrel" transform="rotate(${ang})"><rect x="0" y="-15" width="86" height="30" rx="12" fill="#343a40" stroke="#fffdf2" stroke-width="3"/><rect x="70" y="-19" width="20" height="38" rx="6" fill="#f08c00"/></g>
         <circle r="30" fill="${ammo ? '#2f9e44' : '#868e96'}" stroke="#fffdf2" stroke-width="4"/></g>`;
       if (shell) place(shell, o.x, o.y, .5);
+      if (btn) { btn.disabled = !ammo || busy; btn.style.left = (side === 'right' ? o.x - 160 : o.x + 64) + 'px'; btn.style.top = (o.y - 24) + 'px'; }
+      run.mech = Object.assign(run.mech || {kind: 'launcher'}, {base: o, aim: q, loaded: ammo});
     };
-    const load = id => { ammo = id; shell?.remove(); shell = thingDiv(run, id, 'pouch'); AU.sfx('pump'); draw(null); run.mech = {kind: 'launcher', base: B(), loaded: ammo}; };
-    const fire = async aim => {
-      const o = B(), flier = shell; shell = null; draw(aim); AU.sfx('zap');
-      await tween(fast ? 60 : 420, t => place(flier, o.x + (aim.x - o.x) * t, o.y + (aim.y - o.y) * t, .5 + .5 * t), ease.in || ease.out);
-      draw(null);
-      const tg = nearestTarget(run, aim);
-      flier.remove();
-      if (!tg) { hit(aim.x, aim.y, false); load(ammo); return; }
-      hit(tg.x, tg.y, right.some(([i, t]) => (i === '*' || i === ammo) && t === tg.id));
+    const aimAt = p => { aim = {x: Math.max(8, Math.min(W() - 8, p.x)), y: Math.max(8, Math.min(H() - 60, p.y))}; draw(); };
+    const load = id => { ammo = id; shell?.remove(); shell = thingDiv(run, id, 'pouch'); AU.sfx('pump'); run.mech = {kind: 'launcher'}; draw(); };
+    const fire = async () => {
+      if (!run.want || !ammo || !shell || busy) return;
+      busy = true; const o = B(), q = aim || home(), flier = shell; shell = null; draw();
+      AU.sfx('shoot'); frame.classList.remove('kick'); void frame.offsetWidth; frame.classList.add('kick');
+      await tween(fast ? 60 : Math.max(260, Math.hypot(q.x - o.x, q.y - o.y) * .9), k => place(flier, o.x + (q.x - o.x) * k, o.y + (q.y - o.y) * k, .5 + .4 * k), ease.lin);
+      flier.remove(); busy = false;
+      const tg = nearestTarget(run, q);
+      if (!tg) { hit(q.x, q.y, false); load(ammo); return; }
+      hit(tg.x, tg.y, right.some(([i, x]) => (i === '*' || i === ammo) && x === tg.id));
       run.give({item: ammo, target: tg.id});
     };
     const spec = Object.assign({mode: 'mech', wantExtra: {items: []}}, b, {demoItem, demoTarget,
@@ -199,27 +211,30 @@ window.KhelMech = function (K) {
         run.panel(null);
         await run.frameFor(b.cam, b.tray ? side : null, b.tray ? run.trayW() : 0);
         ld = loader(run, b, side, B, load);
-        draw(null); if (ammo) load(ammo); else run.mech = {kind: 'launcher', base: B(), loaded: null};
+        btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fireBtn'; btn.textContent = '💥 Chalao'; fx.appendChild(btn);
+        btn.addEventListener('pointerdown', e => { e.stopPropagation(); });
+        btn.onclick = e => { e.stopPropagation(); AU.init(); fire(); };
+        if (ammo) load(ammo); else { run.mech = {kind: 'launcher'}; draw(); }
         st = {down: e => {
-          if (!run.want || !ammo || !shell) return;
-          if (e.target.closest('.tray, .panel, .hb, button, .card')) return;
+          if (!run.want || busy) return;
+          if (e.target.closest('.tray, .panel, .hb, button, .card, .eq')) return;
           e.preventDefault(); e.stopPropagation();
           const r0 = frame.getBoundingClientRect(), at = ev => ({x: ev.clientX - r0.left, y: ev.clientY - r0.top});
-          let aim = at(e); draw(aim);
-          const mv = ev => { aim = at(ev); draw(aim); const tg = nearestTarget(run, aim); run.v.hover(tg ? tg.id : null); };
-          const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); run.v.hover(null); fire(aim); };
+          aimAt(at(e));
+          const mv = ev => aimAt(at(ev));
+          const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); AU.sfx('tap'); };
           window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
         }};
         frame.addEventListener('pointerdown', st.down, true);
       },
       check: async ans => {
         if (right.some(([i, t]) => (i === '*' || i === ans.item) && t === ans.target)) { cleanup(); run.bubble(null); return {ok: true}; }
-        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); if (b.tray) { ammo = null; draw(null); } else load(ammo); }};
+        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); if (b.tray) { ammo = null; draw(); } else load(ammo); }};
       },
-      demoRun: async () => { if (!demoItem) return; if (ammo !== demoItem) load(demoItem); run.v.glow([], [demoTarget]); draw(run.tgtPx(demoTarget)); await wait(fast ? 100 : 1400); draw(null); run.v.glow([], []); },
+      demoRun: async () => { if (!demoItem) return; if (ammo !== demoItem) load(demoItem); run.v.glow([], [demoTarget]); aimAt(run.tgtPx(demoTarget)); await wait(fast ? 100 : 1400); },
       vary: () => { if (ld && ld.list) ld.draw(); }
     });
-    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; shell?.remove(); shell = null; clearSvg(); run.tray(null); run.mech = null; run.mechRect = null; };
+    const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; shell?.remove(); shell = null; btn?.remove(); btn = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
     return run.ask(spec).finally(cleanup);
   }
 
@@ -272,7 +287,7 @@ window.KhelMech = function (K) {
         if (decoys[ans.item]) { hit(p.x, p.y, false); return {ok: false, line: decoys[ans.item]}; }
         if (f) { floats = floats.filter(x => x !== f); const bx = fx.querySelector('.basket').getBoundingClientRect(), r0 = frame.getBoundingClientRect();
           await flyArc(f.d, p, {x: bx.left - r0.left + bx.width / 2, y: bx.top - r0.top + 30}, 60, 450); f.d.remove(); }
-        have.add(ans.item); hit(p.x, p.y, true); box();
+        have.add(ans.item); AU.sfx('catch'); hit(p.x, p.y, true); box();
         return {soft: true};
       },
       demoRun: async () => { for (const k of need) if (!have.has(k)) { const f = floats.find(x => x.k === k); if (f) { f.d.classList.add('glowing'); await wait(fast ? 50 : 900); f.d.classList.remove('glowing'); } } },
@@ -303,7 +318,7 @@ window.KhelMech = function (K) {
         <button class="btn mk" type="button">${esc(b.button || 'Taulo')}</button>`;
       el.querySelectorAll('.row1').forEach(r => {
         const k = r.dataset.k;
-        r.querySelector('.pl').onclick = () => { if (!run.want) return; if (decoys[k]) { run.give({item: k, target: b.at}); return; } n[k]++; AU.sfx('pop'); tilt = Math.max(-12, Math.min(12, (goal - total()) * -3)); draw(); };
+        r.querySelector('.pl').onclick = () => { if (!run.want) return; if (decoys[k]) { run.give({item: k, target: b.at}); return; } n[k]++; AU.sfx('clink'); tilt = Math.max(-12, Math.min(12, (goal - total()) * -3)); draw(); };
         r.querySelector('.mn').onclick = () => { if (!run.want || !n[k]) return; n[k]--; AU.sfx('back'); tilt = Math.max(-12, Math.min(12, (goal - total()) * -3)); draw(); };
       });
       el.querySelector('.mk').onclick = () => run.give({make: true});
@@ -337,7 +352,7 @@ window.KhelMech = function (K) {
     const ride = async (to, good) => {
       const a = run.v.px(from[0], from[1]), z = run.v.px(to.x, to.y);
       const d = token ? thingDiv(run, token, 'rider') : null;
-      AU.sfx('whoosh');
+      AU.sfx('whistle');
       if (d) await tween(fast ? 80 : 900, t => place(d, a.x + (z.x - a.x) * t, a.y + (z.y - a.y) * t, .7), ease.inOut);
       hit(z.x, z.y, good); d?.remove();
     };
@@ -380,19 +395,19 @@ window.KhelMech = function (K) {
       const step = now => {
         const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
         belt.style.backgroundPositionX = (fast ? 0 : (now / 25) % 40) + 'px';
-        for (const r of riders) { if (!fast && !r.busy) { r.x += 34 * dt; if (r.x > W + 30) r.x = -30; } if (!r.busy) place(r.d, r.x, r.y, .62); }
+        for (const r of riders) { if (!fast && !r.busy) { r.x += 34 * dt; if (r.x > W + 30) r.x = -30; } if (!r.busy) place(r.d, r.x, r.y, .95); }
         raf = requestAnimationFrame(step);
       };
       cancelAnimationFrame(raf); raf = requestAnimationFrame(step);
     };
     const send = async r => {
-      r.busy = true; const z = run.tgtPx(to); AU.sfx('whoosh');
+      r.busy = true; const z = run.tgtPx(to); AU.sfx('catch'); AU.sfx('whoosh');
       await flyArc(r.d, {x: r.x, y: r.y}, z, 90, 520);
       hit(z.x, z.y, right.some(([i, t]) => (i === '*' || i === r.k) && t === to));
       r.d.style.opacity = 0; run.give({item: r.k, target: to});
     };
     const spec = Object.assign({mode: 'mech', wantExtra: {items: []}}, b, {demoItem, demoTarget,
-      show: async () => { run.panel(null); run.tray(null); await run.frameFor(b.cam, null, 0); lay(); run.v.glow([], [to]); run.mech = {kind: 'conveyor'}; },
+      show: async () => { run.panel(null); run.tray(null); await run.frameFor(b.cam, null, 0); lay(); run.mech = {kind: 'conveyor'}; },
       check: async ans => {
         if (right.some(([i, t]) => (i === '*' || i === ans.item) && t === ans.target)) { cleanup(); run.bubble(null); return {ok: true}; }
         return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); lay(); }};

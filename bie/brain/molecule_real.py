@@ -38,6 +38,9 @@ SMILES = {
     "pyruvate": "CC(=O)C(=O)O",
     "OAA": "OC(=O)CC(=O)C(=O)O",
     "malate": "OC(=O)C[C@H](O)C(=O)O",
+    # Navin, 14 December 2026 (11.8's game): the bicarbonate PEPcase joins to PEP, and aspartic acid, the other C4 acid
+    "HCO3-": "OC(=O)[O-]",
+    "aspartate": "N[C@@H](CC(=O)O)C(=O)O",
 }
 RADIUS = {"H": 0.36, "C": 0.58, "N": 0.56, "O": 0.56, "P": 0.72, "S": 0.72}   # ball radii in angstrom: big balls, so a
 #                                                     molecule travelling at actor size reads as its shape, not a scribble

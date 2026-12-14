@@ -118,6 +118,14 @@ so nothing here is a ready answer for your heading.
     "out": {"label": "ATP", "colour": "#e8590c", "to": [85, 82]}}}`: beads flow through a place, turning a part,
     and make an output.
   - `{"leak": {"at": "gap", "n": 3, "from": "ims", "to": "matrix", "turn": "head"}}`: beads leak through a crack.
+  - A join or a split that is a reaction the heading teaches carries it as `"eq"`, written with molecules of BIE's kit
+    and counts: `{"join": {"at": "pepcase", "thing": "pep", ..., "eq": {"left": [[1, "PEP"], [1, "HCO3-"]],
+    "right": [[1, "OAA"], [1, "Pi"], [1, "H+"]]}}}`. The child taps its arrow and the products come with a cheer
+    (Navin, 14 December 2026: "reactions ka text with their chemical formulae"; "reaction interactive way mein aaye
+    with hurray sound"). BIE writes each formula from the kit (RDKit drew it from the structure) and its check refuses
+    a reaction that does not balance, atom by atom and in charge: add the water, H⁺, Pi or NADP⁺/NADPH it needs. Use
+    only molecules the script or the book names, besides such helpers; the kit's names: H2O, O2, CO2, HCO3-, Pi, ATP,
+    ADP, NADPH, NADP+, RuBP, 3-PGA, G3P, glucose, PEP, pyruvate, OAA, malate, aspartate, and H+.
   - `{"seal": {"at": "gap", "thing": "patch", "wake_face": "wall"}}`: the crack is closed.
   - `{"cam": "<view>"}`.
   Every move needs a question since the last move, or `"auto": true` with `"why_auto": "<reason>"` on the beat.

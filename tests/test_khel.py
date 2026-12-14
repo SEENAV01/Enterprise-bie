@@ -387,6 +387,51 @@ class Page(unittest.TestCase):
         # a pill's face sits above its name
         self.assertIn("ART.small((D.things || {})[k]) ? -2 : -40", world)
 
+    def test_what_navin_asked_of_11_8s_game_is_in_the_player(self):
+        # Navin, 14 December 2026: the gun hard to handle; a shoot sound; a dashed line always; where to shoot only from
+        # the hint; a reaction with its formulas, tapped, with a hurray; a formula after a molecule's name; feelings
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        mech = (ROOT / "bie" / "brain" / "khel" / "khel_mech.js").read_text(encoding="utf-8")
+        art = (ROOT / "bie" / "brain" / "khel" / "khel_art.js").read_text(encoding="utf-8")
+        self.assertIn("class=\"xhair\"", mech)                     # the line always reaches a cross-hair
+        self.assertIn("btn.className = 'fireBtn'", mech)              # Chalao fires; a touch only aims
+        self.assertIn("AU.sfx('shoot')", mech)
+        self.assertNotIn("run.v.hover(", mech)                        # no place lights up while aiming
+        self.assertNotIn("lay(); run.v.glow([], [to])", mech)         # nor before the hint on the belt
+        self.assertIn("this.v.glow([], [spec.demoTarget])", core)     # the hint shows where
+        for snd in ("shoot:", "clink:", "catch:", "whistle:", "cheer:"):
+            self.assertIn(snd, core)
+        self.assertIn("arg && arg.eq ? await this.react(arg.eq, arg.at)", core)
+        self.assertIn("this.fm(id, mark(L.en))", core)
+        for face in ("surprised:", "worried:", "proud:", "excited:", "thinking:"):
+            self.assertIn(face, art)
+        self.assertIn("emote(who, ch)", core)
+
+    def test_a_reaction_must_balance_with_the_kits_formulas(self):
+        good = {"left": [[1, "PEP"], [1, "HCO3-"]], "right": [[1, "OAA"], [1, "Pi"], [1, "H+"]]}
+        self.assertEqual(khel.reaction_problems(good), [])
+        self.assertEqual(khel.reaction_problems({"left": [[1, "RuBP"], [1, "CO2"], [1, "H2O"]], "right": [[2, "3-PGA"]]}), [])
+        self.assertEqual(khel.reaction_problems({"left": [[1, "malate"], [1, "NADP+"]],
+                                                 "right": [[1, "pyruvate"], [1, "CO2"], [1, "NADPH"], [1, "H+"]]}), [])
+        bad = khel.reaction_problems({"left": [[1, "PEP"], [1, "CO2"]], "right": [[1, "OAA"]]})
+        self.assertIn("does not balance: P 1 on the left, 0 on the right", bad)
+        self.assertIn("charge", " ".join(khel.reaction_problems({"left": [[1, "PEP"], [1, "HCO3-"]], "right": [[1, "OAA"], [1, "Pi"]]})))
+        self.assertIn("not a molecule of the kit", " ".join(khel.reaction_problems({"left": [[1, "PEP"]], "right": [[1, "unobtainium"]]})))
+        self.assertEqual(khel.formula_count("HO4P-2"), ({"H": 1, "O": 4, "P": 1}, -2))
+        f = demo()
+        act = next(a for b in f["beats"] for a in b.get("do") or [] if "join" in a)
+        act["join"]["eq"] = {"left": [[1, "PEP"], [1, "CO2"]], "right": [[1, "OAA"]]}
+        self.assertTrue([p for p in khel.problems(f, voice_text=False) if "join.eq: does not balance" in p])
+
+    def test_the_kits_formulas_are_rdkits_own(self):
+        from rdkit import Chem
+        from rdkit.Chem.rdMolDescriptors import CalcMolFormula
+        kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))["molecules"]
+        for name, m in kit.items():
+            if m.get("smiles"):
+                self.assertEqual(m["formula"], CalcMolFormula(Chem.MolFromSmiles(m["smiles"])), name)
+        self.assertEqual((kit["HCO3-"]["formula"], kit["aspartate"]["formula"]), ("CHO3-", "C4H7NO4"))
+
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")
         if not node:

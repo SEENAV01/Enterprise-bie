@@ -130,3 +130,10 @@ asked about 16 of 11.6's 20 exam points to kh1's 9), but some questions asked no
     as a boss fight or a fast round, a different one in each round (Navin: "even with limited effects and mechanism we can design games in
     different possible combinations"). Your time goes on what to ask; write `en` only, BIE's language step writes the
     Hinglish and the voice.
+    Navin, 14 December 2026 ("mechanism ke questions abhi bhi bahut kam hai"): BIE now plays a question plain only
+    where no mechanism fits. So write a choose or tick question's options as things or molecules where the answer is
+    one (a molecule's name as the kit or the script writes it: "HCO₃⁻", "OAA", "Malic acid"), and statements where it
+    is a statement; give every wrong option its own reason, as always, for a debate, a true-or-false row or a decoy.
+23. **A reaction is shown with its formulas.** Where the world makes a molecule from others (a join or a split the
+    heading teaches), give the act its `eq` (form.md); BIE balances it with the kit's formulas and shows a molecule's
+    formula after its name the first time a character says it, so never write formulas into the lines yourself.

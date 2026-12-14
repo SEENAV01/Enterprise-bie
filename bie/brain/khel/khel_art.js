@@ -51,7 +51,13 @@ window.KhelArt = function (KIT) {
     awake: {e: eyesOpen, m: `<path d="M-10 19 q10 9 20 0" stroke="#1d1a16" stroke-width="3.6" fill="none" stroke-linecap="round"/>`},
     talk: {e: eyesOpen, m: `<ellipse class="mo" cx="0" cy="22" rx="9" ry="6" fill="#5c1f24" stroke="#1d1a16" stroke-width="3"/>`},
     happy: {e: `<path d="M-25 3 q10 -12 20 0 M5 3 q10 -12 20 0" stroke="#1d1a16" stroke-width="3.8" fill="none" stroke-linecap="round"/>`, m: `<path d="M-12 15 q12 16 24 0 z" fill="#5c1f24" stroke="#1d1a16" stroke-width="3" stroke-linejoin="round"/>`},
-    sad: {e: eyesOpen + `<path d="M-27 -12 l13 -6 M27 -12 l-13 -6" stroke="#1d1a16" stroke-width="3.4" stroke-linecap="round"/>`, m: `<path d="M-9 25 q9 -8 18 0" stroke="#1d1a16" stroke-width="3.6" fill="none" stroke-linecap="round"/>`}
+    sad: {e: eyesOpen + `<path d="M-27 -12 l13 -6 M27 -12 l-13 -6" stroke="#1d1a16" stroke-width="3.4" stroke-linecap="round"/>`, m: `<path d="M-9 25 q9 -8 18 0" stroke="#1d1a16" stroke-width="3.6" fill="none" stroke-linecap="round"/>`},
+    // more feelings for the games (Navin, 14 December 2026: "emoji mein bhaav bhi jod paao to")
+    surprised: {e: eyesOpen + `<path d="M-26 -19 q10 -7 20 0 M6 -19 q10 -7 20 0" stroke="#1d1a16" stroke-width="3.2" fill="none" stroke-linecap="round"/>`, m: `<ellipse cx="0" cy="23" rx="7" ry="9" fill="#5c1f24" stroke="#1d1a16" stroke-width="3"/>`},
+    worried: {e: eyesOpen + `<path d="M-26 -13 l13 -7 M26 -13 l-13 -7" stroke="#1d1a16" stroke-width="3.2" stroke-linecap="round"/>`, m: `<path d="M-12 23 q4 -5 8 0 q4 5 8 0 q3 -4 6 0" stroke="#1d1a16" stroke-width="3.2" fill="none" stroke-linecap="round"/>`},
+    proud: {e: `<path d="M-25 2 q10 -10 20 0 M5 2 q10 -10 20 0" stroke="#1d1a16" stroke-width="3.8" fill="none" stroke-linecap="round"/>`, m: `<path d="M-13 15 q13 13 26 0" stroke="#1d1a16" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M15 14 l5 -3" stroke="#1d1a16" stroke-width="3" stroke-linecap="round"/>`},
+    excited: {e: eyesOpen + `<path d="M-15 -22 l0 -6 M15 -22 l0 -6 M-24 -20 l-4 -4 M24 -20 l4 -4" stroke="#f08c00" stroke-width="3" stroke-linecap="round"/>`, m: `<path d="M-16 13 q16 22 32 0 z" fill="#5c1f24" stroke="#1d1a16" stroke-width="3" stroke-linejoin="round"/><path d="M-8 21 q8 5 16 0" stroke="#ff8787" stroke-width="3" fill="none"/>`},
+    thinking: {e: `<ellipse cx="-15" cy="0" rx="10" ry="12.5" fill="#fffef8" stroke="#1d1a16" stroke-width="3"/><ellipse cx="15" cy="0" rx="10" ry="12.5" fill="#fffef8" stroke="#1d1a16" stroke-width="3"/><circle cx="-18" cy="-5" r="5" fill="#1d1a16"/><circle cx="12" cy="-5" r="5" fill="#1d1a16"/><path d="M6 -19 q10 -6 20 2" stroke="#1d1a16" stroke-width="3" fill="none" stroke-linecap="round"/>`, m: `<path d="M-6 22 l14 -3" stroke="#1d1a16" stroke-width="3.6" stroke-linecap="round"/>`}
   };
   // the travelling pair (two electrons, the film's e⁻ colours) with their own small faces
   const pairFace = m => {

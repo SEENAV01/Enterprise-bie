@@ -92,7 +92,15 @@ window.Khel = (() => {
         sparkle: () => { for (let i = 0; i < 6; i++) T('sine', 1800 + Math.random() * 1600, 2400 + Math.random() * 1200, .12, .07, i * .06); },
         win: () => { [523, 659, 784, 1046, 1318].forEach((f, i) => T('triangle', f, f, .35, .16, i * .12)); },
         book: () => { T('sine', 660, 660, .12, .1); T('sine', 990, 990, .18, .08, .08); },
-        blow: () => { N(.32, 500, 1400, .1, 0, 2.5); T('sine', 300, 620, .3, .06); }
+        blow: () => { N(.32, 500, 1400, .1, 0, 2.5); T('sine', 300, 620, .3, .06); },
+        // Navin, 14 December 2026: "shoot sound", "hurray sound"; each mechanism's own sound
+        shoot: () => { N(.16, 3200, 700, .38, 0, .9); T('sine', 170, 45, .28, .45); T('square', 95, 40, .14, .12); },
+        stretch: () => T('sawtooth', 110, 240, .32, .05),
+        clink: () => { T('triangle', 1760, 1720, .16, .16); T('sine', 2637, 2600, .22, .09, .02); },
+        catch: () => { T('sine', 660, 990, .08, .2); T('sine', 990, 1320, .1, .15, .06); },
+        whistle: () => { T('sine', 1420, 1500, .45, .11); T('sine', 1780, 1880, .42, .07, .04); N(.3, 320, 220, .12, .42); },
+        cheer: () => { for (let i = 0; i < 7; i++) N(.9 + Math.random() * .4, 700 + Math.random() * 900, 1000 + Math.random() * 1300, .09, i * .04, .6);
+          T('sawtooth', 330, 660, .42, .05, .05); [784, 988, 1175, 1568].forEach((f, i) => T('triangle', f, f, .3, .14, .15 + i * .1)); }
       }[name] || (() => { }))();
     },
     music(on) {
@@ -141,6 +149,19 @@ window.Khel = (() => {
     const t = TERMS.find(x => x[0] === w) || [w, null], key = t[1] || w;
     return `<b class="term" data-t="${esc(t[1] || '')}" style="--tc:${TERM_C[key] || '#0b5f56'}">${w}</b>`;
   });
+  /* a molecule's formula as the screen writes it (from BIE's molecule kit, where RDKit wrote it from the structure;
+     never from memory): digits low, the charge high, or the kit's own "shown" (Pi: HPO₄²⁻) */
+  const SUB = '₀₁₂₃₄₅₆₇₈₉', SUP = {0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻'};
+  const fmla = k => {
+    const m = ((F.kit || {}).molecules || {})[k] || {};
+    if (m.shown) return m.shown;
+    if (!m.formula) return '';
+    const g = /^(.*?)([+-])(\d*)$/.exec(m.formula), body = (g ? g[1] : m.formula).replace(/\d/g, d => SUB[+d]);
+    return g ? body + (g[3] && g[3] !== '1' ? [...g[3]].map(c => SUP[c]).join('') : '') + SUP[g[2]] : body;
+  };
+  const SP_NAME = {CO2: 'CO₂', H2O: 'H₂O', O2: 'O₂', 'H+': 'H⁺', 'e-': 'e⁻', Pi: 'Pi', 'NADP+': 'NADP⁺', 'HCO3-': 'HCO₃⁻'};
+  const spName = k => { const t = Object.values(F.things || {}).find(x => x.what === k); return (t && t.label) || SP_NAME[k] || k; };
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function fit() {
     if (!frame) return;
     const W = window.innerWidth, H = window.innerHeight;
@@ -288,7 +309,7 @@ window.Khel = (() => {
       if (fresh) this.bPick = null;
       this.bubbleId = id; b.classList.remove('gone'); b.classList.toggle('bk', !!o.book); b.classList.toggle('air', F.text_style !== 'box');
       b.style.setProperty('--wc', w.c);
-      b.innerHTML = `${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}<span class="en">${mark(L.en)}</span>${this.cc ? `<span class="hi">${esc(L.hi)}</span>` : ''}`;
+      b.innerHTML = `${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}<span class="en">${o.book ? mark(L.en) : this.fm(id, mark(L.en))}</span>${this.cc ? `<span class="hi">${esc(L.hi)}</span>` : ''}`;
       this.placeBubble();
       if (fresh && !o.still && F.text_style !== 'box') this.emerge(b, L.who);
       cancelAnimationFrame(this.bRaf);
@@ -349,7 +370,7 @@ window.Khel = (() => {
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
       if (this.mechRect) out.push(this.mechRect);   // a sling or launcher on the stage
-      for (const e of fx.querySelectorAll('.hintf, .basket, .scale')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
       // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
       for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
@@ -451,7 +472,7 @@ window.Khel = (() => {
       const tag = spec.style === 'debate' ? '<span class="why db">Behas: kaun sahi?</span>' : spec.style === 'sachjhooth' ? '<span class="why sjt">Sach ya jhooth?</span>' : spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : '';
       p.innerHTML = `<div class="ph">${tag}${spec.why && spec.style ? '<span class="why">Kyon?</span>' : ''}${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}</div>
         <p class="q">${mark(L.en)}</p>${this.cc ? `<p class="hi">${esc(L.hi)}</p>` : ''}<div class="opts">${opts}</div>
-        <div class="pf">${spec.multi ? '<button class="btn chk" type="button">Check</button>' : ''}<button class="hint" type="button" hidden>💡 Hint</button></div>`;
+        <div class="pf">${spec.multi && spec.style !== 'sachjhooth' ? '<button class="btn chk" type="button">Check</button>' : ''}<button class="hint" type="button" hidden>💡 Hint</button></div>`;
       p.querySelectorAll('[data-o]').forEach(b => b.onclick = () => this.pick(b.dataset.o));
       p.querySelectorAll('[data-sj] .sjb').forEach(b => b.onclick = () => this.sjMark(b.closest('[data-sj]').dataset.sj, b.dataset.v));
       const chk = p.querySelector('.chk'); if (chk) chk.onclick = () => this.give({check: true});
@@ -462,9 +483,13 @@ window.Khel = (() => {
       const spec = this.panelSpec; if (!spec || !this.want) return;
       AU.init(); AU.sfx('tap');
       const o = spec.order.find(x => x.id === id), truth = o && o.ok ? 's' : 'j';
-      if (v !== truth) { this.give({opt: o && o.ok ? '__said_false' : id}); return; }
+      if (v !== truth) { this.give(spec.multi ? {sjBad: id} : {opt: o && o.ok ? '__said_false' : id}); return; }
       spec.marks[id] = v; AU.sfx('pop'); this.panelText();
-      if (spec.shown.every(x => spec.marks[x])) this.give({opt: spec.order.find(x => x.ok).id});
+      if (spec.shown.every(x => spec.marks[x])) {
+        // a tick question marked statement by statement (Navin, 14 December 2026): every true one is its answer
+        if (spec.multi) { spec.sel = new Set(spec.order.filter(x => x.ok).map(x => x.id)); this.give({check: true}); }
+        else this.give({opt: spec.order.find(x => x.ok).id});
+      }
     }
     pick(id) {
       const spec = this.panelSpec; if (!spec || !this.want) return;
@@ -488,7 +513,11 @@ window.Khel = (() => {
       if (inPanel) { if (b) b.remove(); inPanel.hidden = !label; if (label) inPanel.textContent = label; return; }
       if (!label) { if (b) b.remove(); return; }
       if (!b) { b = document.createElement('button'); b.className = 'hintf'; b.type = 'button'; b.onclick = () => this.give({hint: true}); fx.appendChild(b); }
-      b.textContent = label; b.style.left = ''; b.style.right = (this.ins.r ? this.ins.r + 10 : 10) + 'px';
+      b.textContent = label;
+      // beside a gun or a sling standing at the bottom right, the button goes to the left (job kh5: the gun hid "Dikhao")
+      const rr = this.ins.r ? this.ins.r + 10 : 10, mr = this.mechRect, fw = frame.clientWidth;
+      if (mr && mr[2] > fw - rr - 150 && mr[0] < fw - rr) { b.style.right = ''; b.style.left = ((this.ins.l || 0) + 10) + 'px'; }
+      else { b.style.left = ''; b.style.right = rr + 'px'; }
     }
     spots(list) { this.v.pads(list); this.spotList = list; }
 
@@ -585,7 +614,7 @@ window.Khel = (() => {
       this.live(g);
       const qd = this.say(spec.q, {keep: true, noBubble: !!spec.panel});
       this.helpOn = false;
-      const helpT = setTimeout(() => { if (g === this.gen) { this.helpOn = true; spec.hintOn = true; this.hintBtn(spec.level ? '👀 Dikhao' : '💡 Hint'); } }, this.names ? 9000 : 15000);
+      const helpT = setTimeout(() => { if (g === this.gen) { this.helpOn = true; spec.hintOn = true; this.hintBtn(spec.level ? '👀 Dikhao' : '💡 Hint'); const aw = this.whoOf(spec.q); if (aw && this.v.hasFace(aw)) this.emote(aw, '🤔'); } }, this.names ? 9000 : 15000);
       const t0 = performance.now(), LIMIT = 25000, ring = hud.querySelector('#hClock i');
       let tick = 0;
       const clockT = this.clock ? setInterval(() => {
@@ -613,7 +642,7 @@ window.Khel = (() => {
           this.mistakes.push(spec.key);
           if (r.act) await r.act();
           this.live(g);
-          if (r.line) await this.say(r.line, {face: 'sad', mood: 'worried'});
+          if (r.line) { const ww = this.whoOf(r.line); if (ww && this.v.hasFace(ww)) this.emote(ww, Math.random() < .5 ? '😟' : '❗'); await this.say(r.line, {face: 'worried', mood: 'worried'}); }
           this.live(g);
           this.helpOn = true; spec.hintOn = true;
           spec.level = await this.ladder(spec, spec.level);
@@ -628,7 +657,7 @@ window.Khel = (() => {
     }
     cheer(spec) {
       const who = this.whoOf(spec.q);
-      if (who && !this.isPair(who) && this.v.hasFace(who)) { this.v.face(who, 'happy'); setTimeout(() => { if (this.v.awake(who)) this.v.face(who, 'awake'); }, 1500); }
+      if (who && !this.isPair(who) && this.v.hasFace(who)) { this.v.face(who, spec.level === 0 ? 'proud' : 'happy'); this.emote(who, spec.level === 0 ? '⭐' : '👍'); setTimeout(() => { if (this.v.awake(who)) this.v.face(who, 'awake'); }, 1500); }
       const star = hud.querySelector('#hOwn'), fr = frame.getBoundingClientRect();
       if (spec.level === 0 && star) {
         const r = star.getBoundingClientRect(), x = r.left - fr.left + r.width / 2, y = r.top - fr.top + r.height / 2;
@@ -642,7 +671,11 @@ window.Khel = (() => {
     }
     reprompt(spec) { if (spec.panel) this.panelText(); else this.bubble(spec.q); this.hintBtn(spec.hintOn ? (spec.level ? '👀 Dikhao' : '💡 Hint') : null); }
     async ladder(spec, level) {
-      if (level === 0 && spec.hint) { await this.say(spec.hint, {keep: true}); return 1; }
+      if (level === 0 && spec.hint) {
+        if (spec.mode === 'mech' && spec.demoTarget && /sling|launcher|conveyor/.test((this.mech || {}).kind || '')) this.v.glow([], [spec.demoTarget]);   // only the hint shows where (Navin, 14 December 2026)
+        const hw = this.whoOf(spec.hint); if (hw && this.v.hasFace(hw)) { this.v.face(hw, 'thinking'); this.emote(hw, '💡'); }
+        await this.say(spec.hint, {keep: true}); return 1;
+      }
       if (LINES.watch) await this.say('watch', {keep: true});
       if (spec.demoRun) await spec.demoRun();
       if (spec.demo) await this.say(spec.demo, {keep: true});
@@ -667,6 +700,57 @@ window.Khel = (() => {
       const it = this.v.items().find(i => i.id === item); return it ? {x: it.x, y: it.y} : {x: 60, y: 60};
     }
     tgtPx(id) { const p = this.v.pt(id); return this.v.px(p[0], p[1]); }
+    /* a molecule's formula after its name, the first time the game shows the name (Navin, 14 December 2026: "kayi
+       jagah kayi prakar ke molecules jaise pyruvate aaye but at least ek baar to unka chemical formula in text mein
+       mention hona tha"); a name that is its own formula (CO₂, O₂) gets none */
+    fm(id, html) {
+      this.fmSeen = this.fmSeen || new Set(); this.fmOf = this.fmOf || {};
+      if (!(id in this.fmOf)) {
+        const en = (LINES[id] || {}).en || '', add = [];
+        for (const t of Object.values(F.things || {})) {
+          const f = t.what && fmla(t.what), lab = t.label || '';
+          if (!f || !lab || f === lab || this.fmSeen.has(lab)) continue;
+          if (new RegExp(`(?<![\\w])${escRe(lab)}(?![\\w])`, 'i').test(en)) { add.push([lab, f]); this.fmSeen.add(lab); }
+        }
+        this.fmOf[id] = add;
+      }
+      let out = html;
+      for (const [lab, f] of this.fmOf[id]) out = out.replace(new RegExp(`(?<![\\w])(${escRe(esc(lab))})(?![\\w])(</b>)?`, 'i'), `$1$2 <small class="fm">(${esc(f)})</small>`);
+      return out;
+    }
+    /* a reaction the world is about to make, written with its formulas: the child taps the arrow, the products come,
+       a cheer, then the talk goes on (Navin, 14 December 2026: "jo agar koi reaction hai to wo reaction interactive way
+       mein aaye with hurray sound uske baad jo bolna hai wo as it is chalta hi rahega") */
+    async react(eq, at) {
+      const g = this.gen;
+      const term = ([n, k]) => { const nm = spName(k), f = fmla(k); return `<span class="sp">${n > 1 ? `<em>${n}</em>` : ''}<b>${esc(nm)}</b>${f && f !== nm ? `<i>${esc(f)}</i>` : ''}</span>`; };
+      const side = list => list.map(term).join('<span class="pl">+</span>');
+      const d = document.createElement('div'); d.className = 'eq';
+      d.innerHTML = `<div class="eqrow"><span class="eql">${side(eq.left)}</span><button class="eqgo" type="button" aria-label="Reaction">→</button><span class="eqr">${eq.right.map(() => '<span class="sp q"><b>?</b></span>').join('<span class="pl">+</span>')}</span></div><div class="eqtip">👆 Teer dabao: reaction chalao</div>`;
+      fx.appendChild(d); AU.sfx('pop');
+      if (at && this.v.hasFace(at)) { this.v.face(at, 'excited'); this.emote(at, '🤩'); }
+      const key = JSON.stringify(eq); this.eqSeen = this.eqSeen || {};
+      const again = this.eqSeen[key] === this.s.round; this.eqSeen[key] = this.s.round;   // once a round the child makes it; a repeat plays itself
+      if (again) { d.querySelector('.eqtip')?.remove(); await wait(FAST ? 60 : 700); }
+      else await new Promise(res => { d.querySelector('.eqgo').onclick = () => { AU.init(); res(); }; });
+      this.live(g);
+      d.querySelector('.eqgo').disabled = true; d.querySelector('.eqtip')?.remove();
+      return () => {
+        d.querySelector('.eqr').innerHTML = side(eq.right); d.classList.add('done');
+        AU.sfx('cheer'); const r = d.getBoundingClientRect(), f = frame.getBoundingClientRect();
+        for (let i = 0; i < 18; i++) { const c = document.createElement('i'); c.className = 'spark conf'; c.style.setProperty('--h', Math.floor(Math.random() * 360)); fx.appendChild(c);
+          const x = r.left - f.left + r.width * Math.random(), y = r.top - f.top + r.height / 2, a = -Math.PI * Math.random(), v = 60 + Math.random() * 90;
+          tween(900, t => { c.style.transform = `translate(${x + Math.cos(a) * v * t}px, ${y + Math.sin(a) * v * t + 120 * t * t}px)`; c.style.opacity = 1 - t; }, ease.lin).then(() => c.remove()); }
+        if (at && this.v.hasFace(at)) this.emote(at, '🎉');
+        return wait(FAST ? 80 : 1700).then(() => { d.classList.add('gone'); setTimeout(() => d.remove(), 400); });
+      };
+    }
+    /* a feeling over a face for a moment: 💡 ❗ 😟 ⭐ 🎉 🤔 (Navin, 14 December 2026: "emoji mein bhaav bhi jod paao") */
+    emote(who, ch) {
+      const a = who && this.v.anchorOf(who); if (!a) return;
+      const e = document.createElement('div'); e.className = 'emo'; e.textContent = ch; fx.appendChild(e);
+      tween(FAST ? 200 : 1300, t => { e.style.transform = `translate(${a.x + 22}px, ${a.y - 18 - 34 * t}px) scale(${t < .2 ? .4 + 3 * t : 1})`; e.style.opacity = t > .7 ? (1 - t) / .3 : 1; }, ease.lin).then(() => e.remove());
+    }
     boxTitle(b, plain) {   // a basket's or a scale's own title, in every round; in a round without names only when it names nothing it needs (job kh5: round 3's scale said "Taraazu", not "Bill for one CO₂")
       const t = b.title || '';
       if (!t) return plain;
@@ -706,11 +790,12 @@ window.Khel = (() => {
         spec.wi = 0; spec.voices = [others[0] || asker, others[1] || others[0] || asker];
         spec.shown = [right.id, wrongs[0].id]; spec.order = shuffle(opts);
       }
-      if (style === 'sachjhooth') { spec.marks = {}; spec.shown = [right.id, ...wrongs.slice(0, 2).map(o => o.id)]; }
+      if (style === 'sachjhooth') { spec.marks = {}; spec.shown = multi ? [...opts.filter(o => o.ok).map(o => o.id), ...wrongs.map(o => o.id)].slice(0, 6) : [right.id, ...wrongs.slice(0, 2).map(o => o.id)]; }
       spec.show = async () => { this.tray(null); this.bubble(null); await this.frameFor(b.cam, side, this.panelW()); this.panel(spec); };
       spec.check = async ans => {
         if (predict) { if (ans.opt == null) return {soft: true}; this.markOpt(ans.opt, 'on'); await wait(400); this.panel(null); return {ok: true}; }
         if (multi) {
+          if (ans.sjBad != null) { const o = opts.find(x => x.id === ans.sjBad); return {ok: false, line: (o && !o.ok && o.x) || (LINES.again ? 'again' : null)}; }
           if (!ans.check) return {soft: true};
           const want = new Set(opts.filter(x => x.ok).map(x => x.id));
           const extra = [...spec.sel].find(x => !want.has(x)), missing = [...want].find(x => !spec.sel.has(x));
@@ -797,7 +882,7 @@ window.Khel = (() => {
     async round(n) {
       this.stopAll(); const g = this.gen;
       screen.innerHTML = ''; this.hideAll(); this.inCh = false;
-      this.s = {round: n, made: {}}; this.res[n] = {}; this.mistakes = []; this.picks = {};
+      this.s = {round: n, made: {}}; this.res[n] = {}; this.mistakes = []; this.picks = {}; this.eqSeen = {};
       try {
         await this.v.act('reset', {counts: F.counts || {}, mirror: !!this.R.mirror});
         this.drawHud();
@@ -838,8 +923,10 @@ window.Khel = (() => {
       if (name === 'cam') return this.frameFor(arg, null, 0);
       AU.sfx(ACT_SOUND[name]);
       if (arg && arg.cam) await this.frameFor(arg.cam, null, 0);
+      const done = arg && arg.eq ? await this.react(arg.eq, arg.at) : null;
       const p = this.v.act(name, arg); const t = setInterval(() => this.drawHud(), 250);
-      try { await p; } finally { clearInterval(t); }
+      const shown = done ? done() : null;
+      try { await p; await shown; } finally { clearInterval(t); }
       if (ACT_AFTER[name]) AU.sfx(ACT_AFTER[name]);
       if (arg && arg.out && arg.out.label) this.s.made[arg.out.key || arg.out.label] = 1;
       if (arg && arg.wake_face) this.v.face(arg.wake_face, 'awake');
