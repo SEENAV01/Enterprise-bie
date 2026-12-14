@@ -494,6 +494,14 @@ class Page(unittest.TestCase):
         self.assertIn("g.className = 'person sjp judge'", core)
         self.assertIn("AU.sfx('gavel');   // his gavel comes down", core)
         self.assertEqual(mech.count('class="jd"'), 5)                 # robe and bands, two sleeves, gavel, wig
+        # after kh6 passed: JUDGE on his coat (readable when he faces left too), the two buttons under a statement when
+        # the card is narrow so they never cover its words, and each aiming ring named
+        self.assertIn('>JUDGE</text>', mech)
+        self.assertIn("#fx .person.flip .jtxt{transform:scaleX(-1)", (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8"))
+        self.assertIn('<span class="sjx">${mark(o.t)}</span><span class="sjbs">', core)
+        self.assertIn(".sj>.sjx{flex:1 1 150px;overflow-wrap:anywhere}", (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8"))
+        self.assertIn("const ringName = (run, t) =>", mech)
+        self.assertEqual(mech.count("ringSvg(rs, run)"), 2)
         self.assertIn("#fx .person.judge .jd{display:inline}", (ROOT / "bie" / "brain" / "khel" / "khel.css").read_text(encoding="utf-8"))
         self.assertIn("levelMap(final) {", core)
         self.assertIn("await this.levelMap(true)", core)             # at the round's end
@@ -504,6 +512,25 @@ class Page(unittest.TestCase):
         for pose in ("walk", "carry", "reach", "throw", "hold", "pull", "kick", "yes", "no"):
             self.assertIn(f"#fx .person.{pose} ", css, pose)
         self.assertNotIn(".buddy", css)
+
+    def test_the_passed_11_8_game_still_passes(self):
+        # Navin, 14 December 2026: "yeh game passed hai" (BIE's own game of 11.8, job kh6): the first passed game, locked
+        # (its voices' audio and its picture left out). Today's checks find nothing in it, every way it plays is still in
+        # the player, and the mechanism chooser still gives it the same ways.
+        import copy, gzip
+        from bie.brain import khel_jod
+        d = json.loads(gzip.decompress((ROOT / "tests" / "fixtures" / "passed_outputs" / "khel" / "kh6-118.json.gz").read_bytes()))
+        form = d["form"]
+        self.assertEqual(khel.problems(form, voice_text=False), [])
+        core = (ROOT / "bie" / "brain" / "khel" / "khel_core.js").read_text(encoding="utf-8")
+        mech = (ROOT / "bie" / "brain" / "khel" / "khel_mech.js").read_text(encoding="utf-8")
+        ways = re.search(r"return \{(sling[^}]*)\};\n\};\s*$", mech).group(1)
+        for b in form["beats"]:
+            for way in (b.get("as_by_round") or {}).values():
+                self.assertTrue(re.search(rf"\b{way}\b", ways) or f"style === '{way}'" in core, way)
+        again = khel_jod.apply(copy.deepcopy({**form, "beats": [{k: v for k, v in b.items() if k != "as_by_round"} for b in form["beats"]]}))
+        played = sum(1 for b in again["beats"] if b.get("ask") for r in (b.get("rounds") or [1, 2, 3]) if (b.get("as_by_round") or {}).get(str(r)))
+        self.assertGreaterEqual(played, d["counts"]["with_a_way"])
 
     def test_the_players_scripts_parse(self):
         node = shutil.which("node")

@@ -209,7 +209,7 @@ window.Khel = (() => {
     }
     get R() { return (F.rounds || []).find(r => r.n === this.s.round) || {}; }
     get names() { return !!this.R.names; }
-    relayout() { this.placeBubble(); }
+    relayout() { this.placeBubble(); this.sjGuy(); }
 
     /* --- screens --- */
     title() {
@@ -378,7 +378,7 @@ window.Khel = (() => {
       if (w && w.items) for (const it of v.items()) if (w.items.includes(it.id)) out.push([it.x - it.r, it.y - it.r, it.x + it.r, it.y + it.r]);
       const f = frame.getBoundingClientRect();
       if (this.mechRect) out.push(this.mechRect);   // a sling or launcher on the stage
-      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir, .person')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
+      for (const e of fx.querySelectorAll('.hintf, .basket, .scale, .belt, .eq, .fireBtn, .dir, .person, svg.mech .ringname')) { const r = e.getBoundingClientRect(); out.push([r.left - f.left - 6, r.top - f.top - 6, r.right - f.left + 6, r.bottom - f.top + 6]); }
       // a place's name chip, lightly: a bubble may sit beside a name rather than on it (the code-built world of 11.6: CF1)
       for (const r of (v.chipRects ? v.chipRects() : [])) out.push([r.left - f.left, r.top - f.top, r.right - f.left, r.bottom - f.top, .2]);
       return out;
@@ -484,7 +484,9 @@ window.Khel = (() => {
           return f || (m ? (m === v ? '😄' : '😖') : '🙂'); };
         opts = shown.map(o => { if (o.fix && !o.ok && spec.marks[o.id] === 'j' && (spec.fixing === o.id || (spec.fixed || {})[o.id])) return fixRow(o); const m = spec.marks[o.id];
           const btn = (v, w) => `<button type="button" class="sjb ${v}${m === v ? ' on' : ''}${spec.sjBtn && spec.sjBtn.id === o.id && spec.sjBtn[v] === '😏' ? ' sly' : ''}" data-v="${v}"${m ? ' disabled' : ''}><i class="sjf">${face(o, v)}</i>${w}</button>`;
-          return `<div class="sj${m ? ' done' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}${spec.sjBtn && spec.sjBtn.id === o.id && !m ? ' smirk' : ''}" data-sj="${esc(o.id)}"><span>${mark(o.t)}</span>${btn('s', 'Sach')}${btn('j', 'Jhooth')}</div>`; }).join('');
+          // the two buttons go together under the statement when the card is narrow, so they never cover its words
+          // (Navin, after kh6: "sach jhooth questions ke options ke text ko dhak rahe hai")
+          return `<div class="sj${m ? ' done' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}${spec.sjBtn && spec.sjBtn.id === o.id && !m ? ' smirk' : ''}" data-sj="${esc(o.id)}"><span class="sjx">${mark(o.t)}</span><span class="sjbs">${btn('s', 'Sach')}${btn('j', 'Jhooth')}</span></div>`; }).join('');
       } else opts = shown.map(o => `<button class="opt${spec.sel && spec.sel.has(o.id) ? ' sel' : ''}${spec.reveal && spec.reveal.has(o.id) ? ' show' : ''}" data-o="${esc(o.id)}">${spec.multi ? '<i></i>' : ''}<span>${mark(o.t)}</span></button>`).join('');
       const tag = spec.style === 'debate' ? '<span class="why db">⚖️ Behas: kaun sahi?</span>' : spec.style === 'sachjhooth' ? '<span class="why sjt">Sach ya jhooth?</span>' : spec.why ? '<span class="why">Kyon?</span>' : spec.predict ? '<span class="why pr">Andaaza</span>' : '';
       p.innerHTML = `<div class="ph">${tag}${spec.why && spec.style ? '<span class="why">Kyon?</span>' : ''}${this.names || this.isPair(L.who) ? `<span class="who">${esc(w.n)}</span>` : ''}</div>
@@ -494,7 +496,7 @@ window.Khel = (() => {
       p.querySelectorAll('[data-sj] .sjb').forEach(b => b.onclick = () => this.sjMark(b.closest('[data-sj]').dataset.sj, b.dataset.v));
       p.querySelectorAll('[data-sj] .fxb').forEach(b => b.onclick = () => this.sjFix(b.closest('[data-sj]').dataset.sj, b.dataset.w));
       const chk = p.querySelector('.chk'); if (chk) chk.onclick = () => this.give({check: true});
-      this.sjGuy();
+      this.sjGuy(); setTimeout(() => this.sjGuy(), FAST ? 0 : 360);   // and again once the card has slid in
       p.querySelector('.hint').onclick = () => this.give({hint: true});
       this.hintBtn(spec.hintOn ? (spec.level ? '👀 Dikhao' : '💡 Hint') : null);
     }

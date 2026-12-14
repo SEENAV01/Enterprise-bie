@@ -6091,6 +6091,19 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   the aadmi will be in a judge costume". Changed (PR `khel-judge`): the friend there wears a black robe, white bands and
   a white wig and holds a gavel (`jd` parts of the one friend, shown with the class `judge`); on each verdict the gavel
   comes down three times with the gavel's sound, with his "No! ✋" or "Yess! 💪".
+- **kh6 passed** (Navin, on the card, 14 December 2026): "yeh game passed hai"; with three notes: "judge wale aadmi ke
+  coat par judge likh do"; on true-or-false the buttons "options ke text ko dhak rahe hai"; "gulel ya gun mein jin spots
+  ke options diye gaye hai jinme se chunna hai, un spots ke naam to do unke sath"; and of the railway: "aadmi aisa hi lag
+  raha ki wo molecule ko peeth par laadke le ja raha hai" (as meant). Taught: a button that grows (a face added) takes
+  room from the words beside it, so each change to a card is looked at with the longest statement at the narrowest
+  size; a choice among spots is a choice among named things. Changed (PR `khel-118-passed`): JUDGE in yellow on his
+  coat (turned back when he faces left); a statement takes the card's width and its two buttons go under it when the
+  card is narrow, and a long word wraps instead of running under them (740×360: "photorespiration" had run under
+  Sach); each aiming ring carries its place's name when the picture's own name chip is not shown, and the speech keeps
+  off those names; the judge is placed again when the frame changes size. kh6 locked as the first passed game
+  (`tests/fixtures/passed_outputs/khel/kh6-118.json.gz`, 27 KB) with a test that holds it: no problem today, every way
+  still in the player, the chooser's 58 of 59. Measured: kh6's page on it plays clean on phone and tablet, every round
+  wrong first and the challenge; 195 of 195 voices in the viewer.
 
 ## 14 December 2026 (afternoon): every way made to teach (PR `khel-mech-v3`)
 
