@@ -43,6 +43,16 @@ def answers(form: dict, rnd=None) -> dict:
         kind, key = b.get("ask"), b.get("key")
         if kind == "choose" and style in ("sling", "launcher", "conveyor") and b.get("right"):
             kind = "drag"                                # a choose question played as a delivery: its things are its options
+        if kind == "multi" and style == "sachjhooth" and key:      # every statement marked: the true ones true
+            opts = b.get("options") or []
+            bad = [o.get("id") for o in opts if not o.get("ok")]
+            out[key] = ([("sjm", [o.get("id") for o in opts if o.get("ok")])], [[("sjbad", bad[0])]] if bad else [])
+            continue
+        if kind == "multi" and style == "catch" and key:           # a tick question caught as things float past
+            act = [("catch", list(b.get("need") or []))]
+            decoy = next(iter(b.get("decoys") or {}), None)
+            out[key] = (act, [[("catch", [decoy], True)]] if decoy else [])
+            continue
         if kind == "choose" and style == "sachjhooth" and key:
             opts = b.get("options") or []
             ok = next((o.get("id") for o in opts if o.get("ok")), None)
@@ -200,12 +210,28 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
     def state():
         return pg.evaluate("""(() => { const r = Khel.run; return {want: !!r.want, key: r.cur && r.cur.key,
             level: r.cur && r.cur.level, end: !!document.querySelector('#screen .card.end'),
-            ch: !!document.querySelector('#screen .card.chq')}; })()""")
+            ch: !!document.querySelector('#screen .card.chq'), eq: !!document.querySelector('#fx .eqgo:not([disabled])')}; })()""")
 
     def ready(tmax=60):
         t0 = time.time()
         while time.time() - t0 < tmax:
             s = state()
+            if s.get("eq"):                              # a reaction waits for its arrow: tapped like a learner would
+                report.setdefault("reactions", 0)
+                report["reactions"] += 1
+                if shots:                                # the reaction as the learner first sees it, for the review
+                    name = f"r{R}_eq{report['reactions']}.png"
+                    time.sleep(.3)
+                    pg.screenshot(path=str(out / name))
+                    report["shots"].append(name)
+                pg.click("#fx .eqgo")
+                if shots:                                # and once the products have come
+                    time.sleep(.5)
+                    name = f"r{R}_eq{report['reactions']}_done.png"
+                    pg.screenshot(path=str(out / name))
+                    report["shots"].append(name)
+                time.sleep(.2)
+                continue
             if s["want"] or s["end"] or s["ch"]:
                 return s
             time.sleep(.15)
@@ -262,8 +288,12 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                 if k == "sling":
                     L = (m["launch"]["x"] + fr[0], m["launch"]["y"] + fr[1])
                     drag(L, (L[0] - (t[0] - L[0]) / m["K"], L[1] - (t[1] - L[1]) / m["K"]))
-                else:
-                    pg.mouse.click(*t)
+                else:                                    # the gun: a touch moves the cross-hair, Chalao fires
+                    pg.mouse.move(*t)
+                    pg.mouse.down()
+                    pg.mouse.up()
+                    time.sleep(.12)
+                    pg.click("#fx .fireBtn")
                 ready(20)
             elif k == "conveyor":
                 el = pg.query_selector(f'#fx .rider[data-item="{a[1]}"]')
@@ -275,6 +305,12 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
             elif k == "sj":                                  # the true statement marked true, the others false
                 for o in [a[1], *a[2]]:
                     b = pg.query_selector(f'.panel [data-sj="{o}"] [data-v="{"s" if o == a[1] else "j"}"]:not([disabled])')
+                    if b:
+                        b.click()
+                        time.sleep(.15)
+            elif k == "sjm":                                 # every row: the true ones true, the rest false
+                for o in pg.eval_on_selector_all(".panel [data-sj]", "els => els.map(e => e.dataset.sj)"):
+                    b = pg.query_selector(f'.panel [data-sj="{o}"] [data-v="{"s" if o in a[1] else "j"}"]:not([disabled])')
                     if b:
                         b.click()
                         time.sleep(.15)
@@ -412,6 +448,8 @@ def play_parallel(page: Path, form_path: Path, out: Path, *, size=(844, 390), wr
         report["seconds"].update(got.get("seconds") or {})
         for k in ("stuck", "missing", "errors"):
             report[k] += got.get(k) or []
+        if got.get("reactions"):
+            report["reactions"] = report.get("reactions", 0) + got["reactions"]
         for name in got.get("shots") or []:
             if (part / name).exists() and not (out / name).exists():
                 shutil.move(str(part / name), str(out / name))

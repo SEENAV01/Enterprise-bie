@@ -26,7 +26,11 @@ class Choose(unittest.TestCase):
         self.assertEqual(khel_jod.choose(demo()), khel_jod.choose(demo()))
 
     def test_a_question_is_played_another_way_in_the_next_round(self):
-        for key, ways in khel_jod.choose(demo()).items():
+        f = demo()
+        pools = {b["key"]: khel_jod.pool(b, f) for b in f["beats"] if b.get("key")}
+        for key, ways in khel_jod.choose(f).items():
+            if len(pools.get(key) or ()) < 2:             # one way only (a basket is caught, a gate with a start switched)
+                continue
             seq = [ways[k] for k in sorted(ways)]
             for a, b in zip(seq, seq[1:]):
                 self.assertNotEqual(a, b, f"{key}: {seq}")
@@ -136,6 +140,67 @@ class PlayedInABrowser(unittest.TestCase):
             rep = khel_play.play(page, f, t / "play", rounds=[1], round_seconds=300)
             self.assertTrue(rep["ok"], {k: rep[k] for k in ("stuck", "missing", "errors")})
 
+
+
+class MoreMechanisms(unittest.TestCase):
+    """Navin, 14 December 2026, on 11.8's game (12 of 31 questions had a mechanism): "mechanism ke questions abhi bhi
+    bahut kam hai". A question is played plain only where no mechanism fits."""
+
+    def form(self):
+        return {"section": "11.8", "rounds": [{"n": 1}, {"n": 2}],
+                "world": {"places": {"pepcase": {"x": 1, "y": 1, "r": 50}, "mc": {"x": 2, "y": 2, "r": 50}}},
+                "things": {"pep": {"what": "PEP", "label": "PEP"}, "pyr": {"what": "pyruvate", "label": "Pyruvate"}},
+                "beats": [
+                    {"ask": "choose", "key": "hco3", "q": "q", "focus": "pepcase", "rounds": [1, 2], "options": [
+                        {"t": "HCO₃⁻ (bicarbonate)", "ok": True}, {"t": "O₂", "x": "x1"}, {"t": "OAA", "x": "x2"}]},
+                    {"ask": "choose", "key": "fact", "q": "q", "rounds": [1, 2], "options": [
+                        {"t": "The mesophyll lacks RuBisCO", "ok": True}, {"t": "It has no chloroplasts", "x": "x3"}]},
+                    {"ask": "multi", "key": "four", "q": "q", "rounds": [2], "options": [
+                        {"t": "OAA", "ok": True}, {"t": "Malic acid", "ok": True}, {"t": "Aspartic acid", "ok": True},
+                        {"t": "PEP", "x": "x4"}, {"t": "Pyruvate", "x": "x5"}]},
+                    {"ask": "multi", "key": "plants", "q": "q", "rounds": [1], "options": [
+                        {"t": "Maize", "ok": True}, {"t": "Wheat", "x": "x6"}]},
+                    {"ask": "multi", "key": "marks", "q": "q", "rounds": [1], "options": [
+                        {"t": "They tolerate higher temperatures", "ok": True}, {"t": "They need cool, wet places", "x": "x7"}]},
+                ]}
+
+    def test_a_molecule_of_the_kit_becomes_a_thing_to_deliver(self):
+        f = self.form()
+        b = khel_jod.apply(f)["beats"][0]
+        self.assertTrue(set(b["as_by_round"].values()) <= {"sling", "launcher", "conveyor", "debate", "sachjhooth"})
+        if set(b["as_by_round"].values()) & {"sling", "launcher", "conveyor"}:
+            self.assertEqual(f["things"]["k_hco3"], {"what": "HCO3-", "label": "HCO₃⁻"})
+            self.assertEqual(b["right"], [["k_hco3", "pepcase"]])
+        self.assertIsNotNone(khel_jod.as_delivery(self.form()["beats"][0], self.form()))
+
+    def test_no_question_stays_plain_where_a_mechanism_fits(self):
+        f = khel_jod.apply(self.form())
+        for b in f["beats"]:
+            self.assertTrue(b.get("as_by_round"), b["key"])
+            self.assertTrue(all(w not in khel_jod.PLAIN + ("multi",) for w in b["as_by_round"].values()), b)
+
+    def test_a_tick_question_of_things_is_caught_and_of_statements_judged(self):
+        f = self.form()
+        by = {b["key"]: b for b in f["beats"]}
+        self.assertEqual(khel_jod.pool(by["four"], f), ("catch", "sachjhooth"))
+        self.assertEqual(khel_jod.pool(by["plants"], f), ("catch", "sachjhooth"))
+        self.assertEqual(khel_jod.pool(by["marks"], f), ("sachjhooth",))
+        caught = khel_jod.as_catch(by["four"], f, make=True)
+        self.assertEqual(caught["need"], ["k_oaa", "k_malate", "k_aspartate"])
+        self.assertEqual(caught["decoys"], {"pep": "x4", "pyr": "x5"})
+        self.assertEqual(f["things"]["k_aspartate"], {"what": "aspartate", "label": "Aspartic acid"})
+        P = khel.problems(khel_jod.apply(self.form()), voice_text=False)
+        self.assertEqual([x for x in P if "catch" in x or "cannot be played" in x or "delivery" in x or "true-false" in x], [])
+
+    def test_the_tester_marks_every_row_of_a_tick_question(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import khel_play
+        f = khel_jod.apply(self.form())
+        by = {b["key"]: b for b in f["beats"]}
+        by["marks"]["as_by_round"] = {"1": "sachjhooth"}
+        act, wrong = khel_play.answers(f, 1)["marks"]
+        self.assertEqual(act, [("sjm", [None])])                 # the options have no ids here: the true one, by its id
+        self.assertEqual(wrong, [[("sjbad", None)]])
 
 if __name__ == "__main__":
     unittest.main()

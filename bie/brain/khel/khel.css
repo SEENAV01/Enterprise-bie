@@ -229,3 +229,29 @@ b.term.lit{display:inline-block;animation:tlit .6s cubic-bezier(.3,1.6,.5,1)}
 .card.chq .tez .tb i{display:block;height:100%;width:100%;background:#fab005}
 .seq.domino .slot{border-radius:6px;min-height:58px;display:inline-grid;place-items:center;transform-origin:bottom right;transition:transform .35s cubic-bezier(.5,0,.8,.4)}
 .seq.domino .slot.fall{transform:rotate(18deg) translate(5px,2px);filter:brightness(.93);box-shadow:-3px 3px 0 rgba(0,0,0,.18)}
+/* Navin, 14 December 2026, on 11.8's game: the gun's own button, the reaction with its formulas, feelings over faces,
+   a molecule's formula after its name */
+#fx .fireBtn{position:absolute;z-index:4;min-width:86px;min-height:44px;border:0;border-radius:99px;background:linear-gradient(180deg,#ff6b35,#e8590c);color:#fff;font-weight:900;font-size:15px;box-shadow:0 4px 0 #a33f00,0 6px 14px rgba(0,0,0,.3);cursor:pointer;touch-action:manipulation}
+#fx .fireBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a33f00}
+#fx .fireBtn:disabled{filter:grayscale(.8);opacity:.6}
+#frame.kick{animation:kick .18s}
+@keyframes kick{0%{transform:translate(0,0)}40%{transform:translate(0,3px)}100%{transform:translate(0,0)}}
+#fx .eq{position:absolute;left:50%;top:calc(var(--hudh, 44px) + 8px);transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:auto;max-width:94%;transition:opacity .4s}
+#fx .eq.gone{opacity:0}
+#fx .eq .eqrow{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px}
+#fx .eq .eql,#fx .eq .eqr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+#fx .eq .sp{display:flex;flex-direction:column;align-items:center;line-height:1.05;font-weight:900;color:#15202b;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 6px #fff,0 0 10px rgba(255,255,255,.9)}
+#fx .eq .sp b{font-size:max(15px,calc(var(--u)*2.1))}
+#fx .eq .sp i{font-style:normal;font-size:max(12px,calc(var(--u)*1.45));color:#9c3b00}
+#fx .eq .sp em{font-style:normal;font-size:max(14px,calc(var(--u)*1.9));color:#1864ab;margin-right:2px}
+#fx .eq .sp.q b{color:#868e96}
+#fx .eq .pl{font-weight:900;color:#15202b;font-size:max(15px,calc(var(--u)*2));text-shadow:0 0 3px #fff,0 0 6px #fff}
+#fx .eq .eqgo{min-width:54px;min-height:44px;border:0;border-radius:99px;background:#2f9e44;color:#fff;font-size:24px;font-weight:900;box-shadow:0 4px 0 #1b5e20,0 0 0 0 rgba(47,158,68,.6);cursor:pointer;animation:eqpulse 1s infinite}
+#fx .eq .eqgo:disabled{animation:none;background:#1b5e20;cursor:default}
+@keyframes eqpulse{0%{box-shadow:0 4px 0 #1b5e20,0 0 0 0 rgba(47,158,68,.6)}100%{box-shadow:0 4px 0 #1b5e20,0 0 0 14px rgba(47,158,68,0)}}
+#fx .eq.done .eqr .sp{animation:airpop .45s}
+#fx .eq .eqtip{font-weight:900;font-size:13px;color:#1b5e20;text-shadow:0 0 3px #fff,0 0 6px #fff}
+#fx .emo{position:absolute;left:0;top:0;font-size:26px;line-height:1;pointer-events:none;z-index:6;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+#fx .spark.conf{width:9px;height:12px;border-radius:2px;background:hsl(var(--h),85%,55%);box-shadow:none}
+#fx .bubble small.fm{font-size:.78em;font-weight:800;color:#9c3b00;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#fx .eq .eqgo{animation:none}#frame.kick{animation:none}}

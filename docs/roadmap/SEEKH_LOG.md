@@ -6015,6 +6015,43 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
 - **For speed (Navin's 08:07 question):** the plan is still the biggest step: 60 % of the game stage, and in kf2 35.3
   of 78 minutes; its time is the model's written tokens (mostly its own thinking at xhigh), not the reading.
 
+## 14 December 2026 (noon): Navin's sudhaar on 11.8's game (PR `khel-mech-v2`)
+
+- **Navin, card:** "Achha hai, kuch sudhaar". Length: "questions to revise the script of the heading or the video part
+  or the notes or the text of the book ... should be covered nicely that's it". 11:37: "at least ek baar to unka
+  chemical formula in text mein mention hona tha"; "reactions ka text with their chemical formulae"; "mechanism ke
+  questions abhi bhi bahut kam hai"; "gun ko handle karne mein pareshani ho rahi hai, also shoot sound and the dashed
+  line should always be there ... kahan shoot karna hai wo hint se hi aaye ... reaction interactive way mein aaye
+  with hurray sound uske baad jo bolna hai wo as it is chalta hi rahega"; "emoji mein bhaav bhi jod paao". 11:48: the
+  gun's lessons may make the other mechanisms better too.
+- **Taught:** the gun fired on release, so a touch to aim was already a shot, the line showed only while the finger
+  was down (and under it), and places lit up while aiming; the jod engine played a choose question only when its
+  options were things already in the world, and a tick question never; formulas lived in the molecule kit but never
+  reached the screen.
+- **Changed in BIE (IMPLEMENTED):**
+  - the gun: a dashed line from the muzzle to a cross-hair, always; a touch or a drag moves the cross-hair (never
+    fires); "💥 Chalao" fires with a shot's sound and a kick; the shot flies down the line and lands on the place under
+    the cross-hair; the hint lights the place (sling, gun and belt), nothing lights before it; "Dikhao" moves off the gun;
+  - every mechanism its own sound (shoot, stretch, clink, catch, whistle) and the belt no longer lights its place;
+  - reactions: a join or split may carry `eq` ({left, right} of kit molecules with counts); `khel.reaction_problems`
+    balances it atom by atom and in charge with the kit's formulas (RDKit wrote them from each structure); the player
+    writes it with each formula under its name, the products as "?", the child taps the arrow, the products come with
+    a cheer and confetti, then the talk goes on; a reaction already made that round plays itself;
+  - a molecule's formula after its name, the first time a character says it (book sentences stay as the book wrote);
+  - faces: surprised, worried, proud, excited, thinking, and emoji over a face (💡 on a hint, 😟 or ❗ on a wrong
+    answer, ⭐ or 👍 on a right one, 🤩 and 🎉 at a reaction, 🤔 while the child thinks);
+  - the jod engine: a question is plain only where no mechanism fits: every choose question argued, judged or (its
+    options things or kit molecules, a molecule made a thing) delivered; a tick question of things caught, of
+    statements marked true or false; drags shot or sent, baskets caught, gates with a start switched;
+  - the molecule kit: bicarbonate (CHO3-, shown HCO₃⁻) and aspartic acid (C4H7NO4); Pi shown HPO₄²⁻;
+  - the play-tester: aims and fires the gun, marks every row of a tick question, taps a reaction's arrow (pictures
+    before and after); the maker's skill: rule 23 and `eq` in form.md.
+- **Measured:** kh5's form on it (three test reactions added for the check, not sent as BIE's): mechanisms 12 of 31 →
+  28 of 31 questions (debate 8, true-or-false 11, balance 2, catch 2, launcher 2, conveyor 1, sling 1, switch 1; the
+  other three are drawn arrows and a what-if); phone, each question wrong first, clean (58.0 s), 9 reactions tapped;
+  tablet clean (45.5 s); the Calvin game, 11.6's kh3 game and kh5's page replayed on it, wrong first: clean. Game
+  suites 84 OK; film and screen-word suites 232 OK.
+
 ## 13 December 2026: a flaky audio test fixed at its cause (PR `audio-lease-store`)
 
 - **Taught:** PR #417's Post-DIR canonical regression failed in `tests/audio/test_audio_h3_004.py`

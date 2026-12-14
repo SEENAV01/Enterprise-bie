@@ -35,7 +35,10 @@ ASKS = ("drag", "choose", "multi", "predict", "arrow", "gate", "basket")
 # how a question is played (its "as"; Navin, 13 December 2026: gulel, bandook, and more): the same question, the same
 # answers, another mechanism in the player (bie/brain/khel/khel_mech.js)
 STYLES = {"drag": ("sling", "launcher", "conveyor"), "basket": ("catch", "balance"), "gate": ("switch",),
-          "choose": ("debate", "sachjhooth", "sling", "launcher", "conveyor")}
+          "choose": ("debate", "sachjhooth", "sling", "launcher", "conveyor"),
+          # Navin, 14 December 2026: "mechanism ke questions abhi bhi bahut kam hai": a tick question whose options are
+          # things is caught as they float past; one whose options are statements is marked true or false
+          "multi": ("catch", "sachjhooth")}
 TWISTS = ("raat", "ghadi")                 # a round's twist besides the rounds' own (names gone, the mirrored world)
 CHALLENGE_STYLES = ("plain", "boss", "tez")
 BOOK_STYLES = ("card", "speech")
@@ -421,6 +424,10 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
                     P.append(f"{where}: carry.carrier {arg.get('carrier')!r} is not a part of the world")
                 if name in ("flow", "leak") and arg.get("turn") and arg["turn"] not in (world.get("parts") or {}):
                     P.append(f"{where}: {name}.turn {arg['turn']!r} is not a part of the world")
+                if isinstance(arg, dict) and "eq" in arg:
+                    if name not in ("join", "split"):
+                        P.append(f"{where}: only a join or a split shows a reaction (eq)")
+                    P += [f"{where}: {name}.eq: {x}" for x in reaction_problems(arg["eq"])]
         if not kind:
             continue
         if kind not in ASKS:
@@ -441,6 +448,13 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
                     P.append(f"{where} ({b.get('key')}): a sling, launcher or conveyor sends things; {it!r} is not in things")
         if "conveyor" in styles and len({t for _, t in b.get("right") or []}) != 1:
             P.append(f"{where} ({b.get('key')}): a conveyor sends to one place; right names {len({t for _, t in b.get('right') or []})}")
+        if kind == "multi" and "catch" in styles:
+            if not (b.get("need") and b.get("tray")):
+                P.append(f"{where} ({b.get('key')}): a tick question caught as things float needs need and tray (BIE's "
+                         "code writes them when every option is a thing)")
+            for it in (b.get("tray") or []):
+                if it not in things:
+                    P.append(f"{where} ({b.get('key')}): a catch floats things; {it!r} is not in things")
         if styles & {"debate", "sachjhooth"} and len([o for o in b.get("options") or [] if not o.get("ok")]) < 1:
             P.append(f"{where} ({b.get('key')}): a debate or true-false needs a wrong option")
         if "switch" in styles and b.get("from") is None:
@@ -611,6 +625,59 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
     return P
 
 
+FORMULA = re.compile(r"([A-Z][a-z]?)(\d*)")
+PARTICLES = {"H+": ({"H": 1}, 1), "e-": ({}, -1)}
+
+
+def formula_count(formula: str) -> tuple[dict, int]:
+    """A Hill formula as the kit writes it ("C21H29N7O17P3+", "HO4P-2"): its atoms and its charge."""
+    m = re.fullmatch(r"(.*?)([+-])(\d*)", formula)
+    body, charge = (m.group(1), int(m.group(3) or 1) * (1 if m.group(2) == "+" else -1)) if m else (formula, 0)
+    atoms: dict = {}
+    for el, n in FORMULA.findall(body):
+        atoms[el] = atoms.get(el, 0) + int(n or 1)
+    return atoms, charge
+
+
+def reaction_problems(eq) -> list:
+    """A reaction the game shows (a join's or split's ``eq``: {"left": [[n, kit molecule], ...], "right": [...]}) is
+    written with the kit's formulas, which RDKit wrote from each structure, and must balance, atom by atom and in charge
+    (Navin, 14 December 2026: "reactions ka text with their chemical formulae")."""
+    kit = json.loads(KIT.read_text(encoding="utf-8"))["molecules"]
+    if not isinstance(eq, dict) or not isinstance(eq.get("left"), list) or not isinstance(eq.get("right"), list) \
+            or not eq["left"] or not eq["right"]:
+        return ['needs {"left": [[n, molecule], ...], "right": [...]}']
+    out, sums = [], []
+    for side in ("left", "right"):
+        atoms: dict = {}
+        charge = 0
+        for term in eq[side]:
+            if not (isinstance(term, list) and len(term) == 2 and isinstance(term[0], int) and term[0] > 0):
+                out.append(f"{side}: each term is [count, molecule], not {term!r}")
+                continue
+            n, k = term
+            if k in PARTICLES:
+                a, c = PARTICLES[k]
+            elif (kit.get(k) or {}).get("formula"):
+                a, c = formula_count(kit[k]["formula"])
+            else:
+                out.append(f"{side}: {k!r} is not a molecule of the kit with a formula")
+                continue
+            for el, x in a.items():
+                atoms[el] = atoms.get(el, 0) + n * x
+            charge += n * c
+        sums.append((atoms, charge))
+    if out:
+        return out
+    (la, lc), (ra, rc) = sums
+    for el in sorted(set(la) | set(ra)):
+        if la.get(el, 0) != ra.get(el, 0):
+            out.append(f"does not balance: {el} {la.get(el, 0)} on the left, {ra.get(el, 0)} on the right")
+    if lc != rc:
+        out.append(f"does not balance: charge {lc:+d} on the left, {rc:+d} on the right")
+    return out
+
+
 def _data_uri(path: Path) -> str:
     mime = {".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".mp3": "audio/mpeg",
             ".svg": "image/svg+xml"}[path.suffix.lower()]
@@ -623,7 +690,10 @@ def _kit_subset(form: dict) -> dict:
         {r.get("bead") for r in ((form.get("world") or {}).get("regions") or {}).values() if r.get("bead")} | \
         {o.get("what") for b in form.get("beats") or [] for a in b.get("do") or [] if isinstance(a, dict)
          for v in a.values() if isinstance(v, dict) for o in (v.get("out") if isinstance(v.get("out"), list) else [])
-         if isinstance(o, dict) and o.get("what")}
+         if isinstance(o, dict) and o.get("what")} | \
+        {t[1] for b in form.get("beats") or [] for a in b.get("do") or [] if isinstance(a, dict)
+         for v in a.values() if isinstance(v, dict) and isinstance(v.get("eq"), dict)
+         for side in ("left", "right") for t in v["eq"].get(side) or [] if isinstance(t, list) and len(t) == 2}
     return {"elements": kit["elements"], "molecules": {k: v for k, v in kit["molecules"].items() if k in want}}
 
 
@@ -741,6 +811,7 @@ def rewrap(old_html: Path, out_html: Path, *, kicker: str | None = None) -> dict
     form = form_of(old_html.read_text(encoding="utf-8"))
     if kicker is not None:
         form.setdefault("title_card", {})["kicker"] = kicker
+    form["kit"] = _kit_subset(form)                      # today's kit: a formula's display, a reaction's molecules
     page = _page(form)
     out_html.parent.mkdir(parents=True, exist_ok=True)
     out_html.write_text(page, encoding="utf-8")

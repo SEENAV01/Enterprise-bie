@@ -21,12 +21,20 @@ A question is played another way in the next round where it can be; within a gam
 repeats; every round has at least three questions played with a mechanism where the game holds enough questions; and
 where the cycle starts is set by the heading's place in the book, so two headings side by side never open the same way.
 A question the maker gave an ``as`` keeps it in every round.
+
+Navin, 14 December 2026, on 11.8's game (12 of 31 questions had a mechanism): "mechanism ke questions abhi bhi bahut
+kam hai". So a question is played plain only where no mechanism fits: a choose question is argued, judged true or false,
+or, when its options are things or molecules of BIE's kit, delivered (the molecule becomes a thing of the game); a tick
+question whose options are things is caught as they float past, else each statement is marked true or false; a drag is
+shot or sent, a basket caught, a gate switched.
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
+from pathlib import Path
 
 POOLS = {"drag": ("drag", "sling", "launcher", "conveyor"), "basket": ("basket", "catch"), "gate": ("gate", "switch")}
 PLAIN = ("drag", "basket", "gate", "choose")
@@ -35,6 +43,12 @@ DELIVER = ("sling", "launcher", "conveyor")
 TWISTS = ("raat", "ghadi")
 CHALLENGE_STYLES = ("boss", "tez", "plain")
 PER_ROUND = 3
+KIT = Path(__file__).with_name("molecule_kit.json")
+# other names the books use for the kit's molecules
+ALIASES = {"bicarbonate": "HCO3-", "malicacid": "malate", "malate": "malate", "asparticacid": "aspartate",
+           "aspartate": "aspartate", "pyruvicacid": "pyruvate", "oxaloaceticacid": "OAA", "oxaloacetate": "OAA",
+           "phosphoenolpyruvate": "PEP", "phosphoenolpyruvicacid": "PEP", "ribulosebisphosphate": "RuBP",
+           "3-phosphoglycericacid": "3-PGA", "pga": "3-PGA", "water": "H2O", "oxygen": "O2", "carbondioxide": "CO2"}
 
 
 def _seed(form: dict) -> int:
@@ -48,32 +62,100 @@ def _seed(form: dict) -> int:
 
 
 def _norm(s) -> str:
-    return re.sub(r"[\s·.,]+", "", unicodedata.normalize("NFKC", str(s or "")).lower())
+    return re.sub(r"[\s·.,]+", "", unicodedata.normalize("NFKC", str(s or "")).replace("\u2212", "-").lower())
 
 
-def as_delivery(beat: dict, form: dict) -> dict | None:
-    """A choose question whose every option is a thing and whose focus is a place, as a delivery: {right, tray, wrong}
-    (the option's own reason for each wrong thing), or None."""
+def _kit_names() -> dict:
+    """{a molecule's name as an option may write it: the kit's key}, for the kit's molecules with a formula."""
+    kit = json.loads(KIT.read_text(encoding="utf-8"))["molecules"]
+    names = {}
+    for k, m in kit.items():
+        if m.get("formula"):
+            for n in (k, m.get("shown")):
+                if n:
+                    names[_norm(n)] = k
+    for n, k in ALIASES.items():
+        if k in kit:
+            names.setdefault(_norm(n), k)
+    return names
+
+
+def _thing_for(text: str, form: dict, *, short_ok: bool = False):
+    """The thing an option names: an existing thing's id, or ("new", id, {"what", "label"}) for a molecule of the kit
+    (or, with ``short_ok``, a short name of a few words drawn as a pill); else None."""
+    text = str(text or "")
+    bare = re.sub(r"\s*\([^)]*\)\s*", " ", text).strip() or text
+    inner = re.findall(r"\(([^)]*)\)", text)
+    things = form.get("things") or {}
+    for tid, t in things.items():
+        for n in (t.get("label"), t.get("what")):
+            if n and _norm(n) in (_norm(text), _norm(bare)):
+                return tid
+    kit = _kit_names()
+    for cand in (bare, text, *inner):
+        k = kit.get(_norm(cand))
+        if k:
+            for tid, t in things.items():
+                if t.get("what") == k:
+                    return tid
+            return ("new", "k_" + re.sub(r"[^a-z0-9]+", "", k.lower()), {"what": k, "label": bare})
+    if short_ok and len(bare.split()) <= 3 and len(bare) <= 22 and not re.search(r"[:;]", bare):
+        return ("new", "o_" + re.sub(r"[^a-z0-9]+", "", _norm(bare))[:24], {"label": bare})
+    return None
+
+
+def _ids(opts: list, form: dict, *, make: bool, short_ok: bool = False):
+    """Each option's thing id (new things added to the form's things when ``make``), or None if one names no thing."""
+    out = []
+    for o in opts:
+        got = _thing_for(o.get("t"), form, short_ok=short_ok)
+        if got is None:
+            return None
+        if isinstance(got, tuple):
+            _, tid, spec = got
+            if make:
+                form.setdefault("things", {}).setdefault(tid, spec)
+            got = tid
+        out.append(got)
+    return out if len(set(out)) == len(out) else None
+
+
+def as_delivery(beat: dict, form: dict, make: bool = False) -> dict | None:
+    """A choose question whose every option is a thing (or a molecule of BIE's kit, made a thing when ``make``) and
+    whose focus is a place, as a delivery: {right, tray, wrong} (the option's own reason for each wrong thing), or
+    None."""
     if beat.get("ask") != "choose":
         return None
     places = set(((form.get("world") or {}).get("places") or {}))
     target = beat.get("focus")
     if target not in places:
         return None
-    names = {}
-    for tid, t in (form.get("things") or {}).items():
-        for n in (t.get("label"), t.get("what")):
-            if n:
-                names.setdefault(_norm(n), tid)
     opts = beat.get("options") or []
-    ids = [names.get(_norm(o.get("t"))) for o in opts]
-    if not opts or not all(ids) or len(set(ids)) != len(ids):
+    ids = _ids(opts, form, make=make) if opts else None
+    if not ids:
         return None
     ok = [tid for tid, o in zip(ids, opts) if o.get("ok")]
     if len(ok) != 1:
         return None
     return {"right": [[ok[0], target]], "tray": ids,
             "wrong": {tid: o["x"] for tid, o in zip(ids, opts) if not o.get("ok") and o.get("x")}}
+
+
+def as_catch(beat: dict, form: dict, make: bool = False) -> dict | None:
+    """A tick question whose every option is a thing, a molecule of the kit or a short name, as things floating past to
+    catch: {need, tray, decoys (each wrong one's own reason), at, title, button}, or None."""
+    if beat.get("ask") != "multi":
+        return None
+    opts = beat.get("options") or []
+    if not opts or not [o for o in opts if not o.get("ok")] or any(not o.get("ok") and not o.get("x") for o in opts):
+        return None
+    ids = _ids(opts, form, make=make, short_ok=True)
+    if not ids:
+        return None
+    return {"need": [tid for tid, o in zip(ids, opts) if o.get("ok")], "tray": ids,
+            "decoys": {tid: o["x"] for tid, o in zip(ids, opts) if not o.get("ok")},
+            "at": beat.get("focus") if beat.get("focus") in ((form.get("world") or {}).get("places") or {}) else None,
+            "title": beat.get("title") or beat.get("label") or "", "button": beat.get("button") or "Ho gaya ✓"}
 
 
 def pool(beat: dict, form: dict) -> tuple:
@@ -88,14 +170,20 @@ def pool(beat: dict, form: dict) -> tuple:
         if not items or any(it not in things or it == pair for it in items):
             return ("drag",)
         one_place = len({t for _, t in beat.get("right") or []}) == 1
-        ways = ("drag", "sling", "launcher") + (("conveyor",) if one_place and len(beat.get("tray") or []) >= 2 else ())
+        ways = ("sling", "launcher") + (("conveyor",) if one_place and len(beat.get("tray") or []) >= 2 else ())
         return ways
-    if kind == "gate" and beat.get("from") is None:
-        return ("gate",)
+    if kind == "gate":
+        return ("gate",) if beat.get("from") is None else ("switch",)
+    if kind == "basket":
+        return ("catch",)
     if kind == "choose":
         if not [o for o in beat.get("options") or [] if not o.get("ok")]:
             return ("choose",)
-        return ("choose", *WHY, *(DELIVER if as_delivery(beat, form) else ()))
+        return (*WHY, *(DELIVER if as_delivery(beat, form) else ()))
+    if kind == "multi":
+        if not [o for o in beat.get("options") or [] if not o.get("ok")]:
+            return ("multi",)
+        return ("catch", "sachjhooth") if as_catch(beat, form) else ("sachjhooth",)
     return POOLS.get(kind, ())
 
 
@@ -115,8 +203,6 @@ def choose(form: dict) -> dict:
             continue
         if len(ways) < 2:
             continue
-        if b.get("ask") == "choose" and not set(ways) & set(DELIVER) and not b.get("why"):
-            continue                                      # a recall question: filled in below where a round needs it
         got, last = {}, None
         for j, n in enumerate(b.get("rounds") or rounds):
             # not the way it was played last round, then the least used way; ties broken by the heading's place and the
@@ -172,7 +258,10 @@ def apply(form: dict) -> dict:
         if ways and any(w not in PLAIN for w in ways.values()):
             b["as_by_round"] = ways
             if b.get("ask") == "choose" and set(ways.values()) & set(DELIVER):
-                b.update(as_delivery(b, form) or {})
+                b.update(as_delivery(b, form, make=True) or {})
+            if b.get("ask") == "multi" and "catch" in ways.values():
+                for k, v in (as_catch(b, form, make=True) or {}).items():
+                    b.setdefault(k, v)
         else:
             b.pop("as_by_round", None)
     tw = twists(form)
