@@ -210,7 +210,9 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
     def state():
         return pg.evaluate("""(() => { const r = Khel.run; return {want: !!r.want, key: r.cur && r.cur.key,
             level: r.cur && r.cur.level, end: !!document.querySelector('#screen .card.end'),
-            ch: !!document.querySelector('#screen .card.chq'), eq: !!document.querySelector('#fx .eqgo:not([disabled])')}; })()""")
+            ch: !!document.querySelector('#screen .card.chq'), eq: !!document.querySelector('#fx .eqgo:not([disabled])'),
+            tryit: !!document.querySelector('#fx .tryit'),
+            proof: document.querySelector('#fx .proof') ? ((r.cur && r.cur.proof) || '') : null}; })()""")
 
     def ready(tmax=60):
         t0 = time.time()
@@ -224,7 +226,10 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                     time.sleep(.3)
                     pg.screenshot(path=str(out / name))
                     report["shots"].append(name)
-                pg.click("#fx .eqgo")
+                try:
+                    pg.click("#fx .eqgo:not([disabled])", timeout=3000)
+                except Exception:                        # it played itself (a repeat) or was gone already
+                    pass
                 if shots:                                # and once the products have come
                     time.sleep(.5)
                     name = f"r{R}_eq{report['reactions']}_done.png"
@@ -232,10 +237,27 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                     report["shots"].append(name)
                 time.sleep(.2)
                 continue
+            if s.get("tryit"):                           # a what-if: guessed, now made to happen
+                pg.click("#fx .tryit")
+                time.sleep(.2)
+                continue
+            if s.get("proof") is not None:               # a debate's proof: the book's own sentence that settles it
+                pg.click(f'#fx .proof [data-p="{s["proof"]}"]')
+                time.sleep(.3)
+                continue
             if s["want"] or s["end"] or s["ch"]:
                 return s
             time.sleep(.15)
         return state()
+
+    def fix(o):
+        """A false statement marked false may ask for its right word: the tester picks it."""
+        if pg.query_selector(f'.panel [data-sj="{o}"] .fxb'):
+            w = pg.evaluate("o => { const x = Khel.run.panelSpec.order.find(y => y.id === o); return x && x.fix ? x.fix.right : null; }", o)
+            b = pg.query_selector(f'.panel [data-sj="{o}"] .fxb[data-w="{w}"]') if w else None
+            if b:
+                b.click()
+                time.sleep(.15)
 
     def do(acts) -> bool:
         for a in acts:
@@ -308,12 +330,14 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                     if b:
                         b.click()
                         time.sleep(.15)
+                        fix(o)
             elif k == "sjm":                                 # every row: the true ones true, the rest false
                 for o in pg.eval_on_selector_all(".panel [data-sj]", "els => els.map(e => e.dataset.sj)"):
                     b = pg.query_selector(f'.panel [data-sj="{o}"] [data-v="{"s" if o in a[1] else "j"}"]:not([disabled])')
                     if b:
                         b.click()
                         time.sleep(.15)
+                        fix(o)
             elif k == "sjbad":
                 pg.click(f'.panel [data-sj="{a[1]}"] [data-v="s"]')
             elif k == "catch":
@@ -402,6 +426,10 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
             else:
                 q = next((q for q in qs if q.get("t") in ("pick", "blank") and str(q.get("p") or "").split("____")[0][:40].strip()
                           and str(q.get("p")).split("____")[0][:40].strip() in text), None)
+                if q is None and "🔁" in text:                 # a round's mistake asked again: not in the form; any pick
+                    pg.click(".chq [data-i]")
+                    time.sleep(2.6)
+                    continue
                 if q is None:
                     report["stuck"].append(f"challenge: question {n} not found in the form")
                     break

@@ -139,7 +139,15 @@ window.KhelMech = function (K) {
             if (!q || Math.hypot(q.x - l.x, q.y - l.y) < 18) { drawSling(null); return; }
             const land = {x: l.x - (q.x - l.x) * K(), y: l.y - (q.y - l.y) * K()};
             const flier = pouch; pouch = null; drawSling(null); AU.sfx('shoot');
-            await flyArc(flier, q, land, Math.hypot(land.x - q.x, land.y - q.y) * .22, 650);
+            const tg0 = nearestTarget(run, land), good0 = tg0 && right.some(([i, t]) => (i === '*' || i === ammo) && t === tg0.id);
+            const h = Math.hypot(land.x - q.x, land.y - q.y) * .22, arcPts = Array.from({length: 25}, (_, i) => { const t = i / 24; return {x: q.x + (land.x - q.x) * t, y: q.y + (land.y - q.y) * t - h * 4 * t * (1 - t)}; });
+            const wall = !good0 && tg0 ? wallOn(run, arcPts.slice(2, -2), tg0.id) : null;
+            if (wall) {
+              const stop = wall.at; await flyArc(flier, q, stop, h * .6, 420); AU.sfx('thud'); hit(stop.x, stop.y, false);
+              await tween(fast ? 40 : 380, t => place(flier, stop.x, stop.y + 70 * t, .62 * (1 - .4 * t))); flier.remove();
+              run.give({item: ammo, target: tg0.id}); return;
+            }
+            await flyArc(flier, q, land, h, 650);
             const tg = nearestTarget(run, land);
             if (!tg) { hit(land.x, land.y, false); flier.remove(); load(ammo); return; }      // missed everything: try again
             flier.remove(); hit(tg.x, tg.y, right.some(([i, t]) => (i === '*' || i === ammo) && t === tg.id));
@@ -152,7 +160,7 @@ window.KhelMech = function (K) {
       check: async ans => {
         if (right.some(([i, t]) => (i === '*' || i === ans.item) && t === ans.target)) { cleanup(); run.bubble(null); return {ok: true}; }
         const line = run.wrongLine(b.wrong, ans.item, ans.target);
-        return {ok: false, line, act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); if (b.tray) { ammo = null; drawSling(null); } else load(ammo); }};
+        return {ok: false, line, act: async () => { AU.sfx('thud'); await run.v.act('reject', {item: ans.item, to: ans.target}); if (b.tray) { ammo = null; drawSling(null); } else load(ammo); }};
       },
       demoRun: async () => {
         if (!demoItem) return;
@@ -199,7 +207,12 @@ window.KhelMech = function (K) {
       if (!run.want || !ammo || !shell || busy) return;
       busy = true; const o = B(), q = aim || home(), flier = shell; shell = null; draw();
       AU.sfx('shoot'); frame.classList.remove('kick'); void frame.offsetWidth; frame.classList.add('kick');
-      await tween(fast ? 60 : Math.max(260, Math.hypot(q.x - o.x, q.y - o.y) * .9), k => place(flier, o.x + (q.x - o.x) * k, o.y + (q.y - o.y) * k, .5 + .4 * k), ease.lin);
+      const tg0 = nearestTarget(run, q), good0 = tg0 && right.some(([i, x]) => (i === '*' || i === ammo) && x === tg0.id);
+      const line = Array.from({length: 25}, (_, i) => ({x: o.x + (q.x - o.x) * i / 24, y: o.y + (q.y - o.y) * i / 24}));
+      const wall = !good0 && tg0 ? wallOn(run, line.slice(3, -2), tg0.id) : null;
+      const end = wall ? wall.at : q;
+      await tween(fast ? 60 : Math.max(260, Math.hypot(end.x - o.x, end.y - o.y) * .9), k => place(flier, o.x + (end.x - o.x) * k, o.y + (end.y - o.y) * k, .5 + .4 * k), ease.lin);
+      if (wall) { AU.sfx('thud'); hit(end.x, end.y, false); await tween(fast ? 40 : 380, t => place(flier, end.x, end.y + 70 * t, .9 * (1 - .4 * t))); flier.remove(); busy = false; run.give({item: ammo, target: tg0.id}); return; }
       flier.remove(); busy = false;
       const tg = nearestTarget(run, q);
       if (!tg) { hit(q.x, q.y, false); load(ammo); return; }
@@ -229,7 +242,7 @@ window.KhelMech = function (K) {
       },
       check: async ans => {
         if (right.some(([i, t]) => (i === '*' || i === ans.item) && t === ans.target)) { cleanup(); run.bubble(null); return {ok: true}; }
-        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); if (b.tray) { ammo = null; draw(); } else load(ammo); }};
+        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { AU.sfx('thud'); await run.v.act('reject', {item: ans.item, to: ans.target}); if (b.tray) { ammo = null; draw(); } else load(ammo); }};
       },
       demoRun: async () => { if (!demoItem) return; if (ammo !== demoItem) load(demoItem); run.v.glow([], [demoTarget]); aimAt(run.tgtPx(demoTarget)); await wait(fast ? 100 : 1400); },
       vary: () => { if (ld && ld.list) ld.draw(); }
@@ -237,6 +250,29 @@ window.KhelMech = function (K) {
     const cleanup = () => { if (st) frame.removeEventListener('pointerdown', st.down, true); st = null; shell?.remove(); shell = null; btn?.remove(); btn = null; clearSvg(); run.tray(null); run.v.glow([], []); run.mech = null; run.mechRect = null; };
     return run.ask(spec).finally(cleanup);
   }
+
+  /* a wall the world marks (a place with "wall": true, such as a bundle sheath's thick wall) stops a shot that goes the
+     wrong way: the molecule hits it with a thud and falls (Navin, 14 December 2026: the play's move is the science's
+     move: "impervious to gaseous exchange" is felt, not only read). A right shot is never stopped. */
+  const wallOn = (run, pts, land) => {
+    const P = (F().world || {}).places || {};
+    const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / L2)); return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t); };
+    for (const [id, pl] of Object.entries(P)) {
+      if (!pl.wall || id === land) continue;
+      // a long wall is its lines ("paths": [[[x, y], ...], ...] in picture units, gaps left open); a short one, its circle
+      const lines = (pl.paths || []).map(l => l.map(([x, y]) => run.v.px(x, y))), thick = Math.max(14, (pl.thick || 24) * run.v.scale());
+      let hitAt = null;
+      if (lines.length) hitAt = pts.find(p => lines.some(l => l.some((a, i) => i && seg(p, l[i - 1], a) < thick)));
+      else { let q; try { q = run.tgtPx(id); } catch (e) { continue; } const r = Math.max(22, (pl.r || 40) * run.v.scale()); hitAt = pts.find(p => Math.hypot(p.x - q.x, p.y - q.y) < r); }
+      if (hitAt) return {id, at: hitAt};
+    }
+    return null;
+  };
+  const kitOf = k => (((F().kit || {}).molecules || {})[((F().things || {})[k] || {}).what] || {});
+  const rise = (x, y, text) => {
+    const d = document.createElement('div'); d.className = 'risetag'; d.textContent = text; fx.appendChild(d);
+    tween(fast ? 120 : 1400, t => { d.style.transform = `translate(${x}px, ${y - 46 * t}px)`; d.style.opacity = t > .75 ? (1 - t) / .25 : 1; }, ease.lin).then(() => d.remove());
+  };
 
   /* ---- pakdo: the things float past; catch the ones the basket needs ---- */
   function catcher(run, b) {
@@ -260,7 +296,8 @@ window.KhelMech = function (K) {
       const x0 = side === 'right' ? 70 : run.trayW() + 70, x1 = side === 'right' ? W - run.trayW() - 70 : W - 70;
       floats = list.map((k, i) => {
         const d = thingDiv(run, k, 'float'); d.dataset.item = k;
-        const f = {k, d, x: x0 + (x1 - x0) * ((i * .37 + .1) % 1), y: top + lane * (i + .5), vx: (i % 2 ? -1 : 1) * (26 + 10 * (i % 3)), ph: i * 1.7, x0, x1};
+        const speed = 1 + .3 * Math.max(0, (run.s.round || 1) - 1);   // later rounds, quicker hands
+        const f = {k, d, x: x0 + (x1 - x0) * ((i * .37 + .1) % 1), y: top + lane * (i + .5), vx: (i % 2 ? -1 : 1) * (26 + 10 * (i % 3)) * speed, ph: i * 1.7, x0, x1};
         d.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); if (run.want) tap(f); });
         return f;
       });
@@ -284,10 +321,16 @@ window.KhelMech = function (K) {
           return {ok: false, line: missing[miss] || b.hint};
         }
         const f = ans.float, p = f ? {x: f.x, y: f.y} : run.tgtPx(b.at);
-        if (decoys[ans.item]) { hit(p.x, p.y, false); return {ok: false, line: decoys[ans.item]}; }
+        if (decoys[ans.item]) {
+          hit(p.x, p.y, false);
+          if (f) { f.d.classList.remove('slip'); void f.d.offsetWidth; f.d.classList.add('slip'); }   // it slips out of the hand
+          return {ok: false, line: decoys[ans.item]};
+        }
         if (f) { floats = floats.filter(x => x !== f); const bx = fx.querySelector('.basket').getBoundingClientRect(), r0 = frame.getBoundingClientRect();
           await flyArc(f.d, p, {x: bx.left - r0.left + bx.width / 2, y: bx.top - r0.top + 30}, 60, 450); f.d.remove(); }
         have.add(ans.item); AU.sfx('catch'); hit(p.x, p.y, true); box();
+        const km = kitOf(ans.item), fm = km.formula || '', nC = (/^C(\d*)(?![a-z])/.exec(fm) || [])[1];
+        if (fm) rise(p.x, p.y - 20, `${km.shown || fm.replace(/([+-])(\d*)$/, '').replace(/\d/g, dd => '₀₁₂₃₄₅₆₇₈₉'[+dd])} · ${nC === undefined ? 0 : (nC || 1)}C`);   // what it is, in its own atoms
         return {soft: true};
       },
       demoRun: async () => { for (const k of need) if (!have.has(k)) { const f = floats.find(x => x.k === k); if (f) { f.d.classList.add('glowing'); await wait(fast ? 50 : 900); f.d.classList.remove('glowing'); } } },
@@ -303,6 +346,13 @@ window.KhelMech = function (K) {
     const n = Object.fromEntries((b.tray || []).map(k => [k, 0]));
     let tilt = -12, el = null;
     const total = () => Object.values(n).reduce((a, x) => a + x, 0), goal = Object.values(want).reduce((a, x) => a + x, 0);
+    const coin = row => {   // a coin flies from the row into the right pan (the scale is a shop: pay, and take what you bought)
+      const sv = el && el.querySelector('svg'); if (!sv) return;
+      const r0 = frame.getBoundingClientRect(), a = row.getBoundingClientRect(), z = sv.getBoundingClientRect();
+      const c = document.createElement('i'); c.className = 'coin'; c.textContent = '●'; fx.appendChild(c);
+      const A = {x: a.left - r0.left + 40, y: a.top - r0.top + a.height / 2}, Z = {x: z.left - r0.left + z.width * .87, y: z.top - r0.top + z.height * .55};
+      tween(fast ? 40 : 420, t => { c.style.transform = `translate(${A.x + (Z.x - A.x) * t}px, ${A.y + (Z.y - A.y) * t - 50 * Math.sin(Math.PI * t)}px)`; }, ease.inOut).then(() => { c.remove(); AU.sfx('clink'); });
+    };
     const draw = () => {
       if (!el) { el = document.createElement('div'); el.className = 'scale'; fx.appendChild(el); }
       el.dataset.side = side;
@@ -310,7 +360,7 @@ window.KhelMech = function (K) {
       el.innerHTML = `<div class="bt">${esc(run.boxTitle(b, 'Taraazu'))}</div>
         <svg viewBox="-150 -40 300 150"><g transform="rotate(${tilt})"><rect x="-130" y="-6" width="260" height="10" rx="5" fill="#7a4a21"/>
           <g transform="translate(-110 0) rotate(${-tilt})"><path d="M-40 60 L40 60 L30 75 L-30 75Z" fill="#adb5bd"/><path d="M0 0 L-38 60 M0 0 L38 60" stroke="#868e96" stroke-width="2"/>
-            <text y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#15202b">${esc((b.have || ['?'])[0])}</text></g>
+            <text y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#15202b">${esc((b.have || ['?'])[0])}${b.makes ? ' → ' + esc(b.makes) : ''}</text></g>
           <g transform="translate(110 0) rotate(${-tilt})"><path d="M-40 60 L40 60 L30 75 L-30 75Z" fill="#adb5bd"/><path d="M0 0 L-38 60 M0 0 L38 60" stroke="#868e96" stroke-width="2"/>
             <text y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#15202b">${Object.entries(n).filter(([, v]) => v).map(([k, v]) => `${v} ${lab(k)}`).join(' + ') || '—'}</text></g></g>
           <path d="M0 0 L-16 100 L16 100Z" fill="#495057"/></svg>
@@ -318,7 +368,7 @@ window.KhelMech = function (K) {
         <button class="btn mk" type="button">${esc(b.button || 'Taulo')}</button>`;
       el.querySelectorAll('.row1').forEach(r => {
         const k = r.dataset.k;
-        r.querySelector('.pl').onclick = () => { if (!run.want) return; if (decoys[k]) { run.give({item: k, target: b.at}); return; } n[k]++; AU.sfx('clink'); tilt = Math.max(-12, Math.min(12, (goal - total()) * -3)); draw(); };
+        r.querySelector('.pl').onclick = () => { if (!run.want) return; if (decoys[k]) { run.give({item: k, target: b.at}); return; } n[k]++; AU.sfx('coin'); coin(r); tilt = Math.max(-12, Math.min(12, (goal - total()) * -3)); draw(); };
         r.querySelector('.mn').onclick = () => { if (!run.want || !n[k]) return; n[k]--; AU.sfx('back'); tilt = Math.max(-12, Math.min(12, (goal - total()) * -3)); draw(); };
       });
       el.querySelector('.mk').onclick = () => run.give({make: true});
@@ -331,6 +381,7 @@ window.KhelMech = function (K) {
         if (!less && !more) {
           await tween(fast ? 50 : 500, t => { tilt = tilt * (1 - t); el.querySelector('svg > g').setAttribute('transform', `rotate(${tilt})`); });
           tilt = 0; draw(); const r = el.getBoundingClientRect(), r0 = frame.getBoundingClientRect(); hit(r.left - r0.left + r.width / 2, r.top - r0.top + 70, true);
+          const sp = document.createElement('div'); sp.className = 'stamp'; sp.textContent = b.makes ? `✅ Sauda pakka: ${b.makes}` : '✅ Sauda pakka!'; el.appendChild(sp); AU.sfx('stamp');
           await wait(fast ? 50 : 500); cleanup(); return {ok: true};
         }
         tilt = less ? -12 : 12; draw();
@@ -354,7 +405,12 @@ window.KhelMech = function (K) {
       const d = token ? thingDiv(run, token, 'rider') : null;
       AU.sfx('whistle');
       if (d) await tween(fast ? 80 : 900, t => place(d, a.x + (z.x - a.x) * t, a.y + (z.y - a.y) * t, .7), ease.inOut);
-      hit(z.x, z.y, good); d?.remove();
+      hit(z.x, z.y, good);
+      if (d && !good) {   // the wrong track's end: the rider is lost there (what a wrong way does, not only a cross)
+        AU.sfx('thud'); rise(z.x, z.y - 30, '❓ bhatak gaya');
+        await tween(fast ? 60 : 700, t => { place(d, z.x + Math.sin(t * 18) * 8 * (1 - t), z.y + 10 * t, .7 * (1 - .5 * t)); d.style.opacity = 1 - t; });
+      }
+      d?.remove();
     };
     return run.ask(Object.assign({mode: 'pads', wantExtra: {kind: 'gate'}}, b, {
       show: async () => { run.panel(null); run.tray(null); await run.frameFor(b.cam, null, 0); unrail?.(); unrail = rails(); run.spots(pads); run.mech = {kind: 'switch'}; },
@@ -410,7 +466,7 @@ window.KhelMech = function (K) {
       show: async () => { run.panel(null); run.tray(null); await run.frameFor(b.cam, null, 0); lay(); run.mech = {kind: 'conveyor'}; },
       check: async ans => {
         if (right.some(([i, t]) => (i === '*' || i === ans.item) && t === ans.target)) { cleanup(); run.bubble(null); return {ok: true}; }
-        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { await run.v.act('reject', {item: ans.item, to: ans.target}); lay(); }};
+        return {ok: false, line: run.wrongLine(b.wrong, ans.item, ans.target), act: async () => { AU.sfx('thud'); await run.v.act('reject', {item: ans.item, to: ans.target}); lay(); }};
       },
       demoRun: async () => { const r = riders.find(x => x.k === demoItem); if (r) { r.d.classList.add('glowing'); await wait(fast ? 50 : 1200); r.d.classList.remove('glowing'); } },
       vary: () => lay()

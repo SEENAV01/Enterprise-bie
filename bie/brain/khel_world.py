@@ -150,6 +150,11 @@ def build(plan: dict, picture: Path, *, film_world: dict | None = None, cutter=N
             place["aliases"] = p["aliases"]
         if p.get("hidden"):
             place["hidden"] = True
+        if p.get("wall"):      # a barrier a wrong shot hits (Navin, 14 December 2026): its lines, gaps left open
+            place["wall"] = True
+            place["paths"] = [[[round(c, 1) for c in units(q)] for q in line if _pt(q)] for line in p.get("paths") or []]
+            if p.get("thick"):
+                place["thick"] = float(p["thick"])
         world["places"][k] = place
     # name chips: below, above, right or left of the place, on the picture, clear of other places and chips; a place
     # that speaks keeps the space above its face for its speech bubble

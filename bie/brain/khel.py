@@ -386,8 +386,8 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
     if form.get("challenge_style") not in (None, *CHALLENGE_STYLES):
         P.append(f"challenge_style {form.get('challenge_style')!r}: one of {', '.join(CHALLENGE_STYLES)}")
     for q in form.get("challenge") or []:
-        if q.get("as") not in (None, "domino") or (q.get("as") == "domino" and q.get("t") != "order"):
-            P.append(f"challenge {q.get('key')}: as {q.get('as')!r} (only an order can be a domino)")
+        if q.get("as") not in (None, "domino", "factory") or (q.get("as") in ("domino", "factory") and q.get("t") != "order"):
+            P.append(f"challenge {q.get('key')}: as {q.get('as')!r} (only an order can be a domino or a factory line)")
     # beats
     asks_by_round = {n: [] for n in ns}
     for i, b in enumerate(form["beats"]):
@@ -455,6 +455,19 @@ def problems(form: dict, book_text: str | None = None, *, voice_text: bool = Tru
             for it in (b.get("tray") or []):
                 if it not in things:
                     P.append(f"{where} ({b.get('key')}): a catch floats things; {it!r} is not in things")
+        # what makes a way teach (Navin, 14 December 2026, 13:09): a debate's proof is one of the book's own sentences;
+        # a false statement's fix swaps one of its words for the right one
+        if b.get("proof") is not None and not (b["proof"] in form.get("lines", {}) and form["lines"][b["proof"]].get("book")):
+            P.append(f"{where} ({b.get('key')}): proof {b['proof']!r} must be a book line (the sentence that settles it)")
+        for o in b.get("options") or []:
+            fx = o.get("fix")
+            if fx is None:
+                continue
+            if o.get("ok") or not isinstance(fx, dict) or not fx.get("word") or not fx.get("right") \
+                    or not isinstance(fx.get("wrong"), list) or not fx["wrong"]:
+                P.append(f"{where} ({b.get('key')}): fix goes on a wrong option as {{word, right, wrong: [...]}}")
+            elif fx["word"] not in (o.get("t") or ""):
+                P.append(f"{where} ({b.get('key')}): fix.word {fx['word']!r} is not in its option {o.get('t')!r}")
         if styles & {"debate", "sachjhooth"} and len([o for o in b.get("options") or [] if not o.get("ok")]) < 1:
             P.append(f"{where} ({b.get('key')}): a debate or true-false needs a wrong option")
         if "switch" in styles and b.get("from") is None:
