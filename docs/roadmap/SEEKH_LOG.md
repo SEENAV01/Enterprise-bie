@@ -6057,6 +6057,24 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026: Bohr's nᵢ and n_f, and the letters a subscript lost (PR `books-bohr-subscripts`)
+
+- **Taught (the "not yet" of `books-notation`):** Chemistry 2's page 20 read Bohr's sum as "1/n² − 1/n²": the small i
+  and f under each n came in the text layer's line of whatever ran at their height in the other column ("magnitude of
+  velocity of electron i f"), so the sum lost its meaning and a sentence ended in letters it never had. The same on
+  every page with a letter subscript the text layer misplaced (Aₓ, vₓ, ∆_fH, K_f, mᵢ, Eₙ, rₙ, 2pₓ).
+- **Changed (`bie/brain/reading.py`):** `stray_subscripts`, after the digits' marks: a small i, f, n or x alone in its
+  line (no glyph of its own line beside it), not printed on another glyph, that touches a full glyph of another line
+  from its lower right, where that glyph ends a symbol of at most three (E, ∆H, mV), is that glyph's subscript (ᵢ, ₙ, ₓ;
+  f has no small form, written n_f). A drawn fraction's half keeps its marks (the ᵢ under a denominator's n hangs below
+  the old window), each on its own side of the bar.
+- **Measured (the 94 files, 1,408 pages, old reader against new):** marks left as blocks of their own 1,557 → 1,307; no
+  page lost or gained a letter or digit; 421 symbols gained their subscript; 409 blocks changed, a sample of 30 read
+  right (Aₓ = A cos θ, ∆_f H = –36.4 kJ mol⁻¹, the projectile's T_f, 2pₓ¹, ∑(∆mᵢ)xᵢ, v₁ = ((m₁ −m₂))/(m₁ +m₂) v₁).
+  Two faults of a first version were found and ruled out ("theeₙ": a graph's n beside a running word; Physics 2's ½
+  read "¹₂/₂¹": one half took the other's mark). Still not read: y and z subscripts (Unicode has no small y or z;
+  "A yₓ" for A_y/A_x). Tests: the reader's suite 59 → 61; with the book, brain and passed-output suites 331 OK. No AI, ₹0.
+
 ## 15 December 2026: a table's small digits by a vote of three reads (PR `books-ocr-vote`)
 
 - **Taught (job `ocr1` and the 94 files):** OCR at one resolution slips on a table's figures ("9A" for Bone's 9.4 in

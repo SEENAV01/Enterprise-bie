@@ -91,6 +91,23 @@ class Subscripts(unittest.TestCase):
         self.assertEqual(len(page.absorbed), 2)              # both marks-only lines went back into their lines
         self.assertTrue(any("subscripts" in note for note in page.reading))
 
+    def test_bohrs_small_i_goes_back_under_its_n_from_the_other_column(self):
+        # Chemistry 2, page 20: the small i and f of nᵢ and n_f came in the line beside them ("magnitude of velocity of
+        # electron i f"), and the sum read 1/n² − 1/n²
+        for low in (601.5, 599.5):
+            pdf = make_pdf([{"text": [(60, 600, 10.5, "magnitude of velocity of electron"), (330, 604, 10.5, "E = 1/n"),
+                                      (364, low, 6.1, "i"), (400, 604, 10.5, "- 1/n"), (421.5, low, 6.1, "f"),
+                                      (60, 586, 10.5, "with increase of the number n.")]}])
+            texts = [b.text for b in blocks_of(pdf)[0].blocks]
+            self.assertEqual(texts, ["E = 1/nᵢ - 1/n_f", "magnitude of velocity of electron",
+                                     "with increase of the number n."], low)
+
+    def test_a_small_letter_of_its_own_word_stays(self):
+        # a small "if" in a note set in small type beside an equation's n: a word of its own line, not a subscript
+        pdf = make_pdf([{"text": [(60, 600, 6.1, "see note if needed"), (330, 604, 10.5, "E = 1/n"),
+                                  (60, 586, 10.5, "with increase of the number n.")]}])
+        self.assertIn("see note if needed", [b.text for b in blocks_of(pdf)[0].blocks])
+
     def test_without_the_reader_the_text_layer_is_unchanged(self):
         pdf = make_pdf([{"text": [(60, 700, 10.5, "absorbs CO"), (121.6, 697.5, 6.1, "2"),
                                   (125.2, 700, 10.5, ") while the other half is out.")]}])
