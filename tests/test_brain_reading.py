@@ -144,7 +144,7 @@ class Subscripts(unittest.TestCase):
 
     def test_a_small_letter_on_the_line_or_after_a_space_stays(self):
         # small capitals stand on the line, not under it; a lowered letter after a word space hangs from nothing
-        for pieces, gap, drop in ((["THE A", ("x",), "IS"], 0.3, 0.0), (["of A", ("y",), " axis"], 3.5, 3.0)):
+        for pieces, gap, drop in ((["THE A", ("y",), "IS"], 0.3, 0.0), (["of A", ("y",), " axis"], 3.5, 3.0)):
             texts = [b.text for b in blocks_of(make_pdf([{"text": self._run(pieces, drop=drop, gap=gap)}]))[0].blocks]
             self.assertFalse(any("_" in t or "ₓ" in t for t in texts), texts)
 

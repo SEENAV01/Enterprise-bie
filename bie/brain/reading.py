@@ -916,14 +916,15 @@ def _as_mark(glyph: Glyph, lower: bool) -> Glyph:
 # Bohr's 1/nᵢ² − 1/n_f² (Chemistry 2, page 20; 15 December 2026): the small i and f under each n stand in the text
 # layer's line of whatever runs at their height in the other column ("magnitude of velocity of electron i f"), so the
 # sum read "1/n² − 1/n²" and a sentence ended in letters it never had. A small i, f, n, x, y, z or digit that
-# touches a full glyph of another line from its lower right, hangs at least LETTER_DROP below it (Bohr's i and f:
-# 1.8 and 2.2 points; a small capital stands on the line), and has no glyph of its own size beside it in its own
-# line, is that glyph's subscript, where that glyph ends a symbol of at most three (E, ∆H, mV) and the letter is
-# not printed on another glyph (a figure's scrap).
+# touches a full glyph of another line from its lower right (a y, z or digit hanging at least LETTER_DROP below
+# it: a small capital stands on the line; Chemistry 5's V_f, whose f hangs no lower, is why i, f, n and x do not
+# need it), and has no glyph of its own size beside it in its own line, is that glyph's subscript, where that glyph
+# ends a symbol of at most three (E, ∆H, mV) and the letter is not printed on another glyph (a figure's scrap).
 LETTER_MARKS = set("fhjklmpstyz")    # SUB maps n, x and i; these stay letters, written n_f, A_y
 # y, z and the digits too (Physics 3, 15 December 2026): a component's A_y, F_z, and the 1 and 2 of vectors A₁
 # and A₂ in a line of their own beside a hat (ɵ) and other scraps, where attach_marks (marks-only lines) does not look
 STRAY_MARKS = set("ifnxyz0123456789")
+STRAY_LETTERS = set("ifnx")         # Bohr's own: taken as before; the others must hang LETTER_DROP below their symbol
 HATS = set("ɵˆ^˜¯")                # a unit vector's hat (MTExtra's ɵ) over the next symbol: not a figure's glyph
 
 
@@ -957,7 +958,8 @@ def stray_subscripts(lines: list, body: float) -> dict:
             if g.text in STRAY_MARKS and g.size <= SMALL * body + 0.05 and not g.mark and alone and not on_glyph:
                 host = next((other for other in lines if other is not line and any(
                     not o.mark and o.size > g.size / SMALL - 0.05 and _touches(g, o) and g.middle > o.middle
-                    and g.top > o.top and g.bottom >= o.bottom + LETTER_DROP and _symbol_run(other, o) <= 3
+                    and g.top > o.top and (g.text in STRAY_LETTERS or g.bottom >= o.bottom + LETTER_DROP)
+                    and _symbol_run(other, o) <= 3
                     for o in other.glyphs)), None)
             if host is None:
                 keep.append(g)
