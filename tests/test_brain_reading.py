@@ -934,3 +934,30 @@ class DrawnEquations(unittest.TestCase):
         self.assertEqual(readable(r"v=\sqrt{2gh}"), "v = √(2gh)")
         self.assertEqual(readable(r"\Delta G=\Delta H-T\Delta S"), "∆G = ∆H-T∆S")
         self.assertEqual(readable(r"K_{c}=\frac{[\mathrm{C}]^{c}}{[\mathrm{A}]^{a}}"), "K_c = ([C]^c)/([A]ᵃ)")
+
+
+class PrintersCuts(unittest.TestCase):
+    """A word the printer cut at a line's end (15 December 2026): Biology 4's Table 4.2 read "Organi-sation",
+    "Coelo-mate", "Platyhelm-inthes"; the book itself tells a cut from a real hyphen."""
+
+    WORDS = reading.book_words(["Level of organisation is the first criterion.", "Platyhelminthes are flat worms.",
+                                "An organ-system grade.", "free-living forms and freeliving ones"])
+
+    def test_a_cut_word_the_book_prints_whole_loses_its_hyphen(self):
+        self.assertEqual(reading.mend_cut("Level of Organi-", "sation", self.WORDS), "Level of Organisation")
+        self.assertEqual(reading._cell_text(["Platyhelm-", "inthes"], self.WORDS), "Platyhelminthes")
+
+    def test_a_real_hyphen_stays(self):
+        self.assertEqual(reading.mend_cut("Organ-", "system", self.WORDS), "Organ-system")      # never "organsystem"
+        self.assertEqual(reading.mend_cut("free-", "living", self.WORDS), "free-living")       # printed so mid-line
+        self.assertEqual(reading.mend_cut("cu-", "ticle", self.WORDS), "cu-ticle")             # not elsewhere: unsure, kept
+        self.assertEqual(reading._cell_text(["Organi-", "sation"]), "Organi-sation")           # no book words: as before
+
+    def test_the_writers_book_lines_lose_the_cut_too(self):
+        from types import SimpleNamespace as NS
+        from bie.brain import studio
+        page = NS(number=1, blocks=[NS(id="p0001-b0001", text="Bacteria are chemosyn-", kind="text"),
+                                    NS(id="p0001-b0002", text="thetic autotrophs, as chemosynthetic bacteria are.", kind="text")],
+                  absorbed={}, printed=None)
+        lines = studio.book_lines([page], ["p0001-b0001", "p0001-b0002"])
+        self.assertIn("Bacteria are chemosynthetic autotrophs", " ".join(l["text"] for l in lines))

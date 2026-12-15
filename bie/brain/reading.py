@@ -1229,14 +1229,45 @@ def ruled_tables(page, regions) -> list:
     return out
 
 
-def _cell_text(lines: list) -> str:
-    """A cell's lines joined: a word cut at a line's end by a hyphen joins the next line without a space."""
+# A word the printer cut at a line's end (15 December 2026): Biology 4's Table 4.2 read "Organi-sation", "Coelo-mate",
+# "Platyhelm-inthes", Biology 2's "Hetero-trophic", and the writer's book text kept them. The book itself tells a cut
+# from a real hyphen: the whole word printed elsewhere in it ("organisation" 21 times), and the hyphened form never in
+# a line's middle, mean a cut; "Organ-system" (never "organsystem") and "free-living" (printed so mid-line) keep theirs.
+CUT_WORD = re.compile(r"([A-Za-z]+)-$")
+WORD = re.compile(r"[A-Za-z]{3,}")
+HYPHENED = re.compile(r"\b([A-Za-z]+-[A-Za-z]+)\b")
+
+
+def book_words(texts) -> tuple:
+    """(whole words, hyphened words) of a book's printed lines, lower case: what tells a printer's cut from a hyphen."""
+    whole, hyphened = set(), set()
+    for text in texts:
+        whole.update(w.lower() for w in WORD.findall(text or ""))
+        hyphened.update(w.lower() for w in HYPHENED.findall(text or ""))
+    return whole, hyphened
+
+
+def mend_cut(left: str, right: str, words=None) -> str:
+    """``left`` (ending in a hyphen) and the next line ``right`` (starting with a small letter) joined; the hyphen goes
+    where ``words`` (``book_words``) show the printer cut a word there, and stays otherwise."""
+    m, first = CUT_WORD.search(left), re.match(r"[a-z]+", right)
+    if words and m and first:
+        whole, hyphened = words
+        joined, kept = m.group(1) + first.group(0), f"{m.group(1)}-{first.group(0)}"
+        if joined.lower() in whole and kept.lower() not in hyphened:
+            return left[:-1] + right
+    return left + right
+
+
+def _cell_text(lines: list, words=None) -> str:
+    """A cell's lines joined: a word cut at a line's end by a hyphen joins the next line without a space (and without
+    the hyphen where the book shows it was the printer's cut, ``mend_cut``)."""
     out = ""
     for text in lines:
         if not out:
             out = text
         elif out.endswith("-") and text[:1].islower():
-            out += text
+            out = mend_cut(out, text, words)
         else:
             out += " " + text
     return out
@@ -1613,7 +1644,7 @@ def sideways(page) -> list:
 
 
 def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=frozenset(), ocr=None,
-              math=None) -> PageReading:
+              math=None, words=None) -> PageReading:
     """The page read by code. ``blocks`` are the text layer's (id, text[, box]) for this page. Pieces keep every id, add
     ``<id>.2`` (``.3`` ...) for the further parts of a cut line, and leave out absorbed marks-only lines. With ``ocr``
     (see ``ocr_reader``), the words of the page's pictures that the text layer lacks are added as pieces numbered from
@@ -1749,7 +1780,7 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             records, head = table_rows(cells, head), False
             for record in records:
                 ids = sorted({item[2] for cell in record for item in cell}, key=rank.get)
-                text = " | ".join(_cell_text([item[1] for item in cell]) for cell in record)
+                text = " | ".join(_cell_text([item[1] for item in cell], words) for cell in record)
                 free = [i for i in ids if i not in used]
                 if not free:                  # every line of it already names a record: it joins the last one
                     last = pieces_here[-1]
@@ -2025,11 +2056,12 @@ def read(pdf_bytes: bytes, blocks_by_page: dict, *, ocr="auto", math="auto") -> 
         from .ganit import LazyReader
         math = LazyReader()
     out = {}
+    words = book_words(str(block[1]) for blocks in blocks_by_page.values() for block in blocks)
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         repeated, heads = repeated_pictures(pdf), running_texts(pdf)
         for number, blocks in blocks_by_page.items():
             out[number] = read_page(pdf.pages[number - 1], number, blocks, repeated=repeated, running_texts=heads, ocr=ocr,
-                                    math=math)
+                                    math=math, words=words)
     return out
 
 

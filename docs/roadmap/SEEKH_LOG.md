@@ -6057,6 +6057,22 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026: a word the printer cut at a line's end (PR `books-printers-cuts`)
+
+- **Taught:** ruled tables read whole words to cells since 11 December, but a word the printer cut across a cell's
+  lines kept its hyphen: Biology 4's Table 4.2 read "Organi-sation", "Coelo-mate", "Platyhelm-inthes", "Symme-try",
+  Biology 2's Table 2.1 "Hetero-trophic", "chemosyn-thetic"; the writer's book text joined body lines the same way.
+  A cut cannot be told from a real hyphen by its look ("Organ-system", "free-living", "worm-shaped").
+- **Changed (`bie/brain/reading.py`, `bie/brain/studio.py`):** `book_words` lists the book's whole words and its
+  hyphened words printed mid-line; `mend_cut` drops a line-end hyphen only where the joined word is printed whole
+  elsewhere in the book and the hyphened form never mid-line. Table cells (`_cell_text`) and the writer's book lines
+  (`studio.book_lines`) use it.
+- **Measured (the 94 files, 1,408 pages, OCR off, against the reader before):** 20 table blocks changed, 50 cut words
+  mended (18 distinct, each a real cut: Coelomate, Heterotrophic, Photosynthetic, Platyhelminthes, Organisation,
+  Echinodermata, Hemichordata, Circulatory, Respiratory, appendages …), nothing else changed; "Organ-system",
+  "Worm-like", "worm-shaped" kept; "cu-ticle" kept (the book prints "cuticle" nowhere else). Tests: the reader's suite
+  65 → 68; the studio and book suites (400 tests) OK.
+
 ## 15 December 2026: equations drawn instead of written, found and read (PR `books-ganit`)
 
 - **Navin's card:** "Math reader banao" (a model's files on the VM once, ₹0).
