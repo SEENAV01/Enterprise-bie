@@ -137,15 +137,23 @@ class PageReading:
 def _glyphs(chars, text: str) -> list:
     """The line's glyphs (pdfplumber leaves spaces out of a line's chars), each knowing whether the line's text has a
     space after it."""
-    out = [Glyph(c["text"], float(c["x0"]), float(c["x1"]), float(c["top"]), float(c["bottom"]), float(c["size"]),
-                 font=str(c.get("fontname") or "")) for c in chars if str(c["text"]).strip()]
+    every = [Glyph(c["text"], float(c["x0"]), float(c["x1"]), float(c["top"]), float(c["bottom"]), float(c["size"]),
+                   font=str(c.get("fontname") or "")) for c in chars if str(c["text"]).strip()]
     at = 0
-    for glyph in out:
+    for glyph in every:
         found = text.find(glyph.text, at)
         if found < 0:
-            break
+            continue                    # a glyph the line's text does not hold: the rest still find their spaces
         at = found + len(glyph.text)
         glyph.space_after = text[at:at + 1] == " "
+    # a glyph printed twice on itself (Chemistry's appendix: the "fi" of "defined"; a prelim page's "CCoovveerr") is
+    # one glyph: read twice it gave "defifined", and every space after it was lost; the one kept takes the space
+    out = []
+    for glyph in every:
+        if out and out[-1].text == glyph.text and abs(out[-1].x0 - glyph.x0) < 0.2 and abs(out[-1].top - glyph.top) < 0.2:
+            out[-1].space_after = out[-1].space_after or glyph.space_after
+            continue
+        out.append(glyph)
     return out
 
 
@@ -163,7 +171,8 @@ def text_of(glyphs) -> str:
                 out.append(" ")                 # "example, ¹⁴C": the white before a nuclide stays
             continue
         if a.mark:
-            if b.x0 - a.x1 > MARK_SPACE:
+            # a letter written after "_" runs on into the next letter ("A_zk" for A_z k̂): a space keeps them apart
+            if b.x0 - a.x1 > MARK_SPACE or (a.text[:1] in "_^" and b.text[:1].isalnum()):
                 out.append(" ")
         elif a.source != b.source:
             if b.x0 - a.x1 > CAPITAL_SPACE:
@@ -205,12 +214,30 @@ SYMBOL_HIGH = {0xA2: "′", 0xA3: "≤", 0xA5: "∞", 0xAB: "↔", 0xAC: "←", 
 # A text font may put its glyphs at U+F000 + their ASCII code (Physics 7's Bookman: 18,192 such glyphs, the chapter's
 # whole text, all dropped as private glyphs). A maths font's (MathB) private glyphs stay unread, as before.
 MATHS_FONT = re.compile(r"(?i)math|mt-?extra|wingding|dingbat|zapf")
+# A bullet font's glyph comes out as the letter it sits on (the khakas: Biology 10's "l Chromosomal material
+# condenses ..." for its ●, read aloud as "l"; Physics' "u Example 5.1" for its ▶; Physics 2's "∆tg0" for ∆t→0;
+# Chemistry 5's "∆Hy" for ∆H⦵): a Wingdings, Webdings or Zapf Dingbats glyph is the sign its font draws there. Every
+# entry was seen on the page image (BIE's survey of the 94 files, 15 December 2026: 248 glyphs that came out as
+# letters, five shapes); one the table lacks is left as it was.
+DINGBAT_FONT = re.compile(r"(?i)wingding|webding|dingbat|zapf")
+DINGBATS = {"wingdings": {"l": "●", "q": "❑", "à": "→"},
+            "wingdings3": {"u": "▶", "t": "▶", "g": "→", "Ž": "→"},
+            "webdings": {"y": "⦵"}}
+
+
+def _dingbat(text: str, font: str) -> str | None:
+    family = re.sub(r"[^a-z0-9]", "", font.split("+")[-1].lower()).replace("regular", "")
+    low = chr(ord(text) - 0xF000) if 0xF020 <= ord(text) <= 0xF0FF else text
+    return DINGBATS.get(family, {}).get(low)
 
 
 def own_sign(text: str, font: str) -> str | None:
-    """A glyph's own text where its font hid it (a Symbol font's Latin letter, a private-use U+F0xx), else None."""
+    """A glyph's own text where its font hid it (a Symbol font's Latin letter, a private-use U+F0xx, a bullet font's
+    letter), else None."""
     if len(text) != 1:
         return None
+    if DINGBAT_FONT.search(font):
+        return _dingbat(text, font)
     code = ord(text)
     symbol = bool(SYMBOL_FONT.search(font))
     if 0xF020 <= code <= 0xF0FF:
@@ -515,8 +542,13 @@ def drawn_fractions(page, lines: list) -> dict:
         if abs((b - a) - wide) > FRACTION_FIT[0] or any(abs((s[0] + s[1]) / 2 - middle) > FRACTION_FIT[1] for s in spans):
             continue
         halves = {top[0][1].id, low[0][1].id}
-        home = [l for l in lines if l.id not in halves and l.glyphs and l.top - 1 <= y <= l.bottom + 1
-                and any(abs(g.x1 - a) <= FRACTION_BESIDE or abs(g.x0 - b) <= FRACTION_BESIDE for g in l.glyphs)]
+        taken = {id(g) for h in (top, low) for g, _ in h}
+        # a half's own line is the home only where it reaches across the bar with glyphs of its own beside it (Physics
+        # 3, page 17: tanθ = A_y/Aₓ, the Aₓ in the equation's line); a table's row ends above its rule
+        home = [l for l in lines if l.glyphs and l.top - 1 <= y <= l.bottom + 1
+                and (l.id not in halves or l.top < y - 2 and l.bottom > y + 2)
+                and any((abs(g.x1 - a) <= FRACTION_BESIDE or abs(g.x0 - b) <= FRACTION_BESIDE) and id(g) not in taken
+                        for g in l.glyphs)]
         if not home:
             continue                      # a rule between a table's rows, or a fraction standing alone: left as it is
         line = min(home, key=lambda l: min(min(abs(g.x1 - a), abs(g.x0 - b)) for g in l.glyphs))
@@ -883,11 +915,16 @@ def _as_mark(glyph: Glyph, lower: bool) -> Glyph:
 
 # Bohr's 1/nᵢ² − 1/n_f² (Chemistry 2, page 20; 15 December 2026): the small i and f under each n stand in the text
 # layer's line of whatever runs at their height in the other column ("magnitude of velocity of electron i f"), so the
-# sum read "1/n² − 1/n²" and a sentence ended in letters it never had. A small i, f, n or x that touches a full glyph of
-# another line from its lower right, and no glyph of its own line on either side, is that glyph's subscript, where that
-# glyph ends a symbol of at most three (E, ∆H, mV) and the letter is not printed on another glyph (a figure's scrap).
-LETTER_MARKS = set("fhjklmpst")      # SUB maps n, x and i; these stay letters, written n_f
-STRAY_LETTERS = set("ifnx")
+# sum read "1/n² − 1/n²" and a sentence ended in letters it never had. A small i, f, n, x, y, z or digit that
+# touches a full glyph of another line from its lower right, hangs at least LETTER_DROP below it (Bohr's i and f:
+# 1.8 and 2.2 points; a small capital stands on the line), and has no glyph of its own size beside it in its own
+# line, is that glyph's subscript, where that glyph ends a symbol of at most three (E, ∆H, mV) and the letter is
+# not printed on another glyph (a figure's scrap).
+LETTER_MARKS = set("fhjklmpstyz")    # SUB maps n, x and i; these stay letters, written n_f, A_y
+# y, z and the digits too (Physics 3, 15 December 2026): a component's A_y, F_z, and the 1 and 2 of vectors A₁
+# and A₂ in a line of their own beside a hat (ɵ) and other scraps, where attach_marks (marks-only lines) does not look
+STRAY_MARKS = set("ifnxyz0123456789")
+HATS = set("ɵˆ^˜¯")                # a unit vector's hat (MTExtra's ɵ) over the next symbol: not a figure's glyph
 
 
 def _symbol_run(line, glyph) -> int:
@@ -909,15 +946,19 @@ def stray_subscripts(lines: list, body: float) -> dict:
         keep = []
         for g in line.glyphs:
             host = None
+            # a neighbour of its own size makes it a word; a hat (ɵ) set over the next symbol does not
             alone = not any(o is not g and (-3 <= g.x0 - o.x1 <= 1.5 or -1.5 <= o.x0 - g.x1 <= 3)
-                            and abs(o.middle - g.middle) <= o.bottom - o.top for o in line.glyphs)
+                            and abs(o.middle - g.middle) <= o.bottom - o.top and abs(o.size - g.size) <= 0.5
+                            for o in line.glyphs)
             # a small letter printed on another glyph is a figure's scrap ("thee" + a graph's n), not a subscript
-            on_glyph = any(q is not g and not q.mark and q.x0 - 0.5 <= g.x0 < q.x1 - 0.5 and q.top < g.bottom
+            on_glyph = any(q is not g and not q.mark and q.text not in HATS and q.x0 - 0.5 <= g.x0 < q.x1 - 0.5
+                           and q.top < g.bottom
                            and g.top < q.bottom for l in lines for q in l.glyphs)
-            if g.text in STRAY_LETTERS and g.size <= SMALL * body + 0.05 and not g.mark and alone and not on_glyph:
+            if g.text in STRAY_MARKS and g.size <= SMALL * body + 0.05 and not g.mark and alone and not on_glyph:
                 host = next((other for other in lines if other is not line and any(
                     not o.mark and o.size > g.size / SMALL - 0.05 and _touches(g, o) and g.middle > o.middle
-                    and g.top > o.top and _symbol_run(other, o) <= 3 for o in other.glyphs)), None)
+                    and g.top > o.top and g.bottom >= o.bottom + LETTER_DROP and _symbol_run(other, o) <= 3
+                    for o in other.glyphs)), None)
             if host is None:
                 keep.append(g)
                 continue
@@ -934,6 +975,105 @@ def stray_subscripts(lines: list, body: float) -> dict:
         if line.changed and line.glyphs:
             line.text = text_of(line.glyphs)
     return absorbed
+
+
+# A component's small letter in its own line (Physics 3, page 17; 15 December 2026): the text layer keeps the x and y of
+# Aₓ and A_y as plain letters a little apart ("A x = A cos θ, A y =A sin θ", "∆v = ∆v x i+∆v y j"), so the writer read a
+# symbol and a word. A run of lower-case letters at most SMALL of the glyph before it, that begins within LETTER_GAP of
+# that glyph, reaches at least LETTER_DROP below its lower edge and starts well under its top, hangs from it as its
+# subscript, where that glyph is a letter or ∆ ending a symbol of at most three (A, ∆v, mV). Unicode has small n, x and
+# i; any other letter is written after "_" (A_y, ∆v_z, v_av), as Bohr's n_f is.
+LETTER_GAP = 2.2         # points: an italic v's subscript can stand 2 points off; a word space is about 2.7
+LETTER_DROP = 1.0        # points: a subscript's lower edge stands this far below its symbol's; small capitals' never do
+
+
+def letter_subscripts(lines: list) -> int:
+    """Each small lowered letter run of a line back as the subscript of the symbol it hangs from; returns how many."""
+    count = 0
+    for line in lines:
+        ordered = sorted(line.glyphs, key=lambda g: g.x0)
+        runs, i = [], 0
+        while i < len(ordered):
+            host = ordered[i - 1] if i else None
+            g = ordered[i]
+            if (host is None or host.mark or g.mark or not (host.text.isalpha() or host.text in "∆Δ")
+                    or not g.text.isascii() or not g.text.islower() or len(g.text) != 1
+                    or g.size > SMALL * host.size + 0.05 or not (-1.5 <= g.x0 - host.x1 <= LETTER_GAP)
+                    or g.bottom < host.bottom + LETTER_DROP or g.top < host.top + 0.25 * (host.bottom - host.top)
+                    or _symbol_run(line, host) > 3):
+                i += 1
+                continue
+            run = [g]
+            while i + len(run) < len(ordered):
+                nxt = ordered[i + len(run)]
+                if (nxt.mark or not nxt.text.isascii() or not nxt.text.islower() or len(nxt.text) != 1
+                        or abs(nxt.size - g.size) > 0.2 or abs(nxt.bottom - g.bottom) > 0.5
+                        or nxt.x0 - run[-1].x1 > LETTER_GAP):
+                    break
+                run.append(nxt)
+            runs.append(run)
+            i += len(run)
+        for run in runs:
+            letters = "".join(g.text for g in run)
+            text = letters.translate(SUB) if all(c in "nxi" for c in letters) and len(letters) == 1 else "_" + letters
+            mark = Glyph(text, run[0].x0, run[-1].x1, min(g.top for g in run), max(g.bottom for g in run), run[0].size,
+                         mark=True, font=run[0].font)
+            line.glyphs = [g for g in line.glyphs if not any(g is r for r in run)] + [mark]
+            line.changed = True
+            count += 1
+    for line in lines:
+        if line.changed and line.glyphs:
+            line.text = text_of(line.glyphs)
+    return count
+
+
+# Underlines that carry meaning (the khakas: Chemistry 7's exercises 7.1 and 7.2 ask for "the underlined elements",
+# Physics 1's significant figures name "the underlined zeroes" and "the underlined digit", and ± is printed as a plus
+# with a rule under it). The text layer has no underline: it is a drawn rule. A rule at most UNDERLINE_WIDE long and
+# UNDERLINE_THICK thick that runs through the lower part of a run of glyphs' boxes (between their baseline and their
+# boxes' lower edge) and that they cover is their underline: each glyph gets a combining low line (P̲, 0̲0̲), an
+# underlined plus is ± and an underlined tilde ≃. A table's rule between rows lies below its row's boxes, and a
+# fraction's bar has its lower half centred just under it: neither is an underline.
+UNDERLINE_THICK = 1.2      # points
+UNDERLINE_WIDE = 80.0      # points: a word or two; a table's or a box's rule is longer
+UNDERLINE_IN = (0.3, 3.0)  # points: how far above the glyphs' lower edge the rule runs
+UNDERLINE_COVER = 0.7      # share of the rule's length the glyphs above it cover
+LOW_LINE = "̲"
+
+
+def underlines(page, lines: list) -> int:
+    """Mark each underlined glyph; returns how many."""
+    count = 0
+    for o in list(getattr(page, "lines", []) or []) + list(getattr(page, "rects", []) or []):
+        x0, x1, top, bottom = float(o["x0"]), float(o["x1"]), float(o["top"]), float(o["bottom"])
+        if bottom - top > UNDERLINE_THICK or not 1.5 <= x1 - x0 <= UNDERLINE_WIDE:
+            continue
+        y = (top + bottom) / 2
+        under = [(g, l) for l in lines for g in l.glyphs if g.text.strip() and not g.mark
+                 and g.x0 >= x0 - 1.5 and g.x1 <= x1 + 1.5 and UNDERLINE_IN[0] <= g.bottom - y <= UNDERLINE_IN[1]]
+        if not under or sum(g.x1 - g.x0 for g, _ in under) < UNDERLINE_COVER * (x1 - x0):
+            continue
+        # a fraction's bar can run through its upper half's descenders (Physics 6's PV/T, √(m/k)): its lower half
+        # stands centred just under it as one run of glyphs, with white on both sides (the next line of running text
+        # has none; a pair of brackets of the next line is no run)
+        near = [g for l in lines for g in l.glyphs if g.text.strip() and not g.mark and -0.5 <= g.top - y <= FRACTION_GAP]
+        below = sorted((g for g in near if x0 - 1.5 <= (g.x0 + g.x1) / 2 <= x1 + 1.5), key=lambda g: g.x0)
+        if below:
+            lo, hi = below[0].x0, max(g.x1 for g in below)
+            alone = not any(g not in below and (lo - 4 <= g.x1 <= lo + 0.5 or hi - 0.5 <= g.x0 <= hi + 4) for g in near)
+            run = all(b.x0 - a.x1 <= 2.5 for a, b in zip(below, below[1:]))
+            if alone and run and abs((lo + hi) / 2 - (x0 + x1) / 2) <= FRACTION_FIT[1]:
+                continue
+        for g, line in under:
+            if LOW_LINE in g.text or g.text in "±≃":
+                continue
+            g.text = {"+": "±", "~": "≃", "∼": "≃"}.get(g.text, g.text + LOW_LINE)
+            line.changed = True
+            count += 1
+    for line in lines:
+        if line.changed and line.glyphs:
+            line.text = text_of(line.glyphs)
+    return count
 
 
 def attach_marks(lines: list, body: float) -> dict:
@@ -1714,6 +1854,10 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     absorbed = attach_marks(lines, body)
     strays = stray_subscripts(lines, body)
     absorbed.update(strays)
+    letter_subscripts(lines)
+    underlined = underlines(page, lines)
+    if underlined:
+        notes.append(f"{underlined} underlined glyphs kept (a line under each, P̲; an underlined plus read as ±)")
     capitals = join_capitals(lines)
     absorbed.update(capitals)
     if capitals:
@@ -1725,7 +1869,8 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     if marked:
         notes.append(f"{marked} lines got back their subscripts or superscripts ({len(absorbed)} marks-only lines absorbed)")
     if signs:
-        notes.append(f"{signs} glyphs a font hid read as their own signs (Symbol m → µ, q → θ, D → Δ; private-use letters)")
+        notes.append(f"{signs} glyphs a font hid read as their own signs (Symbol m → µ, q → θ, D → Δ; private-use "
+                     "letters; a bullet font's l → ●)")
     if numbered:
         notes.append(f"{numbered} numbered glyphs of a font with no text map read in the standard Macintosh order")
     arrows = drawn_arrows(page, lines)
