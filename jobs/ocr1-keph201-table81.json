@@ -1,0 +1,15 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "ocr1-keph201-table81",
+ "section": "understand",
+ "source": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-inputs/chapters/ncert-class11-physics-ch8-mechanical-properties-of-solids.pdf",
+ "pages": "4",
+ "course": "title=8. Mechanical Properties of Solids;subject=Physics;learners=Class 11 students (NEET / JEE);exam=NEET / JEE;language=Hinglish",
+ "maker": "codex",
+ "reviewer": "codex",
+ "reviewer_model": "same",
+ "max_inr": 5,
+ "workers": 1,
+ "max_rounds": 1,
+ "note": "VM OCR proof (Navin, 15 December 2026, on a card: 'VM par OCR saabit karo'). One page, page 4 of NCERT class 11 Physics chapter 8, whose Table 8.1 (Young's moduli and yield strengths) is printed as a picture. BIE's page reader on this machine, with the tesseract the runner unpacked (result 'ocr'), must add the table's rows (block ids 9001 on; 'Aluminium | 2710 | 70 | 110 | 95' ...) to the page's native text; the published records/understand--page-004.json holds them in inputs.user. Codex maker + Codex checker on the ChatGPT plan (reviewer_model same), Rs 0; the cap Rs 5 is on paid routes, of which there are none. Locally the same run with the fake brain put rows b9001-b9015 into the record."
+}
