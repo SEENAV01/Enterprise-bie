@@ -744,6 +744,57 @@ class WordsInPictures(unittest.TestCase):
                          self.fake([("Glomerulus", 130, 172), ("JN", 300, 230), ("la!)", 200, 200), ("105", 140, 250)]))
         self.assertEqual(sorted(p.text for p in read.pieces if p.kind == "label"), ["105", "Glomerulus"])
 
+    TABLE = [(120, 652, 9, "Table 8.1 Moduli of some materials")] + [(60, 400 - 13 * n, 10, line) for n, line in enumerate(
+        ["From the data given in Table 8.1, metals have", "large moduli and need a large force to stretch"])]
+
+    @staticmethod
+    def voting(reads):
+        """An OCR that reads differently at each resolution ({dpi or None: [(text, confidence, x0, top[, x1])]}), as tesseract
+        does, and says it votes."""
+        def ocr(page, box, dpi=None):
+            return [(w[0], w[1], w[2], w[3], w[4] if len(w) > 4 else w[2] + 6 * len(w[0]), w[3] + 10) for w in reads[dpi]]
+        ocr.votes = True
+        return ocr
+
+    def rows(self, reads):
+        read = self.page(self.TABLE, self.voting(reads))
+        return [p.text for p in read.pieces if p.kind == "table"], read.notes
+
+    def test_a_tables_small_digits_are_taken_where_two_more_reads_agree(self):
+        # Physics 8's Table 8.1 on the VM (15 December 2026): Bone's Young's modulus 9.4 read as "9A" at 200 dpi
+        first = [("Bone*", 95.0, 130, 170), ("1900", 96.0, 260, 170), ("9A", 76.0, 360, 170)]
+        again = [("Bone*", 96.0, 130, 170), ("1900", 96.0, 260, 170), ("9.4", 91.0, 360, 170)]
+        rows, notes = self.rows({None: first, 300: again, 400: again})
+        self.assertEqual(rows, ["Bone* | 1900 | 9.4"])
+        self.assertTrue(any("'9A' → '9.4'" in note for note in notes))
+
+    def test_the_vote_needs_both_reads_and_their_surer_word(self):
+        first = [("Bone*", 95.0, 130, 170), ("1900", 96.0, 260, 170), ("9A", 76.0, 360, 170)]
+        one = [("Bone*", 96.0, 130, 170), ("1900", 96.0, 260, 170), ("9.4", 91.0, 360, 170)]
+        other = [("Bone*", 96.0, 130, 170), ("1900", 96.0, 260, 170), ("9.1", 90.0, 360, 170)]
+        unsure = [("Bone*", 96.0, 130, 170), ("1900", 96.0, 260, 170), ("9.4", 70.0, 360, 170)]
+        self.assertEqual(self.rows({None: first, 300: one, 400: other})[0], ["Bone* | 1900 | 9A"])
+        self.assertEqual(self.rows({None: first, 300: one, 400: unsure})[0], ["Bone* | 1900 | 9A"])
+
+    def test_the_vote_drops_no_sign_and_unmakes_no_formula(self):
+        # Chemistry 5's Table 5.2: SiH4's +34 (the other reads said "34"); Chemistry 6's Ksp table: MnS ("Mns")
+        first = [("SiH4(g)", 92.0, 130, 170), ("+34", 70.0, 260, 170), ("MnS", 71.0, 130, 190), ("2.5", 95.0, 260, 190)]
+        again = [("SiH4(g)", 92.0, 130, 170), ("34", 95.0, 260, 170), ("Mns", 84.0, 130, 190), ("2.5", 95.0, 260, 190)]
+        self.assertEqual(self.rows({None: first, 300: again, 400: again})[0], ["SiH4(g) | +34", "MnS | 2.5"])
+
+    def test_two_pieces_of_one_word_are_not_both_given_it(self):
+        # Chemistry 1's balance: "Rid" and "ider" at 200 dpi, "Rider" at 300 and 400
+        first = [("Rid", 80.0, 130, 170), ("ider", 80.0, 149, 170), ("Pan", 95.0, 260, 170)]
+        again = [("Rider", 96.0, 130, 170, 173), ("Pan", 95.0, 260, 170)]
+        self.assertEqual(self.rows({None: first, 300: again, 400: again})[0], ["Rid ider | Pan"])
+
+    def test_a_word_the_vote_would_empty_or_mark_stays(self):
+        self.assertFalse(reading._fair_vote("8904|8910", "|"))       # the log table's numbers lost
+        self.assertFalse(reading._fair_vote("BO", "B~"))             # a mark no table prints
+        self.assertTrue(reading._fair_vote("-601,70", "-601.70"))
+        self.assertTrue(reading._fair_vote("107", "10-7"))          # Ksp: the small minus OCR missed
+        self.assertTrue(reading._fair_vote("AS", "As") and reading._fair_vote("Agcl", "AgCl"))
+
     def test_a_power_ocr_could_not_read_is_marked_not_guessed(self):
         text = [(120, 652, 9, "Table 9.1 Densities of some common fluids")] + [(60, 400 - 13 * n, 10, line) for n, line in
                                                                                  enumerate(["Densities of some fluids at STP are", "shown in Table 9.1 below the text."])]

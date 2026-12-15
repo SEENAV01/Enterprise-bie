@@ -1148,11 +1148,22 @@ PICTURE_BLOCK = 9000        # block numbers from here on name words read from a 
 TABLE_CAPTION = re.compile(r"(?i)^table\s+[0-9]")
 UNREAD_POWER = re.compile(r"([x×]\s*10)[°º*”\"’']")   # "1.03 x 10°": OCR took the small 3 for a degree sign
 TABLE_CAPTION_GAP = 40.0    # points between a table's caption and the picture under it
+# A table's small digits (15 December 2026, the VM's OCR proof): read at one resolution, OCR slips on a table's figures
+# ("9A" for Bone's 9.4 in Physics 8's Table 8.1, "-601,70" for -601.70, "107" for 10⁻⁷ in Chemistry 6's Ksp table), and
+# each resolution slips on different words. A table picture is read twice more, and a word is changed only where both
+# other reads see one word in the same place, agree on it and are surer of it; never a sign dropped, a word's letters
+# and digits lost, a stray mark brought in, or a formula unmade ("MnS" stays). On the 94 files: 35 words changed, each
+# checked against the page image: 32 right, 3 neither better nor worse, 0 wrong.
+OCR_VOTE_DPI = (300, 400)
+VOTE_MARKS = set(".,;:()[]{}+-−–×*/'’\"”°%^|=<>")
+SIGNS = "+-−–"
+OCR_FORMULA = re.compile(r"^((?:[A-Z][a-z]?[0-9]*)+)(\([a-z]{1,3}\))?[.,;:)]?$")
 
 
 def ocr_reader():
-    """A function (page, box) -> [(text, confidence %, x0, top, x1, bottom)] that reads the box of the page by OCR, or
-    None where tesseract is not installed (``BIE_TESSERACT`` names another binary)."""
+    """A function (page, box, dpi=OCR_DPI) -> [(text, confidence %, x0, top, x1, bottom)] that reads the box of the page
+    by OCR, or None where tesseract is not installed (``BIE_TESSERACT`` names another binary). It says ``votes``: a
+    table picture is read at ``OCR_VOTE_DPI`` too (``vote_words``)."""
     found = os.environ.get("BIE_TESSERACT") or shutil.which("tesseract")
     if not found:
         return None
@@ -1162,15 +1173,63 @@ def ocr_reader():
     with open(path, "rb") as binary:
         runner = OCRRunner(executable=path, executable_sha256=hashlib.sha256(binary.read()).hexdigest())
 
-    def words(page, box):
-        image = page.crop(box).to_image(resolution=OCR_DPI).original.convert("L")
+    def words(page, box, dpi=None):
+        image = page.crop(box).to_image(resolution=dpi or OCR_DPI).original.convert("L")
         png = io.BytesIO()
         image.save(png, format="PNG")
         read, _ = runner.run(png.getvalue())
         scale = image.width / (box[2] - box[0])
         return [(w["text"], w["confidence_ppm"] / 10000, box[0] + w["box"][0] / scale, box[1] + w["box"][1] / scale,
                  box[0] + w["box"][2] / scale, box[1] + w["box"][3] / scale) for w in read]
+    words.votes = True
     return words
+
+
+def _middle_in(word, other) -> bool:
+    x, y = (word[2] + word[4]) / 2, (word[3] + word[5]) / 2
+    return other[2] <= x <= other[4] and other[3] <= y <= other[5]
+
+
+def _formula(text: str) -> bool:
+    """A chemical formula of the periodic table's symbols ("MnS", "AgCl", "PCl5(s)")."""
+    m = OCR_FORMULA.match(text)
+    return bool(m) and all(s in ELEMENTS for s in re.findall(r"[A-Z][a-z]?", m.group(1)))
+
+
+def _fair_vote(base: str, voted: str) -> bool:
+    """Whether another read's word may stand for OCR's first: no sign dropped or added, no letter or digit lost beyond
+    one, no mark brought in that a page's table does not print, no formula made into a non-formula."""
+    if (base[:1] in SIGNS) != (voted[:1] in SIGNS):
+        return False
+    if sum(c.isalnum() for c in voted) < sum(c.isalnum() for c in base) - 1:
+        return False
+    if any(not c.isalnum() and c not in VOTE_MARKS and not c.isspace() for c in voted):
+        return False
+    return not (_formula(base) and not _formula(voted))
+
+
+def vote_words(base: list, others: list) -> tuple:
+    """(words, changed): ``base``'s OCR words, each replaced by the other reads' word where both see exactly one word in
+    its place (each middle inside the other's box, and no other base word's middle inside it), agree on it, are surer of it
+    than the first read and the change is fair (``_fair_vote``); changed lists (first, voted)."""
+    claims = {}
+    for i, w in enumerate(base):
+        for k, read in enumerate(others):
+            for j, o in enumerate(read):
+                if _middle_in(w, o):     # a wider word that covers two of the first read's words is neither's
+                    claims.setdefault((k, j), []).append(i)
+    out, changed = [], []
+    for i, w in enumerate(base):
+        picks = []
+        for k, read in enumerate(others):
+            here = [j for j, o in enumerate(read) if _middle_in(o, w) and _middle_in(w, o)]
+            picks.append(read[here[0]] if len(here) == 1 and claims.get((k, here[0])) == [i] else None)
+        if (len(picks) >= 2 and all(picks) and len({p[0] for p in picks}) == 1 and picks[0][0] != w[0]
+                and min(p[1] for p in picks) > w[1] and _fair_vote(w[0], picks[0][0])):
+            changed.append((w[0], picks[0][0]))
+            w = (picks[0][0],) + tuple(w[1:])
+        out.append(w)
+    return out, changed
 
 
 def _picture_lines(words) -> list:
@@ -1210,9 +1269,10 @@ def picture_rows(words) -> list:
     return rows
 
 
-def picture_words(page, lines, regions, ocr) -> list:
+def picture_words(page, lines, regions, ocr, changed=None) -> list:
     """[(kind, text, box in points, caption line id or None)]: the words of the page's figure regions that the text
-    layer does not have, as table rows under a "Table" caption, else as the figure's words."""
+    layer does not have, as table rows under a "Table" caption, else as the figure's words. A table's words are put to
+    the vote of two more reads where the reader ``votes`` (``vote_words``); ``changed`` collects what the vote changed."""
     glyphs = [(g.x0 - OCR_COVERED, g.top - OCR_COVERED, g.x1 + OCR_COVERED, g.bottom + OCR_COVERED)
               for l in lines for g in l.glyphs]
     out = []
@@ -1229,6 +1289,15 @@ def picture_words(page, lines, regions, ocr) -> list:
             continue
         caption = next((l for l in lines if TABLE_CAPTION.match(l.text) and box[1] - TABLE_CAPTION_GAP <= l.bottom <= box[1] + 2 * FIGURE_PAD
                         and l.x0 < box[2] and l.x1 > box[0]), None)
+        if caption is not None and getattr(ocr, "votes", False):
+            try:                         # the other reads keep every word: a word OCR is less sure of still votes
+                others = [ocr(page, box, dpi=dpi) for dpi in OCR_VOTE_DPI]
+            except Exception:
+                others = []
+            if others:
+                new, moved = vote_words(new, others)
+                if changed is not None:
+                    changed.extend(moved)
         if caption is not None:
             for text, line in picture_rows(new):
                 out.append(("table", text, _union([w[2:6] for w in line]), caption.id))
@@ -1686,7 +1755,8 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
                 absorbed[nxt.id] = heading.id
     if ocr is not None and regions:      # words printed as pictures: a table's rows under its caption, else figure words
         # the scraps of sideways text still cover their place: OCR must not read them again as a picture's words
-        found = picture_words(page, [l for l in lines if l.id not in running] + scraps, regions, ocr)
+        voted = []
+        found = picture_words(page, [l for l in lines if l.id not in running] + scraps, regions, ocr, changed=voted)
         after = {}                       # a caption's id: the last piece put under it
         for k, (kind, text, box, caption) in enumerate(found):
             piece = Piece(f"p{number:04d}-b{PICTURE_BLOCK + k + 1:04d}", text, norm(box), kind)
@@ -1699,6 +1769,9 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             rows = sum(1 for kind, *_ in found if kind == "table")
             notes.append(f"{len(found)} lines of words printed as pictures read by OCR ({rows} table rows, "
                          f"{len(found) - rows} figure lines): check them against the page image")
+        if voted:
+            notes.append(f"{len(voted)} table words taken from two more OCR reads that agreed: "
+                         + ", ".join(f"{a!r} → {b!r}" for a, b in voted[:6]) + (" …" if len(voted) > 6 else ""))
     if sideway:
         for k, (text, box, kind, _) in enumerate(sideway):
             merged.append(Piece(f"p{number:04d}-b{SIDEWAYS_BLOCK + k + 1:04d}", text, norm(box), kind))
