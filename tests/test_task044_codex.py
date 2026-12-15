@@ -403,6 +403,17 @@ class VmJobs(FakeCodex):
         self.assertEqual((result["status"], result["results"]), ("ok", "blindtest-results:runs/vm-t044-local-brain-understand"))
         summary = json.loads(show("blindtest-results:runs/vm-t044-local-brain-understand/SUMMARY.json"))
         self.assertEqual(summary["models"]["codex"], "gpt-6.1-sol")
+        self.assertEqual(result["ganit"], {"ready": False})             # off the VM nothing is downloaded
+
+    def test_the_math_readers_checked_files_are_named_for_the_job(self):
+        from bie.brain import ganit
+        env = {}
+        with mock.patch.object(ganit, "fetch", return_value=Path("/var/lib/bie/ganit")) as fetch:
+            self.assertEqual(codex_vm.ganit_files(env, True), {"ready": True})
+        self.assertEqual(env["BIE_GANIT_MODELS"], "/var/lib/bie/ganit")
+        self.assertTrue(fetch.call_args.kwargs["download"])
+        with mock.patch.object(ganit, "fetch", side_effect=OSError("no network")):
+            self.assertFalse(codex_vm.ganit_files({}, True)["ready"])
 
     def test_a_refused_job_is_reported_not_run(self):
         rep = mock.Mock()

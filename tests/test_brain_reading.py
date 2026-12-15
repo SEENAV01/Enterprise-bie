@@ -878,3 +878,59 @@ class Sideways(unittest.TestCase):
     def test_a_page_with_no_sideways_text_is_as_before(self):
         page = blocks_of(make_pdf([{"text": [(72, 700 - 14 * k, 10, t) for k, t in enumerate(PARAGRAPH)]}]))[0]
         self.assertFalse(any("sideways" in n for n in page.reading))
+
+
+class DrawnEquations(unittest.TestCase):
+    """Equations a book draws instead of setting in text (Navin, 15 December 2026, on a card: "Math reader banao"):
+    Chemistry 2's (2.7)-(2.9) and Chemistry 6's (6.39)-(6.40) have only their numbers in the text layer. A fake math
+    reader stands in for the model here, so the tests do not depend on the machine."""
+
+    TEXT = [(60, 700, 10.5, "the kinetic energy of the electron is given by"), (60, 686, 10.5, "the equation 2.7 below."),
+            (300, 664, 10.5, "(2.7)"), (60, 640, 10.5, "where m is the mass of the electron and v")]
+    DRAWN = [(80, 660, 140, 672), (150, 658, 230, 674)]      # the equation's strokes beside its number
+
+    @staticmethod
+    def reader(*answers, available=True):
+        class Fake:
+            def __init__(self):
+                self.available, self.calls = available, 0
+
+            def __call__(self, image):
+                self.calls += 1
+                return answers[min(self.calls - 1, len(answers) - 1)]
+        return Fake()
+
+    def read(self, math, curves=None):
+        import io as _io
+        import pdfplumber
+        pdf = make_pdf([{"text": self.TEXT, "curves": self.DRAWN if curves is None else curves}])
+        with pdfplumber.open(_io.BytesIO(pdf)) as opened:
+            page = opened.pages[0]
+            blocks = [(l.id, l.text) for l in reading.page_lines(page, 1)]
+            return reading.read_page(page, 1, blocks, math=math)
+
+    def test_an_equation_drawn_beside_its_number_stands_before_it(self):
+        read = self.read(self.reader(r"h\nu=h\nu_{0}+\frac{1}{2}m_{\mathrm{e}}v^{2}"))
+        texts = [p.text for p in read.pieces]
+        self.assertIn("hν = hν₀ + ½mₑv² (2.7)", texts)
+        self.assertTrue(any("mathematics reader" in note for note in read.notes))
+
+    def test_two_sizes_must_agree_or_the_page_says_it_could_not_read(self):
+        read = self.read(self.reader("E=mc^{2}", "E=nc^{3}", "F=ma", "x=1", "y=2"))
+        self.assertIn("(2.7)", [p.text for p in read.pieces])
+        self.assertTrue(any("could not read" in note and "(2.7)" in note for note in read.notes))
+
+    def test_no_drawing_no_reader_or_a_known_slip_leaves_the_page_as_it_was(self):
+        for read in (self.read(self.reader("E=mc^{2}"), curves=[]),                   # white space beside the number
+                     self.read(self.reader("E=mc^{2}", available=False)),            # the model is not on the machine
+                     self.read(self.reader(r"\nu=1O9,677"))):                         # letters inside a number
+            self.assertIn("(2.7)", [p.text for p in read.pieces])
+            self.assertFalse(any(p.text.startswith(("E =", "ν =")) for p in read.pieces))
+
+    def test_latex_is_written_as_the_reader_writes_equations(self):
+        from bie.brain.ganit import readable
+        self.assertEqual(readable(r"\bar{\nu}=109,677\left(\frac{1}{2^{2}}-\frac{1}{n^{2}}\right)\mathrm{cm}^{-1}"),
+                         "ν = 109,677(1/2²-1/n²)cm⁻¹")
+        self.assertEqual(readable(r"v=\sqrt{2gh}"), "v = √(2gh)")
+        self.assertEqual(readable(r"\Delta G=\Delta H-T\Delta S"), "∆G = ∆H-T∆S")
+        self.assertEqual(readable(r"K_{c}=\frac{[\mathrm{C}]^{c}}{[\mathrm{A}]^{a}}"), "K_c = ([C]^c)/([A]ᵃ)")

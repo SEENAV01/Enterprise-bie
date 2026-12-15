@@ -6057,6 +6057,33 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026: equations drawn instead of written, found and read (PR `books-ganit`)
+
+- **Navin's card:** "Math reader banao" (a model's files on the VM once, ₹0).
+- **Taught:** some books draw an equation instead of setting it in text: the text layer holds its number and nothing
+  beside it ("is given by the equation 2.7. (2.7) where m is the mass"), so the reader, the writer's book text and
+  every code check missed it silently; tesseract, which reads words, read hν = hν₀ + ½mₑv² as "hv = hy, + 1 mv?".
+- **Changed:**
+  - `bie/brain/ganit.py`: BIE's mathematics reader, pix2tex (LaTeX-OCR, MIT) in its ONNX export (RapidLaTeXOCR, MIT)
+    on onnxruntime (MIT, already in the studio set), run by BIE's own code (the export's package needs Python below
+    3.13 and fetches unchecked); the four files from fixed addresses, each checked against its sha256; greedy
+    decoding, so a picture always reads the same; `readable` writes the LaTeX as the reader writes equations
+    (½, ₀, ², √(), ν, ∆, ⦵, (a)/(b)).
+  - `bie/brain/reading.py` `drawn_equations`: an equation number standing between gaps in its line, with no text to
+    its left in its column but ink there, has its drawing cut to the band of ink rows around the number (the text
+    layer's glyphs whited out, the watermark dropped), read at five sizes, and a reading taken only when two sizes
+    agree and it carries no known slip (letters inside a number, LaTeX words left over, a fraction over itself); it
+    stands before its number in that line. A drawing no two sizes agree on is named in the page's notes, to be read
+    on the page image. The reader never downloads; the VM runner fetches the files once (`ganit_files`, result
+    "ganit").
+- **Measured (Chemistry and Physics, 33 files, OCR off):** 32 equations drawn without text found, none of which BIE's
+  reading had before (Chemistry 2's 2.7-2.23, Chemistry 5's 5.24, Chemistry 6's 6.25 and 6.39, Physics 2-11 …);
+  6 read, each checked against the page image: 5 right (Einstein's hν = hν₀ + ½ m_cv² with the e read as c, Balmer's
+  ν = 109,677(1/2²−1/n²) cm⁻¹, ∆ᵣG⦵ = ∆ᵣH⦵ − T∆ᵣS⦵ = −RT ln K, η = (F/A)/(v/l) = (Fl)/(vA), (∆l)/l = α₁∆T) and 1 wrong
+  ("dt/dt = r" for dl/dt = τ, now refused as a fraction over itself); the other 26 named in their pages' notes. Math
+  time 142 s over the 33 files. Honest limit: the model is small; most drawn equations still need the page image,
+  which the page brain reads. Tests: the reader's suite 61 → 65 (with a fake reader), the runner's 27 → 28.
+
 ## 15 December 2026: Bohr's nᵢ and n_f, and the letters a subscript lost (PR `books-bohr-subscripts`)
 
 - **Taught (the "not yet" of `books-notation`):** Chemistry 2's page 20 read Bohr's sum as "1/n² − 1/n²": the small i
