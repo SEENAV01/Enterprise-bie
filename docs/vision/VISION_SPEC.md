@@ -285,6 +285,30 @@ kare … padhana kaise hai, LLM model nahi, mera BIE ke through yeh output LLM d
 - **Choosing the model:** decided by a blind test on one real chapter, judged by Navin as a teacher.
 - **Today:** no live model is connected yet. Every thinking stage still runs on placeholder logic, so connecting a real model is the first job.
 
+### The destination: BIE becomes its own model (Navin, 15 December 2026)
+
+In his words: "khud ka model train krke bie ko ek din aisa hi model banna hai jo book lega aur yeh sab cheejen dega
+aur kyu ki system mein hi embeded hai to live tutoring bhi krega" ("haan likh do").
+
+- **What it means.** One day BIE is a model of its own (or a family of models): a book goes in, the whole course comes
+  out (understanding, script, film form, game form, notes, tests), and the same model teaches live inside the app,
+  because it made the course and knows it.
+- **Why it is possible.** BIE's outputs are forms in code (the film form, the game form, JSON), not pixels: a model has
+  to learn to write those forms, and BIE's code renders them. Every run already leaves the training data: book page →
+  understanding → script → scene plan → film form → game form, with code's checks and Navin's verdicts on each.
+- **The path, step by step.**
+  1. Now: BIE is code, rules and the strongest models (Claude, Codex, Gemini through the gateway); it makes many
+     courses and keeps each run's input, output, checks and verdict.
+  2. Then: small tasks with thousands of checked examples move to BIE's own small models (tagging lines, choosing a
+     scene's way of showing, answering doubts): cheaper, faster, its own.
+  3. Then: more tasks move; the large models stay for what is new or hard and for checking.
+  4. The destination: the BIE model, book → course, and the same model as the live tutor in the app.
+- **When.** Training starts when each subject has a few books passed, so that there is data; the first trial is
+  small (one task, one small open model, measured against the passed outputs). GPU spending is Navin's decision. This
+  is training on BIE's own verified data, never on a single PDF (see "Governed learning" below).
+- **Now, at no cost.** Every run keeps its input, output, checks and verdict in one clean format (a data bank), so
+  that the data is ready when training starts.
+
 ## Reuse and continuous improvement
 
 BIE should get faster, cheaper and better with every book it processes, by reusing proven work instead of

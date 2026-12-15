@@ -45,6 +45,47 @@ it can be 3d (but rendering mein time na lage) ya phir bahut hi behatar dhang se
   fact it forgets to mark is caught today only by that review. Later, with the script writer: "why not" contrasts for
   the likely wrong answers ("wheat is a cool-season crop"), written into the script itself, measured for length.
 
+## Navin, 15 December 2026 (16:15) · The long road: BIE's own model, the embedded doubt-tutor, and leads to check
+
+**BIE's own model** (his direction; `docs/vision/VISION_SPEC.md`, "The destination"): one day BIE is a model that
+takes a book and gives the whole course, and teaches live because it is embedded in the system. Order: make many
+courses with the present system and keep a data bank of every run (input, output, checks, verdict) → small tasks to
+BIE's own small models where thousands of checked examples exist → more tasks → the BIE model. Training waits for
+data (a few books passed per subject); GPU spending is his decision.
+
+**The embedded doubt-tutor** (13:22, his idea: a learner stops the film, the game or the notes and asks; the answer
+comes on its own screen): tied to the chapter, never a side chatbot. A question first meets a bank of answers BIE
+wrote, checked and voiced while building the course (₹0 a question); what the bank lacks goes to a small model with
+that moment's packet (the line, the concept, the book's words, the known wrong ideas), never the video's frames; the
+answer replays that scene slowly with the thing marked (the scene is code); the tutor asks "what did you try?" before
+a hint, gives hints in steps without the answer, then a new question of the same kind; a mastery number per concept
+(Bayesian knowledge tracing, a few lines of code) chooses what to revise; new questions join the bank for the next
+build. Built with the app, after the course line (script, film, game, notes) is whole.
+
+**Leads from Navin's daily AI digest (Meta AI, 11–15 December), by where they would help.** Leads, not facts: two
+were checked on the web (GPT-6.3 Astra; the 19-university trial of instructor-designed AI, arXiv 2611.19099); the rest
+are checked before use.
+- Teaching (courses, now): metacognitive prompt before a hint; worked examples broken into steps; transfer and
+  rephrased questions in tests, not repeats (a learner may know an answer only in one wording); a syllabus-grounded
+  tutor kept out-of-syllabus ideas from 38 % to 7 % (BIE's bound-to-the-book checks); engagement, not the model, is
+  the bottleneck (Khanmigo: a third of practice days), which the games answer; personalised explanation did no
+  better than a generic one.
+- Cost and speed of making (factory): a cheap model drafts and a strong one corrects only where needed (BIE's maker
+  and checker, with a cheaper maker); effort chosen per task; learning from failures alone (BIE's seekh loop).
+- Self-improving BIE: agents that run research on their own still pass only a few per cent of long tasks
+  (Mini-Frontier-Lab 3.4 %, SpecBench 8.7 %): keep code's checks and his verdicts; judge a change by learners'
+  unassisted results once the app has learners.
+- Pictures for subject worlds: an open image model that keeps a character the same across up to ten reference
+  pictures and makes transparent cut-outs (Qwen-Image-2.1; its commercial licence to be checked) for the story worlds
+  of physics, history and economics; AI video (Kling) stays out by his rule.
+- Languages: transcription in 93 languages with word timestamps (Gemini Transcribe 1) for timing screen words to
+  voice in the six languages; a compact Indian-knowledge model (IKS-Instruct).
+- Models and machines: open models with few active parameters (Qwen4-35B-A3B, Apache 2.0; DeepSeek-V4.1-Flash, MIT)
+  for BIE's own GPU in production, through the model gateway after a blind test; portable skills and AGENTS.md, which
+  BIE already uses, keep BIE's knowledge movable between Claude and Codex.
+- The app's security (later): labs are moving to post-quantum cryptography by mid-2027; the app uses current
+  libraries.
+
 ## Navin, 15 December 2026 (10:45) · Speed later, without a mismatch in quality (his direction)
 
 Asked how consistency, level, quality and BIE's own learning hold when speed comes from many plans, VMs and GPUs, he
