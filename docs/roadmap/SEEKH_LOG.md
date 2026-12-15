@@ -6057,6 +6057,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026: a grid of figures printed without rules (PR `books-river-tables`)
+
+- **Taught:** a table printed without rules was cut only at its rows' widest gaps, so one cell held several columns'
+  numbers: Chemistry 5's Table 5.3(a) of bond enthalpies read "435.8 414 389 464 569 293 | 318 339 431 368 297 | H".
+- **Changed (`bie/brain/reading.py`):** `river_cells`: in a block of at least three consecutive unruled table rows,
+  the columns are the white bands (at least 3.5 points) that every row shares; a row's glyphs go to their column, an
+  empty column stays an empty cell. Only where it gives more columns than the rows' own parts, and only for a grid of
+  figures (cells of at most 12 characters, at least 70 % of them numbers or a dash).
+- **Measured (94 files, OCR off, against the reader before):** a first version without the last rule changed 369
+  blocks and cut index pages, contents pages and matching lists into empty cells (wrong); with it, 12 blocks changed,
+  all Table 5.3(a)'s rows, each number now in its element's column ("| 347 | 293 | 351 | … | C"), and no page lost or
+  gained a letter. Not yet: the logarithm tables at the end of Chemistry 6 keep their merged cells. Tests: the
+  reader's suite 68 → 71.
+
 ## 15 December 2026: a word the printer cut at a line's end (PR `books-printers-cuts`)
 
 - **Taught:** ruled tables read whole words to cells since 11 December, but a word the printer cut across a cell's
