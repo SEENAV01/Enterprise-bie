@@ -23,6 +23,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div class="words"><span id="tsub"></span></div>
 <button class="start" id="start" hidden>&#9654; Film chalaiye</button>
 </div>
+<script>/*__MARKS__*/</script>
 <script>
 'use strict';
 // The whole view tells this page each shot, line, event and its state; this page tells the close view to follow, puts
@@ -40,7 +41,7 @@ window.addEventListener('message', ev => {
   if (ev.source !== W.contentWindow) return;
   const off = performance.now() - (m.now || performance.now());      // the whole view's clock in this page's clock
   if (m.bie === 'shot') send(C, {bie: 'shot', shot: m.shot, k: m.k, via: m.via});
-  else if (m.bie === 'line') { send(C, {bie: 'line', shot: m.shot, k: m.k}); sub.textContent = m.sub || ''; }
+  else if (m.bie === 'line') { send(C, {bie: 'line', shot: m.shot, k: m.k}); if (window.BIEMarks) BIEMarks.fill(sub, m.sub || ''); else sub.textContent = m.sub || ''; }
   else if (m.bie === 'event') { const e = Object.assign({}, m.e); e.t = (e.t || 0) + off; if (e.at != null) e.at += off; events.push(e); }
   else if (m.bie === 'state') { state = m.state || state; audit = m.audit || audit; }
 });

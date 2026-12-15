@@ -49,11 +49,14 @@ section.q h2{font-size:clamp(1.5rem,4.4vw,2.2rem);margin:6px 0 6px}.hook{font-st
 <body>
 <div class="top"><div class="brand"><b>BIE</b><small>THE LIVING BOOK</small></div><a href="#map">Chapter map</a></div>
 <div class="wrap"><div class="hero"><h1 id="title"></h1><p id="big"></p></div><div class="map" id="map"></div><div id="book"></div></div>
+<script>/*__MARKS__*/</script>
 <script>
+// a symbol's small letters (A_y, v_av, x^2) shown small below or above the line (bie/brain/studio_marks.js)
+const MK=window.BIEMarks||{fill:(e,s)=>{e.textContent=s==null?'':s;return e;},raw:e=>e.textContent};
 const B=/*__BOOK__*/null;const NS='http://www.w3.org/2000/svg';
 document.documentElement.style.setProperty('--tint',B.tint||'#3f7d4e');
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-document.title='BIE · '+(B.chapter||'Living Book');document.getElementById('title').textContent=B.chapter||'';document.getElementById('big').textContent=B.big||'';
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)MK.fill(e,x);return e;}
+document.title='BIE · '+(B.chapter||'Living Book');MK.fill(document.getElementById('title'),B.chapter||'');MK.fill(document.getElementById('big'),B.big||'');
 const map=document.getElementById('map'),book=document.getElementById('book');
 function photo(f){const box=el('div','fig');const ph=el('div','ph');const im=el('img');im.alt='';im.loading='lazy';im.src=f.img;ph.appendChild(im);
   const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','ov');svg.setAttribute('viewBox','0 0 100 56.25');svg.setAttribute('preserveAspectRatio','none');ph.appendChild(svg);

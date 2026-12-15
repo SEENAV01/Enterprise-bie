@@ -161,5 +161,6 @@ def player_data(sections: list, *, plan: dict, tint: str) -> dict:
 
 
 def html(data: dict, template: str) -> str:
+    from .studio_marks import with_marks
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return template.replace("/*__BOOK__*/null", blob, 1)
+    return with_marks(template).replace("/*__BOOK__*/null", blob, 1)
