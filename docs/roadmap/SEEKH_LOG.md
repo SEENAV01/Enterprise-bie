@@ -6057,6 +6057,36 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026: the small letters drawn small on screen (PR `books-subscript-screen`)
+
+**What the books taught.** PR `books-marks` gave the reader 1,046 more subscripts, but Unicode has no small y, z, f,
+m or g, so the reader writes them after "_" (A_y, v_av, Bohr's n_f, Chemistry 6's ∆_f H). Every player showed the mark
+as it is ("A_y" on the learner's screen), and the voice refused such a line (its unsaid check stops on "_").
+
+**What changed in BIE.**
+- `bie/brain/studio_marks.js` (new): the rule in one script: a symbol of at most three letters or digits (with its own
+  ², ¹: v²_f, 2p¹_y), a ∆ or a closing bracket, then "_" or "^", then a braced group or a word of at most four letters
+  or three digits. HTML gets `<sub>`/`<sup>`; SVG text gets `<tspan>`s that move the baseline (and bring it back);
+  `watch()` mends every text node a page writes as HTML strings (the khel game), never attributes, scripts or fields.
+- Every player carries it through a `/*__MARKS__*/` slot filled by its maker: the film (`studio_player.html`: the
+  line under the film, the key, the shot title, labels and their short names, figure titles, tables, bubbles, sketch
+  words, molecule and tag names; the board compares what it was given, not what it shows), the upright film page,
+  the Living Book, the stage game and the khel game. A page made without the script shows text as before.
+- `bie/brain/studio_marks.py` (new): the same rule in Python; `said()` gives the voice "A y", "x squared",
+  "10 की पावर माइनस 3"; `studio_voice.spoken` uses it, so such a line is sayable.
+- Stays as written: runs of underscores (blanks), words joined by "_" (file_name, cause_effect, max_val_x), a mixed
+  word (H_2O is never half-drawn), a web address, and any line with a backtick (code).
+
+**Measured.** On the 302 lines of the 94 files (1,408 pages) that hold "_" or "^": every book mark drawn (y 162, f 119,
+z 91, m 12, sys 5, vap 3 …); left as written only a web address and "(^)"; the Python and the script give the same
+pieces for all 302. Lines without a mark: unchanged (`fill` is `textContent` for them). ₹0, no AI. Tests: 11 new
+(`tests/test_studio_marks.py`, with a browser check of `<sub>`, the SVG baseline and the khel watcher); 1,111 tests of
+the film, game, notes, voice, reading and passed-set suites OK after four source-shape assertions moved to
+`MK.fill`; the passed sets unchanged.
+
+**Not yet.** The PYQ player (its questions come from the question banks, not the reader); a raised group after a
+lowered one stays apart ("A_z 2", the open item from `books-marks`).
+
 ## 15 December 2026 (evening): a symbol's small letter, an underline, a bullet font's sign (PR `books-marks`)
 
 - **Taught (the khakas and Physics 3):** the text layer gives a component's subscript as a plain letter a little
