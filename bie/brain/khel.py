@@ -156,6 +156,27 @@ def _line_refs(form: dict) -> list:
     return out
 
 
+def _game_terms(form: dict) -> set:
+    """The words that name the game's own things: its terms, its things' labels and its kit's molecules."""
+    names = {t[0] for t in form.get("terms") or [] if isinstance(t, (list, tuple)) and t}
+    names |= {str(v.get("label")) for v in (form.get("things") or {}).values() if isinstance(v, dict) and v.get("label")}
+    names |= set(((form.get("kit") or {}).get("molecules") or {}))
+    return {n for n in names if len(n) >= 2}
+
+
+def _lone_terms(question: str, options: list, form: dict) -> list:
+    """The game's terms that the question says and only its right options repeat (the right option can be picked
+    from the words alone). A term counts where it stands as a word of its own (PEP, not the PEP of PEPcase)."""
+    def has(text, term):
+        return re.search(r"(?<![\w])" + re.escape(term) + r"(?![\w])", text or "") is not None
+    right = [o.get("t") or "" for o in options if o.get("ok")]
+    wrong = [o.get("t") or "" for o in options if not o.get("ok")]
+    if not right or not wrong:
+        return []
+    return sorted(t for t in _game_terms(form) if has(question, t) and any(has(r, t) for r in right)
+                  and not any(has(w, t) for w in wrong))
+
+
 def _places(form: dict) -> set:
     w = form.get("world") or {}
     pair = w.get("pair") or {}
@@ -216,6 +237,12 @@ def _giveaways(form: dict) -> list:
                     if own and set(own) <= set(_cw(text)):
                         P.append(f"{where}: the {part} already says the right option's own words {own} ({o.get('t')!r}); "
                                  "it may point the way, never hand over the answer")
+            # GPT-6.3 Astra's review for Navin (15 December 2026): "Which enzyme fixes HCO₃⁻ onto PEP?" is answered from
+            # the words alone when only the right option says PEP; the passed 11.8 game kept a wrong one that says it
+            # too ("PEP itself")
+            for term in _lone_terms(said(b.get("q")), opts, form):
+                P.append(f"{where}: only the right option repeats the question's {term!r}, so it can be picked from the "
+                         f"words alone; let a wrong option say {term!r} too, or ask without it")
         elif kind == "drag":
             right, wrong = b.get("right") or [], b.get("wrong") or {}
             rp, rt = {pl for _, pl in right}, {t for t, _ in right}
