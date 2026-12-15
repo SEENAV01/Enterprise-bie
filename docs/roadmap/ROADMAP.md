@@ -39,8 +39,11 @@ it can be 3d (but rendering mein time na lage) ya phir bahut hi behatar dhang se
   facts reach the living notes; they are also written into the heading's script record, for a later version of the
   heading (22:52). They are checked by BIE's code only, which takes seconds; no AI time is added for them (23:3x: "I
   cannot afford 40-50 minute for just jaanch purpose on a single game"), and the game stage's AI review is to be
-  removed once code catches what it catches. Later, with the script writer: "why not" contrasts for the likely wrong
-  answers ("wheat is a cool-season crop"), written into the script itself, measured for length.
+  removed once code catches what it catches. Until then it stays (15 December 2026, 06:02, told that the review was 7.3
+  of 11.8's 48 minutes and the plan 27.2: "abhi game mein ai ka jaanch rehne dete hai jab tak ki hum code ko fully is
+  layak nhi bana dete"; games so far cover a few headings of one chapter). The "naya" mark is the maker's own; a new
+  fact it forgets to mark is caught today only by that review. Later, with the script writer: "why not" contrasts for
+  the likely wrong answers ("wheat is a cool-season crop"), written into the script itself, measured for length.
 
 ## Agreed on 12 December 2026 · The game first, then the books (binding)
 

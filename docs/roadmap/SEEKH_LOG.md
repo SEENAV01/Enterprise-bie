@@ -6057,6 +6057,27 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026: the VM reads a table printed as a picture (job `ocr1`, docs PR `vm-ocr-proof`)
+
+- **Navin's card:** "VM par OCR saabit karo". Part 5 had made the VM runner unpack its own tesseract (no root), and
+  the last four jobs recorded `"ocr": {"how": "unpacked earlier", "version": "tesseract 5.3.4"}`, but no job had read a
+  page through the page reader there.
+- **Run:** job `ocr1-keph201-table81` (`codex-jobs`), section `understand`, one page (page 4 of NCERT class 11 Physics
+  chapter 8, `blindtest-inputs:chapters/ncert-class11-physics-ch8-mechanical-properties-of-solids.pdf`, added for it),
+  Codex maker and Codex checker on the ChatGPT plan; Rs 0, 18.0 minutes; results
+  `blindtest-results:runs/vm-ocr1-keph201-table81-brain-understand`.
+- **Taught:** the page's record (`records/understand--page-004.json`, `inputs.user`) holds rows `p0004-b9001` to
+  `b9015` read by OCR from Table 8.1, the same as the reader gives in the cloud workspace ("Aluminium | 2710 | 70 |
+  110 | 95" … "Polystyrene | 1050 | 3 | 48"); the page passed in one round and its items carry every row with the
+  table's columns (PAGES.md). OCR's slips stay: Bone's modulus "9A" for 9.4 and the unit row garbled; the brain, which
+  also sees the page image, wrote 9.4. The one-page chapter map failed on code's cross-reference check (Fig. 8.2 and
+  Eq. 8.1 are on pages the job did not read; one round, no repair), which says nothing about OCR.
+- **Status:** the VM's picture OCR is INTEGRATED (its real upstream, the PDF, and its real downstream, the page brain,
+  on a real book). Next on the books' list: the small-digit slips (a prototype reads a table picture at 200, 300 and
+  400 dpi and takes a word only where the two other reads agree and are surer: on the 94 files 38 words changed, most
+  right, such as "9A" → "9.4", "-601,70" → "-601.70", "107" → "10-7" in the Ksp table, a few wrong, such as "MnS" →
+  "Mns"; it waits for rules and a measure before it joins the reader).
+
 ## 14 December 2026 (late): the game's own facts, marked, checked by code and kept (PR `khel-naya`)
 
 - **Navin,** after the list of what the 11.8 game had added beyond its script and book (formulas and reactions he had
