@@ -6072,6 +6072,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   Echinodermata, Hemichordata, Circulatory, Respiratory, appendages …), nothing else changed; "Organ-system",
   "Worm-like", "worm-shaped" kept; "cu-ticle" kept (the book prints "cuticle" nowhere else). Tests: the reader's suite
   65 → 68; the studio and book suites (400 tests) OK.
+## 15 December 2026: what GPT-6.3 Astra's review of BIE taught (PR `books-honest-status`)
+
+- **Taught:** Navin had GPT-6.3 Astra read the repository (read-only) and shared its review. Two of its findings are
+  code's to fix: (1) job `ocr2` said "ok" while its chapter map had failed ("critical stage failure ko overall success ke
+  andar easily overlook nahi hona chahiye"); (2) in a game question the right option can be picked from the words
+  ("Which enzyme fixes HCO₃⁻ onto PEP?" when only the right option says PEP; the passed 11.8 game kept "PEP itself" as
+  a wrong option, which is why it was fair).
+- **Changed:** `tools/run_brain.py`: an understand or chain run whose chapter map or a page did not pass writes
+  `failed_parts` beside "ok" in SUMMARY.json, and its annotation is a warning; the VM's job result carries
+  `failed_parts`. `bie/brain/khel.py` `_giveaways` (with `_lone_terms`): a term of the game (its terms, things'
+  labels, kit molecules) that the question says and only the right options repeat is refused; the game maker's
+  rule 26 says so.
+- **Measured:** the passed 11.8 game has no such question (its "enzyme" question keeps "PEP itself"); with that option
+  removed the check names it. Tests: test_task043_pahra 27 → 28, test_khel 1 more.
+- **Its other points, by place:** an unknown book's whole course (the one-button test, after the courses); one data
+  bank format (next small task); the passed films' early automated reports with "needs_fix" beside Navin's pass (the
+  records will say his verdict decides); learners' results after 1, 7 and 30 days (with the app); a recall round
+  without names and colours, in a new situation (a game design, his to decide); the repository is public (security
+  and money, his decision; set out to him with what private would change).
 
 ## 15 December 2026: equations drawn instead of written, found and read (PR `books-ganit`)
 

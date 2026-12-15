@@ -519,6 +519,7 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
                   cost_inr=(summary.get("cost") or {}).get("total_inr"),
                   plan_usage_after=summary.get("plan_usage_after"),
                   quality=summary.get("quality"), map_status=summary.get("map_status"),
+                  failed_parts=summary.get("failed_parts"),
                   stop_reason=summary.get("stop_reason"), error=summary.get("error") or result.get("error"))
     if summary.get("stage") == "chapter":                  # how far the chapter is, and when it goes on
         result.update(progress=summary.get("progress"), resume_at=summary.get("resume_at"),

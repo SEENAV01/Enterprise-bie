@@ -151,3 +151,7 @@ asked about 16 of 11.6's 20 exam points to kh1's 9), but some questions asked no
     or number is not in lines.md or book.md `"naya": true` (form.md). BIE's code registers check each such line (a
     known book error, a dated fact, a misconception, a wrong term or unit) and write them to NAYA.md for the heading's
     script record and its notes. A question's wording, an instruction or a feeling is not naya; a book line never is.
+26. **The words never pick the answer** (GPT-6.3 Astra's review for Navin, 15 December 2026). When the question says
+    a term of the game (PEP) and the right option repeats it ("PEP carboxylase"), a wrong option says it too ("PEP
+    itself"), or the question asks without it; otherwise a learner picks the right option from the words alone.
+    BIE's code refuses a question whose term only the right options repeat.
