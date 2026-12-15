@@ -45,6 +45,20 @@ it can be 3d (but rendering mein time na lage) ya phir bahut hi behatar dhang se
   fact it forgets to mark is caught today only by that review. Later, with the script writer: "why not" contrasts for
   the likely wrong answers ("wheat is a cool-season crop"), written into the script itself, measured for length.
 
+## Navin, 15 December 2026 (10:45) · Speed later, without a mismatch in quality (his direction)
+
+Asked how consistency, level, quality and BIE's own learning hold when speed comes from many plans, VMs and GPUs, he
+said: one maker per kind of work, as now (Claude writes the scripts; Codex makes the pictures and its other jobs), and
+speed from several sessions of the same model on different VMs; a session (a VM) per subject, so that everything of
+physics stays with one session; and all of it when BIE reaches production grade ("abhi ke liye to hume yhi hai hmare
+paas claude codex ek vm"). Claude's view, which he left to Claude ("tum kya sochte ho kb kya krna chahiye"):
+- a subject's knowledge lives in BIE's files (its naksha, registers, golden examples, its taught chat), the session's
+  memory only a convenience, so a lost or new session loses nothing;
+- every worker runs from one `main` and writes into one fault register; seekh → BIE reaches every worker on its next job;
+- sessions of one plan share that plan's limit, so real speed needs more plans or VMs: money, his decision;
+- scale only what passes again and again (for example three headings in a row passing his verdict with no new kind of
+  fault) and only when waiting for jobs is the real bottleneck; until then one VM.
+
 ## Agreed on 12 December 2026 · The game first, then the books (binding)
 
 Navin, 12 December 2026, on Claude's game demo v2 of 11.6 (Thylakoid ki factory, film look; every protein a character

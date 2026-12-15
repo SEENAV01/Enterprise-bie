@@ -538,6 +538,147 @@ def drawn_fractions(page, lines: list) -> dict:
     return absorbed
 
 
+# --- 2e. equations printed as drawings (Navin, 15 December 2026, on a card: "Math reader banao")
+# Chemistry 2 draws Einstein's, Balmer's and Rydberg's equations (2.7)-(2.9) and Chemistry 6 its (6.39)-(6.40): the text
+# layer has their numbers and nothing beside them, so a page read "is given by the equation 2.7. (2.7) where m is the
+# mass". Where an equation's number stands alone at its column's right and the column to its left is drawn, not
+# written, BIE's mathematics reader (``bie.brain.ganit``, pix2tex) reads the drawing and the equation stands before its
+# number in that line ("hν = hν₀ + ½mₑv² (2.7)"); the page's notes say so, to be checked on the page image.
+EQUATION_NUMBER = re.compile(r"^\(\d{1,2}\.\d{1,2}[a-z]?\)$")
+EQUATION_DPI = (200, 240, 160, 280, 320)   # each drawing read at these sizes, in this order (see _read_drawing)
+# a reading with a known slip is set aside: letters inside a number ("1O9,677"), LaTeX words left over, ∇ for a v, a
+# fraction over itself ("dt/dt" for Physics 6's dl/dt = τ)
+EQUATION_SLIP = re.compile(r"\d[OoΘ]|[OoΘ]\d|,G|displaystyle|large|\bcal|stackrel|boldmath|arrow|∇|~|\b(\w+)/\1\b")
+EQUATION_GREY = 170         # 0-255: lighter is the page's watermark or a box's tint, not ink
+EQUATION_REACH = 60.0      # points above and below the number the drawing may reach (a stacked fraction, a sum)
+EQUATION_INK = 40          # dark pixels at EQUATION_DPI: fewer is white space, not a drawing
+EQUATION_GAP = 5.0         # points of white rows that end an equation's band of ink
+
+
+def _number_run(line):
+    """The glyphs of an equation number standing between gaps in its line ("(2.7)" at a column's right, the other
+    column's words after it), or None."""
+    ordered = sorted(line.glyphs, key=lambda g: g.x0)
+    runs, current = [], ordered[:1]
+    for a, b in zip(ordered, ordered[1:]):
+        if b.x0 - a.x1 > 8:
+            runs.append(current)
+            current = []
+        current.append(b)
+    runs.append(current)
+    return next((run for run in runs if run and EQUATION_NUMBER.match(text_of(run))), None)
+
+
+def _drawing(page, box, glyphs, dpi=None, middle=None):
+    """The box's drawing at ``dpi``, black on white: the text layer's glyphs whited out, the faint watermark and tints
+    dropped (grey above EQUATION_GREY is white), and, given the number's ``middle``, only the band of ink rows around
+    it (a white gap of EQUATION_GAP points ends the band: Chemistry 6 draws two forms of one equation one over the
+    other); None where there is too little ink to be a drawing."""
+    from PIL import ImageDraw
+    image = page.crop(box).to_image(resolution=dpi or EQUATION_DPI[0]).original.convert("L")
+    scale = image.width / (box[2] - box[0])
+    paint = ImageDraw.Draw(image)
+    for g in glyphs:
+        if g.x1 > box[0] and g.x0 < box[2] and g.bottom > box[1] and g.top < box[3]:
+            paint.rectangle([(g.x0 - box[0]) * scale - 1, (g.top - box[1]) * scale - 1,
+                             (g.x1 - box[0]) * scale + 1, (g.bottom - box[1]) * scale + 1], fill=255)
+    image = image.point(lambda v: 255 if v > EQUATION_GREY else 0)
+    if middle is not None:
+        w, h = image.size
+        data = image.tobytes()
+        inked = [data[y * w:(y + 1) * w].count(0) > 0 for y in range(h)]
+        at = min(max(int((middle - box[1]) * scale), 0), h - 1)
+        gap = max(1, int(EQUATION_GAP * scale))
+        top = bottom = at
+        white = 0
+        while top > 0 and white < gap:
+            top -= 1
+            white = 0 if inked[top] else white + 1
+        white = 0
+        while bottom < h - 1 and white < gap:
+            bottom += 1
+            white = 0 if inked[bottom] else white + 1
+        image = image.crop((0, top, w, bottom + 1))
+    if image.histogram()[0] < EQUATION_INK:
+        return None
+    return image
+
+
+def _read_drawing(page, box, glyphs, reader, middle=None):
+    """The equation drawn in the box, "" where nothing is drawn, or None: read at each of EQUATION_DPI (the model slips on different glyphs at
+    different sizes: Balmer's 109,677 read "10Θ,677" at 200 dpi and "1O O,G TT" at 280), a reading with a known slip
+    (letters inside a number, a word of LaTeX left over, ∇ for a v) set aside, and the reading most of the rest agree on
+    taken; no reading at all where none agrees with another."""
+    from .ganit import readable
+    readings = Counter()
+    first = {}
+    for dpi in EQUATION_DPI:
+        try:
+            image = _drawing(page, box, glyphs, dpi, middle)
+            if image is None:
+                return ""                 # white space beside the number: nothing drawn there
+            text = readable(reader(image)).rstrip(" .,")
+        except Exception:                 # a drawing the reader cannot read: the page keeps what it had
+            return None
+        if text and re.search(r"[=⇌→<>≤≥≈]", text) and not EQUATION_SLIP.search(text):
+            key = re.sub(r"\s+", "", text)
+            readings[key] += 1
+            first.setdefault(key, text)
+            if readings[key] >= 2:        # two sizes agree: the rest need not be read
+                return first[key]
+    return None
+
+
+def drawn_equations(page, lines: list, reader, unread=None) -> list:
+    """Read each equation drawn beside a lone equation number into that number's line (at its column's left edge, so
+    it stays in the number's column when the line is cut); the equations read."""
+    found = []
+    unread = [] if unread is None else unread
+    divide = None
+    for line in lines:
+        run = _number_run(line) if len(line.glyphs) else None
+        if not run or not getattr(reader, "available", True):
+            continue
+        number = run[0]
+        right = number.x0 - 3
+        if divide is None:
+            divide = column_divide([l for l in lines if l.glyphs]) or ()
+        near = [l for l in lines if l is not line and l.glyphs and abs(l.middle - line.middle) <= EQUATION_REACH * 2]
+        if divide and number.x0 > divide[1]:
+            left = divide[1] + 1
+        else:
+            starts = [min(g.x0 for g in l.glyphs if g.x0 < right) for l in near if any(g.x0 < right - 40 for g in l.glyphs)]
+            if not starts:
+                continue
+            left = min(starts)
+        column = [l for l in near if any(left - 2 <= g.x0 <= right for g in l.glyphs)]
+        above = [l for l in column if l.bottom <= line.middle]
+        below = [l for l in column if l.top >= line.middle]
+        # from the line above's middle to the line below's: a fraction's halves reach past their neighbours' edges,
+        # and the neighbours' own glyphs are whited out of the picture (they are text, read already)
+        top = max(max((l.middle for l in above), default=line.middle - EQUATION_REACH), line.middle - EQUATION_REACH)
+        bottom = min(min((l.middle for l in below), default=line.middle + EQUATION_REACH), line.middle + EQUATION_REACH)
+        if bottom - top < 6 or right - left < 30:
+            continue
+        inner = [l for l in column if top + 2 < l.middle < bottom - 2] + [line]   # its own line's words too
+        written = [g for l in inner for g in l.glyphs if left <= (g.x0 + g.x1) / 2 <= right]
+        if len(written) > 2:              # the equation is in the text layer: read already
+            continue
+        text = _read_drawing(page, (left, top, right, bottom), [g for l in lines for g in l.glyphs], reader,
+                             number.middle)
+        if text is None:
+            unread.append(text_of(run))
+            continue
+        if not text:
+            continue
+        line.glyphs = line.glyphs + [Glyph(text, left, left + 0.01, number.top, number.bottom, number.size,
+                                           space_after=True, font="drawn")]
+        line.text = text_of(line.glyphs)
+        line.changed = True
+        found.append(text)
+    return found
+
+
 # --- 1. subscripts and superscripts
 
 # --- 0c. letters printed as digits in chemistry (2d i: chemistry notation; Navin, 10 December 2026)
@@ -1471,7 +1612,8 @@ def sideways(page) -> list:
     return [r for r in out if len(r[0]) >= 2]
 
 
-def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=frozenset(), ocr=None) -> PageReading:
+def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=frozenset(), ocr=None,
+              math=None) -> PageReading:
     """The page read by code. ``blocks`` are the text layer's (id, text[, box]) for this page. Pieces keep every id, add
     ``<id>.2`` (``.3`` ...) for the further parts of a cut line, and leave out absorbed marks-only lines. With ``ocr``
     (see ``ocr_reader``), the words of the page's pictures that the text layer lacks are added as pieces numbered from
@@ -1529,6 +1671,15 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     fractions = sum(1 for l in lines for g in l.glyphs if g.font == "drawn" and ("/" in g.text or g.text in VULGAR.values()))
     if fractions:
         notes.append(f"{fractions} fractions drawn with a bar read inline (½, (a)/(b))")
+    if math is not None:
+        unread = []
+        drawn = drawn_equations(page, lines, math, unread)
+        if drawn:
+            notes.append(f"{len(drawn)} equations drawn without text read by the mathematics reader (pix2tex): "
+                         + "; ".join(drawn[:3]) + (" …" if len(drawn) > 3 else "") + ": check them against the page image")
+        if unread:
+            notes.append(f"{len(unread)} equations drawn without text that the mathematics reader could not read "
+                         f"({', '.join(unread)}): read them on the page image")
     letters = state_letters(lines)
     if letters:
         notes.append(f"{letters} letters printed as digits read as letters (the liquid's (l), an alcohol's -ol)")
@@ -1861,18 +2012,24 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     return PageReading(number, pieces, absorbed, notes)
 
 
-def read(pdf_bytes: bytes, blocks_by_page: dict, *, ocr="auto") -> dict:
+def read(pdf_bytes: bytes, blocks_by_page: dict, *, ocr="auto", math="auto") -> dict:
     """{page number: PageReading}; ``blocks_by_page`` is {page: [(id, text, box)]} from the text layer. ``ocr``: "auto"
-    reads the pages' pictures where tesseract is installed (``BIE_PICTURE_OCR=0`` turns it off), None never does."""
+    reads the pages' pictures where tesseract is installed (``BIE_PICTURE_OCR=0`` turns it off), None never does.
+    ``math``: "auto" reads equations drawn without text where the mathematics reader's checked files are on the
+    machine (``bie.brain.ganit``; nothing is downloaded here; ``BIE_GANIT=0`` turns it off), None never does."""
     import pdfplumber
 
     if ocr == "auto":
         ocr = ocr_reader() if os.environ.get("BIE_PICTURE_OCR", "1") != "0" else None
+    if math == "auto":
+        from .ganit import LazyReader
+        math = LazyReader()
     out = {}
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         repeated, heads = repeated_pictures(pdf), running_texts(pdf)
         for number, blocks in blocks_by_page.items():
-            out[number] = read_page(pdf.pages[number - 1], number, blocks, repeated=repeated, running_texts=heads, ocr=ocr)
+            out[number] = read_page(pdf.pages[number - 1], number, blocks, repeated=repeated, running_texts=heads, ocr=ocr,
+                                    math=math)
     return out
 
 

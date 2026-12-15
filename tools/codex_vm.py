@@ -456,6 +456,23 @@ def queued(rep: Repo) -> list:
     return sorted(ready, key=lambda n: (home() / "paused" / Path(n).stem).exists())
 
 
+def ganit_files(env: dict, download: bool) -> dict:
+    """The mathematics reader's files for the page reader (Navin, 15 December 2026, on a card: "Math reader banao"):
+    fetched once into BIE_HOME/ganit from their fixed addresses and checked against their sha256 (bie.brain.ganit);
+    the job's environment names the folder. A machine that cannot fetch them reads pages as before."""
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from bie.brain import ganit
+        folder = ganit.fetch(home() / "ganit", download=download)
+    except Exception as exc:
+        return {"ready": False, "error": f"{type(exc).__name__}: {str(exc)[:200]}"}
+    if folder is None:
+        return {"ready": False}
+    env["BIE_GANIT_MODELS"] = str(folder)
+    return {"ready": True}
+
+
 def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
     started = time.time()
     result = {"job": Path(name).stem, "started_at": started}
@@ -481,6 +498,7 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
     if ocr.get("tesseract"):
         env["BIE_TESSERACT"] = ocr["tesseract"]
     result["ocr"] = {k: ocr[k] for k in ("how", "version", "error") if ocr.get(k)}
+    result["ganit"] = ganit_files(env, home().resolve() == Path("/var/lib/bie") or os.environ.get("BIE_OCR_UNPACK") == "1")
     try:
         done = subprocess.run(argv(job, out, python), cwd=ROOT, capture_output=True, text=True, timeout=RUN_TIMEOUT,
                               env=env)
