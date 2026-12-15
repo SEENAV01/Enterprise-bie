@@ -444,6 +444,25 @@ class RunBrain(unittest.TestCase):
         self.assertEqual(summary["estimate"]["pages"], 3)
         self.assertEqual(summary["cost"]["cap"]["cap_inr"], 100000.0)
         self.assertEqual(summary["reviewer_independence"], "other_company")
+        self.assertNotIn("failed_parts", summary)
+        self.assertIn("::notice title=bie brain understand::", log)
+
+    def test_a_failed_chapter_map_is_named_beside_ok(self):
+        # GPT-6.3 Astra's review for Navin (15 December 2026): job ocr2 said "ok" while its chapter map had failed
+        real = run_brain.run_chapter
+
+        def failing(*args, **kwargs):
+            chapter = real(*args, **kwargs)
+            chapter["map_status"] = "failed"
+            return chapter
+        with mock.patch.object(run_brain, "run_chapter", failing):
+            code, log = run(self.args("mapfail", "--max-inr", "100000"),
+                            client=functools.partial(BrainFakeClient, usage=(2000, 1000)))
+        self.assertEqual(code, 0)                       # the pages it read stay usable
+        summary = self.read("mapfail", "SUMMARY.json")
+        self.assertEqual((summary["status"], summary["failed_parts"]), ("ok", ["chapter map"]))
+        self.assertIn("::warning title=bie brain understand::", log)
+        self.assertIn('"failed_parts": ["chapter map"]', log)
 
     def test_same_company_checker_is_marked_in_every_record(self):
         code, _ = run(self.args("same", "--maker", "google", "--reviewer", "google", "--reviewer-model", "google/gemini-3.1-pro",

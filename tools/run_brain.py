@@ -373,6 +373,12 @@ def main(argv=None):
                                   max_rounds=args.max_rounds, previous_chapter=previous, max_output_tokens=args.max_output_tokens)
             summary.update(quality=chapter["quality"], map_status=chapter["map_status"],
                            pages=[{k: p[k] for k in ("page", "status", "rounds", "reused", "cost_usd", "seconds")} for p in chapter["pages"]])
+            # a run whose chapter map or pages did not pass says so beside "ok" (GPT-6.3 Astra's review for Navin, 15
+            # December 2026: "critical stage failure ko overall success ke andar easily overlook nahi hona chahiye")
+            failed = (["chapter map"] if chapter["map_status"] != "passed" else []) + [
+                f"page {p['page']}" for p in chapter["pages"] if p.get("status") not in ("passed", "reused")]
+            if failed:
+                summary["failed_parts"] = failed
             if guard.stopped:
                 summary.update(status=stop_status(guard), stop_reason=guard.stop_reason)
             elif args.section == "chain" and chapter["map_status"] != "passed":
@@ -510,9 +516,11 @@ def main(argv=None):
     notice("pahra kharch", f"Kharch Rs {spent['total_inr']:g}" + (f" (Rs {spent['inr_per_page']:g} per page, {pages} pages)" if pages else "")
            + f", seema Rs {args.max_inr:g}; " + ", ".join(f"{k} Rs {v['inr']:g}" for k, v in spent["sections"].items())
            + ". Ledger estimate, not the bill.", "warning" if guard.stopped else "notice")
-    level = ("notice" if summary["status"] == "ok" else "warning" if summary["status"] in GRACEFUL else "error")
+    level = ("notice" if summary["status"] == "ok" and not summary.get("failed_parts")
+             else "warning" if summary["status"] in GRACEFUL + ("ok",) else "error")
     notice("bie brain " + args.section, redact(json.dumps({k: summary.get(k) for k in
-                                                         ("status", "stop_reason", "quality", "map_status", "prerequisite_trim", "notes_quality",
+                                                         ("status", "failed_parts", "stop_reason", "quality", "map_status",
+                                                          "prerequisite_trim", "notes_quality",
                                                           "game_quality", "lesson_quality", "director_quality",
                                                           "visual_quality", "canvas_quality", "render_errors", "ledger_cost_usd", "error")},
                                                         ensure_ascii=False), secrets), level)
