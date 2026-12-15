@@ -6083,6 +6083,10 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   ("dt/dt = r" for dl/dt = τ, now refused as a fraction over itself); the other 26 named in their pages' notes. Math
   time 142 s over the 33 files. Honest limit: the model is small; most drawn equations still need the page image,
   which the page brain reads. Tests: the reader's suite 61 → 65 (with a fake reader), the runner's 27 → 28.
+- **On the VM (job `ocr2-kech102-ganit`, Rs 0, 28.6 minutes):** the runner fetched and checked the four files
+  (`"ganit": {"ready": true}`), and the page records of Chemistry 2's pages 14 and 17 hold
+  `p0014-b0018.2 | hν = hν₀ + ½ m_cv²` before `(2.7)` and `p0017-b0019 | ν = 109,677(1/2²-1/n²)c m⁻¹` before `(2.8)`,
+  as in the cloud workspace; the page brain, which also sees the image, wrote ½ mₑv² and ν̄. INTEGRATED.
 
 ## 15 December 2026: Bohr's nᵢ and n_f, and the letters a subscript lost (PR `books-bohr-subscripts`)
 
