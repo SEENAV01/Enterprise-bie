@@ -1,0 +1,73 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "finished_at": 1797322444.3802993,
+ "ganit": {
+  "ready": true
+ },
+ "job": "ocr2-kech102-ganit",
+ "map_status": "failed",
+ "minutes": 28.6,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "codex": {
+   "rateLimitResetCredits.availableCount": 1,
+   "rateLimits.planType": "prolite",
+   "rateLimits.primary.resetsAt": 1797899877,
+   "rateLimits.primary.usedPercent": 0,
+   "rateLimits.primary.windowDurationMins": 10080,
+   "rateLimitsByLimitId.codex.planType": "prolite",
+   "rateLimitsByLimitId.codex.primary.resetsAt": 1797899877,
+   "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+   "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+  },
+  "codex-checker": {
+   "rateLimitResetCredits.availableCount": 1,
+   "rateLimits.planType": "prolite",
+   "rateLimits.primary.resetsAt": 1797899877,
+   "rateLimits.primary.usedPercent": 0,
+   "rateLimits.primary.windowDurationMins": 10080,
+   "rateLimitsByLimitId.codex.planType": "prolite",
+   "rateLimitsByLimitId.codex.primary.resetsAt": 1797899877,
+   "rateLimitsByLimitId.codex.primary.usedPercent": 0,
+   "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+  }
+ },
+ "quality": {
+  "cost_usd": 0.0,
+  "cost_usd_per_page": 0.0,
+  "deeper_questions": 61,
+  "items": 46,
+  "items_from_image": 46,
+  "items_unpacked": 43,
+  "map_passed": false,
+  "naksha_tokens_estimate": 3419,
+  "outside_answers": 53,
+  "pages": 2,
+  "pages_passed": 2,
+  "pages_reused": 0,
+  "real_world_filled": 0,
+  "real_world_from_ai": 0,
+  "real_world_from_library": 0,
+  "real_world_needed": 0,
+  "real_world_ok": 0,
+  "teachable_items": 43,
+  "teacher_questions": 150,
+  "terms_opened": 47,
+  "type_check": {
+   "agree": 13,
+   "code_silent": 8,
+   "explained": 7,
+   "follows_parent": 18
+  },
+  "why_steps": 106
+ },
+ "results": "blindtest-results:runs/vm-ocr2-kech102-ganit-brain-understand",
+ "started_at": 1797320728.1868813,
+ "status": "ok",
+ "stop_reason": null
+}
