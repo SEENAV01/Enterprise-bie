@@ -61,6 +61,16 @@ answer replays that scene slowly with the thing marked (the scene is code); the 
 a hint, gives hints in steps without the answer, then a new question of the same kind; a mastery number per concept
 (Bayesian knowledge tracing, a few lines of code) chooses what to revise; new questions join the bank for the next
 build. Built with the app, after the course line (script, film, game, notes) is whole.
+Navin's refinements (15 December 2026, 21:53 and 22:32, on Claude's demo): the tutor sits inside the film's code and
+plays any part of the film as the doubt needs, through the player's own small action language (play a stretch, freeze a
+moment, zoom, mark, draw an arrow, label, say), which the player runs: the tutor never reaches code, data or BIE's
+insides. The frozen frame opens on a separate explaining screen where it explains step by step. Every doubt goes to a
+register (where, what, who answered, whether the check was right), which shows the lines that confuse most and the
+answers that fail; the tutor is given the script's why-and-how chain, not only the narrator's lines, and must answer
+the how or why asked. It never tells how the film or BIE is made: such questions are stopped by code before any AI,
+marked in the register, and its answers are checked for leaks; what never leaves BIE's servers is the pipeline, the
+rulebooks, the prompts, the data bank and the models. The offline tutor on a cheap phone (a small model with the
+course's doubt bank) is a later step of the own-model road.
 
 **From GPT-6.3 Astra's chat with Navin (15 December; he shared it).** The repository stays public for now (his
 decision, 18:51); it is looked at again near production. Two points join the long road: training rights (training a

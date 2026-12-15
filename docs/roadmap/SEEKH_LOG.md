@@ -6057,6 +6057,63 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026 (evening): a symbol's small letter, an underline, a bullet font's sign (PR `books-marks`)
+
+- **Taught (the khakas and Physics 3):** the text layer gives a component's subscript as a plain letter a little
+  apart ("A x = A cos θ, A y =A sin θ", "∆v = ∆v x i+∆v y j"); a y or z in a line of its own was never taken back
+  (Unicode has no small y or z), so "where Aₓ and A are real numbers" lost A_y; the 1 and 2 of vectors A₁ and A₂
+  sat in a line with a unit vector's hat (ɵ) and stayed apart; tanθ = A_y/Aₓ read "A yₓ". Chemistry 7's exercises
+  7.1 and 7.2 ask for "the underlined elements" and Physics 1's significant figures name "the underlined zeroes", but
+  an underline is a drawn rule the text layer does not have. Bullet fonts give their shapes as the letters they sit
+  on: Biology 10's "l Chromosomal material condenses" (● read aloud as "l"), Physics' "u Example 5.1" (▶), Physics
+  2's "∆tg0" (∆t→0), Chemistry 5's "∆Hy" (∆H⦵).
+- **Changed (`bie/brain/reading.py`):**
+  - `letter_subscripts`: a run of lower-case letters at most 0.86 of the glyph before it, within 2.2 points of it,
+    hanging at least a point below its lower edge, is that symbol's subscript (A, ∆v, mV; at most three glyphs):
+    Aₓ, A_y, ∆v_z, v_av (Unicode's small n, x and i; any other letter after "_", as Bohr's n_f);
+  - stray subscripts (another line's): y, z and the digits too, hanging at least a point below their symbol (a
+    small capital stands on the line); a glyph of another size beside one, or a vector's hat over it, no longer
+    hides it;
+  - a drawn fraction whose lower half sits in the equation's own line goes into that line (tanθ = A_y/Aₓ);
+  - `underlines`: a rule at most 80 points long and 1.2 thick running through the lower part of the glyphs above
+    it, which they cover, is their underline: a combining low line under each (NaH₂P̲O₄, 0̲.0̲0̲), an underlined
+    plus is ± and an underlined tilde ≃; a fraction's bar that runs through its upper half's descenders is told
+    apart by its lower half, one run of glyphs centred just under it with white on both sides (PV/T, √(m/k));
+    the page's notes say so;
+  - a glyph printed twice on itself is read once (the appendix's "fi" of "defined" read "defifinedintermsof"
+    once its line was rebuilt), and a glyph the line's text lacks no longer costs the rest of the line its spaces;
+  - bullet fonts: Wingdings, Webdings and Zapf Dingbats glyphs read as the shape their font draws, each of the five
+    shapes found in the 94 files (248 glyphs) seen on the page image first; a shape not in the table stays as it
+    was.
+- **Measured (the 94 files, OCR off, 1,408 pages, the reader before against after; no AI, ₹0):** 371 pages
+  changed.
+  - Subscripts: 1,046 gained (669 digits, 165 y, 93 z, 31 i, 21 x, 16 f, 13 m, and runs such as ∆G_sys, F_ext,
+    v_av). The chemistry formulas the text layer had broken read whole (K₂Cr₂O₇, Na₂SO₃, 2SO₂(g) + O₂(g) ⇌ 2SO₃(g),
+    C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l), PCl₃, SF₆, (CH₃)₃COH), and physics' components and numbered symbols
+    too (Aₓ, A_y, A_z, m₁, m₂, T₁, P₁/P₂, y₀, tanθ = A_y/Aₓ). 36 more drawn "1 over 2" read as ½ (U(x) = ½ k x²).
+    A sample of 75 changed blocks read right but two: keph204's α_l, printed as "1", now hangs from the wrong α
+    (α₁), and a subscript an earlier pass raised stays raised (keph202's A¹/A₂ for A₁/A₂).
+  - Underlines: 57 underlined glyphs kept (Chemistry 7's exercises 7.1 and 7.2, Physics 1's zeroes and digits,
+    Biology 5's floral formula G̲, the headings "SUMMARY" and "Case (a)"), and 8 more ± (Physics 1's "163.62 ± 2.6
+    cm²" had read "+ 2.6"; Chemistry 1's "±1 in the last digit"; Chemistry 4's ψ_A ± ψ_B) and 2 more ≃; two
+    fractions' bars (PV/T, √(m/k)) told apart from underlines.
+  - Bullet fonts: 36 ●, 41 ▶, 27 ❑ and 12 → where letters stood, and Chemistry 5's ∆_f H⦵.
+  - Doubled glyphs: 381 "fi" and "fl" printed twice on themselves read once, and 184 blocks whose words had run
+    together got their spaces back ("signifificantfifigures,thus" → "significant figures, thus" in Chemistry 1).
+  - Letters: on every page the letters and digits are the same as before, but for the ones explained above
+    (a doubled glyph read once, a bullet letter become its sign, 1 and 2 become ½).
+  - A first version asked every stray letter to hang a point below its symbol; Chemistry 5's V_f/V_i lost its
+    fraction ("log f"), so Bohr's i, f, n and x stray as before and only the new y, z and digits must hang lower.
+- **Tests:** the reader's suite 71 → 80; with the book, studio and register suites and the suites that hold the
+  passed outputs (khel, script writer, studio script and films, Task 045 seekh): 587 OK.
+- **Not yet:** the screen (film, game, notes) writes A_y as plain text: it should set "_y" as a subscript; a
+  superscript the text layer left full size after a written subscript ("A_z 2" for A_z²); keph204's α_l.
+- **Looked at and left:** the logarithm tables at the end of Chemistry 6 (the river PR said "not yet"): on the page
+  image their mean differences are printed three to a ruled cell, and the reading follows the print; nothing to
+  change.
+- **Lesson kept:** a mark's place is judged against the glyph it hangs from (its lower edge, its size, the gap),
+  never against the whole line; and a sign a font draws is read from the page image once, then kept in a table.
+
 ## 15 December 2026: a grid of figures printed without rules (PR `books-river-tables`)
 
 - **Taught:** a table printed without rules was cut only at its rows' widest gaps, so one cell held several columns'
