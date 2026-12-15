@@ -108,6 +108,46 @@ class Subscripts(unittest.TestCase):
                                   (60, 586, 10.5, "with increase of the number n.")]}])
         self.assertIn("see note if needed", [b.text for b in blocks_of(pdf)[0].blocks])
 
+    @staticmethod
+    def _run(pieces, y=700, size=10.5, small=6.1, drop=3.0, gap=0.3):
+        """One printed line: full-size text and small letters set lower, each following the last at ``gap`` points
+        (a small piece is a tuple)."""
+        text, x = [], 60.0
+        for piece in pieces:
+            lower = isinstance(piece, tuple)
+            words, s = (piece[0], small) if lower else (piece, size)
+            text.append((round(x, 2), y - drop if lower else y, s, words))
+            x += sum(HELVETICA.get(c, 556) for c in words) * s / 1000 + gap
+        return text
+
+    def test_a_components_small_letter_hangs_from_its_symbol(self):
+        # Physics 3, page 17: "A x = A cos θ, A y =A sin θ" was Aₓ and A_y with their letters left as words
+        line = ["then A", ("x",), " = A cos t, A", ("y",), " = A sin t and F", ("z",), "."]
+        pdf = make_pdf([{"text": self._run(line)}])
+        self.assertEqual([b.text for b in blocks_of(pdf)[0].blocks], ["then Aₓ = A cos t, A_y = A sin t and F_z."])
+
+    def test_a_subscript_the_text_layer_kept_in_its_line(self):
+        # Physics 3, page 17, as its text layer gives it: the small x of Aₓ in A's own line, 0.1 points into the A and
+        # 2.1 points below it; and a run of two small letters (v_av) is one subscript
+        G = reading.Glyph
+
+        def line(*glyphs):
+            return reading.Line("p0017-b0045", "", list(glyphs), 229.7, 540.5, 300.0, 551.6)
+
+        a = line(G("A", 229.7, 236.0, 540.5, 549.5, 9.0), G("x", 235.9, 238.7, 546.4, 551.6, 5.2),
+                 G("=", 241.4, 246.8, 540.8, 549.8, 9.0, space_after=True), G("A", 249.6, 255.9, 540.5, 549.5, 9.0))
+        v = line(G("v", 229.7, 234.9, 540.5, 549.5, 9.0), G("a", 235.5, 238.4, 546.4, 551.6, 5.2),
+                 G("v", 238.6, 241.3, 546.4, 551.6, 5.2), G("=", 244.0, 249.4, 540.8, 549.8, 9.0))
+        small_capital = line(G("A", 229.7, 236.0, 540.5, 549.5, 9.0), G("x", 236.1, 239.6, 543.6, 549.3, 6.4))
+        self.assertEqual(reading.letter_subscripts([a, v, small_capital]), 2)
+        self.assertEqual((a.text, v.text, small_capital.changed), ("Aₓ = A", "v_av =", False))
+
+    def test_a_small_letter_on_the_line_or_after_a_space_stays(self):
+        # small capitals stand on the line, not under it; a lowered letter after a word space hangs from nothing
+        for pieces, gap, drop in ((["THE A", ("y",), "IS"], 0.3, 0.0), (["of A", ("y",), " axis"], 3.5, 3.0)):
+            texts = [b.text for b in blocks_of(make_pdf([{"text": self._run(pieces, drop=drop, gap=gap)}]))[0].blocks]
+            self.assertFalse(any("_" in t or "ₓ" in t for t in texts), texts)
+
     def test_without_the_reader_the_text_layer_is_unchanged(self):
         pdf = make_pdf([{"text": [(60, 700, 10.5, "absorbs CO"), (121.6, 697.5, 6.1, "2"),
                                   (125.2, 700, 10.5, ") while the other half is out.")]}])
@@ -192,6 +232,35 @@ class HiddenSigns(unittest.TestCase):
         self.assertEqual(reading.own_sign("\uf020", "Bookman"), " ")
         self.assertIsNone(reading.own_sign("\uf030", "MathB"))
         self.assertIsNone(reading.own_sign("\uf8e7", "SymbolMT"))          # an arrow's extender: no text
+
+    def test_a_glyph_printed_twice_on_itself_is_read_once(self):
+        # Chemistry's appendix: the "fi" of "defined" printed twice in one place read "defifinedintermsof"
+        x, chars = 0.0, []
+        for text in ["d", "e", "fi", "fi", "n", "e", "d", "i", "n", "t", "e", "r", "m", "s"]:
+            if chars and text == "fi" and chars[-1]["text"] == "fi":
+                chars.append(dict(chars[-1]))
+                continue
+            x += 8 if text in "it" and chars and chars[-1]["text"] in "dn" else 0
+            chars.append({"text": text, "x0": x, "x1": x + 5, "top": 0, "bottom": 10, "size": 10})
+            x += 5
+        glyphs = reading._glyphs(chars, "defined in terms")
+        self.assertEqual(reading.text_of(glyphs), "defined in terms")
+        # Physics 6: "both ωω and r": the ω kept takes its twin's space
+        omega = {"text": "ω", "x0": 0, "x1": 6, "top": 0, "bottom": 10, "size": 10}
+        chars = [omega, dict(omega)] + [{"text": c, "x0": 9 + 5 * k, "x1": 14 + 5 * k, "top": 0, "bottom": 10, "size": 10}
+                                        for k, c in enumerate("and")]
+        self.assertEqual(reading.text_of(reading._glyphs(chars, "ωω and")), "ω and")
+
+    def test_a_bullet_fonts_letter_is_its_sign(self):
+        # Biology 10's "l Chromosomal material condenses": Wingdings' ● read aloud as "l"; Physics' ▶ before an
+        # Example; Physics 2's ∆t→0 as "∆tg0"; Chemistry 5's ∆H⦵ as "∆Hy"; a shape the table lacks stays
+        self.assertEqual(reading.own_sign("l", "ASZDFN+Wingdings"), "●")
+        self.assertEqual(reading.own_sign("\uf06c", "Wingdings-Regular"), "●")
+        self.assertEqual(reading.own_sign("u", "BMXOKL+Wingdings3"), "▶")
+        self.assertEqual(reading.own_sign("g", "Wingdings3"), "→")
+        self.assertEqual(reading.own_sign("\uf079", "Webdings"), "⦵")
+        self.assertIsNone(reading.own_sign("z", "Wingdings"))
+        self.assertIsNone(reading.own_sign("⊳", "Wingdings3"))
 
     def test_a_line_gets_its_signs_and_words_back(self):
         line = self.line(("0", "Bookman", False), (".", "Bookman", False), ("3", "Bookman", True), ("m", "X+Symbol", False),
@@ -837,6 +906,53 @@ class DrawnSigns(unittest.TestCase):
         page = blocks_of(make_pdf([{"text": text, "rules": [(125.5, 603.5, 132, 603.5)]}]))[0]
         self.assertEqual([b.text for b in page.blocks], ["K = m v.v = ½ mv"])
         self.assertEqual(len(page.absorbed), 2)                 # the "1" and "2" lines went into the equation's line
+
+    def test_a_fraction_whose_lower_half_is_in_the_equations_line(self):
+        # Physics 3, page 17, as the subscript passes leave it: A_y over its bar on a line of its own, the Aₓ under the
+        # bar inside the equation's line ("tanθ= Aₓ ." with "A_y" apart)
+        from types import SimpleNamespace
+        G = reading.Glyph
+        upper = reading.Line("p0017-b0044", "A_y", [G("A", 490.3, 497.3, 528.8, 538.7, 9.9),
+                                                    G("_y", 497.3, 501.0, 534.1, 540.3, 6.1, mark=True)],
+                             490.3, 528.8, 501.0, 540.3)
+        equation = reading.Line("p0017-b0045", "", [
+            G("t", 455.0, 458.8, 537.2, 547.1, 9.9), G("a", 458.9, 464.6, 537.2, 547.1, 9.9),
+            G("n", 464.6, 471.2, 537.2, 547.1, 9.9), G("=", 480.0, 485.9, 537.2, 547.1, 9.9, space_after=True),
+            G("A", 490.1, 497.0, 544.6, 554.5, 9.9), G("ₓ", 497.3, 500.6, 550.2, 556.4, 6.1, mark=True),
+            G(".", 504.7, 507.9, 537.2, 547.1, 9.9)], 455.0, 534.1, 507.9, 556.4)
+        page = SimpleNamespace(lines=[{"x0": 489.1, "x1": 503.5, "top": 542.0, "bottom": 542.0}], rects=[])
+        self.assertEqual(reading.drawn_fractions(page, [upper, equation]), {"p0017-b0044": "p0017-b0045"})
+        self.assertEqual(equation.text, "tan= A_y/Aₓ .")
+
+    def test_an_underline_is_kept_on_its_glyphs(self):
+        # Chemistry 7, exercise 7.1: "Assign oxidation number to the underlined elements": NaH₂P̲O₄; Physics 1's
+        # "the underlined zeroes"; ± printed as a plus with a rule under it
+        width = lambda text, size=10: sum(HELVETICA.get(c, 556) for c in text) * size / 1000
+        p = 60 + width("(a) NaH2")
+        plus = 60 + width("x = 5 ")
+        text = [(60, 600, 10, "(a) NaH2PO4"), (60, 570, 10, "x = 5 + 0.1 m")]
+        rules = [(p, 599, p + width("P"), 599), (plus, 569, plus + width("+"), 569)]
+        page = blocks_of(make_pdf([{"text": text, "rules": rules}]))[0]
+        self.assertEqual([b.text for b in page.blocks], ["(a) NaH2P\u0332O4", "x = 5 \u00b1 0.1 m"])
+        self.assertTrue(any("underlined" in note for note in page.reading))
+
+    def test_a_long_rule_or_a_fractions_bar_is_no_underline(self):
+        text = [(60, 600, 10, "Table 2.1 Some of the elements and their symbols in a row")]
+        page = blocks_of(make_pdf([{"text": text, "rules": [(55, 599, 340, 599)]}]))[0]
+        self.assertNotIn("\u0332", page.blocks[0].text)
+        # Physics 6's PV/T: the bar runs through PV's descenders, T stands centred under it
+        width = lambda text: sum(HELVETICA.get(c, 556) for c in text) * 10 / 1000
+        pv, t = width("PV"), width("T")
+        text = [(100, 600, 10, "PV"), (100 + (pv - t) / 2, 589, 10, "T")]
+        page = blocks_of(make_pdf([{"text": text, "rules": [(100, 599, 100 + pv, 599)]}]))[0]
+        self.assertFalse(any("\u0332" in b.text for b in page.blocks), [b.text for b in page.blocks])
+
+    def test_an_underlined_tilde_is_nearly_equal(self):
+        # Physics 5: "v₁f ≃ − v₁ᵢ", printed as a tilde with a rule under it
+        width = lambda text: sum(HELVETICA.get(c, 556) for c in text) * 10 / 1000
+        x = 60 + width("v ")
+        page = blocks_of(make_pdf([{"text": [(60, 600, 10, "v ~ - u")], "rules": [(x, 599, x + width("~"), 599)]}]))[0]
+        self.assertEqual(page.blocks[0].text, "v \u2243 - u")
 
     def test_a_rule_between_a_tables_rows_is_no_fraction(self):
         text = [(126, 607, 10, "Mass"), (126, 593, 10, "Volume")]
