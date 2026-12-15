@@ -1,0 +1,15 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "ocr2-kech102-ganit",
+ "section": "understand",
+ "source": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-inputs/chapters/ncert-class11-chemistry-ch2-structure-of-atom.pdf",
+ "pages": "14,17",
+ "course": "title=2. Structure of Atom;subject=Chemistry;learners=Class 11 students (NEET / JEE);exam=NEET / JEE;language=Hinglish",
+ "maker": "codex",
+ "reviewer": "codex",
+ "reviewer_model": "same",
+ "max_inr": 5,
+ "workers": 1,
+ "max_rounds": 1,
+ "note": "VM proof of BIE's mathematics reader (Navin, 15 December 2026, on a card: 'Math reader banao'; PR #439). Pages 14 and 17 of NCERT class 11 Chemistry chapter 2 draw Einstein's (2.7), Balmer's (2.8) and Rydberg's (2.9) equations instead of writing them. The runner fetches the reader's four files once into BIE_HOME/ganit and checks each sha256 (result 'ganit'); the page reader must put 'hν = hν₀ + ½ ...' before (2.7) and 'ν = 109,677(1/2²-1/n²)...' before (2.8) in the page records' native text, and name (2.9) in the page's notes, as in the cloud workspace. Codex maker and checker on the ChatGPT plan, Rs 0; the cap Rs 5 is on paid routes, of which there are none."
+}
