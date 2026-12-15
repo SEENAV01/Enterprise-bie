@@ -20,6 +20,8 @@ from __future__ import annotations
 import json
 import re
 
+from .reading import book_words, mend_cut
+
 KINDS = ("process", "structure", "classification", "comparison", "timeline", "cause_effect", "facts_numbers", "figure",
          "definition")
 MECHANICS = ("drag_to_target", "choose_and_see", "build_sequence", "slider_cause_effect", "assemble_parts",
@@ -197,6 +199,7 @@ def book_lines(pages, block_ids) -> list:
     wanted |= {host for page in pages for gone, host in getattr(page, "absorbed", ()) if gone in wanted}
     wanted |= {block.id for page in pages for block in page.blocks if block.id.split(".")[0] in wanted}
     text, owner, page_of, order, captions = "", [], {}, {}, []
+    words = book_words(block.text for page in pages for block in page.blocks)
     for page in pages:
         printed = printed_page(page)
         for index, (block, piece) in enumerate(_pieces(page)):
@@ -217,6 +220,8 @@ def book_lines(pages, block_ids) -> list:
                 continue
             if text:
                 joint = "" if text.endswith("-") and piece[:1].islower() else " "
+                if not joint and mend_cut(text, piece, words) != text + piece:   # the printer's cut: no hyphen
+                    text, owner = text[:-1], owner[:-1]
                 text += joint
                 owner.extend([None] * len(joint))
             text += piece
