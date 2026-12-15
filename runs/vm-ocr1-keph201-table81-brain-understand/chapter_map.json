@@ -1,0 +1,2846 @@
+{
+ "schema": "bie.brain.chapter-map/2",
+ "course": {
+  "title": "8. Mechanical Properties of Solids",
+  "subject": "Physics",
+  "learners": "Class 11 students (NEET / JEE)",
+  "exam": "NEET / JEE",
+  "language": "Hinglish",
+  "level": "neet_11_12",
+  "length_rule": "pages"
+ },
+ "level": "neet_11_12",
+ "source_sha256": "54ef32e2d3eb1e47e87f9d8e6a49423b8b2cc77e4ac5efbc7c34670c49462de6",
+ "page_count": 13,
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "content_types_version": "2026-10-27.1",
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "reviewer_independence": "same_model_temporary",
+ "pages": [
+  {
+   "page": 4,
+   "status": "passed",
+   "rounds": 1,
+   "summary": "Aorta tissue and rubber are elastomers: they sustain large elastic strains but need not follow Hooke’s law. Within the proportional elastic region, Young’s modulus is Y = σ/ε = FL/(AΔL), measured in Pa. Table 8.1 supplies density, Young’s modulus, ultimate strength and yield strength for nine materials.",
+   "boilerplate_block_ids": [
+    "p0004-b0001",
+    "p0004-b0036"
+   ],
+   "text_image_disagreements": [
+    {
+     "block_ids": [
+      "p0004-b9003",
+      "p0004-b9004",
+      "p0004-b9005",
+      "p0004-b9006"
+     ],
+     "text_says": "Table headers are fragmented and include 't th' and 'y (10°N m4)'; several symbols and units are missing.",
+     "image_shows": "Complete headers: Substance; Density ρ (kg m⁻³); Young’s modulus Y (10⁹ N m⁻²); Ultimate strength σᵤ (10⁶ N m⁻²); Yield strength σᵧ (10⁶ N m⁻²)."
+    },
+    {
+     "block_ids": [
+      "p0004-b9011",
+      "p0004-b9013",
+      "p0004-b9014"
+     ],
+     "text_says": "Glass*, Wood* and Bone*; bone’s Young’s modulus is '9A'; missing yield cells are blank.",
+     "image_shows": "Glass#, Wood# and Bone#; bone’s Young’s modulus is 9.4; yield cells contain dashes."
+    },
+    {
+     "block_ids": [
+      "p0004-b9012",
+      "p0004-b9015"
+     ],
+     "text_says": "Yield-strength cells are blank.",
+     "image_shows": "Concrete and polystyrene have explicit dashes in the yield-strength column."
+    },
+    {
+     "block_ids": [
+      "p0004-b9001",
+      "p0004-b9002"
+     ],
+     "text_says": "Only isolated tick labels '0.5' and '0.5 1.0' are supplied.",
+     "image_shows": "Both axes have 0, 0.5 and 1.0 ticks; horizontal axis is Strain and vertical axis is Stress (10⁶ N m⁻²), with direction arrows."
+    }
+   ],
+   "item_ids": [
+    "p004-i1",
+    "p004-i2",
+    "p004-i3",
+    "p004-i4",
+    "p004-i5",
+    "p004-i6",
+    "p004-i7",
+    "p004-i8",
+    "p004-i9",
+    "p004-i10",
+    "p004-i11",
+    "p004-i12",
+    "p004-i13",
+    "p004-i14",
+    "p004-i15",
+    "p004-i16",
+    "p004-i17",
+    "p004-i18",
+    "p004-i19",
+    "p004-i20",
+    "p004-i21",
+    "p004-i22",
+    "p004-i23",
+    "p004-i24",
+    "p004-i25",
+    "p004-i26"
+   ],
+   "last_problems": [],
+   "record": "understand--page-004.json",
+   "reused": false,
+   "reuse_refused": [],
+   "cost_usd": 0.0,
+   "seconds": 395.7
+  }
+ ],
+ "items": {
+  "p004-i1": {
+   "item_id": "p004-i1",
+   "kind": "diagram",
+   "parent_item_id": "",
+   "source": "image",
+   "block_ids": [],
+   "where_on_page": "upper left, graph",
+   "content": "Fig. 8.3: Stress versus strain for elastic tissue of aorta. The curve starts at the origin, initially rises gently and becomes progressively steeper as strain increases. Horizontal axis: Strain, ticks 0, 0.5 and 1.0, with a rightward direction arrow. Vertical axis: Stress (10⁶ N m⁻²), ticks 0, 0.5 and 1.0, with an upward direction arrow. The curve extends slightly beyond strain 1.0 and stress 1.0 × 10⁶ N m⁻²; no exact endpoint is specified.",
+   "content_type": "figure",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What problem does this graph answer?",
+     "answer": "It shows that the stress–strain response of an elastic material need not be a straight line: aorta tissue has a large elastic region but does not obey Hooke’s law over most of it.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "which",
+     "question": "Which feature distinguishes this curve from a Hooke’s-law graph?",
+     "answer": "Its increasing steepness distinguishes it from the constant-slope straight line associated with proportional stress and strain.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How should increasing steepness be interpreted?",
+     "answer": "For an equal additional strain, a progressively larger additional stress is required. The tangent slope is not constant, so one constant linear modulus cannot describe the entire curve.",
+     "basis": "outside"
+    },
+    {
+     "depth": 3,
+     "ask": "why",
+     "question": "Why does curvature not by itself imply permanent deformation?",
+     "answer": "Curvature tests proportionality, whereas permanent deformation is tested by unloading and checking whether the original dimensions return. These are distinct tests.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "stress as force per area",
+    "strain as fractional change in length",
+    "Hooke’s law",
+    "elastic recovery"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Recognise an elastomer curve; do not equate nonlinearity with plasticity.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "stress-strain curve",
+      "plain_meaning": "कितना stress देने पर कितना strain आता है, उसका graph",
+      "everyday_image": "rubber को थोड़ा-थोड़ा खींचकर हर बार खिंचाव देखना"
+     },
+     {
+      "term": "slope",
+      "plain_meaning": "graph कितना तेज़ ऊपर चढ़ रहा है",
+      "everyday_image": "पहले हल्की चढ़ाई, फिर खड़ी चढ़ाई"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: decide whether large recoverable stretching must follow a straight-line rule.",
+      "basis": "standard"
+     },
+     {
+      "step": "The aorta curve becomes steeper rather than remaining straight.",
+      "basis": "book"
+     },
+     {
+      "step": "Therefore distinguish elastic recovery from constant stress/strain proportionality.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Elastic tissue of the aorta, the large vessel carrying blood from the heart.",
+    "consequence": "Prepares the restriction of constant elastic moduli to the proportional region.",
+    "visual_verb": "trace the curve and compare successive tangent slopes",
+    "level_extra": "NEET/JEE trap: nonlinear elastic behaviour is not necessarily plastic behaviour; no unloading curve is drawn here.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "graph",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i2": {
+   "item_id": "p004-i2",
+   "kind": "diagram_label",
+   "parent_item_id": "p004-i1",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9002"
+   ],
+   "where_on_page": "graph horizontal axis",
+   "content": "Strain →; tick labels 0, 0.5, 1.0. The horizontal coordinate is dimensionless longitudinal strain.",
+   "content_type": "figure",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What does the horizontal axis measure?",
+     "answer": "It measures strain, with marked values 0, 0.5 and 1.0.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "which",
+     "question": "Which fractional extensions do 0.5 and 1.0 represent?",
+     "answer": "They represent changes in length equal to 50% and 100% of the original length respectively, not 0.5% and 1%.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why is no length unit attached?",
+     "answer": "Strain is a ratio of two lengths, so their units cancel.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "fractional change",
+    "longitudinal strain"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Convert fractional strain to percentage correctly.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "Strain",
+      "plain_meaning": "शुरू की लंबाई के मुकाबले लंबाई में बदलाव",
+      "everyday_image": "10 cm rubber का 5 cm और बढ़ना: strain 0.5"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: compare stretches of different starting lengths; divide extension by original length.",
+      "basis": "standard"
+     },
+     {
+      "step": "The resulting fraction has no unit and must be multiplied by 100 for a percentage.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Horizontal axis of Fig. 8.3.",
+    "consequence": "Strain 1 means an extension equal to the starting length.",
+    "visual_verb": "map fractional ticks onto percentage extension",
+    "level_extra": "The numerical rubber length is an illustrative example, not graph data.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i3": {
+   "item_id": "p004-i3",
+   "kind": "diagram_label",
+   "parent_item_id": "p004-i1",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9001"
+   ],
+   "where_on_page": "graph vertical axis",
+   "content": "Stress (10⁶ N m⁻²) ↑; tick labels 0, 0.5, 1.0.",
+   "content_type": "figure",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What does the vertical axis measure?",
+     "answer": "It measures stress on a scale of 10⁶ N m⁻².",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "which",
+     "question": "Which actual stresses correspond to 0.5 and 1.0?",
+     "answer": "They correspond to 5 × 10⁵ Pa and 10⁶ Pa respectively.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How is the scale factor used?",
+     "answer": "Multiply the displayed coordinate by 10⁶ N m⁻²; the axis number alone is not the stress in pascals.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "stress",
+    "powers of ten",
+    "pascal"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Read the axis multiplier before using graph values.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "Stress",
+      "plain_meaning": "हर unit area पर लगने वाला अंदरूनी restoring force",
+      "everyday_image": "एक ही खिंचाव मोटी और पतली डोरी पर अलग stress देता है"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: express large stresses without long tick numbers.",
+      "basis": "standard"
+     },
+     {
+      "step": "The axis uses a common 10⁶ multiplier, which must be restored in calculations.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Vertical axis of Fig. 8.3.",
+    "consequence": "A missing multiplier causes a million-fold unit error.",
+    "visual_verb": "expand a tick value into pascals",
+    "level_extra": "10⁶ Pa = 1 MPa.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i4": {
+   "item_id": "p004-i4",
+   "kind": "caption",
+   "parent_item_id": "p004-i1",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0015"
+   ],
+   "where_on_page": "below graph",
+   "content": "Fig. 8.3 Stress-strain curve for the elastic tissue of Aorta, the large tube (vessel) carrying blood from the heart.",
+   "content_type": "figure",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What material is plotted?",
+     "answer": "The graph represents elastic tissue of the aorta, not a metal wire.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "which",
+     "question": "Which vessel is identified as the aorta?",
+     "answer": "The caption identifies it as the large vessel carrying blood from the heart.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why is this a useful bodily example of elasticity?",
+     "answer": "The aortic wall stretches as blood is ejected and recoils between ejections, illustrating recoverable deformation in living tissue.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "heart pumps blood",
+    "elastic recovery"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Aorta tissue is a named example of an elastomer.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "Aorta",
+      "plain_meaning": "heart से blood बाहर ले जाने वाली बड़ी vessel",
+      "everyday_image": "pump से निकलती बड़ी लचीली pipe"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: connect the unusual elastic curve to a familiar body part.",
+      "basis": "standard"
+     },
+     {
+      "step": "The caption locates the tissue in the large blood vessel leaving the heart.",
+      "basis": "book"
+     }
+    ],
+    "example_or_place": "Heart → outgoing aorta → elastic vessel wall.",
+    "consequence": "Links the graph to biological elasticity.",
+    "visual_verb": "zoom from heart to vessel wall",
+    "level_extra": "Do not confuse aortic wall tissue with cardiac muscle.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "caption",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i5": {
+   "item_id": "p004-i5",
+   "kind": "paragraph",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0022",
+    "p0004-b0023",
+    "p0004-b0024",
+    "p0004-b0025",
+    "p0004-b0026",
+    "p0004-b0027",
+    "p0004-b0028",
+    "p0004-b0029",
+    "p0004-b0030"
+   ],
+   "where_on_page": "left column below caption",
+   "content": "As stated earlier, the stress-strain behaviour varies from material to material. For example, rubber can be pulled to several times its original length and still returns to its original shape. Fig. 8.3 shows stress-strain curve for the elastic tissue of aorta, present in the heart. Note that although elastic region is very large, the material does not obey Hooke’s law over most of the region. Secondly, there is no well defined plastic region.",
+   "content_type": "comparison",
+   "type_note": "Compares material responses and distinguishes elastic recovery from Hooke’s-law proportionality; 'earlier' is not a timeline and the figure reference does not make the paragraph a figure.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does this response differ from the familiar linear elastic response?",
+     "answer": "Rubber can recover after being stretched to several times its original length, while aorta tissue has a large elastic region that is mostly non-Hookean and has no well-defined plastic region.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What is the difference between elastic and Hookean behaviour?",
+     "answer": "Elastic behaviour concerns recovery after removing a load. Hookean behaviour concerns proportional stress and strain in the relevant range; elasticity does not require proportionality throughout that range.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why should the absence of a well-defined plastic region be stated cautiously?",
+     "answer": "It means the familiar distinct plastic segment cannot be identified here; it does not mean unlimited stretching without damage.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "where",
+     "question": "How should the paragraph’s phrase 'present in the heart' be located anatomically?",
+     "answer": "The aorta leaves the left ventricle; the graph concerns its vessel wall, rather than tissue inside a heart chamber.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "linear stress–strain graph",
+    "Hooke’s law",
+    "elastic and plastic deformation"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Elastic limit and proportional limit are not interchangeable; large strain does not necessarily mean plastic strain.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "elastic region",
+      "plain_meaning": "जहाँ load हटने पर चीज़ अपना पुराना आकार वापस पा लेती है",
+      "everyday_image": "खींची rubber का छोड़ने पर वापस आना"
+     },
+     {
+      "term": "plastic region",
+      "plain_meaning": "जहाँ load हटाने पर भी कुछ बदलाव रह जाता है",
+      "everyday_image": "मोड़ी तार का मुड़ा रह जाना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: decide whether every recoverable stretch must obey the straight-line rule.",
+      "basis": "standard"
+     },
+     {
+      "step": "Rubber recovers after large extension, and aorta has a large mostly non-Hookean elastic region.",
+      "basis": "book"
+     },
+     {
+      "step": "Therefore use recovery to identify elasticity, not straightness alone.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Rubber and elastic tissue of aorta.",
+    "consequence": "Explains why the following constant-modulus definition is introduced using the proportional region.",
+    "visual_verb": "stretch, release, and contrast straight and curved graphs",
+    "level_extra": "Avoid interpreting 'no well defined plastic region' as 'cannot break'.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "misconception",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i6": {
+   "item_id": "p004-i6",
+   "kind": "definition",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0031",
+    "p0004-b0032",
+    "p0004-b0033"
+   ],
+   "where_on_page": "end of left column",
+   "content": "Substances like tissue of aorta, rubber etc. which can be stretched to cause large strains are called elastomers.",
+   "content_type": "definition",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What name is given to the large-strain materials just discussed?",
+     "answer": "They are called elastomers; the page names rubber and aorta tissue.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "Which observations support this description?",
+     "answer": "Rubber returns to its original shape after being stretched several times its original length, and the aorta curve has a very large elastic region.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why is ordinary stretchability alone not the intended idea?",
+     "answer": "The context is large elastic strain, not merely a material that can be permanently drawn out. Recoverability distinguishes the elastic response being discussed.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "large longitudinal strain",
+    "elastic recovery"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Remember both named examples and the non-Hookean elastic behaviour.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "elastomers",
+      "plain_meaning": "ऐसे material जो बहुत खिंचकर भी elastic तरह से वापस आ सकते हैं",
+      "everyday_image": "rubber band को खींचकर छोड़ना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: name materials showing unusually large elastic stretching.",
+      "basis": "standard"
+     },
+     {
+      "step": "The book groups rubber and aorta tissue under elastomers.",
+      "basis": "book"
+     }
+    ],
+    "example_or_place": "Rubber; tissue of aorta.",
+    "consequence": "Provides an exception to treating the whole elastic region as linear.",
+    "visual_verb": "group rubber and aorta beneath one label",
+    "level_extra": "Large elastic strain is the identifying feature here, not a high Young’s modulus.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i7": {
+   "item_id": "p004-i7",
+   "kind": "heading",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0002"
+   ],
+   "where_on_page": "top right",
+   "content": "8.5 ELASTIC MODULI",
+   "content_type": "none",
+   "type_note": "",
+   "teachable": false,
+   "teacher_understanding": [],
+   "prerequisites": [],
+   "exam_importance": "low",
+   "exam_note": "",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [],
+    "example_or_place": "",
+    "consequence": "",
+    "visual_verb": "",
+    "level_extra": "",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "heading",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i8": {
+   "item_id": "p004-i8",
+   "kind": "definition",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0003",
+    "p0004-b0004",
+    "p0004-b0005",
+    "p0004-b0006",
+    "p0004-b0007",
+    "p0004-b0008"
+   ],
+   "where_on_page": "right column first paragraph",
+   "content": "The proportional region within the elastic limit of the stress-strain curve (region OA in Fig. 8.2) is of great importance for structural and manufacturing engineering designs. The ratio of stress and strain, called modulus of elasticity, is found to be a characteristic of the material.",
+   "content_type": "definition",
+   "type_note": "Defines modulus of elasticity and its proportional-region setting; the figure reference and word 'ratio' are supporting details.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "How can engineers compare stiffness without confusing it with specimen size?",
+     "answer": "The page introduces modulus of elasticity, the ratio of stress to strain, as a characteristic of the material in the proportional elastic region.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "Which part of the earlier curve is used?",
+     "answer": "The text identifies region OA of Fig. 8.2, the proportional region within the elastic limit.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why use stress and strain rather than force and extension?",
+     "answer": "Force depends on cross-sectional area and extension depends on starting length. Normalising them as F/A and ΔL/L separates those geometrical effects from material stiffness.",
+     "basis": "outside"
+    },
+    {
+     "depth": 3,
+     "ask": "how",
+     "question": "How is the ratio useful for design?",
+     "answer": "For a chosen material in the linear regime, strain can be estimated as stress divided by modulus, allowing dimensions to be selected to limit deformation.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "stress",
+    "strain",
+    "proportional region",
+    "elastic limit"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Modulus characterises material stiffness in the stated regime; it is not the spring constant of an arbitrary specimen.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "modulus of elasticity",
+      "plain_meaning": "एक तय strain पैदा करने के लिए कितना stress चाहिए, उसकी माप",
+      "everyday_image": "एक जैसा fractional खिंचाव पाने के लिए rubber और steel पर अलग stress चाहिए"
+     },
+     {
+      "term": "proportional region",
+      "plain_meaning": "जहाँ stress बढ़ने के साथ strain उसी अनुपात में बढ़ता है",
+      "everyday_image": "stress दुगुना तो strain भी दुगुना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: compare materials without letting wire thickness or length decide the result.",
+      "basis": "standard"
+     },
+     {
+      "step": "Use stress and strain to remove area and initial-length dependence.",
+      "basis": "standard"
+     },
+     {
+      "step": "Their ratio in the proportional region is the material’s modulus of elasticity.",
+      "basis": "book"
+     }
+    ],
+    "example_or_place": "Structural and manufacturing engineering designs.",
+    "consequence": "Introduces Young’s modulus as the longitudinal case.",
+    "visual_verb": "normalise force and extension before comparing materials",
+    "level_extra": "At fixed strain a larger modulus requires larger stress; at fixed stress it gives smaller strain.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "subtle",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i9": {
+   "item_id": "p004-i9",
+   "kind": "heading",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0009"
+   ],
+   "where_on_page": "right column upper middle",
+   "content": "8.5.1 Young’s Modulus",
+   "content_type": "none",
+   "type_note": "",
+   "teachable": false,
+   "teacher_understanding": [],
+   "prerequisites": [],
+   "exam_importance": "low",
+   "exam_note": "",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [],
+    "example_or_place": "",
+    "consequence": "",
+    "visual_verb": "",
+    "level_extra": "",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "heading",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i10": {
+   "item_id": "p004-i10",
+   "kind": "paragraph",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0010",
+    "p0004-b0011",
+    "p0004-b0012",
+    "p0004-b0013"
+   ],
+   "where_on_page": "right column below subsection heading",
+   "content": "Experimental observation [observations] show that for a given material, the magnitude of the strain produced is same whether the stress is tensile or compressive.",
+   "content_type": "comparison",
+   "type_note": "Compares tensile and compressive responses; the block’s following ratio phrase belongs to the definition.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How do tensile and compressive longitudinal responses compare here?",
+     "answer": "For a given material, the book states that the magnitudes of the resulting strains are the same for tensile and compressive stress.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What differs between the two strains?",
+     "answer": "Tension lengthens and compression shortens the specimen; with extension taken as positive, their strain signs differ.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How should the comparison be made precisely?",
+     "answer": "Compare equal magnitudes of stress in the small, proportional elastic regime under comparable conditions. The sentence is not a claim about unequal applied stresses or failure behaviour.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "tensile stress",
+    "compressive stress",
+    "strain magnitude",
+    "proportional elastic response"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Equal magnitudes, opposite deformation directions; do not extend the statement to buckling or fracture.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "tensile",
+      "plain_meaning": "खींचने वाला",
+      "everyday_image": "डोरी के दोनों सिरों को बाहर खींचना"
+     },
+     {
+      "term": "compressive",
+      "plain_meaning": "दबाकर छोटा करने वाला",
+      "everyday_image": "छोटे block को दोनों ओर से दबाना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: decide whether longitudinal stiffness needs separate definitions for pulling and pushing.",
+      "basis": "standard"
+     },
+     {
+      "step": "The text states equal strain magnitudes for the tensile and compressive cases.",
+      "basis": "book"
+     },
+     {
+      "step": "Use the same longitudinal modulus in the stated linear setting, while tracking direction separately.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "A straight specimen pulled or compressed along its length.",
+    "consequence": "The Young’s-modulus definition includes both tensile and compressive stress.",
+    "visual_verb": "pull and push matched specimens side by side",
+    "level_extra": "Magnitude equality requires equal stress magnitudes; thin-column buckling is not this material-response comparison.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "subtle",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i11": {
+   "item_id": "p004-i11",
+   "kind": "definition",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0013",
+    "p0004-b0014",
+    "p0004-b0016"
+   ],
+   "where_on_page": "right column above Eq. 8.7",
+   "content": "The ratio of tensile (or compressive) stress (σ) to the longitudinal strain (ε) is defined as Young’s modulus and is denoted by the symbol Y.",
+   "content_type": "definition",
+   "type_note": "This sentence defines the longitudinal elastic modulus; the ratio is its defining relation.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "Which modulus answers how difficult a material is to lengthen or shorten?",
+     "answer": "Young’s modulus Y is tensile or compressive stress divided by longitudinal strain.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "Which deformation makes this specifically Young’s modulus?",
+     "answer": "The denominator is longitudinal strain: the fractional change in length, not a shear or volume strain.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why does a larger Y indicate greater longitudinal stiffness?",
+     "answer": "Since strain equals stress/Y in the proportional region, larger Y gives less strain for the same stress.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "modulus of elasticity",
+    "longitudinal strain",
+    "tensile and compressive stress"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Pair longitudinal stress with longitudinal strain; a large Y means stiff, not necessarily strong.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "Young’s modulus",
+      "plain_meaning": "लंबाई बदलने के खिलाफ material कितना stiff है, उसकी माप",
+      "everyday_image": "एक जैसे stress पर steel का rubber से कम fractional खिंचना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: quantify resistance to length change rather than a generic shape change.",
+      "basis": "standard"
+     },
+     {
+      "step": "Divide longitudinal stress by longitudinal strain to define Y.",
+      "basis": "book"
+     },
+     {
+      "step": "A larger ratio means less fractional length change for a fixed stress.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Longitudinal loading of wires and rods.",
+    "consequence": "Provides the definition used in Eqs. 8.7 and 8.8.",
+    "visual_verb": "compare fractional length changes under matched stress",
+    "level_extra": "Young’s modulus is a stiffness parameter, not yield stress or ultimate strength.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i12": {
+   "item_id": "p004-i12",
+   "kind": "equation",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0018",
+    "p0004-b0020",
+    "p0004-b0021"
+   ],
+   "where_on_page": "right column Eq. 8.7",
+   "content": "Y = σ/ε  (8.7). Y: Young’s modulus, unit Pa = N m⁻²; σ: tensile or compressive stress, unit Pa; ε: longitudinal strain, dimensionless.",
+   "content_type": "facts_numbers",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What does Eq. 8.7 calculate?",
+     "answer": "It gives Young’s modulus as the stress divided by the corresponding longitudinal strain.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "What dimensional check supports the equation?",
+     "answer": "Because strain has no unit, the ratio has the same unit as stress, N m⁻² or Pa.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How is the equation related to a stress–strain slope?",
+     "answer": "On a straight proportional graph through the origin, σ/ε equals the constant slope. On a nonlinear curve, that ratio and the local tangent slope need not coincide.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "ratios",
+    "stress–strain graph",
+    "longitudinal strain"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Use fractional strain, not its percentage number; identify which variable is on each graph axis.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "σ",
+      "plain_meaning": "stress के लिए इस्तेमाल होने वाला Greek अक्षर sigma",
+      "everyday_image": "graph की ऊपर वाली stress reading"
+     },
+     {
+      "term": "ε",
+      "plain_meaning": "strain के लिए इस्तेमाल होने वाला Greek अक्षर epsilon",
+      "everyday_image": "लंबाई में बदलाव को शुरू की लंबाई से बाँटना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: calculate a material parameter from measured deformation.",
+      "basis": "standard"
+     },
+     {
+      "step": "Take stress divided by its corresponding fractional strain.",
+      "basis": "book"
+     },
+     {
+      "step": "In the linear region the ratio remains constant as the load changes.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Straight proportional region OA referenced on the page.",
+    "consequence": "Rearrange to σ = Yε or ε = σ/Y.",
+    "visual_verb": "divide stress by fractional strain and match to slope",
+    "level_extra": "If strain is supplied as a percentage, divide it by 100 before substitution.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "misconception",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i13": {
+   "item_id": "p004-i13",
+   "kind": "equation",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0023.2",
+    "p0004-b0025.2",
+    "p0004-b0026.2"
+   ],
+   "where_on_page": "right column Eq. 8.8",
+   "content": "From Eqs. (8.1) and (8.2), we have Y = (F/A)/(ΔL/L) = (F × L)/(A × ΔL)  (8.8). F: magnitude of axial force, N; A: original cross-sectional area, m²; L: original length, m; ΔL: change in length, m; Y: Young’s modulus, N m⁻².",
+   "content_type": "facts_numbers",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "How can Y be found from directly measurable quantities?",
+     "answer": "Measure force F, cross-sectional area A, original length L and change in length ΔL, then use Y = FL/(AΔL).",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "Which substitutions produce Eq. 8.8?",
+     "answer": "The displayed relation substitutes F/A for stress and ΔL/L for longitudinal strain.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How does dividing by ΔL/L produce the final form?",
+     "answer": "Division by a fraction multiplies by its reciprocal: (F/A) × (L/ΔL) = FL/(AΔL).",
+     "basis": "outside"
+    },
+    {
+     "depth": 3,
+     "ask": "consequence",
+     "question": "What predicts the extension of a wire?",
+     "answer": "Rearranging gives ΔL = FL/(AY). At fixed material and other dimensions, doubling F or L doubles extension, while doubling A halves it.",
+     "basis": "outside"
+    },
+    {
+     "depth": 3,
+     "ask": "why",
+     "question": "Why does changing a wire’s dimensions not change its Y?",
+     "answer": "Its extension changes with geometry so that FL/(AΔL) remains the same material parameter in the linear regime. The specimen’s axial spring constant is AY/L, not Y.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "stress F/A",
+    "longitudinal strain ΔL/L",
+    "division of fractions",
+    "original specimen dimensions"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Core numerical formula. For a circular wire A = πr²; diameter changes affect extension quadratically.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "A",
+      "plain_meaning": "खींचने की दिशा के आर-पार wire के कटे सिरे का area",
+      "everyday_image": "wire को काटने पर दिखता गोल चेहरा"
+     },
+     {
+      "term": "ΔL",
+      "plain_meaning": "शुरू की लंबाई से जितनी लंबाई बढ़ी या घटी",
+      "everyday_image": "खींचने से पहले और बाद के निशानों का फर्क"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: turn the abstract stress/strain ratio into a laboratory calculation.",
+      "basis": "standard"
+     },
+     {
+      "step": "Replace stress by F/A and strain by ΔL/L.",
+      "basis": "book"
+     },
+     {
+      "step": "Invert the strain fraction to obtain FL/(AΔL), then rearrange to predict deformation.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "A uniformly loaded wire or rod in its proportional elastic regime.",
+    "consequence": "Relates material stiffness, specimen geometry and extension.",
+    "visual_verb": "substitute, invert the fraction, and stretch a dimensioned wire",
+    "level_extra": "Use SI units; ΔL is not final length. k = AY/L follows from the standard spring relation F = kΔL.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "application",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i14": {
+   "item_id": "p004-i14",
+   "kind": "paragraph",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0027.2",
+    "p0004-b0028.2",
+    "p0004-b0029.2",
+    "p0004-b0030.2",
+    "p0004-b0031.2"
+   ],
+   "where_on_page": "right column below Eq. 8.8",
+   "content": "Since strain is a dimensionless quantity, the unit of Young’s modulus is the same as that of stress i.e., N m⁻² or Pascal (Pa). Table 8.1 gives the values of Young’s moduli and yield strengths of some material.",
+   "content_type": "facts_numbers",
+   "type_note": "States the unit and dimensional reasoning; the table reference is not itself a figure.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What is the SI unit of Young’s modulus?",
+     "answer": "N m⁻², also called Pascal (Pa).",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "What reason does the page give for this unit?",
+     "answer": "Strain is dimensionless, so dividing stress by strain leaves the stress unit unchanged.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why does dimensionless not mean strain has no physical meaning?",
+     "answer": "Its two lengths cancel in units but their ratio still measures relative deformation. Consequently a strain of 0.001 and 0.01 describe different deformations.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How is the dimensional formula obtained?",
+     "answer": "Force per area has dimensions [MLT⁻²]/[L²] = [ML⁻¹T⁻²]; these are also the dimensions of Y.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "dimensionless length ratio",
+    "force and area units"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Y, stress and pressure share SI units and dimensions, but represent different physical quantities.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "dimensionless",
+      "plain_meaning": "जिसमें unit आपस में कट जाती हैं",
+      "everyday_image": "2 cm को 10 cm से बाँटने पर सिर्फ 0.2 बचना"
+     },
+     {
+      "term": "Pascal (Pa)",
+      "plain_meaning": "1 square metre पर 1 newton force के बराबर stress की unit",
+      "everyday_image": "area पर फैला force"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: choose the correct unit for the new modulus.",
+      "basis": "standard"
+     },
+     {
+      "step": "Strain is dimensionless, so Y retains the unit of stress.",
+      "basis": "book"
+     }
+    ],
+    "example_or_place": "Young’s-modulus column of Table 8.1.",
+    "consequence": "Makes the table’s 10⁹ N m⁻² multiplier meaningful.",
+    "visual_verb": "cancel the length units and retain N m⁻²",
+    "level_extra": "Dimensional formula: [ML⁻¹T⁻²]; same dimensions do not make modulus identical to strength.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i15": {
+   "item_id": "p004-i15",
+   "kind": "paragraph",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0032.2",
+    "p0004-b0033.2"
+   ],
+   "where_on_page": "bottom of right column",
+   "content": "From the data given in Table 8.1, it is noticed that for metals Young’s moduli are large.",
+   "content_type": "comparison",
+   "type_note": "Draws a comparison from material data, rather than presenting a figure.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "What broad comparison does the page draw?",
+     "answer": "It notes that the listed metals have large Young’s moduli.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "How do the listed metal values compare with polystyrene?",
+     "answer": "The metals span 70–200 × 10⁹ N m⁻², whereas polystyrene is 3 × 10⁹ N m⁻².",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How does that affect strain at matched stress?",
+     "answer": "Within the proportional regime, a larger Y gives a smaller longitudinal strain because ε = σ/Y.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why should this not be turned into an absolute rule for every metal and non-metal?",
+     "answer": "The statement is based on this table, not an exhaustive comparison of all substances and conditions. The table itself shows glass relatively close to aluminium.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "Y = σ/ε",
+    "reading table multipliers"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Steel has the largest Y in this table; greater Y means less strain at equal stress.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "large Young’s moduli",
+      "plain_meaning": "उतना ही strain बनाने के लिए ज़्यादा stress चाहिए",
+      "everyday_image": "rubber के मुकाबले metal को खींचना मुश्किल"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: interpret the numbers as physical stiffness rather than memorise them.",
+      "basis": "standard"
+     },
+     {
+      "step": "The listed metals have relatively large Y values.",
+      "basis": "book"
+     },
+     {
+      "step": "At equal stress they therefore undergo relatively small elastic longitudinal strains.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Aluminium, copper, wrought iron and steel in Table 8.1.",
+    "consequence": "Connects material selection to deformation control.",
+    "visual_verb": "rank the modulus column and compare equal-stress strains",
+    "level_extra": "Do not conclude that the densest listed metal is the stiffest: copper is denser than steel but has lower Y.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "8.5",
+   "ncert_title": "ELASTIC MODULI",
+   "zone": "body"
+  },
+  "p004-i16": {
+   "item_id": "p004-i16",
+   "kind": "table",
+   "parent_item_id": "",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0034",
+    "p0004-b9003",
+    "p0004-b9004",
+    "p0004-b9005",
+    "p0004-b9006"
+   ],
+   "where_on_page": "lower page, Table 8.1 title and header",
+   "content": "Table 8.1 Young’s moduli and yield strenghs [strengths] of some material. Columns: Substance | Density ρ (kg m⁻³) | Young’s modulus Y (10⁹ N m⁻²) | Ultimate strength, σᵤ (10⁶ N m⁻²) | Yield strength σᵧ (10⁶ N m⁻²). Rows in order: Aluminium, Copper, Iron (wrought), Steel, Glass#, Concrete, Wood#, Bone#, Polystyrene. # denotes substance tested under compression.",
+   "content_type": "comparison",
+   "type_note": "The table compares material properties using numerical columns; it is not merely an illustration.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "Which properties can be compared independently?",
+     "answer": "The table lists density, Young’s modulus, ultimate strength and yield strength for each substance.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What is the difference between stiffness and the two strengths?",
+     "answer": "Y measures proportional elastic stiffness. Yield strength marks the onset of yielding, while ultimate strength is the maximum engineering stress sustained in the specified test; they are not stiffness measures.",
+     "basis": "outside"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How must the numerical columns be read?",
+     "answer": "Density is in kg m⁻³; multiply Young’s-modulus entries by 10⁹ Pa and both strength entries by 10⁶ Pa.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why are missing yield entries and compression marks important?",
+     "answer": "A dash supplies no numerical yield value and must not be read as zero. Compression-marked data refer to a different loading mode, so strength comparisons need that qualification.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "density as mass per volume",
+    "Young’s modulus",
+    "yielding",
+    "ultimate strength",
+    "powers of ten"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Y entries are in GPa but strength entries are in MPa. Stiffness, density and strength are distinct.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "Density ρ",
+      "plain_meaning": "एक unit volume में कितना mass है",
+      "everyday_image": "एक ही आकार के लकड़ी और metal के टुकड़ों का अलग भारीपन"
+     },
+     {
+      "term": "Ultimate strength",
+      "plain_meaning": "test में material जितना सबसे ज़्यादा engineering stress सहता है",
+      "everyday_image": "लोड बढ़ाते समय stress की सबसे ऊँची reading"
+     },
+     {
+      "term": "Yield strength",
+      "plain_meaning": "जिस stress के आसपास permanent बदलाव शुरू होता है",
+      "everyday_image": "तार इतनी मोड़ना कि छोड़ने पर पूरी सीधी न हो"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: select a material for deformation control without confusing stiffness with failure resistance.",
+      "basis": "standard"
+     },
+     {
+      "step": "The table separates density, elastic modulus and two strength measures.",
+      "basis": "book"
+     },
+     {
+      "step": "Read the appropriate column, its multiplier and its test qualification before comparing.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Table 8.1, nine engineering and biological materials.",
+    "consequence": "A material may rank differently in stiffness, density and strength.",
+    "visual_verb": "separate the columns and expand their unit multipliers",
+    "level_extra": "The table title omits ultimate strength and density, but both printed columns must still be taught.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "deep",
+   "deep_why": "misconception",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i17": {
+   "item_id": "p004-i17",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9007"
+   ],
+   "where_on_page": "table row 1",
+   "content": "Substance: Aluminium | Density ρ (kg m⁻³): 2710 | Young’s modulus Y (10⁹ N m⁻²): 70 | Ultimate strength σᵤ (10⁶ N m⁻²): 110 | Yield strength σᵧ (10⁶ N m⁻²): 95.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does aluminium compare with steel in density and modulus?",
+     "answer": "Aluminium has density 2710 versus steel’s 7860 kg m⁻³ and Y of 70 versus 200 × 10⁹ N m⁻².",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "How do its yield and ultimate strengths differ?",
+     "answer": "Its yield strength is 95 MPa and ultimate strength is 110 MPa; these describe different loading thresholds.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How would its equal-stress strain compare with steel?",
+     "answer": "In their proportional regions aluminium would strain 200/70, about 2.86 times as much as steel.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "table units",
+    "ε = σ/Y"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Use 70 × 10⁹ Pa for aluminium’s Y.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: compare lightness with resistance to deformation.",
+      "basis": "standard"
+     },
+     {
+      "step": "Aluminium is less dense and has lower Y than steel in this table.",
+      "basis": "book"
+     },
+     {
+      "step": "Lower density does not by itself determine the elastic strain; use Y.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Aluminium row in Table 8.1.",
+    "consequence": "Distinguishes density from stiffness.",
+    "visual_verb": "highlight aluminium and steel across two columns",
+    "level_extra": "Strength entries use 10⁶ Pa, not 10⁹ Pa.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i18": {
+   "item_id": "p004-i18",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9008"
+   ],
+   "where_on_page": "table row 2",
+   "content": "Substance: Copper | Density ρ (kg m⁻³): 8890 | Young’s modulus Y (10⁹ N m⁻²): 110 | Ultimate strength σᵤ (10⁶ N m⁻²): 400 | Yield strength σᵧ (10⁶ N m⁻²): 200.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does copper compare with steel in modulus and ultimate strength?",
+     "answer": "Copper has lower Y, 110 versus 200 GPa, but the same listed ultimate strength, 400 MPa.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What difference in yield strength remains?",
+     "answer": "Copper’s yield strength is 200 MPa compared with steel’s 250 MPa.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why is their equal ultimate strength not evidence of equal stiffness?",
+     "answer": "Ultimate strength concerns the maximum stress in a test, whereas Y concerns stress divided by small elastic strain. They measure different responses.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "Young’s modulus versus strength",
+    "table units"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Copper and steel share the listed ultimate strength but not Y.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: test whether equally strong materials must be equally stiff.",
+      "basis": "standard"
+     },
+     {
+      "step": "Copper and steel have equal listed ultimate strength but different moduli.",
+      "basis": "book"
+     },
+     {
+      "step": "Therefore stiffness cannot be inferred from ultimate strength alone.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Copper and steel rows.",
+    "consequence": "Provides a numerical counterexample to stiffness–strength confusion.",
+    "visual_verb": "match the strength cells while separating modulus cells",
+    "level_extra": "Copper is the densest material listed, but not the stiffest.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i19": {
+   "item_id": "p004-i19",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9009"
+   ],
+   "where_on_page": "table row 3",
+   "content": "Substance: Iron (wrought) | Density ρ (kg m⁻³): 7800–7900 | Young’s modulus Y (10⁹ N m⁻²): 190 | Ultimate strength σᵤ (10⁶ N m⁻²): 330 | Yield strength σᵧ (10⁶ N m⁻²): 170.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does wrought iron compare with steel?",
+     "answer": "Its density range includes steel’s 7860 kg m⁻³, but its Y, ultimate strength and yield strength are lower: 190 GPa, 330 MPa and 170 MPa respectively.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What is distinctive about the density cell?",
+     "answer": "It gives a range, 7800–7900 kg m⁻³, rather than one value.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How does its lower Y affect equal-stress strain relative to steel?",
+     "answer": "It gives slightly more strain because strain is inversely proportional to Y in the linear regime.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "reading a numerical range",
+    "ε = σ/Y",
+    "table units"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Wrought iron Y = 190 GPa, close to but below steel’s 200 GPa.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: decide whether similar densities imply identical elastic response.",
+      "basis": "standard"
+     },
+     {
+      "step": "Wrought iron and steel have similar densities but different Y values.",
+      "basis": "book"
+     },
+     {
+      "step": "Use the material-specific Y to predict strain.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Wrought iron row.",
+    "consequence": "Density alone is insufficient to calculate extension.",
+    "visual_verb": "align the density range and compare modulus values",
+    "level_extra": "Keep 'Iron (wrought)' as the specified material rather than treating every iron sample identically.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i20": {
+   "item_id": "p004-i20",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9010"
+   ],
+   "where_on_page": "table row 4",
+   "content": "Substance: Steel | Density ρ (kg m⁻³): 7860 | Young’s modulus Y (10⁹ N m⁻²): 200 | Ultimate strength σᵤ (10⁶ N m⁻²): 400 | Yield strength σᵧ (10⁶ N m⁻²): 250.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "Where does steel rank in the listed modulus values?",
+     "answer": "Its Y of 200 × 10⁹ N m⁻² is the largest in this table.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "How do its modulus and strengths differ numerically and physically?",
+     "answer": "The table gives Y = 200 GPa, yield strength = 250 MPa and ultimate strength = 400 MPa, as separate properties.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How should 200 in this row be entered in an SI calculation?",
+     "answer": "As 200 × 10⁹ Pa = 2 × 10¹¹ Pa, not 200 Pa or 200 × 10⁶ Pa.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "powers of ten",
+    "modulus and strength distinction"
+   ],
+   "exam_importance": "high",
+   "exam_note": "Common numerical value: Y of steel = 2 × 10¹¹ Pa.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: identify the material producing the least strain under matched stress.",
+      "basis": "standard"
+     },
+     {
+      "step": "Steel has the largest listed Y.",
+      "basis": "book"
+     },
+     {
+      "step": "Within the proportional regime it therefore has the smallest strain among these entries at equal stress.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Steel row in Table 8.1.",
+    "consequence": "Provides a common modulus for wire-extension calculations.",
+    "visual_verb": "expand 200 GPa into 2 × 10¹¹ Pa",
+    "level_extra": "Do not equate the listed yield strength with Y.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i21": {
+   "item_id": "p004-i21",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9011"
+   ],
+   "where_on_page": "table row 5",
+   "content": "Substance: Glass# | Density ρ (kg m⁻³): 2190 | Young’s modulus Y (10⁹ N m⁻²): 65 | Ultimate strength σᵤ (10⁶ N m⁻²): 50 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does glass compare with aluminium in Y?",
+     "answer": "Glass has Y = 65 GPa, relatively close to aluminium’s 70 GPa.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What qualifications distinguish the glass row?",
+     "answer": "Glass is marked as tested under compression and has a dash instead of a numerical yield strength.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why should the dash not be substituted as zero?",
+     "answer": "The table has not supplied a yield-strength value. A missing value is not a measurement of zero stress.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "table unit multipliers",
+    "compression",
+    "meaning of missing data"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Glass is a compression-marked entry; do not infer a tensile strength from it.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: compare a non-metal with a metal without overlooking testing conditions.",
+      "basis": "standard"
+     },
+     {
+      "step": "Glass has a substantial Y and a compression marker.",
+      "basis": "book"
+     },
+     {
+      "step": "Read stiffness separately from strength and preserve the loading qualification.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Glass row.",
+    "consequence": "Prevents treating every non-metal as having a very small modulus.",
+    "visual_verb": "highlight the compression marker and missing-value dash",
+    "level_extra": "A dash is neither a zero value nor permission to invent a value.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i22": {
+   "item_id": "p004-i22",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9012"
+   ],
+   "where_on_page": "table row 6",
+   "content": "Substance: Concrete | Density ρ (kg m⁻³): 2320 | Young’s modulus Y (10⁹ N m⁻²): 30 | Ultimate strength σᵤ (10⁶ N m⁻²): 40 | Yield strength σᵧ (10⁶ N m⁻²): —.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does concrete compare with glass?",
+     "answer": "Concrete has greater density, 2320 versus 2190 kg m⁻³, but lower Y, 30 versus 65 GPa, and lower listed ultimate strength, 40 versus 50 MPa.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What yield-strength information is available?",
+     "answer": "Neither row supplies a numerical yield strength; both use dashes.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How should its test mode be reported from this page?",
+     "answer": "Concrete has no printed # marker here. The row should be reproduced without adding a compression marker not shown in the source.",
+     "basis": "book"
+    }
+   ],
+   "prerequisites": [
+    "density versus modulus",
+    "table markers"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Concrete Y = 30 × 10⁹ Pa; preserve the table’s actual markings.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: avoid ranking stiffness by density.",
+      "basis": "standard"
+     },
+     {
+      "step": "Concrete is denser than glass but has a lower listed modulus.",
+      "basis": "book"
+     },
+     {
+      "step": "Choose the modulus column rather than density to compare small elastic deformation.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Concrete row in Table 8.1.",
+    "consequence": "Reinforces that mass per volume and stiffness are distinct.",
+    "visual_verb": "compare opposite rankings in density and modulus",
+    "level_extra": "Do not silently add a compression marker to concrete.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i23": {
+   "item_id": "p004-i23",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9013"
+   ],
+   "where_on_page": "table row 7",
+   "content": "Substance: Wood# | Density ρ (kg m⁻³): 525 | Young’s modulus Y (10⁹ N m⁻²): 13 | Ultimate strength σᵤ (10⁶ N m⁻²): 50 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.",
+   "content_type": "comparison",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How do wood and glass compare in strength and modulus?",
+     "answer": "Both have listed ultimate strength 50 MPa under compression, but wood’s Y is 13 GPa versus glass’s 65 GPa.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "How does wood’s density stand out?",
+     "answer": "Its density of 525 kg m⁻³ is the lowest listed.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How do their linear elastic strains compare at equal stress?",
+     "answer": "Wood’s strain would be five times glass’s using these Y values, since 65/13 = 5.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "inverse proportionality",
+    "compression test marker"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Wood is compression-marked; equal ultimate strengths do not imply equal Y.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: compare deformation for materials with the same listed ultimate strength.",
+      "basis": "standard"
+     },
+     {
+      "step": "Wood and glass have different moduli despite equal ultimate-strength entries.",
+      "basis": "book"
+     },
+     {
+      "step": "Predict strain with Y, not ultimate strength.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Wood and glass rows.",
+    "consequence": "Supplies another clear stiffness–strength contrast.",
+    "visual_verb": "hold strength fixed and compare elastic strain",
+    "level_extra": "The value belongs to the specified table entry; wood’s directional dependence is not described on this page.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i24": {
+   "item_id": "p004-i24",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9014"
+   ],
+   "where_on_page": "table row 8",
+   "content": "Substance: Bone# | Density ρ (kg m⁻³): 1900 | Young’s modulus Y (10⁹ N m⁻²): 9.4 | Ultimate strength σᵤ (10⁶ N m⁻²): 170 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.",
+   "content_type": "comparison",
+   "type_note": "1900 is a density, not a year; this row compares material properties, not historical events.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "How does bone compare with wood in Y and ultimate strength?",
+     "answer": "Bone has lower Y, 9.4 versus 13 GPa, but higher listed ultimate strength, 170 versus 50 MPa; both are compression-marked.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "What is the significance of 1900 in this row?",
+     "answer": "It is bone’s density in kg m⁻³, not a date or modulus.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why can lower Y coexist with higher ultimate strength?",
+     "answer": "Y measures the initial proportional elastic response, while ultimate strength measures the maximum engineering stress in a test. One property does not fix the other.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "modulus versus strength",
+    "density units",
+    "compression"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Bone Y = 9.4 × 10⁹ Pa, read from the image; test is under compression.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [],
+    "why_chain": [
+     {
+      "step": "Need: understand whether a less stiff biological material must also have lower strength.",
+      "basis": "standard"
+     },
+     {
+      "step": "Bone has lower Y but higher ultimate strength than wood in the table.",
+      "basis": "book"
+     },
+     {
+      "step": "Separate elastic deformation from maximum stress capacity.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Bone as the table’s biological solid tested under compression.",
+    "consequence": "Connects mechanical properties to body materials without equating them with elastomers.",
+    "visual_verb": "contrast the modulus and strength rankings",
+    "level_extra": "Bone’s presence here does not classify it as an elastomer; aorta tissue is the elastomer example.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i25": {
+   "item_id": "p004-i25",
+   "kind": "table_row",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b9015"
+   ],
+   "where_on_page": "table row 9",
+   "content": "Substance: Polystyrene | Density ρ (kg m⁻³): 1050 | Young’s modulus Y (10⁹ N m⁻²): 3 | Ultimate strength σᵤ (10⁶ N m⁻²): 48 | Yield strength σᵧ (10⁶ N m⁻²): —.",
+   "content_type": "comparison",
+   "type_note": "Lists material properties; there is no time sequence.",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "compare",
+     "question": "Where does polystyrene rank in the modulus column?",
+     "answer": "Its Y of 3 GPa is the smallest listed, below bone’s 9.4 GPa.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "difference",
+     "question": "Does it also have the smallest density?",
+     "answer": "No. Its density is 1050 kg m⁻³, while wood’s is lower at 525 kg m⁻³.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "how",
+     "question": "How does its modulus affect equal-stress strain?",
+     "answer": "Within each material’s proportional regime, it has the greatest strain among these listed values because it has the smallest Y.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "table comparison",
+    "ε = σ/Y"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "Smallest Y in this table does not imply lowest density or classify the material as an elastomer.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "Polystyrene",
+      "plain_meaning": "एक तरह का plastic material",
+      "everyday_image": "plastic का कोई हल्का solid टुकड़ा"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: identify the least stiff listed material rather than the least dense.",
+      "basis": "standard"
+     },
+     {
+      "step": "Polystyrene has the smallest Y, but wood has the smallest density.",
+      "basis": "book"
+     },
+     {
+      "step": "Rank each property separately.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Polystyrene row, Y = 3 × 10⁹ Pa.",
+    "consequence": "Completes the table’s stiffness range from 3 to 200 GPa.",
+    "visual_verb": "mark the minimum modulus separately from minimum density",
+    "level_extra": "Do not substitute foam properties for the printed polystyrene data.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "teach",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  },
+  "p004-i26": {
+   "item_id": "p004-i26",
+   "kind": "caption",
+   "parent_item_id": "p004-i16",
+   "source": "both",
+   "block_ids": [
+    "p0004-b0035"
+   ],
+   "where_on_page": "below table",
+   "content": "# Substance tested under compression",
+   "content_type": "facts_numbers",
+   "type_note": "",
+   "teachable": true,
+   "teacher_understanding": [
+    {
+     "depth": 1,
+     "ask": "what",
+     "question": "What does the # marker mean?",
+     "answer": "It identifies a substance tested under compression.",
+     "basis": "book"
+    },
+    {
+     "depth": 1,
+     "ask": "evidence",
+     "question": "Which printed entries carry it?",
+     "answer": "Glass, wood and bone carry the # marker in the image.",
+     "basis": "book"
+    },
+    {
+     "depth": 2,
+     "ask": "why",
+     "question": "Why preserve this qualification when using strength data?",
+     "answer": "A material’s resistance to failure can depend on whether it is pulled or compressed. A compressive strength should not automatically be reported as tensile strength.",
+     "basis": "outside"
+    }
+   ],
+   "prerequisites": [
+    "compression versus tension",
+    "table footnotes"
+   ],
+   "exam_importance": "medium",
+   "exam_note": "The marker is #, not an asterisk; marked materials are glass, wood and bone.",
+   "tests_item_ids": [],
+   "unpack": {
+    "terms": [
+     {
+      "term": "tested under compression",
+      "plain_meaning": "खींचकर नहीं, दबाकर test किया गया",
+      "everyday_image": "block को दो plates के बीच दबाना"
+     }
+    ],
+    "why_chain": [
+     {
+      "step": "Need: know which loading experiment produced an entry.",
+      "basis": "standard"
+     },
+     {
+      "step": "The # footnote specifies compression for marked substances.",
+      "basis": "book"
+     },
+     {
+      "step": "Retain that condition when interpreting the numbers.",
+      "basis": "standard"
+     }
+    ],
+    "example_or_place": "Glass#, Wood#, Bone#.",
+    "consequence": "Prevents unqualified tensile interpretations of compression-marked data.",
+    "visual_verb": "connect each # to plates compressing a sample",
+    "level_extra": "Do not add the marker to unmarked rows.",
+    "real_world_example": {
+     "place": "",
+     "actors": [],
+     "goods": [],
+     "numbers": [],
+     "steps": [],
+     "term_after": "",
+     "real_life_link": ""
+    }
+   },
+   "teach_depth": "normal",
+   "deep_why": "",
+   "role": "caption",
+   "page": 4,
+   "ncert_section": "",
+   "ncert_title": "",
+   "zone": "body"
+  }
+ },
+ "ncert_sections": [
+  {
+   "block_id": "p0004-b0002",
+   "page": 4,
+   "number": "8.5",
+   "title": "ELASTIC MODULI",
+   "level": 1,
+   "zone": "body"
+  }
+ ],
+ "map": {
+  "chapter_title": "8. Mechanical Properties of Solids",
+  "chapter_summary": "Book: Elastic materials can sustain large recoverable strains without a proportional stress–strain response. Within the proportional elastic region, elastic moduli characterise material response; Young’s modulus relates longitudinal stress and strain, while the supplied table compares density, modulus and strength for nine materials.",
+  "concepts": [
+   {
+    "concept_id": "c1",
+    "name": "Elastomers: elastic recovery without Hooke’s law",
+    "item_ids": [
+     "p004-i5",
+     "p004-i6"
+    ],
+    "content_type": "comparison",
+    "core_explanation": "Book: Rubber can stretch to several times its original length and recover its original shape; substances such as rubber and aorta tissue that undergo large strains are called elastomers. Aorta tissue has a large elastic region but does not obey Hooke’s law over most of it and has no well-defined plastic region, so elastic recovery must not be confused with proportional stress and strain."
+   },
+   {
+    "concept_id": "c2",
+    "name": "Reading the aorta stress–strain curve",
+    "item_ids": [
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4"
+    ],
+    "content_type": "figure",
+    "core_explanation": "Book: Fig. 8.3 represents elastic tissue of the aorta, the large vessel carrying blood from the heart; horizontal strain is dimensionless, with ticks 0, 0.5 and 1.0, and vertical stress is in 10⁶ N m⁻² with the same tick labels. The curve starts at the origin, rises gently at first and becomes progressively steeper, extending slightly beyond both 1.0 ticks without a specified exact endpoint. Outside, standard graph interpretation: its changing steepness shows that stress is not proportional to strain across the plotted range."
+   },
+   {
+    "concept_id": "c3",
+    "name": "Modulus of elasticity in the proportional region",
+    "item_ids": [
+     "p004-i8"
+    ],
+    "content_type": "definition",
+    "core_explanation": "Book: In the proportional region within the elastic limit, identified as OA in Fig. 8.2, the ratio of stress to strain is called the modulus of elasticity and is characteristic of the material. This region is important in structural and manufacturing engineering design; the stated proportional-region condition must accompany use of a constant modulus."
+   },
+   {
+    "concept_id": "c4",
+    "name": "Young’s modulus and tensile–compressive response",
+    "item_ids": [
+     "p004-i10",
+     "p004-i11",
+     "p004-i12"
+    ],
+    "content_type": "definition",
+    "core_explanation": "Book: Young’s modulus Y is the ratio of tensile or compressive stress σ to longitudinal strain ε: Y = σ/ε, Eq. (8.7). For a given material, the stated experimental observation is that equal magnitudes of tensile and compressive stress produce equal strain magnitudes in the proportional elastic response. Strain is dimensionless, so Y has the stress unit Pa or N m⁻²."
+   },
+   {
+    "concept_id": "c5",
+    "name": "Young’s modulus from force and specimen dimensions",
+    "item_ids": [
+     "p004-i13",
+     "p004-i14"
+    ],
+    "content_type": "facts_numbers",
+    "core_explanation": "Book: Substituting stress F/A and longitudinal strain ΔL/L gives Y = (F/A)/(ΔL/L) = FL/(AΔL), Eq. (8.8), where F is axial force, A original cross-sectional area, L original length and ΔL the length change. With F in N and lengths in m, Y is in N m⁻² or Pa because strain is a dimensionless length ratio. Outside, algebraic interpretation: ΔL = FL/(AY), so extension comparisons must account for load and geometry as well as material."
+   },
+   {
+    "concept_id": "c6",
+    "name": "Reading the material-properties table",
+    "item_ids": [
+     "p004-i15",
+     "p004-i16",
+     "p004-i26"
+    ],
+    "content_type": "comparison",
+    "core_explanation": "Book: Table 8.1 lists density ρ in kg m⁻³, Young’s modulus Y in 10⁹ N m⁻², ultimate strength σᵤ and yield strength σᵧ in 10⁶ N m⁻²; the text notes that metals have large Young’s moduli. The # marker identifies substances tested under compression and applies to glass, wood and bone. Outside, standard interpretation: modulus measures resistance to elastic strain rather than strength, and a dash denotes an unreported value, not zero."
+   },
+   {
+    "concept_id": "c7",
+    "name": "Metal data: aluminium, copper, wrought iron and steel",
+    "item_ids": [
+     "p004-i17",
+     "p004-i18",
+     "p004-i19",
+     "p004-i20"
+    ],
+    "content_type": "comparison",
+    "core_explanation": "Book: In the column order (ρ, Y, σᵤ, σᵧ), using Table 8.1 units, aluminium is (2710, 70, 110, 95), copper (8890, 110, 400, 200), wrought iron (7800–7900, 190, 330, 170) and steel (7860, 200, 400, 250). Outside, direct comparison of these data: steel has the largest modulus among these metals, while copper and steel share the listed ultimate strength but differ in modulus and yield strength. Consequently, equal listed ultimate strength does not imply equal elastic strain under equal stress."
+   },
+   {
+    "concept_id": "c8",
+    "name": "Other material data and compression-test qualifications",
+    "item_ids": [
+     "p004-i21",
+     "p004-i22",
+     "p004-i23",
+     "p004-i24",
+     "p004-i25"
+    ],
+    "content_type": "comparison",
+    "core_explanation": "Book: In the column order (ρ, Y, σᵤ, σᵧ), using Table 8.1 units, glass# is (2190, 65, 50, —), concrete (2320, 30, 40, —), wood# (525, 13, 50, —), bone# (1900, 9.4, 170, —) and polystyrene (1050, 3, 48, —). Glass, wood and bone carry the compression-test marker; concrete and polystyrene do not carry that marker in the supplied table, and all five have unreported yield strengths. Outside, direct comparison: bone’s listed ultimate strength exceeds glass’s despite its smaller modulus, illustrating why modulus and strength must be read separately and test conditions retained."
+   }
+  ],
+  "relations": [
+   {
+    "from_concept": "c2",
+    "relation": "example_of",
+    "to_concept": "c1",
+    "note": "Book: The aorta curve illustrates large-strain elastomer behaviour."
+   },
+   {
+    "from_concept": "c3",
+    "relation": "contrasts_with",
+    "to_concept": "c1",
+    "note": "Book: A constant proportional-region modulus is distinguished from largely non-Hookean elastic behaviour."
+   },
+   {
+    "from_concept": "c4",
+    "relation": "type_of",
+    "to_concept": "c3",
+    "note": "Book: Young’s modulus is the elastic modulus for longitudinal tensile or compressive deformation."
+   },
+   {
+    "from_concept": "c4",
+    "relation": "depends_on",
+    "to_concept": "c3",
+    "note": "The general stress-to-strain ratio and its proportional-region restriction precede its longitudinal form."
+   },
+   {
+    "from_concept": "c5",
+    "relation": "depends_on",
+    "to_concept": "c4",
+    "note": "Book: Substitution into Y = σ/ε gives FL/(AΔL)."
+   },
+   {
+    "from_concept": "c6",
+    "relation": "depends_on",
+    "to_concept": "c4",
+    "note": "Interpreting the modulus column requires the physical meaning and units of Y."
+   },
+   {
+    "from_concept": "c7",
+    "relation": "part_of",
+    "to_concept": "c6",
+    "note": "Book: These four metal rows belong to Table 8.1."
+   },
+   {
+    "from_concept": "c8",
+    "relation": "part_of",
+    "to_concept": "c6",
+    "note": "Book: These five other material rows belong to Table 8.1."
+   },
+   {
+    "from_concept": "c7",
+    "relation": "depends_on",
+    "to_concept": "c6",
+    "note": "Read the shared column units and distinguish the properties before comparing metal values."
+   },
+   {
+    "from_concept": "c8",
+    "relation": "depends_on",
+    "to_concept": "c6",
+    "note": "The shared units, missing-data notation and compression footnote govern these comparisons."
+   }
+  ],
+  "prerequisites_to_teach": [
+   {
+    "name": "Axial tensile and compressive stress, σ = F/A",
+    "why_needed": "Identify loading direction and calculate force per original cross-sectional area.",
+    "needed_for": [
+     "c2",
+     "c3",
+     "c4",
+     "c5"
+    ],
+    "basis": "book"
+   },
+   {
+    "name": "Longitudinal strain, ε = ΔL/L, and original specimen dimensions",
+    "why_needed": "Interpret large strain and the graph’s horizontal axis, and substitute the dimensionless length ratio into Y.",
+    "needed_for": [
+     "c1",
+     "c2",
+     "c3",
+     "c4",
+     "c5"
+    ],
+    "basis": "book"
+   },
+   {
+    "name": "Elastic recovery, plastic deformation, elastic limit and Hooke’s law",
+    "why_needed": "Distinguish recoverability from proportionality and identify the region where a constant modulus is used.",
+    "needed_for": [
+     "c1",
+     "c2",
+     "c3",
+     "c4",
+     "c5"
+    ],
+    "basis": "book"
+   },
+   {
+    "name": "Graph coordinates, straight-line proportionality and changing steepness",
+    "why_needed": "Read the aorta curve and contrast it with a proportional stress–strain segment.",
+    "needed_for": [
+     "c2",
+     "c3"
+    ],
+    "basis": "outside"
+   },
+   {
+    "name": "Ratios, division of fractions, SI units and powers of ten",
+    "why_needed": "Derive FL/(AΔL), interpret Pa, and correctly apply the different table multipliers.",
+    "needed_for": [
+     "c2",
+     "c4",
+     "c5",
+     "c6",
+     "c7",
+     "c8"
+    ],
+    "basis": "outside"
+   },
+   {
+    "name": "Density as mass per volume",
+    "why_needed": "Read the density column in kg m⁻³ without confusing it with stiffness or strength.",
+    "needed_for": [
+     "c6",
+     "c7",
+     "c8"
+    ],
+    "basis": "outside"
+   },
+   {
+    "name": "Yield strength and ultimate strength as distinct stress measures",
+    "why_needed": "Understand yielding versus maximum supported stress and avoid equating either strength column with Young’s modulus.",
+    "needed_for": [
+     "c6",
+     "c7",
+     "c8"
+    ],
+    "basis": "outside"
+   }
+  ],
+  "prerequisite_note": "",
+  "cross_references": [
+   {
+    "from_item_id": "p004-i5",
+    "reference_text": "As stated earlier: stress–strain behaviour varies from material to material",
+    "resolved_item_id": "UNRESOLVED: earlier discussion not supplied"
+   },
+   {
+    "from_item_id": "p004-i5",
+    "reference_text": "Fig. 8.3",
+    "resolved_item_id": "p004-i1"
+   },
+   {
+    "from_item_id": "p004-i8",
+    "reference_text": "region OA in Fig. 8.2",
+    "resolved_item_id": "UNRESOLVED: Fig. 8.2 not supplied"
+   },
+   {
+    "from_item_id": "p004-i13",
+    "reference_text": "Eq. (8.1)",
+    "resolved_item_id": "UNRESOLVED: Eq. (8.1) not supplied"
+   },
+   {
+    "from_item_id": "p004-i13",
+    "reference_text": "Eq. (8.2)",
+    "resolved_item_id": "UNRESOLVED: Eq. (8.2) not supplied"
+   },
+   {
+    "from_item_id": "p004-i14",
+    "reference_text": "Table 8.1",
+    "resolved_item_id": "p004-i16"
+   },
+   {
+    "from_item_id": "p004-i15",
+    "reference_text": "Table 8.1",
+    "resolved_item_id": "p004-i16"
+   },
+   {
+    "from_item_id": "p004-i16",
+    "reference_text": "# denotes substance tested under compression",
+    "resolved_item_id": "p004-i26"
+   },
+   {
+    "from_item_id": "p004-i21",
+    "reference_text": "Glass#",
+    "resolved_item_id": "p004-i26"
+   },
+   {
+    "from_item_id": "p004-i23",
+    "reference_text": "Wood#",
+    "resolved_item_id": "p004-i26"
+   },
+   {
+    "from_item_id": "p004-i24",
+    "reference_text": "Bone#",
+    "resolved_item_id": "p004-i26"
+   }
+  ],
+  "question_links": [],
+  "teaching_order": [
+   "c1",
+   "c2",
+   "c3",
+   "c4",
+   "c5",
+   "c6",
+   "c7",
+   "c8"
+  ],
+  "exam_focus": [
+   {
+    "concept_id": "c1",
+    "why": "Outside, exam judgement: distinguishes elastic behaviour from Hooke’s law, a central conceptual trap."
+   },
+   {
+    "concept_id": "c2",
+    "why": "Outside, exam judgement: tests nonlinear graph recognition, dimensionless strain and stress-axis multipliers."
+   },
+   {
+    "concept_id": "c3",
+    "why": "Outside, exam judgement: the proportional-region restriction prevents invalid constant-modulus reasoning."
+   },
+   {
+    "concept_id": "c4",
+    "why": "Outside, exam judgement: Y = σ/ε, its units and tensile–compressive interpretation support conceptual and numerical questions."
+   },
+   {
+    "concept_id": "c5",
+    "why": "Outside, exam judgement: FL/(AΔL) supports load, length, area and extension calculations and proportional comparisons."
+   },
+   {
+    "concept_id": "c6",
+    "why": "Outside, exam judgement: differentiating stiffness from strength and reading unit multipliers and footnotes prevents table-based errors."
+   },
+   {
+    "concept_id": "c7",
+    "why": "Outside, exam judgement: the metal data provide direct comparisons, especially steel’s modulus and copper–steel strength differences."
+   },
+   {
+    "concept_id": "c8",
+    "why": "Outside, exam judgement: compression markers, missing yield data and modulus–strength contrasts support material-comparison questions."
+   }
+  ]
+ },
+ "map_status": "failed",
+ "map_record": "connect--chapter.json",
+ "map_checks": {
+  "ki_coverage": {
+   "coverage": 1.0,
+   "passed": true,
+   "missing_critical": []
+  }
+ },
+ "type_check": {
+  "summary": {
+   "agree": 3,
+   "code_silent": 6,
+   "explained": 6,
+   "follows_parent": 11
+  },
+  "differences": [
+   {
+    "item_id": "p004-i5",
+    "ai_type": "comparison",
+    "code_type": "timeline",
+    "strength": "weak",
+    "evidence": [
+     "'earlier'"
+    ],
+    "status": "explained",
+    "type_note": "Compares material responses and distinguishes elastic recovery from Hooke’s-law proportionality; 'earlier' is not a timeline and the figure reference does not make the paragraph a figure.",
+    "page": 4
+   },
+   {
+    "item_id": "p004-i8",
+    "ai_type": "definition",
+    "code_type": "figure",
+    "strength": "weak",
+    "evidence": [
+     "'Fig.'"
+    ],
+    "status": "explained",
+    "type_note": "Defines modulus of elasticity and its proportional-region setting; the figure reference and word 'ratio' are supporting details.",
+    "page": 4
+   },
+   {
+    "item_id": "p004-i10",
+    "ai_type": "comparison",
+    "code_type": "facts_numbers",
+    "strength": "weak",
+    "evidence": [
+     "'ratio'"
+    ],
+    "status": "explained",
+    "type_note": "Compares tensile and compressive responses; the block’s following ratio phrase belongs to the definition.",
+    "page": 4
+   },
+   {
+    "item_id": "p004-i14",
+    "ai_type": "facts_numbers",
+    "code_type": "figure",
+    "strength": "weak",
+    "evidence": [
+     "'Table'"
+    ],
+    "status": "explained",
+    "type_note": "States the unit and dimensional reasoning; the table reference is not itself a figure.",
+    "page": 4
+   },
+   {
+    "item_id": "p004-i15",
+    "ai_type": "comparison",
+    "code_type": "figure",
+    "strength": "weak",
+    "evidence": [
+     "'Table'"
+    ],
+    "status": "explained",
+    "type_note": "Draws a comparison from material data, rather than presenting a figure.",
+    "page": 4
+   },
+   {
+    "item_id": "p004-i16",
+    "ai_type": "comparison",
+    "code_type": "figure",
+    "strength": "strong",
+    "evidence": [
+     "pattern 'Table 8'",
+     "'Table'"
+    ],
+    "status": "explained",
+    "type_note": "The table compares material properties using numerical columns; it is not merely an illustration.",
+    "page": 4
+   }
+  ]
+ },
+ "cost_usd": 0.0,
+ "prefixes": {
+  "understand.read_page/4": "52b329ab804800bc0821f6870b18c634dbd064a585f072aa4164fcc609f0b5cc",
+  "understand.read_page.review/4": "2ee53d4d8798f3cc28d363101e6b36c006ca15e034f7e1723f5bdc82adc1e358"
+ },
+ "naksha": {
+  "items": 24,
+  "concepts": 8,
+  "links": 30,
+  "bytes": 7791,
+  "chars": 7597,
+  "tokens_estimate": 2215,
+  "chars_per_token": 3.43,
+  "sha256": "bd3aa3b711e3fbb85239d99f3909f26c8ce913bf4a5a080407adf1027205fe40",
+  "status": "failed"
+ },
+ "quality": {
+  "pages": 1,
+  "pages_passed": 1,
+  "pages_reused": 0,
+  "map_passed": false,
+  "items": 26,
+  "teachable_items": 24,
+  "items_from_image": 26,
+  "teacher_questions": 80,
+  "deeper_questions": 32,
+  "outside_answers": 37,
+  "items_unpacked": 24,
+  "terms_opened": 25,
+  "why_steps": 67,
+  "real_world_needed": 0,
+  "real_world_filled": 0,
+  "real_world_ok": 0,
+  "real_world_from_library": 0,
+  "real_world_from_ai": 0,
+  "type_check": {
+   "agree": 3,
+   "code_silent": 6,
+   "explained": 6,
+   "follows_parent": 11
+  },
+  "naksha_tokens_estimate": 2215,
+  "cost_usd": 0.0,
+  "cost_usd_per_page": 0.0
+ }
+}

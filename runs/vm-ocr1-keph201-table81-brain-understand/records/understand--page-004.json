@@ -1,0 +1,3152 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-004",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "e75c65b434c6b5e5175879f392b9529150d4a5f9170ca049a1ddd5dfb1047e28",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@8-mechanical-properties-of-solids/page-004",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "52b329ab804800bc0821f6870b18c634dbd064a585f072aa4164fcc609f0b5cc"
+  },
+  "unit": {
+   "unit_id": "page-004",
+   "title": "Page 4 of 13",
+   "pages": [
+    4
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0004-b0015"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 8'; 'Fig.'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0004-b0022"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'earlier'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0004-b0025"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0004-b0033"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are called'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0004-b0034"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Table 8'; 'Table'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0004-b9014",
+     "p0004-b9015"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (strong): pattern '1900'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0004-b0004"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0004-b0006"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'ratio'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0004-b0013"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'ratio'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0004-b0014"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is defined as'; 'is defined as'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0004-b0029.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Table'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0004-b0032.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Table'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0004-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0004-b0015",
+    "p0004-b0035",
+    "p0004-b9001",
+    "p0004-b9002",
+    "p0004-b0022",
+    "p0004-b0023",
+    "p0004-b0024",
+    "p0004-b0025",
+    "p0004-b0026",
+    "p0004-b0027",
+    "p0004-b0028",
+    "p0004-b0029",
+    "p0004-b0030",
+    "p0004-b0031",
+    "p0004-b0032",
+    "p0004-b0033",
+    "p0004-b0034",
+    "p0004-b9003",
+    "p0004-b9004",
+    "p0004-b9005",
+    "p0004-b9006",
+    "p0004-b9007",
+    "p0004-b9008",
+    "p0004-b9009",
+    "p0004-b9010",
+    "p0004-b9011",
+    "p0004-b9012",
+    "p0004-b9013",
+    "p0004-b9014",
+    "p0004-b9015",
+    "p0004-b0002",
+    "p0004-b0003",
+    "p0004-b0004",
+    "p0004-b0005",
+    "p0004-b0006",
+    "p0004-b0007",
+    "p0004-b0008",
+    "p0004-b0009",
+    "p0004-b0010",
+    "p0004-b0011",
+    "p0004-b0012",
+    "p0004-b0013",
+    "p0004-b0014",
+    "p0004-b0016",
+    "p0004-b0018",
+    "p0004-b0020",
+    "p0004-b0021",
+    "p0004-b0023.2",
+    "p0004-b0025.2",
+    "p0004-b0026.2",
+    "p0004-b0027.2",
+    "p0004-b0028.2",
+    "p0004-b0029.2",
+    "p0004-b0030.2",
+    "p0004-b0031.2",
+    "p0004-b0032.2",
+    "p0004-b0033.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0004-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0004-b0036",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "",
+   "after": ""
+  },
+  "source": {
+   "block_ids": [
+    "p0004-b0001",
+    "p0004-b0015",
+    "p0004-b0035",
+    "p0004-b9001",
+    "p0004-b9002",
+    "p0004-b0022",
+    "p0004-b0023",
+    "p0004-b0024",
+    "p0004-b0025",
+    "p0004-b0026",
+    "p0004-b0027",
+    "p0004-b0028",
+    "p0004-b0029",
+    "p0004-b0030",
+    "p0004-b0031",
+    "p0004-b0032",
+    "p0004-b0033",
+    "p0004-b0034",
+    "p0004-b9003",
+    "p0004-b9004",
+    "p0004-b9005",
+    "p0004-b9006",
+    "p0004-b9007",
+    "p0004-b9008",
+    "p0004-b9009",
+    "p0004-b9010",
+    "p0004-b9011",
+    "p0004-b9012",
+    "p0004-b9013",
+    "p0004-b9014",
+    "p0004-b9015",
+    "p0004-b0002",
+    "p0004-b0003",
+    "p0004-b0004",
+    "p0004-b0005",
+    "p0004-b0006",
+    "p0004-b0007",
+    "p0004-b0008",
+    "p0004-b0009",
+    "p0004-b0010",
+    "p0004-b0011",
+    "p0004-b0012",
+    "p0004-b0013",
+    "p0004-b0014",
+    "p0004-b0016",
+    "p0004-b0018",
+    "p0004-b0020",
+    "p0004-b0021",
+    "p0004-b0023.2",
+    "p0004-b0025.2",
+    "p0004-b0026.2",
+    "p0004-b0027.2",
+    "p0004-b0028.2",
+    "p0004-b0029.2",
+    "p0004-b0030.2",
+    "p0004-b0031.2",
+    "p0004-b0032.2",
+    "p0004-b0033.2",
+    "p0004-b0036"
+   ],
+   "page_images": [
+    {
+     "page": 4,
+     "sha256": "ef57daa6819bb45d1795e3aeafd55fe4ab8df8f42173bc1f8b5e3ee0252b109f"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "52b329ab804800bc0821f6870b18c634dbd064a585f072aa4164fcc609f0b5cc",
+ "review_prefix_sha256": "2ee53d4d8798f3cc28d363101e6b36c006ca15e034f7e1723f5bdc82adc1e358",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics for Class 11 students (NEET / JEE) preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"8. Mechanical Properties of Solids\" · subject: Physics · learners: Class 11 students (NEET / JEE) · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@8-mechanical-properties-of-solids/page-004\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"52b329ab804800bc0821f6870b18c634dbd064a585f072aa4164fcc609f0b5cc\"},\"unit\":{\"unit_id\":\"page-004\",\"title\":\"Page 4 of 13\",\"pages\":[4]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0004-b0015\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 8'; 'Fig.'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0004-b0022\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'earlier'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0004-b0025\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0004-b0033\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are called'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0004-b0034\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Table 8'; 'Table'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0004-b9014\",\"p0004-b9015\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (strong): pattern '1900'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0004-b0004\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0004-b0006\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'ratio'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0004-b0013\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'ratio'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0004-b0014\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is defined as'; 'is defined as'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0004-b0029.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Table'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0004-b0032.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Table'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0004-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0004-b0015\",\"p0004-b0035\",\"p0004-b9001\",\"p0004-b9002\",\"p0004-b0022\",\"p0004-b0023\",\"p0004-b0024\",\"p0004-b0025\",\"p0004-b0026\",\"p0004-b0027\",\"p0004-b0028\",\"p0004-b0029\",\"p0004-b0030\",\"p0004-b0031\",\"p0004-b0032\",\"p0004-b0033\",\"p0004-b0034\",\"p0004-b9003\",\"p0004-b9004\",\"p0004-b9005\",\"p0004-b9006\",\"p0004-b9007\",\"p0004-b9008\",\"p0004-b9009\",\"p0004-b9010\",\"p0004-b9011\",\"p0004-b9012\",\"p0004-b9013\",\"p0004-b9014\",\"p0004-b9015\",\"p0004-b0002\",\"p0004-b0003\",\"p0004-b0004\",\"p0004-b0005\",\"p0004-b0006\",\"p0004-b0007\",\"p0004-b0008\",\"p0004-b0009\",\"p0004-b0010\",\"p0004-b0011\",\"p0004-b0012\",\"p0004-b0013\",\"p0004-b0014\",\"p0004-b0016\",\"p0004-b0018\",\"p0004-b0020\",\"p0004-b0021\",\"p0004-b0023.2\",\"p0004-b0025.2\",\"p0004-b0026.2\",\"p0004-b0027.2\",\"p0004-b0028.2\",\"p0004-b0029.2\",\"p0004-b0030.2\",\"p0004-b0031.2\",\"p0004-b0032.2\",\"p0004-b0033.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0004-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0004-b0036\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"\",\"after\":\"\"},\"source\":{\"block_ids\":[\"p0004-b0001\",\"p0004-b0015\",\"p0004-b0035\",\"p0004-b9001\",\"p0004-b9002\",\"p0004-b0022\",\"p0004-b0023\",\"p0004-b0024\",\"p0004-b0025\",\"p0004-b0026\",\"p0004-b0027\",\"p0004-b0028\",\"p0004-b0029\",\"p0004-b0030\",\"p0004-b0031\",\"p0004-b0032\",\"p0004-b0033\",\"p0004-b0034\",\"p0004-b9003\",\"p0004-b9004\",\"p0004-b9005\",\"p0004-b9006\",\"p0004-b9007\",\"p0004-b9008\",\"p0004-b9009\",\"p0004-b9010\",\"p0004-b9011\",\"p0004-b9012\",\"p0004-b9013\",\"p0004-b9014\",\"p0004-b9015\",\"p0004-b0002\",\"p0004-b0003\",\"p0004-b0004\",\"p0004-b0005\",\"p0004-b0006\",\"p0004-b0007\",\"p0004-b0008\",\"p0004-b0009\",\"p0004-b0010\",\"p0004-b0011\",\"p0004-b0012\",\"p0004-b0013\",\"p0004-b0014\",\"p0004-b0016\",\"p0004-b0018\",\"p0004-b0020\",\"p0004-b0021\",\"p0004-b0023.2\",\"p0004-b0025.2\",\"p0004-b0026.2\",\"p0004-b0027.2\",\"p0004-b0028.2\",\"p0004-b0029.2\",\"p0004-b0030.2\",\"p0004-b0031.2\",\"p0004-b0032.2\",\"p0004-b0033.2\",\"p0004-b0036\"],\"page_images\":[{\"page\":4,\"sha256\":\"ef57daa6819bb45d1795e3aeafd55fe4ab8df8f42173bc1f8b5e3ee0252b109f\"}]}}\n\nNative text blocks of this page (id | text):\np0004-b0001 | (running) 170 PHYSICS\np0004-b0015 | (caption) Fig. 8.3 Stress-strain curve for the elastic tissue of Aorta, the large tube (vessel) carrying blood from the heart.\np0004-b0035 | (label) # Substance tested under compression\np0004-b9001 | (label) 0.5\np0004-b9002 | (label) 0.5 1.0\np0004-b0022 | As stated earlier, the stress-strain behaviour\np0004-b0023 | varies from material to material. For example,\np0004-b0024 | rubber can be pulled to several times its original\np0004-b0025 | length and still returns to its original shape. Fig.\np0004-b0026 | 8.3 shows stress-strain curve for the elastic\np0004-b0027 | tissue of aorta, present in the heart. Note that\np0004-b0028 | although elastic region is very large, the material\np0004-b0029 | does not obey Hooke’s law over most of the region.\np0004-b0030 | Secondly, there is no well defined plastic region.\np0004-b0031 | Substances like tissue of aorta, rubber etc.\np0004-b0032 | which can be stretched to cause large strains\np0004-b0033 | are called elastomers.\np0004-b0034 | (caption) Table 8.1 Young’s moduli and yield strenghs of some material\np0004-b9003 | (table) |  |  | Ultimate |\np0004-b9004 | (table) | Density | Young’s modulus |  | Yield strength\np0004-b9005 | (table) Substance |  |  | t th, |\np0004-b9006 | (table) |  | y (10°N m4) |  |\np0004-b9007 | (table) Aluminium | 2710 | 70 | 110 | 95\np0004-b9008 | (table) Copper | 8890 | 110 | 400 | 200\np0004-b9009 | (table) Iron (wrought) | 7800-7900 | 190 | 330 | 170\np0004-b9010 | (table) Steel | 7860 | 200 | 400 | 250\np0004-b9011 | (table) Glass* | 2190 | 65 | 50 |\np0004-b9012 | (table) Concrete | 2320 | 30 | 40 |\np0004-b9013 | (table) Wood* | 525 | 13 | 50 |\np0004-b9014 | (table) Bone* | 1900 | 9A | 170 |\np0004-b9015 | (table) Polystyrene | 1050 | 3 | 48 |\np0004-b0002 | (heading) 8.5 ELASTIC MODULI\np0004-b0003 | The proportional region within the elastic limit\np0004-b0004 | of the stress-strain curve (region OA in Fig. 8.2)\np0004-b0005 | is of great importance for structural and\np0004-b0006 | manufacturing engineering designs. The ratio\np0004-b0007 | of stress and strain, called modulus of elasticity,\np0004-b0008 | is found to be a characteristic of the material.\np0004-b0009 | 8.5.1 Young’s Modulus\np0004-b0010 | Experimental observation show that for a given\np0004-b0011 | material, the magnitude of the strain produced\np0004-b0012 | is same whether the stress is tensile or\np0004-b0013 | compressive. The ratio of tensile (or compressive)\np0004-b0014 | stress (σ) to the longitudinal strain (ε) is defined as\np0004-b0016 | Young’s modulus and is denoted by the symbol Y.\np0004-b0018 | σ\np0004-b0020 | Y = (8.7)\np0004-b0021 | ε\np0004-b0023.2 | From Eqs. (8.1) and (8.2), we have\np0004-b0025.2 | Y = (F/A)/(∆L/L)\np0004-b0026.2 | = (F × L) /(A × ∆L) (8.8)\np0004-b0027.2 | Since strain is a dimensionless quantity, the\np0004-b0028.2 | unit of Young’s modulus is the same as that of\np0004-b0029.2 | stress i.e., N m⁻² or Pascal (Pa). Table 8.1 gives\np0004-b0030.2 | the values of Young’s moduli and yield strengths\np0004-b0031.2 | of some material.\np0004-b0032.2 | From the data given in Table 8.1, it is noticed\np0004-b0033.2 | that for metals Young’s moduli are large.\np0004-b0036 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "78ed8c2471741fb6fad7d5bd0dc16f4ab14dd75aebff8f6a348844351d37a628",
+    "base64_chars": 558136
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797295105.4618604,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "2c2c216994d77b622cd112eb3ad85a8bb2acce78aaa309cb9d8d1d6d0ce7e28a",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17631,
+    "output_tokens": 18348,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page distinguishes elastic recovery from Hooke’s law, then defines Young’s modulus and relates it to measurable dimensions and material data.",
+    "key_questions": [
+     "Can a material be elastic without obeying Hooke’s law?",
+     "Why is stress divided by strain, rather than force divided by extension, a material characteristic?",
+     "How do we calculate and interpret Young’s modulus and read the table’s unit multipliers?"
+    ],
+    "decisions": [
+     {
+      "decision": "Teach the elastomer graph as an exception to the earlier linear stress–strain rule.",
+      "reason": "Elastic recovery and proportionality are different ideas and are a common exam trap."
+     },
+     {
+      "decision": "Read table symbols, compression markers and bone’s modulus from the image.",
+      "reason": "The native table headers and several cells are corrupted."
+     },
+     {
+      "decision": "Treat material properties as facts and comparisons, not timelines.",
+      "reason": "The word 'earlier' and density 1900 do not indicate historical events."
+     }
+    ],
+    "uncertain": [
+     "The page does not specify testing conditions for the material data.",
+     "The sentence about large Young’s moduli for metals continues beyond this page; no continuation is inferred."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page distinguishes elastic recovery from Hooke’s law, then defines Young’s modulus and relates it to measurable dimensions and material data.",
+     "key_questions": [
+      "Can a material be elastic without obeying Hooke’s law?",
+      "Why is stress divided by strain, rather than force divided by extension, a material characteristic?",
+      "How do we calculate and interpret Young’s modulus and read the table’s unit multipliers?"
+     ],
+     "decisions": [
+      {
+       "decision": "Teach the elastomer graph as an exception to the earlier linear stress–strain rule.",
+       "reason": "Elastic recovery and proportionality are different ideas and are a common exam trap."
+      },
+      {
+       "decision": "Read table symbols, compression markers and bone’s modulus from the image.",
+       "reason": "The native table headers and several cells are corrupted."
+      },
+      {
+       "decision": "Treat material properties as facts and comparisons, not timelines.",
+       "reason": "The word 'earlier' and density 1900 do not indicate historical events."
+      }
+     ],
+     "uncertain": [
+      "The page does not specify testing conditions for the material data.",
+      "The sentence about large Young’s moduli for metals continues beyond this page; no continuation is inferred."
+     ]
+    },
+    "page_summary": "Aorta tissue and rubber are elastomers: they sustain large elastic strains but need not follow Hooke’s law. Within the proportional elastic region, Young’s modulus is Y = σ/ε = FL/(AΔL), measured in Pa. Table 8.1 supplies density, Young’s modulus, ultimate strength and yield strength for nine materials.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "upper left, graph",
+      "content": "Fig. 8.3: Stress versus strain for elastic tissue of aorta. The curve starts at the origin, initially rises gently and becomes progressively steeper as strain increases. Horizontal axis: Strain, ticks 0, 0.5 and 1.0, with a rightward direction arrow. Vertical axis: Stress (10⁶ N m⁻²), ticks 0, 0.5 and 1.0, with an upward direction arrow. The curve extends slightly beyond strain 1.0 and stress 1.0 × 10⁶ N m⁻²; no exact endpoint is specified.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What problem does this graph answer?",
+        "answer": "It shows that the stress–strain response of an elastic material need not be a straight line: aorta tissue has a large elastic region but does not obey Hooke’s law over most of it.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which feature distinguishes this curve from a Hooke’s-law graph?",
+        "answer": "Its increasing steepness distinguishes it from the constant-slope straight line associated with proportional stress and strain.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should increasing steepness be interpreted?",
+        "answer": "For an equal additional strain, a progressively larger additional stress is required. The tangent slope is not constant, so one constant linear modulus cannot describe the entire curve.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why does curvature not by itself imply permanent deformation?",
+        "answer": "Curvature tests proportionality, whereas permanent deformation is tested by unloading and checking whether the original dimensions return. These are distinct tests.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "stress as force per area",
+       "strain as fractional change in length",
+       "Hooke’s law",
+       "elastic recovery"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recognise an elastomer curve; do not equate nonlinearity with plasticity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "stress-strain curve",
+         "plain_meaning": "कितना stress देने पर कितना strain आता है, उसका graph",
+         "everyday_image": "rubber को थोड़ा-थोड़ा खींचकर हर बार खिंचाव देखना"
+        },
+        {
+         "term": "slope",
+         "plain_meaning": "graph कितना तेज़ ऊपर चढ़ रहा है",
+         "everyday_image": "पहले हल्की चढ़ाई, फिर खड़ी चढ़ाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: decide whether large recoverable stretching must follow a straight-line rule.",
+         "basis": "standard"
+        },
+        {
+         "step": "The aorta curve becomes steeper rather than remaining straight.",
+         "basis": "book"
+        },
+        {
+         "step": "Therefore distinguish elastic recovery from constant stress/strain proportionality.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Elastic tissue of the aorta, the large vessel carrying blood from the heart.",
+       "consequence": "Prepares the restriction of constant elastic moduli to the proportional region.",
+       "visual_verb": "trace the curve and compare successive tangent slopes",
+       "level_extra": "NEET/JEE trap: nonlinear elastic behaviour is not necessarily plastic behaviour; no unloading curve is drawn here.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9002"
+      ],
+      "where_on_page": "graph horizontal axis",
+      "content": "Strain →; tick labels 0, 0.5, 1.0. The horizontal coordinate is dimensionless longitudinal strain.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the horizontal axis measure?",
+        "answer": "It measures strain, with marked values 0, 0.5 and 1.0.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which fractional extensions do 0.5 and 1.0 represent?",
+        "answer": "They represent changes in length equal to 50% and 100% of the original length respectively, not 0.5% and 1%.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is no length unit attached?",
+        "answer": "Strain is a ratio of two lengths, so their units cancel.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "fractional change",
+       "longitudinal strain"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Convert fractional strain to percentage correctly.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Strain",
+         "plain_meaning": "शुरू की लंबाई के मुकाबले लंबाई में बदलाव",
+         "everyday_image": "10 cm rubber का 5 cm और बढ़ना: strain 0.5"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: compare stretches of different starting lengths; divide extension by original length.",
+         "basis": "standard"
+        },
+        {
+         "step": "The resulting fraction has no unit and must be multiplied by 100 for a percentage.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Horizontal axis of Fig. 8.3.",
+       "consequence": "Strain 1 means an extension equal to the starting length.",
+       "visual_verb": "map fractional ticks onto percentage extension",
+       "level_extra": "The numerical rubber length is an illustrative example, not graph data.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9001"
+      ],
+      "where_on_page": "graph vertical axis",
+      "content": "Stress (10⁶ N m⁻²) ↑; tick labels 0, 0.5, 1.0.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the vertical axis measure?",
+        "answer": "It measures stress on a scale of 10⁶ N m⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which actual stresses correspond to 0.5 and 1.0?",
+        "answer": "They correspond to 5 × 10⁵ Pa and 10⁶ Pa respectively.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the scale factor used?",
+        "answer": "Multiply the displayed coordinate by 10⁶ N m⁻²; the axis number alone is not the stress in pascals.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "stress",
+       "powers of ten",
+       "pascal"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read the axis multiplier before using graph values.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Stress",
+         "plain_meaning": "हर unit area पर लगने वाला अंदरूनी restoring force",
+         "everyday_image": "एक ही खिंचाव मोटी और पतली डोरी पर अलग stress देता है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: express large stresses without long tick numbers.",
+         "basis": "standard"
+        },
+        {
+         "step": "The axis uses a common 10⁶ multiplier, which must be restored in calculations.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Vertical axis of Fig. 8.3.",
+       "consequence": "A missing multiplier causes a million-fold unit error.",
+       "visual_verb": "expand a tick value into pascals",
+       "level_extra": "10⁶ Pa = 1 MPa.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "caption",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0015"
+      ],
+      "where_on_page": "below graph",
+      "content": "Fig. 8.3 Stress-strain curve for the elastic tissue of Aorta, the large tube (vessel) carrying blood from the heart.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What material is plotted?",
+        "answer": "The graph represents elastic tissue of the aorta, not a metal wire.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which vessel is identified as the aorta?",
+        "answer": "The caption identifies it as the large vessel carrying blood from the heart.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this a useful bodily example of elasticity?",
+        "answer": "The aortic wall stretches as blood is ejected and recoils between ejections, illustrating recoverable deformation in living tissue.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "heart pumps blood",
+       "elastic recovery"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Aorta tissue is a named example of an elastomer.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Aorta",
+         "plain_meaning": "heart से blood बाहर ले जाने वाली बड़ी vessel",
+         "everyday_image": "pump से निकलती बड़ी लचीली pipe"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: connect the unusual elastic curve to a familiar body part.",
+         "basis": "standard"
+        },
+        {
+         "step": "The caption locates the tissue in the large blood vessel leaving the heart.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Heart → outgoing aorta → elastic vessel wall.",
+       "consequence": "Links the graph to biological elasticity.",
+       "visual_verb": "zoom from heart to vessel wall",
+       "level_extra": "Do not confuse aortic wall tissue with cardiac muscle.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0022",
+       "p0004-b0023",
+       "p0004-b0024",
+       "p0004-b0025",
+       "p0004-b0026",
+       "p0004-b0027",
+       "p0004-b0028",
+       "p0004-b0029",
+       "p0004-b0030"
+      ],
+      "where_on_page": "left column below caption",
+      "content": "As stated earlier, the stress-strain behaviour varies from material to material. For example, rubber can be pulled to several times its original length and still returns to its original shape. Fig. 8.3 shows stress-strain curve for the elastic tissue of aorta, present in the heart. Note that although elastic region is very large, the material does not obey Hooke’s law over most of the region. Secondly, there is no well defined plastic region.",
+      "content_type": "comparison",
+      "type_note": "Compares material responses and distinguishes elastic recovery from Hooke’s-law proportionality; 'earlier' is not a timeline and the figure reference does not make the paragraph a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does this response differ from the familiar linear elastic response?",
+        "answer": "Rubber can recover after being stretched to several times its original length, while aorta tissue has a large elastic region that is mostly non-Hookean and has no well-defined plastic region.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the difference between elastic and Hookean behaviour?",
+        "answer": "Elastic behaviour concerns recovery after removing a load. Hookean behaviour concerns proportional stress and strain in the relevant range; elasticity does not require proportionality throughout that range.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should the absence of a well-defined plastic region be stated cautiously?",
+        "answer": "It means the familiar distinct plastic segment cannot be identified here; it does not mean unlimited stretching without damage.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "where",
+        "question": "How should the paragraph’s phrase 'present in the heart' be located anatomically?",
+        "answer": "The aorta leaves the left ventricle; the graph concerns its vessel wall, rather than tissue inside a heart chamber.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "linear stress–strain graph",
+       "Hooke’s law",
+       "elastic and plastic deformation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Elastic limit and proportional limit are not interchangeable; large strain does not necessarily mean plastic strain.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "elastic region",
+         "plain_meaning": "जहाँ load हटने पर चीज़ अपना पुराना आकार वापस पा लेती है",
+         "everyday_image": "खींची rubber का छोड़ने पर वापस आना"
+        },
+        {
+         "term": "plastic region",
+         "plain_meaning": "जहाँ load हटाने पर भी कुछ बदलाव रह जाता है",
+         "everyday_image": "मोड़ी तार का मुड़ा रह जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: decide whether every recoverable stretch must obey the straight-line rule.",
+         "basis": "standard"
+        },
+        {
+         "step": "Rubber recovers after large extension, and aorta has a large mostly non-Hookean elastic region.",
+         "basis": "book"
+        },
+        {
+         "step": "Therefore use recovery to identify elasticity, not straightness alone.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Rubber and elastic tissue of aorta.",
+       "consequence": "Explains why the following constant-modulus definition is introduced using the proportional region.",
+       "visual_verb": "stretch, release, and contrast straight and curved graphs",
+       "level_extra": "Avoid interpreting 'no well defined plastic region' as 'cannot break'.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0031",
+       "p0004-b0032",
+       "p0004-b0033"
+      ],
+      "where_on_page": "end of left column",
+      "content": "Substances like tissue of aorta, rubber etc. which can be stretched to cause large strains are called elastomers.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What name is given to the large-strain materials just discussed?",
+        "answer": "They are called elastomers; the page names rubber and aorta tissue.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which observations support this description?",
+        "answer": "Rubber returns to its original shape after being stretched several times its original length, and the aorta curve has a very large elastic region.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is ordinary stretchability alone not the intended idea?",
+        "answer": "The context is large elastic strain, not merely a material that can be permanently drawn out. Recoverability distinguishes the elastic response being discussed.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "large longitudinal strain",
+       "elastic recovery"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Remember both named examples and the non-Hookean elastic behaviour.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "elastomers",
+         "plain_meaning": "ऐसे material जो बहुत खिंचकर भी elastic तरह से वापस आ सकते हैं",
+         "everyday_image": "rubber band को खींचकर छोड़ना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: name materials showing unusually large elastic stretching.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book groups rubber and aorta tissue under elastomers.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Rubber; tissue of aorta.",
+       "consequence": "Provides an exception to treating the whole elastic region as linear.",
+       "visual_verb": "group rubber and aorta beneath one label",
+       "level_extra": "Large elastic strain is the identifying feature here, not a high Young’s modulus.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0002"
+      ],
+      "where_on_page": "top right",
+      "content": "8.5 ELASTIC MODULI",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i8",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0003",
+       "p0004-b0004",
+       "p0004-b0005",
+       "p0004-b0006",
+       "p0004-b0007",
+       "p0004-b0008"
+      ],
+      "where_on_page": "right column first paragraph",
+      "content": "The proportional region within the elastic limit of the stress-strain curve (region OA in Fig. 8.2) is of great importance for structural and manufacturing engineering designs. The ratio of stress and strain, called modulus of elasticity, is found to be a characteristic of the material.",
+      "content_type": "definition",
+      "type_note": "Defines modulus of elasticity and its proportional-region setting; the figure reference and word 'ratio' are supporting details.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How can engineers compare stiffness without confusing it with specimen size?",
+        "answer": "The page introduces modulus of elasticity, the ratio of stress to strain, as a characteristic of the material in the proportional elastic region.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which part of the earlier curve is used?",
+        "answer": "The text identifies region OA of Fig. 8.2, the proportional region within the elastic limit.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why use stress and strain rather than force and extension?",
+        "answer": "Force depends on cross-sectional area and extension depends on starting length. Normalising them as F/A and ΔL/L separates those geometrical effects from material stiffness.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How is the ratio useful for design?",
+        "answer": "For a chosen material in the linear regime, strain can be estimated as stress divided by modulus, allowing dimensions to be selected to limit deformation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "stress",
+       "strain",
+       "proportional region",
+       "elastic limit"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Modulus characterises material stiffness in the stated regime; it is not the spring constant of an arbitrary specimen.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "modulus of elasticity",
+         "plain_meaning": "एक तय strain पैदा करने के लिए कितना stress चाहिए, उसकी माप",
+         "everyday_image": "एक जैसा fractional खिंचाव पाने के लिए rubber और steel पर अलग stress चाहिए"
+        },
+        {
+         "term": "proportional region",
+         "plain_meaning": "जहाँ stress बढ़ने के साथ strain उसी अनुपात में बढ़ता है",
+         "everyday_image": "stress दुगुना तो strain भी दुगुना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: compare materials without letting wire thickness or length decide the result.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use stress and strain to remove area and initial-length dependence.",
+         "basis": "standard"
+        },
+        {
+         "step": "Their ratio in the proportional region is the material’s modulus of elasticity.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Structural and manufacturing engineering designs.",
+       "consequence": "Introduces Young’s modulus as the longitudinal case.",
+       "visual_verb": "normalise force and extension before comparing materials",
+       "level_extra": "At fixed strain a larger modulus requires larger stress; at fixed stress it gives smaller strain.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0009"
+      ],
+      "where_on_page": "right column upper middle",
+      "content": "8.5.1 Young’s Modulus",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0010",
+       "p0004-b0011",
+       "p0004-b0012",
+       "p0004-b0013"
+      ],
+      "where_on_page": "right column below subsection heading",
+      "content": "Experimental observation [observations] show that for a given material, the magnitude of the strain produced is same whether the stress is tensile or compressive.",
+      "content_type": "comparison",
+      "type_note": "Compares tensile and compressive responses; the block’s following ratio phrase belongs to the definition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do tensile and compressive longitudinal responses compare here?",
+        "answer": "For a given material, the book states that the magnitudes of the resulting strains are the same for tensile and compressive stress.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What differs between the two strains?",
+        "answer": "Tension lengthens and compression shortens the specimen; with extension taken as positive, their strain signs differ.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the comparison be made precisely?",
+        "answer": "Compare equal magnitudes of stress in the small, proportional elastic regime under comparable conditions. The sentence is not a claim about unequal applied stresses or failure behaviour.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "tensile stress",
+       "compressive stress",
+       "strain magnitude",
+       "proportional elastic response"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Equal magnitudes, opposite deformation directions; do not extend the statement to buckling or fracture.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "tensile",
+         "plain_meaning": "खींचने वाला",
+         "everyday_image": "डोरी के दोनों सिरों को बाहर खींचना"
+        },
+        {
+         "term": "compressive",
+         "plain_meaning": "दबाकर छोटा करने वाला",
+         "everyday_image": "छोटे block को दोनों ओर से दबाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: decide whether longitudinal stiffness needs separate definitions for pulling and pushing.",
+         "basis": "standard"
+        },
+        {
+         "step": "The text states equal strain magnitudes for the tensile and compressive cases.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the same longitudinal modulus in the stated linear setting, while tracking direction separately.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A straight specimen pulled or compressed along its length.",
+       "consequence": "The Young’s-modulus definition includes both tensile and compressive stress.",
+       "visual_verb": "pull and push matched specimens side by side",
+       "level_extra": "Magnitude equality requires equal stress magnitudes; thin-column buckling is not this material-response comparison.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0013",
+       "p0004-b0014",
+       "p0004-b0016"
+      ],
+      "where_on_page": "right column above Eq. 8.7",
+      "content": "The ratio of tensile (or compressive) stress (σ) to the longitudinal strain (ε) is defined as Young’s modulus and is denoted by the symbol Y.",
+      "content_type": "definition",
+      "type_note": "This sentence defines the longitudinal elastic modulus; the ratio is its defining relation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which modulus answers how difficult a material is to lengthen or shorten?",
+        "answer": "Young’s modulus Y is tensile or compressive stress divided by longitudinal strain.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which deformation makes this specifically Young’s modulus?",
+        "answer": "The denominator is longitudinal strain: the fractional change in length, not a shear or volume strain.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a larger Y indicate greater longitudinal stiffness?",
+        "answer": "Since strain equals stress/Y in the proportional region, larger Y gives less strain for the same stress.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "modulus of elasticity",
+       "longitudinal strain",
+       "tensile and compressive stress"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Pair longitudinal stress with longitudinal strain; a large Y means stiff, not necessarily strong.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Young’s modulus",
+         "plain_meaning": "लंबाई बदलने के खिलाफ material कितना stiff है, उसकी माप",
+         "everyday_image": "एक जैसे stress पर steel का rubber से कम fractional खिंचना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: quantify resistance to length change rather than a generic shape change.",
+         "basis": "standard"
+        },
+        {
+         "step": "Divide longitudinal stress by longitudinal strain to define Y.",
+         "basis": "book"
+        },
+        {
+         "step": "A larger ratio means less fractional length change for a fixed stress.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Longitudinal loading of wires and rods.",
+       "consequence": "Provides the definition used in Eqs. 8.7 and 8.8.",
+       "visual_verb": "compare fractional length changes under matched stress",
+       "level_extra": "Young’s modulus is a stiffness parameter, not yield stress or ultimate strength.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0018",
+       "p0004-b0020",
+       "p0004-b0021"
+      ],
+      "where_on_page": "right column Eq. 8.7",
+      "content": "Y = σ/ε  (8.7). Y: Young’s modulus, unit Pa = N m⁻²; σ: tensile or compressive stress, unit Pa; ε: longitudinal strain, dimensionless.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Eq. 8.7 calculate?",
+        "answer": "It gives Young’s modulus as the stress divided by the corresponding longitudinal strain.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What dimensional check supports the equation?",
+        "answer": "Because strain has no unit, the ratio has the same unit as stress, N m⁻² or Pa.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the equation related to a stress–strain slope?",
+        "answer": "On a straight proportional graph through the origin, σ/ε equals the constant slope. On a nonlinear curve, that ratio and the local tangent slope need not coincide.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ratios",
+       "stress–strain graph",
+       "longitudinal strain"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use fractional strain, not its percentage number; identify which variable is on each graph axis.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "σ",
+         "plain_meaning": "stress के लिए इस्तेमाल होने वाला Greek अक्षर sigma",
+         "everyday_image": "graph की ऊपर वाली stress reading"
+        },
+        {
+         "term": "ε",
+         "plain_meaning": "strain के लिए इस्तेमाल होने वाला Greek अक्षर epsilon",
+         "everyday_image": "लंबाई में बदलाव को शुरू की लंबाई से बाँटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: calculate a material parameter from measured deformation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Take stress divided by its corresponding fractional strain.",
+         "basis": "book"
+        },
+        {
+         "step": "In the linear region the ratio remains constant as the load changes.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Straight proportional region OA referenced on the page.",
+       "consequence": "Rearrange to σ = Yε or ε = σ/Y.",
+       "visual_verb": "divide stress by fractional strain and match to slope",
+       "level_extra": "If strain is supplied as a percentage, divide it by 100 before substitution.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0023.2",
+       "p0004-b0025.2",
+       "p0004-b0026.2"
+      ],
+      "where_on_page": "right column Eq. 8.8",
+      "content": "From Eqs. (8.1) and (8.2), we have Y = (F/A)/(ΔL/L) = (F × L)/(A × ΔL)  (8.8). F: magnitude of axial force, N; A: original cross-sectional area, m²; L: original length, m; ΔL: change in length, m; Y: Young’s modulus, N m⁻².",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "How can Y be found from directly measurable quantities?",
+        "answer": "Measure force F, cross-sectional area A, original length L and change in length ΔL, then use Y = FL/(AΔL).",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which substitutions produce Eq. 8.8?",
+        "answer": "The displayed relation substitutes F/A for stress and ΔL/L for longitudinal strain.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does dividing by ΔL/L produce the final form?",
+        "answer": "Division by a fraction multiplies by its reciprocal: (F/A) × (L/ΔL) = FL/(AΔL).",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "consequence",
+        "question": "What predicts the extension of a wire?",
+        "answer": "Rearranging gives ΔL = FL/(AY). At fixed material and other dimensions, doubling F or L doubles extension, while doubling A halves it.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why does changing a wire’s dimensions not change its Y?",
+        "answer": "Its extension changes with geometry so that FL/(AΔL) remains the same material parameter in the linear regime. The specimen’s axial spring constant is AY/L, not Y.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "stress F/A",
+       "longitudinal strain ΔL/L",
+       "division of fractions",
+       "original specimen dimensions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core numerical formula. For a circular wire A = πr²; diameter changes affect extension quadratically.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "A",
+         "plain_meaning": "खींचने की दिशा के आर-पार wire के कटे सिरे का area",
+         "everyday_image": "wire को काटने पर दिखता गोल चेहरा"
+        },
+        {
+         "term": "ΔL",
+         "plain_meaning": "शुरू की लंबाई से जितनी लंबाई बढ़ी या घटी",
+         "everyday_image": "खींचने से पहले और बाद के निशानों का फर्क"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: turn the abstract stress/strain ratio into a laboratory calculation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Replace stress by F/A and strain by ΔL/L.",
+         "basis": "book"
+        },
+        {
+         "step": "Invert the strain fraction to obtain FL/(AΔL), then rearrange to predict deformation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A uniformly loaded wire or rod in its proportional elastic regime.",
+       "consequence": "Relates material stiffness, specimen geometry and extension.",
+       "visual_verb": "substitute, invert the fraction, and stretch a dimensioned wire",
+       "level_extra": "Use SI units; ΔL is not final length. k = AY/L follows from the standard spring relation F = kΔL.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0027.2",
+       "p0004-b0028.2",
+       "p0004-b0029.2",
+       "p0004-b0030.2",
+       "p0004-b0031.2"
+      ],
+      "where_on_page": "right column below Eq. 8.8",
+      "content": "Since strain is a dimensionless quantity, the unit of Young’s modulus is the same as that of stress i.e., N m⁻² or Pascal (Pa). Table 8.1 gives the values of Young’s moduli and yield strengths of some material.",
+      "content_type": "facts_numbers",
+      "type_note": "States the unit and dimensional reasoning; the table reference is not itself a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the SI unit of Young’s modulus?",
+        "answer": "N m⁻², also called Pascal (Pa).",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What reason does the page give for this unit?",
+        "answer": "Strain is dimensionless, so dividing stress by strain leaves the stress unit unchanged.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does dimensionless not mean strain has no physical meaning?",
+        "answer": "Its two lengths cancel in units but their ratio still measures relative deformation. Consequently a strain of 0.001 and 0.01 describe different deformations.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the dimensional formula obtained?",
+        "answer": "Force per area has dimensions [MLT⁻²]/[L²] = [ML⁻¹T⁻²]; these are also the dimensions of Y.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "dimensionless length ratio",
+       "force and area units"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Y, stress and pressure share SI units and dimensions, but represent different physical quantities.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "dimensionless",
+         "plain_meaning": "जिसमें unit आपस में कट जाती हैं",
+         "everyday_image": "2 cm को 10 cm से बाँटने पर सिर्फ 0.2 बचना"
+        },
+        {
+         "term": "Pascal (Pa)",
+         "plain_meaning": "1 square metre पर 1 newton force के बराबर stress की unit",
+         "everyday_image": "area पर फैला force"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: choose the correct unit for the new modulus.",
+         "basis": "standard"
+        },
+        {
+         "step": "Strain is dimensionless, so Y retains the unit of stress.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Young’s-modulus column of Table 8.1.",
+       "consequence": "Makes the table’s 10⁹ N m⁻² multiplier meaningful.",
+       "visual_verb": "cancel the length units and retain N m⁻²",
+       "level_extra": "Dimensional formula: [ML⁻¹T⁻²]; same dimensions do not make modulus identical to strength.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0032.2",
+       "p0004-b0033.2"
+      ],
+      "where_on_page": "bottom of right column",
+      "content": "From the data given in Table 8.1, it is noticed that for metals Young’s moduli are large.",
+      "content_type": "comparison",
+      "type_note": "Draws a comparison from material data, rather than presenting a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What broad comparison does the page draw?",
+        "answer": "It notes that the listed metals have large Young’s moduli.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How do the listed metal values compare with polystyrene?",
+        "answer": "The metals span 70–200 × 10⁹ N m⁻², whereas polystyrene is 3 × 10⁹ N m⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does that affect strain at matched stress?",
+        "answer": "Within the proportional regime, a larger Y gives a smaller longitudinal strain because ε = σ/Y.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should this not be turned into an absolute rule for every metal and non-metal?",
+        "answer": "The statement is based on this table, not an exhaustive comparison of all substances and conditions. The table itself shows glass relatively close to aluminium.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Y = σ/ε",
+       "reading table multipliers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Steel has the largest Y in this table; greater Y means less strain at equal stress.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "large Young’s moduli",
+         "plain_meaning": "उतना ही strain बनाने के लिए ज़्यादा stress चाहिए",
+         "everyday_image": "rubber के मुकाबले metal को खींचना मुश्किल"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: interpret the numbers as physical stiffness rather than memorise them.",
+         "basis": "standard"
+        },
+        {
+         "step": "The listed metals have relatively large Y values.",
+         "basis": "book"
+        },
+        {
+         "step": "At equal stress they therefore undergo relatively small elastic longitudinal strains.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Aluminium, copper, wrought iron and steel in Table 8.1.",
+       "consequence": "Connects material selection to deformation control.",
+       "visual_verb": "rank the modulus column and compare equal-stress strains",
+       "level_extra": "Do not conclude that the densest listed metal is the stiffest: copper is denser than steel but has lower Y.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "table",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0034",
+       "p0004-b9003",
+       "p0004-b9004",
+       "p0004-b9005",
+       "p0004-b9006"
+      ],
+      "where_on_page": "lower page, Table 8.1 title and header",
+      "content": "Table 8.1 Young’s moduli and yield strenghs [strengths] of some material. Columns: Substance | Density ρ (kg m⁻³) | Young’s modulus Y (10⁹ N m⁻²) | Ultimate strength, σᵤ (10⁶ N m⁻²) | Yield strength σᵧ (10⁶ N m⁻²). Rows in order: Aluminium, Copper, Iron (wrought), Steel, Glass#, Concrete, Wood#, Bone#, Polystyrene. # denotes substance tested under compression.",
+      "content_type": "comparison",
+      "type_note": "The table compares material properties using numerical columns; it is not merely an illustration.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "Which properties can be compared independently?",
+        "answer": "The table lists density, Young’s modulus, ultimate strength and yield strength for each substance.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the difference between stiffness and the two strengths?",
+        "answer": "Y measures proportional elastic stiffness. Yield strength marks the onset of yielding, while ultimate strength is the maximum engineering stress sustained in the specified test; they are not stiffness measures.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How must the numerical columns be read?",
+        "answer": "Density is in kg m⁻³; multiply Young’s-modulus entries by 10⁹ Pa and both strength entries by 10⁶ Pa.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are missing yield entries and compression marks important?",
+        "answer": "A dash supplies no numerical yield value and must not be read as zero. Compression-marked data refer to a different loading mode, so strength comparisons need that qualification.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "density as mass per volume",
+       "Young’s modulus",
+       "yielding",
+       "ultimate strength",
+       "powers of ten"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Y entries are in GPa but strength entries are in MPa. Stiffness, density and strength are distinct.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Density ρ",
+         "plain_meaning": "एक unit volume में कितना mass है",
+         "everyday_image": "एक ही आकार के लकड़ी और metal के टुकड़ों का अलग भारीपन"
+        },
+        {
+         "term": "Ultimate strength",
+         "plain_meaning": "test में material जितना सबसे ज़्यादा engineering stress सहता है",
+         "everyday_image": "लोड बढ़ाते समय stress की सबसे ऊँची reading"
+        },
+        {
+         "term": "Yield strength",
+         "plain_meaning": "जिस stress के आसपास permanent बदलाव शुरू होता है",
+         "everyday_image": "तार इतनी मोड़ना कि छोड़ने पर पूरी सीधी न हो"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: select a material for deformation control without confusing stiffness with failure resistance.",
+         "basis": "standard"
+        },
+        {
+         "step": "The table separates density, elastic modulus and two strength measures.",
+         "basis": "book"
+        },
+        {
+         "step": "Read the appropriate column, its multiplier and its test qualification before comparing.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Table 8.1, nine engineering and biological materials.",
+       "consequence": "A material may rank differently in stiffness, density and strength.",
+       "visual_verb": "separate the columns and expand their unit multipliers",
+       "level_extra": "The table title omits ultimate strength and density, but both printed columns must still be taught.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9007"
+      ],
+      "where_on_page": "table row 1",
+      "content": "Substance: Aluminium | Density ρ (kg m⁻³): 2710 | Young’s modulus Y (10⁹ N m⁻²): 70 | Ultimate strength σᵤ (10⁶ N m⁻²): 110 | Yield strength σᵧ (10⁶ N m⁻²): 95.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does aluminium compare with steel in density and modulus?",
+        "answer": "Aluminium has density 2710 versus steel’s 7860 kg m⁻³ and Y of 70 versus 200 × 10⁹ N m⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How do its yield and ultimate strengths differ?",
+        "answer": "Its yield strength is 95 MPa and ultimate strength is 110 MPa; these describe different loading thresholds.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How would its equal-stress strain compare with steel?",
+        "answer": "In their proportional regions aluminium would strain 200/70, about 2.86 times as much as steel.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "table units",
+       "ε = σ/Y"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use 70 × 10⁹ Pa for aluminium’s Y.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: compare lightness with resistance to deformation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Aluminium is less dense and has lower Y than steel in this table.",
+         "basis": "book"
+        },
+        {
+         "step": "Lower density does not by itself determine the elastic strain; use Y.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Aluminium row in Table 8.1.",
+       "consequence": "Distinguishes density from stiffness.",
+       "visual_verb": "highlight aluminium and steel across two columns",
+       "level_extra": "Strength entries use 10⁶ Pa, not 10⁹ Pa.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9008"
+      ],
+      "where_on_page": "table row 2",
+      "content": "Substance: Copper | Density ρ (kg m⁻³): 8890 | Young’s modulus Y (10⁹ N m⁻²): 110 | Ultimate strength σᵤ (10⁶ N m⁻²): 400 | Yield strength σᵧ (10⁶ N m⁻²): 200.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does copper compare with steel in modulus and ultimate strength?",
+        "answer": "Copper has lower Y, 110 versus 200 GPa, but the same listed ultimate strength, 400 MPa.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What difference in yield strength remains?",
+        "answer": "Copper’s yield strength is 200 MPa compared with steel’s 250 MPa.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is their equal ultimate strength not evidence of equal stiffness?",
+        "answer": "Ultimate strength concerns the maximum stress in a test, whereas Y concerns stress divided by small elastic strain. They measure different responses.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Young’s modulus versus strength",
+       "table units"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Copper and steel share the listed ultimate strength but not Y.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: test whether equally strong materials must be equally stiff.",
+         "basis": "standard"
+        },
+        {
+         "step": "Copper and steel have equal listed ultimate strength but different moduli.",
+         "basis": "book"
+        },
+        {
+         "step": "Therefore stiffness cannot be inferred from ultimate strength alone.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Copper and steel rows.",
+       "consequence": "Provides a numerical counterexample to stiffness–strength confusion.",
+       "visual_verb": "match the strength cells while separating modulus cells",
+       "level_extra": "Copper is the densest material listed, but not the stiffest.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9009"
+      ],
+      "where_on_page": "table row 3",
+      "content": "Substance: Iron (wrought) | Density ρ (kg m⁻³): 7800–7900 | Young’s modulus Y (10⁹ N m⁻²): 190 | Ultimate strength σᵤ (10⁶ N m⁻²): 330 | Yield strength σᵧ (10⁶ N m⁻²): 170.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does wrought iron compare with steel?",
+        "answer": "Its density range includes steel’s 7860 kg m⁻³, but its Y, ultimate strength and yield strength are lower: 190 GPa, 330 MPa and 170 MPa respectively.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is distinctive about the density cell?",
+        "answer": "It gives a range, 7800–7900 kg m⁻³, rather than one value.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its lower Y affect equal-stress strain relative to steel?",
+        "answer": "It gives slightly more strain because strain is inversely proportional to Y in the linear regime.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "reading a numerical range",
+       "ε = σ/Y",
+       "table units"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Wrought iron Y = 190 GPa, close to but below steel’s 200 GPa.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: decide whether similar densities imply identical elastic response.",
+         "basis": "standard"
+        },
+        {
+         "step": "Wrought iron and steel have similar densities but different Y values.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the material-specific Y to predict strain.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Wrought iron row.",
+       "consequence": "Density alone is insufficient to calculate extension.",
+       "visual_verb": "align the density range and compare modulus values",
+       "level_extra": "Keep 'Iron (wrought)' as the specified material rather than treating every iron sample identically.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9010"
+      ],
+      "where_on_page": "table row 4",
+      "content": "Substance: Steel | Density ρ (kg m⁻³): 7860 | Young’s modulus Y (10⁹ N m⁻²): 200 | Ultimate strength σᵤ (10⁶ N m⁻²): 400 | Yield strength σᵧ (10⁶ N m⁻²): 250.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "Where does steel rank in the listed modulus values?",
+        "answer": "Its Y of 200 × 10⁹ N m⁻² is the largest in this table.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How do its modulus and strengths differ numerically and physically?",
+        "answer": "The table gives Y = 200 GPa, yield strength = 250 MPa and ultimate strength = 400 MPa, as separate properties.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should 200 in this row be entered in an SI calculation?",
+        "answer": "As 200 × 10⁹ Pa = 2 × 10¹¹ Pa, not 200 Pa or 200 × 10⁶ Pa.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "powers of ten",
+       "modulus and strength distinction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Common numerical value: Y of steel = 2 × 10¹¹ Pa.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: identify the material producing the least strain under matched stress.",
+         "basis": "standard"
+        },
+        {
+         "step": "Steel has the largest listed Y.",
+         "basis": "book"
+        },
+        {
+         "step": "Within the proportional regime it therefore has the smallest strain among these entries at equal stress.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Steel row in Table 8.1.",
+       "consequence": "Provides a common modulus for wire-extension calculations.",
+       "visual_verb": "expand 200 GPa into 2 × 10¹¹ Pa",
+       "level_extra": "Do not equate the listed yield strength with Y.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9011"
+      ],
+      "where_on_page": "table row 5",
+      "content": "Substance: Glass# | Density ρ (kg m⁻³): 2190 | Young’s modulus Y (10⁹ N m⁻²): 65 | Ultimate strength σᵤ (10⁶ N m⁻²): 50 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does glass compare with aluminium in Y?",
+        "answer": "Glass has Y = 65 GPa, relatively close to aluminium’s 70 GPa.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What qualifications distinguish the glass row?",
+        "answer": "Glass is marked as tested under compression and has a dash instead of a numerical yield strength.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should the dash not be substituted as zero?",
+        "answer": "The table has not supplied a yield-strength value. A missing value is not a measurement of zero stress.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "table unit multipliers",
+       "compression",
+       "meaning of missing data"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Glass is a compression-marked entry; do not infer a tensile strength from it.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: compare a non-metal with a metal without overlooking testing conditions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Glass has a substantial Y and a compression marker.",
+         "basis": "book"
+        },
+        {
+         "step": "Read stiffness separately from strength and preserve the loading qualification.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Glass row.",
+       "consequence": "Prevents treating every non-metal as having a very small modulus.",
+       "visual_verb": "highlight the compression marker and missing-value dash",
+       "level_extra": "A dash is neither a zero value nor permission to invent a value.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9012"
+      ],
+      "where_on_page": "table row 6",
+      "content": "Substance: Concrete | Density ρ (kg m⁻³): 2320 | Young’s modulus Y (10⁹ N m⁻²): 30 | Ultimate strength σᵤ (10⁶ N m⁻²): 40 | Yield strength σᵧ (10⁶ N m⁻²): —.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does concrete compare with glass?",
+        "answer": "Concrete has greater density, 2320 versus 2190 kg m⁻³, but lower Y, 30 versus 65 GPa, and lower listed ultimate strength, 40 versus 50 MPa.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What yield-strength information is available?",
+        "answer": "Neither row supplies a numerical yield strength; both use dashes.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should its test mode be reported from this page?",
+        "answer": "Concrete has no printed # marker here. The row should be reproduced without adding a compression marker not shown in the source.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "density versus modulus",
+       "table markers"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Concrete Y = 30 × 10⁹ Pa; preserve the table’s actual markings.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: avoid ranking stiffness by density.",
+         "basis": "standard"
+        },
+        {
+         "step": "Concrete is denser than glass but has a lower listed modulus.",
+         "basis": "book"
+        },
+        {
+         "step": "Choose the modulus column rather than density to compare small elastic deformation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Concrete row in Table 8.1.",
+       "consequence": "Reinforces that mass per volume and stiffness are distinct.",
+       "visual_verb": "compare opposite rankings in density and modulus",
+       "level_extra": "Do not silently add a compression marker to concrete.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9013"
+      ],
+      "where_on_page": "table row 7",
+      "content": "Substance: Wood# | Density ρ (kg m⁻³): 525 | Young’s modulus Y (10⁹ N m⁻²): 13 | Ultimate strength σᵤ (10⁶ N m⁻²): 50 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do wood and glass compare in strength and modulus?",
+        "answer": "Both have listed ultimate strength 50 MPa under compression, but wood’s Y is 13 GPa versus glass’s 65 GPa.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does wood’s density stand out?",
+        "answer": "Its density of 525 kg m⁻³ is the lowest listed.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do their linear elastic strains compare at equal stress?",
+        "answer": "Wood’s strain would be five times glass’s using these Y values, since 65/13 = 5.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "inverse proportionality",
+       "compression test marker"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Wood is compression-marked; equal ultimate strengths do not imply equal Y.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: compare deformation for materials with the same listed ultimate strength.",
+         "basis": "standard"
+        },
+        {
+         "step": "Wood and glass have different moduli despite equal ultimate-strength entries.",
+         "basis": "book"
+        },
+        {
+         "step": "Predict strain with Y, not ultimate strength.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Wood and glass rows.",
+       "consequence": "Supplies another clear stiffness–strength contrast.",
+       "visual_verb": "hold strength fixed and compare elastic strain",
+       "level_extra": "The value belongs to the specified table entry; wood’s directional dependence is not described on this page.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9014"
+      ],
+      "where_on_page": "table row 8",
+      "content": "Substance: Bone# | Density ρ (kg m⁻³): 1900 | Young’s modulus Y (10⁹ N m⁻²): 9.4 | Ultimate strength σᵤ (10⁶ N m⁻²): 170 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.",
+      "content_type": "comparison",
+      "type_note": "1900 is a density, not a year; this row compares material properties, not historical events.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does bone compare with wood in Y and ultimate strength?",
+        "answer": "Bone has lower Y, 9.4 versus 13 GPa, but higher listed ultimate strength, 170 versus 50 MPa; both are compression-marked.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the significance of 1900 in this row?",
+        "answer": "It is bone’s density in kg m⁻³, not a date or modulus.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can lower Y coexist with higher ultimate strength?",
+        "answer": "Y measures the initial proportional elastic response, while ultimate strength measures the maximum engineering stress in a test. One property does not fix the other.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "modulus versus strength",
+       "density units",
+       "compression"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Bone Y = 9.4 × 10⁹ Pa, read from the image; test is under compression.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Need: understand whether a less stiff biological material must also have lower strength.",
+         "basis": "standard"
+        },
+        {
+         "step": "Bone has lower Y but higher ultimate strength than wood in the table.",
+         "basis": "book"
+        },
+        {
+         "step": "Separate elastic deformation from maximum stress capacity.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Bone as the table’s biological solid tested under compression.",
+       "consequence": "Connects mechanical properties to body materials without equating them with elastomers.",
+       "visual_verb": "contrast the modulus and strength rankings",
+       "level_extra": "Bone’s presence here does not classify it as an elastomer; aorta tissue is the elastomer example.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "table_row",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b9015"
+      ],
+      "where_on_page": "table row 9",
+      "content": "Substance: Polystyrene | Density ρ (kg m⁻³): 1050 | Young’s modulus Y (10⁹ N m⁻²): 3 | Ultimate strength σᵤ (10⁶ N m⁻²): 48 | Yield strength σᵧ (10⁶ N m⁻²): —.",
+      "content_type": "comparison",
+      "type_note": "Lists material properties; there is no time sequence.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "Where does polystyrene rank in the modulus column?",
+        "answer": "Its Y of 3 GPa is the smallest listed, below bone’s 9.4 GPa.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "Does it also have the smallest density?",
+        "answer": "No. Its density is 1050 kg m⁻³, while wood’s is lower at 525 kg m⁻³.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its modulus affect equal-stress strain?",
+        "answer": "Within each material’s proportional regime, it has the greatest strain among these listed values because it has the smallest Y.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "table comparison",
+       "ε = σ/Y"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Smallest Y in this table does not imply lowest density or classify the material as an elastomer.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Polystyrene",
+         "plain_meaning": "एक तरह का plastic material",
+         "everyday_image": "plastic का कोई हल्का solid टुकड़ा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: identify the least stiff listed material rather than the least dense.",
+         "basis": "standard"
+        },
+        {
+         "step": "Polystyrene has the smallest Y, but wood has the smallest density.",
+         "basis": "book"
+        },
+        {
+         "step": "Rank each property separately.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Polystyrene row, Y = 3 × 10⁹ Pa.",
+       "consequence": "Completes the table’s stiffness range from 3 to 200 GPa.",
+       "visual_verb": "mark the minimum modulus separately from minimum density",
+       "level_extra": "Do not substitute foam properties for the printed polystyrene data.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "caption",
+      "parent_item_id": "i16",
+      "source": "both",
+      "block_ids": [
+       "p0004-b0035"
+      ],
+      "where_on_page": "below table",
+      "content": "# Substance tested under compression",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the # marker mean?",
+        "answer": "It identifies a substance tested under compression.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which printed entries carry it?",
+        "answer": "Glass, wood and bone carry the # marker in the image.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why preserve this qualification when using strength data?",
+        "answer": "A material’s resistance to failure can depend on whether it is pulled or compressed. A compressive strength should not automatically be reported as tensile strength.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "compression versus tension",
+       "table footnotes"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The marker is #, not an asterisk; marked materials are glass, wood and bone.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "tested under compression",
+         "plain_meaning": "खींचकर नहीं, दबाकर test किया गया",
+         "everyday_image": "block को दो plates के बीच दबाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Need: know which loading experiment produced an entry.",
+         "basis": "standard"
+        },
+        {
+         "step": "The # footnote specifies compression for marked substances.",
+         "basis": "book"
+        },
+        {
+         "step": "Retain that condition when interpreting the numbers.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Glass#, Wood#, Bone#.",
+       "consequence": "Prevents unqualified tensile interpretations of compression-marked data.",
+       "visual_verb": "connect each # to plates compressing a sample",
+       "level_extra": "Do not add the marker to unmarked rows.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0004-b0001",
+     "p0004-b0036"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0004-b9003",
+       "p0004-b9004",
+       "p0004-b9005",
+       "p0004-b9006"
+      ],
+      "text_says": "Table headers are fragmented and include 't th' and 'y (10°N m4)'; several symbols and units are missing.",
+      "image_shows": "Complete headers: Substance; Density ρ (kg m⁻³); Young’s modulus Y (10⁹ N m⁻²); Ultimate strength σᵤ (10⁶ N m⁻²); Yield strength σᵧ (10⁶ N m⁻²)."
+     },
+     {
+      "block_ids": [
+       "p0004-b9011",
+       "p0004-b9013",
+       "p0004-b9014"
+      ],
+      "text_says": "Glass*, Wood* and Bone*; bone’s Young’s modulus is '9A'; missing yield cells are blank.",
+      "image_shows": "Glass#, Wood# and Bone#; bone’s Young’s modulus is 9.4; yield cells contain dashes."
+     },
+     {
+      "block_ids": [
+       "p0004-b9012",
+       "p0004-b9015"
+      ],
+      "text_says": "Yield-strength cells are blank.",
+      "image_shows": "Concrete and polystyrene have explicit dashes in the yield-strength column."
+     },
+     {
+      "block_ids": [
+       "p0004-b9001",
+       "p0004-b9002"
+      ],
+      "text_says": "Only isolated tick labels '0.5' and '0.5 1.0' are supplied.",
+      "image_shows": "Both axes have 0, 0.5 and 1.0 ticks; horizontal axis is Strain and vertical axis is Stress (10⁶ N m⁻²), with direction arrows."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 8'",
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "comparison",
+      "code_type": "timeline",
+      "strength": "weak",
+      "evidence": [
+       "'earlier'"
+      ],
+      "status": "explained",
+      "type_note": "Compares material responses and distinguishes elastic recovery from Hooke’s-law proportionality; 'earlier' is not a timeline and the figure reference does not make the paragraph a figure."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'are called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "definition",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "Defines modulus of elasticity and its proportional-region setting; the figure reference and word 'ratio' are supporting details."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "comparison",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'ratio'"
+      ],
+      "status": "explained",
+      "type_note": "Compares tensile and compressive responses; the block’s following ratio phrase belongs to the definition."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is defined as'",
+       "'is defined as'"
+      ],
+      "status": "agree",
+      "type_note": "This sentence defines the longitudinal elastic modulus; the ratio is its defining relation."
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "facts_numbers",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Table'"
+      ],
+      "status": "explained",
+      "type_note": "States the unit and dimensional reasoning; the table reference is not itself a figure."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "comparison",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Table'"
+      ],
+      "status": "explained",
+      "type_note": "Draws a comparison from material data, rather than presenting a figure."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "comparison",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Table 8'",
+       "'Table'"
+      ],
+      "status": "explained",
+      "type_note": "The table compares material properties using numerical columns; it is not merely an illustration."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "comparison",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1900'"
+      ],
+      "status": "follows_parent",
+      "type_note": "1900 is a density, not a year; this row compares material properties, not historical events."
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "comparison",
+      "code_type": "timeline",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1050'"
+      ],
+      "status": "follows_parent",
+      "type_note": "Lists material properties; there is no time sequence."
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 3,
+     "code_silent": 6,
+     "explained": 6,
+     "follows_parent": 11
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "9e51b02207ec7de266088289c4f5f9f29389571d2b3bdac8fd3f97d082e8a819",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 26780,
+    "output_tokens": 1071,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page separates elastic recovery from Hooke’s-law proportionality, develops Young’s modulus, and compares material properties. The submitted understanding captures the graph, equations, table and qualifications accurately.",
+      "key_questions": [
+       "How can an elastic material be non-Hookean?",
+       "Why is Young’s modulus a material property rather than a specimen spring constant?",
+       "How should the table’s units, strength columns and compression markers be interpreted?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the coverage and teaching depth.",
+        "reason": "All visible teachable content is represented, with explanations of physical meaning, derivations and exam traps."
+       },
+       {
+        "decision": "Accept the changes from automatically proposed content types.",
+        "reason": "References to figures and the density value 1900 do not make prose into figures or material data into timelines."
+       }
+      ],
+      "uncertain": [
+       "Testing conditions beyond the printed compression markers are not supplied by the page."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Concepts introduce their need and recall relevant prerequisites."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Exception, definition, derivation and application form a coherent sequence."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical content applies."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Definition, measurement and comparison layers are distinguished; wire loading and table comparisons connect them."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "No sequence of competing systems applies."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims and standard outside explanations are appropriately distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Includes conceptual distinctions, algebra, interpretation and numerical comparisons."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No teachable passage is cut short; the page-ending statement is retained without inventing its continuation."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Source statements receive meaning, reasoning and consequences rather than paraphrase alone."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam guidance suit Class 11 NEET/JEE learners."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Graph, captions, headings, equations, table and footnote are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running page material is treated as boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Each of the nine table rows has its own item with all cells and column units."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Axes, ticks, multipliers, arrows and curve behaviour are described."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations and symbols are correctly read and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why, how, limitations and interpretation."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types match the material; departures from proposed types are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete physical and mathematical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and traps are sensible; no unsupported question links are asserted."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "OCR disagreements in headers, cells, markers and graph labels are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed typos are retained with corrections indicated."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book answers and outside elaborations are separated."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms, everyday images, needs, examples and consequences provide substantive unpacking."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics items."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include why explanations; no topic-video durations are submitted."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797295501.1642094
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 395.7,
+ "navin_verdict": null
+}

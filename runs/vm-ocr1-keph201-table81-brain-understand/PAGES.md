@@ -1,0 +1,331 @@
+# Pages · 8. Mechanical Properties of Solids
+
+## Page 4 · passed after 1 round(s)
+
+Aorta tissue and rubber are elastomers: they sustain large elastic strains but need not follow Hooke’s law. Within the proportional elastic region, Young’s modulus is Y = σ/ε = FL/(AΔL), measured in Pa. Table 8.1 supplies density, Young’s modulus, ultimate strength and yield strength for nine materials.
+
+- **p004-i1** · diagram · figure · image · exam high
+  - Fig. 8.3: Stress versus strain for elastic tissue of aorta. The curve starts at the origin, initially rises gently and becomes progressively steeper as strain increases. Horizontal axis: Strain, ticks 0, 0.5 and 1.0, with a rightward direction arrow. Vertical axis: Stress (10⁶ N m⁻²), ticks 0, 0.5 and 1.0, with an upward direction arrow. The curve extends slightly beyond strain 1.0 and stress 1.0 × 10⁶ N m⁻²; no exact endpoint is specified.
+    - what: What problem does this graph answer? → It shows that the stress–strain response of an elastic material need not be a straight line: aorta tissue has a large elastic region but does not obey Hooke’s law over most of it.
+    - which: Which feature distinguishes this curve from a Hooke’s-law graph? → Its increasing steepness distinguishes it from the constant-slope straight line associated with proportional stress and strain. _(outside the book)_
+      - how: How should increasing steepness be interpreted? → For an equal additional strain, a progressively larger additional stress is required. The tangent slope is not constant, so one constant linear modulus cannot describe the entire curve. _(outside the book)_
+        - why: Why does curvature not by itself imply permanent deformation? → Curvature tests proportionality, whereas permanent deformation is tested by unloading and checking whether the original dimensions return. These are distinct tests. _(outside the book)_
+  - **khola (unpack):**
+    - stress-strain curve yaani कितना stress देने पर कितना strain आता है, उसका graph · image: rubber को थोड़ा-थोड़ा खींचकर हर बार खिंचाव देखना
+    - slope yaani graph कितना तेज़ ऊपर चढ़ रहा है · image: पहले हल्की चढ़ाई, फिर खड़ी चढ़ाई
+    - kyon: Need: decide whether large recoverable stretching must follow a straight-line rule. _[standard]_ → The aorta curve becomes steeper rather than remaining straight. _[book]_ → Therefore distinguish elastic recovery from constant stress/strain proportionality. _[standard]_
+    - example / jagah: Elastic tissue of the aorta, the large vessel carrying blood from the heart.
+    - aage: Prepares the restriction of constant elastic moduli to the proportional region.
+    - screen par: trace the curve and compare successive tangent slopes
+    - is level ke liye: NEET/JEE trap: nonlinear elastic behaviour is not necessarily plastic behaviour; no unloading curve is drawn here.
+  - prerequisites: stress as force per area; strain as fractional change in length; Hooke’s law; elastic recovery
+- **p004-i2** · diagram_label · figure · both · exam high
+  - Strain →; tick labels 0, 0.5, 1.0. The horizontal coordinate is dimensionless longitudinal strain.
+    - what: What does the horizontal axis measure? → It measures strain, with marked values 0, 0.5 and 1.0.
+    - which: Which fractional extensions do 0.5 and 1.0 represent? → They represent changes in length equal to 50% and 100% of the original length respectively, not 0.5% and 1%. _(outside the book)_
+      - why: Why is no length unit attached? → Strain is a ratio of two lengths, so their units cancel. _(outside the book)_
+  - **khola (unpack):**
+    - Strain yaani शुरू की लंबाई के मुकाबले लंबाई में बदलाव · image: 10 cm rubber का 5 cm और बढ़ना: strain 0.5
+    - kyon: Need: compare stretches of different starting lengths; divide extension by original length. _[standard]_ → The resulting fraction has no unit and must be multiplied by 100 for a percentage. _[standard]_
+    - example / jagah: Horizontal axis of Fig. 8.3.
+    - aage: Strain 1 means an extension equal to the starting length.
+    - screen par: map fractional ticks onto percentage extension
+    - is level ke liye: The numerical rubber length is an illustrative example, not graph data.
+  - prerequisites: fractional change; longitudinal strain
+- **p004-i3** · diagram_label · figure · both · exam high
+  - Stress (10⁶ N m⁻²) ↑; tick labels 0, 0.5, 1.0.
+    - what: What does the vertical axis measure? → It measures stress on a scale of 10⁶ N m⁻².
+    - which: Which actual stresses correspond to 0.5 and 1.0? → They correspond to 5 × 10⁵ Pa and 10⁶ Pa respectively. _(outside the book)_
+      - how: How is the scale factor used? → Multiply the displayed coordinate by 10⁶ N m⁻²; the axis number alone is not the stress in pascals. _(outside the book)_
+  - **khola (unpack):**
+    - Stress yaani हर unit area पर लगने वाला अंदरूनी restoring force · image: एक ही खिंचाव मोटी और पतली डोरी पर अलग stress देता है
+    - kyon: Need: express large stresses without long tick numbers. _[standard]_ → The axis uses a common 10⁶ multiplier, which must be restored in calculations. _[standard]_
+    - example / jagah: Vertical axis of Fig. 8.3.
+    - aage: A missing multiplier causes a million-fold unit error.
+    - screen par: expand a tick value into pascals
+    - is level ke liye: 10⁶ Pa = 1 MPa.
+  - prerequisites: stress; powers of ten; pascal
+- **p004-i4** · caption · figure · both · exam medium
+  - Fig. 8.3 Stress-strain curve for the elastic tissue of Aorta, the large tube (vessel) carrying blood from the heart.
+    - what: What material is plotted? → The graph represents elastic tissue of the aorta, not a metal wire.
+    - which: Which vessel is identified as the aorta? → The caption identifies it as the large vessel carrying blood from the heart.
+      - why: Why is this a useful bodily example of elasticity? → The aortic wall stretches as blood is ejected and recoils between ejections, illustrating recoverable deformation in living tissue. _(outside the book)_
+  - **khola (unpack):**
+    - Aorta yaani heart से blood बाहर ले जाने वाली बड़ी vessel · image: pump से निकलती बड़ी लचीली pipe
+    - kyon: Need: connect the unusual elastic curve to a familiar body part. _[standard]_ → The caption locates the tissue in the large blood vessel leaving the heart. _[book]_
+    - example / jagah: Heart → outgoing aorta → elastic vessel wall.
+    - aage: Links the graph to biological elasticity.
+    - screen par: zoom from heart to vessel wall
+    - is level ke liye: Do not confuse aortic wall tissue with cardiac muscle.
+  - prerequisites: heart pumps blood; elastic recovery
+- **p004-i5** · paragraph · comparison · both · exam high
+  - As stated earlier, the stress-strain behaviour varies from material to material. For example, rubber can be pulled to several times its original length and still returns to its original shape. Fig. 8.3 shows stress-strain curve for the elastic tissue of aorta, present in the heart. Note that although elastic region is very large, the material does not obey Hooke’s law over most of the region. Secondly, there is no well defined plastic region.
+    - compare: How does this response differ from the familiar linear elastic response? → Rubber can recover after being stretched to several times its original length, while aorta tissue has a large elastic region that is mostly non-Hookean and has no well-defined plastic region.
+    - difference: What is the difference between elastic and Hookean behaviour? → Elastic behaviour concerns recovery after removing a load. Hookean behaviour concerns proportional stress and strain in the relevant range; elasticity does not require proportionality throughout that range. _(outside the book)_
+      - why: Why should the absence of a well-defined plastic region be stated cautiously? → It means the familiar distinct plastic segment cannot be identified here; it does not mean unlimited stretching without damage. _(outside the book)_
+      - where: How should the paragraph’s phrase 'present in the heart' be located anatomically? → The aorta leaves the left ventricle; the graph concerns its vessel wall, rather than tissue inside a heart chamber. _(outside the book)_
+  - **khola (unpack):**
+    - elastic region yaani जहाँ load हटने पर चीज़ अपना पुराना आकार वापस पा लेती है · image: खींची rubber का छोड़ने पर वापस आना
+    - plastic region yaani जहाँ load हटाने पर भी कुछ बदलाव रह जाता है · image: मोड़ी तार का मुड़ा रह जाना
+    - kyon: Need: decide whether every recoverable stretch must obey the straight-line rule. _[standard]_ → Rubber recovers after large extension, and aorta has a large mostly non-Hookean elastic region. _[book]_ → Therefore use recovery to identify elasticity, not straightness alone. _[standard]_
+    - example / jagah: Rubber and elastic tissue of aorta.
+    - aage: Explains why the following constant-modulus definition is introduced using the proportional region.
+    - screen par: stretch, release, and contrast straight and curved graphs
+    - is level ke liye: Avoid interpreting 'no well defined plastic region' as 'cannot break'.
+  - prerequisites: linear stress–strain graph; Hooke’s law; elastic and plastic deformation
+- **p004-i6** · definition · definition · both · exam high
+  - Substances like tissue of aorta, rubber etc. which can be stretched to cause large strains are called elastomers.
+    - what: What name is given to the large-strain materials just discussed? → They are called elastomers; the page names rubber and aorta tissue.
+    - evidence: Which observations support this description? → Rubber returns to its original shape after being stretched several times its original length, and the aorta curve has a very large elastic region.
+      - why: Why is ordinary stretchability alone not the intended idea? → The context is large elastic strain, not merely a material that can be permanently drawn out. Recoverability distinguishes the elastic response being discussed. _(outside the book)_
+  - **khola (unpack):**
+    - elastomers yaani ऐसे material जो बहुत खिंचकर भी elastic तरह से वापस आ सकते हैं · image: rubber band को खींचकर छोड़ना
+    - kyon: Need: name materials showing unusually large elastic stretching. _[standard]_ → The book groups rubber and aorta tissue under elastomers. _[book]_
+    - example / jagah: Rubber; tissue of aorta.
+    - aage: Provides an exception to treating the whole elastic region as linear.
+    - screen par: group rubber and aorta beneath one label
+    - is level ke liye: Large elastic strain is the identifying feature here, not a high Young’s modulus.
+  - prerequisites: large longitudinal strain; elastic recovery
+- **p004-i7** · heading · none · both
+  - 8.5 ELASTIC MODULI
+- **p004-i8** · definition · definition · both · exam high
+  - The proportional region within the elastic limit of the stress-strain curve (region OA in Fig. 8.2) is of great importance for structural and manufacturing engineering designs. The ratio of stress and strain, called modulus of elasticity, is found to be a characteristic of the material.
+    - what: How can engineers compare stiffness without confusing it with specimen size? → The page introduces modulus of elasticity, the ratio of stress to strain, as a characteristic of the material in the proportional elastic region.
+    - evidence: Which part of the earlier curve is used? → The text identifies region OA of Fig. 8.2, the proportional region within the elastic limit.
+      - why: Why use stress and strain rather than force and extension? → Force depends on cross-sectional area and extension depends on starting length. Normalising them as F/A and ΔL/L separates those geometrical effects from material stiffness. _(outside the book)_
+        - how: How is the ratio useful for design? → For a chosen material in the linear regime, strain can be estimated as stress divided by modulus, allowing dimensions to be selected to limit deformation. _(outside the book)_
+  - **khola (unpack):**
+    - modulus of elasticity yaani एक तय strain पैदा करने के लिए कितना stress चाहिए, उसकी माप · image: एक जैसा fractional खिंचाव पाने के लिए rubber और steel पर अलग stress चाहिए
+    - proportional region yaani जहाँ stress बढ़ने के साथ strain उसी अनुपात में बढ़ता है · image: stress दुगुना तो strain भी दुगुना
+    - kyon: Need: compare materials without letting wire thickness or length decide the result. _[standard]_ → Use stress and strain to remove area and initial-length dependence. _[standard]_ → Their ratio in the proportional region is the material’s modulus of elasticity. _[book]_
+    - example / jagah: Structural and manufacturing engineering designs.
+    - aage: Introduces Young’s modulus as the longitudinal case.
+    - screen par: normalise force and extension before comparing materials
+    - is level ke liye: At fixed strain a larger modulus requires larger stress; at fixed stress it gives smaller strain.
+  - prerequisites: stress; strain; proportional region; elastic limit
+- **p004-i9** · heading · none · both
+  - 8.5.1 Young’s Modulus
+- **p004-i10** · paragraph · comparison · both · exam high
+  - Experimental observation [observations] show that for a given material, the magnitude of the strain produced is same whether the stress is tensile or compressive.
+    - compare: How do tensile and compressive longitudinal responses compare here? → For a given material, the book states that the magnitudes of the resulting strains are the same for tensile and compressive stress.
+    - difference: What differs between the two strains? → Tension lengthens and compression shortens the specimen; with extension taken as positive, their strain signs differ. _(outside the book)_
+      - how: How should the comparison be made precisely? → Compare equal magnitudes of stress in the small, proportional elastic regime under comparable conditions. The sentence is not a claim about unequal applied stresses or failure behaviour. _(outside the book)_
+  - **khola (unpack):**
+    - tensile yaani खींचने वाला · image: डोरी के दोनों सिरों को बाहर खींचना
+    - compressive yaani दबाकर छोटा करने वाला · image: छोटे block को दोनों ओर से दबाना
+    - kyon: Need: decide whether longitudinal stiffness needs separate definitions for pulling and pushing. _[standard]_ → The text states equal strain magnitudes for the tensile and compressive cases. _[book]_ → Use the same longitudinal modulus in the stated linear setting, while tracking direction separately. _[standard]_
+    - example / jagah: A straight specimen pulled or compressed along its length.
+    - aage: The Young’s-modulus definition includes both tensile and compressive stress.
+    - screen par: pull and push matched specimens side by side
+    - is level ke liye: Magnitude equality requires equal stress magnitudes; thin-column buckling is not this material-response comparison.
+  - prerequisites: tensile stress; compressive stress; strain magnitude; proportional elastic response
+- **p004-i11** · definition · definition · both · exam high
+  - The ratio of tensile (or compressive) stress (σ) to the longitudinal strain (ε) is defined as Young’s modulus and is denoted by the symbol Y.
+    - what: Which modulus answers how difficult a material is to lengthen or shorten? → Young’s modulus Y is tensile or compressive stress divided by longitudinal strain.
+    - evidence: Which deformation makes this specifically Young’s modulus? → The denominator is longitudinal strain: the fractional change in length, not a shear or volume strain. _(outside the book)_
+      - why: Why does a larger Y indicate greater longitudinal stiffness? → Since strain equals stress/Y in the proportional region, larger Y gives less strain for the same stress. _(outside the book)_
+  - **khola (unpack):**
+    - Young’s modulus yaani लंबाई बदलने के खिलाफ material कितना stiff है, उसकी माप · image: एक जैसे stress पर steel का rubber से कम fractional खिंचना
+    - kyon: Need: quantify resistance to length change rather than a generic shape change. _[standard]_ → Divide longitudinal stress by longitudinal strain to define Y. _[book]_ → A larger ratio means less fractional length change for a fixed stress. _[standard]_
+    - example / jagah: Longitudinal loading of wires and rods.
+    - aage: Provides the definition used in Eqs. 8.7 and 8.8.
+    - screen par: compare fractional length changes under matched stress
+    - is level ke liye: Young’s modulus is a stiffness parameter, not yield stress or ultimate strength.
+  - prerequisites: modulus of elasticity; longitudinal strain; tensile and compressive stress
+- **p004-i12** · equation · facts_numbers · both · exam high
+  - Y = σ/ε  (8.7). Y: Young’s modulus, unit Pa = N m⁻²; σ: tensile or compressive stress, unit Pa; ε: longitudinal strain, dimensionless.
+    - what: What does Eq. 8.7 calculate? → It gives Young’s modulus as the stress divided by the corresponding longitudinal strain.
+    - evidence: What dimensional check supports the equation? → Because strain has no unit, the ratio has the same unit as stress, N m⁻² or Pa.
+      - how: How is the equation related to a stress–strain slope? → On a straight proportional graph through the origin, σ/ε equals the constant slope. On a nonlinear curve, that ratio and the local tangent slope need not coincide. _(outside the book)_
+  - **khola (unpack):**
+    - σ yaani stress के लिए इस्तेमाल होने वाला Greek अक्षर sigma · image: graph की ऊपर वाली stress reading
+    - ε yaani strain के लिए इस्तेमाल होने वाला Greek अक्षर epsilon · image: लंबाई में बदलाव को शुरू की लंबाई से बाँटना
+    - kyon: Need: calculate a material parameter from measured deformation. _[standard]_ → Take stress divided by its corresponding fractional strain. _[book]_ → In the linear region the ratio remains constant as the load changes. _[standard]_
+    - example / jagah: Straight proportional region OA referenced on the page.
+    - aage: Rearrange to σ = Yε or ε = σ/Y.
+    - screen par: divide stress by fractional strain and match to slope
+    - is level ke liye: If strain is supplied as a percentage, divide it by 100 before substitution.
+  - prerequisites: ratios; stress–strain graph; longitudinal strain
+- **p004-i13** · equation · facts_numbers · both · exam high
+  - From Eqs. (8.1) and (8.2), we have Y = (F/A)/(ΔL/L) = (F × L)/(A × ΔL)  (8.8). F: magnitude of axial force, N; A: original cross-sectional area, m²; L: original length, m; ΔL: change in length, m; Y: Young’s modulus, N m⁻².
+    - what: How can Y be found from directly measurable quantities? → Measure force F, cross-sectional area A, original length L and change in length ΔL, then use Y = FL/(AΔL).
+    - evidence: Which substitutions produce Eq. 8.8? → The displayed relation substitutes F/A for stress and ΔL/L for longitudinal strain.
+      - how: How does dividing by ΔL/L produce the final form? → Division by a fraction multiplies by its reciprocal: (F/A) × (L/ΔL) = FL/(AΔL). _(outside the book)_
+        - consequence: What predicts the extension of a wire? → Rearranging gives ΔL = FL/(AY). At fixed material and other dimensions, doubling F or L doubles extension, while doubling A halves it. _(outside the book)_
+        - why: Why does changing a wire’s dimensions not change its Y? → Its extension changes with geometry so that FL/(AΔL) remains the same material parameter in the linear regime. The specimen’s axial spring constant is AY/L, not Y. _(outside the book)_
+  - **khola (unpack):**
+    - A yaani खींचने की दिशा के आर-पार wire के कटे सिरे का area · image: wire को काटने पर दिखता गोल चेहरा
+    - ΔL yaani शुरू की लंबाई से जितनी लंबाई बढ़ी या घटी · image: खींचने से पहले और बाद के निशानों का फर्क
+    - kyon: Need: turn the abstract stress/strain ratio into a laboratory calculation. _[standard]_ → Replace stress by F/A and strain by ΔL/L. _[book]_ → Invert the strain fraction to obtain FL/(AΔL), then rearrange to predict deformation. _[standard]_
+    - example / jagah: A uniformly loaded wire or rod in its proportional elastic regime.
+    - aage: Relates material stiffness, specimen geometry and extension.
+    - screen par: substitute, invert the fraction, and stretch a dimensioned wire
+    - is level ke liye: Use SI units; ΔL is not final length. k = AY/L follows from the standard spring relation F = kΔL.
+  - prerequisites: stress F/A; longitudinal strain ΔL/L; division of fractions; original specimen dimensions
+- **p004-i14** · paragraph · facts_numbers · both · exam high
+  - Since strain is a dimensionless quantity, the unit of Young’s modulus is the same as that of stress i.e., N m⁻² or Pascal (Pa). Table 8.1 gives the values of Young’s moduli and yield strengths of some material.
+    - what: What is the SI unit of Young’s modulus? → N m⁻², also called Pascal (Pa).
+    - evidence: What reason does the page give for this unit? → Strain is dimensionless, so dividing stress by strain leaves the stress unit unchanged.
+      - why: Why does dimensionless not mean strain has no physical meaning? → Its two lengths cancel in units but their ratio still measures relative deformation. Consequently a strain of 0.001 and 0.01 describe different deformations. _(outside the book)_
+      - how: How is the dimensional formula obtained? → Force per area has dimensions [MLT⁻²]/[L²] = [ML⁻¹T⁻²]; these are also the dimensions of Y. _(outside the book)_
+  - **khola (unpack):**
+    - dimensionless yaani जिसमें unit आपस में कट जाती हैं · image: 2 cm को 10 cm से बाँटने पर सिर्फ 0.2 बचना
+    - Pascal (Pa) yaani 1 square metre पर 1 newton force के बराबर stress की unit · image: area पर फैला force
+    - kyon: Need: choose the correct unit for the new modulus. _[standard]_ → Strain is dimensionless, so Y retains the unit of stress. _[book]_
+    - example / jagah: Young’s-modulus column of Table 8.1.
+    - aage: Makes the table’s 10⁹ N m⁻² multiplier meaningful.
+    - screen par: cancel the length units and retain N m⁻²
+    - is level ke liye: Dimensional formula: [ML⁻¹T⁻²]; same dimensions do not make modulus identical to strength.
+  - prerequisites: dimensionless length ratio; force and area units
+- **p004-i15** · paragraph · comparison · both · exam high
+  - From the data given in Table 8.1, it is noticed that for metals Young’s moduli are large.
+    - compare: What broad comparison does the page draw? → It notes that the listed metals have large Young’s moduli.
+    - difference: How do the listed metal values compare with polystyrene? → The metals span 70–200 × 10⁹ N m⁻², whereas polystyrene is 3 × 10⁹ N m⁻².
+      - how: How does that affect strain at matched stress? → Within the proportional regime, a larger Y gives a smaller longitudinal strain because ε = σ/Y. _(outside the book)_
+      - why: Why should this not be turned into an absolute rule for every metal and non-metal? → The statement is based on this table, not an exhaustive comparison of all substances and conditions. The table itself shows glass relatively close to aluminium. _(outside the book)_
+  - **khola (unpack):**
+    - large Young’s moduli yaani उतना ही strain बनाने के लिए ज़्यादा stress चाहिए · image: rubber के मुकाबले metal को खींचना मुश्किल
+    - kyon: Need: interpret the numbers as physical stiffness rather than memorise them. _[standard]_ → The listed metals have relatively large Y values. _[book]_ → At equal stress they therefore undergo relatively small elastic longitudinal strains. _[standard]_
+    - example / jagah: Aluminium, copper, wrought iron and steel in Table 8.1.
+    - aage: Connects material selection to deformation control.
+    - screen par: rank the modulus column and compare equal-stress strains
+    - is level ke liye: Do not conclude that the densest listed metal is the stiffest: copper is denser than steel but has lower Y.
+  - prerequisites: Y = σ/ε; reading table multipliers
+- **p004-i16** · table · comparison · both · exam high
+  - Table 8.1 Young’s moduli and yield strenghs [strengths] of some material. Columns: Substance | Density ρ (kg m⁻³) | Young’s modulus Y (10⁹ N m⁻²) | Ultimate strength, σᵤ (10⁶ N m⁻²) | Yield strength σᵧ (10⁶ N m⁻²). Rows in order: Aluminium, Copper, Iron (wrought), Steel, Glass#, Concrete, Wood#, Bone#, Polystyrene. # denotes substance tested under compression.
+    - compare: Which properties can be compared independently? → The table lists density, Young’s modulus, ultimate strength and yield strength for each substance.
+    - difference: What is the difference between stiffness and the two strengths? → Y measures proportional elastic stiffness. Yield strength marks the onset of yielding, while ultimate strength is the maximum engineering stress sustained in the specified test; they are not stiffness measures. _(outside the book)_
+      - how: How must the numerical columns be read? → Density is in kg m⁻³; multiply Young’s-modulus entries by 10⁹ Pa and both strength entries by 10⁶ Pa.
+      - why: Why are missing yield entries and compression marks important? → A dash supplies no numerical yield value and must not be read as zero. Compression-marked data refer to a different loading mode, so strength comparisons need that qualification. _(outside the book)_
+  - **khola (unpack):**
+    - Density ρ yaani एक unit volume में कितना mass है · image: एक ही आकार के लकड़ी और metal के टुकड़ों का अलग भारीपन
+    - Ultimate strength yaani test में material जितना सबसे ज़्यादा engineering stress सहता है · image: लोड बढ़ाते समय stress की सबसे ऊँची reading
+    - Yield strength yaani जिस stress के आसपास permanent बदलाव शुरू होता है · image: तार इतनी मोड़ना कि छोड़ने पर पूरी सीधी न हो
+    - kyon: Need: select a material for deformation control without confusing stiffness with failure resistance. _[standard]_ → The table separates density, elastic modulus and two strength measures. _[book]_ → Read the appropriate column, its multiplier and its test qualification before comparing. _[standard]_
+    - example / jagah: Table 8.1, nine engineering and biological materials.
+    - aage: A material may rank differently in stiffness, density and strength.
+    - screen par: separate the columns and expand their unit multipliers
+    - is level ke liye: The table title omits ultimate strength and density, but both printed columns must still be taught.
+  - prerequisites: density as mass per volume; Young’s modulus; yielding; ultimate strength; powers of ten
+- **p004-i17** · table_row · comparison · both · exam medium
+  - Substance: Aluminium | Density ρ (kg m⁻³): 2710 | Young’s modulus Y (10⁹ N m⁻²): 70 | Ultimate strength σᵤ (10⁶ N m⁻²): 110 | Yield strength σᵧ (10⁶ N m⁻²): 95.
+    - compare: How does aluminium compare with steel in density and modulus? → Aluminium has density 2710 versus steel’s 7860 kg m⁻³ and Y of 70 versus 200 × 10⁹ N m⁻².
+    - difference: How do its yield and ultimate strengths differ? → Its yield strength is 95 MPa and ultimate strength is 110 MPa; these describe different loading thresholds.
+      - how: How would its equal-stress strain compare with steel? → In their proportional regions aluminium would strain 200/70, about 2.86 times as much as steel. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: compare lightness with resistance to deformation. _[standard]_ → Aluminium is less dense and has lower Y than steel in this table. _[book]_ → Lower density does not by itself determine the elastic strain; use Y. _[standard]_
+    - example / jagah: Aluminium row in Table 8.1.
+    - aage: Distinguishes density from stiffness.
+    - screen par: highlight aluminium and steel across two columns
+    - is level ke liye: Strength entries use 10⁶ Pa, not 10⁹ Pa.
+  - prerequisites: table units; ε = σ/Y
+- **p004-i18** · table_row · comparison · both · exam medium
+  - Substance: Copper | Density ρ (kg m⁻³): 8890 | Young’s modulus Y (10⁹ N m⁻²): 110 | Ultimate strength σᵤ (10⁶ N m⁻²): 400 | Yield strength σᵧ (10⁶ N m⁻²): 200.
+    - compare: How does copper compare with steel in modulus and ultimate strength? → Copper has lower Y, 110 versus 200 GPa, but the same listed ultimate strength, 400 MPa.
+    - difference: What difference in yield strength remains? → Copper’s yield strength is 200 MPa compared with steel’s 250 MPa.
+      - why: Why is their equal ultimate strength not evidence of equal stiffness? → Ultimate strength concerns the maximum stress in a test, whereas Y concerns stress divided by small elastic strain. They measure different responses. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: test whether equally strong materials must be equally stiff. _[standard]_ → Copper and steel have equal listed ultimate strength but different moduli. _[book]_ → Therefore stiffness cannot be inferred from ultimate strength alone. _[standard]_
+    - example / jagah: Copper and steel rows.
+    - aage: Provides a numerical counterexample to stiffness–strength confusion.
+    - screen par: match the strength cells while separating modulus cells
+    - is level ke liye: Copper is the densest material listed, but not the stiffest.
+  - prerequisites: Young’s modulus versus strength; table units
+- **p004-i19** · table_row · comparison · both · exam medium
+  - Substance: Iron (wrought) | Density ρ (kg m⁻³): 7800–7900 | Young’s modulus Y (10⁹ N m⁻²): 190 | Ultimate strength σᵤ (10⁶ N m⁻²): 330 | Yield strength σᵧ (10⁶ N m⁻²): 170.
+    - compare: How does wrought iron compare with steel? → Its density range includes steel’s 7860 kg m⁻³, but its Y, ultimate strength and yield strength are lower: 190 GPa, 330 MPa and 170 MPa respectively.
+    - difference: What is distinctive about the density cell? → It gives a range, 7800–7900 kg m⁻³, rather than one value.
+      - how: How does its lower Y affect equal-stress strain relative to steel? → It gives slightly more strain because strain is inversely proportional to Y in the linear regime. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: decide whether similar densities imply identical elastic response. _[standard]_ → Wrought iron and steel have similar densities but different Y values. _[book]_ → Use the material-specific Y to predict strain. _[standard]_
+    - example / jagah: Wrought iron row.
+    - aage: Density alone is insufficient to calculate extension.
+    - screen par: align the density range and compare modulus values
+    - is level ke liye: Keep 'Iron (wrought)' as the specified material rather than treating every iron sample identically.
+  - prerequisites: reading a numerical range; ε = σ/Y; table units
+- **p004-i20** · table_row · comparison · both · exam high
+  - Substance: Steel | Density ρ (kg m⁻³): 7860 | Young’s modulus Y (10⁹ N m⁻²): 200 | Ultimate strength σᵤ (10⁶ N m⁻²): 400 | Yield strength σᵧ (10⁶ N m⁻²): 250.
+    - compare: Where does steel rank in the listed modulus values? → Its Y of 200 × 10⁹ N m⁻² is the largest in this table.
+    - difference: How do its modulus and strengths differ numerically and physically? → The table gives Y = 200 GPa, yield strength = 250 MPa and ultimate strength = 400 MPa, as separate properties.
+      - how: How should 200 in this row be entered in an SI calculation? → As 200 × 10⁹ Pa = 2 × 10¹¹ Pa, not 200 Pa or 200 × 10⁶ Pa. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: identify the material producing the least strain under matched stress. _[standard]_ → Steel has the largest listed Y. _[book]_ → Within the proportional regime it therefore has the smallest strain among these entries at equal stress. _[standard]_
+    - example / jagah: Steel row in Table 8.1.
+    - aage: Provides a common modulus for wire-extension calculations.
+    - screen par: expand 200 GPa into 2 × 10¹¹ Pa
+    - is level ke liye: Do not equate the listed yield strength with Y.
+  - prerequisites: powers of ten; modulus and strength distinction
+- **p004-i21** · table_row · comparison · both · exam medium
+  - Substance: Glass# | Density ρ (kg m⁻³): 2190 | Young’s modulus Y (10⁹ N m⁻²): 65 | Ultimate strength σᵤ (10⁶ N m⁻²): 50 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.
+    - compare: How does glass compare with aluminium in Y? → Glass has Y = 65 GPa, relatively close to aluminium’s 70 GPa.
+    - difference: What qualifications distinguish the glass row? → Glass is marked as tested under compression and has a dash instead of a numerical yield strength.
+      - why: Why should the dash not be substituted as zero? → The table has not supplied a yield-strength value. A missing value is not a measurement of zero stress. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: compare a non-metal with a metal without overlooking testing conditions. _[standard]_ → Glass has a substantial Y and a compression marker. _[book]_ → Read stiffness separately from strength and preserve the loading qualification. _[standard]_
+    - example / jagah: Glass row.
+    - aage: Prevents treating every non-metal as having a very small modulus.
+    - screen par: highlight the compression marker and missing-value dash
+    - is level ke liye: A dash is neither a zero value nor permission to invent a value.
+  - prerequisites: table unit multipliers; compression; meaning of missing data
+- **p004-i22** · table_row · comparison · both · exam medium
+  - Substance: Concrete | Density ρ (kg m⁻³): 2320 | Young’s modulus Y (10⁹ N m⁻²): 30 | Ultimate strength σᵤ (10⁶ N m⁻²): 40 | Yield strength σᵧ (10⁶ N m⁻²): —.
+    - compare: How does concrete compare with glass? → Concrete has greater density, 2320 versus 2190 kg m⁻³, but lower Y, 30 versus 65 GPa, and lower listed ultimate strength, 40 versus 50 MPa.
+    - difference: What yield-strength information is available? → Neither row supplies a numerical yield strength; both use dashes.
+      - how: How should its test mode be reported from this page? → Concrete has no printed # marker here. The row should be reproduced without adding a compression marker not shown in the source.
+  - **khola (unpack):**
+    - kyon: Need: avoid ranking stiffness by density. _[standard]_ → Concrete is denser than glass but has a lower listed modulus. _[book]_ → Choose the modulus column rather than density to compare small elastic deformation. _[standard]_
+    - example / jagah: Concrete row in Table 8.1.
+    - aage: Reinforces that mass per volume and stiffness are distinct.
+    - screen par: compare opposite rankings in density and modulus
+    - is level ke liye: Do not silently add a compression marker to concrete.
+  - prerequisites: density versus modulus; table markers
+- **p004-i23** · table_row · comparison · both · exam medium
+  - Substance: Wood# | Density ρ (kg m⁻³): 525 | Young’s modulus Y (10⁹ N m⁻²): 13 | Ultimate strength σᵤ (10⁶ N m⁻²): 50 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.
+    - compare: How do wood and glass compare in strength and modulus? → Both have listed ultimate strength 50 MPa under compression, but wood’s Y is 13 GPa versus glass’s 65 GPa.
+    - difference: How does wood’s density stand out? → Its density of 525 kg m⁻³ is the lowest listed.
+      - how: How do their linear elastic strains compare at equal stress? → Wood’s strain would be five times glass’s using these Y values, since 65/13 = 5. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: compare deformation for materials with the same listed ultimate strength. _[standard]_ → Wood and glass have different moduli despite equal ultimate-strength entries. _[book]_ → Predict strain with Y, not ultimate strength. _[standard]_
+    - example / jagah: Wood and glass rows.
+    - aage: Supplies another clear stiffness–strength contrast.
+    - screen par: hold strength fixed and compare elastic strain
+    - is level ke liye: The value belongs to the specified table entry; wood’s directional dependence is not described on this page.
+  - prerequisites: inverse proportionality; compression test marker
+- **p004-i24** · table_row · comparison · both · exam medium
+  - Substance: Bone# | Density ρ (kg m⁻³): 1900 | Young’s modulus Y (10⁹ N m⁻²): 9.4 | Ultimate strength σᵤ (10⁶ N m⁻²): 170 | Yield strength σᵧ (10⁶ N m⁻²): —. # Substance tested under compression.
+    - compare: How does bone compare with wood in Y and ultimate strength? → Bone has lower Y, 9.4 versus 13 GPa, but higher listed ultimate strength, 170 versus 50 MPa; both are compression-marked.
+    - difference: What is the significance of 1900 in this row? → It is bone’s density in kg m⁻³, not a date or modulus.
+      - why: Why can lower Y coexist with higher ultimate strength? → Y measures the initial proportional elastic response, while ultimate strength measures the maximum engineering stress in a test. One property does not fix the other. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Need: understand whether a less stiff biological material must also have lower strength. _[standard]_ → Bone has lower Y but higher ultimate strength than wood in the table. _[book]_ → Separate elastic deformation from maximum stress capacity. _[standard]_
+    - example / jagah: Bone as the table’s biological solid tested under compression.
+    - aage: Connects mechanical properties to body materials without equating them with elastomers.
+    - screen par: contrast the modulus and strength rankings
+    - is level ke liye: Bone’s presence here does not classify it as an elastomer; aorta tissue is the elastomer example.
+  - prerequisites: modulus versus strength; density units; compression
+- **p004-i25** · table_row · comparison · both · exam medium
+  - Substance: Polystyrene | Density ρ (kg m⁻³): 1050 | Young’s modulus Y (10⁹ N m⁻²): 3 | Ultimate strength σᵤ (10⁶ N m⁻²): 48 | Yield strength σᵧ (10⁶ N m⁻²): —.
+    - compare: Where does polystyrene rank in the modulus column? → Its Y of 3 GPa is the smallest listed, below bone’s 9.4 GPa.
+    - difference: Does it also have the smallest density? → No. Its density is 1050 kg m⁻³, while wood’s is lower at 525 kg m⁻³.
+      - how: How does its modulus affect equal-stress strain? → Within each material’s proportional regime, it has the greatest strain among these listed values because it has the smallest Y. _(outside the book)_
+  - **khola (unpack):**
+    - Polystyrene yaani एक तरह का plastic material · image: plastic का कोई हल्का solid टुकड़ा
+    - kyon: Need: identify the least stiff listed material rather than the least dense. _[standard]_ → Polystyrene has the smallest Y, but wood has the smallest density. _[book]_ → Rank each property separately. _[standard]_
+    - example / jagah: Polystyrene row, Y = 3 × 10⁹ Pa.
+    - aage: Completes the table’s stiffness range from 3 to 200 GPa.
+    - screen par: mark the minimum modulus separately from minimum density
+    - is level ke liye: Do not substitute foam properties for the printed polystyrene data.
+  - prerequisites: table comparison; ε = σ/Y
+- **p004-i26** · caption · facts_numbers · both · exam medium
+  - # Substance tested under compression
+    - what: What does the # marker mean? → It identifies a substance tested under compression.
+    - evidence: Which printed entries carry it? → Glass, wood and bone carry the # marker in the image.
+      - why: Why preserve this qualification when using strength data? → A material’s resistance to failure can depend on whether it is pulled or compressed. A compressive strength should not automatically be reported as tensile strength. _(outside the book)_
+  - **khola (unpack):**
+    - tested under compression yaani खींचकर नहीं, दबाकर test किया गया · image: block को दो plates के बीच दबाना
+    - kyon: Need: know which loading experiment produced an entry. _[standard]_ → The # footnote specifies compression for marked substances. _[book]_ → Retain that condition when interpreting the numbers. _[standard]_
+    - example / jagah: Glass#, Wood#, Bone#.
+    - aage: Prevents unqualified tensile interpretations of compression-marked data.
+    - screen par: connect each # to plates compressing a sample
+    - is level ke liye: Do not add the marker to unmarked rows.
+  - prerequisites: compression versus tension; table footnotes
