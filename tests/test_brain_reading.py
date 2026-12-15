@@ -961,3 +961,31 @@ class PrintersCuts(unittest.TestCase):
                   absorbed={}, printed=None)
         lines = studio.book_lines([page], ["p0001-b0001", "p0001-b0002"])
         self.assertIn("Bacteria are chemosynthetic autotrophs", " ".join(l["text"] for l in lines))
+
+
+class UnruledTables(unittest.TestCase):
+    """A table printed without rules (15 December 2026): Chemistry 5's Table 5.3(a) read "435.8 414 389 464 569 293 |
+    318 339 431 368 297 | H"; its columns are the white bands every row of the block shares."""
+
+    XS = [100, 126, 152, 178]
+
+    def rows(self, values, kind="table"):
+        text = [(60, 740, 10.5, "Table 5.3(a) some mean single bond enthalpies")]
+        text += [(x, 720, 9, h) for x, h in zip(self.XS, ["H", "C", "N", "O"])]
+        for k, (vals, label) in enumerate(values):
+            text += [(x, 706 - 14 * k, 9, v) for x, v in zip(self.XS, vals) if v] + [(230, 706 - 14 * k, 9, label)]
+        return [b.text for b in blocks_of(make_pdf([{"text": text}]))[0].blocks if kind is None or b.kind == kind]
+
+    def test_each_number_stands_in_its_column(self):
+        self.assertEqual(self.rows([(["436", "414", "389", "464"], "H"), (["", "347", "293", "351"], "C"),
+                                    (["", "", "159", "201"], "N")]),
+                         ["436 | 414 | 389 | 464 | H", "| 347 | 293 | 351 | C", "|  | 159 | 201 | N"])
+
+    def test_two_rows_keep_their_parts(self):
+        texts = self.rows([(["436", "414", "389", "464"], "H"), (["", "347", "293", "351"], "C")], kind=None)
+        self.assertFalse(any("436 | 414" in t or "| 347 | 293" in t for t in texts), texts)   # too few rows to trust
+
+    def test_the_white_bands_are_shared_by_every_row(self):
+        mk = lambda x0, x1: reading.Glyph("8", x0, x1, 0, 9, 9)
+        self.assertEqual(reading.river_cells([[mk(0, 5), mk(10, 15)], [mk(0, 5), mk(10, 15)]]), [["8", "8"], ["8", "8"]])
+        self.assertEqual(reading.river_cells([[mk(0, 5), mk(10, 15)], [mk(0, 12)]]), [])     # the second row fills the band

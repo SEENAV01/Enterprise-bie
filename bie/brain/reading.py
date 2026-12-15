@@ -1088,6 +1088,45 @@ def _gaps(line: Line) -> list:
     return gaps
 
 
+# A table printed without rules (15 December 2026): its rows were cut only at their widest gaps, so a cell held several
+# columns' numbers ("435.8 414 389 464 569 293 | 318 339 ... | H" in Chemistry 5's Table 5.3(a), "λ (nm) | 500 450
+# 400" in Chemistry 2). The columns are where every row of the block is white: a band of white down all the rows, at
+# least RIVER wide, parts one column from the next.
+RIVER = 3.5              # points: narrower white is a word space inside a cell
+RIVER_ROWS = 3           # rows a block needs before its columns are trusted
+# only a grid of figures (a first try on every row of the 94 files cut index pages, contents and matching lists into
+# empty cells): its cells short and most of them numbers or a dash
+RIVER_CELL = 12
+RIVER_NUMBERS = 0.7
+RIVER_NUMBER = re.compile(r"^[−–-]?\d[\d.,]*$|^[−–-]$")
+
+
+def river_cells(rows: list) -> list:
+    """``rows``: each row's glyphs; per row its cells' texts, one per column of the block (a column a row leaves empty
+    is ""), or [] where the rows share no white band beyond the ones their parts had."""
+    spans = sorted((g.x0, g.x1) for row in rows for g in row if g.text.strip())
+    if not spans:
+        return []
+    columns, (a, b) = [], spans[0]
+    for x0, x1 in spans[1:]:
+        if x0 - b >= RIVER:
+            columns.append((a, b))
+            a, b = x0, x1
+        else:
+            b = max(b, x1)
+    columns.append((a, b))
+    if len(columns) < 2:
+        return []
+    out = []
+    for row in rows:
+        cells = []
+        for a, b in columns:
+            inside = [g for g in row if a - 0.01 <= (g.x0 + g.x1) / 2 <= b + 0.01]
+            cells.append(text_of(sorted(inside, key=lambda g: g.x0)) if inside else "")
+        out.append(cells)
+    return out
+
+
 def gutters(lines: list) -> list:
     """[(x0, x1)]: the white bands inside lines that at least ``GUTTER_LINES`` lines share (a sweep along the page,
     one point at a time)."""
@@ -1881,6 +1920,30 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
             continue
         parts_of[line.id] = [line.glyphs]
         entries[i] = (line, Piece(line.id, line.text, norm(_extent(line.glyphs)), kind_of(line.glyphs, line.text, line.id, True)))
+
+    # rows of a table printed without rules, one under the next: their cells by the white bands all of them share
+    unruled = [i for i, (line, piece) in enumerate(entries) if piece.kind == "table" and " | " in piece.text
+               and piece.id not in grid_ids and "." not in piece.id.rsplit("-b", 1)[-1]]
+    blocks, current = [], []
+    for i in unruled:
+        line = entries[i][0]
+        if current and (i != current[-1] + 1 or line.top - entries[current[-1]][0].bottom > 1.5 * body):
+            blocks.append(current)
+            current = []
+        current.append(i)
+    blocks.append(current)
+    for block in blocks:
+        if len(block) < RIVER_ROWS:
+            continue
+        cells = river_cells([entries[i][0].glyphs for i in block])
+        if not cells or len(cells[0]) <= max(entries[i][1].text.count(" | ") + 1 for i in block):
+            continue                     # no more columns than the rows' own parts: as they were
+        filled = [c for row in cells for c in row if c]
+        if any(len(c) > RIVER_CELL for c in filled) or sum(1 for c in filled if RIVER_NUMBER.match(c)) < RIVER_NUMBERS * len(filled):
+            continue                     # words, not a grid of figures: an index, a contents page, a matching list
+        for i, row in zip(block, cells):
+            line, piece = entries[i]
+            entries[i] = (line, Piece(piece.id, " | ".join(row).strip(), piece.box, "table"))
 
     # The page in bands: a line of text across the divide (or a title) ends a band; inside a band the left column is read,
     # then the right one. Tables, boxes, captions and a figure's words do not end a band (the columns run on around them):
