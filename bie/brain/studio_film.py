@@ -3869,9 +3869,10 @@ def kit_for(shots: list) -> dict:
 
 def html(data: dict, template: str) -> str:
     from . import film_almaari
+    from .studio_marks import with_marks
     from .studio_voice import with_player_voice
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return film_almaari.with_libs(with_player_voice(template).replace("/*__FILM__*/null", blob, 1), data)
+    return film_almaari.with_libs(with_marks(with_player_voice(template)).replace("/*__FILM__*/null", blob, 1), data)
 
 
 TALL_TEMPLATE = Path(__file__).with_name("studio_tall.html")
@@ -3882,7 +3883,8 @@ def tall_html(page: str, title: str) -> str:
     (a file name beside it) twice, the whole picture above and close up below, the line's words under both."""
     import html as _html
     from urllib.parse import quote
-    return (TALL_TEMPLATE.read_text(encoding="utf-8").replace("__PAGE__", quote(page))
+    from .studio_marks import with_marks
+    return (with_marks(TALL_TEMPLATE.read_text(encoding="utf-8")).replace("__PAGE__", quote(page))
             .replace("__TITLE__", _html.escape(title)))
 
 

@@ -339,9 +339,9 @@ class LivingFilm(unittest.TestCase):
         add = page[page.index("function addLabel("):page.index("function placeLabels(")]
         self.assertIn("labels.length<=MAX_LABELS", add)
         self.assertIn("if(l.moving){dropLabel(l);l.gone=true;return;}", add)          # a moving thing's name leaves
-        self.assertIn("l.box.classList.add('old');l.box.textContent=l.short||l.text;", add)
+        self.assertIn("l.box.classList.add('old');MK.fill(l.box,l.short||l.text);", add)
         self.assertIn("l.lead.classList.add('oldl');l.dot.classList.add('oldd')", add)    # no line, no ring
-        self.assertIn("same.box.classList.remove('old');same.box.textContent=same.text", add)   # said again: whole, bright
+        self.assertIn("same.box.classList.remove('old');MK.fill(same.box,same.text)", add)   # said again: whole, bright
         self.assertIn(".pin.old{background:transparent", page)
         self.assertIn(".lead.oldl,.dot.oldd{opacity:0!important}", page)
         place = page[page.index("function placeLabels("):page.index("// --- arrows and effects")]
@@ -513,7 +513,7 @@ class BookLines(unittest.TestCase):
         self.assertIn('id="bar"', page)
         self.assertIn("bar(si,k,playing)", page[page.index("function sentence(k)"):page.index("function speak(")])
         self.assertIn("freezeBar()", page[page.index("function stop()"):])
-        self.assertIn("$('sc').textContent=s.title||''", page)
+        self.assertIn("MK.fill($('sc'),s.title||'')", page)                 # the title, its small letters drawn
 
 
 class LabelsOnThePicture(unittest.TestCase):
@@ -2481,7 +2481,7 @@ class FilmRulesOf29November(unittest.TestCase):
     def test_the_player_carries_the_rules(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         for needed in ("const CAM_MAX=1.3,SOFT=1.1;", "cam.tx=cl((50-cam.ox)*.6*f", "'translate('+cam.tx.toFixed(3)+'%,'",
-                       "$('sub').textContent=t.en||t.text", "if(t.think){const clock=el('i','qclock')", ".qclock{",
+                       "MK.fill($('sub'),t.en||t.text)", "if(t.think){const clock=el('i','qclock')", ".qclock{",
                        'id="full"', "requestFullscreen", ".film:fullscreen", "@media (orientation:landscape) and (max-height:540px)",
                        "screen.orientation.lock('landscape')", "function remember()", "function recall(i)", "recall(i);lastBuilt=i;",
                        "function moverName(what,label)"):

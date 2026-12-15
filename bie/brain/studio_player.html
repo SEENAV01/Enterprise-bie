@@ -228,10 +228,13 @@ canvas.deep,canvas.clipc{position:absolute;inset:0;width:100%;height:100%;pointe
 <div class="ctl"><button class="play" id="play">&#9654; Film chalaiye</button><button id="again">&#8634; Shuru se</button><div class="bar" id="bar" role="progressbar" aria-label="Film kitni chal chuki hai"><i id="barfill"></i></div><button class="full" id="full" aria-label="Poori screen">&#x26F6; Poori screen</button></div>
 <div class="vnote" id="vnote" hidden>Awaaz band hai: tablet ki awaaz/volume dekhiye, ya file ko Chrome mein kholiye. Film captions ke saath chal rahi hai.</div>
 </div>
+<script>/*__MARKS__*/</script>
 <script>/*__VOICE__*/</script>
 <script>/*__ALMAARI__*/</script>
 <script>
 'use strict';
+// a symbol's small letters (A_y, v_av, x^2) shown small below or above the line (bie/brain/studio_marks.js)
+const MK=window.BIEMarks||{fill:(e,s)=>{e.textContent=s==null?'':s;return e;},raw:e=>e.textContent};
 // BIE film player (Navin, 18-19 November 2026). One film = shots; each sentence brings what appears while it is spoken.
 // Motion layer (Campbell 17 benchmark): moves (things along a path), grows (a living line), fuses (two become one),
 // a camera that pushes in up to 2.2x, and shots that dive into a point of the previous picture. All drawn by the browser.
@@ -262,7 +265,7 @@ function bar(i,k,run){const f=$('barfill'),a=startOf(i,k)/TOTAL*100,d=((DUR.find
 function freezeBar(){const f=$('barfill'),w=f.getBoundingClientRect().width/$('bar').getBoundingClientRect().width*100;f.style.transition='none';f.style.width=w+'%';}
 $('bar').onclick=e=>{const r=$('bar').getBoundingClientRect(),at=(e.clientX-r.left)/r.width*TOTAL;let a=0,hit=DUR[0];
   for(const x of DUR){if(a+x.d>at){hit=x;break;}a+=x.d;hit=x;}stop();show(hit.i,hit.k);};
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)MK.fill(e,x);return e;}
 function sv(t,attrs,parent){const e=document.createElementNS(NS,t);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
 const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
 
@@ -409,10 +412,10 @@ function molecule(name,parent){const spec=KIT.molecules[name],E=KIT.elements;con
       sv('polygon',{points:pts.join(' '),fill:'url(#e-'+q[1]+')',stroke:(E[q[1]]||['#fff'])[0],'stroke-width':.08},inner);low=Math.max(low,q[3]+q[4]);}
     else if(k==='g')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:(E[q[4]]||['#fff'])[0],opacity:.5,filter:'url(#halo)'},inner);
     else if(k==='o')sv('circle',{cx:q[1],cy:q[2],r:q[3],fill:'none',stroke:'#bfe6ff','stroke-width':.07,'stroke-dasharray':'.18 .12',opacity:.9},inner);
-    else if(k==='t')sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':q[5]||.62,'font-weight':800,fill:q[4]||'#1a1206'},inner).textContent=q[1];}
+    else if(k==='t')MK.fill(sv('text',{x:q[2],y:q[3]+.2,'text-anchor':'middle','font-size':q[5]||.62,'font-weight':800,fill:q[4]||'#1a1206'},inner),q[1]);}
   if(spec.tag){const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),w=spec.tag.length*fs*.6+fs*.9,ty=low*MOL_SCALE+fs*1.15,tg=sv('g',{class:'mtag'},outer);
     sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:'rgba(255,255,255,.35)','stroke-width':.08},tg);
-    sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#f6f0de'},tg).textContent=spec.tag;}
+    MK.fill(sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#f6f0de'},tg),spec.tag);}
   return outer;}
 // name tags never pile up (Navin's first living film, 20 November 2026: tags sat on each other under the Calvin cycle):
 // a tag that would overlap a label or a more important tag hides until it is clear; the molecule itself stays.
@@ -469,7 +472,7 @@ function meet(g,what){const s=KIT.molecules[what];if(!g||!s||!s.name||s.tag||met
   let low=0;for(const q of s.parts||[])if(q[0]==='a')low=Math.max(low,q[3]+q[4]);   // under the body, not under its glow
   const fs=Math.max(READ_PCT*rk(),READ_PX/unitPx()),w=s.name.length*fs*.6+fs*.9,ty=low*k+fs*1.25,tg=sv('g',{class:'mtag meet'},g);
   sv('rect',{x:-w/2,y:ty-fs*.95,width:w,height:fs*1.3,rx:fs*.4,fill:'rgba(8,22,28,.84)',stroke:kitColour(what)||'rgba(255,255,255,.35)','stroke-width':.12},tg);
-  sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:kitColour(what)||'#f6f0de'},tg).textContent=s.name;
+  MK.fill(sv('text',{x:0,y:ty,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:kitColour(what)||'#f6f0de'},tg),s.name);
   const tk=token;setTimeout(()=>{if(tk===token&&tg.isConnected)tg.remove();},3600);}
 function pri(g,p){g.dataset.pri=p;return g;}
 function sprite(what,colour,parent){if(KIT.molecules[what])return molecule(what,parent);const outer=sv('g',{},parent);const g=sv('g',{transform:'scale('+SPRITE_SCALE+')'},outer);const fill='url(#g-'+(COL[colour]?colour:'gold')+')',c=COL[colour]||COL.gold;
@@ -997,7 +1000,7 @@ requestAnimationFrame(tick);
 let labels=[],labelRound=0;
 // one name, one label: the same name close by is the same label (a pin and a wheel's station both saying 'Carboxylation'),
 // and the same name said again in a later sentence moves the label there (the first Calvin heading film, 23 November 2026)
-function addLabel(text,x,y,cls,showAt,o){o=o||{};const same=labels.find(l=>l.text===text&&Math.hypot(l.x-x,l.y-y)<12);if(same){labels.forEach(l=>l.box.classList.remove('new'));same.box.classList.remove('old');same.box.textContent=same.text;same.box.style.transform='';same.lead.classList.remove('oldl');same.dot.classList.remove('oldd');same.box.classList.add('new');same.k=labelRound;return same;}
+function addLabel(text,x,y,cls,showAt,o){o=o||{};const same=labels.find(l=>l.text===text&&Math.hypot(l.x-x,l.y-y)<12);if(same){labels.forEach(l=>l.box.classList.remove('new'));same.box.classList.remove('old');MK.fill(same.box,same.text);same.box.style.transform='';same.lead.classList.remove('oldl');same.dot.classList.remove('oldd');same.box.classList.add('new');same.k=labelRound;return same;}
   labels.filter(l=>l.text===text&&l.k!==labelRound).forEach(l=>{l.box.remove();l.dot.remove();l.lead.remove();});labels=labels.filter(l=>l.box.isConnected);
   const b=el('div',cls,text);b.style.opacity=0;$('labels').appendChild(b);
   const dot=sv('ellipse',{class:'dot',rx:1.6,ry:1.6},$('ssvg')),lead=sv('line',{class:'lead'},$('ssvg'));dot.style.opacity=lead.style.opacity=0;
@@ -1015,7 +1018,7 @@ const MOVER={light:['roshni','light','prakash','photon'],'e-':['electron','e-','
 function moverName(what,label){const l=plain(label).toLowerCase();return l===plain(what).toLowerCase()||(MOVER[what]||[]).includes(l);}
 function dropLabel(l){l.box.remove();l.dot.remove();l.lead.remove();}
 function retireLabels(){labels.forEach(l=>{if(!l.math&&l.k<labelRound){if(l.moving){dropLabel(l);l.gone=true;return;}
-    l.box.classList.remove('new');l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});
+    l.box.classList.remove('new');l.box.classList.add('old');MK.fill(l.box,l.short||l.text);l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});
   labels=labels.filter(l=>!l.gone);}
 // a label whose place the camera has left (a question's push-in, a closer look) waits off the screen and comes back with
 // the place; r4m of 11.6.3b (24 November 2026) showed three labels squeezed on the bottom edge, their lines pointing out
@@ -1149,16 +1152,16 @@ const seen={};let lastBuilt=-1;function pictureKey(s){return s&&s.img?s.img.leng
 function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!labels.length)return;
   seen[key]=labels.filter(l=>!l.math&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y}));}
 function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,'pin',0,{short:n.short});
-  if(l&&l.box){l.k=-1;l.box.classList.add('old');l.box.textContent=l.short||l.text;l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
+  if(l&&l.box){l.k=-1;l.box.classList.add('old');MK.fill(l.box,l.short||l.text);l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
 function clearShot(){clip=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl,#stage>.side').forEach(e=>e.remove());blockGone();
   // each half's name stays over the part of its half in view when the camera moves in (demo v2 L1: titled halves)
   if(s.split&&s.split.left){const w=$('world');w.appendChild(el('div','split'));
-    [[s.split.left,0,47],[s.split.right,53,100]].forEach(([n,lo,hi])=>{const c=el('div','side');c.textContent=n;c.dataset.lo=lo;c.dataset.hi=hi;$('stage').appendChild(c);});
+    [[s.split.left,0,47],[s.split.right,53,100]].forEach(([n,lo,hi])=>{const c=el('div','side',n);c.dataset.lo=lo;c.dataset.hi=hi;$('stage').appendChild(c);});
     placeSides();}
-  if(s.figure&&(s.figure.svg||s.figure.img)){const f=el('div','fig'+(s.figure.corner?' corner c-'+s.figure.corner:'')),t=el('div','ft'),b=el('div','fs svg');t.textContent=s.figure.title||'';
+  if(s.figure&&(s.figure.svg||s.figure.img)){const f=el('div','fig'+(s.figure.corner?' corner c-'+s.figure.corner:'')),t=el('div','ft'),b=el('div','fs svg');MK.fill(t,s.figure.title||'');
     if(s.figure.img){const im=el('img');im.alt='';im.src=s.figure.img;b.appendChild(im);}else b.innerHTML=s.figure.svg;
     f.appendChild(t);f.appendChild(b);$('stage').appendChild(f);}}
 // a comparison's table stands above the subtitles, big enough to read (the rehearsal of kadam 9, L14: it sat under them)
@@ -1172,7 +1175,7 @@ function blockDo(b){blockGone();if(!window.BIEBlocks||!b||!b.name)return;const b
   inner.style.left=((r.width-1920*k)/2)+'px';inner.style.top=((r.height-1080*k)/2)+'px';
   try{BLK={el:e,h:window.BIEBlocks.mount(inner,b.name,b.data||{},{fps:30}),t0:performance.now()};}catch(err){e.remove();BLK=null;}}
 function showTable(s){if(!(s.table&&s.table.length&&s.split)||$('stage').querySelector('.tbl'))return;const t=el('div','tbl');
-  [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b');d.textContent=c||'';t.appendChild(d);}));
+  [[s.split.left,s.split.right]].concat(s.table.map(r=>[r.left,r.right])).forEach((r,n)=>r.forEach(c=>{const d=el(n?'span':'b',null,c||'');t.appendChild(d);}));
   $('stage').appendChild(t);}
 // E4 (Navin, 29 November 2026): just before a joining, where each input came from; it goes a moment after the flash
 const TAGS={'H+':'H\u207a','e-':'e\u207b'};
@@ -1219,7 +1222,7 @@ function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage')
   if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});framedParts();
-  aliveLayer(s);deepLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);$('key').textContent=s.key||'';$('sc').textContent=s.title||'';recall(i);lastBuilt=i;}
+  aliveLayer(s);deepLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);MK.fill($('key'),s.key||'');MK.fill($('sc'),s.title||'');recall(i);lastBuilt=i;}
 // where the camera has gone inside (Thylakoid › ATP synthase › CF₁), so the learner knows the level they are at (Navin, 24
 // November 2026: "taaki pata lage ki hum is cheej ke molecular level par jaa rahe hai"); the new place comes in after a dive
 // the place name never runs under the subtitle (job k17: "Mitochondria (cutaway) › Mitochondria (cutaway) paas se" sat
@@ -1294,7 +1297,7 @@ function hushOf(now){if(!HUSH)return 1;return HUSH.on?Math.max(0,1-(now-HUSH.t)/
 function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
   {const was=k>0&&HUSH&&HUSH.on,now0=performance.now();HUSH=t.hush?{on:true,t:was?HUSH.t:now0}:(was?{on:false,t:now0}:null);}
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
-  $('sub').textContent=t.en||t.text;pathClear();const now=performance.now();bar(si,k,playing);askStep(t,k);
+  MK.fill($('sub'),t.en||t.text);pathClear();const now=performance.now();bar(si,k,playing);askStep(t,k);
   {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
   cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400,t.step_at);
   // N5: the book's figure only on its own lines; a diagram's later things (data-from) come in on their line (job g1)
@@ -1486,7 +1489,7 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=
     const ax=Math.max(bx-w/2+1.2,Math.min(bx+w/2-1.2,mx)),ay=by+(my>by?h/2:-h/2),side=my>by?1:-1;
     sv('path',{d:`M${ax-1.1} ${ay} L${mx} ${my} L${ax+1.1} ${ay} Z`,class:'bubf'},bg);sv('rect',{x:bx-w/2,y:by-h/2,width:w,height:h,rx:1.6,class:'bubf'},bg);
     sv('path',{d:`M${ax-1.1} ${ay-side*.05} L${ax+1.1} ${ay-side*.05}`,class:'bubh'},bg);
-    const q=sv('text',{x:bx,y:by+.75,'text-anchor':'middle',class:'bubt'},bg);q.textContent=txt;
+    const q=sv('text',{x:bx,y:by+.75,'text-anchor':'middle',class:'bubt'},bg);MK.fill(q,txt);
     const tk=token;setTimeout(()=>{if(tk!==token||!bg.isConnected)return;bg.style.transition='opacity .45s';bg.style.opacity='0';setTimeout(()=>bg.remove(),500);},2800);return;}
   else if(it.kind==='shake'){const [x,y]=P[0],sg=sv('g',{class:'emn'},g);[[-1,1],[1,1]].forEach(([s1])=>{[0,1].forEach(j=>{const r=2.2+j*1.1;
       sv('path',{d:`M${x+s1*r} ${y-1.4} Q${x+s1*(r+.9)} ${y} ${x+s1*r} ${y+1.4}`,class:'sk '+st,style:'stroke-width:.38'},sg);});});return;}
@@ -1499,7 +1502,7 @@ function sketchDo(it){const host=it.screen?$('ssvg'):wsvg;if(!host)return;let g=
   // the form's arrows and lines, for the look's check that no stroke runs through a word (tools/film_faults.py)
   if(/^(arrow|line|measure|steps)$/.test(it.kind))Array.from(g.childNodes).slice(from).forEach(n=>{if(n.tagName==='path')n.dataset.stroke='1';});
   if(it.text){const mid=it.kind==='measure'||it.kind==='line',a=P[0],z=P[P.length-1],at=it.kind==='text'?a:mid?[(a[0]+z[0])/2+1.4,(a[1]+z[1])/2-.6]:[z[0]+1.2,z[1]-1];
-    const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);q.textContent=it.text;}
+    const q=sv('text',{x:at[0],y:at[1],'text-anchor':it.kind==='text'?'middle':'start',class:'skt '+st},g);MK.fill(q,it.text);}
   skPaint(g,from,it.colour);
   if(it.kind==='measure'||it.kind==='steps')dreamEvent('whoosh',{soft:1});}
 // a wrong idea breaks like glass: copies of the drawing in wedges fall apart and fade (or the drawing fades)
@@ -1516,8 +1519,8 @@ function unsketchDo(it){if(!wsvg)return;const sel='g.skg[data-id="'+CSS.escape(S
 let shardN=0;
 // the board: the film's open questions in a corner, through the whole film; the one the line points to glows
 function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).length){e=el('div','board');$('stage').appendChild(e);}if(!e)return;e.style.display=(F.shots[si]||{}).aside?'none':'';
-  (b.add||[]).forEach(q=>{if(![...e.children].some(c=>c.textContent===q))e.appendChild(el('span','',q));});
-  [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&c.textContent===b.lit));if(b.lit)dreamEvent('chime',{soft:1});}
+  (b.add||[]).forEach(q=>{if(![...e.children].some(c=>MK.raw(c)===q))e.appendChild(el('span','',q));});
+  [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&MK.raw(c)===b.lit));if(b.lit)dreamEvent('chime',{soft:1});}
 function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
   if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
   (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='bubble')dreamEvent('pop');}));

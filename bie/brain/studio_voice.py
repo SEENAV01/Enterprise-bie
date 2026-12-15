@@ -189,6 +189,8 @@ def spoken(text: str, language: str = "hi") -> str:
     if language not in ("hi", "en"):
         return text
     english = language == "en"
+    from .studio_marks import said
+    text = said(text, english)          # A_y said "A y", x^2 "x squared": the screen draws them small (16 December 2026)
     if not english:
         for written, better in SPELLING:
             text = text.replace(written, better)

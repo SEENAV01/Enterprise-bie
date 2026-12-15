@@ -70,14 +70,17 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(1
   </div>
 </div>
 </div>
+<script>/*__MARKS__*/</script>
 <script>
+// a symbol's small letters (A_y, v_av, x^2) shown small below or above the line (bie/brain/studio_marks.js)
+const MK=window.BIEMarks||{fill:(e,s)=>{e.textContent=s==null?'':s;return e;},raw:e=>e.textContent};
 const G=/*__GAME__*/null;const $=id=>document.getElementById(id);
 const CHOOSE=['choose_and_see','predict_then_run','slider_cause_effect'],DRAG=['drag_to_target','assemble_parts'],ORDER=['build_sequence','route_flow'];
 document.documentElement.style.setProperty('--tint',G.tint||'#3f7d4e');$('mark').textContent='BIE · '+(G.chapter||'')+' · Game';
 let stars={};try{stars=JSON.parse(localStorage.getItem('bie-game-'+G.chapter)||'{}')}catch(e){}
 function save(){try{localStorage.setItem('bie-game-'+G.chapter,JSON.stringify(stars))}catch(e){}}
 const ALL=[];G.worlds.forEach(w=>w.stages.forEach(s=>ALL.push(s)));
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)MK.fill(e,x);return e;}
 function total(){let n=0;Object.values(stars).forEach(v=>n+=v);$('score').textContent='★ '+n+' / '+ALL.reduce((a,s)=>a+3*s.rounds.length,0);}
 function home(){$('stage').classList.add('hidden');const h=$('home');h.classList.remove('hidden');h.innerHTML='';
   h.appendChild(el('h1',null,G.chapter||'Chapter'));h.appendChild(el('p','big',G.big||''));
@@ -116,7 +119,7 @@ function restore(m){$('scene').querySelectorAll('[id]').forEach(e=>{e.getAnimati
   if(!s.fill)[e,...e.querySelectorAll('*')].forEach(x=>{x.style.fill='';x.style.stroke='';});
   if(!s.dash)shapes(e).forEach(x=>{x.style.strokeDasharray='';x.style.strokeDashoffset='';});});}
 function open(i){si=i;S=ALL[i];$('home').classList.add('hidden');$('stage').classList.remove('hidden');
-  $('stitle').textContent=S.title||S.question;$('sintro').textContent=S.intro||S.question||'';
+  MK.fill($('stitle'),S.title||S.question);MK.fill($('sintro'),S.intro||S.question||'');
   const hi=$('heroimg');if(S.hero){hi.src=S.hero;hi.classList.remove('hidden');}else hi.classList.add('hidden');
   const sc=$('scene');sc.innerHTML=S.svg||'';sc.classList.toggle('photo',!!S.bg);sc.style.backgroundImage=S.bg?'url('+S.bg+')':'';sc.querySelectorAll('[id]').forEach(e=>{e._s=null;const s=st(e);if(S.hidden.includes(e.id))s.o=0;paint(e,s);});
   round(0);window.scrollTo(0,0);}
@@ -124,13 +127,13 @@ function bar(){const b=$('bar');b.innerHTML='';const back=el('button',null,'← 
   b.appendChild(el('span',null,S.qid.toUpperCase()+' · '+(si+1)+'/'+ALL.length));
   S.rounds.forEach((r,i)=>{const d=el('span','rd'+(i===ri?' on':'')+((stars[S.qid+':'+i]||0)&&i!==ri?' ok':''),'Round '+(i+1));b.appendChild(d);});
   b.appendChild(el('span','sp'));const again=el('button',null,'↺ Dobara');again.onclick=()=>open(si);b.appendChild(again);}
-function fb(t,kind){const f=$('fb');f.textContent=t||'';f.className='fb'+(kind?' '+kind:'');}
+function fb(t,kind){const f=$('fb');MK.fill(f,t||'');f.className='fb'+(kind?' '+kind:'');}
 function acts(list){const a=$('acts');a.innerHTML='';list.forEach(([t,fn,go])=>{const b=el('button',go?'go':null,t);b.onclick=fn;a.appendChild(b);});}
 function round(i){ri=i;miss=0;sel=null;placed=new Set();nextOrder=1;_now=null;$('scene').onclick=null;const R=S.rounds[i];snap=take();bar();
-  $('prompt').textContent=R.prompt;fb('');$('kya').classList.add('hidden');acts([]);const c=$('ctl');c.innerHTML='';zones(false);
+  MK.fill($('prompt'),R.prompt);fb('');$('kya').classList.add('hidden');acts([]);const c=$('ctl');c.innerHTML='';zones(false);
   if(CHOOSE.includes(R.mechanic))chooseUI(R,c);else if(DRAG.includes(R.mechanic))dragUI(R,c);else if(ORDER.includes(R.mechanic))orderUI(R,c);else sortUI(R,c);}
 async function solved(R){await run(R.success_actions);const k=miss===0?3:miss===1?2:1;stars[S.qid+':'+ri]=Math.max(stars[S.qid+':'+ri]||0,k);save();total();bar();
-  $('kyat').textContent=R.explain;$('kya').classList.remove('hidden');$('ctl').querySelectorAll('button,input').forEach(b=>b.disabled=true);
+  MK.fill($('kyat'),R.explain);$('kya').classList.remove('hidden');$('ctl').querySelectorAll('button,input').forEach(b=>b.disabled=true);
   const more=ri+1<S.rounds.length;acts([[more?'Agla round →':(si+1<ALL.length?'Agla stage →':'Saare stage'),()=>more?round(ri+1):(si+1<ALL.length?open(si+1):home()),true]]);
   fb('Shabaash! '+'★'.repeat(k),'ok');}
 function chooseUI(R,c){if(R.mechanic==='slider_cause_effect'){const w=el('div','slider');const inp=el('input');inp.type='range';inp.min=0;inp.max=R.options.length-1;inp.step=1;inp.value=0;

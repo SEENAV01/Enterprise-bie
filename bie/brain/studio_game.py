@@ -288,5 +288,6 @@ def player_data(stages: list, *, plan: dict, tint: str, heroes: dict = None, pho
 
 
 def html(data: dict, template: str) -> str:
+    from .studio_marks import with_marks
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    return template.replace("/*__GAME__*/null", blob, 1)
+    return with_marks(template).replace("/*__GAME__*/null", blob, 1)
