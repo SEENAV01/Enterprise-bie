@@ -1,0 +1,3547 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-017",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "1a3b093e0b9d7cf56de898780ad885f46cfd8e49303bf1451d0ddccefe802fab",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-structure-of-atom/page-017",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "e100ca22106c418350aa300445d116ac2442e1b1e9cab1fa76dd296cd6013e8f"
+  },
+  "unit": {
+   "unit_id": "page-017",
+   "title": "Page 17 of 45",
+   "pages": [
+    17
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0017-b0004"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): figure: pattern 'Fig. 2', 'Fig.'; definition: pattern 'is called', 'is called'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0017-b0013"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0017-b0014"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0017-b0017"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'formula'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0017-b0022"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'equal to'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0017-b0024"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n = 3'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0017-b0026"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'formula'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0017-b0028"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are called'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0017-b0043"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'n =1'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0017-b0013.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0017-b0017.2"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'are known as'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0017-b0020"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Table 2'; 'Table'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0017-b0021"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0017-b0032"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'table 2'; 'Table'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0017-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0017-b0002",
+    "p0017-b0003",
+    "p0017-b0004",
+    "p0017-b9001",
+    "p0017-b9002",
+    "p0017-b9003",
+    "p0017-b9004",
+    "p0017-b9005",
+    "p0017-b9006",
+    "p0017-b9007",
+    "p0017-b9008",
+    "p0017-b9009",
+    "p0017-b9010",
+    "p0017-b9011",
+    "p0017-b9012",
+    "p0017-b0013",
+    "p0017-b0014",
+    "p0017-b0015",
+    "p0017-b0017",
+    "p0017-b0019",
+    "p0017-b0019.2",
+    "p0017-b0022",
+    "p0017-b0024",
+    "p0017-b0026",
+    "p0017-b0028",
+    "p0017-b0030",
+    "p0017-b0031",
+    "p0017-b0033",
+    "p0017-b0035",
+    "p0017-b0036",
+    "p0017-b0038",
+    "p0017-b0039",
+    "p0017-b0041",
+    "p0017-b0043",
+    "p0017-b0045",
+    "p0017-b0013.2",
+    "p0017-b0014.2",
+    "p0017-b0015.2",
+    "p0017-b0017.2",
+    "p0017-b0018",
+    "p0017-b0020",
+    "p0017-b0021",
+    "p0017-b0023",
+    "p0017-b0025",
+    "p0017-b0027",
+    "p0017-b0029",
+    "p0017-b0032",
+    "p0017-b0032.2",
+    "p0017-b0034",
+    "p0017-b0037",
+    "p0017-b0037.2",
+    "p0017-b0039.3",
+    "p0017-b0039.2",
+    "p0017-b0040",
+    "p0017-b0042",
+    "p0017-b0044.2",
+    "p0017-b0045.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0017-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0017-b0044",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0017-b0047",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0017-b0048",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Unit 2.indd 42 9/9/2022 4:28:11 PM",
+   "after": ""
+  },
+  "source": {
+   "block_ids": [
+    "p0017-b0001",
+    "p0017-b0002",
+    "p0017-b0003",
+    "p0017-b0004",
+    "p0017-b9001",
+    "p0017-b9002",
+    "p0017-b9003",
+    "p0017-b9004",
+    "p0017-b9005",
+    "p0017-b9006",
+    "p0017-b9007",
+    "p0017-b9008",
+    "p0017-b9009",
+    "p0017-b9010",
+    "p0017-b9011",
+    "p0017-b9012",
+    "p0017-b0013",
+    "p0017-b0014",
+    "p0017-b0015",
+    "p0017-b0017",
+    "p0017-b0019",
+    "p0017-b0019.2",
+    "p0017-b0022",
+    "p0017-b0024",
+    "p0017-b0026",
+    "p0017-b0028",
+    "p0017-b0030",
+    "p0017-b0031",
+    "p0017-b0033",
+    "p0017-b0035",
+    "p0017-b0036",
+    "p0017-b0038",
+    "p0017-b0039",
+    "p0017-b0041",
+    "p0017-b0043",
+    "p0017-b0044",
+    "p0017-b0045",
+    "p0017-b0013.2",
+    "p0017-b0014.2",
+    "p0017-b0015.2",
+    "p0017-b0017.2",
+    "p0017-b0018",
+    "p0017-b0020",
+    "p0017-b0021",
+    "p0017-b0023",
+    "p0017-b0025",
+    "p0017-b0027",
+    "p0017-b0029",
+    "p0017-b0032",
+    "p0017-b0032.2",
+    "p0017-b0034",
+    "p0017-b0037",
+    "p0017-b0037.2",
+    "p0017-b0039.3",
+    "p0017-b0039.2",
+    "p0017-b0040",
+    "p0017-b0042",
+    "p0017-b0044.2",
+    "p0017-b0045.2",
+    "p0017-b0047",
+    "p0017-b0048"
+   ],
+   "page_images": [
+    {
+     "page": 17,
+     "sha256": "9e0c44aec551a7520ea94a304f3cc0a24b8db3a7fbee16c00972a2a9522d1b5d"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "e100ca22106c418350aa300445d116ac2442e1b1e9cab1fa76dd296cd6013e8f",
+ "review_prefix_sha256": "af5427867c1cb20f6ea6ad3e77d3064b61844cfb66157c8a83e5fd198949c84e",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Chemistry for Class 11 students (NEET / JEE) preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Structure of Atom\" · subject: Chemistry · learners: Class 11 students (NEET / JEE) · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-structure-of-atom/page-017\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"e100ca22106c418350aa300445d116ac2442e1b1e9cab1fa76dd296cd6013e8f\"},\"unit\":{\"unit_id\":\"page-017\",\"title\":\"Page 17 of 45\",\"pages\":[17]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0017-b0004\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): figure: pattern 'Fig. 2', 'Fig.'; definition: pattern 'is called', 'is called'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0017-b0013\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0017-b0014\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0017-b0017\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'formula'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0017-b0022\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'equal to'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0017-b0024\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n = 3'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0017-b0026\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'formula'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0017-b0028\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are called'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0017-b0043\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'n =1'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0017-b0013.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0017-b0017.2\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'are known as'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0017-b0020\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Table 2'; 'Table'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0017-b0021\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0017-b0032\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'table 2'; 'Table'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0017-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0017-b0002\",\"p0017-b0003\",\"p0017-b0004\",\"p0017-b9001\",\"p0017-b9002\",\"p0017-b9003\",\"p0017-b9004\",\"p0017-b9005\",\"p0017-b9006\",\"p0017-b9007\",\"p0017-b9008\",\"p0017-b9009\",\"p0017-b9010\",\"p0017-b9011\",\"p0017-b9012\",\"p0017-b0013\",\"p0017-b0014\",\"p0017-b0015\",\"p0017-b0017\",\"p0017-b0019\",\"p0017-b0019.2\",\"p0017-b0022\",\"p0017-b0024\",\"p0017-b0026\",\"p0017-b0028\",\"p0017-b0030\",\"p0017-b0031\",\"p0017-b0033\",\"p0017-b0035\",\"p0017-b0036\",\"p0017-b0038\",\"p0017-b0039\",\"p0017-b0041\",\"p0017-b0043\",\"p0017-b0045\",\"p0017-b0013.2\",\"p0017-b0014.2\",\"p0017-b0015.2\",\"p0017-b0017.2\",\"p0017-b0018\",\"p0017-b0020\",\"p0017-b0021\",\"p0017-b0023\",\"p0017-b0025\",\"p0017-b0027\",\"p0017-b0029\",\"p0017-b0032\",\"p0017-b0032.2\",\"p0017-b0034\",\"p0017-b0037\",\"p0017-b0037.2\",\"p0017-b0039.3\",\"p0017-b0039.2\",\"p0017-b0040\",\"p0017-b0042\",\"p0017-b0044.2\",\"p0017-b0045.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0017-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0017-b0044\",\"reason\":\"page number\"},{\"item_id\":\"p0017-b0047\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0017-b0048\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Unit 2.indd 42 9/9/2022 4:28:11 PM\",\"after\":\"\"},\"source\":{\"block_ids\":[\"p0017-b0001\",\"p0017-b0002\",\"p0017-b0003\",\"p0017-b0004\",\"p0017-b9001\",\"p0017-b9002\",\"p0017-b9003\",\"p0017-b9004\",\"p0017-b9005\",\"p0017-b9006\",\"p0017-b9007\",\"p0017-b9008\",\"p0017-b9009\",\"p0017-b9010\",\"p0017-b9011\",\"p0017-b9012\",\"p0017-b0013\",\"p0017-b0014\",\"p0017-b0015\",\"p0017-b0017\",\"p0017-b0019\",\"p0017-b0019.2\",\"p0017-b0022\",\"p0017-b0024\",\"p0017-b0026\",\"p0017-b0028\",\"p0017-b0030\",\"p0017-b0031\",\"p0017-b0033\",\"p0017-b0035\",\"p0017-b0036\",\"p0017-b0038\",\"p0017-b0039\",\"p0017-b0041\",\"p0017-b0043\",\"p0017-b0044\",\"p0017-b0045\",\"p0017-b0013.2\",\"p0017-b0014.2\",\"p0017-b0015.2\",\"p0017-b0017.2\",\"p0017-b0018\",\"p0017-b0020\",\"p0017-b0021\",\"p0017-b0023\",\"p0017-b0025\",\"p0017-b0027\",\"p0017-b0029\",\"p0017-b0032\",\"p0017-b0032.2\",\"p0017-b0034\",\"p0017-b0037\",\"p0017-b0037.2\",\"p0017-b0039.3\",\"p0017-b0039.2\",\"p0017-b0040\",\"p0017-b0042\",\"p0017-b0044.2\",\"p0017-b0045.2\",\"p0017-b0047\",\"p0017-b0048\"],\"page_images\":[{\"page\":17,\"sha256\":\"9e0c44aec551a7520ea94a304f3cc0a24b8db3a7fbee16c00972a2a9522d1b5d\"}]}}\n\nNative text blocks of this page (id | text):\np0017-b0001 | (running) structure of atom 45\np0017-b0002 | (a)\np0017-b0003 | (b)\np0017-b0004 | (caption) Fig. 2.10 (a) Atomic emission. The light emitted by a sample of excited hydrogen atoms (or any other element) can be passed through a prism and separated into certain discrete wavelengths. Thus an emission spectrum, which is a photographic recording of the separated wavelengths is called as line spectrum. Any sample of reasonable size contains an enormous number of atoms. Although a single atom can be in only one excited state at a time, the collection of atoms contains all possible excited states. The light emitted as these atoms fall to lower energy states is responsible for the spectrum. (b) Atomic absorption. When white light is passed through unexcited atomic hydrogen and then through a slit and prism, the transmitted light is lacking in intensity at the same wavelengths as are emitted in (a) The recorded absorption spectrum is also a line spectrum and the photographic negative of the emission spectrum.\np0017-b9001 | (label) Excited Film\np0017-b9002 | (label) sample detector\np0017-b9003 | (label) Increasing wavelength\np0017-b9004 | (label) Emission spectrum\np0017-b9005 | (label) Film\np0017-b9006 | (label) detector\np0017-b9007 | (label) Absorbing sample Prism wavelength\np0017-b9008 | (label) White\np0017-b9009 | (label) light\np0017-b9010 | (label) source\np0017-b9011 | (label) Absorption spectrum\np0017-b9012 | (label) Prism\np0017-b0013 | that if spectral lines are expressed in terms\np0017-b0014 | of wavenumber ( ), then the visible lines of\np0017-b0015 | the hydrogen spectrum obey the following\np0017-b0017 | formula:\np0017-b0019 | ν = 109,677(1/2²-1/n²)c m⁻¹\np0017-b0019.2 | (2.8)\np0017-b0022 | where n is an integer equal to or greater than\np0017-b0024 | 3 (i.e., n = 3,4,5,....)\np0017-b0026 | The series of lines described by this formula\np0017-b0028 | are called the balmer series. The Balmer\np0017-b0030 | series of lines are the only lines in the hydrogen\np0017-b0031 | spectrum which appear in the visible region\np0017-b0033 | of the electromagnetic spectrum. The Swedish\np0017-b0035 | spectroscopist, Johannes Rydberg, noted\np0017-b0036 | that all series of lines in the hydrogen\np0017-b0038 | spectrum could be described by the following\np0017-b0039 | expression :\np0017-b0041 | (2.9)\np0017-b0043 | where n =1,2........\np0017-b0044 | 1\np0017-b0045 | n₂ = n₁ + 1, n₁ + 2......\np0017-b0013.2 | The value 109,677 cm⁻¹ is called the\np0017-b0014.2 | rydberg constant for hydrogen. The fifirstfifive\np0017-b0015.2 | series of lines that correspond to n₁ = 1, 2, 3,\np0017-b0017.2 | 4, 5 are known as Lyman, Balmer, Paschen,\np0017-b0018 | Bracket and Pfund series, respectively,\np0017-b0020 | Table 2.3 shows these series of transitions in\np0017-b0021 | the hydrogen spectrum. Fig. 2.11 (page, 46)\np0017-b0023 | shows the Lyman, Balmer and Paschen series\np0017-b0025 | of transitions for hydrogen atom.\np0017-b0027 | Of all the elements, hydrogen atom has\np0017-b0029 | the simplest line spectrum. Line spectrum\np0017-b0032 | table 2.3\np0017-b0032.2 | the spectral lines for atomic\np0017-b0034 | Hydrogen\np0017-b0037 | (table) series\np0017-b0037.2 | (table) n₁ | spectral region n₂\np0017-b0039.3 | (table) 1 2 3 4 5 | 2,3.... Ultraviolet 3,4.... Visible 4,5.... Infrared 5,6.... Infrared Infrared 6,7....\np0017-b0039.2 | (table) Lyman\np0017-b0040 | (table) Balmer\np0017-b0042 | (table) Paschen\np0017-b0044.2 | (table) Brackett\np0017-b0045.2 | (table) Pfund\np0017-b0047 | (running) Reprint 2026-27\np0017-b0048 | (running) Unit 2.indd 45 9/9/2022 4:28:12 PM"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "466b7204dfdea53448aaf87bef61b5a601581b930b2443d192dd230444f1489d",
+    "base64_chars": 637876
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797321327.3948152,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "8f3b5d097ba2a9efbf3f28f1116ea6ef6a0262e57843371968123a1864a5b9d9",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17809,
+    "output_tokens": 20033,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page connects atomic emission and absorption spectra to the Balmer formula and the general Rydberg expression, then classifies the first five hydrogen spectral series.",
+    "key_questions": [
+     "Why do atoms produce separate spectral lines rather than a continuous range?",
+     "How do emission and absorption experiments differ, and why do their line positions match?",
+     "How do n₁ and n₂ determine a hydrogen spectral series and its spectral region?",
+     "How are wavenumber, wavelength and the Rydberg constant used correctly in calculations?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate the two experimental paths, their labels, the caption mechanisms, the equations and each table row.",
+      "reason": "The apparatus, physical explanation and numerical classification require distinct teaching."
+     },
+     {
+      "decision": "Read mathematical symbols and the table from the image.",
+      "reason": "The native text loses the wavenumber bar, the general equation and a subscript, and interleaves table cells."
+     },
+     {
+      "decision": "Preserve 'Bracket [Brackett]' in the paragraph while retaining 'Brackett' in the table.",
+      "reason": "The printed paragraph and table use different spellings."
+     },
+     {
+      "decision": "Treat the diagram as schematic rather than a quantitatively accurate hydrogen spectrum.",
+      "reason": "Its purpose is to show complementary bright and dark line patterns, not measured line positions."
+     }
+    ],
+    "uncertain": [
+     "The opening sentence and closing 'Line spectrum' are continuations across page boundaries; their missing text is not supplied.",
+     "The caption's 'all possible excited states' is retained as the book's ensemble description, not interpreted as a literal population claim for every experimental condition."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page connects atomic emission and absorption spectra to the Balmer formula and the general Rydberg expression, then classifies the first five hydrogen spectral series.",
+     "key_questions": [
+      "Why do atoms produce separate spectral lines rather than a continuous range?",
+      "How do emission and absorption experiments differ, and why do their line positions match?",
+      "How do n₁ and n₂ determine a hydrogen spectral series and its spectral region?",
+      "How are wavenumber, wavelength and the Rydberg constant used correctly in calculations?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate the two experimental paths, their labels, the caption mechanisms, the equations and each table row.",
+       "reason": "The apparatus, physical explanation and numerical classification require distinct teaching."
+      },
+      {
+       "decision": "Read mathematical symbols and the table from the image.",
+       "reason": "The native text loses the wavenumber bar, the general equation and a subscript, and interleaves table cells."
+      },
+      {
+       "decision": "Preserve 'Bracket [Brackett]' in the paragraph while retaining 'Brackett' in the table.",
+       "reason": "The printed paragraph and table use different spellings."
+      },
+      {
+       "decision": "Treat the diagram as schematic rather than a quantitatively accurate hydrogen spectrum.",
+       "reason": "Its purpose is to show complementary bright and dark line patterns, not measured line positions."
+      }
+     ],
+     "uncertain": [
+      "The opening sentence and closing 'Line spectrum' are continuations across page boundaries; their missing text is not supplied.",
+      "The caption's 'all possible excited states' is retained as the book's ensemble description, not interpreted as a literal population claim for every experimental condition."
+     ]
+    },
+    "page_summary": "Atomic emission gives discrete bright lines as excited atoms lose energy; atomic absorption removes the corresponding wavelengths from white light. Hydrogen lines follow the Balmer and general Rydberg formulas. The first five series terminate at n₁ = 1–5 and lie in ultraviolet, visible or infrared regions.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0002"
+      ],
+      "where_on_page": "upper figure, path (a)",
+      "content": "Fig. 2.10(a): Atomic emission. Light travels from an excited sample through a slit to a prism, which separates it into coloured rays recorded on a film or detector. The displayed emission spectrum has bright lines against a dark background. An arrow above it points right towards increasing wavelength.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What puzzle does the emission apparatus investigate?",
+        "answer": "It separates the light from an excited atomic sample so that the individual wavelengths present can be recorded instead of being seen together.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which parts form the optical path?",
+        "answer": "The order is excited sample, slit, prism and film or detector; the spectrum beside the apparatus represents the recorded separated wavelengths.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the prism reveal separate wavelengths?",
+        "answer": "Different wavelengths are refracted through different angles, so they arrive at different positions on the detector.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Light has different wavelengths",
+       "Refraction through a prism"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recognise a line emission spectrum and distinguish source, dispersing element and detector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "discrete wavelengths",
+         "plain_meaning": "कुछ अलग-अलग तय wavelengths, बीच की हर wavelength नहीं",
+         "everyday_image": "सीढ़ी के अलग पायदान, लगातार ढलान नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to discover which wavelengths the excited sample emits.",
+         "basis": "book"
+        },
+        {
+         "step": "The prism separates the emitted light and the detector records its components.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.10(a), excited atomic sample.",
+       "consequence": "A bright line represents a wavelength present in the emitted light.",
+       "visual_verb": "Trace, split and record",
+       "level_extra": "Do not infer exact hydrogen wavelengths or line counts from this schematic.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9001",
+       "p0017-b9002"
+      ],
+      "where_on_page": "figure (a), upper left",
+      "content": "Excited sample — labels the emitting atomic sample at the start of path (a).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does 'excited sample' identify?",
+        "answer": "It identifies the sample whose atoms supply the light analysed in the upper experiment.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which path begins at this sample?",
+        "answer": "Path (a), the emission experiment, begins there.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the sample described as excited?",
+        "answer": "Its atoms have gained energy and can emit photons when they return to lower energy states.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Atomic energy states"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Excitation precedes emission.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "excited",
+         "plain_meaning": "atom ने energy लेकर ऊँची energy वाली हालत पाई है",
+         "everyday_image": "सीढ़ी पर ऊपर चढ़ा व्यक्ति"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The experiment needs an emitting sample.",
+         "basis": "book"
+        },
+        {
+         "step": "Excited atoms can fall to lower energy states and supply light.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Source at the upper left of Fig. 2.10.",
+       "consequence": "The sample, not the prism, produces the emission light.",
+       "visual_verb": "Highlight the source",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9001",
+       "p0017-b9002"
+      ],
+      "where_on_page": "figure (a), screen beyond prism",
+      "content": "Film or detector — labels the surface receiving the separated emitted light.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this surface record?",
+        "answer": "It records the wavelengths separated by the prism as an emission spectrum.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which element is immediately before it?",
+        "answer": "The prism sends the separated light towards the film or detector.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is wavelength information converted into a visible record?",
+        "answer": "Dispersion places different wavelengths at different positions, and the recording surface registers the light reaching those positions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Dispersion of light"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Identify the recording component.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "detector",
+         "plain_meaning": "जहाँ पहुँचने वाली light का पता चलता और record बनता है",
+         "everyday_image": "camera का sensor"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Separated light needs a record that can be examined.",
+         "basis": "standard"
+        },
+        {
+         "step": "The film or detector receives the separated rays.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Upper screen in Fig. 2.10.",
+       "consequence": "Recorded positions reveal the line pattern.",
+       "visual_verb": "Register bright marks",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9012"
+      ],
+      "where_on_page": "figure (a), below upper triangular optical element",
+      "content": "Prism — labels the triangular element that spreads the emitted light into its component wavelengths.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the prism's job here?",
+        "answer": "It separates the sample's emitted light into distinct wavelengths.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which part of the apparatus carries this label?",
+        "answer": "The triangular element between the slit and upper detector.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the prism not create the spectral lines?",
+        "answer": "The atoms determine the wavelengths emitted; the prism merely separates light already present.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Refraction",
+       "Wavelength"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Dispersion reveals lines; it does not generate atomic transitions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Prism",
+         "plain_meaning": "light की अलग wavelengths को अलग दिशाओं में मोड़ने वाला पारदर्शी टुकड़ा",
+         "everyday_image": "धूप को रंगों में बाँटता glass prism"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Mixed emitted light conceals its separate components.",
+         "basis": "standard"
+        },
+        {
+         "step": "A prism separates those components for recording.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Upper triangular element in the figure.",
+       "consequence": "The detector can distinguish individual lines.",
+       "visual_verb": "Fan out rays",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9003"
+      ],
+      "where_on_page": "above upper spectral strip",
+      "content": "Increasing wavelength — right-pointing arrow above the emission spectrum.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the arrow encode?",
+        "answer": "Positions farther right correspond to longer wavelengths.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which side contains the shorter-wavelength end?",
+        "answer": "The left side, opposite the arrow's direction.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do frequency and photon energy change in the arrow's direction?",
+        "answer": "They decrease because ν = c/λ and photon energy is hc/λ.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wavelength",
+       "Inverse relation between wavelength and frequency"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Increasing wavelength means decreasing frequency, wavenumber and photon energy.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "wavelength",
+         "plain_meaning": "wave के दो लगातार शिखरों के बीच की दूरी",
+         "everyday_image": "पानी की दो लगातार लहरों के बीच का फासला"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The spectrum needs a direction for comparing line positions.",
+         "basis": "standard"
+        },
+        {
+         "step": "The arrow marks longer wavelengths towards the right.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Arrow above the emission spectrum.",
+       "consequence": "The rightmost side is not the highest-energy side.",
+       "visual_verb": "Extend wave spacing rightward",
+       "level_extra": "Keep frequency ν distinct from wavenumber ν̄.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9004"
+      ],
+      "where_on_page": "below upper spectral strip",
+      "content": "Emission spectrum — labels the strip showing coloured bright lines against a dark background.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does a bright line indicate?",
+        "answer": "The sample emits light at that particular wavelength.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which strip is the emission record?",
+        "answer": "The upper strip, aligned with path (a).",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are there dark gaps between lines?",
+        "answer": "Atomic transitions supply selected photon energies rather than a continuous range of energies.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Discrete atomic energy states"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Bright lines on a dark background identify line emission.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Emission spectrum",
+         "plain_meaning": "sample से निकली light में मौजूद wavelengths का record",
+         "everyday_image": "अँधेरी दीवार पर अलग-अलग चमकती धारियाँ"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to identify the light emitted by the sample.",
+         "basis": "book"
+        },
+        {
+         "step": "Separating the light produces a record of its discrete wavelengths.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Upper spectral strip.",
+       "consequence": "Line positions can be compared with the absorption record.",
+       "visual_verb": "Light up selected lines",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0003"
+      ],
+      "where_on_page": "lower half of figure, path (b)",
+      "content": "Fig. 2.10(b): Atomic absorption. White light passes through an absorbing sample, then a slit and prism, and reaches a film or detector. The lower strip shows an otherwise coloured spectrum crossed by dark lines at positions corresponding to the upper emission lines. Wavelength increases towards the right.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What problem does this second experiment investigate?",
+        "answer": "It examines which wavelengths lose intensity when white light passes through unexcited atomic hydrogen.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which components differ from the emission setup?",
+        "answer": "A white light source sends light through an absorbing sample before the slit and prism; the sample is not simply the emitting source.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are the missing wavelengths made visible?",
+        "answer": "After transmission through the sample, the prism separates the remaining light, revealing reduced intensity as dark lines at selected positions.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "White light contains a range of wavelengths",
+       "Dispersion",
+       "Emission experiment"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Follow the order source → sample → slit → prism → detector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "transmitted light",
+         "plain_meaning": "sample से होकर आगे निकलने वाली light",
+         "everyday_image": "रंगीन काँच से होकर बाहर आती रोशनी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To discover what the atoms absorb, supply white light containing many wavelengths.",
+         "basis": "standard"
+        },
+        {
+         "step": "Pass it through the sample and separate the transmitted light.",
+         "basis": "book"
+        },
+        {
+         "step": "Reduced intensity at selected wavelengths produces the absorption pattern.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.10(b), unexcited atomic hydrogen.",
+       "consequence": "The absorption record can be compared position by position with emission.",
+       "visual_verb": "Transmit, remove and disperse",
+       "level_extra": "Dark lines mean reduced intensity, not necessarily complete removal of all photons.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9008",
+       "p0017-b9009",
+       "p0017-b9010"
+      ],
+      "where_on_page": "lower path, far left",
+      "content": "White light source — labels the lamp supplying light to the absorbing sample.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is supplied by the source?",
+        "answer": "White light is sent through the sample for the absorption experiment.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which component encounters this light next?",
+        "answer": "The absorbing sample, before the slit and prism.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why use a broad range of incident wavelengths?",
+        "answer": "It provides a background from which selected absorbed wavelengths can be recognised as intensity deficits.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Composition of white light"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish the external source from the absorbing sample.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "White light source",
+         "plain_meaning": "कई visible wavelengths वाली light देने वाला source",
+         "everyday_image": "सफेद रोशनी देता lamp"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Absorption needs incident light to compare with transmitted light.",
+         "basis": "standard"
+        },
+        {
+         "step": "The source supplies white light before the sample.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Lamp at the left of path (b).",
+       "consequence": "A missing component can be detected against the supplied background.",
+       "visual_verb": "Send white light",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9007"
+      ],
+      "where_on_page": "lower path, circle between lamp and slit",
+      "content": "Absorbing sample — labels the sample through which the white light passes.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this sample do?",
+        "answer": "It reduces the transmitted light intensity at selected wavelengths.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which sample does the caption discuss?",
+        "answer": "Unexcited atomic hydrogen.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can an atom absorb a selected photon?",
+        "answer": "A photon can raise an electron to an allowed higher level when its energy matches the level separation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Atomic energy differences",
+       "Photon energy"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Absorption corresponds to upward electronic transitions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Absorbing sample",
+         "plain_meaning": "आने वाली light में से कुछ wavelengths की energy लेने वाला sample",
+         "everyday_image": "छन्नी कुछ चीज़ें रोककर बाकी आगे जाने देती है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The experiment asks which parts of white light the atoms take up.",
+         "basis": "standard"
+        },
+        {
+         "step": "The sample is placed before dispersion so its effect appears in the transmitted spectrum.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Circle in path (b).",
+       "consequence": "Selected dark lines appear after dispersion.",
+       "visual_verb": "Absorb selected photons",
+       "level_extra": "Energy matching is needed; atoms do not absorb an arbitrary continuous range.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9007"
+      ],
+      "where_on_page": "lower path, beneath lower triangular element",
+      "content": "Prism — labels the triangular element separating the light transmitted through the absorbing sample.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What light reaches this prism?",
+        "answer": "White light after transmission through the absorbing sample and passage through the slit.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which detector receives its separated rays?",
+        "answer": "The lower film or detector in path (b).",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its function compare with the upper prism?",
+        "answer": "Both disperse light by wavelength; this one analyses transmitted light rather than light supplied by an excited sample.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Dispersion",
+       "Transmitted light"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "The prism serves the same analysing role in both setups.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Intensity deficits are difficult to distinguish while wavelengths overlap.",
+         "basis": "standard"
+        },
+        {
+         "step": "Dispersion places the transmitted components at separate positions.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Lower prism in Fig. 2.10.",
+       "consequence": "Reduced components become identifiable spectral lines.",
+       "visual_verb": "Separate transmitted rays",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9005",
+       "p0017-b9006"
+      ],
+      "where_on_page": "lower path, screen beyond prism",
+      "content": "Film or detector — labels the recording surface for the separated transmitted light.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is recorded at this surface?",
+        "answer": "The absorption spectrum of the transmitted light.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which optical element sends light to it?",
+        "answer": "The lower prism.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is absorption evident in the record?",
+        "answer": "Selected positions have lower intensity than the surrounding spectral background, producing dark lines.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Dispersion",
+       "Light intensity"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Identify where the absorption pattern is recorded.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The transmitted components need to be compared in intensity.",
+         "basis": "standard"
+        },
+        {
+         "step": "The detector records their separated positions and intensity deficits.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Lower screen in Fig. 2.10.",
+       "consequence": "The recorded strip exposes the sample's selective absorption.",
+       "visual_verb": "Record dark gaps",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9007"
+      ],
+      "where_on_page": "above lower spectral strip",
+      "content": "Increasing wavelength — right-pointing arrow above the absorption spectrum.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What increases towards the right?",
+        "answer": "The wavelength represented by positions on the absorption strip.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which orientation allows comparison with emission?",
+        "answer": "Both strips use the same left-to-right direction of increasing wavelength.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the two patterns be compared?",
+        "answer": "Compare corresponding wavelength positions, not merely overall brightness or colour.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wavelength",
+       "Reading the upper spectral arrow"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Align wavelengths when comparing line patterns.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The two spectra need a common direction for comparison.",
+         "basis": "standard"
+        },
+        {
+         "step": "Both arrows place longer wavelengths towards the right.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Arrow over the lower strip.",
+       "consequence": "Dark and bright line positions can be matched.",
+       "visual_verb": "Align the wavelength axes",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "diagram_label",
+      "parent_item_id": "i7",
+      "source": "both",
+      "block_ids": [
+       "p0017-b9011"
+      ],
+      "where_on_page": "below lower spectral strip",
+      "content": "Absorption spectrum — labels the coloured strip crossed by dark lines at selected wavelengths.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the dark lines represent?",
+        "answer": "Reduced transmitted intensity at wavelengths absorbed by the sample.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which emission features correspond to these dark lines?",
+        "answer": "The bright emission lines at the same wavelengths in the upper strip.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this still called a line spectrum?",
+        "answer": "The intensity changes occur at distinct wavelengths, giving separate lines rather than a uniform reduction across the spectrum.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Transmitted intensity",
+       "Line emission spectrum"
+      ],
+      "exam_importance": "high",
+      "exam_note": "An absorption line is an intensity deficit at a definite wavelength.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Absorption spectrum",
+         "plain_meaning": "sample से निकलने वाली light का ऐसा record जिसमें कुछ wavelengths कमज़ोर हैं",
+         "everyday_image": "रंगीन पट्टी पर पतली काली धारियाँ"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need a record of the wavelengths removed from incident light.",
+         "basis": "standard"
+        },
+        {
+         "step": "Selected intensity deficits appear as dark spectral lines.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Lower strip in Fig. 2.10.",
+       "consequence": "Absorption and emission provide complementary wavelength patterns.",
+       "visual_verb": "Darken selected lines",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "caption",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0004"
+      ],
+      "where_on_page": "caption, first three sentences",
+      "content": "Fig. 2.10 (a) Atomic emission. The light emitted by a sample of excited hydrogen atoms (or any other element) can be passed through a prism and separated into certain discrete wavelengths. Thus an emission spectrum, which is a photographic recording of the separated wavelengths is called as line spectrum.",
+      "content_type": "definition",
+      "type_note": "This caption portion defines an emission line spectrum rather than merely identifying the figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What name answers the puzzle of separate bright wavelengths?",
+        "answer": "A line emission spectrum is the recorded pattern of discrete wavelengths emitted by an excited atomic sample.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What observation makes 'line' an appropriate name?",
+        "answer": "The prism separates the emitted light into certain discrete wavelengths rather than a continuous band.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do discrete wavelengths imply discrete energy changes?",
+        "answer": "Each photon has energy hc/λ, so selected wavelengths correspond to selected energy differences between atomic states.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Photon energy",
+       "Atomic excitation",
+       "Dispersion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Line spectra support quantised atomic energy differences.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "line spectrum",
+         "plain_meaning": "लगातार सारे रंग नहीं, अलग तय wavelengths पर lines वाला spectrum",
+         "everyday_image": "barcode की अलग-अलग धारियाँ; यहाँ हर धारी एक wavelength की जगह बताती है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to know whether atomic light contains every wavelength.",
+         "basis": "standard"
+        },
+        {
+         "step": "A prism reveals selected separate wavelengths.",
+         "basis": "book"
+        },
+        {
+         "step": "Their recorded pattern is called a line spectrum.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Excited hydrogen or another atomic element.",
+       "consequence": "The line pattern calls for a model of discrete atomic energy changes.",
+       "visual_verb": "Resolve a beam into lines",
+       "level_extra": "A line spectrum is not a continuous spectrum.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "caption"
+     },
+     {
+      "item_id": "i15",
+      "kind": "caption",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0004"
+      ],
+      "where_on_page": "caption, middle sentences",
+      "content": "Any sample of reasonable size contains an enormous number of atoms. Although a single atom can be in only one excited state at a time, the collection of atoms contains all possible excited states. The light emitted as these atoms fall to lower energy states is responsible for the spectrum.",
+      "content_type": "cause_effect",
+      "type_note": "Explains how an ensemble of excited atoms produces a multi-line spectrum.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "How can many lines appear if one atom occupies only one excited state at a time?",
+        "answer": "The sample contains an enormous number of atoms. The book describes different excited states across this collection; their downward changes produce the recorded light.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the emitted light generated?",
+        "answer": "Atoms emit light as they fall from excited states to lower energy states.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does one downward transition determine a photon wavelength?",
+        "answer": "The energy lost by the atom is carried by a photon, ΔE = hν = hc/λ. Different allowed gaps can therefore produce different lines.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Must a finite laboratory sample literally populate every possible excited state?",
+        "answer": "No. Actual populations depend on excitation conditions. The useful point is that many atoms can occupy different excited states; a multi-line record does not require one atom to occupy them simultaneously.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "A sample contains many atoms",
+       "Energy levels",
+       "Photon emission"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Avoid confusing a single atom's state with the distribution of states across a sample.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "collection of atoms",
+         "plain_meaning": "एक atom नहीं, बहुत सारे atoms को साथ देखकर बात करना",
+         "everyday_image": "सीढ़ियों पर अलग-अलग ऊँचाई पर खड़े कई लोग"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "One atom in one state seems unable to explain a many-line record at one time.",
+         "basis": "standard"
+        },
+        {
+         "step": "A macroscopic sample contains many atoms in different excited states.",
+         "basis": "book"
+        },
+        {
+         "step": "Their downward transitions supply different emitted wavelengths.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A sample of excited hydrogen atoms.",
+       "consequence": "Multiple spectral lines are compatible with discrete states for individual atoms.",
+       "visual_verb": "Populate levels, then drop and emit",
+       "level_extra": "A state occupied by an atom and a transition between states are different ideas.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "caption"
+     },
+     {
+      "item_id": "i16",
+      "kind": "caption",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0004"
+      ],
+      "where_on_page": "caption, part (b)",
+      "content": "(b) Atomic absorption. When white light is passed through unexcited atomic hydrogen and then through a slit and prism, the transmitted light is lacking in intensity at the same wavelengths as are emitted in (a) The recorded absorption spectrum is also a line spectrum and the photographic negative of the emission spectrum.",
+      "content_type": "comparison",
+      "type_note": "The core teaching is the wavelength correspondence and reversed contrast of emission and absorption.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do the emission and absorption records compare?",
+        "answer": "The absorption spectrum has reduced intensity at the same wavelengths that appear in emission. The book calls it the photographic negative of the emission spectrum.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What changes between the two line patterns?",
+        "answer": "Emission gives bright lines from an excited sample; absorption gives dark intensity deficits in transmitted white light.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can corresponding absorption and emission transitions have the same wavelength?",
+        "answer": "The same pair of levels has the same energy separation in either direction. Absorption takes that energy in; emission releases it.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Does the schematic guarantee identical line strengths and every line under any conditions?",
+        "answer": "No. Observed absorption also depends on population of the lower state. For example, Balmer absorption needs atoms in n = 2; a purely ground-state hydrogen population primarily absorbs Lyman transitions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Emission lines",
+       "White light",
+       "Upward and downward transitions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Same energy gap means matching wavelength, not identical brightness or identical populations.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "photographic negative",
+         "plain_meaning": "जहाँ एक record में उजली line है, दूसरे में उसी जगह कम रोशनी की line",
+         "everyday_image": "photo के negative में उजले और गहरे हिस्सों का उलटा दिखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need to relate light given out to light taken in by the same atoms.",
+         "basis": "standard"
+        },
+        {
+         "step": "Reversing a transition preserves its energy gap.",
+         "basis": "standard"
+        },
+        {
+         "step": "Corresponding wavelengths therefore appear bright in emission and weak in absorption.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The two spectral strips of Fig. 2.10.",
+       "consequence": "Line position identifies an energy gap; contrast distinguishes emission from absorption.",
+       "visual_verb": "Overlay and invert line contrast",
+       "level_extra": "State populations govern which absorption transitions are actually observable.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "caption"
+     },
+     {
+      "item_id": "i17",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0013",
+       "p0017-b0014",
+       "p0017-b0015",
+       "p0017-b0017"
+      ],
+      "where_on_page": "left column, below caption",
+      "content": "that if spectral lines are expressed in terms of wavenumber (ν̄), then the visible lines of the hydrogen spectrum obey the following formula:",
+      "content_type": "facts_numbers",
+      "type_note": "Introduces an empirical numerical relation in wavenumber; 'if' and 'then' do not make it a causal mechanism or a temporal process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What quantity makes a compact formula for the visible hydrogen lines possible?",
+        "answer": "The page expresses their positions as wavenumbers, denoted ν̄.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which part of hydrogen's spectrum is covered by the next formula?",
+        "answer": "The visible lines of the hydrogen spectrum.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is wavenumber related to wavelength?",
+        "answer": "Wavenumber is reciprocal wavelength, ν̄ = 1/λ. If wavelength is in centimetres, wavenumber is in cm⁻¹.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wavelength",
+       "Reciprocal of a number"
+      ],
+      "exam_importance": "high",
+      "exam_note": "ν̄ is wavenumber, not frequency ν.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "wavenumber",
+         "plain_meaning": "wavelength का उलटा, यानी 1/λ",
+         "everyday_image": "एक तय लंबाई में छोटी लहरें ज़्यादा बार समाती हैं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need a numerical way to describe where spectral lines occur.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book uses reciprocal wavelength to state a simple pattern for visible hydrogen lines.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Visible hydrogen spectrum and equation (2.8).",
+       "consequence": "Larger wavenumber means shorter wavelength.",
+       "visual_verb": "Replace wavelength by its reciprocal",
+       "level_extra": "With ν̄ in cm⁻¹, λ in nm is 10⁷/ν̄; frequency instead has unit s⁻¹.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0019",
+       "p0017-b0019.2",
+       "p0017-b0022",
+       "p0017-b0024"
+      ],
+      "where_on_page": "left column, equation (2.8) and following line",
+      "content": "ν̄ = 109,677 (1/2² − 1/n²) cm⁻¹  (2.8)\nwhere n is an integer equal to or greater than 3 (i.e., n = 3,4,5,....)",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does each symbol and number in equation (2.8) mean?",
+        "answer": "ν̄ is the line wavenumber in cm⁻¹. The coefficient is 109,677 cm⁻¹. The fixed denominator 2² identifies the Balmer series, and n takes integer values 3, 4, 5 and higher.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What limits the permitted n values?",
+        "answer": "The line below the equation explicitly requires an integer n equal to or greater than 3.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must n exceed 2 in an emission interpretation?",
+        "answer": "The transition ends at n = 2 and starts at a higher level. n = 2 gives no energy change; n below 2 would make this ordered difference negative.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the first Balmer wavelength calculated?",
+        "answer": "For n = 3, ν̄ = 109,677(1/4 − 1/9) = 109,677 × 5/36 = 15,232.9 cm⁻¹. Thus λ = 1/ν̄ = 6.56475 × 10⁻⁵ cm, approximately 656.5 nm.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "consequence",
+        "question": "What happens as n increases?",
+        "answer": "The 1/n² term decreases, so wavenumber rises towards 109,677/4 cm⁻¹ and wavelength falls towards the series limit. Adjacent lines approach one another.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wavenumber is reciprocal wavelength",
+       "Squares and fractions",
+       "Energy-level indices",
+       "Centimetre-to-nanometre conversion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Practise substitution, reciprocal conversion and identifying the first line versus the series limit.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "n",
+         "plain_meaning": "इस formula में 3 से शुरू होने वाला पूरा number; emission में ऊपर वाले level का number",
+         "everyday_image": "दूसरी मंज़िल तक नीचे आते हुए तीसरी, चौथी या पाँचवीं मंज़िल से चलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A separate wavelength is needed for each visible hydrogen line.",
+         "basis": "book"
+        },
+        {
+         "step": "Keep 2 fixed and choose an allowed integer n.",
+         "basis": "book"
+        },
+        {
+         "step": "Calculate the wavenumber, then take its reciprocal to obtain wavelength.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Worked first line: n = 3 gives approximately 656.5 nm using the printed constant.",
+       "consequence": "The whole Balmer family is generated by one fixed lower index and a changing upper index.",
+       "visual_verb": "Fix 2, vary n and calculate",
+       "level_extra": "Use the printed cm⁻¹ unit consistently; n is dimensionless. The series limit is a limiting value, not a finite integer n.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0026",
+       "p0017-b0028",
+       "p0017-b0030",
+       "p0017-b0031",
+       "p0017-b0033"
+      ],
+      "where_on_page": "left column, paragraph after equation (2.8)",
+      "content": "The series of lines described by this formula are called the Balmer series. The Balmer series of lines are the only lines in the hydrogen spectrum which appear in the visible region of the electromagnetic spectrum.",
+      "content_type": "definition",
+      "type_note": "Names the family generated by equation (2.8) and states its spectral region.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the Balmer series?",
+        "answer": "It is the hydrogen line family described by equation (2.8), with the fixed index 2 and variable integer n ≥ 3.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How does this page connect the family to visible light?",
+        "answer": "It calls Balmer the hydrogen series appearing in the visible region and lists 'Visible' in its table row.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are these lines treated as one family?",
+        "answer": "They share the same lower level, n = 2, while their upper levels differ.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does the visible classification mean every Balmer member is visibly detectable?",
+        "answer": "No. The standard classification refers to its prominent visible lines. High members approach the series limit near 364.7 nm, in the near ultraviolet.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Equation (2.8)",
+       "Visible and ultraviolet regions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "For the book's series-region matching: Balmer → visible → n₁ = 2. Avoid extending that shorthand to every high member.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Balmer series",
+         "plain_meaning": "hydrogen की lines का वह परिवार जिसका नीचे वाला level 2 है",
+         "everyday_image": "अलग मंज़िलों से आने वाले लोग एक ही दूसरी मंज़िल पर पहुँचते हैं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The formula generates many related lines, so the family needs a name.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book names it the Balmer series and associates it with visible light.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Hydrogen's prominent visible spectral lines.",
+       "consequence": "A common lower level becomes the basis for classifying the other series.",
+       "visual_verb": "Group transitions ending at 2",
+       "level_extra": "Distinguish the table's conventional region label from the high-n series-limit nuance.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0033",
+       "p0017-b0035",
+       "p0017-b0036",
+       "p0017-b0038",
+       "p0017-b0039"
+      ],
+      "where_on_page": "left column, before equation (2.9)",
+      "content": "The Swedish spectroscopist, Johannes Rydberg, noted that all series of lines in the hydrogen spectrum could be described by the following expression:",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What limitation of the Balmer formula is addressed next?",
+        "answer": "The discussion moves from the visible Balmer family to an expression describing all hydrogen spectral series.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Who is credited with recognising this general expression?",
+        "answer": "The page credits Johannes Rydberg, a Swedish spectroscopist.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the mathematical rule generalised?",
+        "answer": "The fixed lower index 2 in the Balmer expression is replaced by a variable lower index n₁, paired with a higher index n₂.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Balmer formula",
+       "Meaning of a spectral series"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Understand the generalisation rather than memorising the name alone.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "spectroscopist",
+         "plain_meaning": "spectra को देखकर light और पदार्थ के बारे में अध्ययन करने वाला वैज्ञानिक",
+         "everyday_image": "रंगों की अलग धारियाँ देखकर उनका pattern खोजता व्यक्ति"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The Balmer rule handles one family but hydrogen has other series.",
+         "basis": "book"
+        },
+        {
+         "step": "Rydberg's expression allows a changing lower index and describes them together.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Transition from equation (2.8) to equation (2.9).",
+       "consequence": "One rule replaces separate formulas for separate series.",
+       "visual_verb": "Replace fixed 2 with n₁",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0041",
+       "p0017-b0043",
+       "p0017-b0044",
+       "p0017-b0045"
+      ],
+      "where_on_page": "left column, equation (2.9) and constraints below",
+      "content": "ν̄ = 109,677 (1/n₁² − 1/n₂²) cm⁻¹  (2.9)\nwhere n₁ = 1,2........\nn₂ = n₁ + 1, n₁ + 2......",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the symbols and permitted indices in the general expression?",
+        "answer": "ν̄ is wavenumber in cm⁻¹; n₁ and n₂ are dimensionless positive integers. n₁ can be 1, 2 and higher, and n₂ is a larger integer, starting at n₁ + 1. The coefficient is 109,677 cm⁻¹.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How does the equation include the Balmer formula?",
+        "answer": "Setting n₁ = 2 gives the 1/2² term of equation (2.8), with n₂ = 3, 4, 5 and higher.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why subtract the upper-index reciprocal square from the lower-index one?",
+        "answer": "Since n₂ > n₁, 1/n₁² is larger than 1/n₂². This ordering gives a positive wavenumber for the photon associated with the gap.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the equation identify a line outside the Balmer family?",
+        "answer": "For n₁ = 1 and n₂ = 2, ν̄ = 109,677(1 − 1/4) = 82,257.75 cm⁻¹. Its wavelength is approximately 121.6 nm, the first Lyman line in ultraviolet.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How should n₁ and n₂ be interpreted for absorption rather than emission?",
+        "answer": "They still label the lower and higher levels. Emission runs from n₂ to n₁; absorption runs from n₁ to n₂, with the same positive photon energy.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Reciprocal wavelength",
+       "Fraction arithmetic",
+       "Energy-level indices",
+       "Emission and absorption"
+      ],
+      "exam_importance": "high",
+      "exam_note": "n₁ determines the series; n₂ determines the member. Do not reverse the reciprocal-square subtraction.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "n₁",
+         "plain_meaning": "नीचे वाले energy level का number",
+         "everyday_image": "सीढ़ी पर नीचे वाला तय पायदान"
+        },
+        {
+         "term": "n₂",
+         "plain_meaning": "ऊपर वाले energy level का number, जो n₁ से बड़ा है",
+         "everyday_image": "उसी सीढ़ी पर ऊपर का पायदान"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need one expression for several hydrogen line families.",
+         "basis": "book"
+        },
+        {
+         "step": "Choose a lower index n₁ and a larger index n₂.",
+         "basis": "book"
+        },
+        {
+         "step": "Their reciprocal-square difference gives the line wavenumber after multiplication by the constant.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "n₁ = 1, n₂ = 2 gives approximately 121.6 nm.",
+       "consequence": "Changing n₁ changes the series; changing n₂ within a fixed series changes the line.",
+       "visual_verb": "Choose two levels and calculate the gap",
+       "level_extra": "For a series limit take n₂ → ∞; the first line instead has n₂ = n₁ + 1.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0013.2",
+       "p0017-b0014.2"
+      ],
+      "where_on_page": "right column, opening sentence",
+      "content": "The value 109,677 cm⁻¹ is called the Rydberg constant for hydrogen.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the Rydberg constant for hydrogen on this page?",
+        "answer": "It is the coefficient 109,677 cm⁻¹ used in the hydrogen wavenumber expressions.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Where is the same value used?",
+        "answer": "It multiplies the reciprocal-square difference in both equations (2.8) and (2.9).",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the constant have inverse-length units?",
+        "answer": "The bracket contains dimensionless level numbers, so the coefficient must carry the inverse-length units required for wavenumber.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this value expressed in m⁻¹?",
+        "answer": "109,677 cm⁻¹ equals 1.09677 × 10⁷ m⁻¹ because one inverse centimetre equals 100 inverse metres.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Wavenumber",
+       "Dimensions",
+       "Centimetres and metres"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The constant has unit cm⁻¹ or m⁻¹, not Hz or energy units.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Rydberg constant",
+         "plain_meaning": "hydrogen के इस formula में बार-बार आने वाला तय coefficient",
+         "everyday_image": "एक ही scale जिससे अलग-अलग gaps का आकार निकाला जाए"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The index difference alone gives no length unit.",
+         "basis": "standard"
+        },
+        {
+         "step": "Multiplication by the Rydberg constant gives the required wavenumber scale.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Both hydrogen line formulas on this page.",
+       "consequence": "A unit mismatch in the constant produces a wrong wavelength.",
+       "visual_verb": "Attach units to the coefficient",
+       "level_extra": "Use R_H as a standard shorthand if needed; the page supplies its value rather than that symbol.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0014.2",
+       "p0017-b0015.2",
+       "p0017-b0017.2",
+       "p0017-b0018",
+       "p0017-b0020",
+       "p0017-b0021",
+       "p0017-b0023",
+       "p0017-b0025"
+      ],
+      "where_on_page": "right column, first paragraph after constant",
+      "content": "The first five series of lines that correspond to n₁ = 1, 2, 3, 4, 5 are known as Lyman, Balmer, Paschen, Bracket [Brackett] and Pfund series, respectively, Table 2.3 shows these series of transitions in the hydrogen spectrum. Fig. 2.11 (page, 46) shows the Lyman, Balmer and Paschen series of transitions for hydrogen atom.",
+      "content_type": "classification",
+      "type_note": "The passage maps lower-level indices to named series; references to a table and a figure support that classification.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which names correspond to n₁ = 1 through 5?",
+        "answer": "In order: Lyman, Balmer, Paschen, Brackett and Pfund.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What distinguishes one series from another?",
+        "answer": "Each has a different fixed n₁ value; within each series n₂ takes larger integer values.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can a transition be assigned without memorising each individual line?",
+        "answer": "Identify its lower level. That lower index selects the series; the higher level selects a member within it.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does the book direct the learner for representations of the series?",
+        "answer": "Table 2.3 on this page lists them, and Fig. 2.11 on page 46 is said to show Lyman, Balmer and Paschen transitions.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "General Rydberg expression",
+       "Lower and upper energy levels"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Memorise the ordered n₁-to-name mapping; use the table spelling Brackett.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "series",
+         "plain_meaning": "एक तय नीचे वाले level से जुड़ी lines का परिवार",
+         "everyday_image": "अलग रास्तों से आने वाली बसें एक ही आखिरी stop पर पहुँचें"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Many hydrogen lines need an organising rule.",
+         "basis": "standard"
+        },
+        {
+         "step": "Keep n₁ fixed to form one family.",
+         "basis": "book"
+        },
+        {
+         "step": "Name the families for n₁ = 1 to 5 in the printed order.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A 5 → 3 emission transition belongs to Paschen, not Pfund.",
+       "consequence": "The lower index, not the upper one, controls the series name.",
+       "visual_verb": "Sort transitions by their lower endpoint",
+       "level_extra": "The 5 → 3 example is a standard application of the book's mapping.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0027",
+       "p0017-b0029"
+      ],
+      "where_on_page": "right column, immediately above table title",
+      "content": "Of all the elements, hydrogen atom has the simplest line spectrum. Line spectrum",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which element is said to have the simplest line spectrum?",
+        "answer": "Hydrogen is identified as having the simplest line spectrum among the elements.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What on this page illustrates its mathematical simplicity?",
+        "answer": "The page gives a single general expression that describes its spectral series.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is hydrogen simpler than multi-electron atoms?",
+        "answer": "A neutral hydrogen atom has one electron, so there is no electron–electron repulsion to complicate its electronic energy levels.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "Does simplest mean that hydrogen has just one line?",
+        "answer": "No. It has many allowed transitions and several series; simplest refers to the underlying atomic system and spectral pattern, not a single emitted wavelength.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Hydrogen has one electron",
+       "Spectral series"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Simplest spectrum does not mean a one-line spectrum.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Explaining complex spectra needs a manageable starting atom.",
+         "basis": "standard"
+        },
+        {
+         "step": "Hydrogen's one-electron system avoids electron–electron interactions.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book therefore presents its spectrum as the simplest elemental line spectrum.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Hydrogen as the first atomic spectrum studied quantitatively.",
+       "consequence": "Its simple pattern motivates energy-level explanations of atomic spectra.",
+       "visual_verb": "Zoom to one electron",
+       "level_extra": "The trailing words 'Line spectrum' begin an unfinished sentence; do not supply its continuation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "table",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0032",
+       "p0017-b0032.2",
+       "p0017-b0034",
+       "p0017-b0037",
+       "p0017-b0037.2"
+      ],
+      "where_on_page": "bottom right, Table 2.3",
+      "content": "Table 2.3 The Spectral Lines for Atomic Hydrogen. Columns: Series | n₁ | n₂ | Spectral Region. Rows in order: Lyman, Balmer, Paschen, Brackett, Pfund.",
+      "content_type": "classification",
+      "type_note": "The table organises series by fixed lower index, permitted upper indices and spectral region; it is a classification rather than merely a visual reference.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "The following row items carry all cells and teaching.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "table_row",
+      "parent_item_id": "i25",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0039.2",
+       "p0017-b0039.3"
+      ],
+      "where_on_page": "Table 2.3, first data row",
+      "content": "Series: Lyman | n₁: 1 | n₂: 2,3.... | Spectral Region: Ultraviolet",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which transitions belong to the Lyman series?",
+        "answer": "Those with lower index n₁ = 1 and upper indices n₂ = 2, 3 and higher; the table places this series in ultraviolet.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does Lyman differ from Balmer?",
+        "answer": "Lyman has n₁ = 1 and is ultraviolet; Balmer has n₁ = 2 and is labelled visible.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are Lyman photons relatively high in energy?",
+        "answer": "Transitions involving the ground level have large energy gaps. For corresponding members such as the first lines, this gives shorter wavelengths than the later series.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "General Rydberg formula",
+       "Ultraviolet versus visible"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Lyman → 1 → ultraviolet; first line is 2 → 1 in emission.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Ultraviolet",
+         "plain_meaning": "visible violet से छोटी wavelength वाला हिस्सा, जो आँख को नहीं दिखता",
+         "everyday_image": "इंद्रधनुष के violet सिरे से आगे का अदृश्य हिस्सा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To classify a line, identify its lower index.",
+         "basis": "standard"
+        },
+        {
+         "step": "n₁ = 1 selects Lyman, whose higher indices begin at 2.",
+         "basis": "book"
+        },
+        {
+         "step": "The table assigns this series to ultraviolet.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "2 → 1 is the first Lyman emission transition.",
+       "consequence": "A transition to level 1 is not Balmer.",
+       "visual_verb": "Collect arrows at level 1",
+       "level_extra": "Use the lower endpoint to name the series even when the upper level is 3 or 4.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "table_row",
+      "parent_item_id": "i25",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0040",
+       "p0017-b0039.3"
+      ],
+      "where_on_page": "Table 2.3, second data row",
+      "content": "Series: Balmer | n₁: 2 | n₂: 3,4.... | Spectral Region: Visible",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which index pair pattern selects Balmer?",
+        "answer": "n₁ is fixed at 2, while n₂ begins at 3 and continues through higher integers.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does this row differ from Paschen?",
+        "answer": "Balmer fixes n₁ = 2 and is labelled visible; Paschen fixes n₁ = 3 and is infrared.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the row connect to equation (2.8)?",
+        "answer": "Its fixed n₁ = 2 supplies the 1/2² term and its n₂ values supply n = 3, 4 and higher.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Balmer formula",
+       "Lower and upper indices"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Balmer → 2 → visible; first emission line is 3 → 2.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Visible",
+         "plain_meaning": "light का वह हिस्सा जिसे आँख देख सकती है",
+         "everyday_image": "इंद्रधनुष के दिखाई देने वाले रंग"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A line ending at 2 needs to be assigned to a family.",
+         "basis": "standard"
+        },
+        {
+         "step": "The row names that family Balmer and starts its upper indices at 3.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "3 → 2 is the first Balmer emission line.",
+       "consequence": "The table and the specific Balmer formula describe the same family.",
+       "visual_verb": "Match row 2 to denominator 2²",
+       "level_extra": "Use visible for the table match; the high-n near-ultraviolet limit is explained separately.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i28",
+      "kind": "table_row",
+      "parent_item_id": "i25",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0042",
+       "p0017-b0039.3"
+      ],
+      "where_on_page": "Table 2.3, third data row",
+      "content": "Series: Paschen | n₁: 3 | n₂: 4,5.... | Spectral Region: Infrared",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which transitions form Paschen?",
+        "answer": "The lower index is 3, and upper indices are 4, 5 and higher; the spectral region is infrared.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How is Paschen distinguished from Brackett despite their shared region?",
+        "answer": "Paschen has n₁ = 3 and begins with n₂ = 4; Brackett has n₁ = 4 and begins with n₂ = 5.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How would 5 → 3 be classified?",
+        "answer": "Its lower level is 3, so it is a Paschen emission line; the upper index 5 does not make it Pfund.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Rydberg indices",
+       "Spectral regions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Paschen → 3 → infrared; first line is 4 → 3.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Infrared",
+         "plain_meaning": "visible red से लंबी wavelength वाला अदृश्य हिस्सा",
+         "everyday_image": "गरम चीज़ से निकलने वाली ऐसी radiation जिसे आँख रंग की तरह नहीं देखती"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Several series share infrared, so region alone cannot name a line.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the fixed lower index 3 to identify Paschen.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "4 → 3 and 5 → 3 transitions.",
+       "consequence": "The lower index distinguishes infrared series from one another.",
+       "visual_verb": "Group at level 3",
+       "level_extra": "Do not use n₂ as the series identifier.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i29",
+      "kind": "table_row",
+      "parent_item_id": "i25",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0044.2",
+       "p0017-b0039.3"
+      ],
+      "where_on_page": "Table 2.3, fourth data row",
+      "content": "Series: Brackett | n₁: 4 | n₂: 5,6.... | Spectral Region: Infrared",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which indices define Brackett?",
+        "answer": "n₁ = 4 with n₂ = 5, 6 and higher, in the infrared region.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What distinguishes Brackett from Pfund?",
+        "answer": "Brackett fixes the lower index at 4; Pfund fixes it at 5. Both are infrared in the table.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its first line selected?",
+        "answer": "Take the smallest allowed upper index, one above 4, so the first emission line is 5 → 4.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Fixed lower index",
+       "First member of a series"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Brackett → 4 → infrared; preserve the correct double-t spelling.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "An infrared line still needs its specific family identified.",
+         "basis": "standard"
+        },
+        {
+         "step": "A lower index of 4 selects Brackett; the next allowed upper index is 5.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "5 → 4 is the first Brackett emission line.",
+       "consequence": "Different infrared series correspond to different lower levels.",
+       "visual_verb": "Collect arrows at level 4",
+       "level_extra": "The paragraph's 'Bracket' is a printed spelling error; the table gives Brackett.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i30",
+      "kind": "table_row",
+      "parent_item_id": "i25",
+      "source": "both",
+      "block_ids": [
+       "p0017-b0045.2",
+       "p0017-b0039.3"
+      ],
+      "where_on_page": "Table 2.3, fifth data row",
+      "content": "Series: Pfund | n₁: 5 | n₂: 6,7.... | Spectral Region: Infrared",
+      "content_type": "classification",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which indices define the Pfund series?",
+        "answer": "The lower index is 5 and the upper indices are 6, 7 and higher; its region is infrared.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does Pfund differ from the other infrared rows?",
+        "answer": "Paschen, Brackett and Pfund have lower indices 3, 4 and 5 respectively, although all three are listed as infrared.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the first Pfund line and its limit be distinguished?",
+        "answer": "The first line uses n₂ = 6 with n₁ = 5; the series limit keeps n₁ = 5 and lets n₂ tend to infinity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Lower and upper indices",
+       "First line and series limit"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Pfund → 5 → infrared; first emission line is 6 → 5.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Complete the five-family map without confusing upper and lower indices.",
+         "basis": "standard"
+        },
+        {
+         "step": "Fix n₁ = 5 and let n₂ begin at 6 to obtain Pfund.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "6 → 5 and 7 → 5 transitions.",
+       "consequence": "The five rows establish the common rule n₂ > n₁.",
+       "visual_verb": "Collect arrows at level 5",
+       "level_extra": "The table lists the first five series, not a restriction that n₁ can never exceed 5.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0017-b0001",
+     "p0017-b0047",
+     "p0017-b0048"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0017-b9001",
+       "p0017-b9002",
+       "p0017-b9005",
+       "p0017-b9006",
+       "p0017-b9007",
+       "p0017-b9012"
+      ],
+      "text_says": "Labels are interleaved as 'Excited Film', 'sample detector' and 'Absorbing sample Prism wavelength'; 'or' and some full labels are missing.",
+      "image_shows": "Separate labels read 'Excited sample', two instances of 'Film or detector', 'Absorbing sample', two 'Prism' labels and two 'Increasing wavelength' arrows."
+     },
+     {
+      "block_ids": [
+       "p0017-b0014",
+       "p0017-b0019"
+      ],
+      "text_says": "The wavenumber symbol is missing in the prose; equation (2.8) uses ν without its bar and has a spaced 'c m⁻¹'.",
+      "image_shows": "The symbol is barred ν̄, and the equation unit is cm⁻¹."
+     },
+     {
+      "block_ids": [
+       "p0017-b0041",
+       "p0017-b0043",
+       "p0017-b0044",
+       "p0017-b0045"
+      ],
+      "text_says": "Equation (2.9) itself is absent; the following line reads 'where n =1,2........' with an isolated '1' in another block.",
+      "image_shows": "ν̄ = 109,677 (1/n₁² − 1/n₂²) cm⁻¹, followed by n₁ = 1,2........ and n₂ = n₁ + 1, n₁ + 2...... . The isolated 1 is a subscript, not a page number."
+     },
+     {
+      "block_ids": [
+       "p0017-b0028",
+       "p0017-b0014.2",
+       "p0017-b0032",
+       "p0017-b0032.2",
+       "p0017-b0034"
+      ],
+      "text_says": "Native text lowercases 'balmer', 'rydberg' and the table title, and garbles 'first five' as 'fifirstfifive'.",
+      "image_shows": "Balmer, Rydberg, 'first five' and 'Table 2.3 The Spectral Lines for Atomic Hydrogen' are clearly printed."
+     },
+     {
+      "block_ids": [
+       "p0017-b0037.2",
+       "p0017-b0039.3"
+      ],
+      "text_says": "Column headings and the numerical/region cells are interleaved, with 'spectral region n₂' out of order.",
+      "image_shows": "Columns are Series, n₁, n₂, Spectral Region. The five rows align as 1 | 2,3.... | Ultraviolet; 2 | 3,4.... | Visible; 3 | 4,5.... | Infrared; 4 | 5,6.... | Infrared; 5 | 6,7.... | Infrared."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "definition",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "figure: pattern 'Fig. 2', 'Fig.'",
+       "definition: pattern 'is called', 'is called'",
+       "cause_effect: pattern 'Thus', 'then'"
+      ],
+      "status": "explained",
+      "type_note": "This caption portion defines an emission line spectrum rather than merely identifying the figure."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "cause_effect",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "figure: pattern 'Fig. 2', 'Fig.'",
+       "definition: pattern 'is called', 'is called'",
+       "cause_effect: pattern 'Thus', 'then'"
+      ],
+      "status": "explained",
+      "type_note": "Explains how an ensemble of excited atoms produces a multi-line spectrum."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "comparison",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "figure: pattern 'Fig. 2', 'Fig.'",
+       "definition: pattern 'is called', 'is called'",
+       "cause_effect: pattern 'Thus', 'then'"
+      ],
+      "status": "explained",
+      "type_note": "The core teaching is the wavelength correspondence and reversed contrast of emission and absorption."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "explained",
+      "type_note": "Introduces an empirical numerical relation in wavenumber; 'if' and 'then' do not make it a causal mechanism or a temporal process."
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'n = 3'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'are called'"
+      ],
+      "status": "agree",
+      "type_note": "Names the family generated by equation (2.8) and states its spectral region."
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'n =1'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "classification",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to figure, definition"
+      ],
+      "status": "explained",
+      "type_note": "The passage maps lower-level indices to named series; references to a table and a figure support that classification."
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "classification",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'table 2'",
+       "'Table'"
+      ],
+      "status": "explained",
+      "type_note": "The table organises series by fixed lower index, permitted upper indices and spectral region; it is a classification rather than merely a visual reference."
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i29",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i30",
+      "ai_type": "classification",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 4,
+     "code_silent": 4,
+     "explained": 6,
+     "follows_parent": 16
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "2803fae721a4451ec1e7fb135e741e14bb206f5bcb19f19f630ce15de70e3282",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 28134,
+    "output_tokens": 1345,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page links emission and absorption line spectra to hydrogen's Balmer and Rydberg formulas and the first five spectral series. The submitted understanding captures the apparatus, mechanisms, equations and all table rows.",
+      "key_questions": [
+       "How do emission and absorption produce complementary line patterns?",
+       "How are the hydrogen formulas used with correct indices and units?",
+       "How does the lower energy-level index determine the spectral series?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the coverage and teaching depth.",
+        "reason": "The items explain the physical mechanisms, provide numerical applications and address standard exam traps."
+       },
+       {
+        "decision": "Accept the image-based corrections and qualified textbook statements.",
+        "reason": "OCR disagreements are reported, the printed Bracket spelling is preserved with its correction, and population and Balmer-limit qualifications are separated as outside knowledge."
+       }
+      ],
+      "uncertain": [
+       "Cross-page sentence continuations cannot be assessed from this page alone."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Questions establish the need; concrete prerequisites accompany the explanations."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Experimental observations lead to mechanisms, formulas and classification."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "The limited historical attribution places Rydberg's generalisation after the Balmer limitation; no unsupported chronology is added."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Experimental, physical and numerical layers are distinguished and connected through hydrogen."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The Balmer rule's limited scope motivates the general expression; no further model sequence is taught."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Mechanisms, worked calculations, limits and misconceptions provide appropriate depth."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, decisions, reasons and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive page teaching is cut short; unfinished source fragments are identified."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Meaning, reasons, applications and consequences extend beyond paraphrase."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam guidance suit Class 11 NEET/JEE learners."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Both diagrams, captions, equations, labels, arrows and table contents are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running material is excluded; the isolated mathematical subscript is correctly retained."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Each table row has a separate item with all four headed cells."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Optical paths, component locations and both wavelength-arrow directions are explained."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, barred wavenumber, units, indices and allowed values are correctly read and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why and how, including energy gaps and numerical use."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside calculations and qualifications are correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types reflect the teaching, with justified departures from weak proposals."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify concrete optical, atomic and mathematical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and traps are sensible; no unsupported question links are supplied."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "OCR/image disagreements are explicitly recorded."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed Bracket is retained and corrected to Brackett explicitly."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book statements and outside explanations use separate answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms, analogies, need-led explanations and consequences meaningfully open the teaching."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items contain explanatory reasoning; no topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797321768.2393305
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 440.8,
+ "navin_verdict": null
+}

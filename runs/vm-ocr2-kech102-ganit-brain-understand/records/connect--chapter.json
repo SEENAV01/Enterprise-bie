@@ -1,0 +1,817 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "connect",
+ "unit": "chapter",
+ "status": "failed",
+ "instructions_version": "understand-connect/3",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-07",
+  "S1-09",
+  "S1-10",
+  "S1-12"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "a109377719dcf2d1c95382f0957d00d339432cb87d0ad9b7ed96250da012823b",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "connect.build_chapter_map@2-structure-of-atom/chapter",
+  "section": "connect",
+  "task": "build_chapter_map",
+  "prefix": {
+   "prefix_id": "connect.build_chapter_map/2",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.chapter-connect/3",
+   "sha256": "4d27418602f5cf8c13c0fc299939d57d0df8aeff79cf4db20d6c6ac8f8edaae8"
+  },
+  "unit": {
+   "unit_id": "chapter",
+   "title": "2. Structure of Atom",
+   "pages": [
+    14,
+    17
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "t1",
+    "item_ids": [
+     "p014-i4",
+     "p014-i9",
+     "p014-i12",
+     "p017-i15"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "the cause_effect items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t2",
+    "item_ids": [
+     "p017-i23",
+     "p017-i26",
+     "p017-i27",
+     "p017-i28",
+     "p017-i29",
+     "p017-i30"
+    ],
+    "type": "classification",
+    "questions": [
+     "which",
+     "difference"
+    ],
+    "focus": "the classification items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t3",
+    "item_ids": [
+     "p014-i14",
+     "p014-i15",
+     "p017-i16"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "the comparison items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t4",
+    "item_ids": [
+     "p014-i10",
+     "p017-i14",
+     "p017-i19",
+     "p017-i22"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "the definition items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t5",
+    "item_ids": [
+     "p014-i11",
+     "p014-i16",
+     "p017-i17",
+     "p017-i18",
+     "p017-i20",
+     "p017-i21",
+     "p017-i24"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "the facts_numbers items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t6",
+    "item_ids": [
+     "p014-i2",
+     "p014-i3",
+     "p014-i7",
+     "p017-i1",
+     "p017-i2",
+     "p017-i3",
+     "p017-i4",
+     "p017-i5",
+     "p017-i6",
+     "p017-i7",
+     "p017-i8",
+     "p017-i9",
+     "p017-i10",
+     "p017-i11",
+     "p017-i12",
+     "p017-i13"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "the figure items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t7",
+    "item_ids": [
+     "p014-i5",
+     "p014-i6",
+     "p014-i8"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "the timeline items: group them into concepts and link them"
+   }
+  ],
+  "rules": [
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-07",
+   "S1-09",
+   "S1-10",
+   "S1-12"
+  ],
+  "output": {
+   "schema_id": "bie.brain.chapter-connect/3",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p014-i2",
+    "p014-i3",
+    "p014-i4",
+    "p014-i5",
+    "p014-i6",
+    "p014-i7",
+    "p014-i8",
+    "p014-i9",
+    "p014-i10",
+    "p014-i11",
+    "p014-i12",
+    "p014-i14",
+    "p014-i15",
+    "p014-i16",
+    "p017-i1",
+    "p017-i2",
+    "p017-i3",
+    "p017-i4",
+    "p017-i5",
+    "p017-i6",
+    "p017-i7",
+    "p017-i8",
+    "p017-i9",
+    "p017-i10",
+    "p017-i11",
+    "p017-i12",
+    "p017-i13",
+    "p017-i14",
+    "p017-i15",
+    "p017-i16",
+    "p017-i17",
+    "p017-i18",
+    "p017-i19",
+    "p017-i20",
+    "p017-i21",
+    "p017-i22",
+    "p017-i23",
+    "p017-i24",
+    "p017-i26",
+    "p017-i27",
+    "p017-i28",
+    "p017-i29",
+    "p017-i30"
+   ],
+   "claim_field": "concepts[].item_ids",
+   "may_skip": [
+    {
+     "item_id": "p014-i1",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p014-i13",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p017-i25",
+     "reason": "not teachable (heading or container)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "",
+   "after": ""
+  },
+  "source": {
+   "block_ids": [],
+   "page_images": []
+  }
+ },
+ "prefix_sha256": "4d27418602f5cf8c13c0fc299939d57d0df8aeff79cf4db20d6c6ac8f8edaae8",
+ "review_prefix_sha256": "16742d21eb85c01422859e3cb6b4a3ac4fce395ef9e2d76c28f832f5ad67032b",
+ "inputs": {
+  "system": "BIE task prefix connect.build_chapter_map/2 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.chapter-connect/3\n\nYou are BIE's book-understanding section, connecting a whole chapter. You are an expert teacher of Chemistry for Class 11 students (NEET / JEE)\npreparing for NEET / JEE. The pages have already been read into items (given after the card, one line per item with its id); now build the\nchapter map that the lesson, director, game and notes sections will use. Write the map in clear English with the book's terms.\nCourse: \"2. Structure of Atom\" · subject: Chemistry · learners: Class 11 students (NEET / JEE) · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-12] Connect the whole chapter: group items into concepts; record how concepts relate (part of, type of, depends on, causes, contrasts with, example of, sequence); resolve every cross-reference such as 'Fig. 6.10' to its item; list only the prerequisites this chapter directly needs, never a prerequisite of a prerequisite (no chains), each with why it is needed and the chapter concepts that need it; the rule is not a number: usually that is 8 or fewer, more than 8 needs a stated reason why every one is directly needed, and a directly needed prerequisite is never dropped to reach a number; propose a teaching order that starts from what the student already knows.\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"chapter_summary\":{\"type\":\"string\"},\"chapter_title\":{\"type\":\"string\"},\"concepts\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"concept_id\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"core_explanation\":{\"type\":\"string\"},\"item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"name\":{\"type\":\"string\"}},\"required\":[\"concept_id\",\"name\",\"item_ids\",\"content_type\",\"core_explanation\"],\"type\":\"object\"},\"type\":\"array\"},\"cross_references\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"from_item_id\":{\"type\":\"string\"},\"reference_text\":{\"type\":\"string\"},\"resolved_item_id\":{\"type\":\"string\"}},\"required\":[\"from_item_id\",\"reference_text\",\"resolved_item_id\"],\"type\":\"object\"},\"type\":\"array\"},\"exam_focus\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"concept_id\":{\"type\":\"string\"},\"why\":{\"type\":\"string\"}},\"required\":[\"concept_id\",\"why\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"prerequisite_note\":{\"type\":\"string\"},\"prerequisites_to_teach\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"needed_for\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"why_needed\":{\"type\":\"string\"}},\"required\":[\"name\",\"why_needed\",\"needed_for\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"question_links\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"question_item_id\":{\"type\":\"string\"},\"tests_concepts\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"question_item_id\",\"tests_concepts\"],\"type\":\"object\"},\"type\":\"array\"},\"relations\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"from_concept\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"},\"relation\":{\"enum\":[\"part_of\",\"type_of\",\"depends_on\",\"causes\",\"contrasts_with\",\"compares_with\",\"example_of\",\"sequence_next\",\"located_in\",\"function_of\",\"tested_by\"],\"type\":\"string\"},\"to_concept\":{\"type\":\"string\"}},\"required\":[\"from_concept\",\"relation\",\"to_concept\",\"note\"],\"type\":\"object\"},\"type\":\"array\"},\"teaching_order\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"notes\",\"chapter_title\",\"chapter_summary\",\"concepts\",\"relations\",\"prerequisites_to_teach\",\"prerequisite_note\",\"cross_references\",\"question_links\",\"teaching_order\",\"exam_focus\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a build_chapter_map card:\n- card.parts group the chapter's items by content type; card.coverage.must_cover lists every teachable item: each must be in the item_ids\n  of at least one concept.\n- The source lines are \"item id | page | kind | type | teachable | exam | content | prerequisites\".\nHow to fill the JSON:\n- concepts: group the items into the chapter's concepts; every teachable item belongs to at least one concept (use the item ids exactly\n  as given); content_type is the concept's main type (one of BIE's nine ids, never \"none\": a concept of practice or PYQ questions takes\n  the type of what its questions test); core_explanation says the concept's heart in two or three sentences a teacher would say.\n- relations: how concepts relate, using concept ids. \"A depends_on B\" means B must be understood first; \"A causes B\"; \"A sequence_next B\"\n  means A comes before B in time or in a process. BIE's code checks with its prerequisite and reasoning engines: prerequisites never go\n  in a circle, the teaching order teaches a prerequisite before what needs it, cause and effect never go in a circle, and dated concepts\n  never go back in time.\n- prerequisites_to_teach: only what this chapter directly needs, never a prerequisite of a prerequisite (no chains), each with why it\n  is needed and needed_for = the chapter concept ids that need it. BIE teaches them in one short video before the chapter (S1-12, S2-03).\n  Usually that is 8 or fewer; never drop a prerequisite the chapter directly needs to stay under 8.\n- prerequisite_note: \"\" when there are 8 or fewer prerequisites; with more than 8, why every one of them is directly needed (BIE's code\n  asks for this note; it is a warning, not a limit).\n- cross_references: every reference such as \"Fig. 6.10\" or \"see table\" resolved to the item it means.\n- question_links: every question item (a question \"continued from the previous page\" too) linked to the concepts it tests; link the\n  question item, never its answer options.\n- teaching_order: every concept id exactly once, in the order a teacher should teach them, starting from what the student knows.\n- exam_focus: the concepts most important for this exam and why.\nReply with the JSON object only.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"connect.build_chapter_map@2-structure-of-atom/chapter\",\"section\":\"connect\",\"task\":\"build_chapter_map\",\"prefix\":{\"prefix_id\":\"connect.build_chapter_map/2\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.chapter-connect/3\",\"sha256\":\"4d27418602f5cf8c13c0fc299939d57d0df8aeff79cf4db20d6c6ac8f8edaae8\"},\"unit\":{\"unit_id\":\"chapter\",\"title\":\"2. Structure of Atom\",\"pages\":[14,17]},\"parts\":[{\"part_id\":\"t1\",\"item_ids\":[\"p014-i4\",\"p014-i9\",\"p014-i12\",\"p017-i15\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"the cause_effect items: group them into concepts and link them\"},{\"part_id\":\"t2\",\"item_ids\":[\"p017-i23\",\"p017-i26\",\"p017-i27\",\"p017-i28\",\"p017-i29\",\"p017-i30\"],\"type\":\"classification\",\"questions\":[\"which\",\"difference\"],\"focus\":\"the classification items: group them into concepts and link them\"},{\"part_id\":\"t3\",\"item_ids\":[\"p014-i14\",\"p014-i15\",\"p017-i16\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"the comparison items: group them into concepts and link them\"},{\"part_id\":\"t4\",\"item_ids\":[\"p014-i10\",\"p017-i14\",\"p017-i19\",\"p017-i22\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"the definition items: group them into concepts and link them\"},{\"part_id\":\"t5\",\"item_ids\":[\"p014-i11\",\"p014-i16\",\"p017-i17\",\"p017-i18\",\"p017-i20\",\"p017-i21\",\"p017-i24\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"the facts_numbers items: group them into concepts and link them\"},{\"part_id\":\"t6\",\"item_ids\":[\"p014-i2\",\"p014-i3\",\"p014-i7\",\"p017-i1\",\"p017-i2\",\"p017-i3\",\"p017-i4\",\"p017-i5\",\"p017-i6\",\"p017-i7\",\"p017-i8\",\"p017-i9\",\"p017-i10\",\"p017-i11\",\"p017-i12\",\"p017-i13\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"the figure items: group them into concepts and link them\"},{\"part_id\":\"t7\",\"item_ids\":[\"p014-i5\",\"p014-i6\",\"p014-i8\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"the timeline items: group them into concepts and link them\"}],\"rules\":[\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-07\",\"S1-09\",\"S1-10\",\"S1-12\"],\"output\":{\"schema_id\":\"bie.brain.chapter-connect/3\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p014-i2\",\"p014-i3\",\"p014-i4\",\"p014-i5\",\"p014-i6\",\"p014-i7\",\"p014-i8\",\"p014-i9\",\"p014-i10\",\"p014-i11\",\"p014-i12\",\"p014-i14\",\"p014-i15\",\"p014-i16\",\"p017-i1\",\"p017-i2\",\"p017-i3\",\"p017-i4\",\"p017-i5\",\"p017-i6\",\"p017-i7\",\"p017-i8\",\"p017-i9\",\"p017-i10\",\"p017-i11\",\"p017-i12\",\"p017-i13\",\"p017-i14\",\"p017-i15\",\"p017-i16\",\"p017-i17\",\"p017-i18\",\"p017-i19\",\"p017-i20\",\"p017-i21\",\"p017-i22\",\"p017-i23\",\"p017-i24\",\"p017-i26\",\"p017-i27\",\"p017-i28\",\"p017-i29\",\"p017-i30\"],\"claim_field\":\"concepts[].item_ids\",\"may_skip\":[{\"item_id\":\"p014-i1\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p014-i13\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p017-i25\",\"reason\":\"not teachable (heading or container)\"}]},\"context\":{\"map_slice\":[],\"before\":\"\",\"after\":\"\"},\"source\":{\"block_ids\":[],\"page_images\":[]}}\n\nItems of the chapter (item id | page | kind | type | teachable | exam | content | prerequisites):\np014-i1 | 14 | table | figure | no | high | Table 2.2 Values of Work Function (W₀) for a Few Metals\np014-i2 | 14 | table_row | figure | teach | medium | Metal | Li | Na | K | Mg | Cu | Ag | prerequisites: chemical symbols of metals\np014-i3 | 14 | table_row | figure | teach | high | W₀ / eV | Li: 2.42 | Na: 2.3 | K: 2.25 | Mg: 3.7 | Cu: 4.8 | Ag: 4.3 | prerequisites: energy of one photon; energy units; chemical symbols of metals\np014-i4 | 14 | example | cause_effect | teach | high | of electrons ejected does depend upon the brightness of light, the kinetic energy of the ejected electrons does not. For example, red light [ν = (4.3 to 4.6) × 10¹⁴ Hz] of any brightness (intensity) may shine on a piece of potassium metal for hours but no photoelectrons are ejected. But, as soon as even a very weak yellow light (ν = 5.1–5.2 × 10¹⁴ Hz) shines on the potassium metal, the photoelectric effect is observed. The threshold frequency (ν₀) for potassium metal is 5.0×10¹⁴ Hz. | prerequisites: frequency of light; photon energy E = hν; photoelectric emission\np014-i5 | 14 | paragraph | timeline | teach | medium | Einstein (1905) was able to explain the photoelectric effect using Planck’s quantum theory of electromagnetic radiation as a starting point. | prerequisites: Planck's energy quantum; threshold frequency\np014-i6 | 14 | box_note | timeline | teach | low | Albert Einstein, a German born American physicist, is regarded by many as one of the two great physicists the world has known (the other is Isaac Newton). His three research papers (on special relativity, Brownian motion and the photoelectric effect) which he published in 1905, while he was employed as a technical assistant in a Swiss patent office in Berne have profoundly influenced the development of physics. He received the Nobel Prize in Physics in 1921 for his explanation of the photoelectric effect. | prerequisites: photoelectric effect\np014-i7 | 14 | diagram | figure | teach | low | Photographic portrait of Albert Einstein within the biography box; there are no arrows or mechanism labels. | prerequisites: Einstein's photoelectric explanation\np014-i8 | 14 | caption | timeline | teach | low | Albert Einstein (1879–1955) | prerequisites: reading a lifespan date range\np014-i9 | 14 | paragraph | cause_effect | teach | high | Shining a beam of light on to a metal surface can, therefore, be viewed as shooting a beam of particles, the photons. When a photon of sufficient energy strikes an electron in the atom of the metal, it transfers its energy instantaneously to the electron during the collision and the electron is ejected without any time lag or delay. Greater the energy possessed by the photon, greater will be transfer of energy to the electron and greater the kinetic energy of the ejected electron. In other words, kinetic energy of the ejected electron is proportional to the frequency of the electromagnetic radiation. | prerequisites: photon energy E = hν; work function; kinetic energy\np014-i10 | 14 | definition | definition | teach | high | Since the striking photon has energy equal to hν and the minimum energy required to eject the electron is hν₀ (also called work function, W₀; Table 2.2), then the difference in energy (hν – hν₀) is transferred as the kinetic energy of the photoelectron. Following the conservation of energy principle, the kinetic energy of the ejected electron is given by the equation 2.7. | prerequisites: conservation of energy; photon energy E = hν; threshold frequency\np014-i11 | 14 | equation | facts_numbers | teach | high | hν = hν₀ + ½ m_e v² (2.7) where m_e is the mass of the electron and v is the velocity associated with the ejected electron. | prerequisites: kinetic energy ½mv²; energy conservation; W₀ = hν₀; ν = c/λ; SI unit conversion\np014-i12 | 14 | paragraph | cause_effect | teach | high | Lastly, a more intense beam of light consists of larger number of photons, consequently the number of electrons ejected is also larger as compared to that in an experiment in which a beam of weaker intensity of light is employed. | prerequisites: photon energy; threshold frequency; intensity versus frequency\np014-i13 | 14 | heading | none | no | high | Dual Behaviour of Electromagnetic Radiation\np014-i14 | 14 | paragraph | comparison | teach | high | The particle nature of light posed a dilemma for scientists. On the one hand, it could explain the black body radiation and photoelectric effect satisfactorily but on the other hand, it was not consistent with the known wave behaviour of light which could account for the phenomena of interference and diffraction. | prerequisites: photoelectric effect; black body radiation; wave superposition; interference and diffraction\np014-i15 | 14 | paragraph | comparison | teach | high | The only way to resolve the dilemma was to accept the idea that light possesses both particle and wave-like properties, i.e., light has dual behaviour. Depending on the experiment, we find that light behaves either as a wave or as a stream of particles. Whenever radiation interacts with matter, it displays particle like properties in contrast to the wavelike properties (interference and diffraction), which it exhibits when it propagates. | prerequisites: particle evidence for light; wave evidence for light; interaction of radiation with matter\np014-i16 | 14 | paragraph | facts_numbers | teach | high | This concept was totally alien to the way the scientists thought about matter and radiation and it took them a long time to become convinced of its validity. It turns out, as you shall see later, that some microscopic particles like electrons also exhibit this wave-particle duality. | prerequisites: wave-particle duality of light; electron as a microscopic particle\np017-i1 | 17 | diagram | figure | teach | high | Fig. 2.10(a): Atomic emission. Light travels from an excited sample through a slit to a prism, which separates it into coloured rays recorded on a film or detector. The displayed emission spectrum has bright lines against a dark background. An arrow above it points right towards increasing wavelength. | prerequisites: Light has different wavelengths; Refraction through a prism\np017-i2 | 17 | diagram_label | figure | teach | medium | Excited sample — labels the emitting atomic sample at the start of path (a). | prerequisites: Atomic energy states\np017-i3 | 17 | diagram_label | figure | teach | low | Film or detector — labels the surface receiving the separated emitted light. | prerequisites: Dispersion of light\np017-i4 | 17 | diagram_label | figure | teach | medium | Prism — labels the triangular element that spreads the emitted light into its component wavelengths. | prerequisites: Refraction; Wavelength\np017-i5 | 17 | diagram_label | figure | teach | high | Increasing wavelength — right-pointing arrow above the emission spectrum. | prerequisites: Wavelength; Inverse relation between wavelength and frequency\np017-i6 | 17 | diagram_label | figure | teach | high | Emission spectrum — labels the strip showing coloured bright lines against a dark background. | prerequisites: Discrete atomic energy states\np017-i7 | 17 | diagram | figure | teach | high | Fig. 2.10(b): Atomic absorption. White light passes through an absorbing sample, then a slit and prism, and reaches a film or detector. The lower strip shows an otherwise coloured spectrum crossed by dark lines at positions corresponding to the upper emission lines. Wavelength increases towards the right. | prerequisites: White light contains a range of wavelengths; Dispersion; Emission experiment\np017-i8 | 17 | diagram_label | figure | teach | medium | White light source — labels the lamp supplying light to the absorbing sample. | prerequisites: Composition of white light\np017-i9 | 17 | diagram_label | figure | teach | high | Absorbing sample — labels the sample through which the white light passes. | prerequisites: Atomic energy differences; Photon energy\np017-i10 | 17 | diagram_label | figure | teach | medium | Prism — labels the triangular element separating the light transmitted through the absorbing sample. | prerequisites: Dispersion; Transmitted light\np017-i11 | 17 | diagram_label | figure | teach | low | Film or detector — labels the recording surface for the separated transmitted light. | prerequisites: Dispersion; Light intensity\np017-i12 | 17 | diagram_label | figure | teach | medium | Increasing wavelength — right-pointing arrow above the absorption spectrum. | prerequisites: Wavelength; Reading the upper spectral arrow\np017-i13 | 17 | diagram_label | figure | teach | high | Absorption spectrum — labels the coloured strip crossed by dark lines at selected wavelengths. | prerequisites: Transmitted intensity; Line emission spectrum\np017-i14 | 17 | caption | definition | teach | high | Fig. 2.10 (a) Atomic emission. The light emitted by a sample of excited hydrogen atoms (or any other element) can be passed through a prism and separated into certain discrete wavelengths. Thus an emission spectrum, which is a photographic recording of the separated wavelengths is called as line spectrum. | prerequisites: Photon energy; Atomic excitation; Dispersion\np017-i15 | 17 | caption | cause_effect | teach | high | Any sample of reasonable size contains an enormous number of atoms. Although a single atom can be in only one excited state at a time, the collection of atoms contains all possible excited states. The light emitted as these atoms fall to lower energy states is responsible for the spectrum. | prerequisites: A sample contains many atoms; Energy levels; Photon emission\np017-i16 | 17 | caption | comparison | teach | high | (b) Atomic absorption. When white light is passed through unexcited atomic hydrogen and then through a slit and prism, the transmitted light is lacking in intensity at the same wavelengths as are emitted in (a) The recorded absorption spectrum is also a line spectrum and the photographic negative of the emission spectrum. | prerequisites: Emission lines; White light; Upward and downward transitions\np017-i17 | 17 | paragraph | facts_numbers | teach | high | that if spectral lines are expressed in terms of wavenumber (ν̄), then the visible lines of the hydrogen spectrum obey the following formula: | prerequisites: Wavelength; Reciprocal of a number\np017-i18 | 17 | equation | facts_numbers | teach | high | ν̄ = 109,677 (1/2² − 1/n²) cm⁻¹ (2.8) where n is an integer equal to or greater than 3 (i.e., n = 3,4,5,....) | prerequisites: Wavenumber is reciprocal wavelength; Squares and fractions; Energy-level indices; Centimetre-to-nanometre conversion\np017-i19 | 17 | definition | definition | teach | high | The series of lines described by this formula are called the Balmer series. The Balmer series of lines are the only lines in the hydrogen spectrum which appear in the visible region of the electromagnetic spectrum. | prerequisites: Equation (2.8); Visible and ultraviolet regions\np017-i20 | 17 | paragraph | facts_numbers | teach | medium | The Swedish spectroscopist, Johannes Rydberg, noted that all series of lines in the hydrogen spectrum could be described by the following expression: | prerequisites: Balmer formula; Meaning of a spectral series\np017-i21 | 17 | equation | facts_numbers | teach | high | ν̄ = 109,677 (1/n₁² − 1/n₂²) cm⁻¹ (2.9) where n₁ = 1,2........ n₂ = n₁ + 1, n₁ + 2...... | prerequisites: Reciprocal wavelength; Fraction arithmetic; Energy-level indices; Emission and absorption\np017-i22 | 17 | definition | definition | teach | high | The value 109,677 cm⁻¹ is called the Rydberg constant for hydrogen. | prerequisites: Wavenumber; Dimensions; Centimetres and metres\np017-i23 | 17 | paragraph | classification | teach | high | The first five series of lines that correspond to n₁ = 1, 2, 3, 4, 5 are known as Lyman, Balmer, Paschen, Bracket [Brackett] and Pfund series, respectively, Table 2.3 shows these series of transitions in the hydrogen spectrum. Fig. 2.11 (page, 46) shows the Lyman, Balmer and Paschen series of transitions for hydrogen atom. | prerequisites: General Rydberg expression; Lower and upper energy levels\np017-i24 | 17 | paragraph | facts_numbers | teach | medium | Of all the elements, hydrogen atom has the simplest line spectrum. Line spectrum | prerequisites: Hydrogen has one electron; Spectral series\np017-i25 | 17 | table | classification | no | high | Table 2.3 The Spectral Lines for Atomic Hydrogen. Columns: Series | n₁ | n₂ | Spectral Region. Rows in order: Lyman, Balmer, Paschen, Brackett, Pfund.\np017-i26 | 17 | table_row | classification | teach | high | Series: Lyman | n₁: 1 | n₂: 2,3.... | Spectral Region: Ultraviolet | prerequisites: General Rydberg formula; Ultraviolet versus visible\np017-i27 | 17 | table_row | classification | teach | high | Series: Balmer | n₁: 2 | n₂: 3,4.... | Spectral Region: Visible | prerequisites: Balmer formula; Lower and upper indices\np017-i28 | 17 | table_row | classification | teach | high | Series: Paschen | n₁: 3 | n₂: 4,5.... | Spectral Region: Infrared | prerequisites: Rydberg indices; Spectral regions\np017-i29 | 17 | table_row | classification | teach | high | Series: Brackett | n₁: 4 | n₂: 5,6.... | Spectral Region: Infrared | prerequisites: Fixed lower index; First member of a series\np017-i30 | 17 | table_row | classification | teach | high | Series: Pfund | n₁: 5 | n₂: 6,7.... | Spectral Region: Infrared | prerequisites: Lower and upper indices; First line and series limit"
+   },
+   {
+    "type": "text",
+    "text": "Answer the card with the chapter map JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797321768.2473006,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "42b7573297f15c280a2cf2243c02e28652d64c48da1ce9d2b5783aba6ee3e453",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 11325,
+    "output_tokens": 4876,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This supplied chapter slice connects Einstein's explanation of photoelectric emission and light's dual behaviour with atomic line spectra and hydrogen spectral series. The map covers the supplied pages 14 and 17, not the unsupplied remainder of Structure of Atom.",
+    "key_questions": [
+     "Why can increasing intensity not compensate for frequency below the photoelectric threshold?",
+     "How is photon energy divided between work function and photoelectron kinetic energy?",
+     "Which observations require wave behaviour and which require particle behaviour?",
+     "How do emission and absorption apparatus produce complementary line spectra?",
+     "How do the Balmer and general Rydberg formulas identify hydrogen series and wavelengths?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate the energy balance, intensity effect and threshold observations, then connect them explicitly.",
+      "reason": "Students must distinguish photon energy from photon number."
+     },
+     {
+      "decision": "Keep apparatus labels with their respective emission or absorption diagrams.",
+      "reason": "Each label acquires meaning from its position and function in the optical path."
+     },
+     {
+      "decision": "Use explicit book-basis labels in explanations and distinguish supplementary prerequisites.",
+      "reason": "The schema has no separate basis field for concept explanations."
+     },
+     {
+      "decision": "Retain the supplied numerical values and spectral-region classifications without substituting external values.",
+      "reason": "The map must represent the supplied book material faithfully."
+     }
+    ],
+    "uncertain": [
+     "Fig. 2.11 is referenced but absent from the supplied items; its cross-reference has an empty resolved_item_id.",
+     "The potassium threshold quoted as 5.0 × 10¹⁴ Hz and its tabulated work function of 2.25 eV are not numerically consistent under W₀ = hν₀. Teach each supplied context without silently reconciling them.",
+     "The supplied p017-i24 ends with the incomplete words 'Line spectrum'; no missing continuation is inferred.",
+     "The book labels the Balmer series as visible; the map preserves that supplied classification rather than adding qualifications absent from these pages."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This supplied chapter slice connects Einstein's explanation of photoelectric emission and light's dual behaviour with atomic line spectra and hydrogen spectral series. The map covers the supplied pages 14 and 17, not the unsupplied remainder of Structure of Atom.",
+     "key_questions": [
+      "Why can increasing intensity not compensate for frequency below the photoelectric threshold?",
+      "How is photon energy divided between work function and photoelectron kinetic energy?",
+      "Which observations require wave behaviour and which require particle behaviour?",
+      "How do emission and absorption apparatus produce complementary line spectra?",
+      "How do the Balmer and general Rydberg formulas identify hydrogen series and wavelengths?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate the energy balance, intensity effect and threshold observations, then connect them explicitly.",
+       "reason": "Students must distinguish photon energy from photon number."
+      },
+      {
+       "decision": "Keep apparatus labels with their respective emission or absorption diagrams.",
+       "reason": "Each label acquires meaning from its position and function in the optical path."
+      },
+      {
+       "decision": "Use explicit book-basis labels in explanations and distinguish supplementary prerequisites.",
+       "reason": "The schema has no separate basis field for concept explanations."
+      },
+      {
+       "decision": "Retain the supplied numerical values and spectral-region classifications without substituting external values.",
+       "reason": "The map must represent the supplied book material faithfully."
+      }
+     ],
+     "uncertain": [
+      "Fig. 2.11 is referenced but absent from the supplied items; its cross-reference has an empty resolved_item_id.",
+      "The potassium threshold quoted as 5.0 × 10¹⁴ Hz and its tabulated work function of 2.25 eV are not numerically consistent under W₀ = hν₀. Teach each supplied context without silently reconciling them.",
+      "The supplied p017-i24 ends with the incomplete words 'Line spectrum'; no missing continuation is inferred.",
+      "The book labels the Balmer series as visible; the map preserves that supplied classification rather than adding qualifications absent from these pages."
+     ]
+    },
+    "chapter_title": "2. Structure of Atom",
+    "chapter_summary": "Einstein's photon model explains the threshold, immediate emission, kinetic energy and intensity dependence of the photoelectric effect through energy conservation. Light's wave and particle evidence leads into emission and absorption line spectra, followed by the Balmer formula, general Rydberg formula and classification of the first five hydrogen spectral series.",
+    "concepts": [
+     {
+      "concept_id": "c1",
+      "name": "Work function and Einstein's photoelectric energy balance",
+      "item_ids": [
+       "p014-i10",
+       "p014-i11"
+      ],
+      "content_type": "facts_numbers",
+      "core_explanation": "Book basis: The minimum energy needed to eject an electron is the work function W₀ = hν₀; a photon supplies hν, leaving hν − hν₀ as photoelectron kinetic energy. Conservation of energy gives hν = hν₀ + ½m_e v², where m_e is electron mass and v is the ejected electron's velocity; emission requires enough energy to meet the work function before kinetic energy is available."
+     },
+     {
+      "concept_id": "c2",
+      "name": "Metal-dependent work functions",
+      "item_ids": [
+       "p014-i2",
+       "p014-i3"
+      ],
+      "content_type": "figure",
+      "core_explanation": "Book basis: Table 2.2 gives work functions in eV: Li 2.42, Na 2.3, K 2.25, Mg 3.7, Cu 4.8 and Ag 4.3. Each value is the minimum ejection energy for that metal; reading the table shows that potassium has the smallest and copper the largest work function among these entries."
+     },
+     {
+      "concept_id": "c3",
+      "name": "Threshold frequency and instantaneous photon–electron energy transfer",
+      "item_ids": [
+       "p014-i4",
+       "p014-i9"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: A sufficiently energetic photon transfers energy instantaneously to an electron, explaining emission without a time lag; increasing frequency increases the kinetic energy left after paying the work function. For potassium, the text gives ν₀ = 5.0 × 10¹⁴ Hz: red light at (4.3–4.6) × 10¹⁴ Hz fails even after hours at high intensity, whereas weak yellow light at (5.1–5.2) × 10¹⁴ Hz produces emission. Read the stated frequency dependence through K = hν − hν₀, which includes the threshold subtraction."
+     },
+     {
+      "concept_id": "c4",
+      "name": "Intensity controls photoelectron number, not kinetic energy",
+      "item_ids": [
+       "p014-i12"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: A more intense beam contains more photons and therefore ejects more electrons when its photons have sufficient energy for emission. Increasing intensity at a given frequency changes photon number rather than the energy of each photon, so it does not increase the kinetic energy of the emitted electrons or remove the threshold requirement."
+     },
+     {
+      "concept_id": "c5",
+      "name": "Einstein's explanation and historical context",
+      "item_ids": [
+       "p014-i5",
+       "p014-i6",
+       "p014-i7",
+       "p014-i8"
+      ],
+      "content_type": "timeline",
+      "core_explanation": "Book basis: Albert Einstein (1879–1955), a German-born American physicist, explained the photoelectric effect in 1905 using Planck's quantum theory and received the 1921 Nobel Prize in Physics for this explanation. While working as a technical assistant in a Swiss patent office in Berne, he published his 1905 papers on special relativity, Brownian motion and the photoelectric effect; the biography places him alongside Isaac Newton in scientific stature. The accompanying image is his portrait, not an experimental diagram."
+     },
+     {
+      "concept_id": "c6",
+      "name": "Wave–particle duality of electromagnetic radiation",
+      "item_ids": [
+       "p014-i14",
+       "p014-i15",
+       "p014-i16"
+      ],
+      "content_type": "comparison",
+      "core_explanation": "Book basis: Particle behaviour explains black-body radiation and the photoelectric effect, whereas wave behaviour explains interference and diffraction; neither set of observations can simply be discarded. Light therefore has dual behaviour, revealing wave-like or particle-like properties according to the experiment: the text contrasts particle-like interaction with matter with wave-like propagation phenomena. This unfamiliar idea took time to gain acceptance, and the text previews that microscopic particles such as electrons also show wave–particle duality."
+     },
+     {
+      "concept_id": "c7",
+      "name": "Atomic emission apparatus and the line spectrum",
+      "item_ids": [
+       "p017-i1",
+       "p017-i2",
+       "p017-i3",
+       "p017-i4",
+       "p017-i5",
+       "p017-i6",
+       "p017-i14"
+      ],
+      "content_type": "figure",
+      "core_explanation": "Book basis: In Fig. 2.10(a), light from an excited hydrogen sample, or another excited element, passes through a slit and prism to a film or detector; the prism separates the emitted light into discrete wavelengths. The recorded emission line spectrum contains bright coloured lines against a dark background, and the right-pointing arrow indicates increasing wavelength. Identify the excited sample as the source, the prism as the wavelength-separating component and the film or detector as the recording surface."
+     },
+     {
+      "concept_id": "c8",
+      "name": "Why an atomic sample produces several emission lines",
+      "item_ids": [
+       "p017-i15",
+       "p017-i24"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: One atom can occupy only one excited state at a time, but a reasonably sized sample contains an enormous number of atoms distributed among the possible excited states. Light emitted as these atoms fall to lower energy states produces the observed spectrum; the collection, rather than one atom simultaneously occupying multiple excited states, accounts for the range of lines. The text states that hydrogen has the simplest line spectrum among the elements."
+     },
+     {
+      "concept_id": "c9",
+      "name": "Atomic absorption and its comparison with emission",
+      "item_ids": [
+       "p017-i7",
+       "p017-i8",
+       "p017-i9",
+       "p017-i10",
+       "p017-i11",
+       "p017-i12",
+       "p017-i13",
+       "p017-i16"
+      ],
+      "content_type": "comparison",
+      "core_explanation": "Book basis: In Fig. 2.10(b), white light passes through unexcited atomic hydrogen, then a slit and prism, and reaches a film or detector; the recorded coloured spectrum has dark lines where transmitted intensity is missing. These positions match the wavelengths emitted in Fig. 2.10(a), making absorption a line spectrum and the photographic negative of emission. Identify the white-light source, absorbing sample, separating prism and recording surface, and read increasing wavelength towards the right in both diagrams."
+     },
+     {
+      "concept_id": "c10",
+      "name": "Balmer formula for visible hydrogen lines",
+      "item_ids": [
+       "p017-i17",
+       "p017-i18",
+       "p017-i19"
+      ],
+      "content_type": "facts_numbers",
+      "core_explanation": "Book basis: Expressed as wavenumber, the visible hydrogen lines obey ν̄ = 109,677(1/2² − 1/n²) cm⁻¹, equation (2.8), with integer n = 3, 4, 5, …. These lines form the Balmer series, which the supplied text identifies as the hydrogen series appearing in the visible region. Keep the fixed index 2 distinct from the variable integer n and interpret the result as wavenumber, not frequency."
+     },
+     {
+      "concept_id": "c11",
+      "name": "General Rydberg formula and hydrogen Rydberg constant",
+      "item_ids": [
+       "p017-i20",
+       "p017-i21",
+       "p017-i22"
+      ],
+      "content_type": "facts_numbers",
+      "core_explanation": "Book basis: Swedish spectroscopist Johannes Rydberg described the hydrogen series by ν̄ = 109,677(1/n₁² − 1/n₂²) cm⁻¹, equation (2.9), where n₁ = 1, 2, … and n₂ = n₁ + 1, n₁ + 2, …. The value 109,677 cm⁻¹ is the Rydberg constant for hydrogen. Fixing n₁ and changing n₂ generates members of one series; n₁ = 2 recovers the Balmer expression."
+     },
+     {
+      "concept_id": "c12",
+      "name": "Classification of the first five hydrogen spectral series",
+      "item_ids": [
+       "p017-i23",
+       "p017-i26",
+       "p017-i27",
+       "p017-i28",
+       "p017-i29",
+       "p017-i30"
+      ],
+      "content_type": "classification",
+      "core_explanation": "Book basis: Table 2.3 classifies series by fixed n₁: Lyman has n₁ = 1, n₂ = 2, 3, … and is ultraviolet; Balmer has n₁ = 2, n₂ = 3, 4, … and is visible. Paschen has n₁ = 3, n₂ = 4, 5, …; Brackett has n₁ = 4, n₂ = 5, 6, …; Pfund has n₁ = 5, n₂ = 6, 7, …; these three are infrared. Compare both the fixed lower index and the first allowed upper index, rather than memorising the series names without their transition conditions."
+     }
+    ],
+    "relations": [
+     {
+      "from_concept": "c2",
+      "relation": "depends_on",
+      "to_concept": "c1",
+      "note": "The table entries are understood as minimum energies W₀ in the energy balance."
+     },
+     {
+      "from_concept": "c3",
+      "relation": "depends_on",
+      "to_concept": "c1",
+      "note": "The work-function subtraction explains the threshold and frequency dependence."
+     },
+     {
+      "from_concept": "c4",
+      "relation": "depends_on",
+      "to_concept": "c3",
+      "note": "The increased electron count must be interpreted subject to the threshold condition."
+     },
+     {
+      "from_concept": "c4",
+      "relation": "contrasts_with",
+      "to_concept": "c3",
+      "note": "Intensity changes photon number; frequency changes photon energy and available kinetic energy."
+     },
+     {
+      "from_concept": "c5",
+      "relation": "depends_on",
+      "to_concept": "c1",
+      "note": "Understanding the energy balance gives meaning to Einstein's historical contribution."
+     },
+     {
+      "from_concept": "c6",
+      "relation": "depends_on",
+      "to_concept": "c3",
+      "note": "Photoelectric observations supply the particle evidence used in the comparison with wave evidence."
+     },
+     {
+      "from_concept": "c8",
+      "relation": "causes",
+      "to_concept": "c7",
+      "note": "Emission from atoms falling to lower states produces the spectral lines recorded by the apparatus."
+     },
+     {
+      "from_concept": "c9",
+      "relation": "depends_on",
+      "to_concept": "c7",
+      "note": "The absorption spectrum is described by matching its missing wavelengths to the emission lines."
+     },
+     {
+      "from_concept": "c9",
+      "relation": "compares_with",
+      "to_concept": "c7",
+      "note": "Absorption gives dark lines on a coloured background; emission gives bright lines on a dark background."
+     },
+     {
+      "from_concept": "c10",
+      "relation": "depends_on",
+      "to_concept": "c7",
+      "note": "The Balmer formula describes discrete wavelengths recorded in hydrogen's emission spectrum."
+     },
+     {
+      "from_concept": "c11",
+      "relation": "depends_on",
+      "to_concept": "c10",
+      "note": "Teaching proceeds from the fixed-index Balmer formula to its generalisation with n₁ and n₂."
+     },
+     {
+      "from_concept": "c10",
+      "relation": "example_of",
+      "to_concept": "c11",
+      "note": "Setting n₁ = 2 in equation (2.9) gives equation (2.8)."
+     },
+     {
+      "from_concept": "c12",
+      "relation": "depends_on",
+      "to_concept": "c11",
+      "note": "Series classification requires understanding the fixed n₁ and allowed n₂ values."
+     }
+    ],
+    "prerequisites_to_teach": [
+     {
+      "name": "Photon energy, frequency, wavelength and wavenumber",
+      "why_needed": "Directly use E = hν, ν = c/λ and ν̄ = 1/λ, and distinguish frequency from wavenumber in photoelectric and spectral formulas.",
+      "needed_for": [
+       "c1",
+       "c2",
+       "c3",
+       "c4",
+       "c7",
+       "c9",
+       "c10",
+       "c11",
+       "c12"
+      ],
+      "basis": "outside"
+     },
+     {
+      "name": "Conservation of energy and kinetic energy ½mv²",
+      "why_needed": "Interpret photon energy as the sum of electron-removal energy and emitted-electron kinetic energy.",
+      "needed_for": [
+       "c1",
+       "c3"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Energy and length units, powers, reciprocals and substitution",
+      "why_needed": "Read eV and Hz, calculate with squared integer indices, and convert reciprocal-centimetre results to wavelengths in appropriate units.",
+      "needed_for": [
+       "c1",
+       "c2",
+       "c3",
+       "c10",
+       "c11",
+       "c12"
+      ],
+      "basis": "outside"
+     },
+     {
+      "name": "Photoelectric setup, light intensity and Planck's energy quantum",
+      "why_needed": "Recognise metal-surface electron emission, separate beam brightness from frequency, and understand the starting point of Einstein's explanation.",
+      "needed_for": [
+       "c1",
+       "c3",
+       "c4",
+       "c5",
+       "c6"
+      ],
+      "basis": "outside"
+     },
+     {
+      "name": "Interference, diffraction and black-body radiation as observations",
+      "why_needed": "Understand what the competing wave and particle descriptions explain before accepting dual behaviour.",
+      "needed_for": [
+       "c6"
+      ],
+      "basis": "outside"
+     },
+     {
+      "name": "White light, prism dispersion and electromagnetic spectral regions",
+      "why_needed": "Follow the apparatus paths and distinguish ultraviolet, visible and infrared series.",
+      "needed_for": [
+       "c7",
+       "c9",
+       "c10",
+       "c12"
+      ],
+      "basis": "outside"
+     },
+     {
+      "name": "Atoms, excited and lower energy states, and photon transitions",
+      "why_needed": "Interpret emitting and absorbing samples, the many-atom explanation and the lower and upper indices in spectral formulas.",
+      "needed_for": [
+       "c7",
+       "c8",
+       "c9",
+       "c10",
+       "c11",
+       "c12"
+      ],
+      "basis": "outside"
+     },
+     {
+      "name": "Chemical symbols Li, Na, K, Mg, Cu and Ag",
+      "why_needed": "Associate every work-function table entry with the correct metal, especially the potassium example.",
+      "needed_for": [
+       "c2",
+       "c3"
+      ],
+      "basis": "outside"
+     }
+    ],
+    "prerequisite_note": "",
+    "cross_references": [
+     {
+      "from_item_id": "p014-i10",
+      "reference_text": "Table 2.2",
+      "resolved_item_id": "p014-i1"
+     },
+     {
+      "from_item_id": "p014-i10",
+      "reference_text": "equation 2.7",
+      "resolved_item_id": "p014-i11"
+     },
+     {
+      "from_item_id": "p014-i16",
+      "reference_text": "as you shall see later",
+      "resolved_item_id": ""
+     },
+     {
+      "from_item_id": "p017-i14",
+      "reference_text": "Fig. 2.10 (a) Atomic emission",
+      "resolved_item_id": "p017-i1"
+     },
+     {
+      "from_item_id": "p017-i16",
+      "reference_text": "(b) Atomic absorption",
+      "resolved_item_id": "p017-i7"
+     },
+     {
+      "from_item_id": "p017-i16",
+      "reference_text": "the same wavelengths as are emitted in (a)",
+      "resolved_item_id": "p017-i1"
+     },
+     {
+      "from_item_id": "p017-i17",
+      "reference_text": "the following formula",
+      "resolved_item_id": "p017-i18"
+     },
+     {
+      "from_item_id": "p017-i19",
+      "reference_text": "this formula",
+      "resolved_item_id": "p017-i18"
+     },
+     {
+      "from_item_id": "p017-i20",
+      "reference_text": "the following expression",
+      "resolved_item_id": "p017-i21"
+     },
+     {
+      "from_item_id": "p017-i23",
+      "reference_text": "Table 2.3",
+      "resolved_item_id": "p017-i25"
+     },
+     {
+      "from_item_id": "p017-i23",
+      "reference_text": "Fig. 2.11 (page, 46)",
+      "resolved_item_id": ""
+     }
+    ],
+    "question_links": [],
+    "teaching_order": [
+     "c1",
+     "c2",
+     "c3",
+     "c4",
+     "c5",
+     "c6",
+     "c8",
+     "c7",
+     "c9",
+     "c10",
+     "c11",
+     "c12"
+    ],
+    "exam_focus": [
+     {
+      "concept_id": "c1",
+      "why": "Central NEET/JEE energy-balance relation for work function, threshold, photoelectron kinetic energy and velocity calculations."
+     },
+     {
+      "concept_id": "c2",
+      "why": "Supports comparisons of electron-removal energy across metals and interpretation of tabulated eV values."
+     },
+     {
+      "concept_id": "c3",
+      "why": "Tests threshold conditions, absence of delay and why higher intensity cannot rescue sub-threshold radiation."
+     },
+     {
+      "concept_id": "c4",
+      "why": "Targets the common confusion between electron number and electron kinetic energy."
+     },
+     {
+      "concept_id": "c6",
+      "why": "Requires matching interference and diffraction to wave evidence and photoelectric emission to particle evidence."
+     },
+     {
+      "concept_id": "c7",
+      "why": "Tests emission apparatus, discrete wavelengths and bright-line spectrum recognition."
+     },
+     {
+      "concept_id": "c8",
+      "why": "Explains why a macroscopic sample gives multiple lines although one atom occupies one excited state at a time."
+     },
+     {
+      "concept_id": "c9",
+      "why": "Tests complementary emission and absorption line positions, backgrounds and experimental arrangements."
+     },
+     {
+      "concept_id": "c10",
+      "why": "Provides the Balmer calculation, allowed integer values and visible-series identification."
+     },
+     {
+      "concept_id": "c11",
+      "why": "Core numerical tool for hydrogen wavelengths and wavenumbers; index order and units are essential."
+     },
+     {
+      "concept_id": "c12",
+      "why": "High-value classification of series names, fixed lower indices, first upper indices and spectral regions."
+     }
+    ]
+   },
+   "code_problems": [
+    "[code] cross reference 'as you shall see later': item '' does not exist",
+    "[code] cross reference 'Fig. 2.11 (page, 46)': item '' does not exist"
+   ],
+   "observed": {
+    "ki_coverage": {
+     "coverage": 1.0,
+     "passed": true,
+     "missing_critical": []
+    }
+   },
+   "passed": false,
+   "finished_at": 1797321872.8044567
+  }
+ ],
+ "avoid_rounds": [
+  1
+ ],
+ "cost_usd": 0.0,
+ "seconds": 104.6,
+ "navin_verdict": null
+}

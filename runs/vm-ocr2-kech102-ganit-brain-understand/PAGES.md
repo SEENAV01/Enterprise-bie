@@ -1,0 +1,593 @@
+# Pages · 2. Structure of Atom
+
+## Page 14 · passed after 1 round(s)
+
+Photons explain the threshold, immediate emission, and different effects of intensity and frequency in the photoelectric effect. Einstein's energy balance links photon energy, work function and electron kinetic energy. Light requires both wave and particle descriptions, and electrons also exhibit duality.
+
+- **p014-i1** · table · figure · both
+  - Table 2.2 Values of Work Function (W₀) for a Few Metals
+- **p014-i2** · table_row · figure · both · exam medium
+  - Metal | Li | Na | K | Mg | Cu | Ag
+    - what: What does the first row identify? → It identifies the metal whose work function appears directly beneath it.
+    - which: Which metals are included? → Li, Na, K, Mg, Cu and Ag are the six listed metals.
+      - how: How should the symbols be read? → They stand for lithium, sodium, potassium, magnesium, copper and silver respectively; each symbol labels a separate material, not a photon property. _(outside the book)_
+  - **khola (unpack):**
+    - Metal yaani वह धातु जिसकी सतह से electron निकालना है · image: अलग-अलग धातु की छह पट्टियाँ
+    - kyon: To compare emission from different surfaces, first identify each metal. _[standard]_ → Each column pairs one metal with its work function below. _[book]_
+    - example / jagah: Six metal surfaces in Table 2.2.
+    - aage: Read down a column rather than shifting between neighbouring values.
+    - screen par: align metal symbols above their values
+    - is level ke liye: K is potassium; Ag is silver.
+  - prerequisites: chemical symbols of metals
+- **p014-i3** · table_row · figure · both · exam high
+  - W₀ / eV | Li: 2.42 | Na: 2.3 | K: 2.25 | Mg: 3.7 | Cu: 4.8 | Ag: 4.3
+    - what: What quantity and unit are tabulated? → W₀ is the work function, the minimum energy required to eject an electron; the values are in eV.
+    - which: Which listed metals have the smallest and largest work functions? → Potassium has the smallest listed value, 2.25 eV; copper has the largest, 4.8 eV.
+      - how: How does the table help decide whether emission is possible? → Compare the energy of one incident photon with the chosen metal's work function. A photon below that energy cannot produce one-photon photoemission. _(outside the book)_
+      - what: What does eV mean? → An electronvolt is the energy gained by an electron across a potential difference of one volt; 1 eV is approximately 1.602 × 10⁻¹⁹ J. W₀/eV denotes the numerical value in electronvolts. _(outside the book)_
+  - **khola (unpack):**
+    - work function yaani electron को धातु से बाहर निकालने की सबसे कम जरूरी energy · image: बाहर निकलने के लिए पार करनी पड़ने वाली छोटी दीवार
+    - eV yaani electron की बहुत छोटी energy नापने की unit · image: छोटी चीज़ नापने के लिए छोटा पैमाना
+    - kyon: An electron must escape the metal before it can carry kinetic energy outside. _[standard]_ → Different listed metals require different minimum energies. _[book]_ → Compare a photon with that minimum, not with beam brightness. _[standard]_
+    - example / jagah: K needs 2.25 eV whereas Cu needs 4.8 eV according to this table.
+    - aage: The same photon can exceed one metal's work function but fall below another's.
+    - screen par: compare photon energy against six barriers
+    - is level ke liye: Use the supplied data consistently; the potassium threshold quoted in the prose does not exactly match this table.
+  - prerequisites: energy of one photon; energy units; chemical symbols of metals
+- **p014-i4** · example · cause_effect · both · exam high
+  - of electrons ejected does depend upon the brightness of light, the kinetic energy of the ejected electrons does not. For example, red light [ν = (4.3 to 4.6) × 10¹⁴ Hz] of any brightness (intensity) may shine on a piece of potassium metal for hours but no photoelectrons are ejected. But, as soon as even a very weak yellow light (ν = 5.1–5.2 × 10¹⁴ Hz) shines on the potassium metal, the photoelectric effect is observed. The threshold frequency (ν₀) for potassium metal is 5.0×10¹⁴ Hz.
+    - why: Why is the red-versus-yellow observation a puzzle about brightness? → Bright red light fails to eject electrons even after hours, but weak yellow light produces emission immediately. Brightness alone therefore does not decide whether emission occurs.
+    - how: How do the given frequencies explain the contrast? → The red range lies below the stated potassium threshold of 5.0 × 10¹⁴ Hz, while the yellow range lies above it.
+      - why: Why cannot more subthreshold photons compensate for insufficient frequency? → In the ordinary one-photon model, an electron receives energy hν from one photon. Increasing the number of such photons does not increase the energy of each photon. _(outside the book)_
+    - what: What do ν, ν₀ and Hz represent? → ν denotes light frequency and ν₀ the threshold frequency; both are measured in Hz, meaning cycles per second. _(outside the book)_
+  - **khola (unpack):**
+    - threshold frequency yaani वह सबसे कम frequency जहाँ से electron निकलना शुरू हो सकता है · image: दरवाज़े की चौखट जिसे पार करना जरूरी है
+    - intensity yaani रोशनी कितनी तेज है; एक जैसी frequency पर कितने photons पहुँच रहे हैं · image: एक-एक गेंद तेज करने के बजाय गेंदों की बारिश बढ़ाना
+    - kinetic energy yaani बाहर निकले electron की चलने वाली energy · image: धीमी और तेज चलती गेंद
+    - kyon: Why does brighter red light fail while weak yellow light works? _[book]_ → The two colours fall on opposite sides of the stated threshold frequency. _[book]_ → Each photon must itself provide enough energy; more insufficient photons do not raise individual photon energy. _[standard]_
+    - example / jagah: Red and yellow light incident on the same potassium surface.
+    - aage: Keep frequency fixed when testing the effect of intensity.
+    - screen par: hold the surface fixed and switch colour before changing brightness
+    - is level ke liye: ν₀ is a frequency, not an energy; W₀ = hν₀ converts between them.
+  - prerequisites: frequency of light; photon energy E = hν; photoelectric emission
+- **p014-i5** · paragraph · timeline · both · exam medium
+  - Einstein (1905) was able to explain the photoelectric effect using Planck’s quantum theory of electromagnetic radiation as a starting point.
+    - when: When did Einstein explain the photoelectric effect? → The page places his explanation in 1905.
+    - why: Why is Planck's theory identified as the starting point? → Einstein used Planck's quantum theory of electromagnetic radiation to explain the photoelectric observations.
+      - how: How does the quantum idea address the threshold puzzle? → It assigns a definite energy hν to a photon, making frequency rather than total accumulated beam energy the key condition for an individual emission event. _(outside the book)_
+  - **khola (unpack):**
+    - quantum theory yaani energy को छोटे निश्चित packets में लेने का विचार · image: लगातार बहते पानी के बजाय अलग-अलग भरे कप
+    - kyon: The brightness and threshold observations need an explanation. _[book]_ → Einstein used Planck's quantum theory in 1905. _[book]_ → A photon-sized energy transfer supplies the needed link between frequency and emission. _[standard]_
+    - example / jagah: The potassium observation immediately above.
+    - aage: The next explanation follows one photon transferring energy to one electron.
+    - screen par: connect Planck's quantum to Einstein's explanation
+    - is level ke liye: Distinguish the explanation date, 1905, from the Nobel Prize date, 1921.
+  - prerequisites: Planck's energy quantum; threshold frequency
+- **p014-i6** · box_note · timeline · both · exam low
+  - Albert Einstein, a German born American physicist, is regarded by many as one of the two great physicists the world has known (the other is Isaac Newton). His three research papers (on special relativity, Brownian motion and the photoelectric effect) which he published in 1905, while he was employed as a technical assistant in a Swiss patent office in Berne have profoundly influenced the development of physics. He received the Nobel Prize in Physics in 1921 for his explanation of the photoelectric effect.
+    - who: Who is described in the box? → Albert Einstein is described as a German born American physicist, compared in stature with Isaac Newton.
+    - when: What are the main dated events? → In 1905 he published papers on special relativity, Brownian motion and the photoelectric effect while working as a technical assistant at a Swiss patent office in Berne. In 1921 he received the Nobel Prize in Physics.
+    - why: Why did he receive the Nobel Prize according to this page? → The stated reason is his explanation of the photoelectric effect, not his special relativity paper.
+      - how: How does the biography connect to the surrounding science? → One of the three 1905 papers concerns precisely the photoelectric effect being explained in the main text.
+  - **khola (unpack):**
+    - patent office yaani जहाँ नए आविष्कार के अधिकार की अर्जियाँ देखी जाती हैं · image: आविष्कार की अर्जियों से भरी मेज़
+    - kyon: Who supplied the explanation being studied? _[book]_ → The box places Einstein's three influential papers in 1905 during his patent-office employment. _[book]_ → It links his 1921 Nobel Prize specifically to the photoelectric explanation. _[book]_
+    - example / jagah: Swiss patent office in Berne.
+    - aage: Keep publication, employment and later recognition distinct.
+    - screen par: place papers and prize on a timeline
+    - is level ke liye: No technical treatment of relativity or Brownian motion is needed here.
+  - prerequisites: photoelectric effect
+- **p014-i7** · diagram · figure · image · exam low
+  - Photographic portrait of Albert Einstein within the biography box; there are no arrows or mechanism labels.
+    - what: What does the image show? → It is a portrait accompanying the Albert Einstein biography.
+    - which: Which scientist does the adjacent caption identify? → The caption identifies Albert Einstein, with lifespan 1879–1955.
+      - how: How should the photograph be used in teaching? → It identifies the scientist; it is not evidence for the photon mechanism or an experimental diagram. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The biography names the scientist behind the explanation. _[book]_ → The adjacent portrait and caption visually identify him. _[book]_
+    - example / jagah: Einstein biography box.
+    - aage: Separate historical illustration from scientific evidence.
+    - screen par: identify the portrait
+  - prerequisites: Einstein's photoelectric explanation
+- **p014-i8** · caption · timeline · both · exam low
+  - Albert Einstein (1879–1955)
+    - when: What dates does the caption give? → The caption gives Einstein's lifespan as 1879–1955.
+    - why: Why distinguish these dates from 1905 and 1921? → The caption dates describe his life; the biography separately dates his papers and Nobel Prize.
+      - how: How should the dates be organised? → Use 1879–1955 as the outer lifespan, with 1905 and 1921 as events within it. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Several dates appear in the biography. _[book]_ → The caption supplies lifespan, not the date of the photoelectric explanation. _[book]_
+    - example / jagah: Caption under the photograph.
+    - aage: Avoid mixing life dates with discovery dates.
+    - screen par: bracket the timeline
+  - prerequisites: reading a lifespan date range
+- **p014-i9** · paragraph · cause_effect · both · exam high
+  - Shining a beam of light on to a metal surface can, therefore, be viewed as shooting a beam of particles, the photons. When a photon of sufficient energy strikes an electron in the atom of the metal, it transfers its energy instantaneously to the electron during the collision and the electron is ejected without any time lag or delay. Greater the energy possessed by the photon, greater will be transfer of energy to the electron and greater the kinetic energy of the ejected electron. In other words, kinetic energy of the ejected electron is proportional to the frequency of the electromagnetic radiation.
+    - how: How does the photon account explain immediate electron emission? → A sufficiently energetic photon transfers its energy to an electron during the collision, so the electron is emitted without waiting to accumulate energy over time.
+    - why: Why does raising frequency increase electron kinetic energy? → The page states that greater photon energy transfers greater energy to the electron and gives it greater kinetic energy.
+      - how: How should the printed word 'proportional' be interpreted alongside equation 2.7? → For a fixed metal, K_max = hν − W₀ is linear in ν, not directly proportional to ν. More precisely, K_max is directly proportional to ν − ν₀; the K_max-versus-ν line has slope h and crosses the frequency axis at ν₀. _(outside the book)_
+      - why: Why use maximum kinetic energy in the exam formulation? → Electrons can lose energy before leaving the surface, so emitted electrons need not all have the same kinetic energy. The ideal Einstein balance gives the maximum kinetic energy. _(outside the book)_
+  - **khola (unpack):**
+    - photons yaani रोशनी की energy के अलग-अलग packets · image: एक-एक करके आती गेंदें
+    - time lag yaani रोशनी पड़ने और electron निकलने के बीच इंतज़ार · image: बटन दबाकर जवाब आने का इंतज़ार
+    - kyon: How can emission begin without waiting for a bright beam to build up energy? _[book]_ → A sufficiently energetic photon transfers energy in an individual collision. _[book]_ → For the same metal, more photon energy leaves more energy for electron motion after escape. _[standard]_
+    - example / jagah: One photon incident on an electron in a metal surface.
+    - aage: Track one photon through escape energy and remaining kinetic energy.
+    - screen par: strike, transfer and eject
+    - is level ke liye: Use K_max for the rigorous exam relation; draw a threshold-offset straight line rather than a line through the origin.
+  - prerequisites: photon energy E = hν; work function; kinetic energy
+- **p014-i10** · definition · definition · both · exam high
+  - Since the striking photon has energy equal to hν and the minimum energy required to eject the electron is hν₀ (also called work function, W₀; Table 2.2), then the difference in energy (hν – hν₀) is transferred as the kinetic energy of the photoelectron. Following the conservation of energy principle, the kinetic energy of the ejected electron is given by the equation 2.7.
+    - what: What is the work function? → W₀ = hν₀ is the minimum energy required to eject an electron from the metal.
+    - evidence: What energy accounting supports this meaning? → The page subtracts the required escape energy hν₀ from the incoming photon energy hν and assigns the difference to electron kinetic energy.
+      - why: Why is the full photon energy not the electron's kinetic energy? → Some of the incoming energy is required to eject the electron; only the remainder is available as kinetic energy.
+      - how: How are work function and threshold frequency different quantities? → Work function is energy, in J or eV; threshold frequency is in Hz. Multiplication by h converts the threshold frequency into the corresponding energy. _(outside the book)_
+  - **khola (unpack):**
+    - work function yaani धातु से electron बाहर निकालने में लगने वाली minimum energy · image: कुल रकम में से पहले जरूरी खर्च निकालना
+    - photoelectron yaani रोशनी की वजह से धातु से बाहर निकला electron · image: टक्कर लगने पर बाहर निकली गेंद
+    - kyon: Where does the incoming photon energy go? _[book]_ → First account for the minimum escape energy W₀ = hν₀. _[book]_ → Conservation of energy leaves hν − hν₀ for electron motion. _[book]_
+    - example / jagah: Photon absorption at a metal surface.
+    - aage: This energy ledger produces Einstein's photoelectric equation.
+    - screen par: split an energy bar into escape and motion
+    - is level ke liye: At threshold the maximum kinetic energy is zero; below threshold there is no emission rather than negative kinetic energy.
+  - prerequisites: conservation of energy; photon energy E = hν; threshold frequency
+- **p014-i11** · equation · facts_numbers · both · exam high
+  - hν = hν₀ + ½ m_e v²  (2.7)
+where m_e is the mass of the electron and v is the velocity associated with the ejected electron.
+    - what: What balance does equation 2.7 express? → The incident photon energy hν equals the minimum ejection energy hν₀ plus the electron kinetic energy ½m_e v².
+    - evidence: Which principle is the basis of this equation? → The text explicitly derives it from conservation of energy.
+      - what: What does each symbol mean and what units should be used? → h is Planck's constant in J s; ν and ν₀ are incident and threshold frequencies in Hz; m_e is electron mass in kg; v is electron speed in m s⁻¹. Each energy term is in J when these SI units are used. _(outside the book)_
+      - how: How is it rearranged to calculate emission energy and speed? → For hν ≥ W₀, K_max = hν − W₀ and v_max = √[2(hν − W₀)/m_e]. If hν < W₀, this model predicts no photoemission; do not assign a negative kinetic energy. _(outside the book)_
+        - how: How can wavelength data be used instead of frequency? → Substitute ν = c/λ to obtain K_max = hc/λ − W₀. The threshold wavelength is λ₀ = hc/W₀ and emission requires λ ≤ λ₀. _(outside the book)_
+  - **khola (unpack):**
+    - conservation of energy yaani जितनी energy आई उसका पूरा हिसाब रखना · image: कुल पैसे = जरूरी खर्च + बची रकम
+    - m_e yaani एक electron का mass · image: गेंद की जगह बहुत हल्के electron का mass रखना
+    - v yaani बाहर निकलते electron की चाल · image: बाहर जाती गेंद की चाल
+    - kyon: We need an equation for the energy left after escape. _[book]_ → Subtract hν₀ from hν to obtain the kinetic-energy term. _[book]_ → Relate the remaining energy to speed through ½m_e v², only when emission is allowed. _[standard]_
+    - example / jagah: An electron just emitted from the metal.
+    - aage: Frequency changes the maximum energy; changing the metal changes the escape-energy subtraction.
+    - screen par: balance the energy ledger and isolate the unknown
+    - is level ke liye: Use consistent J or eV units. The printed v is used as the maximum speed in standard photoelectric numerical questions.
+  - prerequisites: kinetic energy ½mv²; energy conservation; W₀ = hν₀; ν = c/λ; SI unit conversion
+- **p014-i12** · paragraph · cause_effect · both · exam high
+  - Lastly, a more intense beam of light consists of larger number of photons, consequently the number of electrons ejected is also larger as compared to that in an experiment in which a beam of weaker intensity of light is employed.
+    - why: Why does greater intensity increase the number of emitted electrons? → A more intense beam contains more photons, so it can eject a larger number of electrons than a weaker beam.
+    - how: How should intensity be varied to test this claim cleanly? → Keep the metal, illuminated area and above-threshold frequency fixed while increasing the incident energy per unit area per unit time. At fixed hν this increases photon arrival rate, not energy per photon. _(outside the book)_
+      - exception: What condition must not be forgotten? → The photons must have sufficient energy for emission. Below threshold, the ordinary one-photon model still predicts no emission when intensity is increased. _(outside the book)_
+      - consequence: What electrical quantity reflects the larger number of emitted electrons? → Under suitable collection conditions, a larger emission rate increases photocurrent, whereas maximum kinetic energy and stopping potential remain fixed at fixed frequency. _(outside the book)_
+  - **khola (unpack):**
+    - more intense beam yaani एक जैसी frequency पर उसी जगह और समय में ज्यादा photons वाली रोशनी · image: उतनी ही तेज गेंदों की संख्या बढ़ाना
+    - kyon: How can more electrons be emitted without giving each more energy? _[standard]_ → Increase the number of incoming photons at fixed frequency. _[standard]_ → More photons can produce more emission events without changing individual photon energy. _[standard]_
+    - example / jagah: The same metal under weak and strong beams of one above-threshold frequency.
+    - aage: Separates the number effect of intensity from the energy effect of frequency.
+    - screen par: multiply photon arrivals while keeping packet sizes equal
+    - is level ke liye: Link photon flux to photocurrent; do not extend this statement below threshold.
+  - prerequisites: photon energy; threshold frequency; intensity versus frequency
+- **p014-i13** · heading · none · both
+  - Dual Behaviour of Electromagnetic Radiation
+- **p014-i14** · paragraph · comparison · both · exam high
+  - The particle nature of light posed a dilemma for scientists. On the one hand, it could explain the black body radiation and photoelectric effect satisfactorily but on the other hand, it was not consistent with the known wave behaviour of light which could account for the phenomena of interference and diffraction.
+    - compare: Which observations support the two descriptions? → The page associates the particle account with black body radiation and the photoelectric effect, and the wave account with interference and diffraction.
+    - difference: How do the explanatory strengths differ? → A particle description accounts for the stated quantum phenomena but does not by itself supply the known wave explanation of interference and diffraction.
+      - why: Why was successful photoelectric explanation not the end of the problem? → Light also exhibits interference and diffraction, so an adequate description must preserve the established wave evidence rather than discard it.
+      - how: How can a learner picture the wave evidence? → Interference involves reinforcement and cancellation of overlapping waves; diffraction involves wave spreading around edges or through openings. These patterns are not explained by a simple classical stream of independent particles. _(outside the book)_
+  - **khola (unpack):**
+    - dilemma yaani ऐसी उलझन जहाँ एक जवाब कुछ बातें समझाए पर बाकी नहीं · image: एक चाबी से एक दरवाज़ा खुले, दूसरा नहीं
+    - interference yaani मिलती waves का कहीं असर बढ़ाना और कहीं घटाना · image: पानी की मिलती लहरें
+    - diffraction yaani किनारे या छोटे रास्ते के पास wave का फैलना · image: दरार से निकलकर फैलती पानी की लहर
+    - kyon: Does the photon explanation explain every known behaviour of light? _[standard]_ → It explains the stated quantum observations, while waves explain interference and diffraction. _[book]_ → Both sets of evidence must be retained. _[book]_
+    - example / jagah: Photoelectric emission compared with interference and diffraction.
+    - aage: The next step is dual behaviour, not replacement of waves by particles.
+    - screen par: sort observations into two evidence columns
+    - is level ke liye: The classical particle picture alone is not a complete description.
+  - prerequisites: photoelectric effect; black body radiation; wave superposition; interference and diffraction
+- **p014-i15** · paragraph · comparison · both · exam high
+  - The only way to resolve the dilemma was to accept the idea that light possesses both particle and wave-like properties, i.e., light has dual behaviour. Depending on the experiment, we find that light behaves either as a wave or as a stream of particles. Whenever radiation interacts with matter, it displays particle like properties in contrast to the wavelike properties (interference and diffraction), which it exhibits when it propagates.
+    - compare: What two aspects are included in dual behaviour? → Light possesses particle-like and wave-like properties, with the experiment determining which behaviour is observed.
+    - difference: What contrast does the book make between interaction and propagation? → It describes interaction with matter as displaying particle-like properties, while propagation exhibits wave properties such as interference and diffraction.
+      - why: Why introduce dual behaviour? → It retains the successful particle explanation of quantum phenomena and the successful wave account of interference and diffraction.
+      - how: How should the interaction-versus-propagation contrast be used without overgeneralising? → Use it as the book's introductory guide, not as an absolute separation: interference involves apparatus made of matter too. Quantum light has both aspects; an experimental arrangement determines the features revealed rather than light literally changing into a classical object. _(outside the book)_
+  - **khola (unpack):**
+    - dual behaviour yaani एक ही रोशनी में wave और particle दोनों तरह के गुण होना · image: एक चीज़ को दो अलग जाँचों से पहचानना
+    - propagates yaani रोशनी का एक जगह से आगे बढ़ना · image: पानी पर आगे जाती लहर
+    - kyon: Neither a simple wave-only nor particle-only account covers the observations discussed. _[book]_ → Accept both wave-like and particle-like properties. _[book]_ → Use the experimental evidence to identify which aspect is being revealed. _[book]_
+    - example / jagah: Compare photon energy transfer in photoemission with an interference pattern.
+    - aage: Duality reconciles the two evidence sets and prepares the extension to microscopic matter.
+    - screen par: show one light source feeding two different experimental arrangements
+    - is level ke liye: Avoid treating the propagation/interaction sentence as a universal exclusion rule.
+  - prerequisites: particle evidence for light; wave evidence for light; interaction of radiation with matter
+- **p014-i16** · paragraph · facts_numbers · both · exam high
+  - This concept was totally alien to the way the scientists thought about matter and radiation and it took them a long time to become convinced of its validity. It turns out, as you shall see later, that some microscopic particles like electrons also exhibit this wave-particle duality.
+    - what: What further claim broadens duality beyond light? → Some microscopic particles, including electrons, also exhibit wave-particle duality.
+    - evidence: Does this page demonstrate electron wave behaviour? → No. It states the result and indicates that it will be considered later; no electron experiment is shown here.
+      - why: Why was duality initially difficult to accept? → The text says it was alien to the existing way scientists thought about matter and radiation, so acceptance took time.
+      - how: How does this challenge the familiar picture of an electron? → An electron cannot be described completely as a tiny classical ball; appropriate experiments can reveal wave-like behaviour as well as particle-like detection. _(outside the book)_
+  - **khola (unpack):**
+    - microscopic particles yaani इतने छोटे particles जिन्हें आँख से सीधे नहीं देख सकते · image: परिचित छोटी गेंद से भी बहुत छोटे electron की ओर zoom करना
+    - wave-particle duality yaani wave और particle दोनों तरह के गुण दिखाना · image: एक ही चीज़ के दो तरह के experimental सुराग
+    - kyon: Is dual behaviour restricted to light? _[standard]_ → The page explicitly extends it to microscopic particles such as electrons. _[book]_ → The familiar classical-particle picture must therefore be broadened. _[standard]_
+    - example / jagah: Electrons, explicitly named on the page.
+    - aage: Prepares the later treatment of the wave nature of matter.
+    - screen par: extend the duality label from light to an electron
+    - is level ke liye: Do not invent an electron experiment or wavelength equation as content of this page.
+  - prerequisites: wave-particle duality of light; electron as a microscopic particle
+
+## Page 17 · passed after 1 round(s)
+
+Atomic emission gives discrete bright lines as excited atoms lose energy; atomic absorption removes the corresponding wavelengths from white light. Hydrogen lines follow the Balmer and general Rydberg formulas. The first five series terminate at n₁ = 1–5 and lie in ultraviolet, visible or infrared regions.
+
+- **p017-i1** · diagram · figure · both · exam high
+  - Fig. 2.10(a): Atomic emission. Light travels from an excited sample through a slit to a prism, which separates it into coloured rays recorded on a film or detector. The displayed emission spectrum has bright lines against a dark background. An arrow above it points right towards increasing wavelength.
+    - what: What puzzle does the emission apparatus investigate? → It separates the light from an excited atomic sample so that the individual wavelengths present can be recorded instead of being seen together.
+    - which: Which parts form the optical path? → The order is excited sample, slit, prism and film or detector; the spectrum beside the apparatus represents the recorded separated wavelengths.
+      - how: How does the prism reveal separate wavelengths? → Different wavelengths are refracted through different angles, so they arrive at different positions on the detector. _(outside the book)_
+  - **khola (unpack):**
+    - discrete wavelengths yaani कुछ अलग-अलग तय wavelengths, बीच की हर wavelength नहीं · image: सीढ़ी के अलग पायदान, लगातार ढलान नहीं
+    - kyon: We need to discover which wavelengths the excited sample emits. _[book]_ → The prism separates the emitted light and the detector records its components. _[book]_
+    - example / jagah: Fig. 2.10(a), excited atomic sample.
+    - aage: A bright line represents a wavelength present in the emitted light.
+    - screen par: Trace, split and record
+    - is level ke liye: Do not infer exact hydrogen wavelengths or line counts from this schematic.
+  - prerequisites: Light has different wavelengths; Refraction through a prism
+- **p017-i2** · diagram_label · figure · both · exam medium
+  - Excited sample — labels the emitting atomic sample at the start of path (a).
+    - what: What does 'excited sample' identify? → It identifies the sample whose atoms supply the light analysed in the upper experiment.
+    - which: Which path begins at this sample? → Path (a), the emission experiment, begins there.
+      - why: Why is the sample described as excited? → Its atoms have gained energy and can emit photons when they return to lower energy states. _(outside the book)_
+  - **khola (unpack):**
+    - excited yaani atom ने energy लेकर ऊँची energy वाली हालत पाई है · image: सीढ़ी पर ऊपर चढ़ा व्यक्ति
+    - kyon: The experiment needs an emitting sample. _[book]_ → Excited atoms can fall to lower energy states and supply light. _[book]_
+    - example / jagah: Source at the upper left of Fig. 2.10.
+    - aage: The sample, not the prism, produces the emission light.
+    - screen par: Highlight the source
+  - prerequisites: Atomic energy states
+- **p017-i3** · diagram_label · figure · both · exam low
+  - Film or detector — labels the surface receiving the separated emitted light.
+    - what: What does this surface record? → It records the wavelengths separated by the prism as an emission spectrum.
+    - which: Which element is immediately before it? → The prism sends the separated light towards the film or detector.
+      - how: How is wavelength information converted into a visible record? → Dispersion places different wavelengths at different positions, and the recording surface registers the light reaching those positions. _(outside the book)_
+  - **khola (unpack):**
+    - detector yaani जहाँ पहुँचने वाली light का पता चलता और record बनता है · image: camera का sensor
+    - kyon: Separated light needs a record that can be examined. _[standard]_ → The film or detector receives the separated rays. _[book]_
+    - example / jagah: Upper screen in Fig. 2.10.
+    - aage: Recorded positions reveal the line pattern.
+    - screen par: Register bright marks
+  - prerequisites: Dispersion of light
+- **p017-i4** · diagram_label · figure · both · exam medium
+  - Prism — labels the triangular element that spreads the emitted light into its component wavelengths.
+    - what: What is the prism's job here? → It separates the sample's emitted light into distinct wavelengths.
+    - which: Which part of the apparatus carries this label? → The triangular element between the slit and upper detector.
+      - why: Why does the prism not create the spectral lines? → The atoms determine the wavelengths emitted; the prism merely separates light already present. _(outside the book)_
+  - **khola (unpack):**
+    - Prism yaani light की अलग wavelengths को अलग दिशाओं में मोड़ने वाला पारदर्शी टुकड़ा · image: धूप को रंगों में बाँटता glass prism
+    - kyon: Mixed emitted light conceals its separate components. _[standard]_ → A prism separates those components for recording. _[book]_
+    - example / jagah: Upper triangular element in the figure.
+    - aage: The detector can distinguish individual lines.
+    - screen par: Fan out rays
+  - prerequisites: Refraction; Wavelength
+- **p017-i5** · diagram_label · figure · both · exam high
+  - Increasing wavelength — right-pointing arrow above the emission spectrum.
+    - what: What does the arrow encode? → Positions farther right correspond to longer wavelengths.
+    - which: Which side contains the shorter-wavelength end? → The left side, opposite the arrow's direction.
+      - how: How do frequency and photon energy change in the arrow's direction? → They decrease because ν = c/λ and photon energy is hc/λ. _(outside the book)_
+  - **khola (unpack):**
+    - wavelength yaani wave के दो लगातार शिखरों के बीच की दूरी · image: पानी की दो लगातार लहरों के बीच का फासला
+    - kyon: The spectrum needs a direction for comparing line positions. _[standard]_ → The arrow marks longer wavelengths towards the right. _[book]_
+    - example / jagah: Arrow above the emission spectrum.
+    - aage: The rightmost side is not the highest-energy side.
+    - screen par: Extend wave spacing rightward
+    - is level ke liye: Keep frequency ν distinct from wavenumber ν̄.
+  - prerequisites: Wavelength; Inverse relation between wavelength and frequency
+- **p017-i6** · diagram_label · figure · both · exam high
+  - Emission spectrum — labels the strip showing coloured bright lines against a dark background.
+    - what: What does a bright line indicate? → The sample emits light at that particular wavelength.
+    - which: Which strip is the emission record? → The upper strip, aligned with path (a).
+      - why: Why are there dark gaps between lines? → Atomic transitions supply selected photon energies rather than a continuous range of energies. _(outside the book)_
+  - **khola (unpack):**
+    - Emission spectrum yaani sample से निकली light में मौजूद wavelengths का record · image: अँधेरी दीवार पर अलग-अलग चमकती धारियाँ
+    - kyon: We need to identify the light emitted by the sample. _[book]_ → Separating the light produces a record of its discrete wavelengths. _[book]_
+    - example / jagah: Upper spectral strip.
+    - aage: Line positions can be compared with the absorption record.
+    - screen par: Light up selected lines
+  - prerequisites: Discrete atomic energy states
+- **p017-i7** · diagram · figure · both · exam high
+  - Fig. 2.10(b): Atomic absorption. White light passes through an absorbing sample, then a slit and prism, and reaches a film or detector. The lower strip shows an otherwise coloured spectrum crossed by dark lines at positions corresponding to the upper emission lines. Wavelength increases towards the right.
+    - what: What problem does this second experiment investigate? → It examines which wavelengths lose intensity when white light passes through unexcited atomic hydrogen.
+    - which: Which components differ from the emission setup? → A white light source sends light through an absorbing sample before the slit and prism; the sample is not simply the emitting source.
+      - how: How are the missing wavelengths made visible? → After transmission through the sample, the prism separates the remaining light, revealing reduced intensity as dark lines at selected positions.
+  - **khola (unpack):**
+    - transmitted light yaani sample से होकर आगे निकलने वाली light · image: रंगीन काँच से होकर बाहर आती रोशनी
+    - kyon: To discover what the atoms absorb, supply white light containing many wavelengths. _[standard]_ → Pass it through the sample and separate the transmitted light. _[book]_ → Reduced intensity at selected wavelengths produces the absorption pattern. _[book]_
+    - example / jagah: Fig. 2.10(b), unexcited atomic hydrogen.
+    - aage: The absorption record can be compared position by position with emission.
+    - screen par: Transmit, remove and disperse
+    - is level ke liye: Dark lines mean reduced intensity, not necessarily complete removal of all photons.
+  - prerequisites: White light contains a range of wavelengths; Dispersion; Emission experiment
+- **p017-i8** · diagram_label · figure · both · exam medium
+  - White light source — labels the lamp supplying light to the absorbing sample.
+    - what: What is supplied by the source? → White light is sent through the sample for the absorption experiment.
+    - which: Which component encounters this light next? → The absorbing sample, before the slit and prism.
+      - why: Why use a broad range of incident wavelengths? → It provides a background from which selected absorbed wavelengths can be recognised as intensity deficits. _(outside the book)_
+  - **khola (unpack):**
+    - White light source yaani कई visible wavelengths वाली light देने वाला source · image: सफेद रोशनी देता lamp
+    - kyon: Absorption needs incident light to compare with transmitted light. _[standard]_ → The source supplies white light before the sample. _[book]_
+    - example / jagah: Lamp at the left of path (b).
+    - aage: A missing component can be detected against the supplied background.
+    - screen par: Send white light
+  - prerequisites: Composition of white light
+- **p017-i9** · diagram_label · figure · both · exam high
+  - Absorbing sample — labels the sample through which the white light passes.
+    - what: What does this sample do? → It reduces the transmitted light intensity at selected wavelengths.
+    - which: Which sample does the caption discuss? → Unexcited atomic hydrogen.
+      - how: How can an atom absorb a selected photon? → A photon can raise an electron to an allowed higher level when its energy matches the level separation. _(outside the book)_
+  - **khola (unpack):**
+    - Absorbing sample yaani आने वाली light में से कुछ wavelengths की energy लेने वाला sample · image: छन्नी कुछ चीज़ें रोककर बाकी आगे जाने देती है
+    - kyon: The experiment asks which parts of white light the atoms take up. _[standard]_ → The sample is placed before dispersion so its effect appears in the transmitted spectrum. _[book]_
+    - example / jagah: Circle in path (b).
+    - aage: Selected dark lines appear after dispersion.
+    - screen par: Absorb selected photons
+    - is level ke liye: Energy matching is needed; atoms do not absorb an arbitrary continuous range.
+  - prerequisites: Atomic energy differences; Photon energy
+- **p017-i10** · diagram_label · figure · both · exam medium
+  - Prism — labels the triangular element separating the light transmitted through the absorbing sample.
+    - what: What light reaches this prism? → White light after transmission through the absorbing sample and passage through the slit.
+    - which: Which detector receives its separated rays? → The lower film or detector in path (b).
+      - how: How does its function compare with the upper prism? → Both disperse light by wavelength; this one analyses transmitted light rather than light supplied by an excited sample.
+  - **khola (unpack):**
+    - kyon: Intensity deficits are difficult to distinguish while wavelengths overlap. _[standard]_ → Dispersion places the transmitted components at separate positions. _[standard]_
+    - example / jagah: Lower prism in Fig. 2.10.
+    - aage: Reduced components become identifiable spectral lines.
+    - screen par: Separate transmitted rays
+  - prerequisites: Dispersion; Transmitted light
+- **p017-i11** · diagram_label · figure · both · exam low
+  - Film or detector — labels the recording surface for the separated transmitted light.
+    - what: What is recorded at this surface? → The absorption spectrum of the transmitted light.
+    - which: Which optical element sends light to it? → The lower prism.
+      - how: How is absorption evident in the record? → Selected positions have lower intensity than the surrounding spectral background, producing dark lines.
+  - **khola (unpack):**
+    - kyon: The transmitted components need to be compared in intensity. _[standard]_ → The detector records their separated positions and intensity deficits. _[standard]_
+    - example / jagah: Lower screen in Fig. 2.10.
+    - aage: The recorded strip exposes the sample's selective absorption.
+    - screen par: Record dark gaps
+  - prerequisites: Dispersion; Light intensity
+- **p017-i12** · diagram_label · figure · both · exam medium
+  - Increasing wavelength — right-pointing arrow above the absorption spectrum.
+    - what: What increases towards the right? → The wavelength represented by positions on the absorption strip.
+    - which: Which orientation allows comparison with emission? → Both strips use the same left-to-right direction of increasing wavelength.
+      - how: How should the two patterns be compared? → Compare corresponding wavelength positions, not merely overall brightness or colour. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The two spectra need a common direction for comparison. _[standard]_ → Both arrows place longer wavelengths towards the right. _[book]_
+    - example / jagah: Arrow over the lower strip.
+    - aage: Dark and bright line positions can be matched.
+    - screen par: Align the wavelength axes
+  - prerequisites: Wavelength; Reading the upper spectral arrow
+- **p017-i13** · diagram_label · figure · both · exam high
+  - Absorption spectrum — labels the coloured strip crossed by dark lines at selected wavelengths.
+    - what: What do the dark lines represent? → Reduced transmitted intensity at wavelengths absorbed by the sample.
+    - which: Which emission features correspond to these dark lines? → The bright emission lines at the same wavelengths in the upper strip.
+      - why: Why is this still called a line spectrum? → The intensity changes occur at distinct wavelengths, giving separate lines rather than a uniform reduction across the spectrum. _(outside the book)_
+  - **khola (unpack):**
+    - Absorption spectrum yaani sample से निकलने वाली light का ऐसा record जिसमें कुछ wavelengths कमज़ोर हैं · image: रंगीन पट्टी पर पतली काली धारियाँ
+    - kyon: We need a record of the wavelengths removed from incident light. _[standard]_ → Selected intensity deficits appear as dark spectral lines. _[book]_
+    - example / jagah: Lower strip in Fig. 2.10.
+    - aage: Absorption and emission provide complementary wavelength patterns.
+    - screen par: Darken selected lines
+  - prerequisites: Transmitted intensity; Line emission spectrum
+- **p017-i14** · caption · definition · both · exam high
+  - Fig. 2.10 (a) Atomic emission. The light emitted by a sample of excited hydrogen atoms (or any other element) can be passed through a prism and separated into certain discrete wavelengths. Thus an emission spectrum, which is a photographic recording of the separated wavelengths is called as line spectrum.
+    - what: What name answers the puzzle of separate bright wavelengths? → A line emission spectrum is the recorded pattern of discrete wavelengths emitted by an excited atomic sample.
+    - evidence: What observation makes 'line' an appropriate name? → The prism separates the emitted light into certain discrete wavelengths rather than a continuous band.
+      - why: Why do discrete wavelengths imply discrete energy changes? → Each photon has energy hc/λ, so selected wavelengths correspond to selected energy differences between atomic states. _(outside the book)_
+  - **khola (unpack):**
+    - line spectrum yaani लगातार सारे रंग नहीं, अलग तय wavelengths पर lines वाला spectrum · image: barcode की अलग-अलग धारियाँ; यहाँ हर धारी एक wavelength की जगह बताती है
+    - kyon: We need to know whether atomic light contains every wavelength. _[standard]_ → A prism reveals selected separate wavelengths. _[book]_ → Their recorded pattern is called a line spectrum. _[book]_
+    - example / jagah: Excited hydrogen or another atomic element.
+    - aage: The line pattern calls for a model of discrete atomic energy changes.
+    - screen par: Resolve a beam into lines
+    - is level ke liye: A line spectrum is not a continuous spectrum.
+  - prerequisites: Photon energy; Atomic excitation; Dispersion
+- **p017-i15** · caption · cause_effect · both · exam high
+  - Any sample of reasonable size contains an enormous number of atoms. Although a single atom can be in only one excited state at a time, the collection of atoms contains all possible excited states. The light emitted as these atoms fall to lower energy states is responsible for the spectrum.
+    - why: How can many lines appear if one atom occupies only one excited state at a time? → The sample contains an enormous number of atoms. The book describes different excited states across this collection; their downward changes produce the recorded light.
+    - how: How is the emitted light generated? → Atoms emit light as they fall from excited states to lower energy states.
+      - how: How does one downward transition determine a photon wavelength? → The energy lost by the atom is carried by a photon, ΔE = hν = hc/λ. Different allowed gaps can therefore produce different lines. _(outside the book)_
+      - exception: Must a finite laboratory sample literally populate every possible excited state? → No. Actual populations depend on excitation conditions. The useful point is that many atoms can occupy different excited states; a multi-line record does not require one atom to occupy them simultaneously. _(outside the book)_
+  - **khola (unpack):**
+    - collection of atoms yaani एक atom नहीं, बहुत सारे atoms को साथ देखकर बात करना · image: सीढ़ियों पर अलग-अलग ऊँचाई पर खड़े कई लोग
+    - kyon: One atom in one state seems unable to explain a many-line record at one time. _[standard]_ → A macroscopic sample contains many atoms in different excited states. _[book]_ → Their downward transitions supply different emitted wavelengths. _[book]_
+    - example / jagah: A sample of excited hydrogen atoms.
+    - aage: Multiple spectral lines are compatible with discrete states for individual atoms.
+    - screen par: Populate levels, then drop and emit
+    - is level ke liye: A state occupied by an atom and a transition between states are different ideas.
+  - prerequisites: A sample contains many atoms; Energy levels; Photon emission
+- **p017-i16** · caption · comparison · both · exam high
+  - (b) Atomic absorption. When white light is passed through unexcited atomic hydrogen and then through a slit and prism, the transmitted light is lacking in intensity at the same wavelengths as are emitted in (a) The recorded absorption spectrum is also a line spectrum and the photographic negative of the emission spectrum.
+    - compare: How do the emission and absorption records compare? → The absorption spectrum has reduced intensity at the same wavelengths that appear in emission. The book calls it the photographic negative of the emission spectrum.
+    - difference: What changes between the two line patterns? → Emission gives bright lines from an excited sample; absorption gives dark intensity deficits in transmitted white light.
+      - why: Why can corresponding absorption and emission transitions have the same wavelength? → The same pair of levels has the same energy separation in either direction. Absorption takes that energy in; emission releases it. _(outside the book)_
+        - exception: Does the schematic guarantee identical line strengths and every line under any conditions? → No. Observed absorption also depends on population of the lower state. For example, Balmer absorption needs atoms in n = 2; a purely ground-state hydrogen population primarily absorbs Lyman transitions. _(outside the book)_
+  - **khola (unpack):**
+    - photographic negative yaani जहाँ एक record में उजली line है, दूसरे में उसी जगह कम रोशनी की line · image: photo के negative में उजले और गहरे हिस्सों का उलटा दिखना
+    - kyon: We need to relate light given out to light taken in by the same atoms. _[standard]_ → Reversing a transition preserves its energy gap. _[standard]_ → Corresponding wavelengths therefore appear bright in emission and weak in absorption. _[book]_
+    - example / jagah: The two spectral strips of Fig. 2.10.
+    - aage: Line position identifies an energy gap; contrast distinguishes emission from absorption.
+    - screen par: Overlay and invert line contrast
+    - is level ke liye: State populations govern which absorption transitions are actually observable.
+  - prerequisites: Emission lines; White light; Upward and downward transitions
+- **p017-i17** · paragraph · facts_numbers · both · exam high
+  - that if spectral lines are expressed in terms of wavenumber (ν̄), then the visible lines of the hydrogen spectrum obey the following formula:
+    - what: What quantity makes a compact formula for the visible hydrogen lines possible? → The page expresses their positions as wavenumbers, denoted ν̄.
+    - evidence: Which part of hydrogen's spectrum is covered by the next formula? → The visible lines of the hydrogen spectrum.
+      - how: How is wavenumber related to wavelength? → Wavenumber is reciprocal wavelength, ν̄ = 1/λ. If wavelength is in centimetres, wavenumber is in cm⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - wavenumber yaani wavelength का उलटा, यानी 1/λ · image: एक तय लंबाई में छोटी लहरें ज़्यादा बार समाती हैं
+    - kyon: We need a numerical way to describe where spectral lines occur. _[standard]_ → The book uses reciprocal wavelength to state a simple pattern for visible hydrogen lines. _[book]_
+    - example / jagah: Visible hydrogen spectrum and equation (2.8).
+    - aage: Larger wavenumber means shorter wavelength.
+    - screen par: Replace wavelength by its reciprocal
+    - is level ke liye: With ν̄ in cm⁻¹, λ in nm is 10⁷/ν̄; frequency instead has unit s⁻¹.
+  - prerequisites: Wavelength; Reciprocal of a number
+- **p017-i18** · equation · facts_numbers · both · exam high
+  - ν̄ = 109,677 (1/2² − 1/n²) cm⁻¹  (2.8)
+where n is an integer equal to or greater than 3 (i.e., n = 3,4,5,....)
+    - what: What does each symbol and number in equation (2.8) mean? → ν̄ is the line wavenumber in cm⁻¹. The coefficient is 109,677 cm⁻¹. The fixed denominator 2² identifies the Balmer series, and n takes integer values 3, 4, 5 and higher.
+    - evidence: What limits the permitted n values? → The line below the equation explicitly requires an integer n equal to or greater than 3.
+      - why: Why must n exceed 2 in an emission interpretation? → The transition ends at n = 2 and starts at a higher level. n = 2 gives no energy change; n below 2 would make this ordered difference negative. _(outside the book)_
+      - how: How is the first Balmer wavelength calculated? → For n = 3, ν̄ = 109,677(1/4 − 1/9) = 109,677 × 5/36 = 15,232.9 cm⁻¹. Thus λ = 1/ν̄ = 6.56475 × 10⁻⁵ cm, approximately 656.5 nm. _(outside the book)_
+        - consequence: What happens as n increases? → The 1/n² term decreases, so wavenumber rises towards 109,677/4 cm⁻¹ and wavelength falls towards the series limit. Adjacent lines approach one another. _(outside the book)_
+  - **khola (unpack):**
+    - n yaani इस formula में 3 से शुरू होने वाला पूरा number; emission में ऊपर वाले level का number · image: दूसरी मंज़िल तक नीचे आते हुए तीसरी, चौथी या पाँचवीं मंज़िल से चलना
+    - kyon: A separate wavelength is needed for each visible hydrogen line. _[book]_ → Keep 2 fixed and choose an allowed integer n. _[book]_ → Calculate the wavenumber, then take its reciprocal to obtain wavelength. _[standard]_
+    - example / jagah: Worked first line: n = 3 gives approximately 656.5 nm using the printed constant.
+    - aage: The whole Balmer family is generated by one fixed lower index and a changing upper index.
+    - screen par: Fix 2, vary n and calculate
+    - is level ke liye: Use the printed cm⁻¹ unit consistently; n is dimensionless. The series limit is a limiting value, not a finite integer n.
+  - prerequisites: Wavenumber is reciprocal wavelength; Squares and fractions; Energy-level indices; Centimetre-to-nanometre conversion
+- **p017-i19** · definition · definition · both · exam high
+  - The series of lines described by this formula are called the Balmer series. The Balmer series of lines are the only lines in the hydrogen spectrum which appear in the visible region of the electromagnetic spectrum.
+    - what: What is the Balmer series? → It is the hydrogen line family described by equation (2.8), with the fixed index 2 and variable integer n ≥ 3.
+    - evidence: How does this page connect the family to visible light? → It calls Balmer the hydrogen series appearing in the visible region and lists 'Visible' in its table row.
+      - why: Why are these lines treated as one family? → They share the same lower level, n = 2, while their upper levels differ. _(outside the book)_
+      - exception: Does the visible classification mean every Balmer member is visibly detectable? → No. The standard classification refers to its prominent visible lines. High members approach the series limit near 364.7 nm, in the near ultraviolet. _(outside the book)_
+  - **khola (unpack):**
+    - Balmer series yaani hydrogen की lines का वह परिवार जिसका नीचे वाला level 2 है · image: अलग मंज़िलों से आने वाले लोग एक ही दूसरी मंज़िल पर पहुँचते हैं
+    - kyon: The formula generates many related lines, so the family needs a name. _[standard]_ → The book names it the Balmer series and associates it with visible light. _[book]_
+    - example / jagah: Hydrogen's prominent visible spectral lines.
+    - aage: A common lower level becomes the basis for classifying the other series.
+    - screen par: Group transitions ending at 2
+    - is level ke liye: Distinguish the table's conventional region label from the high-n series-limit nuance.
+  - prerequisites: Equation (2.8); Visible and ultraviolet regions
+- **p017-i20** · paragraph · facts_numbers · both · exam medium
+  - The Swedish spectroscopist, Johannes Rydberg, noted that all series of lines in the hydrogen spectrum could be described by the following expression:
+    - what: What limitation of the Balmer formula is addressed next? → The discussion moves from the visible Balmer family to an expression describing all hydrogen spectral series.
+    - evidence: Who is credited with recognising this general expression? → The page credits Johannes Rydberg, a Swedish spectroscopist.
+      - how: How is the mathematical rule generalised? → The fixed lower index 2 in the Balmer expression is replaced by a variable lower index n₁, paired with a higher index n₂.
+  - **khola (unpack):**
+    - spectroscopist yaani spectra को देखकर light और पदार्थ के बारे में अध्ययन करने वाला वैज्ञानिक · image: रंगों की अलग धारियाँ देखकर उनका pattern खोजता व्यक्ति
+    - kyon: The Balmer rule handles one family but hydrogen has other series. _[book]_ → Rydberg's expression allows a changing lower index and describes them together. _[book]_
+    - example / jagah: Transition from equation (2.8) to equation (2.9).
+    - aage: One rule replaces separate formulas for separate series.
+    - screen par: Replace fixed 2 with n₁
+  - prerequisites: Balmer formula; Meaning of a spectral series
+- **p017-i21** · equation · facts_numbers · both · exam high
+  - ν̄ = 109,677 (1/n₁² − 1/n₂²) cm⁻¹  (2.9)
+where n₁ = 1,2........
+n₂ = n₁ + 1, n₁ + 2......
+    - what: What are the symbols and permitted indices in the general expression? → ν̄ is wavenumber in cm⁻¹; n₁ and n₂ are dimensionless positive integers. n₁ can be 1, 2 and higher, and n₂ is a larger integer, starting at n₁ + 1. The coefficient is 109,677 cm⁻¹.
+    - evidence: How does the equation include the Balmer formula? → Setting n₁ = 2 gives the 1/2² term of equation (2.8), with n₂ = 3, 4, 5 and higher.
+      - why: Why subtract the upper-index reciprocal square from the lower-index one? → Since n₂ > n₁, 1/n₁² is larger than 1/n₂². This ordering gives a positive wavenumber for the photon associated with the gap. _(outside the book)_
+      - how: How can the equation identify a line outside the Balmer family? → For n₁ = 1 and n₂ = 2, ν̄ = 109,677(1 − 1/4) = 82,257.75 cm⁻¹. Its wavelength is approximately 121.6 nm, the first Lyman line in ultraviolet. _(outside the book)_
+        - how: How should n₁ and n₂ be interpreted for absorption rather than emission? → They still label the lower and higher levels. Emission runs from n₂ to n₁; absorption runs from n₁ to n₂, with the same positive photon energy. _(outside the book)_
+  - **khola (unpack):**
+    - n₁ yaani नीचे वाले energy level का number · image: सीढ़ी पर नीचे वाला तय पायदान
+    - n₂ yaani ऊपर वाले energy level का number, जो n₁ से बड़ा है · image: उसी सीढ़ी पर ऊपर का पायदान
+    - kyon: We need one expression for several hydrogen line families. _[book]_ → Choose a lower index n₁ and a larger index n₂. _[book]_ → Their reciprocal-square difference gives the line wavenumber after multiplication by the constant. _[book]_
+    - example / jagah: n₁ = 1, n₂ = 2 gives approximately 121.6 nm.
+    - aage: Changing n₁ changes the series; changing n₂ within a fixed series changes the line.
+    - screen par: Choose two levels and calculate the gap
+    - is level ke liye: For a series limit take n₂ → ∞; the first line instead has n₂ = n₁ + 1.
+  - prerequisites: Reciprocal wavelength; Fraction arithmetic; Energy-level indices; Emission and absorption
+- **p017-i22** · definition · definition · both · exam high
+  - The value 109,677 cm⁻¹ is called the Rydberg constant for hydrogen.
+    - what: What is the Rydberg constant for hydrogen on this page? → It is the coefficient 109,677 cm⁻¹ used in the hydrogen wavenumber expressions.
+    - evidence: Where is the same value used? → It multiplies the reciprocal-square difference in both equations (2.8) and (2.9).
+      - why: Why does the constant have inverse-length units? → The bracket contains dimensionless level numbers, so the coefficient must carry the inverse-length units required for wavenumber. _(outside the book)_
+      - how: How is this value expressed in m⁻¹? → 109,677 cm⁻¹ equals 1.09677 × 10⁷ m⁻¹ because one inverse centimetre equals 100 inverse metres. _(outside the book)_
+  - **khola (unpack):**
+    - Rydberg constant yaani hydrogen के इस formula में बार-बार आने वाला तय coefficient · image: एक ही scale जिससे अलग-अलग gaps का आकार निकाला जाए
+    - kyon: The index difference alone gives no length unit. _[standard]_ → Multiplication by the Rydberg constant gives the required wavenumber scale. _[standard]_
+    - example / jagah: Both hydrogen line formulas on this page.
+    - aage: A unit mismatch in the constant produces a wrong wavelength.
+    - screen par: Attach units to the coefficient
+    - is level ke liye: Use R_H as a standard shorthand if needed; the page supplies its value rather than that symbol.
+  - prerequisites: Wavenumber; Dimensions; Centimetres and metres
+- **p017-i23** · paragraph · classification · both · exam high
+  - The first five series of lines that correspond to n₁ = 1, 2, 3, 4, 5 are known as Lyman, Balmer, Paschen, Bracket [Brackett] and Pfund series, respectively, Table 2.3 shows these series of transitions in the hydrogen spectrum. Fig. 2.11 (page, 46) shows the Lyman, Balmer and Paschen series of transitions for hydrogen atom.
+    - which: Which names correspond to n₁ = 1 through 5? → In order: Lyman, Balmer, Paschen, Brackett and Pfund.
+    - difference: What distinguishes one series from another? → Each has a different fixed n₁ value; within each series n₂ takes larger integer values.
+      - how: How can a transition be assigned without memorising each individual line? → Identify its lower level. That lower index selects the series; the higher level selects a member within it. _(outside the book)_
+    - where: Where does the book direct the learner for representations of the series? → Table 2.3 on this page lists them, and Fig. 2.11 on page 46 is said to show Lyman, Balmer and Paschen transitions.
+  - **khola (unpack):**
+    - series yaani एक तय नीचे वाले level से जुड़ी lines का परिवार · image: अलग रास्तों से आने वाली बसें एक ही आखिरी stop पर पहुँचें
+    - kyon: Many hydrogen lines need an organising rule. _[standard]_ → Keep n₁ fixed to form one family. _[book]_ → Name the families for n₁ = 1 to 5 in the printed order. _[book]_
+    - example / jagah: A 5 → 3 emission transition belongs to Paschen, not Pfund.
+    - aage: The lower index, not the upper one, controls the series name.
+    - screen par: Sort transitions by their lower endpoint
+    - is level ke liye: The 5 → 3 example is a standard application of the book's mapping.
+  - prerequisites: General Rydberg expression; Lower and upper energy levels
+- **p017-i24** · paragraph · facts_numbers · both · exam medium
+  - Of all the elements, hydrogen atom has the simplest line spectrum. Line spectrum
+    - what: Which element is said to have the simplest line spectrum? → Hydrogen is identified as having the simplest line spectrum among the elements.
+    - evidence: What on this page illustrates its mathematical simplicity? → The page gives a single general expression that describes its spectral series.
+      - why: Why is hydrogen simpler than multi-electron atoms? → A neutral hydrogen atom has one electron, so there is no electron–electron repulsion to complicate its electronic energy levels. _(outside the book)_
+      - consequence: Does simplest mean that hydrogen has just one line? → No. It has many allowed transitions and several series; simplest refers to the underlying atomic system and spectral pattern, not a single emitted wavelength. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Explaining complex spectra needs a manageable starting atom. _[standard]_ → Hydrogen's one-electron system avoids electron–electron interactions. _[standard]_ → The book therefore presents its spectrum as the simplest elemental line spectrum. _[book]_
+    - example / jagah: Hydrogen as the first atomic spectrum studied quantitatively.
+    - aage: Its simple pattern motivates energy-level explanations of atomic spectra.
+    - screen par: Zoom to one electron
+    - is level ke liye: The trailing words 'Line spectrum' begin an unfinished sentence; do not supply its continuation.
+  - prerequisites: Hydrogen has one electron; Spectral series
+- **p017-i25** · table · classification · both
+  - Table 2.3 The Spectral Lines for Atomic Hydrogen. Columns: Series | n₁ | n₂ | Spectral Region. Rows in order: Lyman, Balmer, Paschen, Brackett, Pfund.
+- **p017-i26** · table_row · classification · both · exam high
+  - Series: Lyman | n₁: 1 | n₂: 2,3.... | Spectral Region: Ultraviolet
+    - which: Which transitions belong to the Lyman series? → Those with lower index n₁ = 1 and upper indices n₂ = 2, 3 and higher; the table places this series in ultraviolet.
+    - difference: How does Lyman differ from Balmer? → Lyman has n₁ = 1 and is ultraviolet; Balmer has n₁ = 2 and is labelled visible.
+      - why: Why are Lyman photons relatively high in energy? → Transitions involving the ground level have large energy gaps. For corresponding members such as the first lines, this gives shorter wavelengths than the later series. _(outside the book)_
+  - **khola (unpack):**
+    - Ultraviolet yaani visible violet से छोटी wavelength वाला हिस्सा, जो आँख को नहीं दिखता · image: इंद्रधनुष के violet सिरे से आगे का अदृश्य हिस्सा
+    - kyon: To classify a line, identify its lower index. _[standard]_ → n₁ = 1 selects Lyman, whose higher indices begin at 2. _[book]_ → The table assigns this series to ultraviolet. _[book]_
+    - example / jagah: 2 → 1 is the first Lyman emission transition.
+    - aage: A transition to level 1 is not Balmer.
+    - screen par: Collect arrows at level 1
+    - is level ke liye: Use the lower endpoint to name the series even when the upper level is 3 or 4.
+  - prerequisites: General Rydberg formula; Ultraviolet versus visible
+- **p017-i27** · table_row · classification · both · exam high
+  - Series: Balmer | n₁: 2 | n₂: 3,4.... | Spectral Region: Visible
+    - which: Which index pair pattern selects Balmer? → n₁ is fixed at 2, while n₂ begins at 3 and continues through higher integers.
+    - difference: How does this row differ from Paschen? → Balmer fixes n₁ = 2 and is labelled visible; Paschen fixes n₁ = 3 and is infrared.
+      - how: How does the row connect to equation (2.8)? → Its fixed n₁ = 2 supplies the 1/2² term and its n₂ values supply n = 3, 4 and higher.
+  - **khola (unpack):**
+    - Visible yaani light का वह हिस्सा जिसे आँख देख सकती है · image: इंद्रधनुष के दिखाई देने वाले रंग
+    - kyon: A line ending at 2 needs to be assigned to a family. _[standard]_ → The row names that family Balmer and starts its upper indices at 3. _[book]_
+    - example / jagah: 3 → 2 is the first Balmer emission line.
+    - aage: The table and the specific Balmer formula describe the same family.
+    - screen par: Match row 2 to denominator 2²
+    - is level ke liye: Use visible for the table match; the high-n near-ultraviolet limit is explained separately.
+  - prerequisites: Balmer formula; Lower and upper indices
+- **p017-i28** · table_row · classification · both · exam high
+  - Series: Paschen | n₁: 3 | n₂: 4,5.... | Spectral Region: Infrared
+    - which: Which transitions form Paschen? → The lower index is 3, and upper indices are 4, 5 and higher; the spectral region is infrared.
+    - difference: How is Paschen distinguished from Brackett despite their shared region? → Paschen has n₁ = 3 and begins with n₂ = 4; Brackett has n₁ = 4 and begins with n₂ = 5.
+      - how: How would 5 → 3 be classified? → Its lower level is 3, so it is a Paschen emission line; the upper index 5 does not make it Pfund. _(outside the book)_
+  - **khola (unpack):**
+    - Infrared yaani visible red से लंबी wavelength वाला अदृश्य हिस्सा · image: गरम चीज़ से निकलने वाली ऐसी radiation जिसे आँख रंग की तरह नहीं देखती
+    - kyon: Several series share infrared, so region alone cannot name a line. _[book]_ → Use the fixed lower index 3 to identify Paschen. _[book]_
+    - example / jagah: 4 → 3 and 5 → 3 transitions.
+    - aage: The lower index distinguishes infrared series from one another.
+    - screen par: Group at level 3
+    - is level ke liye: Do not use n₂ as the series identifier.
+  - prerequisites: Rydberg indices; Spectral regions
+- **p017-i29** · table_row · classification · both · exam high
+  - Series: Brackett | n₁: 4 | n₂: 5,6.... | Spectral Region: Infrared
+    - which: Which indices define Brackett? → n₁ = 4 with n₂ = 5, 6 and higher, in the infrared region.
+    - difference: What distinguishes Brackett from Pfund? → Brackett fixes the lower index at 4; Pfund fixes it at 5. Both are infrared in the table.
+      - how: How is its first line selected? → Take the smallest allowed upper index, one above 4, so the first emission line is 5 → 4. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: An infrared line still needs its specific family identified. _[standard]_ → A lower index of 4 selects Brackett; the next allowed upper index is 5. _[book]_
+    - example / jagah: 5 → 4 is the first Brackett emission line.
+    - aage: Different infrared series correspond to different lower levels.
+    - screen par: Collect arrows at level 4
+    - is level ke liye: The paragraph's 'Bracket' is a printed spelling error; the table gives Brackett.
+  - prerequisites: Fixed lower index; First member of a series
+- **p017-i30** · table_row · classification · both · exam high
+  - Series: Pfund | n₁: 5 | n₂: 6,7.... | Spectral Region: Infrared
+    - which: Which indices define the Pfund series? → The lower index is 5 and the upper indices are 6, 7 and higher; its region is infrared.
+    - difference: How does Pfund differ from the other infrared rows? → Paschen, Brackett and Pfund have lower indices 3, 4 and 5 respectively, although all three are listed as infrared.
+      - how: How can the first Pfund line and its limit be distinguished? → The first line uses n₂ = 6 with n₁ = 5; the series limit keeps n₁ = 5 and lets n₂ tend to infinity. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Complete the five-family map without confusing upper and lower indices. _[standard]_ → Fix n₁ = 5 and let n₂ begin at 6 to obtain Pfund. _[book]_
+    - example / jagah: 6 → 5 and 7 → 5 transitions.
+    - aage: The five rows establish the common rule n₂ > n₁.
+    - screen par: Collect arrows at level 5
+    - is level ke liye: The table lists the first five series, not a restriction that n₁ can never exceed 5.
+  - prerequisites: Lower and upper indices; First line and series limit
