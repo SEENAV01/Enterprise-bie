@@ -500,7 +500,13 @@ def drawn_fractions(page, lines: list) -> dict:
         def half(above):
             found = [(g, l) for l in lines for g in l.glyphs if a - 1 <= (g.x0 + g.x1) / 2 <= b + 1
                      and (y - FRACTION_GAP <= g.bottom <= y + 0.5 if above else y - 0.5 <= g.top <= y + FRACTION_GAP)]
-            return found if len({l.id for _, l in found}) == 1 else []
+            if len({l.id for _, l in found}) != 1:
+                return []
+            line = found[0][1]                # a half's marks go with it: the ᵢ under Bohr's n hangs below the window
+            taken = {id(g) for g, _ in found}
+            return found + [(m, line) for m in line.glyphs if m.mark and id(m) not in taken
+                            and (m.middle < y if above else m.middle > y) and any(
+                                _touches(m, g) or (g.mark and abs(m.x0 - g.x0) <= 0.6) for g, _ in found)]
         top, low = half(True), half(False)
         if not top or not low:
             continue
@@ -728,8 +734,65 @@ def _host(mark: Glyph, lines: list):
 
 
 def _as_mark(glyph: Glyph, lower: bool) -> Glyph:
-    return Glyph(glyph.text.translate(SUB if lower else SUP), glyph.x0, glyph.x1, glyph.top, glyph.bottom, glyph.size,
-                 mark=True)
+    text = glyph.text.translate(SUB if lower else SUP)
+    if text in LETTER_MARKS:                 # a letter Unicode has no small form of: Bohr's n_f
+        text = ("_" if lower else "^") + text
+    return Glyph(text, glyph.x0, glyph.x1, glyph.top, glyph.bottom, glyph.size, mark=True)
+
+
+# Bohr's 1/nᵢ² − 1/n_f² (Chemistry 2, page 20; 15 December 2026): the small i and f under each n stand in the text
+# layer's line of whatever runs at their height in the other column ("magnitude of velocity of electron i f"), so the
+# sum read "1/n² − 1/n²" and a sentence ended in letters it never had. A small i, f, n or x that touches a full glyph of
+# another line from its lower right, and no glyph of its own line on either side, is that glyph's subscript, where that
+# glyph ends a symbol of at most three (E, ∆H, mV) and the letter is not printed on another glyph (a figure's scrap).
+LETTER_MARKS = set("fhjklmpst")      # SUB maps n, x and i; these stay letters, written n_f
+STRAY_LETTERS = set("ifnx")
+
+
+def _symbol_run(line, glyph) -> int:
+    """How many glyphs the word ending at ``glyph`` has: a subscript hangs from a symbol (E, ∆H, mV, CₓH), never from
+    the end of a running word ("energy status of thee", a figure's n beside it)."""
+    ordered = sorted((g for g in line.glyphs if not g.mark), key=lambda g: g.x0)
+    at = next(i for i, g in enumerate(ordered) if g is glyph)
+    run = 1
+    while at > 0 and not ordered[at - 1].space_after and glyph.x0 - ordered[at - 1].x1 <= 2.0:
+        at, glyph, run = at - 1, ordered[at - 1], run + 1
+    return run
+
+
+def stray_subscripts(lines: list, body: float) -> dict:
+    """Move each small letter subscript the text layer put in another line to the glyph it hangs from; returns {id of a
+    line left empty: id of the line its letters went to}."""
+    absorbed = {}
+    for line in lines:
+        keep = []
+        for g in line.glyphs:
+            host = None
+            alone = not any(o is not g and (-3 <= g.x0 - o.x1 <= 1.5 or -1.5 <= o.x0 - g.x1 <= 3)
+                            and abs(o.middle - g.middle) <= o.bottom - o.top for o in line.glyphs)
+            # a small letter printed on another glyph is a figure's scrap ("thee" + a graph's n), not a subscript
+            on_glyph = any(q is not g and not q.mark and q.x0 - 0.5 <= g.x0 < q.x1 - 0.5 and q.top < g.bottom
+                           and g.top < q.bottom for l in lines for q in l.glyphs)
+            if g.text in STRAY_LETTERS and g.size <= SMALL * body + 0.05 and not g.mark and alone and not on_glyph:
+                host = next((other for other in lines if other is not line and any(
+                    not o.mark and o.size > g.size / SMALL - 0.05 and _touches(g, o) and g.middle > o.middle
+                    and g.top > o.top and _symbol_run(other, o) <= 3 for o in other.glyphs)), None)
+            if host is None:
+                keep.append(g)
+                continue
+            host.glyphs.append(_as_mark(g, True))
+            host.changed = True
+            absorbed.setdefault(line.id, host.id)
+        if len(keep) != len(line.glyphs):
+            line.glyphs = keep
+            line.changed = True
+            if keep:
+                line.text = text_of(keep)
+                absorbed.pop(line.id, None)
+    for line in lines:
+        if line.changed and line.glyphs:
+            line.text = text_of(line.glyphs)
+    return absorbed
 
 
 def attach_marks(lines: list, body: float) -> dict:
@@ -1437,6 +1500,8 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
     numbered = cid_letters(lines)
     signs = symbol_signs(lines)
     absorbed = attach_marks(lines, body)
+    strays = stray_subscripts(lines, body)
+    absorbed.update(strays)
     capitals = join_capitals(lines)
     absorbed.update(capitals)
     if capitals:
