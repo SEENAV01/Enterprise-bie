@@ -6057,6 +6057,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 15 December 2026: a table's small digits by a vote of three reads (PR `books-ocr-vote`)
+
+- **Taught (job `ocr1` and the 94 files):** OCR at one resolution slips on a table's figures ("9A" for Bone's 9.4 in
+  Physics 8's Table 8.1, "-601,70" in Chemistry 5's Table 5.2, "107" for 10⁻⁷ all down Chemistry 6's Ksp table), and
+  each resolution slips on different words (at 300 dpi Table 8.1's Concrete read "AO" for 40; at 200 and 400 it read
+  40). No single resolution wins.
+- **Changed:** a table picture (a region under a "Table" caption) is read at 300 and 400 dpi too, and `reading.vote_words`
+  takes a word from them only where both see one word in its place (no other first-read word inside it), agree, and are
+  surer than the first read, and the change is fair (`_fair_vote`: no sign dropped or added, no letters or digits lost
+  beyond one, no mark a table does not print, no formula made a non-formula). The page's notes list what the vote
+  changed. A first prototype without the last rules changed 65 words, wrong ones among them ("+34" → "34", "Rid" and
+  "ider" both "Rider", "MnS" → "Mns", "8904|8910" → "|", "BO" → "B~"); each rule came from one of them.
+- **Measured:** on the 94 files 35 words changed, each checked against the page image (Claude's contact sheets): 32
+  right (Table 8.1's 9.4, -601.70, -924.54, 239.73, H(g), PCl5(s), AgCl, Mercurous, Granite, the Ksp table's eleven
+  powers 10-7 … 10-53, Physics 2's 3.43 and 4.25 …), 3 neither better nor worse (a comma, a lost square, a lost
+  subscript), 0 wrong; time on three table-heavy chapters (Chemistry 5 and 6, Physics 8) 120.5 → 141.1 seconds, no AI.
+  Tests: the reader's suite 54 → 59 (a slip mended, both reads needed and surer, a sign and a formula kept, a wide word
+  over two pieces nobody's, unfair votes refused); the book, brain and passed-output suites unchanged.
+
 ## 15 December 2026: the VM reads a table printed as a picture (job `ocr1`, docs PR `vm-ocr-proof`)
 
 - **Navin's card:** "VM par OCR saabit karo". Part 5 had made the VM runner unpack its own tesseract (no root), and
