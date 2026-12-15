@@ -62,6 +62,16 @@ a hint, gives hints in steps without the answer, then a new question of the same
 (Bayesian knowledge tracing, a few lines of code) chooses what to revise; new questions join the bank for the next
 build. Built with the app, after the course line (script, film, game, notes) is whole.
 
+**From GPT-6.3 Astra's chat with Navin (15 December; he shared it).** The repository stays public for now (his
+decision, 18:51); it is looked at again near production. Two points join the long road: training rights (training a
+model on a publisher's books, and selling it, is a copyright question to settle before any training; not legal
+advice), and the data bank's fields (permitted source and references, concepts, prerequisites, checked solutions,
+lesson plans, approved narration, scene specifications, code before and after correction, rendered films, rejected
+outputs, Navin's feedback, teacher evaluations, learners' outcomes without their personal data; each with provenance,
+licence, model and software versions and quality scores). Ideas left with him: BIE as a product of its own for
+publishers and institutions beside Koncepto for learners; Astra for Koncepto's marketing, business and research
+while Claude builds BIE (one maker per kind of work).
+
 **Leads from Navin's daily AI digest (Meta AI, 11–15 December), by where they would help.** Leads, not facts: two
 were checked on the web (GPT-6.3 Astra; the 19-university trial of instructor-designed AI, arXiv 2611.19099); the rest
 are checked before use.
