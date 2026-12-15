@@ -141,6 +141,20 @@ class Problems(unittest.TestCase):
         f["lines"][beat["hint"]]["en"] = "Think: " + right
         self.assertTrue(any(f"({beat['key']}): the hint already says the right option's own words" in p for p in khel.problems(f)))
 
+    def test_only_the_right_option_may_not_repeat_the_questions_term(self):
+        # GPT-6.3 Astra's review for Navin (15 December 2026): "Which enzyme fixes HCO₃⁻ onto PEP?" with "PEP
+        # carboxylase" the only option saying PEP is answered from the words; the passed 11.8 game kept "PEP itself"
+        import gzip
+        form = json.loads(gzip.decompress((ROOT / "tests" / "fixtures" / "passed_outputs" / "khel" / "kh6-118.json.gz")
+                                          .read_bytes()))["form"]
+        beat = next(b for b in form["beats"] if b.get("key") == "enzyme")
+        self.assertFalse(any("only the right option repeats" in p for p in khel.problems(form, voice_text=False)))
+        beat["options"] = [o for o in beat["options"] if o["t"] != "PEP itself"] + [{"t": "Pyruvate kinase", "x": beat["options"][1]["x"] + " "}]
+        self.assertTrue(any("(enzyme): only the right option repeats the question's 'PEP'" in p
+                            for p in khel.problems(form, voice_text=False)))
+        self.assertEqual(khel._lone_terms("Which pathway makes the sugar?", [{"t": "The Calvin cycle (C₃ pathway)", "ok": True},
+                                                                              {"t": "Photorespiration"}], form), [])   # not a term
+
     def test_a_question_does_not_ask_what_was_just_said(self):
         # kh2: "Why did I have to stop?" right after the board said that no RuBP was left to hold CO₂
         f = demo()
