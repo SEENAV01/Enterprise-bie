@@ -6077,6 +6077,17 @@ another) are below what it tells apart. So no check was made from it. BIE's own 
 what each part is and where, from SAM and the planner) stays the way to judge a picture; a small model trained on BIE's
 own checked pictures is a later step of the own-model road (L10), once the data bank holds enough of them.
 
+## 16 December 2026 (afternoon): the game's end card keeps its buttons on a phone (PR `khel-end-card`)
+
+**What the screen's eye found.** On kh6's challenge (passed), the end card listed its 14 questions in one narrow
+column; on a phone held sideways (844 × 390) "Phir challenge" and "Menu" fell below the screen, reachable only by
+scrolling inside the card (the game's eye, PR `course-eye-khel`: words cut by the screen's edge).
+
+**What changed in BIE.** `bie/brain/khel/khel.css`: an end card takes its full width, so its list runs in columns.
+
+**Measured** on kh6's page, the challenge played by the play-tester with shots: words cut by the edge 2 → 0; the list
+in three columns, both buttons on the screen; nothing else in the eye changed (covering 0, weak 1 before and after).
+
 ## 16 December 2026 (afternoon, Navin's card): counts on their own card, and a weak word stops the film (PR `film-counter-card`)
 
 **Navin's verdict** (his card, 16 December 2026, about 14:25): "Pehle ginti theek, phir rokne wali galti": first make the counter readable,

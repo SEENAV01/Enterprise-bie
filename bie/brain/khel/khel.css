@@ -125,7 +125,8 @@ b.term{color:#0b5f56;background:linear-gradient(transparent 60%,#c9f2e9 60%);fon
 .miss{font-size:.9em;background:#fff0f0;border-radius:calc(var(--u)*1);padding:calc(var(--u)*.6) calc(var(--u)*1);text-align:left}
 .miss.good{background:#ebfbee}
 .score{font-weight:800}.score span{font-family:"Baloo 2";font-size:2em;color:#e8590c}.score small{display:block;color:#7a6f5a;font-weight:700}
-.card.end{max-width:min(96%,calc(var(--u)*100));gap:calc(var(--u)*.6)}
+/* the end cards take their full width, so their list of questions runs in columns and the buttons stay on a phone held sideways (kh6's challenge card, 16 December 2026: one narrow column pushed "Phir challenge" and "Menu" below the screen) */
+.card.end{width:min(96%,calc(var(--u)*100));max-width:min(96%,calc(var(--u)*100));gap:calc(var(--u)*.6)}
 .eh{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;align-items:baseline}
 .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:3px 10px;text-align:left;font-size:.86em}
 .steps div{display:flex;gap:6px;align-items:baseline}
