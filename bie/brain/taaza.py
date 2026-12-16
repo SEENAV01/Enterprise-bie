@@ -89,6 +89,11 @@ DATED: tuple[Dated, ...] = (
     Dated("dm_bill", r"\bDisaster\s+Management\s+Bill\b",
           "it is the Disaster Management Act, 2005 (Act No. 53 of 2005, in force since 23 December 2005)", "2005",
           "Government of India, The Disaster Management Act, 2005", "kegy106"),
+    # 16 December 2026: India's coastline, measured again on a new method
+    Dated("coastline", r"\b(?:7,?516\.6|7,?517)\s*km\b|\bcoast\s*line\b[^.]{0,40}?\b6,?100\s*km\b",
+          "India's coastline was measured again by a new method: 11,098.81 km in all (the high-water line on the "
+          "national hydrographic charts at 1:250,000); 7,516.6 km is the count used since the 1970s", "2024",
+          "Survey of India, 'Length of Coastline of India' (expert committee, 4 January 2024)", "kegy101"),
 )
 
 

@@ -6057,6 +6057,43 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026 (afternoon): the books' last registers and the data bank's index (PR `books-wrapup`)
+
+**What the books taught.** Four of the predicted register kinds were still open after OPSIN. Each was measured on the
+94 files before building anything.
+
+**What changed in BIE.**
+- `bie/brain/taaza.py`: India's coastline. kegy101 prints "a coastline of 6,100 km in the mainland and 7,517 km in the
+  entire geographical coast", the count used since the 1970s; the Survey of India measured it again on a new method
+  (the high-water line on the national hydrographic charts at 1:250,000; its expert committee, 4 January 2024):
+  11,098.81 km. A dated entry with its source; on the 94 files it finds those two numbers and nothing else.
+- Measured and left without new code (written in `docs/vision/khaka/SAB.md`): the Biology books' explicit "X belongs
+  to Y" claims, 6, all right; the energy totals printed with their parts, 2 (kegy208's heat budget: 34 = 6 + 9 + 19,
+  48 = 14 + 34), both balance; the answer keys (keph2an, the Physics answers) are read, but checking them needs each
+  exercise solved, so they wait for the solvers. The libraries of 2d (iii) other than OPSIN serve the films' pictures
+  and worlds (half B) and come with the films that need them.
+- `tools/data_bank.py` (new): the data bank's index (Navin, 15 December: "a data bank of every run: input, output,
+  checks, verdict"). One record per run (`bie.data-bank/1`) from what each run already keeps on the runs branch: what it
+  was, who made it and at what cost, how it ended, the runs it was built on, every file by its content address (git
+  blob id) and size, Navin's verdict from the outputs he locked, and its use: training "no" for every run until he
+  decides, a run with sound files marked. It reads only the trees and each SUMMARY.json, and refuses to write inside
+  the repository: the repository is public (his decision, 15 December, 18:51), the bank is private.
+
+- `bie/brain/band.py` (new): Navin's card of 16 December: Class 12 NCERT is kept unseen for the Unseen Chapter
+  Challenge (not started yet; later, other publishers, subjects and levels too). The module holds the list (NCERT's
+  Class 12 codes `le..NNN` and Class 12 file names) and refuses that material outside the challenge's own run
+  (`BIE_UNSEEN_CHALLENGE=1`). Two Class 12 chapters BIE had already used (the PYQ runs' inputs, Biology's "Sexual
+  reproduction in flowering plants" and Chemistry's "Alcohols, phenols and ethers") are named and are not the unseen
+  set. The data bank marks held-back material "test only", never for training; a test checks that nothing of it is in
+  BIE's files or registers today.
+
+**Measured.** The index over the runs branch, in 12 seconds: 327 runs (274 with a summary), 12,016 files, 4.98 GB,
+₹480.09 of recorded cost; 41 runs point back to the runs they were built on; 11 runs carry Navin's verdict through 7
+locked outputs (k18, b2, kh6, q14 and the three photosynthesis scripts); 6 runs keep sound (the game jobs kh1 to kh6);
+0 runs are marked for training, 0 hold held-back material. The index (1.5 MB) is kept in the cloud workspace's own folder for now; a copy on the
+VM's private storage waits for Navin's yes (a VM job that writes there is a security change). Tests: 7 new
+(`test_taaza` 1, `test_data_bank` 6, `test_band` 5). With this the books' work of half A stops here.
+
 ## 16 December 2026 (afternoon, later): the screen's eye on the game too (PR `course-eye-khel`)
 
 **What the course taught, carried on.** The same eye that reads a film's words should read every player's screen
