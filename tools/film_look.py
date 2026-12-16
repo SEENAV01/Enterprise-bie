@@ -14,7 +14,7 @@ left (a copy left behind), and a line whose form moves something while the scree
 
 Out: OUT_DIR/frames/<line>-<second>.jpg (the film stage's frames, named as ``vm_claude_film.frames_of`` names them) and
 OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still, covering, crossed, hidden, places, copies,
-contrast; and the problems, and the advice: words that stand out too little from their ground), the same shape as the
+contrast; and the problems, words that stand out too little from their ground among them), the same shape as the
 watcher's watch.json, so the review reads it the same way. No sound and no MP4: the MP4 is made only when one is wanted
 (``film_watch``).
 
@@ -301,14 +301,14 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         for pid, diff in line["copies"]:
             problems.append(f"{where}: a copy of part {pid} is left at its place after it moved (change {diff})")
         problems += unseen_of.get(n, [])
-    # words that stand out too little from their ground: advice for now, not a problem (whether it should stop a film is
-    # Navin's verdict); every word under WORD_CONTRAST_GOOD stays in its line's "contrast" with its ratio
-    advice = []
+    # words that stand out too little from their ground stop the film (Navin, 16 December 2026, his card: "Pehle ginti
+    # theek, phir rokne wali galti", once the player's counts stood on their own dark card); every word under
+    # WORD_CONTRAST_GOOD stays in its line's "contrast" with its ratio
     for line in lines:
         weak = [(w, r) for w, r in line["contrast"] if r < film_faults.WORD_CONTRAST]
         if weak:
-            advice.append(f"line {line['n']} ({line['shot']}): words that stand out too little from their ground: "
-                          + ", ".join(f"'{w}' {r:g}:1" for w, r in weak))
+            problems.append(f"line {line['n']} ({line['shot']}): words that stand out too little from their ground "
+                            f"(under {film_faults.WORD_CONTRAST:g}:1): " + ", ".join(f"'{w}' {r:g}:1" for w, r in weak))
     # the smallest screen (a phone held upright) in one problem a kind; every screen's sizes stay in each line's "sizes"
     for what, bar in (("thing", film_faults.THING_ARCMIN), ("word", film_faults.WORD_ARCMIN)):
         small = [(line["n"], got) for line in lines for screen, w, got in film_faults.too_small(line["sizes"])
@@ -319,7 +319,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
                             f"lines: " + ", ".join(f"line {n} {got}'" for n, got in small))
     report = {"how": "film_look: the page's own clock, no playing, no recording", "seconds": round(film_t, 2),
               "lines": lines, "events": [dict(e, t=round(sec(e["t"]), 3)) for e in events if e.get("t", 0) >= t0],
-              "problems": problems, "advice": advice, "frames": len(list(frames.glob("*.jpg"))),
+              "problems": problems, "frames": len(list(frames.glob("*.jpg"))),
               "screens": {name: {"lines": sum(1 for l in lines if l["sizes"]["thing_px"] is not None),
                                  "thing_small": sum(1 for l in lines if (name, "thing") in
                                                     {(s, w) for s, w, _ in film_faults.too_small(l["sizes"])}),
@@ -343,8 +343,7 @@ def main(argv=None) -> int:
     ap.add_argument("--steps", action="store_true", help="keep what each step saw in OUT_DIR/steps.json")
     args = ap.parse_args(argv)
     report = look(Path(args.page), Path(args.out), every=args.every, steps=args.steps)
-    print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems", "advice")},
-                     ensure_ascii=False, indent=1))
+    print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems")}, ensure_ascii=False, indent=1))
     return 0
 
 
