@@ -13,8 +13,8 @@ moving thing hidden under a word, a place's name sitting on a moving thing, a pa
 left (a copy left behind), and a line whose form moves something while the screen hardly changes.
 
 Out: OUT_DIR/frames/<line>-<second>.jpg (the film stage's frames, named as ``vm_claude_film.frames_of`` names them) and
-OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still, covering, crossed, hidden, places, copies; and the
-problems), the same shape as the
+OUT_DIR/look.json (per line: start, end, outside, under, ghost, moving, still, covering, crossed, hidden, places, copies,
+contrast; and the problems, and the advice: words that stand out too little from their ground), the same shape as the
 watcher's watch.json, so the review reads it the same way. No sound and no MP4: the MP4 is made only when one is wanted
 (``film_watch``).
 
@@ -68,7 +68,7 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
       if (cs.display === 'none' || cs.visibility === 'hidden') return false; o *= +cs.opacity; } return o >= .5; };
   const sprites = [];
   (typeof actors !== 'undefined' ? actors : []).forEach(a => { if (a.kind === 'move' && a.items) sprites.push(...a.items); });
-  const words = [], wordg = [], wordc = [];
+  const words = [], wordg = [], wordc = [], wordl = [];
   document.querySelectorAll('#stage .pin,#stage .flab,#stage .bigw,#stage .qcard,#stage svg text,#stage g.skformula').forEach(e => {
     const r = e.getBoundingClientRect(), f = e.classList.contains('skformula'), t = f ? 'formula' : (e.textContent || '').trim();
     if (t.length < 2 || !r.width || !r.height || !shown(e) || e.closest('[data-mol]') || sprites.some(g => g.contains(e))) return;
@@ -76,7 +76,9 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     // a name card (a pin, an arrow's label, the question card) lies on its own dark card above every stroke: a line
     // that passes under it leaves it readable (Navin, 12 December 2026, on k18's L15: "teer mitochondria word ko dhak
     // nhi rha aur teer ka purpose bhi satisfy ho rha hai")
-    wordc.push(e.matches('.pin,.flab,.qcard') ? 1 : 0); });
+    wordc.push(e.matches('.pin,.flab,.qcard') ? 1 : 0);
+    // the letters' own colour (an SVG word's fill, else its CSS colour): which side of its ground the ink lies on
+    const cs = getComputedStyle(e); wordl.push(e instanceof SVGElement ? cs.fill : cs.color); });
   // the form's arrows and lines as drawn (``data-stroke``), points along each in screen pixels
   const strokes = [];
   document.querySelectorAll('#stage g.skg path[data-stroke]').forEach(p => { if (!shown(p)) return;
@@ -120,7 +122,7 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     const body = k === 'bubble' ? g.querySelector('rect') : g;      // a bubble's body, not its tail to the speaker
     const r = (body || g).getBoundingClientRect(); if (r.width && r.height) marks.push([g.dataset.id || '', k].concat(R(r))); });
   const st = document.getElementById('stage');
-  return {words, wordg, wordc, strokes, movers, parts: ps, things, kinds, marks, world: R(W),
+  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
@@ -256,6 +258,17 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         n = next((k for k, (a, b) in order.items() if a <= t < b), None)
         if n is not None:
             lines[n - 1]["copies"].append([pid, diff])
+    # how well each word stands out from its ground, on the full-size frames (film_faults.word_contrast)
+    seen = {n: [] for n in order}
+    for t, _, _, im, see in kept:
+        n = next((k for k, (a, b) in order.items() if a <= t < b), None)
+        words = (see.get("words") or []) if n is not None else []
+        for w, ink in zip(words, see.get("wordl") or [None] * len(words)):
+            box = film_faults.contrast_box(w[1:5], im.width, im.height)
+            if box:
+                seen[n].append((w[0], film_faults.word_contrast(im.crop(box), ink)))
+    for line in lines:
+        line["contrast"] = [list(x) for x in film_faults.weak_words(seen[line["n"]])]
     unseen_of = {}
     for line in lines:
         line["moving"] = round(100 * moving[line["n"]][0] / max(1, moving[line["n"]][1]))
@@ -288,6 +301,14 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         for pid, diff in line["copies"]:
             problems.append(f"{where}: a copy of part {pid} is left at its place after it moved (change {diff})")
         problems += unseen_of.get(n, [])
+    # words that stand out too little from their ground: advice for now, not a problem (whether it should stop a film is
+    # Navin's verdict); every word under WORD_CONTRAST_GOOD stays in its line's "contrast" with its ratio
+    advice = []
+    for line in lines:
+        weak = [(w, r) for w, r in line["contrast"] if r < film_faults.WORD_CONTRAST]
+        if weak:
+            advice.append(f"line {line['n']} ({line['shot']}): words that stand out too little from their ground: "
+                          + ", ".join(f"'{w}' {r:g}:1" for w, r in weak))
     # the smallest screen (a phone held upright) in one problem a kind; every screen's sizes stay in each line's "sizes"
     for what, bar in (("thing", film_faults.THING_ARCMIN), ("word", film_faults.WORD_ARCMIN)):
         small = [(line["n"], got) for line in lines for screen, w, got in film_faults.too_small(line["sizes"])
@@ -298,7 +319,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
                             f"lines: " + ", ".join(f"line {n} {got}'" for n, got in small))
     report = {"how": "film_look: the page's own clock, no playing, no recording", "seconds": round(film_t, 2),
               "lines": lines, "events": [dict(e, t=round(sec(e["t"]), 3)) for e in events if e.get("t", 0) >= t0],
-              "problems": problems, "frames": len(list(frames.glob("*.jpg"))),
+              "problems": problems, "advice": advice, "frames": len(list(frames.glob("*.jpg"))),
               "screens": {name: {"lines": sum(1 for l in lines if l["sizes"]["thing_px"] is not None),
                                  "thing_small": sum(1 for l in lines if (name, "thing") in
                                                     {(s, w) for s, w, _ in film_faults.too_small(l["sizes"])}),
@@ -322,7 +343,8 @@ def main(argv=None) -> int:
     ap.add_argument("--steps", action="store_true", help="keep what each step saw in OUT_DIR/steps.json")
     args = ap.parse_args(argv)
     report = look(Path(args.page), Path(args.out), every=args.every, steps=args.steps)
-    print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems")}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: report[k] for k in ("seconds", "frames", "minutes", "problems", "advice")},
+                     ensure_ascii=False, indent=1))
     return 0
 
 

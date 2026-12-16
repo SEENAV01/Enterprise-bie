@@ -202,6 +202,75 @@ class NamesRightAndReadable(unittest.TestCase):
                 runs = [film_faults.place_on_movers(s["words"], s["movers"], s["parts"]) for s in steps]
                 self.assertTrue(film_faults.hidden_long(runs, bad["step_s"]), case["note"])
 
+    @staticmethod
+    def drawn_word(ratio: float, light_ink: bool, height: int, ground=None, halo: int = 0):
+        """A made-up word at a known WCAG ratio: thin strokes drawn four times larger and shrunk by area (anti-aliased
+        edges, as a browser covers a letter's edge pixels), saved as film_look saves a frame (JPEG 85). ``ground``
+        replaces the ground's colour; ``halo`` draws a black edge that many pixels wide round each stroke."""
+        import io
+        from PIL import Image, ImageDraw
+        srgb = lambda lum: round(255 * (lum * 12.92 if lum <= 0.0031308 else 1.055 * lum ** (1 / 2.4) - 0.055))
+        dim = srgb(1.05 / ratio - 0.05)
+        back, ink = ((dim,) * 3, (255,) * 3) if light_ink else ((255,) * 3, (dim,) * 3)
+        w = height * 4
+        big = Image.new("RGB", (w * 4, height * 4 + 32), ground or back)
+        pen = ImageDraw.Draw(big)
+        stroke = max(4, height // 2)
+        for e, colour in ((halo * 4, (0, 0, 0)), (0, ink)) if halo else ((0, ink),):
+            for i in range(0, w * 4 - 40, height * 3):       # letters: two uprights and a bar, then a gap
+                pen.rectangle([i + 16 - e, 16 - e, i + 16 + stroke + e, height * 4 + 16 + e], fill=colour)
+                pen.rectangle([i + height * 2 - e, 16 - e, i + height * 2 + stroke + e, height * 4 + 16 + e], fill=colour)
+                pen.rectangle([i + 16 - e, height * 2 - e, i + height * 2 + stroke + e, height * 2 + stroke + e],
+                              fill=colour)
+        small = big.resize((w, height + 8), Image.BOX)
+        buf = io.BytesIO()
+        small.save(buf, "JPEG", quality=85)
+        return Image.open(io.BytesIO(buf.getvalue()))
+
+    def test_how_well_a_word_stands_out_is_read_from_the_screen(self):
+        for ratio in (2.0, 3.0, 4.5, 7.0, 12.0):
+            for light in (True, False):
+                for height in (18, 26, 44):
+                    got = film_faults.word_contrast(self.drawn_word(ratio, light, height))
+                    self.assertAlmostEqual(got / ratio, 1.0, delta=0.08, msg=f"{ratio} {light} {height}: {got}")
+                    ink = (255,) * 3 if light else None           # the page's colour, where film_look gives it
+                    got = film_faults.word_contrast(self.drawn_word(ratio, light, height), ink)
+                    self.assertAlmostEqual(got / ratio, 1.0, delta=0.08, msg=f"{ratio} {light} {height}: {got}")
+        from PIL import Image
+        self.assertEqual(film_faults.word_contrast(Image.new("RGB", (60, 20), (200, 180, 40))), 1.0)
+        self.assertEqual(film_faults.ink_colour("rgba(8, 26, 33, 0.9)"), (8, 26, 33))
+        self.assertIsNone(film_faults.ink_colour("url(#g-1)"))
+        self.assertIsNone(film_faults.word_contrast(Image.new("RGB", (3, 20))))
+
+    def test_white_letters_on_a_yellow_picture_are_weak_unless_a_dark_edge_holds_them(self):
+        # k18's lines 30-40 (16 December 2026): 'Lumen' and 'Paani' white on the yellow lumen read about 2:1 on the
+        # frames; the same white words with a dark edge (paint-order stroke) on teal read well
+        yellow = (232, 185, 72)
+        bare = film_faults.word_contrast(self.drawn_word(2.0, True, 26, ground=yellow), "rgb(255, 255, 255)")
+        edged = film_faults.word_contrast(self.drawn_word(2.0, True, 26, ground=yellow, halo=2), "rgb(255, 255, 255)")
+        self.assertLess(bare, film_faults.WORD_CONTRAST)
+        self.assertGreater(edged, film_faults.WORD_CONTRAST_GOOD)
+
+    def test_the_recorded_words_of_a_passed_film(self):
+        # k18 (passed, 10 December 2026), cut from its full-size frames by film_look on 16 December: L37's H+ counter,
+        # pale gold letters (the page's rgb(232, 194, 106)) on the gold lumen for 2.5 s, reads about 2:1; L30's white
+        # "Lumen" on the same gold, held by its dark shadow, about 4:1 (under the good bar, above the floor)
+        from PIL import Image
+        counter = film_faults.word_contrast(Image.open(FIX / "contrast_k18_L37_counter.png"), "rgb(232, 194, 106)")
+        lumen = film_faults.word_contrast(Image.open(FIX / "contrast_k18_L30_lumen.png"), "rgb(255, 255, 255)")
+        self.assertLess(counter, film_faults.WORD_CONTRAST)
+        self.assertGreaterEqual(lumen, film_faults.WORD_CONTRAST)
+        self.assertLess(lumen, film_faults.WORD_CONTRAST_GOOD)
+
+    def test_a_word_is_judged_at_its_middle_not_while_it_fades(self):
+        seen = [("Lumen", 1.2), ("Lumen", 2.4), ("Lumen", 2.5), ("Lumen", 2.5), ("Lumen", 1.4),       # fades in and out
+                ("PROTONS", 1.1), ("PROTONS", 9.0), ("PROTONS", 9.1), ("PROTONS", 9.2), ("Paani", 4.0), ("Paani", 4.1),
+                ("x", None), ("INTER", 1.0)]                         # k13's L12: caught once as a cut faded it
+        self.assertEqual(film_faults.weak_words(seen), [("Lumen", 2.4), ("Paani", 4.1)])
+        self.assertEqual(film_faults.contrast_box([100, 200, 60, 20], 1280, 720), (97, 197, 163, 223))
+        self.assertEqual(film_faults.contrast_box([1270, 700, 60, 40], 1280, 720), (1264, 694, 1280, 720))
+        self.assertIsNone(film_faults.contrast_box([1279, 100, 60, 20], 1280, 720))
+
     def test_the_golden_film_keeps_the_promise(self):
         import film_look
         good = recorded("words_golden.json.gz")
@@ -243,11 +312,13 @@ class SaidIsShown(unittest.TestCase):
 class TheChecksRunWhereFilmsAreMade(unittest.TestCase):
     def test_film_look_records_what_the_checks_need_and_reports_them(self):
         import film_look
-        for hook in ("#stage .pin", "g.skformula", "[data-mol]", "a.kind !== 'move'", "querySelector('.pb')", "o >= .5"):
+        for hook in ("#stage .pin", "g.skformula", "[data-mol]", "a.kind !== 'move'", "querySelector('.pb')", "o >= .5",
+                     "wordl.push("):
             self.assertIn(hook, film_look.SEE_JS)
         self.assertIn("see: (", film_look.STEP_JS)
         source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
-        for name in ("covering_words", "hidden_movers", "place_on_movers", "hidden_long", "copies_left", "moves_unseen"):
+        for name in ("covering_words", "hidden_movers", "place_on_movers", "hidden_long", "copies_left", "moves_unseen",
+                     "contrast_box", "word_contrast", "weak_words"):
             self.assertIn(f"film_faults.{name}", source)
         player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         for hook in ("let parts={}", "actors.push({kind:'move'", ".part .pb{position:absolute}", "outer.dataset.mol=name",
