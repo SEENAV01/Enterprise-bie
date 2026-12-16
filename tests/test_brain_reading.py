@@ -29,6 +29,7 @@ def make_pdf(pages, width=612, height=792):
         return len(objects)
 
     font = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    bold = add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")      # a line's **words** set in bold
     page_ids, content_ids = [], []
     for page in pages:
         ops = []
@@ -38,6 +39,10 @@ def make_pdf(pages, width=612, height=792):
             if justify and text.count(" "):      # a justified line: its word spaces stretched to end at x + width
                 natural = sum(HELVETICA.get(c, 556) for c in text) * size / 1000
                 spacing = f"{(justify[0] - natural) / text.count(' '):.3f} Tw "
+            if "**" in safe:                     # "The **tap root system** is": the starred words in Helvetica-Bold
+                runs = " ".join(f"/F{2 if k % 2 else 1} {size} Tf ({run}) Tj" for k, run in enumerate(safe.split("**")) if run)
+                ops.append(f"BT {spacing}{x} {y} Td {runs} ET")
+                continue
             ops.append(f"BT /F1 {size} Tf {spacing}{x} {y} Td ({safe}) Tj ET")
         for x, y, size, text in page.get("turned", []):      # text printed sideways, read from the bottom up
             ops.append(f"BT /F1 {size} Tf 0 Tw 0 1 -1 0 {x} {y} Tm ({text}) Tj ET")
@@ -53,7 +58,8 @@ def make_pdf(pages, width=612, height=792):
     pages_id = add(None)
     for pid, cid in zip(page_ids, content_ids):
         objects[pid - 1] = (b"<< /Type /Page /Parent %d 0 R /MediaBox [0 0 %d %d] /Contents %d 0 R "
-                            b"/Resources << /Font << /F1 %d 0 R >> >> >>" % (pages_id, width, height, cid, font))
+                            b"/Resources << /Font << /F1 %d 0 R /F2 %d 0 R >> >> >>" % (pages_id, width, height, cid, font,
+                                                                                     bold))
     objects[pages_id - 1] = b"<< /Type /Pages /Kids [%s] /Count %d >>" % (
         b" ".join(b"%d 0 R" % p for p in page_ids), len(page_ids))
     catalog = add(b"<< /Type /Catalog /Pages %d 0 R >>" % pages_id)
@@ -901,6 +907,21 @@ class DrawnSigns(unittest.TestCase):
         self.assertEqual([b.text for b in page.blocks], ["the speed is √(2gh) whatever the angle."])
         self.assertTrue(any("root signs" in note for note in page.reading))
 
+    def test_a_root_drawn_as_separate_strokes_covers_its_radicand(self):
+        # Physics 6, page 4: "also be written as 2 sin (ωt + π/4)" for √2 sin, its root four separate lines (a tick,
+        # a stroke down, a stroke up, the bar); a long rule and a tall stroke elsewhere are no root
+        text = [(60, 600, 10, "also be written as"), (151, 600, 10, "2"), (162, 600, 10, "sin (wt + p/4).")]
+        strokes = [(144, 603, 145.5, 604), (145.5, 604, 147.5, 600), (147.7, 600, 150.2, 611), (150.2, 611, 157.5, 611),
+                   (300, 500, 302, 560), (302, 560, 400, 560)]
+        page = blocks_of(make_pdf([{"text": text, "rules": strokes}]))[0]
+        self.assertEqual([b.text for b in page.blocks], ["also be written as √2 sin (wt + p/4)."])
+        # Physics 7's v = √(T/µ): the bar over a whole fraction; the reader would root only the numerator, so it is left
+        text = [(60, 600, 10, "the speed is v ="), (152, 606, 10, "T"), (152, 593, 10, "m"), (165, 600, 10, "here.")]
+        strokes = [(144, 603, 145.5, 604), (145.5, 604, 147.5, 592), (147.7, 592, 150.2, 617), (150.2, 617, 162, 617),
+                   (151, 603.5, 161, 603.5)]
+        page = blocks_of(make_pdf([{"text": text, "rules": strokes}]))[0]
+        self.assertFalse(any("√" in b.text for b in page.blocks), [b.text for b in page.blocks])
+
     def test_a_drawn_fraction_stands_in_its_line(self):
         text = [(60, 600, 10, "K = m v.v ="), (126, 607, 10, "1"), (126, 593, 10, "2"), (136, 600, 10, "mv")]
         page = blocks_of(make_pdf([{"text": text, "rules": [(125.5, 603.5, 132, 603.5)]}]))[0]
@@ -1105,3 +1126,59 @@ class UnruledTables(unittest.TestCase):
         mk = lambda x0, x1: reading.Glyph("8", x0, x1, 0, 9, 9)
         self.assertEqual(reading.river_cells([[mk(0, 5), mk(10, 15)], [mk(0, 5), mk(10, 15)]]), [["8", "8"], ["8", "8"]])
         self.assertEqual(reading.river_cells([[mk(0, 5), mk(10, 15)], [mk(0, 12)]]), [])     # the second row fills the band
+
+
+class Bold(unittest.TestCase):
+    """The words NCERT prints in bold inside its text are the chapter's key terms (16 December 2026): kept with their
+    block for the script writer, who teaches every one of its heading's."""
+
+    @staticmethod
+    def _page(lines, size=10.5, top=700, step=14):
+        return [{"text": [(72, top - k * step, size, line) for k, line in enumerate(lines)]}]
+
+    def _bold(self, lines):
+        page = blocks_of(make_pdf(self._page(lines)))[0]
+        return [term for _, term in page.bold], {b.id for b in page.blocks}, page
+
+    def test_a_bold_word_in_a_line_is_a_key_term(self):
+        # Biology 5: "The primary root and its branches form the **tap root system**"
+        terms, ids, page = self._bold(["The primary root and its branches form the **tap root system** as seen in",
+                                       "the mustard plant. In monocots the roots are fine and many.",
+                                       "Each of them is a **fibrous root** and they arise from the stem."])
+        self.assertEqual(terms, ["tap root system", "fibrous root"])
+        self.assertTrue(all(bid in ids for bid, _ in page.bold))
+        self.assertIn("2 words printed in bold kept as the page's key terms", page.reading)
+
+    def test_a_term_the_line_cuts_is_joined_with_the_next_lines_start(self):
+        # Biology 5: "region of meristematic" at a line's end, "activity" at the next line's start
+        terms, _, _ = self._bold(["A few millimetres above the root cap is the **region of meristematic**",
+                                  "**activity**. The cells of this region are very small and thin walled.",
+                                  "They divide repeatedly and make the root grow longer each day."])
+        self.assertEqual(terms, ["region of meristematic activity"])
+
+    def test_a_bold_list_is_a_list_of_terms(self):
+        terms, _, _ = self._bold(["The primary roots give lateral roots of higher orders called **secondary, tertiary**,",
+                                  "etc. roots that make the whole root system of the plant.",
+                                  "The flower may be **trimerous, tetramerous** or more in number."])
+        self.assertEqual(terms, ["secondary", "tertiary", "trimerous", "tetramerous"])
+
+    def test_a_bracket_the_bold_opens_is_closed(self):
+        terms, _, _ = self._bold(["They form two discrete light harvesting **complexes (LHC**) within the",
+                                  "membrane of the thylakoid, where the pigments sit in rows."])
+        self.assertEqual(terms, ["complexes (LHC)"])
+
+    def test_headings_labels_and_bold_sentences_are_no_terms(self):
+        terms, _, _ = self._bold(["**5.3.3 Compound leaves**",
+                                  "**Example 2.1** A car moves along a straight line for some time in town.",
+                                  "**1. Carboxylation** is the fixation of carbon dioxide into a stable acid.",
+                                  "**FIRST METHOD** We use the equations of motion for the whole path.",
+                                  "Plants that grow in water have no **xylem** in their leaves at all.",
+                                  "For the graph shown here **the meaning of the limiting process**",
+                                  "**becomes clear when the time interval is made very small**",
+                                  "and the velocity is read off at once from the table."])
+        self.assertEqual(terms, ["xylem"])
+
+    def test_a_page_without_bold_has_none(self):
+        terms, _, page = self._bold(PARAGRAPH)
+        self.assertEqual(terms, [])
+        self.assertFalse(any("bold" in note for note in page.reading))

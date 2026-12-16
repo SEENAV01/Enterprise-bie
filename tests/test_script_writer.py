@@ -58,6 +58,23 @@ class Skill(unittest.TestCase):
 
 
 class SelfCheck(unittest.TestCase):
+    def test_the_books_bold_words_are_said_here_before_or_not_yet(self):
+        ch = chapter()
+        ch["book_bold"] = {"p0001-b0001": ["food"], "p0002-b0001": ["lumen", "splitting of water", "food"]}
+        result = script_writer_check.check({"parts": parts()}, ch, "11.6.1")
+        self.assertEqual(result["bold"], [{"term": "lumen", "where": "here"},
+                                          {"term": "splitting of water", "where": "missing"},
+                                          {"term": "food", "where": "before"}])
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            s, c = Path(tmp) / "s.json", Path(tmp) / "c.json"
+            s.write_text(json.dumps({"parts": parts()}), encoding="utf-8")
+            c.write_text(json.dumps(ch), encoding="utf-8")
+            with redirect_stdout(out):
+                script_writer_check.main(["--script", str(s), "--chapter", str(c), "--heading", "11.6.1"])
+        self.assertIn("3 words the book prints in bold in this heading (its key terms); 1 not said here or before: "
+                      "splitting of water", out.getvalue())
+
     def test_bies_problems_and_the_voice_measures_for_one_heading(self):
         result = script_writer_check.check({"parts": parts()}, chapter(), "11.6")
         self.assertEqual(result["heading"], "11.6")

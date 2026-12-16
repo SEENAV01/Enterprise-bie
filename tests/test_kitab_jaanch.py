@@ -109,5 +109,39 @@ class TheWritersHeading(unittest.TestCase):
         self.assertTrue(any(it["kind"] != "code" for it in items))      # the khaka's items are still there
 
 
+
+class BoldWords(unittest.TestCase):
+    """The words the book prints in bold inside its text: the heading's key terms the script must say (16 December
+    2026)."""
+
+    def test_a_term_is_taught_when_its_words_are_said(self):
+        self.assertTrue(kj.taught("tap root system", "Isse tap root systems bante hain."))
+        self.assertTrue(kj.taught("C₄ pathway", "C4 pathway wale paudhe garmi mein rehte hain."))
+        self.assertTrue(kj.taught("Photosystem II (PS II)", "PS II yaani photosystem II pehle aata hai."))
+        self.assertTrue(kj.taught("light harvesting complexes (LHC)", "LHC, yaani light harvesting complex, roshni pakadte hain."))
+        self.assertFalse(kj.taught("fibrous root", "Monocot mein jaden patli hoti hain."))
+        self.assertFalse(kj.taught("region of maturation", "Region of elongation mein cell lambe hote hain."))
+
+    def test_a_heading_gets_the_bold_words_of_its_own_items(self):
+        from tests.test_studio_naksha import chapter
+        ch = chapter()
+        ch["book_bold"] = {"p0001-b0003": ["PS II", "electron transport chain"], "p0002-b0001.2": ["lumen"],
+                           "p0002-b0001": ["splitting of water", "lumen"]}
+        self.assertEqual(kj.bold_for_heading(ch, "11.6"), ["PS II", "electron transport chain"])
+        self.assertEqual(kj.bold_for_heading(ch, "11.6.1"), ["splitting of water", "lumen"])   # a line's two parts, once
+        self.assertEqual(kj.bold_for_heading(ch, "9.9"), [])
+        del ch["book_bold"]                 # a map made before the reader kept them: the book's file, by the chapter's code
+        self.assertEqual(kj.code_of(ch), "kebo111")
+        self.assertEqual(kj.bold_of(ch), kj.bold_file()["kebo111"])
+        self.assertIn("C₄ pathway", [t for terms in kj.bold_of(ch).values() for t in terms])
+
+    def test_the_books_file_holds_the_class_11_chapters(self):
+        bold = kj.bold_file()
+        self.assertGreaterEqual(len(bold), 60)
+        terms = [t for blocks in bold.get("kebo105", {}).values() for t in blocks]
+        self.assertIn("tap root system", terms)
+        self.assertIn("region of meristematic activity", terms)
+
+
 if __name__ == "__main__":
     unittest.main()

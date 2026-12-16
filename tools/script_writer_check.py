@@ -4,7 +4,8 @@ writing moved from Codex to Claude; `.claude/skills/bie-script-writer`). Prints 
 the gold standard is measured by, with ``--before`` how much the heading grew since an earlier version (fix rounds that
 add sentences are patching), and the number, ledger, name, dated-fact and fact registers' findings (``bie.brain.ank``,
 ``bie.brain.hisaab``, ``bie.brain.naam``, ``bie.brain.taaza``, ``bie.brain.tathya``) in what the heading says and shows
-and in the book's own text for it, with what BIE's code found in the chapter's own text (``kitab_jaanch.by_code``).
+and in the book's own text for it, with what BIE's code found in the chapter's own text (``kitab_jaanch.by_code``),
+and the words the book prints in bold in the heading (its key terms) with where the script says each.
 
     python3 tools/script_writer_check.py --script script.json --chapter chapter_map.json --heading 11.6.3 \
         [--before old_script.json] [--json out.json]
@@ -90,6 +91,13 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # R11, R12, R16, R18): a book error copied into what the heading says, and the book's own for this heading
     out["facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(said)]
     out["book_facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(book)]
+    # the book's bold words (16 December 2026): each key term the book prints in bold in this heading's own text, said
+    # here, said in an earlier heading, or not said yet (kitab_jaanch.bold_for_heading; the reader keeps them)
+    facts = "\n".join(json.dumps(f, ensure_ascii=False) for f in part.get("facts") or [])
+    told = "\n".join(line for p in earlier for pt in p.get("points") or [] for line in (pt.get("says") or []) + [pt.get("screen") or ""])
+    out["bold"] = [{"term": term, "where": "here" if kitab_jaanch.taught(term, said + "\n" + facts)
+                    else "before" if kitab_jaanch.taught(term, told) else "missing"}
+                   for term in kitab_jaanch.bold_for_heading(chapter, number)]
     old = next((p for p in (before or {}).get("parts") or [] if p.get("section") == number), None)
     if old is not None:
         was, now = voice(old).get("sentences") or 0, out["voice"].get("sentences") or 0
@@ -162,6 +170,11 @@ def main(argv=None) -> int:
             print(f"{len(result[key])} {what}:")
             for f in result[key]:
                 print(f" - '{f['says']}': {f['why']}")
+    if result.get("bold"):
+        missing = [b["term"] for b in result["bold"] if b["where"] == "missing"]
+        print(f"{len(result['bold'])} words the book prints in bold in this heading (its key terms); "
+              f"{len(missing)} not said here or before" + (": " + "; ".join(missing) if missing else "")
+              + " (teach each by its name; the learner meets it in the exam)")
     if args.json:
         Path(args.json).write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0

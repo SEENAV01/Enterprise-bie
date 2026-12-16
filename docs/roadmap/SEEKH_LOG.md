@@ -6057,6 +6057,53 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026 (morning): the book's bold words, a root drawn in strokes, the khakas' meaning faults (PR `books-bold`)
+
+**What the books taught.** NCERT prints its key terms in bold inside the text ("tap root system", "region of
+meristematic activity", "heterogeneous mixture", "instantaneous velocity"), and the reader kept the words but not the
+bold, so nothing told the writer which terms a heading must teach. Physics 6 draws one root sign as four separate
+strokes (a tick, a stroke down, a stroke up, the bar): "√2 sin(ωt + π/4)" read "2 sin". Thirteen of the khakas' faults
+the code still missed need the meaning read, not a pattern.
+
+**What changed in BIE.**
+- `reading.bold_terms` (any chapter): a bold run inside a line of text is a term, kept with its piece
+  (`PageReading.bold`, `Page.bold`). Each line is read in stretches between column gaps, so a term the line's end
+  cuts is joined with the next line's bold start ("region of meristematic" / "activity"); a bold list is a list of
+  terms ("secondary, tertiary"); a bracket the bold opens is closed ("complexes (LHC)"); a mark put back on a bold
+  symbol stays (C₃ pathway). No term: a line all in bold (a heading, a box), a bold sentence over lines, a labelled or
+  numbered run ("Example 2.1", "1. Carboxylation", "Case II", "Hint"), a phrase that opens with a little word.
+- A new chapter map carries them (`book_bold`); for maps made before, `bie/brain/kitab_bold.json.gz` holds them for
+  the five Class 11 books (`tools/kitab_bold.py`, from BIE's own reading, no AI). `kitab_jaanch.bold_for_heading` and
+  `taught` give a heading's terms and whether a text says one (plurals and C₄/C4 alike); `tools/script_writer_check.py`
+  lists them with "here", "before" or "missing"; the writer's skill says each is taught by name.
+- `reading.root_strokes`: a root sign drawn as separate strokes is read like one drawn as a curve, but only when its
+  radicand fills its bar and no fraction lies under it.
+- Register entries, each with its source, for the meaning faults: `naam` (the monsoon's "break" for its burst; the
+  retreating and north-east monsoons mixed; a vibrational mode's two squared terms) and `tathya` (Table 11.1 for a
+  Koeppen map the chapter no longer prints; perihelion tides "much greater"; Fundy's 15–16 m called a "bulge" beside
+  the box's 14.4 m; diamond's specific heat printed as "Carbon"; convection and latent heat counted as "terrestrial
+  radiation"; an MCQ with two defensible answers; "some lower plants" against the chapter's own "plants"; a photon's
+  "mass"; the "normal reaction" taken for the weight's reaction).
+
+**Measured.**
+- Bold: 1,442 words in 60 chapters (Biology 645, Chemistry 549, Physics 203, Geography 45; Biology 14 is not read by
+  the text layer, as before). A sample of 60 read: 54 key terms, 6 emphasis or labels (3 of them now dropped). On the
+  passed Chapter 11 script (fx10): 26 of its 29 bold words said; the 3 "missing" are bold emphasis ("all photosynthetic
+  plants", "several layers") and a term cut at a column's end.
+- Roots: on the 94 files, 3 blocks gain a right root (√2 sin twice, √(2K_f/m)); the first version of the stroke rule
+  also changed 4 more wrongly (a numerator rooted alone in v = √(T/µ), a radicand half under its bar) and was held back
+  until they read as before. No letter lost or gained anywhere else.
+- The khakas' faults whose words the reading holds (`p4/measure.py`): 102 → 112 of 121 by the measure's rule; two more
+  are found at the line where the fault sits, away from the khaka's quote; the reading fault (√2) is read right. The 6
+  left are the film's pictures. On the 94 files the new entries give 18 findings, each read: all right.
+- Tests: 418 of the reader, register, writer and studio suites OK (14 new). No AI, ₹0.
+
+**Not yet.** A root over a whole fraction (√(T/µ)); a bold term cut at a column's or page's end; bold emphasis told
+apart from bold terms by meaning.
+
+**Lesson kept:** a book's own typography is data (bold says "this is a term"); and a rule that changes text is
+measured on every page before it ships, because the first version of a good idea broke four lines.
+
 ## 16 December 2026: the small letters drawn small on screen (PR `books-subscript-screen`)
 
 **What the books taught.** PR `books-marks` gave the reader 1,046 more subscripts, but Unicode has no small y, z, f,

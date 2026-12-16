@@ -74,6 +74,10 @@ class TheKhakasLastTerms(unittest.TestCase):
             "Landslide scars near river Sarada at India-Nepal border, Uttar Pradesh": "Uttarakhand",
             "steel is more elastic than copper": "larger modulus",
             "minerals like iron power, black iron": "iron powder",
+            # 16 December 2026: the term faults that need the meaning read
+            "is often termed as the “break” or “burst” of the monsoons": "dry spell",
+            "(iv) During October and November, northeast monsoon while crossing": "retreating monsoon",
+            "one vibrational mode contributes two ‘squared terms’": "kT",
         }
         for text, want in cases.items():
             found = naam.check(text)
@@ -82,7 +86,8 @@ class TheKhakasLastTerms(unittest.TestCase):
     def test_left_alone(self):
         for text in ("they are called, by convention, as dark reactions. However, this should not be construed",
                      "struggling to understand the 'dark reaction'", "blue-green algae", "cyanobacteria (blue green algae)",
-                     "In fact material which stretches to a lesser extent is considered to be more elastic."):
+                     "In fact material which stretches to a lesser extent is considered to be more elastic.",
+                     "Break in the Monsoon: a dry spell", "the retreating monsoon season", "the monsoon may burst in June"):
             self.assertEqual([f for f in naam.check(text) if f["kind"] == "term"], [], text)
 
     def test_the_park_renamed(self):

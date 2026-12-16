@@ -34,7 +34,7 @@ import re
 import shutil
 import statistics
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 MARKS = set("0123456789+-−–")
 MARK_LETTERS = set("nxi")      # (CH₂O)ₙ, Pᵢ: a small letter, only on a line of marks
@@ -132,6 +132,7 @@ class PageReading:
     absorbed: dict          # {block id of a marks-only line: block id of the line it went back into}
     notes: list
     repaired: bool = True
+    bold: list = field(default_factory=list)   # [(piece id, term)]: the words the book prints in bold inside its text
 
 
 def _glyphs(chars, text: str) -> list:
@@ -464,6 +465,10 @@ def drawn_arrows(page, lines: list) -> int:
 # line at its height: the two halves leave their own lines and stand in that line as "½" or "(a)/(b)".
 ROOT_BAR = 4.0              # points: the shortest flat stroke over a radicand
 ROOT_RISE = 3.0             # points: the stroke into the flat one rises at least this much
+ROOT_MEET = 0.8             # points: separate strokes of one root sign meet within this
+ROOT_TALL = 30.0            # points: a root's rising stroke is no taller than this (a figure's lines are)
+ROOT_START = 3.0            # points: a radicand starts this close after the bar's start (strokes only)
+ROOT_COVER = 0.7            # the radicand's glyphs fill this share of the bar at least (strokes only)
 FRACTION_BAR = (3.0, 80.0)  # points: a fraction's rule is this wide
 FRACTION_GAP = 6.0          # points: the halves stand at most this far above and below the rule
 FRACTION_FIT = (4.0, 3.0)   # points: the rule is as wide as the wider half to this, and each half centred on it to this
@@ -477,22 +482,48 @@ def _wrap(text: str) -> str:
     return text if re.fullmatch(r"[\w.′²³⁰-⁹₀-₉]+", text) else f"({text})"
 
 
+def root_strokes(page) -> list:
+    """(the rising stroke's foot, the bar's start, the bar's end) of each drawn root sign: a curve that ends in its flat
+    stroke, or separate strokes (Physics 6's √2 sin(ωt + π/4) is drawn as four lines: a tick, a stroke down, a stroke
+    up and the bar; 16 December 2026)."""
+    out = []
+    for c in list(getattr(page, "curves", []) or []):
+        pts = c.get("pts") or []
+        if len(pts) >= 3:
+            out.append((tuple(pts[-3]), tuple(pts[-2]), tuple(pts[-1]), False))
+    segs = [tuple(map(tuple, o["pts"])) for o in list(getattr(page, "lines", []) or []) if len(o.get("pts") or []) == 2]
+    for p, q in segs:
+        if abs(p[1] - q[1]) > 0.6 or abs(q[0] - p[0]) < ROOT_BAR:
+            continue
+        left, right = sorted((p, q))
+        for a, b in segs:
+            high, low = (a, b) if a[1] < b[1] else (b, a)
+            if (abs(high[0] - left[0]) <= ROOT_MEET and abs(high[1] - left[1]) <= ROOT_MEET and low[0] < left[0]
+                    and ROOT_RISE < low[1] - left[1] <= ROOT_TALL):
+                out.append((low, left, right, True))
+                break
+    return out
+
+
 def drawn_roots(page, lines: list) -> int:
     """Put √ before each radicand a drawn root sign covers; the number put in."""
     count = 0
-    for c in list(getattr(page, "curves", []) or []):
-        pts = c.get("pts") or []
-        if len(pts) < 3:
-            continue
-        (x1, y1), (x2, y2), before = pts[-2], pts[-1], pts[-3]
+    flat = [(float(o["x0"]), float(o["x1"]), (float(o["top"]) + float(o["bottom"])) / 2)
+            for o in list(getattr(page, "lines", []) or []) + list(getattr(page, "rects", []) or [])
+            if float(o["bottom"]) - float(o["top"]) <= 1.2]
+    for before, (x1, y1), (x2, y2), strokes in root_strokes(page):
         if abs(y2 - y1) > 0.6 or x2 - x1 < ROOT_BAR or not (before[1] > y1 + ROOT_RISE and before[0] < x1):
             continue
+        if strokes and any(y1 + 2 < y < before[1] and min(b, x2) - max(a, x1) > 0.5 * (x2 - x1) for a, b, y in flat):
+            continue        # a fraction under the bar (v = √(T/µ)): the reader puts in only a numerator's root; left as read
         for line in lines:
             under = sorted((g for g in line.glyphs if x1 - 0.5 <= (g.x0 + g.x1) / 2 <= x2 + 0.5 and y1 - 1 <= g.top <= y1 + 5),
                            key=lambda g: g.x0)
             if not under or any(g.text in ("√", "√(") for g in line.glyphs if g.x1 <= under[0].x0 + 0.1 and g.x0 >= x1 - 8):
                 continue
             first, last = under[0], under[-1]
+            if strokes and (first.x0 - x1 > ROOT_START or last.x1 - first.x0 < ROOT_COVER * (x2 - x1)):
+                break       # a root of separate strokes whose radicand is not all under its bar (a fraction): left as read
             whole = len(under) > 1 and not re.fullmatch(r"\d+", text_of(under))
             after = sorted((g for g in line.glyphs if g.x0 >= last.x1 - 0.1 and g is not last), key=lambda g: g.x0)
             gap = (after[0].x0 - last.x1) if after else 0.0
@@ -1041,6 +1072,137 @@ UNDERLINE_WIDE = 80.0      # points: a word or two; a table's or a box's rule is
 UNDERLINE_IN = (0.3, 3.0)  # points: how far above the glyphs' lower edge the rule runs
 UNDERLINE_COVER = 0.7      # share of the rule's length the glyphs above it cover
 LOW_LINE = "̲"
+
+
+# A word the book prints in bold inside a line of its text is a key term (Biology's "tap root system", Chemistry's
+# "heterogeneous mixture", Physics' "instantaneous velocity"); the script must teach every one of its heading's
+# (Navin's books, 16 December 2026). A line all in bold is a heading or a box, not a term; a numbered or labelled run
+# ("1. Carboxylation", "Example 2.1", "Fig. 2.6", "Answer") is a heading of its own; a run of more than six words is
+# a bold sentence. A term the line's end cuts ("region of meristematic" / "activity") is joined with the next line's
+# bold start.
+BOLD_FONT = re.compile(r"(?i)bold|demi|black|heavy")
+BOLD_LABEL = re.compile(r"(?i)^(?:\(?[ivx]+\)|\(?[a-h]\)|\d+(?:\.\d+)*\.?(?=\s|$)|example|answer|solution|sol\.|fig(?:ure)?s?\b|"
+                        r"table|chapter|unit|box|note|exercises?|activity|summary|points to ponder|reprint|step|case|hint|given|where\b)")
+BOLD_WORDS = 6
+BOLD_EMPHASIS = re.compile(r"(?i)^(?:with|under|over|by|in|on|at|from|to|into|for|and|but|is|are|was|not)\b")   # a phrase
+BOLD_JOIN = (-2.0, 1.2)     # the next line's top below this line's bottom, in the type's size, for a cut term
+BOLD_BETWEEN = set("()-–/'’‘")
+BOLD_GUTTER = 1.6      # a gap wider than this, in the type's size, is a column's gutter inside a line
+
+
+def _bold(g) -> bool:
+    return bool(BOLD_FONT.search(g.font.split("+")[-1])) if g.font and g.font != "drawn" else False
+
+
+def _bold_runs(part: list) -> list:
+    """[(first, last)] glyph index runs of bold type in a stretch of a line (its glyphs in reading order); a mark put
+    back right on a bold symbol and a bracket or dash between bold letters belong to the run (C₃ pathway, Photosystem II
+    (PS II))."""
+    runs, start = [], None
+    for i, g in enumerate(part):
+        before = part[i - 1] if i else None
+        attached = before is not None and g.mark and g.x0 - before.x1 < 1.5
+        inside = (_bold(g) and not g.mark) or (start is not None and (
+            attached or (g.text in BOLD_BETWEEN and i + 1 < len(part) and _bold(part[i + 1]))))
+        if inside and start is None:
+            start = i
+        elif not inside and start is not None:
+            runs.append((start, i - 1))
+            start = None
+    if start is not None:
+        runs.append((start, len(part) - 1))
+    return runs
+
+
+def _term(text: str) -> str:
+    """The run as a term: no line punctuation at its ends, no bracket it does not both open and close."""
+    text = " ".join(text.split()).strip(" ,.;:•·–-")
+    for a, b in ("()", "[]", "‘’", "“”"):
+        while text.startswith(a) and text.count(a) > text.count(b):
+            text = text[1:].lstrip()
+        while text.endswith(b) and text.count(b) > text.count(a):
+            text = text[:-1].rstrip()
+        if text.startswith(a) and text.endswith(b) and text.count(a) == text.count(b) == 1:
+            text = text[1:-1]
+        if a in "([" and text.count(a) > text.count(b):
+            text += b                   # "complexes (LHC" where the closing bracket was not set in bold
+    return text.strip(" ,.;:")
+
+
+def bold_terms(lines: list, parts_of: dict, pid_of, skip=frozenset()) -> list:
+    """[(piece id, term)] of the words printed in bold inside lines of text (see BOLD_FONT above). Each line's part is
+    read in stretches between column gaps (a two-column line the reader kept whole has two), so that a term cut by a
+    stretch's end goes on at the start of the stretch below it, and a stretch all in bold (a heading, a box, a bold
+    sentence's further lines) gives none and ends the term above it."""
+    units = []                                  # (piece id, glyphs, runs, all bold, x0, top, bottom, size)
+    for line in lines:
+        if line.id in skip:
+            continue
+        for k, part in enumerate(parts_of.get(line.id) or []):
+            glyphs = sorted(part, key=lambda g: (g.x0, g.mark))
+            plain = [g for g in glyphs if not g.mark] or glyphs
+            size = statistics.median(g.size for g in plain)
+            stretches = [[glyphs[0]]]
+            for a, b in zip(glyphs, glyphs[1:]):
+                if b.x0 - a.x1 > BOLD_GUTTER * size and not b.mark:
+                    stretches.append([b])
+                else:
+                    stretches[-1].append(b)
+            for st in stretches:
+                letters = [g for g in st if g.text.isalpha()]
+                if not letters:
+                    continue
+                every = all(_bold(g) for g in letters)
+                units.append((pid_of(line.id, k), st, [] if every else _bold_runs(st), every, st[0].x0,
+                              min(g.top for g in st), max(g.bottom for g in st), size))
+
+    def below(u):
+        """The stretch that goes on from this one: the nearest just under it that starts where it starts."""
+        near = [(v[5] - u[6], v) for v in units if v is not u and abs(v[4] - u[4]) < 2 * u[7]
+                and BOLD_JOIN[0] * u[7] <= v[5] - u[6] <= BOLD_JOIN[1] * u[7]]
+        return min(near, key=lambda item: item[0])[1] if near else None
+
+    under = {id(u): below(u) for u in units}
+    over = {id(v): u for u in units for v in [under[id(u)]] if v is not None}
+
+    def runs_on(a, b):
+        """Whether stretch ``a`` reaches about as far right as ``b``: a line of running text, not a short heading."""
+        return a[1][-1].x1 >= b[1][-1].x1 - 2 * b[7]
+
+    found = []
+    for u in units:
+        pid, glyphs, runs, every = u[:4]
+        for first, last in runs:
+            above = over.get(id(u))
+            if first == 0 and above is not None and ((above[3] and runs_on(above, u))
+                                                     or (above[2] and above[2][-1][1] == len(above[1]) - 1)):
+                continue                        # the end of a term (or of a bold sentence) begun on the line above
+            pieces = [text_of(glyphs[first:last + 1])]
+            if last == len(glyphs) - 1 and under[id(u)] is not None:
+                nxt = under[id(u)]
+                if nxt[3] and runs_on(nxt, u):
+                    continue                    # a bold sentence that goes on in a whole bold line
+                if nxt[2] and nxt[2][0][0] == 0:
+                    if nxt[2][0][1] == len(nxt[1]) - 1 and under[id(nxt)] is not None and under[id(nxt)][2] \
+                            and under[id(nxt)][2][0][0] == 0:
+                        continue                # bold over three lines: a sentence, not a term
+                    pieces.append(text_of(nxt[1][:nxt[2][0][1] + 1]))
+            whole = _term(" ".join(pieces))
+            # a list of bold words is a list of terms ("secondary, tertiary"); "thalamus or receptacle" stays one
+            for term in ([whole] if re.search(r"\d,\d", whole) else [_term(w) for w in whole.split(", ")]):
+                term = re.sub(r"^[₀-₉⁰-⁹⁺⁻]+\s+", "", term)       # a formula's mark before a bold word is the formula's
+                term = re.sub(r"(?i)^(?:a|an|the)\s+", "", term)   # "a mixture" is the term "mixture"
+                if bold_term_ok(term):
+                    found.append((pid, term))
+    return found
+
+
+def bold_term_ok(term: str) -> bool:
+    """Whether a bold run is a term: a word of three letters or more, at most six words, no label ("Example 2.1",
+    "Case II", "Hint"), no capitals-only heading of two words or more, no phrase that opens with a little word."""
+    words = term.split()
+    return (any(sum(c.isalpha() for c in w) >= 3 for w in words) and len(words) <= BOLD_WORDS
+            and not BOLD_LABEL.match(term) and not (len(words) > 1 and term.isupper()) and not BOLD_EMPHASIS.match(term))
 
 
 def underlines(page, lines: list) -> int:
@@ -2250,7 +2412,18 @@ def read_page(page, number: int, blocks, *, repeated=frozenset(), running_texts=
         count = sum(1 for p in pieces if p.kind == kind)
         if count:
             notes.append(f"{count} {words}")
-    return PageReading(number, pieces, absorbed, notes)
+    # the words printed in bold inside the text: the page's key terms, kept with the piece they stand in
+    kinds = {p.id: p.kind for p in pieces}
+    bold = []
+    for pid, term in bold_terms(lines, parts_of, pid_of, skip=running):
+        home = pid
+        while home in absorbed and absorbed[home] and home not in kinds:
+            home = absorbed[home]
+        if kinds.get(home) in ("text", "aside", "equation") and (home, term) not in bold:
+            bold.append((home, term))
+    if bold:
+        notes.append(f"{len(bold)} words printed in bold kept as the page's key terms")
+    return PageReading(number, pieces, absorbed, notes, bold=bold)
 
 
 def read(pdf_bytes: bytes, blocks_by_page: dict, *, ocr="auto", math="auto") -> dict:

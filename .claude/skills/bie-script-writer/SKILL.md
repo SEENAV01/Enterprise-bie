@@ -97,7 +97,9 @@ Work in this order. Think the heading through before the first line.
 
 1. Run BIE's checks: `python3 tools/script_writer_check.py --script <script.json> --chapter <chapter_map.json>
    --heading <number>` (BIE's own `studio_script.problems`, the voice measures, sentences per fact, and the lines that
-   send the learner to the book's figure, rule S-10).
+   send the learner to the book's figure, rule S-10). It also lists the words the book prints in bold in the heading,
+   its key terms: each one is said by its name in this heading or before, with its meaning, because the learner meets
+   it in the exam. A bold word the heading does not need (an emphasis, not a term) is kept out, and the record says why.
 2. Treat each finding as advice to weigh, not an order. Fix what helps the child, and fix by replacing or rewording,
    not by adding lines. If a finding would harm the flow (a book word that a later heading opens, a count the place
    does not need), keep your line and write why in the point's `outside_book` or the record.

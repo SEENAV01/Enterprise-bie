@@ -76,5 +76,26 @@ class Register(unittest.TestCase):
         self.assertEqual(tathya.check("The human body is made of about 37 trillion cells."), [])
 
 
+    def test_the_khakas_meaning_faults(self):
+        # 16 December 2026: the faults that need the meaning read, each found where the book prints it
+        cases = {"The distribution of climatic groups and types is shown in\nTable 11.1.": "koeppen_map",
+                 "(i) Which one of the following is the most important constituent of the\natmosphere for human beings?":
+                     "atmosphere_mcq",
+                 "However, in some lower plants and in some social insects haploid\ncells also divide by mitosis.":
+                     "lower_plants_mitosis",
+                 "When the earth is closest to the sun\n(perihelion), around 3rd January each year,\ntidal ranges are also "
+                 "much greater, with": "perihelion_tides",
+                 "The tidal bulge is 15 - 16 m. Because": "fundy_range",
+                 "Carbon | 506.5 | 6.1": "carbon_specific_heat",
+                 "(14 units from insolation +34 units from\nterrestrial radiation) are also radiated back": "budget_terrestrial",
+                 "Calculate the mass of a photon with": "photon_mass",
+                 "(mg) is cancelled by the normal reaction force": "normal_reaction_name"}
+        for text, key in cases.items():
+            self.assertEqual([f["key"] for f in tathya.check(text)], [key], text)
+        for text in ("Table 11.1 lists the climatic groups", "the momentum of a photon is h/λ",
+                     "the normal force N balances the weight", "Diamond | 509 | 6.1"):
+            self.assertEqual(tathya.check(text), [], text)
+
+
 if __name__ == "__main__":
     unittest.main()
