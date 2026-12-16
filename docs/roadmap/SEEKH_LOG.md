@@ -6057,6 +6057,38 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026 (afternoon): the screen's eye reads how well each word stands out (PR `course-vcd-contrast`)
+
+**What the course taught.** The first course of the checklist, Visual Communication Design (NPTEL), says a word is read
+by its contrast with what lies right around its letters, not by its own colour: WCAG 2 puts the floor at 3:1 for large
+text (every word on a BIE screen is a name card, a big word or a label) and 4.5:1 for ordinary text. BIE's look checked
+where a word stands (outside the frame, under the subtitle, on another word, on a moving thing) but never whether the
+child can read it on the picture behind it.
+
+**What changed in BIE.**
+- `tools/film_faults.py`: `word_contrast` reads a word's contrast from the screen's own pixels, as the child sees it.
+  The ground is the crop's border; the ink is every pixel past the midpoint towards the side the letters' colour lies
+  on; what the ink is read against is the ring 1 to 3 px around it. So a dark halo or shadow round light letters, or the
+  word's own dark card, counts as their ground. `weak_words` judges each word of a line at its middle ratio over the
+  frames it stands on (at least two: a word caught once as a cut fades is not judged).
+- `tools/film_look.py`: each step now records the letters' own colour (`wordl`); the contrast runs on the full-size
+  frames before they are halved; each line keeps its words under 4.5:1 (`contrast`), and words under 3:1 go to a new
+  `advice` list in look.json, not to `problems`: whether a weak word should stop a film is Navin's verdict.
+
+**Measured.** Words drawn at known ratios (2 to 12; 18 to 44 px; light on dark and dark on light; JPEG 85): within 8 %
+of the true ratio. The same measure on the half-size frames the stage keeps read up to 40 % low, so it runs before
+they are halved. The first version, without the letters' colour, flagged 13 lines of k18 (passed), mostly white words
+held by a dark shadow on the teal and yellow pictures; with the ring it names 2 lines of k18 and 1 of k13, all the same
+fault: the H⁺ counter, pale gold letters on the gold lumen (k18 L37 "H⁺ 12" about 2:1 for 2.5 s; L31 "H⁺ 3" 2.9:1). The
+3:1 to 4.5:1 band holds 20 words of k18 and 25 of k13 (white words held by a soft shadow on the gold), kept in each
+line's `contrast`. A look takes about as long as before (k18: 2.2 to 2.5 minutes over three runs). Tests: 5 new in `test_film_faults` (made-up words, a halo, the fade rule,
+two crops cut from k18's frames); the film, look, reading and passed-output suites OK.
+
+**Tried, not made a check.** The course's second question, where the eye goes: a spectral-residual saliency map (Hou
+and Zhang 2007) of each k18 frame against what the line wants seen (its words, movers and things, 8.6 % of the screen
+on average). The saliency peak fell on them in 56 % of 433 frames (chance about 9 %), with 2.2 times their share of
+the saliency. It points the right way, but no verdict of Navin's ties an off-target frame to a fault, so it stays out
+of the look until one does.
 ## 16 December 2026 (noon): chemical names through OPSIN (PR `books-rasayan`)
 
 **What the books taught.** Chemistry 8 and 9 print hundreds of systematic names, and nothing in BIE could tell a
