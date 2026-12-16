@@ -51,6 +51,14 @@ class TheBooksOwnWords(unittest.TestCase):
             self.assertEqual([f["key"] for f in taaza.check(text)], [key], text)
         self.assertEqual(taaza.check("The Disaster Management Act, 2005"), [])
 
+    def test_the_coastline_measured_again(self):
+        # 16 December 2026: kegy101 prints the coastline of the 1970s count
+        text = ("This has provided the country with a coastline of 6,100 km in the mainland and 7,517 km in the entire "
+                "geographical coast of the mainland and the island groups")
+        self.assertEqual([f["key"] for f in taaza.check(text)], ["coastline", "coastline"])
+        self.assertEqual([f["key"] for f in taaza.check("a coastline of 7,516.6 km")], ["coastline"])
+        self.assertEqual(taaza.check("India's coastline is 11,098.81 km long; the road is 6,100 km."), [])
+
 
 if __name__ == "__main__":
     unittest.main()

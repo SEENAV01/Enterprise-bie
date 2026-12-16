@@ -6057,6 +6057,25 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026 (afternoon): the books' last registers (PR `books-wrapup`)
+
+**What the books taught.** Four of the predicted register kinds were still open after OPSIN. Each was measured on the
+94 files before building anything.
+
+**What changed in BIE.**
+- `bie/brain/taaza.py`: India's coastline. kegy101 prints "a coastline of 6,100 km in the mainland and 7,517 km in the
+  entire geographical coast", the count used since the 1970s; the Survey of India measured it again on a new method
+  (the high-water line on the national hydrographic charts at 1:250,000; its expert committee, 4 January 2024):
+  11,098.81 km. A dated entry with its source; on the 94 files it finds those two numbers and nothing else.
+- Measured and left without new code (written in `docs/vision/khaka/SAB.md`): the Biology books' explicit "X belongs
+  to Y" claims, 6, all right; the energy totals printed with their parts, 2 (kegy208's heat budget: 34 = 6 + 9 + 19,
+  48 = 14 + 34), both balance; the answer keys (keph2an, the Physics answers) are read, but checking them needs each
+  exercise solved, so they wait for the solvers. The libraries of 2d (iii) other than OPSIN serve the films' pictures
+  and worlds (half B) and come with the films that need them.
+
+**Measured.** Tests: 1 new (`test_taaza`). With this the books' register work of half A stops here; the next books work
+is the data bank's index (Task 353).
+
 ## 16 December 2026 (afternoon, later): the screen's eye on the game too (PR `course-eye-khel`)
 
 **What the course taught, carried on.** The same eye that reads a film's words should read every player's screen
