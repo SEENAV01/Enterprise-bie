@@ -6078,6 +6078,25 @@ card: "Phir challenge" and "Menu" fall below a phone held sideways; the "OAA" to
 green "Mesophyll cell:" on a white card, about 2.4:1; NADP⁺'s formula in red on the dark screen, 2.5:1). Before the
 card rule, the round's end card over the world gave 9 more "covering" pairs, all hidden on purpose. Tests: 2 new in
 `test_khel`; the game's suites OK.
+## 16 December 2026 (afternoon): a small vision model tried on BIE's own pictures (course: Deep Learning for Computer Vision)
+
+**The question.** The Lakshya Suchi's DL4CV row: can a small, free vision model be BIE's own eye for "the wrong
+picture" (a picture that does not show what its line needs; the khakas' wrong-species images)?
+
+**Tried** (in the cloud workspace only; nothing added to BIE): CLIP ViT-B/32 (OpenAI's weights, MIT; the quantized ONNX
+copy, 150 MB, on onnxruntime), each picture of the film runs on the runs branch against its own prompt (the prompt
+read in 45-word pieces, the best piece counting).
+- Within a run: a picture's own prompt ranked first for 161 of 259 pictures (62 %; chance about 15 %). The 98 misses
+  were near ties (median margin 0.008) between pictures of the same thing at another scale (the thylakoid and the FNR
+  close-up of the same thylakoid).
+- Across headings: a picture's own prompt beat every other heading's prompts for only 21 of 97 distinct pictures,
+  because headings 11.6.3a to d share one thylakoid world.
+
+**What it taught.** A small general model sees "a membrane picture", not "which membrane picture"; the fine
+differences BIE's films and the khakas' faults turn on (a sea lily against a feather star, one close-up against
+another) are below what it tells apart. So no check was made from it. BIE's own picture knowledge (the eyes' maps of
+what each part is and where, from SAM and the planner) stays the way to judge a picture; a small model trained on BIE's
+own checked pictures is a later step of the own-model road (L10), once the data bank holds enough of them.
 
 ## 16 December 2026 (afternoon): the screen's eye reads how well each word stands out (PR `course-vcd-contrast`)
 
