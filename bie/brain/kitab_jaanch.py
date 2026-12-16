@@ -167,14 +167,15 @@ def checked() -> dict:
 def by_code(chapter: dict) -> dict:
     """What BIE's code finds in a chapter map's own text (part 4, 11 December 2026), for any book, with or without a
     khaka: {"headings": {number: [item]}, "chapter": [item]}. Each heading's items run through the name register
-    (misprints, renamed places, confused terms; ``naam``), the scientific names (``jeev``), the dated facts (``taaza``) and the fact, claim, qualifier,
+    (misprints, renamed places, confused terms; ``naam``), the scientific names (``jeev``), the chemical names through
+    OPSIN (``rasayan``), the dated facts (``taaza``) and the fact, claim, qualifier,
     history, sensitive-word and misconception registers (``tathya``); the whole chapter's references, Summary and
     exercises through ``mel`` (a reference goes to the heading of its item; the Summary's and the exercises' words
     to the chapter; ``mel.reaches`` too, with the book's contents where BIE has read the book: "Unit 12", "the
     preceding chapter", a promise the chapter does not keep, a recall of what a section never said, two counts for one
     set, a mark the voice loses, a repeated sentence). An item is {"kind": "code", "label": the finding's kind, "text":
     what it says and why}."""
-    from bie.brain import jeev, mel, naam, studio_script, taaza, tathya
+    from bie.brain import jeev, mel, naam, rasayan, studio_script, taaza, tathya
     items = chapter.get("items") or {}
     heads = studio_script.headings(chapter)
     head_of = {iid: h["number"] for h in heads for iid in h["items"]}
@@ -184,10 +185,11 @@ def by_code(chapter: dict) -> dict:
         row = {"kind": "code", "label": kind, "text": f"'{says.strip()[:120]}': {why}"}
         if row not in where:
             where.append(row)
-    for h in heads:
-        text = "\n".join(str((items.get(i) or {}).get("content") or "") for i in h["items"])
+    texts = ["\n".join(str((items.get(i) or {}).get("content") or "") for i in h["items"]) for h in heads]
+    names = rasayan.check_many(texts)       # chemical names through OPSIN: two runs of the parser for the chapter
+    for h, text, chem in zip(heads, texts, names):
         found = naam.check(text) + jeev.check(text) + taaza.check(text) + tathya.check(text)
-        for f in sorted(found, key=lambda f: f["start"]):
+        for f in sorted(found, key=lambda f: f["start"]) + chem:
             add(out["headings"].setdefault(h["number"], []), f["kind"], f["says"], f["why"])
     ids: list = []
     rows = mel.rows_of_chapter(chapter, ids)

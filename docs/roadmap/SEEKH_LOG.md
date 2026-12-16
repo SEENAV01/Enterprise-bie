@@ -6057,6 +6057,40 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026 (noon): chemical names through OPSIN (PR `books-rasayan`)
+
+**What the books taught.** Chemistry 8 and 9 print hundreds of systematic names, and nothing in BIE could tell a
+misprinted one from a right one: "cholorethane", "2,5-Dimethyhexane" and "Ethyene" read as words like any other, and a
+script could copy them.
+
+**What changed in BIE.**
+- `bie/brain/rasayan.py` (new): words built as compound names (a chain's stem straight into -an-, -en- or -yn-, a
+  locant, or a substituent, with a name's ending) are read by OPSIN, the open IUPAC name-to-structure parser (Daniel
+  Lowe, MIT; the release jar with commons-io and log4j, Apache 2.0, and dk.brics.automaton, BSD; fetched once by
+  `python3 -m bie.brain.rasayan --fetch` and checked by sha256; Java). Names the book prints apart are read whole
+  first ("2, 2–dimethylpentane", "ethane–1,2–diol", "hexa-1,3-" / "dien-5-yne").
+- A name OPSIN cannot read gets the names one letter away that it reads (a letter left out, one too many, changed,
+  swapped or moved), those the chapter uses first; a word the Biology, Physics and Geography books use is a plain word,
+  not a name ("proportional", "cyclone"); a name in an exercise that asks for "the correct IUPAC name" is said to be
+  maybe wrong on purpose. A formula printed in brackets after a name is checked against the name's structure (RDKit).
+- Two runs of the parser serve a whole chapter (`check_many`); `kitab_jaanch.by_code` gives each heading its names and
+  `tools/script_writer_check.py` checks the writer's own script. Without Java or the jar nothing is found and
+  `available()` says why: a check never downloads.
+
+**Measured** (the 94 files, 1,408 pages; the reader's text): 278 distinct names, 270 read by OPSIN. 7 findings, each
+read: 4 misprints ("cholorethane" → chloroethane, "2,5-Dimethyhexane" → 2,5-Dimethylhexane, "Ethyene" → ethyne or
+ethene, "methene"), 2 wrong names an exercise prints on purpose ("2-dimethylpentane", "but-4-ol-1-yne"), and
+"tribromooctaoxide", an inorganic name the parser does not know. The first candidate rule also took 64 plain words
+("proportional", "cyclone", "non-metal"); the name-shape rule and the other books' words leave none. Tests: 9 new
+(the parser faked, and one real run where Java and the jar are present); the register and writer suites OK with and
+without the parser. No AI, ₹0.
+
+**Not yet.** Inorganic names (tribromine octoxide), common names against systematic ones (OPSIN reads many trivial
+names, but the books' pairs are not yet compared), and structures drawn in figures.
+
+**Lesson kept:** a science has a grammar, and an open parser of that grammar turns "is this name right?" from a
+judgement into a check; the words of other books tell a plain word from a broken name.
+
 ## 16 December 2026 (morning): the book's bold words, a root drawn in strokes, the khakas' meaning faults (PR `books-bold`)
 
 **What the books taught.** NCERT prints its key terms in bold inside the text ("tap root system", "region of
