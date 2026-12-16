@@ -158,6 +158,19 @@ TERM_RULES = [
     (r"(?i)(?<!be\s)\bmore\s+elastic\b(?![^.?!]{0,80}\bmisnomer\b)",
      "in physics 'more elastic' means a larger modulus: it stretches less for the same load (steel more than rubber), "
      "the opposite of daily speech; the chapter's own Points to Ponder say so (keph201)"),
+    # 16 December 2026: the khakas' term faults that need the meaning read, each a reminder of a known book fault
+    (r"(?i)[“\"']?\bbreak[”\"']?\s+or\s+[“\"']?burst\b|\bonset\b[^.?!]{0,40}\bbreak\b(?!\s+in\b)",
+     "the monsoon's sudden onset is its 'burst'; a 'break' in the monsoon is a dry spell of a week or more inside the "
+     "rainy season, as the chapter's own 'Break in the Monsoon' says: say 'burst' for the onset (kegy104; India "
+     "Meteorological Department, Monsoon glossary)"),
+    (r"(?i)\b(?:during\s+)?october\s+and\s+november\b[^.?!]{0,40}\bnorth[- ]?east(?:ern)?\s+monsoon\b",
+     "keep the two names apart: in October and November the south-west monsoon retreats (the retreating monsoon); "
+     "the north-east winds that bring Tamil Nadu its rain from October to December are the north-east monsoon "
+     "(kegy104; India Meteorological Department, the four seasons)"),
+    (r"(?i)\bone\s+vibrational\s+mode\s+contributes\s+two\b",
+     "say which count is meant: a vibrational mode is one degree of freedom of motion but two squared energy terms "
+     "(kinetic and potential), so it gets kT, not ½kT; in 'f degrees of freedom' of the energy count, each squared "
+     "term counts (keph205; Halliday, Resnick and Walker, the equipartition of energy)"),
 ]
 
 

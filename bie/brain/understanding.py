@@ -975,6 +975,13 @@ def run_chapter(pdf_bytes: bytes, course: Course, runner: SectionRunner, out_dir
         "cost_usd": round(sum(r.cost_usd for _, r in results) + (connect.cost_usd if connect else 0.0), 6),
         "prefixes": {prefixes[0].prefix_id: prefixes[0].sha256, prefixes[1].prefix_id: prefixes[1].sha256},
     }
+    bold = {}                       # the words printed in bold inside the text: the book's key terms, by block
+    for page in page_list:
+        for bid, term in getattr(page, "bold", ()) or ():
+            if term not in bold.setdefault(bid, []):
+                bold[bid].append(term)
+    if bold:
+        chapter["book_bold"] = bold
     if connect and connect.output:
         built = naksha_module.build(chapter, types)
         (out / "naksha.json").write_text(json.dumps(built, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

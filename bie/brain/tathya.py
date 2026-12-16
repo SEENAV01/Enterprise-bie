@@ -291,6 +291,45 @@ ENTRIES: tuple[Entry, ...] = (
     Entry("centrifugal", "bhram", r"\bcentrifugal\s+force\s+(?:pushes|throws|pulls)\b",
           "in the ground frame there is no outward force; the body tends to go straight, and the inward (centripetal) "
           "force bends its path", "NCERT Physics 11, Motion in a Plane", "keph103"),
+    # 16 December 2026: the khakas' faults that need the meaning read, each a reminder of a known book fault
+    Entry("koeppen_map", "tathya", r"\bdistribution\s+of\s+climatic\s+groups\s+and\s+types\s+is\s+shown\s+in\s+"
+                                   r"Table\s+11\.1\b",
+          "Table 11.1 lists the groups and their traits; no map of their distribution is printed in the chapter: teach "
+          "the distribution without pointing at the book (BIE's own map may show it)",
+          "the chapter as printed (Reprint 2026-27): Table 11.1 is a list, and no figure maps the climates", "kegy211"),
+    Entry("atmosphere_mcq", "tark", r"\bmost\s+important\s+constituent\s+of\s+the\s+atmosphere\s+for\s+human\s+beings\b",
+          "two options can be argued: oxygen for breathing, water vapour for weather and the water cycle; a test or game "
+          "made from it says which reason it asks for", "the chapter's own Composition of the Atmosphere", "kegy210"),
+    Entry("lower_plants_mitosis", "dawa", r"\bin\s+some\s+lower\s+plants\b[^.?!]{0,60}\bhaploid\s+cells\s+also\s+"
+                                          r"divide\s+by\s+mitosis\b",
+          "in every plant with alternation of generations the haploid gametophyte grows by mitosis, not only in 'some "
+          "lower plants'", "Raven, Biology of Plants (alternation of generations)", "kebo110",
+          taught="the same chapter's 10.1 ('the plants can show mitotic divisions in both haploid and diploid cells') "
+                 "and Chapter 3"),
+    Entry("perihelion_tides", "tathya", r"\bperihelion\b[^.?!]{0,80}\btidal\s+ranges\s+are\s+also\s+much\s+greater\b",
+          "at perihelion the Sun is about 3 % nearer than at aphelion, so its tide-raising force (∝ 1/d³) is only about "
+          "10 % stronger, and the Moon's tide is about twice the Sun's: tidal ranges are a little greater, not much",
+          "NOAA Ocean Service, Tides and Water Levels (perigean and perihelion tides); Earth's orbit 0.983–1.017 AU",
+          "kegy213"),
+    Entry("fundy_range", "tathya", r"\btidal\s+bulge\s+is\s+15\s*[-–]\s*16\s*m\b",
+          "15–16 m is the Bay of Fundy's tidal range (high water to low water), not a 'bulge'; the box's own estimate then "
+          "uses 14.4 m (1,440 cm ÷ 6 h ≈ 2.4 m an hour): say a range of up to about 16 m, rising about 2.5 m an hour",
+          "Fisheries and Oceans Canada, Bay of Fundy tides", "kegy213"),
+    Entry("carbon_specific_heat", "tathya", r"\bCarbon\s*\|\s*506\.5\b",
+          "506.5 J kg⁻¹ K⁻¹ is the specific heat of diamond (about 509); graphite's is about 710: say which carbon",
+          "CRC Handbook of Chemistry and Physics, heat capacity of the elements (diamond 0.509, graphite 0.709 J g⁻¹ K⁻¹)",
+          "keph204"),
+    Entry("budget_terrestrial", "tathya", r"\b34\s+units\s+from\s+terrestrial\s+radiation\b",
+          "of the 34 units the atmosphere gets from the earth only 6 are radiation; 9 come by convection and turbulence and "
+          "19 by the latent heat of condensation, as the lines above say: 'from the earth', not all 'terrestrial "
+          "radiation'", "the chapter's own heat budget; Barry and Chorley, Atmosphere, Weather and Climate", "kegy208"),
+    Entry("photon_mass", "bhram", r"\bmass\s+of\s+a\s+photon\b",
+          "a photon has no rest mass; the 'mass' here is m = h/(λc), its momentum divided by c (the mass-equivalent of its "
+          "energy), not matter it carries", "Okun, 'The concept of mass', Physics Today 42(6), 31 (1989)", "kech102"),
+    Entry("normal_reaction_name", "bhram", r"\bnormal\s+reaction\b",
+          "'normal reaction' is the normal force the surface pushes with; it balances the weight but is not the weight's "
+          "third-law reaction (that is the body's pull on the earth)", "NCERT Physics 11, Laws of Motion (third law)",
+          "keph104"),
 )
 
 

@@ -271,6 +271,77 @@ def for_heading(reg: dict, heading: str, name: str = "") -> list:
     return out
 
 
+# -- the book's bold words (16 December 2026): the terms NCERT prints in bold inside its text are the chapter's key terms,
+# and the script teaches every one of its heading's ("tap root system", "heterogeneous mixture", "instantaneous
+# velocity"). The reader keeps them with their block (``reading.bold_terms``); a chapter map made since carries them as
+# ``book_bold``; for a map made before, ``kitab_bold.json.gz`` holds them for the 94 files of the five Class 11 books
+# (``tools/kitab_bold.py``, from BIE's own reading).
+BOLD_FILE = Path(__file__).with_name("kitab_bold.json.gz")
+SUBSCRIPT = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹", "01234567890123456789")
+BOLD_WORD = re.compile(r"[^\W_]+")
+BOLD_SMALL = {"a", "an", "the", "of", "and", "or", "in", "on", "to", "by", "for", "with", "as", "at", "is", "its"}
+
+
+def bold_file() -> dict:
+    import gzip
+    if not BOLD_FILE.exists():
+        return {}
+    return json.loads(gzip.decompress(BOLD_FILE.read_bytes()).decode("utf-8")).get("chapters") or {}
+
+
+def bold_of(chapter: dict) -> dict:
+    """{block id: [terms]} of a chapter map: its own ``book_bold``, else the book's by the chapter's code, else {}."""
+    own = chapter.get("book_bold")
+    if isinstance(own, dict) and own:
+        return own
+    code = code_of(chapter)
+    return bold_file().get(code, {}) if code else {}
+
+
+def _stems(text: str) -> list:
+    out = []
+    for w in BOLD_WORD.findall(str(text).translate(SUBSCRIPT).lower()):
+        for end in ("ies", "es", "s"):
+            if len(w) > 4 and w.endswith(end) and not w.endswith("ss"):
+                w = w[: -len(end)] + ("y" if end == "ies" else "")
+                break
+        out.append(w)
+    return out
+
+
+def taught(term: str, text: str) -> bool:
+    """Whether a text says a bold term: every word of it but the small ones, in any order (plurals and C₄/C4 alike)."""
+    need = [w for w in _stems(term) if w not in BOLD_SMALL] or _stems(term)
+    have = set(_stems(text))
+    return bool(need) and all(w in have for w in need)
+
+
+def bold_for_heading(chapter: dict, number: str) -> list:
+    """The bold terms of a heading's own book items, in the book's order, each once: [term]."""
+    from bie.brain import studio_script
+    bold = bold_of(chapter)
+    if not bold:
+        return []
+    head = next((h for h in studio_script.headings(chapter) if h["number"] == number), None)
+    if head is None:
+        return []
+    parts: dict = {}                    # a line cut in parts keeps its id, the further parts "<id>.2": one line's terms
+    def order(key):
+        base, _, part = str(key).partition(".")
+        return base, int(part) if part.isdigit() else 1
+    for key in sorted(bold, key=order):
+        parts.setdefault(str(key).split(".")[0], []).extend(bold[key])
+    out, seen = [], set()
+    for iid in head["items"]:
+        for bid in (chapter.get("items") or {}).get(iid, {}).get("block_ids") or []:
+            for term in (bold.get(bid) if "." in str(bid) else parts.get(str(bid))) or []:
+                key = " ".join(_stems(term))
+                if key and key not in seen:
+                    seen.add(key)
+                    out.append(term)
+    return out
+
+
 def main(argv=None) -> int:
     args = list(argv if argv is not None else sys.argv[1:])
     if not args:

@@ -41,6 +41,7 @@ class Page:
     height: int = 0
     reading: tuple = ()     # what the code reader did to the page (bie.brain.reading notes)
     absorbed: tuple = ()    # ((block id, id of the block it went into), ...): marks-only lines, a caption's or heading's further lines
+    bold: tuple = ()        # ((block id, term), ...): the words printed in bold inside the text, the page's key terms
 
     @property
     def block_ids(self):
@@ -117,11 +118,12 @@ def load_pages(pdf_bytes: bytes, pages: str | None = None, *, with_images: bool 
         if reading is not None:
             blocks = tuple(Block(p.id, p.text, p.box, p.kind) for p in reading.pieces)
             notes, absorbed = tuple(reading.notes), tuple(sorted(reading.absorbed.items()))
+            bold = tuple(getattr(reading, "bold", ()) or ())
         else:
-            blocks, notes, absorbed = tuple(Block(i, t, b) for i, t, b in layer[number]), (), ()
+            blocks, notes, absorbed, bold = tuple(Block(i, t, b) for i, t, b in layer[number]), (), (), ()
         if with_images:
             data, media, width, height = render_page_image(pdf_bytes, number)
-            result.append(Page(number, blocks, data, media, width, height, notes, absorbed))
+            result.append(Page(number, blocks, data, media, width, height, notes, absorbed, bold))
         else:
-            result.append(Page(number, blocks, reading=notes, absorbed=absorbed))
+            result.append(Page(number, blocks, reading=notes, absorbed=absorbed, bold=bold))
     return inspection.source_hash, inspection.page_count, result
