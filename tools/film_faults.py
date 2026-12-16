@@ -15,8 +15,8 @@ Each fault was seen in a real film and is caught here by code, so it cannot come
 - a stroke through a word: an arrow or a line of the form runs through a word that stands on the screen (job b2,
   continued on 11 December 2026, L30-L33: the band's arrow through its own title "Electrochemical Potential Gradient");
 - a word that stands out too little from what lies right around its letters (k18, L37: the H+ counter, pale gold on
-  the gold lumen, about 2:1; the Visual Communication Design course, 16 December 2026): advice in ``film_look``, not a
-  problem, until Navin says whether it should stop a film.
+  the gold lumen, about 2:1; the Visual Communication Design course, 16 December 2026): a problem in ``film_look``
+  under 3:1 (Navin's card, 16 December 2026, once the player's counts stood on their own dark card).
 
 The film checks that were already there stay where they are (text outside the frame or under the subtitle, a still
 screen, a see-through part in ``film_look``; word cards, molecules in a museum look in ``film_check``; a spin that is not

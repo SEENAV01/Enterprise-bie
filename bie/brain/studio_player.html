@@ -184,6 +184,8 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   font-size:clamp(1rem,4.6vw,3.2rem);text-shadow:0 3px 14px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8);pointer-events:none;z-index:6;
   transition:left 1s cubic-bezier(.3,.7,.2,1),top 1s cubic-bezier(.3,.7,.2,1),transform 1s cubic-bezier(.3,.7,.2,1),opacity .6s;animation:bwin .55s both}
 .bigw.gold{color:var(--gold)}.bigw.gone{opacity:0}
+/* a count ("H⁺ 12") stands on its own dark card, as a pin does: its gold letters on a gold or bright picture read about 2:1 (k18, L37; the screen's eye, 16 December 2026), on the card well over 4.5:1 */
+.bigw.cnt{background:rgba(8,26,33,.86);padding:.04em .42em;border-radius:.32em;text-shadow:none}
 @keyframes bwin{from{opacity:0;transform:translate(-50%,-50%) scale(calc(var(--k,1)*1.12));filter:blur(6px)}to{opacity:1;filter:none}}
 .board{position:absolute;right:1.6%;bottom:12%;display:grid;gap:.25em;background:rgba(8,24,30,.78);border:1px solid rgba(232,194,106,.55);border-radius:10px;
   padding:.4em .7em;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);font-weight:650;color:#e9f1ee;z-index:5;pointer-events:none;animation:inn .5s both}
@@ -1410,9 +1412,9 @@ function wordDo(w){const t=String(w.text||'');
   else if(w.do==='join'){const xs=(w.parts||[]).map(wordEl).filter(Boolean);xs.forEach(e=>{e.style.left=w.x+'%';e.style.top=w.y+'%';e.style.opacity=0;});
     setTimeout(()=>{xs.forEach(e=>e.remove());bigWord(t,w.x,w.y,1,'gold');},700);dreamEvent('whoosh');}
   // a counter that steps (×10 on a scale: 1, 10, 100, 1000; bie/brain/chhaya_film.py times_steps) shows each value in turn, never the numbers between
-  else if(w.do==='count'&&(w.parts||[]).length>2){const vs=w.parts.map(String),lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+vs[0],w.x,w.y,.9,'gold'),t0=performance.now(),gap=Math.max(600,+w.gap||900),my=token;if(lb)e.dataset.t=w.text;
+  else if(w.do==='count'&&(w.parts||[]).length>2){const vs=w.parts.map(String),lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+vs[0],w.x,w.y,.9,'gold cnt'),t0=performance.now(),gap=Math.max(600,+w.gap||900),my=token;if(lb)e.dataset.t=w.text;
     const run=now=>{if(my!==token||!e.isConnected)return;const i=Math.min(vs.length-1,Math.floor((now-t0)/gap));if(e._i!==i){e._i=i;e.textContent=lb+vs[i];dreamEvent('page');}if(i<vs.length-1)requestAnimationFrame(run);};requestAnimationFrame(run);}
-  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+a,w.x,w.y,.9,'gold'),t0=performance.now(),ms=2600,my=token;if(lb)e.dataset.t=w.text;
+  else if(w.do==='count'){const a=+w.parts[0],z=+w.parts[1],lb=(w.text&&isNaN(+w.text))?w.text+' ':'',e=bigWord(lb+a,w.x,w.y,.9,'gold cnt'),t0=performance.now(),ms=2600,my=token;if(lb)e.dataset.t=w.text;
     const run=now=>{if(my!==token||!e.isConnected)return;const u=Math.min(1,(now-t0)/ms);e.textContent=lb+String(Math.round(a+(z-a)*u));
       if(Math.floor(u*8)!==e._b){e._b=Math.floor(u*8);dreamEvent('page');}if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}}
 // sketches: simple lines drawn on the picture as the voice says them (a thought, a staircase, a height); one id, one drawing

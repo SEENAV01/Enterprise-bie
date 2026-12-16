@@ -325,6 +325,15 @@ class TheChecksRunWhereFilmsAreMade(unittest.TestCase):
                      "P.el.style.transform"):
             self.assertIn(hook, player)                                  # what SEE_JS relies on
 
+    def test_a_weak_word_stops_the_film_and_the_players_counts_stand_on_a_card(self):
+        # Navin's card, 16 December 2026: "Pehle ginti theek, phir rokne wali galti"
+        source = (ROOT / "tools" / "film_look.py").read_text(encoding="utf-8")
+        self.assertIn('problems.append(f"line {line[\'n\']} ({line[\'shot\']}): words that stand out too little', source)
+        self.assertNotIn("advice", source)
+        player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+        self.assertEqual(player.count(",.9,'gold cnt')"), 2)                    # both kinds of count
+        self.assertIn(".bigw.cnt{background:rgba(8,26,33,.86)", player)
+
     def test_film_check_runs_the_form_checks(self):
         import film_check
         source = (ROOT / "tools" / "film_check.py").read_text(encoding="utf-8")

@@ -6077,6 +6077,21 @@ another) are below what it tells apart. So no check was made from it. BIE's own 
 what each part is and where, from SAM and the planner) stays the way to judge a picture; a small model trained on BIE's
 own checked pictures is a later step of the own-model road (L10), once the data bank holds enough of them.
 
+## 16 December 2026 (afternoon, Navin's card): counts on their own card, and a weak word stops the film (PR `film-counter-card`)
+
+**Navin's verdict** (his card, 14:2x): "Pehle ginti theek, phir rokne wali galti": first make the counter readable,
+then let a word under 3:1 stop the film.
+
+**What changed in BIE.**
+- `bie/brain/studio_player.html`: a count's big word ("H⁺ 12", both kinds of count) stands on its own dark card, as a
+  pin does (`.bigw.cnt`), instead of gold letters on whatever picture lies behind.
+- `tools/film_look.py`: a line's words under 3:1 are now a problem ("words that stand out too little from their ground
+  (under 3:1)"), no longer advice; the advice list is gone. Every word under 4.5:1 stays in its line's `contrast`.
+
+**Measured** on k18's page with the card: the H⁺ counter's words under 4.5:1 went from 4 (L31 "H⁺ 3" 2.9:1, L37
+"H⁺ 12" 2.1:1) to 0, and the film's words under 4.5:1 from 22 to 18; no word under 3:1 is left, so k18's look gains no
+problem from the new rule. Tests: 1 new; film, look, reading and passed-output suites OK (790).
+
 ## 16 December 2026 (afternoon): the screen's eye reads how well each word stands out (PR `course-vcd-contrast`)
 
 **What the course taught.** The first course of the checklist, Visual Communication Design (NPTEL), says a word is read
