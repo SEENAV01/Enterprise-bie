@@ -37,6 +37,7 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_jeev.py",             # the scientific names, GBIF Backbone Taxonomy (part 5)
        "tests/test_rasayan.py",          # the chemical names through OPSIN (16 December 2026)
        "tests/test_data_bank.py",        # the data bank's index, one record per run (16 December 2026)
+       "tests/test_band.py",             # Class 12 NCERT held back for the Unseen Chapter Challenge (16 December 2026)
        "tests/test_vm_tesseract.py",     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
        "tests/test_screen_words.py",     # words a phone can read, in their thing's colour (part 6)
        "tests/test_studio_marks.py",     # a symbol's small letters drawn small on every screen (A_y, 16 December 2026)

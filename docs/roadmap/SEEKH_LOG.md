@@ -6079,12 +6079,20 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   decides, a run with sound files marked. It reads only the trees and each SUMMARY.json, and refuses to write inside
   the repository: the repository is public (his decision, 15 December, 18:51), the bank is private.
 
+- `bie/brain/band.py` (new): Navin's card of 16 December: Class 12 NCERT is kept unseen for the Unseen Chapter
+  Challenge (not started yet; later, other publishers, subjects and levels too). The module holds the list (NCERT's
+  Class 12 codes `le..NNN` and Class 12 file names) and refuses that material outside the challenge's own run
+  (`BIE_UNSEEN_CHALLENGE=1`). Two Class 12 chapters BIE had already used (the PYQ runs' inputs, Biology's "Sexual
+  reproduction in flowering plants" and Chemistry's "Alcohols, phenols and ethers") are named and are not the unseen
+  set. The data bank marks held-back material "test only", never for training; a test checks that nothing of it is in
+  BIE's files or registers today.
+
 **Measured.** The index over the runs branch, in 12 seconds: 327 runs (274 with a summary), 12,016 files, 4.98 GB,
 ₹480.09 of recorded cost; 41 runs point back to the runs they were built on; 11 runs carry Navin's verdict through 7
 locked outputs (k18, b2, kh6, q14 and the three photosynthesis scripts); 6 runs keep sound (the game jobs kh1 to kh6);
-0 runs are marked for training. The index (1.5 MB) is kept in the cloud workspace's own folder for now; a copy on the
+0 runs are marked for training, 0 hold held-back material. The index (1.5 MB) is kept in the cloud workspace's own folder for now; a copy on the
 VM's private storage waits for Navin's yes (a VM job that writes there is a security change). Tests: 7 new
-(`test_taaza` 1, `test_data_bank` 6). With this the books' work of half A stops here.
+(`test_taaza` 1, `test_data_bank` 6, `test_band` 5). With this the books' work of half A stops here.
 
 ## 16 December 2026 (afternoon, later): the screen's eye on the game too (PR `course-eye-khel`)
 

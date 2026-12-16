@@ -32,6 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 SCHEMA = "bie.data-bank/1"
 REF = "origin/blindtest-results"
 RUNS = "runs/"
@@ -96,6 +97,12 @@ def record(name: str, files: list, summary: dict | None, verdict: dict | None = 
         marks.append("sound files: a voice may be Navin's own (private); check whose before any use")
     if s.get("fake"):
         marks.append("made with a fake provider: proves the path, not the quality")
+    from bie.brain import band
+    held = next((band.held_out(t) for t in [name, *(p for p, _, _ in files), *_strings(s.get("film") or ""),
+                                                 *_strings(s.get("course") or "")] if band.held_out(t)), "")
+    use = dict(TRAINING)
+    if held:                                 # the challenge's own material: kept for testing only, never for training
+        use.update(test_only=True, why=held)
     return {
         "schema": SCHEMA,
         "id": name,
@@ -112,7 +119,7 @@ def record(name: str, files: list, summary: dict | None, verdict: dict | None = 
         "files": {"count": len(files), "bytes": sum(b for _, _, b in files), "by_kind": dict(sorted(kinds.items()))},
         "content": [{"path": p, "blob": blob, "bytes": b} for p, blob, b in sorted(files)],
         "verdict": verdict,
-        "use": dict(TRAINING),
+        "use": use,
         "marks": marks,
     }
 
