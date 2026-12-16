@@ -6079,7 +6079,7 @@ own checked pictures is a later step of the own-model road (L10), once the data 
 
 ## 16 December 2026 (afternoon, Navin's card): counts on their own card, and a weak word stops the film (PR `film-counter-card`)
 
-**Navin's verdict** (his card, 14:2x): "Pehle ginti theek, phir rokne wali galti": first make the counter readable,
+**Navin's verdict** (his card, 16 December 2026, about 14:25): "Pehle ginti theek, phir rokne wali galti": first make the counter readable,
 then let a word under 3:1 stop the film.
 
 **What changed in BIE.**
