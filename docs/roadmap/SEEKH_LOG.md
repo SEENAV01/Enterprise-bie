@@ -6057,6 +6057,28 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 16 December 2026 (afternoon, later): the screen's eye on the game too (PR `course-eye-khel`)
+
+**What the course taught, carried on.** The same eye that reads a film's words should read every player's screen
+(the Lakshya Suchi: "aage har player mein"). The game's play-tester already takes a picture of every question; nothing
+read the words on them.
+
+**What changed in BIE.**
+- `tools/khel_play.py`: every shot goes through `_shot`, which also records each line of text as the browser lays it
+  out (`WORDS_JS`: the text, its box, its letters' colour, how opaque it is, its block, and whether something lies over
+  its middle). `eye()` then names words covering words of another block (`film_faults.covering_words`), words cut by the
+  screen's edge, and words that stand out too little from their ground (`film_faults.word_contrast`, at the word's
+  middle ratio over its shots). Words behind an opaque card (a round's end card over the world) and words still fading
+  in are not judged. The result is `report["eye"]`: advice for the review, never part of the game's pass.
+
+**Measured** on kh6 (11.8's game, passed on 14 December), all rounds and the challenge, 114 shots, 2,082 lines of
+text, in the same minute the play takes (61 s in parallel): 3 words covering words (the place name "Bundle sheath
+cell" on the "Malic acid" chip; a molecule's token passing over the score chip), 3 cut by the edge (the challenge's end
+card: "Phir challenge" and "Menu" fall below a phone held sideways; the "OAA" token at the top edge), 6 weak (light
+green "Mesophyll cell:" on a white card, about 2.4:1; NADP⁺'s formula in red on the dark screen, 2.5:1). Before the
+card rule, the round's end card over the world gave 9 more "covering" pairs, all hidden on purpose. Tests: 2 new in
+`test_khel`; the game's suites OK.
+
 ## 16 December 2026 (afternoon): the screen's eye reads how well each word stands out (PR `course-vcd-contrast`)
 
 **What the course taught.** The first course of the checklist, Visual Communication Design (NPTEL), says a word is read

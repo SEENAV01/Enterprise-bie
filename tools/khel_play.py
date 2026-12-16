@@ -15,7 +15,9 @@ rounds and the challenge at once, each in its own browser, and writes one report
 
 ``report.json`` holds, per round, the ladder each question was answered on (``Khel.run.res``), the questions that got
 stuck, the challenge's misses, the page's console errors, and the seconds each round took. A game passes when every
-round ends, nothing is stuck and the console is clean (exit code 0).
+round ends, nothing is stuck and the console is clean (exit code 0). With ``--shots`` it also holds what the screen's eye
+found on the shots (``eye``: words covering words of another block, words cut by the screen's edge, words that stand out
+too little from their ground), as advice for the review, never part of the pass.
 """
 from __future__ import annotations
 
@@ -121,6 +123,86 @@ def answers(form: dict, rnd=None) -> dict:
     return out
 
 
+# what the screen's eye needs from each shot (the film's look does the same, tools/film_look.py; the Visual Communication
+# Design course, 16 December 2026): every line of text the learner can see, as the browser lays it out: [text, x, y, w,
+# h, its letters' colour, how opaque it is, the block it belongs to, what lies over its middle] (the lines of one
+# paragraph share a block, and a chip's words are their own)
+WORDS_JS = r"""() => { const out = [], blocks = new Map();
+  const seen = e => { let o = 1; for (let x = e; x && x !== document.documentElement; x = x.parentElement) {
+      const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= +cs.opacity; }
+    return o; };
+  const block = e => { let x = e; while (x.parentElement && getComputedStyle(x).display.startsWith('inline')) x = x.parentElement;
+    if (!blocks.has(x)) blocks.set(x, blocks.size); return blocks.get(x); };
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const t = n.textContent.replace(/\s+/g, ' ').trim(), e = n.parentElement;
+    if (t.length < 2 || !e || e.closest('script,style,noscript,title')) continue;
+    const o = seen(e); if (o < .5) continue;
+    const cs = getComputedStyle(e), ink = e instanceof SVGElement ? cs.fill : cs.color, g = block(e);
+    const r = document.createRange(); r.selectNodeContents(n);
+    for (const b of r.getClientRects()) { if (b.width < 2 || b.height < 2) continue;
+      // under an opaque card or panel (a round's end card over the world), the word is hidden on purpose: 1; under
+      // something see-through (another word's text), 2; seen at its middle, 0
+      const top = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); let under = 0;
+      if (top && !(e.contains(top) || top.contains(e))) { under = 2;
+        for (let x = top; x && !x.contains(e); x = x.parentElement) { const c = getComputedStyle(x);
+          const v = (c.backgroundColor.match(/[\d.]+/g) || []).map(Number), a = v.length > 3 ? v[3] : (v.length ? 1 : 0);
+          if (a >= .8 || c.backgroundImage !== 'none') { under = 1; break; } } }
+      out.push([t.slice(0, 40), Math.round(b.left), Math.round(b.top), Math.round(b.width), Math.round(b.height), ink,
+                Math.round(o * 100) / 100, g, under]); } }
+  return out; }"""
+EYE_OPAQUE = 0.95      # a word is judged for its contrast only when fully shown (a shot can catch a card fading in)
+
+
+def _shot(pg, path: Path, report: dict) -> None:
+    """A picture of the screen for the review, and what the screen's eye needs from it (``WORDS_JS``)."""
+    pg.screenshot(path=str(path))
+    report["shots"].append(path.name)
+    try:
+        report.setdefault("words", {})[path.name] = pg.evaluate(WORDS_JS)
+    except Exception:                      # the eye is advice: a page it cannot read is still played and shot
+        pass
+
+
+def eye(out: Path, report: dict, size=(844, 390)) -> dict:
+    """The screen's eye on the shots (advice for the review, never the game's pass): words that cover words of another
+    block (``film_faults.covering_words``), words cut by the screen's edge, and words that stand out too little from
+    what lies around their letters (``film_faults.word_contrast``, judged at the word's middle ratio over the shots it
+    stands fully shown on)."""
+    import film_faults
+    from PIL import Image
+    covering, cut, ratios = {}, {}, {}
+    for name, words in sorted((report.get("words") or {}).items()):
+        shown = [w for w in words if w[6] >= EYE_OPAQUE and (len(w) < 9 or w[8] != 1)]     # not behind a card
+        for i, a in enumerate(shown):
+            for b in shown[i + 1:]:
+                if a[7] != b[7] and film_faults.covering_words([a[:5], b[:5]]):
+                    covering.setdefault(tuple(sorted((a[0], b[0]))), []).append(name)
+        whole = []
+        for w in shown:
+            x, y, ww, h = w[1:5]
+            if x < -1 or y < -1 or x + ww > size[0] + 1 or y + h > size[1] + 1:
+                cut.setdefault(w[0], []).append(name)
+            else:
+                whole.append(w)
+        path = out / name
+        if not path.exists():
+            continue
+        im = Image.open(path).convert("RGB")
+        for w in whole:                          # a word cut by the edge is named for that, not judged for its contrast
+            box = film_faults.contrast_box(w[1:5], im.width, im.height)
+            if box:
+                ratios.setdefault(w[0], []).append((film_faults.word_contrast(im.crop(box), w[5]), name))
+    weak = []
+    for word, got in ratios.items():
+        rs = sorted(r for r, _ in got if r is not None)
+        if rs and rs[len(rs) // 2] < film_faults.WORD_CONTRAST:
+            weak.append([word, rs[len(rs) // 2], sorted({n for _, n in got})[:3]])
+    return {"covering": [[a, b, sorted(set(n))[:3]] for (a, b), n in sorted(covering.items())],
+            "cut": [[w, sorted(set(n))[:3]] for w, n in sorted(cut.items())],
+            "weak": sorted(weak, key=lambda x: x[1])}
+
+
 def _serve(folder: Path) -> tuple:
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(folder))
     handler.log_message = lambda *a, **k: None
@@ -151,16 +233,14 @@ def play(page: Path, form: dict, out: Path, *, size=(844, 390), wrong=False, sho
                 pg.wait_for_selector(".card.title", timeout=30000)
                 time.sleep(.6)
                 if R == ns[0] and shots:
-                    pg.screenshot(path=str(out / "00_title.png"))
-                    report["shots"].append("00_title.png")
+                    _shot(pg, out / "00_title.png", report)
                 try:
                     _round(pg, R, plan, form, out, report, wrong=wrong, shots=shots, limit=round_seconds)
                 except Exception as exc:          # a round the tester could not play is a finding, never a lost report
                     report["stuck"].append(f"round {R}: the play-tester stopped: {type(exc).__name__}: {str(exc)[:200]}")
                     report["rounds"].setdefault(str(R), {"ended": False})
                     try:
-                        pg.screenshot(path=str(out / f"r{R}_stopped.png"))
-                        report["shots"].append(f"r{R}_stopped.png")
+                        _shot(pg, out / f"r{R}_stopped.png", report)
                     except Exception:
                         pass
                 report["errors"] += [f"round {R}: {e}" for e in errs[:10]]
@@ -170,6 +250,8 @@ def play(page: Path, form: dict, out: Path, *, size=(844, 390), wrong=False, sho
         srv.shutdown()
     report["ok"] = not report["stuck"] and not report["errors"] and not report["missing"] and \
         all(v.get("ended") for v in report["rounds"].values())
+    if shots:                                    # advice for the review; the game's pass stays as above
+        report["eye"] = eye(out, report, size)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
@@ -224,8 +306,7 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                 if shots:                                # the reaction as the learner first sees it, for the review
                     name = f"r{R}_eq{report['reactions']}.png"
                     time.sleep(.3)
-                    pg.screenshot(path=str(out / name))
-                    report["shots"].append(name)
+                    _shot(pg, out / name, report)
                 try:
                     pg.click("#fx .eqgo:not([disabled])", timeout=3000)
                 except Exception:                        # it played itself (a repeat) or was gone already
@@ -233,8 +314,7 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                 if shots:                                # and once the products have come
                     time.sleep(.5)
                     name = f"r{R}_eq{report['reactions']}_done.png"
-                    pg.screenshot(path=str(out / name))
-                    report["shots"].append(name)
+                    _shot(pg, out / name, report)
                 time.sleep(.2)
                 continue
             if s.get("tryit"):                           # a what-if: guessed, now made to happen
@@ -380,8 +460,7 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
             seen[key] = n + 1
             if n == 0 and shots:
                 name = f"{tag}_{len(seen):02d}_{key}.png"
-                pg.screenshot(path=str(out / name))
-                report["shots"].append(name)
+                _shot(pg, out / name, report)
             right, wrongs = plan.get(key, (None, []))
             if right is None:
                 report["stuck"].append(f"round {R}: question {key!r} is not in the form")
@@ -393,16 +472,14 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
             if wrong and n < len(wrongs) and shots:
                 time.sleep(.6)
                 name = f"{tag}_{len(seen):02d}_{key}_wrong.png"
-                pg.screenshot(path=str(out / name))
-                report["shots"].append(name)
+                _shot(pg, out / name, report)
             if n > STUCK_TRIES:
                 report["stuck"].append(f"round {R}: question {key!r} not passed after {n} tries")
                 break
         time.sleep(1.2)
         ended = bool(state()["end"])
         if shots:
-            pg.screenshot(path=str(out / f"{tag}_end.png"))
-            report["shots"].append(f"{tag}_end.png")
+            _shot(pg, out / f"{tag}_end.png", report)
         res = json.loads(pg.evaluate("JSON.stringify(Khel.run.res)") or "{}")
         report["rounds"][str(R)] = {"ended": ended, "res": res.get(str(R)) or res.get(R) or {}}
     else:
@@ -416,8 +493,7 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
                 continue
             n += 1
             if shots:
-                pg.screenshot(path=str(out / f"c_{n:02d}.png"))
-                report["shots"].append(f"c_{n:02d}.png")
+                _shot(pg, out / f"c_{n:02d}.png", report)
             text = pg.inner_text(".chq")
             if pg.query_selector(".chq .seq"):
                 q = next((q for q in qs if q.get("t") == "order"), {})
@@ -445,8 +521,7 @@ def _round(pg, R, plan, form, out: Path, report: dict, *, wrong: bool, shots: bo
         time.sleep(1)
         ended = bool(state()["end"])
         if shots:
-            pg.screenshot(path=str(out / "c_end.png"))
-            report["shots"].append("c_end.png")
+            _shot(pg, out / "c_end.png", report)
         miss = json.loads(pg.evaluate("JSON.stringify(Khel.store.get('miss', []))") or "[]")
         report["rounds"]["ch"] = {"ended": ended, "asked": n, "miss": miss}
         if miss:
@@ -485,11 +560,15 @@ def play_parallel(page: Path, form_path: Path, out: Path, *, size=(844, 390), wr
             if (part / name).exists() and not (out / name).exists():
                 shutil.move(str(part / name), str(out / name))
                 report["shots"].append(name)
+                if name in (got.get("words") or {}):
+                    report.setdefault("words", {})[name] = got["words"][name]
         shutil.rmtree(part, ignore_errors=True)
     report["seconds"]["all"] = round(time.time() - t0, 1)
     report["shots"].sort()
     report["ok"] = not report["stuck"] and not report["errors"] and not report["missing"] and len(report["rounds"]) == len(parts) \
         and all(v.get("ended") for v in report["rounds"].values())
+    if shots:
+        report["eye"] = eye(out, report, size)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
