@@ -13,7 +13,10 @@ Each fault was seen in a real film and is caught here by code, so it cannot come
   line 38: the electron and H+ under "Inner side");
 - moves with no motion: the form moves something on a line, yet the screen hardly changes for most of it;
 - a stroke through a word: an arrow or a line of the form runs through a word that stands on the screen (job b2,
-  continued on 11 December 2026, L30-L33: the band's arrow through its own title "Electrochemical Potential Gradient").
+  continued on 11 December 2026, L30-L33: the band's arrow through its own title "Electrochemical Potential Gradient");
+- a word that stands out too little from what lies right around its letters (k18, L37: the H+ counter, pale gold on
+  the gold lumen, about 2:1; the Visual Communication Design course, 16 December 2026): advice in ``film_look``, not a
+  problem, until Navin says whether it should stop a film.
 
 The film checks that were already there stay where they are (text outside the frame or under the subtitle, a still
 screen, a see-through part in ``film_look``; word cards, molecules in a museum look in ``film_check``; a spin that is not
@@ -210,6 +213,122 @@ def too_small(sizes: dict) -> list:
         if got["word"] is not None and got["word"] < WORD_ARCMIN:
             out.append((name, "word", got["word"]))
     return out
+
+
+# a word must stand out from what lies behind it (promise 4, names right and readable; the Visual Communication Design
+# course of the checklist, 16 December 2026). The ratio is WCAG 2's: (lighter + 0.05) / (darker + 0.05) of relative
+# luminance, 1 for none, 21 for black on white; 3 is its floor for large text (every word on a BIE screen is a name card,
+# a big word or a label, never a paragraph), 4.5 its floor for ordinary text
+WORD_CONTRAST = 3.0
+WORD_CONTRAST_GOOD = 4.5
+CONTRAST_PAD = 0.15       # the word's box widened by this share of its height each side, so its ground is in the crop
+CONTRAST_HELD = 2         # a word is judged once it stands on this many frames of its line (a second's half each): a
+                          # word caught once, as a cut fades one picture into the next, is not (k13's L12, 0.3 s)
+
+
+def _luminance(rgb):
+    """Relative luminance (WCAG 2, sRGB) of an array of 0-255 RGB pixels."""
+    import numpy as np
+    c = np.asarray(rgb, dtype=np.float64) / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
+
+
+RING = (1, 3)             # the ground a letter is read against: the pixels 1 to 3 px around its ink (the first pixel
+                          # out is half ink on a drawn edge); a dark halo or the word's own card is that ground
+
+
+def ink_colour(css):
+    """(r, g, b) of a computed CSS colour ("rgb(255, 255, 255)", "rgba(8, 26, 33, 0.9)"), or None (none, a gradient)."""
+    m = re.match(r"rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)", str(css or ""))
+    return tuple(round(float(v)) for v in m.groups()) if m else None
+
+
+def _grow(mask, r: int):
+    """A mask widened by ``r`` pixels every way (a square)."""
+    import numpy as np
+    h, w = mask.shape
+    out = np.zeros_like(mask)
+    padded = np.pad(mask, r)
+    for dy in range(2 * r + 1):
+        for dx in range(2 * r + 1):
+            out |= padded[dy:dy + h, dx:dx + w]
+    return out
+
+
+def word_contrast(crop, ink=None):
+    """How well a word stands out from what lies right around its letters, from the screen's own pixels (what the child
+    sees: a word's colour in the page says nothing of the picture behind it). ``crop`` is the word's box, a little
+    widened, cut from the full-size frame (a PIL image); ``ink`` the letters' own colour from the page ((r, g, b) or a
+    CSS colour), which says on which side of the ground the letters lie.
+
+    The ground is the crop's border (outside the word); the ink is every pixel past the midpoint from the ground towards
+    the ink's side, taken at its 80th percentile that way (a letter's edge pixels are half ink, half ground); what the
+    ink is read against is the pixels ``RING`` around it, at their middle (median). So a dark halo round light letters,
+    or the word's own dark card, counts as their ground, as the eye reads it: white letters on a yellow picture are weak
+    (about 2:1), the same letters with a dark edge are not. Without ``ink`` the crop's pixels split in two (Otsu) and the
+    smaller group is the ink. Returns the WCAG ratio (1 to 21), or None for a crop too small to judge. Measured on words
+    drawn at known ratios from 2 to 12, 18 to 44 px high, light on dark and dark on light, saved as the film's frames are
+    (JPEG 85, 1280x720): within 8 % of the true ratio; on frames saved at half size the ratio read up to 40 % low, so
+    the measure runs on the full frame."""
+    import numpy as np
+    lum = _luminance(crop.convert("RGB"))
+    if lum.shape[0] < 6 or lum.shape[1] < 6:
+        return None
+    if float(lum.max() - lum.min()) < 1e-4:
+        return 1.0
+    border = np.concatenate([lum[:2].ravel(), lum[-2:].ravel(), lum[:, :2].ravel(), lum[:, -2:].ravel()])
+    ground = float(np.median(border))
+    rgb = ink_colour(ink) if isinstance(ink, str) else ink
+    if rgb is not None:
+        fill = float(_luminance(np.array([[rgb]], dtype=np.float64))[0, 0])
+        light = fill > ground
+        cut = ((fill + 0.05) * (ground + 0.05)) ** 0.5 - 0.05       # the midpoint, as ratios go
+        mask = lum >= cut if light else lum <= cut
+    else:
+        hist, edges = np.histogram(lum, bins=64)
+        w, mids = hist.astype(np.float64), (edges[:-1] + edges[1:]) / 2
+        best, cut = -1.0, None
+        for i in range(1, 64):
+            w0, w1 = w[:i].sum(), w[i:].sum()
+            if w0 and w1:
+                between = w0 * w1 * ((w[:i] * mids[:i]).sum() / w0 - (w[i:] * mids[i:]).sum() / w1) ** 2
+                if between > best:
+                    best, cut = between, edges[i]
+        low = lum < cut
+        mask = low if low.sum() <= (~low).sum() else ~low
+        light = float(lum[mask].mean()) > float(lum[~mask].mean())
+    if mask.sum() < 4:
+        return 1.0
+    ring = _grow(mask, RING[1]) & ~_grow(mask, RING[0])
+    if ring.sum() < 4:
+        return None
+    k = float(np.percentile(lum[mask], 80 if light else 20))
+    g = float(np.median(lum[ring]))
+    return round((max(g, k) + 0.05) / (min(g, k) + 0.05), 2)
+
+
+def contrast_box(box, frame_w: int, frame_h: int):
+    """The crop of a word's box [x, y, w, h] for ``word_contrast``: widened by ``CONTRAST_PAD`` of its height, inside the
+    frame; None when too little of it is on the screen."""
+    x, y, w, h = (float(v) for v in box)
+    pad = max(2.0, h * CONTRAST_PAD)
+    x0, y0 = max(0, round(x - pad)), max(0, round(y - pad))
+    x1, y1 = min(frame_w, round(x + w + pad)), min(frame_h, round(y + h + pad))
+    return (x0, y0, x1, y1) if x1 - x0 >= 6 and y1 - y0 >= 6 else None
+
+
+def weak_words(seen: list) -> list:
+    """The words of one line that stand out too little: ``seen`` is [(word, ratio), ...] over the line's frames. A word
+    is judged at its middle (median) ratio, so a word fading in or out is not judged on its faint frames, and only once
+    it stands on ``CONTRAST_HELD`` frames. Returns [(word, ratio)] for words under ``WORD_CONTRAST_GOOD``, weakest
+    first."""
+    ratios = {}
+    for word, ratio in seen:
+        if ratio is not None:
+            ratios.setdefault(word, []).append(ratio)
+    out = [(w, sorted(r)[len(r) // 2]) for w, r in ratios.items() if len(r) >= CONTRAST_HELD]
+    return sorted((x for x in out if x[1] < WORD_CONTRAST_GOOD), key=lambda x: x[1])
 
 
 def moved_off(home, now, op: float) -> bool:
