@@ -587,5 +587,43 @@ class Page(unittest.TestCase):
                 self.assertRegex(src, rf"\n    async {act}\(", act)
 
 
+
+class TheScreensEye(unittest.TestCase):
+    """The play-tester's shots read by the screen's eye (the Visual Communication Design course, 16 December 2026):
+    advice for the review, never the game's pass. Seen on kh6 (passed): a place's name on a chip, a round's end card
+    whose last buttons fall below a phone held sideways, light green letters on a white card."""
+
+    def test_the_eye_names_covering_cut_and_weak_words_and_leaves_hidden_ones(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import khel_play
+        from PIL import Image, ImageDraw
+        with tempfile.TemporaryDirectory() as d:
+            im = Image.new("RGB", (844, 390), (255, 255, 255))
+            pen = ImageDraw.Draw(im)
+            pen.rectangle([100, 100, 200, 118], fill=(40, 40, 40))           # "Bundle sheath cell" on a dark chip
+            for x in range(300, 380, 6):                                     # pale green strokes on white
+                pen.rectangle([x, 200, x + 2, 214], fill=(170, 215, 120))
+            im.save(Path(d) / "r1_split.png")
+            words = {"r1_split.png": [
+                ["Bundle sheath cell", 100, 100, 100, 18, "rgb(255, 255, 255)", 1, 0, 0],
+                ["Malic acid", 120, 104, 70, 16, "rgb(255, 255, 255)", 1, 1, 2],     # another block, over it
+                ["Mesophyll cell:", 298, 198, 84, 18, "rgb(170, 215, 120)", 1, 2, 0],
+                ["Phir challenge", 400, 380, 100, 20, "rgb(255, 255, 255)", 1, 3, 0],  # below the screen's edge
+                ["OAA", 120, 104, 40, 16, "rgb(255, 255, 255)", 1, 4, 1],            # behind the end card: hidden
+                ["fading in", 500, 100, 60, 16, "rgb(0, 0, 0)", 0.6, 5, 0]]}          # not judged while fading
+            got = khel_play.eye(Path(d), {"words": words})
+        self.assertEqual([c[:2] for c in got["covering"]], [["Bundle sheath cell", "Malic acid"]])
+        self.assertEqual([c[0] for c in got["cut"]], ["Phir challenge"])
+        self.assertEqual([w[0] for w in got["weak"]], ["Mesophyll cell:"])
+        self.assertLess(got["weak"][0][1], 3)
+
+    def test_every_shot_goes_through_the_eye_and_it_never_decides_the_pass(self):
+        src = (ROOT / "tools" / "khel_play.py").read_text(encoding="utf-8")
+        self.assertNotIn("pg.screenshot(path=", src.replace("    pg.screenshot(path=str(path))", ""))
+        self.assertIn('report["eye"] = eye(out, report, size)', src)
+        ok = src[src.index('report["ok"] = not report["stuck"]'):src.index('report["eye"] = eye(out, report, size)')]
+        self.assertNotIn("eye", ok.replace('if shots:', ''))
+
+
 if __name__ == "__main__":
     unittest.main()
