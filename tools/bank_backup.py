@@ -443,8 +443,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("setup")
-    for k in ("--home", "--name", "--url", "--recipient", "--out"):
+    for k in ("--home", "--name", "--url", "--recipient"):
         s.add_argument(k, required=True)
+    s.add_argument("--out", help="a run folder for SUMMARY.json; without it the summary goes to stdout")
     b = sub.add_parser("backup")
     b.add_argument("--home", required=True)
     b.add_argument("--bank", help="the bank's folder; or --stdin-bank")
