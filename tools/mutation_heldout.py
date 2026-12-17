@@ -40,7 +40,8 @@ import film_mutation as fm  # noqa: E402
 
 HERE = ROOT / "tests" / "fixtures" / "mutation_heldout"
 CHECKS = ("tools/film_check.py", "tools/film_mutation.py", "bie/brain/sach.py", "bie/brain/hisaab.py",
-          "bie/brain/rasayan.py", "bie/brain/ank.py", "bie/brain/sawaal_banao.py")
+          "bie/brain/rasayan.py", "bie/brain/ank.py", "bie/brain/sawaal_banao.py",
+          "bie/brain/gyaan.py")                   # gyaan joined the checks on 17 December (PR #472)
 FAMILIES = ("unseen", "seen", "neutral")
 
 

@@ -53,7 +53,9 @@ class HeldoutMistakes(unittest.TestCase):
 
 class FrozenChecks(unittest.TestCase):
     def test_the_checks_are_frozen_and_a_change_is_named(self):
-        frozen = json.loads((mh.HERE / "FROZEN.json").read_text(encoding="utf-8"))
+        first = json.loads((mh.HERE / "FROZEN.json").read_text(encoding="utf-8"))           # batch 1's freeze, kept
+        self.assertLessEqual(set(first["checks"]), set(mh.CHECKS))
+        frozen = json.loads((mh.HERE / "FROZEN_B4.json").read_text(encoding="utf-8"))       # the candidate for batch 4
         self.assertEqual(sorted(frozen["checks"]), sorted(mh.CHECKS))
         now = mh.frozen_state()
         self.assertEqual(mh.check_frozen(now, {"checks": now}), [])
