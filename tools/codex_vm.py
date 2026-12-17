@@ -48,7 +48,8 @@ RESULTS_BRANCH = "blindtest-results"
 SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canvas", "chain", "image", "look", "coder",
             "showplan", "notespages", "gamelevels",   # Phase 1 part C (agreement of 3 November 2026)
             "studio",  # the film-first course studio (Navin, 18 November 2026): tools/vm_studio.py, stage "questions" first
-            "voice")   # P1-D: the clone voice on the CPU (tools/vm_voice.py speak); audio stays on the machine
+            "voice",   # P1-D: the clone voice on the CPU (tools/vm_voice.py speak); audio stays on the machine
+            "bank")    # the data bank's private copy (Navin, 17 December 2026): tools/data_bank.py private, index only
 # "coder" (Task 046 Part D2 addendum, Navin 2 November 2026): BIE's coder draws an SVG for each need no source had
 # (run_brain --section coder --from-run <canvas run> --library <shared library>), through the plan like the canvas section.
 # Task 046 one-shot test (Navin, 26 October 2026): "image" makes pictures with Codex's built-in image_gen tool through the
@@ -57,7 +58,13 @@ SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canv
 # a studio film's picture look: studio_film.CUTAWAY_STYLES, or "mixed" (Navin's hybrid of 22 November 2026: close-ups of
 # machinery as structures with a controlled sheen, whole structures matte in controlled light)
 LOOKS = ("glossy", "mixed", "matte", "structure", "close_up", "overview", "asli", "asli_mixed")
-TOOL_SECTIONS = ("image", "look", "voice")
+TOOL_SECTIONS = ("image", "look", "voice", "bank")
+# "bank" (Navin, 17 December 2026, his approved scope: "Index only. Existing VM. Restricted access. No original media
+# migration. No credentials or secrets. No unnecessary privilege expansion. No additional paid resources."): the data
+# bank's index built on this machine from one pinned commit of the runs branch, read through GitHub's public endpoints
+# with no key, written owner-only to BIE_HOME/data_bank; the job carries only its commit, the run folder only numbers,
+# and the command runs with an environment that holds no key.
+BANK_FIELDS = {"job", "id", "section", "commit", "note"}
 STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub", "copy",  # dub: autodub (Navin, 21 November 2026)
                  "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
                  "free",       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
@@ -108,6 +115,7 @@ FIELDS = {
     "language": re.compile(r"^[A-Za-z ]{2,30}$"),
     "stage": re.compile(r"^[a-z]{3,20}$"),
     "keep": re.compile(r"^[A-Za-z0-9_,-]{1,200}$"),
+    "commit": re.compile(r"^[0-9a-f]{40}$"),
 }
 DEFAULTS = {"maker": "codex", "reviewer": "google", "max_inr": 300, "workers": 2, "max_rounds": 3}
 RUN_TIMEOUT = 8 * 3600
@@ -128,13 +136,17 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again"}
+               "form", "form_again", "commit"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
     out = dict(DEFAULTS, **job)
     if out.get("section") not in SECTIONS:
         raise JobError("section: one of " + ", ".join(SECTIONS))
+    if out["section"] == "bank" and (set(job) - BANK_FIELDS or not FIELDS["commit"].match(str(out.get("commit") or ""))):
+        raise JobError("bank: only id, commit (the runs branch's full commit id) and a note")
+    if out.get("commit") and out["section"] != "bank":
+        raise JobError("commit: only for bank")
     if out.get("look") and out["look"] not in LOOKS:      # how a studio film's pictures are drawn (Navin, 24 November 2026)
         raise JobError("look: one of " + ", ".join(LOOKS))
     if out["maker"] not in MAKERS or out["reviewer"] not in REVIEWERS:
@@ -343,6 +355,9 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
         if job.get("review"):                       # films: every line's frames on one page (review task A6)
             cmd += ["--review"]
         return cmd
+    if job["section"] == "bank":
+        return [python, "-B", str(ROOT / "tools" / "data_bank.py"), "private", "--commit", job["commit"],
+                "--dest", str(home() / "data_bank"), "--out", str(out)]
     if job["section"] == "voice":
         return [python, "-B", str(ROOT / "tools" / "vm_voice.py"), "speak", "--from-run", str(job["from_run"]),
                 "--video", str(job["videos"]), "--out", str(out), "--private", str(home() / "private" / "voice" / job["id"]),
@@ -487,6 +502,9 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     env = dict(os.environ)
+    if job["section"] == "bank":         # no key, no sign-in, no OCR or model files: only what the copy needs
+        env = bank_env(os.environ)
+        return run_bank(rep, job, out, env, result, started, python)
     try:                                 # the page reader's OCR (Navin, 11 December 2026: "BIE khud laaye"), no root
         if str(Path(__file__).resolve().parent) not in sys.path:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -531,6 +549,40 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
         result.update(look=summary.get("table"), reference=summary.get("reference"))
     if job["section"] == "voice":
         result.update(voice=summary.get("totals"), reference=summary.get("reference"))
+    return result
+
+
+BANK_ENV = ("PATH", "LANG", "LC_ALL", "HTTPS_PROXY", "https_proxy", "NO_PROXY", "no_proxy", "SSL_CERT_FILE")
+
+
+def bank_env(environ) -> dict:
+    """The bank's command sees no key: only the path, the language, a proxy if the machine has one, and BIE_HOME."""
+    env = {k: environ[k] for k in BANK_ENV if environ.get(k)}
+    env.update(BIE_HOME=str(home()), HOME=str(home()), PYTHONDONTWRITEBYTECODE="1")
+    return env
+
+
+def run_bank(rep, job: dict, out: Path, env: dict, result: dict, started: float, python: str) -> dict:
+    try:
+        done = subprocess.run(argv(job, out, python), cwd=ROOT, capture_output=True, text=True, timeout=3600, env=env)
+        result["exit_code"] = done.returncode
+        (out / "RUN_LOG.txt").write_text(done.stdout[-20000:] + done.stderr[-4000:], encoding="utf-8")
+    except subprocess.TimeoutExpired:
+        result.update(exit_code=None, error="the bank's copy did not finish within an hour")
+    for path in out.iterdir():                     # the run folder is public: numbers only, never the index
+        if path.name not in ("SUMMARY.json", "RUN_LOG.txt"):
+            shutil.rmtree(path, ignore_errors=True) if path.is_dir() else path.unlink()
+    summary = json.loads((out / "SUMMARY.json").read_text(encoding="utf-8")) if (out / "SUMMARY.json").exists() else {}
+    folder = f"runs/vm-{job['id']}-brain-{job['section']}"
+    try:
+        rep.commit_files(RESULTS_BRANCH, {folder: out}, f"VM job {job['id']} ({job['section']})")
+        published = f"{RESULTS_BRANCH}:{folder}"
+    except (RuntimeError, subprocess.CalledProcessError):
+        published = f"not published; kept on the machine in {out}"
+    result.update(status=summary.get("status", "failed"), results=published, finished_at=time.time(),
+                  minutes=round((time.time() - started) / 60, 1), cost_inr=0.0,
+                  bank={k: summary.get(k) for k in ("records", "sha256", "bytes", "modes", "owner_only", "commit", "main")},
+                  error=summary.get("error") or result.get("error"))
     return result
 
 

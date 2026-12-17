@@ -85,5 +85,88 @@ class ThePrivateBank(unittest.TestCase):
         self.assertEqual(s["by_kind"], {"film": 1, "other": 1})
 
 
+COMMIT = "f3e8a0f79e3c7f15261fc521ddde4551b33428e4"
+TREE = {"sha": COMMIT, "truncated": False, "tree": [
+    {"path": "runs", "type": "tree", "sha": "t" * 40},
+    {"path": "runs/vm-kh6-khel-118-v2-brain-studio/SUMMARY.json", "type": "blob", "sha": "a" * 40, "size": 120},
+    {"path": "runs/vm-kh6-khel-118-v2-brain-studio/voices/l1.wav", "type": "blob", "sha": "b" * 40, "size": 9000},
+    {"path": "runs/vm-x-brain-image/p.png", "type": "blob", "sha": "c" * 40, "size": 70},
+    {"path": "README.md", "type": "blob", "sha": "d" * 40, "size": 5}]}
+
+
+def fake_get(tree=TREE):
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        if url.startswith("https://api.github.com/"):
+            return json.dumps(tree).encode()
+        if url.endswith("/SUMMARY.json"):
+            return json.dumps(dict(SUMMARY, stage="khel", film="11.8")).encode()
+        raise AssertionError(url)          # a picture, film or sound is never fetched
+    return get, calls
+
+
+class ThePrivateCopy(unittest.TestCase):
+    """Navin, 17 December 2026: the index copied once to the VM's private storage: index only, restricted access, no
+    media, no credentials; integrity, record count and permissions verified."""
+
+    def test_the_public_endpoints_give_the_same_runs_as_git_without_any_media(self):
+        get, calls = fake_get()
+        runs = data_bank.from_api(COMMIT, get=get)
+        self.assertEqual([n for n, _, _ in runs], ["vm-kh6-khel-118-v2-brain-studio", "vm-x-brain-image"])
+        self.assertEqual(runs[0][1], [("SUMMARY.json", "a" * 40, 120), ("voices/l1.wav", "b" * 40, 9000)])
+        self.assertEqual(runs[0][2]["stage"], "khel")
+        self.assertIsNone(runs[1][2])                                   # no summary: none asked for
+        self.assertEqual(len(calls), 2)                                 # one listing, one summary; nothing else
+        self.assertTrue(all("@" not in c and "token" not in c for c in calls))
+
+    def test_a_cut_listing_or_a_loose_ref_is_refused(self):
+        get, _ = fake_get(dict(TREE, truncated=True))
+        with self.assertRaises(SystemExit):
+            data_bank.from_api(COMMIT, get=get)
+        for bad in ("main", "f3e8a0f", COMMIT.upper(), ""):
+            with self.assertRaises(SystemExit):
+                data_bank.from_api(bad, get=fake_get()[0])
+
+    def test_the_copy_is_owner_only_read_back_and_publishes_only_numbers(self):
+        import os
+        import stat
+        with tempfile.TemporaryDirectory() as d:
+            dest, out = Path(d) / "home" / "data_bank", Path(d) / "runs" / "bank-1"
+            got = data_bank.private(dest, out, COMMIT, get=fake_get()[0])
+            self.assertEqual(got["status"], "ok", got)
+            self.assertEqual((got["records"], got["checks"]["records_read_back"]), (2, 2))
+            self.assertEqual(got["modes"], {"folder": "0700", "index": "0600", "manifest": "0600"})
+            self.assertTrue(got["owner_only"] and got["owned_by_runner"])
+            raw = (dest / "index.jsonl").read_bytes()
+            import hashlib
+            self.assertEqual(got["sha256"], hashlib.sha256(raw).hexdigest())
+            self.assertEqual(stat.S_IMODE(os.stat(dest / "index.jsonl").st_mode), 0o600)
+            self.assertEqual(sorted(p.name for p in out.iterdir()), ["SUMMARY.json"])
+            public = (out / "SUMMARY.json").read_text(encoding="utf-8")
+            self.assertNotIn("vm-kh6-khel", public)                     # no run, file or word of the index
+            self.assertNotIn("blob", public)
+            self.assertEqual(json.loads(public)["numbers"]["runs"], 2)
+            self.assertEqual([p.name for p in dest.iterdir() if p.name.startswith(".")], [])   # no half-written file
+            again = data_bank.private(dest, out, COMMIT, get=fake_get()[0])
+            self.assertEqual((again["sha256"], again["replaced_sha256"]), (got["sha256"], None))
+
+    def test_the_copy_is_never_kept_in_the_repository_or_the_published_folder(self):
+        with tempfile.TemporaryDirectory() as d:
+            for dest, out in ((ROOT / "bank", Path(d) / "out"), (Path(d) / "x", Path(d) / "x"),
+                              (Path(d) / "x" / "bank", Path(d) / "x")):
+                with self.subTest(dest=str(dest)), self.assertRaises(SystemExit):
+                    data_bank.private(dest, out, COMMIT, get=fake_get()[0])
+
+    def test_a_failure_is_reported_not_hidden(self):
+        def down(url):
+            raise OSError("no network")
+        with tempfile.TemporaryDirectory() as d:
+            got = data_bank.private(Path(d) / "bank", Path(d) / "out", COMMIT, get=down)
+            self.assertEqual(got["status"], "failed")
+            self.assertIn("no network", got["error"])
+            self.assertFalse((Path(d) / "bank" / "index.jsonl").exists())
+
 if __name__ == "__main__":
     unittest.main()
