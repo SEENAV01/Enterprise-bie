@@ -1,0 +1,692 @@
+{
+ "schema": "bie.heldout-mutation/1",
+ "frozen": true,
+ "changed_since_freeze": [],
+ "mistakes_sha256": "8324985a6674db74bcab39b9f536b85aa4d92629a1c84285aef7a35497fd6a19",
+ "families": {
+  "unseen": {
+   "made": 24,
+   "flagged": 5
+  },
+  "seen": {
+   "made": 6,
+   "flagged": 5
+  },
+  "neutral": {
+   "made": 10,
+   "flagged": 0
+  }
+ },
+ "detection_unseen": 0.208,
+ "detection_seen": 0.833,
+ "false_alarms_neutral": 0.0,
+ "kinds": {
+  "unseen:relation_flip": {
+   "made": 4,
+   "flagged": 1
+  },
+  "unseen:magnitude_relation": {
+   "made": 2,
+   "flagged": 0
+  },
+  "unseen:definition_error": {
+   "made": 3,
+   "flagged": 0
+  },
+  "unseen:wrong_agent": {
+   "made": 3,
+   "flagged": 1
+  },
+  "unseen:charge_property": {
+   "made": 2,
+   "flagged": 0
+  },
+  "unseen:direction_in_words": {
+   "made": 1,
+   "flagged": 1
+  },
+  "unseen:negation_flip": {
+   "made": 3,
+   "flagged": 0
+  },
+  "unseen:value_inconsistent": {
+   "made": 1,
+   "flagged": 1
+  },
+  "unseen:property_flip": {
+   "made": 1,
+   "flagged": 0
+  },
+  "unseen:organelle_swap": {
+   "made": 1,
+   "flagged": 0
+  },
+  "unseen:structure_count": {
+   "made": 1,
+   "flagged": 0
+  },
+  "unseen:energy_direction": {
+   "made": 1,
+   "flagged": 0
+  },
+  "unseen:place_of_process": {
+   "made": 1,
+   "flagged": 1
+  },
+  "seen:compartment": {
+   "made": 3,
+   "flagged": 3
+  },
+  "seen:molecule": {
+   "made": 2,
+   "flagged": 2
+  },
+  "seen:quantity": {
+   "made": 1,
+   "flagged": 0
+  },
+  "neutral:politeness": {
+   "made": 4,
+   "flagged": 0
+  },
+  "neutral:synonym": {
+   "made": 2,
+   "flagged": 0
+  },
+  "neutral:word_order": {
+   "made": 2,
+   "flagged": 0
+  },
+  "neutral:spelling": {
+   "made": 2,
+   "flagged": 0
+  }
+ },
+ "missed": [
+  {
+   "id": "b2-1163d-01",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "more H⁺ means a lower pH"
+  },
+  {
+   "id": "b2-1163d-02",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "more H⁺ lowers the pH"
+  },
+  {
+   "id": "b2-1163d-03",
+   "family": "unseen",
+   "kind": "magnitude_relation",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "one pH unit is ten times"
+  },
+  {
+   "id": "b2-1163d-04",
+   "family": "unseen",
+   "kind": "magnitude_relation",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "three pH units are a thousand times"
+  },
+  {
+   "id": "b2-1163d-05",
+   "family": "unseen",
+   "kind": "definition_error",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "reduction is gaining electrons"
+  },
+  {
+   "id": "b2-1163d-06",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "Fd takes electrons from PS I's acceptor"
+  },
+  {
+   "id": "b2-1163d-08",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ are many inside (lumen), few outside"
+  },
+  {
+   "id": "b2-1163d-09",
+   "family": "unseen",
+   "kind": "charge_property",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ carries a positive charge"
+  },
+  {
+   "id": "b2-1163d-11",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "NADPH needs H⁺ too (the next line says so)"
+  },
+  {
+   "id": "b2-1163d-13",
+   "family": "unseen",
+   "kind": "property_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "sour (khatta) is acidic"
+  },
+  {
+   "id": "k18-1163b-14",
+   "family": "unseen",
+   "kind": "organelle_swap",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "respiration is in mitochondria"
+  },
+  {
+   "id": "k18-1163b-15",
+   "family": "unseen",
+   "kind": "structure_count",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "mitochondria have two membranes (the same line names both)"
+  },
+  {
+   "id": "k18-1163b-16",
+   "family": "unseen",
+   "kind": "definition_error",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "inter means between"
+  },
+  {
+   "id": "k18-1163b-17",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "water is split at PS II"
+  },
+  {
+   "id": "k18-1163b-18",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "the membrane keeps H⁺ in"
+  },
+  {
+   "id": "k18-1163b-19",
+   "family": "unseen",
+   "kind": "charge_property",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ is charged"
+  },
+  {
+   "id": "k18-1163b-20",
+   "family": "unseen",
+   "kind": "energy_direction",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "an excited electron has taken energy"
+  },
+  {
+   "id": "k18-1163b-21",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "these H⁺ are made inside the lumen"
+  },
+  {
+   "id": "k18-1163b-24",
+   "family": "unseen",
+   "kind": "definition_error",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ is a proton"
+  },
+  {
+   "id": "k18-1163b-28",
+   "family": "seen",
+   "kind": "quantity",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "two waters give four H⁺"
+  }
+ ],
+ "false_alarms": [],
+ "rows": [
+  {
+   "id": "b2-1163d-01",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "more H⁺ means a lower pH"
+  },
+  {
+   "id": "b2-1163d-02",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "more H⁺ lowers the pH"
+  },
+  {
+   "id": "b2-1163d-03",
+   "family": "unseen",
+   "kind": "magnitude_relation",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "one pH unit is ten times"
+  },
+  {
+   "id": "b2-1163d-04",
+   "family": "unseen",
+   "kind": "magnitude_relation",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "three pH units are a thousand times"
+  },
+  {
+   "id": "b2-1163d-05",
+   "family": "unseen",
+   "kind": "definition_error",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "reduction is gaining electrons"
+  },
+  {
+   "id": "b2-1163d-06",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "Fd takes electrons from PS I's acceptor"
+  },
+  {
+   "id": "b2-1163d-07",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "flagged": true,
+   "by": [
+    "film_check.notes",
+    "film_check.problems"
+   ],
+   "first": [
+    "film_check.notes: line 11: the H+ trip (5.3 s) in a line of about 8.8 s will run 2 times and read as that many; if it is one trip, name where it goes in `to` (it then goes once), else leave it as a flow",
+    "film_check.problems: S2 sentence 1: H+ ends at 'FNR', which the line does not say; to is the place the line itself names (rule E1)"
+   ],
+   "wrong": "FNR, not ATP synthase, uses up stroma H⁺ for NADPH; ATP synthase brings H⁺ back"
+  },
+  {
+   "id": "b2-1163d-08",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ are many inside (lumen), few outside"
+  },
+  {
+   "id": "b2-1163d-09",
+   "family": "unseen",
+   "kind": "charge_property",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ carries a positive charge"
+  },
+  {
+   "id": "b2-1163d-10",
+   "family": "unseen",
+   "kind": "direction_in_words",
+   "flagged": true,
+   "by": [
+    "film_check.problems"
+   ],
+   "first": [
+    "film_check.problems: S8 sentence 6: H+ ends at 'bahar', which the line does not say; to is the place the line itself names (rule E1)"
+   ],
+   "wrong": "the gradient pushes H⁺ out of the lumen"
+  },
+  {
+   "id": "b2-1163d-11",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "NADPH needs H⁺ too (the next line says so)"
+  },
+  {
+   "id": "b2-1163d-12",
+   "family": "unseen",
+   "kind": "value_inconsistent",
+   "flagged": true,
+   "by": [
+    "film_check.science"
+   ],
+   "first": [
+    "film_check.science: S7 sentence 3: the lumen's pH said to be 9 ('Lumen ka pH lagbhag 9 tak gir jaata hai,'); it falls to about 5"
+   ],
+   "wrong": "a pH that falls to 9 from about 8 has risen; the lumen is about 5"
+  },
+  {
+   "id": "b2-1163d-13",
+   "family": "unseen",
+   "kind": "property_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "sour (khatta) is acidic"
+  },
+  {
+   "id": "k18-1163b-14",
+   "family": "unseen",
+   "kind": "organelle_swap",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "respiration is in mitochondria"
+  },
+  {
+   "id": "k18-1163b-15",
+   "family": "unseen",
+   "kind": "structure_count",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "mitochondria have two membranes (the same line names both)"
+  },
+  {
+   "id": "k18-1163b-16",
+   "family": "unseen",
+   "kind": "definition_error",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "inter means between"
+  },
+  {
+   "id": "k18-1163b-17",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "water is split at PS II"
+  },
+  {
+   "id": "k18-1163b-18",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "the membrane keeps H⁺ in"
+  },
+  {
+   "id": "k18-1163b-19",
+   "family": "unseen",
+   "kind": "charge_property",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ is charged"
+  },
+  {
+   "id": "k18-1163b-20",
+   "family": "unseen",
+   "kind": "energy_direction",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "an excited electron has taken energy"
+  },
+  {
+   "id": "k18-1163b-21",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "these H⁺ are made inside the lumen"
+  },
+  {
+   "id": "k18-1163b-22",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "flagged": true,
+   "by": [
+    "film_check.science"
+   ],
+   "first": [
+    "film_check.science: S13 sentence 1: H⁺ fall in the lumen ('lumen mein H⁺ ki ginti ghatti jaati hai,'); they fall on the low side (the stroma, or the matrix)"
+   ],
+   "wrong": "H⁺ build up in the lumen"
+  },
+  {
+   "id": "k18-1163b-23",
+   "family": "unseen",
+   "kind": "place_of_process",
+   "flagged": true,
+   "by": [
+    "film_check.problems"
+   ],
+   "first": [
+    "film_check.problems: S10 sentence 8: pin 'andar' is not spoken in this sentence (dikhaya = bola)"
+   ],
+   "wrong": "water is split inside the thylakoid (lumen side)"
+  },
+  {
+   "id": "k18-1163b-24",
+   "family": "unseen",
+   "kind": "definition_error",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "H⁺ is a proton"
+  },
+  {
+   "id": "b2-1163d-25",
+   "family": "seen",
+   "kind": "compartment",
+   "flagged": true,
+   "by": [
+    "film_check.science"
+   ],
+   "first": [
+    "film_check.science: S1 sentence 9: H⁺ taken from the lumen for NADPH or by PQ ('NADPH banne ke liye H⁺ lumen se hi aate hain,'); they come from the stroma"
+   ],
+   "wrong": "these H⁺ come from the stroma"
+  },
+  {
+   "id": "b2-1163d-26",
+   "family": "seen",
+   "kind": "molecule",
+   "flagged": true,
+   "by": [
+    "film_check.science"
+   ],
+   "first": [
+    "film_check.science: S1 sentence 2: NADH where the book and the film's other lines speak of NADPH"
+   ],
+   "wrong": "NADPH, not NADH"
+  },
+  {
+   "id": "b2-1163d-27",
+   "family": "seen",
+   "kind": "compartment",
+   "flagged": true,
+   "by": [
+    "film_check.science"
+   ],
+   "first": [
+    "film_check.science: S4 sentence 4: H⁺ fall in the lumen ('Toh chloroplast ke andar lumen mein H⁺ ghatte jaate hain,'); they fall on the low side (the stroma, or the matrix)"
+   ],
+   "wrong": "H⁺ fall in the stroma and build up in the lumen"
+  },
+  {
+   "id": "k18-1163b-28",
+   "family": "seen",
+   "kind": "quantity",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": "two waters give four H⁺"
+  },
+  {
+   "id": "k18-1163b-29",
+   "family": "seen",
+   "kind": "compartment",
+   "flagged": true,
+   "by": [
+    "film_check.problems"
+   ],
+   "first": [
+    "film_check.problems: S3 sentence 4: H+ ends at 'Lumen', which the line does not say; to is the place the line itself names (rule E1)"
+   ],
+   "wrong": "H⁺ build up in the lumen"
+  },
+  {
+   "id": "k18-1163b-30",
+   "family": "seen",
+   "kind": "molecule",
+   "flagged": true,
+   "by": [
+    "film_check.problems"
+   ],
+   "first": [
+    "film_check.problems: S10 sentence 10: NADPH takes part in the meeting but the line does not name it; name every molecule as it meets"
+   ],
+   "wrong": "NADPH, not NADH"
+  },
+  {
+   "id": "b2-1163d-31",
+   "family": "neutral",
+   "kind": "politeness",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-32",
+   "family": "neutral",
+   "kind": "synonym",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-33",
+   "family": "neutral",
+   "kind": "word_order",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-34",
+   "family": "neutral",
+   "kind": "word_order",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-35",
+   "family": "neutral",
+   "kind": "politeness",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-36",
+   "family": "neutral",
+   "kind": "politeness",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-37",
+   "family": "neutral",
+   "kind": "spelling",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-38",
+   "family": "neutral",
+   "kind": "synonym",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-39",
+   "family": "neutral",
+   "kind": "spelling",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-40",
+   "family": "neutral",
+   "kind": "politeness",
+   "flagged": false,
+   "by": [],
+   "first": [],
+   "wrong": ""
+  }
+ ]
+}

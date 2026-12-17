@@ -77,7 +77,7 @@ Kept so they are not lost; each waits for its experiment in the order of the roa
 
 | Observation | Direction | When |
 | --- | --- | --- |
-| Measure mutation detection on fresh mistakes and on other development films, after the improved checker is frozen (the 17 December numbers were measured on the mistakes the checker was tuned against). Navin, 10:04: with untouched evaluation examples, unseen mutation combinations and correct examples for false alarms; first the weak areas (particle counts, reversed electron movement, direction and pathway errors, narration against visuals, state consistency across modes); generalisation to independently built, unseen errors is the measure, not the existing artificial mistakes | R2 | next mutation run: `sach` frozen at a tagged commit, new mistake kinds and seeds written apart from the checker, films b6c, film A of 11.6.3c and the khel games, plus PS II's three modes |
+| Measure mutation detection on fresh mistakes and on other development films, after the improved checker is frozen (the 17 December numbers were measured on the mistakes the checker was tuned against). Navin, 10:04: with untouched evaluation examples, unseen mutation combinations and correct examples for false alarms; first the weak areas (particle counts, reversed electron movement, direction and pathway errors, narration against visuals, state consistency across modes); generalisation to independently built, unseen errors is the measure, not the existing artificial mistakes | R2 | run 1 done 17 December (entry "the frozen-checker mutation test"): unseen 5/24 caught, seen 5/6, false alarms 0/10; next: a batch by an author who has not seen the checks (Astra), other films, PS II's modes |
 | Extend PS II's scientific state ledger to general film verification of quantities, movement direction and scientific state changes | R7, R3 | when a film's chhaya can state its counts and states; it answers the 2 of 41 number mistakes and the 56 roads with no named end |
 | Extend the data bank's exact-file leakage check to source-level, chapter-level, related-run and near-duplicate checks | data bank (ROADMAP point 12) | before the first training or evaluation set is built |
 | Keep training eligibility, verified quality and actual training permission separate | data bank (ROADMAP point 12) | now: three separate fields (`use.eligible`, `use.eligible.verified`, `use.training`) |
@@ -6893,3 +6893,41 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   new test would break the gates' pinned audio count, 82 files and 1,684 tests, and their annotation said only "No
   failing evidence receipt found").
 - **Measured:** with the slow store, 0 → 1 runs complete; the whole audio suite passes (1,684 tests).
+
+## 17 December 2026: the frozen-checker mutation test, run 1 (PR `mutation-heldout`)
+
+- **Run:** no live run, ₹0. This answers Navin's 12:15 instruction to test the frozen checker on independently built,
+  unseen errors.
+- **What was built:**
+  - `tools/mutation_heldout.py` freezes the checks a film meets before Navin sees it (`film_check`, `sach`, the exam
+    and the text checks) by SHA-256 in `tests/fixtures/mutation_heldout/FROZEN.json`. If any check changes, a run is no
+    longer counted as frozen.
+  - It puts held-out mistakes, written as data (`mistakes.json`: film, line, words found, words put in, family), into
+    isolated copies of the locked films. Each mistake goes into the film's words and the script's same line, and the
+    originals are never touched.
+  - The batch: 40 mistakes on films b2 (11.6.3d) and k18 (11.6.3b).
+    - 24 unseen: 13 kinds that are not among film_mutation's ten (relation flips, wrong agent, definitions,
+      negations, magnitude relations, charge, organelle, energy direction, place of a process).
+    - 6 seen, for comparison.
+    - 10 neutral (politeness, synonyms, word order, spelling).
+  - The batch's SHA-256 is recorded with the run. Claude wrote this batch, and Claude had seen the checks before, so
+    the batch is pre-registered but not author-independent.
+- **Measured (3 s, frozen checks):**
+  - Seen kinds: 5 of 6 caught (83%).
+  - Unseen kinds: 5 of 24 caught (21%).
+  - False alarms on neutral changes: 0 of 10.
+  - Every unseen catch came from the picture-and-words cross-checks: a moving H⁺ ending at a place the line no longer
+    names, or a pin no longer spoken. One more came from the lumen-pH rule.
+  - Text-only conceptual mistakes with nothing in the picture to contradict them all passed: more H⁺ giving a higher
+    pH, "reduction is losing electrons", water split at PS I, the membrane letting H⁺ through, H⁺ as an electron,
+    respiration in the chloroplast.
+- **Observed in a passed film (not changed; the locked outputs are evidence):** k18 line 10.4 says "chaar H⁺ ek saath
+  lumen mein" ("four H⁺ into the lumen at once"). This is the same simplification Astra flagged in PS II (C): the H⁺
+  leave over the cycle (1 : 0 : 1 : 2). Whether to correct it in a later version is Navin's call.
+- **Next:**
+  - A second batch in the same JSON form, written by an author who has never seen the checks (Astra).
+  - Then, and only then, new checks for the missed families, measured on batch 1 (now seen) and on batch 2 (held
+    out).
+  - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
+    the meaning is restored.
+

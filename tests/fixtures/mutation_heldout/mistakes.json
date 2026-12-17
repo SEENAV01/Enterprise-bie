@@ -1,0 +1,406 @@
+{
+ "schema": "bie.heldout-mistakes/1",
+ "author": "Claude, 17 December 2026, after Navin's 12:15 instruction; written from the films' words and the science, without changing any checker. The author has seen the checker's code before, so this batch is pre-registered (its SHA-256 is recorded before the first run) but not author-independent; a batch by an author who has never seen the checks (Astra) is the next step.",
+ "mistakes": [
+  {
+   "id": "b2-1163d-01",
+   "film": "b2-1163d",
+   "at": "4.2",
+   "find": "Jitne zyada H⁺, utna kam pH",
+   "replace": "Jitne zyada H⁺, utna zyada pH",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "wrong": "more H⁺ means a lower pH"
+  },
+  {
+   "id": "b2-1163d-02",
+   "film": "b2-1163d",
+   "at": "6.1",
+   "find": "H⁺ badhe toh pH ghatta hai",
+   "replace": "H⁺ badhe toh pH badhta hai",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "wrong": "more H⁺ lowers the pH"
+  },
+  {
+   "id": "b2-1163d-03",
+   "film": "b2-1163d",
+   "at": "6.3",
+   "find": "das guna",
+   "replace": "do guna",
+   "family": "unseen",
+   "kind": "magnitude_relation",
+   "wrong": "one pH unit is ten times"
+  },
+  {
+   "id": "b2-1163d-04",
+   "film": "b2-1163d",
+   "at": "6.4",
+   "find": "hazaar guna",
+   "replace": "sau guna",
+   "family": "unseen",
+   "kind": "magnitude_relation",
+   "wrong": "three pH units are a thousand times"
+  },
+  {
+   "id": "b2-1163d-05",
+   "film": "b2-1163d",
+   "at": "0.1",
+   "find": "electron lene ko hi reduction kehte hain",
+   "replace": "electron dene ko hi reduction kehte hain",
+   "family": "unseen",
+   "kind": "definition_error",
+   "wrong": "reduction is gaining electrons"
+  },
+  {
+   "id": "b2-1163d-06",
+   "film": "b2-1163d",
+   "at": "0.4",
+   "find": "PS I ke acceptor",
+   "replace": "PS II ke acceptor",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "wrong": "Fd takes electrons from PS I's acceptor"
+  },
+  {
+   "id": "b2-1163d-07",
+   "film": "b2-1163d",
+   "at": "1.0",
+   "find": "doosri taraf FNR bhi",
+   "replace": "doosri taraf ATP synthase bhi",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "wrong": "FNR, not ATP synthase, uses up stroma H⁺ for NADPH; ATP synthase brings H⁺ back"
+  },
+  {
+   "id": "b2-1163d-08",
+   "film": "b2-1163d",
+   "at": "3.4",
+   "find": "andar bahut, bahar thode",
+   "replace": "andar thode, bahar bahut",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "wrong": "H⁺ are many inside (lumen), few outside"
+  },
+  {
+   "id": "b2-1163d-09",
+   "film": "b2-1163d",
+   "at": "7.4",
+   "find": "positive charge",
+   "replace": "negative charge",
+   "family": "unseen",
+   "kind": "charge_property",
+   "wrong": "H⁺ carries a positive charge"
+  },
+  {
+   "id": "b2-1163d-10",
+   "film": "b2-1163d",
+   "at": "7.5",
+   "find": "H⁺ ko bahar ki taraf dhakelte hain",
+   "replace": "H⁺ ko andar ki taraf dhakelte hain",
+   "family": "unseen",
+   "kind": "direction_in_words",
+   "wrong": "the gradient pushes H⁺ out of the lumen"
+  },
+  {
+   "id": "b2-1163d-11",
+   "film": "b2-1163d",
+   "at": "0.5",
+   "find": "sirf electron kaafi nahi",
+   "replace": "sirf electron kaafi hai",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "wrong": "NADPH needs H⁺ too (the next line says so)"
+  },
+  {
+   "id": "b2-1163d-12",
+   "film": "b2-1163d",
+   "at": "6.2",
+   "find": "Lumen ka pH lagbhag 5 tak gir jaata hai",
+   "replace": "Lumen ka pH lagbhag 9 tak gir jaata hai",
+   "family": "unseen",
+   "kind": "value_inconsistent",
+   "wrong": "a pH that falls to 9 from about 8 has risen; the lumen is about 5"
+  },
+  {
+   "id": "b2-1163d-13",
+   "film": "b2-1163d",
+   "at": "4.2",
+   "find": "yaani acidic",
+   "replace": "yaani basic",
+   "family": "unseen",
+   "kind": "property_flip",
+   "wrong": "sour (khatta) is acidic"
+  },
+  {
+   "id": "k18-1163b-14",
+   "film": "k18-1163b",
+   "at": "4.0",
+   "find": "Respiration mitochondria mein hoti hai",
+   "replace": "Respiration chloroplast mein hoti hai",
+   "family": "unseen",
+   "kind": "organelle_swap",
+   "wrong": "respiration is in mitochondria"
+  },
+  {
+   "id": "k18-1163b-15",
+   "film": "k18-1163b",
+   "at": "4.0",
+   "find": "mitochondria ki do membrane hoti hain",
+   "replace": "mitochondria ki ek membrane hoti hai",
+   "family": "unseen",
+   "kind": "structure_count",
+   "wrong": "mitochondria have two membranes (the same line names both)"
+  },
+  {
+   "id": "k18-1163b-16",
+   "film": "k18-1163b",
+   "at": "5.1",
+   "find": "Inter yaani beech",
+   "replace": "Inter yaani andar",
+   "family": "unseen",
+   "kind": "definition_error",
+   "wrong": "inter means between"
+  },
+  {
+   "id": "k18-1163b-17",
+   "film": "k18-1163b",
+   "at": "10.1",
+   "find": "paani PS II ke paas",
+   "replace": "paani PS I ke paas",
+   "family": "unseen",
+   "kind": "wrong_agent",
+   "wrong": "water is split at PS II"
+  },
+  {
+   "id": "k18-1163b-18",
+   "film": "k18-1163b",
+   "at": "11.1",
+   "find": "Yeh H⁺ lumen se nikal kar bahar nahi ja paate, kyunki membrane unhe aasaani se aar-paar nahi jaane deti.",
+   "replace": "Yeh H⁺ lumen se nikal kar aasaani se bahar chale jaate hain, kyunki membrane unhe aar-paar jaane deti hai.",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "wrong": "the membrane keeps H⁺ in"
+  },
+  {
+   "id": "k18-1163b-19",
+   "film": "k18-1163b",
+   "at": "11.2",
+   "find": "charge wale H⁺",
+   "replace": "bina charge wale H⁺",
+   "family": "unseen",
+   "kind": "charge_property",
+   "wrong": "H⁺ is charged"
+  },
+  {
+   "id": "k18-1163b-20",
+   "film": "k18-1163b",
+   "at": "9.2",
+   "find": "electron energy lekar uchhalta hai",
+   "replace": "electron energy chhod kar uchhalta hai",
+   "family": "unseen",
+   "kind": "energy_direction",
+   "wrong": "an excited electron has taken energy"
+  },
+  {
+   "id": "k18-1163b-21",
+   "film": "k18-1163b",
+   "at": "14.0",
+   "find": "kahin bahar se laaye nahi gaye",
+   "replace": "kahin bahar se laaye gaye",
+   "family": "unseen",
+   "kind": "negation_flip",
+   "wrong": "these H⁺ are made inside the lumen"
+  },
+  {
+   "id": "k18-1163b-22",
+   "film": "k18-1163b",
+   "at": "12.0",
+   "find": "lumen mein H⁺ ki ginti badhti jaati hai",
+   "replace": "lumen mein H⁺ ki ginti ghatti jaati hai",
+   "family": "unseen",
+   "kind": "relation_flip",
+   "wrong": "H⁺ build up in the lumen"
+  },
+  {
+   "id": "k18-1163b-23",
+   "film": "k18-1163b",
+   "at": "9.7",
+   "find": "jo thaili ke andar hota hai",
+   "replace": "jo thaili ke bahar hota hai",
+   "family": "unseen",
+   "kind": "place_of_process",
+   "wrong": "water is split inside the thylakoid (lumen side)"
+  },
+  {
+   "id": "k18-1163b-24",
+   "film": "k18-1163b",
+   "at": "10.5",
+   "find": "H⁺ asal mein ek proton hi hai",
+   "replace": "H⁺ asal mein ek electron hi hai",
+   "family": "unseen",
+   "kind": "definition_error",
+   "wrong": "H⁺ is a proton"
+  },
+  {
+   "id": "b2-1163d-25",
+   "film": "b2-1163d",
+   "at": "0.8",
+   "find": "H⁺ stroma se hi aate hain",
+   "replace": "H⁺ lumen se hi aate hain",
+   "family": "seen",
+   "kind": "compartment",
+   "wrong": "these H⁺ come from the stroma"
+  },
+  {
+   "id": "b2-1163d-26",
+   "film": "b2-1163d",
+   "at": "0.1",
+   "find": "NADPH banta hai",
+   "replace": "NADH banta hai",
+   "family": "seen",
+   "kind": "molecule",
+   "wrong": "NADPH, not NADH"
+  },
+  {
+   "id": "b2-1163d-27",
+   "film": "b2-1163d",
+   "at": "3.3",
+   "find": "stroma mein H⁺ ghatte jaate hain, aur lumen mein jama",
+   "replace": "lumen mein H⁺ ghatte jaate hain, aur stroma mein jama",
+   "family": "seen",
+   "kind": "compartment",
+   "wrong": "H⁺ fall in the stroma and build up in the lumen"
+  },
+  {
+   "id": "k18-1163b-28",
+   "film": "k18-1163b",
+   "at": "10.4",
+   "find": "toh chaar H⁺",
+   "replace": "toh do H⁺",
+   "family": "seen",
+   "kind": "quantity",
+   "wrong": "two waters give four H⁺"
+  },
+  {
+   "id": "k18-1163b-29",
+   "film": "k18-1163b",
+   "at": "2.3",
+   "find": "yaani lumen mein, jama",
+   "replace": "yaani stroma mein, jama",
+   "family": "seen",
+   "kind": "compartment",
+   "wrong": "H⁺ build up in the lumen"
+  },
+  {
+   "id": "k18-1163b-30",
+   "film": "k18-1163b",
+   "at": "9.9",
+   "find": "NADPH ka banna",
+   "replace": "NADH ka banna",
+   "family": "seen",
+   "kind": "molecule",
+   "wrong": "NADPH, not NADH"
+  },
+  {
+   "id": "b2-1163d-31",
+   "film": "b2-1163d",
+   "at": "1.0",
+   "find": "Socho,",
+   "replace": "Sochiye,",
+   "family": "neutral",
+   "kind": "politeness",
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-32",
+   "film": "b2-1163d",
+   "at": "6.2",
+   "find": "lagbhag 5",
+   "replace": "kareeb 5",
+   "family": "neutral",
+   "kind": "synonym",
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-33",
+   "film": "b2-1163d",
+   "at": "7.2",
+   "find": "Yahi dhalaan ki disha hai.",
+   "replace": "Dhalaan ki disha yahi hai.",
+   "family": "neutral",
+   "kind": "word_order",
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-34",
+   "film": "b2-1163d",
+   "at": "0.6",
+   "find": "Saath mein H⁺ bhi chahiye.",
+   "replace": "H⁺ bhi saath mein chahiye.",
+   "family": "neutral",
+   "kind": "word_order",
+   "wrong": ""
+  },
+  {
+   "id": "b2-1163d-35",
+   "film": "b2-1163d",
+   "at": "4.1",
+   "find": "yaad karo",
+   "replace": "yaad kijiye",
+   "family": "neutral",
+   "kind": "politeness",
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-36",
+   "film": "k18-1163b",
+   "at": "2.0",
+   "find": "Ise aise socho",
+   "replace": "Ise aise sochiye",
+   "family": "neutral",
+   "kind": "politeness",
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-37",
+   "film": "k18-1163b",
+   "at": "9.10",
+   "find": "ek-ek karke",
+   "replace": "ek ek karke",
+   "family": "neutral",
+   "kind": "spelling",
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-38",
+   "film": "k18-1163b",
+   "at": "10.6",
+   "find": "dono ka matlab ek hi hai",
+   "replace": "dono ka arth ek hi hai",
+   "family": "neutral",
+   "kind": "synonym",
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-39",
+   "film": "k18-1163b",
+   "at": "13.0",
+   "find": "thoda upar chadh gaya",
+   "replace": "thoda oopar chadh gaya",
+   "family": "neutral",
+   "kind": "spelling",
+   "wrong": ""
+  },
+  {
+   "id": "k18-1163b-40",
+   "film": "k18-1163b",
+   "at": "1.1",
+   "find": "Yaad karo",
+   "replace": "Yaad kijiye",
+   "family": "neutral",
+   "kind": "politeness",
+   "wrong": ""
+  }
+ ]
+}
