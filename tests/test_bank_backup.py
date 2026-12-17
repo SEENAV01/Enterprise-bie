@@ -1,6 +1,9 @@
 """Encrypted, versioned backups of the data bank (tools/bank_backup.py; Navin, 17 December 2026): sealed to a public
 lock only, never a master key on the machine, versions never replaced or deleted, every place verified, any kind of
-place behind one small interface."""
+place behind one small interface.
+
+The tests here need no age library, so every gate runs them; the sealing tests need pyrage and run in the task044
+lane from tests/vault/test_bank_backup_seal.py (checked below)."""
 import hashlib
 import json
 import os
@@ -15,10 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 import bank_backup  # noqa: E402
-import pyrage  # noqa: E402
-from pyrage import x25519  # noqa: E402
 
 INDEX = "".join(json.dumps({"schema": "bie.data-bank/2", "id": f"vm-r{i}-brain-studio"}) + "\n" for i in range(5))
+
+# a public lock and a master key of the right form (the code checks their form only; nothing is sealed here)
+LOCK = "age1" + "q" * 58
+MASTER = "AGE-SECRET-KEY-1" + "Q" * 58
 
 
 def bank(folder: Path, index: str = INDEX) -> Path:
@@ -38,112 +43,31 @@ def home_with(tmp: Path, targets: list, lock: str) -> Path:
     return home
 
 
-class Sealing(unittest.TestCase):
-    def setUp(self):
-        self.key = x25519.Identity.generate()            # a test key, standing in for Navin's (never on a machine)
-        self.lock = str(self.key.to_public())
-
-    def test_only_the_index_and_manifest_are_sealed_and_only_the_master_key_opens_them(self):
-        with tempfile.TemporaryDirectory() as d:
-            version, files = bank_backup.seal(bank(Path(d) / "bank"), [self.lock], made_at=1797480000.0)
-            self.assertEqual(sorted(files), ["CHECK.json.age", "MANIFEST.json.age", "index.jsonl.age", "meta.json"])
-            self.assertTrue(version.startswith("20261217T"))
-            self.assertEqual(pyrage.decrypt(files["index.jsonl.age"], [self.key]).decode(), INDEX)
-            check = json.loads(pyrage.decrypt(files["CHECK.json.age"], [self.key]))
-            self.assertEqual((check["records"], check["index_sha256"]), (5, hashlib.sha256(INDEX.encode()).hexdigest()))
-            meta = json.loads(files["meta.json"])
-            self.assertEqual(meta["files"]["index.jsonl.age"]["sha256"],
-                             hashlib.sha256(files["index.jsonl.age"]).hexdigest())
-            self.assertNotIn(b"vm-r0", files["meta.json"])                   # nothing of the index in the clear
-            other = x25519.Identity.generate()
-            with self.assertRaises(pyrage.DecryptError):
-                pyrage.decrypt(files["index.jsonl.age"], [other])
-
-    def test_a_manifest_that_does_not_match_its_index_is_not_sealed(self):
-        with tempfile.TemporaryDirectory() as d:
-            b = bank(Path(d) / "bank")
-            (b / "index.jsonl").write_text(INDEX + "{}\n", encoding="utf-8")
-            with self.assertRaises(bank_backup.BackupError):
-                bank_backup.seal(b, [self.lock])
-
+class MasterKey(unittest.TestCase):
     def test_a_master_key_is_refused_on_the_machine(self):
         with tempfile.TemporaryDirectory() as d:
-            home = home_with(Path(d), [], str(self.key))                    # the secret key in place of the lock
+            home = home_with(Path(d), [], MASTER)                            # the secret key in place of the lock
             with self.assertRaises(bank_backup.BackupError):
                 bank_backup.recipients_of(home)
-            (home / "backup" / "config.json").write_text(json.dumps({"targets": [], "x": str(self.key)}))
+            (home / "backup" / "config.json").write_text(json.dumps({"targets": [], "x": MASTER}))
             with self.assertRaises(bank_backup.BackupError):
                 bank_backup.config_of(home)
-            out = bank_backup.setup(home, "vault", "git@github.com:o/r.git", str(self.key), Path(d) / "out")
+            out = bank_backup.setup(home, "vault", "git@github.com:o/r.git", MASTER, Path(d) / "out")
             self.assertEqual(out["status"], "failed")
             self.assertNotIn("AGE-SECRET-KEY", json.dumps(out))
 
-
-class Places(unittest.TestCase):
-    def setUp(self):
-        self.key = x25519.Identity.generate()
-        self.lock = str(self.key.to_public())
-
-    def test_two_independent_places_each_get_every_version_and_nothing_is_replaced(self):
-        with tempfile.TemporaryDirectory() as d:
-            tmp = Path(d)
-            targets = [{"name": "usb", "kind": "folder", "path": str(tmp / "usb")},
-                       {"name": "disk", "kind": "folder", "path": str(tmp / "disk")}]
-            home, b = home_with(tmp, targets, self.lock), bank(tmp / "bank")
-            first = bank_backup.backup(home, b, tmp / "out1", made_at=1797480000.0)
-            self.assertEqual(first["status"], "ok", first)
-            self.assertEqual(first["places"], {"usb": "ok", "disk": "ok"})
-            again = bank_backup.backup(home, b, tmp / "out2", made_at=1797480500.0)     # nothing changed in the bank
-            self.assertEqual((again["status"], again.get("unchanged")), ("ok", True))
-            usb = bank_backup.FolderTarget("usb", str(tmp / "usb"))
-            with self.assertRaises(bank_backup.BackupError):                           # a version is never replaced
-                usb.put(first["version"], {"meta.json": b"{}"}, {})
-            later = bank_backup.backup(home, bank(tmp / "bank", INDEX.replace("r4", "r9")), tmp / "out3",
-                                       made_at=1797490000.0)
-            self.assertEqual(later["status"], "ok")
-            for place in ("usb", "disk"):
-                self.assertEqual(len(list((tmp / place / "versions").iterdir())), 2)
-                self.assertEqual(len((tmp / place / "LEDGER.jsonl").read_text().splitlines()), 2)
-                self.assertTrue((tmp / place / "README.md").exists())
-                self.assertEqual((tmp / place / "restore.html").read_bytes(), bank_backup.PAGE.read_bytes())
-            public = (tmp / "out3" / "SUMMARY.json").read_text()
-            self.assertNotIn("vm-r", public)                                  # numbers only, never the index
-            ok = bank_backup.verify(home, tmp / "out4")
-            self.assertEqual(ok["status"], "ok", ok)
-
-    def test_a_deleted_or_replaced_version_is_found(self):
-        with tempfile.TemporaryDirectory() as d:
-            tmp = Path(d)
-            home = home_with(tmp, [{"name": "usb", "kind": "folder", "path": str(tmp / "usb")}], self.lock)
-            got = bank_backup.backup(home, bank(tmp / "bank"), tmp / "out", made_at=1797480000.0)
-            v = tmp / "usb" / "versions" / got["version"]
-            (v / "index.jsonl.age").write_bytes(b"age-encryption.org/v1\nchanged")
-            self.assertEqual(bank_backup.verify(home, tmp / "o2")["places"]["usb"]["changed"], [got["version"]])
-            for p in v.iterdir():
-                p.unlink()
-            v.rmdir()
-            report = bank_backup.verify(home, tmp / "o3")
-            self.assertEqual(report["status"], "failed")
-            self.assertEqual(report["places"]["usb"]["missing"], [got["version"]])
-
-    def test_a_git_place_only_adds_and_reads_back_and_never_forces(self):
-        with tempfile.TemporaryDirectory() as d:
-            tmp = Path(d)
-            remote = tmp / "vault.git"
-            subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
-            t = bank_backup.GitTarget("vault", "git@github.com:o/r.git", str(tmp / "k"), str(tmp / "work"),
-                                      str(tmp / "hosts"))
-            t.url = str(remote)                                               # a local remote stands in for GitHub
-            version, files = bank_backup.seal(bank(tmp / "bank"), [self.lock], made_at=1797480000.0)
-            t.put(version, files, {"version": version})
-            log = subprocess.run(["git", "-C", str(remote), "log", "--oneline", "main"], capture_output=True, text=True)
-            self.assertEqual(len(log.stdout.splitlines()), 1)
-            with self.assertRaises(bank_backup.BackupError):
-                t.put(version, files, {"version": version})
-            source = (ROOT / "tools" / "bank_backup.py").read_text(encoding="utf-8")
-            self.assertNotIn("--force", source.replace('"never --force"', "").replace("never --force", ""))
-            self.assertNotIn("rmtree", source)                                # no delete code at all
-            self.assertNotIn("unlink", source)
+    def test_the_sealing_tests_run_where_pyrage_is_installed(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import run_task044_tests
+        self.assertIn("tests/vault/test_bank_backup_seal.py", run_task044_tests.NEW)
+        seal = (ROOT / "tests" / "vault" / "test_bank_backup_seal.py").read_text(encoding="utf-8")
+        for name in ("test_only_the_index_and_manifest_are_sealed_and_only_the_master_key_opens_them",
+                     "test_two_independent_places_each_get_every_version_and_nothing_is_replaced",
+                     "test_a_deleted_or_replaced_version_is_found", "test_a_git_place_only_adds_and_reads_back_and_never_forces"):
+            self.assertIn(f"def {name}(", seal)
+        lane = (ROOT / ".github" / "workflows" / "task038-live-ai.yml").read_text(encoding="utf-8")
+        self.assertGreaterEqual(lane.count("pip install 'pyrage==1.4.0'"), 2)
+        self.assertIn("tests/vault/**", lane)
 
 
 class Setup(unittest.TestCase):
@@ -151,7 +75,7 @@ class Setup(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
             host_line = "example.org " + bank_backup.make_key(tmp / "host", "test-host").rsplit(" ", 1)[0]
-            lock = str(x25519.Identity.generate().to_public())
+            lock = LOCK
             home = tmp / "home"
             out = bank_backup.setup(home, "vault", "git@example.org:navin/bie-vault.git", lock, tmp / "out",
                                     scan=lambda h: host_line)

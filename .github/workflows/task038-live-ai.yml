@@ -32,6 +32,7 @@ on:
       - 'tools/vault/**'
       - 'tests/test_data_bank.py'
       - 'tests/test_bank_backup.py'
+      - 'tests/vault/**'
       - 'tests/test_sach.py'
       - 'tools/vm_studio.py'
       - 'tools/vm_image.py'
