@@ -1,0 +1,24 @@
+{
+ "bank": {
+  "bytes": 1496659,
+  "commit": "f3e8a0f79e3c7f15261fc521ddde4551b33428e4",
+  "main": "36002fcc1ea8af0214859f88b8e39427b4e21d6a",
+  "modes": {
+   "folder": "0700",
+   "index": "0600",
+   "manifest": "0600"
+  },
+  "owner_only": true,
+  "records": 327,
+  "sha256": "3221ba2863d3d222a14e98be9ec82ee63997929126e6274d48970fb9a4457093"
+ },
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "finished_at": 1797470719.2215345,
+ "job": "bank-copy-1",
+ "minutes": 9.9,
+ "results": "blindtest-results:runs/vm-bank-copy-1-brain-bank",
+ "started_at": 1797470128.1294408,
+ "status": "ok"
+}
