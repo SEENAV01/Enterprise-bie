@@ -84,7 +84,10 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
     permission is not confirmed stays excluded; source, knowledge, teaching, visual, scientific, correction, preference
     and research collections kept apart from training, validation and independent evaluation datasets, with no
     information leaking between training and independent evaluation. Which sources the lawyer's scope covers is to come
-    from Navin; until then every source is "not confirmed". Kept as a direction: specialised BIE intelligence for book
+    from Navin; until then every source is "not confirmed". **Navin's card (17 December, about 04:40): his own material
+    (verdicts, golden namune, his rules and notes), BIE's outputs, the AI-written parts (with the AI companies' own terms
+    named on the card) and the NCERT book's parts are within the scope: training-eligible, confirmed.** Eligible is not
+    verified: only checked material goes into a training set, and actual training stays a later decision. Kept as a direction: specialised BIE intelligence for book
     understanding, knowledge extraction, reasoning, mathematics, pedagogy, visual direction, scientific representation,
     code generation, educational quality verification and Koncepto tutoring, by whatever fits each (retrieval, existing
     models, fine-tuning, specialised models, deterministic engines); not every capability needs its own trained model.
@@ -95,7 +98,17 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
     publicly exposed (proprietary educational outputs, benchmark material, production records, evaluation data, internal
     methods, future training material, sensitive project assets), the `blindtest-results` branch included, with the
     practical risks and the private-storage options. No visibility change, deletion, history rewrite or migration of
-    original assets without his separate approval; the security and licence rules stand.
+    original assets without his separate approval; the security and licence rules stand. **Inventory done (17
+    December, read-only):** main 25,648 files (code, methods, skills, benchmarks, the 62 khakas with NCERT quotes),
+    `blindtest-results` 327 runs and 4.99 GB (85 film MP4s, 367 players, games and Living Books, 5,186 pictures, 1,059
+    voices, 649 scripts and reports), `codex-jobs` 608 files (jobs, prompts, plans), 491 branches; no real key in main,
+    the jobs' texts or 525 run logs and summaries; no student data. Risks told to Navin: copying, AI crawlers (so
+    evaluation material in the public repo would stop being unseen), NCERT text republished, deletion not undoing
+    history; going private would exceed the free CI minutes (at least 38,770 minutes in the last 30 days). **Navin's
+    card: option 1, new sensitive material (evaluation and Unseen sets, training datasets, student data, his recordings)
+    only in private storage, never in the public repo;** his questions on a rented VM's safety, his own access and a
+    future VM or Claude plan reading the bank were answered (a private page for him; a locked backup off the VM with a
+    restore job), the backup's place to be his decision.
 14. **Deferred until their stage:** B2 (final founder wording and priorities), B4 (more infrastructure and
     subscriptions), B5 (voice engine), B7 (real student experiments), B9 (starting the Unseen Chapter Challenge), B10
     (future AI work distribution), B11 (the final Living Book redesign), B12 (live tutor budget and timing), B13
