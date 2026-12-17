@@ -1,0 +1,7 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "bank-refresh-1",
+ "section": "bank",
+ "commit": "f3e8a0f79e3c7f15261fc521ddde4551b33428e4",
+ "note": "Navin 17 Dec 2026 09:15: refresh the private VM index after PR #461 merged, same approved scope (index only, no spending, no media). Same runs commit as bank-copy-1, so 0 runs may change; the active index 3221ba28 is kept in versions/ for rollback"
+}
