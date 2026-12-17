@@ -86,8 +86,11 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
     information leaking between training and independent evaluation. Which sources the lawyer's scope covers is to come
     from Navin; until then every source is "not confirmed". **Navin's card (17 December, about 04:40): his own material
     (verdicts, golden namune, his rules and notes), BIE's outputs, the AI-written parts (with the AI companies' own terms
-    named on the card) and the NCERT book's parts are within the scope: training-eligible, confirmed.** Eligible is not
-    verified: only checked material goes into a training set, and actual training stays a later decision. Kept as a direction: specialised BIE intelligence for book
+    named on the card) and the NCERT book's parts are within the scope: training-eligible, confirmed.** Eligibility,
+    verified quality and actual permission to train stay three separate things (his review note of 09:15): only
+    verified material goes into a training set, and actual training stays a later decision. Before the first set is
+    built, the exact-file leakage check grows to source, chapter, related-run and near-duplicate checks (register,
+    "Independent review observations"). Kept as a direction: specialised BIE intelligence for book
     understanding, knowledge extraction, reasoning, mathematics, pedagogy, visual direction, scientific representation,
     code generation, educational quality verification and Koncepto tutoring, by whatever fits each (retrieval, existing
     models, fine-tuning, specialised models, deterministic engines); not every capability needs its own trained model.
