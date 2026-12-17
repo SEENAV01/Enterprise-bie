@@ -309,6 +309,23 @@ aur kyu ki system mein hi embeded hai to live tutoring bhi krega" ("haan likh do
 - **Now, at no cost.** Every run keeps its input, output, checks and verdict in one clean format (a data bank), so
   that the data is ready when training starts.
 
+### One verified model, many uses: the intelligent player (Navin, 17 December 2026)
+
+BIE's long aim, in his words: an independent, intelligent educational production system that understands books and
+subjects deeply, reasons about knowledge, finds prerequisites, researches beyond the textbook where needed, and makes
+exceptional content by itself, up to one-button course production (ROADMAP, "Agreed on 17 December 2026").
+- **One verified scientific model serves every use:** film, interactive exploration, game, Living Book, AI tutor,
+  assessment, revision and a teacher's classroom screen. The first hand-made prototype is PS II (Claude's demo, PDB
+  3WU2); osmosis is the later test that the same architecture carries another model.
+- **Foundations kept for the future player:** persistent object identities; links to the source and its concepts;
+  object properties and interactions; scientific state; action permissions; exact state restoration; camera and
+  interaction controls; cross-subject links; tap-to-ask; voice-driven exploration; question graphs; adaptive depth;
+  misconception detection; teach-back; concepts inside concepts; a return to the original learning moment.
+- **Science stays governed:** the tutor chooses among verified actions and explanations; tested models and validated
+  rules decide how things behave, never a free guess.
+- **Every screen, phone first:** phone, tablet, laptop, television and classroom displays; rendering chosen by the
+  device's capability (high-quality 3D, light 3D, interactive 2.5D, an educational 2D fallback), to be investigated.
+
 ## Reuse and continuous improvement
 
 BIE should get faster, cheaper and better with every book it processes, by reusing proven work instead of

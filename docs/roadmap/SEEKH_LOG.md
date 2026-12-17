@@ -23,6 +23,63 @@ security-sensitive changes, budget, teaching-quality verdicts and locking accept
 - **Tool:** `python tools/seekh_measure.py <run folder> ...` prints these measures per step (page reading, chapter map,
   lesson plan, scripts) from the run folders' process records, the same way every time.
 
+## The research register (Navin, 17 December 2026)
+
+This log is also BIE's research and experiment register (ROADMAP, "Agreed on 17 December 2026"; `CLAUDE.md`, "Research
+and invention, always"). Small changes keep the short entry form above. An important experiment also gets the record
+below, in proportion to its importance. A failed experiment is kept as evidence, never deleted. There is no second
+register file.
+
+**The record of an important experiment:**
+1. Problem statement.
+2. Educational or technical objective.
+3. Existing capability.
+4. Measured baseline.
+5. Relevant knowledge and references.
+6. Existing approaches and their limits.
+7. Hypothesis.
+8. Alternative approaches.
+9. Mathematical formulation, where it applies.
+10. Prototype.
+11. Evaluation method.
+12. Counterexamples and difficult cases.
+13. Measured results.
+14. Why it failed, where it did.
+15. Cost and performance.
+16. Scientific and educational limits.
+17. Integration and regression evidence.
+18. Next experiment.
+
+**Three questions for every course.**
+- Application: what known knowledge improves BIE directly?
+- Innovation: what combination with other fields solves a BIE problem better?
+- Invention: which unsolved BIE problem needs an original algorithm, representation, model, teaching method or
+  engineering approach?
+Finishing a course does not mean its use is used up. A method is called an invention only after a prior-work review, and
+none is forced where a known solution is enough.
+
+### Research directions R1–R8 (directions, not tasks to do at once)
+
+| # | Direction | What it means | Where it stands (17 December 2026) |
+| --- | --- | --- | --- |
+| R1 | Continuous multi-scale exploration | Plant → leaf → mesophyll cell → chloroplast → thylakoid → PS II → OEC → Mn cluster → atoms, each scale at its own depth, with relations, relative size, scale and the limits of each picture kept; Biology, Chemistry, Physics, Geography, Engineering | PS II demo: picture → membrane → PS II → cofactor chain → Mn₄CaO₅, five scales, one jump by crossfade |
+| R2 | Educational mutation testing | Controlled mistakes in isolated copies of approved outputs (wrong electron direction, a lost sign, swapped labels, voice and picture out of step, wrong molecule, missing prerequisite, wrong quantity, picture against narration); measure detection, misses, false alarms, by category and severity; originals never touched | Not started; the locked passed outputs are its natural base |
+| R3 | Reusable scientific process models | One verified model gives many situations (normal, limited energy, missing part, interrupted, excess input, other pathway), each with explanation, prediction question, demonstration, scientific check and misconception correction | PS II demo: DCMU, calcium removed, no water as conditions of one model |
+| R4 | Parallel scientific worlds | Normal and changed conditions side by side, in step, assumptions and parameters shown | Not started |
+| R5 | The cause of every movement | "Why did this move, why this way, where did the energy come from, what if it stopped", answered from verified causes | Not started; PS II v2 records a cause for each animated step |
+| R6 | The student as scientist | Predict, change conditions, run the experiment, observe, explain, get feedback; the result not shown before the prediction | PS II demo: "pehle andaaza" before a flash; the 11.8 game's predict-then-try |
+| R7 | Scientific self-challenge | Conservation, charge and quantity accounting, mathematical consistency, impossible states, boundary conditions, counterexamples, reference results, picture against narration; checking the model kept apart from checking the checker | `film_faults` promises 1–3; PS II v2 keeps an electron ledger |
+| R8 | Comparative teaching intelligence | Several explanations of one concept (animation, analogy, experiment, mathematics, story, questions); blind founder comparisons first, permitted learner outcomes later; preference alone is not proof | Blind A/Bs of films and games so far |
+
+### Course directions
+
+| Course | To investigate | Done so far |
+| --- | --- | --- |
+| Visual Communication Design | Educational visual hierarchy; automatic attention guidance; narration-aware composition; readability and cognitive load; meaningful movement; automatic repair of weak compositions | Word contrast on full-size frames (a word under 3:1 stops a film, PR `film-counter-card`); computed visual saliency on k18's frames, 56 % peaking on the named thing (chance about 9 %); a learner's real attention not measured |
+| Deep Learning for Computer Vision | Specialised visual checks; identifying scientific images; diagram and label consistency; geometry and vision together; learning from verified visual examples | Small CLIP (ViT-B/32) matched a picture to its own prompt 62 % of the time within a run (chance 15 %): not made a check, kept as evidence; to be tried again when a better model exists |
+| Geometric Algorithms | Label collisions corrected; arrows placed live; camera-aware layout; labels that follow moving things; responsive diagrams; obstruction corrected | One placement engine for words, names and arrows (PR `placement`) |
+| Computer Graphics | Reusable scientific models; procedural scientific geometry; continuous multi-scale exploration; interactive simulations; rendering by device; scenes generated with scientific meaning | PS II model from PDB 3WU2 (Claude's demo, 16 December 2026); Astra's run found 8 faults; demo v2 in progress |
+
 ## Baseline · tissue chapter, Section 1 (23 October 2026)
 
 Maker Codex (`gpt-6.1-sol`, ChatGPT plan), checker Gemini 4 Argon (AICredits). Pages 1, 7, 11 and 13 come from Step 5
