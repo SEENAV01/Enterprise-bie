@@ -1,0 +1,14 @@
+{
+ "schema": "bie.checks-frozen/1",
+ "checks": {
+  "tools/film_check.py": "5feca4b8b5d3b9c227c8ace324042d517c924142479f8c9d087d1769849c1a96",
+  "tools/film_mutation.py": "33797b2158c1b8805b5b4dbadd8f7fb252b4816b26f6d415092820953edb1b27",
+  "bie/brain/sach.py": "8ba1a0f675d056b6b9ffe7cce0c928094b33ccbc6d576c2160b9112385fd0a15",
+  "bie/brain/hisaab.py": "02fb967bce196c93631ad1b7b8dd0be579b751c7ee34711032ce91408c25ed98",
+  "bie/brain/rasayan.py": "ef3b4d9a522cad59e43ec20b987134eb544d2df8eb860ebb6ab0471af6ae510c",
+  "bie/brain/ank.py": "79ffd8f0f470d3a85502ff30a4c652bb6afc9633dec04e7c76462cdef54fab3e",
+  "bie/brain/sawaal_banao.py": "191782c2b340dc030ff7bff304251024184e0f5ef872cbed332eb7979571ee04",
+  "bie/brain/gyaan.py": "7b831fa0b7f4af89efb2a61fde54ecc96d00faf55f758de62c9431eca574cf18"
+ },
+ "reason": "Code-only candidate frozen before Batch 4 is requested (Navin and Astra, 18 December 2026): sach + gyaan with the structured claim reader (supported, contradicted, unverified). Any later change to these files is named as not frozen."
+}

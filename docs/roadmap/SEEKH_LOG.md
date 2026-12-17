@@ -6931,6 +6931,46 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 18 December 2026: claims read as records and judged three ways; reading measured apart from judging
+
+- **Why:** Navin and Astra (18 December) asked for claim understanding with structured meaning. Coverage is to be
+  measured apart from verification accuracy, with explicit supported, contradicted and unverified outcomes. No
+  sentence-specific rules, and no private batch sent to any AI.
+- **What changed in BIE (IMPLEMENTED, `bie/brain/gyaan.py`):**
+  - `read(text)` turns a line into claim records: move (what, from, to, what moves it, along or against the gradient,
+    give/take), compare (which quantity, in which place, more or less than where), partition (an intensive quantity
+    when a solution is only divided), charge (bound to its owner: "a positive charge on NADPH" is not H⁺'s), log
+    (factor over pH units, and its sign), order (the electron road, hop by hop), site (where a process happens, not
+    the context it is mentioned in), and count.
+  - `judge(claim)` decides each claim from knowledge and models: membrane topology with a high and a low side,
+    downhill and uphill agents, the log law, intensive versus extensive, the road's order, sites and counts.
+  - The result is supported, contradicted or unverified. Unverified means the knowledge cannot decide (a missing
+    agent, two places that are not one membrane's sides). It is never a pass and never a finding.
+  - Contradicted claims join `claims()`, so the film checks, the script writer's check and the mutation test receive
+    them with their sources.
+  - `tools/claim_eval.py` measures the two things apart:
+    - Coverage: of the lines on the locked outputs that talk about the science, how many give a claim, and how those
+      claims are judged.
+    - Accuracy: on `tests/fixtures/claim_eval/own_set.json` (Claude's own public sentences: 16 right/wrong pairs and
+      5 undecidable lines), whether the claim is read at all, and whether a read claim is judged right.
+- **Measured, first scoring (before any change to fit it):**
+  - Own set: claim read 30/32, judged right when read 28/30, strict pairs 14/16, false contradictions 0,
+    undecidable lines kept unverified 5/5.
+  - Locked outputs: 8,171 science lines, 49 with a claim (0.6 %), 3 false contradictions (a charge bound to the wrong
+    owner).
+- **After the fixes (own set now seen):**
+  - Own set: read 32/32, judged right 32/32, strict pairs 16/16.
+  - Locked outputs: 126 of 8,171 lines with a claim (1.5 %): 97 supported, 38 unverified, 0 contradicted.
+  - 163,900 locked-output lines: 0 findings.
+- **Regression only:** batch 1 22/24 and batch 2 23/30, unchanged. Batch 3 by scientific reading: 5/30 detected,
+  0/30 false accusations, strict pairs 5/30 (first measurement 1/30, 2/30, 0/30, unchanged).
+- **Taught:** the judging is sound where a claim is read. Reading is the bottleneck: 1.5 % coverage. Most science lines
+  say things these relations do not yet hold (roles, causes, sequences of events, states, analogies).
+- **Frozen before Batch 4:** `tests/fixtures/mutation_heldout/FROZEN_B4.json` names the SHA-256 of every checker file,
+  `gyaan.py` included. Batch 4 is to be run on exactly that, before any look at its cases.
+- **Next:** widen reading (events and states, cause, role, analogy mapping) and track coverage on every change. A
+  second, independent verifier may be tried on public sentences only.
+
 ## 17 December 2026: the frozen-checker mutation test, batch 3 (Astra's paired batch), first measurement
 
 - **What was run:** Astra's batch 3, kept private and out of training (file SHA-256 57827f08…16a2). 30 places on the

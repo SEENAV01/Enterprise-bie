@@ -535,6 +535,10 @@ def claims(text: str) -> list[str]:
     out = []
     for frame in FRAMES:
         out += frame(text)
+    # the structured reading below: a claim the knowledge contradicts (never one it cannot decide)
+    for c, outcome, why in outcomes(text):
+        if outcome == CONTRADICTED:
+            out.append(_finding(f"claim {c['relation']}", "the line says otherwise", why, _source_of(c), text))
     return list(dict.fromkeys(out))
 
 
@@ -587,3 +591,247 @@ def film(film_dict: dict) -> list[str]:
             out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + claims_in_context(previous, roman)]
             previous = roman
     return out
+
+
+# ======================================================================================================================
+# Claims as structure, judged three ways (Navin and Astra, 18 December 2026: "measure claim extraction coverage
+# separately from verification accuracy; explicit supported, contradicted and unverified outcomes").
+#
+# read(text) turns a line into Claim records (what relation, which object, which quantity, from and to, which agent or
+# event, which direction or state), each with the words it came from. judge(claim) decides it against the knowledge
+# and the models: SUPPORTED, CONTRADICTED, or UNVERIFIED when the knowledge cannot decide (a slot missing, an
+# organelle not named, a relation the tables do not hold). Unverified is never a pass. The frames above stay the
+# detectors behind claims(); this layer is the measured, explainable reading.
+# ======================================================================================================================
+SUPPORTED, CONTRADICTED, UNVERIFIED = "supported", "contradicted", "unverified"
+COMPARTMENT = {"lumen": "lumen", "stroma": "stroma", "matrix": "matrix", "intermembrane space": "ims", "ims": "ims",
+               "cytoplasm": "cytoplasm", "cytosol": "cytoplasm"}
+PLACE_RE = r"(lumen|stroma|matrix|intermembrane\s+space|cytoplasm|cytosol)"
+ORGANELLE_OF = {"lumen": "chloroplast", "stroma": "chloroplast", "matrix": "mitochondria", "ims": "mitochondria"}
+HIGH_SIDE = {"chloroplast": "lumen", "mitochondria": "ims"}         # more H⁺, lower pH (ncert-bio-11, ncert-bio-resp)
+LOW_SIDE = {"chloroplast": "stroma", "mitochondria": "matrix"}
+DOWNHILL = {"atp_synthase"}                                           # lets H⁺ back down their gradient, making ATP
+UPHILL = {"pq", "b6f", "pump", "complex", "ets"}                     # moves H⁺ up it, from the low side to the high
+H_THING = r"(H\s*⁺|H\s*\+|protons?|hydrogen\s+ions?)"
+GIVE = r"(?:de(?:ta|ti|te)?\s+(?:hai|hain)|deta|deti|dete|chhod\w*|bhej\w*|gives?|donates?|releases?)"
+TAKE = r"(?:le(?:ta|ti|te)?\s+(?:hai|hain)|leta|leti|lete|paata|paati|paate|grahan|receives?|accepts?|takes?)"
+
+
+class Claim(dict):
+    """A claim's slots: relation, thing, quantity, frm, to, agent, place, other, direction, value, words."""
+
+
+def _place(word: str):
+    return COMPARTMENT.get(re.sub(r"\s+", " ", (word or "").lower()).strip())
+
+
+def _agent(text: str):
+    if re.search(r"(?i)atp\s+synthase|atp\s+ban\w*|atp\s+(?:synthesis|making|is\s+made)", text):
+        return "atp_synthase"
+    if re.search(r"(?i)\bpq\b|plastoquinone|b6f|b₆f|cytochrome|\bpump\w*|respiratory\s+chain|complex|\bets\b", text):
+        return "pump"
+    return None
+
+
+def read(text: str) -> list:
+    """The claims a line makes, as records. Reported beliefs and questions make none."""
+    text = str(text or "")
+    if not text.strip() or REPORTED.search(text):
+        return []
+    out = []
+    for clause in re.split(r"(?<=[^0-9])[.;](?=\s|$)", text):
+        c = clause.strip()
+        if not c:
+            continue
+        neg = NEG.search(c) is not None
+        # MOVE: H⁺ from one place to another ("A se B tak", "from A to B", "A → B"), with what moves them
+        for m in re.finditer(r"(?i)" + PLACE_RE + r"\s+(?:se|→|->)\s+(?:\S+\s+){0,6}?" + PLACE_RE +
+                             r"\s+(?:tak|mein|me|ki\s+taraf|ke\s+andar)\b|(?i:from\s+the\s+)" + PLACE_RE +
+                             r"\s+(?:\w+\s+){0,6}?to\s+the\s+" + PLACE_RE, c):
+            a, b = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+            if re.search(r"(?i)" + H_THING, c):
+                out.append(Claim(relation="move", thing="h_plus", frm=_place(a), to=_place(b), agent=_agent(c),
+                                 along=_along(c), negated=neg, words=c))
+        # GIVE/TAKE: "A H⁺ deta hai aur B leta hai" (A gives, B takes: from A to B)
+        m = re.search(r"(?i)" + PLACE_RE + r"\s+(?:\w+\s+){0,2}?" + H_THING + r"?\s*(?:\w+\s+){0,2}?" + GIVE +
+                      r"[^.;]{0,40}?\b" + PLACE_RE + r"\s+(?:\w+\s+){0,2}?" + TAKE, c)
+        if m and re.search(r"(?i)" + H_THING, c):
+            out.append(Claim(relation="move", thing="h_plus", frm=_place(m.group(1)), to=_place(m.group(3)),
+                             agent=_agent(c), along=_along(c), negated=neg, words=c))
+        # COMPARE: more or fewer H⁺, or a higher or lower pH, in one place than another
+        for m in re.finditer(r"(?i)" + PLACE_RE + r"\s+(?:mein|me|ka|ki|ke)\s+(?:pH\s+|H\s*⁺\s+)?(?:\w+\s+){0,2}?"
+                             + PLACE_RE + r"\s+se\s+(?:\w+\s+){0,2}?(" + UP + "|" + DOWN + r")\b", c):
+            qty = "ph" if re.search(r"(?i)\bpH\b", c[m.start():m.end() + 12]) else (
+                "h_plus" if re.search(r"(?i)" + H_THING, c) else None)
+            out.append(Claim(relation="compare", quantity=qty, place=_place(m.group(1)), other=_place(m.group(2)),
+                             direction=+1 if re.fullmatch(UP, m.group(3), re.I) else -1, negated=neg, words=c))
+        # CHARGE: a species and the sign of its charge
+        for m in re.finditer(r"(?i)" + r"(H\s*⁺|protons?|electrons?)(?!\w)[^.;]{0,30}?\b(?:(positive|negative|dhanaatmak|"
+                             r"rinaatmak)\s+charge|charge\s+(?:\w+\s+)?(positive|negative|dhanaatmak|rinaatmak))", c):
+            word = (m.group(2) or m.group(3)).lower()
+            owner = re.match(r"(?i)\s+(?:on|of)\s+(?:the\s+|a\s+|an\s+)?(\S+)", c[m.end():])
+            if owner and not re.match(r"(?i)H\s*⁺|protons?|electrons?|it|them|each", owner.group(1)):
+                continue                                  # "… a positive charge on NADPH": the charge is another's
+            out.append(Claim(relation="charge", thing="electron" if m.group(1).lower().startswith("electron") else "h_plus",
+                             value=+1 if word in ("positive", "dhanaatmak") else -1,
+                             negated=_negated(c, m.start(), m.end()), words=c))
+        # LOG: a factor over pH units
+        for m in re.finditer(r"(?i)\b(\w+)\s+(?:number|unit|ank)\w*\s+(?:ke|ka)\s+(?:fark|badlaav|antar)\b[^.;]{0,60}?\b(\w+)\s+guna"
+                             r"|\b(\w+)\s+guna\b[^.;]{0,60}?\b(\w+)\s+(?:number|unit|ank)\w*", c):
+            k, f = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+            more_h = re.search(r"(?i)" + H_THING + r"[^.;]{0,40}?guna|guna\s+(?:zyada|adhik|badh)\w*\s+" + H_THING, c)
+            fewer_h = re.search(r"(?i)guna\s+(?:kam|ghat)\w*", c)
+            out.append(Claim(relation="log", units=_num(k), factor=_num(f), sign=_ph_sign(c),
+                             h_change=-1 if fewer_h else +1 if more_h else None, negated=neg, words=c))
+    # ORDER: the electrons' road, hop by hop, written with arrows or "A se B tak"
+    for clause in re.split(r"[.;,]|\b(?:aur|and|phir|then)\b", text):
+        if not re.search(r"(?i)electron|e\s*⁻", clause) or re.search(r"(?i)\b(wapas|back|reverse|ulta|cyclic)\b", clause):
+            continue
+        hops = []
+        parts = re.split(r"→|->", clause)
+        if len(parts) > 1:
+            ends = [[eid for _, eid in _mentions(x) if eid in CHAIN] for x in parts]
+            hops = [(a[-1], b[0]) for a, b in zip(ends, ends[1:]) if a and b and a[-1] != b[0]]
+        else:
+            m = re.search(r"(?i)(\S+(?:\s+\S+)?)\s+se\s+(?:nikal\w*\s+(?:kar\s+)?)?(\S+(?:\s+\S+)?)\s+(?:tak|ko|ki\s+taraf)\s+", clause)
+            if m:
+                a = [eid for _, eid in _mentions(m.group(1)) if eid in CHAIN]
+                b = [eid for _, eid in _mentions(m.group(2)) if eid in CHAIN]
+                if a and b and a[-1] != b[0]:
+                    hops = [(a[-1], b[0])]
+        for a, b in hops:
+            out.append(Claim(relation="order", frm=a, to=b, negated=NEG.search(clause) is not None, words=clause.strip()))
+    # SITE: where a process happens
+    for name, (proc, site, right) in PROCESS_SITE.items():
+        m = re.search(r"(?i)\b(?:" + proc + r")\b[^.;,]{0,25}?\b(" + PLACES_ANY + r")\s+(?:mein|me|main|ke\s+andar|in)\s+"
+                      r"(?:\w+\s+)?(?:hot[aie]|chalt[aie]|hai|hain|occurs?|takes|happens?)", text)
+        between = text[m.start():m.start(1)] if m else ""
+        if m and (re.search(r"(?i)^\S+(?:\s+\S+)?\s+(?:mein|me|main|ke\s+dauraan|during|in)\s", between) or
+                  re.search(r"(?i)" + H_THING + r"|electrons?|oxygen|O₂|ATP|NADPH", between)):
+            m = None                                      # "photosynthesis mein H⁺ … lumen mein": H⁺'s place, not its
+        if m:
+            out.append(Claim(relation="site", process=name, place=m.group(1).lower(), right=right, site=site,
+                             negated=_negated(text, m.start(), m.end()), words=text))
+    # COUNT: membranes of a mitochondrion, electrons per NADPH, H⁺ per water
+    for m in re.finditer(r"(?i)mitochondri\w*\s+(?:ki|mein|me|has|have)\s+(?:sirf\s+|only\s+)?(\w+)\s+membranes?", text):
+        out.append(Claim(relation="count", what="mitochondrial membranes", value=_num(m.group(1)),
+                         right=FACTS["membranes"]["mitochondria"], negated=_negated(text, m.start(), m.end()), words=text))
+    for m in re.finditer(r"(?i)nadp\s*[⁺+]\s+(?:ko\s+)?(?:sirf\s+)?(\w+)\s+electrons?", text):
+        out.append(Claim(relation="count", what="electrons per NADPH", value=_num(m.group(1)),
+                         right=FACTS["nadph_needs"]["electron"], negated=_negated(text, m.start(), m.end()), words=text))
+    # PARTITION (read over the whole line): an intensive quantity when one solution is only divided, nothing added
+    diluted = re.search(r"(?i)(?<!bina\s)paani\s+(?:mila|daal|jod)\w*|dilut|(?<!without\s)adding\s+water", text)
+    if re.search(r"(?i)\bpH\b", text) and re.search(r"(?i)\b(baant|baat|divide|split|half|aadh|hisson)\w*", text) and \
+            not diluted:
+        tail = re.split(r"(?i)\b(?:baant|baat|divide|split|hisson)\w*", text, maxsplit=1)[-1]
+        said = 0 if re.search(r"(?i)\b(utna\s+hi|jitna\s+hi|wahi|same|unchanged|nahi\s+badl|pehle\s+jaisa)", tail) else (
+            +1 if re.search(r"(?i)\bpH\b[^.;]{0,30}?" + UP, tail) else
+            -1 if re.search(r"(?i)\bpH\b[^.;]{0,30}?" + DOWN, tail) else None)
+        out.append(Claim(relation="partition", quantity="ph", direction=said, negated=False, words=text))
+    return out
+
+
+def _along(c: str):
+    if re.search(r"(?i)dhalaan\s+ke\s+(?:saath|sath|anusaar)|down\s+(?:the|its)\s+gradient|along", c):
+        return +1
+    if re.search(r"(?i)dhalaan\s+ke\s+(?:ulat|viruddh|khilaaf)|against\s+(?:the|its)\s+gradient|up\s+(?:the|its)\s+gradient", c):
+        return -1
+    return None
+
+
+def _ph_sign(c: str):
+    if re.search(r"(?i)\bpH\b[^.;]{0,40}?\b(badh\w*|rise\w*|increase\w*|badhotri)", c):
+        return +1
+    if re.search(r"(?i)\bpH\b[^.;]{0,40}?\b(gir\w*|ghat\w*|fall\w*|drop\w*|decrease\w*|giraavat)", c):
+        return -1
+    return None
+
+
+def judge(claim: Claim) -> tuple:
+    """(outcome, why) for one claim, from the knowledge and the models; negated claims are judged as their opposite
+    only where the opposite is decided, else unverified."""
+    r = claim.get("relation")
+    if r == "move":
+        a, b, agent = claim.get("frm"), claim.get("to"), claim.get("agent")
+        org = ORGANELLE_OF.get(a) or ORGANELLE_OF.get(b)
+        if not (a and b and org) or ORGANELLE_OF.get(a) != ORGANELLE_OF.get(b) or a == b:
+            return UNVERIFIED, "the two places are not one membrane's two sides"
+        downhill = (a == HIGH_SIDE[org] and b == LOW_SIDE[org])
+        uphill = (a == LOW_SIDE[org] and b == HIGH_SIDE[org])
+        if agent == "atp_synthase":
+            ok = downhill
+        elif agent == "pump":
+            ok = uphill
+        elif claim.get("along") is not None:
+            ok = downhill if claim["along"] > 0 else uphill
+        else:
+            return UNVERIFIED, "nothing says what moves them"
+        if claim.get("along") is not None and agent == "atp_synthase" and claim["along"] < 0:
+            ok = False
+        if claim.get("negated"):
+            return UNVERIFIED, "a negated movement"
+        return (SUPPORTED if ok else CONTRADICTED,
+                f"{agent or 'the flow'} moves H⁺ {'down' if agent == 'atp_synthase' or (claim.get('along') or 0) > 0 else 'up'} "
+                f"their gradient: {HIGH_SIDE[org] if agent == 'atp_synthase' else LOW_SIDE[org]} → "
+                f"{LOW_SIDE[org] if agent == 'atp_synthase' else HIGH_SIDE[org]}")
+    if r == "compare":
+        p, q, d = claim.get("place"), claim.get("other"), claim.get("direction")
+        org = ORGANELLE_OF.get(p)
+        if not (claim.get("quantity") and p and q and org and ORGANELLE_OF.get(q) == org and p != q):
+            return UNVERIFIED, "not one membrane's two sides, or no quantity"
+        more_h = p == HIGH_SIDE[org]
+        want = (+1 if more_h else -1) * (1 if claim["quantity"] == "h_plus" else -1)
+        if claim.get("negated"):
+            return UNVERIFIED, "a negated comparison"
+        return (SUPPORTED if d == want else CONTRADICTED,
+                f"the {HIGH_SIDE[org]} holds more H⁺ (a lower pH) than the {LOW_SIDE[org]}")
+    if r == "partition":
+        if claim.get("direction") is None or claim.get("negated"):
+            return UNVERIFIED, "what happens to the pH is not said plainly"
+        return (SUPPORTED if claim["direction"] == 0 else CONTRADICTED,
+                "pH is intensive: dividing one solution, adding nothing, leaves it unchanged")
+    if r == "charge":
+        right = FACTS["charge"][claim["thing"]]
+        if claim.get("negated"):
+            return (SUPPORTED if claim["value"] != right else CONTRADICTED), "a negated charge"
+        return (SUPPORTED if claim["value"] == right else CONTRADICTED), f"{claim['thing']} is {'+' if right > 0 else '−'}"
+    if r == "log":
+        k, f = claim.get("units"), claim.get("factor")
+        if k is None or f is None or claim.get("negated"):
+            return UNVERIFIED, "the units or the factor are not numbers"
+        if not math.isclose(f, 10 ** k):
+            return CONTRADICTED, f"{k:g} pH units are 10^{k:g} times, not {f:g}"
+        if claim.get("sign") is not None and claim.get("h_change") is not None and claim["sign"] == claim["h_change"]:
+            return CONTRADICTED, "more H⁺ lowers the pH; fewer raise it"
+        return SUPPORTED, f"{k:g} pH units are 10^{k:g} times"
+    if r == "order":
+        if claim.get("negated"):
+            return UNVERIFIED, "a negated hop"
+        a, b = CHAIN.index(claim["frm"]), CHAIN.index(claim["to"])
+        return (SUPPORTED if a < b else CONTRADICTED), "the road runs water → PS II → PQ → b₆f → PC → PS I → Fd → FNR → NADP⁺"
+    if r == "site":
+        if claim.get("negated"):
+            return UNVERIFIED, "a negated place"
+        ok = re.fullmatch(r"(?i)" + claim["right"], claim["place"]) is not None
+        return (SUPPORTED if ok else CONTRADICTED), f"{claim['process'].replace('_', ' ')} happens in the {claim['site']}"
+    if r == "count":
+        if claim.get("value") is None or claim.get("negated"):
+            return UNVERIFIED, "the count is not a number, or is negated"
+        return (SUPPORTED if claim["value"] == claim["right"] else CONTRADICTED), f"{claim['what']}: {claim['right']}"
+    return UNVERIFIED, "no knowledge for this relation"
+
+
+def _source_of(claim: Claim) -> str:
+    """Where the knowledge behind a judged claim comes from."""
+    r = claim.get("relation")
+    if r in ("partition", "log"):
+        return "ncert-chem-ph"
+    places = {claim.get("frm"), claim.get("to"), claim.get("place"), claim.get("other"), claim.get("site")}
+    if places & {"matrix", "ims", "mitochondria", "cytoplasm"} or "mitochondrial" in str(claim.get("what", "")):
+        return "ncert-bio-resp"
+    return "ncert-bio-11"
+
+
+def outcomes(text: str) -> list:
+    """[(claim, outcome, why)] for every claim the line makes."""
+    return [(c, *judge(c)) for c in read(text)]

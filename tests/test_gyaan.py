@@ -198,6 +198,44 @@ class Claims(unittest.TestCase):
                      "Bina protein ke H⁺ ka membrane se guzarna bahut mushkil hai, isliye ATP synthase chahiye."):
             self.assertEqual(gyaan.claims(text), [], text)
 
+    def test_claims_are_read_as_records_and_judged_three_ways(self):
+        cases = [("Chloroplast mein ATP synthase se H⁺ lumen se stroma tak aate hain.", "move", gyaan.SUPPORTED),
+                 ("Chloroplast mein ATP synthase se H⁺ stroma se lumen tak jaate hain.", "move", gyaan.CONTRADICTED),
+                 ("H⁺ lumen se stroma tak aate hain.", "move", gyaan.UNVERIFIED),           # nothing says what moves them
+                 ("Matrix ka pH intermembrane space se zyada hai.", "compare", gyaan.SUPPORTED),
+                 ("Matrix mein intermembrane space se zyada H⁺ hain.", "compare", gyaan.CONTRADICTED),
+                 ("Ek jug ka ghol do glass mein baant do; dono ka pH utna hi rahega.", "partition", gyaan.SUPPORTED),
+                 ("Ek jug ka ghol do glass mein baant do; dono ka pH gir jaayega.", "partition", gyaan.CONTRADICTED),
+                 ("H⁺ 1000 guna ho jaayein to pH 3 unit gir jaata hai.", "log", gyaan.SUPPORTED),
+                 ("H⁺ 1000 guna ho jaayein to pH 3 unit badh jaata hai.", "log", gyaan.CONTRADICTED),
+                 ("Electrons PQ se plastocyanin tak jaate hain.", "order", gyaan.SUPPORTED),
+                 ("Electrons plastocyanin se PQ tak jaate hain.", "order", gyaan.CONTRADICTED),
+                 ("Krebs cycle matrix mein hota hai.", "site", gyaan.SUPPORTED),
+                 ("Krebs cycle cytoplasm mein hota hai.", "site", gyaan.CONTRADICTED),
+                 ("Mitochondria ki do membranes hoti hain.", "count", gyaan.SUPPORTED),
+                 ("Mitochondria ki teen membranes hoti hain.", "count", gyaan.CONTRADICTED)]
+        for text, relation, want in cases:
+            with self.subTest(text=text):
+                got = [(c["relation"], o) for c, o, _ in gyaan.outcomes(text)]
+                self.assertIn((relation, want), got)
+                self.assertEqual(any(x.startswith("claim ") for x in gyaan.claims(text)), want == gyaan.CONTRADICTED)
+        self.assertEqual(gyaan.read("Kya H⁺ stroma se lumen tak jaate hain?"), [])               # a question
+        self.assertEqual([c["relation"] for c in gyaan.read("The plus sign is not a positive charge on NADPH.")], [])
+
+    def test_reading_and_judging_are_measured_apart(self):
+        import sys
+        sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[1] / "tools"))
+        import claim_eval
+        acc = claim_eval.accuracy()
+        self.assertEqual(acc["false_contradictions"], 0)
+        read, total = (int(x) for x in acc["extraction"].split("/"))
+        right, of = (int(x) for x in acc["verification_when_read"].split("/"))
+        self.assertGreaterEqual(read / total, 0.9)
+        self.assertGreaterEqual(right / of, 0.9)
+        cov = claim_eval.coverage()
+        self.assertEqual(cov["false_contradiction_count"], 0, cov["false_contradictions"])
+        self.assertGreater(cov["lines_with_a_claim"], 0)
+
     def test_sach_carries_gyaan_into_the_film_checks(self):
         self.assertTrue(any(x.startswith("gyaan ") for x in sach.claims("Electron khona reduction hai.")))
         film = {"shots": [{"id": "S1", "sentences": [{"roman": "Glycolysis mitochondria mein hoti hai."}]}]}
