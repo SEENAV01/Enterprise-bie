@@ -75,17 +75,36 @@ Book → LLM → Remotion shortcut.
   a rule that would send it back is changed (never the namuna), and `tests/test_studio_script.py` (KahaniPehle) fails
   if any script check rejects it.
 - **One list of rules (29 Nov 2026).** Every decision on a script or film rule goes into `docs/roadmap/NIYAM.md` in the same PR that records it in `docs/roadmap/STATUS.md`, with the date and Navin's words. Before asking him about a rule, check that file.
+- **Research and invention, always (Navin, 17 Dec 2026).** Research, experiment, innovation, invention, independent
+  reasoning and measured improvement are a permanent part of BIE's work, not a phase. Courses and books are starting
+  points: for each relevant course Claude asks three questions, Application (what known knowledge improves BIE directly),
+  Innovation (what combination with other fields and techniques solves a BIE problem better) and Invention (which unsolved
+  BIE problem needs an original algorithm, representation, mathematical model, teaching method or engineering approach),
+  and goes beyond the courses (papers, scientific literature, open-source work, new models, learning science, Navin's AI
+  digest, Astra's research talks), checking sources, current capability, licences and evidence. A method is called an
+  invention only after a prior-work review; no invention is forced where a known solution is enough. Important
+  experiments are recorded in the research register of `docs/roadmap/SEEKH_LOG.md`, in proportion to their importance;
+  failed experiments are kept as evidence. Production changes still come only through a PR, tests and, for quality,
+  Navin's verdict.
 - **Caution lines stay off the screen (Navin, 30 Oct 2026).** Caution and fact-check lines ("मान लीजिए", "illustrative",
   "the source does not say") are background checks: they live in the records and the review pages, never on the learner's
   screen (rule D1-06 in `bie/brain/rulebook/visual_verbs.json`).
 
 ## Engineering rules (binding)
 
-- **Honest status words.** IMPLEMENTED is not INTEGRATED is not ACCEPTED. A simulated render is not a render; a test count is not product completion; synthetic providers prove execution, not quality.
+- **Honest status words: seven maturity levels (Navin, 17 Dec 2026).** A capability is named by the highest level its evidence supports, and each level is claimed only with its evidence:
+  1. IMPLEMENTED: the code exists, with tests.
+  2. INTEGRATED: a real run's upstream produces its inputs and its downstream consumes its outputs on a real book.
+  3. TECHNICALLY VERIFIED: code checks and tests pass on real outputs, and the earlier passed outputs still pass.
+  4. SCIENTIFICALLY OR SUBJECT-MATTER VERIFIED: the subject content (facts, reasoning, directions, counts, equations) is checked against sources.
+  5. FOUNDER ACCEPTED: Navin's verdict. The word ACCEPTED in records before 17 December 2026 means this level.
+  6. LEARNER VALIDATED: evidence from permitted learners (understanding, retention, transfer, fewer misconceptions).
+  7. PRODUCTION PROVEN: repeated success on unfamiliar material, real-device reliability, operational stability, failure recovery, measured cost, regression protection, security and privacy, and sustainable production performance.
+  Older records keep their words; nothing is moved to a higher level without its evidence. A demo made by hand ("Claude's demo, not BIE output") is never counted as a BIE capability at any level; only what BIE makes through its own sections is. A simulated render is not a render; a test count is not product completion; synthetic providers prove execution, not quality.
 - **Real-book proof decides.** A capability counts only when its real upstream produces its inputs and its real downstream consumes its outputs on a real book.
 - **Preserve history and evidence.** `batches/`, `historical/`, `backups/`, `docs/evidence/` and the manifests under `manifests/` are immutable evidence. Earlier work is continued, never recreated from descriptions.
 - **Reuse, do not duplicate.** Sections 14–18 already provide AUDIO (`bie/audio/`), GAME (`bie/game_engine/`), QA, EVAL and the operator app (`apps/operator/`, `apps/web/operator/`). Extend them instead of building parallel systems.
-- **Build freedom (Navin, 22 Oct 2026).** To make BIE better, even beyond the five-point tarazu, Claude may write any amount of code (thousands or lakhs of lines) and add the tools, resources, code libraries and subject-specific libraries BIE needs (for example SciPy, RDKit, three.js). Nothing is left out because it is "too much". Everything joins the existing BIE (use, extend, or replace and retire explicitly); nothing becomes a separate parallel system. Guardrails: every new library is licence-checked for BIE's use (licence recorded), pinned and tested; every new part ships with tests and counts only when proven on a real book, with the same status words (IMPLEMENTED / INTEGRATED / ACCEPTED); the cost guard and "reuse, do not duplicate" still apply, extending existing code is preferred, and a replacement retires the old code explicitly (evidence is never deleted); this rule does not widen what is Claude's to decide: security-sensitive changes, budget and quality verdicts still need Navin's yes.
+- **Build freedom (Navin, 22 Oct 2026).** To make BIE better, even beyond the five-point tarazu, Claude may write any amount of code (thousands or lakhs of lines) and add the tools, resources, code libraries and subject-specific libraries BIE needs (for example SciPy, RDKit, three.js). Nothing is left out because it is "too much". Everything joins the existing BIE (use, extend, or replace and retire explicitly); nothing becomes a separate parallel system. Guardrails: every new library is licence-checked for BIE's use (licence recorded), pinned and tested; every new part ships with tests and counts only when proven on a real book, with the same maturity levels (above); the cost guard and "reuse, do not duplicate" still apply, extending existing code is preferred, and a replacement retires the old code explicitly (evidence is never deleted); this rule does not widen what is Claude's to decide: security-sensitive changes, budget and quality verdicts still need Navin's yes.
 - **Working source** is `bie/`; applications are in `apps/` (`api`, `android`, `operator`, `web`); `app/bie` is compatibility code only.
 - **Secrets** come only from environment variables or GitHub Actions secrets. Never write keys into the repo, logs, evidence files or chat.
 - **Fail closed, but stay light.** Keep checks that protect correctness; do not add new sealed-review or binding-record ceremonies for ordinary tasks.

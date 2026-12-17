@@ -16,6 +16,75 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 17 December 2026 · Navin's consolidated decisions (binding)
+
+Navin, 17 December 2026, 05:23, after reviewing the list of his pending decisions with GPT-6.3 Astra: "BIE —
+consolidated founder decisions, research, innovation and execution direction". Approved decisions, working capabilities,
+benchmarks and rules stand unless changed here. **The message as received ends inside section 12's list (at "Independent
+evaluation datase…"); anything after that has been asked for and is not assumed.**
+
+1. **The vision.** BIE becomes an independent, intelligent educational production system: it understands books and
+   subjects deeply, reasons about knowledge, finds prerequisites, researches beyond the textbook where needed, and makes
+   exceptional content by itself: book and subject understanding, knowledge and prerequisite graphs, mathematical and
+   scientific reasoning, teacher-quality lesson plans, explanatory scripts, visually exceptional films, interactive games,
+   independent Living Books, assessment and active recall, scientific simulations, a context-aware tutor, reusable
+   knowledge and assets, and in the end one-button course production. The whole intelligence pipeline is kept.
+2. **Lakshya Suchi.** All 23 suggestions accepted (16 December numbering), with his refinements (doc "BIE Lakshya Suchi",
+   17 December): quality first and AI review reduced only where code is shown to be as reliable or more; the seventh
+   level's criteria; the 56 % recorded as computed visual saliency, real learners' attention unverified; meaningful silent
+   movement allowed in the research idea (how this meets film rule E8 is put to Navin, not assumed); PS II recorded as the
+   first hand-made scientific model prototype, osmosis kept as a later independent reuse test; the consistency research
+   widened (scientific state, visual state, narration, equations, counters, movements, learner actions, simulation rules);
+   the Unseen Chapter Challenge kept independent, after a full rehearsal on known material, with its criteria fixed
+   first, first-attempt results kept for ever, and material later used for development never again called unseen; not
+   started. Twelve goals stay; other directions go to the research register.
+3. **Seven maturity levels** in `CLAUDE.md` (Implemented, Integrated, Technically verified, Scientifically or
+   subject-matter verified, Founder accepted, Learner validated, Production proven), compatible with old records; nothing
+   promoted without evidence; a hand-made demo is never a BIE capability.
+4. **Benchmarks.** Film b6c of 11.6.3d is locked as a regression benchmark; improvements are made separately and compared
+   with it. Other approved films, games, Living Books and benchmarks are kept the same way.
+5. **PS II (Computer Graphics).** Option B, then A: the architecture is approved; a focused demo v2 first, fixing the
+   eight findings of Astra's run (after reproducing them): a pause that stops the science too, state kept and restored,
+   modes isolated, stale timers cancelled, reset, portrait and landscape layouts, labels, counters that follow the
+   science (the calcium-depleted case checked against the literature; DCMU's electron held at QA kept), and a page that
+   fails gracefully without WebGL. Each claim marked as established structure, interpretation, simplification or
+   uncertain; the why and how of water oxidation (light, P680, TyrZ, the Mn₄CaO₅ cluster) at the learner's depth. After
+   the prototype is verified, its reusable graphics capabilities join BIE in the roadmap's order. The full live tutor is
+   not built now; a real-device test and his acceptance are still to come.
+6. **The future intelligent player (Koncepto).** One verified scientific model will serve film, exploration, game,
+   Living Book, tutor, assessment, revision and a teacher's classroom screen. Kept as foundations: persistent object
+   identities, links to source and concepts, object properties and interactions, scientific state, action permissions,
+   exact state restoration, camera and interaction controls, cross-subject links, tap-to-ask, voice-driven exploration,
+   question graphs, adaptive depth, misconception detection, teach-back, concepts inside concepts and a return to the
+   original context. The tutor chooses among verified actions and explanations; tested models and validated rules govern
+   the science. Phone first, adaptable to tablet, laptop, TV and classroom; rendering by capability (high-quality 3D,
+   light 3D, interactive 2.5D, an educational 2D fallback) is to be investigated. Directions only; the scope of today's
+   work does not grow.
+7. **A permanent research and invention programme** (`CLAUDE.md`, "Research and invention, always"): application,
+   innovation and invention for each course, knowledge beyond the courses, sources and licences checked, a prior-work
+   review before calling anything an invention.
+8. **The research register** is the existing `SEEKH_LOG.md`, with an 18-field record for important experiments,
+   proportional to their importance, failures kept, no duplicate documents.
+9. **Research directions R1–R8**, in the register: continuous multi-scale exploration; educational mutation testing;
+   reusable scientific process models; parallel scientific worlds; the cause of every movement; the student as
+   scientist; scientific self-challenge; comparative teaching intelligence. Directions, not tasks to do at once.
+10. **Course directions** for Visual Communication Design, Deep Learning for Computer Vision (the 62 % CLIP experiment
+    kept as evidence), Geometric Algorithms and Computer Graphics, in the register; working experiments and measured
+    results first.
+11. **Data bank.** One private copy of the index (327 runs, about 1.5 MB) on the existing VM: index only, restricted
+    access, no media moved, no credentials, no new privileges, no paid resource; integrity, count and permissions
+    checked. The bank grows over time to keep sources and permissions, interpretations, graphs, reasoning, solutions,
+    pedagogy, plans, scripts, scene plans, animations, models, games, Living Books, assessments, code, approved and
+    rejected outputs with reasons, his feedback, before-and-after corrections, model, prompt and code versions, checks,
+    time and cost, experiments and failed approaches, with the links between a task, its failures, corrections, checks and
+    the accepted result, and permitted originals kept retrievable.
+12. **Training (B6 updated).** Navin consulted his lawyer and was advised that training is permissible within the scope
+    they discussed. Approved: training-oriented organisation, collection and dataset preparation within that scope and
+    the existing resources; training eligibility recorded separately per source and content category; material whose
+    permission is not confirmed stays excluded; source, knowledge, teaching, visual, scientific, correction, preference
+    and research collections kept apart from training, validation and independent evaluation datasets. Which sources the
+    lawyer's scope covers is to come from Navin; until then every source is "not confirmed".
+
 ## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
 
 After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers
