@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import studio_film  # noqa: E402
+from bie.brain import sach, studio_film  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools"))
 import film_faults  # noqa: E402
 
@@ -154,7 +154,9 @@ def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
     out = {"problems": studio_film.problems(film, q), "dream_problems": studio_film.dream_problems(film),
            "lines": said_in_order(film, question), "showing": showing_problems(film),
            # the galti-suchi (4 December 2026): promises a form already shows broken
-           "faults": film_faults.carrier_snaps(film) + film_faults.equation_faults(film)}
+           "faults": film_faults.carrier_snaps(film) + film_faults.equation_faults(film),
+           # sach (17 December 2026): the words and names challenged against settled science (bie/brain/sach.py)
+           "science": sach.words(film, question)}
     if pictures is not None:
         from bie.brain import rang_kunji
         # one colour key for the book (register R14): a picture asking another colour for a thing the book has drawn
