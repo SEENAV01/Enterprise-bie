@@ -71,6 +71,17 @@ none is forced where a known solution is enough.
 | R7 | Scientific self-challenge | Conservation, charge and quantity accounting, mathematical consistency, impossible states, boundary conditions, counterexamples, reference results, picture against narration; checking the model kept apart from checking the checker | `film_faults` promises 1–3; PS II v2 keeps an electron ledger, and its checker was caught wrong once (record below) |
 | R8 | Comparative teaching intelligence | Several explanations of one concept (animation, analogy, experiment, mathematics, story, questions); blind founder comparisons first, permitted learner outcomes later; preference alone is not proof | Blind A/Bs of films and games so far |
 
+### Independent review observations (Navin, 17 December 2026, 09:15; kept for their experiments)
+
+Kept so they are not lost; each waits for its experiment in the order of the roadmap and does not interrupt current work.
+
+| Observation | Direction | When |
+| --- | --- | --- |
+| Measure mutation detection on fresh mistakes and on other development films, after the improved checker is frozen (the 17 December numbers were measured on the mistakes the checker was tuned against) | R2 | next mutation run: `sach` frozen at a tagged commit, new mistake kinds and seeds, films b6c, film A of 11.6.3c and the khel games |
+| Extend PS II's scientific state ledger to general film verification of quantities, movement direction and scientific state changes | R7, R3 | when a film's chhaya can state its counts and states; it answers the 2 of 41 number mistakes and the 56 roads with no named end |
+| Extend the data bank's exact-file leakage check to source-level, chapter-level, related-run and near-duplicate checks | data bank (ROADMAP point 12) | before the first training or evaluation set is built |
+| Keep training eligibility, verified quality and actual training permission separate | data bank (ROADMAP point 12) | now: three separate fields (`use.eligible`, `use.eligible.verified`, `use.training`) |
+
 ### Course directions
 
 | Course | To investigate | Done so far |
