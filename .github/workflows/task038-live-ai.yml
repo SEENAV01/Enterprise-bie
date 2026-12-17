@@ -27,6 +27,12 @@ on:
       - 'tools/seekh_measure.py'
       - 'tests/fixtures/passed_outputs/**'
       - 'tools/codex_vm.py'
+      - 'tools/data_bank.py'
+      - 'tools/bank_backup.py'
+      - 'tools/vault/**'
+      - 'tests/test_data_bank.py'
+      - 'tests/test_bank_backup.py'
+      - 'tests/test_sach.py'
       - 'tools/vm_studio.py'
       - 'tools/vm_image.py'
       - 'tools/vm_look.py'
@@ -110,6 +116,8 @@ jobs:
           python -m pip install -e '.[document-intelligence,document-intelligence-layout]'
           # the PYQ lab's mechanism checks (bie/brain/pyq_chem.py): RDKit, BSD-3-Clause, pinned as in pyproject's studio group
           python -m pip install 'rdkit==2026.9.1'
+          # the data bank's encrypted backups (tools/bank_backup.py): pyrage, MIT, pinned as in pyproject's studio group
+          python -m pip install 'pyrage==1.4.0'
           python -m pip check
       - name: Task038 offline tests (clients, gateway, blind test) and unchanged gateway contracts
         run: python -B tools/run_task038_tests.py --output "$RUNNER_TEMP/task038-evidence/task038-tests.json"
@@ -201,6 +209,8 @@ jobs:
           python -m pip install -e '.[document-intelligence,document-intelligence-layout]'
           # the PYQ lab's mechanism checks (bie/brain/pyq_chem.py): RDKit, BSD-3-Clause, pinned as in pyproject's studio group
           python -m pip install 'rdkit==2026.9.1'
+          # the data bank's encrypted backups (tools/bank_backup.py): pyrage, MIT, pinned as in pyproject's studio group
+          python -m pip install 'pyrage==1.4.0'
           python -m pip check
       - name: Picture OCR for the page reader (tesseract, Apache-2.0; Navin's yes, 11 December 2026)
         if: startsWith(inputs.mode, 'brain-')

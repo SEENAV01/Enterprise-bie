@@ -446,6 +446,55 @@ class VmJobs(FakeCodex):
         self.assertEqual(published, {"runs/vm-bank-copy-1-brain-bank": ["RUN_LOG.txt", "SUMMARY.json"]})
         self.assertNotIn("ocr", result)                                 # nothing else is set up for the copy
 
+    def test_the_backup_job_takes_only_a_public_lock_and_a_git_place(self):
+        """Navin, 17 December 2026: a private GitHub repository for the encrypted index and manifest only; the master
+        key never on the machine; setup, backup and verify only."""
+        lock = "age1" + "q" * 58
+        setup = {"job": "bie.vm-job/1", "id": "backup-setup-1", "section": "backup", "action": "setup",
+                 "place_url": "git@github.com:SEENAV01/bie-vault.git", "recipient": lock}
+        job = codex_vm.validate(dict(setup))
+        with mock.patch.dict(os.environ, {"BIE_HOME": "/var/lib/bie"}):
+            cmd = codex_vm.argv(job, Path("/out"), python="py")
+            self.assertEqual(cmd, ["py", "-B", str(ROOT / "tools" / "bank_backup.py"), "setup", "--home", "/var/lib/bie",
+                                   "--name", "vault", "--url", "git@github.com:SEENAV01/bie-vault.git",
+                                   "--recipient", lock, "--out", "/out"])
+            run = codex_vm.validate({"job": "bie.vm-job/1", "id": "backup-1", "section": "backup", "action": "backup"})
+            self.assertEqual(codex_vm.argv(run, Path("/out"), python="py")[3:],
+                             ["backup", "--home", "/var/lib/bie", "--bank", "/var/lib/bie/data_bank", "--out", "/out"])
+        secret = "AGE-SECRET-KEY-1" + "Q" * 58
+        bad = [dict(setup, recipient=secret), dict(setup, recipient="age1short"),
+               dict(setup, place_url="https://github.com/SEENAV01/bie-vault"),
+               dict(setup, place_url="git@gitlab.com:x/y.git"), dict(setup, action="delete"),
+               dict(setup, source="https://x.invalid/a"), {k: v for k, v in setup.items() if k != "recipient"},
+               {"job": "bie.vm-job/1", "id": "b", "section": "backup", "action": "backup", "recipient": lock},
+               dict(self.JOB, action="backup"), dict(self.JOB, recipient=lock)]
+        for one in bad:
+            with self.subTest(job=str(one)[:80]), self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(one)
+
+    def test_the_backup_job_publishes_only_its_numbers_and_public_key(self):
+        base = Path(self.tmp.name)
+        writer = base / "writer.py"
+        writer.write_text("import json,sys,pathlib\nout=pathlib.Path(sys.argv[sys.argv.index('--out')+1])\n"
+                          "(out/'SUMMARY.json').write_text(json.dumps({'status':'ok','action':'setup',"
+                          "'deploy_key':'ssh-ed25519 AAAA bie-backup-vault'}))\n"
+                          "(out/'vault_ed25519').write_text('PRIVATE')\n")
+        rep = mock.Mock()
+        rep.show.return_value = json.dumps({"job": "bie.vm-job/1", "id": "backup-setup-1", "section": "backup",
+                                            "action": "setup", "place_url": "git@github.com:SEENAV01/bie-vault.git",
+                                            "recipient": "age1" + "q" * 58})
+        published = {}
+        rep.commit_files.side_effect = lambda branch, files, message: published.update(
+            {k: sorted(p.name for p in v.iterdir()) for k, v in files.items()})
+        with mock.patch.dict(os.environ, {"BIE_HOME": str(base / "home"), "GEMINI_API_KEY": "k"}), \
+                mock.patch.object(codex_vm, "argv", lambda job, o, python: [sys.executable, str(writer), "--out", str(o)]), \
+                mock.patch.object(codex_vm.subprocess, "run", wraps=codex_vm.subprocess.run):
+            result = codex_vm.run_one(rep, "jobs/backup-setup-1.json")
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["backup"]["deploy_key"], "ssh-ed25519 AAAA bie-backup-vault")
+        self.assertEqual(published, {"runs/vm-backup-setup-1-brain-backup": ["RUN_LOG.txt", "SUMMARY.json"]})
+        self.assertNotIn("bank", result)
+
     def test_the_math_readers_checked_files_are_named_for_the_job(self):
         from bie.brain import ganit
         env = {}

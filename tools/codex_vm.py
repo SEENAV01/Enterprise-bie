@@ -49,7 +49,8 @@ SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canv
             "showplan", "notespages", "gamelevels",   # Phase 1 part C (agreement of 3 November 2026)
             "studio",  # the film-first course studio (Navin, 18 November 2026): tools/vm_studio.py, stage "questions" first
             "voice",   # P1-D: the clone voice on the CPU (tools/vm_voice.py speak); audio stays on the machine
-            "bank")    # the data bank's private copy (Navin, 17 December 2026): tools/data_bank.py private, index only
+            "bank",    # the data bank's private copy (Navin, 17 December 2026): tools/data_bank.py private, index only
+            "backup")  # its encrypted, versioned backups (Navin, 17 December 2026): tools/bank_backup.py
 # "coder" (Task 046 Part D2 addendum, Navin 2 November 2026): BIE's coder draws an SVG for each need no source had
 # (run_brain --section coder --from-run <canvas run> --library <shared library>), through the plan like the canvas section.
 # Task 046 one-shot test (Navin, 26 October 2026): "image" makes pictures with Codex's built-in image_gen tool through the
@@ -58,13 +59,19 @@ SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canv
 # a studio film's picture look: studio_film.CUTAWAY_STYLES, or "mixed" (Navin's hybrid of 22 November 2026: close-ups of
 # machinery as structures with a controlled sheen, whole structures matte in controlled light)
 LOOKS = ("glossy", "mixed", "matte", "structure", "close_up", "overview", "asli", "asli_mixed")
-TOOL_SECTIONS = ("image", "look", "voice", "bank")
+TOOL_SECTIONS = ("image", "look", "voice", "bank", "backup")
 # "bank" (Navin, 17 December 2026, his approved scope: "Index only. Existing VM. Restricted access. No original media
 # migration. No credentials or secrets. No unnecessary privilege expansion. No additional paid resources."): the data
 # bank's index built on this machine from one pinned commit of the runs branch, read through GitHub's public endpoints
 # with no key, written owner-only to BIE_HOME/data_bank; the job carries only its commit, the run folder only numbers,
 # and the command runs with an environment that holds no key.
 BANK_FIELDS = {"job", "id", "section", "commit", "note"}
+# "backup" (Navin, 17 December 2026: a separate private GitHub repository for encrypted data bank backups, "approved for
+# the current encrypted index and manifest backup only"; the master key never on this machine): setup makes the place's
+# own deploy key and pins the host (only the public lock, age1…, comes in the job), backup seals the bank's index and
+# manifest to that lock and adds one version to every place, verify checks every known version is still there unchanged
+BACKUP_FIELDS = {"job", "id", "section", "action", "place_url", "recipient", "note"}
+BACKUP_ACTIONS = ("setup", "backup", "verify")
 STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub", "copy",  # dub: autodub (Navin, 21 November 2026)
                  "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
                  "free",       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
@@ -116,6 +123,8 @@ FIELDS = {
     "stage": re.compile(r"^[a-z]{3,20}$"),
     "keep": re.compile(r"^[A-Za-z0-9_,-]{1,200}$"),
     "commit": re.compile(r"^[0-9a-f]{40}$"),
+    "place_url": re.compile(r"^git@github\.com:[A-Za-z0-9_.-]{1,39}/[A-Za-z0-9_.-]{1,100}\.git$"),
+    "recipient": re.compile(r"^age1[0-9a-z]{58}$"),
 }
 DEFAULTS = {"maker": "codex", "reviewer": "google", "max_inr": 300, "workers": 2, "max_rounds": 3}
 RUN_TIMEOUT = 8 * 3600
@@ -136,7 +145,7 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again", "commit"}
+               "form", "form_again", "commit", "action", "place_url", "recipient"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -147,6 +156,16 @@ def validate(job: dict) -> dict:
         raise JobError("bank: only id, commit (the runs branch's full commit id) and a note")
     if out.get("commit") and out["section"] != "bank":
         raise JobError("commit: only for bank")
+    if out["section"] == "backup":
+        if set(job) - BACKUP_FIELDS or out.get("action") not in BACKUP_ACTIONS:
+            raise JobError("backup: only id, action (setup, backup or verify), and for setup place_url and recipient")
+        if out["action"] == "setup" and not (FIELDS["place_url"].match(str(out.get("place_url") or ""))
+                                             and FIELDS["recipient"].match(str(out.get("recipient") or ""))):
+            raise JobError("backup setup: place_url git@github.com:owner/repo.git and recipient age1… (a public lock)")
+        if out["action"] != "setup" and (out.get("place_url") or out.get("recipient")):
+            raise JobError("backup: place_url and recipient only for setup")
+    elif any(out.get(k) for k in ("action", "place_url", "recipient")):
+        raise JobError("action, place_url, recipient: only for backup")
     if out.get("look") and out["look"] not in LOOKS:      # how a studio film's pictures are drawn (Navin, 24 November 2026)
         raise JobError("look: one of " + ", ".join(LOOKS))
     if out["maker"] not in MAKERS or out["reviewer"] not in REVIEWERS:
@@ -358,6 +377,13 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
     if job["section"] == "bank":
         return [python, "-B", str(ROOT / "tools" / "data_bank.py"), "private", "--commit", job["commit"],
                 "--dest", str(home() / "data_bank"), "--out", str(out)]
+    if job["section"] == "backup":
+        cmd = [python, "-B", str(ROOT / "tools" / "bank_backup.py"), job["action"], "--home", str(home())]
+        if job["action"] == "setup":
+            return cmd + ["--name", "vault", "--url", job["place_url"], "--recipient", job["recipient"], "--out", str(out)]
+        if job["action"] == "backup":
+            return cmd + ["--bank", str(home() / "data_bank"), "--out", str(out)]
+        return cmd + ["--out", str(out)]
     if job["section"] == "voice":
         return [python, "-B", str(ROOT / "tools" / "vm_voice.py"), "speak", "--from-run", str(job["from_run"]),
                 "--video", str(job["videos"]), "--out", str(out), "--private", str(home() / "private" / "voice" / job["id"]),
@@ -505,6 +531,8 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
     if job["section"] == "bank":         # no key, no sign-in, no OCR or model files: only what the copy needs
         env = bank_env(os.environ)
         return run_bank(rep, job, out, env, result, started, python)
+    if job["section"] == "backup":       # the same bare environment; the place's own key is named in its config
+        return run_bank(rep, job, out, bank_env(os.environ), result, started, python)
     try:                                 # the page reader's OCR (Navin, 11 December 2026: "BIE khud laaye"), no root
         if str(Path(__file__).resolve().parent) not in sys.path:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -563,6 +591,10 @@ def bank_env(environ) -> dict:
 
 
 def run_bank(rep, job: dict, out: Path, env: dict, result: dict, started: float, python: str) -> dict:
+    if job["section"] == "backup":                 # age (pyrage, MIT, pinned as in pyproject's studio group)
+        if subprocess.run([python, "-c", "import pyrage"], capture_output=True, env=env).returncode:
+            subprocess.run([python, "-m", "pip", "install", "-q", "pyrage==1.4.0"], capture_output=True, env=env,
+                           timeout=600)
     try:
         done = subprocess.run(argv(job, out, python), cwd=ROOT, capture_output=True, text=True, timeout=3600, env=env)
         result["exit_code"] = done.returncode
@@ -581,8 +613,12 @@ def run_bank(rep, job: dict, out: Path, env: dict, result: dict, started: float,
         published = f"not published; kept on the machine in {out}"
     result.update(status=summary.get("status", "failed"), results=published, finished_at=time.time(),
                   minutes=round((time.time() - started) / 60, 1), cost_inr=0.0,
-                  bank={k: summary.get(k) for k in ("records", "sha256", "bytes", "modes", "owner_only", "commit", "main")},
                   error=summary.get("error") or result.get("error"))
+    if job["section"] == "bank":
+        result["bank"] = {k: summary.get(k) for k in ("records", "sha256", "bytes", "modes", "owner_only", "commit", "main")}
+    else:                                          # backup: public numbers, the public deploy key, never a secret
+        result["backup"] = {k: summary.get(k) for k in ("action", "version", "places", "deploy_key",
+                                                         "deploy_key_fingerprint", "host_fingerprint", "versions_known")}
     return result
 
 

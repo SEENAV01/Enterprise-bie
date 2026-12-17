@@ -338,7 +338,8 @@ class VmClaude(WriterBase):
         self.assertIn(f"Read(/{ROOT}/**)", allowed)
         refused = call["args"][call["args"].index("--disallowedTools") + 1:]
         conf = self.env["CLAUDE_CONFIG_DIR"]
-        for place in (conf, "/var/lib/bie/codex", "/var/lib/bie/deploy_key", "/etc", "/var/lib/bie/data_bank"):
+        for place in (conf, "/var/lib/bie/codex", "/var/lib/bie/deploy_key", "/etc", "/var/lib/bie/data_bank",
+                      "/var/lib/bie/backup"):
             self.assertIn(f"Read(/{place}/**)", refused)        # sign-ins, the chat's copy and key, the deploy key, the bank
         self.assertNotIn("--fork-session", call["args"])
         self.assertIn("bie-script-writer", call["args"][call["args"].index("-p") + 1])
