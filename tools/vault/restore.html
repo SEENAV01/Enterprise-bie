@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fLwtP/6nCwj6KNqYwUHlXBLkBMF3GXesOm7bV7UJrvI=' 'sha256-jHfq8x5JinItDsuJmVe4A/Qc6ws68cXh/Ze8vkn/wpw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIE vault ki chaabi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -54,7 +56,10 @@ details summary{cursor:pointer;font-weight:600}
 </head><body>
 <div class="wrap">
 <h1>BIE vault ki chaabi</h1>
-<p class="sub">Data bank ke taala-band backup ki master chaabi: yahin banti hai, yahin khulti hai. Yeh page internet par kuch nahi bhejta aur kuch yaad nahi rakhta; page band karte hi sab mit jaata hai.</p>
+<p class="sub">Data bank ke taala-band backup ki master chaabi: yahin banti hai, yahin khulti hai. Yeh page internet se judta hi nahi (CSP), kuch yaad nahi rakhta; kaam ke baad "Sab mitao" dabaiye aur tab band kar dijiye.</p>
+<p class="never">Asli master chaabi sirf us offline file mein daaliye jiska SHA-256 aapne milaya hai. Kisi online ya apne aap badalne wale page mein kabhi nahi.</p>
+<div class="row"><button class="plain" id="clear">Sab mitao</button></div>
+<div id="cleared" class="out"></div>
 
 <div class="tabs" role="tablist">
   <button role="tab" id="t-make" aria-selected="true" data-tab="make">1 · Chaabi banao</button>
@@ -94,20 +99,33 @@ details summary{cursor:pointer;font-weight:600}
       <div class="out" id="lockOut"></div>
     </div>
     <div class="card">
-      <h2><span class="step">4</span>Pakka karo: chaabi sahi save hui?</h2>
-      <p>Password manager se kacchi chaabi yahan paste kijiye (ya chaabi-file + password daaliye). Page bataayega ki yeh usi taale ki chaabi hai ya nahi.</p>
+      <h2><span class="step">4</span>Pakka karo: password manager wali chaabi</h2>
+      <p>Password manager se kacchi chaabi yahan paste kijiye. Page bataayega ki yeh usi taale ki chaabi hai ya nahi; jaanch ke baad box khali ho jaata hai.</p>
       <label for="verKey">Kacchi chaabi</label>
       <textarea id="verKey" spellcheck="false" autocomplete="off"></textarea>
       <div class="row"><button class="go" id="verify">Jaancho</button></div>
       <div class="out" id="verOut"></div>
     </div>
   </div>
+  <div class="card">
+    <h2><span class="step">5</span>Chaabi-file ka recovery test</h2>
+    <p>Save hui chaabi-file ko uske password se khol kar dekhiye, backup ke bina bhi. Page band karke dobara khola ho to apna likha taala (age1…) bhi daaliye.</p>
+    <label for="kf">Chaabi-file (bie-vault-chaabi-file.txt)</label>
+    <input type="file" id="kf">
+    <label for="kfPw">Uska password</label>
+    <input type="password" id="kfPw" autocomplete="off">
+    <label for="kfLock">Taala (age1…), agar page dobara khola hai</label>
+    <input type="text" id="kfLock" spellcheck="false" autocomplete="off">
+    <div class="row"><button class="go" id="fileCheck">Chaabi-file jaancho</button></div>
+    <div class="out" id="fileOut"></div>
+  </div>
 </section>
 
 <section id="check" hidden>
   <div class="card">
     <h2>Restore test</h2>
-    <p>Vault ke ek version ki saari files chuniye (<span class="mono">meta.json</span>, <span class="mono">index.jsonl.age</span>, <span class="mono">MANIFEST.json.age</span>, <span class="mono">CHECK.json.age</span>) aur apni chaabi daaliye. Sab kuch isi browser mein khulta aur jaancha jaata hai.</p>
+    <p>Vault ke ek version ki saari files chuniye (<span class="mono">meta.json</span>, <span class="mono">index.jsonl.age</span>, <span class="mono">MANIFEST.json.age</span>, <span class="mono">CHECK.json.age</span>), ya us version ki offline copy. Saath mein apna <b>bharose ka record</b> (bie-vault-bharose-record.json) bhi chun sakte hain: page batayega ki version badla, purana ya naya hai.</p>
+    <p class="small">Teen nateeje: <b>POORI</b> jaanch (har file isi version ki), <b>AADHI</b> (meta.json nahi chuni), <b>FAIL</b>. Offline copy, bharose ka record aur khula index sirf POORI jaanch ke baad milte hain.</p>
     <label for="files">Version ki files</label>
     <input type="file" id="files" multiple>
     <div id="keyIn1"></div>
@@ -120,7 +138,7 @@ details summary{cursor:pointer;font-weight:600}
   <div class="card">
     <h2>Nayi machine ko saunpo</h2>
     <p>Jab nayi VM ya naya system aaye: woh apna ek <b>naya taala</b> (age1…) banata hai. Yahan aap backup kholkar usi naye taale se dobara band karte hain. Master chaabi naye system tak kabhi nahi jaati.</p>
-    <p class="warn">Sirf us machine ka taala daaliye jis par aap bharosa karte hain. Saunpi hui file ko woh machine khol sakegi.</p>
+    <p class="warn">Sirf us machine ka taala daaliye jis par aap bharosa karte hain. Saunpi hui file ko woh machine khol sakegi. Saunpne se pehle page poori jaanch karta hai; jaanch poori na ho to file nahi banti.</p>
     <label for="hfiles">Version ki files</label>
     <input type="file" id="hfiles" multiple>
     <div id="keyIn2"></div>
@@ -234,6 +252,7 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
   const A = window.ageLib;
   const $ = id => document.getElementById(id);
   const enc = new TextEncoder(), dec = new TextDecoder();
+  const SEALED = ["index.jsonl.age", "MANIFEST.json.age", "CHECK.json.age"];
   let identity = "", recipient = "";
 
   // ---- small helpers -------------------------------------------------------------------------------------------
@@ -242,6 +261,7 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
     const box = document.createElement("div"); box.className = kind;
     for (const line of [].concat(lines)) { const p = document.createElement("p"); p.textContent = line; box.appendChild(p); }
     el.appendChild(box);
+    return box;
   }
   function table(el, rows) {
     const t = document.createElement("table");
@@ -250,6 +270,12 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
       if (mono) c.className = "mono";
     }
     el.appendChild(t);
+  }
+  function button(el, label, kind, onClick) {
+    let row = el.querySelector(":scope > .row.actions");
+    if (!row) { row = document.createElement("div"); row.className = "row actions"; el.appendChild(row); }
+    const b = document.createElement("button"); b.className = kind; b.textContent = label;
+    b.addEventListener("click", onClick); row.appendChild(b); return b;
   }
   async function sha256(bytes) {
     const h = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
@@ -260,21 +286,20 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
       setTimeout(() => { btn.textContent = was; }, 1800); }
     catch (e) { btn.textContent = "Copy nahi hua: text ko haath se select kijiye"; }
   }
-  let downloads = null;                               // the artifact's save capability, when this page runs on claude.ai
-  try { if (window.claude && window.claude.use) window.claude.use("downloads").then(d => { downloads = d; }, () => {}); } catch (e) {}
-  async function save(filename, text) {
-    if (downloads) {
-      try { await downloads.save({filename, data: enc.encode(text)}); return "saved"; }
-      catch (e) { if (e && e.code === "declined") return "declined"; }
-    }
-    try {                                              // a copy of this page opened from the vault or a folder
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "text/plain"}));
-      a.download = filename; document.body.appendChild(a); a.click(); a.remove(); return "saved";
-    } catch (e) { return "failed"; }
+  function save(filename, text) {                      // a file to the device; no network is involved
+    try {
+      const url = URL.createObjectURL(new Blob([text], {type: "text/plain"}));
+      const a = document.createElement("a"); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return true;
+    } catch (e) { return false; }
   }
   const isArmored = b => dec.decode(b.slice(0, 40)).startsWith("-----BEGIN AGE ENCRYPTED FILE-----");
   const unarmor = b => isArmored(b) ? A.armor.decode(dec.decode(b)) : b;
   async function readFile(f) { return new Uint8Array(await f.arrayBuffer()); }
+  const b64 = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 
   // ---- tabs ----------------------------------------------------------------------------------------------------
   for (const b of document.querySelectorAll(".tabs button")) {
@@ -285,27 +310,34 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
   }
   for (const id of ["keyIn1", "keyIn2"]) $(id).appendChild($("keyInput").content.cloneNode(true));
 
+  // ---- clear everything sensitive --------------------------------------------------------------------------------
+  function clearAll() {
+    identity = ""; recipient = "";
+    for (const el of document.querySelectorAll("textarea, input")) { if (el.type === "file") el.value = ""; else el.value = ""; }
+    for (const id of ["identity", "recipient", "suggested", "lockOut", "verOut", "fileOut", "checkOut", "handOut"]) $(id).textContent = "";
+    $("suggested").hidden = true; $("made").hidden = true; $("gen").textContent = "Chaabi banao"; warned = false;
+    say($("cleared"), "safe", "Sab mita diya: chaabi, password, chuni hui files aur nateeje. Ab tab band kar dijiye.");
+    setTimeout(() => { $("cleared").textContent = ""; }, 6000);
+  }
+  $("clear").addEventListener("click", clearAll);
+  window.addEventListener("pagehide", () => { identity = ""; recipient = ""; });
+
   // ---- 1. make the key ------------------------------------------------------------------------------------------
+  let warned = false;
   $("gen").addEventListener("click", async () => {
-    if (identity && !confirmAgain()) return;
+    if (identity && !warned) { warned = true; $("gen").textContent = "Pakka? Purani chaabi mit jaayegi. Dobara dabaiye"; return; }
+    warned = false;
     identity = await A.generateX25519Identity();
     recipient = await A.identityToRecipient(identity);
     $("identity").textContent = identity; $("recipient").textContent = recipient;
     $("made").hidden = false; $("gen").textContent = "Nayi chaabi dobara banao";
-    $("lockOut").textContent = ""; $("verOut").textContent = "";
+    for (const id of ["lockOut", "verOut", "fileOut"]) $(id).textContent = "";
   });
-  let warned = false;
-  function confirmAgain() {                          // no confirm(): the page asks in place
-    if (warned) { warned = false; return true; }
-    warned = true; $("gen").textContent = "Pakka? Purani chaabi mit jaayegi. Dobara dabaiye";
-    return false;
-  }
   $("copyRec").addEventListener("click", e => copy(recipient, e.target));
   $("copyId").addEventListener("click", e => copy(identity, e.target));
   $("suggest").addEventListener("click", () => {
     const alphabet = "abcdefghjkmnpqrstuvwxyz23456789", bytes = crypto.getRandomValues(new Uint8Array(24));
-    const raw = [...bytes].map(b => alphabet[b % alphabet.length]).join("");
-    const pw = raw.match(/.{1,6}/g).join("-");        // about 118 bits
+    const pw = [...bytes].map(b => alphabet[b % alphabet.length]).join("").match(/.{1,6}/g).join("-");   // about 118 bits
     $("pw1").value = pw; $("pw2").value = pw; $("suggested").hidden = false;
     $("suggested").textContent = pw + "   ← ise pehle password manager mein rakhiye";
   });
@@ -317,24 +349,38 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
     say(out, "small", "Band kar rahe hain (kuch second)…");
     const e = new A.Encrypter(); e.setPassphrase(a);
     const locked = A.armor.encode(await e.encrypt(identity));
-    // check it opens before handing it over
-    const d = new A.Decrypter(); d.addPassphrase(a);
-    const back = dec.decode(await d.decrypt(A.armor.decode(locked)));
-    if (back !== identity) return say(out, "never", "Chaabi-file jaanch mein fail hui; dobara koshish kijiye.");
-    const got = await save("bie-vault-chaabi-file.txt", locked);
-    say(out, got === "saved" ? "safe" : "warn", got === "saved"
-      ? ["Chaabi-file ban gayi aur khol kar jaanchi gayi: bie-vault-chaabi-file.txt.", "Ise offline rakhiye; password alag."]
+    const d = new A.Decrypter(); d.addPassphrase(a);              // it must open before it is handed over
+    if (dec.decode(await d.decrypt(A.armor.decode(locked))) !== identity)
+      return say(out, "never", "Chaabi-file jaanch mein fail hui; dobara koshish kijiye.");
+    const ok = save("bie-vault-chaabi-file.txt", locked);
+    say(out, ok ? "safe" : "warn", ok
+      ? ["Chaabi-file save hui: bie-vault-chaabi-file.txt. Ab neeche (step 5) usi save hui file ko password se khol kar jaanchiye."]
       : ["File save nahi hui. Neeche ka text copy karke ek .txt file mein rakh sakte hain."]);
-    if (got !== "saved") { const k = document.createElement("div"); k.className = "key"; k.textContent = locked; out.appendChild(k); }
+    if (!ok) { const k = document.createElement("div"); k.className = "key"; k.textContent = locked; out.appendChild(k); }
   });
   $("verify").addEventListener("click", async () => {
     const out = $("verOut"), raw = $("verKey").value.trim();
     try {
       const r = await A.identityToRecipient(raw);
       say(out, r === recipient ? "safe" : "never", r === recipient
-        ? "Sahi: yeh usi taale ki chaabi hai. Save theek hua."
+        ? "Sahi: yeh usi taale ki chaabi hai. Password manager mein save theek hua."
         : ["Yeh chaabi is taale ki nahi hai.", "Iska taala: " + r]);
     } catch (e) { say(out, "never", "Yeh kacchi chaabi jaisi nahi lagti (AGE-SECRET-KEY-1… se shuru honi chahiye)."); }
+    $("verKey").value = "";
+  });
+  // the actual downloaded key file, opened with its password, before any backup exists (review D)
+  $("fileCheck").addEventListener("click", async () => {
+    const out = $("fileOut"), f = $("kf").files[0], pw = $("kfPw").value, want = ($("kfLock").value.trim() || recipient);
+    if (!f || !pw) return say(out, "warn", "Save hui chaabi-file chuniye aur uska password daaliye.");
+    try {
+      const d = new A.Decrypter(); d.addPassphrase(pw);
+      const id = dec.decode(await d.decrypt(unarmor(await readFile(f)))).trim();
+      const r = await A.identityToRecipient(id);
+      if (want && r !== want) say(out, "never", ["File khuli, par yeh is taale ki chaabi nahi hai.", "File ka taala: " + r]);
+      else say(out, "safe", want ? ["Chaabi-file sahi: password se khuli, aur isi taale ki chaabi hai.", "Taala: " + r]
+                                 : ["Chaabi-file password se khuli.", "Iska taala: " + r + " (ise apne likhe taale se milaiye)"]);
+    } catch (e) { say(out, "never", "Chaabi-file nahi khuli: password galat, ya file badli hui."); }
+    $("kfPw").value = "";
   });
 
   // ---- the key, from the paste or the locked file ------------------------------------------------------------------
@@ -347,73 +393,153 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
     try { return dec.decode(await d.decrypt(unarmor(await readFile(f)))).trim(); }
     catch (e) { throw new Error("Chaabi-file nahi khuli: password galat, ya file badli hui."); }
   }
+  // one version's files: chosen one by one from the vault, or one offline copy
   async function versionFiles(input) {
     const files = {};
-    for (const f of input.files) files[f.name.replace(/^.*[\\/]/, "")] = await readFile(f);
-    for (const need of ["index.jsonl.age", "MANIFEST.json.age", "CHECK.json.age"])
-      if (!files[need]) throw new Error("File nahi mili: " + need + " (ek version ki saari files ek saath chuniye).");
+    for (const f of input.files) {
+      const name = f.name.replace(/^.*[\\/]/, ""), bytes = await readFile(f);
+      if (name.endsWith(".json") && name !== "meta.json") {
+        let o = null; try { o = JSON.parse(dec.decode(bytes)); } catch (e) {}
+        if (o && o.schema === "bie.vault-offline/1") { for (const [n, v] of Object.entries(o.files || {})) files[n] = unb64(v); continue; }
+        if (o && o.schema === "bie.vault-trust/1") continue;                     // a trust record, not a version file
+      }
+      files[name] = bytes;
+    }
     return files;
   }
-  async function open(files, key) {
+
+  // ---- complete verification (review B): files, schemas, hashes, counts, one version -----------------------------
+  async function verify(files, key) {
+    const problems = [], notes = [], rows = [];
+    const missing = SEALED.filter(n => !files[n]);
+    if (missing.length) return {level: "fail", problems: ["File nahi mili: " + missing.join(", ") + " (ek version ki saari files ek saath chuniye)"], notes, rows};
+    let meta = null;
+    if (files["meta.json"]) {                         // the sealed files are the ones this version recorded
+      try { meta = JSON.parse(dec.decode(files["meta.json"])); } catch (e) { problems.push("meta.json padhi nahi gayi"); }
+      if (meta) {
+        if (meta.schema !== "bie.vault-version/1") problems.push("meta.json ka schema anjaana: " + meta.schema);
+        const listed = Object.keys(meta.files || {}).sort();
+        if (listed.join() !== [...SEALED].sort().join()) problems.push("meta.json mein sealed files ki suchi poori nahi");
+        for (const n of SEALED) {
+          const want = (meta.files || {})[n] || {};
+          if (await sha256(files[n]) !== want.sha256) problems.push(n + ": iska hash is version ke meta.json se nahi milta (kisi aur version ki file?)");
+          else if (want.bytes !== files[n].length) problems.push(n + ": size meta.json se nahi milta");
+        }
+        const tail = String(meta.version || "").split("-").pop();
+        if (tail !== (await sha256(files["index.jsonl.age"])).slice(0, 12)) problems.push("version ka naam index file ke hash se nahi milta");
+        rows.push(["Version", String(meta.version || "")], ["Bana", meta.made_at ? new Date(meta.made_at * 1000).toLocaleString() : ""]);
+      }
+    } else notes.push("meta.json nahi chuni: taala-band files is version ke record se nahi milayi gayin, isliye jaanch aadhi hai.");
     const d = new A.Decrypter(); d.addIdentity(key);
-    const one = async name => { try { return await d.decrypt(unarmor(files[name])); }
-      catch (e) { throw new Error(name + " nahi khuli: chaabi is backup ki nahi, ya file badli/tooti hai."); } };
-    return {index: await one("index.jsonl.age"), manifest: await one("MANIFEST.json.age"), check: await one("CHECK.json.age")};
+    const plain = {};
+    for (const n of SEALED) {
+      try { plain[n] = await d.decrypt(unarmor(files[n])); }
+      catch (e) { problems.push(n + " nahi khuli: chaabi is backup ki nahi, ya file badli/tooti hai"); }
+    }
+    if (Object.keys(plain).length < SEALED.length) return {level: "fail", problems, notes, rows};
+    let check = null, manifest = null;
+    try { check = JSON.parse(dec.decode(plain["CHECK.json.age"])); } catch (e) { problems.push("CHECK padhi nahi gayi"); }
+    try { manifest = JSON.parse(dec.decode(plain["MANIFEST.json.age"])); } catch (e) { problems.push("MANIFEST padhi nahi gayi"); }
+    const index = plain["index.jsonl.age"], ih = await sha256(index), mh = await sha256(plain["MANIFEST.json.age"]);
+    const lines = dec.decode(index).split("\n").filter(l => l.trim());
+    const ids = new Set(); let whole = 0, schema = "";
+    for (const l of lines) { try { const r = JSON.parse(l); if (r.id && String(r.schema || "").startsWith("bie.data-bank/")) { whole++; ids.add(r.id); schema = r.schema; } } catch (e) {} }
+    if (check) {
+      if (check.schema !== "bie.vault-check/1") problems.push("CHECK ka schema anjaana: " + check.schema);
+      if (check.index_sha256 !== ih) problems.push("index ka hash CHECK se nahi milta (index aur CHECK alag versions ke?)");
+      if (check.manifest_sha256 !== mh) problems.push("MANIFEST ka hash CHECK se nahi milta (MANIFEST kisi aur version ka?)");
+      if (check.index_bytes !== index.length) problems.push("index ka size CHECK se nahi milta");
+      if (check.records !== lines.length) problems.push("records ki ginti CHECK se nahi milti");
+      if (meta && meta.made_at !== check.made_at) problems.push("CHECK aur meta.json alag versions ke hain");
+    }
+    if (manifest) {
+      if (!String(manifest.schema || "").startsWith("bie.data-bank-manifest/")) problems.push("MANIFEST ka schema anjaana: " + manifest.schema);
+      if (manifest.sha256 !== ih) problems.push("MANIFEST mein likha index hash khule index se nahi milta");
+      if (manifest.records !== undefined && manifest.records !== lines.length) problems.push("MANIFEST ki ginti index se nahi milti");
+    }
+    if (whole !== lines.length) problems.push((lines.length - whole) + " records poore nahi (schema bie.data-bank/… nahi)");
+    if (ids.size !== whole) problems.push("kuch record ids dohraaye gaye hain");
+    rows.push(["Records", String(lines.length)], ["Schema", schema], ["Index sha256", ih, true],
+              ["Runs commit", String((manifest || {}).runs_commit || ""), true]);
+    const level = problems.length ? "fail" : (meta ? "complete" : "partial");
+    return {level, problems, notes, rows, meta, check, plain, files};
+  }
+  function report(out, v, what) {
+    const head = v.level === "complete" ? what + ": POORI jaanch OK. Har file, schema, hash aur ginti isi ek version se mili."
+      : v.level === "partial" ? what + ": AADHI jaanch. Khula data apne aap mein theek hai, par taala-band files vault ke record se nahi milayi gayin."
+      : what + ": FAIL.";
+    say(out, v.level === "complete" ? "safe" : v.level === "partial" ? "warn" : "never", [head, ...v.problems, ...v.notes]);
+    if (v.rows.length) table(out, v.rows);
   }
 
-  // ---- 2. restore test ----------------------------------------------------------------------------------------
+  // ---- a trust record kept offline (review E) -----------------------------------------------------------------------
+  async function trustOf(input) {
+    for (const f of input.files) {
+      try { const o = JSON.parse(dec.decode(await readFile(f))); if (o.schema === "bie.vault-trust/1") return o; } catch (e) {}
+    }
+    return null;
+  }
+  function trustCheck(trust, v) {
+    if (!trust) return [];
+    const out = [], me = v.meta, hashes = me ? Object.fromEntries(Object.entries(me.files).map(([n, x]) => [n, x.sha256])) : null;
+    const known = (trust.versions || []).find(x => x.version === (me || {}).version);
+    if (known && JSON.stringify(known.files) !== JSON.stringify(hashes)) out.push("BADLA HUA: yeh version bharose ke record mein hai, par iski files record se alag hain.");
+    const latest = (trust.versions || []).map(x => x.made_at).reduce((a, b) => Math.max(a, b), 0);
+    if (me && me.made_at < latest) out.push("PURANA: bharose ke record mein isse naya version hai. Agar vault mein yahi sabse naya dikh raha hai, to vault peeche le jaaya gaya hai (rollback) ya naye versions mitaaye gaye hain.");
+    if (!known && me && me.made_at >= latest) out.push("NAYA: yeh version abhi bharose ke record mein nahi; jaanch OK ho to record mein jodiye.");
+    return out;
+  }
+
+  // ---- 2. restore test --------------------------------------------------------------------------------------------
   $("run").addEventListener("click", async () => {
     const out = $("checkOut"); say(out, "small", "Khol rahe hain…");
     try {
       const files = await versionFiles($("files")), key = await keyFrom($("keyIn1"));
-      const rows = [], bad = [];
-      if (files["meta.json"]) {                       // the locked files are the ones the vault recorded
-        const meta = JSON.parse(dec.decode(files["meta.json"]));
-        for (const [name, want] of Object.entries(meta.files || {})) {
-          if (!files[name]) continue;
-          const got = await sha256(files[name]);
-          if (got !== want.sha256) bad.push(name + ": taala-band file ka hash meta.json se nahi milta");
-        }
-        rows.push(["Version", String(meta.version || "")], ["Bana", meta.made_at ? new Date(meta.made_at * 1000).toLocaleString() : ""]);
-      } else rows.push(["meta.json", "nahi chuni (taala-band files ke hash nahi jaanche)"]);
-      const o = await open(files, key);
-      const check = JSON.parse(dec.decode(o.check));
-      const ih = await sha256(o.index), mh = await sha256(o.manifest);
-      const lines = dec.decode(o.index).split("\n").filter(l => l.trim());
-      let whole = 0, schema = "";
-      for (const l of lines) { try { const r = JSON.parse(l); if (r.id && String(r.schema || "").startsWith("bie.data-bank/")) { whole++; schema = r.schema; } } catch (e) {} }
-      const manifest = JSON.parse(dec.decode(o.manifest));
-      if (ih !== check.index_sha256) bad.push("index ka hash CHECK se nahi milta");
-      if (mh !== check.manifest_sha256) bad.push("MANIFEST ka hash CHECK se nahi milta");
-      if (manifest.sha256 && manifest.sha256 !== ih) bad.push("MANIFEST mein likha index hash khule index se nahi milta");
-      if (lines.length !== check.records) bad.push("records ki ginti CHECK se nahi milti");
-      if (whole !== lines.length) bad.push((lines.length - whole) + " records poore nahi");
-      rows.push(["Records", String(lines.length)], ["Schema", schema], ["Index sha256", ih, true],
-                ["Runs commit", String(manifest.runs_commit || ""), true]);
-      say(out, bad.length ? "never" : "safe", bad.length ? ["Restore test FAIL:", ...bad] : "Restore test OK: backup khula, har hash aur ginti mili.");
-      table(out, rows);
-      const row = document.createElement("div"); row.className = "row";
-      const b = document.createElement("button"); b.className = "plain"; b.textContent = "Khula index save karo (sirf zaroorat ho to)";
-      b.addEventListener("click", async () => { await save("bie-data-bank-index.jsonl.txt", dec.decode(o.index)); });
-      row.appendChild(b); out.appendChild(row);
+      const v = await verify(files, key), trust = await trustOf($("files"));
+      const t = trustCheck(trust, v);
+      if (t.some(x => x.startsWith("BADLA"))) v.level = "fail";
+      report(out, v, "Restore test");
+      if (t.length) say(out.appendChild(document.createElement("div")), t.some(x => /BADLA/.test(x)) ? "never" : "warn", t);
+      if (v.level !== "complete") return;                       // nothing leaves the page unless fully verified
+      button(out, "Bharose ke record mein jodo", "plain", () => {
+        const rec = trust || {schema: "bie.vault-trust/1", made_by: "Navin", versions: []};
+        if (!rec.versions.find(x => x.version === v.meta.version))
+          rec.versions.push({version: v.meta.version, made_at: v.meta.made_at, records: v.check.records,
+            index_sha256: v.check.index_sha256, files: Object.fromEntries(Object.entries(v.meta.files).map(([n, x]) => [n, x.sha256])),
+            checked_at: Date.now() / 1000});
+        save("bie-vault-bharose-record.json", JSON.stringify(rec, null, 1));
+      });
+      button(out, "Offline copy save karo (taala-band)", "plain", () => {
+        const pack = {schema: "bie.vault-offline/1", version: v.meta.version, files: {}};
+        for (const n of [...SEALED, "meta.json"]) pack.files[n] = b64(v.files[n]);
+        save("bie-vault-" + v.meta.version + ".json", JSON.stringify(pack));
+      });
+      button(out, "Khula index save karo (sirf zaroorat ho to)", "plain", () => save("bie-data-bank-index.jsonl.txt", dec.decode(v.plain["index.jsonl.age"])));
     } catch (e) { say(out, "never", e.message || String(e)); }
   });
 
-  // ---- 3. hand over to a new machine ----------------------------------------------------------------------------
+  // ---- 3. hand over to a new machine, only after complete verification (review A) ------------------------------------
   $("handGo").addEventListener("click", async () => {
-    const out = $("handOut"); say(out, "small", "Khol kar naye taale se band kar rahe hain…");
+    const out = $("handOut"); say(out, "small", "Pehle poori jaanch, phir naye taale se band…");
     try {
       const to = $("newRec").value.trim();
       if (!/^age1[0-9a-z]{58}$/.test(to)) throw new Error("Naya taala age1… se shuru hona chahiye (62 akshar).");
       const files = await versionFiles($("hfiles")), key = await keyFrom($("keyIn2"));
       if (to === await A.identityToRecipient(key)) throw new Error("Yeh to master chaabi ka hi taala hai; nayi machine ka taala daaliye.");
-      const o = await open(files, key);
+      const v = await verify(files, key);
+      const t = trustCheck(await trustOf($("hfiles")), v);
+      if (v.level !== "complete" || t.some(x => /BADLA|PURANA/.test(x))) {
+        report(out, v, "Saunpne se pehle jaanch");
+        if (t.length) say(out.appendChild(document.createElement("div")), "never", t);
+        say(out.appendChild(document.createElement("div")), "never", "Saunpna roka gaya: sirf poori jaanch wala version saunpa jaata hai.");
+        return;
+      }
       const e = new A.Encrypter(); e.addRecipient(to);
-      const bundle = JSON.stringify({schema: "bie.vault-handover/1", made_at: Date.now() / 1000,
-        index: A.armor.encode(await e.encrypt(o.index)), manifest: A.armor.encode(await e.encrypt(o.manifest))});
-      const got = await save("bie-vault-handover.json", bundle);
-      say(out, got === "saved" ? "safe" : "warn", got === "saved" ? "Saunpne wali file ban gayi. Ise nayi machine par restore job ko dijiye."
-        : "File save nahi hui.");
+      const bundle = JSON.stringify({schema: "bie.vault-handover/1", version: v.meta.version, made_at: Date.now() / 1000,
+        index: A.armor.encode(await e.encrypt(v.plain["index.jsonl.age"])),
+        manifest: A.armor.encode(await e.encrypt(v.plain["MANIFEST.json.age"]))});
+      const ok = save("bie-vault-handover.json", bundle);
+      say(out, ok ? "safe" : "warn", ok ? ["Poori jaanch OK; saunpne wali file ban gayi.", "Ise nayi machine par restore job ko dijiye."] : "File save nahi hui.");
     } catch (e) { say(out, "never", e.message || String(e)); }
   });
 })();

@@ -1,0 +1,99 @@
+#!/bin/bash
+# One-time steps for Navin on the BIE machine: the data bank's encrypted backups to his private repository bie-vault
+# (Navin, 17 December 2026). Run it from the line Claude gives, which names one commit and checks this file's SHA-256:
+#   curl -fsSLo /tmp/bie-vault-setup https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/<COMMIT>/deployment/codex-vm/bie-vault-setup \
+#     && echo "<SHA256>  /tmp/bie-vault-setup" | sha256sum -c - && sudo bash /tmp/bie-vault-setup <COMMIT>
+#
+# What it does (his conditions: the write credential out of reach of BIE's other jobs, the master key never here):
+# 1. a separate system user "bievault" with its own folder /var/lib/bie-vault (mode 700): the vault's deploy key lives
+#    there and nowhere else; the user "bie" that runs every BIE job cannot read it;
+# 2. a fixed, root-owned copy of the backup code and the vault page in /usr/local/lib/bie-vault, taken from <COMMIT>
+#    and checked by SHA-256 (a later change to BIE's code does not reach it until this setup is run again), and its own
+#    Python environment with pyrage 1.4.0 checked by its wheel hash;
+# 3. one rule in /etc/sudoers.d/bie-vault: "bie" may ask "bievault" to run exactly two commands, "bie-vault backup"
+#    and "bie-vault verify", nothing else;
+# 4. asks for his public lock (age1..., never the AGE-SECRET-KEY line), makes the vault's deploy key, pins GitHub's
+#    published SSH host key, and shows the deploy key's public line to paste into bie-vault (Settings, Deploy keys,
+#    write access), then checks that the repository can be reached.
+# Running it again keeps the key and the versions, and only replaces the code with the checked copy of <COMMIT>.
+set -euo pipefail
+COMMIT="${1:-}"
+REPO_URL="git@github.com:SEENAV01/bie-vault.git"
+RAW="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie"
+LIB=/usr/local/lib/bie-vault
+HOME_DIR=/var/lib/bie-vault
+# the files this setup installs, by SHA-256 (filled in for the commit that carries this script)
+CODE_SHA256="77419afd850c8a2af278d4edecc02c838286353988968f4619bbeca3539e0758"
+PAGE_SHA256="55835813a5e5b519db9736ee1439df5dd653e8da12b37e8ca33e9a2e25cb817b"
+WHEEL_X86_64="7f4eb0cbc2b4aee5deac9862c47b3895866df5554153951af822e9c581e68558"
+WHEEL_AARCH64="f868b360ccd3f836326d42b532fae3e8eb8340a88cca0a39c0ae10fce68f6cc5"
+
+if [ "$(id -u)" != "0" ]; then echo "Aise chalaiye: sudo bash /tmp/bie-vault-setup <COMMIT>"; exit 1; fi
+if ! [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then echo "Commit poora chahiye (40 akshar)."; exit 1; fi
+
+echo "== 1/4 alag user: bievault =="
+id bievault >/dev/null 2>&1 || useradd --system --home-dir "$HOME_DIR" --create-home --shell /usr/sbin/nologin bievault
+install -d -o bievault -g bievault -m 700 "$HOME_DIR"
+echo "bievault user taiyaar; uska folder sirf usi ka (700)."
+
+echo "== 2/4 jaancha hua code =="
+install -d -o root -g root -m 755 "$LIB"
+fetch() {   # url, sha256, destination
+  local tmp; tmp="$(mktemp)"
+  curl -fsSL "$1" -o "$tmp"
+  echo "$2  $tmp" | sha256sum -c - >/dev/null || { echo "SHA-256 nahi mila: $1"; rm -f "$tmp"; exit 1; }
+  install -o root -g root -m 644 "$tmp" "$3"; rm -f "$tmp"
+}
+fetch "$RAW/$COMMIT/tools/bank_backup.py" "$CODE_SHA256" "$LIB/bank_backup.py"
+fetch "$RAW/$COMMIT/tools/vault/restore.html" "$PAGE_SHA256" "$LIB/restore.html"
+[ -x "$LIB/venv/bin/python" ] || python3 -m venv "$LIB/venv"
+case "$(uname -m)" in
+  x86_64) WHEEL="$WHEEL_X86_64" ;;
+  aarch64) WHEEL="$WHEEL_AARCH64" ;;
+  *) echo "Is machine ke liye pyrage ka jaancha hua wheel nahi hai: $(uname -m)"; exit 1 ;;
+esac
+printf 'pyrage==1.4.0 --hash=sha256:%s\n' "$WHEEL" > "$LIB/requirements.txt"
+"$LIB/venv/bin/pip" install -q --only-binary=:all: --require-hashes -r "$LIB/requirements.txt"
+chown -R root:root "$LIB"; chmod -R go-w "$LIB"
+cat > /usr/local/sbin/bie-vault <<'WRAP'
+#!/bin/sh
+# BIE vault: the only way the user "bie" reaches the vault (sudo rule in /etc/sudoers.d/bie-vault). backup reads the
+# bank's index and manifest as a tar on stdin; verify needs nothing. The answer is JSON on stdout.
+set -eu
+cd /var/lib/bie-vault
+case "${1:-}" in
+  backup) exec /usr/local/lib/bie-vault/venv/bin/python -I -B /usr/local/lib/bie-vault/bank_backup.py backup --home /var/lib/bie-vault --stdin-bank ;;
+  verify) exec /usr/local/lib/bie-vault/venv/bin/python -I -B /usr/local/lib/bie-vault/bank_backup.py verify --home /var/lib/bie-vault ;;
+  *) echo '{"status": "refused", "error": "only backup or verify"}'; exit 2 ;;
+esac
+WRAP
+chown root:root /usr/local/sbin/bie-vault; chmod 755 /usr/local/sbin/bie-vault
+RULE="$(mktemp)"
+echo 'bie ALL=(bievault) NOPASSWD: /usr/local/sbin/bie-vault backup, /usr/local/sbin/bie-vault verify' > "$RULE"
+visudo -cf "$RULE" >/dev/null
+install -o root -g root -m 440 "$RULE" /etc/sudoers.d/bie-vault; rm -f "$RULE"
+echo "Code $COMMIT se, SHA-256 milakar; sudo niyam: bie sirf 'backup' aur 'verify' maang sakta hai."
+
+echo "== 3/4 aapka taala (age1...) =="
+if [ -s "$HOME_DIR/backup/recipients.txt" ]; then
+  echo "Taala pehle se rakha hai: $(head -1 "$HOME_DIR/backup/recipients.txt")"
+  LOCK="$(head -1 "$HOME_DIR/backup/recipients.txt")"
+else
+  read -rp "Vault page wala taala paste kijiye (age1... wali line; AGE-SECRET-KEY kabhi nahi): " LOCK
+fi
+case "$LOCK" in AGE-SECRET-KEY*|*SECRET*) echo "Yeh master chaabi hai! Ise yahan nahi dena. Ruk rahe hain."; exit 1 ;; esac
+
+echo "== 4/4 vault ki chaabi (deploy key) =="
+OUT="$(sudo -u bievault env HOME="$HOME_DIR" "$LIB/venv/bin/python" -I -B "$LIB/bank_backup.py" setup \
+        --home "$HOME_DIR" --name vault --url "$REPO_URL" --recipient "$LOCK")"
+echo "$OUT" | "$LIB/venv/bin/python" -I -c 'import json,sys; d=json.load(sys.stdin); print("GitHub ki pehchaan:", d.get("host_fingerprint")); print(); print("Yeh poori line bie-vault mein daaliye (Settings -> Deploy keys -> Add deploy key, Allow write access):"); print(); print(d.get("deploy_key") or d.get("error"))'
+echo
+echo "Link: https://github.com/SEENAV01/bie-vault/settings/keys/new   (Title: bie-vm-backup)"
+read -rp "Daal diya? Enter dabaiye, main jaanchta hoon... " _
+KEY="$HOME_DIR/backup/keys/vault_ed25519"
+if sudo -u bievault env HOME="$HOME_DIR" GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME_DIR/backup/known_hosts_vault" \
+     git ls-remote "$REPO_URL" >/dev/null 2>&1; then
+  echo "Ho gaya: vault tak pahunch hai. Ab Claude pehla backup chalayega."
+else
+  echo "Abhi vault tak pahunch nahi hui. Deploy key dobara jaanchiye aur yeh setup phir chalaiye (key wahi rahegi)."
+fi

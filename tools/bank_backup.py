@@ -55,7 +55,11 @@ NAME = re.compile(r"^[a-z][a-z0-9-]{0,30}$")
 # GitHub's published SSH host key fingerprints (docs.github.com, "GitHub's SSH key fingerprints"); a git target on
 # github.com is reached only when the key the host shows matches
 HOST_FINGERPRINTS = {"github.com": {"SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"}}
-PAGE = ROOT / "tools" / "vault" / "restore.html"
+# the vault page: next to this file when installed for the vault user (deployment/codex-vm/bie-vault-setup), else in the
+# repository
+PAGE = next((p for p in (Path(__file__).with_name("restore.html"), ROOT / "tools" / "vault" / "restore.html")
+             if p.exists()), ROOT / "tools" / "vault" / "restore.html")
+MAX_BANK = 512 * 1024 * 1024                    # a tar of the index and manifest larger than this is refused
 README = """# BIE vault: encrypted backups of the data bank
 
 Every folder in `versions/` is one backup of BIE's private data bank index, sealed with age
@@ -255,10 +259,31 @@ def _ledger(home: Path) -> list:
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
 
 
-def _summary(out: Path, summary: dict) -> dict:
+def _summary(out, summary: dict) -> dict:
+    if out is None:                                  # the vault user's wrapper: the summary goes to stdout only
+        return summary
     out.mkdir(parents=True, exist_ok=True)
     (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     return summary
+
+
+def bank_from_tar(stream, into: Path) -> Path:
+    """The bank's index and manifest handed over on stdin as a tar (the runner's user cannot be read by the vault
+    user, nor the other way round): exactly the two files, regular, no paths, within the size limit."""
+    import io
+    import tarfile
+    data = stream.read(MAX_BANK + 1)
+    if len(data) > MAX_BANK:
+        raise BackupError("the bank handed over is too large")
+    into.mkdir(parents=True, exist_ok=True)
+    os.chmod(into, 0o700)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tar:
+        members = tar.getmembers()
+        if sorted(m.name for m in members) != sorted(FILES) or not all(m.isfile() for m in members):
+            raise BackupError("the bank handed over must hold index.jsonl and MANIFEST.json only")
+        for m in members:
+            _write(into / m.name, tar.extractfile(m).read())
+    return into
 
 
 def backup(home: Path, bank: Path, out: Path, made_at: float | None = None) -> dict:
@@ -421,19 +446,38 @@ def main(argv=None) -> int:
     for k in ("--home", "--name", "--url", "--recipient", "--out"):
         s.add_argument(k, required=True)
     b = sub.add_parser("backup")
-    for k in ("--home", "--bank", "--out"):
-        b.add_argument(k, required=True)
+    b.add_argument("--home", required=True)
+    b.add_argument("--bank", help="the bank's folder; or --stdin-bank")
+    b.add_argument("--stdin-bank", action="store_true", help="the index and manifest as a tar on stdin")
+    b.add_argument("--out", help="a run folder for SUMMARY.json; without it the summary goes to stdout")
     v = sub.add_parser("verify")
-    for k in ("--home", "--out"):
-        v.add_argument(k, required=True)
+    v.add_argument("--home", required=True)
+    v.add_argument("--out")
     a = ap.parse_args(argv)
+    out = Path(a.out) if getattr(a, "out", None) else None
     if a.cmd == "setup":
-        got = setup(Path(a.home), a.name, a.url, a.recipient, Path(a.out))
+        got = setup(Path(a.home), a.name, a.url, a.recipient, out)
     elif a.cmd == "backup":
-        got = backup(Path(a.home), Path(a.bank), Path(a.out))
+        if a.stdin_bank:
+            import tempfile
+            with tempfile.TemporaryDirectory(dir=str(Path(a.home))) as tmp:
+                try:
+                    bank = bank_from_tar(sys.stdin.buffer, Path(tmp) / "bank")
+                except (BackupError, OSError, ValueError) as exc:
+                    got = {"schema": "bie.vault-backup/1", "action": "backup", "status": "failed",
+                           "error": f"{type(exc).__name__}: {str(exc)[:300]}"}
+                else:
+                    got = backup(Path(a.home), bank, out)
+        elif a.bank:
+            got = backup(Path(a.home), Path(a.bank), out)
+        else:
+            ap.error("backup: --bank DIR or --stdin-bank")
     else:
-        got = verify(Path(a.home), Path(a.out))
-    print(json.dumps({k: got.get(k) for k in ("action", "status", "version", "places", "error")}, ensure_ascii=False))
+        got = verify(Path(a.home), out)
+    if out is None:
+        print(json.dumps(got, ensure_ascii=False, indent=1))
+    else:
+        print(json.dumps({k: got.get(k) for k in ("action", "status", "version", "places", "error")}, ensure_ascii=False))
     return 0 if got["status"] == "ok" else 1
 
 

@@ -173,12 +173,58 @@ class Setup(unittest.TestCase):
             self.assertFalse((tmp / "hosts").exists())
 
 
+class TheVaultUser(unittest.TestCase):
+    def test_the_bank_comes_over_stdin_as_exactly_two_files(self):
+        import io
+        import tarfile
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            b = bank(tmp / "bank")
+
+            def tar_of(names):
+                buf = io.BytesIO()
+                with tarfile.open(fileobj=buf, mode="w") as t:
+                    for n in names:
+                        t.add(str(b / n) if (b / n).exists() else str(b / "index.jsonl"), arcname=n)
+                return io.BytesIO(buf.getvalue())
+            got = bank_backup.bank_from_tar(tar_of(["index.jsonl", "MANIFEST.json"]), tmp / "in")
+            self.assertEqual((got / "index.jsonl").read_text(), INDEX)
+            for names in (["index.jsonl"], ["index.jsonl", "MANIFEST.json", "extra.txt"], ["../index.jsonl", "MANIFEST.json"]):
+                with self.subTest(names=names), self.assertRaises(bank_backup.BackupError):
+                    bank_backup.bank_from_tar(tar_of(names), tmp / "in2")
+
+    def test_the_setup_script_installs_exactly_these_files(self):
+        script = (ROOT / "deployment" / "codex-vm" / "bie-vault-setup").read_text(encoding="utf-8")
+        code = hashlib.sha256((ROOT / "tools" / "bank_backup.py").read_bytes()).hexdigest()
+        page = hashlib.sha256((ROOT / "tools" / "vault" / "restore.html").read_bytes()).hexdigest()
+        self.assertIn(f'CODE_SHA256="{code}"', script)
+        self.assertIn(f'PAGE_SHA256="{page}"', script)
+        self.assertIn("bie ALL=(bievault) NOPASSWD: /usr/local/sbin/bie-vault backup, /usr/local/sbin/bie-vault verify",
+                      script)
+        self.assertIn("--require-hashes", script)
+        self.assertNotIn("bie-vault setup", script.split("RULE=")[1].split("\n")[0] if "RULE=" in script else "")
+
+
 class ThePage(unittest.TestCase):
-    def test_the_restore_page_needs_no_network(self):
+    def test_the_restore_page_needs_no_network_and_says_so_to_the_browser(self):
         page = bank_backup.PAGE.read_text(encoding="utf-8")
         self.assertIn("age-encryption 0.3.1", page)
         for word in ("fetch(", "XMLHttpRequest", "<script src=", "localStorage", "sendBeacon", "WebSocket"):
             self.assertNotIn(word, page, word)
+        csp = page.split('http-equiv="Content-Security-Policy" content="')[1].split('"')[0]
+        for rule in ("default-src 'none'", "connect-src 'none'", "form-action 'none'", "worker-src 'none'"):
+            self.assertIn(rule, csp)
+        self.assertNotIn("unsafe-inline';", csp.split("script-src")[1].split(";")[0] + ";")   # scripts only by hash
+        self.assertIn("Sab mitao", page)
+
+    def test_the_published_fingerprint_is_the_files_own(self):
+        line = (ROOT / "tools" / "vault" / "SHA256SUMS").read_text().split()
+        self.assertEqual(line[0], hashlib.sha256(bank_backup.PAGE.read_bytes()).hexdigest())
+        self.assertEqual(line[1], "restore.html")
+
+    def test_githubs_published_host_key_has_the_pinned_fingerprint(self):
+        github = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl"
+        self.assertIn(bank_backup.fingerprint(github), bank_backup.HOST_FINGERPRINTS["github.com"])
 
 
 if __name__ == "__main__":
