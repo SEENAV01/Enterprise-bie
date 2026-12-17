@@ -27,7 +27,7 @@ FILES = [("SUMMARY.json", "a" * 40, 11818), ("film.mp4", "b" * 40, 15536336), ("
 class OneRecordPerRun(unittest.TestCase):
     def test_a_run_becomes_one_clean_record(self):
         r = data_bank.record("vm-k18-film-1163b-k17-frame-brain-studio", FILES, SUMMARY)
-        self.assertEqual(r["schema"], "bie.data-bank/1")
+        self.assertEqual(r["schema"], "bie.data-bank/2")
         self.assertEqual(r["where"], "blindtest-results:runs/vm-k18-film-1163b-k17-frame-brain-studio")
         self.assertEqual((r["what"]["stage"], r["what"]["subject"], r["status"], r["problems"]), ("film", "h11-6-3b",
                                                                                                   "needs_fix", 2))
@@ -183,7 +183,7 @@ class ThePrivateCopy(unittest.TestCase):
             got = data_bank.private(dest, out, COMMIT, get=fake_get()[0])
             self.assertEqual(got["status"], "ok", got)
             self.assertEqual((got["records"], got["checks"]["records_read_back"]), (2, 2))
-            self.assertEqual(got["modes"], {"folder": "0700", "index": "0600", "manifest": "0600"})
+            self.assertEqual(got["modes"], {"folder": "0700", "index": "0600", "manifest": "0600", "versions": "0700"})
             self.assertTrue(got["owner_only"] and got["owned_by_runner"])
             raw = (dest / "index.jsonl").read_bytes()
             import hashlib
@@ -197,6 +197,63 @@ class ThePrivateCopy(unittest.TestCase):
             self.assertEqual([p.name for p in dest.iterdir() if p.name.startswith(".")], [])   # no half-written file
             again = data_bank.private(dest, out, COMMIT, get=fake_get()[0])
             self.assertEqual((again["sha256"], again["replaced_sha256"]), (got["sha256"], None))
+
+    def _old_copy(self, dest: Path, extra: bool = False) -> str:
+        """A copy as the first job left it: schema 1 records (no collection, no eligibility), its manifest."""
+        import hashlib
+        records = data_bank.build(data_bank.from_api(COMMIT, get=fake_get()[0]))
+        for r in records:
+            r["schema"] = "bie.data-bank/1"
+            r.pop("collection", None)
+            r["use"].pop("eligible", None)
+        if extra:
+            records.append(dict(records[0], id="vm-gone-brain-studio"))
+        text = data_bank.text_of(records)
+        dest.mkdir(parents=True)
+        (dest / "index.jsonl").write_text(text, encoding="utf-8")
+        (dest / "MANIFEST.json").write_text(json.dumps({"schema": "bie.data-bank-manifest/1", "runs_commit": COMMIT,
+                                                        "records": len(records), "made_at": 1797470700.0}),
+                                            encoding="utf-8")
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+    def test_a_refresh_keeps_the_working_index_builds_apart_and_can_be_rolled_back(self):
+        """Navin, 17 December 2026: preserve the working index, build and validate the new one separately, keep
+        rollback possible."""
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            dest, out = Path(d) / "home" / "data_bank", Path(d) / "runs" / "bank-2"
+            old = self._old_copy(dest)
+            got = data_bank.private(dest, out, COMMIT, get=fake_get()[0])
+            self.assertEqual(got["status"], "ok", got)
+            self.assertEqual(got["replaced_sha256"], old)
+            self.assertTrue(got["compared"]["ok"])
+            self.assertEqual((got["compared"]["added"], got["compared"]["removed"], got["compared"]["runs_changed"]),
+                             (0, 0, 0))
+            self.assertIn("collection", got["compared"]["new_fields"])
+            kept = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (dest / "versions").iterdir()}
+            self.assertEqual(kept, {old, got["sha256"]})            # the old and the new, both kept
+            self.assertFalse((dest / "staging").exists())
+            manifest = json.loads((dest / "MANIFEST.json").read_text(encoding="utf-8"))
+            self.assertEqual([h["sha256"] for h in manifest["history"]], [old, got["sha256"]])
+            self.assertEqual(manifest["history"][0]["schema"], "bie.data-bank/1")
+            back = data_bank.rollback(dest, old)
+            self.assertEqual(back["status"], "ok")
+            self.assertEqual(hashlib.sha256((dest / "index.jsonl").read_bytes()).hexdigest(), old)
+            with self.assertRaises(SystemExit):
+                data_bank.rollback(dest, "0" * 64)
+
+    def test_a_refresh_that_would_change_the_runs_leaves_the_working_index_as_it_was(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            dest, out = Path(d) / "home" / "data_bank", Path(d) / "runs" / "bank-3"
+            old = self._old_copy(dest, extra=True)                  # the same commit cannot lose a run
+            got = data_bank.private(dest, out, COMMIT, get=fake_get()[0])
+            self.assertEqual(got["status"], "failed")
+            self.assertFalse(got["checks"]["refresh_changes_no_run"])
+            self.assertEqual(got["compared"]["removed"], 1)
+            self.assertEqual(hashlib.sha256((dest / "index.jsonl").read_bytes()).hexdigest(), old)
+            self.assertIn("left as it was", got["error"])
+            self.assertFalse((dest / "staging").exists())
 
     def test_the_copy_is_never_kept_in_the_repository_or_the_published_folder(self):
         with tempfile.TemporaryDirectory() as d:

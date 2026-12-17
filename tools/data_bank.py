@@ -6,7 +6,7 @@ Astra's list of fields the same day (permitted source, model and software versio
 each with its provenance and licence). 18:51: the repository stays public, so the bank lives on private storage and
 never in the repository: this tool writes its index only outside the working tree.
 
-What a record holds (schema ``bie.data-bank/1``), read from what each run already keeps (its ``SUMMARY.json`` and the
+What a record holds (schema ``bie.data-bank/2``), read from what each run already keeps (its ``SUMMARY.json`` and the
 list of its files, on the branch the VM pushes runs to):
 - what the run was (section, stage, the film or course), who made it (brain, model) and at what cost (₹, minutes);
 - how it ended: its status and the number of problems its checks left;
@@ -35,6 +35,7 @@ Usage:
   python3 tools/data_bank.py index OUT.jsonl [--ref origin/blindtest-results | --commit SHA]
   python3 tools/data_bank.py summary OUT.jsonl
   python3 tools/data_bank.py private --commit SHA --dest DIR --out RUN_FOLDER
+  python3 tools/data_bank.py rollback --dest DIR --sha256 SHA
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-SCHEMA = "bie.data-bank/1"
+SCHEMA = "bie.data-bank/2"   # 2: collections and eligibility (17 December 2026)
 REF = "origin/blindtest-results"
 RUNS = "runs/"
 PASSED = ROOT / "tests" / "fixtures" / "passed_outputs"
@@ -379,25 +380,82 @@ def main_commit() -> str:
     return run.stdout.strip()
 
 
+def _read_index(path: Path) -> list:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _schema_of(path: Path):
+    try:
+        with path.open(encoding="utf-8") as f:
+            return json.loads(f.readline()).get("schema")
+    except (OSError, ValueError):
+        return None
+
+
+def compare(old: list, new: list, same_commit: bool) -> dict:
+    """What a refresh changes. From the same runs commit, a refresh may only add or reshape fields: the same runs, with
+    the same files, statuses, makers and costs."""
+    o, n = {r["id"]: r for r in old}, {r["id"]: r for r in new}
+    kept = ("where", "what", "maker", "cost_inr", "minutes", "status", "problems", "came_from", "files", "content")
+    both = o.keys() & n.keys()
+    changed = sorted(i for i in both if any(o[i].get(k) != n[i].get(k) for k in kept))
+    # a verdict Navin gave since (a newly locked output) is added, never changed or taken away
+    verdicts_added = sorted(i for i in both if not o[i].get("verdict") and n[i].get("verdict"))
+    verdicts_changed = sorted(i for i in both if o[i].get("verdict") and o[i].get("verdict") != n[i].get("verdict"))
+    out = {"old_records": len(o), "new_records": len(n), "added": len(n.keys() - o.keys()),
+           "removed": len(o.keys() - n.keys()), "runs_changed": len(changed), "examples": changed[:5],
+           "verdicts_added": len(verdicts_added), "verdicts_changed": len(verdicts_changed),
+           "new_fields": sorted({k for r in new for k in r} - {k for r in old for k in r})}
+    out["ok"] = not same_commit or (out["added"] == out["removed"] == out["runs_changed"] == out["verdicts_changed"]
+                                    == 0)
+    return out
+
+
+def _version_name(raw: bytes, made_at: float) -> str:
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(made_at)) + "-" + hashlib.sha256(raw).hexdigest()[:12] + ".jsonl"
+
+
 def private(dest: Path, out: Path, commit: str, get=_get) -> dict:
-    """The bank's private copy on this machine (job section ``bank``): build, write owner-only, read back, check, and
-    publish only numbers. Returns the public summary (also written to ``out/SUMMARY.json``)."""
+    """The bank's private copy on this machine (job section ``bank``), refreshed safely (Navin, 17 December 2026: "Preserve
+    the existing working index before refreshing it ... Build and validate the new index separately before replacing
+    the active copy. Keep rollback possible."):
+
+    1. the active index, if there is one, is kept first in ``versions/`` (owner-only, by date and hash);
+    2. the new index is built into ``staging/``, read back from the disk and checked there (whole records, unique ids,
+       no training use, no leaks into evaluation) and compared with the active one (from the same runs commit only
+       fields may change, never the runs);
+    3. only if every check passes does it replace the active index (one atomic rename), and the manifest records the
+       history; otherwise the active index stays as it was and the staging copy is removed.
+
+    Any kept version can be made active again with ``rollback``. Publishes only numbers (``out/SUMMARY.json``)."""
     os.umask(0o077)
     dest, out = Path(dest).resolve(), Path(out).resolve()
     if not outside_repo(dest, ROOT) or dest == out or out in dest.parents or dest in out.parents:
         raise SystemExit("the bank's folder: outside the repository and apart from the published run folder")
-    summary = {"schema": "bie.data-bank-copy/1", "section": "bank", "status": "failed", "commit": commit,
+    summary = {"schema": "bie.data-bank-copy/2", "section": "bank", "status": "failed", "commit": commit,
                "main": main_commit(), "cost": {"total_inr": 0.0}, "error": None}
     started = time.time()
+    staging = dest / "staging"
     try:
         records = build(from_api(commit, get=get))
         text = text_of(records)
-        dest.mkdir(parents=True, exist_ok=True)
-        os.chmod(dest, 0o700)
-        target = dest / "index.jsonl"
-        before = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
-        _write_private(target, text)
-        raw = target.read_bytes()                                   # read back what is on the disk, not what was meant
+        for d in (dest, dest / "versions", staging):
+            d.mkdir(parents=True, exist_ok=True)
+            os.chmod(d, 0o700)
+        target, manifest_path = dest / "index.jsonl", dest / "MANIFEST.json"
+        old_manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        before_raw = target.read_bytes() if target.exists() else None
+        before = hashlib.sha256(before_raw).hexdigest() if before_raw is not None else None
+        kept_as = None
+        if before_raw is not None:                                  # 1. the working index kept before anything else
+            kept_as = dest / "versions" / _version_name(before_raw, float(old_manifest.get("made_at") or time.time()))
+            if not kept_as.exists():
+                _write_private(kept_as, before_raw.decode("utf-8"))
+            if hashlib.sha256(kept_as.read_bytes()).hexdigest() != before:
+                raise ValueError("the kept copy of the working index does not match it")
+        staged = staging / "index.jsonl"                            # 2. built and checked apart
+        _write_private(staged, text)
+        raw = staged.read_bytes()                                   # read back what is on the disk, not what was meant
         back = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
         digest = hashlib.sha256(raw).hexdigest()
         checks = {"records_written": len(records), "records_read_back": len(back),
@@ -406,24 +464,78 @@ def private(dest: Path, out: Path, commit: str, get=_get) -> dict:
                   "ids_unique": len({r["id"] for r in back}) == len(back),
                   "no_training_yes": all(r["use"]["training"] == "no" for r in back),
                   "no_leaks": not leaks(back)}
-        manifest = {"schema": "bie.data-bank-manifest/1", "index": target.name, "sha256": digest, "bytes": len(raw),
-                    "records": len(back), "runs_commit": commit, "main": summary["main"], "made_at": time.time(),
-                    "replaced_sha256": before if before and before != digest else None}
-        _write_private(dest / "MANIFEST.json", json.dumps(manifest, ensure_ascii=False, indent=1))
-        modes = {"folder": _mode(dest), "index": _mode(target), "manifest": _mode(dest / "MANIFEST.json")}
+        compared = None
+        if before_raw is not None:
+            compared = compare(_read_index(target), back, old_manifest.get("runs_commit") == commit)
+            checks["refresh_changes_no_run"] = compared["ok"]
+        passed = all(checks.values()) and checks["records_written"] == checks["records_read_back"]
+        made_at = time.time()
+        history = list(old_manifest.get("history") or ([] if before is None else [
+            {"sha256": before, "records": old_manifest.get("records"), "runs_commit": old_manifest.get("runs_commit"),
+             "made_at": old_manifest.get("made_at"), "schema": _schema_of(target)}]))
+        if passed:                                                  # 3. one atomic switch, the history kept
+            mine_version = dest / "versions" / _version_name(raw, made_at)
+            _write_private(mine_version, text)
+            os.replace(staged, target)
+            history.append({"sha256": digest, "records": len(back), "runs_commit": commit, "made_at": made_at,
+                            "schema": SCHEMA, "file": f"versions/{mine_version.name}"})
+            manifest = {"schema": "bie.data-bank-manifest/2", "index": target.name, "sha256": digest, "bytes": len(raw),
+                        "records": len(back), "runs_commit": commit, "main": summary["main"], "made_at": made_at,
+                        "replaced_sha256": before if before and before != digest else None,
+                        "previous": f"versions/{kept_as.name}" if kept_as else None, "history": history}
+            _write_private(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=1))
+        else:
+            staged.unlink(missing_ok=True)
+        active = target.read_bytes() if target.exists() else b""
+        modes = {"folder": _mode(dest), "index": _mode(target), "manifest": _mode(manifest_path),
+                 "versions": _mode(dest / "versions")}
         owner_only = all(not int(m, 8) & 0o077 for m in modes.values())
-        mine = all(p.stat().st_uid == os.getuid() for p in (dest, target, dest / "MANIFEST.json"))
-        ok = all(checks.values()) and checks["records_written"] == checks["records_read_back"] and owner_only and mine
+        files = [dest, target, manifest_path, *sorted((dest / "versions").iterdir())]
+        mine = all(p.stat().st_uid == os.getuid() for p in files)
+        ok = passed and owner_only and mine and hashlib.sha256(active).hexdigest() == digest
         summary.update(status="ok" if ok else "failed", records=len(back), sha256=digest, bytes=len(raw),
                        private_path=str(target), modes=modes, owner_only=owner_only, owned_by_runner=mine,
-                       checks=checks, replaced_sha256=manifest["replaced_sha256"],
-                       numbers=summary_of(back), error=None if ok else "a check failed: see checks, modes")
+                       checks=checks, replaced_sha256=before if before and before != digest else None,
+                       active_sha256=hashlib.sha256(active).hexdigest() if active else None,
+                       versions_kept=len(list((dest / "versions").iterdir())), compared=compared,
+                       numbers=summary_of(back),
+                       error=None if ok else ("the new index failed a check; the working index was left as it was"
+                                              if not passed else "a check failed: see checks, modes"))
     except (OSError, ValueError, SystemExit) as exc:
         summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    finally:
+        if staging.exists() and not any(staging.iterdir()):
+            staging.rmdir()
     summary["minutes"] = round((time.time() - started) / 60, 2)
     out.mkdir(parents=True, exist_ok=True)
     (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     return summary
+
+
+def rollback(dest: Path, sha256: str) -> dict:
+    """Make a kept version the active index again (its hash checked first); the replaced one is kept too."""
+    os.umask(0o077)
+    dest = Path(dest).resolve()
+    found = [p for p in sorted((dest / "versions").glob("*.jsonl"))
+             if hashlib.sha256(p.read_bytes()).hexdigest() == sha256]
+    if not found:
+        raise SystemExit(f"no kept version with sha256 {sha256}")
+    target, manifest_path = dest / "index.jsonl", dest / "MANIFEST.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    if target.exists():
+        raw = target.read_bytes()
+        keep = dest / "versions" / _version_name(raw, float(manifest.get("made_at") or time.time()))
+        if not keep.exists():
+            _write_private(keep, raw.decode("utf-8"))
+    text = found[0].read_text(encoding="utf-8")
+    _write_private(target, text)
+    records = [json.loads(line) for line in text.splitlines() if line.strip()]
+    manifest.update(sha256=sha256, bytes=len(text.encode("utf-8")), records=len(records), made_at=time.time(),
+                    rolled_back_to=f"versions/{found[0].name}")
+    manifest.setdefault("history", []).append({"sha256": sha256, "records": len(records), "rolled_back": True,
+                                               "made_at": manifest["made_at"], "file": f"versions/{found[0].name}"})
+    _write_private(manifest_path, json.dumps(manifest, ensure_ascii=False, indent=1))
+    return {"status": "ok", "sha256": sha256, "records": len(records), "from": found[0].name}
 
 
 def summary_of(records: list) -> dict:
@@ -467,7 +579,13 @@ def main(argv=None) -> int:
     c.add_argument("--commit", required=True)
     c.add_argument("--dest", type=Path, required=True)
     c.add_argument("--out", type=Path, required=True)
+    r = sub.add_parser("rollback", help="make a kept version the active index again")
+    r.add_argument("--dest", type=Path, required=True)
+    r.add_argument("--sha256", required=True)
     args = ap.parse_args(argv)
+    if args.cmd == "rollback":
+        print(json.dumps(rollback(args.dest, args.sha256), ensure_ascii=False))
+        return 0
     if args.cmd == "private":
         result = private(args.dest, args.out, args.commit)
         print(json.dumps({k: result.get(k) for k in ("status", "records", "sha256", "modes", "error")}, ensure_ascii=False))
