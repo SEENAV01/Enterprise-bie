@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from bie.brain import ank, hisaab, jeev, kitab_jaanch, naam, rasayan, studio_script, taaza, tathya  # noqa: E402
+from bie.brain import ank, hisaab, jeev, kitab_jaanch, naam, rasayan, sach, studio_script, taaza, tathya  # noqa: E402
 
 GROWTH = 0.15                 # a heading that grew more than this since its last version was probably patched
 
@@ -93,6 +93,11 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # R11, R12, R16, R18): a book error copied into what the heading says, and the book's own for this heading
     out["facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(said)]
     out["book_facts"] = [{k: f[k] for k in ("kind", "says", "why")} for f in tathya.check(book)]
+    # settled science (bie.brain.sach, 17 December 2026; mutation testing R2): a change put on the wrong side of the
+    # membrane, a charge lost, a look-alike molecule, line by line in what the heading says
+    lines = [line for p in part.get("points") or [] for line in (p.get("says") or []) + [p.get("screen") or ""]]
+    out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
+                      + sach.bare_charges(line)]
     # the book's bold words (16 December 2026): each key term the book prints in bold in this heading's own text, said
     # here, said in an earlier heading, or not said yet (kitab_jaanch.bold_for_heading; the reader keeps them)
     facts = "\n".join(json.dumps(f, ensure_ascii=False) for f in part.get("facts") or [])
@@ -167,7 +172,9 @@ def main(argv=None) -> int:
                                 "heading says (a book error copied: say the right science)"),
                       ("book_facts", "facts, claims, qualifiers, history, sensitive words or misconceptions in the book's "
                                      "own text for this heading (teach it right, keep the book's word for the exam, S-14; "
-                                     "a hurtful word is replaced; never say the book is wrong)")):
+                                     "a hurtful word is replaced; never say the book is wrong)"),
+                      ("science", "lines that go against settled science (wrong side of the membrane, a lost charge; "
+                                  "bie.brain.sach)")):
         if result.get(key):
             print(f"{len(result[key])} {what}:")
             for f in result[key]:

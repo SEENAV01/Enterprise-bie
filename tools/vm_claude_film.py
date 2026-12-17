@@ -869,6 +869,10 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     checked = film_check.check(film, question,
                                json.loads((work / "pictures.json").read_text(encoding="utf-8"))
                                if (work / "pictures.json").exists() else None)
+    # settled science on the picture (bie.brain.sach, 17 December 2026): electrons back along their chain, H⁺ through the
+    # membrane with no ATP synthase, a name far from the thing it names
+    from bie.brain import sach
+    checked["science"] = list(checked.get("science") or []) + sach.picture(film, maps)
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
     if fixed:

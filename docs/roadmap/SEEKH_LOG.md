@@ -6189,6 +6189,49 @@ same job with `"reference": "navin"` measures his clone once his clip is on the 
   a wave at a wrong answer and "Yess! 💪" with a jump and a fist pump at a right one; the round's chip shows "🚩 6/20".
   Measured: kh6's page on it, phone wrong first and tablet clean; 195 of 195 voices.
 
+## 17 December 2026: educational mutation testing, and science checks for what it found missing (PR `mutation-sach`)
+
+- **Run:** no live run. Navin's priority 4 (ROADMAP, "Agreed on 17 December 2026", point 15): educational mutation testing
+  and scientific self-challenge on existing development material. `tools/film_mutation.py` copies the two films locked in
+  `tests/fixtures/passed_outputs/code_form/` (k18 of 11.6.3b, b2 of 11.6.3d) and puts one mistake into each copy, in nine
+  kinds (a road run backwards, a lost charge, two names swapped, a line's picture under the next line, the wrong
+  molecule, the wrong side of the membrane, a changed number or crowd, a first-naming line dropped, a name pointed at
+  another thing) plus harmless changes to count false alarms; 495 copies. A mistake in the spoken words is put into the
+  script as well, as if the script had been written wrong; the film's words alone differing from the script is its own
+  kind (`words_drift`). The originals are never touched.
+- **Taught:** BIE's checks (film rules, the chhaya's exam, the number, ledger and chemical-name registers) caught what
+  breaks the film's own promises (out of step 49 of 50; words drifting from the script 56 of 56; a dropped line 8 of 9)
+  but little of the science: a road run backwards 26 of 88, a lost charge 63 of 139, two names swapped 1 of 7, a name on
+  the wrong thing 3 of 18, the wrong molecule 5 of 8, the wrong side of the membrane 11 of 29 (only when a rule about the
+  picture happened to notice), a changed number 2 of 41. Harmless changes flagged: 1 of 60 (rule E1's path-end distance on
+  k18 S11.2).
+- **Changed in BIE:** `bie/brain/sach.py` (IMPLEMENTED): settled science as data, no AI. Words: H⁺ gathering or falling on
+  the wrong side, NADPH, PQ or the FNR on the lumen side, the pH of each side, one place named twice, the outside called
+  the lumen (Hinglish and English word order; questions and negations left alone; "aur" does not cut a clause, since
+  "ek aur H⁺" is "one more"); a charge lost (H, e, NADP; a counted hydrogen atom, "H carrier" and "NADP reductase" are
+  right); a look-alike molecule (NADH in one line of a film that says NADPH everywhere else). Picture: an electron back
+  along its chain, H⁺ running from the high side to the low side with no ATP synthase, a road that runs away from where
+  it goes, a name far from the area of the thing it names. In `film_check` (words), the code-form report (picture) and
+  `script_writer_check` (words of each heading). Sources in the module.
+- **Measured (before → after, same 495 copies):** sign 63 → 138 of 139; molecule 5 → 8 of 8; compartment 11 → 23 of 29;
+  names swapped 1 → 6 of 7; name on the wrong thing 3 → 7 of 18; road backwards 26 → 32 of 88; numbers 2 → 2 of 41;
+  false alarms 1 → 1 of 60. Each check gives 0 findings on every locked output (b2, k18, b6c, film A of 11.6.3c, the
+  khel kh6, the three 11.7.2 scripts, the gold script 11.6.3, the tissue outputs); the first draft flagged 6 of them
+  ("H carrier", "stroma lamellae", two right claims joined by "aur"), each fixed before merge. Floors per film in
+  `tests/test_sach.py`.
+- **Still missed (next):** numbers and crowd counts (2 of 41: the words rarely say how many, so code cannot know; a
+  counted claim needs the chhaya to say its number); roads whose ends lie in no named area (56 of 88); names whose area is
+  the whole picture. Experiment kept as R2 and R7 in the register.
+
+## 17 December 2026: the data bank's private copy on the VM (job `bank-copy-1`, PR #457)
+
+- Navin's approved scope (17 December 2026, section 11): index only, existing VM, restricted access, no media, no
+  secrets, no new privilege, no paid resource; integrity, count and permissions checked. Job `bank-copy-1`, 9.9 minutes,
+  ₹0: 327 records, sha256 `3221ba28…7093` (the same bytes as the public-endpoint build and the git build here), folder
+  0700, index and manifest 0600, owned by the runner only, every record whole, ids unique, no record marked for
+  training. The published result holds only these numbers (`runs/vm-bank-copy-1-brain-bank`: SUMMARY.json and
+  RUN_LOG.txt). INTEGRATED.
+
 ## 16 December 2026 (afternoon): the books' last registers and the data bank's index (PR `books-wrapup`)
 
 **What the books taught.** Four of the predicted register kinds were still open after OPSIN. Each was measured on the
