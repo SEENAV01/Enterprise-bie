@@ -20,22 +20,36 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from bie.brain import regression  # noqa: E402
 
-# Known issues in passed outputs: each a fact found wrong after Navin passed the output, kept as the benchmark by his
-# decision and corrected in the output's next version. A check that reports exactly this on exactly these outputs is
-# not a new failure; anything else still is. (One wrong fact and every output built on it: dependency tracking, R3.)
+# Known issues in passed outputs: a fact found wrong after Navin passed the output, kept as the benchmark by his
+# decision and corrected in the output's next version. The allowance is exact (Astra, 17 December 2026): one artifact by
+# its SHA-256, and only findings that quote one of the recorded lines; a new line with the same fault, any change to the
+# file, or the same fault in a newer version is a new failure. (One wrong fact and every output built on it: R3.)
+_AT_ONCE = ("Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.",
+            "do paani toote, chaar H⁺ gine jaayein aur ek saath lumen mein aayein")
+_DECISION = ("Navin, 17 December 2026 (14:24, 15:36): k18 line 10.4 and its dependents corrected in their next versions "
+             "(narration, picture plan, movement and counters together); the benchmarks kept. Wording for the next "
+             "version (Astra): \"PS II mein do paani ke molecules se ek O₂ banti hai. Poore chakra mein kul chaar H⁺ "
+             "lumen mein nikalte hain. Ye alag-alag kadamon par nikalte hain.\"")
 KNOWN_ISSUES = {
-    name: {"water's H⁺ said to leave all at once":
-           "Navin, 17 December 2026, 14:24: k18 line 10.4 corrected in its next version; the benchmark kept. Wording "
-           "for the next version (Astra): \"PS II mein do paani ke molecules se ek O₂ banti hai. Poore chakra mein kul "
-           "chaar H⁺ lumen mein nikalte hain. Ye alag-alag kadamon par nikalte hain.\" The picture plan's matching line "
-           "(\"chaar H⁺ ... ek saath lumen mein aayein\") and its counters change with it."}
-    for name in ("k18-1163b.json.gz", "photosynthesis-11.7.2-fx10.json.gz", "photosynthesis-11.7.2-fx2.json.gz")
+    "k18-1163b.json.gz": {"sha256": "362e80b026cb355c840d81de10263823e604f2b946806fc9675d6f6401790f7c",
+                          "issue": "water's H⁺ said to leave all at once", "lines": _AT_ONCE, "decision": _DECISION},
+    "photosynthesis-11.7.2-fx10.json.gz": {"sha256": "7884a47ace9e0732a0160655ea63b236f0ffbd946cd4e1bde4dd9cb37f127783",
+                                           "issue": "water's H⁺ said to leave all at once", "lines": _AT_ONCE[:1],
+                                           "decision": _DECISION},
+    "photosynthesis-11.7.2-fx2.json.gz": {"sha256": "37493462dc87c238f732d9b8250f27766bf2f085612b527e8816d044339f39b4",
+                                          "issue": "water's H⁺ said to leave all at once", "lines": _AT_ONCE[:1],
+                                          "decision": _DECISION},
 }
 
 
-def known_issue(name: str, finding: str) -> bool:
-    """Is this finding on this passed output one of its decided known issues?"""
-    return any(k in str(finding) for k in KNOWN_ISSUES.get(name, {}))
+def known_issue(name: str, finding: str, sha256: str) -> bool:
+    """Is this finding, on the artifact with these exact bytes, one of its decided known issues?"""
+    import re
+    k = KNOWN_ISSUES.get(name)
+    if not k or sha256 != k["sha256"] or k["issue"] not in str(finding):
+        return False
+    quoted = re.findall(r"\('(.+?)'\)", str(finding)) + re.findall(r'\("(.+?)"\)', str(finding))
+    return bool(quoted) and all(any(q.rstrip(".…") in line for line in k["lines"]) for q in quoted)
 
 
 def page_blocks(pdf_bytes: bytes) -> dict:

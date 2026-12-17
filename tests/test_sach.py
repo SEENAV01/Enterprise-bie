@@ -119,14 +119,14 @@ class Picture(unittest.TestCase):
 
 
 # Known issues in passed outputs, each by Navin's decision: kept as the benchmark, corrected in the next version.
-# One wrong fact and every locked output built on it (dependency tracking, R3): Navin, 17 December 2026, 14:24 approved
-# correcting k18 line 10.4 in its next version; the same words reached the k18 picture plan and two chapter outputs.
-AT_ONCE_TEXTS = ("Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.",
-                 "do paani toote, chaar H⁺ gine jaayein aur ek saath lumen mein aayein")
 sys.path.insert(0, str(ROOT / "tools"))
 import passed_outputs  # noqa: E402
 AT_ONCE_FILES = set(passed_outputs.KNOWN_ISSUES)
-KNOWN = {(f, x): "water's H⁺ said to leave all at once" for f in AT_ONCE_FILES for x in AT_ONCE_TEXTS}
+
+
+def _sha(path) -> str:
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 class PassedOutputsStayClean(unittest.TestCase):
@@ -149,21 +149,39 @@ class PassedOutputsStayClean(unittest.TestCase):
             self.assertEqual(sach.claims(line), [], line)
         self.assertTrue(sach.claims("Water is split and its four protons are released at once into the lumen."))
 
+    def test_the_allowance_is_exact_to_its_artifact_and_lines(self):
+        import copy
+        path = PASSED / "code_form" / "k18-1163b.json.gz"
+        kept, digest = json.load(gzip.open(path, "rt", encoding="utf-8")), _sha(path)
+        old = [x for x in sach.words(kept["film"], kept["question"]) if "all at once" in x]
+        self.assertTrue(old and all(passed_outputs.known_issue(path.name, x, digest) for x in old))
+        # a new line with the same fault in the same file: not exempt
+        film = copy.deepcopy(kept["film"])
+        film["shots"][0]["sentences"][0]["roman"] = "Paani tootne par saare H⁺ ek hi baar mein lumen mein aate hain."
+        new = [x for x in sach.words(film, kept["question"]) if "all at once" in x and x not in old]
+        self.assertTrue(new)
+        self.assertFalse(any(passed_outputs.known_issue(path.name, x, digest) for x in new))
+        # the same fault in a newer version of the artifact (other bytes): not exempt
+        self.assertFalse(any(passed_outputs.known_issue(path.name, x, "0" * 64) for x in old))
+        # the same fault in another artifact that was never decided: not exempt
+        self.assertFalse(any(passed_outputs.known_issue("b2-1163d.json.gz", x, digest) for x in old))
+        # another finding in the decided artifact: not exempt
+        self.assertFalse(passed_outputs.known_issue(path.name, "S1 sentence 1: H⁺ gather in the stroma ('x')", digest))
+
     def test_no_finding_on_any_locked_output(self):
         found = sorted(PASSED.rglob("*.json.gz"))
         self.assertTrue(found)
         for path in found:
+            digest = _sha(path)
             with gzip.open(path, "rt", encoding="utf-8") as f:
                 kept = json.load(f)
             for t in texts(kept):
                 if len(t) < 400:                              # sentences, not whole pages of book text
-                    got = sach.claims(t)
-                    if (path.name, t) in KNOWN:
-                        got = [x for x in got if KNOWN[(path.name, t)] not in x]
+                    got = [x for x in sach.claims(t) if not passed_outputs.known_issue(path.name, x, digest)]
                     self.assertEqual(got, [], (path.name, t[:80]))
             if isinstance(kept.get("film"), dict) and kept.get("question"):
                 got = [x for x in sach.words(kept["film"], kept["question"])
-                       if not any(path.name == k[0] and v in x for k, v in KNOWN.items())]
+                       if not passed_outputs.known_issue(path.name, x, digest)]
                 self.assertEqual(got, [], path.name)
             if kept.get("maps") and kept.get("chhaya"):
                 ctx = film_mutation.prepare(kept)
