@@ -405,6 +405,47 @@ class VmJobs(FakeCodex):
         self.assertEqual(summary["models"]["codex"], "gpt-6.1-sol")
         self.assertEqual(result["ganit"], {"ready": False})             # off the VM nothing is downloaded
 
+    def test_the_bank_job_carries_only_its_commit_and_runs_with_no_key(self):
+        commit = "f3e8a0f79e3c7f15261fc521ddde4551b33428e4"
+        bank = {"job": "bie.vm-job/1", "id": "bank-copy-1", "section": "bank", "commit": commit, "note": "Navin, 17 Dec"}
+        job = codex_vm.validate(dict(bank))
+        with mock.patch.dict(os.environ, {"BIE_HOME": "/var/lib/bie"}):
+            cmd = codex_vm.argv(job, Path("/out"), python="py")
+        self.assertEqual(cmd, ["py", "-B", str(ROOT / "tools" / "data_bank.py"), "private", "--commit", commit,
+                               "--dest", "/var/lib/bie/data_bank", "--out", "/out"])
+        bad = [dict(bank, commit="main"), dict(bank, commit=commit[:7]), dict(bank, source="https://x.invalid/a"),
+               dict(bank, max_inr=5), {k: v for k, v in bank.items() if k != "commit"}, dict(self.JOB, commit=commit)]
+        for one in bad:
+            with self.subTest(job=str(one)[:70]), self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(one)
+        with mock.patch.dict(os.environ, {"BIE_HOME": "/var/lib/bie", "PATH": "/usr/bin", "GEMINI_API_KEY": "k",
+                                          "AICREDITS_GEMINI_API_KEY": "k", "BIE_GIT_SSH": "ssh -i key",
+                                          "CODEX_HOME": "/var/lib/bie/codex"}):
+            env = codex_vm.bank_env(os.environ)
+        self.assertEqual(env["PATH"], "/usr/bin")
+        for secret in ("GEMINI_API_KEY", "AICREDITS_GEMINI_API_KEY", "BIE_GIT_SSH", "CODEX_HOME"):
+            self.assertNotIn(secret, env)
+
+    def test_the_bank_job_publishes_only_numbers(self):
+        base = Path(self.tmp.name)
+        out = base / "home" / "runs" / "bank-copy-1"
+        writer = base / "writer.py"
+        writer.write_text("import json,sys,pathlib\nout=pathlib.Path(sys.argv[sys.argv.index('--out')+1])\n"
+                          "(out/'SUMMARY.json').write_text(json.dumps({'status':'ok','records':327,'sha256':'x'}))\n"
+                          "(out/'index.jsonl').write_text('{\"id\": \"a run\"}')\n(out/'sub').mkdir()\n")
+        rep = mock.Mock()
+        rep.show.return_value = json.dumps({"job": "bie.vm-job/1", "id": "bank-copy-1", "section": "bank",
+                                            "commit": "f3e8a0f79e3c7f15261fc521ddde4551b33428e4"})
+        published = {}
+        rep.commit_files.side_effect = lambda branch, files, message: published.update(
+            {k: sorted(p.name for p in v.iterdir()) for k, v in files.items()})
+        with mock.patch.dict(os.environ, {"BIE_HOME": str(base / "home"), "GEMINI_API_KEY": "k"}), \
+                mock.patch.object(codex_vm, "argv", lambda job, o, python: [sys.executable, str(writer), "--out", str(o)]):
+            result = codex_vm.run_one(rep, "jobs/bank-copy-1.json")
+        self.assertEqual((result["status"], result["bank"]["records"]), ("ok", 327))
+        self.assertEqual(published, {"runs/vm-bank-copy-1-brain-bank": ["RUN_LOG.txt", "SUMMARY.json"]})
+        self.assertNotIn("ocr", result)                                 # nothing else is set up for the copy
+
     def test_the_math_readers_checked_files_are_named_for_the_job(self):
         from bie.brain import ganit
         env = {}

@@ -214,10 +214,10 @@ def headings_of(videos: str, chapter: dict) -> list:
 
 def refused(env: dict) -> list:
     """Folders the writer may never read (plan point 5): this machine's sign-ins, the chat's copy and key, the deploy
-    key and /etc. A permission rule's "//" is the filesystem root."""
+    key, /etc and the data bank's private copy. A permission rule's "//" is the filesystem root."""
     home = Path(env.get("BIE_HOME") or "/var/lib/bie")
     places = [Path(env["CLAUDE_CONFIG_DIR"]), home / "codex", home / "claude", home / "deploy_key", Path("/etc"),
-              Path("/root")]
+              Path("/root"), home / "data_bank"]      # the data bank's private copy (17 December 2026): the runner's only
     out = []
     for place in dict.fromkeys(str(p) for p in places):
         out += [f"Read(/{place}/**)", f"Read(/{place})"]

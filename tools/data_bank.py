@@ -16,18 +16,33 @@ list of its files, on the branch the VM pushes runs to):
 - its use: ``training`` is "no" for every run until Navin decides (training on a publisher's books is a question of
   rights to settle first), and a run that keeps sound files is marked, since a voice may be his.
 
+The private copy (Navin, 17 December 2026, approved scope: "Index only. Existing VM. Restricted access. No original
+media migration. No credentials or secrets. No unnecessary privilege expansion. No additional paid resources. Verify
+integrity, record count and access permissions."): the VM job section ``bank`` runs ``private``. It builds the same
+index on the machine from one pinned commit of the runs branch, read through GitHub's public endpoints without any key
+(one tree listing, then each run's SUMMARY.json), writes it with owner-only access (folder 0700, files 0600) into
+``BIE_HOME/data_bank``, reads it back and checks it, and publishes only numbers (records, sha256, sizes, modes), never
+the index itself.
+
 Usage:
-  python3 tools/data_bank.py index OUT.jsonl [--ref origin/blindtest-results]
+  python3 tools/data_bank.py index OUT.jsonl [--ref origin/blindtest-results | --commit SHA]
   python3 tools/data_bank.py summary OUT.jsonl
+  python3 tools/data_bank.py private --commit SHA --dest DIR --out RUN_FOLDER
 """
 from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
+import os
 import re
+import stat
 import subprocess
 import sys
+import time
+import urllib.parse
+import urllib.request
 from collections import Counter
 from pathlib import Path
 
@@ -42,6 +57,10 @@ KINDS = (("audio", r"\.(?:wav|mp3|m4a|ogg|opus|flac|aac)$"), ("film", r"\.(?:mp4
          ("picture", r"\.(?:png|jpe?g|webp|svg)$"), ("page", r"\.html?$"), ("data", r"\.(?:json|jsonl|gz)$"),
          ("text", r"\.(?:md|txt|csv|log)$"))
 RUN_LINK = re.compile(r"\bruns/([A-Za-z0-9][\w.-]*)")
+REPO = "SEENAV01/Enterprise-bie"
+COMMIT = re.compile(r"^[0-9a-f]{40}$")
+API = "https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"
+RAW = "https://raw.githubusercontent.com/{repo}/{commit}/{path}"
 JOB = re.compile(r"\bjob ([a-z0-9][\w-]*)\b", re.I)
 
 
@@ -178,6 +197,50 @@ def from_git(ref: str = REF, cwd: Path = ROOT) -> list:
     return out
 
 
+def _get(url: str, attempts: int = 4) -> bytes:
+    """A public GitHub address, with no key and no cookie (the bank's copy uses no credentials)."""
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "bie-data-bank", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except OSError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(2 ** attempt)
+    raise OSError(url)
+
+
+def from_api(commit: str, repo: str = REPO, get=_get) -> list:
+    """The same list as ``from_git``, for one pinned commit of the runs branch, read through GitHub's public endpoints:
+    one recursive tree listing (paths, blob ids, sizes) and each run's SUMMARY.json. Nothing else is downloaded, so no
+    picture, film or sound leaves the branch."""
+    if not COMMIT.match(commit or ""):
+        raise SystemExit("commit: the runs branch's full 40-character commit id")
+    listing = json.loads(get(API.format(repo=repo, commit=commit)))
+    if listing.get("truncated"):
+        raise SystemExit("the tree listing came back truncated: the index would miss runs")
+    runs = {}
+    for item in listing.get("tree") or []:
+        path = item.get("path") or ""
+        if item.get("type") != "blob" or not path.startswith(RUNS):
+            continue
+        name, _, inner = path[len(RUNS):].partition("/")
+        if inner:
+            runs.setdefault(name, []).append((inner, item.get("sha"), int(item.get("size") or 0)))
+    out = []
+    for name in sorted(runs):
+        summary = None
+        if any(p == "SUMMARY.json" for p, _, _ in runs[name]):
+            quoted = urllib.parse.quote(f"{RUNS}{name}/SUMMARY.json")
+            try:
+                summary = json.loads(get(RAW.format(repo=repo, commit=commit, path=quoted)).decode("utf-8"))
+            except ValueError:
+                summary = None
+        out.append((name, runs[name], summary))
+    return out
+
+
 def outside_repo(out: Path, root: Path = ROOT) -> bool:
     """The bank is private: its index is never written inside the (public) repository's working tree."""
     try:
@@ -187,15 +250,97 @@ def outside_repo(out: Path, root: Path = ROOT) -> bool:
     return False
 
 
-def index(out: Path, ref: str = REF, cwd: Path = ROOT) -> list:
-    if not outside_repo(out, cwd):
-        raise SystemExit(f"the data bank is private: write its index outside the repository, not to {out}")
-    runs = from_git(ref, cwd)
+def build(runs: list) -> list:
+    """The records for a list of runs (from ``from_git`` or ``from_api``), with Navin's verdicts from the passed outputs."""
     said = verdicts(runs=[n for n, _, _ in runs])
-    records = [record(name, files, summary, said.get(name), ref) for name, files, summary in runs]
+    return [record(name, files, summary, said.get(name), REF) for name, files, summary in runs]
+
+
+def text_of(records: list) -> str:
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records)
+
+
+def index(out: Path, ref: str = REF, cwd: Path = ROOT, runs: list | None = None) -> list:
+    if not outside_repo(out, cwd) or not outside_repo(out, ROOT):
+        raise SystemExit(f"the data bank is private: write its index outside the repository, not to {out}")
+    records = build(runs if runs is not None else from_git(ref, cwd))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
+    out.write_text(text_of(records), encoding="utf-8")
     return records
+
+
+def _mode(path: Path) -> str:
+    return oct(stat.S_IMODE(path.stat().st_mode))[2:].zfill(4)
+
+
+def _write_private(path: Path, text: str) -> None:
+    """Owner-only, and whole or not at all: a half-written index is never left in its place."""
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+
+
+def main_commit() -> str:
+    run = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+    return run.stdout.strip()
+
+
+def private(dest: Path, out: Path, commit: str, get=_get) -> dict:
+    """The bank's private copy on this machine (job section ``bank``): build, write owner-only, read back, check, and
+    publish only numbers. Returns the public summary (also written to ``out/SUMMARY.json``)."""
+    os.umask(0o077)
+    dest, out = Path(dest).resolve(), Path(out).resolve()
+    if not outside_repo(dest, ROOT) or dest == out or out in dest.parents or dest in out.parents:
+        raise SystemExit("the bank's folder: outside the repository and apart from the published run folder")
+    summary = {"schema": "bie.data-bank-copy/1", "section": "bank", "status": "failed", "commit": commit,
+               "main": main_commit(), "cost": {"total_inr": 0.0}, "error": None}
+    started = time.time()
+    try:
+        records = build(from_api(commit, get=get))
+        text = text_of(records)
+        dest.mkdir(parents=True, exist_ok=True)
+        os.chmod(dest, 0o700)
+        target = dest / "index.jsonl"
+        before = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+        _write_private(target, text)
+        raw = target.read_bytes()                                   # read back what is on the disk, not what was meant
+        back = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+        digest = hashlib.sha256(raw).hexdigest()
+        checks = {"records_written": len(records), "records_read_back": len(back),
+                  "same_bytes": raw == text.encode("utf-8"),
+                  "every_record_whole": all(r.get("schema") == SCHEMA and r.get("id") for r in back),
+                  "ids_unique": len({r["id"] for r in back}) == len(back),
+                  "no_training_yes": all(r["use"]["training"] == "no" for r in back)}
+        manifest = {"schema": "bie.data-bank-manifest/1", "index": target.name, "sha256": digest, "bytes": len(raw),
+                    "records": len(back), "runs_commit": commit, "main": summary["main"], "made_at": time.time(),
+                    "replaced_sha256": before if before and before != digest else None}
+        _write_private(dest / "MANIFEST.json", json.dumps(manifest, ensure_ascii=False, indent=1))
+        modes = {"folder": _mode(dest), "index": _mode(target), "manifest": _mode(dest / "MANIFEST.json")}
+        owner_only = all(not int(m, 8) & 0o077 for m in modes.values())
+        mine = all(p.stat().st_uid == os.getuid() for p in (dest, target, dest / "MANIFEST.json"))
+        ok = all(checks.values()) and checks["records_written"] == checks["records_read_back"] and owner_only and mine
+        summary.update(status="ok" if ok else "failed", records=len(back), sha256=digest, bytes=len(raw),
+                       private_path=str(target), modes=modes, owner_only=owner_only, owned_by_runner=mine,
+                       checks=checks, replaced_sha256=manifest["replaced_sha256"],
+                       numbers=summary_of(back), error=None if ok else "a check failed: see checks, modes")
+    except (OSError, ValueError, SystemExit) as exc:
+        summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    summary["minutes"] = round((time.time() - started) / 60, 2)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    return summary
+
+
+def summary_of(records: list) -> dict:
+    """Numbers only (for a public run folder): no run's files or words."""
+    full = summary(records)
+    return {k: full[k] for k in ("runs", "with_summary", "status", "cost_inr", "files", "gb", "chained", "with_sound",
+                                 "training_yes")} | {"with_verdict": len(full["with_verdict"])}
 
 
 def summary(records: list) -> dict:
@@ -219,11 +364,20 @@ def main(argv=None) -> int:
     a = sub.add_parser("index")
     a.add_argument("out", type=Path)
     a.add_argument("--ref", default=REF)
+    a.add_argument("--commit", default="", help="read this commit through GitHub's public endpoints instead of git")
     b = sub.add_parser("summary")
     b.add_argument("index", type=Path)
+    c = sub.add_parser("private")
+    c.add_argument("--commit", required=True)
+    c.add_argument("--dest", type=Path, required=True)
+    c.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
+    if args.cmd == "private":
+        result = private(args.dest, args.out, args.commit)
+        print(json.dumps({k: result.get(k) for k in ("status", "records", "sha256", "modes", "error")}, ensure_ascii=False))
+        return 0 if result["status"] == "ok" else 1
     if args.cmd == "index":
-        records = index(args.out, args.ref)
+        records = index(args.out, args.ref, runs=from_api(args.commit) if args.commit else None)
     else:
         records = [json.loads(line) for line in args.index.read_text(encoding="utf-8").splitlines() if line.strip()]
     print(json.dumps(summary(records), ensure_ascii=False, indent=1))
