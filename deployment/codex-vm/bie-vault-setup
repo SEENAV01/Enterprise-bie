@@ -1,8 +1,9 @@
 #!/bin/bash
 # One-time steps for Navin on the BIE machine: the data bank's encrypted backups to his private repository bie-vault
 # (Navin, 17 December 2026). Run it from the line Claude gives, which names one commit and checks this file's SHA-256:
-#   curl -fsSLo /tmp/bie-vault-setup https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/<COMMIT>/deployment/codex-vm/bie-vault-setup \
-#     && echo "<SHA256>  /tmp/bie-vault-setup" | sha256sum -c - && sudo bash /tmp/bie-vault-setup <COMMIT>
+#   d="$(mktemp -d)" && curl -fsSLo "$d/bie-vault-setup" https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/<COMMIT>/deployment/codex-vm/bie-vault-setup \
+#     && echo "<SHA256>  $d/bie-vault-setup" | sha256sum -c - && sudo bash "$d/bie-vault-setup" <COMMIT>
+# (a private temporary folder, and the whole file's hash checked before anything runs; Astra, 18 December 2026)
 #
 # What it does (his conditions: the write credential out of reach of BIE's other jobs, the master key never here):
 # 1. a separate system user "bievault" with its own folder /var/lib/bie-vault (mode 700): the vault's deploy key lives
@@ -16,6 +17,10 @@
 #    published SSH host key, and shows the deploy key's public line to paste into bie-vault (Settings, Deploy keys,
 #    write access), then checks that the repository can be reached.
 # Running it again keeps the key and the versions, and only replaces the code with the checked copy of <COMMIT>.
+# It refuses to touch a "bievault" user or a vault key it did not make, asks Navin to confirm his public lock, and if
+# it stops part-way it says exactly what is already installed and how to take it out. Reaching the repository here
+# proves reading only: the first backup (the first push), reading it back from the vault, an offline restore with his
+# key, and disaster recovery are separate later steps, each reported on its own.
 set -euo pipefail
 COMMIT="${1:-}"
 REPO_URL="git@github.com:SEENAV01/bie-vault.git"
@@ -24,12 +29,40 @@ LIB=/usr/local/lib/bie-vault
 HOME_DIR=/var/lib/bie-vault
 # the files this setup installs, by SHA-256 (filled in for the commit that carries this script)
 CODE_SHA256="f7175f8b7f57b4e76856acee37f3a0ab22998ba7ed6e28f7355391900a16e99c"
-PAGE_SHA256="06573da67ad5d086739770a8d6470f319e91bec0f0ffb9751e5837fea98e0cee"
+PAGE_SHA256="fc702cb54cf702acce62f28a2090987fb828b387e12b4def08597834834406b4"
 WHEEL_X86_64="7f4eb0cbc2b4aee5deac9862c47b3895866df5554153951af822e9c581e68558"
 WHEEL_AARCH64="f868b360ccd3f836326d42b532fae3e8eb8340a88cca0a39c0ae10fce68f6cc5"
 
 if [ "$(id -u)" != "0" ]; then echo "Aise chalaiye: sudo bash /tmp/bie-vault-setup <COMMIT>"; exit 1; fi
 if ! [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]]; then echo "Commit poora chahiye (40 akshar)."; exit 1; fi
+
+# what is in place if the setup stops part-way, and how to take it out (nothing here deletes the vault's versions)
+report_state() {
+  local code=$?
+  [ "$code" = "0" ] && return
+  echo
+  echo "Setup beech mein ruka (exit $code). Abhi machine par yeh hai:"
+  id bievault >/dev/null 2>&1 && echo "  - user bievault (folder $HOME_DIR)"
+  [ -d "$LIB" ] && echo "  - code $LIB"
+  [ -f /usr/local/sbin/bie-vault ] && echo "  - wrapper /usr/local/sbin/bie-vault"
+  [ -f /etc/sudoers.d/bie-vault ] && echo "  - sudo niyam /etc/sudoers.d/bie-vault (bie sirf backup/verify)"
+  [ -f "$HOME_DIR/backup/keys/vault_ed25519" ] && echo "  - vault ki deploy key $HOME_DIR/backup/keys/vault_ed25519"
+  echo "Hatana ho to: sudo rm -f /etc/sudoers.d/bie-vault /usr/local/sbin/bie-vault && sudo rm -rf $LIB"
+  echo "(user bievault aur $HOME_DIR sirf aapke faisle ke baad hatayein; GitHub par daali deploy key wahin se hatayein)"
+}
+trap report_state EXIT
+
+# refuse what this setup did not make: a different "bievault" user, or a vault key for another repository
+if id bievault >/dev/null 2>&1; then
+  ent="$(getent passwd bievault)"; uid="$(echo "$ent" | cut -d: -f3)"
+  home="$(echo "$ent" | cut -d: -f6)"; shell="$(echo "$ent" | cut -d: -f7)"
+  if [ "$home" != "$HOME_DIR" ] || [ "$shell" != "/usr/sbin/nologin" ] || [ "$uid" -ge 1000 ]; then
+    echo "Pehle se ek alag 'bievault' user hai ($home, $shell, uid $uid). Use nahi chhoote; ruk rahe hain."; exit 1
+  fi
+fi
+if [ -f "$HOME_DIR/backup/keys/vault_ed25519" ] && ! grep -qF "$REPO_URL" "$HOME_DIR/backup/config.json" 2>/dev/null; then
+  echo "Pehle se ek vault key hai jo $REPO_URL ki nahi; ruk rahe hain."; exit 1
+fi
 
 echo "== 1/4 alag user: bievault =="
 id bievault >/dev/null 2>&1 || useradd --system --home-dir "$HOME_DIR" --create-home --shell /usr/sbin/nologin bievault
@@ -82,6 +115,10 @@ else
   read -rp "Vault page wala taala paste kijiye (age1... wali line; AGE-SECRET-KEY kabhi nahi): " LOCK
 fi
 case "$LOCK" in AGE-SECRET-KEY*|*SECRET*) echo "Yeh master chaabi hai! Ise yahan nahi dena. Ruk rahe hain."; exit 1 ;; esac
+if ! [[ "$LOCK" =~ ^age1[0-9a-z]{58}$ ]]; then echo "Taala age1… se shuru, 62 akshar ka hona chahiye. Ruk rahe hain."; exit 1; fi
+echo "Is taale par backup band honge: $LOCK"
+read -rp "Pakka aapka hi hai? Iske aakhri 6 akshar likhiye: " TAIL
+if [ "$TAIL" != "${LOCK: -6}" ]; then echo "Akshar nahi mile; kuch nahi badla gaya aage. Ruk rahe hain."; exit 1; fi
 
 echo "== 4/4 vault ki chaabi (deploy key) =="
 OUT="$(sudo -u bievault env HOME="$HOME_DIR" "$LIB/venv/bin/python" -I -B "$LIB/bank_backup.py" setup \
@@ -99,7 +136,9 @@ read -rp "Daal diya? Enter dabaiye, main jaanchta hoon... " _
 KEY="$HOME_DIR/backup/keys/vault_ed25519"
 if sudo -u bievault env HOME="$HOME_DIR" GIT_SSH_COMMAND="ssh -i $KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME_DIR/backup/known_hosts_vault" \
      git ls-remote "$REPO_URL" >/dev/null 2>&1; then
-  echo "Ho gaya: vault tak pahunch hai. Ab Claude pehla backup chalayega."
+  echo "Ho gaya: vault padha ja sakta hai (sirf padhne ki pahunch saabit hui)."
+  echo "Aage alag-alag kadam: pehla backup (likhna), vault se use dobara padhna, aapki chaabi se offline restore,"
+  echo "aur disaster recovery. Har ek ki report alag aayegi; Navin ki haan ke bina koi nahi chalega."
 else
   echo "Abhi vault tak pahunch nahi hui. Deploy key dobara jaanchiye aur yeh setup phir chalaiye (key wahi rahegi)."
 fi

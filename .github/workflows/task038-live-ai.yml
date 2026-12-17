@@ -122,6 +122,10 @@ jobs:
           python -m pip install 'rdkit==2026.9.1'
           # the data bank's encrypted backups (tools/bank_backup.py): pyrage, MIT, pinned as in pyproject's studio group
           python -m pip install 'pyrage==1.4.0'
+          # the shipped vault page opened in a real offline browser (tests/vault/test_vault_page_browser.py; Astra,
+          # 18 December 2026): Playwright, Apache-2.0, pinned as in requirements-comp-*.txt, with its Chromium
+          python -m pip install 'playwright==1.57.0'
+          python -m playwright install chromium
           python -m pip check
       - name: Task038 offline tests (clients, gateway, blind test) and unchanged gateway contracts
         run: python -B tools/run_task038_tests.py --output "$RUNNER_TEMP/task038-evidence/task038-tests.json"
