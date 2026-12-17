@@ -37,6 +37,11 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_jeev.py",             # the scientific names, GBIF Backbone Taxonomy (part 5)
        "tests/test_rasayan.py",          # the chemical names through OPSIN (16 December 2026)
        "tests/test_data_bank.py",        # the data bank's index, one record per run (16 December 2026)
+       "tests/test_bank_backup.py",      # its encrypted, versioned backups to places Navin controls (17 December 2026)
+       "tests/vault/test_bank_backup_seal.py",  # their sealing and places: needs pyrage, which this lane installs and
+                                                # the canonical gates' pinned profiles do not carry
+       "tests/test_sach.py",             # settled science on films and the mutation test (17 December 2026; ran only
+                                         # locally before)
        "tests/test_band.py",             # Class 12 NCERT held back for the Unseen Chapter Challenge (16 December 2026)
        "tests/test_vm_tesseract.py",     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
        "tests/test_screen_words.py",     # words a phone can read, in their thing's colour (part 6)

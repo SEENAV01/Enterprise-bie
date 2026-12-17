@@ -49,7 +49,8 @@ SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canv
             "showplan", "notespages", "gamelevels",   # Phase 1 part C (agreement of 3 November 2026)
             "studio",  # the film-first course studio (Navin, 18 November 2026): tools/vm_studio.py, stage "questions" first
             "voice",   # P1-D: the clone voice on the CPU (tools/vm_voice.py speak); audio stays on the machine
-            "bank")    # the data bank's private copy (Navin, 17 December 2026): tools/data_bank.py private, index only
+            "bank",    # the data bank's private copy (Navin, 17 December 2026): tools/data_bank.py private, index only
+            "backup")  # its encrypted, versioned backups (Navin, 17 December 2026): tools/bank_backup.py
 # "coder" (Task 046 Part D2 addendum, Navin 2 November 2026): BIE's coder draws an SVG for each need no source had
 # (run_brain --section coder --from-run <canvas run> --library <shared library>), through the plan like the canvas section.
 # Task 046 one-shot test (Navin, 26 October 2026): "image" makes pictures with Codex's built-in image_gen tool through the
@@ -58,13 +59,21 @@ SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "canv
 # a studio film's picture look: studio_film.CUTAWAY_STYLES, or "mixed" (Navin's hybrid of 22 November 2026: close-ups of
 # machinery as structures with a controlled sheen, whole structures matte in controlled light)
 LOOKS = ("glossy", "mixed", "matte", "structure", "close_up", "overview", "asli", "asli_mixed")
-TOOL_SECTIONS = ("image", "look", "voice", "bank")
+TOOL_SECTIONS = ("image", "look", "voice", "bank", "backup")
 # "bank" (Navin, 17 December 2026, his approved scope: "Index only. Existing VM. Restricted access. No original media
 # migration. No credentials or secrets. No unnecessary privilege expansion. No additional paid resources."): the data
 # bank's index built on this machine from one pinned commit of the runs branch, read through GitHub's public endpoints
 # with no key, written owner-only to BIE_HOME/data_bank; the job carries only its commit, the run folder only numbers,
 # and the command runs with an environment that holds no key.
 BANK_FIELDS = {"job", "id", "section", "commit", "note"}
+# "backup" (Navin, 17 December 2026: a separate private GitHub repository for encrypted data bank backups, "approved for
+# the current encrypted index and manifest backup only"; the write credential out of reach of BIE's other jobs; the
+# master key never on this machine): the vault belongs to its own user "bievault" (deployment/codex-vm/bie-vault-setup,
+# run once by Navin), and this runner may only ask it, through one sudo rule, to back up the bank (handed over on stdin)
+# or to verify every known version. No setup, key or address ever comes in a job.
+BACKUP_FIELDS = {"job", "id", "section", "action", "note"}
+BACKUP_ACTIONS = ("backup", "verify")
+VAULT = ["sudo", "-n", "-u", "bievault", "/usr/local/sbin/bie-vault"]
 STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq", "dub", "copy",  # dub: autodub (Navin, 21 November 2026)
                  "chapter",    # the chapter's headings one after another by the taught chat (Navin, 28 November 2026)
                  "free",       # Codex ka khula namuna: no BIE film rules, only the script and Navin's goal (1 December 2026)
@@ -136,7 +145,7 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again", "commit"}
+               "form", "form_again", "commit", "action"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -147,6 +156,11 @@ def validate(job: dict) -> dict:
         raise JobError("bank: only id, commit (the runs branch's full commit id) and a note")
     if out.get("commit") and out["section"] != "bank":
         raise JobError("commit: only for bank")
+    if out["section"] == "backup":
+        if set(job) - BACKUP_FIELDS or out.get("action") not in BACKUP_ACTIONS:
+            raise JobError("backup: only id, action (backup or verify) and a note")
+    elif out.get("action"):
+        raise JobError("action: only for backup")
     if out.get("look") and out["look"] not in LOOKS:      # how a studio film's pictures are drawn (Navin, 24 November 2026)
         raise JobError("look: one of " + ", ".join(LOOKS))
     if out["maker"] not in MAKERS or out["reviewer"] not in REVIEWERS:
@@ -358,6 +372,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
     if job["section"] == "bank":
         return [python, "-B", str(ROOT / "tools" / "data_bank.py"), "private", "--commit", job["commit"],
                 "--dest", str(home() / "data_bank"), "--out", str(out)]
+    if job["section"] == "backup":                 # the vault user's two commands, nothing else
+        return VAULT + [job["action"]]
     if job["section"] == "voice":
         return [python, "-B", str(ROOT / "tools" / "vm_voice.py"), "speak", "--from-run", str(job["from_run"]),
                 "--video", str(job["videos"]), "--out", str(out), "--private", str(home() / "private" / "voice" / job["id"]),
@@ -505,6 +521,8 @@ def run_one(rep: Repo, name: str, *, python: str = sys.executable) -> dict:
     if job["section"] == "bank":         # no key, no sign-in, no OCR or model files: only what the copy needs
         env = bank_env(os.environ)
         return run_bank(rep, job, out, env, result, started, python)
+    if job["section"] == "backup":       # through the vault user only; this user never holds the vault's key
+        return run_backup(rep, job, out, result, started, python)
     try:                                 # the page reader's OCR (Navin, 11 December 2026: "BIE khud laaye"), no root
         if str(Path(__file__).resolve().parent) not in sys.path:
             sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -560,6 +578,47 @@ def bank_env(environ) -> dict:
     env = {k: environ[k] for k in BANK_ENV if environ.get(k)}
     env.update(BIE_HOME=str(home()), HOME=str(home()), PYTHONDONTWRITEBYTECODE="1")
     return env
+
+
+def bank_tar(folder: Path) -> bytes:
+    """The bank's index and manifest as a tar, the only thing handed to the vault user."""
+    import io
+    import tarfile
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as tar:
+        for name in ("index.jsonl", "MANIFEST.json"):
+            tar.add(str(folder / name), arcname=name, recursive=False)
+    return buf.getvalue()
+
+
+def run_backup(rep, job: dict, out: Path, result: dict, started: float, python: str) -> dict:
+    summary = {"schema": "bie.vault-backup/1", "action": job["action"], "status": "failed", "cost": {"total_inr": 0.0}}
+    try:
+        stdin = bank_tar(home() / "data_bank") if job["action"] == "backup" else b""
+        done = subprocess.run(argv(job, out, python), input=stdin, capture_output=True, timeout=3600,
+                              env=bank_env(os.environ))
+        result["exit_code"] = done.returncode
+        try:
+            summary = json.loads(done.stdout.decode("utf-8"))
+        except ValueError:
+            summary["error"] = ("the vault is not set up on this machine yet (sudo bie-vault-setup)"
+                                if b"sudo" in done.stderr or b"password" in done.stderr else
+                                (done.stderr.decode("utf-8", "replace")[-300:] or "no answer from the vault"))
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        summary["error"] = f"{type(exc).__name__}: {str(exc)[:200]}"
+    (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "RUN_LOG.txt").write_text(json.dumps({k: summary.get(k) for k in ("action", "status", "version", "error")}),
+                                     encoding="utf-8")
+    folder = f"runs/vm-{job['id']}-brain-{job['section']}"
+    try:
+        rep.commit_files(RESULTS_BRANCH, {folder: out}, f"VM job {job['id']} ({job['section']})")
+        published = f"{RESULTS_BRANCH}:{folder}"
+    except (RuntimeError, subprocess.CalledProcessError):
+        published = f"not published; kept on the machine in {out}"
+    result.update(status=summary.get("status", "failed"), results=published, finished_at=time.time(),
+                  minutes=round((time.time() - started) / 60, 1), cost_inr=0.0, error=summary.get("error"),
+                  backup={k: summary.get(k) for k in ("action", "version", "places", "versions_known", "unchanged")})
+    return result
 
 
 def run_bank(rep, job: dict, out: Path, env: dict, result: dict, started: float, python: str) -> dict:

@@ -78,6 +78,18 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
     rejected outputs with reasons, his feedback, before-and-after corrections, model, prompt and code versions, checks,
     time and cost, experiments and failed approaches, with the links between a task, its failures, corrections, checks and
     the accepted result, and permitted originals kept retrievable.
+    **Backups (Navin's card, 17 December 2026, 09:15 and after):** the VM keeps the working copy; an encrypted,
+    versioned backup goes to a separate private GitHub repository he owns (`bie-vault`), approved for the encrypted
+    index and manifest only. The master key is made and kept by him alone (never with an AI agent, in GitHub Secrets, in
+    logs or on the VM); the VM holds only his public lock and a deploy key that reaches that repository alone, kept by a
+    separate user (`bievault`, set up once by him with `bie-vault-setup` from a pinned, hash-checked commit) that BIE's
+    own jobs cannot read; they may only ask it to back up or verify. His review of 10:04 (verified hand-over, complete
+    versus partial verification, an offline tool with a published SHA-256 and a strict CSP, a key-file recovery test, a
+    trust record and offline copies against substitution and rollback) is met in the vault file before he makes his key. Versions
+    are only added, never replaced or deleted; every place is verified against the machine's ledger; a restore test and
+    a hand-over to a new machine's own lock run in his browser. GitHub is not BIE's permanent storage: the backup tool's
+    places are configurable (git, folder; Google Drive, S3-compatible storage, another VM or BIE's own machines later),
+    several at once, with no change to BIE's intelligence or production. No paid service, nothing destructive.
 12. **Training (B6 updated).** Navin consulted his lawyer and was advised that training is permissible within the scope
     they discussed. Approved: training-oriented organisation, collection and dataset preparation within that scope and
     the existing resources; training eligibility recorded separately per source and content category; material whose

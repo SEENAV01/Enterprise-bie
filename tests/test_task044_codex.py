@@ -446,6 +446,53 @@ class VmJobs(FakeCodex):
         self.assertEqual(published, {"runs/vm-bank-copy-1-brain-bank": ["RUN_LOG.txt", "SUMMARY.json"]})
         self.assertNotIn("ocr", result)                                 # nothing else is set up for the copy
 
+    def test_the_backup_job_only_asks_the_vault_user_to_back_up_or_verify(self):
+        """Navin, 17 December 2026: the vault's write credential out of reach of BIE's other jobs; no setup, key or
+        address ever comes in a job."""
+        job = codex_vm.validate({"job": "bie.vm-job/1", "id": "backup-1", "section": "backup", "action": "backup"})
+        self.assertEqual(codex_vm.argv(job, Path("/out"), python="py"),
+                         ["sudo", "-n", "-u", "bievault", "/usr/local/sbin/bie-vault", "backup"])
+        base = {"job": "bie.vm-job/1", "id": "b", "section": "backup"}
+        bad = [dict(base, action="setup"), dict(base, action="delete"), dict(base),
+               dict(base, action="backup", recipient="age1" + "q" * 58),
+               dict(base, action="backup", place_url="git@github.com:x/y.git"),
+               dict(base, action="backup", source="https://x.invalid/a"), dict(self.JOB, action="backup")]
+        for one in bad:
+            with self.subTest(job=str(one)[:80]), self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(one)
+
+    def test_the_backup_job_hands_over_only_the_index_and_manifest_and_publishes_numbers(self):
+        import tarfile
+        import io
+        base = Path(self.tmp.name)
+        bank = base / "home" / "data_bank"
+        bank.mkdir(parents=True)
+        (bank / "index.jsonl").write_text('{"id": "a run"}\n')
+        (bank / "MANIFEST.json").write_text("{}")
+        (bank / "versions").mkdir()
+        rep = mock.Mock()
+        rep.show.return_value = json.dumps({"job": "bie.vm-job/1", "id": "backup-1", "section": "backup",
+                                            "action": "backup"})
+        published, seen = {}, {}
+        rep.commit_files.side_effect = lambda branch, files, message: published.update(
+            {k: sorted(p.name for p in v.iterdir()) for k, v in files.items()})
+        real = codex_vm.subprocess.run
+
+        def fake(cmd, **kw):
+            if cmd[:2] == ["sudo", "-n"]:
+                seen["cmd"], seen["env"] = cmd, kw.get("env") or {}
+                seen["names"] = sorted(tarfile.open(fileobj=io.BytesIO(kw["input"])).getnames())
+                return subprocess.CompletedProcess(cmd, 0, json.dumps({"status": "ok", "action": "backup",
+                                                                       "version": "v1"}).encode(), b"")
+            return real(cmd, **kw)
+        with mock.patch.dict(os.environ, {"BIE_HOME": str(base / "home"), "GEMINI_API_KEY": "k"}), \
+                mock.patch.object(codex_vm.subprocess, "run", side_effect=fake):
+            result = codex_vm.run_one(rep, "jobs/backup-1.json")
+        self.assertEqual((result["status"], result["backup"]["version"]), ("ok", "v1"))
+        self.assertEqual(seen["names"], ["MANIFEST.json", "index.jsonl"])          # nothing else of the bank
+        self.assertNotIn("GEMINI_API_KEY", seen["env"])
+        self.assertEqual(published, {"runs/vm-backup-1-brain-backup": ["RUN_LOG.txt", "SUMMARY.json"]})
+
     def test_the_math_readers_checked_files_are_named_for_the_job(self):
         from bie.brain import ganit
         env = {}
