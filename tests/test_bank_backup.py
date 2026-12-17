@@ -7,6 +7,7 @@ lane from tests/vault/test_bank_backup_seal.py (checked below)."""
 import hashlib
 import json
 import os
+import shutil
 import stat
 import subprocess
 import sys
@@ -68,6 +69,105 @@ class MasterKey(unittest.TestCase):
         lane = (ROOT / ".github" / "workflows" / "task038-live-ai.yml").read_text(encoding="utf-8")
         self.assertGreaterEqual(lane.count("pip install 'pyrage==1.4.0'"), 2)
         self.assertIn("tests/vault/**", lane)
+
+
+GOOD = {
+    "check": {"schema": "bie.vault-check/1", "index_sha256": "a" * 64, "index_bytes": 10, "records": 5,
+              "manifest_sha256": "b" * 64, "made_at": 1797480000.0},
+    "meta": {"schema": "bie.vault-version/1", "version": "20261217T040000Z-0123456789ab", "made_at": 1797480000.0,
+             "recipients": [LOCK], "files": {n: {"sha256": "c" * 64, "bytes": 9}
+                                             for n in ("CHECK.json.age", "MANIFEST.json.age", "index.jsonl.age")}},
+    "manifest": {"schema": "bie.data-bank-manifest/2", "sha256": "d" * 64, "records": 5},
+    "trust": {"schema": "bie.vault-trust/1", "versions": [
+        {"version": "20261217T040000Z-0123456789ab", "made_at": 1797480000.0, "records": 5, "index_sha256": "e" * 64,
+         "files": {n: "f" * 64 for n in ("CHECK.json.age", "MANIFEST.json.age", "index.jsonl.age")}}]},
+    "offline": {"schema": "bie.vault-offline/1", "version": "20261217T040000Z-0123456789ab",
+                "files": {n: "YWdl" for n in ("CHECK.json.age", "MANIFEST.json.age", "index.jsonl.age", "meta.json")}},
+}
+
+
+def broken(kind: str) -> list:
+    """Every way a mandatory structure can fail: missing, null, the wrong kind of value, each field gone or mistyped."""
+    good = GOOD[kind]
+    cases = [None, [], "x", 5, True, {}]
+    for k, v in good.items():
+        cases.append({x: y for x, y in good.items() if x != k})                        # a field missing
+        wrongs = [None, 5 if isinstance(v, str) else "5"] + ([] if isinstance(v, list) else [[]]) + \
+            ([] if isinstance(v, dict) else [{}])
+        for wrong in wrongs:
+            cases.append(dict(good, **{k: wrong}))                                         # a field mistyped
+    return cases
+
+
+class StrictStructures(unittest.TestCase):
+    """Astra (17 December 2026): a correctly sealed CHECK.json whose value was null passed complete verification and
+    handover. Every mandatory structure the page or the machine trusts is now checked whole."""
+
+    def rules(self, cases: dict) -> dict:
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "node is needed to run the page's own rules")
+        page = bank_backup.PAGE.read_text(encoding="utf-8")
+        block = page.split("// <rules>", 1)[1].split("\n", 1)[1].split("// </rules>", 1)[0]
+        js = block + "\nconst cases = " + json.dumps(cases) + ";\nconst out = {};\n" + \
+            "for (const [k, list] of Object.entries(cases)) out[k] = list.map(c => " + \
+            "k === 'record' ? (RULES.record(c) ? [] : ['bad']) : RULES[k](c));\n" + \
+            "process.stdout.write(JSON.stringify(out));"
+        run = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout)
+
+    def test_the_page_refuses_every_missing_null_malformed_or_mistyped_structure(self):
+        kinds = ("check", "meta", "manifest", "trust", "offline")
+        bad = {k: broken(k) for k in kinds}
+        bad["check"].append(dict(GOOD["check"], records=0))
+        bad["check"].append(dict(GOOD["check"], records=1.5))
+        bad["check"].append(dict(GOOD["check"], index_sha256="abc"))
+        bad["meta"].append(dict(GOOD["meta"], files={"CHECK.json.age": GOOD["meta"]["files"]["CHECK.json.age"]}))
+        bad["meta"].append(dict(GOOD["meta"], recipients=["age1short"]))
+        bad["meta"].append(dict(GOOD["meta"], version="v1"))
+        bad["trust"].append(dict(GOOD["trust"], versions=[None]))
+        bad["offline"].append(dict(GOOD["offline"], files=dict(GOOD["offline"]["files"], **{"meta.json": 7})))
+        bad["record"] = [None, [], {}, {"id": "", "schema": "bie.data-bank/2"}, {"id": "x", "schema": "other"}]
+        got = self.rules(bad)
+        for k, results in got.items():
+            for case, problems in zip(bad[k], results):
+                with self.subTest(kind=k, case=case):
+                    self.assertTrue(problems, f"{k} accepted: {case!r}")
+        ok = self.rules({k: [GOOD[k]] for k in kinds} | {"record": [{"id": "vm-r1", "schema": "bie.data-bank/2"}]})
+        for k, results in ok.items():
+            self.assertEqual(results, [[]], f"a whole {k} was refused: {results}")
+        self.assertEqual(self.rules({"trust": [dict(GOOD["trust"], versions=[])]})["trust"], [[]])
+
+    def test_the_page_never_passes_a_structure_it_did_not_check(self):
+        page = bank_backup.PAGE.read_text(encoding="utf-8")
+        for use in ("RULES.meta(meta)", "RULES.check(check)", "RULES.manifest(manifest)", "RULES.record(r)",
+                    "RULES.offline(o)", "RULES.trust(o)", "CHECK ya MANIFEST jaanch mein shaamil nahi ho saki"):
+            self.assertIn(use, page)
+
+    def test_the_machine_refuses_a_bank_that_does_not_hold(self):
+        index = INDEX.encode()
+        good = {"schema": "bie.data-bank-manifest/2", "sha256": hashlib.sha256(index).hexdigest(), "records": 5}
+        self.assertEqual(bank_backup.check_bank({"index.jsonl": index, "MANIFEST.json": json.dumps(good).encode()}), 5)
+        for manifest in (None, [], "x", {}, dict(good, sha256="0" * 64), dict(good, records="5"), dict(good, records=4),
+                         {k: v for k, v in good.items() if k != "records"}, dict(good, schema="x"),
+                         dict(good, bytes=1)):
+            with self.subTest(manifest=manifest), self.assertRaises(bank_backup.BackupError):
+                bank_backup.check_bank({"index.jsonl": index, "MANIFEST.json": json.dumps(manifest).encode()})
+        for idx in (b"", b"null\n", INDEX.encode() + b"[]\n", b'{"id": "x"}\n', b"not json\n"):
+            m = dict(good, sha256=hashlib.sha256(idx).hexdigest(), records=max(1, idx.count(b"\n")))
+            with self.subTest(index=idx[:20]), self.assertRaises(bank_backup.BackupError):
+                bank_backup.check_bank({"index.jsonl": idx, "MANIFEST.json": json.dumps(m).encode()})
+
+    def test_a_broken_ledger_line_stops_verification(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            home = home_with(tmp, [{"name": "usb", "kind": "folder", "path": str(tmp / "usb")}], LOCK)
+            for line in ("null", "[]", '{"version": "v1"}', "not json"):
+                (home / "backup" / "ledger.jsonl").write_text(line + "\n", encoding="utf-8")
+                with self.subTest(line=line):
+                    got = bank_backup.verify(home, tmp / "out")
+                    self.assertEqual(got["status"], "failed")
+                    self.assertIn("ledger line 1", got["error"])
 
 
 class Setup(unittest.TestCase):

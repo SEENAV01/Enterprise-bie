@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="hi"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fLwtP/6nCwj6KNqYwUHlXBLkBMF3GXesOm7bV7UJrvI=' 'sha256-jHfq8x5JinItDsuJmVe4A/Qc6ws68cXh/Ze8vkn/wpw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fLwtP/6nCwj6KNqYwUHlXBLkBMF3GXesOm7bV7UJrvI=' 'sha256-Dvs1DucJLBU3G0ukZ3skR9ubVoWwWVv2c3dBWs0WbPc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIE vault ki chaabi</title>
@@ -253,6 +253,78 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
   const $ = id => document.getElementById(id);
   const enc = new TextEncoder(), dec = new TextDecoder();
   const SEALED = ["index.jsonl.age", "MANIFEST.json.age", "CHECK.json.age"];
+
+  // <rules> the exact shape of every structure the page trusts: a missing, null, malformed or mistyped one fails
+  const RULES = (() => {
+    const HEX = /^[0-9a-f]{64}$/, VERSION = /^\d{8}T\d{6}Z-[0-9a-f]{12}$/, LOCK = /^age1[0-9a-z]{58}$/;
+    const B64 = /^[A-Za-z0-9+/]+={0,2}$/;
+    const SEALED = ["CHECK.json.age", "MANIFEST.json.age", "index.jsonl.age"];
+    const kind = x => x === null ? "null" : Array.isArray(x) ? "array" : typeof x;
+    const isObj = x => kind(x) === "object";
+    const T = {
+      hex: v => typeof v === "string" && HEX.test(v),
+      count: v => Number.isInteger(v) && v >= 1,
+      time: v => typeof v === "number" && Number.isFinite(v) && v > 1.5e9 && v < 4.1e9,
+      version: v => typeof v === "string" && VERSION.test(v),
+      locks: v => Array.isArray(v) && v.length >= 1 && v.every(x => typeof x === "string" && LOCK.test(x)),
+      text: v => typeof v === "string" && v.length > 0
+    };
+    function shape(o, where, fields, out) {
+      if (!isObj(o)) { out.push(where + ": object hona chahiye, mila " + kind(o)); return false; }
+      let ok = true;
+      for (const [k, t] of Object.entries(fields)) {
+        if (!Object.prototype.hasOwnProperty.call(o, k)) { out.push(where + ': "' + k + '" nahi hai'); ok = false; }
+        else if (typeof t === "string" ? o[k] !== t : !t(o[k])) { out.push(where + ': "' + k + '" galat hai (' + kind(o[k]) + ")"); ok = false; }
+      }
+      return ok;
+    }
+    function names(o, want, where, out) {
+      const got = Object.keys(o).sort().join(", "), need = [...want].sort().join(", ");
+      if (got !== need) { out.push(where + ": theek yahi honi chahiye: " + need + " (mili: " + (got || "kuch nahi") + ")"); return false; }
+      return true;
+    }
+    function meta(o) {
+      const out = [];
+      if (shape(o, "meta.json", {schema: "bie.vault-version/1", version: T.version, made_at: T.time, recipients: T.locks,
+                                 files: isObj}, out) && names(o.files, SEALED, "meta.json files", out))
+        for (const n of SEALED) shape(o.files[n], "meta.json files." + n, {sha256: T.hex, bytes: T.count}, out);
+      return out;
+    }
+    function check(o) {
+      const out = [];
+      shape(o, "CHECK", {schema: "bie.vault-check/1", index_sha256: T.hex, index_bytes: T.count, records: T.count,
+                         manifest_sha256: T.hex, made_at: T.time}, out);
+      return out;
+    }
+    function manifest(o) {
+      const out = [];
+      if (shape(o, "MANIFEST", {schema: v => typeof v === "string" && v.startsWith("bie.data-bank-manifest/"),
+                                sha256: T.hex, records: T.count}, out) && "bytes" in o && !T.count(o.bytes))
+        out.push('MANIFEST: "bytes" galat hai (' + kind(o.bytes) + ")");
+      return out;
+    }
+    const record = o => isObj(o) && T.text(o.id) && typeof o.schema === "string" && o.schema.startsWith("bie.data-bank/");
+    function offline(o) {
+      const out = [];
+      if (shape(o, "offline copy", {schema: "bie.vault-offline/1", version: T.version, files: isObj}, out) &&
+          names(o.files, [...SEALED, "meta.json"], "offline copy files", out))
+        for (const [n, v] of Object.entries(o.files)) if (typeof v !== "string" || !B64.test(v)) out.push("offline copy: " + n + " base64 nahi");
+      return out;
+    }
+    function trust(o) {
+      const out = [];
+      if (shape(o, "bharose ka record", {schema: "bie.vault-trust/1", versions: Array.isArray}, out))
+        o.versions.forEach((x, i) => {
+          const w = "bharose ka record versions[" + i + "]";
+          if (shape(x, w, {version: T.version, made_at: T.time, records: T.count, index_sha256: T.hex, files: isObj}, out) &&
+              names(x.files, SEALED, w + " files", out))
+            for (const n of SEALED) if (!T.hex(x.files[n])) out.push(w + " files." + n + ": hash galat");
+        });
+      return out;
+    }
+    return {meta, check, manifest, record, offline, trust, kind};
+  })();
+  // </rules>
   let identity = "", recipient = "";
 
   // ---- small helpers -------------------------------------------------------------------------------------------
@@ -400,7 +472,12 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
       const name = f.name.replace(/^.*[\\/]/, ""), bytes = await readFile(f);
       if (name.endsWith(".json") && name !== "meta.json") {
         let o = null; try { o = JSON.parse(dec.decode(bytes)); } catch (e) {}
-        if (o && o.schema === "bie.vault-offline/1") { for (const [n, v] of Object.entries(o.files || {})) files[n] = unb64(v); continue; }
+        if (o && o.schema === "bie.vault-offline/1") {
+          const bad = RULES.offline(o);
+          if (bad.length) throw new Error("Offline copy kharab hai: " + bad.join("; "));
+          for (const [n, v] of Object.entries(o.files)) files[n] = unb64(v);
+          continue;
+        }
         if (o && o.schema === "bie.vault-trust/1") continue;                     // a trust record, not a version file
       }
       files[name] = bytes;
@@ -415,19 +492,19 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
     if (missing.length) return {level: "fail", problems: ["File nahi mili: " + missing.join(", ") + " (ek version ki saari files ek saath chuniye)"], notes, rows};
     let meta = null;
     if (files["meta.json"]) {                         // the sealed files are the ones this version recorded
-      try { meta = JSON.parse(dec.decode(files["meta.json"])); } catch (e) { problems.push("meta.json padhi nahi gayi"); }
-      if (meta) {
-        if (meta.schema !== "bie.vault-version/1") problems.push("meta.json ka schema anjaana: " + meta.schema);
-        const listed = Object.keys(meta.files || {}).sort();
-        if (listed.join() !== [...SEALED].sort().join()) problems.push("meta.json mein sealed files ki suchi poori nahi");
+      let parsed = false;
+      try { meta = JSON.parse(dec.decode(files["meta.json"])); parsed = true; } catch (e) { problems.push("meta.json padhi nahi gayi"); }
+      const bad = parsed ? RULES.meta(meta) : [];
+      if (bad.length) { problems.push(...bad); meta = null; }
+      if (parsed && !bad.length) {
         for (const n of SEALED) {
-          const want = (meta.files || {})[n] || {};
+          const want = meta.files[n];
           if (await sha256(files[n]) !== want.sha256) problems.push(n + ": iska hash is version ke meta.json se nahi milta (kisi aur version ki file?)");
           else if (want.bytes !== files[n].length) problems.push(n + ": size meta.json se nahi milta");
         }
-        const tail = String(meta.version || "").split("-").pop();
+        const tail = meta.version.split("-").pop();
         if (tail !== (await sha256(files["index.jsonl.age"])).slice(0, 12)) problems.push("version ka naam index file ke hash se nahi milta");
-        rows.push(["Version", String(meta.version || "")], ["Bana", meta.made_at ? new Date(meta.made_at * 1000).toLocaleString() : ""]);
+        rows.push(["Version", meta.version], ["Bana", new Date(meta.made_at * 1000).toLocaleString()]);
       }
     } else notes.push("meta.json nahi chuni: taala-band files is version ke record se nahi milayi gayin, isliye jaanch aadhi hai.");
     const d = new A.Decrypter(); d.addIdentity(key);
@@ -438,12 +515,15 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
     }
     if (Object.keys(plain).length < SEALED.length) return {level: "fail", problems, notes, rows};
     let check = null, manifest = null;
-    try { check = JSON.parse(dec.decode(plain["CHECK.json.age"])); } catch (e) { problems.push("CHECK padhi nahi gayi"); }
-    try { manifest = JSON.parse(dec.decode(plain["MANIFEST.json.age"])); } catch (e) { problems.push("MANIFEST padhi nahi gayi"); }
+    try { check = JSON.parse(dec.decode(plain["CHECK.json.age"])); } catch (e) { problems.push("CHECK padhi nahi gayi"); check = undefined; }
+    try { manifest = JSON.parse(dec.decode(plain["MANIFEST.json.age"])); } catch (e) { problems.push("MANIFEST padhi nahi gayi"); manifest = undefined; }
+    if (check !== undefined) { const bad = RULES.check(check); if (bad.length) { problems.push(...bad); check = null; } } else check = null;
+    if (manifest !== undefined) { const bad = RULES.manifest(manifest); if (bad.length) { problems.push(...bad); manifest = null; } } else manifest = null;
     const index = plain["index.jsonl.age"], ih = await sha256(index), mh = await sha256(plain["MANIFEST.json.age"]);
     const lines = dec.decode(index).split("\n").filter(l => l.trim());
     const ids = new Set(); let whole = 0, schema = "";
-    for (const l of lines) { try { const r = JSON.parse(l); if (r.id && String(r.schema || "").startsWith("bie.data-bank/")) { whole++; ids.add(r.id); schema = r.schema; } } catch (e) {} }
+    for (const l of lines) { try { const r = JSON.parse(l); if (RULES.record(r)) { whole++; ids.add(r.id); schema = r.schema; } } catch (e) {} }
+    if (!lines.length) problems.push("index khali hai: ek bhi record nahi");
     if (check) {
       if (check.schema !== "bie.vault-check/1") problems.push("CHECK ka schema anjaana: " + check.schema);
       if (check.index_sha256 !== ih) problems.push("index ka hash CHECK se nahi milta (index aur CHECK alag versions ke?)");
@@ -455,12 +535,15 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
     if (manifest) {
       if (!String(manifest.schema || "").startsWith("bie.data-bank-manifest/")) problems.push("MANIFEST ka schema anjaana: " + manifest.schema);
       if (manifest.sha256 !== ih) problems.push("MANIFEST mein likha index hash khule index se nahi milta");
-      if (manifest.records !== undefined && manifest.records !== lines.length) problems.push("MANIFEST ki ginti index se nahi milti");
+      if (manifest.records !== lines.length) problems.push("MANIFEST ki ginti index se nahi milti");
+      if ("bytes" in manifest && manifest.bytes !== index.length) problems.push("MANIFEST ka size index se nahi milta");
     }
     if (whole !== lines.length) problems.push((lines.length - whole) + " records poore nahi (schema bie.data-bank/… nahi)");
     if (ids.size !== whole) problems.push("kuch record ids dohraaye gaye hain");
     rows.push(["Records", String(lines.length)], ["Schema", schema], ["Index sha256", ih, true],
               ["Runs commit", String((manifest || {}).runs_commit || ""), true]);
+    const whole_set = check && manifest;                 // a step that skipped a structure can never pass
+    if (!whole_set && !problems.length) problems.push("CHECK ya MANIFEST jaanch mein shaamil nahi ho saki");
     const level = problems.length ? "fail" : (meta ? "complete" : "partial");
     return {level, problems, notes, rows, meta, check, plain, files};
   }
@@ -475,7 +558,13 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
   // ---- a trust record kept offline (review E) -----------------------------------------------------------------------
   async function trustOf(input) {
     for (const f of input.files) {
-      try { const o = JSON.parse(dec.decode(await readFile(f))); if (o.schema === "bie.vault-trust/1") return o; } catch (e) {}
+      let o = null;
+      try { o = JSON.parse(dec.decode(await readFile(f))); } catch (e) { continue; }
+      if (o && o.schema === "bie.vault-trust/1") {
+        const bad = RULES.trust(o);
+        if (bad.length) throw new Error("Bharose ka record kharab hai: " + bad.join("; "));
+        return o;
+      }
     }
     return null;
   }

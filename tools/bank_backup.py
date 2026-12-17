@@ -52,6 +52,8 @@ RECIPIENT = re.compile(r"^age1[0-9a-z]{58}$")
 SECRET = re.compile(r"AGE-SECRET-KEY-", re.I)
 GIT_URL = re.compile(r"^git@[a-z0-9.-]+:[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git$")
 NAME = re.compile(r"^[a-z][a-z0-9-]{0,30}$")
+VERSION = re.compile(r"^\d{8}T\d{6}Z-[0-9a-f]{12}$")
+HEX = re.compile(r"^[0-9a-f]{64}$")
 # GitHub's published SSH host key fingerprints (docs.github.com, "GitHub's SSH key fingerprints"); a git target on
 # github.com is reached only when the key the host shows matches
 HOST_FINGERPRINTS = {"github.com": {"SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"}}
@@ -109,15 +111,12 @@ def recipients_of(home: Path) -> list:
 def seal(bank: Path, recipients: list, made_at: float | None = None) -> tuple:
     """(version id, {file name: bytes}) for one backup of the bank folder: the index and manifest sealed, a sealed
     check of their plain hashes, and meta.json with the sealed files' hashes."""
+    plain = {n: (bank / n).read_bytes() for n in FILES}
+    index = plain["index.jsonl"]
+    records = check_bank(plain)                    # before anything is sealed: a bank that does not hold is refused
     import pyrage
     from pyrage import x25519
     locks = [x25519.Recipient.from_str(r) for r in recipients]
-    plain = {n: (bank / n).read_bytes() for n in FILES}
-    index = plain["index.jsonl"]
-    records = sum(1 for line in index.decode("utf-8").splitlines() if line.strip())
-    manifest = json.loads(plain["MANIFEST.json"])
-    if manifest.get("sha256") and manifest["sha256"] != sha(index):
-        raise BackupError("the bank's manifest does not match its index: nothing sealed")
     made_at = time.time() if made_at is None else made_at
     check = {"schema": "bie.vault-check/1", "index_sha256": sha(index), "index_bytes": len(index), "records": records,
              "manifest_sha256": sha(plain["MANIFEST.json"]), "made_at": made_at}
@@ -248,6 +247,38 @@ def config_of(home: Path) -> dict:
     return cfg
 
 
+def _is_count(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 1
+
+
+def check_bank(plain: dict) -> int:
+    """The bank's index and manifest, strictly: every record a whole object, the manifest an object whose hash and
+    count match the index. Missing, null, malformed or mistyped fails (nothing is sealed). Returns the record count."""
+    index = plain["index.jsonl"]
+    try:
+        lines = [json.loads(x) for x in index.decode("utf-8").splitlines() if x.strip()]
+        manifest = json.loads(plain["MANIFEST.json"])
+    except (UnicodeDecodeError, ValueError) as exc:
+        raise BackupError(f"the bank does not parse: {exc}") from None
+    if not lines:
+        raise BackupError("the bank's index is empty: nothing sealed")
+    bad = [i for i, r in enumerate(lines) if not (isinstance(r, dict) and isinstance(r.get("id"), str) and r["id"]
+                                                    and str(r.get("schema") or "").startswith("bie.data-bank/"))]
+    if bad:
+        raise BackupError(f"{len(bad)} index records are not whole (first at line {bad[0] + 1}): nothing sealed")
+    if not isinstance(manifest, dict):
+        raise BackupError(f"the bank's manifest must be an object, not {type(manifest).__name__}: nothing sealed")
+    if not str(manifest.get("schema") or "").startswith("bie.data-bank-manifest/"):
+        raise BackupError("the bank's manifest has no data-bank schema: nothing sealed")
+    if manifest.get("sha256") != sha(index):
+        raise BackupError("the bank's manifest does not match its index: nothing sealed")
+    if not _is_count(manifest.get("records")) or manifest["records"] != len(lines):
+        raise BackupError("the bank's manifest count does not match its index: nothing sealed")
+    if "bytes" in manifest and manifest["bytes"] != len(index):
+        raise BackupError("the bank's manifest size does not match its index: nothing sealed")
+    return len(lines)
+
+
 def targets_of(cfg: dict) -> list:
     return [KINDS[t["kind"]](**t) for t in cfg.get("targets") or []]
 
@@ -255,8 +286,30 @@ def targets_of(cfg: dict) -> list:
 # ---- the jobs -----------------------------------------------------------------------------------------------------
 
 def _ledger(home: Path) -> list:
+    """The machine's own record of every version made, strictly: a broken line stops the job, never skips it."""
     path = home / "backup" / "ledger.jsonl"
-    return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()] if path.exists() else []
+    if not path.exists():
+        return []
+    out = []
+    for i, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            line = json.loads(raw)
+        except ValueError:
+            raise BackupError(f"ledger line {i} does not parse") from None
+        files = line.get("files") if isinstance(line, dict) else None
+        ok = (isinstance(line, dict) and VERSION.match(str(line.get("version") or "")) is not None
+              and isinstance(line.get("made_at"), (int, float)) and not isinstance(line.get("made_at"), bool)
+              and isinstance(files, dict) and sorted(files) == sorted(SEALED + PLAIN)
+              and all(isinstance(v, str) and HEX.match(v) for v in files.values())
+              and isinstance(line.get("places"), list) and all(isinstance(x, str) and NAME.match(x)
+                                                                for x in line["places"])
+              and isinstance(line.get("index_sha256"), str) and HEX.match(line["index_sha256"]) is not None)
+        if not ok:
+            raise BackupError(f"ledger line {i} is not a whole version record")
+        out.append(line)
+    return out
 
 
 def _summary(out, summary: dict) -> dict:
