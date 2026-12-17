@@ -29,6 +29,8 @@ from __future__ import annotations
 
 import re
 
+from bie.brain import gyaan
+
 # ---- the process data ------------------------------------------------------------------------------------------
 
 # the high and the low side of the H⁺ gradient, as films and scripts name them
@@ -170,6 +172,8 @@ def claims(text: str) -> list[str]:
             if re.search(H_PLUS, c, re.I) and re.search(AT_ONCE, c) and not NOT.search(c):
                 out.append(f"water's H⁺ said to leave all at once ({c[:70]!r}); its four H⁺ leave over the S-state "
                            "cycle (1 : 0 : 1 : 2), one or two at a time")
+    # the line read as claims and checked against knowledge kept as data (bie/brain/gyaan.py, 17 December 2026)
+    out += [f"gyaan {x}" for x in gyaan.claims(text)]
     return out
 
 
@@ -249,11 +253,13 @@ def bare_charges(text: str) -> list[str]:
 
 def words(film: dict, question: dict | None = None) -> list[str]:
     """The checks on what a film says and shows that need no picture areas: claims, charges and look-alikes."""
-    out = []
+    out, previous = [], ""
     for shot in film.get("shots") or []:
         for n, s in enumerate(shot.get("sentences") or [], 1):
             roman = str(s.get("roman") or "")
-            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + bare_charges(roman)]
+            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + bare_charges(roman)
+                    + [f"gyaan {c}" for c in gyaan.claims_in_context(previous, roman)]]
+            previous = roman
     out += charges(film)
     if question:
         out += confusions(film, question)
