@@ -352,7 +352,8 @@ def backup(home: Path, bank: Path, out: Path, made_at: float | None = None) -> d
         if known and known[-1].get("index_sha256") == index_sha and set(known[-1].get("places") or []) >= {
                 t["name"] for t in cfg.get("targets") or []}:
             summary.update(status="ok", unchanged=True, version=known[-1]["version"], places={},
-                           versions_known=len(known), error=None)
+                           versions_known=len(known), error=None,
+                           verification="not run: nothing changed, so no version was made; run verify")
             return _summary(out, summary)                # the bank has not changed: no new version
         version, files = seal(bank, recipients_of(home), made_at)
         line = {"version": version, "made_at": json.loads(files["meta.json"])["made_at"],
@@ -378,31 +379,114 @@ def backup(home: Path, bank: Path, out: Path, made_at: float | None = None) -> d
 
 
 def verify(home: Path, out: Path) -> dict:
-    """Every version the machine's ledger knows, in every place it was put: there, with the same sealed bytes."""
-    summary = {"schema": "bie.vault-verify/1", "section": "backup", "action": "verify", "status": "failed",
-               "cost": {"total_inr": 0.0}, "error": None}
+    """Every configured place against the machine's own ledger, in both directions (Astra, 17 December 2026). The
+    answer is exactly one of:
+
+    - ``unconfigured``: no backup place is configured;
+    - ``empty``: places are configured, no version was ever made and none is found (first-time setup);
+    - ``failed``: a version the ledger put into a place is missing there, or its bytes changed;
+    - ``incomplete``: versions were made, but some configured place holds none of them that verifies;
+    - ``unverified``: a place holds something the ledger does not know (or the ledger is empty while a place holds
+      versions): kept as it is, never deleted, never trusted;
+    - ``ok``: every version the ledger put into every place is there with the same bytes, and nothing unknown.
+
+    This is hash matching of the sealed files only. Whether a version can actually be restored needs the master key and
+    is checked offline (``restore_check``, the vault page); a machine-to-machine disaster recovery is not tested here."""
+    summary = {"schema": "bie.vault-verify/2", "section": "backup", "action": "verify", "status": "failed",
+               "verified": False, "cost": {"total_inr": 0.0}, "error": None}
     try:
         cfg, ledger = config_of(home), _ledger(home)
+        targets = targets_of(cfg)
+        if not targets:
+            summary.update(status="unconfigured", places={}, versions_known=len(ledger), verified_versions=0,
+                           error="no backup place is configured")
+            return _summary(out, summary)
         report = {}
-        for t in targets_of(cfg):
+        for t in targets:
             if isinstance(t, GitTarget):
                 t.sync()
-            missing, changed = [], []
-            for line in ledger:
-                if t.name not in (line.get("places") or []):
-                    continue
+            expected = [line for line in ledger if t.name in (line.get("places") or [])]
+            present = set(t.versions())
+            missing, changed, verified = [], [], []
+            for line in expected:
                 got = t.files(line["version"])
                 if not got:
                     missing.append(line["version"])
                 elif {n: sha(b) for n, b in sorted(got.items())} != line["files"]:
                     changed.append(line["version"])
-            report[t.name] = {"versions": len(t.versions()), "missing": missing, "changed": changed}
-        ok = all(not r["missing"] and not r["changed"] for r in report.values())
-        summary.update(status="ok" if ok else "failed", places=report, versions_known=len(ledger),
-                       error=None if ok else "a version is missing or changed in a place: see places")
+                else:
+                    verified.append(line["version"])
+            unknown = sorted(present - {line["version"] for line in expected})
+            report[t.name] = {"expected": len(expected), "present": len(present), "verified": verified,
+                              "missing": missing, "changed": changed, "unknown": unknown}
+        if any(r["missing"] or r["changed"] for r in report.values()):
+            status, error = "failed", "a version is missing or changed in a place: see places"
+        elif not ledger and all(r["present"] == 0 for r in report.values()):
+            status, error = "empty", None
+        elif not ledger or any(r["unknown"] for r in report.values()):
+            status, error = "unverified", "a place holds versions this machine's ledger does not know: kept, not trusted"
+        elif any(not r["verified"] for r in report.values()):
+            status, error = "incomplete", "a configured place holds no version that verifies yet"
+        else:
+            status, error = "ok", None
+        summary.update(status=status, verified=status == "ok", places=report, versions_known=len(ledger),
+                       verified_versions=sum(len(r["verified"]) for r in report.values()), error=error,
+                       scope="sealed files' hashes against the ledger; restore needs the master key (offline)")
     except (BackupError, OSError, ValueError) as exc:
         summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
     return _summary(out, summary)
+
+
+def restore_check(files: dict, identities: list, plain_bank: dict | None = None) -> dict:
+    """Open one version with a key and check it whole, as the vault page does: every mandatory structure strict, every
+    hash and count, and (when the original bank is given, in a test) byte for byte against it. Offline only: the
+    machine never holds a master key; tests use a throwaway key and dummy records."""
+    import pyrage
+    problems = []
+    names = set(SEALED + PLAIN)
+    if set(files) != names:
+        return {"ok": False, "problems": [f"files must be exactly {sorted(names)}"]}
+    meta = json.loads(files["meta.json"].decode("utf-8"))
+    if not isinstance(meta, dict) or meta.get("schema") != "bie.vault-version/1" or not isinstance(meta.get("files"), dict):
+        return {"ok": False, "problems": ["meta.json is not a whole version record"]}
+    for n in SEALED:
+        want = meta["files"].get(n)
+        if not isinstance(want, dict) or want.get("sha256") != sha(files[n]) or want.get("bytes") != len(files[n]):
+            problems.append(f"{n}: not the file this version recorded")
+    try:
+        plain = {n: pyrage.decrypt(files[n], identities) for n in SEALED}
+    except pyrage.DecryptError:
+        return {"ok": False, "problems": problems + ["the key does not open this version"]}
+    try:
+        check = json.loads(plain["CHECK.json.age"].decode("utf-8"))
+    except ValueError:
+        check = None
+    need = {"schema": str, "index_sha256": str, "index_bytes": int, "records": int, "manifest_sha256": str,
+            "made_at": (int, float)}
+    if not isinstance(check, dict) or check.get("schema") != "bie.vault-check/1" or any(
+            not isinstance(check.get(k), t) or isinstance(check.get(k), bool) for k, t in need.items()):
+        problems.append("CHECK is not a whole object")
+        check = None
+    index, manifest_raw = plain["index.jsonl.age"], plain["MANIFEST.json.age"]
+    try:
+        bank = {"index.jsonl": index, "MANIFEST.json": manifest_raw}
+        records = check_bank(bank)
+    except BackupError as exc:
+        problems.append(str(exc))
+        records = None
+    if check is not None:
+        if check["index_sha256"] != sha(index) or check["index_bytes"] != len(index):
+            problems.append("the index is not the one CHECK recorded")
+        if check["manifest_sha256"] != sha(manifest_raw):
+            problems.append("the manifest is not the one CHECK recorded")
+        if records is not None and check["records"] != records:
+            problems.append("CHECK's count is not the index's")
+        if check["made_at"] != meta.get("made_at"):
+            problems.append("CHECK and meta.json are from different versions")
+    if plain_bank is not None and (index != plain_bank["index.jsonl"] or manifest_raw != plain_bank["MANIFEST.json"]):
+        problems.append("the restored bytes differ from the original bank")
+    return {"ok": not problems, "problems": problems, "records": records, "index_sha256": sha(index),
+            "manifest_sha256": sha(manifest_raw)}
 
 
 def fingerprint(public_line: str) -> str:
@@ -539,7 +623,7 @@ def main(argv=None) -> int:
         print(json.dumps(got, ensure_ascii=False, indent=1))
     else:
         print(json.dumps({k: got.get(k) for k in ("action", "status", "version", "places", "error")}, ensure_ascii=False))
-    return 0 if got["status"] == "ok" else 1
+    return 0 if got["status"] in ("ok", "empty") else 1          # first-time setup is an explicit, healthy "empty"
 
 
 if __name__ == "__main__":

@@ -617,7 +617,8 @@ def run_backup(rep, job: dict, out: Path, result: dict, started: float, python: 
         published = f"not published; kept on the machine in {out}"
     result.update(status=summary.get("status", "failed"), results=published, finished_at=time.time(),
                   minutes=round((time.time() - started) / 60, 1), cost_inr=0.0, error=summary.get("error"),
-                  backup={k: summary.get(k) for k in ("action", "version", "places", "versions_known", "unchanged")})
+                  backup={k: summary.get(k) for k in ("action", "version", "places", "versions_known", "unchanged",
+                                                      "verified", "verified_versions", "verification", "scope")})
     return result
 
 
