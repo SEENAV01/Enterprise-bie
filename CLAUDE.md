@@ -75,6 +75,12 @@ Book → LLM → Remotion shortcut.
   a rule that would send it back is changed (never the namuna), and `tests/test_studio_script.py` (KahaniPehle) fails
   if any script check rejects it.
 - **One list of rules (29 Nov 2026).** Every decision on a script or film rule goes into `docs/roadmap/NIYAM.md` in the same PR that records it in `docs/roadmap/STATUS.md`, with the date and Navin's words. Before asking him about a rule, check that file.
+- **Reports and disagreements (Navin, 17 Dec 2026).** A progress report says, in simple language: (1) what was attempted,
+  (2) what actually worked, (3) what failed, (4) the measured improvement, (5) the working output or evidence, (6) what
+  remains, (7) the decisions genuinely needed from him; related decisions are put together. His decisions also include
+  strategic direction, licence uncertainty, privacy-sensitive changes and other consequential changes. When Astra and
+  Claude disagree, Claude weighs the evidence, runs the experiment that settles it and explains the difference; neither
+  AI's recommendation is accepted automatically. No needless documents or repeated planning talks.
 - **Research and invention, always (Navin, 17 Dec 2026).** Research, experiment, innovation, invention, independent
   reasoning and measured improvement are a permanent part of BIE's work, not a phase. Courses and books are starting
   points: for each relevant course Claude asks three questions, Application (what known knowledge improves BIE directly),
