@@ -20,8 +20,8 @@ gate.
 
 Navin, 17 December 2026, 05:23, after reviewing the list of his pending decisions with GPT-6.3 Astra: "BIE —
 consolidated founder decisions, research, innovation and execution direction". Approved decisions, working capabilities,
-benchmarks and rules stand unless changed here. **The message as received ends inside section 12's list (at "Independent
-evaluation datase…"); anything after that has been asked for and is not assumed.**
+benchmarks and rules stand unless changed here. The message came in two parts: sections 1 to 12 at 05:23 (cut inside section 12),
+the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed accordingly."
 
 1. **The vision.** BIE becomes an independent, intelligent educational production system: it understands books and
    subjects deeply, reasons about knowledge, finds prerequisites, researches beyond the textbook where needed, and makes
@@ -82,8 +82,37 @@ evaluation datase…"); anything after that has been asked for and is not assume
     they discussed. Approved: training-oriented organisation, collection and dataset preparation within that scope and
     the existing resources; training eligibility recorded separately per source and content category; material whose
     permission is not confirmed stays excluded; source, knowledge, teaching, visual, scientific, correction, preference
-    and research collections kept apart from training, validation and independent evaluation datasets. Which sources the
-    lawyer's scope covers is to come from Navin; until then every source is "not confirmed".
+    and research collections kept apart from training, validation and independent evaluation datasets, with no
+    information leaking between training and independent evaluation. Which sources the lawyer's scope covers is to come
+    from Navin; until then every source is "not confirmed". Kept as a direction: specialised BIE intelligence for book
+    understanding, knowledge extraction, reasoning, mathematics, pedagogy, visual direction, scientific representation,
+    code generation, educational quality verification and Koncepto tutoring, by whatever fits each (retrieval, existing
+    models, fine-tuning, specialised models, deterministic engines); not every capability needs its own trained model.
+    Verified training examples are to be studied through failure analysis, independent corrections, counterexamples and
+    comparative evaluations; nothing generated and unverified is trained on automatically. Actual training jobs, paid
+    GPUs, new infrastructure, deployment and student data collection are separate later decisions.
+13. **Security and intellectual property (B8).** The repository stays public for now. A read-only inventory of what is
+    publicly exposed (proprietary educational outputs, benchmark material, production records, evaluation data, internal
+    methods, future training material, sensitive project assets), the `blindtest-results` branch included, with the
+    practical risks and the private-storage options. No visibility change, deletion, history rewrite or migration of
+    original assets without his separate approval; the security and licence rules stand.
+14. **Deferred until their stage:** B2 (final founder wording and priorities), B4 (more infrastructure and
+    subscriptions), B5 (voice engine), B7 (real student experiments), B9 (starting the Unseen Chapter Challenge), B10
+    (future AI work distribution), B11 (the final Living Book redesign), B12 (live tutor budget and timing), B13
+    (business and marketing), B14 (another image model). B6 is as in point 12.
+15. **Execution priority.** After recording, back to implementation and experiment on the agreed roadmap: (1) the
+    remaining existing course commitments; (2) PS II's verified problems reproduced and corrected; (3) reusable Computer
+    Graphics capabilities shown; (4) educational mutation testing and scientific self-challenge on suitable existing
+    development material; (5) reusable templates and production engines as in the roadmap; (6) integrated end-to-end
+    production on known development material; (7) the protected Unseen Chapter Challenge at its approved stage; (8)
+    improvement measured and shown bottlenecks removed. Research ideas do not interrupt production without need; the
+    roadmap is not redesigned again without new evidence; what works is kept while weak areas improve.
+16. **Autonomy and reporting** (`CLAUDE.md`, "Reports and disagreements"): routine technical decisions within the
+    authorised scope stay Claude's; educational quality acceptance, strategic direction, material spending, licence
+    uncertainty, security- and privacy-sensitive changes and other consequential changes are his. When Astra and Claude
+    disagree, the evidence is weighed, experiments run and the difference explained; neither AI is followed
+    automatically. Reports in seven plain parts; related decisions put together; no needless documents or repeated
+    planning.
 
 ## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
 
