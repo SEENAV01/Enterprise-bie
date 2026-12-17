@@ -1,0 +1,25 @@
+{
+ "bank": {
+  "bytes": 1573547,
+  "commit": "f3e8a0f79e3c7f15261fc521ddde4551b33428e4",
+  "main": "66ee379ec48ade465f9afce4a37340ccf528d034",
+  "modes": {
+   "folder": "0700",
+   "index": "0600",
+   "manifest": "0600",
+   "versions": "0700"
+  },
+  "owner_only": true,
+  "records": 327,
+  "sha256": "9f3189b5debcca5eed9616710328f0b862edde22f32b4ba9df1b624d7033b9d0"
+ },
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "finished_at": 1797486015.0544999,
+ "job": "bank-refresh-1",
+ "minutes": 11.8,
+ "results": "blindtest-results:runs/vm-bank-refresh-1-brain-bank",
+ "started_at": 1797485308.687513,
+ "status": "ok"
+}
