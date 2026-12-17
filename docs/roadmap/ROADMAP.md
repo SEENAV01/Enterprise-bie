@@ -32,7 +32,7 @@ evaluation datase…"); anything after that has been asked for and is not assume
 2. **Lakshya Suchi.** All 23 suggestions accepted (16 December numbering), with his refinements (doc "BIE Lakshya Suchi",
    17 December): quality first and AI review reduced only where code is shown to be as reliable or more; the seventh
    level's criteria; the 56 % recorded as computed visual saliency, real learners' attention unverified; meaningful silent
-   movement allowed in the research idea (how this meets film rule E8 is put to Navin, not assumed); PS II recorded as the
+   movement allowed in the research idea; film rule E8 stays for BIE films until a demo proves silent movement, then the rule may change (Navin's card, 17 December: "Pehle aazmao, phir niyam badlo"); PS II recorded as the
    first hand-made scientific model prototype, osmosis kept as a later independent reuse test; the consistency research
    widened (scientific state, visual state, narration, equations, counters, movements, learner actions, simulation rules);
    the Unseen Chapter Challenge kept independent, after a full rehearsal on known material, with its criteria fixed

@@ -66,9 +66,9 @@ none is forced where a known solution is enough.
 | R2 | Educational mutation testing | Controlled mistakes in isolated copies of approved outputs (wrong electron direction, a lost sign, swapped labels, voice and picture out of step, wrong molecule, missing prerequisite, wrong quantity, picture against narration); measure detection, misses, false alarms, by category and severity; originals never touched | Not started; the locked passed outputs are its natural base |
 | R3 | Reusable scientific process models | One verified model gives many situations (normal, limited energy, missing part, interrupted, excess input, other pathway), each with explanation, prediction question, demonstration, scientific check and misconception correction | PS II demo: DCMU, calcium removed, no water as conditions of one model |
 | R4 | Parallel scientific worlds | Normal and changed conditions side by side, in step, assumptions and parameters shown | Not started |
-| R5 | The cause of every movement | "Why did this move, why this way, where did the energy come from, what if it stopped", answered from verified causes | Not started; PS II v2 records a cause for each animated step |
+| R5 | The cause of every movement | "Why did this move, why this way, where did the energy come from, what if it stopped", answered from verified causes | Not started; PS II v2 records a cause for each animated step. Film rule E8 stays until a demo proves silent movement (Navin, 17 December) |
 | R6 | The student as scientist | Predict, change conditions, run the experiment, observe, explain, get feedback; the result not shown before the prediction | PS II demo: "pehle andaaza" before a flash; the 11.8 game's predict-then-try |
-| R7 | Scientific self-challenge | Conservation, charge and quantity accounting, mathematical consistency, impossible states, boundary conditions, counterexamples, reference results, picture against narration; checking the model kept apart from checking the checker | `film_faults` promises 1–3; PS II v2 keeps an electron ledger |
+| R7 | Scientific self-challenge | Conservation, charge and quantity accounting, mathematical consistency, impossible states, boundary conditions, counterexamples, reference results, picture against narration; checking the model kept apart from checking the checker | `film_faults` promises 1–3; PS II v2 keeps an electron ledger, and its checker was caught wrong once (record below) |
 | R8 | Comparative teaching intelligence | Several explanations of one concept (animation, analogy, experiment, mathematics, story, questions); blind founder comparisons first, permitted learner outcomes later; preference alone is not proof | Blind A/Bs of films and games so far |
 
 ### Course directions
@@ -78,7 +78,82 @@ none is forced where a known solution is enough.
 | Visual Communication Design | Educational visual hierarchy; automatic attention guidance; narration-aware composition; readability and cognitive load; meaningful movement; automatic repair of weak compositions | Word contrast on full-size frames (a word under 3:1 stops a film, PR `film-counter-card`); computed visual saliency on k18's frames, 56 % peaking on the named thing (chance about 9 %); a learner's real attention not measured |
 | Deep Learning for Computer Vision | Specialised visual checks; identifying scientific images; diagram and label consistency; geometry and vision together; learning from verified visual examples | Small CLIP (ViT-B/32) matched a picture to its own prompt 62 % of the time within a run (chance 15 %): not made a check, kept as evidence; to be tried again when a better model exists |
 | Geometric Algorithms | Label collisions corrected; arrows placed live; camera-aware layout; labels that follow moving things; responsive diagrams; obstruction corrected | One placement engine for words, names and arrows (PR `placement`) |
-| Computer Graphics | Reusable scientific models; procedural scientific geometry; continuous multi-scale exploration; interactive simulations; rendering by device; scenes generated with scientific meaning | PS II model from PDB 3WU2 (Claude's demo, 16 December 2026); Astra's run found 8 faults; demo v2 in progress |
+| Computer Graphics | Reusable scientific models; procedural scientific geometry; continuous multi-scale exploration; interactive simulations; rendering by device; scenes generated with scientific meaning | PS II model from PDB 3WU2 (Claude's demo, 16 December 2026); Astra's run found 8 faults; demo v2 (17 December) fixes all 8, record below; Navin's device test pending |
+
+## Experiment record · PS II interactive model, demo v2 (Claude's demo, not BIE output; 16–17 December 2026)
+
+The first important experiment written in the register's 18-field form. Navin's decision of 17 December 2026: "Option B
+followed by Option A": reproduce Astra's eight issues and build demo v2 first, then verify the science; final acceptance
+and the physical-device test are his and still pending. The demo is not a BIE capability and is not in
+`tests/fixtures/passed_outputs/`.
+
+1. **Problem statement.** Demo v1 (16 December) looked right but its science and its controls were not one system: Astra's
+   review found eight faults (pause did not stop the science; the tutor's answer hidden in portrait; a "no water"
+   experiment leaking into the tutor; reset leaving old timers that kept changing the counters; "back to film" not
+   restoring the moment; labels overlapping; calcium-depleted PS II stuck at S2 yet still making PQH₂; no WebGL leaving
+   the loader at "0 KB").
+2. **Objective.** One verified model of PS II that a learner can watch (film), change (explore) and question (tutor)
+   without any state leaking between them, whose every count obeys the science, and which says how sure each statement
+   is.
+3. **Existing capability.** v1: real PDB 3WU2 coordinates (Umena et al., Nature 473:55, 2011; 1.9 Å, *T. vulcanus*),
+   three modes, DCMU handled correctly (QA keeps its electron; kept in v2), counters driven by animation callbacks.
+4. **Measured baseline.** Astra's eight issues reproduced by script on v1 (`repro_v1.json`): 7 of 8 reproduced. Pause at
+   41.8 s: S went 1 → 3 in the next 12 s. Reset: S 3 and a flash counted 8 s after reset. Calcium removed, six
+   flashes: S2 but PQH₂ 3. Tutor after a no-water experiment: O₂ 0. Back to film: time, S state, flash count, camera and
+   labels all different. Portrait: tutor answer not visible for 5 of 5 questions. No WebGL: loader stuck at "0 KB".
+   Not reproduced: label overlap in the Mn-cluster view (0 overlaps after an earlier fix), still re-checked in v2.
+5. **Knowledge and references.** Kok cycle and the period-four O₂ pattern (Joliot); proton release 1:0:1:2 for
+   S0→S1→S2→S3→S0 (Hussein et al., Nat Commun 2021); calcium-depleted PS II advances only to a modified S2′, O₂ falls to
+   about 5–10 % (Lohmiller et al., JBC 2012); water insertion at Mn1–Ca in S2→S3, O–O bond formation not settled
+   (Ibrahim et al., PNAS 2020); P680⁺/P680 about +1.2 V, estimated, not directly measured (Kato et al., PNAS 2009).
+6. **Existing approaches and their limits.** Animation-driven state (v1): the picture decides the science, so pausing,
+   resetting or leaving the view corrupts it. A single global clock: the film and the sandbox fight over one state.
+   Fixed label offsets: overlap at other sizes and angles.
+7. **Hypothesis.** If the science is a pure engine (state in, event and new state out) checked by conservation rules,
+   and each view is a separate world with its own clock and cancellable timers that only shows the engine's state, then
+   all eight faults disappear by construction, not by patches.
+8. **Alternatives considered.** Patch each v1 fault one by one (rejected: the faults share one cause); a full physics
+   simulation (rejected: far more than the teaching needs, and less checkable); a server-side engine (rejected: the demo
+   must run on a phone without a network).
+9. **Mathematical formulation (the electron ledger).** With S the cluster state and the counts since the start:
+   electrons out of the cluster + (TyrZ oxidised ? 1 : 0) = electrons on QA + on QB + 2 × PQH₂; start S + electrons out
+   of the cluster = current S + 4 × O₂; lumen H⁺ follows 1:0:1:2; stroma H⁺ = 2 × PQH₂; O₂ × 4 ≤ start S + electrons
+   out. Conditions: DCMU blocks QA → QB; no calcium blocks S2 → S3; no water blocks S3 → S0.
+10. **Prototype.** `Sci` engine (about 90 lines, pure, testable in node); `World` objects for film and sandbox, each with
+    its own clock, generation-cancelled timers, movers and camera; exact capture and restore of the film moment;
+    certainty tags on every statement (Pakka / Vyakhya / Saral roop / Abhi tay nahi) with 16 sourced facts; labels
+    placed from an 18-position ring with leader lines, avoiding the caption, panel and film bar; a 2D SVG model when
+    WebGL is missing or lost; a loader with real progress, a 25 s watchdog, retry and a "2D roop" button.
+11. **Evaluation method.** `test_sci.js`: engine tests including 400 random runs against the ledger and a test that the
+    checker catches broken ledgers. `repro2.js`: Astra's eight checks rerun on v2 in headless Chromium, with snapshots
+    taken inside one page task so animation frames cannot race the check; label overlap measured in 18 view × size
+    combinations; screenshots of desk, phone-landscape and tall-phone views, 3D and 2D.
+12. **Counterexamples and difficult cases.** The checker itself was wrong once: it raised "O₂ without four electrons" at
+    the third flash from S1, because S1 already holds one stored charge; fixed to O₂ × 4 > start S + electrons out (R7:
+    the checker is checked too). Calcium removed: TyrZ stays oxidised and the cluster stays at S2, so the ledger must
+    count TyrZ's electron; v1 counted electrons that were never made. Starting in S3 gives O₂ at the first flash, not the
+    third.
+13. **Measured results.** v2, all eight fixed (`repro_v2.json`): pause holds time, science and picture identical for 12 s;
+    resume finishes four flashes (S1, O₂ 1, PQH₂ 2, ledger ok); reset leaves no movers or changes 8 s later; calcium
+    removed: S2, PQH₂ 1, O₂ 0, TyrZ oxidised, ledger ok; tutor starts clean (no water false, O₂ 1); back to film restores
+    time, next step, science, shown S, movers, timers, clock, camera, parts and caption exactly, and the film resumes and
+    finishes with no DCMU leak; 0 label overlaps and 0 labels under the caption in 18 combinations; portrait tutor answer
+    visible for all 6 questions; no WebGL: the 2D model opens, the film reaches O₂ 1 in 60 s, the tutor's calcium case
+    gives PQH₂ 1, no page errors. `test_sci.js`: 10 passed.
+14. **Why v1 failed.** The science lived in animation callbacks: whatever stopped or restarted the animation stopped or
+    restarted the science, and nothing checked the counts.
+15. **Cost and performance.** ₹0 of AI money (made by Claude in this session; no API key used). Page 83 KB plus a 1.6 MB
+    model and a 165 KB picture; the 2D model needs no model file.
+16. **Scientific and educational limits.** The O–O bond mechanism is shown as "Abhi tay nahi"; P680⁺'s +1.2 V as an
+    estimate; S0→S1 and the electron path are simplified (no back reactions, no misses); whether learners understand more
+    is not measured (no learner test); the physical-device test is Navin's and pending; the 2D labels are small on a phone
+    in landscape.
+17. **Integration and regression evidence.** None yet, on purpose: a demo is not a capability. Reusable parts named for
+    BIE after Navin's verification (ROADMAP, 17 December, point 5): the pure-engine-plus-ledger pattern (R3, R7), worlds
+    with cancellable timers, ring label placement (joins `placement`), the WebGL-to-2D fallback, certainty tags.
+18. **Next experiment.** Navin's verification on a real phone; then the same engine pattern on a second process
+    (osmosis, the reuse test of suggestion 17), and R4 (two worlds side by side) using the two `World` objects already
+    built.
 
 ## Baseline · tissue chapter, Section 1 (23 October 2026)
 
