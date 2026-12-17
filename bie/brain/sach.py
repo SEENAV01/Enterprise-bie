@@ -57,6 +57,8 @@ H_PLUS = r"(?:H\s*⁺|H\s*\+|proton\w*|protons?)"
 PLACE = r"(lumen|stroma|matrix|intermembrane space)"
 UP = r"(?:jama|ikatth|badh(?:t|e|a|n)\w*|zyada\b|bhar(?:t|e|a|\b)\w*|accumulat\w*|build(?:s|ing)?\s+up|piling)"
 DOWN = r"(?:ghat\w*|kam\s+ho\w*|kharch\w*|khaali|deplet\w*|decreas\w*|used\s+up|use\s+up)"
+AT_ONCE = re.compile(r"(?i)\b(ek\s+saath|ek\s+sath|ek\s+hi\s+baar|ek\s+jhatke\s+mein|at\s+once|all\s+together|"
+                     r"simultaneous\w*|ek\s+hi\s+pal)\b")
 # a few words between a place and its verb, none of them another place (passed script c3: "Lumen mein H⁺ badhna aur
 # stroma mein ghatna" is two right claims, not one wrong one)
 def _gap(n: int) -> str:
@@ -161,6 +163,13 @@ def claims(text: str) -> list[str]:
                 if _side(m.group(1)) == "low" and not re.search(r"(?i)lumen", c):
                     out.append(f"water split into the {m.group(1).lower()} ({c[:70]!r}); PS II splits water on the "
                                "lumen side")
+    # water's four H⁺ leave over the S-state cycle (1 : 0 : 1 : 2), one or two at a time, never all at once (Astra and
+    # Navin, 17 December 2026: k18 line 10.4 said "chaar H⁺ ek saath"; corrected in its next version)
+    if re.search(r"(?i)\b(paani|water|H₂O|H2O)\b", text) and re.search(r"(?i)\b(toot|tod|split)\w*", text):
+        for c in _clauses(text):
+            if re.search(H_PLUS, c, re.I) and re.search(AT_ONCE, c) and not NOT.search(c):
+                out.append(f"water's H⁺ said to leave all at once ({c[:70]!r}); its four H⁺ leave over the S-state "
+                           "cycle (1 : 0 : 1 : 2), one or two at a time")
     return out
 
 

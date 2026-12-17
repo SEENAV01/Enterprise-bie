@@ -118,8 +118,36 @@ class Picture(unittest.TestCase):
         self.assertEqual(sach.names(self.film(pins=[{"label": "FNR", "x": 88, "y": 50}]), self.MAPS), [])
 
 
+# Known issues in passed outputs, each by Navin's decision: kept as the benchmark, corrected in the next version.
+# One wrong fact and every locked output built on it (dependency tracking, R3): Navin, 17 December 2026, 14:24 approved
+# correcting k18 line 10.4 in its next version; the same words reached the k18 picture plan and two chapter outputs.
+AT_ONCE_TEXTS = ("Do paani ke molecule tootte hain, toh chaar H⁺ ek saath lumen mein aa jaate hain.",
+                 "do paani toote, chaar H⁺ gine jaayein aur ek saath lumen mein aayein")
+sys.path.insert(0, str(ROOT / "tools"))
+import passed_outputs  # noqa: E402
+AT_ONCE_FILES = set(passed_outputs.KNOWN_ISSUES)
+KNOWN = {(f, x): "water's H⁺ said to leave all at once" for f in AT_ONCE_FILES for x in AT_ONCE_TEXTS}
+
+
 class PassedOutputsStayClean(unittest.TestCase):
-    """A science check that flags anything Navin passed is a false alarm."""
+    """A science check that flags anything Navin passed is a false alarm, apart from a known issue he has decided."""
+
+    def test_the_known_issue_is_found_and_only_there(self):
+        kept = json.load(gzip.open(PASSED / "code_form" / "k18-1163b.json.gz", "rt", encoding="utf-8"))
+        found = [x for x in sach.words(kept["film"], kept["question"]) if "all at once" in x]
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("1 : 0 : 1 : 2", found[0])
+        where = set()                                   # its dependents: every locked output that carries it
+        for path in sorted(PASSED.rglob("*.json.gz")):
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                if any("all at once" in x for t in texts(json.load(f)) if len(t) < 400 for x in sach.claims(t)):
+                    where.add(path.name)
+        self.assertEqual(where, AT_ONCE_FILES)
+        for line in ("PS II mein do paani ke molecules se ek O₂ banti hai. Poore chakra mein kul chaar H⁺ lumen mein "
+                     "nikalte hain. Ye alag-alag kadamon par nikalte hain.",        # the wording for the next version
+                     "Paani tootne se H⁺ ek saath nahi, alag-alag kadamon par nikalte hain."):
+            self.assertEqual(sach.claims(line), [], line)
+        self.assertTrue(sach.claims("Water is split and its four protons are released at once into the lumen."))
 
     def test_no_finding_on_any_locked_output(self):
         found = sorted(PASSED.rglob("*.json.gz"))
@@ -129,9 +157,14 @@ class PassedOutputsStayClean(unittest.TestCase):
                 kept = json.load(f)
             for t in texts(kept):
                 if len(t) < 400:                              # sentences, not whole pages of book text
-                    self.assertEqual(sach.claims(t), [], (path.name, t[:80]))
+                    got = sach.claims(t)
+                    if (path.name, t) in KNOWN:
+                        got = [x for x in got if KNOWN[(path.name, t)] not in x]
+                    self.assertEqual(got, [], (path.name, t[:80]))
             if isinstance(kept.get("film"), dict) and kept.get("question"):
-                self.assertEqual(sach.words(kept["film"], kept["question"]), [], path.name)
+                got = [x for x in sach.words(kept["film"], kept["question"])
+                       if not any(path.name == k[0] and v in x for k, v in KNOWN.items())]
+                self.assertEqual(got, [], path.name)
             if kept.get("maps") and kept.get("chhaya"):
                 ctx = film_mutation.prepare(kept)
                 self.assertEqual(sach.picture(kept["film"], ctx["maps"]), [], path.name)

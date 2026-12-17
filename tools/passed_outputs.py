@@ -20,6 +20,23 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from bie.brain import regression  # noqa: E402
 
+# Known issues in passed outputs: each a fact found wrong after Navin passed the output, kept as the benchmark by his
+# decision and corrected in the output's next version. A check that reports exactly this on exactly these outputs is
+# not a new failure; anything else still is. (One wrong fact and every output built on it: dependency tracking, R3.)
+KNOWN_ISSUES = {
+    name: {"water's H⁺ said to leave all at once":
+           "Navin, 17 December 2026, 14:24: k18 line 10.4 corrected in its next version; the benchmark kept. Wording "
+           "for the next version (Astra): \"PS II mein do paani ke molecules se ek O₂ banti hai. Poore chakra mein kul "
+           "chaar H⁺ lumen mein nikalte hain. Ye alag-alag kadamon par nikalte hain.\" The picture plan's matching line "
+           "(\"chaar H⁺ ... ek saath lumen mein aayein\") and its counters change with it."}
+    for name in ("k18-1163b.json.gz", "photosynthesis-11.7.2-fx10.json.gz", "photosynthesis-11.7.2-fx2.json.gz")
+}
+
+
+def known_issue(name: str, finding: str) -> bool:
+    """Is this finding on this passed output one of its decided known issues?"""
+    return any(k in str(finding) for k in KNOWN_ISSUES.get(name, {}))
+
 
 def page_blocks(pdf_bytes: bytes) -> dict:
     from bie.brain.pages import load_pages
