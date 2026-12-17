@@ -67,8 +67,32 @@ class FrozenChecks(unittest.TestCase):
         self.assertEqual(rep["families"], {"unseen": {"made": 24, "flagged": 5}, "seen": {"made": 6, "flagged": 5},
                                            "neutral": {"made": 10, "flagged": 0}})
         mistakes = mh.load_mistakes()
-        self.assertEqual(rep["mistakes_sha256"], mh.run.__globals__["hashlib"].sha256(
-            json.dumps(mistakes, sort_keys=True, ensure_ascii=False).encode()).hexdigest())
+        self.assertEqual(rep["mistakes_sha256"], mh.batch_sha(mistakes))
+
+    def test_an_outside_batch_is_a_bare_list_and_a_bad_case_is_reported_apart(self):
+        import tempfile
+        batch = [dict(id="o-1", film="b2-1163d", at="0.1", find="NADPH banta hai", replace="NADH banta hai",
+                      family="unseen", kind="k", wrong="w"),
+                 dict(id="o-2", film="b2-1163d", at="0.1", find="not in the line", replace="x", family="unseen",
+                      kind="k"),
+                 dict(id="o-3", film="nope", at="0.0", find="a", replace="b", family="neutral", kind="k")]
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "batch.json"
+            path.write_text(json.dumps(batch, ensure_ascii=False), encoding="utf-8")
+            data = mh.load_mistakes(path)
+            self.assertEqual(data["file_sha256"], mh.sha(path))
+        rep = mh.run(data, json.loads((mh.HERE / "FROZEN.json").read_text(encoding="utf-8")))
+        self.assertEqual(sorted(x["id"] for x in rep["invalid"]), ["o-2", "o-3"])
+        self.assertEqual([r["id"] for r in rep["rows"]], ["o-1"])
+        self.assertTrue(rep["rows"][0]["flagged"])
+
+    def test_only_a_finding_about_the_changed_line_counts(self):
+        kept = fm.load(mh._films()["b2-1163d"])
+        m = dict(id="x", film="b2-1163d", at="6.2", find="lagbhag 5", replace="lagbhag 9", family="unseen", kind="k")
+        film = kept["film"]
+        self.assertTrue(mh.relevant("film_check.science: S7 sentence 3: the lumen's pH said to be 9", film, m, ""))
+        self.assertFalse(mh.relevant("film_check.notes: line 25: a trip runs twice", film, m, ""))
+        self.assertFalse(mh.relevant("film_check.problems: S2 sentence 1: something else", film, m, ""))
 
     def test_a_small_run_scores_a_seen_mistake_and_a_neutral_one(self):
         data = mh.load_mistakes()

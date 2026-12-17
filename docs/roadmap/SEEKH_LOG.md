@@ -62,11 +62,11 @@ none is forced where a known solution is enough.
 
 | # | Direction | What it means | Where it stands (17 December 2026) |
 | --- | --- | --- | --- |
-| R1 | Continuous multi-scale exploration | Plant → leaf → mesophyll cell → chloroplast → thylakoid → PS II → OEC → Mn cluster → atoms, each scale at its own depth, with relations, relative size, scale and the limits of each picture kept; Biology, Chemistry, Physics, Geography, Engineering | PS II demo: picture → membrane → PS II → cofactor chain → Mn₄CaO₅, five scales, one jump by crossfade |
-| R2 | Educational mutation testing | Controlled mistakes in isolated copies of approved outputs (wrong electron direction, a lost sign, swapped labels, voice and picture out of step, wrong molecule, missing prerequisite, wrong quantity, picture against narration); measure detection, misses, false alarms, by category and severity; originals never touched | Not started; the locked passed outputs are its natural base |
-| R3 | Reusable scientific process models | One verified model gives many situations (normal, limited energy, missing part, interrupted, excess input, other pathway), each with explanation, prediction question, demonstration, scientific check and misconception correction | PS II demo: DCMU, calcium removed, no water as conditions of one model |
+| R1 | Continuous multi-scale exploration | Plant → leaf → mesophyll cell → chloroplast → thylakoid → PS II → OEC → Mn cluster → atoms, each scale at its own depth, with relations, relative size, scale and the limits of each picture kept; Biology, Chemistry, Physics, Geography, Engineering. Tested automatically the way a student uses it: interruptions, rapid navigation, replay, nested exploration, rotation, re-entry, returning at different moments (Navin, 17 December, 14:24) | PS II demo: picture → membrane → PS II → cofactor chain → Mn₄CaO₅, five scales, one jump by crossfade. "Andar jao" (Claude's demo, 17 December): one engine, no subject words, leaf → thylakoid → PS II and hydrogen tube → atom, 22 % object-specific code for the second object; Astra's independent prism object is kept as evidence that a new object needs data, not engine code; provisional technical acceptance, educational and device acceptance pending. Next proof: one small Class 11 object made through BIE's own book understanding, knowledge, prerequisites, mathematics and reasoning, measured for scientific accuracy, educational quality, human interventions, engine coverage, manual object-specific code, automatic validation, repairs, time and cost; the motor and a full player later |
+| R2 | Educational mutation testing | Controlled mistakes in isolated copies of approved outputs (wrong electron direction, a lost sign, swapped labels, voice and picture out of step, wrong molecule, missing prerequisite, wrong quantity, picture against narration); measure detection, misses, false alarms, by category and severity; originals never touched | `tools/film_mutation.py` (the checks' own kinds), then the frozen-checker test `tools/mutation_heldout.py`: run 1 (Claude's batch) and batch 2 (Astra's checker-blind batch on known films, kept private): entries of 17 December |
+| R3 | Reusable scientific process models | One verified model gives many situations (normal, limited energy, missing part, interrupted, excess input, other pathway), each with explanation, prediction question, demonstration, scientific check and misconception correction. One canonical, verified body of scientific knowledge shared by every representation (film, game, Living Book, tutor, objects), with dependency tracking: a corrected fact names every output built on it and has them rechecked (Navin, 17 December, 14:24) | PS II demo: DCMU, calcium removed, no water as conditions of one model. First corrected fact: water oxidation's H⁺ leave over the cycle, not at once; its dependents found by hand: PS II v2.2, the andar jao PS II object, and k18 line 10.4 (corrected in its next version; the benchmark kept) |
 | R4 | Parallel scientific worlds | Normal and changed conditions side by side, in step, assumptions and parameters shown | Not started |
-| R5 | The cause of every movement | "Why did this move, why this way, where did the energy come from, what if it stopped", answered from verified causes | Not started; PS II v2 records a cause for each animated step. Film rule E8 stays until a demo proves silent movement (Navin, 17 December) |
+| R5 | The cause of every movement | "Why did this move, why this way, where did the energy come from, what if it stopped", answered from verified causes. Event-based scientific modelling: causes, preconditions, state transitions, timing, movement, conservation and the resulting states, one event state driving narration, counters and visuals (Navin, 17 December, 14:24) | Andar jao: counters and highlights driven by the events that happen (17 December, after Astra's review); otherwise not started; PS II v2 records a cause for each animated step. Film rule E8 stays until a demo proves silent movement (Navin, 17 December) |
 | R6 | The student as scientist | Predict, change conditions, run the experiment, observe, explain, get feedback; the result not shown before the prediction | PS II demo: "pehle andaaza" before a flash; the 11.8 game's predict-then-try |
 | R7 | Scientific self-challenge | Conservation, charge and quantity accounting, mathematical consistency, impossible states, boundary conditions, counterexamples, reference results, picture against narration; checking the model kept apart from checking the checker | `film_faults` promises 1–3; PS II v2 keeps an electron ledger, and its checker was caught wrong once (record below) |
 | R8 | Comparative teaching intelligence | Several explanations of one concept (animation, analogy, experiment, mathematics, story, questions); blind founder comparisons first, permitted learner outcomes later; preference alone is not proof | Blind A/Bs of films and games so far |
@@ -6930,4 +6930,34 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
     out).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
+
+## 17 December 2026: the frozen-checker mutation test, batch 2 (Astra's checker-blind batch)
+
+- **What was run:** batch 2, a separate author's checker-blind batch on films already known (b2, k18).
+  - Astra wrote it from the supplied lines without looking at the checks; the batch 1 summary was visible to Astra.
+  - Its file SHA-256 is 4aaf774a…d02c. The file is kept private, out of the repository and out of training.
+  - Before the run, the checks were confirmed to be the frozen ones (no change since `FROZEN.json`).
+  - The originals were run clean first: 3 findings on b2, 30 on k18. Then one edit went into each fresh copy.
+  - The first results were saved before any rule was changed. No case was invalid.
+- **Scoring rule, fixed before the run (Astra):** a mistake counts as detected only when a new finding is relevant: it
+  is not a timing or layout note, and it points at the changed line. Run 1 rescored the same way does not change
+  (unseen 5/24, seen 5/6, false alarms 0/10).
+- **Measured:**
+  - Errors detected: 4 of 30 (13 %) — astra-06, astra-14, astra-24 and astra-36. One more mistake (astra-40) produced
+    only an incidental finding.
+  - False alarms: 1 of 10 controls (astra-20). The line still means the same, but it no longer says the word "bahar"
+    that the picture's H⁺ goes to, and rule E1 asks for that literal word.
+  - Missed: astra-01, 02, 03, 05, 07, 09, 10, 11, 13, 15, 17, 18, 19, 21, 23, 26, 27, 28, 30, 31, 32, 34, 35, 37, 38
+    and 40.
+- **Taught:**
+  - Both batches agree: the frozen checks catch a mistake when the picture contradicts the words or a hand-written
+    science rule exists (the pH of lumen and stroma, where H⁺ go).
+  - Mistakes in the words alone, with nothing in the picture to contradict them, pass. Examples: electron counts,
+    enzyme roles, carrier order, signs, the log scale, mitochondrial compartments, H⁺ as a proton.
+  - So the next checks must read the claims a line makes and test them against verified facts. Picture-word matching
+    is not enough.
+- **Next:**
+  - Build claim checks for the missed families, then rerun batches 1 and 2. Those reruns are regression tests now,
+    not fresh measurements.
+  - Keep fresh, unseen material for the next independent measurement.
 

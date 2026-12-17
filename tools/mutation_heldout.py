@@ -16,7 +16,11 @@ what that run missed, so its numbers on those kinds say little about mistakes no
   script's line (as if the script had been written wrong, so the word-for-word check B8 does not give it away). The
   originals are never changed.
 
-A mistake is caught when the checks report something on the copy that they did not report on the original.
+A mistake counts as caught only when a *relevant* new finding appears (Astra, 17 December 2026): a finding the original
+did not have, that is not a timing or layout note, and that points at the changed line (by its shot and sentence, its
+line number or its words). Other new findings are reported as incidental. A batch may also come as a bare list (the
+form an outside author writes); its file's own SHA-256 is recorded. A mistake that does not apply (no such film or
+line, or its words not found exactly once) is reported as invalid, apart from the scores.
 
     python -B tools/mutation_heldout.py [--out report.json] [--freeze]
 """
@@ -59,9 +63,13 @@ def check_frozen(now: dict, frozen: dict) -> list:
 
 
 def load_mistakes(path: Path = HERE / "mistakes.json") -> dict:
-    data = json.loads(path.read_text(encoding="utf-8"))
+    raw = path.read_bytes()
+    data = json.loads(raw.decode("utf-8"))
+    if isinstance(data, list):                         # an outside author's batch: the list itself
+        data = {"schema": "bie.heldout-mistakes/1", "author": f"outside batch {path.name}", "mistakes": data}
     if not isinstance(data, dict) or data.get("schema") != "bie.heldout-mistakes/1":
         raise HeldoutError("mistakes: schema must be bie.heldout-mistakes/1")
+    data["file_sha256"] = hashlib.sha256(raw).hexdigest()
     ids = set()
     for x in data.get("mistakes") or []:
         need = {"id": str, "film": str, "at": str, "find": str, "replace": str, "family": str, "kind": str}
@@ -93,34 +101,68 @@ def apply(kept: dict, ctx: dict, mistake: dict) -> tuple:
     return film, fm._script_words(ctx, n, new)
 
 
+NOT_RELEVANT = ("film_check.notes",)                 # timing and layout advice, not a finding about the science
+
+
+def relevant(finding: str, film: dict, mistake: dict, new_line: str) -> bool:
+    """Does this new finding point at the changed line? (its category is a real check, and it names the line's shot
+    and sentence, its line number, its text-check address, or quotes its words)"""
+    if finding.split(":", 1)[0] in NOT_RELEVANT:
+        return False
+    i, j = (int(x) for x in mistake["at"].split("."))
+    n = {(a, b): k for k, (a, b, _, _) in enumerate(fm._each_sentence(film))}[(i, j)]
+    shot_id = str(film["shots"][i].get("id") or "")
+    marks = (f"S{i + 1} sentence {j + 1}:", f"line {n + 1}:", f"{shot_id}.{j}:")
+    if any(m in finding for m in marks):
+        return True
+    words = [w for w in mistake["replace"].split() if len(w) > 3]
+    quoted = finding.split(":", 2)[-1]
+    return any(len(frag) >= 12 and frag in quoted for frag in (new_line[k:k + 16] for k in range(0, max(1, len(new_line) - 15), 4))) \
+        or (len(words) >= 2 and all(w in quoted for w in words[:2]))
+
+
 def run(mistakes: dict, frozen: dict | None = None) -> dict:
     now = frozen_state()
     changed = check_frozen(now, frozen) if frozen is not None else list(CHECKS)
     films, cache = _films(), {}
-    rows = []
-    for m in mistakes["mistakes"]:
-        if m["film"] not in films:
-            raise HeldoutError(f"{m['id']}: no locked film {m['film']}")
-        if m["film"] not in cache:
+    rows, invalid = [], []
+    for m in mistakes["mistakes"]:                      # the clean originals first, each film once
+        if m["film"] in films and m["film"] not in cache:
             kept = fm.load(films[m["film"]])
             ctx = fm.prepare(kept)
             cache[m["film"]] = (kept, ctx, fm.findings(kept["film"], ctx), copy.deepcopy(kept["film"]))
+    for m in mistakes["mistakes"]:
+        if m["film"] not in cache:
+            invalid.append({"id": m["id"], "why": f"no locked film {m['film']}"})
+            continue
         kept, ctx, base, original = cache[m["film"]]
-        film, ctx2 = apply(kept, ctx, m)
+        try:
+            film, ctx2 = apply(kept, ctx, m)            # one mistake, a fresh isolated copy
+        except HeldoutError as exc:
+            invalid.append({"id": m["id"], "why": str(exc)})
+            continue
         new = sorted(fm.findings(film, ctx2) - base)
         if kept["film"] != original:
             raise AssertionError(f"{m['film']}: the original film changed")
-        rows.append({"id": m["id"], "family": m["family"], "kind": m["kind"], "flagged": bool(new),
-                     "by": sorted({x.split(":", 1)[0] for x in new}), "first": new[:2], "wrong": m.get("wrong", "")})
+        i, j = (int(x) for x in m["at"].split("."))
+        line = film["shots"][i]["sentences"][j]["roman"]
+        good = [x for x in new if relevant(x, kept["film"], m, line)]
+        rows.append({"id": m["id"], "family": m["family"], "kind": m["kind"], "flagged": bool(good),
+                     "any_new": bool(new), "incidental": [x[:160] for x in new if x not in good][:2],
+                     "by": sorted({x.split(":", 1)[0] for x in good}), "first": [x[:200] for x in good[:2]],
+                     "wrong": m.get("wrong", "")})
     fam = {}
     for f in FAMILIES:
         got = [r for r in rows if r["family"] == f]
-        fam[f] = {"made": len(got), "flagged": sum(r["flagged"] for r in got)}
+        fam[f] = {"made": len(got), "flagged": sum(r["flagged"] for r in got),
+                  "any_new_finding": sum(r["any_new"] for r in got)}
     report = {
-        "schema": "bie.heldout-mutation/1",
-        "frozen": not changed, "changed_since_freeze": changed,
-        "mistakes_sha256": hashlib.sha256(json.dumps(mistakes, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
-        "families": fam,
+        "schema": "bie.heldout-mutation/2",
+        "frozen": not changed, "changed_since_freeze": changed, "checks": now,
+        "mistakes_sha256": batch_sha(mistakes),
+        "file_sha256": mistakes.get("file_sha256"),
+        "originals": {k: len(v[2]) for k, v in cache.items()},
+        "families": fam, "invalid": invalid,
         "detection_unseen": _rate(fam["unseen"]), "detection_seen": _rate(fam["seen"]),
         "false_alarms_neutral": _rate(fam["neutral"]),
         "kinds": _by_kind(rows), "missed": [r for r in rows if r["family"] != "neutral" and not r["flagged"]],
@@ -128,6 +170,12 @@ def run(mistakes: dict, frozen: dict | None = None) -> dict:
         "rows": rows,
     }
     return report
+
+
+def batch_sha(mistakes: dict) -> str:
+    """The batch's content, as run 1 recorded it (the file's own hash is kept apart, in file_sha256)."""
+    body = {k: v for k, v in mistakes.items() if k != "file_sha256"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def _rate(x: dict):
