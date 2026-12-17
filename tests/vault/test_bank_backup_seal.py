@@ -151,6 +151,35 @@ class Places(unittest.TestCase):
             changed = dict(original, **{"index.jsonl": original["index.jsonl"] + b" "})
             self.assertFalse(bank_backup.restore_check(files, [self.key], changed)["ok"])
 
+    def test_restore_refuses_incomplete_or_inconsistent_metadata_with_a_reason(self):
+        """Astra (17 December 2026): with the same sealed files, a meta.json without its version, or with a changed
+        name, passed, and a cut-off one raised. Each must fail with a reason, never pass and never raise."""
+        with tempfile.TemporaryDirectory() as d:
+            b = bank(Path(d) / "bank")
+            version, files = bank_backup.seal(b, [self.lock], made_at=1797480000.25)
+            meta = json.loads(files["meta.json"])
+            self.assertEqual(version, bank_backup.version_name(meta["made_at"], files["index.jsonl.age"]))
+            stamp, digest = version.split("-")
+            variants = {
+                "no version": {k: v for k, v in meta.items() if k != "version"},
+                "a later second in the name": dict(meta, version=stamp[:-3] + "59Z-" + digest),
+                "another digest in the name": dict(meta, version=stamp + "-" + "0" * 12),
+                "the time moved an hour": dict(meta, made_at=meta["made_at"] + 3600),
+                "the time as text": dict(meta, made_at=str(meta["made_at"])),
+                "no locks": dict(meta, recipients=[]),
+                "a fourth file": dict(meta, files=dict(meta["files"], **{"extra.age": meta["files"]["CHECK.json.age"]})),
+                "a file record without its size": dict(meta, files=dict(meta["files"], **{
+                    "MANIFEST.json.age": {"sha256": meta["files"]["MANIFEST.json.age"]["sha256"]}})),
+            }
+            raw = {name: json.dumps(m).encode() for name, m in variants.items()}
+            raw.update({"cut off": files["meta.json"][:40], "empty": b"", "a list": b"[]", "not UTF-8": b"\xff\xfe{}"})
+            for name, meta_bytes in raw.items():
+                with self.subTest(case=name):
+                    got = bank_backup.restore_check(dict(files, **{"meta.json": meta_bytes}), [self.key])
+                    self.assertFalse(got["ok"], name)
+                    self.assertTrue(got["problems"], name)
+            self.assertTrue(bank_backup.restore_check(files, [self.key])["ok"])
+
     def test_a_git_place_only_adds_and_reads_back_and_never_forces(self):
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
