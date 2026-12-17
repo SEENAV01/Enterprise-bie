@@ -77,7 +77,7 @@ Kept so they are not lost; each waits for its experiment in the order of the roa
 
 | Observation | Direction | When |
 | --- | --- | --- |
-| Measure mutation detection on fresh mistakes and on other development films, after the improved checker is frozen (the 17 December numbers were measured on the mistakes the checker was tuned against) | R2 | next mutation run: `sach` frozen at a tagged commit, new mistake kinds and seeds, films b6c, film A of 11.6.3c and the khel games |
+| Measure mutation detection on fresh mistakes and on other development films, after the improved checker is frozen (the 17 December numbers were measured on the mistakes the checker was tuned against). Navin, 10:04: with untouched evaluation examples, unseen mutation combinations and correct examples for false alarms; first the weak areas (particle counts, reversed electron movement, direction and pathway errors, narration against visuals, state consistency across modes); generalisation to independently built, unseen errors is the measure, not the existing artificial mistakes | R2 | next mutation run: `sach` frozen at a tagged commit, new mistake kinds and seeds written apart from the checker, films b6c, film A of 11.6.3c and the khel games, plus PS II's three modes |
 | Extend PS II's scientific state ledger to general film verification of quantities, movement direction and scientific state changes | R7, R3 | when a film's chhaya can state its counts and states; it answers the 2 of 41 number mistakes and the 56 roads with no named end |
 | Extend the data bank's exact-file leakage check to source-level, chapter-level, related-run and near-duplicate checks | data bank (ROADMAP point 12) | before the first training or evaluation set is built |
 | Keep training eligibility, verified quality and actual training permission separate | data bank (ROADMAP point 12) | now: three separate fields (`use.eligible`, `use.eligible.verified`, `use.training`) |
@@ -162,6 +162,22 @@ and the physical-device test are his and still pending. The demo is not a BIE ca
 17. **Integration and regression evidence.** None yet, on purpose: a demo is not a capability. Reusable parts named for
     BIE after Navin's verification (ROADMAP, 17 December, point 5): the pure-engine-plus-ledger pattern (R3, R7), worlds
     with cancellable timers, ring label placement (joins `placement`), the WebGL-to-2D fallback, certainty tags.
+**Update, v2.1 (17 December, Astra's second review; Navin: "conceptual and architectural approval", final educational,
+visual, device and production acceptance pending).** Astra reran the ZIP, its eight retests passed, and he compared 288
+model atoms with 3WU2. Four new findings, each fixed and kept as a regression check (`repro3.js`, 3D and 2D, all pass;
+the eight earlier checks still pass):
+- (A) Explore and the tutor shared one world. A "no water" experiment could show O₂ under its own "blocked" words. Now
+  each mode has its own world, words and view.
+- (B) Leaving the film mid-flash showed the flash's end state (S2) while the paused film showed S1. Now the state the
+  screen shows is kept, and the page says so.
+- (C) The caption named four flashes but listed three transitions. Each flash is now narrated, S1 → S2 → S3 → (S4) →
+  S0 → S1, with why the first O₂ comes on the third flash.
+- (D) Depth: "Poori kahani", 12 steps from light capture to the restored cycle. Each step gives what happens, why and
+  how, what makes it possible, what happens if it fails, and a certainty tag. Uncertain science is marked "Abhi tay
+  nahi" (which chlorophyll gives the first electron, how the O–O bond forms, the water-insertion path).
+
+The six preset questions remain a demonstration, not a live tutor.
+
 18. **Next experiment.** Navin's verification on a real phone; then the same engine pattern on a second process
     (osmosis, the reuse test of suggestion 17), and R4 (two worlds side by side) using the two `World` objects already
     built.
