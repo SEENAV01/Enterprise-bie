@@ -1331,7 +1331,11 @@ class PassedCodeFilms(unittest.TestCase):
             self.assertIn("Navin", kept["accepted"])
             q = kept["question"]
             as_passed = film_check.check(kept["film"], q, kept["pictures"])
-            self.assertLessEqual(sum(len(v) for v in as_passed.values() if isinstance(v, list)), kept["film_problems"],
+            import hashlib
+            import passed_outputs                      # a decided known issue (corrected in the next version) is not new
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            self.assertLessEqual(sum(1 for v in as_passed.values() if isinstance(v, list) for x in v
+                                     if not passed_outputs.known_issue(path.name, x, digest)), kept["film_problems"],
                                  path.name)
             with tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
@@ -1341,7 +1345,8 @@ class PassedCodeFilms(unittest.TestCase):
                 if kept.get("fixes"):              # the planner's corrections the passed film was made with (b2)
                     (work / "fixes.json").write_text(json.dumps(kept["fixes"], ensure_ascii=False), encoding="utf-8")
                 report = vm_claude_film.code_form(work, kept["chhaya"], q)
-            problems = sum(len(v) for v in (report.get("checks") or {}).values())
+            problems = sum(1 for v in (report.get("checks") or {}).values() for x in v
+                           if not passed_outputs.known_issue(path.name, x, digest))
             self.assertLessEqual(problems, kept["most_problems"], (path.name, report.get("checks")))
             self.assertGreaterEqual(report["sawaal"]["passed"], kept["exam"]["passed"], (path.name, report["sawaal"]))
             self.assertEqual(report["sawaal"]["failed"], [], path.name)

@@ -170,6 +170,75 @@ class StrictStructures(unittest.TestCase):
                     self.assertIn("ledger line 1", got["error"])
 
 
+class VerifyStates(unittest.TestCase):
+    """Astra (17 December 2026): verify must tell unconfigured, empty, unverified, incomplete, failed and verified
+    apart, comparing the ledger and every place in both directions; an unknown version is kept, never trusted."""
+
+    V1, V2 = "20261217T000001Z-0123456789ab", "20261217T000000Z-0123456789ab"
+
+    def place(self, tmp: Path, targets: list, ledger: list, dirs: dict) -> dict:
+        home = home_with(tmp, targets, LOCK)
+        (home / "backup" / "ledger.jsonl").write_text("".join(json.dumps(x) + "\n" for x in ledger), encoding="utf-8")
+        for where, versions in dirs.items():
+            for v, files in versions.items():
+                d = tmp / where / "versions" / v
+                d.mkdir(parents=True, exist_ok=True)
+                for n, b in files.items():
+                    (d / n).write_bytes(b)
+        return bank_backup.verify(home, None)
+
+    def files(self, tag: str = "") -> dict:
+        return {n: (n + tag).encode() for n in bank_backup.SEALED + bank_backup.PLAIN}
+
+    def line(self, v: str, files: dict, places: list) -> dict:
+        return {"version": v, "made_at": 1797480000.0, "places": places, "index_sha256": "a" * 64,
+                "files": {n: bank_backup.sha(b) for n, b in files.items()}}
+
+    def test_every_state_is_told_apart(self):
+        good = self.files()
+        cases = {
+            "unconfigured": ([], [], {}),
+            "empty": ([("usb",)], [], {}),
+            "unverified": ([("usb",)], [], {"usb": {self.V2: {"dummy.txt": b"x"}}}),          # a stray folder
+            "unverified+": ([("usb",)], [self.line(self.V1, good, ["usb"])],
+                            {"usb": {self.V1: good, self.V2: {"dummy.txt": b"x"}}}),          # known + unknown
+            "failed": ([("usb",)], [self.line(self.V1, good, ["usb"])], {"usb": {self.V1: self.files("!")}}),
+            "missing": ([("usb",)], [self.line(self.V1, good, ["usb"])], {}),
+            "incomplete": ([("usb",), ("disk",)], [self.line(self.V1, good, ["usb"])], {"usb": {self.V1: good}}),
+            "ok": ([("usb",), ("disk",)], [self.line(self.V1, good, ["usb", "disk"])],
+                   {"usb": {self.V1: good}, "disk": {self.V1: good}}),
+        }
+        want = {"unconfigured": "unconfigured", "empty": "empty", "unverified": "unverified", "unverified+": "unverified",
+                "failed": "failed", "missing": "failed", "incomplete": "incomplete", "ok": "ok"}
+        for name, (targets, ledger, dirs) in cases.items():
+            with self.subTest(case=name), tempfile.TemporaryDirectory() as d:
+                tmp = Path(d)
+                tg = [{"name": t[0], "kind": "folder", "path": str(tmp / t[0])} for t in targets]
+                got = self.place(tmp, tg, ledger, dirs)
+                self.assertEqual(got["status"], want[name], got)
+                self.assertEqual(got["verified"], name == "ok")
+                if name == "unverified+":
+                    self.assertEqual(got["places"]["usb"]["verified"], [self.V1])
+                    self.assertEqual(got["places"]["usb"]["unknown"], [self.V2])
+                    self.assertTrue((tmp / "usb" / "versions" / self.V2).exists())     # kept, never deleted
+                if name == "missing":
+                    self.assertEqual(got["places"]["usb"]["missing"], [self.V1])
+                if name == "failed":
+                    self.assertEqual(got["places"]["usb"]["changed"], [self.V1])
+
+    def test_only_ok_and_empty_end_well_for_the_job(self):
+        source = (ROOT / "tools" / "bank_backup.py").read_text(encoding="utf-8")
+        self.assertIn('return 0 if got["status"] in ("ok", "empty") else 1', source)
+        self.assertIn('"verified", "verified_versions", "verification", "scope"',
+                      (ROOT / "tools" / "codex_vm.py").read_text(encoding="utf-8"))
+
+    def test_the_setup_stops_before_the_deploy_key_on_any_error(self):
+        script = (ROOT / "deployment" / "codex-vm" / "bie-vault-setup").read_text(encoding="utf-8")
+        stop, ask = script.index('if [ "$STATUS" != "ok" ]; then'), script.index("Deploy keys -> Add deploy key")
+        self.assertLess(stop, ask)
+        self.assertIn("exit 1", script[stop:ask])
+
+
 class Setup(unittest.TestCase):
     def test_setup_makes_the_places_own_key_pins_the_host_and_publishes_only_public_lines(self):
         with tempfile.TemporaryDirectory() as d:
