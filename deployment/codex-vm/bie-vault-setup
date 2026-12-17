@@ -23,8 +23,8 @@ RAW="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie"
 LIB=/usr/local/lib/bie-vault
 HOME_DIR=/var/lib/bie-vault
 # the files this setup installs, by SHA-256 (filled in for the commit that carries this script)
-CODE_SHA256="0b4f34b6520b2b0dad7d3359e86f21ec074de51104a963419afec79e8d8938d8"
-PAGE_SHA256="648e57171f535e5acdd16adbdb4dbaeb7117a5a2fecf8e3afb14968a21db8610"
+CODE_SHA256="f7175f8b7f57b4e76856acee37f3a0ab22998ba7ed6e28f7355391900a16e99c"
+PAGE_SHA256="06573da67ad5d086739770a8d6470f319e91bec0f0ffb9751e5837fea98e0cee"
 WHEEL_X86_64="7f4eb0cbc2b4aee5deac9862c47b3895866df5554153951af822e9c581e68558"
 WHEEL_AARCH64="f868b360ccd3f836326d42b532fae3e8eb8340a88cca0a39c0ae10fce68f6cc5"
 

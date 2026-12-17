@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -108,6 +109,50 @@ def recipients_of(home: Path) -> list:
     return lines
 
 
+def version_name(made_at: float, index_age: bytes) -> str:
+    """A version's name, rebuilt from what it records: its UTC time to the second and its sealed index's digest."""
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(made_at)) + "-" + sha(index_age)[:12]
+
+
+def _is_time(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and 1.5e9 < v < 4.1e9
+
+
+def meta_problems(raw: bytes, files: dict | None = None) -> tuple:
+    """(meta, problems) for one version's meta.json, held to the same rules as the vault page's RULES.meta: valid
+    JSON, every required field whole and of its type, exactly the sealed files, and (given the files) the version's
+    name rebuilt from its recorded time and its sealed index's digest (Astra, 17 December 2026: a missing version or a
+    changed name passed, and a truncated file raised instead of failing)."""
+    try:
+        meta = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return None, ["meta.json is not valid JSON"]
+    if not isinstance(meta, dict):
+        return None, ["meta.json is not an object"]
+    out = []
+    need = {"schema": lambda v: v == "bie.vault-version/1", "version": lambda v: isinstance(v, str) and VERSION.match(v),
+            "made_at": _is_time, "recipients": lambda v: isinstance(v, list) and v and all(
+                isinstance(x, str) and RECIPIENT.match(x) for x in v), "files": lambda v: isinstance(v, dict)}
+    for k, ok in need.items():
+        if k not in meta:
+            out.append(f'meta.json: "{k}" is missing')
+        elif not ok(meta[k]):
+            out.append(f'meta.json: "{k}" is wrong')
+    if isinstance(meta.get("files"), dict):
+        if sorted(meta["files"]) != sorted(SEALED):
+            out.append(f"meta.json files: exactly {sorted(SEALED)}")
+        else:
+            for n in SEALED:
+                f = meta["files"][n]
+                if not (isinstance(f, dict) and isinstance(f.get("sha256"), str) and HEX.match(f["sha256"]) and
+                        isinstance(f.get("bytes"), int) and not isinstance(f.get("bytes"), bool) and f["bytes"] >= 1):
+                    out.append(f"meta.json files.{n}: not a whole record")
+    if not out and files is not None and "index.jsonl.age" in files and \
+            version_name(meta["made_at"], files["index.jsonl.age"]) != meta["version"]:
+        out.append("meta.json: the version's name is not its recorded time and sealed index digest")
+    return (meta if not out else None), out
+
+
 def seal(bank: Path, recipients: list, made_at: float | None = None) -> tuple:
     """(version id, {file name: bytes}) for one backup of the bank folder: the index and manifest sealed, a sealed
     check of their plain hashes, and meta.json with the sealed files' hashes."""
@@ -122,7 +167,7 @@ def seal(bank: Path, recipients: list, made_at: float | None = None) -> tuple:
              "manifest_sha256": sha(plain["MANIFEST.json"]), "made_at": made_at}
     out = {f"{n}.age": pyrage.encrypt(plain[n], locks) for n in FILES}
     out["CHECK.json.age"] = pyrage.encrypt(json.dumps(check, sort_keys=True).encode("utf-8"), locks)
-    version = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(made_at)) + "-" + sha(out["index.jsonl.age"])[:12]
+    version = version_name(made_at, out["index.jsonl.age"])
     meta = {"schema": "bie.vault-version/1", "version": version, "made_at": made_at, "recipients": recipients,
             "files": {n: {"sha256": sha(b), "bytes": len(b)} for n, b in sorted(out.items())},
             "format": "age v1 (X25519)", "tool": "tools/bank_backup.py"}
@@ -446,9 +491,9 @@ def restore_check(files: dict, identities: list, plain_bank: dict | None = None)
     names = set(SEALED + PLAIN)
     if set(files) != names:
         return {"ok": False, "problems": [f"files must be exactly {sorted(names)}"]}
-    meta = json.loads(files["meta.json"].decode("utf-8"))
-    if not isinstance(meta, dict) or meta.get("schema") != "bie.vault-version/1" or not isinstance(meta.get("files"), dict):
-        return {"ok": False, "problems": ["meta.json is not a whole version record"]}
+    meta, bad = meta_problems(files["meta.json"], files)
+    if meta is None:
+        return {"ok": False, "problems": bad}
     for n in SEALED:
         want = meta["files"].get(n)
         if not isinstance(want, dict) or want.get("sha256") != sha(files[n]) or want.get("bytes") != len(files[n]):

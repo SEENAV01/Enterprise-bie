@@ -138,10 +138,42 @@ class StrictStructures(unittest.TestCase):
             self.assertEqual(results, [[]], f"a whole {k} was refused: {results}")
         self.assertEqual(self.rules({"trust": [dict(GOOD["trust"], versions=[])]})["trust"], [[]])
 
+    def test_the_page_and_the_machine_read_a_version_record_alike(self):
+        """The page's RULES.meta and versionName and the machine's meta_problems and version_name accept and refuse the
+        same records (Astra, 17 December 2026: keep browser and Python checks aligned)."""
+        index_age = b"age-encryption.org/v1 sealed index stand-in"
+        digest = hashlib.sha256(index_age).hexdigest()
+        times = [1797480000.0, 1797480000.999, 1797483599.5, 1609459200.0, 2524607999.0]
+        names = self.rules_names(times, digest)
+        for t, name in zip(times, names):
+            self.assertEqual(name, bank_backup.version_name(t, index_age), t)
+        good = dict(GOOD["meta"], made_at=times[0], version=bank_backup.version_name(times[0], index_age))
+        cases = broken("meta") + [good, dict(good, version=good["version"][:-1] + "0"),
+                                  dict(good, made_at=times[0] + 1), {k: v for k, v in good.items() if k != "version"}]
+        page = self.rules({"meta": cases})["meta"]
+        names = self.rules_names([c.get("made_at") if isinstance(c, dict) and isinstance(c.get("made_at"), (int, float))
+                                  and not isinstance(c.get("made_at"), bool) else 0 for c in cases], digest)
+        for case, problems, name in zip(cases, page, names):
+            page_ok = not problems and isinstance(case, dict) and name == case.get("version")
+            meta, bad = bank_backup.meta_problems(json.dumps(case).encode(), {"index.jsonl.age": index_age})
+            with self.subTest(case=case):
+                self.assertEqual(page_ok, meta is not None, (problems, bad))
+
+    def rules_names(self, times: list, digest: str) -> list:
+        node = shutil.which("node")
+        page = bank_backup.PAGE.read_text(encoding="utf-8")
+        block = page.split("// <rules>", 1)[1].split("\n", 1)[1].split("// </rules>", 1)[0]
+        js = block + "\nprocess.stdout.write(JSON.stringify(" + json.dumps(times) + ".map(t => RULES.versionName(t, " + \
+            json.dumps(digest) + "))));"
+        run = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=60)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        return json.loads(run.stdout)
+
     def test_the_page_never_passes_a_structure_it_did_not_check(self):
         page = bank_backup.PAGE.read_text(encoding="utf-8")
         for use in ("RULES.meta(meta)", "RULES.check(check)", "RULES.manifest(manifest)", "RULES.record(r)",
-                    "RULES.offline(o)", "RULES.trust(o)", "CHECK ya MANIFEST jaanch mein shaamil nahi ho saki"):
+                    "RULES.offline(o)", "RULES.trust(o)", "CHECK ya MANIFEST jaanch mein shaamil nahi ho saki",
+                    "RULES.versionName(meta.made_at"):
             self.assertIn(use, page)
 
     def test_the_machine_refuses_a_bank_that_does_not_hold(self):

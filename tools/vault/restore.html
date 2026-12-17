@@ -322,7 +322,14 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
         });
       return out;
     }
-    return {meta, check, manifest, record, offline, trust, kind};
+    // a version's name, rebuilt from what it records: its UTC time to the second and its sealed index's digest (the
+    // same as tools/bank_backup.py version_name)
+    function versionName(madeAt, indexHex) {
+      const d = new Date(Math.floor(madeAt) * 1000), p = n => String(n).padStart(2, "0");
+      return String(d.getUTCFullYear()).padStart(4, "0") + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) + "T" +
+        p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + "Z-" + String(indexHex).slice(0, 12);
+    }
+    return {meta, check, manifest, record, offline, trust, kind, versionName};
   })();
   // </rules>
   let identity = "", recipient = "";
@@ -502,8 +509,8 @@ var ageLib=(()=>{var $n=Object.defineProperty;var jc=Object.getOwnPropertyDescri
           if (await sha256(files[n]) !== want.sha256) problems.push(n + ": iska hash is version ke meta.json se nahi milta (kisi aur version ki file?)");
           else if (want.bytes !== files[n].length) problems.push(n + ": size meta.json se nahi milta");
         }
-        const tail = meta.version.split("-").pop();
-        if (tail !== (await sha256(files["index.jsonl.age"])).slice(0, 12)) problems.push("version ka naam index file ke hash se nahi milta");
+        if (RULES.versionName(meta.made_at, await sha256(files["index.jsonl.age"])) !== meta.version)
+          problems.push("version ka naam uske likhe samay aur index file ke hash se nahi milta");
         rows.push(["Version", meta.version], ["Bana", new Date(meta.made_at * 1000).toLocaleString()]);
       }
     } else notes.push("meta.json nahi chuni: taala-band files is version ke record se nahi milayi gayin, isliye jaanch aadhi hai.");
