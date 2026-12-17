@@ -142,6 +142,25 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
     automatically. Reports in seven plain parts; related decisions put together; no needless documents or repeated
     planning.
 
+### Navin, 17 December 2026, 10:04 · PS II verdict, the next graphics capability, disaster recovery (binding)
+
+- **PS II v2: conceptual and architectural approval.** One reusable scientific model serving the film, interactive
+  exploration, games, Living Books and the future tutor is approved as a long-term BIE capability. Final educational,
+  visual, device-performance and production acceptance is still pending. Astra's four new findings are fixed and kept
+  as regression checks (v2.1; `SEEKH_LOG.md`, PS II record).
+- **Next graphics capability (priority 3), small and complete:** identify an object inside an educational scene, enter
+  its inner structure, keep the scientific and visual context, explore its parts, explain a process, return to the same
+  educational moment, and reuse the same mechanism on a second suitable object, not built for PS II or Biology alone.
+  Do not build the whole Koncepto player, a live tutor or a full virtual laboratory now; keep the interfaces. A Claude
+  demonstration stays apart from BIE output.
+- **Disaster recovery, a future requirement:** the index backup is one part. Later planning covers source code and
+  algorithms, research records, approved and rejected outputs, training datasets, model weights, founder verdicts,
+  original assets, voice recordings, configuration and recovery documents. Not built now; storage kept portable and
+  reversible.
+- **Continuity:** the vault setup, his Android test and other pending founder decisions never block independent
+  engineering. Reports separate completed work, new improvements, verified results, limits, blockers, decisions and
+  the next experiment.
+
 ## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
 
 After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers
