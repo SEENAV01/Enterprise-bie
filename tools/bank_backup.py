@@ -363,6 +363,11 @@ def make_key(path: Path, comment: str) -> str:
     """A new ed25519 key pair for one place (private half 0600), with ssh-keygen where the machine has it, else the
     cryptography library; returns the public line."""
     if not path.exists():
+        if not shutil_which("ssh-keygen"):
+            try:
+                import cryptography  # noqa: F401
+            except ImportError as exc:
+                raise BackupError("making a key needs ssh-keygen (openssh-client) or the cryptography library") from exc
         if shutil_which("ssh-keygen"):
             subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-C", comment, "-f", str(path)], check=True)
         else:
@@ -388,6 +393,8 @@ def _host_of(url: str) -> str:
 
 def pin_host(host: str, known_hosts: Path, scan=None) -> str:
     """The host's SSH key, written to our own known_hosts only if its fingerprint is the published one."""
+    if scan is None and not shutil_which("ssh-keyscan"):
+        raise BackupError("pinning the host needs ssh-keyscan (openssh-client)")
     scan = scan or (lambda h: subprocess.run(["ssh-keyscan", "-t", "ed25519", h], capture_output=True, text=True,
                                              timeout=30).stdout)
     lines = [x for x in scan(host).splitlines() if x.strip() and not x.startswith("#")]
