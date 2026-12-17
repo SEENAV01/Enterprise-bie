@@ -468,10 +468,15 @@ def _passage(text: str) -> list:
     out = []
     if NEG.search(text):
         return out
-    if re.search(r"(?i)H\s*⁺|unhe|proton", text) and (_has("lipid_layer", text) or re.search(r"(?i)membrane", text)) \
-            and re.search(r"(?i)(aasaani\s+se|asaani\s+se|easily|freely|khulkar|bina\s+(?:kisi\s+)?(?:protein|rukawat|rok|channel|"
-                          r"darwaze|madad)|apne\s+aap|khud\s+hi|seedhe)\s*[^.;]{0,30}?(guzar|paar|nikal|chale|cross|aa-?ja|ghus)",
-                          text):
+    hard = re.search(r"(?i)\b(mushkil|kathin|asambhav|na-?mumkin|difficult|hard|impossible|rok\w*|ruk\w*|"
+                     r"bahut\s+kam|rarely|slow\w*)\b", text)
+    easy = re.search(r"(?i)\b(aasaan|asaan|aasaani|asaani|easy|easily|freely|khulkar|sahaj)\w*\b", text)
+    if hard and not easy:
+        pass                                            # "… guzarna mushkil hai": the membrane keeps them out
+    elif re.search(r"(?i)H\s*⁺|unhe|proton", text) and (_has("lipid_layer", text) or re.search(r"(?i)membrane", text)) \
+            and (re.search(r"(?i)(aasaani\s+se|asaani\s+se|easily|freely|khulkar|bina\s+(?:kisi\s+)?(?:protein|rukawat|rok|channel|"
+                           r"darwaze|madad)|apne\s+aap|khud\s+hi|seedhe)\s*[^.;]{0,30}?(guzar|paar|nikal|chale|cross|aa-?ja|ghus)",
+                           text) and (easy or not hard)) and not (hard and easy and hard.start() > easy.start()):
         out.append(_finding("membrane", "H⁺ said to cross the membrane easily on its own",
                             "the membrane's oily middle keeps H⁺ out; they cross through ATP synthase", "ncert-bio-11",
                             text))
@@ -496,7 +501,30 @@ def _energy(text: str) -> list:
     return out
 
 
-FRAMES = (_relation, _log_scale, _definitions, _chain, _roles, _charges, _counts, _places, _passage, _energy)
+def _stated_arithmetic(text: str) -> list:
+    """A difference or sum the line states, checked against values it states itself: "lumen ko pH 5, stroma ko pH 8
+    maan lo; stroma ka pH minus lumen ka pH 3 hai"."""
+    out = []
+    place = r"(lumen|stroma|matrix|intermembrane\s+space|cytoplasm|ghol\s*\w?|glass\s*\w?)"
+    sums = list(re.finditer(r"(?i)\b" + place + r"\s+(?:ka|ki|ke)\s+pH\s+(minus|plus|−|-|\+)\s+" + place +
+                            r"\s+(?:ka|ki|ke)\s+pH\s*(?:=|hai|barabar|is)?\s*([−+-]?)\s*(\d+(?:\.\d+)?)", text))
+    value = {}
+    for m in re.finditer(r"(?i)\b" + place + r"\s+(?:ko|ka|ki|ke|mein|me)\s+pH\s*(?:=|ko)?\s*(?:lagbhag\s+)?(\d+(?:\.\d+)?)", text):
+        if not any(x.start() <= m.start() < x.end() for x in sums):      # a value stated, not the sum's own number
+            value[re.sub(r"\s+", " ", m.group(1).lower())] = float(m.group(2))
+    for m in sums:
+        a, op, b = re.sub(r"\s+", " ", m.group(1).lower()), m.group(2).lower(), re.sub(r"\s+", " ", m.group(3).lower())
+        said = float(m.group(5)) * (-1 if m.group(4) in ("−", "-") else 1)
+        if a in value and b in value:
+            want = value[a] - value[b] if op in ("minus", "−", "-") else value[a] + value[b]
+            if not math.isclose(said, want, abs_tol=1e-9):
+                out.append(_finding("mathematics", f"{a} pH {op} {b} pH said to be {said:g}",
+                                    f"with the values stated, it is {want:g}", "ncert-chem-ph", text))
+    return out
+
+
+FRAMES = (_relation, _log_scale, _definitions, _chain, _roles, _charges, _counts, _places, _passage, _energy,
+          _stated_arithmetic)
 
 
 def claims(text: str) -> list[str]:

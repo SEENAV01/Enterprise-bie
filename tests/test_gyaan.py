@@ -178,6 +178,26 @@ class Claims(unittest.TestCase):
         self.assertTrue(gyaan.claims("H⁺ ka charge negative hota hai."))
         self.assertEqual(gyaan.claims("H⁺ ka charge positive hota hai."), [])
 
+    def test_a_difference_is_computed_from_the_values_the_line_states(self):
+        wrong = ["Lumen ko pH 4.5 aur stroma ko pH 7.5 maan lo. Stroma ka pH minus lumen ka pH 2 hai.",
+                 "Matrix ka pH 8 aur intermembrane space ka pH 7 lo; matrix ka pH minus intermembrane space ka pH −1 hai.",
+                 "Lumen ko pH 4.5 aur stroma ko pH 7.5 maan lo. Lumen ka pH plus stroma ka pH 11 hai."]
+        right = ["Lumen ko pH 4.5 aur stroma ko pH 7.5 maan lo. Stroma ka pH minus lumen ka pH 3 hai.",
+                 "Matrix ka pH 8 aur intermembrane space ka pH 7 lo; matrix ka pH minus intermembrane space ka pH 1 hai.",
+                 "Stroma ka pH minus lumen ka pH 3 hai."]                 # nothing stated to compute from
+        for text in wrong:
+            self.assertTrue(gyaan.claims(text), text)
+        for text in right:
+            self.assertEqual(gyaan.claims(text), [], text)
+            self.assertEqual([x for x in sach.claims(text) if "pH said to be" in x], [], text)   # not a place's pH
+
+    def test_how_hard_a_crossing_is_said_decides_the_claim(self):
+        self.assertTrue(gyaan.claims("Bina protein ke H⁺ ka membrane paar karna aasaan hai."))
+        for text in ("Protein channel ke bina H⁺ ka membrane paar karna kathin hai.",
+                     "Bina kisi protein ke H⁺ ka lipid se guzarna lagbhag asambhav hai.",
+                     "Bina protein ke H⁺ ka membrane se guzarna bahut mushkil hai, isliye ATP synthase chahiye."):
+            self.assertEqual(gyaan.claims(text), [], text)
+
     def test_sach_carries_gyaan_into_the_film_checks(self):
         self.assertTrue(any(x.startswith("gyaan ") for x in sach.claims("Electron khona reduction hai.")))
         film = {"shots": [{"id": "S1", "sentences": [{"roman": "Glycolysis mitochondria mein hoti hai."}]}]}
