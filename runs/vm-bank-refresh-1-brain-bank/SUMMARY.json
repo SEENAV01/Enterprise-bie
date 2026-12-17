@@ -1,0 +1,92 @@
+{
+ "schema": "bie.data-bank-copy/2",
+ "section": "bank",
+ "status": "ok",
+ "commit": "f3e8a0f79e3c7f15261fc521ddde4551b33428e4",
+ "main": "66ee379ec48ade465f9afce4a37340ccf528d034",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "records": 327,
+ "sha256": "9f3189b5debcca5eed9616710328f0b862edde22f32b4ba9df1b624d7033b9d0",
+ "bytes": 1573547,
+ "private_path": "/var/lib/bie/data_bank/index.jsonl",
+ "modes": {
+  "folder": "0700",
+  "index": "0600",
+  "manifest": "0600",
+  "versions": "0700"
+ },
+ "owner_only": true,
+ "owned_by_runner": true,
+ "checks": {
+  "records_written": 327,
+  "records_read_back": 327,
+  "same_bytes": true,
+  "every_record_whole": true,
+  "ids_unique": true,
+  "no_training_yes": true,
+  "no_leaks": true,
+  "refresh_changes_no_run": true
+ },
+ "replaced_sha256": "3221ba2863d3d222a14e98be9ec82ee63997929126e6274d48970fb9a4457093",
+ "active_sha256": "9f3189b5debcca5eed9616710328f0b862edde22f32b4ba9df1b624d7033b9d0",
+ "versions_kept": 2,
+ "compared": {
+  "old_records": 327,
+  "new_records": 327,
+  "added": 0,
+  "removed": 0,
+  "runs_changed": 0,
+  "examples": [],
+  "verdicts_added": 2,
+  "verdicts_changed": 0,
+  "new_fields": [
+   "collection"
+  ],
+  "ok": true
+ },
+ "numbers": {
+  "runs": 327,
+  "with_summary": 274,
+  "status": {
+   "ok": 174,
+   "needs_fix": 62,
+   "no summary": 53,
+   "null": 16,
+   "failed": 11,
+   "stopped: preflight": 4,
+   "stopped: budget": 3,
+   "stopped: balance": 3,
+   "stopped": 1
+  },
+  "cost_inr": 480.09,
+  "files": 12016,
+  "gb": 4.98,
+  "chained": 41,
+  "with_sound": 6,
+  "training_yes": 0,
+  "collections": {
+   "visual": 179,
+   "teaching": 50,
+   "research": 40,
+   "correction": 23,
+   "source": 14,
+   "knowledge": 9,
+   "preference": 7,
+   "unsorted": 4,
+   "scientific": 1
+  },
+  "eligible": {
+   "bie_output": 327,
+   "ai_written": 256,
+   "ncert": 108,
+   "navin": 13
+  },
+  "may_enter_a_set": 5,
+  "leaks": 0,
+  "with_verdict": 13
+ },
+ "minutes": 1.48
+}
