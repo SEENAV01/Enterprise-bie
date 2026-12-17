@@ -13,8 +13,15 @@ list of its files, on the branch the VM pushes runs to):
 - where it came from: the runs it was built on (a chhaya, a resumed run), so a chain can be followed back;
 - every file by its content address (git blob id) and size, not its content: the bank points, the branch keeps;
 - Navin's verdict where he gave one, from the passed outputs he locked (``tests/fixtures/passed_outputs``);
-- its use: ``training`` is "no" for every run until Navin decides (training on a publisher's books is a question of
-  rights to settle first), and a run that keeps sound files is marked, since a voice may be his.
+- its use: ``training`` is "no" for every run (actual training is a later decision of Navin's), and a run that keeps
+  sound files is marked, since a voice may be his;
+- its training eligibility (Navin, 17 December 2026: his lawyer's scope covers his own material, BIE's outputs, the
+  AI-written parts and the NCERT book's parts): ``eligible`` says which of these the run holds and what still keeps it
+  out (a voice not yet known to be a machine's, a fake provider, no clean check, material held back for the Unseen
+  Chapter Challenge); eligible is not verified, and only verified material may go into a training set;
+- its collection, exactly one of Navin's separate collections (source, knowledge, teaching, visual, scientific,
+  correction, preference, research), and ``evaluation`` for what is held back; ``leaks`` finds any file shared between
+  what may train and what evaluates, which must be none.
 
 The private copy (Navin, 17 December 2026, approved scope: "Index only. Existing VM. Restricted access. No original
 media migration. No credentials or secrets. No unnecessary privilege expansion. No additional paid resources. Verify
@@ -52,7 +59,31 @@ SCHEMA = "bie.data-bank/1"
 REF = "origin/blindtest-results"
 RUNS = "runs/"
 PASSED = ROOT / "tests" / "fixtures" / "passed_outputs"
-TRAINING = {"training": "no", "why": "no run is used for training until Navin decides (the books' training rights first)"}
+TRAINING = {"training": "no", "why": "no run is used for training until Navin decides to train (a later decision)"}
+# Navin, 17 December 2026 (his card, after his lawyer's advice): what the training scope covers
+SCOPE = {"navin": "his own material: verdicts, golden namune, his rules and notes",
+         "bie_output": "BIE's outputs: films, games, scripts, scene plans",
+         "ai_written": "parts written by AI (Claude, Codex, Gemini), under their companies' own terms too",
+         "ncert": "the NCERT book's parts: lines, figures, tables"}
+SCOPE_DECIDED = "Navin, 17 December 2026 (card): within his lawyer's scope"
+# Navin's separate collections (17 December 2026, section 12); training, validation and independent evaluation sets
+# are made from them later and kept apart
+COLLECTIONS = ("source", "knowledge", "teaching", "visual", "scientific", "correction", "preference", "research",
+               "evaluation", "unsorted")
+BY_STAGE = {("understand", None): "source", ("studio", "naksha"): "knowledge", ("studio", "chapter"): "knowledge",
+            ("studio", "questions"): "knowledge", ("chain", None): "knowledge", ("lesson", None): "teaching",
+            ("studio", "script"): "teaching", ("studio", "tags"): "teaching", ("studio", "pyq"): "teaching",
+            ("studio", "book"): "teaching", ("studio", "student"): "teaching", ("notespages", None): "teaching",
+            ("studio", "khel"): "teaching", ("gamelevels", None): "teaching", ("game", None): "teaching",
+            ("studio", "film"): "visual", ("studio", "films"): "visual", ("studio", "dub"): "visual",
+            ("image", None): "visual", ("look", None): "visual", ("canvas", None): "visual",
+            ("showplan", None): "visual", ("coder", None): "visual", ("voice", None): "visual",
+            ("studio", "reviewer"): "preference", ("studio", "free"): "research"}
+CORRECTION = re.compile(r"(?i)(?:^|-)(?:fx\d+|fix|again|resume|redo|rv\d+|retry)(?:-|$|\d)")
+PREFERENCE = re.compile(r"(?i)(?:^|-)(?:ab\d*|blind\w*|verdict\w*)(?:-|$)")
+RESEARCH = re.compile(r"(?i)(?:^|-)(?:demo|probe|check|test|trial|smoke|canary|try|access|decision|inputs|benchmark)"
+                      r"(?:-|$|\d)")
+SCIENTIFIC = re.compile(r"(?i)ganit|ledger|hisaab|rasayan|equation")
 KINDS = (("audio", r"\.(?:wav|mp3|m4a|ogg|opus|flac|aac)$"), ("film", r"\.(?:mp4|webm|mov|gif)$"),
          ("picture", r"\.(?:png|jpe?g|webp|svg)$"), ("page", r"\.html?$"), ("data", r"\.(?:json|jsonl|gz)$"),
          ("text", r"\.(?:md|txt|csv|log)$"))
@@ -122,6 +153,7 @@ def record(name: str, files: list, summary: dict | None, verdict: dict | None = 
     use = dict(TRAINING)
     if held:                                 # the challenge's own material: kept for testing only, never for training
         use.update(test_only=True, why=held)
+    use["eligible"] = eligibility(name, s, kinds, verdict, held, files)
     return {
         "schema": SCHEMA,
         "id": name,
@@ -139,8 +171,65 @@ def record(name: str, files: list, summary: dict | None, verdict: dict | None = 
         "content": [{"path": p, "blob": blob, "bytes": b} for p, blob, b in sorted(files)],
         "verdict": verdict,
         "use": use,
+        "collection": collection(name, s, held, kinds),
         "marks": marks,
     }
+
+
+def collection(name: str, summary: dict, held: str = "", kinds: Counter | None = None) -> str:
+    """The one collection a run belongs to: held-back material is evaluation; a fix, a blind test or a demo by its
+    name; else by its section and stage."""
+    if held:
+        return "evaluation"
+    job = re.sub(r"^vm-", "", re.sub(r"-brain-[a-z]+$", "", name))
+    if CORRECTION.search(job) or summary.get("resume_from") or summary.get("from_run"):
+        return "correction"
+    if PREFERENCE.search(job):
+        return "preference"
+    if RESEARCH.search(job) or summary.get("fake"):
+        return "research"
+    if SCIENTIFIC.search(job):
+        return "scientific"
+    section = summary.get("section") or _section_of(name)
+    found = BY_STAGE.get((section, summary.get("stage")), BY_STAGE.get((section, None)))
+    if found is None and kinds and (kinds.get("film") or kinds.get("picture")):
+        found = "visual"                     # an early render run (the Money chapter's films, a golden film)
+    return found or "unsorted"
+
+
+def eligibility(name: str, summary: dict, kinds: Counter, verdict, held: str, files: list) -> dict:
+    """Which parts of Navin's training scope the run holds, and what still keeps it out of any training set."""
+    covers = ["bie_output"]
+    who = " ".join(str(summary.get(k) or "") for k in ("maker", "brain", "model", "models", "reviewer"))
+    if re.search(r"(?i)codex|claude|gemini|gpt|google|image_gen", who):
+        covers.append("ai_written")
+    if verdict:
+        covers.append("navin")
+    book = " ".join([name, str(summary.get("film") or ""), str(summary.get("course") or ""),
+                     str(summary.get("chapter") or "")] + [p for p, _, _ in files[:50]])
+    if re.search(r"(?i)\bke[a-z]{2}\d{3}|ncert|photosynthesis|tissue|chapter|kitab|book", book) or \
+            (summary.get("section") or _section_of(name)) == "understand":
+        covers.append("ncert")
+    out = []
+    if held:
+        out.append("held back for the Unseen Chapter Challenge: evaluation only")
+    if kinds.get("audio"):
+        out.append("sound files: check whose voice before any use (Navin's own voice stays private)")
+    if summary.get("fake"):
+        out.append("a fake provider: proves the path, not the content")
+    if not summary or summary.get("status") != "ok" or (summary.get("problems") or []):
+        out.append("not checked clean (status not ok, or problems left)")
+    verified = bool(verdict and verdict.get("result") == "passed")
+    return {"scope": SCOPE_DECIDED, "covers": sorted(set(covers)), "kept_out_by": out, "verified": verified,
+            "may_enter_a_set": verified and not out}
+
+
+def leaks(records: list) -> list:
+    """Files (by content address) found both in a record that may enter a training or validation set and in one kept
+    for evaluation: none may exist."""
+    evaluation = {c["blob"] for r in records if r.get("collection") == "evaluation" for c in r["content"]}
+    return sorted({c["blob"] for r in records if r.get("collection") != "evaluation"
+                   for c in r["content"] if c["blob"] in evaluation})
 
 
 def verdicts(passed: Path = PASSED, runs: list | None = None) -> dict:
@@ -315,7 +404,8 @@ def private(dest: Path, out: Path, commit: str, get=_get) -> dict:
                   "same_bytes": raw == text.encode("utf-8"),
                   "every_record_whole": all(r.get("schema") == SCHEMA and r.get("id") for r in back),
                   "ids_unique": len({r["id"] for r in back}) == len(back),
-                  "no_training_yes": all(r["use"]["training"] == "no" for r in back)}
+                  "no_training_yes": all(r["use"]["training"] == "no" for r in back),
+                  "no_leaks": not leaks(back)}
         manifest = {"schema": "bie.data-bank-manifest/1", "index": target.name, "sha256": digest, "bytes": len(raw),
                     "records": len(back), "runs_commit": commit, "main": summary["main"], "made_at": time.time(),
                     "replaced_sha256": before if before and before != digest else None}
@@ -340,7 +430,8 @@ def summary_of(records: list) -> dict:
     """Numbers only (for a public run folder): no run's files or words."""
     full = summary(records)
     return {k: full[k] for k in ("runs", "with_summary", "status", "cost_inr", "files", "gb", "chained", "with_sound",
-                                 "training_yes")} | {"with_verdict": len(full["with_verdict"])}
+                                 "training_yes", "collections", "eligible", "may_enter_a_set", "leaks")} | {
+        "with_verdict": len(full["with_verdict"])}
 
 
 def summary(records: list) -> dict:
@@ -355,7 +446,12 @@ def summary(records: list) -> dict:
             "gb": round(sum(r["files"]["bytes"] for r in records) / 1e9, 2),
             "chained": sum(1 for r in records if r["came_from"]),
             "with_sound": sum(1 for r in records if r["files"]["by_kind"].get("audio")),
-            "training_yes": sum(1 for r in records if r["use"]["training"] != "no")}
+            "training_yes": sum(1 for r in records if r["use"]["training"] != "no"),
+            "collections": dict(Counter(r.get("collection") or "unsorted" for r in records).most_common()),
+            "eligible": dict(Counter(c for r in records for c in (r["use"].get("eligible") or {}).get("covers") or [])
+                             .most_common()),
+            "may_enter_a_set": sum(1 for r in records if (r["use"].get("eligible") or {}).get("may_enter_a_set")),
+            "leaks": len(leaks(records))}
 
 
 def main(argv=None) -> int:

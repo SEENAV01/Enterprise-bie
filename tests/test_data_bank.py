@@ -46,6 +46,52 @@ class OneRecordPerRun(unittest.TestCase):
         self.assertTrue(any("fake provider" in m for m in data_bank.record("x", [], {"fake": True})["marks"]))
 
 
+class TrainingOrganisation(unittest.TestCase):
+    """Navin, 17 December 2026: training eligibility per source and category (his lawyer's scope covers his own
+    material, BIE's outputs, the AI-written parts and the NCERT book's parts), separate collections, and no information
+    leaking between training and independent evaluation."""
+
+    def test_each_run_is_in_exactly_one_collection(self):
+        self.assertEqual(data_bank.record("vm-k18-film-1163b-k17-frame-brain-studio", FILES, SUMMARY)["collection"],
+                         "visual")
+        script = dict(SUMMARY, stage="script", chhaya=None, resumed=None)
+        self.assertEqual(data_bank.record("vm-c3-script-brain-studio", FILES, script)["collection"], "teaching")
+        self.assertEqual(data_bank.record("vm-fx8-photosynthesis-ch11-final-brain-studio", FILES, script)["collection"],
+                         "correction")
+        self.assertEqual(data_bank.record("vm-ab2-film-brain-studio", FILES, script)["collection"], "preference")
+        self.assertEqual(data_bank.record("vm-demo-x-brain-studio", FILES, script)["collection"], "research")
+        self.assertEqual(data_bank.record("vm-ocr2-kech102-ganit-brain-understand", [], {"section": "understand"})
+                         ["collection"], "scientific")
+        for r in (data_bank.record("vm-k18-film-1163b-k17-frame-brain-studio", FILES, SUMMARY),):
+            self.assertIn(r["collection"], data_bank.COLLECTIONS)
+
+    def test_eligible_is_not_verified_and_a_voice_or_a_failure_stays_out(self):
+        r = data_bank.record("vm-k18-film-1163b-k17-frame-brain-studio", FILES, SUMMARY)
+        e = r["use"]["eligible"]
+        self.assertIn("lawyer", e["scope"])
+        self.assertEqual(e["covers"], ["ai_written", "bie_output"])
+        self.assertFalse(e["verified"])                          # no verdict of Navin's: eligible, not verified
+        self.assertFalse(e["may_enter_a_set"])
+        self.assertTrue(any("not checked clean" in x for x in e["kept_out_by"]))
+        clean = dict(SUMMARY, status="ok", problems=[])
+        passed = {"result": "passed", "by": "Navin", "words": "paas hai film"}
+        r = data_bank.record("vm-b2-film-1163d-brain-studio", FILES, clean, passed)
+        self.assertTrue(r["use"]["eligible"]["may_enter_a_set"])
+        self.assertIn("navin", r["use"]["eligible"]["covers"])
+        self.assertEqual(r["use"]["training"], "no")              # eligible is still not used: training is later
+        voiced = data_bank.record("vm-b2-film-1163d-brain-studio", FILES + [("v.wav", "e" * 40, 9)], clean, passed)
+        self.assertFalse(voiced["use"]["eligible"]["may_enter_a_set"])
+
+    def test_no_file_is_shared_between_training_and_evaluation(self):
+        a = data_bank.record("vm-k18-film-1163b-k17-frame-brain-studio", FILES, SUMMARY)
+        b = dict(data_bank.record("vm-k19-film-brain-studio", [("film.mp4", "b" * 40, 1)], SUMMARY),
+                 collection="evaluation")
+        self.assertEqual(data_bank.leaks([a, b]), ["b" * 40])
+        b["content"] = [{"path": "film.mp4", "blob": "f" * 40, "bytes": 1}]
+        self.assertEqual(data_bank.leaks([a, b]), [])
+        self.assertEqual(data_bank.summary([a, b])["leaks"], 0)
+
+
 class NavinsVerdicts(unittest.TestCase):
     def test_a_locked_output_gives_its_runs_his_words(self):
         with tempfile.TemporaryDirectory() as d:
