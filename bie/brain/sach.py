@@ -141,6 +141,10 @@ def claims(text: str) -> list[str]:
         # pH: low on the high side (the lumen, about 4.5 to 5), high on the low side (the stroma, about 8)
         for m in re.finditer(PLACE + r"\s+(?:ka|ki|ke|mein|me|of\s+the)?\s*pH\b([^.,;]{0,40})", c, re.I):
             side, rest = _side(m.group(1)), m.group(2)
+            # the value said of this place comes before any other place, pH or sum ("stroma ka pH minus lumen ka pH 3"
+            # says nothing about the stroma's own pH being 3)
+            rest = re.split(r"(?i)\b(?:minus|plus|aur|and|se|than|difference|antar|fark)\b|[−+]|" + PLACE + r"|\bpH\b",
+                            rest)[0]
             num = re.search(r"\b(\d+(?:\.\d+)?)\b", rest)
             if num and side == "high" and float(num.group(1)) >= 7:
                 out.append(f"the {m.group(1).lower()}'s pH said to be {num.group(1)} ({c[:70]!r}); it falls to about 5")
