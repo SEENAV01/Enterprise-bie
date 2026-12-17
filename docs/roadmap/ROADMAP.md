@@ -178,6 +178,21 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
   literal electron paths. Its stage: when the shared model drives games and the Living Book (the game in every
   subject's view, below).
 
+### Navin, 17 December 2026, 17:26 · Batch 3 and the independent review (binding)
+
+- Freeze the scientific checker and run Batch 3 before looking at its cases. Keep the first results permanently, and
+  keep the batch private and out of training. Report the detection rate, false alarms, strict paired accuracy, misses
+  and limits.
+- After the first measurement: reproduce the further Andar Jao and vault findings, and fix the confirmed ones with
+  reusable rules and regression tests. Permanent vault setup stays pending until those are resolved and the final setup
+  instructions are reviewed.
+- Research direction: connect each claim to its object, quantity, unit, relationship, cause, direction, event and
+  scientific state. Explore mathematical verification, structured knowledge, reasoning, papers and independent
+  verification. No hardcoded test examples. No more polishing of standalone demos. Keep the engineering sequence
+  towards BIE making interactive educational objects through its own pipeline.
+- Navin's card (17 December): private batches are never sent to any AI model. An independent AI verifier is tried only
+  on Claude's own and BIE's public sentences; private batches get code checks only.
+
 ## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
 
 After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers

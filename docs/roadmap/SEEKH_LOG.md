@@ -63,7 +63,7 @@ none is forced where a known solution is enough.
 | # | Direction | What it means | Where it stands (17 December 2026) |
 | --- | --- | --- | --- |
 | R1 | Continuous multi-scale exploration | Plant → leaf → mesophyll cell → chloroplast → thylakoid → PS II → OEC → Mn cluster → atoms, each scale at its own depth, with relations, relative size, scale and the limits of each picture kept; Biology, Chemistry, Physics, Geography, Engineering. Tested automatically the way a student uses it: interruptions, rapid navigation, replay, nested exploration, rotation, re-entry, returning at different moments (Navin, 17 December, 14:24) | PS II demo: picture → membrane → PS II → cofactor chain → Mn₄CaO₅, five scales, one jump by crossfade. "Andar jao" (Claude's demo, 17 December): one engine, no subject words, leaf → thylakoid → PS II and hydrogen tube → atom, 22 % object-specific code for the second object; Astra's independent prism object is kept as evidence that a new object needs data, not engine code; provisional technical acceptance, educational and device acceptance pending. Next proof: one small Class 11 object made through BIE's own book understanding, knowledge, prerequisites, mathematics and reasoning, measured for scientific accuracy, educational quality, human interventions, engine coverage, manual object-specific code, automatic validation, repairs, time and cost; the motor and a full player later |
-| R2 | Educational mutation testing | Controlled mistakes in isolated copies of approved outputs (wrong electron direction, a lost sign, swapped labels, voice and picture out of step, wrong molecule, missing prerequisite, wrong quantity, picture against narration); measure detection, misses, false alarms, by category and severity; originals never touched | `tools/film_mutation.py` (the checks' own kinds), then the frozen-checker test `tools/mutation_heldout.py`: run 1 (Claude's batch) and batch 2 (Astra's checker-blind batch on known films, kept private): entries of 17 December |
+| R2 | Educational mutation testing | Controlled mistakes in isolated copies of approved outputs (wrong electron direction, a lost sign, swapped labels, voice and picture out of step, wrong molecule, missing prerequisite, wrong quantity, picture against narration); measure detection, misses, false alarms, by category and severity; originals never touched | `tools/film_mutation.py` (the checks' own kinds), then the frozen-checker test `tools/mutation_heldout.py`: run 1 (Claude's batch), batch 2 (Astra's checker-blind batch on known films, kept private) and batch 3 (Astra's paired batch, kept private; first measurement 1/30 detected, 2/30 false accusations, strict pairs 0/30 by scientific review): entries of 17 December |
 | R3 | Reusable scientific process models | One verified model gives many situations (normal, limited energy, missing part, interrupted, excess input, other pathway), each with explanation, prediction question, demonstration, scientific check and misconception correction. One canonical, verified body of scientific knowledge shared by every representation (film, game, Living Book, tutor, objects), with dependency tracking: a corrected fact names every output built on it and has them rechecked (Navin, 17 December, 14:24) | PS II demo: DCMU, calcium removed, no water as conditions of one model. First corrected fact: water oxidation's H⁺ leave over the cycle, not at once; its dependents found by hand: PS II v2.2, the andar jao PS II object, and k18 line 10.4 (corrected in its next version; the benchmark kept) |
 | R4 | Parallel scientific worlds | Normal and changed conditions side by side, in step, assumptions and parameters shown | Not started |
 | R5 | The cause of every movement | "Why did this move, why this way, where did the energy come from, what if it stopped", answered from verified causes. Event-based scientific modelling: causes, preconditions, state transitions, timing, movement, conservation and the resulting states, one event state driving narration, counters and visuals (Navin, 17 December, 14:24) | Andar jao: counters and highlights driven by the events that happen (17 December, after Astra's review); otherwise not started; PS II v2 records a cause for each animated step. Film rule E8 stays until a demo proves silent movement (Navin, 17 December) |
@@ -6930,6 +6930,38 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
     out).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
+
+## 17 December 2026: the frozen-checker mutation test, batch 3 (Astra's paired batch), first measurement
+
+- **What was run:** Astra's batch 3, kept private and out of training (file SHA-256 57827f08…16a2). 30 places on the
+  two locked films (b2, k18), each with one wrong variant and one correct control. The controls can say the same thing
+  another way or give a worked example. Astra wrote it before seeing `gyaan`, knowing the films and the earlier results.
+  It is a targeted, paired test of new wordings on familiar material: not a new book and not an overall accuracy.
+- **Frozen first:** the snapshot evaluated was commit `bd49e25f` (PR #472's head after merging main: `gyaan` with its
+  pronoun reading, #470's all-at-once rule, #471). The hashes of every checker file, the knowledge tables, the runner,
+  its configuration and both clean films were recorded privately. The run came before any look at the cases. 60
+  records, 0 invalid. The raw output was saved and hashed before any review.
+- **Measured (two scorings, both kept):**
+  - The automatic location scorer: 11 of 30 errors flagged, 10 of 30 correct controls flagged. Strict pairs (the error
+    found and its control quiet): 2 of 30. Both flagged 9, neither 18, reversed 1.
+  - A blind scientific review, judging each finding against the edited line before reading the key: 1 of 30 errors
+    detected, 2 of 30 false scientific accusations, strict pairs 0 of 30. Both flagged 1, neither 28, reversed 1.
+  - By film: b2 0/15 and 1/15; k18 1/15 and 1/15 (science review).
+  - Unverified or abstained claims: 0 (the checks have no abstain output yet).
+- **Why the two differ:** most location credits come from word–picture checks (rule E1, pins, rule E8). They point at
+  the line but name no scientific error, and they depend on fixed labels and literal words. Text science checks fired
+  on four cases: one on target (membrane permeability), two false accusations (a crossing called hard read as easy; a
+  pH difference read as a place's pH), and one off target on a wrong line.
+- **Taught:** batch 2's 23 of 30 (seen while building) did not carry to new wordings. Hand-written claim frames do not
+  generalise. A claim has to be read with its object, quantity, unit, relation, cause, direction, event and state, and
+  checked by something independent of the frames that read it.
+- **Changed after the measurement (PR #474; regression only):** the two false accusations fixed as rules (how hard a
+  crossing is said to be; a sum is not a place's pH), and a new frame that computes a stated difference from the
+  values the line states. Batch 3 rerun: 2 of 30 detected, 0 of 30 false accusations, strict pairs 2 of 30. Batch 1
+  22/24 and batch 2 23/30 unchanged; 0 flags on the locked outputs. Batch 3's first results stay as recorded above.
+- **Next:** a claim representation and an independent verifier, measured on fresh material (a batch 4). Navin
+  (17 December): private batches are never sent to any AI model. An AI verifier is tried only on Claude's own and
+  BIE's public sentences.
 
 ## 17 December 2026: claims read as structure and checked against knowledge (`bie/brain/gyaan.py`)
 
