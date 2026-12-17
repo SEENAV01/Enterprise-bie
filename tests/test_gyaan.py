@@ -153,10 +153,38 @@ class Claims(unittest.TestCase):
             self.assertEqual(gyaan.claims(ok), [], ok)
             self.assertTrue(gyaan.claims(back), back)
 
+    def test_a_pronoun_is_read_as_the_species_before_it(self):
+        wrong = [("Lumen mein H⁺ jama hote hain.", "Unka charge negative hota hai."),
+                 ("Electron PS II se nikalta hai.", "Unpar positive charge hota hai."),
+                 ("Thylakoid ke andar H⁺ jama hote hain.", "They carry a negative charge."),
+                 ("Lumen mein protons bhare hain.", "Inhe membrane apne aap aasaani se guzarne deti hai."),
+                 ("Paani toot-ta hai.", "Protons bante hain aur thylakoid ki membrane ke us paar jama hote hain, aur "
+                                        "isi wajah se unka charge negative mana jaata hai.")]   # in the same line, far apart
+        for previous, text in wrong:
+            with self.subTest(text=text):
+                self.assertEqual(gyaan.claims(text), [])          # read alone, the pronoun hides the claim
+                self.assertTrue(gyaan.claims_in_context(previous, text))
+        right = [("Lumen mein H⁺ jama hote hain.", "Unka charge positive hota hai."),
+                 ("Lumen mein H⁺ jama hote hain.", "Unka charge negative nahi, positive hai."),
+                 ("Paani toot-ta hai.", "Unka charge negative hota hai."),          # no species to point back to
+                 ("H⁺ lumen mein hain.", "Electron aate hain, aur unka charge negative hota hai."),   # the nearer one
+                 ("Electron aate hain.", "H⁺ bhi aate hain, aur unka charge positive hai.")]
+        for previous, text in right:
+            with self.subTest(text=text):
+                self.assertEqual(gyaan.claims_in_context(previous, text), [])
+
+    def test_charge_is_read_in_either_word_order(self):
+        self.assertTrue(gyaan.claims("H⁺ par negative charge hota hai."))
+        self.assertTrue(gyaan.claims("H⁺ ka charge negative hota hai."))
+        self.assertEqual(gyaan.claims("H⁺ ka charge positive hota hai."), [])
+
     def test_sach_carries_gyaan_into_the_film_checks(self):
         self.assertTrue(any(x.startswith("gyaan ") for x in sach.claims("Electron khona reduction hai.")))
         film = {"shots": [{"id": "S1", "sentences": [{"roman": "Glycolysis mitochondria mein hoti hai."}]}]}
         self.assertTrue(any(x.startswith("S1 sentence 1: gyaan place") for x in sach.words(film)))
+        film = {"shots": [{"id": "S1", "sentences": [{"roman": "Lumen mein H⁺ jama hote hain."},
+                                                      {"roman": "Unka charge negative hota hai."}]}]}
+        self.assertTrue(any(x.startswith("S1 sentence 2: gyaan charge") for x in sach.words(film)))
 
 
 if __name__ == "__main__":

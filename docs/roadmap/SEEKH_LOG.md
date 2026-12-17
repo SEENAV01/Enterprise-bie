@@ -6945,6 +6945,10 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Mathematics is computed, not listed: k pH units must be 10^k times; H⁺ from n waters must be 2n.
   - Negation is read per clause ("kaafi nahi" is quiet; "kaafi hain, aur kuch nahi" is not). Reported beliefs and
     questions are not claims. The book's notation "NADPH + H⁺" is not a claim that H⁺ is made.
+  - Reference: a pronoun ("unka", "unpar", "inhe", "they") is read as the species named last before it, in the same
+    line or else in the sentence before; only claims the line alone did not show are added, and they say so.
+  - Found on the way: the charge frame never read "H⁺" itself (a word-boundary slip after ⁺) and only one word order;
+    both fixed and tested.
   - `sach.claims` carries every finding (prefix `gyaan`) into the film checks, the script writer's check and the
     mutation test. No AI call, ₹0; it never rewrites a line.
   - Not hardcoded: frames that matched one test wording were replaced by table-driven ones before measuring. Tests use
@@ -6955,13 +6959,14 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
     claims found, 0 of 15 right ones flagged. Its three gaps (English word order twice, a carrier taking H⁺ from the
     wrong side) were then closed.
   - Regression only (both batches were read while building, so these are not generalisation numbers):
-    - Batch 1: new kinds 5/24 → 21/24, seen 5/6 → 6/6, false alarms 0/10 → 0/10.
-    - Batch 2: 4/30 → 22/30; false alarms 1/10 → 1/10 (the same astra-20 from rule E1, not from gyaan).
+    - Batch 1: new kinds 5/24 → 22/24, seen 5/6 → 6/6, false alarms 0/10 → 0/10.
+    - Batch 2: 4/30 → 23/30; false alarms 1/10 → 1/10 (the same astra-20 from rule E1, not from gyaan). Of the 23, 22
+      name the planted error itself and one (astra-36) only a picture–word mismatch (checked by hand, kept private).
     - Batch 2's first results stay as recorded above: 4 of 30.
-  - Still missed in batch 2 (8): astra-03, 07, 09, 11, 19, 30, 34, 35. Several need a claim read across two sentences
-    ("unka" pointing back to H⁺), an analogy's direction, or the net count of H⁺ in context.
-- **Next:** fresh, unseen material (batch 3) for the first generalisation number; cross-sentence reference; claims
-  in the picture plan as well as the words.
+  - Still missed in batch 2 (7): astra-03, 07, 09, 11, 30, 34, 35: a road said in an unusual order, an analogy's
+    direction, the net count of H⁺ in context, a carrier's direction, the amount against the concentration.
+- **Next:** fresh, unseen material (batch 3) for the first generalisation number; claims in the picture plan as well
+  as the words; a second, independent way to check a claim (for example a model asked without seeing the rules).
 
 ## 17 December 2026: the frozen-checker mutation test, batch 2 (Astra's checker-blind batch)
 

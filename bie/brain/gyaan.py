@@ -369,12 +369,13 @@ def _roles(text: str) -> list:
 
 def _charges(text: str) -> list:
     out = []
-    for m in re.finditer(r"(?i)(H\s*⁺|protons?|electrons?)\b[^.;]{0,30}?\b(positive|negative|dhanaatmak|rinaatmak)\s+charge",
-                         text):
+    for m in re.finditer(r"(?i)(H\s*⁺|protons?|electrons?)(?!\w)[^.;]{0,30}?\b(?:(positive|negative|dhanaatmak|rinaatmak)\s+charge|"
+                         r"charge\s+(?:\w+\s+)?(positive|negative|dhanaatmak|rinaatmak))", text):
         sp = "electron" if m.group(1).lower().startswith("electron") else "h_plus"
-        said = +1 if m.group(2).lower() in ("positive", "dhanaatmak") else -1
-        if said != FACTS["charge"][sp] and not NEG.search(m.group(0)):
-            out.append(_finding("charge", f"{m.group(1)} said to carry a {m.group(2)} charge",
+        word = m.group(2) or m.group(3)
+        said = +1 if word.lower() in ("positive", "dhanaatmak") else -1
+        if said != FACTS["charge"][sp] and not _negated(text, m.start(), m.end()):
+            out.append(_finding("charge", f"{m.group(1)} said to carry a {word} charge",
                                 f"{m.group(1)} is {'positive' if FACTS['charge'][sp] > 0 else 'negative'}", "ncert-bio-11", text))
     if re.search(r"(?i)\b(bina\s+charge\s+wale|uncharged|neutral)\s+H\s*⁺", text):
         out.append(_finding("charge", "H⁺ said to be uncharged", "H⁺ carries one positive charge", "ncert-bio-11", text))
@@ -509,10 +510,52 @@ def claims(text: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+# a pronoun that points back to the thing the previous sentence was about ("H⁺ … . Unka charge …")
+PRONOUNS = {"unka": "ka", "unki": "ki", "unke": "ke", "unhe": "ko", "unhein": "ko", "unko": "ko", "inka": "ka",
+            "inki": "ki", "inke": "ke", "inhe": "ko", "inhein": "ko", "inko": "ko", "unpar": "par", "inpar": "par",
+            "unmein": "mein", "inmein": "mein", "they": "", "them": "", "their": "'s"}
+SPECIES = ("h_plus", "electron", "proton", "oxygen", "nadph", "nadp")
+WRITTEN = {"h_plus": "H⁺", "electron": "electron", "proton": "proton", "oxygen": "O₂", "nadph": "NADPH", "nadp": "NADP⁺"}
+
+
+def resolve(previous: str, text: str) -> tuple:
+    """(the line with each pronoun read as the species named last before it, in the line itself or else in the sentence
+    before, the species used) or (text, None) when there is no such pronoun or nothing to point back to."""
+    pron = re.compile(r"(?i)\b(" + "|".join(PRONOUNS) + r")\b")
+    if not pron.search(text):
+        return text, None
+    before = [eid for _, eid in _mentions(str(previous or "")) if eid in SPECIES]
+    here = [(at, eid) for at, eid in _mentions(text) if eid in SPECIES]
+    used = []
+
+    def name(m):
+        own = [eid for at, eid in here if at < m.start()]
+        eid = own[-1] if own else (before[-1] if before else None)
+        if eid is None:
+            return m.group(0)
+        used.append(WRITTEN[eid])
+        post = PRONOUNS[m.group(1).lower()]
+        return WRITTEN[eid] + ("" if post in ("", "'s") else " " + post) + ("'s" if post == "'s" else "")
+
+    out = pron.sub(name, text)
+    return (out, used[-1]) if used else (text, None)
+
+
+def claims_in_context(previous: str, text: str) -> list[str]:
+    """Claims a line makes once its pronouns are read: only those the line alone did not already show."""
+    resolved, x = resolve(previous, text)
+    if x is None:
+        return []
+    own = set(claims(text))
+    return [f"{c} (reading the pronoun as {x})" for c in claims(resolved) if c not in own]
+
+
 def film(film_dict: dict) -> list[str]:
     """Every spoken line of a film, read as claims."""
-    out = []
+    out, previous = [], ""
     for shot in film_dict.get("shots") or []:
         for n, s in enumerate(shot.get("sentences") or [], 1):
-            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(str(s.get("roman") or ""))]
+            roman = str(s.get("roman") or "")
+            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + claims_in_context(previous, roman)]
+            previous = roman
     return out

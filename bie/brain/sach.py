@@ -244,11 +244,13 @@ def bare_charges(text: str) -> list[str]:
 
 def words(film: dict, question: dict | None = None) -> list[str]:
     """The checks on what a film says and shows that need no picture areas: claims, charges and look-alikes."""
-    out = []
+    out, previous = [], ""
     for shot in film.get("shots") or []:
         for n, s in enumerate(shot.get("sentences") or [], 1):
             roman = str(s.get("roman") or "")
-            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + bare_charges(roman)]
+            out += [f"{shot.get('id')} sentence {n}: {x}" for x in claims(roman) + bare_charges(roman)
+                    + [f"gyaan {c}" for c in gyaan.claims_in_context(previous, roman)]]
+            previous = roman
     out += charges(film)
     if question:
         out += confusions(film, question)
