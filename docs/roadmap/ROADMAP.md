@@ -149,6 +149,23 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
   engineering. Reports separate completed work, new improvements, verified results, limits, blockers, decisions and
   the next experiment.
 
+**Navin, 17 December 2026, 12:15 (after Astra's third review; binding, same scope).**
+- PS II v2.1: the engineering direction approved; Astra's three new findings fixed as regression checks (v2.2: a
+  story step carries the experiment on or says it is a separate one; the tutor reopened from the film shows no earlier
+  answer; water oxidation told in its stages, with the unsettled parts apart). The learning goes into the reusable
+  capability; final educational, device and production acceptance pending.
+- Vault: every mandatory structure (CHECK, MANIFEST, meta.json, records, offline copy, trust record) is checked
+  whole; missing, null, malformed or mistyped fails. The separate `bievault` user is approved in principle; before
+  the permanent VM setup, Claude explains the exact command and the real permission boundaries.
+- The second object for "andar jao" stays the hydrogen atom; an electric motor is a later independent example. The
+  frozen-checker mutation test continues with independently built, unseen errors (detection rate, false alarms,
+  generalisation, later safe automatic repair).
+- **Future research (recorded, not built now):** interactive forward and reverse experiments on the same verified
+  model. Forward: the learner picks energy levels, predicts and works out the emitted wavelength, then sees the
+  spectrum. Reverse: from observed lines, the learner infers the transitions. Energy-level pictures are kept apart from
+  literal electron paths. Its stage: when the shared model drives games and the Living Book (the game in every
+  subject's view, below).
+
 ## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
 
 After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers
