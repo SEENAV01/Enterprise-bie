@@ -29,6 +29,8 @@ from __future__ import annotations
 
 import re
 
+from bie.brain import gyaan
+
 # ---- the process data ------------------------------------------------------------------------------------------
 
 # the high and the low side of the H⁺ gradient, as films and scripts name them
@@ -161,6 +163,8 @@ def claims(text: str) -> list[str]:
                 if _side(m.group(1)) == "low" and not re.search(r"(?i)lumen", c):
                     out.append(f"water split into the {m.group(1).lower()} ({c[:70]!r}); PS II splits water on the "
                                "lumen side")
+    # the line read as claims and checked against knowledge kept as data (bie/brain/gyaan.py, 17 December 2026)
+    out += [f"gyaan {x}" for x in gyaan.claims(text)]
     return out
 
 

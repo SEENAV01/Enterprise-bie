@@ -6931,6 +6931,38 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 17 December 2026: claims read as structure and checked against knowledge (`bie/brain/gyaan.py`)
+
+- **Why:** batch 2 showed that mistakes in the words alone pass when nothing in the picture contradicts them. Navin
+  (15:36) asked for approaches beyond keyword matching: structured knowledge, mathematics, reasoning.
+- **What changed in BIE (IMPLEMENTED):**
+  - Knowledge kept as data, each fact with its source: species and charges, compartments and what they are called, the
+    electron road in order, where each process happens, where pumped H⁺ gather in each organelle, the side each agent
+    takes its H⁺ from, what drives ATP synthase, membrane counts, NADPH's 2e⁻ + 1 H⁺, 2 H⁺ per water, the pH law.
+  - Claim frames read a line into slots and fill them from the entity tables (a relation between two quantities, a
+    factor over pH units, a definition, a road hop by hop, a place, a name for a described space, a count, a charge,
+    a passage through a membrane, an energy direction).
+  - Mathematics is computed, not listed: k pH units must be 10^k times; H⁺ from n waters must be 2n.
+  - Negation is read per clause ("kaafi nahi" is quiet; "kaafi hain, aur kuch nahi" is not). Reported beliefs and
+    questions are not claims. The book's notation "NADPH + H⁺" is not a claim that H⁺ is made.
+  - `sach.claims` carries every finding (prefix `gyaan`) into the film checks, the script writer's check and the
+    mutation test. No AI call, ₹0; it never rewrites a line.
+  - Not hardcoded: frames that matched one test wording were replaced by table-driven ones before measuring. Tests use
+    Claude's own sentences only (`tests/test_gyaan.py`).
+- **Measured:**
+  - False alarms on every locked output: 163,900 lines, 0 flagged.
+  - Claude's second sentence set, written after the frames were set and scored once before tuning: 17 of 20 wrong
+    claims found, 0 of 15 right ones flagged. Its three gaps (English word order twice, a carrier taking H⁺ from the
+    wrong side) were then closed.
+  - Regression only (both batches were read while building, so these are not generalisation numbers):
+    - Batch 1: new kinds 5/24 → 21/24, seen 5/6 → 6/6, false alarms 0/10 → 0/10.
+    - Batch 2: 4/30 → 22/30; false alarms 1/10 → 1/10 (the same astra-20 from rule E1, not from gyaan).
+    - Batch 2's first results stay as recorded above: 4 of 30.
+  - Still missed in batch 2 (8): astra-03, 07, 09, 11, 19, 30, 34, 35. Several need a claim read across two sentences
+    ("unka" pointing back to H⁺), an analogy's direction, or the net count of H⁺ in context.
+- **Next:** fresh, unseen material (batch 3) for the first generalisation number; cross-sentence reference; claims
+  in the picture plan as well as the words.
+
 ## 17 December 2026: the frozen-checker mutation test, batch 2 (Astra's checker-blind batch)
 
 - **What was run:** batch 2, a separate author's checker-blind batch on films already known (b2, k18).

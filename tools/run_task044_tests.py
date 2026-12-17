@@ -42,6 +42,7 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
                                                 # the canonical gates' pinned profiles do not carry
        "tests/test_sach.py",             # settled science on films and the mutation test (17 December 2026; ran only
                                          # locally before)
+       "tests/test_gyaan.py",            # claims checked against knowledge kept as data (17 December 2026)
        "tests/test_band.py",             # Class 12 NCERT held back for the Unseen Chapter Challenge (16 December 2026)
        "tests/test_vm_tesseract.py",     # the VM's own tesseract, unpacked without root (Navin, 11 December 2026)
        "tests/test_mutation_heldout.py", # the frozen-checker mutation test, held-out mistakes (17 December 2026, 12:15)
