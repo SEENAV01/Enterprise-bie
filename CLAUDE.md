@@ -91,7 +91,11 @@ Book → LLM → Remotion shortcut.
   invention only after a prior-work review; no invention is forced where a known solution is enough. Important
   experiments are recorded in the research register of `docs/roadmap/SEEKH_LOG.md`, in proportion to their importance;
   failed experiments are kept as evidence. Production changes still come only through a PR, tests and, for quality,
-  Navin's verdict.
+  Navin's verdict. Each opportunity follows one loop (Navin, 17 Dec, 10:04): the problem, the baseline, existing
+  solutions, alternative hypotheses, the smallest useful experiment, the measurement, failures and limits, comparison
+  with the baseline, then integration where proven; promising ideas not yet ready are kept. Novelty, complexity or
+  advanced technology is never evidence of improvement: educational effect, scientific correctness, reliability and
+  measured gain are.
 - **Caution lines stay off the screen (Navin, 30 Oct 2026).** Caution and fact-check lines ("मान लीजिए", "illustrative",
   "the source does not say") are background checks: they live in the records and the review pages, never on the learner's
   screen (rule D1-06 in `bie/brain/rulebook/visual_verbs.json`).
