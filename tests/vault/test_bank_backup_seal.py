@@ -117,6 +117,40 @@ class Places(unittest.TestCase):
             self.assertEqual(report["status"], "failed")
             self.assertEqual(report["places"]["usb"]["missing"], [got["version"]])
 
+    def test_a_backup_that_changed_nothing_is_not_a_verification(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            home = home_with(tmp, [{"name": "usb", "kind": "folder", "path": str(tmp / "usb")}], self.lock)
+            b = bank(tmp / "bank")
+            bank_backup.backup(home, b, tmp / "o1", made_at=1797480000.0)
+            again = bank_backup.backup(home, b, tmp / "o2", made_at=1797480100.0)
+            self.assertTrue(again["unchanged"])
+            self.assertIn("not run", again["verification"])
+            ok = bank_backup.verify(home, None)
+            self.assertEqual((ok["status"], ok["verified"], ok["verified_versions"]), ("ok", True, 1))
+
+    def test_an_offline_restore_gives_back_the_same_bytes_and_refuses_what_is_not_whole(self):
+        with tempfile.TemporaryDirectory() as d:
+            tmp = Path(d)
+            b = bank(tmp / "bank")                                       # dummy records, a throwaway key
+            original = {n: (b / n).read_bytes() for n in ("index.jsonl", "MANIFEST.json")}
+            version, files = bank_backup.seal(b, [self.lock], made_at=1797480000.0)
+            good = bank_backup.restore_check(files, [self.key], original)
+            self.assertTrue(good["ok"], good)
+            self.assertEqual((good["records"], good["index_sha256"]), (5, hashlib.sha256(INDEX.encode()).hexdigest()))
+            other = x25519.Identity.generate()
+            self.assertFalse(bank_backup.restore_check(files, [other])["ok"])          # not the master key
+            null_check = dict(files, **{"CHECK.json.age": pyrage.encrypt(b"null", [self.key.to_public()])})
+            meta = json.loads(files["meta.json"])
+            meta["files"]["CHECK.json.age"] = {"sha256": hashlib.sha256(null_check["CHECK.json.age"]).hexdigest(),
+                                               "bytes": len(null_check["CHECK.json.age"])}
+            null_check["meta.json"] = json.dumps(meta).encode()
+            got = bank_backup.restore_check(null_check, [self.key])
+            self.assertFalse(got["ok"])
+            self.assertIn("CHECK is not a whole object", got["problems"])
+            changed = dict(original, **{"index.jsonl": original["index.jsonl"] + b" "})
+            self.assertFalse(bank_backup.restore_check(files, [self.key], changed)["ok"])
+
     def test_a_git_place_only_adds_and_reads_back_and_never_forces(self):
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
