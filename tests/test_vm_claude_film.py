@@ -1315,7 +1315,8 @@ class TheBOneForm(unittest.TestCase):
 class PassedCodeFilms(unittest.TestCase):
     """Seekh → BIE (CLAUDE.md): a film made by code that Navin passed keeps passing after any change. The first is k18
     of 11.6.3b (Navin, 10 December 2026, blind beside Claude's demo v2: "film b behtar hai passed"); the second b2 of
-    11.6.3d ("paas hai film", 22:24 the same day). Its own form is
+    11.6.3d ("paas hai film", 22:24 the same day); the third b6c, b2 continued with his three notes ("Ok move ahead",
+    11 December 2026), locked as a regression benchmark on his word of 17 December 2026. Its own form is
     held to the checks it met when he passed it, and the form today's code writes from its chhaya, maps and pictures
     may break no more rules than when it was locked, and passes its whole exam."""
 
@@ -1346,6 +1347,26 @@ class PassedCodeFilms(unittest.TestCase):
             self.assertEqual(report["sawaal"]["failed"], [], path.name)
 
 
+
+class PassedBrainFilms(unittest.TestCase):
+    """Navin, 17 December 2026: "Preserve other approved films ... similarly". A film whose form a brain wrote (not code
+    from a chhaya) and that he passed is held to the checks it met when he passed it: film A of 11.6.3c, the VM
+    Claude's (jobs cf3, cf3r; passed 4 December 2026). Its form is never rewritten; a fault found later stays named in
+    the set (`known_faults`), so it is kept as passed, never offered as an example."""
+
+    def test_every_passed_brain_film_keeps_its_floor(self):
+        import gzip
+        import film_check
+        found = sorted((ROOT / "tests" / "fixtures" / "passed_outputs" / "brain_form").glob("*.json.gz"))
+        self.assertTrue(found)
+        for path in found:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                kept = json.load(f)
+            self.assertIn("Navin", kept["accepted"])
+            checked = film_check.check(kept["film"], kept["question"], kept["pictures"])
+            found_now = sum(len(v) for v in checked.values() if isinstance(v, list))
+            self.assertLessEqual(found_now, kept["film_problems"], (path.name, checked))
+            self.assertEqual(len(kept.get("known_faults") or []), kept["film_problems"], path.name)
 
 class MachineTurns(unittest.TestCase):
     """The assembly line (Navin, 10 December 2026): on the VM the parts of a film job that work the machine (eyes, build,
