@@ -342,6 +342,33 @@ class ThePage(unittest.TestCase):
         self.assertNotIn("unsafe-inline';", csp.split("script-src")[1].split(";")[0] + ";")   # scripts only by hash
         self.assertIn("Sab mitao", page)
 
+    def test_the_release_is_whole_and_its_policy_never_weakens(self):
+        """Astra (18 December 2026): a page change left the CSP hash of its second script behind; the browser blocked it.
+        The release (tools/vault/release.py) derives the script hashes, the page's fingerprint and the setup pins from
+        the exact shipped bytes, and refuses a weaker policy."""
+        sys.path.insert(0, str(ROOT / "tools" / "vault"))
+        import release
+        self.assertEqual(release.stale(), [])
+        page = release.PAGE.read_text(encoding="utf-8")
+        self.assertEqual(release.problems(page), [])
+        self.assertEqual(release.with_hashes(page), page)                  # nothing left to recompute
+        changed = page.replace("function versionName(", "function versionName2(", 1)
+        self.assertTrue(any("is not in script-src" in p for p in release.problems(changed)))
+        self.assertEqual(release.problems(release.with_hashes(changed)), [])
+        csp = release.META.search(page).group(2)
+        weaker = {
+            "unsafe-inline": page.replace(csp, csp.replace("script-src ", "script-src 'unsafe-inline' ")),
+            "connect": page.replace(csp, csp.replace("connect-src 'none'", "connect-src *")),
+            "no default": page.replace(csp, csp.replace("default-src 'none'; ", "")),
+            "external": page.replace("<script>", '<script src="x.js"></script><script>', 1),
+        }
+        for name, html in weaker.items():
+            with self.subTest(case=name):
+                self.assertTrue(release.problems(release.with_hashes(html)), name)
+        self.assertIn("tests/vault/test_vault_page_browser.py", __import__("run_task044_tests").NEW)
+        lane = (ROOT / ".github" / "workflows" / "task038-live-ai.yml").read_text(encoding="utf-8")
+        self.assertIn("python -m playwright install chromium", lane)
+
     def test_the_published_fingerprint_is_the_files_own(self):
         line = (ROOT / "tools" / "vault" / "SHA256SUMS").read_text().split()
         self.assertEqual(line[0], hashlib.sha256(bank_backup.PAGE.read_bytes()).hexdigest())

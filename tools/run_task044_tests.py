@@ -40,6 +40,8 @@ NEW = ("tests/test_task044_codex.py", "tests/test_task046_vm_image.py", "tests/t
        "tests/test_bank_backup.py",      # its encrypted, versioned backups to places Navin controls (17 December 2026)
        "tests/vault/test_bank_backup_seal.py",  # their sealing and places: needs pyrage, which this lane installs and
                                                 # the canonical gates' pinned profiles do not carry
+       "tests/vault/test_vault_page_browser.py",  # the shipped vault page in a real offline browser: key, key file,
+                                                  # restore, handover, broken versions (Astra, 18 December 2026)
        "tests/test_sach.py",             # settled science on films and the mutation test (17 December 2026; ran only
                                          # locally before)
        "tests/test_gyaan.py",            # claims checked against knowledge kept as data (17 December 2026)
