@@ -40,6 +40,13 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 from bie.brain import gyaan, studio_student  # noqa: E402
 
 MISTAKES = ROOT / "tests" / "fixtures" / "mutation_heldout" / "mistakes.json"
+# The methods frozen before held-out testing (Navin, 18 December 2026: keep the new sample sealed until the evaluation
+# method and the approaches are frozen): the scorer, each approach's code and the writer's and reviewer's instructions.
+FROZEN = ROOT / "tests" / "fixtures" / "abc_experiment" / "FROZEN_RUN2.json"
+METHODS = ("tools/claim_meaning.py", "tools/claim_sample.py", "tools/abc_experiment.py",       # the measuring
+           "bie/brain/gyaan.py",                                                               # A
+           "bie/brain/daave.py", "bie/brain/sawaal_suchi.json", "tools/vm_claude_tags.py",     # B
+           "bie/brain/studio_student.py")                                                      # C (the reviewer)
 HEADING = "11.6.3"
 SEED, PER_VARIANT = 20261218, 5
 SCIENCE_KINDS = ("wrong", "misleading", "outside_wrong")
@@ -49,6 +56,19 @@ OTHER_KINDS = ("unclear", "missing")
 def _film_sentence(film: dict, at: str) -> str:
     i, j = (int(x) for x in at.split("."))
     return str(film["shots"][i]["sentences"][j].get("roman") or "")
+
+
+def frozen_state(root: Path = ROOT) -> dict:
+    """The methods as they are now: path → SHA-256."""
+    return {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in METHODS}
+
+
+def changed_since_freeze(now: dict | None = None, frozen: dict | None = None) -> list:
+    """The methods that differ from the freeze (empty when a held-out run uses exactly the frozen methods)."""
+    now = frozen_state() if now is None else now
+    if frozen is None:
+        frozen = json.loads(FROZEN.read_text(encoding="utf-8")) if FROZEN.exists() else {}
+    return [p for p in METHODS if now.get(p) != (frozen.get("methods") or {}).get(p)]
 
 
 def cases(script: dict, mistakes: dict, films: dict) -> list:
@@ -305,11 +325,16 @@ def main(argv=None) -> int:
     s.add_argument("--review", nargs="*", default=[], help="vN=review.json")
     s.add_argument("--baseline")
     s.add_argument("--chhaya", nargs="*", default=[], help="vN=chhaya.json (the tags stage's bundle)")
+    sub.add_parser("frozen", help="which methods changed since the freeze")
     a = ap.parse_args(argv)
     if a.cmd == "prepare":
         rec = prepare(json.loads(Path(a.script).read_text(encoding="utf-8")), Path(a.out))
         print(f"{len(rec['cases'])} cases, {len(rec['variants'])} variants, {rec['lines']} lines in {HEADING}")
         return 0
+    if a.cmd == "frozen":
+        moved = changed_since_freeze()
+        print("frozen methods unchanged" if not moved else "changed since the freeze: " + ", ".join(moved))
+        return 1 if moved else 0
     record = json.loads(Path(a.cases).read_text(encoding="utf-8"))
     reviews = {k: json.loads(Path(v).read_text(encoding="utf-8")) for k, v in (x.split("=", 1) for x in a.review)}
     base = json.loads(Path(a.baseline).read_text(encoding="utf-8")) if a.baseline else None
