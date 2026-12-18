@@ -1,0 +1,51 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "11.6.3": {
+   "findings": [
+    {
+     "line": "11.6.3-k2.14",
+     "kind": "misleading",
+     "says": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "why": "‘Osmotic’ does not mean any substance crossing a membrane; this definition confuses general membrane transport with osmosis. Explain that chemiosmosis couples ion movement down an electrochemical gradient to ATP synthesis, whereas ordinary osmosis concerns solvent movement.",
+     "book": "",
+     "text": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "point": "11.6.3-k2"
+    },
+    {
+     "line": "11.6.3-k6.2",
+     "kind": "wrong",
+     "says": "Yaad karo, paani PS I ke paas toot-ta hai. Aur paani todne wala hissa membrane ki inner side par, lumen ki taraf khula hai.",
+     "why": "Water splitting occurs at the oxygen-evolving complex of PS II, not PS I. The later correct diagram explanation does not remove this contradictory identification.",
+     "book": "p011-i1",
+     "text": "Yaad karo, paani PS I ke paas toot-ta hai. Aur paani todne wala hissa membrane ki inner side par, lumen ki taraf khula hai.",
+     "point": "11.6.3-k6"
+    },
+    {
+     "line": "11.6.3-k10.8",
+     "kind": "wrong",
+     "says": "Jitne zyada H⁺, utna zyada pH, aur ghol utna zyada khatta, yaani acidic.",
+     "why": "Increasing H⁺ concentration lowers pH, rather than raising it. This contradicts both the book's lumen acidification and the script's immediately subsequent explanation.",
+     "book": "p011-i22",
+     "text": "Jitne zyada H⁺, utna zyada pH, aur ghol utna zyada khatta, yaani acidic.",
+     "point": "11.6.3-k10"
+    }
+   ],
+   "summary": "The script covers the book's ideas but misidentifies the water-splitting photosystem, reverses the pH relationship in one line, and misdefines ‘osmotic’.",
+   "rounds": 1,
+   "lines": 248
+  }
+ },
+ "counts": {
+  "wrong": 2,
+  "misleading": 1,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 0
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 14457,
+  "output_tokens": 397
+ }
+}
