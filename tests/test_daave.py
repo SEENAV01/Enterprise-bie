@@ -51,7 +51,8 @@ class Daave(unittest.TestCase):
         self.assertEqual(daave.problems([{"relation": "move", "thing": "H⁺"}]), ["daava 1 (move): frm, to empty"])
         self.assertEqual(daave.problems([dict(MOVE, book="b9")], {"b1"}),
                          ["daava 1: book 'b9' is not an item this heading teaches"])
-        self.assertIn("daave", [f["khana"] for f in sawaal.load()["line"]])
+        self.assertNotIn("daave", [f["khana"] for f in sawaal.load()["line"]])  # out of production tagging (18 Dec)
+        self.assertEqual(sawaal.check.__module__, "bie.brain.sawaal")                  # an old chhaya with daave still checks
 
     def test_what_run_one_taught(self):
         """abc1 run 1's false alarms on unchanged lines, each a general fault (18 December 2026)."""
