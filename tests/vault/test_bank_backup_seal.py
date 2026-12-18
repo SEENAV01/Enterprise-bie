@@ -200,5 +200,93 @@ class Places(unittest.TestCase):
             self.assertNotIn("unlink", source)
 
 
+class RemoteReadBack(unittest.TestCase):
+    """Astra (18 December 2026): after a good backup, an emptied remote or a renamed main still verified ok because the
+    machine's own checkout answered. Verification now reads only from the commit the remote advertises."""
+
+    def setUp(self):
+        self.key = x25519.Identity.generate()
+        self.lock = str(self.key.to_public())
+        self.d = tempfile.TemporaryDirectory()
+        self.tmp = Path(self.d.name)
+        self.remote = self.tmp / "vault.git"
+        self.git("init", "-q", "--bare", "-b", "main", str(self.remote))
+        self.home = home_with(self.tmp, [dict(name="vault", kind="git")], self.lock)
+
+    def tearDown(self):
+        self.d.cleanup()
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+
+    def target(self, work: str = "work"):
+        t = bank_backup.GitTarget("vault", "git@github.com:o/r.git", str(self.tmp / "k"), str(self.tmp / work),
+                                  str(self.tmp / "hosts"))
+        t.url = str(self.remote)                                              # a local remote stands in for GitHub
+        return t
+
+    def run_with(self, t, what, *args):
+        from unittest.mock import patch
+        with patch.object(bank_backup, "targets_of", return_value=[t]):
+            return what(self.home, *args, self.tmp / "out")
+
+    def test_a_first_install_is_empty_and_the_first_backup_reads_back_from_a_clean_copy(self):
+        self.assertEqual(self.run_with(self.target(), bank_backup.verify)["status"], "empty")
+        done = self.run_with(self.target(), bank_backup.backup, bank(self.tmp / "bank"))
+        self.assertEqual(done["status"], "ok", done.get("error"))
+        for work in ("work", "fresh-1", "fresh-2"):                          # the writer's copy, then clean ones
+            got = self.run_with(self.target(work), bank_backup.verify)
+            self.assertEqual((got["status"], got["verified"], got["verified_versions"]), ("ok", True, 1), work)
+
+    def lose_main(self, case: str):
+        t = self.target()
+        self.assertEqual(self.run_with(t, bank_backup.backup, bank(self.tmp / "bank"))["status"], "ok")
+        self.assertEqual(self.run_with(t, bank_backup.verify)["status"], "ok")
+        if case == "emptied":
+            self.remote.rename(self.tmp / "kept.git")
+            self.git("init", "-q", "--bare", "-b", "main", str(self.remote))
+        else:
+            self.git("-C", str(self.remote), "branch", "-m", "main", "archive")
+        self.assertFalse(self.git("ls-remote", "--heads", str(self.remote), "main").strip())
+        got = self.run_with(t, bank_backup.verify)                             # the same warm working copy
+        self.assertEqual((got["status"], got["verified"], got["verified_versions"]), ("failed", False, 0))
+        self.assertEqual(got["places"]["vault"]["missing"], [bank_backup._ledger(self.home)[0]["version"]])
+        again = self.run_with(t, bank_backup.backup, bank(self.tmp / "bank2", INDEX.replace("r4", "r9")))
+        self.assertEqual(again["status"], "failed")                            # history is never recreated from a cache
+        self.assertFalse(self.git("ls-remote", "--heads", str(self.remote), "main").strip())
+
+    def test_an_emptied_remote_fails_even_with_a_warm_copy(self):
+        self.lose_main("emptied")
+
+    def test_a_renamed_main_fails_even_with_a_warm_copy(self):
+        self.lose_main("renamed")
+
+    def test_a_remote_that_cannot_be_asked_fails_closed(self):
+        t = self.target()
+        self.assertEqual(self.run_with(t, bank_backup.backup, bank(self.tmp / "bank"))["status"], "ok")
+        self.remote.rename(self.tmp / "gone.git")                             # unreachable, not empty
+        got = self.run_with(t, bank_backup.verify)
+        self.assertEqual((got["status"], got["verified"]), ("failed", False))
+        self.assertIn("could not be asked", got["error"])
+        fresh = self.run_with(self.target("fresh"), bank_backup.verify)       # even on a first look from nothing
+        self.assertEqual(fresh["status"], "failed")
+
+    def test_a_cached_copy_is_never_pushed_to_an_empty_remote(self):
+        t = self.target()
+        self.assertEqual(self.run_with(t, bank_backup.backup, bank(self.tmp / "bank"))["status"], "ok")
+        self.remote.rename(self.tmp / "kept.git")
+        self.git("init", "-q", "--bare", "-b", "main", str(self.remote))
+        version, files = bank_backup.seal(bank(self.tmp / "bank3", INDEX.replace("r1", "r7")), [self.lock],
+                                          made_at=1797490000.0)
+        with self.assertRaises(bank_backup.BackupError):
+            t.put(version, files, {"version": version})
+        self.assertFalse(self.git("ls-remote", "--heads", str(self.remote), "main").strip())
+
+    def test_the_setup_fails_out_loud_when_its_last_read_check_fails(self):
+        script = (ROOT / "deployment" / "codex-vm" / "bie-vault-setup").read_text(encoding="utf-8")
+        tail = script[script.index("git ls-remote"):]
+        self.assertIn("exit 1", tail[tail.index("else"):])
+
+
 if __name__ == "__main__":
     unittest.main()

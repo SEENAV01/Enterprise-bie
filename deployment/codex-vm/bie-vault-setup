@@ -28,7 +28,7 @@ RAW="https://raw.githubusercontent.com/SEENAV01/Enterprise-bie"
 LIB=/usr/local/lib/bie-vault
 HOME_DIR=/var/lib/bie-vault
 # the files this setup installs, by SHA-256 (filled in for the commit that carries this script)
-CODE_SHA256="f7175f8b7f57b4e76856acee37f3a0ab22998ba7ed6e28f7355391900a16e99c"
+CODE_SHA256="5878e5546c3c93084a88dceb1efb188c7d4eb39624e297ccc51cd2d573812124"
 PAGE_SHA256="fc702cb54cf702acce62f28a2090987fb828b387e12b4def08597834834406b4"
 WHEEL_X86_64="7f4eb0cbc2b4aee5deac9862c47b3895866df5554153951af822e9c581e68558"
 WHEEL_AARCH64="f868b360ccd3f836326d42b532fae3e8eb8340a88cca0a39c0ae10fce68f6cc5"
@@ -140,5 +140,7 @@ if sudo -u bievault env HOME="$HOME_DIR" GIT_SSH_COMMAND="ssh -i $KEY -o Identit
   echo "Aage alag-alag kadam: pehla backup (likhna), vault se use dobara padhna, aapki chaabi se offline restore,"
   echo "aur disaster recovery. Har ek ki report alag aayegi; Navin ki haan ke bina koi nahi chalega."
 else
-  echo "Abhi vault tak pahunch nahi hui. Deploy key dobara jaanchiye aur yeh setup phir chalaiye (key wahi rahegi)."
+  echo "SETUP ADHOORA: vault tak pahunch nahi hui. Deploy key dobara jaanchiye aur yeh setup phir chalaiye (key wahi"
+  echo "rahegi). Jab tak yeh jaanch paas na ho, koi backup nahi chalega."
+  exit 1
 fi
