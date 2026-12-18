@@ -6931,6 +6931,40 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 18 December 2026: recall scored by meaning, not by nouns (PR `recall-semantic`)
+
+- **Problem (Astra's review of PR #483, nine synthetic controls):** the one-to-one scorer credited a record when the
+  names it held appeared in the annotated claim. A reversed route, another carrier, a negation, the opposite charge, the
+  opposite comparison and another measured quantity all earned credit (7 controls); a correct log factor and a correct
+  count earned none (2). Measured before the change: 9 of 9 controls failed.
+- **What changed (IMPLEMENTED, `tools/claim_meaning.py`, used by `tools/claim_sample.py`):**
+  - The annotated claim is read into the reader's slots by the scorer's own reading. It shares the reader's names and
+    none of its patterns (a test keeps it so), so a fault in the reader's grammar is not repeated on the scorer's side.
+  - General cues only: from … to, arrows, through / via / by, than, comparatives, negation, numbers with units, factor
+    of / -fold / times / 10³, per, precedes / after / receives from. No sentence of the controls is written in.
+  - A record and a claim agree only when every core slot agrees: ordered endpoints, the thing, polarity, comparison
+    direction with measured quantity ("A higher than B" equals "B lower than A"; pH and H⁺ are different quantities),
+    charge sign ("not negative" is positive), numbers as numbers (2 and 2.0 alike), and units (a wavelength is not a
+    count). A slot one side states and the other cannot be read on is unresolved: counted apart, never credited.
+  - An annotated claim may carry a structured `target` in place of being read from its words.
+  - The 45 non-other claims are now "relation-labelled candidates". `frame_supported` counts the claims whose
+    predicate, object and unit the reader has a frame for (`claim_meaning.supported`, fixed now, before any held-out
+    testing). "Other" is a taxonomy count, not a count of what the reader cannot reason about.
+- **Measured after:** Astra's nine controls 9 of 9 (kept verbatim as development controls,
+  `tests/fixtures/claim_eval/scoring_controls_astra.json`); 49 checks on sentences of our own (mitochondria, Hinglish,
+  swapped comparisons, 10³, units).
+- **Her development annotations rescored:** 82 claims, 45 relation-labelled candidates, 37 labelled other. The scorer
+  reads 5 of the 45 completely; 1 is frame-supported. The reader makes 0 records on the 60 lines, so recall stays 0 and
+  nothing is unresolved.
+- **Taught:** the 0 is mostly a scope gap, not a reading slip. 44 of the 45 candidates (plastoquinone in a membrane,
+  sclereids, a 700 nm wavelength, P680 turnovers) lie outside every frame the reader has. A fixed reader with hand
+  frames cannot follow open science lines. This is evidence for approach B (structured, source-grounded claims made
+  during production) and C (an independent check of the final lesson), which are to be compared with A on the same
+  public material.
+- **Limits:** the scorer's own reading covers 5 of 45 of her claims, so held-out scoring needs structured targets for
+  the rest; equivalent statements through a law (a lower pH said as more H⁺) are not credited.
+- **Next:** freeze the scorer and the three approaches before the sealed sample is opened.
+
 ## 18 December 2026: Batch 4 (Astra's paired batch, private), first measurement on the frozen candidate
 
 - **What was run:** Astra's Batch 4 (SHA-256 0985978a…5f57): 30 pairs on the two locked films, each pair a wrong
