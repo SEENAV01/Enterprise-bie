@@ -1,0 +1,124 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "layout": "per_heading",
+ "base_session": true,
+ "usage": {
+  "input_tokens": 9107306,
+  "output_tokens": 68776
+ },
+ "turns": 32,
+ "writer_reply": "nd none after one round of rewording, which added only 2 sentences (113 to 115). The words-per-sentence average is 14.9, and a quarter of the sentences speak to the learner, both in line with the gold standard.\n\n- **Order:** the heading opens with the book's own question (\"ruko, pehle khud socho\", with the clue that CO₂ brings one carbon). The scientists' years-long search for a 2-carbon compound follows as the story.\n- **Experiment:** I added a real experiment from Calvin's lab that the book does not tell: with the light on, CO₂ was cut off, RuBP piled up and PGA fell. The script calls it one of their studies, not the way RuBP was first found. My source is from memory: Wilson and Calvin, 1955. Navin should confirm the experiment and that citation before the script is passed.\n- **Name and count:** after the experiment come the name RuBP, the 6-against-3 puzzle and 5 + 1 = 3 + 3.\n- **Running picture:** a basket of mangoes. It starts half told at the question and is told whole only after the science.\n- **End:** the opening question comes back with its answer. The next one is left open: why does the leaf never run out of RuBP?\n- **Left as it is:** the book-reading note says the cycle's product is triose phosphate, not glucose. It is about the reduction step in 11.7.2; no line of 11.7.1 covers it.\n- **Not read:** `naksha.json`, because it is one very long line. The book items, the chapter file and the earlier headings were enough.\n\nWhat this heading taught is in `YAADEIN_NEW.md`.",
+ "notional_usd": 3576.1165916249583,
+ "turn_log": {
+  "calls": 19,
+  "tools": {
+   "Read": 11,
+   "Edit": 9,
+   "Bash": 5,
+   "Grep": 4,
+   "Write": 2
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "work/book/11.7.1.md": 1,
+   "work/book/INDEX.md": 1,
+   "work/jaanch.json": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   "work/headings/11.7.1.json": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   "work/headings/11.7.json": 1,
+   ".claude/skills/bie-script-writer/references/benchmark-11.7.2.json": 1
+  },
+  "writes": {
+   "Edit work/new/11.7.1.json": 9,
+   "Write work/new/11.7.1.json": 1,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 3,
+  "context": {
+   "first": 374944,
+   "last": 551687,
+   "max": 551687,
+   "per_call": [
+    374944,
+    379553,
+    397863,
+    400818,
+    413157,
+    414096,
+    427695,
+    483921,
+    495691,
+    495972,
+    496174,
+    496432,
+    540897,
+    541903,
+    547873,
+    548565,
+    549751,
+    550314,
+    551687
+   ]
+  }
+ },
+ "taken_from_new": [
+  "11.7.1"
+ ],
+ "rewritten": [
+  "11.7.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3492,
+  "words": 62890,
+  "minutes": 484,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 11,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 299,
+  "question_share": 0.069,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1239,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 302,
+   "base": 233,
+   "label": 102,
+   "extra": 256
+  },
+  "names_unsaid": 1,
+  "galat": 39,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 1,
+ "minutes": 10.5
+}
