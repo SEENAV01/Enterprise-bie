@@ -1,0 +1,80 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 4,
+   "usage": {
+    "input_tokens": 443717,
+    "output_tokens": 80176
+   },
+   "minutes": 10.9,
+   "problems": 55,
+   "reply": "meter dipped inside.\n- **Lines 26–27:** a \"×10 ladder\" for the pH scale, because a plain bead counter can't show 1000 beads clearly.\n- **Line 28:** a tapering gradient band like the book figure, plus a pointer to the figure. This heading's book items are text, so there is no figure item to point to."
+  },
+  {
+   "round": 1,
+   "turns": 7,
+   "usage": {
+    "input_tokens": 287746,
+    "output_tokens": 4467
+   },
+   "minutes": 0.6,
+   "problems": 0,
+   "reply": "wing. These are the lumen pH measurement, the ×10 ladder for pH, and the tapering gradient band with a pointer to the figure.\n\nThe five doubtful script lines (2, 9, 17, 21, 32) are unchanged and still carry their \"shak\" notes. I counted the shortened texts by hand, because I can't run commands here."
+  }
+ ],
+ "film": "h11-6-3d",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 34,
+  "happening": 25,
+  "happening_percent": 73.5,
+  "still": 9,
+  "trips": 16,
+  "changes": 17,
+  "worlds": 8,
+  "worlds_flowing": 4,
+  "asks": 1,
+  "asks_by_action": 1,
+  "misaal": 3,
+  "kahani": 0,
+  "prayog": 1,
+  "kriya": {
+   "chamakna": 6,
+   "aana-jaana": 5,
+   "bharna-khaali": 5,
+   "ginna": 5,
+   "dikhna": 3,
+   "le jaana": 2,
+   "naapna": 2,
+   "tootna": 2,
+   "dhoondhna": 1,
+   "judna": 1,
+   "pakadna-chhodna": 1,
+   "roop badalna": 1
+  },
+  "naye": 4
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 34,
+ "films": [
+  "h11-6-3d"
+ ],
+ "usage": {
+  "input_tokens": 731463,
+  "output_tokens": 84643
+ },
+ "minutes": 11.5
+}
