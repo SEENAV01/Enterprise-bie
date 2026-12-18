@@ -277,6 +277,27 @@ if chapter_heading:                                              # a chapter job
                       "usage": {"input_tokens": 10, "cache_read_input_tokens": 90, "output_tokens": 5}}))
     sys.exit(0)
 written = json.loads(open(os.environ["FAKE_PART"]).read())
+if os.environ.get("FAKE_STREAM"):                                # stream-json: the turns' events, then the result line
+    script = json.load(open(work + "/script.json"))
+    script["parts"] = [written if p.get("section") == written["section"] else p for p in script["parts"]]
+    open(work + "/script.json", "w").write(json.dumps(script))
+    root = os.getcwd()
+    def turn(n, ctx, *uses):
+        return {"type": "assistant", "message": {"id": "m%d" % n, "usage": {"input_tokens": 10, "cache_read_input_tokens": ctx,
+                "cache_creation_input_tokens": 5}, "content": [{"type": "text", "text": "the chat's own words"}] + [
+                {"type": "tool_use", "name": name, "input": given} for name, given in uses]}}
+    events = [{"type": "system", "subtype": "init"},
+              turn(1, 1000, ("Read", {"file_path": root + "/.claude/skills/bie-script-writer/SKILL.md"})),
+              turn(1, 1000),
+              {"type": "user", "message": {"content": [{"type": "tool_result", "content": "a file's words"}]}},
+              turn(2, 2000, ("Read", {"file_path": work + "/chapter_map.json", "offset": 1}),
+                   ("Read", {"file_path": work + "/chapter_map.json", "offset": 900})),
+              turn(3, 3000, ("Edit", {"file_path": work + "/script.json", "old_string": "a", "new_string": "b"}),
+                   ("Bash", {"command": "python3 tools/script_writer_check.py --script x --heading 11.6"})),
+              {"type": "result", "is_error": False, "result": "11.6: 0 problems", "num_turns": 3, "session_id": "s1",
+               "usage": {"input_tokens": 30, "cache_read_input_tokens": 6000, "output_tokens": 20}}]
+    print("\n".join(json.dumps(e) for e in events))
+    sys.exit(0)
 if os.environ.get("FAKE_NEW"):                                   # the per-heading way: its own file, script.json untouched
     seen = {name: sorted(os.listdir(os.path.join(work, name))) for name in ("book", "headings", "new")}
     open(os.environ["FAKE_NEW"], "w").write(json.dumps(seen))
@@ -450,6 +471,37 @@ class VmClaude(WriterBase):
         self.assertEqual(written["points"][0]["says"][0], "Yeh nayi line hai jo teacher ki tarah samjhati hai.")
         self.assertEqual([p for p in script["parts"] if p["section"] != "11.6"],
                          [p for p in parts() if p["section"] != "11.6"])
+
+    def test_the_turns_are_logged_without_their_words(self):
+        # how a heading's turns went (18 December 2026, after the cost experiment: 77 turns of side B still unexplained):
+        # tool calls, files read and how often, edits, self-checks and each call's context; never the chat's words
+        import os
+        os.environ["FAKE_STREAM"] = "1"
+        try:
+            summary = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
+        finally:
+            os.environ.pop("FAKE_STREAM")
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        call = self.call()
+        fmt = call["args"][call["args"].index("--output-format") + 1]
+        self.assertEqual(fmt, "stream-json")
+        self.assertIn("--verbose", call["args"])
+        log = summary["turn_log"]
+        self.assertEqual(log["calls"], 3)                                   # one model call counted once
+        self.assertEqual(log["tools"], {"Read": 3, "Edit": 1, "Bash": 1})
+        self.assertEqual(log["reads"], {".claude/skills/bie-script-writer/SKILL.md": 1, "work/chapter_map.json": 2})
+        self.assertEqual(log["writes"], {"Edit work/script.json": 1})
+        self.assertEqual(log["checks"], 1)
+        self.assertEqual(log["context"]["per_call"], [1015, 2015, 3015])
+        self.assertEqual(summary["usage"], {"input_tokens": 6030, "output_tokens": 20})
+        text = json.dumps(summary)
+        for words in ("the chat's own words", "a file's words", "old_string"):
+            self.assertNotIn(words, text)
+
+    def test_one_json_object_is_still_read(self):
+        self.assertEqual(self.vm_claude.read_result('{"result": "ok", "num_turns": 2}'), {"result": "ok", "num_turns": 2})
+        self.assertEqual(self.vm_claude.read_result("not json at all")["result"], "not json at all")
+        self.assertNotIn("turn_log", self.vm_claude.read_result('{"type": "result", "result": "x"}'))
 
     def test_the_file_way_stays_as_it_was(self):
         summary = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
