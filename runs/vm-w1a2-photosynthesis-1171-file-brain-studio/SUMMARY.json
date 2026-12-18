@@ -1,0 +1,65 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 30467904,
+  "output_tokens": 127465
+ },
+ "turns": 93,
+ "writer_reply": "lecule mein pehle kitne carbon the? \"Ruko, pehle khud socho\" isi par hai. Bache ka jawab \"3 − 1 = 2\" wahi andaaza hai jo vaigyanik kai saal tak maante rahe.\n- **Misaal:** ek jasoos jo sirf laal topi wale aadmi ka peechha karta hai. Laal topi ¹⁴C wala carbon hai, wahi jo 11.7 ki marathon mein thi. Jasoos ek auto mein teen log dekh kar sochta hai ki stop par do log intezaar kar rahe the. Upar se dekho toh paanch dost aur laal topi wala milkar chhe hain, aur auto mein teen hi baithte hain, isliye do auto chale. Do auto yaani ek RuBP aur ek CO₂ se do PGA. Yeh samjhane ka tareeka hai, itihaas ka daava nahi.\n- **Exam ki baareekiyan:** acceptor aur pehle product ka farq, aldose aur ketose, bis aur di, RuDP purana naam, ribulose aur ribose. Har ek ek-ek line mein hai. RuBP aur uske enzyme ka milta-julta naam 11.7.2 ke liye, aur C₄ ka alag pehla pakadne wala 11.8 ke liye, sirf ek line ka ishaara hai.\n- **Ant:** shuru ka sawaal dobara poochh kar uska jawab diya. Phir 11.7.2 ka sawaal khula chhoda: har CO₂ par ek RuBP kharch hota hai, toh patti ka RuBP khatam kyun nahi hota?\n\nPurani 11.7.1 hatane ke liye mujhe use ek baar padhna pada, kyunki yahan file sirf hu-ba-hu milte text se badalti hai. Maine use yojana aur misaal pakki hone ke baad padha, aur uski koi line nahi li. YAADEIN_NEW.md mein yeh, jaanch se mili seekh, aur ek baat likhi hai: gold file mein abhi bhi purani \"Figure 11.7 dekho\" wali lines hain. Is heading mein maine kisi line se bache ko kitab ka figure dekhne ko nahi kaha.",
+ "notional_usd": 3582.066089824958,
+ "rewritten": [
+  "11.7.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 244,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3500,
+  "words": 63079,
+  "minutes": 485,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 11,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 223,
+  "questions": 297,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1239,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 306,
+   "base": 230,
+   "label": 102,
+   "extra": 255
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 1,
+ "minutes": 19.0
+}
