@@ -488,6 +488,26 @@ class VmClaude(WriterBase):
         many = self.vm_claude.guard(before, after("Ek.", "a.", "b.", "c.", "d.", "Teen.", "Char."), ["Do."])
         self.assertTrue(many["too_many_added"] and not many["ok"])
 
+    def test_the_line_guard_tells_places_apart(self):
+        """Astra, 18 December 2026: a sentence said twice and named once let both places change, and a new line put far
+        from the named one still passed. Lines are now told apart by their place."""
+        twice = {"points": [{"id": "k1", "says": ["Ek.", "Yaad rakho.", "Do.", "Yaad rakho.", "Teen."]}]}
+        def after(*lines):
+            return {"points": [{"id": "k1", "says": list(lines)}]}
+        both = self.vm_claude.guard(twice, after("Ek.", "Naya.", "Do.", "Naya.", "Teen."), ["Yaad rakho."])
+        self.assertEqual((both["ok"], both["strayed"]), (False, ["Yaad rakho."]))
+        one = self.vm_claude.guard(twice, after("Ek.", "Naya.", "Do.", "Yaad rakho.", "Teen."), ["Yaad rakho."])
+        self.assertTrue(one["ok"])
+        both_named = self.vm_claude.guard(twice, after("Ek.", "Naya.", "Do.", "Naya.", "Teen."), ["Yaad rakho."] * 2)
+        self.assertTrue(both_named["ok"])
+        four = {"points": [{"id": "k1", "says": ["Ek.", "Do.", "Teen."]}, {"id": "k2", "says": ["Char."]}]}
+        far = self.vm_claude.guard(four, after("Ek.", "Do naya.", "Teen.", "Char.", "Kahin aur."), ["Do."])
+        self.assertEqual((far["ok"], far["outside"]), (False, ["Kahin aur."]))
+        beside = self.vm_claude.guard(four, after("Ek.", "Do.", "Do ka matlab.", "Teen.", "Char."), ["Do."])
+        self.assertTrue(beside["ok"])                         # a line added right beside the named one, which stays
+        grown = self.vm_claude.guard(four, after("Ek.", "Pehla.", "Doosra.", "Teesra.", "Teen.", "Char."), ["Do."])
+        self.assertTrue(grown["ok"])                          # one named line become three, in its place (fx12's way)
+
     def test_a_job_may_carry_verdicts_on_several_headings(self):
         import codex_vm
         job = {"job": codex_vm.JOB_SCHEMA, "id": "fx1-verdicts-test", "section": "studio", "stage": "script",
