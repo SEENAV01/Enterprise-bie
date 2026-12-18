@@ -1,0 +1,69 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "11.6.3": {
+   "findings": [
+    {
+     "line": "11.6.3-k2.14",
+     "kind": "misleading",
+     "says": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "why": "‘Osmotic’ का अर्थ किसी भी पदार्थ का membrane पार करना नहीं है; इससे osmosis और सामान्य membrane transport एक ही प्रक्रिया लगेंगे। Chemiosmosis में proton gradient के अनुसार H⁺ का प्रवाह ATP synthesis से coupled होता है।",
+     "book": "p012-i3",
+     "text": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "point": "11.6.3-k2"
+    },
+    {
+     "line": "11.6.3-k4.6",
+     "kind": "wrong",
+     "says": "Chloroplast mein H⁺ is gubbare ke andar, yaani stroma mein, jama hote hain.",
+     "why": "गुब्बारे के अंदर का स्थान lumen है, stroma नहीं। Photosynthesis में H⁺ lumen में जमा होते हैं।",
+     "book": "p010-i14",
+     "text": "Chloroplast mein H⁺ is gubbare ke andar, yaani stroma mein, jama hote hain.",
+     "point": "11.6.3-k4"
+    },
+    {
+     "line": "11.6.3-k5.2",
+     "kind": "wrong",
+     "says": "Roshni padte hi reaction centre ka electron energy chhod kar uchhalta hai.",
+     "why": "Electron light की energy ग्रहण करके excited होता है, energy छोड़कर नहीं।",
+     "book": "p010-i15",
+     "text": "Roshni padte hi reaction centre ka electron energy chhod kar uchhalta hai.",
+     "point": "11.6.3-k5"
+    },
+    {
+     "line": "11.6.3-k9.5",
+     "kind": "misleading",
+     "says": "Electron toh PS II ke acceptor se Fd ke raaste is enzyme tak pahunch jaate hain.",
+     "why": "FNR को electron PS I के acceptor से ferredoxin के रास्ते मिलता है। यह कथन बीच के transport और PS I में दोबारा excitation को छोड़कर PS II acceptor को Fd से जोड़ देता है।",
+     "book": "p011-i21",
+     "text": "Electron toh PS II ke acceptor se Fd ke raaste is enzyme tak pahunch jaate hain.",
+     "point": "11.6.3-k9"
+    },
+    {
+     "line": "11.6.3-k10.16",
+     "kind": "wrong",
+     "says": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka positive charge bhi wahan zyada jama hai. Dono milkar H⁺ ko andar ki taraf dhakelte hain.",
+     "why": "ये दोनों प्रभाव H⁺ को lumen से बाहर stroma की ओर जाने के लिए प्रेरित करते हैं, अंदर की ओर नहीं।",
+     "book": "p011-i1",
+     "text": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka positive charge bhi wahan zyada jama hai. Dono milkar H⁺ ko andar ki taraf dhakelte hain.",
+     "point": "11.6.3-k10"
+    }
+   ],
+   "summary": "मुख्य त्रुटियाँ H⁺ जमा होने के स्थान, electron excitation, FNR तक electron के स्रोत और proton gradient की दिशा में हैं; ‘osmotic’ की व्याख्या भी भ्रामक है।",
+   "rounds": 1,
+   "lines": 248
+  }
+ },
+ "counts": {
+  "wrong": 3,
+  "misleading": 2,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 0
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 14457,
+  "output_tokens": 515
+ }
+}
