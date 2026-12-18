@@ -6931,6 +6931,28 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 18 December 2026 (night): recall sample 2 measured; the next review experiment kept in the register
+
+- **Recall, held-out sample 2 (Astra's independent annotation, written and locked before the reader ran).** Claude
+  reproduced it independently on a clean checkout of PR #491. `abc_experiment.py frozen` reported the methods unchanged,
+  and every number equals hers: 109 claims in 60 lines (49 lines with claims), 1 matched one-to-one, 0 unresolved, 108
+  missed (recall 0.9 %). The reader made 1 record on the sample (precision 1 of 1, too few to estimate). 45 claims are
+  relation-labelled (1 matched, 2.2 %), 64 are other. The scorer's own heuristic calls 5 frame-supported (1 matched); that
+  is a scope estimate, not proof the reader reads those five.
+  - Duration is unknown: there was no per-line stopwatch.
+  - This first measurement is kept as it is. The sample is regression material from now on.
+  - It confirms run 1's lesson: a fixed reader with hand frames covers a sliver of real science lines.
+- **Kept for later (research register; Navin, 18 December 2026, 21:44).**
+  - *Problem:* which review keeps every critical error out at the least cost?
+  - *Compare:* complete independent AI review of every heading, selective risk-based AI review, deterministic checks,
+    and structured writer claims (daave), alone and together.
+  - *Measure:* missed critical errors, educational quality, false alarms, tokens and production time.
+  - *Rule:* selective review is not assumed safe until independent evidence shows it. The experiment stays separate
+    from the writer, and its findings never rewrite an approved script (NIYAM S-18).
+  - *Trigger:* after the hard reviewer test, on frozen methods and a fresh independent batch.
+  - Efficiency research begins with redundant computation, extra calls, repeated processing, deterministic work,
+    rendering, caching, placement, repair and evidence-based review, never with the writer's effort or context.
+
 ## 18 December 2026 (evening): the three-approach experiment, run 1, B and B with C measured
 
 - **What ran.** B ran as nine VM jobs, `abc1-b-v0..v8`. BIE's writer (the VM Claude, a new session, Claude plan, ₹0)
