@@ -6931,6 +6931,56 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 18 December 2026: the three-approach experiment, run 1 (A and C measured; B queued)
+
+Research record (register form, in proportion).
+1. **Problem.** Which way of checking a lesson's science should BIE build on? The three ways Navin approved on 18
+   December: A, the existing deterministic extraction; B, structured claims written during production; C, an
+   independent check of the final narration; and B with C.
+2. **Objective.** Catch wrong science before a learner sees it, with few false alarms, little human review and low cost.
+3. **Existing capability.** A: `gyaan` (frames and the claim reader). C: the blind `reviewer` stage (Codex on Navin's
+   ChatGPT plan, ₹0, another provider than the writer). B: none before PR #486.
+4. **Baseline.** The frozen film checks, run 1 on the same batch, fresh at the time: 10 of 30 errors, 0 of 10 false
+   alarms.
+5–8. **Hypothesis and alternatives.** A cannot follow open science lines (recall study: 44 of 45 annotated claims lie
+   outside its frames). C, reading the book items and the lines, can. B gives code more to read but is not
+   independent of the writer.
+9. **Formulation.** Per changed line: flag, approve, unresolved or silent. Detection = flagged errors ÷ 30. False
+   alarms = flagged neutral changes ÷ 10. A false approval is an error not flagged. Review effort = lines a person must
+   look at per 100 lines read.
+10. **Prototype.** `tools/abc_experiment.py` (PR #486). Claude's own public batch 1 (40 changes) is placed in heading
+    11.6.3's 248 script lines, in 8 seeded variants of at most 5 changes, never two in one line; v0 is unchanged. The
+    case list was fixed before any run (SHA-256 `c10883af…47c4`, published with the inputs on `codex-jobs`,
+    `experiments/abc1/`).
+11. **Evaluation.** A runs locally. C ran as VM jobs `abc1-c-v0..v8`. A flag counts only on the changed line, and not
+    when the unchanged script (v0) already had one there.
+12. **Difficult cases.** Batch 1 is Claude-made: single-word swaps in an otherwise correct script, at most 5 per 248
+    lines. A's numbers are regression, since gyaan was built against what batches 1 and 2 missed.
+13. **Measured.**
+
+    | Approach | errors flagged | false alarms | false approvals | review items / 100 lines | cost |
+    |---|---|---|---|---|---|
+    | A, the claim reader | 3 / 30 | 0 / 10 | 27 (1 explicit) | 10 | 0 |
+    | A, the whole text layer | 17 / 30 (regression) | 0 / 10 | 13 | 45 | 0 |
+    | C, the blind reviewer | 30 / 30 (unseen 24/24, seen 6/6) | 0 / 10 | 0 | 1.5 | ₹0; about 14,500 tokens and 30 s per heading |
+
+    - On lines no one changed, C flagged one line in every run, the same line the baseline flagged (11.6.3-k2.14,
+      "osmotic" said to mean anything crossing a membrane). It flagged one other line once in 8 runs (the dam analogy).
+      That is 1 new flag in about 2,000 line reads.
+    - A's one explicit false approval was a line with two claims: the reader read and supported the second ("teen
+      number ka fark hazaar guna") and did not read the wrong first ("har ek number do guna"). Approval from extraction
+      can only be per claim, never per line.
+14. **Why A failed.** Scope: a fixed reader reads only the frames it has.
+15. **Cost.** A: none. C: ₹0 on the plan, about 0.5 minutes of model time per heading; the VM job takes 9 to 26 minutes
+    with checkout and queue.
+16. **Limits.** Easy, Claude-made errors. One heading, one subject. C saw the book items. Not yet tested on Astra's
+    sealed sample or on subtle errors.
+17. **Integration.** None yet. The reviewer stage already exists; nothing in production changed for C.
+18. **Next.**
+    - B and B+C: VM jobs `abc1-b-v0..v8` after PR #486.
+    - The k2.14 point checked against sources; the verdict is Navin's.
+    - Then a harder, independent batch on the frozen methods.
+
 ## 18 December 2026: recall scored by meaning, not by nouns (PR `recall-semantic`)
 
 - **Problem (Astra's review of PR #483, nine synthetic controls):** the one-to-one scorer credited a record when the
