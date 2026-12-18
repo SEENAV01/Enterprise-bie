@@ -1,7 +1,7 @@
 {
  "schema": "bie.sawaal-suchi/1",
- "version": "1.3",
- "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026. Draft 1.2 (after the blind tag test tg1): a question is asked by an action before a card; each world names what keeps moving behind its lines. Draft 1.3 (Navin, 6 December 2026, the chhaya: \"Hamesha Script ki aatma ... Agar script ka koi visual aaj ke saanchon mein fit nahi hota, toh script nahi badlegi, BIE ko uske liye naya saancha ya tareeka seekhna hoga\"): a line whose showing fits no name of the lists keeps the nearest names and says in 'naya' what new saancha it needs.",
+ "version": "1.4",
+ "why": "The closed lists BIE's writer answers for every teacher line, so that BIE's code, not an AI's guess, decides what a film shows (design v2, padav 2; Navin, 5 December 2026: \"kya dikhana hai perfect ... ai ka andaja completely kam\"). A question is here only when the film needs it, code cannot work it out, and its answer comes from a closed list or from the chapter's vastu-kosh. Draft 1.1: Claude's design, Navin delegated the four open choices on 5 December 2026. Draft 1.2 (after the blind tag test tg1): a question is asked by an action before a card; each world names what keeps moving behind its lines. Draft 1.3 (Navin, 6 December 2026, the chhaya: \"Hamesha Script ki aatma ... Agar script ka koi visual aaj ke saanchon mein fit nahi hota, toh script nahi badlegi, BIE ko uske liye naya saancha ya tareeka seekhna hoga\"): a line whose showing fits no name of the lists keeps the nearest names and says in 'naya' what new saancha it needs. Draft 1.4 (Navin, 18 December 2026, the three-approach experiment's B: \"structured, source-grounded claims created during content production\"): every line also lists its checkable science claims ('daave') in BIE's slots, each tied to the book item it rests on, for code to check; never on screen.",
  "kaam": [
   {
    "naam": "samjhaana",
@@ -323,6 +323,11 @@
    "khana": "dekhna zaroori",
    "kab": "hamesha, ek chhota vaakya",
    "jawab": "jaanch ke liye: bachche ko kya dikhna hi chahiye"
+  },
+  {
+   "khana": "daave",
+   "kab": "hamesha ([] jab line koi jaanchne layak vigyan ki baat na kahe)",
+   "jawab": "line ke jaanchne layak vigyan ke daave, BIE ke khaanon mein, har ek kitab ke item ke saath (screen par kabhi nahi; BIE ka code inhe gyaan se jaanchta hai; three-approach experiment ka B, Navin, 18 December 2026)"
   },
   {
    "khana": "naya",
