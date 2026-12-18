@@ -193,6 +193,33 @@ the rest of section 12 and sections 13 to 16 at 06:33, ending "Proceed according
 - Navin's card (17 December): private batches are never sent to any AI model. An independent AI verifier is tried only
   on Claude's own and BIE's public sentences; private batches get code checks only.
 
+### Navin, 18 December 2026, 18:31 · When a course is complete, and true lines checked for wrong ideas (binding)
+
+His card on Claude's reconciliation of the courses with the saancha-kit: "Chaar hisse wali kasauti". Then, at 18:31:
+"Both Option 1 decisions are approved."
+
+- **A course is complete for 2c** when four things hold:
+  - (a) its lecture list is checked against NPTEL's own page, and it is read deeply;
+  - (b) its Application, Innovation and Invention questions are answered in the research register;
+  - (c) every opportunity that can be tested today has at least one measured experiment, kept whether it succeeded or
+    failed;
+  - (d) every other opportunity is parked with its reason and its trigger.
+
+  2c is complete when every course meets (a) to (d). The saancha-kit then starts with 2d, as agreed on 10 December.
+  Parked implementation is done at its own stage and does not hold the saancha-kit back. No course is dropped, and
+  neither the sequence nor the scope changes.
+- **His clarification (18:31):**
+  - "Every successful, sufficiently verified experiment that can improve BIE today using existing approved resources
+    should also be integrated into BIE where appropriate, with tests and measurable evidence. Do not stop at
+    demonstrations, research notes or experiments alone."
+  - "Deferred implementation must have an explicit reason and a future activation trigger."
+  - "Preserve advanced research, innovation and invention beyond the courses."
+- **Chemiosmosis:** "let BIE's writer clarify the distinction from ordinary water osmosis and explain the proton
+  movement, its direction and its connection with ATP synthesis at the appropriate learner level". This is job `fx12`.
+- **A general teaching principle:** "scientifically accurate statements should also be checked for potential learner
+  misconceptions" (NIYAM S-17).
+- "Continue the existing engineering sequence."
+
 ## Navin, 14 December 2026 (21:50, 22:00) · The game in every subject's view (his direction; a plan to follow)
 
 After the 11.8 game passed ("Is game ke liye jo ab ban chuke hai 10 out of 10 marks"), his words: the books' work covers

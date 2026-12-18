@@ -6931,6 +6931,47 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 18 December 2026 (evening): the three-approach experiment, run 1, B and B with C measured
+
+- **What ran.** B ran as nine VM jobs, `abc1-b-v0..v8`. BIE's writer (the VM Claude, a new session, Claude plan, ₹0)
+  wrote the chhaya with daave (PR #486) for each variant's films. Code checked the daave (`bie/brain/daave.py`). It ran
+  on the same cases and the same fixed case list as A and C.
+- **Two faults of Claude's own, found and fixed (PR #488), before any number below:**
+  - **The harness.** A film speaks a two-sentence script line as two lines, so 13 cases were first scored "silent".
+    The scorer now finds the changed sentence, by one rule for all cases.
+  - **The daave checks.** On unchanged lines B first flagged 53 of 512 line reads. Four general faults caused this:
+    "down the gradient" read as −1, a count with no fact judged against None, a place inside the right organelle
+    judged another place, and a reader misreading (stroma → stroma) taken as the line's meaning. After the fixes: 2 of
+    512, both the writer's own doubt. These after-fix numbers come from the data that found the faults, so they are
+    development numbers.
+- **Measured** (with A and C from the entry below):
+
+  | Approach | errors flagged | false alarms (neutral) | flags on unchanged lines | review load | tokens per run | time per run |
+  |---|---|---|---|---|---|---|
+  | A, the claim reader | 3 / 30 | 0 / 10 | 0 | low | 0 | instant |
+  | B, the writer's daave, checked by code | 30 / 30 | 0 / 10 | 2 in 512 reads | 77 % of lines unresolved | 0.7–2.4 M in (mostly cached), 85–177 k out | 12–22 min (2 films) |
+  | C, the blind reviewer | 30 / 30 | 0 / 10 | 9 in about 2,000 reads (8 of them one point) | 1.5 per 100 lines | about 14.5 k in, 0.6 k out | about 0.5 min |
+  | B with C (rule fixed before) | 30 / 30 | 0 / 10 | as B and C together | as B | B + C | B + C |
+
+- **What B really is.** Code alone caught 9 of the 30. The writer's own written doubt (`shak`) caught the other 21. In
+  this test the writer was doubting lines someone else changed; in production the lines are its own. So B's 30 overstates
+  B in production, and B is not an independent check (Astra, 18 December).
+- **What B adds:**
+  - 446 of 552 tagged lines carry checkable claims, in BIE's slots and tied to book items.
+  - Code can judge 99 of them today.
+  - That is coverage and structure for later checks and for games and notes, not a verdict.
+- **Taught.**
+  - C is the strongest and the cheapest check here, by about a hundred times in tokens.
+  - Its one recurring flag (11.6.3-k2.14, "osmotic") is not a scientific error by the primary source, Mitchell's Nobel
+    lecture: "osmotic" there is solutes crossing a membrane. It is, however, a real risk of a wrong idea for a Class 11
+    learner. Navin's verdict: BIE's writer clarifies it (job `fx12`), and accurate lines are checked for misconceptions
+    from now on (NIYAM S-17).
+- **Not yet integrated, and why.**
+  - C stays off by default under NIYAM S-15 (Navin, 5 December: the reviewer runs only on the chapter he names). It was
+    tested only on Claude-made, one-word errors in one heading, which is not sufficient verification.
+  - Trigger: a harder, independent batch on the frozen methods, then Navin's decision on S-15.
+  - B's daave are in production from PR #486 on, as a record; their findings are advice, not a gate.
+
 ## 18 December 2026: the three-approach experiment, run 1 (A and C measured; B queued)
 
 Research record (register form, in proportion).
