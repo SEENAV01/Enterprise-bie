@@ -1,0 +1,22 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx12-photosynthesis-ch11-osmotic",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx11-photosynthesis-ch11-qcycle-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "Navin's card, 18 December 2026 (\"BIE ka writer aadhi line jode\", then his words at 18:31): BIE's writer makes 11.6.3's 'osmotic' lines say it is not water osmosis and introduce the H⁺ movement, its direction and its link to ATP. Found by the blind reviewer in the three-approach experiment; Mitchell's Nobel lecture supports the line's sense. BIE's line guard keeps every other line (rule S-12). Claude plan, Rs 0.",
+ "verdicts": {
+  "11.6.3": {
+   "verdict": "Navin, 18 December 2026, 18:31: \"For chemiosmosis, let BIE's writer clarify the distinction from ordinary water osmosis and explain the proton movement, its direction and its connection with ATP synthesis at the appropriate learner level.\" Aur yeh niyam: \"scientifically accurate statements should also be checked for potential learner misconceptions.\" Line 'Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.' Mitchell ke arth mein sahi hai (unke liye osmotic = membrane ke aar-paar ions ka jaana), par Class 11 ka bachcha osmosis ko paani ka membrane ke aar-paar jaana jaanta hai, aur blind reviewer ne ise har run mein galat samajh banane wali line kaha. Isliye in do lines mein, 10th pass bachche ki bhasha mein: (1) saaf kaho ki yeh paani wala osmosis nahi hai; yahan membrane ke aar-paar H⁺ (proton) jaate hain; (2) disha: H⁺ lumen se bahar stroma ki taraf, ATP synthase ke raaste jaate hain; (3) isi jaane se ATP banta hai. Aage ki lines jo H⁺ aur ATP synthase ko vistaar se padhaati hain, unse takraav ya dohraav na ho; yahan bas chhota sa parichay. Sirf yeh do lines badlo (zaroorat ho to har line teen tak); baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz wahi, lines chhoti.",
+   "lines": [
+    "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+    "Dekho, naam hi bata deta hai ki membrane ke aar-paar H⁺ ke jaane se ATP banta hai."
+   ]
+  }
+ }
+}
