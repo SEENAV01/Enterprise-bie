@@ -315,7 +315,7 @@ def command(task: str, work: Path, *, binary: str, base: str = "", python: str =
     sign-ins, keys and the chat's copy are refused. ``fork=False`` goes on in ``base`` itself (a chapter job's fork that
     the plan's limit stopped)."""
     env = env if env is not None else environment()
-    cmd = [binary, "-p", task, "--model", model, "--effort", EFFORT, "--output-format", "json",
+    cmd = [binary, "-p", task, "--model", model, "--effort", EFFORT, "--output-format", "stream-json", "--verbose",
            "--permission-mode", "dontAsk", "--add-dir", str(work),
            "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
            f"Edit(/{work}/**)", f"Bash({python} tools/script_writer_check.py *)",
@@ -498,13 +498,7 @@ def call_writer(cmd: list, env: dict, run=subprocess.run, timeout: int = TIMEOUT
         raise SystemExit("Claude Code is not installed on this machine: sudo bie-claude-setup") from None
     except subprocess.TimeoutExpired:
         raise SystemExit(f"the writer did not finish within {timeout // 3600} hours") from None
-    result = {}
-    try:
-        result = json.loads(done.stdout or "{}")
-    except json.JSONDecodeError:
-        result = {"result": (done.stdout or "")[-2000:]}
-    if not isinstance(result, dict):
-        result = {"result": str(result)[-2000:]}
+    result = read_result(done.stdout or "")
     if done.returncode != 0 or result.get("is_error"):
         text = str(result.get("result") or done.stderr or done.stdout)[-400:]
         if LIMIT.search(text):
@@ -512,6 +506,81 @@ def call_writer(cmd: list, env: dict, run=subprocess.run, timeout: int = TIMEOUT
         raise SystemExit("the writer stopped: " + text + ("" if "login" not in text.lower() else
                                                          " (sign in once: sudo bie-claude-setup)"))
     return result
+
+
+def read_result(stdout: str) -> dict:
+    """Claude Code's result from its output: one JSON object (``--output-format json``) or JSON lines
+    (``stream-json``), whose last "result" line is that same object. From JSON lines the result also gets
+    ``turn_log``: how the turns went, so the work can be made cheaper where it is spent."""
+    text = stdout.strip()
+    try:
+        whole = json.loads(text or "{}")
+        return whole if isinstance(whole, dict) else {"result": str(whole)[-2000:]}
+    except json.JSONDecodeError:
+        pass
+    events = []
+    for line in text.splitlines():
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict):
+            events.append(event)
+    result = next((e for e in reversed(events) if e.get("type") == "result"), None)
+    if result is None:
+        return {"result": text[-2000:]}
+    result = dict(result)
+    result["turn_log"] = turn_log(events)
+    return result
+
+
+TOOL_TARGETS = ("file_path", "pattern", "path", "command")
+
+
+def turn_log(events: list) -> dict:
+    """What the turns of one Claude Code call did, from its stream-json events, without any of their words: the calls
+    of each tool, the files read (and how many reads each took), the edits and writes by file, the self-check runs,
+    and the context each turn carried (input, cache read and cache creation tokens of each model call, in order)."""
+    import collections
+    tools, reads, writes, contexts, seen = collections.Counter(), collections.Counter(), collections.Counter(), [], set()
+    checks = 0
+    for event in events:
+        if event.get("type") != "assistant":
+            continue
+        message = event.get("message") or {}
+        key = message.get("id") or id(message)
+        usage = message.get("usage") or {}
+        if key not in seen:
+            seen.add(key)
+            contexts.append(int(usage.get("input_tokens") or 0) + int(usage.get("cache_read_input_tokens") or 0)
+                            + int(usage.get("cache_creation_input_tokens") or 0))
+        for block in message.get("content") or []:
+            if not isinstance(block, dict) or block.get("type") != "tool_use":
+                continue
+            name = str(block.get("name") or "?")
+            tools[name] += 1
+            given = block.get("input") or {}
+            target = next((str(given[k]) for k in TOOL_TARGETS if given.get(k)), "")
+            if name == "Read":
+                reads[_short(target)] += 1
+            elif name in ("Edit", "Write", "MultiEdit"):
+                writes[f"{name} {_short(target)}"] += 1
+            elif name == "Bash" and "script_writer_check" in target:
+                checks += 1
+    return {"calls": len(contexts), "tools": dict(tools.most_common()), "reads": dict(reads.most_common(25)),
+            "writes": dict(writes.most_common(15)), "checks": checks,
+            "context": {"first": contexts[0] if contexts else 0, "last": contexts[-1] if contexts else 0,
+                        "max": max(contexts, default=0), "per_call": contexts}}
+
+
+def _short(path: str) -> str:
+    """A path as the log keeps it: inside the repository from its root, inside a work folder from "work/"."""
+    text = str(path)
+    root = str(ROOT) + "/"
+    if text.startswith(root):
+        return text[len(root):]
+    at = text.find("/work/")
+    return text[at + 1:] if at >= 0 else text[-120:]
 
 
 def usage_of(result: dict) -> dict:
@@ -638,6 +707,8 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
             raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
         summary.update(usage=usage_of(result), turns=result.get("num_turns"),
                        writer_reply=str(result.get("result") or "")[-1500:], notional_usd=result.get("total_cost_usd"))
+        if result.get("turn_log"):
+            summary["turn_log"] = result["turn_log"]
         if layout == "per_heading":
             summary["taken_from_new"] = take_new(work, chapter, wanted)
         written = json.loads((work / "script.json").read_text(encoding="utf-8"))
@@ -981,7 +1052,8 @@ def finish_heading(state: dict, folder: Path, work: Path, chapter_map: dict, num
     state["headings"][number] = {"problems": problems.get(number, []), "turns": result.get("num_turns"),
                                  "usage": usage, "minutes": round(seconds / 60, 1),
                                  "writer_reply": str(result.get("result") or "")[-800:],
-                                 "put_back": restored + dropped, "tries": state["current"]["tries"] + 1}
+                                 "put_back": restored + dropped, "tries": state["current"]["tries"] + 1,
+                                 "turn_log": result.get("turn_log") or {}}
     for key in usage:
         state["usage"][key] += usage[key]
     state["turns"] += int(result.get("num_turns") or 0)
