@@ -63,6 +63,18 @@ complete (ROADMAP).
   - Game theory and Network Science: economics and policy content.
   - Shape Modelling: drawn science pictures.
 
+**When a course counts as complete (Navin, 18 December 2026, his card and 18:31; ROADMAP).** A course is complete for 2c
+when four things hold:
+- (a) its lecture list is checked on NPTEL, and it is read deeply;
+- (b) its Application, Innovation and Invention questions are answered in the research register;
+- (c) every opportunity that can be tested today has at least one measured experiment, successful or failed;
+- (d) every other opportunity is parked with its reason and its activation trigger.
+
+Every successful, sufficiently verified experiment that can improve BIE today with approved resources is integrated into
+BIE with tests and measured evidence; a demonstration or a note is not the end. Research beyond the courses goes on. 2c is
+complete when every course meets (a) to (d); the saancha-kit then starts with 2d, and parked implementation does not hold
+it back.
+
 ## First: the four-week checklist (they touch today's film faults)
 
 | Course | ID | Lectures chosen | For BIE | State |
