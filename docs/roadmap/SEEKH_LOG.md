@@ -7248,3 +7248,22 @@ Research record (register form, in proportion).
     not fresh measurements.
   - Keep fresh, unseen material for the next independent measurement.
 
+## 18-19 December 2026: the goal, and the writer's cost (PRs #492, #496, #497, #498)
+
+- **Goal (Navin, 18 December 2026):** the whole Class 11 Biology book, at the quality he passed, in 3 days on about 30 %
+  of the week's limit, on one VM with the VM Claude and Codex. The writer is the biggest single cost: Chapter 11's
+  script took 628 M input tokens in 1,782 turns for 17 headings (job k2), a turn carrying 300-400 thousand tokens of
+  context (the taught chat's memory plus what the heading read).
+- **Experiment (short record):** problem: about 100 turns per heading; baseline: w1a2, heading 11.7.1 the way it is
+  written today (93 turns, 30.5 M, 19.0 minutes, 0 problems); hypothesis: most turns page the 1 MB chapter_map.json
+  and script.json and edit script.json in place; change: the same material one heading per file, the heading written
+  into a file of its own (PR #497); result: w1b 77 turns, 22.6 M (−26 %), 10.7 minutes (−44 %), 0 problems. The
+  hypothesis was only partly right. Quality: Navin's blind verdict pending; nothing is used in production before it.
+- **Changed in BIE:** `tools/vm_claude.py` layout `per_heading` (IMPLEMENTED; side B INTEGRATED in w1b);
+  `tools/script_writer_check.py --part`; the job field `layout` (`tools/codex_vm.py`). Then PR #498: the script and
+  chapter stages log how their turns go (tools called, files read and how often, edits, self-checks, the context of each
+  model call), without any of the chat's or the files' words, so the next cut is aimed where the turns are spent.
+- **Also:** #492, the line guard tells places apart (S-12); #496, the daave line field out of production tagging (the
+  18 December review: false alarms 53 of 512 before its fixes, extra rounds and about 25-33 thousand tokens a line
+  against 13-23 without it).
+
