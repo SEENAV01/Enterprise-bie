@@ -76,6 +76,15 @@ class Register(unittest.TestCase):
         self.assertEqual(tathya.check("The human body is made of about 37 trillion cells."), [])
 
 
+    def test_a_true_line_that_plants_a_wrong_idea(self):
+        """NIYAM S-17 (Navin, 18 December 2026): the blind reviewer's point on 11.6.3, true by Mitchell, misleading to a
+        learner who knows osmosis as water's movement."""
+        self.assertEqual(keys("Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana."),
+                         ["osmotic_not_water"])
+        self.assertEqual(keys("Osmotic yaani membrane ke aar-paar jaana, par yeh paani wala osmosis nahi; yahan H⁺ "
+                              "jaate hain."), [])
+        self.assertEqual(keys("Osmosis mein paani membrane ke aar-paar jaata hai."), [])
+
     def test_the_khakas_meaning_faults(self):
         # 16 December 2026: the faults that need the meaning read, each found where the book prints it
         cases = {"The distribution of climatic groups and types is shown in\nTable 11.1.": "koeppen_map",

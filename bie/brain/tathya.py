@@ -326,6 +326,14 @@ ENTRIES: tuple[Entry, ...] = (
     Entry("photon_mass", "bhram", r"\bmass\s+of\s+a\s+photon\b",
           "a photon has no rest mass; the 'mass' here is m = h/(λc), its momentum divided by c (the mass-equivalent of its "
           "energy), not matter it carries", "Okun, 'The concept of mass', Physics Today 42(6), 31 (1989)", "kech102"),
+    # 18 December 2026 (Navin, NIYAM S-17: "scientifically accurate statements should also be checked for potential
+    # learner misconceptions"): a true line whose term the learner already knows in another sense
+    Entry("osmotic_not_water", "bhram", r"\bosmotic\s+(?:yaani|matlab|ka\s+matlab|means|is)\b"
+                                        r"(?![^.;]{0,200}\b(?:paani|water|solvent)\b)",
+          "Mitchell's 'osmotic' (chemiosmotic) is substances, here H⁺, crossing a membrane; the learner knows osmosis as "
+          "water crossing a membrane, so say in the same breath that this is not water osmosis",
+          "Mitchell, Nobel Lecture 1978, 'David Keilin's respiratory chain concept and its chemiosmotic consequences' "
+          "(the 'osmotic barrier', translocation across it)", "kebo111"),
     Entry("normal_reaction_name", "bhram", r"\bnormal\s+reaction\b",
           "'normal reaction' is the normal force the surface pushes with; it balances the weight but is not the weight's "
           "third-law reaction (that is the body's pull on the earth)", "NCERT Physics 11, Laws of Motion (third law)",

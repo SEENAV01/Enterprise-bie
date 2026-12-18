@@ -290,3 +290,7 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   them; "organic yaani carbon wala" would make CO₂ organic.
 - Navin (10:02) on film A: the VM Claude's film A of 11.6.3c is passed; Claude had said otherwise without reading the
   record. Now first in `scene-planner/film-verdicts.md` and in NIYAM section 4.
+- 18 Dec: a line can be true and still teach a wrong idea. "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana" is
+  Mitchell's own sense, but a Class 11 child knows osmosis as water crossing a membrane, so the line must say "yeh paani
+  wala osmosis nahi". Read every true line once more as the child: what could they take away wrongly? (NIYAM S-17;
+  fixed by job fx12; the self-check's R18 register now flags this kind of line.)
