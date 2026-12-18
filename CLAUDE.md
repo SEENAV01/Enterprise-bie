@@ -45,7 +45,9 @@ Book → LLM → Remotion shortcut.
   new memory comes back as `YAADEIN_NEW.md` in its run folder and is folded into the skill by a reviewed PR. The writer
   is the chat Navin taught (his correction of 26 November), on the VM as a locked copy of its own file (27 November,
   "Raasta 1"): Claude refreshes it after his verdicts with a `studio` job of stage `copy`, which keeps every earlier
-  copy and installs the new one only when it passes its test; the chat's words never go into the repository unlocked.
+  copy and installs the new one only when it passes its test; the chat's words never go into the repository unlocked. The approved writer is protected (NIYAM S-18, Navin, 18 December 2026): its effort, taught session, memory, depth,
+  length and model are not reduced or changed for savings without his explicit approval; quality may rise, never fall
+  for speed or cost; writer-efficiency ideas are tried only in isolated copies, judged blind on whole headings.
 
 ## How work is done
 
