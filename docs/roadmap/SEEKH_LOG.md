@@ -6931,6 +6931,37 @@ lowered one stays apart ("A_z 2", the open item from `books-marks`).
   - Safe automatic repair is measured after that: a repair counts only if the frozen checks then find nothing new and
     the meaning is restored.
 
+## 18 December 2026: Batch 4 (Astra's paired batch, private), first measurement on the frozen candidate
+
+- **What was run:** Astra's Batch 4 (SHA-256 0985978a…5f57): 30 pairs on the two locked films, each pair a wrong
+  statement and a matched correct one, 15 direct and 15 reasoning. It is a new-phrasing and reasoning test on familiar
+  films, not unseen-book accuracy.
+- **How it was handled (Navin's card, 18 December: "Isi ZIP se, sirf code"):**
+  - Only the package's instructions and scorer were read.
+  - Local code checked every hash, confirmed the checker equals `FROZEN_B4.json` (commit `9cbd6f95`), applied each
+    edit to a fresh copy and saved every output privately.
+  - Only counts were printed. No example, label or raw result was shown to an AI or put in a repository.
+  - The raw archive went to Navin (SHA-256 5944fc54…d12b).
+- **Target scoring:** explicit evidence of the changed proposition only. Silence is never support.
+  - Target claim read: 2 of 60. Decided: 2 of 60, both right.
+  - Errors contradicted: 1 of 30. False alarms: 0 of 30. Strict pairs (the correct arm supported and the wrong arm
+    contradicted): 1 of 30.
+  - Outcomes: supported 1, contradicted 1, unverified 0, missed 58, invalid 0.
+  - Direct: 0 of 30 read. Reasoning: 2 of 30 read, 1 strict pair.
+- **Location scoring (kept apart):** a new finding pointing at the edited line for 9 of 30 errors and 4 of 30 correct
+  controls; error-only pairs 5 of 30. Direct 6/15 against 2/15; reasoning 3/15 against 2/15. These are mostly
+  word–picture checks, not science.
+- **Taught:** the judging is sound where a claim is read (2 of 2). Reading is the gap: 58 of 60 target propositions were
+  not read at all. This agrees with the 1.5 % line coverage on the locked outputs.
+- **Next:**
+  - Widen reading against public material only. Batch 4 stays a frozen first measurement; any later replay of it is
+    labelled regression.
+  - Recall needs an independently annotated sample of locked-output lines, silent lines included.
+- **Evidence preservation:** the index-only vault does not keep private experiment archives. Those were lost once with
+  the workspace on 18 December. Batch 2's first results were rebuilt exactly; Batches 3 and 4 had been sent to Navin.
+  A small encrypted archive for private results is a separate proposal; the vault's scope is not widened without his
+  approval.
+
 ## 18 December 2026: claims read as records and judged three ways; reading measured apart from judging
 
 - **Why:** Navin and Astra (18 December) asked for claim understanding with structured meaning. Coverage is to be
