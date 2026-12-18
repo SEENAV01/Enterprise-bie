@@ -1,0 +1,1035 @@
+{
+  "about": "A small, seeded sample of science lines from the locked outputs for an independent annotator, so the claim\nreader's recall can be measured on a denominator it did not choose (Astra, 18 December 2026: 126 of 8,171 lines with a\nclaim is coverage, not recall; silent lines must be in the sample).",
+  "relations": [
+    "move",
+    "compare",
+    "partition",
+    "charge",
+    "log",
+    "order",
+    "site",
+    "count",
+    "other"
+  ],
+  "seed": 20261218,
+  "annotator": "Astra / ChatGPT, 18 Dec 2026, single AI annotator, public PR #481 only",
+  "rows": [
+    {
+      "n": 1,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "It connects the plastoquinone portion of the pathway with plastocyanin.",
+      "claims": [],
+      "minutes": 0.02377967,
+      "category": "context",
+      "notes": "The connector is an unresolved pronoun. PQ to plastocyanin link implied."
+    },
+    {
+      "n": 2,
+      "file": "filmA-1163c.json.gz",
+      "line": "the amber plastoquinone molecule inside the membrane: its ring head at x 37 y 47 and its long thin tail running right to x 60 y 56 (x 33 to 62, y 39 to 58)",
+      "claims": [
+        {
+          "id": "02.1",
+          "relation": "site",
+          "claim": "Plastoquinone is embedded in a membrane."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "visual",
+      "notes": "Exclude screen coordinates and colour. The membrane location is explicit."
+    },
+    {
+      "n": 3,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Aakhir mein downhill utar kar woh NADP⁺ tak pahuncha, aur use NADPH + H⁺ bana diya.",
+      "claims": [
+        {
+          "id": "03.1",
+          "relation": "move",
+          "claim": "An electron reaches NADP⁺ in a downhill transfer."
+        },
+        {
+          "id": "03.2",
+          "relation": "other",
+          "claim": "The line represents the reduction product as NADPH plus H⁺."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "review",
+      "notes": "Check the product notation against the complete balanced reaction and surrounding context. Do not infer the missing donor."
+    },
+    {
+      "n": 4,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "ATP supplies usable chemical energy and NADPH supplies reducing power for subsequent carbon assimilation.",
+      "claims": [
+        {
+          "id": "04.1",
+          "relation": "other",
+          "claim": "ATP supplies chemical energy for carbon assimilation."
+        },
+        {
+          "id": "04.2",
+          "relation": "other",
+          "claim": "NADPH supplies reducing power for carbon assimilation."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 5,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Why is a second excitation needed instead of simply sending electrons from the transport chain to NADP⁺?",
+      "claims": [],
+      "minutes": 0.02377967,
+      "category": "question",
+      "notes": "Asks why a second excitation is needed. No proposed answer is asserted."
+    },
+    {
+      "n": 6,
+      "file": "b2-1163d.json.gz",
+      "line": "NADP⁺ electron lekar NADPH",
+      "claims": [
+        {
+          "id": "06.1",
+          "relation": "other",
+          "claim": "NADP⁺ accepts electrons in its conversion to NADPH."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "fragment",
+      "notes": "Compressed caption with clear reactant and product."
+    },
+    {
+      "n": 7,
+      "file": "tissue-t045c-lesson.json.gz",
+      "line": "Intercellular gap बाहर, lumen wall के अंदर है। Long narrow fibres हैं; sclereids shorter और irregular भी हैं।",
+      "claims": [
+        {
+          "id": "07.1",
+          "relation": "site",
+          "claim": "An intercellular space lies outside the cell wall."
+        },
+        {
+          "id": "07.2",
+          "relation": "site",
+          "claim": "The lumen is enclosed by the cell wall."
+        },
+        {
+          "id": "07.3",
+          "relation": "compare",
+          "claim": "Fibres are long and narrow."
+        },
+        {
+          "id": "07.4",
+          "relation": "compare",
+          "claim": "Sclereids can be shorter and irregular."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "assertion",
+      "notes": "Plant tissue terminology, not a thylakoid lumen."
+    },
+    {
+      "n": 8,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Trace PS II → acceptor → electron transport chain → PS I → acceptor → NADP⁺ and mark the two excitations and final reduction.",
+      "claims": [
+        {
+          "id": "08.1",
+          "relation": "order",
+          "claim": "The depicted linear route runs from PS II through an acceptor and transport chain to PS I, then via an acceptor to NADP⁺."
+        },
+        {
+          "id": "08.2",
+          "relation": "count",
+          "claim": "The route includes two photoexcitation stages."
+        },
+        {
+          "id": "08.3",
+          "relation": "other",
+          "claim": "NADP⁺ is reduced at the end of this route."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "instruction",
+      "notes": "The route and two excitations are explicitly supplied, not requested as unknowns."
+    },
+    {
+      "n": 9,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "It depends on ATP and NADPH produced by the light reaction, in addition to CO₂ and H₂O, rather than directly on the presence of light.",
+      "claims": [
+        {
+          "id": "09.1",
+          "relation": "other",
+          "claim": "The light reactions produce ATP and NADPH."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "context",
+      "notes": "The process denoted by It is unresolved. A separate production claim is explicit."
+    },
+    {
+      "n": 10,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Kadi par utarta electron aur ADP ke beech seedha teer, jis par kaata nishaan; purani prayogshala mein vaigyanik ek 'beech wale molecule' ko dhoondhte, khaali haath; 1961: Peter Mitchell aur unka vichaar, membrane ka ek tukda; 1978 ka Nobel Prize; label 'chemiosmotic hypothesis' do tukdon mein: chemi = chemical kaam (ATP banana), osmotic = membrane ke aar-paar jaana (H⁺ ka).",
+      "claims": [
+        {
+          "id": "10.1",
+          "relation": "other",
+          "claim": "Electron flow down the chain does not transfer an electron directly to ADP to make ATP."
+        },
+        {
+          "id": "10.2",
+          "relation": "other",
+          "claim": "ATP formation is the chemical component of the illustrated coupling."
+        },
+        {
+          "id": "10.3",
+          "relation": "move",
+          "claim": "H⁺ crosses a membrane in chemiosmotic coupling."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "visual",
+      "notes": "Count scientific meaning of the crossed arrow and explanation. Exclude presentation, years and awards."
+    },
+    {
+      "n": 11,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "What page quantities support twelve NADPH?",
+      "claims": [],
+      "minutes": 0.02377967,
+      "category": "question",
+      "notes": "No defined output or quantitative basis is supplied for the twelve NADPH."
+    },
+    {
+      "n": 12,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Yaad karo, sugar banane wale enzyme bhi stroma mein hi rehte hain.",
+      "claims": [
+        {
+          "id": "12.1",
+          "relation": "site",
+          "claim": "Enzymes for photosynthetic sugar synthesis occur in the stroma."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 13,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Pehle light se excitation hui, phir electron acceptor ne use liya.",
+      "claims": [
+        {
+          "id": "13.1",
+          "relation": "order",
+          "claim": "Light excitation precedes capture of the electron by an acceptor."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 14,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Their immediate requirements include ATP and NADPH rather than direct photon absorption. Since light reactions supply these products, removing light eventually limits their supply and therefore sustained carbon assimilation.",
+      "claims": [
+        {
+          "id": "14.1",
+          "relation": "other",
+          "claim": "Light reactions supply ATP and NADPH."
+        },
+        {
+          "id": "14.2",
+          "relation": "other",
+          "claim": "Removing light eventually restricts their supply."
+        },
+        {
+          "id": "14.3",
+          "relation": "other",
+          "claim": "Reduced supply of these products limits sustained carbon assimilation."
+        }
+      ],
+      "minutes": 0.02377967,
+      "category": "assertion",
+      "notes": "Their lacks an antecedent. The later dependency is explicit."
+    },
+    {
+      "n": 15,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "relay electrons and deliver protons",
+      "claims": [],
+      "minutes": 0.02377967,
+      "category": "fragment",
+      "notes": "Two actions with no stated carrier or location."
+    },
+    {
+      "n": 16,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "membrane के दो तरफ H⁺ की मात्रा और electrical condition में फर्क",
+      "claims": [
+        {
+          "id": "16.1",
+          "relation": "compare",
+          "claim": "H⁺ amounts differ on opposite sides of the membrane."
+        },
+        {
+          "id": "16.2",
+          "relation": "compare",
+          "claim": "The electrical conditions differ across the membrane."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "fragment",
+      "notes": "Do not infer concentration or sign from quantity."
+    },
+    {
+      "n": 17,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Start at stromal proton uptake, follow electron carriage through the membrane pathway, then mark electron handover and proton release on the lumen side.",
+      "claims": [
+        {
+          "id": "17.1",
+          "relation": "site",
+          "claim": "Proton uptake occurs on the stromal side."
+        },
+        {
+          "id": "17.2",
+          "relation": "order",
+          "claim": "Electron carriage along the membrane pathway precedes electron handover."
+        },
+        {
+          "id": "17.3",
+          "relation": "site",
+          "claim": "Proton release occurs on the lumen side."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "instruction",
+      "notes": "Carrier identity unspecified. No exact subunit inferred."
+    },
+    {
+      "n": 18,
+      "file": "tissue-t045b-understand.json.gz",
+      "line": "It identifies collagen as a component associated with the extracellular matrix.",
+      "claims": [
+        {
+          "id": "18.1",
+          "relation": "site",
+          "claim": "Collagen is a component of the extracellular matrix."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 19,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "PS II ke paas H₂O se Oxidation of water hoti hai; ½O₂ + H⁺ uske products dikhata hai.",
+      "claims": [
+        {
+          "id": "19.1",
+          "relation": "site",
+          "claim": "Water oxidation occurs at PS II."
+        },
+        {
+          "id": "19.2",
+          "relation": "other",
+          "claim": "Oxygen and protons are products of water oxidation."
+        },
+        {
+          "id": "19.3",
+          "relation": "count",
+          "claim": "The depicted oxygen coefficient is one half."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "review",
+      "notes": "Check the displayed half-equation for proton and electron coefficients. It may be only a product label."
+    },
+    {
+      "n": 20,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Atom mein electron alag-alag oonchai ki haalaton mein reh sakta hai, jaise seedhi ke paaydaan. Energy milte hi electron neeche ke paaydaan se oonchi, zyada energy wali haalat mein uchhal jaata hai. Ise electron ka excite hona kehte hain.",
+      "claims": [
+        {
+          "id": "20.1",
+          "relation": "other",
+          "claim": "Bound electrons in an atom can occupy distinct energy levels."
+        },
+        {
+          "id": "20.2",
+          "relation": "other",
+          "claim": "Absorbing energy can promote an electron to a higher level, called excitation."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "assertion",
+      "notes": "Do not treat the ladder as literal motion or infer that any energy suffices."
+    },
+    {
+      "n": 21,
+      "file": "filmA-1163c.json.gz",
+      "line": "Us kinara = lumen",
+      "claims": [],
+      "minutes": 0.01881665,
+      "category": "context",
+      "notes": "The side indicated by Us is unknown without the diagram."
+    },
+    {
+      "n": 22,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Thylakoid sacs ko hum grana ke building units pehchaan chuke hain; membrane se ghiri unki andar ki jagah lumen hai.",
+      "claims": [
+        {
+          "id": "22.1",
+          "relation": "other",
+          "claim": "Grana are built from thylakoid sacs."
+        },
+        {
+          "id": "22.2",
+          "relation": "site",
+          "claim": "The internal membrane-enclosed space of a thylakoid is its lumen."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 23,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "electron मिलने के बाद reducing power ले जाने वाला carrier",
+      "claims": [],
+      "minutes": 0.01881665,
+      "category": "fragment",
+      "notes": "Unnamed carrier described by a role. No identification supplied."
+    },
+    {
+      "n": 24,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Electron को ऊँची energy अवस्था में पहुँचाना है.",
+      "claims": [],
+      "minutes": 0.01881665,
+      "category": "instruction",
+      "notes": "A teaching objective to raise electron energy, not an assertion of how this happens."
+    },
+    {
+      "n": 25,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Ab ek dhalaan socho: ek taraf H⁺ zyada hain, doosri taraf kam hain.",
+      "claims": [
+        {
+          "id": "25.1",
+          "relation": "compare",
+          "claim": "One side of the illustrated gradient contains more H⁺ than the other."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "assertion",
+      "notes": "Explicit hypothetical gradient, no named sides."
+    },
+    {
+      "n": 26,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "excited electron को लेने वाला substance",
+      "claims": [],
+      "minutes": 0.01881665,
+      "category": "fragment",
+      "notes": "An unnamed substance defined by its intended role."
+    },
+    {
+      "n": 27,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "The unequal proton distribution establishes an electrochemical difference; proton movement down it can be coupled to ATP synthesis.",
+      "claims": [
+        {
+          "id": "27.1",
+          "relation": "other",
+          "claim": "Unequal proton distribution establishes an electrochemical difference."
+        },
+        {
+          "id": "27.2",
+          "relation": "other",
+          "claim": "Downhill proton movement can be coupled to ATP synthesis."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 28,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "How does stroma contribute to carbohydrate formation?",
+      "claims": [],
+      "minutes": 0.01881665,
+      "category": "question",
+      "notes": "Requests an explanation of stromal contribution."
+    },
+    {
+      "n": 29,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "बनते carbohydrate को electrons देने वाला carrier",
+      "claims": [],
+      "minutes": 0.01881665,
+      "category": "fragment",
+      "notes": "Carrier description without its identity or a complete route."
+    },
+    {
+      "n": 30,
+      "file": "tissue-t045b-understand.json.gz",
+      "line": "The nature and arrangement of the matrix help distinguish connective tissues and explain their different functions, such as transport, support, binding and storage.",
+      "claims": [
+        {
+          "id": "30.1",
+          "relation": "other",
+          "claim": "Matrix composition and arrangement help distinguish connective tissues."
+        },
+        {
+          "id": "30.2",
+          "relation": "other",
+          "claim": "Matrix properties help explain functional differences among connective tissues."
+        }
+      ],
+      "minutes": 0.01881665,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 31,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "PS I ka P700, 700 nm ki roshni se excite hota hai. Uska electron doosre, aur bhi oonche acceptor tak jaata hai.",
+      "claims": [
+        {
+          "id": "31.1",
+          "relation": "count",
+          "claim": "P700 in PS I can be excited by 700 nm light."
+        },
+        {
+          "id": "31.2",
+          "relation": "move",
+          "claim": "An electron passes from excited P700 to an acceptor."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "review",
+      "notes": "Higher requires an energy reference. Check the figure before treating its vertical layout as physical energy."
+    },
+    {
+      "n": 32,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "2H⁺",
+      "claims": [],
+      "minutes": 0.01798748,
+      "category": "fragment",
+      "notes": "Isolated formula and coefficient without a process or stated quantity."
+    },
+    {
+      "n": 33,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Dekho, pehle se available ATP aur NADPH kuch der reactions support karte hain, lekin unki renewed supply na milne par synthesis ruk jaati hai.",
+      "claims": [
+        {
+          "id": "33.1",
+          "relation": "other",
+          "claim": "Pre-existing ATP and NADPH can temporarily sustain the reactions."
+        },
+        {
+          "id": "33.2",
+          "relation": "other",
+          "claim": "Synthesis stops without renewed supply of the required ATP and NADPH."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "context",
+      "notes": "Reaction and synthesis identity omitted. The dependency on existing and renewed supplies is explicit."
+    },
+    {
+      "n": 34,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Stroma internal membranes ke aas-paas ka fluid hai, stroma lamellae se alag hai.",
+      "claims": [
+        {
+          "id": "34.1",
+          "relation": "site",
+          "claim": "Stroma is the fluid surrounding the internal chloroplast membranes."
+        },
+        {
+          "id": "34.2",
+          "relation": "compare",
+          "claim": "Stroma is distinct from stroma lamellae."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 35,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Chloroplast ke andar grana aur stroma lamellae ki membranes roshni pakadti hain, aur stroma mein sugar banti hai.",
+      "claims": [
+        {
+          "id": "35.1",
+          "relation": "site",
+          "claim": "Light capture occurs in grana membranes."
+        },
+        {
+          "id": "35.2",
+          "relation": "site",
+          "claim": "Light capture also occurs in stroma lamellae membranes."
+        },
+        {
+          "id": "35.3",
+          "relation": "site",
+          "claim": "Photosynthetic sugar formation occurs in the stroma."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 36,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "PS II ko din bhar electron kahan se aur kaise milte hain, yahi aaj ka sawaal hai. Pichhli film ne bhi yahi sawaal khula chhoda tha.",
+      "claims": [],
+      "minutes": 0.01798748,
+      "category": "question",
+      "notes": "Requests the source and route of replacement electrons."
+    },
+    {
+      "n": 37,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Is electron flow se ATP aur NADPH, dono bante hain; water splitting se O₂ bhi milti hai.",
+      "claims": [
+        {
+          "id": "37.1",
+          "relation": "other",
+          "claim": "The referenced electron flow supports production of ATP and NADPH."
+        },
+        {
+          "id": "37.2",
+          "relation": "other",
+          "claim": "Water splitting yields oxygen."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "context",
+      "notes": "Check the type of flow in context. Do not generalise this to cyclic flow."
+    },
+    {
+      "n": 38,
+      "file": "b2-1163d.json.gz",
+      "line": "lumen mein H⁺ badhe",
+      "claims": [
+        {
+          "id": "38.1",
+          "relation": "compare",
+          "claim": "H⁺ increases in the lumen."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "fragment",
+      "notes": "Explicit location and direction of change, no inferred cause."
+    },
+    {
+      "n": 39,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "What do NADP⁺, NADPH and H⁺ represent?",
+      "claims": [],
+      "minutes": 0.01798748,
+      "category": "question",
+      "notes": "Requests definitions only."
+    },
+    {
+      "n": 40,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Dekho, yeh tootna PS II se juda hai. Paani PS II ke paas hi toot-ta hai, aur uske electron seedhe PS II ko milte hain.",
+      "claims": [
+        {
+          "id": "40.1",
+          "relation": "site",
+          "claim": "Water splitting is associated with PS II."
+        },
+        {
+          "id": "40.2",
+          "relation": "move",
+          "claim": "Water-derived electrons supply PS II, described as directly."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "review",
+      "notes": "Check whether directly is intended as net transfer or a literal bypass of intermediates."
+    },
+    {
+      "n": 41,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Aksar hum sochte hain ki energy dete-dete electron raaste mein kharch ho jaata hai; par aisa nahi hai.",
+      "claims": [
+        {
+          "id": "41.1",
+          "relation": "other",
+          "claim": "An electron is not used up by transferring energy along the pathway."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "assertion",
+      "notes": "The misconception is explicitly rejected."
+    },
+    {
+      "n": 42,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "It marks high potential on the lumen side and low potential on the stroma side, matching proton return through ATP synthase.",
+      "claims": [
+        {
+          "id": "42.1",
+          "relation": "compare",
+          "claim": "The depicted proton potential is higher on the lumen side than on the stromal side."
+        },
+        {
+          "id": "42.2",
+          "relation": "move",
+          "claim": "Protons return down this gradient through ATP synthase."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "assertion",
+      "notes": "Interpret relative potential in terms of proton return. No absolute electrical voltage inferred."
+    },
+    {
+      "n": 43,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Aag ki garmi handi tak ATP aur NADPH ke bhare bartanon mein jaati hai, aur khaali bartan laut kar phir bharte hain.",
+      "claims": [],
+      "minutes": 0.01798748,
+      "category": "analogy",
+      "notes": "Pot and heat metaphor. No literal scientific heat-transfer claim counted."
+    },
+    {
+      "n": 44,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Exam ke liye gaur karo: photosynthesis mein electron lene wala NADP⁺ hai, aur bhar kar woh NADPH banta hai.",
+      "claims": [
+        {
+          "id": "44.1",
+          "relation": "other",
+          "claim": "NADP⁺ acts as an electron acceptor."
+        },
+        {
+          "id": "44.2",
+          "relation": "other",
+          "claim": "Its reduced form is NADPH."
+        }
+      ],
+      "minutes": 0.01798748,
+      "category": "assertion",
+      "notes": "Read in the stated photosynthetic reduction context."
+    },
+    {
+      "n": 45,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Where is the low-H⁺ side?",
+      "claims": [],
+      "minutes": 0.01798748,
+      "category": "question",
+      "notes": "Requests a side without naming it."
+    },
+    {
+      "n": 46,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Yaad karo dahi ka bilona: har kheench par makhan alag hota tha. Waise hi har roshni ke baad P680 paani se ek electron alag kar leta hai.",
+      "claims": [
+        {
+          "id": "46.1",
+          "relation": "count",
+          "claim": "The line attributes removal of one electron from water to P680 after each illumination."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "review",
+      "notes": "Exclude churning analogy. Check the claim of direct abstraction and the assumption that every illumination succeeds."
+    },
+    {
+      "n": 47,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Figure light तथा water-derived electron input को इस oval से जोड़ती है.",
+      "claims": [],
+      "minutes": 0.0211575,
+      "category": "visual",
+      "notes": "The identity of the oval is unavailable. Do not invent a photosystem."
+    },
+    {
+      "n": 48,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "P680 ek baar mein ek hi electron kheenchta hai; isliye chaar electron chaar baar mein, har baar ek roshni ke baad, nikalte hain, aur chauthe ke baad O₂ ka ek molecule nikalta hai.",
+      "claims": [
+        {
+          "id": "48.1",
+          "relation": "count",
+          "claim": "One electron is transferred per effective P680 turnover."
+        },
+        {
+          "id": "48.2",
+          "relation": "count",
+          "claim": "Four such transfers account for four electrons."
+        },
+        {
+          "id": "48.3",
+          "relation": "count",
+          "claim": "One O₂ molecule is produced per full four-electron turnover."
+        },
+        {
+          "id": "48.4",
+          "relation": "order",
+          "claim": "The line places oxygen release after the fourth event."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "review",
+      "notes": "Distinguish a complete ideal cycle from a numbered flash in a population with a specified starting state."
+    },
+    {
+      "n": 49,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "PC, ya Plastocyanin, electron ko B6f se P700, PS I tak pahunchata hai.",
+      "claims": [
+        {
+          "id": "49.1",
+          "relation": "move",
+          "claim": "Plastocyanin carries electrons from cytochrome b6f to P700 of PS I."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 50,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Energy input supports electron movement and gradient formation.",
+      "claims": [
+        {
+          "id": "50.1",
+          "relation": "other",
+          "claim": "Energy input supports electron movement."
+        },
+        {
+          "id": "50.2",
+          "relation": "other",
+          "claim": "Energy input supports gradient formation."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": "Broad but explicit enabling relationships."
+    },
+    {
+      "n": 51,
+      "file": "k18-1163b.json.gz",
+      "line": "Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale jaate hain?",
+      "claims": [],
+      "minutes": 0.0211575,
+      "category": "question",
+      "notes": "Asks whether a route is followed."
+    },
+    {
+      "n": 52,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "non-cyclic electron flow",
+      "claims": [],
+      "minutes": 0.0211575,
+      "category": "fragment",
+      "notes": "Term only."
+    },
+    {
+      "n": 53,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Stroma lamellae grana ko jodne wali unstacked membrane pattiyan hain.",
+      "claims": [
+        {
+          "id": "53.1",
+          "relation": "other",
+          "claim": "Stroma lamellae are unstacked membrane regions."
+        },
+        {
+          "id": "53.2",
+          "relation": "other",
+          "claim": "Stroma lamellae link grana."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 54,
+      "file": "photosynthesis-q14.json.gz",
+      "line": "ATP synthase close up: CF0 channel cut open in the membrane",
+      "claims": [
+        {
+          "id": "54.1",
+          "relation": "site",
+          "claim": "The CF0 channel of chloroplast ATP synthase lies in the membrane."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "visual",
+      "notes": "Retain the structural location but exclude the camera instruction."
+    },
+    {
+      "n": 55,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Light reactions ka doosra naam 'Photochemical' phase hai; isme chaar kaam aate hain: light absorption (roshni sokhna), water splitting (paani ka tootna), oxygen release (oxygen ka nikalna), aur high-energy chemical intermediates ATP aur NADPH ka banna.",
+      "claims": [
+        {
+          "id": "55.1",
+          "relation": "other",
+          "claim": "The light reactions are also called the photochemical phase."
+        },
+        {
+          "id": "55.2",
+          "relation": "other",
+          "claim": "Light absorption is part of the light reactions."
+        },
+        {
+          "id": "55.3",
+          "relation": "other",
+          "claim": "Water splitting is part of the light reactions described."
+        },
+        {
+          "id": "55.4",
+          "relation": "other",
+          "claim": "Oxygen release is part of the light reactions described."
+        },
+        {
+          "id": "55.5",
+          "relation": "other",
+          "claim": "The described light reactions produce ATP and NADPH."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": "Treat the list as a grouping for teaching, not a universal law of exactly four events."
+    },
+    {
+      "n": 56,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "PS I ki light-driven donation se electron flow doosre acceptor ki taraf badhta hai aur aakhir NADP⁺ reduction ko supply milti hai.",
+      "claims": [
+        {
+          "id": "56.1",
+          "relation": "move",
+          "claim": "Photoexcited PS I transfers an electron to a downstream acceptor."
+        },
+        {
+          "id": "56.2",
+          "relation": "other",
+          "claim": "This electron flow supplies reducing equivalents for NADP⁺ reduction."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 57,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "PS I ke reaction centre, yaani P700, ke electron 700 nm wavelength wali laal roshni paakar excite ho jaate hain.",
+      "claims": [
+        {
+          "id": "57.1",
+          "relation": "site",
+          "claim": "P700 belongs to the PS I reaction centre."
+        },
+        {
+          "id": "57.2",
+          "relation": "count",
+          "claim": "Red light of wavelength 700 nm can excite P700."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": ""
+    },
+    {
+      "n": 58,
+      "file": "b2-1163d.json.gz",
+      "line": "Matlab dekho, NADPH ke har molecule ke saath stroma ka ek aur H⁺ kam ho jaata hai.",
+      "claims": [
+        {
+          "id": "58.1",
+          "relation": "count",
+          "claim": "Producing one NADPH consumes one net stromal H⁺ in the described reaction."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "assertion",
+      "notes": "Net reaction, no inference about all other simultaneous proton fluxes."
+    },
+    {
+      "n": 59,
+      "file": "photosynthesis-11.7.2-fx10.json.gz",
+      "line": "Andar H⁺ bahut aur bahar thode: yahi proton gradient hai, aur isse lumen khatta ho jaata hai.",
+      "claims": [
+        {
+          "id": "59.1",
+          "relation": "compare",
+          "claim": "The inside is described as richer in H⁺ than the outside."
+        },
+        {
+          "id": "59.2",
+          "relation": "other",
+          "claim": "Increased luminal H⁺ is associated with acidification of the lumen."
+        }
+      ],
+      "minutes": 0.0211575,
+      "category": "review",
+      "notes": "Distinguish concentration from total number. The wording states a relative enrichment."
+    },
+    {
+      "n": 60,
+      "file": "photosynthesis-11.7.2-c3.json.gz",
+      "line": "Ab teen baatein dekhenge: pehle jaana hua khula electron raasta, phir lautne wala raasta, aur aakhir unki jagah aur products.",
+      "claims": [],
+      "minutes": 0.0211575,
+      "category": "instruction",
+      "notes": "Lesson agenda rather than a mechanistic order."
+    }
+  ],
+  "source_revision": "a6197e3e9d91bc993d55dfee1ab863359fad690b",
+  "source_file_sha256": "96490ced3c19ab514f4bda7fac4806e6d097d12db6970c883f352784a90fb343",
+  "time_basis": "Elapsed first reading and drafting per 15-row block, evenly allocated across its rows. Not individually timed. No human annotation time measured. Excludes setup, packaging, QA and subsequent taxonomy normalization.",
+  "timed_blocks": [
+    {
+      "first": 1,
+      "last": 15,
+      "elapsed_seconds": 21.402
+    },
+    {
+      "first": 16,
+      "last": 30,
+      "elapsed_seconds": 16.935
+    },
+    {
+      "first": 31,
+      "last": 45,
+      "elapsed_seconds": 16.189
+    },
+    {
+      "first": 46,
+      "last": 60,
+      "elapsed_seconds": 19.042
+    }
+  ],
+  "scope": "Explicit, checkable science propositions or unambiguous supplied relationships, including those in captions and instructions. Not a truth or training label. Grouped coordinated products may be one proposition. No missing referent supplied. Use notes for human review. Annotator knew reported aggregate silence but marked before running the reader."
+}
