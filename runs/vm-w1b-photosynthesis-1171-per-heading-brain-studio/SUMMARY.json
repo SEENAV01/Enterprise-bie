@@ -1,0 +1,69 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "layout": "per_heading",
+ "base_session": true,
+ "usage": {
+  "input_tokens": 22589182,
+  "output_tokens": 70689
+ },
+ "turns": 77,
+ "writer_reply": "11.7.1: 130 sentences, 0 problems left.",
+ "notional_usd": 3578.2988174249585,
+ "taken_from_new": [
+  "11.7.1"
+ ],
+ "rewritten": [
+  "11.7.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3494,
+  "words": 63023,
+  "minutes": 485,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 298,
+  "question_share": 0.068,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1237,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 255
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 1,
+ "minutes": 10.7
+}
