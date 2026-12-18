@@ -1,0 +1,1606 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h11-6-3b",
+ "heading": "11.6.3",
+ "vastu_kosh": [
+  {
+   "naam": "Chloroplast",
+   "asli_shakal": "lens jaisa organelle, do jhilliyon ka gher, andar thylakoid ke dher aur unke beech stroma",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 µm lamba"
+  },
+  {
+   "naam": "Thylakoid",
+   "asli_shakal": "chapti, chaaron taraf se band thaili (sikke jaisi), dheron mein rakhi",
+   "rang": "pista hara",
+   "hilte_hisse": "nahi; ek thaili dher se nikal kar ghoom sakti hai",
+   "duniya": "Thylakoid thaili",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 0.3-0.6 µm chaudi"
+  },
+  {
+   "naam": "Stroma",
+   "asli_shakal": "chloroplast ka gaadha dravya, thylakoid ke chaaron or bhara",
+   "rang": "halka peela-hara",
+   "hilte_hisse": "halka sa lehrata dravya",
+   "duniya": "Chloroplast",
+   "scale": "koshika",
+   "asli_naap": "chloroplast ke andar ki poori bhari jagah"
+  },
+  {
+   "naam": "Membrane",
+   "asli_shakal": "do-parat lipid jhilli: bahar paani-pasand sir, beech mein tel jaisi poonchon ki parat",
+   "rang": "gulabi",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5-7 nm moti"
+  },
+  {
+   "naam": "Mitochondria",
+   "asli_shakal": "capsule jaisa organelle: chikni bahari membrane, andar mudi hui doosri membrane, dono ke beech patli intermembrane space, sabse andar matrix",
+   "rang": "salmon (halka narangi-gulabi)",
+   "hilte_hisse": "nahi",
+   "duniya": "Mitochondria",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 0.5-1 µm chauda, 1-4 µm lamba"
+  },
+  {
+   "naam": "ETS",
+   "asli_shakal": "mitochondria ki andar ki membrane mein dhanse protein complexes ki kadi (electron transport system)",
+   "rang": "bhoora-peela",
+   "hilte_hisse": "electron ek complex se doosre par jaata hai; H⁺ matrix se intermembrane space mein jaate hain",
+   "duniya": "Mitochondria",
+   "scale": "anu",
+   "asli_naap": "har complex lagbhag 10-20 nm"
+  },
+  {
+   "naam": "Electron",
+   "asli_shakal": "chhota chamakta gola, upar e⁻",
+   "rang": "neela",
+   "hilte_hisse": "raaste par chalta hai, roshni se uchhalta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "kan",
+   "asli_naap": "bindu jaisa"
+  },
+  {
+   "naam": "H⁺",
+   "asli_shakal": "akela proton: chhota gola, upar plus",
+   "rang": "laal",
+   "hilte_hisse": "chalta hai, jama hota hai, membrane se takra kar lautta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "kan",
+   "asli_naap": "atom se lagbhag 1 lakh guna chhota"
+  },
+  {
+   "naam": "Roshni",
+   "asli_shakal": "upar se aati kiran",
+   "rang": "sunehri",
+   "hilte_hisse": "girti hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "abstract",
+   "asli_naap": "nahi (kiran)"
+  },
+  {
+   "naam": "Reaction centre",
+   "asli_shakal": "photosystem ke beech chlorophyll ki khaas jodi (P 680, P 700)",
+   "rang": "chamkila hara",
+   "hilte_hisse": "roshni padne par chamakti hai, electron uchhal kar nikalta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1-2 nm"
+  },
+  {
+   "naam": "PS II",
+   "asli_shakal": "bada protein complex, asli structural shakal, membrane mein dhansa",
+   "rang": "gehra hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 20 nm"
+  },
+  {
+   "naam": "Paani todne wala hissa",
+   "asli_shakal": "PS II ka lumen ki taraf khula hissa, beech mein manganese-calcium ka gucchha (Mn₄CaO₅)",
+   "rang": "tamba-bhoora",
+   "hilte_hisse": "paani ko pakad kar todta hai",
+   "duniya": "PS II paas se",
+   "scale": "anu",
+   "asli_naap": "gucchha lagbhag 0.5 nm; poora hissa kuch nm"
+  },
+  {
+   "naam": "Paani",
+   "asli_shakal": "H₂O: ek O, do H",
+   "rang": "neela-safed",
+   "hilte_hisse": "toot-ta hai",
+   "duniya": "PS II paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm"
+  },
+  {
+   "naam": "PQ",
+   "asli_shakal": "plastoquinone: chhota molecule, lambi tel jaisi poonch, membrane ke andar tairta",
+   "rang": "amber",
+   "hilte_hisse": "stroma ki taraf H⁺ pakadta hai, membrane mein tair kar lumen ki taraf chhodta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "sir lagbhag 1 nm, poonch lagbhag 4-5 nm"
+  },
+  {
+   "naam": "Electron kadi",
+   "asli_shakal": "PQ, b6f aur PC: carriers ki kadi",
+   "rang": "amber, peela, cyan",
+   "hilte_hisse": "nahi; electron ek carrier se doosre par jaata hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "har carrier 1-10 nm"
+  },
+  {
+   "naam": "PS I (P 700)",
+   "asli_shakal": "bada protein complex, asli structural shakal",
+   "rang": "neela-hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 20 nm"
+  },
+  {
+   "naam": "Fd",
+   "asli_shakal": "ferredoxin: chhota protein, stroma ki taraf, beech mein loha-gandhak ka gucchha",
+   "rang": "zang-bhoora",
+   "hilte_hisse": "electron lekar FNR tak jaata hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 3 nm"
+  },
+  {
+   "naam": "FNR",
+   "asli_shakal": "NADP reductase enzyme: membrane ki stroma side par baitha protein",
+   "rang": "teal",
+   "hilte_hisse": "NADP⁺, electron aur stroma ka H⁺ pakadta hai, NADPH chhodta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5 nm"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "molecule",
+   "rang": "halka baingani",
+   "hilte_hisse": "electron aur H⁺ se judta hai",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm"
+  },
+  {
+   "naam": "NADPH",
+   "asli_shakal": "molecule",
+   "rang": "gehra baingani",
+   "hilte_hisse": "nahi",
+   "duniya": "Thylakoid membrane",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm"
+  },
+  {
+   "naam": "ATP synthase",
+   "asli_shakal": "machine: membrane mein CF₀, bahar ki taraf CF₁ ka sir",
+   "rang": "CF₀ amber, CF₁ baingani",
+   "hilte_hisse": "CF₀ ghoomta hai (saamne se dikhe)",
+   "duniya": "Chloroplast aur mitochondria",
+   "scale": "anu",
+   "asli_naap": "lagbhag 20 nm"
+  },
+  {
+   "naam": "ATP",
+   "asli_shakal": "molecule, teen phosphate",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "nahi",
+   "duniya": "Chloroplast aur mitochondria",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm"
+  },
+  {
+   "naam": "Balti",
+   "asli_shakal": "asli plastic ki balti, kinare tak paani se bhari",
+   "rang": "safed plastic",
+   "hilte_hisse": "nahi",
+   "duniya": "Balti aur gubbara",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm oonchi, 15-20 litre"
+  },
+  {
+   "naam": "Balti ka paani",
+   "asli_shakal": "balti mein bhara saaf paani",
+   "rang": "halka hara-neela",
+   "hilte_hisse": "halka lehrata hai",
+   "duniya": "Balti aur gubbara",
+   "scale": "roz",
+   "asli_naap": "balti bhar"
+  },
+  {
+   "naam": "Gubbara",
+   "asli_shakal": "band gol gubbara, andar bhi paani bhara (isliye poora dooba rehta hai)",
+   "rang": "gulabi",
+   "hilte_hisse": "halka sa hilta hai",
+   "duniya": "Balti aur gubbara",
+   "scale": "roz",
+   "asli_naap": "lagbhag 20 cm"
+  },
+  {
+   "naam": "Dhalaan ki eent",
+   "asli_shakal": "chhoti eent jo H⁺ ki dhalaan ki seedhi mein judti hai",
+   "rang": "eent-bhoora",
+   "hilte_hisse": "ek-ek karke rakhi jaati hai",
+   "duniya": "Thylakoid thaili",
+   "scale": "abstract",
+   "asli_naap": "nahi (nishaan)"
+  },
+  {
+   "naam": "Baandh ki deewaar",
+   "asli_shakal": "concrete ki moti deewaar, aadhi kati",
+   "rang": "concrete dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Baandh",
+   "scale": "roz",
+   "asli_naap": "dasiyon metre oonchi"
+  },
+  {
+   "naam": "Baandh ka paani",
+   "asli_shakal": "deewaar ke peeche ooncha aur aage neecha bhara paani",
+   "rang": "neela",
+   "hilte_hisse": "level chadhta-utarta hai, behta hai",
+   "duniya": "Baandh",
+   "scale": "roz",
+   "asli_naap": "bada jalashay"
+  },
+  {
+   "naam": "Turbine",
+   "asli_shakal": "paani se ghoomne wala pahiya",
+   "rang": "dhaatu",
+   "hilte_hisse": "ghoomta hai (saamne se dikhe)",
+   "duniya": "Baandh",
+   "scale": "roz",
+   "asli_naap": "kuch metre"
+  },
+  {
+   "naam": "Nikaasi pipe",
+   "asli_shakal": "deewaar ki neeche wali taraf ki moti pipe aur valve, paani bahar le jaati",
+   "rang": "kaala-dhoosar",
+   "hilte_hisse": "valve khulta hai, paani bahar behta hai",
+   "duniya": "Baandh",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1-2 m chaudi"
+  },
+  {
+   "naam": "Figure ki drawing",
+   "asli_shakal": "BIE ki apni saaf drawing (kitaab ki Figure 11.7 ke dhang ki): thylakoid membrane, upar stroma, neeche lumen, carriers aur teen numbered jagah",
+   "rang": "safed par rangeen (har cheez apne rang mein)",
+   "hilte_hisse": "nahi",
+   "duniya": "Figure 11.7",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)"
+  },
+  {
+   "naam": "Nokdaar patti",
+   "asli_shakal": "nokdaar (wedge) patti: ek sira mota, ek patla, siron par High aur Low",
+   "rang": "laal se halka gulabi",
+   "hilte_hisse": "chamakti hai",
+   "duniya": "Figure 11.7",
+   "scale": "abstract",
+   "asli_naap": "nahi (nishaan)"
+  },
+  {
+   "naam": "pH patti",
+   "asli_shakal": "0 se 14 tak lambi patti, upar khisakne wali sui",
+   "rang": "universal indicator ke rang: 0 par laal, 7 par hara, 14 par gehra baingani",
+   "hilte_hisse": "sui khisakti hai",
+   "duniya": "pH patti",
+   "scale": "abstract",
+   "asli_naap": "nahi (scale)"
+  },
+  {
+   "naam": "Ghol ka beaker",
+   "asli_shakal": "kaanch ka beaker, saaf ghol; paas-drishya mein andar H⁺ ke moti",
+   "rang": "kaanch, saaf",
+   "hilte_hisse": "nahi",
+   "duniya": "pH patti",
+   "scale": "lab",
+   "asli_naap": "lagbhag 250 ml, 10 cm ooncha"
+  },
+  {
+   "naam": "pH meter",
+   "asli_shakal": "chhota meter: probe aur number wali screen",
+   "rang": "safed body, kaala probe",
+   "hilte_hisse": "number badalta hai",
+   "duniya": "Thylakoid thaili",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap ka nishaan; asli meter itna chhota nahi, lumen ka pH rang badalne wale dyes se naapa jaata hai)"
+  },
+  {
+   "naam": "Soch ka badal",
+   "asli_shakal": "halka badal jisme soch ki tasveer bani ho",
+   "rang": "halka dhoosar",
+   "hilte_hisse": "toot kar bikhar jaata hai",
+   "duniya": "pH patti",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Nimbu",
+   "asli_shakal": "kata hua asli nimbu, ras ki boondein",
+   "rang": "peela",
+   "hilte_hisse": "nichoda jaata hai, ras tapakta hai",
+   "duniya": "Nimbu ka ras",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5-6 cm"
+  },
+  {
+   "naam": "Ras ka glass",
+   "asli_shakal": "kaanch ka glass, andar halka peela nimbu ka ras",
+   "rang": "kaanch, halka peela",
+   "hilte_hisse": "ras bharta hai",
+   "duniya": "Nimbu ka ras",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm ooncha"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Chloroplast aur mitochondria",
+   "scale": "koshika",
+   "jagahen": [
+    "thylakoid (baayein)",
+    "lumen",
+    "ATP synthase (baayein)",
+    "stroma",
+    "mitochondria (daayein)",
+    "intermembrane space",
+    "ATP synthase (daayein)",
+    "matrix"
+   ],
+   "cheezon_ki_jagah": "Split screen: baayein ek thylakoid thaili aadhi kati (andar lumen, bahar stroma), daayein mitochondria aadha kata (bahari aur andar ki membrane, beech mein patli intermembrane space, sabse andar matrix); dono ki membrane mein ek-ek ATP synthase.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "dono taraf H⁺ membrane ke aar-paar ATP synthase se behte rahein: baayein lumen → stroma, daayein intermembrane space → matrix"
+  },
+  {
+   "naam": "Chloroplast",
+   "scale": "koshika",
+   "jagahen": [
+    "bahari jhilli",
+    "stroma",
+    "thylakoid ke dher",
+    "thylakoid membrane",
+    "lumen"
+   ],
+   "cheezon_ki_jagah": "Poora chloroplast aadha kata, thoda upar se: bahar do jhilliyan, andar gaadha stroma, usme thylakoid ke dher; ek thylakoid aage nikal kar paas aa sake.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Balti aur gubbara",
+   "scale": "roz",
+   "jagahen": [
+    "balti",
+    "balti ka paani",
+    "gubbare ki jhilli",
+    "gubbare ke andar"
+   ],
+   "cheezon_ki_jagah": "Asli jaisi photo, bagal se: beech mein paani se bhari safed balti, uske paani mein poora dooba gulabi band gubbara; gubbare ki jhilli halki paardarshi, andar ki jagah dikhe.",
+   "misaal_ka_mel": "gubbare ki jhilli = thylakoid membrane; gubbare ke andar = lumen; balti ka paani = stroma; gubbare ke andar ke laal moti = H⁺",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Mitochondria",
+   "scale": "koshika",
+   "jagahen": [
+    "bahar",
+    "bahari membrane",
+    "intermembrane space",
+    "andar ki membrane",
+    "ETS ka pehla complex",
+    "ETS ka aakhri complex",
+    "matrix"
+   ],
+   "cheezon_ki_jagah": "Mitochondria aadha kata, bagal se: bahar chikni bahari membrane, uske andar mudi hui andar ki membrane, dono ke beech patli intermembrane space; andar ki membrane mein baayein se daayein ETS ke complex; sabse andar matrix.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "line 12 se: electron ETS ke complexon par chalte rahein aur H⁺ matrix se intermembrane space mein jama hote rahein"
+  },
+  {
+   "naam": "Thylakoid membrane",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "thylakoid membrane",
+    "lumen (neeche)",
+    "PS II",
+    "PS II ka reaction centre",
+    "paani todne wala hissa",
+    "grahak",
+    "PQ",
+    "b6f",
+    "PC",
+    "PS I",
+    "Fd",
+    "FNR",
+    "ATP synthase"
+   ],
+   "cheezon_ki_jagah": "Membrane bagal se, thoda upar se: upar stroma, beech mein gulabi membrane, neeche lumen; membrane mein baayein se PS II (neeche lumen ki taraf paani todne wala hissa), PQ, b6f, PC (lumen ki taraf), PS I, uske upar stroma ki taraf Fd aur FNR, sabse daayein ATP synthase.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "electron PS II se kadi, PS I aur Fd ke raaste FNR tak chalte rahein; lumen mein H⁺ jama hote rahein, aur 3d line 10 se stroma ke H⁺ ghat-te rahein"
+  },
+  {
+   "naam": "PS II paas se",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "thylakoid membrane",
+    "PS II",
+    "paani todne wala hissa",
+    "lumen (neeche)"
+   ],
+   "cheezon_ki_jagah": "PS II paas se, bagal se: upar stroma, beech membrane mein dhansa PS II, neeche lumen ki taraf khula paani todne wala hissa; lumen mein paani ke molecule bade.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "paani ke molecule lumen mein PS II ke paani todne wale hisse tak aate rahein"
+  },
+  {
+   "naam": "Membrane ki parat paas se",
+   "scale": "anu",
+   "jagahen": [
+    "stroma (upar)",
+    "upar ki sir wali parat",
+    "tel jaisi beech ki parat",
+    "neeche ki sir wali parat",
+    "lumen (neeche)"
+   ],
+   "cheezon_ki_jagah": "Membrane bahut paas se, bagal se: upar stroma, phir sir wali parat, beech mein tel jaisi poonchon ki moti parat, phir doosri sir wali parat, neeche lumen mein H⁺.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "lumen ke H⁺ membrane se takra kar wapas lumen mein lautte rahein"
+  },
+  {
+   "naam": "Thylakoid thaili",
+   "scale": "koshika",
+   "jagahen": [
+    "stroma (bahar)",
+    "thylakoid membrane",
+    "lumen (andar)"
+   ],
+   "cheezon_ki_jagah": "Ek thylakoid thaili aadhi kati, saamne se: andar lumen, gulabi membrane ka gher, bahar stroma; andar aur bahar H⁺ ke laal moti; kone mein lumen aur stroma ke do counter, bagal mein dhalaan ki seedhi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "lumen aur stroma ke H⁺ counter chalte rahein; lumen mein H⁺ jama hote rahein"
+  },
+  {
+   "naam": "Baandh",
+   "scale": "roz",
+   "jagahen": [
+    "deewaar ke peeche upar ka paani",
+    "deewaar",
+    "turbine",
+    "neeche ka paani",
+    "nikaasi pipe",
+    "bahar"
+   ],
+   "cheezon_ki_jagah": "Baandh bagal se, aadha kata model: baayein deewaar ke peeche ooncha paani, beech mein deewaar, uske neeche ruki turbine, daayein neecha paani; neeche wali taraf se ek nikaasi pipe bahar jaati.",
+   "misaal_ka_mel": "deewaar ke peeche upar ka paani = lumen ke zyada H⁺; neeche ka paani = stroma ke kam H⁺; deewaar = thylakoid membrane; paani ka level = H⁺ ki ginti; nikaasi pipe = stroma ke H⁺ ka NADPH banne mein kharch hona; turbine = ATP synthase",
+   "peeche_chalti": "deewaar ke peeche paani ka level har baar thoda chadhta rahe (3b line 38 se 3d line 34 tak)"
+  },
+  {
+   "naam": "Figure 11.7",
+   "scale": "abstract",
+   "jagahen": [
+    "stroma (upar)",
+    "thylakoid membrane",
+    "lumen (neeche)",
+    "jagah 1 (PS II)",
+    "jagah 2 (PQ)",
+    "jagah 3 (FNR)",
+    "nokdaar patti"
+   ],
+   "cheezon_ki_jagah": "BIE ki apni saaf drawing, kitaab ki Figure 11.7 ke dhang ki: upar stroma, beech mein membrane, neeche lumen; membrane par baayein se PS II, PQ, b6f, PC, PS I, FNR; teen jagah par 1, 2, 3; daayein nokdaar patti, mota sira lumen ki taraf.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "pH patti",
+   "scale": "abstract",
+   "jagahen": [
+    "beaker ka ghol",
+    "pH patti",
+    "khatta sira (0)",
+    "beech (7)",
+    "kshaariya sira (14)"
+   ],
+   "cheezon_ki_jagah": "Neeche lambi pH patti 0 se 14 (baayein laal khatta sira, beech mein hara 7, daayein baingani); upar ek beaker ka ghol, uske paas-drishya mein H⁺ ke moti; soch ka badal upar kone mein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Nimbu ka ras",
+   "scale": "roz",
+   "jagahen": [
+    "kata nimbu",
+    "glass",
+    "ras ke andar (paas se)"
+   ],
+   "cheezon_ki_jagah": "Asli jaisi photo: mez par kata nimbu, uske neeche kaanch ka glass; glass ke ras ka paas-drishya (gol lens) jisme H⁺ ke moti; kone mein chhoti pH patti.",
+   "misaal_ka_mel": "nimbu ka khatta ras = bahut H⁺ aur kam pH wala ghol, jaise lumen",
+   "peeche_chalti": ""
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "says": "Jaise respiration mein, waise hi photosynthesis mein bhi ATP ka banna ek membrane ke aar-paar bani proton gradient se juda hai.",
+   "kaam": [
+    "daava",
+    "niyam"
+   ],
+   "shape": "tulna",
+   "duniya": "Chloroplast aur mitochondria",
+   "cheezein": [
+    "H⁺",
+    "ATP synthase",
+    "ATP",
+    "Membrane"
+   ],
+   "kriya": "judna",
+   "shabd": "ATP ka banna",
+   "raasta": "lumen → ATP synthase (baayein) → stroma; intermembrane space → ATP synthase (daayein) → matrix",
+   "badlaav": "dono taraf ATP synthase par ATP bane",
+   "dekhna": "split screen: baayein thylakoid, daayein mitochondria; dono mein H⁺ membrane ke aar-paar ATP synthase se guzre aur usi par ATP bane, ek hi chaal dono taraf",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "in respiration, ATP synthesis is linked to a proton gradient across a membrane",
+     "negated": false,
+     "book": "p010-i14"
+    },
+    {
+     "relation": "other",
+     "says": "in photosynthesis, ATP synthesis is linked to a proton gradient across a membrane",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "says": "Photosynthesis mein yeh membrane hai thylakoid ki membrane.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Chloroplast",
+   "cheezein": [
+    "Chloroplast",
+    "Thylakoid",
+    "Membrane"
+   ],
+   "kriya": "chamakna",
+   "shabd": "thylakoid ki membrane",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chloroplast ke andar ek thylakoid ki gulabi membrane chamke, label 'thylakoid membrane'",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "proton gradient in photosynthesis",
+     "place": "thylakoid membrane",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "says": "Yaad karo, thylakoid ek chapti, band thaili hai, jo chloroplast ke gaadhe dravya, yaani stroma, mein doobi rehti hai.",
+   "kaam": [
+    "yaad",
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "Chloroplast",
+   "cheezein": [
+    "Thylakoid",
+    "Stroma",
+    "Chloroplast"
+   ],
+   "kriya": "dikhna",
+   "shabd": "band thaili",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ek thylakoid dher se nikal kar ghoome: chapti aur chaaron taraf se band; chaaron or gaadha stroma, shabd 'stroma' usi dravya par ude",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "a thylakoid is a flat, closed sac",
+     "negated": false,
+     "book": ""
+    },
+    {
+     "relation": "other",
+     "says": "thylakoids lie in the stroma, the dense fluid of the chloroplast",
+     "negated": false,
+     "book": ""
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "says": "Ise aise socho: paani se bhari balti mein ek band gubbara dooba hua hai.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Balti aur gubbara",
+   "cheezein": [
+    "Balti",
+    "Balti ka paani",
+    "Gubbara"
+   ],
+   "kriya": "dikhna",
+   "shabd": "dooba hua",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "asli jaisi paani se bhari balti, uske andar ek band, paani bhara gubbara poora dooba hua",
+   "daave": []
+  },
+  {
+   "n": 5,
+   "says": "Gubbare ki jhilli thylakoid membrane hai, aur gubbare ke andar ki jagah lumen hai.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "banawat",
+   "duniya": "Balti aur gubbara",
+   "cheezein": [
+    "Gubbara"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Gubbare ki jhilli",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pehle gubbare ki jhilli chamke, label 'thylakoid membrane'; phir gubbare ke andar ki jagah chamke, label 'lumen'",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "the space inside the thylakoid membrane is the lumen",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "says": "Bahar balti ka paani stroma hai.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "banawat",
+   "duniya": "Balti aur gubbara",
+   "cheezein": [
+    "Balti ka paani",
+    "Gubbara"
+   ],
+   "kriya": "chamakna",
+   "shabd": "balti ka paani",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gubbare ke bahar ka balti ka paani chamke, label 'stroma'",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "the stroma lies outside the thylakoid membrane",
+     "negated": false,
+     "book": ""
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "says": "Chloroplast mein H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain.",
+   "kaam": [
+    "daava",
+    "misaal"
+   ],
+   "shape": "ginti",
+   "duniya": "Balti aur gubbara",
+   "cheezein": [
+    "Gubbara",
+    "H⁺"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "jama hote",
+   "raasta": "",
+   "badlaav": "gubbare ke andar H⁺ ke laal moti ek-ek karke badhein; bahar balti ke paani mein nahi",
+   "dekhna": "laal H⁺ moti sirf gubbare ke andar jama hon aur counter badhe; label 'lumen'",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "proton accumulation in the chloroplast",
+     "place": "lumen",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "says": "Yahan ek fark dhyan se samjho, kyunki exam mein yahi baat ulat-palat kar poochhi jaati hai.",
+   "kaam": [
+    "exam",
+    "ishaara"
+   ],
+   "shape": "tulna",
+   "duniya": "Chloroplast aur mitochondria",
+   "cheezein": [
+    "Thylakoid",
+    "Mitochondria"
+   ],
+   "kriya": "dikhna",
+   "shabd": "fark",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "split screen khule: baayein thylakoid, daayein mitochondria, beech mein '?'; chhota exam-nishaan",
+   "daave": []
+  },
+  {
+   "n": 9,
+   "says": "Respiration chloroplast mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Mitochondria",
+   "cheezein": [
+    "Mitochondria"
+   ],
+   "kriya": "chamakna",
+   "shabd": "do membrane",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "mitochondria aadha kata: pehle bahar wali membrane chamke, phir mudi hui andar wali; do alag membrane",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "respiration",
+     "place": "chloroplast",
+     "negated": false,
+     "book": "p010-i14",
+     "shak": "Respiration mitochondria mein hoti hai, chloroplast mein nahi; kitaab (p010-i14) bhi respiration ke protons mitochondria mein batati hai."
+    },
+    {
+     "relation": "count",
+     "value": 2,
+     "counted": "membranes",
+     "per": "mitochondrion",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "says": "Dono membranes ke beech ki patli-si jagah ko intermembrane space kehte hain.",
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "banawat",
+   "duniya": "Mitochondria",
+   "cheezein": [
+    "Mitochondria"
+   ],
+   "kriya": "chamakna",
+   "shabd": "intermembrane space",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "do membranes ke beech ki patli jagah chamke; bade shabd 'INTERMEMBRANE SPACE' usi jagah par",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "the thin space between the two mitochondrial membranes is the intermembrane space",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "says": "Inter yaani beech, aur space yaani jagah.",
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Mitochondria",
+   "cheezein": [
+    "Mitochondria"
+   ],
+   "kriya": "chamakna",
+   "shabd": "beech",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'INTER' tukda ude do membranes ke beech par, 'SPACE' us patli jagah ko bhar de",
+   "daave": []
+  },
+  {
+   "n": 12,
+   "says": "Wahan electron ek electron transport system, yaani ETS, se guzarte hain.",
+   "kaam": [
+    "samjhaana",
+    "naya shabd"
+   ],
+   "shape": "kram",
+   "duniya": "Mitochondria",
+   "cheezein": [
+    "Electron",
+    "ETS"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "guzarte",
+   "raasta": "ETS ka pehla complex → ETS ka aakhri complex",
+   "badlaav": "",
+   "dekhna": "andar ki membrane mein ETS ke complex; electron ek complex se doosre par guzarta chale; label 'ETS'",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "electrons move through the electron transport system (ETS)",
+     "place": "mitochondria",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "says": "Aur H⁺ isi beech wali jagah mein jama hote hain.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "Mitochondria",
+   "cheezein": [
+    "H⁺",
+    "ETS"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "jama hote",
+   "raasta": "matrix → intermembrane space",
+   "badlaav": "intermembrane space mein H⁺ ki ginti badhe",
+   "dekhna": "laal H⁺ moti do membranes ke beech ki patli jagah mein jama hote jaayein, counter badhe",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "proton accumulation in respiration",
+     "place": "intermembrane space of the mitochondria",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "says": "Toh dekho, chloroplast mein H⁺ thaili ke bilkul andar jama hote hain, aur mitochondria mein do membranes ke beech.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "tulna",
+   "duniya": "Chloroplast aur mitochondria",
+   "cheezein": [
+    "Thylakoid",
+    "Mitochondria",
+    "H⁺"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "jama hote",
+   "raasta": "",
+   "badlaav": "baayein lumen mein H⁺ jama; daayein intermembrane space mein H⁺ jama",
+   "dekhna": "split screen: baayein thaili ke bilkul andar, daayein do membranes ke beech H⁺ ek saath jama hon; aakhir mein table 'chloroplast: lumen | mitochondria: intermembrane space'",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "proton accumulation in the chloroplast",
+     "place": "lumen",
+     "negated": false,
+     "book": "p010-i14"
+    },
+    {
+     "relation": "site",
+     "process": "proton accumulation in the mitochondria",
+     "place": "intermembrane space of the mitochondria",
+     "negated": false,
+     "book": "p010-i14"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "says": "Mitochondria ki yeh poori baat aap aage respiration ke chapter mein padhoge.",
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Mitochondria",
+   "cheezein": [
+    "Mitochondria"
+   ],
+   "kriya": "dikhna",
+   "shabd": "respiration ke chapter",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "mitochondria chhota hokar kinare jaaye; aage ki or teer 'Respiration ka chapter'",
+   "daave": []
+  },
+  {
+   "n": 16,
+   "says": "Abhi hamare saamne sawaal yeh hai ki chloroplast mein yeh H⁺ lumen mein pahunchte kaise hain.",
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid thaili",
+   "cheezein": [
+    "Thylakoid",
+    "H⁺"
+   ],
+   "kriya": "chamakna",
+   "shabd": "pahunchte kaise",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "lumen mein H⁺ jama dikhein; membrane par unke aane ka raasta khaali aur chamakta rahe, card nahi",
+   "daave": []
+  },
+  {
+   "n": 17,
+   "says": "H⁺ lumen mein kaise jama hote hain, yeh jaanne ke liye hamein electron ka safar ek baar phir dekhna padega.",
+   "kaam": [
+    "ishaara",
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "PS II",
+    "Electron kadi",
+    "PS I (P 700)"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "electron ka safar",
+   "raasta": "PS II → PQ → b6f → PC → PS I → Fd → FNR",
+   "badlaav": "",
+   "dekhna": "electron PS II se kadi, PS I aur Fd ke raaste FNR tak ek tez safar kare",
+   "daave": []
+  },
+  {
+   "n": 18,
+   "says": "Roshni padte hi reaction centre ka electron energy lekar uchhalta hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Roshni",
+    "Reaction centre",
+    "Electron"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "uchhalta",
+   "raasta": "PS II ka reaction centre → grahak",
+   "badlaav": "electron ab energy wala (chamakta)",
+   "dekhna": "roshni reaction centre par gire, electron chamak kar uchhle aur grahak tak jaaye; roshni se uchhal tak teer",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "when light falls, the reaction centre's electron takes up energy and jumps up (is excited)",
+     "negated": false,
+     "book": "p010-i15"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "says": "Is jaagne ko activation of electrons kehte hain.",
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "Reaction centre"
+   ],
+   "kriya": "chamakna",
+   "shabd": "activation of electrons",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "uchhla hua electron chamke; bade shabd 'ACTIVATION OF ELECTRONS' usi par",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "this excitation of electrons is called activation of electrons",
+     "negated": false,
+     "book": "p010-i15"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "says": "Activation yaani jagaana, kaam ke liye taiyaar karna.",
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron"
+   ],
+   "kriya": "chamakna",
+   "shabd": "jagaana",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'ACTIVATION' shabd electron par ude; electron chamak kar aage chalne ko taiyaar dikhe",
+   "daave": []
+  },
+  {
+   "n": 21,
+   "says": "Phir electron carriers ki kadi se aage badhta hai, aur isi ko electron ka transport kehte hain.",
+   "kaam": [
+    "naya shabd",
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Electron",
+    "Electron kadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "aage badhta",
+   "raasta": "grahak → PQ → b6f → PC → PS I",
+   "badlaav": "",
+   "dekhna": "electron carriers ki kadi par ek-ek carrier se aage chale; bade shabd 'TRANSPORT' usi raaste par",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "the electron moves along a chain of carriers; this is called electron transport",
+     "negated": false,
+     "book": "p010-i15"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "says": "Dekho, is safar mein teen jagah aisi hain, jahan lumen aur stroma ke H⁺ badalte hain.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "PS II",
+    "PQ",
+    "FNR",
+    "H⁺"
+   ],
+   "kriya": "chamakna",
+   "shabd": "teen jagah",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "safar ke raaste par teen jagah ek-ek karke chamkein, number 1, 2, 3; har jagah ke paas H⁺",
+   "daave": [
+    {
+     "relation": "count",
+     "value": 3,
+     "counted": "places where the H⁺ of lumen and stroma change",
+     "per": "electron transport",
+     "negated": false,
+     "book": "p010-i15"
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "says": "Pehli jagah: paani ka tootna, jo thaili ke andar hota hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "Paani",
+    "PS II"
+   ],
+   "kriya": "tootna",
+   "shabd": "paani ka tootna",
+   "raasta": "",
+   "badlaav": "paani toota (jagah 1)",
+   "dekhna": "jagah 1: PS II ke lumen wale hisse par paani toote; number '1' aur label 'andar' chamkein",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "splitting of the water molecule",
+     "place": "inner side of the membrane",
+     "negated": false,
+     "book": "p010-i16"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "says": "Doosri jagah: ek khaas carrier, jo stroma se H⁺ utha kar andar chhod aata hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "PQ",
+    "H⁺"
+   ],
+   "kriya": "le jaana",
+   "shabd": "utha kar",
+   "raasta": "stroma (upar) → PQ → lumen (neeche)",
+   "badlaav": "",
+   "dekhna": "jagah 2: PQ stroma se H⁺ pakad kar membrane mein tair kar le jaaye aur lumen mein chhod de; number '2'",
+   "daave": [
+    {
+     "relation": "move",
+     "thing": "H⁺",
+     "frm": "stroma",
+     "to": "lumen",
+     "agent": "a special carrier",
+     "negated": false,
+     "book": ""
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "says": "Teesri jagah: NADH ka banna, jisme stroma ke H⁺ kharch hote hain.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "FNR",
+    "NADP⁺",
+    "NADPH",
+    "H⁺"
+   ],
+   "kriya": "judna",
+   "shabd": "NADH ka banna",
+   "raasta": "stroma (upar) → FNR",
+   "badlaav": "stroma ka H⁺ kharch; NADP⁺ ab NADPH (jagah 3)",
+   "dekhna": "jagah 3: stroma ki taraf FNR par stroma ka H⁺ NADP⁺ se jude aur naya molecule bane; number '3'",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "NADH formation",
+     "place": "stroma side of the membrane",
+     "negated": false,
+     "book": "p011-i21",
+     "shak": "Chloroplast mein NADP⁺ se NADPH banta hai, NADH nahi; kitaab (p011-i21) NADPH kehti hai."
+    },
+    {
+     "relation": "move",
+     "thing": "H⁺",
+     "frm": "stroma",
+     "to": "NADH",
+     "agent": "",
+     "negated": false,
+     "book": "p011-i21",
+     "shak": "Stroma ke H⁺ NADPH ke banne mein kharch hote hain (p011-i21), NADH mein nahi."
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "says": "Hamari kahani ke figure mein yeh teeno jagah dikhengi; chalo, ek-ek karke dekhte hain.",
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "banawat",
+   "duniya": "Figure 11.7",
+   "cheezein": [
+    "Figure ki drawing",
+    "PS II",
+    "PQ",
+    "FNR"
+   ],
+   "kriya": "dikhna",
+   "shabd": "figure",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "BIE ki apni Figure 11.7 drawing mein teeno jagah par 1, 2, 3 ek-ek karke lagein",
+   "daave": []
+  },
+  {
+   "n": 27,
+   "says": "Pehli jagah se shuru karte hain: paani ka tootna.",
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid membrane",
+   "cheezein": [
+    "PS II",
+    "Paani"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Pehli jagah",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "number '1' chamke aur camera PS II ke lumen wale hisse ke paas jaaye",
+   "daave": []
+  },
+  {
+   "n": 28,
+   "says": "Yaad karo, paani PS II ke paas toot-ta hai.",
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "Paani",
+    "PS II"
+   ],
+   "kriya": "tootna",
+   "shabd": "toot-ta",
+   "raasta": "",
+   "badlaav": "paani toota: H⁺, electron aur oxygen nikle",
+   "dekhna": "PS II ke paas paani ka molecule toote",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "splitting of water",
+     "place": "PS II",
+     "negated": false,
+     "book": ""
+    }
+   ]
+  },
+  {
+   "n": 29,
+   "says": "Aur paani todne wala hissa membrane ki inner side par, lumen ki taraf khula hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "PS II",
+    "Paani todne wala hissa",
+    "Membrane"
+   ],
+   "kriya": "chamakna",
+   "shabd": "lumen ki taraf",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "PS II ka paani todne wala hissa membrane ke neeche, lumen ki taraf khula chamke; label 'inner side'",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "water splitting",
+     "place": "inner side of the membrane, facing the lumen",
+     "negated": false,
+     "book": "p010-i16"
+    }
+   ]
+  },
+  {
+   "n": 30,
+   "says": "Isliye paani ke tootne se bane H⁺ seedhe lumen mein hi chhootte hain.",
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "Paani",
+    "Paani todne wala hissa",
+    "H⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chhootte",
+   "raasta": "paani todne wala hissa → lumen (neeche)",
+   "badlaav": "paani toota, H⁺ bane",
+   "dekhna": "paani toote aur bane H⁺ seedhe lumen mein chhootein; 'hissa lumen ki taraf' se 'H⁺ lumen mein' tak teer",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "release of H⁺ from splitting of water",
+     "place": "lumen",
+     "negated": false,
+     "book": "p010-i16"
+    }
+   ]
+  },
+  {
+   "n": 31,
+   "says": "Do paani ke molecule tootte hain, toh do H⁺ ek saath lumen mein aa jaate hain.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "Paani",
+    "H⁺"
+   ],
+   "kriya": "tootna",
+   "shabd": "tootte",
+   "raasta": "paani todne wala hissa → lumen (neeche)",
+   "badlaav": "2 H₂O toote; line ke hisaab se 2 H⁺ lumen mein",
+   "dekhna": "do paani ke molecule ek saath toote; lumen mein aate H⁺ counter par gine jaayein",
+   "daave": [
+    {
+     "relation": "count",
+     "value": 2,
+     "counted": "H⁺ released into the lumen",
+     "per": "two water molecules split",
+     "negated": false,
+     "book": "",
+     "shak": "Do paani (2 H₂O) ke tootne se chaar H⁺ (saath mein O₂ aur chaar electron) bante hain, do nahi; screen ki yojana bhi chaar H⁺ kehti hai."
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "says": "H⁺ asal mein ek proton hi hai, isliye use kabhi proton kehte hain, kabhi hydrogen ion.",
+   "kaam": [
+    "kareeb se",
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "H⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "proton",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ek H⁺ paas se: akela proton; uske paas do naam 'PROTON' aur 'HYDROGEN ION' aayein",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "H⁺ is a proton, also called a hydrogen ion",
+     "negated": false,
+     "book": "p010-i16"
+    }
+   ]
+  },
+  {
+   "n": 33,
+   "says": "Protons or hydrogen ions, dono ka matlab ek hi hai.",
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "PS II paas se",
+   "cheezein": [
+    "H⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ek hi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dono naam ek hi H⁺ par aakar mil jaayein, beech mein '='",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "protons and hydrogen ions mean the same thing",
+     "negated": false,
+     "book": "p010-i16"
+    }
+   ]
+  },
+  {
+   "n": 34,
+   "says": "Ab socho, kya yeh H⁺ lumen se nikal kar bahar stroma mein chale jaate hain?",
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Membrane ki parat paas se",
+   "cheezein": [
+    "H⁺",
+    "Membrane"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "nikal kar",
+   "raasta": "lumen (neeche) → neeche ki sir wali parat → lumen (neeche)",
+   "badlaav": "",
+   "dekhna": "ek H⁺ lumen se membrane ki or badhe, paar jaane ki koshish kare aur wapas aa jaaye; sawaal khula",
+   "daave": []
+  },
+  {
+   "n": 35,
+   "says": "Yeh H⁺ lumen se nikal kar bahar nahi ja paate, kyunki membrane unhe aasaani se aar-paar nahi jaane deti.",
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Membrane ki parat paas se",
+   "cheezein": [
+    "H⁺",
+    "Membrane"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "nahi ja paate",
+   "raasta": "lumen (neeche) → neeche ki sir wali parat → lumen (neeche)",
+   "badlaav": "",
+   "dekhna": "kai H⁺ membrane se takra kar wapas lumen mein lautein; 'membrane rokti hai' se 'H⁺ andar' tak teer",
+   "daave": [
+    {
+     "relation": "move",
+     "thing": "H⁺",
+     "frm": "lumen",
+     "to": "stroma",
+     "agent": "thylakoid membrane",
+     "negated": true,
+     "book": ""
+    }
+   ]
+  },
+  {
+   "n": 36,
+   "says": "Membrane ke beech ki parat tel jaisi hai, aur charge wale H⁺ tel ki parat se apne aap nahi guzar paate.",
+   "kaam": [
+    "kyun",
+    "kareeb se"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Membrane ki parat paas se",
+   "cheezein": [
+    "Membrane",
+    "H⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "nahi guzar paate",
+   "raasta": "lumen (neeche) → tel jaisi beech ki parat → lumen (neeche)",
+   "badlaav": "",
+   "dekhna": "membrane ki beech ki tel jaisi parat chamke; '+' wala H⁺ us parat tak pahunch kar fisle aur wapas aaye",
+   "daave": [
+    {
+     "relation": "other",
+     "says": "the middle layer of the membrane is oily (hydrophobic)",
+     "negated": false,
+     "book": ""
+    },
+    {
+     "relation": "charge",
+     "thing": "H⁺",
+     "value": "positive",
+     "negated": false,
+     "book": ""
+    },
+    {
+     "relation": "move",
+     "thing": "H⁺",
+     "frm": "lumen",
+     "to": "stroma",
+     "agent": "oily middle layer of the membrane",
+     "negated": true,
+     "book": ""
+    }
+   ]
+  },
+  {
+   "n": 37,
+   "says": "Toh dekho, lumen mein H⁺ ki ginti badhti jaati hai, aur yahi dhalaan ki pehli eent hai.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "Thylakoid thaili",
+   "cheezein": [
+    "H⁺",
+    "Thylakoid",
+    "Dhalaan ki eent"
+   ],
+   "kriya": "ginna",
+   "shabd": "ginti badhti",
+   "raasta": "",
+   "badlaav": "lumen mein H⁺ ki ginti badhi; dhalaan ki pehli eent lagi",
+   "dekhna": "thaili ke andar H⁺ ka counter badhta jaaye; bagal mein dhalaan ki seedhi par pehli eent rakhi jaaye",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "accumulation of protons",
+     "place": "lumen",
+     "negated": false,
+     "book": "p010-i16"
+    },
+    {
+     "relation": "other",
+     "says": "this accumulation is the first step that builds the proton gradient",
+     "negated": false,
+     "book": "p010-i15"
+    }
+   ],
+   "naya": "naya saancha 'dhalaan-meter': H⁺ ka lumen-stroma fark eenton ki seedhi se dikhe, har jagah (1, 2, 3) ke baad ek eent jude, poori heading mein saath chale"
+  },
+  {
+   "n": 38,
+   "says": "Baandh ki bhasha mein, deewaar ke peeche paani ka level thoda upar chadh gaya.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Baandh",
+   "cheezein": [
+    "Baandh ki deewaar",
+    "Baandh ka paani"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "thoda upar chadh gaya",
+   "raasta": "",
+   "badlaav": "deewaar ke peeche paani ka level thoda upar",
+   "dekhna": "aadhe kate baandh mein deewaar ke peeche paani ka level thoda chadhe; purana level halki lakeer se dikhe",
+   "daave": []
+  },
+  {
+   "n": 39,
+   "says": "Exam ki ek baareek baat yaad rakho: paani ke yeh H⁺ kahin bahar se laaye nahi gaye.",
+   "kaam": [
+    "exam",
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid thaili",
+   "cheezein": [
+    "H⁺",
+    "Paani"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "bahar se laaye nahi gaye",
+   "raasta": "stroma (bahar) → lumen (andar)",
+   "badlaav": "",
+   "dekhna": "stroma se lumen ki or aata H⁺ ka raasta '✕' se kate; chhota exam-nishaan",
+   "daave": [
+    {
+     "relation": "move",
+     "thing": "H⁺ from splitting of water",
+     "frm": "outside the lumen",
+     "to": "lumen",
+     "agent": "",
+     "negated": true,
+     "book": "p010-i16"
+    }
+   ]
+  },
+  {
+   "n": 40,
+   "says": "Yeh lumen ke andar hi paida hue.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Thylakoid thaili",
+   "cheezein": [
+    "Paani",
+    "H⁺"
+   ],
+   "kriya": "tootna",
+   "shabd": "paida hue",
+   "raasta": "",
+   "badlaav": "lumen ke andar paani toota, H⁺ wahin bane",
+   "dekhna": "lumen ke andar hi paani toote aur H⁺ wahin paida hon; ✓",
+   "daave": [
+    {
+     "relation": "site",
+     "process": "production of H⁺ by splitting of water",
+     "place": "lumen",
+     "negated": false,
+     "book": "p010-i16"
+    }
+   ]
+  }
+ ]
+}
