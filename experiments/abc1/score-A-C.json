@@ -1,0 +1,55 @@
+{
+ "cases_sha256": "ee44fccf8e78682dc216c0785df1b6194bcf6f53bb4b60ee2b5843a0e54d2bf2",
+ "A": {
+  "errors": 30,
+  "detected": 3,
+  "false_approvals": 26,
+  "explicit_false_approvals": 1,
+  "unresolved_errors": 1,
+  "neutral": 10,
+  "false_alarms": 0,
+  "by_family": {
+   "unseen": "3/24",
+   "seen": "0/6"
+  },
+  "review_items_per_100_lines": 10.0,
+  "note": "regression: the reader was built after batches 1 and 2",
+  "tokens": 0,
+  "cost_inr": 0.0
+ },
+ "A_text_layer": {
+  "errors": 30,
+  "detected": 17,
+  "false_approvals": 12,
+  "explicit_false_approvals": 0,
+  "unresolved_errors": 1,
+  "neutral": 10,
+  "false_alarms": 0,
+  "by_family": {
+   "unseen": "16/24",
+   "seen": "1/6"
+  },
+  "review_items_per_100_lines": 45.0,
+  "note": "regression: gyaan's frames were built against what batches 1 and 2 missed"
+ },
+ "C": {
+  "errors": 30,
+  "detected": 30,
+  "false_approvals": 0,
+  "explicit_false_approvals": 0,
+  "unresolved_errors": 0,
+  "neutral": 10,
+  "false_alarms": 0,
+  "by_family": {
+   "unseen": "24/24",
+   "seen": "6/6"
+  },
+  "review_items_per_100_lines": 1.5,
+  "variants_run": 8,
+  "flags_on_unchanged_lines": 9,
+  "tokens": {
+   "input_tokens": 115664,
+   "output_tokens": 4725
+  }
+ }
+}
