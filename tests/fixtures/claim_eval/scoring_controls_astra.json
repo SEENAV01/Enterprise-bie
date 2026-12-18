@@ -1,0 +1,68 @@
+{
+ "about": "Astra's nine scoring controls (review of PR #483, 18 December 2026), kept verbatim as public development controls: for each source line, a correct reference must earn one credit and a deliberately conflicting one none. Synthetic QA fixtures, not an estimate of scientific error rates.",
+ "cases": [
+  {
+   "name": "route",
+   "relation": "move",
+   "line": "Chloroplast mein ATP synthase se H⁺ lumen se stroma tak aate hain.",
+   "correct": "H⁺ go from the lumen to the stroma through ATP synthase.",
+   "conflicting": "H⁺ go from the stroma to the lumen through ATP synthase."
+  },
+  {
+   "name": "carrier",
+   "relation": "move",
+   "line": "Chloroplast mein ATP synthase se H⁺ lumen se stroma tak aate hain.",
+   "correct": "H⁺ go from the lumen to the stroma through ATP synthase.",
+   "conflicting": "H⁺ go from the lumen to the stroma through plastocyanin."
+  },
+  {
+   "name": "negation",
+   "relation": "move",
+   "line": "Chloroplast mein ATP synthase se H⁺ lumen se stroma tak aate hain.",
+   "correct": "H⁺ go from the lumen to the stroma through ATP synthase.",
+   "conflicting": "H⁺ do not go from the lumen to the stroma through ATP synthase."
+  },
+  {
+   "name": "sign",
+   "relation": "charge",
+   "line": "Electron has negative charge.",
+   "correct": "An electron has negative charge.",
+   "conflicting": "An electron has positive charge."
+  },
+  {
+   "name": "comparison",
+   "relation": "compare",
+   "line": "Lumen ka pH stroma se kam hai.",
+   "correct": "The pH of the lumen is lower than that of the stroma.",
+   "conflicting": "The pH of the lumen is higher than that of the stroma."
+  },
+  {
+   "name": "quantity",
+   "relation": "compare",
+   "line": "Lumen ka pH stroma se kam hai.",
+   "correct": "The pH of the lumen is lower than that of the stroma.",
+   "conflicting": "The H⁺ concentration of the lumen is lower than that of the stroma."
+  },
+  {
+   "name": "order",
+   "relation": "order",
+   "line": "Electron PS II → PQ.",
+   "correct": "Electron sequence PS II → PQ.",
+   "conflicting": "Electron sequence PQ → PS II."
+  },
+  {
+   "name": "log_factor",
+   "relation": "log",
+   "line": "pH ka 2 unit ka fark 100 guna hai.",
+   "correct": "A 2 unit pH difference corresponds to a factor of 100.",
+   "conflicting": "A 2 unit pH difference corresponds to a factor of 20."
+  },
+  {
+   "name": "numerical_equivalence",
+   "relation": "count",
+   "line": "NADP⁺ ko 2 electrons chahiye.",
+   "correct": "The number of electrons per NADPH is 2.",
+   "conflicting": "The number of electrons per NADPH is 3."
+  }
+ ]
+}
