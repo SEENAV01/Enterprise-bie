@@ -44,7 +44,7 @@ class Lists(unittest.TestCase):
         self.assertTrue(any("asli naap" in f for f in lists["vastu_kosh"]))
         self.assertEqual([f["khana"] for f in lists["line"]],
                          ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "dekhna zaroori",
-                          "naya"])
+                          "daave", "naya"])                # daave: the line's checkable claims (B, 18 December 2026)
         self.assertNotIn("golden", sawaal.LISTS_PATH.read_text(encoding="utf-8").lower())   # a writer under test reads it
 
     def test_what_the_first_blind_test_taught_the_lists(self):

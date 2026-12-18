@@ -23,6 +23,8 @@ import json
 import re
 from pathlib import Path
 
+from bie.brain import daave
+
 LISTS_PATH = Path(__file__).with_name("sawaal_suchi.json")
 NAMUNA_TAGS = Path(__file__).with_name("namuna_tags")
 SCHEMA = "bie.line-tags/1"
@@ -157,6 +159,7 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
             problems.append(f"{where}: dekhna empty (what the learner must see)")
         elif _words(row.get("dekhna")) > MAX_DEKHNA_WORDS:
             problems.append(f"{where}: dekhna longer than {MAX_DEKHNA_WORDS} words")
+        problems += [f"{where}: {p}" for p in daave.problems(row.get("daave"))]   # the line's claims (B, 18 December)
         new = row.get("naya")
         if new is not None and not isinstance(new, str):
             problems.append(f"{where}: naya must be a sentence (the new saancha the line needs) or left out")

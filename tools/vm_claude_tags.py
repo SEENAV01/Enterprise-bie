@@ -56,6 +56,18 @@ room, a hall that doubts him, the experiment, the prize): each is its own world,
 a line saying that experiments proved something shows that experiment being done and what came out, even when a later
 film of the heading teaches it in full. Keep every line as full as when one film is written alone.
 
+DAAVE (every line; [] when it makes no checkable science claim): the line's claims for BIE's code to check against its
+knowledge, never shown on screen. One object per claim, names as the book writes them, in these slots:
+  move: thing, frm, to, agent (what carries it or lets it through), along ("down" or "up" the gradient, when said)
+  compare: quantity ("pH" or "H⁺"), place, other, direction ("higher" or "lower": place against other)
+  charge: thing, value ("positive" or "negative");  log: units, factor (numbers: pH units and the times it means)
+  order: frm, to (one hop of the electrons' road: who gives to whom);  site: process, place
+  count: value, counted, per, and unit only for a measure ("nm");  partition: direction ("same", "higher" or "lower")
+  other: says (the claim in a few words), for a checkable claim no slot fits
+Each also has "negated": true when the line denies it, and "book": the id of the book item it rests on ("" when it goes
+beyond the book). Write what the line says, exactly, even where you think it is wrong; never correct it here. If you
+think a line is wrong against the book or settled science, add "shak": one sentence saying why.
+
 EXAMPLE: the chhaya of another heading ({example_name}, a passed film, tagged line by line). Learn the way, never copy:
 {example}
 
@@ -70,7 +82,7 @@ WRITE in {work}:
    thing and every picture world of the whole heading, once (the same thing keeps one name and one colour in every film);
 2. then, film by film, one file each: {files}; each {{"schema": "bie.chhaya-lines/1", "film": "<film>", "lines": [...]}}
    with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, dekhna,
-   and naya only when needed.
+   daave, and naya only when needed.
 When every file is written, reply DONE."""
 
 AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
