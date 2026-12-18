@@ -1,0 +1,90 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 5,
+   "usage": {
+    "input_tokens": 584896,
+    "output_tokens": 127296
+   },
+   "minutes": 16.7,
+   "problems": 85,
+   "reply": "DONE"
+  },
+  {
+   "round": 1,
+   "turns": 7,
+   "usage": {
+    "input_tokens": 389001,
+    "output_tokens": 3114
+   },
+   "minutes": 0.4,
+   "problems": 7,
+   "reply": "DONE"
+  },
+  {
+   "round": 2,
+   "turns": 16,
+   "usage": {
+    "input_tokens": 1448624,
+    "output_tokens": 4857
+   },
+   "minutes": 0.7,
+   "problems": 0,
+   "reply": "DONE"
+  }
+ ],
+ "film": "h11-6-3b,h11-6-3d",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 74,
+  "happening": 46,
+  "happening_percent": 62.2,
+  "still": 28,
+  "trips": 23,
+  "changes": 24,
+  "worlds": 14,
+  "worlds_flowing": 6,
+  "asks": 3,
+  "asks_by_action": 3,
+  "misaal": 7,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "dikhna": 15,
+   "aana-jaana": 14,
+   "chamakna": 12,
+   "bharna-khaali": 10,
+   "ginna": 7,
+   "tootna": 5,
+   "judna": 4,
+   "le jaana": 4,
+   "naapna": 2,
+   "pakadna-chhodna": 1
+  },
+  "naye": 6
+ },
+ "problems": [],
+ "rounds": 3,
+ "lines": 74,
+ "films": [
+  "h11-6-3b",
+  "h11-6-3d"
+ ],
+ "usage": {
+  "input_tokens": 2422521,
+  "output_tokens": 135267
+ },
+ "minutes": 17.8
+}
