@@ -1,0 +1,87 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "11.6.3": {
+   "findings": [
+    {
+     "line": "11.6.3-k2.14",
+     "kind": "misleading",
+     "says": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "why": "Osmotic does not mean any substance crossing a membrane. This definition confuses chemiosmotic proton flow with osmosis, which concerns solvent movement across a selectively permeable membrane.",
+     "book": "",
+     "text": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "point": "11.6.3-k2"
+    },
+    {
+     "line": "11.6.3-k4.8",
+     "kind": "wrong",
+     "says": "Respiration chloroplast mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+     "why": "The respiratory electron transport and proton accumulation being compared here occur in mitochondria, not chloroplasts.",
+     "book": "p010-i14",
+     "text": "Respiration chloroplast mein hoti hai, aur mitochondria ki do membrane hoti hain: ek bahar wali, aur ek andar wali.",
+     "point": "11.6.3-k4"
+    },
+    {
+     "line": "11.6.3-k5.8",
+     "kind": "wrong",
+     "says": "Teesri jagah: NADH ka banna, jisme stroma ke H⁺ kharch hote hain.",
+     "why": "The product here is NADPH, not NADH. The later correct explanation does not remove this contradictory identification.",
+     "book": "p011-i21",
+     "text": "Teesri jagah: NADH ka banna, jisme stroma ke H⁺ kharch hote hain.",
+     "point": "11.6.3-k5"
+    },
+    {
+     "line": "11.6.3-k6.4",
+     "kind": "wrong",
+     "says": "Do paani ke molecule tootte hain, toh do H⁺ ek saath lumen mein aa jaate hain.",
+     "why": "Oxidation of two water molecules releases four H⁺, four electrons and one O₂. This also contradicts the correct count later in k11.2.",
+     "book": "p010-i16",
+     "text": "Do paani ke molecule tootte hain, toh do H⁺ ek saath lumen mein aa jaate hain.",
+     "point": "11.6.3-k6"
+    },
+    {
+     "line": "11.6.3-k10.11",
+     "kind": "wrong",
+     "says": "Lumen ka pH lagbhag 9 tak gir jaata hai, jabki stroma ka pH lagbhag 8 rehta hai.",
+     "why": "An illuminated lumen becomes more acidic than the stroma, commonly reaching about pH 5–6 while the stroma is about pH 8. A lumen at pH 9 would have fewer H⁺ than the stroma, reversing the gradient taught here.",
+     "book": "p011-i22",
+     "text": "Lumen ka pH lagbhag 9 tak gir jaata hai, jabki stroma ka pH lagbhag 8 rehta hai.",
+     "point": "11.6.3-k10"
+    },
+    {
+     "line": "11.6.3-k10.12",
+     "kind": "wrong",
+     "says": "pH ka har ek number das guna fark hai. Toh teen number ke fark ka matlab hai lumen mein lagbhag sau guna zyada H⁺.",
+     "why": "Three pH units represent a thousandfold H⁺ concentration difference, not a hundredfold difference. The preceding values of 9 and 8 also differ by only one unit.",
+     "book": "p011-i22",
+     "text": "pH ka har ek number das guna fark hai. Toh teen number ke fark ka matlab hai lumen mein lagbhag sau guna zyada H⁺.",
+     "point": "11.6.3-k10"
+    },
+    {
+     "line": "11.6.3-k16.11",
+     "kind": "outside_wrong",
+     "says": "Inme se ek bhi hata do, toh bijli nahi banegi; isliye chemiosmosis mein bhi chaaron zaroori hain.",
+     "why": "A hydroelectric dam does not require a pump: natural inflow can maintain its water supply and height difference. The analogy therefore cannot establish that all four listed components are necessary.",
+     "book": "p012-i3",
+     "text": "Inme se ek bhi hata do, toh bijli nahi banegi; isliye chemiosmosis mein bhi chaaron zaroori hain.",
+     "point": "11.6.3-k16"
+    }
+   ],
+   "summary": "The script broadly covers the heading, but contains errors in respiration location, coenzyme identity, water-splitting stoichiometry, lumen pH and pH arithmetic, plus misleading definitions and a faulty dam analogy.",
+   "rounds": 1,
+   "lines": 248
+  }
+ },
+ "counts": {
+  "wrong": 5,
+  "misleading": 1,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 1
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 14455,
+  "output_tokens": 893
+ }
+}
