@@ -213,6 +213,7 @@ class GitTarget:
         if not GIT_URL.match(url):
             raise BackupError(f"{name}: a git target is an SSH url like git@host:owner/repo.git")
         self.name, self.url, self.key, self.work, self.hosts = name, url, ssh_key, Path(work), known_hosts
+        self.pinned = self.UNREAD                   # the remote's own commit that reads come from (read_remote)
 
     def _env(self) -> dict:
         env = {k: v for k, v in os.environ.items() if k in ("PATH", "LANG", "LC_ALL", "HOME")}
@@ -228,26 +229,90 @@ class GitTarget:
             raise BackupError(f"{self.name}: git {args[0]} failed: {(run.stderr or run.stdout)[-300:]}")
         return run
 
-    def sync(self) -> None:
+    UNREAD = object()
+
+    def _init(self) -> None:
         if not (self.work / ".git").exists():
             self.work.mkdir(parents=True, exist_ok=True)
             self._git("init", "-q")
             self._git("remote", "add", "origin", self.url)
-        self._git("fetch", "-q", "origin")
-        heads = self._git("ls-remote", "--heads", "origin", "main", check=False).stdout.strip()
-        if heads:
-            self._git("checkout", "-q", "-B", "main", "origin/main")
-            self._git("reset", "-q", "--hard", "origin/main")
+
+    def tip(self):
+        """The commit the remote itself advertises for main, or None when it has no main. A query that fails is a
+        failure, never "no main" (Astra, 18 December 2026: fail closed on remote verification errors)."""
+        self._init()
+        run = self._git("ls-remote", "--heads", "origin", "refs/heads/main", check=False)
+        if run.returncode:
+            raise BackupError(f"{self.name}: the remote could not be asked for main: {(run.stderr or '')[-200:]}")
+        line = run.stdout.strip()
+        if not line:
+            return None
+        commit = line.split()[0]
+        if not re.fullmatch(r"[0-9a-f]{40}", commit):
+            raise BackupError(f"{self.name}: the remote answered something that is not a commit")
+        return commit
+
+    def read_remote(self):
+        """Pin every read to the commit the remote advertises now, fetched and read from git's objects by that id,
+        never from this machine's working copy (Astra, 18 December 2026: a warm checkout passed verification after
+        the remote was emptied or its main renamed). Returns the commit, or None when the remote has no main."""
+        commit = self.tip()
+        self.pinned = commit
+        if commit is None:
+            return None
+        self._git("fetch", "-q", "--no-tags", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        if self._git("rev-parse", "refs/remotes/origin/main").stdout.strip() != commit:
+            raise BackupError(f"{self.name}: main moved during the read-back; run verify again")
+        self._git("cat-file", "-e", commit + "^{commit}")
+        return commit
+
+    def sync(self) -> None:
+        """The working copy for writing, at the remote's main. With no main on the remote, only a machine that has
+        never held a copy may start one: a cached copy is never pushed to recreate missing history."""
+        commit = self.tip()
+        if commit:
+            self._git("fetch", "-q", "--no-tags", "origin", "+refs/heads/main:refs/remotes/origin/main")
+            self._git("checkout", "-q", "-B", "main", "refs/remotes/origin/main")
+            self._git("reset", "-q", "--hard", "refs/remotes/origin/main")
+        elif self._git("rev-parse", "-q", "--verify", "HEAD", check=False).returncode == 0:
+            raise BackupError(f"{self.name}: the remote has no main, but this machine holds an earlier copy; "
+                              "nothing is pushed from a cache (check the remote first)")
         else:
             self._git("checkout", "-q", "-B", "main")
 
+    def _tree(self) -> dict:
+        """{version: [file names]} under versions/ at the pinned commit."""
+        if self.pinned is None:
+            return {}
+        run = subprocess.run(["git", "-C", str(self.work), "ls-tree", "-r", "-z", "--name-only", self.pinned, "--",
+                              "versions"], capture_output=True, env=self._env())
+        if run.returncode:
+            raise BackupError(f"{self.name}: the pinned commit could not be read")
+        out = {}
+        for path in filter(None, run.stdout.decode("utf-8").split("\0")):
+            parts = path.split("/")
+            if len(parts) == 3:
+                out.setdefault(parts[1], []).append(parts[2])
+        return out
+
     def files(self, version: str) -> dict:
-        d = self.work / "versions" / version
-        return {p.name: p.read_bytes() for p in d.iterdir()} if d.is_dir() else {}
+        if self.pinned is self.UNREAD:                                     # the working copy, while writing
+            d = self.work / "versions" / version
+            return {p.name: p.read_bytes() for p in d.iterdir()} if d.is_dir() else {}
+        out = {}
+        for name in self._tree().get(version, []):
+            run = subprocess.run(["git", "-C", str(self.work), "cat-file", "blob", f"{self.pinned}:versions/{version}/{name}"],
+                                 capture_output=True, env=self._env())
+            if run.returncode:
+                raise BackupError(f"{self.name}: {version}/{name} could not be read at the pinned commit")
+            out[name] = run.stdout
+        return out
 
     def versions(self) -> list:
-        d = self.work / "versions"
-        return sorted(p.name for p in d.iterdir()) if d.is_dir() else []
+        if self.pinned is self.UNREAD:
+            d = self.work / "versions"
+            return sorted(p.name for p in d.iterdir()) if d.is_dir() else []
+        return sorted(self._tree())
 
     def put(self, version: str, files: dict, ledger_line: dict) -> None:
         self.sync()
@@ -264,9 +329,14 @@ class GitTarget:
         push = self._git("push", "-q", "origin", "main", check=False)      # never --force
         if push.returncode:
             raise BackupError(f"{self.name}: push refused ({push.stderr[-200:]}); nothing was forced")
-        self.sync()                                                         # read back what the remote now holds
-        if self.files(version) != files:
-            raise BackupError(f"{self.name}: version {version} reads back different from what was sealed")
+        mine = self._git("rev-parse", "HEAD").stdout.strip()
+        try:                                                                # read back what the remote now holds
+            if self.read_remote() != mine:
+                raise BackupError(f"{self.name}: the remote's main is not the commit just pushed")
+            if self.files(version) != files:
+                raise BackupError(f"{self.name}: version {version} reads back different from what was sealed")
+        finally:
+            self.pinned = self.UNREAD
 
 
 KINDS = {"folder": FolderTarget, "git": GitTarget}
@@ -449,7 +519,7 @@ def verify(home: Path, out: Path) -> dict:
         report = {}
         for t in targets:
             if isinstance(t, GitTarget):
-                t.sync()
+                t.read_remote()              # from the remote's own advertised commit; a failed query fails closed
             expected = [line for line in ledger if t.name in (line.get("places") or [])]
             present = set(t.versions())
             missing, changed, verified = [], [], []
