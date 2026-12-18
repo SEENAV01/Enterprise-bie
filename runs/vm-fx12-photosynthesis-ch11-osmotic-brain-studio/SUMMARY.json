@@ -1,0 +1,115 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "base_session": true,
+ "usage": {
+  "input_tokens": 5497612,
+  "output_tokens": 13826
+ },
+ "turns": 17,
+ "writer_reply": "11.6.3: 295 sentences, 0 problems left.\n\nThe two \"osmotic\" lines are now five lines in the same place:\n- **Not water osmosis:** \"osmotic\" here doesn't mean water crossing a membrane. It means H⁺ (protons) crossing it.\n- **Direction:** H⁺ go from the lumen out to the stroma, only through ATP synthase.\n- **Link to ATP:** ATP is made from the push (\"taakat\") of that movement.\n\nThe direction part opens with \"abhi ke liye bas itna jaan lo\", so it reads as a short preview before the later detailed lines. In the last line I wrote \"jaane ki taakat se\", because \"H⁺ ke jaane se ATP banta hai\" could sound like H⁺ itself becomes ATP.\n\nIn the same point I updated its roles, screen and uses to follow the new lines. Nothing else in the script changed.\n\nBIE's science check flags two other 11.6.3 lines. I left them as they are because they weren't listed. YAADEIN_NEW.md has the details, for Navin's verdict:\n- \"chaar H⁺ ek saath lumen mein\": in fact they leave one or two at a time.\n- A screen label that the check reads as H⁺ and pH moving the same way. More H⁺ means a lower pH.",
+ "notional_usd": 3573.172750224959,
+ "guard": {
+  "11.6.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Osmotic sunkar aapko osmosis yaad aayega, jismein paani membrane ke aar-paar jaata hai.",
+    "Par yahan osmotic ka matlab paani ka jaana nahi hai. Yahan membrane ke aar-paar H⁺, yaani proton, jaate hain.",
+    "Abhi ke liye bas itna jaan lo: yeh H⁺ thaili ke andar ki jagah se, yaani lumen se, nikal kar bahar stroma ki taraf jaate hain.",
+    "Aur woh membrane mein lagi ek khaas machine ke beech se hi nikalte hain, jiska naam ATP synthase hai.",
+    "Dekho, naam hi bata deta hai ki H⁺ ke isi jaane ki taakat se ATP banta hai."
+   ],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 247
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "11.6.3"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 21,
+  "points": 243,
+  "summary_taught": 11,
+  "summary": 11,
+  "exercises_prepared": 13,
+  "exercises": 13,
+  "checkpoints": 22,
+  "sentences": 3487,
+  "words": 62863,
+  "minutes": 484,
+  "covered": 156,
+  "coverable": 156,
+  "analogies": 12,
+  "examples": 23,
+  "real_world": 11,
+  "outside_book": 222,
+  "questions": 296,
+  "question_share": 0.067,
+  "fragments": 0,
+  "retells": 20,
+  "facts": 1237,
+  "english_heavy": 3,
+  "english_share": 0.028,
+  "goals": 21,
+  "baatein": {
+   "book": 346,
+   "word": 300,
+   "base": 234,
+   "label": 102,
+   "extra": 255
+  },
+  "names_unsaid": 1,
+  "galat": 40,
+  "misaal": 21,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "verdicts": {
+  "11.6.3": "Navin, 18 December 2026, 18:31: \"For chemiosmosis, let BIE's writer clarify the distinction from ordinary water osmosis and explain the proton movement, its direction and its connection with ATP synthesis at the appropriate learner level.\" Aur yeh niyam: \"scientifically accurate statements should also be checked for potential learner misconceptions.\" Line 'Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.' Mitchell ke arth mein sahi hai (unke liye osmotic = membrane ke aar-paar ions ka jaana), par Class 11 ka bachcha osmosis ko paani ka membrane ke aar-paar jaana jaanta hai, aur blind reviewer ne ise har run mein galat samajh banane wali line kaha. Isliye in do lines mein, 10th pass bachche ki bhasha mein: (1) saaf kaho ki yeh paani wala osmosis nahi hai; yahan membrane ke aar-paar H⁺ (proton) jaate hain; (2) disha: H⁺ lumen se bahar stroma ki taraf, ATP synthase ke raaste jaate hain; (3) isi jaane se ATP banta hai. Aage ki lines jo H⁺ aur ATP synthase ko vistaar se padhaati hain, unse takraav ya dohraav na ho; yahan bas chhota sa parichay. Sirf yeh do lines badlo (zaroorat ho to har line teen tak); baaki har line shabd-dar-shabd waisi rahe (rule S-12), padhaane ka andaaz wahi, lines chhoti."
+ },
+ "verdict_changes": {
+  "11.6.3": {
+   "points_changed": [
+    {
+     "id": "11.6.3-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+      "Dekho, naam hi bata deta hai ki membrane ke aar-paar H⁺ ke jaane se ATP banta hai."
+     ],
+     "lines_added": [
+      "Osmotic sunkar aapko osmosis yaad aayega, jismein paani membrane ke aar-paar jaata hai.",
+      "Par yahan osmotic ka matlab paani ka jaana nahi hai. Yahan membrane ke aar-paar H⁺, yaani proton, jaate hain.",
+      "Abhi ke liye bas itna jaan lo: yeh H⁺ thaili ke andar ki jagah se, yaani lumen se, nikal kar bahar stroma ki taraf jaate hain.",
+      "Aur woh membrane mein lagi ek khaas machine ke beech se hi nikalte hain, jiska naam ATP synthase hai.",
+      "Dekho, naam hi bata deta hai ki H⁺ ke isi jaane ki taakat se ATP banta hai."
+     ],
+     "fields": [
+      "roles",
+      "screen",
+      "uses"
+     ]
+    }
+   ],
+   "points_same": 18,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 57,
+ "minutes": 2.6
+}
