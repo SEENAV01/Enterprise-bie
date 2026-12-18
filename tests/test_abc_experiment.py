@@ -92,5 +92,17 @@ class Experiment(unittest.TestCase):
         self.assertEqual(x.b_verdicts({"cases": [case], "variants": {"v1": ["s"]}}, {"v1": bundle}), {"s": "flag"})
 
 
+class Freeze(unittest.TestCase):
+    def test_the_methods_are_frozen_before_the_held_out_run(self):
+        import json
+        frozen = json.loads(x.FROZEN.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(frozen["methods"]), sorted(x.METHODS))
+        now = x.frozen_state()
+        self.assertEqual(x.changed_since_freeze(now, {"methods": now}), [])
+        moved = dict(now, **{"bie/brain/daave.py": "0" * 64})
+        self.assertEqual(x.changed_since_freeze(moved, {"methods": now}), ["bie/brain/daave.py"])
+        self.assertEqual(x.changed_since_freeze(now, {}), list(x.METHODS))     # no freeze: nothing counts as frozen
+
+
 if __name__ == "__main__":
     unittest.main()

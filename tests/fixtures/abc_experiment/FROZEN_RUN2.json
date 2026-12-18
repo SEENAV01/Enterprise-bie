@@ -1,0 +1,15 @@
+{
+ "schema": "bie.abc-frozen/1",
+ "on_top_of_main": "0d5067343b6bd973513f6f895cf9b2c0077c18e8",
+ "reason": "Navin, 18 December 2026: keep the new held-out sample (recall_sample_2.json) sealed until the evaluation method and the candidate approaches are frozen. Frozen after run 1 on public batch 1 and the fixes it found (PRs #485, #486, #488, #490). A held-out run counts as one only while `python tools/abc_experiment.py frozen` reports these methods unchanged; otherwise it is labelled a regression run.",
+ "methods": {
+  "tools/claim_meaning.py": "bc77aab20ae6d88b15dc4e1396c6a5e2bb6a99b1700d039c34887625508a46da",
+  "tools/claim_sample.py": "1271949bee467780f1c3a9beb965aff153c7fd09654d3860db990cbe9c0331d1",
+  "tools/abc_experiment.py": "fc32283c7d5801257b488cee8a95a6f01b6a26152b5166cd935d0ca646b26145",
+  "bie/brain/gyaan.py": "7b831fa0b7f4af89efb2a61fde54ecc96d00faf55f758de62c9431eca574cf18",
+  "bie/brain/daave.py": "39639bc9eda73294092871b4b3b0ecc51b1b90332ef3446afd391f589c6d310b",
+  "bie/brain/sawaal_suchi.json": "fecade3a539f647ba815f93ab7710f9a413aa7061a108437ebf29d81f6c280e9",
+  "tools/vm_claude_tags.py": "3f6bfd7b62b11fcbc7b4c24ab1f02567db3407dcf07f5d154d13f022d32c5e8b",
+  "bie/brain/studio_student.py": "d467eb648ec873fa08e184ed9cf511db2b7c3ffcbfecfacc67002f8a421cc98d"
+ }
+}
