@@ -82,6 +82,15 @@ class Experiment(unittest.TestCase):
         self.assertEqual(x.combined({"a": "approve"}, {"a": "other"}), {"a": "unresolved"})
         self.assertEqual(x.coverage({"v1": v1})["lines_with_daave"], 1)
 
+    def test_b_finds_the_changed_sentence_when_the_film_splits_a_script_line(self):
+        case = {"id": "s", "line": "k1.1", "error": True, "family": "unseen",
+                "original": "Mitochondria ki do membranes hoti hain. Yeh sach hai.",
+                "changed": "Mitochondria ki teen membranes hoti hain. Yeh sach hai."}
+        bundle = {"films": {"h": {"lines": ["Mitochondria ki teen membranes hoti hain.", "Yeh sach hai."], "tags": {"lines": [
+            {"n": 1, "daave": [{"relation": "count", "value": 3, "counted": "membranes", "per": "mitochondria"}]},
+            {"n": 2, "daave": []}]}}}}
+        self.assertEqual(x.b_verdicts({"cases": [case], "variants": {"v1": ["s"]}}, {"v1": bundle}), {"s": "flag"})
+
 
 if __name__ == "__main__":
     unittest.main()

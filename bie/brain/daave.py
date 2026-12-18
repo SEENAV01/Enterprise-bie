@@ -36,6 +36,12 @@ SAME_WORDS = r"(?i)^\s*(?:0|same|unchanged|wahi|utna\s+hi|nahi\s+badalta)\s*$"
 COUNTS = {("electron", "nadph"): ("electrons per NADPH", gyaan.FACTS["nadph_needs"]["electron"]),
           ("membrane", "mitochondria"): ("mitochondrial membranes", gyaan.FACTS["membranes"]["mitochondria"])}
 PUMPS = {"pq", "b6f", "ets", "pump"}
+ALONG = r"(?i)^\s*(?:\+1|1|down|along|with|saath|sath|anusaar|neeche)\b"           # down the gradient
+AGAINST = r"(?i)^\s*(?:-1|−1|up|against|ulat|viruddh|khilaaf|upar)\b"               # up it
+# a place inside an organelle: where a process happens at the organelle's scale (abc1 run 1: "H⁺ jama hote hain" in the
+# intermembrane space is a respiration site inside the mitochondrion, not another organelle)
+INSIDE = {"mitochondria": r"mitochondri\w*|matrix|intermembrane\s+space|inner\s+(?:mitochondrial\s+)?membrane|cristae?",
+          "chloroplast": r"chloroplast\w*|thylakoid\w*|lumen|stroma\w*|grana|granum"}
 
 
 def _id(word):
@@ -68,6 +74,14 @@ def _sign(word):
     return None
 
 
+def _along(word):
+    """+1 down the gradient, -1 up it; None when not said."""
+    if isinstance(word, (int, float)) and not isinstance(word, bool):
+        return (word > 0) - (word < 0) or None
+    w = str(word or "")
+    return +1 if re.match(ALONG, w) else -1 if re.match(AGAINST, w) else None
+
+
 def _number(value):
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return float(value)
@@ -89,7 +103,7 @@ def claim(daava: dict) -> dict:
     if rel == "move":
         agent = _id(daava.get("agent"))
         c.update(thing=_id(daava.get("thing")), frm=_id(daava.get("frm")), to=_id(daava.get("to")),
-                 agent="pump" if agent in PUMPS else agent, along=_sign(daava.get("along")))
+                 agent="pump" if agent in PUMPS else agent, along=_along(daava.get("along")))
     elif rel == "compare":
         q = str(daava.get("quantity") or "")
         c.update(quantity="ph" if re.fullmatch(r"(?i)\s*ph\s*", q) else "h_plus" if _id(q) == "h_plus" else None,
@@ -108,7 +122,10 @@ def claim(daava: dict) -> dict:
         place = str(daava.get("place") or "").strip().lower()
         c.update(process=process, place=place or None)
         if process:
-            c.update(site=gyaan.PROCESS_SITE[process][1], right=gyaan.PROCESS_SITE[process][2])
+            site = gyaan.PROCESS_SITE[process][1]
+            if place and site in INSIDE and re.search(r"(?i)\b(?:" + INSIDE[site] + r")\b", place):
+                c["place"] = site                       # a part of the right organelle names that organelle
+            c.update(site=site, right=gyaan.PROCESS_SITE[process][2])
     elif rel == "count":
         counted, per = _lemma(daava.get("counted")), _lemma(daava.get("per"))
         what, right = COUNTS.get((counted, per), (None, None))
@@ -160,7 +177,8 @@ def faithful(line: str, c: dict):
     keys = [k for k in SLOTS.get(rel, ()) if k not in ("unit", "says", "counted", "per")] + ["negated"]
     if rel == "count":
         keys = ["value", "what", "negated"]
-    records = [_canonical(dict(r)) for r in gyaan.read(line) if r.get("relation") == rel]
+    records = [_canonical(dict(r)) for r in gyaan.read(line) if r.get("relation") == rel
+               and not (rel in ("move", "order") and r.get("frm") and r.get("frm") == r.get("to"))]   # a misreading
     if not records:
         return None
     mine = _canonical(c)
@@ -180,6 +198,7 @@ def outcomes(line: str, daave, book_ids=None) -> list:
         c = claim(d)
         truth, why = (gyaan.UNVERIFIED, "no knowledge for this relation") if d["relation"] == "other" else \
             (gyaan.UNVERIFIED, "a slot is not a known name") if any(c.get(s) is None for s in CORE[d["relation"]]) \
+            else (gyaan.UNVERIFIED, "no fact for this count") if d["relation"] == "count" and c.get("right") is None \
             else gyaan.judge(gyaan.Claim(c))
         out.append({"daava": d, "claim": c, "truth": truth, "why": why,
                     "faithful": None if d["relation"] == "other" else faithful(line, c),

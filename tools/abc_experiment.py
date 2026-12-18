@@ -192,15 +192,28 @@ def b_verdicts(record: dict, bundles: dict) -> dict:
             if bundle is None:
                 out[cid] = "not_run"
                 continue
-            row = None
-            for film in (bundle.get("films") or {}).values():
-                texts = [str(t).strip() for t in film.get("lines") or []]
-                if case["changed"].strip() in texts:
-                    n = texts.index(case["changed"].strip()) + 1
-                    row = next((r for r in (film.get("tags") or {}).get("lines") or [] if r.get("n") == n), None)
-                    break
-            out[cid] = "silent" if row is None else daave.verdict(case["changed"], row.get("daave"))
+            out[cid] = _b_case(case, bundle, daave)
     return out
+
+
+def _b_case(case: dict, bundle: dict, daave) -> str:
+    """The verdict on the film line or lines that carry the change. A film speaks a two-sentence script line as two
+    lines, so the changed sentence is the film line inside the changed script line and not inside the original."""
+    changed, original = case["changed"].strip(), case["original"].strip()
+    verdicts = []
+    for film in (bundle.get("films") or {}).values():
+        texts = [str(t).strip() for t in film.get("lines") or []]
+        rows = {r.get("n"): r for r in (film.get("tags") or {}).get("lines") or []}
+        for n, text in enumerate(texts, 1):
+            if text and (text == changed or (text in changed and text not in original)):
+                row = rows.get(n)
+                verdicts.append("silent" if row is None else daave.verdict(text, row.get("daave")))
+        if verdicts:
+            break
+    for v in ("flag", "approve", "unresolved"):
+        if v in verdicts:
+            return v
+    return "silent"
 
 
 def combined(b: dict, c: dict) -> dict:
