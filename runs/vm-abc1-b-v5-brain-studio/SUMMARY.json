@@ -1,0 +1,81 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 5,
+   "usage": {
+    "input_tokens": 741681,
+    "output_tokens": 123459
+   },
+   "minutes": 15.8,
+   "problems": 88,
+   "reply": "DONE"
+  },
+  {
+   "round": 1,
+   "turns": 7,
+   "usage": {
+    "input_tokens": 377552,
+    "output_tokens": 4293
+   },
+   "minutes": 0.6,
+   "problems": 0,
+   "reply": "12** say ATP synthase uses up the stroma's H⁺. In fact ATP synthase brings H⁺ into the stroma. The film's own screen note and the book (p011-i21) say NADP reductase (FNR) uses up the stroma's H⁺. As written, line 11 will show this wrong idea on screen.\n\nWhether to change the script is your decision."
+  }
+ ],
+ "film": "h11-6-3b,h11-6-3d",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 74,
+  "happening": 46,
+  "happening_percent": 62.2,
+  "still": 28,
+  "trips": 23,
+  "changes": 29,
+  "worlds": 11,
+  "worlds_flowing": 8,
+  "asks": 3,
+  "asks_by_action": 3,
+  "misaal": 7,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 15,
+   "dikhna": 14,
+   "chamakna": 13,
+   "bharna-khaali": 10,
+   "ginna": 5,
+   "judna": 4,
+   "tootna": 4,
+   "le jaana": 3,
+   "naapna": 3,
+   "mitna": 1,
+   "pakadna-chhodna": 1,
+   "roop badalna": 1
+  },
+  "naye": 4
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 74,
+ "films": [
+  "h11-6-3b",
+  "h11-6-3d"
+ ],
+ "usage": {
+  "input_tokens": 1119233,
+  "output_tokens": 127752
+ },
+ "minutes": 16.4
+}
