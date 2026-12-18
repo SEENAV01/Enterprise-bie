@@ -1,0 +1,22 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "fx13-photosynthesis-ch11-atp-link",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx12-photosynthesis-ch11-osmotic-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "Navin, 18 December 2026, 21:44: fx12's direction approved; BIE's writer weighs his line for the causal link (H⁺ flow → ATP synthase joins ADP and phosphate) at 11.6.3-k2.18, without pre-empting the heading's answer (k19.7-k19.9). Rule S-12 keeps every other line. Claude plan, Rs 0.",
+ "verdicts": {
+  "11.6.3": {
+   "verdict": "Navin, 18 December 2026, 21:44: \"The teaching direction of fx12 is approved. For the final explanation, let BIE's writer consider making the causal connection clearer in the existing teacher's voice: 'Ab socho, yeh H⁺ wapas bahenge toh inse kya kaam karwaya ja sakta hai? Inke behne se milne wali energy ki madad se ATP synthase, ADP aur phosphate ko jodkar ATP banata hai.' Check its neighbouring lines and avoid unnecessary repetition or premature explanation. Preserve S-12, S-13, S-17 and the original golden benchmark.\" Dhyan rahe: heading ka shuru ka sawaal (k1.6: 'ADP ko teesra phosphate jodne ki taakat mili kahan se?') aakhir mein k19.7 aur k19.9 par khulta hai ('Unke behne ki energy CF₁ ki shakal badalti hai, aur CF₁ ADP aur Pᵢ ko jod kar kai ATP banata hai'; 'Teesre phosphate ko jodne ki energy H⁺ ki dhalaan se aayi ...'). Isliye yahan kaaran ka jod saaf ho (H⁺ ke behne ki energy → ATP synthase → ATP), par poora jawab pehle hi na khul jaaye aur aage ki lines dohrayi na jaayein; aapka sujhaav waisa hi lena hai, badalna hai ya sawaal bana kar aage ki taraf ishara karna hai, yeh aap teacher ki tarah tay karo. Sirf neeche ki lines (pehli zaroori, doosri sirf agar flow ke liye zaroori ho); baaki har line shabd-dar-shabd waisi rahe (rule S-12); badli har line kitab ke context aur vigyan dono par sahi ho (S-13) aur bachche ko galat samajh na de (S-17).",
+   "lines": [
+    "Dekho, naam hi bata deta hai ki H⁺ ke isi jaane ki taakat se ATP banta hai.",
+    "H⁺ ke jaane se ATP kaise banta hai, yeh samajhne ke liye chalo, pehle H⁺ ko phir se pehchano."
+   ]
+  }
+ }
+}
