@@ -70,6 +70,9 @@ Work in this order. Think the heading through before the first line.
      a hard word inside a longer term is opened by itself too;
    - say the chapter's common wrong idea where it belongs and break it ("Aksar hum sochte hain ki ..., par ...");
      at most two in a heading;
+   - a true line can still plant a wrong idea (Navin, 18 Dec, NIYAM S-17): check each true line for what this learner
+     may wrongly take from it, above all a term they know in another sense ("osmotic" here is H⁺ crossing a membrane,
+     not the water osmosis of their school book), and say in the same line what it is not;
    - recall what was taught before as much as this place needs ("jaisa humne dekha tha ..."), and point ahead for
      what comes later ("aage hum dekhenge ki ...; abhi ke liye bas itna jaan lo ki ..."): no fixed formula (rule B4);
    - walk a figure as a story, label by label, saying why a label reads as it does (why ½O₂, why
@@ -109,6 +112,8 @@ Work in this order. Think the heading through before the first line.
    write that block again as one flow instead.
 5. Read it as the teacher, aloud in your head, to the learner the course names. Every sentence should be one you
    would say to them.
+6. Read it once more as that learner: for each true line, what wrong idea could they take away? Weigh the "bhram"
+   findings of the self-check (register R18) the same way (rule S-17).
 
 ## What went wrong before (details in `references/jode.md`)
 

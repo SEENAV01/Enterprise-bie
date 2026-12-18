@@ -171,5 +171,14 @@ bahut badhiya hai wo na badal jaaye khi" (rule S-12: a review fix changes only t
   sakta badi mushkil se wo andaj seekhaya hai jisse mushkil se mushkil baat bhi asani se samjh aa jaati hai ... jab jis
   chapter par mai bolunga aage tab ise le aayenge jaise physics ka kaam kiya ya chemistry ka ... aur phir hata denge".
 
+## A true line can still mislead (18 December 2026)
+
+- On the blind reviewer's point about 11.6.3's "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana" (true in
+  Mitchell's sense, misleading to a learner who knows osmosis as water's movement), his card: "BIE ka writer aadhi line
+  jode". Then: "For chemiosmosis, let BIE's writer clarify the distinction from ordinary water osmosis and explain the
+  proton movement, its direction and its connection with ATP synthesis at the appropriate learner level." (job fx12)
+- "Preserve this as a general teaching principle: scientifically accurate statements should also be checked for
+  potential learner misconceptions." NIYAM S-17.
+
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.

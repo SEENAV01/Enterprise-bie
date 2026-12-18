@@ -365,6 +365,9 @@ Rules:
   same order: known, picture, plain, why, term, fact, ask (a question to the learner), answer (its answer), link (the
   goal, a recall or a bridge) or galat (a common wrong idea said and broken in the same breath: "Aksar hum sochte hain ki
   ..., par aisa nahi hai"; at most two in a heading, at the turns where learners go wrong; rule N1).
+  A true line can still plant a wrong idea (rule S-17): when a term means something else in the learner's earlier
+  classes or everyday speech (osmosis as water crossing a membrane, reduction as becoming less), say in the same line
+  what it is not here.
   The pattern, from another subject (never copy its words): known "Khule bartan mein paani 100 degree par ubalne lagta
   hai, yeh aapne dekha hai." picture "Ab cooker ko socho, jiski seeti tab tak nahi bajti jab tak andar bhaap bhar na
   jaaye." plain "Dhakkan band hai, isliye bhaap bahar nahi nikal paati aur andar dabaav badhta jaata hai." why "Dabaav
