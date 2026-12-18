@@ -145,7 +145,7 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again", "commit", "action"}
+               "form", "form_again", "commit", "action", "layout"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -239,6 +239,14 @@ def validate(job: dict) -> dict:
             raise JobError("verdict: Navin's words and what they ask, 20 to 3000 characters")
         if not out.get("from_run") or "," in str(out.get("videos") or "") or not out.get("videos"):
             raise JobError("verdict: from_run (the run he judged) and one heading in videos")
+    # layout: how a script job lays out the writer's material ("file" as before; "per_heading": the chapter and the script
+    # so far one heading per file, the heading written into a file of its own; the writer's cost experiment of 18 December
+    # 2026, NIYAM S-18)
+    if "layout" in out:
+        if out["maker"] != "claude" or out.get("stage") != "script" or "verdict" in out or "verdicts" in out:
+            raise JobError("layout: only for studio script with maker claude, not with verdict or verdicts")
+        if out["layout"] not in ("file", "per_heading"):
+            raise JobError("layout: file or per_heading")
     # verdicts: Navin's verdicts on several headings after a review of the whole chapter (4 December 2026), each with the
     # exact lines it is about; BIE's line guard keeps every other line (rule S-12)
     if "verdicts" in out:
@@ -351,7 +359,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
             for name in ("writer_model", "effort"):
                 if job.get(name):
                     cmd += ["--" + name.replace("_", "-"), str(job[name])]
-        for name in ("url", "sha256", "tokens", "verdict", "keep", "keep_from", "per_window"):
+        for name in ("url", "sha256", "tokens", "verdict", "keep", "keep_from", "per_window", "layout"):
             if job.get(name):
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("verdicts"):

@@ -8,7 +8,10 @@ and in the book's own text for it, with what BIE's code found in the chapter's o
 and the words the book prints in bold in the heading (its key terms) with where the script says each.
 
     python3 tools/script_writer_check.py --script script.json --chapter chapter_map.json --heading 11.6.3 \
-        [--before old_script.json] [--json out.json]
+        [--part new/11.6.3.json] [--before old_script.json] [--json out.json]
+
+``--part``: the heading written into a file of its own (one part, BIE's script format), checked as if it stood in its
+place in the script (the per-heading way of a script job, ``tools/vm_claude.py`` LAYOUT).
 
 The problems are advice for the writer to weigh; BIE's script stage still runs its own checks on what is handed over.
 """
@@ -113,16 +116,32 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     return out
 
 
+def with_part(script: dict, part: dict, chapter: dict) -> dict:
+    """The script with ``part`` in the place of the heading it names (or added in the chapter's heading order)."""
+    if not isinstance(part, dict) or not isinstance(part.get("section"), str):
+        raise SystemExit("--part: one part of the script (a JSON object with its \"section\")")
+    order = {h["number"]: n for n, h in enumerate(studio_script.headings(chapter))}
+    parts = [p for p in script.get("parts") or [] if p.get("section") != part["section"]] + [part]
+    return dict(script, parts=sorted(parts, key=lambda p: order.get(p.get("section"), len(order))))
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--script", required=True)
     parser.add_argument("--chapter", required=True, help="the chapter map (chapter_map.json)")
     parser.add_argument("--heading", required=True)
+    parser.add_argument("--part", default="", help="the heading in a file of its own, checked in its place in the script")
     parser.add_argument("--before", default="", help="an earlier version of the script, to see how much the heading grew")
     parser.add_argument("--json", default="", help="also write the result here")
     args = parser.parse_args(argv)
     read = lambda path: json.loads(Path(path).read_text(encoding="utf-8"))  # noqa: E731
-    result = check(read(args.script), read(args.chapter), args.heading, read(args.before) if args.before else None)
+    script, chapter = read(args.script), read(args.chapter)
+    if args.part:
+        part = read(args.part)
+        if part.get("section") != args.heading:
+            raise SystemExit(f"--part: the file holds heading {part.get('section')!r}, not {args.heading!r}")
+        script = with_part(script, part, chapter)
+    result = check(script, chapter, args.heading, read(args.before) if args.before else None)
     v = result["voice"]
     print(f"{result['heading']}: {v.get('sentences')} sentences, {v.get('words_per_sentence')} words each, "
           f"{v.get('questions')} questions, {v.get('talk_share')} spoken to the learner, {v.get('flow_share')} going on, "
