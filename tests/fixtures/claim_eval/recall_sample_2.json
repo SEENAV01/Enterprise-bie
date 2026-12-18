@@ -1,0 +1,441 @@
+{
+ "about": "A small, seeded sample of science lines from the locked outputs for an independent annotator, so the claim\nreader's recall can be measured on a denominator it did not choose (Astra, 18 December 2026: 126 of 8,171 lines with a\nclaim is coverage, not recall; silent lines must be in the sample).",
+ "relations": [
+  "move",
+  "compare",
+  "partition",
+  "charge",
+  "log",
+  "order",
+  "site",
+  "count",
+  "other"
+ ],
+ "seed": 20261219,
+ "excluded_samples": [
+  "recall_sample.json"
+ ],
+ "annotator": "",
+ "rows": [
+  {
+   "n": 1,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Aksar bachche sochte hain ki paani apne electron seedhe PS I ko bhi deta hai, par aisa nahi hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 2,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "What do NADP⁺ and NADP reductase mean?",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 3,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Ab jodo: dahi hai paani, aur usme chhupa makhan hai paani ke electron.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 4,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Baandh yaad karo: deewaar ke peeche ooncha ruka paani lumen ke H⁺ hain, aur neeche ki taraf stroma hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 5,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Ab batao, is safar mein electron kisne diya: carotenoid ne ya P680 ne?",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 6,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Aur NADPH ek molecule hai jo electron aur hydrogen lekar chalta hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 7,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Two water molecules produce four protons, one oxygen molecule and four electrons.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 8,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "e⁻ acceptor (baayein, gulabi oval): PS II ke LHC se upar jaata laal teer yahin pahunchta hai; yahan se electron kadi ki taraf.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 9,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Electron transport ki energy seedhe ADP ko nahi milti, toh ATP banane tak kaise pahunchti hai?",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 10,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Haan, misnomer hai: is kaam ko andhere ki zaroorat nahi; andhere mein yeh bache ATP aur NADPH khatam hote hi ruk jaata hai; din mein yeh light reactions ke saath chalta hai, kyunki roshni ke banaye ATP aur NADPH par tika hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 11,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Par stroma lamellae ki membrane mein PS II nahi hota. Aur NADP reductase enzyme bhi nahi hota.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 12,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Isi excited hone ko yahaan activation of electrons kehte hain.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 13,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Usi chloroplast ke neeche three-part timeline: light on par supplies aur sugar formation; light off par remaining ATP/NADPH ke saath brief continuation, phir stop; light return par renewed supplies aur restart.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 14,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "PS II needs replacement electrons after transferring electrons onward.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 15,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Chemiosmosis: lumen-to-stroma proton return, F₀ proton channel and F₁ catalysis. ATP is not formed simply because electrons touch ADP.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 16,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "3 ATP and 2 NADPH per CO₂",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 17,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Ek hi element ke atomon mein proton barabar hote hain, par neutron kam-zyada ho sakte hain. Aise atomon ko hum isotopes kehte hain.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 18,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Yahi woh jod hai jo pichhli film ne khula chhoda tha: dono photosystem electron ke ek hi safar se jude hain.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 19,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Jo gol chakkar na ho: electron shuru par wapas nahi lautta.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 20,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Electron-energy changes ke liye trolley aur do lifts ki analogy.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 21,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "electron को आगे देने वाले carriers की कड़ी",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 22,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Saath hi NADPH banne mein stroma ke H⁺ istemal hue.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 23,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "FNR: the enzyme connecting the Fd electron pathway with NADP⁺ reduction.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 24,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "electron को लेकर आगे देने वाले proteins",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 25,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Inmein three carbons net output hain, jabki fifteen carbons three RuBP regenerate karte hain; iska bill nine ATP aur six NADPH hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 26,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "A standard stoichiometric calculation; keep ATP and NADPH totals separate.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 27,
+   "file": "tissue-t045b-understand.json.gz",
+   "line": "The intercellular matrix is a defining structural feature for comparisons.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 28,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Electron loss from PS II",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 29,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Locate the membrane and its two sides first, trace electrons next, then mark proton accumulation and finally proton return with ATP formation.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 30,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Replacement electron supply aur light-driven excitation alag requirements hain; PS I excitation ke bina is route ka sustained NADP⁺ reduction nahi chalega.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 31,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Ussi chloroplast ke stroma mein carbon route stepwise: 3 RuBP + 3 CO₂ → 6 PGA → triose pool; three-carbon output alag ho, fifteen-carbon return RuBP tak close ho; spent carriers membranes ki taraf.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 32,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Where do stroma lamellae fit into the comparison?",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 33,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Is connected picture mein chaar dhaage follow karenge: energy, electrons, protons aur carbon.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 34,
+   "file": "photosynthesis-q14.json.gz",
+   "line": "The other portion is called CF1 and protrudes on the outer surface of the thylakoid membrane on the side that faces the stroma.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 35,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Their transfer to NADP⁺ produces NADPH for biosynthesis.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 36,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Stroma ko Carbon reactions / Dark reactions label mile; light → membranes → ATP + NADPH → stromal sugar synthesis ka connected route highlight ho.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 37,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Kam roshni mein ATP aur NADPH kam bante hain, isliye Calvin cycle tez nahi ghoom sakta; tab CO₂ badhane se kuch nahi badalta.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 38,
+   "file": "b2-1163d.json.gz",
+   "line": "Is reduction ko karaane wala enzyme NADP reductase hai, yaani wahi FNR jo electron ke raaste ke aakhir mein tha.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 39,
+   "file": "filmA-1163c.json.gz",
+   "line": "PS II ka yeh primary acceptor membrane ki bahar wali taraf, yaani stroma ki taraf, baitha hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 40,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "CF₀ lies within the membrane; CF₁ protrudes from its outer, stroma-facing surface.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 41,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "PS II par roshni ne electron ko acceptor tak upar chadhaya; is chadhai ko uphill jaana kehte hain, up yaani upar.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 42,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Chloroplast ki membranes par light reaction hoti hai, aur biosynthetic, carbon jodne wala raasta stroma mein chalta hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 43,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Chain mein transfer energetically downhill hai, yaani electron ki available energy ka kuch hissa release hota hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 44,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Pehle proton gradient banao, phir ATP synthase se H⁺ lautaakar ATP banao; yahi chemiosmosis hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 45,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Proton flow is linked to the ATP-producing machinery.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 46,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "The + between ATP and NADPH joins inputs; it does not indicate molecular charge or a unit.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 47,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Memorise the 2 water : 4 protons : 1 oxygen : 4 electrons ratio through balance, not rote alone.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 48,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Jo molecule electron ko dheela pakadta hai, uske paas electron oonchi energy par baitha hota hai. Jo kas kar pakadta hai, uske paas electron neechi energy par hota hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 49,
+   "file": "kh6-118.json.gz",
+   "line": "C₄: 30 ATP + 12 NADPH; C₃: 18 ATP + 12 NADPH",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 50,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "Green leaf → mesophyll cell → chloroplast → thylakoid membrane or stroma.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 51,
+   "file": "kh6-118.json.gz",
+   "line": "NADPH reduction ke liye electrons laata hai, is step ki energy nahi; PEP ATP se banta hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 52,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "An acceptor receives these electrons and passes them towards electron transport.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 53,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "NADP reductase woh enzyme hai jo NADP⁺ se NADPH banne ka kaam karata hai. Reductase yaani reduction karaane wala.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 54,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "ATP aur NADPH se stroma mein sugar kaise banti hai, yeh bhi hum aage dekhenge.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 55,
+   "file": "photosynthesis-11.7.2-c3.json.gz",
+   "line": "PS II आगे PS I की electron कमी पूरी करता है और oxygen भी बनती है.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 56,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Khaali aur bhare thaile ki misaal; ek NADP⁺ ko do electron chahiye; book ka 'energy-rich NADP⁺' yahan bhare hue NADPH par lagaya, kyunki energy se bhara asal mein NADPH hai; exam ke liye NADP⁺ aur NADPH ka farq.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 57,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "PS II ke neeche H₂O se ½O₂ aur H⁺ banne ka teer hai. Ise Oxidation of water kehte hain, kyunki paani apne electron kho raha hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 58,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Photosystem I: daayein bracket, jo PS I aur uske electron acceptor ko gherta hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 59,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Aapne socha hoga ki lumen mein, aur yahi theek jawab hai.",
+   "claims": [],
+   "minutes": null
+  },
+  {
+   "n": 60,
+   "file": "photosynthesis-11.7.2-fx10.json.gz",
+   "line": "Baandh ki deewaar mein daraar, paani turbine se pehle hi bahta (apni tasveer); sawaal ka dabba; chhedon wali thylakoid membrane: electron chalte, H⁺ andar jaate par chhedon se laut aate; CF₀ khaali, ATP nahi; garmi ki lehrein; aakhir mein electron aur ATP ke beech 'H⁺ ki dhalaan' ka pul.",
+   "claims": [],
+   "minutes": null
+  }
+ ]
+}
