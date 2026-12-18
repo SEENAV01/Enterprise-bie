@@ -412,19 +412,39 @@ def guard(before: dict, after: dict, named: list, grow: int = GROW) -> dict:
     """Rule S-12 (Navin, 4 December 2026): a review fix changes only the lines it names. Every other spoken line of the
     heading must still be there, word for word and in its order, and the fix may add at most ``grow`` lines for each named
     line. ``strayed``: lines not named that changed or went; ``moved``: kept lines out of their order; ``added``: new
-    lines; ``unfixed``: named lines still there word for word (the writer left them; reported, not put back)."""
+    lines; ``outside``: new lines put where no named line is; ``unfixed``: named lines still there word for word (the
+    writer left them; reported, not put back).
+
+    Lines are told apart by occurrence, not only by words (Astra, 18 December 2026): a sentence said twice and named once
+    lets one of its two places change, not both; and a new line counts only where a named line was, in its place or right
+    beside it, the old and new lines aligned in order."""
     from collections import Counter
+    from difflib import SequenceMatcher
     names = Counter(str(x).strip() for x in named if str(x).strip())
     old, new = said(before), said(after)
-    keep = [line for line in old if line.strip() not in names]
-    strayed = list((Counter(keep) - Counter(new)).elements())
+    o, n = [x.strip() for x in old], [x.strip() for x in new]
+    have, now = Counter(o), Counter(n)
+    strayed = []
+    for text in have:                                      # each place of a line: only as many may go as were named
+        lost = have[text] - now[text] - names.get(text, 0)
+        if lost > 0:
+            strayed += [line for line in old if line.strip() == text][:lost]
     added = list((Counter(new) - Counter(old)).elements())
-    rest = iter(new)
-    in_order = all(any(line == other for other in rest) for line in keep if line not in strayed)
-    unfixed = [line for line in names if any(line == other.strip() for other in new)]
+    keep = [line for line in o if line not in names]
+    rest = iter(n)
+    in_order = all(any(line == other for other in rest) for line in keep if line not in {s.strip() for s in strayed})
+    outside = []
+    for tag, i1, i2, j1, j2 in SequenceMatcher(None, o, n, autojunk=False).get_opcodes():
+        if tag in ("equal", "delete"):
+            continue
+        near = o[max(0, i1 - 1):i2 + 1] if i1 == i2 else o[i1:i2]
+        if not any(x in names for x in near):
+            outside += [new[j] for j in range(j1, j2) if n[j] not in have]
+    unfixed = [line for line in names if any(line == other for other in n)]
     too_many = len(added) > grow * max(1, sum(names.values()))
-    return {"ok": not strayed and in_order and not too_many, "strayed": strayed, "moved": not in_order,
-            "added": added, "too_many_added": too_many, "unfixed": unfixed, "lines_same": len(keep) - len(strayed)}
+    return {"ok": not strayed and in_order and not too_many and not outside, "strayed": strayed, "moved": not in_order,
+            "added": added, "outside": outside, "too_many_added": too_many, "unfixed": unfixed,
+            "lines_same": len(keep) - len(strayed)}
 
 
 class Limit(Exception):
@@ -706,6 +726,8 @@ def strays(before: dict, written: dict, verdicts: dict) -> str:
                     why.append("- (lines you kept are out of their order: put them back in their order)")
                 if check["too_many_added"]:
                     why.append(f"- (you added {len(check['added'])} lines: at most {GROW} for each listed line)")
+                why += [f"- (you added this line where no listed line is; take it out: {line})"
+                        for line in check.get("outside") or []]
                 out.append(f"### Heading {name_of(number)}\n" + "\n".join(why))
         elif now is not None and now != part:
             out.append(f"### Heading {name_of(number)}\n- (this heading had no verdict: put it back exactly as it was)")
