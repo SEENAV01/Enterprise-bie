@@ -30,6 +30,39 @@ smart-city video analytics with DeepStream.
 
 State (10 December 2026): the checklist's four lecture lists checked on NPTEL; first experiment from them in BIE: eyes v5.
 
+## Where the courses stand (18 December 2026; reconciled at Navin's request, nothing reduced)
+
+The four checklist courses are a first subset, not the programme. Every course below stays a commitment: read deeply,
+asked Application, Innovation and Invention, and turned into measured code. The saancha-kit waits until 2c and 2d are
+complete (ROADMAP).
+
+- **Studied and used (the checklist's four).** All four lecture lists were checked on NPTEL's own pages.
+  - Visual Communication Design: the word-contrast check (a word under 3:1 stops a film) is IMPLEMENTED and measured.
+    A saliency map was tried and not made a check.
+  - Deep Learning for Computer Vision: eyes v5 (SAM cuts) is IMPLEMENTED and was used on jobs k16 and k17. A small CLIP
+    test scored 62 % against 15 % chance; it is not adopted, kept as evidence.
+  - Geometric Algorithms: one placement engine for words, names and arrows is IMPLEMENTED.
+  - Computer Graphics: only a demonstration so far (the PS II model from PDB 3WU2, Claude's demo).
+  - None of the four is finished; each still has its own list in the register's "Course directions".
+- **Touched through work, not yet studied as a course.**
+  - Software Testing: mutation testing (R2) and the held-out batches.
+  - AI Knowledge Representation and Reasoning: claims kept as data (`bie/brain/gyaan.py`), judged supported,
+    contradicted or unverified.
+  - Introduction to Information Retrieval: the almaari's index.
+  - These count as related work, not as the course studied.
+- **Not yet studied.**
+  - Group A: Generative AI for CV, CV (IIT Kharagpur), Modern CV, and the backups.
+  - Group B: Learner-Centric E-learning in STEM, and Interactive Games.
+  - Group C: Compiler Design, and AI Search Methods.
+  - Group D: LLMs, Generative AI and its mathematics, Reinforcement Learning, Graph Theory, the game theories, Systems for
+    ML, Scalable Data Science, and Applied Accelerated AI.
+  - All eight Special Series schools.
+- **Deferred to their stage, still committed.**
+  - Applied Accelerated AI, Systems for ML, Scalable Data Science and High Performance Computing: the factory (part 5).
+  - Reinforcement Learning and Algorithmic Aspects of ML: a learning checker, later.
+  - Game theory and Network Science: economics and policy content.
+  - Shape Modelling: drawn science pictures.
+
 ## First: the four-week checklist (they touch today's film faults)
 
 | Course | ID | Lectures chosen | For BIE | State |
