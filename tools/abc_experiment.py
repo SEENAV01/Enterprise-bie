@@ -17,6 +17,7 @@ Fixed before any result (written into cases.json, whose SHA-256 the report carri
   ``reviewer``: Codex on Navin's ChatGPT plan, ₹0, another provider than the writer).
 - A flags a case when the changed line has a contradicted claim the original line did not have; approves it when the
   changed line has a supported claim and none contradicted; else unresolved (an unverified claim) or silent (no claim).
+  Reported beside it (added after A's first count, so labelled): A's whole text layer as deployed (``gyaan.claims``).
 - C flags a case when it lists a "wrong", "misleading" or "outside_wrong" finding on the changed line. "unclear" and
   "missing" are counted apart. A flag on a line C also flagged in the unchanged script (the baseline run) is not
   credited to the change. C approves implicitly by silence; that silence on an error is a false approval.
@@ -141,6 +142,15 @@ def a_verdict(original: str, changed: str) -> str:
     return "unresolved" if now else "silent"
 
 
+def a_text_layer(original: str, changed: str) -> str:
+    """A as deployed: every text check of gyaan (its frames and the reader's contradictions, ``gyaan.claims``); a new
+    finding on the changed line flags it, else as ``a_verdict``. Built after batches 1 and 2: regression on batch 1."""
+    if set(gyaan.claims(changed)) - set(gyaan.claims(original)):
+        return "flag"
+    v = a_verdict(original, changed)
+    return "unresolved" if v == "flag" else v
+
+
 def _flags(review: dict) -> dict:
     """{line id: set of kinds} from a blind review record."""
     out = {}
@@ -248,6 +258,9 @@ def score(record: dict, reviews: dict | None = None, baseline: dict | None = Non
     a = {c["id"]: a_verdict(c["original"], c["changed"]) for c in record["cases"]}
     out["A"] = {"verdicts": a, **tally(record, a, len(record["cases"])),
                 "note": "regression: the reader was built after batches 1 and 2", "tokens": 0, "cost_inr": 0.0}
+    full = {c["id"]: a_text_layer(c["original"], c["changed"]) for c in record["cases"]}
+    out["A_text_layer"] = {"verdicts": full, **tally(record, full, len(record["cases"])),
+                           "note": "regression: gyaan's frames were built against what batches 1 and 2 missed"}
     if reviews:
         c = c_verdicts(record, reviews, baseline)
         ran = [n for n in record["variants"] if n in reviews]
@@ -289,7 +302,7 @@ def main(argv=None) -> int:
     base = json.loads(Path(a.baseline).read_text(encoding="utf-8")) if a.baseline else None
     bundles = {k: json.loads(Path(v).read_text(encoding="utf-8")) for k, v in (x.split("=", 1) for x in a.chhaya)}
     got = score(record, reviews, base, bundles)
-    for k in ("A", "B", "C", "B+C"):
+    for k in ("A", "A_text_layer", "B", "C", "B+C"):
         if k in got:
             got[k].pop("verdicts")
     print(json.dumps(got, ensure_ascii=False, indent=1))

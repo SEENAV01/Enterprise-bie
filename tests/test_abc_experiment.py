@@ -53,6 +53,8 @@ class Experiment(unittest.TestCase):
         self.assertEqual(x.a_verdict(self.cases[0]["original"], self.cases[0]["changed"]), "flag")
         self.assertEqual(x.a_verdict(self.cases[0]["original"], self.cases[0]["original"]), "approve")
         self.assertEqual(x.a_verdict("Yeh ek kahani hai.", "Yeh ek lambi kahani hai."), "silent")
+        self.assertEqual(x.a_text_layer("pH ka har ek number das guna fark hai.", "pH ka har ek number do guna fark hai."),
+                         "flag")                                  # a frame the reader's records do not hold
 
     def test_c_credits_a_science_flag_on_the_changed_line_only_when_the_baseline_had_none(self):
         record = {"cases": self.cases, "variants": {"v1": ["m1", "m2"], "v2": ["m3", "m4"]}, "lines": 3}
