@@ -53,6 +53,24 @@ class Daave(unittest.TestCase):
                          ["daava 1: book 'b9' is not an item this heading teaches"])
         self.assertIn("daave", [f["khana"] for f in sawaal.load()["line"]])
 
+    def test_what_run_one_taught(self):
+        """abc1 run 1's false alarms on unchanged lines, each a general fault (18 December 2026)."""
+        down = daave.claim(dict(MOVE, along="down the gradient"))
+        self.assertEqual(down["along"], 1)                                          # down a gradient is along it
+        self.assertEqual(daave.claim(dict(MOVE, along="up"))["along"], -1)
+        got = daave.outcomes("Lumen ka pH lagbhag 5 hai.", [{"relation": "count", "value": 5, "counted": "pH",
+                                                               "per": "lumen"}])
+        self.assertEqual(got[0]["truth"], gyaan.UNVERIFIED)                         # a count no fact holds
+        got = daave.outcomes("Aur H⁺ isi beech wali jagah mein jama hote hain.", [
+            {"relation": "site", "process": "respiration", "place": "intermembrane space"}])
+        self.assertEqual(got[0]["truth"], gyaan.SUPPORTED)                          # a part of the right organelle
+        got = daave.outcomes("Respiration chloroplast mein hoti hai.", [
+            {"relation": "site", "process": "respiration", "place": "chloroplast"}])
+        self.assertEqual(got[0]["truth"], gyaan.CONTRADICTED)
+        line = "NADPH banne ke liye H⁺ stroma se hi aate hain, kyunki enzyme stroma ki taraf baitha hai."
+        got = daave.outcomes(line, [{"relation": "move", "thing": "protons", "frm": "stroma", "to": "NADPH"}])
+        self.assertIsNone(got[0]["faithful"])                                       # the reader's stroma → stroma
+
 
 if __name__ == "__main__":
     unittest.main()
