@@ -147,6 +147,89 @@ learned.
 Write only inside {work}. When you are done, reply with one line per heading: its number, its sentences and the
 problems left."""
 
+# The per-heading way of a script job (Navin's goal of 18 December 2026: the whole biology book in three days on about
+# 30 % of the week's limit; NIYAM S-18: the writer keeps its session, memory, model and reasoning, and only how its work
+# is run changes, tried on an isolated copy and judged blind on whole headings). A heading of Chapter 11 took about 100
+# turns of a 300-400 thousand token context (job k2: 628 M input tokens for 17 headings), most of them spent paging the
+# 1 MB chapter_map.json and script.json, editing script.json in place and reading the project's log. Here the same
+# material is laid out per heading, the writer writes its heading into a file of its own, and BIE puts it in its place.
+LAYOUTS = ("file", "per_heading")
+PER_HEADING = """How the material is laid out for this job. It is the same material as {work}/chapter_map.json and
+{work}/script.json, which are still there: read them too whenever you need something these files do not show.
+- {work}/book/INDEX.md: the chapter's headings in the book's order with the file of each. {work}/book/<name>.md is one
+  heading of BIE's chapter file (every item with its words, terms, why steps, what it leads to, what the screen should
+  show, what must come first, a figure's labels); {work}/book/CHAPTER.md is the whole chapter file, with the summary,
+  the exercises, the concepts, their links, the prerequisites and the exam focus.
+- {work}/headings/<name>.json: the script so far, one heading per file, in BIE's script format.
+- Write each heading you write whole into {work}/new/<name>.json: one part, the same JSON object as a file in
+  {work}/headings/. BIE puts it into {work}/script.json in its place after you; leave script.json as it is. Your
+  self-check is the same, with --part {work}/new/<name>.json added.
+- docs/roadmap/STATUS.md is the project's log of work: nothing in it is for the script, so leave it unread here.
+<name> is the heading's number (11.7.1), "opening" for the chapter's opening and "recap" for the summary's recap.
+"""
+
+
+def file_name(number: str) -> str:
+    """A heading's file name in the per-heading layout: its number, "opening" for the chapter's opening."""
+    return number or "opening"
+
+
+def lay_out(work: Path, chapter: dict, script: dict) -> dict:
+    """The per-heading layout of a script job's material (``PER_HEADING``): {name: book file} for the headings."""
+    from bie.brain import chapter_file, studio_script
+    book, mine, new = work / "book", work / "headings", work / "new"
+    for folder in (book, mine, new):
+        folder.mkdir(exist_ok=True)
+    whole = chapter_file.markdown(chapter)
+    (book / "CHAPTER.md").write_text(whole, encoding="utf-8")
+    blocks = {}
+    for block in re.split(r"(?m)^(?=## )", whole):
+        if block.startswith("## "):
+            blocks[block.splitlines()[0][3:].strip()] = block
+    names, index = {}, ["# The chapter's headings, in the book's order", ""]
+    for heading in studio_script.headings(chapter):
+        number = heading["number"]
+        title = "Summary" if number == studio_script.RECAP else (" ".join(x for x in (number, heading["title"]) if x) or "Opening")
+        text = blocks.get(title)
+        name = file_name(number)
+        if text:
+            (book / f"{name}.md").write_text(text, encoding="utf-8")
+            names[name] = f"book/{name}.md"
+        index.append(f"- {name}: {heading['title']} ({len(heading['items'])} items)"
+                     + (f", book/{name}.md" if text else "") + (f", headings/{name}.json" if any(
+                         p.get("section") == number for p in script.get("parts") or []) else ""))
+    if blocks.get("Exercises"):
+        (book / "exercises.md").write_text(blocks["Exercises"], encoding="utf-8")
+        index.append("- exercises: the chapter's exercises, book/exercises.md (the script holds what they need)")
+    (book / "INDEX.md").write_text("\n".join(index) + "\n", encoding="utf-8")
+    for part in script.get("parts") or []:
+        (mine / f"{file_name(part.get('section') or '')}.json").write_text(
+            json.dumps(part, ensure_ascii=False), encoding="utf-8")
+    return names
+
+
+def take_new(work: Path, chapter: dict, wanted: list) -> list:
+    """The headings the writer wrote into ``new/`` put into script.json in their places; the names it wrote."""
+    from bie.brain import studio_script
+    written = json.loads((work / "script.json").read_text(encoding="utf-8"))
+    parts, taken = list(written.get("parts") or []), []
+    for number in wanted:
+        path = work / "new" / f"{file_name(number)}.json"
+        if not path.exists():
+            continue
+        try:
+            part = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"new/{path.name}: not JSON ({exc})") from None
+        if not isinstance(part, dict) or part.get("section") != number:
+            raise SystemExit(f"new/{path.name}: one part of heading {name_of(number)}")
+        parts = [p for p in parts if p.get("section") != number] + [part]
+        taken.append(number)
+    if taken:
+        (work / "script.json").write_text(studio_script.dump(dict(written, parts=in_order(parts, chapter))), encoding="utf-8")
+    return taken
+
+
 # A chapter job's heading (stage chapter): the WRITE task as c3 had it, and what this copy must know of the others.
 CHAPTER = """This is a chapter job: BIE has the chapter's headings written one after another in the chapter's order, each by a
 new copy of you, and this copy writes heading {heading} only. Its self-check is:
@@ -514,6 +597,15 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
             job = VERDICTS.format(work=work, items=items, grow=GROW)
         else:
             job = (VERDICT if verdict else WRITE).format(headings=", ".join(wanted), work=work, verdict=verdict)
+        layout = getattr(args, "layout", "") or "file"
+        if layout not in LAYOUTS:
+            raise SystemExit("layout: one of " + ", ".join(LAYOUTS))
+        if layout == "per_heading":
+            if verdict or verdicts:
+                raise SystemExit("layout per_heading: only for writing headings (a verdict job keeps the script's lines)")
+            lay_out(work, chapter, so_far)
+            job += "\n" + PER_HEADING.format(work=work)
+        summary["layout"] = layout
         task = (TAUGHT if base else "") + TASK.format(course=args.course or "", language=args.language or "Hinglish",
                                                       job=job, work=work, python=sys.executable)
         model = model_of(env)
@@ -526,6 +618,8 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
             raise SystemExit("the writer stopped at the plan's limit: " + stop.text) from None
         summary.update(usage=usage_of(result), turns=result.get("num_turns"),
                        writer_reply=str(result.get("result") or "")[-1500:], notional_usd=result.get("total_cost_usd"))
+        if layout == "per_heading":
+            summary["taken_from_new"] = take_new(work, chapter, wanted)
         written = json.loads((work / "script.json").read_text(encoding="utf-8"))
         if verdicts:
             stray = strays(so_far, written, verdicts)
@@ -1022,6 +1116,7 @@ def main(argv=None) -> int:
     parser.add_argument("--tokens", default="0")
     parser.add_argument("--verdict", default="")              # stage script: Navin's verdict on one heading of from_run
     parser.add_argument("--verdicts", default="")             # stage script: his verdicts on several headings (JSON, S-12)
+    parser.add_argument("--layout", default="file", choices=list(LAYOUTS))   # stage script: the material per heading
     parser.add_argument("--keep", default="")                 # stage chapter: the headings Navin chose, never rewritten
     parser.add_argument("--keep-from", default="")            # stage chapter: the run that holds them, when from_run does not
     parser.add_argument("--per-window", type=int, default=PER_WINDOW)

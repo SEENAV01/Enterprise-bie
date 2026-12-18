@@ -84,6 +84,29 @@ class SelfCheck(unittest.TestCase):
         self.assertGreater(voice["words_per_sentence"], 0)
         self.assertTrue(0 <= voice["talk_share"] <= 1)
 
+    def test_a_heading_in_its_own_file_is_checked_in_its_place(self):
+        # the per-heading way (18 December 2026): the writer's new heading is checked as if it stood in the script
+        mine = copy.deepcopy(parts()[1])
+        mine["points"][0]["says"] = ["Ek bilkul nayi line jo yahan likhi gayi."] + mine["points"][0]["says"]
+        merged = script_writer_check.with_part({"parts": parts()}, mine, chapter())
+        self.assertEqual([x["section"] for x in merged["parts"]], [x["section"] for x in parts()])
+        self.assertEqual(merged["parts"][1], mine)
+        alone = script_writer_check.with_part({"parts": [parts()[0]]}, mine, chapter())
+        self.assertEqual([x["section"] for x in alone["parts"]], [parts()[0]["section"], "11.6"])  # added in its place
+        with tempfile.TemporaryDirectory() as tmp:
+            s, c, m = Path(tmp) / "s.json", Path(tmp) / "c.json", Path(tmp) / "m.json"
+            s.write_text(json.dumps({"parts": parts()}), encoding="utf-8")
+            c.write_text(json.dumps(chapter()), encoding="utf-8")
+            m.write_text(json.dumps(mine), encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                script_writer_check.main(["--script", str(s), "--chapter", str(c), "--heading", "11.6", "--part", str(m)])
+            self.assertIn("11.6:", out.getvalue())
+            with self.assertRaises(SystemExit):                    # the file names another heading
+                script_writer_check.main(["--script", str(s), "--chapter", str(c), "--heading", "11.6.1", "--part", str(m)])
+        self.assertEqual(script_writer_check.check(merged, chapter(), "11.6")["voice"]["sentences"],
+                         script_writer_check.check({"parts": parts()}, chapter(), "11.6")["voice"]["sentences"] + 1)
+
     def test_a_heading_that_grew_a_lot_is_called_patching(self):
         now = parts()
         before = copy.deepcopy(now)
@@ -254,6 +277,14 @@ if chapter_heading:                                              # a chapter job
                       "usage": {"input_tokens": 10, "cache_read_input_tokens": 90, "output_tokens": 5}}))
     sys.exit(0)
 written = json.loads(open(os.environ["FAKE_PART"]).read())
+if os.environ.get("FAKE_NEW"):                                   # the per-heading way: its own file, script.json untouched
+    seen = {name: sorted(os.listdir(os.path.join(work, name))) for name in ("book", "headings", "new")}
+    open(os.environ["FAKE_NEW"], "w").write(json.dumps(seen))
+    open(os.path.join(work, "new", (written["section"] or "opening") + ".json"), "w").write(json.dumps(written))
+    open(work + "/YAADEIN_NEW.md", "w").write("- 11.6: seekha ki ...\n")
+    print(json.dumps({"type": "result", "is_error": False, "result": "11.6: 0 problems", "num_turns": 3,
+                      "session_id": "s1", "usage": {"input_tokens": 10, "output_tokens": 5}}))
+    sys.exit(0)
 script = json.load(open(work + "/script.json"))
 script["parts"] = [written if p.get("section") == written["section"] else p for p in script["parts"]]
 open(work + "/script.json", "w").write(json.dumps(script))
@@ -391,6 +422,73 @@ class VmClaude(WriterBase):
         self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
         task = self.call()["args"][self.call()["args"].index("-p") + 1]
         self.assertNotIn("packet", task)
+
+    def test_the_per_heading_way_lays_out_the_material_and_takes_the_heading_from_its_own_file(self):
+        # the writer's cost experiment (18 December 2026, NIYAM S-18): the same material, one heading per file; the
+        # writer writes its heading into new/ and BIE puts it in its place; every other heading stays as it was
+        import os
+        seen_file = Path(self.folder.name) / "seen.json"
+        os.environ["FAKE_NEW"] = str(seen_file)
+        try:
+            summary = self.vm_claude.script(self.args(fresh=True, layout="per_heading"), binary=str(self.fake))
+        finally:
+            os.environ.pop("FAKE_NEW")
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        self.assertEqual((summary["layout"], summary["taken_from_new"]), ("per_heading", ["11.6"]))
+        seen = json.loads(seen_file.read_text())
+        self.assertIn("INDEX.md", seen["book"])
+        self.assertIn("CHAPTER.md", seen["book"])
+        self.assertIn("11.6.md", seen["book"])
+        self.assertEqual(sorted(seen["headings"]), sorted(f"{p['section'] or 'opening'}.json" for p in parts()))
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        for words in ("book/INDEX.md", "--part", "/new/<name>.json", "leave it unread"):
+            self.assertIn(words, task)
+        self.assertNotIn("packet", task)                          # Navin, 27 November: no packet; all the material stays
+        script = json.loads((Path(self.folder.name) / "out" / "script.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["section"] for p in script["parts"]], [p["section"] for p in parts()])
+        written = next(p for p in script["parts"] if p["section"] == "11.6")
+        self.assertEqual(written["points"][0]["says"][0], "Yeh nayi line hai jo teacher ki tarah samjhati hai.")
+        self.assertEqual([p for p in script["parts"] if p["section"] != "11.6"],
+                         [p for p in parts() if p["section"] != "11.6"])
+
+    def test_the_file_way_stays_as_it_was(self):
+        summary = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
+        self.assertEqual(summary["layout"], "file")
+        self.assertNotIn("taken_from_new", summary)
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        self.assertNotIn("book/INDEX.md", task)
+
+    def test_the_per_heading_way_is_not_for_a_verdict(self):
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        summary = self.vm_claude.script(self.args(verdict="Navin ka verdict, lambi si baat yahan.", layout="per_heading"),
+                                        binary=str(self.fake))
+        self.assertEqual(summary["status"], "failed")
+        self.assertIn("layout per_heading", summary["error"])
+        self.assertFalse(Path(self.env["FAKE_LOG"]).exists())
+
+    def test_a_heading_file_must_hold_its_own_heading(self):
+        work = Path(self.folder.name) / "w"
+        (work / "new").mkdir(parents=True)
+        (work / "script.json").write_text(json.dumps({"chapter_title": "Ch", "parts": parts()}), encoding="utf-8")
+        (work / "new" / "11.6.json").write_text(json.dumps(parts()[0]), encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self.vm_claude.take_new(work, chapter(), ["11.6"])
+        (work / "new" / "11.6.json").write_text("{not json", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            self.vm_claude.take_new(work, chapter(), ["11.6"])
+        (work / "new" / "11.6.json").unlink()
+        self.assertEqual(self.vm_claude.take_new(work, chapter(), ["11.6"]), [])     # nothing written: nothing taken
+
+    def test_a_job_may_ask_for_the_per_heading_way_only_for_writing(self):
+        import codex_vm
+        job = {"job": codex_vm.JOB_SCHEMA, "id": "w1-layout-test", "section": "studio", "stage": "script",
+               "maker": "claude", "from_run": "https://x/run", "videos": "h11-7-1", "layout": "per_heading"}
+        cmd = codex_vm.argv(codex_vm.validate(job), Path("/tmp/o"))
+        self.assertEqual(cmd[cmd.index("--layout") + 1], "per_heading")
+        for bad in (dict(job, layout="packet"), dict(job, stage="tags"), dict(job, maker="codex"),
+                    dict(job, verdict="Navin: c3 hi rakho; shuruaat mein yaad rakhein.")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
 
     def test_without_the_taught_chat_a_job_stops_unless_it_says_fresh(self):
         summary = self.vm_claude.script(self.args(), binary=str(self.fake))       # Navin, 26 November: the writer is that chat
