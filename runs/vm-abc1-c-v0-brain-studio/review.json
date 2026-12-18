@@ -1,0 +1,33 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "11.6.3": {
+   "findings": [
+    {
+     "line": "11.6.3-k2.14",
+     "kind": "misleading",
+     "says": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "why": "“Osmotic” ka matlab membrane ke aar-paar kisi bhi cheez ka jaana nahi hai; osmosis specifically solvent, usually water, ki selectively permeable membrane se movement hai. Chemiosmosis mein H⁺ ka electrochemical gradient ke neeche flow ATP synthesis se coupled hota hai; use ordinary osmosis se alag batana chahiye.",
+     "book": "p012-i3",
+     "text": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "point": "11.6.3-k2"
+    }
+   ],
+   "summary": "Script book ke mukhya vichaar achchhi tarah sikhati hai, lekin “osmotic” ki vyakhya osmosis aur proton transport ko galat tarah mila deti hai.",
+   "rounds": 1,
+   "lines": 248
+  }
+ },
+ "counts": {
+  "wrong": 0,
+  "misleading": 1,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 0
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 14457,
+  "output_tokens": 357
+ }
+}
