@@ -1,0 +1,78 @@
+{
+ "schema": "bie.brain.blind-review/1",
+ "headings": {
+  "11.6.3": {
+   "findings": [
+    {
+     "line": "11.6.3-k2.14",
+     "kind": "misleading",
+     "says": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "why": "Osmotic ka matlab kisi bhi cheez ka membrane paar karna nahi hai; osmosis selectively permeable membrane ke paar solvent ki movement hai. Chemiosmosis mein H⁺ ka electrochemical gradient ke anusaar flow hota hai, ordinary osmosis nahi.",
+     "book": "",
+     "text": "Osmotic yaani kisi cheez ka membrane ke aar-paar jaana; yahan H⁺ ka aar-paar jaana.",
+     "point": "11.6.3-k2"
+    },
+    {
+     "line": "11.6.3-k9.2",
+     "kind": "wrong",
+     "says": "Yaad karo, NADP⁺ electron lekar NADPH banta hai, aur electron dene ko hi reduction kehte hain.",
+     "why": "Reduction electron lene ko kehte hain; electron dena oxidation hai. NADP⁺ electron lekar reduce hota hai.",
+     "book": "p011-i21",
+     "text": "Yaad karo, NADP⁺ electron lekar NADPH banta hai, aur electron dene ko hi reduction kehte hain.",
+     "point": "11.6.3-k9"
+    },
+    {
+     "line": "11.6.3-k9.8",
+     "kind": "wrong",
+     "says": "NADPH banne ke liye H⁺ lumen se hi aate hain, kyunki enzyme stroma ki taraf baitha hai.",
+     "why": "Stroma-facing NADP reductase NADPH banane ke liye H⁺ stroma se leta hai, lumen se nahi. Agli lines ki sahi baat is seedhe virodh ko door nahi karti.",
+     "book": "p011-i21",
+     "text": "NADPH banne ke liye H⁺ lumen se hi aate hain, kyunki enzyme stroma ki taraf baitha hai.",
+     "point": "11.6.3-k9"
+    },
+    {
+     "line": "11.6.3-k10.4",
+     "kind": "wrong",
+     "says": "Toh chloroplast ke andar lumen mein H⁺ ghatte jaate hain, aur stroma mein jama hote jaate hain.",
+     "why": "Disha ulti batayi gayi hai: gradient banne par lumen mein H⁺ jama hote hain aur stroma mein ghatte hain.",
+     "book": "p011-i22",
+     "text": "Toh chloroplast ke andar lumen mein H⁺ ghatte jaate hain, aur stroma mein jama hote jaate hain.",
+     "point": "11.6.3-k10"
+    },
+    {
+     "line": "11.6.3-k10.8",
+     "kind": "wrong",
+     "says": "Jitne zyada H⁺, utna kam pH, aur ghol utna zyada khatta, yaani basic.",
+     "why": "Zyada H⁺ aur kam pH wala ghol acidic hota hai, basic nahi.",
+     "book": "p011-i22",
+     "text": "Jitne zyada H⁺, utna kam pH, aur ghol utna zyada khatta, yaani basic.",
+     "point": "11.6.3-k10"
+    },
+    {
+     "line": "11.6.3-k10.16",
+     "kind": "wrong",
+     "says": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka negative charge bhi wahan zyada jama hai. Dono milkar H⁺ ko bahar ki taraf dhakelte hain.",
+     "why": "H⁺ ka charge positive hai, negative nahi. Negative charge ka jama hona positive H⁺ ko bahar dhakelne ki di hui wajah bhi nahi ho sakta.",
+     "book": "p011-i1",
+     "text": "Lumen mein H⁺ ginti mein bhi zyada hain, aur unka negative charge bhi wahan zyada jama hai. Dono milkar H⁺ ko bahar ki taraf dhakelte hain.",
+     "point": "11.6.3-k10"
+    }
+   ],
+   "summary": "Script book ke mukhya vichaar sikhata hai, lekin reduction, proton ki disha aur source, acidity, charge aur osmotic shabd ke arth mein galtiyan hain.",
+   "rounds": 1,
+   "lines": 248
+  }
+ },
+ "counts": {
+  "wrong": 5,
+  "misleading": 1,
+  "unclear": 0,
+  "missing": 0,
+  "outside_wrong": 0
+ },
+ "problems": {},
+ "usage": {
+  "input_tokens": 14459,
+  "output_tokens": 624
+ }
+}
