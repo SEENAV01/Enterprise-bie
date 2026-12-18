@@ -1,0 +1,15 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "w1c-photosynthesis-1171-turn-log",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-fx13-photosynthesis-ch11-atp-link-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-s4-photosynthesis-naksha-v2-brain-studio",
+ "videos": "h11-7-1",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 11: Photosynthesis in Higher Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "note": "The writer's cost experiment, the turn log (PR #498): heading 11.7.1 written again the per-heading way (as w1b: 77 turns, 22.6 M input tokens, 10.7 minutes) so SUMMARY.json shows where the turns go (tools, files read, edits, self-checks, the context of each call; none of the words). An isolated copy: the chapter script of record (fx13) is not changed. Claude plan, Rs 0.",
+ "layout": "per_heading"
+}
