@@ -374,6 +374,34 @@ def play(work: Path, python: str, run=subprocess.run) -> dict:
     return {k: {x: v.get(x) for x in ("ok", "stuck", "missing", "errors", "seconds")} for k, v in got.items()}
 
 
+def keep_first_eye(work: Path) -> dict | None:
+    """The first play's new eye on the game's things (``tools/khel_play.py`` report["eye"]["things"], 18 December) set
+    aside before the review: written beside the work folder (``eye-first.json``, published with the run) and taken out
+    of the reports the review reads, so the review sees what it saw on every earlier game and the eye's findings can be
+    set beside the review's own (review.md) without one having copied the other. Returns its counts for the summary."""
+    kept = {}
+    for folder in ("play", "play-tablet"):
+        rep = work / folder / "report.json"
+        try:
+            report = json.loads(rep.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        eye = report.get("eye")
+        if not isinstance(eye, dict):
+            continue
+        kept[folder] = eye
+        if "things" in eye:
+            report["eye"] = {k: v for k, v in eye.items() if k != "things"}
+            rep.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not kept:
+        return None
+    (work.parent / "eye-first.json").write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8")
+    things = (kept.get("play") or {}).get("things") or []
+    return {"things": len(things), "by_rule": {r: sum(1 for t in things if t and t[0] == r)
+                                               for r in sorted({t[0] for t in things if t})},
+            "tablet_things": len((kept.get("play-tablet") or {}).get("things") or [])}
+
+
 def sheets(folder: Path, per: int = 9, cols: int = 3, width: int = 560) -> list:
     """The play's pictures nine to a sheet, each labelled with its file name (the review read 60 to 80 pictures one by
     one before: job kh2's review took 109 turns)."""
@@ -553,6 +581,11 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
             return {"ok": all(v.get("ok") for v in played.values())}
 
         first = make("1")
+        # the eye's findings on the first play, kept apart from the review (19 December 2026): measured beside the
+        # review's fixes on a real game before anything about the picture review changes
+        first_eye = keep_first_eye(work)
+        if first_eye is not None:
+            summary["eye 1"] = first_eye
         world_notes = ""
         if (work / "KHEL.world.json").exists():
             found = json.loads((work / "KHEL.world.json").read_text(encoding="utf-8"))
