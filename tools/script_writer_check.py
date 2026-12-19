@@ -66,7 +66,7 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     if part is None:
         raise SystemExit(f"heading {number} is not in the script")
     earlier = [p for p in script.get("parts") or [] if p.get("section") in order[:n]]
-    later = [t for h in heads[n + 1:] for t, _ in studio_script.first_terms(h) if studio_script._technical(t)]
+    later = studio_script.later_terms(heads, n)
     out = {"heading": number, "problems": studio_script.problems(part, heads[n], chapter, earlier, later),
            "voice": voice(part),
            "book_figure": [{"point": pid, "line": k, "why": why, "says": text}

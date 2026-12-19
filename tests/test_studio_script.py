@@ -135,6 +135,21 @@ class Script(unittest.TestCase):
     def test_schema_is_strict_ready(self):
         self.assertTrue(strict_ready(studio_script.SCHEMA))
 
+    def test_a_term_the_book_used_earlier_is_not_a_later_heading_term_even_where_the_map_marks_it_later(self):
+        # the Chapter 12 map of 19 December 2026 put O₂'s ★ on 12.7, though 12.1 uses it: 12.5, written alone, was sent
+        # back for every O₂ it said
+        def head(number, content, *terms):
+            return {"number": number, "rows": [{"id": number + "-i1", "content": content,
+                                                "terms": [{"term": t, "first_here": True} for t in terms]}]}
+        heads = [head("12.1", "Plants require O₂ for respiration and give out CO₂."),
+                 head("12.5", "There can be a net gain of 38 ATP molecules."),
+                 head("12.7", "The ratio of CO₂ evolved to O₂ consumed is the respiratory quotient (RQ).", "O₂", "RQ")]
+        self.assertEqual(studio_script.later_terms(heads, 1), ["RQ"])          # O₂ is the book's since 12.1
+        self.assertEqual(studio_script.later_terms(heads, 0), ["RQ"])
+        heads[0] = head("12.1", "Plants breathe through stomata and lenticels.")
+        self.assertEqual(studio_script.later_terms(heads, 1), ["O₂", "RQ"])    # never used before: still a later term
+        self.assertEqual(studio_script.later_terms(heads, 2), [])
+
     def test_the_headings_follow_the_book_and_hold_only_teachable_body_items(self):
         heads = studio_script.headings(chapter())
         self.assertEqual([(h["number"], h["items"]) for h in heads],

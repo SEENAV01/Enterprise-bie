@@ -629,8 +629,7 @@ def bie_checks(parts: list, chapter: dict, wanted: list) -> tuple:
             continue
         n = order.index(number)
         earlier = [p for p in parts if p.get("section") in order[:n]]
-        later = [t for h in list(heads.values())[n + 1:] for t, _ in studio_script.first_terms(h)
-                 if studio_script._technical(t)]
+        later = studio_script.later_terms(list(heads.values()), n)
         found = studio_script.problems(part, heads[number], chapter, earlier, later)
         rounds.append({"section": number, "rounds": [{"round": 1, "problems": found, "writer": "claude"}]})
         if found:
