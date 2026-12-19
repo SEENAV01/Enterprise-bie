@@ -64,6 +64,8 @@ class Permissions(unittest.TestCase):
         self.assertIn(f"Read(/{golden}/**)", refused)                      # the golden film of the same heading
         self.assertIn(f"Read(/{ROOT / '.claude/skills/bie-scene-planner/references/vyakaran.md'})", refused)
         self.assertNotIn("--resume", cmd)
+        self.assertEqual(cmd[cmd.index("--output-format") + 1], "stream-json")   # the turns come back as a turn log
+        self.assertIn("--verbose", cmd)
         later = vm_claude_film.command("task", work, binary="claude", python="py", env=env, session="s1")
         self.assertEqual(later[-2:], ["--resume", "s1"])                   # the later steps go on in the same session
         self.assertEqual(vm_claude_film.held("h11-6-3b"), [])               # no golden film there: nothing held

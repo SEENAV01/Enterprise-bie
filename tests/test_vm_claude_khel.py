@@ -75,6 +75,8 @@ class Inputs(unittest.TestCase):
             self.assertIn(f"Read(/{ROOT / rel}/**)", refused)
         for secret in ("/c", "/etc", "/root"):
             self.assertIn(f"Read(/{secret}/**)", refused)
+        self.assertEqual(cmd[cmd.index("--output-format") + 1], "stream-json")   # the turns come back as a turn log
+        self.assertIn("--verbose", cmd)
 
 
 class TheJob(unittest.TestCase):
@@ -204,9 +206,12 @@ class Stage(unittest.TestCase):
                         (work / "review.md").write_text("r1_05: the bubble covered PQ; moved the view", encoding="utf-8")
                     else:
                         steps.append("fix")
-                    return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
-                                                                            "usage": {"input_tokens": 10, "output_tokens": 5}}),
-                                           stderr="")
+                    events = [{"type": "assistant", "message": {"id": "m1", "usage": {"input_tokens": 7, "cache_read_input_tokens": 3},
+                                                                "content": [{"type": "tool_use", "name": "Bash", "input": {
+                                                                    "command": "py tools/khel_check.py --form x"}}]}},
+                              {"type": "result", "result": "ok", "session_id": "s1",
+                               "usage": {"input_tokens": 10, "output_tokens": 5}}]
+                    return SimpleNamespace(returncode=0, stdout="\n".join(json.dumps(e) for e in events), stderr="")
                 if "khel_check.py" in joined or "--world-only" in joined:      # BIE's own check and world: for real
                     return subprocess.run(cmd, **{k: v for k, v in kw.items() if k in ("capture_output", "text", "timeout", "cwd")})
                 if "khel_build.py" in joined:                                  # the page with voices: faked (no Kokoro here)
@@ -230,6 +235,8 @@ class Stage(unittest.TestCase):
             summary = vm_claude_khel.run_khel(args, run=fake_run, binary="claude", python="")
             self.assertEqual(summary["status"], "ok", summary.get("error"))
             self.assertEqual(steps, ["plan", "review"])
+            plan = next(s for s in summary["steps"] if s["step"] == "plan")
+            self.assertEqual((plan["turn_log"]["calls"], plan["turn_log"]["checks"]), (1, 1))   # each step's turns, no words
             self.assertEqual(sorted(played), ["play", "play", "play-tablet", "play-tablet"])   # both sizes at once
             self.assertTrue((out / "work" / "play" / "sheet-01.jpg").exists())
             self.assertEqual(summary["check"], {"after_plan": 0, "problems": [], "after_review": 0})

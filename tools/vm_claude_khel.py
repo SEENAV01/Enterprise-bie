@@ -217,8 +217,9 @@ def command(task: str, work: Path, *, binary: str, python: str, env: dict, sessi
     for rel in HOLD:
         path = ROOT / rel
         refused += [f"Read(/{path}/**)", f"Read(/{path})"]
-    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", effort or vm_claude.EFFORT, "--output-format", "json",
-           "--permission-mode", "dontAsk", "--add-dir", str(work),
+    # stream-json: the step's turns come back with its result as a turn log (no words), to see where a game's share goes
+    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", effort or vm_claude.EFFORT,
+           "--output-format", "stream-json", "--verbose", "--permission-mode", "dontAsk", "--add-dir", str(work),
            "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
            f"Edit(/{work}/**)", f"Bash({python} tools/khel_check.py *)",
            "--disallowedTools", *refused]
@@ -516,6 +517,7 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
                     summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
                 summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
                                          "turns": result.get("num_turns"), "usage": got,
+                                         "turn_log": result.get("turn_log") or {},
                                          "minutes": round((time.time() - t0) / 60, 2)})
 
         def step(name: str, task: str):

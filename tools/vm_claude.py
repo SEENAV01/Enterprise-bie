@@ -554,6 +554,7 @@ def read_result(stdout: str) -> dict:
 
 
 TOOL_TARGETS = ("file_path", "pattern", "path", "command")
+CHECKS = ("script_writer_check", "film_check", "khel_check")     # the stages' own self-checks, as the log counts them
 
 
 def turn_log(events: list) -> dict:
@@ -584,7 +585,7 @@ def turn_log(events: list) -> dict:
                 reads[_short(target)] += 1
             elif name in ("Edit", "Write", "MultiEdit"):
                 writes[f"{name} {_short(target)}"] += 1
-            elif name == "Bash" and "script_writer_check" in target:
+            elif name == "Bash" and any(check in target for check in CHECKS):
                 checks += 1
     return {"calls": len(contexts), "tools": dict(tools.most_common()), "reads": dict(reads.most_common(25)),
             "writes": dict(writes.most_common(15)), "checks": checks,
