@@ -45,12 +45,17 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   (−18 %): the chat's own words, not the files it read, are most of its memory. Heading 11.7.1 by the slim copy (m2): 73
   model calls, 32.1 M, 23.8 minutes, 0 problems (more turns than A's runs: turns vary 38-73 calls from run to run).
   Blind test 2 (the slim copy's heading against w1a2, the book's lines beside each point): his first tap was withdrawn
-  (11:40, he had not read the page); having read it (11:47): **"meri final choice Y hai, lekin bahut bade antar se
-  nahi"**, Y being w1a2, today's writer with its whole memory: Y better at storytelling, curiosity, flow and natural
-  teaching, untangling the child's own confusion before the terms, one running misaal (the jasoos and the laal topi);
-  X (the slim copy) better at the experiment that found RuBP and the numbers, its several misaals breaking the flow.
-  The slim copy stays out of production; his words go into the writer's yaadein. Next: the new-session writer's
-  heading (job n1) blind beside w1a2.
+  (11:40, he had not read the page). The text sent at 11:47 ("meri final choice Y hai, lekin bahut bade antar se nahi
+  ...") was Astra's review, not his verdict (Navin, 13:25: "wo pehle wala review astra ka tha"); Claude had recorded it
+  as his (corrected here, in NIYAM and in the writer's yaadein). Two outside reviews: Astra's for Y (story, flow, the
+  child's confusion before the terms, one running misaal), Gemini's slightly for X (the CO₂-stop experiment, the worked
+  numbers, a picture closer to the molecule; Y stronger on exam traps). Claude's opinion, not blind: Y slightly, for his
+  rules (the puzzle before the names, one thread, the exam's fine points; X's lines 60-62 tell the scientists' slip as
+  history, the kind of line he had removed from 11.7.1 on 4 December), keeping X's experiment and its two-CO₂ count as
+  good. **Navin's verdict (19 December, 14:03): "thik hai y par hi chalte hai"**, Y being w1a2, today's writer with its
+  whole memory. The slim copy stays out of production; it was not cheaper either (m2 32.1 M against w1a2's 30.5 M).
+  Next: the new-session writer's heading (job n2; n1 had still forked the taught chat, fixed in PR #507) blind beside
+  w1a2.
 - **The goal measured (19 December):** a heading costs about 23 M for its script (9-32 M over 5 runs), about 2 M for
   its chhaya, about 10 M per film part and about 25 M for its game; the book (about 265 heading parts) about 6-7 weeks of
   Max 5x, about 4.5 with every cut found so far. **Navin's card: "3: design badlaav ka research"**: a writer from a new

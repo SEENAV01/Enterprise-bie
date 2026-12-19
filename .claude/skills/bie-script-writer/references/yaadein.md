@@ -298,13 +298,18 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
 ## 2026-12-19 · Heading 11.7.1 written three times on isolated copies, two blind tests (Navin's verdicts)
 
 - Test 1, today's way against the material laid out per heading: "X behtar", X being today's way (the jasoos and the laal
-  topi). Test 2, today's writer against a slim copy of its memory: "meri final choice Y hai, lekin bahut bade antar se
-  nahi", Y again today's writer. Both other ways stay out.
-- His words on test 2, as a teacher and as a Class 11 student: "Y storytelling, curiosity, conceptual flow aur natural
-  teaching mein behtar hai. Y ki sabse badi khoobi hai ki pehle bachche ke mann ki asli uljhan suljhati hai, phir
-  terminology samjhati hai ... Y mein jasoos aur laal topi wali kahani poore concept ko ek dhaage mein baandhkar rakhti
-  hai. X mein maala, bus stop aur tiffin ki alag-alag misaalon se thoda flow toot raha hai. X ki ek khoobi zaroor hai ki
-  woh experiment ke zariye samjhati hai ki vaigyanikon ne RuBP ko kaise pehchana."
-- Learned: untangle the child's own confusion first, then give the term; one running misaal carries the whole heading
-  (several small ones break the flow); and keep what X did well: the experiment that shows how the scientists found it,
-  with the numbers worked.
+  topi). Test 2, today's writer against a slim copy of its memory: his verdict at 14:03, "thik hai y par hi chalte hai",
+  Y again today's writer (jasoos, laal topi, two autos); X the slim copy (maala, bus stop, tiffin). Both other ways stay out.
+- Before his verdict he read two outside reviews (the words below are reviews, not his):
+  - Astra, for Y: "Y storytelling, curiosity, conceptual flow aur natural teaching mein behtar hai. Y ki sabse badi khoobi
+    hai ki pehle bachche ke mann ki asli uljhan suljhati hai, phir terminology samjhati hai ... X mein maala, bus stop aur
+    tiffin ki alag-alag misaalon se thoda flow toot raha hai. X ki ek khoobi zaroor hai ki woh experiment ke zariye
+    samjhati hai ki vaigyanikon ne RuBP ko kaise pehchana."
+  - Gemini, slightly for X: X's CO₂-stop experiment makes the five-carbon acceptor feel earned; its maala maps closer to
+    the molecule; Y is stronger on exam traps (phosphate has no carbon, acceptor against enzyme, the 3 of C₃) and on
+    the order of the reveal.
+- Learned (as the skill already says): untangle the child's own confusion first, then give the term; one running misaal
+  carries the whole heading; tell a mistake of the scientists as a lesson, never as invented history (his 4 December
+  fix in this same heading; X's "unhone sirf ek chhoti maala dekhi" was that kind of line). Worth keeping when it is
+  true: an experiment that shows how the scientists found it (here Calvin's team stopping CO₂: RuBP piled up, PGA fell),
+  and a worked count (two CO₂, two RuBP, four PGA).
