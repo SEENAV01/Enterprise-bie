@@ -1,0 +1,1590 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.4.2",
+   "goal": "Glucose ke carbon CO₂ bankar nikal gaye, aur oxygen kahin kaam nahi aayi; phir oxygen ke bina hum aur paudhe jee kyun nahi paate?",
+   "misaal": "tanki aur motor: electron bijli, complex I, III aur IV teen motor jo H⁺ ko chhat ki tanki (intermembrane space) mein chadhati hain, ATP synthase tanki ke girte paani se ghoomti chakki, aur O₂ bijli ke taar ka aakhri sira",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p007-i35",
+     "kind": "book",
+     "term": "",
+     "fact": "Respiration ke agle kadam NADH+H⁺ aur FADH₂ mein jama energy ko bahar nikalte aur kaam mein lagate hain."
+    },
+    {
+     "id": "f2",
+     "item": "p007-i35",
+     "kind": "book",
+     "term": "",
+     "fact": "Iske liye NADH+H⁺ aur FADH₂ electron transport system se oxidised hote hain, aur unke electron O₂ tak pahunchkar H₂O banate hain."
+    },
+    {
+     "id": "f3",
+     "item": "p007-i35",
+     "kind": "word",
+     "term": "oxidised",
+     "fact": "Oxidised: electron (hydrogen ke saath) de dena; electron lene wala reduced hota hai."
+    },
+    {
+     "id": "f4",
+     "item": "p007-i35",
+     "kind": "word",
+     "term": "Oxidative Phosphorylation",
+     "fact": "Oxidative phosphorylation: oxidation-reduction ki energy se ADP par phosphate jodkar ATP banana."
+    },
+    {
+     "id": "f5",
+     "item": "p007-i35",
+     "kind": "base",
+     "term": "",
+     "fact": "Krebs cycle (citric acid cycle) tak: glucose ke saare chhe carbon CO₂ ban chuke; ek glucose par pyruvate ke acetyl CoA banne aur Krebs cycle mein aath NADH aur do FADH₂, glycolysis mein do NADH; ATP ab tak chaar; energy zyadatar in reduced coenzymes mein."
+    },
+    {
+     "id": "f6",
+     "item": "p007-i35",
+     "kind": "base",
+     "term": "",
+     "fact": "Oxidation = electron (aur hydrogen) dena, reduction = electron lena; oxidation se electron nikalte hain; ATP synthesis = ADP aur phosphate se ATP banana."
+    },
+    {
+     "id": "f7",
+     "item": "p007-i35",
+     "kind": "extra",
+     "term": "",
+     "fact": "Glycolysis, pyruvate ke badalne aur Krebs cycle mein O₂ gas nahi lagti; CO₂ glucose ke carbon se banti hai, aur O₂ ETS ke aakhir mein paani banti hai."
+    },
+    {
+     "id": "f8",
+     "item": "p007-i36",
+     "kind": "book",
+     "term": "",
+     "fact": "Jis metabolic pathway se electron ek carrier se doosre carrier tak jaata hai, use electron transport system (ETS) kehte hain."
+    },
+    {
+     "id": "f9",
+     "item": "p007-i36",
+     "kind": "word",
+     "term": "electron transport system",
+     "fact": "Electron transport system (ETS): electron ko carrier se carrier aage le jaane wali kadi; transport = aage le jaana."
+    },
+    {
+     "id": "f10",
+     "item": "p007-i36",
+     "kind": "base",
+     "term": "",
+     "fact": "Electron carriers: electron lekar aage dene wale molecule; metabolic pathway: reactions ki kadi jisme ek ka nateeja agle ka shuru."
+    },
+    {
+     "id": "f11",
+     "item": "p007-i37",
+     "kind": "book",
+     "term": "",
+     "fact": "ETS inner mitochondrial membrane mein hota hai."
+    },
+    {
+     "id": "f12",
+     "item": "p007-i37",
+     "kind": "word",
+     "term": "inner mitochondrial membrane",
+     "fact": "Inner mitochondrial membrane: mitochondria ki andar wali membrane, jo mud kar cristae banati hai."
+    },
+    {
+     "id": "f13",
+     "item": "p007-i37",
+     "kind": "base",
+     "term": "",
+     "fact": "Mitochondria (mitochondrion) ki do membranes: bahar wali aur andar wali (inner membrane); andar ka gaadha dravya matrix, jahan Krebs cycle; dono ke beech intermembrane space."
+    },
+    {
+     "id": "f14",
+     "item": "p009-i3",
+     "kind": "word",
+     "term": "intermembrane space",
+     "fact": "Intermembrane space: mitochondria ki dono membranes ke beech ki patli jagah."
+    },
+    {
+     "id": "f15",
+     "item": "p008-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Krebs cycle mein matrix mein bane NADH ko NADH dehydrogenase (complex I) oxidise karta hai."
+    },
+    {
+     "id": "f16",
+     "item": "p008-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Complex I se electron ubiquinone ko jaate hain, jo inner membrane ke andar hai."
+    },
+    {
+     "id": "f17",
+     "item": "p008-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Ubiquinone ko FADH₂ se bhi reducing equivalents milte hain, complex II ke zariye; yeh FADH₂ Krebs cycle mein succinate ke oxidation se banta hai."
+    },
+    {
+     "id": "f18",
+     "item": "p008-i1",
+     "kind": "word",
+     "term": "ubiquinone",
+     "fact": "Ubiquinone (UQ): inner membrane mein tairta chhota carrier; ubi = har jagah, kyunki yeh lagbhag har jeev mein milta hai."
+    },
+    {
+     "id": "f19",
+     "item": "p008-i1",
+     "kind": "word",
+     "term": "reducing equivalents",
+     "fact": "Reducing equivalents: hydrogen ke saath aaye electron, jo kisi molecule ko reduce kar sakein."
+    },
+    {
+     "id": "f20",
+     "item": "p008-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Complex II wahi succinate dehydrogenase hai jo Krebs cycle mein succinate ko fumarate banata hai; Krebs cycle ka yahi ek enzyme inner membrane mein dhansa hai."
+    },
+    {
+     "id": "f21",
+     "item": "p008-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Dehydrogenase: de = hataana, hydrogen hataane wala enzyme (-ase = enzyme); complex = membrane ka bada protein-jhund; NADH aur FADH₂ reduced coenzymes; ubiquinone common electron acceptor."
+    },
+    {
+     "id": "f22",
+     "item": "p008-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Reduced ubiquinone (ubiquinol) cytochrome bc₁ complex (complex III) ke zariye cytochrome c ko electron dekar oxidised hota hai."
+    },
+    {
+     "id": "f23",
+     "item": "p008-i2",
+     "kind": "word",
+     "term": "ubiquinol",
+     "fact": "Ubiquinol (UQH₂): electron aur do hydrogen lekar reduced hua ubiquinone."
+    },
+    {
+     "id": "f24",
+     "item": "p008-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "Cytochrome: cyto = koshika, chrome = rang; iron wala rangeen protein jo electron leta-deta hai; a, b, c akshar alag cytochrome ki pehchaan."
+    },
+    {
+     "id": "f25",
+     "item": "p008-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Cytochrome c ek chhota protein hai, inner membrane ki bahari sataha se juda, aur complex III aur IV ke beech electron le jaane wala mobile carrier hai."
+    },
+    {
+     "id": "f26",
+     "item": "p008-i3",
+     "kind": "word",
+     "term": "mobile carrier",
+     "fact": "Mobile carrier: ek jagah na tikkar, chal-phir kar electron pahunchane wala carrier."
+    },
+    {
+     "id": "f27",
+     "item": "p008-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Cytochrome c ek baar mein ek hi electron le jaata hai."
+    },
+    {
+     "id": "f28",
+     "item": "p008-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Complex IV cytochrome c oxidase complex hai, jisme cytochromes a aur a₃, aur do copper centres hain."
+    },
+    {
+     "id": "f29",
+     "item": "p008-i4",
+     "kind": "word",
+     "term": "cytochrome c oxidase",
+     "fact": "Cytochrome c oxidase: cytochrome c ka electron lekar (use oxidise karke) O₂ ko dene wala enzyme."
+    },
+    {
+     "id": "f30",
+     "item": "p008-i32",
+     "kind": "book",
+     "term": "",
+     "fact": "Complex IV ke paas matrix ki taraf ½O₂ + 2H⁺ + 2e⁻ → H₂O, yaani paani banta hai."
+    },
+    {
+     "id": "f31",
+     "item": "p008-i32",
+     "kind": "word",
+     "term": "½O₂",
+     "fact": "½O₂: aadha O₂ molecule, yaani ek oxygen atom; ek O₂ mein do atom, ek paani ke liye ek atom chahiye."
+    },
+    {
+     "id": "f32",
+     "item": "p008-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Electron complex I se IV tak carrier se carrier jaate hain, aur yeh safar ATP synthase (complex V) ke saath coupled hai, jisse ADP aur inorganic phosphate se ATP banta hai."
+    },
+    {
+     "id": "f33",
+     "item": "p008-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Proton gradient: complex I, III aur IV electron transport ki energy se H⁺ ko matrix se intermembrane space mein dhakelte hain; H⁺ zyada se kam ki taraf ATP synthase se lautte hain."
+    },
+    {
+     "id": "f34",
+     "item": "p008-i5",
+     "kind": "word",
+     "term": "coupled",
+     "fact": "Coupled: aise bandhe hue ki ek ruke toh doosra bhi ruk jaaye."
+    },
+    {
+     "id": "f35",
+     "item": "p008-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Inorganic phosphate (Pᵢ): bina carbon wala phosphate; ADP aur ATP; ADP + Pᵢ se ATP."
+    },
+    {
+     "id": "f36",
+     "item": "p008-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "ATP kitne banenge, yeh electron donor par tika hai: ek NADH ke oxidation se 3 ATP, aur ek FADH₂ se 2 ATP."
+    },
+    {
+     "id": "f37",
+     "item": "p008-i6",
+     "kind": "word",
+     "term": "electron donor",
+     "fact": "Electron donor: electron dene wala molecule, yahan NADH ya FADH₂; donor = dene wala."
+    },
+    {
+     "id": "f38",
+     "item": "p008-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "H⁺ ki ginti se: NADH par 4 + 4 + 2 = 10 H⁺, FADH₂ par 4 + 2 = 6 H⁺; har ATP ke 4 H⁺ se 2.5 aur 1.5 ATP; aaj ke naap bhi lagbhag 2.5 aur 1.5; 3 aur 2 puraani poori sankhya, exam mein yahi."
+    },
+    {
+     "id": "f39",
+     "item": "p008-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Electron-entry: NADH ke electron complex I se, FADH₂ ke complex II se; complex II H⁺ nahi dhakelta (proton gradient coupling)."
+    },
+    {
+     "id": "f40",
+     "item": "p008-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Aerobic respiration sirf oxygen ke hone par hota hai, par oxygen ka kaam process ke terminal stage, yaani aakhri kadam, tak seemit hai."
+    },
+    {
+     "id": "f41",
+     "item": "p008-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Phir bhi oxygen ka hona bahut zaroori hai, kyunki woh system se hydrogen hata kar poore process ko chalati hai; oxygen final hydrogen acceptor hai."
+    },
+    {
+     "id": "f42",
+     "item": "p008-i7",
+     "kind": "word",
+     "term": "final hydrogen acceptor",
+     "fact": "Final hydrogen acceptor: aakhir mein hydrogen (electron aur H⁺) lene wala, yahan O₂, jo paani banti hai; final = aakhri, acceptor = lene wala; ise final electron acceptor bhi kehte hain."
+    },
+    {
+     "id": "f43",
+     "item": "p008-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "O₂ na ho to complex IV se peeche tak saare carriers bhare reh jaate hain, NADH oxidise nahi hota, NAD⁺ nahi banta, Krebs cycle aur ATP banna ruk jaata hai; paani bhari mitti mein jadein O₂ ke bina fermentation par tikti hain aur kamzor hoti hain."
+    },
+    {
+     "id": "f44",
+     "item": "p008-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Water formation: O₂ electron aur H⁺ lekar paani (water) banti hai; oxidised aur reduced carriers; complex IV aakhri complex."
+    },
+    {
+     "id": "f45",
+     "item": "p008-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Is figure mein inner mitochondrial membrane ka ETS: complex I se IV, UQ, cytochrome c, H⁺ ke teer, ATP synthase aur electrochemical gradient."
+    },
+    {
+     "id": "f46",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "Inter-membrane space",
+     "fact": "Membrane ke ek taraf inter-membrane space, doosri taraf matrix; beech mein inner mitochondrial membrane."
+    },
+    {
+     "id": "f47",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "NADH + H⁺",
+     "fact": "Matrix ki taraf NADH + H⁺ complex I ko 2e⁻ (do electron) deta hai aur NAD⁺ ban jaata hai; e⁻ = electron."
+    },
+    {
+     "id": "f48",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "FMN",
+     "fact": "Complex I ke andar pehla carrier FMN, riboflavin (vitamin B2) se bana."
+    },
+    {
+     "id": "f49",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "Fe-S",
+     "fact": "Fe-S: iron (Fe) aur sulphur (S) ke kendra, complex I, II aur III mein."
+    },
+    {
+     "id": "f50",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "UQH₂",
+     "fact": "Electron aur hydrogen lekar UQ, UQH₂ ban jaata hai."
+    },
+    {
+     "id": "f51",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "Succinate; Fumarate",
+     "fact": "Complex II par succinate se fumarate; electron FAD aur Fe-S se UQ tak."
+    },
+    {
+     "id": "f52",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "Cyt b; Cyt C₁",
+     "fact": "Complex III ke andar Cyt b, Fe-S aur Cyt c₁; Cyt = cytochrome."
+    },
+    {
+     "id": "f53",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "Cyt c",
+     "fact": "Do jagah Cyt c: ek hi mobile cytochrome c, complex III se IV tak aata-jaata."
+    },
+    {
+     "id": "f54",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "CuA; Cyt a; Cyt a₃; CuB",
+     "fact": "Complex IV ke andar CuA, Cyt a, Cyt a₃ aur CuB; Cu = copper; electron inse hote hue O₂ tak."
+    },
+    {
+     "id": "f55",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "H⁺",
+     "fact": "H⁺ ke teer matrix se inter-membrane space ki taraf: complex I par 4H⁺, III par 4H⁺, IV par 2H⁺; complex II par koi nahi."
+    },
+    {
+     "id": "f56",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "F₀; F₁",
+     "fact": "ATP synthase: F₀ membrane mein dhansa, F₁ sir matrix ki taraf; H⁺ F₀ se lautte, F₁ ke paas ADP + Pᵢ se ATP."
+    },
+    {
+     "id": "f57",
+     "item": "p008-i8",
+     "kind": "label",
+     "term": "Electrochemical gradient",
+     "fact": "Neeche ka teer electrochemical gradient: inter-membrane space ki taraf + charge, matrix ki taraf −."
+    },
+    {
+     "id": "f58",
+     "item": "p008-i39",
+     "kind": "book",
+     "term": "",
+     "fact": "Photophosphorylation mein proton gradient roshni ki energy se banta hai; respiration mein yahi kaam oxidation-reduction ki energy karti hai."
+    },
+    {
+     "id": "f59",
+     "item": "p008-i39",
+     "kind": "word",
+     "term": "photophosphorylation",
+     "fact": "Photophosphorylation: roshni ki energy se bani H⁺ ki dhalaan se ATP banana; photo = roshni, phosphorylation = phosphate jodna."
+    },
+    {
+     "id": "f60",
+     "item": "p008-i39",
+     "kind": "base",
+     "term": "",
+     "fact": "Chloroplast mein thylakoid membrane ke aar-paar H⁺ ki dhalaan (proton gradient) roshni se, aur ATP synthase se ATP; redox = oxidation-reduction."
+    },
+    {
+     "id": "f61",
+     "item": "p008-i40",
+     "kind": "book",
+     "term": "",
+     "fact": "Isi wajah se respiration mein ATP banne ko oxidative phosphorylation kehte hain."
+    },
+    {
+     "id": "f62",
+     "item": "p008-i41",
+     "kind": "book",
+     "term": "",
+     "fact": "Membrane se jude ATP synthesis ka tareeka chemiosmotic hypothesis samjhati hai, jo photosynthesis mein padha tha; ETS mein nikli energy se ATP synthase (complex V) ATP banata hai."
+    },
+    {
+     "id": "f63",
+     "item": "p008-i41",
+     "kind": "word",
+     "term": "chemiosmotic hypothesis",
+     "fact": "Chemiosmotic hypothesis: chemi = rasayanik kaam (ATP banana), osmotic = membrane ke aar-paar H⁺ ka jaana (paani wala osmosis nahi); hypothesis = sujhaya gaya vichaar jise prayog parakhte hain."
+    },
+    {
+     "id": "f64",
+     "item": "p008-i41",
+     "kind": "extra",
+     "term": "",
+     "fact": "Peter Mitchell ne yeh vichaar 1961 mein mitochondria aur chloroplast dono ke liye diya; 1978 mein Nobel puraskaar."
+    },
+    {
+     "id": "f65",
+     "item": "p009-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "ATP synthase (complex V) ke do bade hisse hain: F₁ aur F₀."
+    },
+    {
+     "id": "f66",
+     "item": "p009-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "F₁ headpiece ek peripheral membrane protein complex hai, aur isme ADP aur inorganic phosphate se ATP banane ki jagah hai."
+    },
+    {
+     "id": "f67",
+     "item": "p009-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "F₀ ek integral membrane protein complex hai, jo channel banata hai jisse protons inner membrane paar karte hain."
+    },
+    {
+     "id": "f68",
+     "item": "p009-i1",
+     "kind": "word",
+     "term": "ATP synthase",
+     "fact": "ATP synthase: ATP banane wala enzyme; synthase = banane wala enzyme."
+    },
+    {
+     "id": "f69",
+     "item": "p009-i1",
+     "kind": "word",
+     "term": "F₁ headpiece",
+     "fact": "F₁ headpiece: ATP synthase ka matrix ki taraf nikla gol sir; head = sir."
+    },
+    {
+     "id": "f70",
+     "item": "p009-i1",
+     "kind": "word",
+     "term": "peripheral membrane protein complex",
+     "fact": "Peripheral membrane protein complex: membrane ki sataha se juda, andar na dhansa protein-jhund; peripheral = kinare wala."
+    },
+    {
+     "id": "f71",
+     "item": "p009-i1",
+     "kind": "word",
+     "term": "integral membrane protein complex",
+     "fact": "Integral membrane protein complex: membrane ke aar-paar dhansa protein-jhund; integral = poori tarah andar juda."
+    },
+    {
+     "id": "f72",
+     "item": "p009-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "F₀ ko F-o padhte hain; o oligomycin se hai, jo isi hisse ko rokta hai."
+    },
+    {
+     "id": "f73",
+     "item": "p009-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Proteins as enzymes: enzyme ek protein hai jo reaction tez karta hai; ATP aur ADP; proton gradient."
+    },
+    {
+     "id": "f74",
+     "item": "p009-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Protons ka channel se guzarna F₁ ki catalytic site par ATP banne ke saath coupled hai."
+    },
+    {
+     "id": "f75",
+     "item": "p009-i2",
+     "kind": "word",
+     "term": "catalytic site",
+     "fact": "Catalytic site: enzyme ki woh jagah jahan reaction hoti hai; catalytic = reaction tez karne wala."
+    },
+    {
+     "id": "f76",
+     "item": "p009-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "H⁺ ke guzarne se F₀ ka chhalla ghoomta hai, aur yeh ghoomna F₁ ki shakal badal kar ATP banwata hai."
+    },
+    {
+     "id": "f77",
+     "item": "p009-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Har ek ATP ke liye 4H⁺ F₀ se hote hue intermembrane space se matrix mein jaate hain, electrochemical proton gradient ke neeche ki taraf."
+    },
+    {
+     "id": "f78",
+     "item": "p009-i3",
+     "kind": "word",
+     "term": "electrochemical proton gradient",
+     "fact": "Electrochemical proton gradient: H⁺ ki dhalaan jo do farq se bani: electro = charge (electrical) ka farq, chemical = H⁺ ki ginti (concentration) ka farq; gradient = dhalaan."
+    },
+    {
+     "id": "f79",
+     "item": "p009-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Is figure mein mitochondria mein ATP synthesis: membrane mein F₀, matrix ki taraf F₁, F₀ se 4H⁺ matrix ki taraf, F₁ par ADP aur Pi se ATP."
+    },
+    {
+     "id": "f80",
+     "item": "p009-i4",
+     "kind": "label",
+     "term": "Outer side",
+     "fact": "Membrane ke ek taraf outer side, jo intermembrane space wali taraf hai."
+    },
+    {
+     "id": "f81",
+     "item": "p009-i4",
+     "kind": "label",
+     "term": "4H⁺",
+     "fact": "4H⁺ ka teer F₀ ke andar se matrix ki taraf: har ATP ke liye chaar H⁺."
+    },
+    {
+     "id": "f82",
+     "item": "p009-i4",
+     "kind": "label",
+     "term": "ADP; Pi",
+     "fact": "F₁ ke neeche ADP aur Pi (inorganic phosphate) andar aate hain."
+    },
+    {
+     "id": "f83",
+     "item": "p009-i4",
+     "kind": "label",
+     "term": "ATP",
+     "fact": "F₁ ke upar ATP nikalta hai."
+    },
+    {
+     "id": "f84",
+     "item": "p009-i4",
+     "kind": "label",
+     "term": "Matrix",
+     "fact": "Doosri taraf matrix, jismein F₁ ka sir latka hai."
+    },
+    {
+     "id": "f85",
+     "item": "p008-i32",
+     "kind": "label",
+     "term": "½O₂",
+     "fact": "Samikaran ke shuru mein ½O₂: aadha O₂ molecule, yaani ek oxygen atom."
+    },
+    {
+     "id": "f86",
+     "item": "p008-i32",
+     "kind": "label",
+     "term": "H⁺",
+     "fact": "2H⁺: matrix se aaye do H⁺, jo electron ke saath oxygen se judte hain."
+    },
+    {
+     "id": "f87",
+     "item": "p008-i32",
+     "kind": "label",
+     "term": "H₂O",
+     "fact": "Teer ke baad H₂O: bana hua paani."
+    },
+    {
+     "id": "f88",
+     "item": "p008-i32",
+     "kind": "label",
+     "term": "O₂",
+     "fact": "O₂: saans ki oxygen ka molecule, jisme do oxygen atom; paani ke ek molecule ko uska aadha chahiye."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.4.2-k1",
+     "kind": "overview",
+     "teaches": [
+      "p007-i35"
+     ],
+     "recalls": [],
+     "says": [
+      "Pichhli baar humne citric acid cycle dekha, jise Krebs cycle bhi kehte hain. Wahan tak aate-aate glucose ke saare chhe carbon CO₂ bankar nikal gaye.",
+      "Ek glucose par, pyruvate ke badalne mein aur Krebs cycle mein, milkar aath NADH aur do FADH₂ bane.",
+      "Aur do NADH glycolysis mein pehle hi ban chuke the.",
+      "Yaad rakhein: ab tak ATP ka kul faayda sirf chaar hai. Glucose ki zyadatar energy abhi NADH aur FADH₂ mein band hai.",
+      "Yeh band energy kaise khulti hai, yeh aage hum dekhenge. Par pehle ek ajeeb baat par gaur karo.",
+      "Glycolysis, pyruvate ka badalna aur Krebs cycle: in teeno mein oxygen ka ek bhi molecule kaam nahi aaya.",
+      "Toh glucose ke carbon CO₂ bankar nikal gaye, aur oxygen kahin kaam nahi aayi. Phir oxygen ke bina hum aur paudhe jee kyun nahi paate?",
+      "Oxygen ke bina hum aur paudhe jee kyun nahi paate, iska jawab isi band energy mein chhupa hai.",
+      "Aksar hum sochte hain ki saans mein li gayi oxygen hi CO₂ bankar bahar nikalti hai. Par aisa nahi hai: CO₂ glucose ke carbon se ban chuki hai, oxygen gas ke bina.",
+      "Ab dekho, NADH aur FADH₂ mein electron, hydrogen ke saath, bhare hue hain. Isliye inhe reduced coenzymes kehte hain.",
+      "Respiration ke agle kadam inhi ki band energy ko nikalte hain, aur kaam mein lagate hain.",
+      "Iske liye NADH aur FADH₂ apne electron de dete hain. Electron de dene ko oxidation kehte hain; isliye kehte hain ki yeh oxidised hote hain.",
+      "Aur jo molecule electron le leta hai, woh reduced ho jaata hai.",
+      "Yeh electron ek carrier se agle carrier tak aage badhte hain, aur aakhir mein O₂ tak pahunchte hain.",
+      "Wahan O₂ electron aur H⁺ lekar H₂O, yaani paani, ban jaati hai.",
+      "Toh saans ki oxygen ka thikana CO₂ nahi, paani hai.",
+      "Chalo, aaj ke poore safar ko pehle teen kaamon mein dekh lete hain.",
+      "Pehla kaam: electron carriers ki ek kadi mein ek ke baad ek aage badhte hain.",
+      "Doosra kaam: is safar mein nikli energy se H⁺ ek khaas jagah mein bhare jaate hain.",
+      "Teesra kaam: yeh H⁺ ATP synthase naam ki machine se lautte hain, aur tab ATP banta hai.",
+      "Aur saath mein hum yeh bhi samjhenge ki aakhri sire par baithi oxygen itni zaroori kyun hai."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "plain",
+      "ask",
+      "answer",
+      "galat",
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f5",
+      "f6",
+      "f7"
+     ],
+     "terms": [
+      {
+       "term": "oxidised",
+       "meaning": "electron (hydrogen ke saath) de dena; jo electron leta hai woh reduced hota hai"
+      },
+      {
+       "term": "NADH",
+       "meaning": "reduced coenzyme: NAD⁺ jisme electron aur hydrogen bhare hain; glycolysis aur Krebs cycle mein banta hai"
+      },
+      {
+       "term": "O₂",
+       "meaning": "saans ki oxygen ka molecule, jisme do oxygen atom hain"
+      }
+     ],
+     "screen": "Pichhla milan: matrix mein ghoomta citric acid cycle (Krebs cycle) ka chakkar, usse nikalte CO₂ ke bulbule aur ginti '6 carbon → 6 CO₂'; ek tray mein aath NADH aur do FADH₂ ki chamakti batteriyan, alag se glycolysis ke do NADH; kone mein 'ATP ab tak: 4'. Neeche 'Yaad rakhein: energy NADH aur FADH₂ mein band'. Phir teen dabbe (glycolysis, pyruvate ka badalna, Krebs cycle), har ek par O₂ ka kata hua nishaan, aur sawaal 'Oxygen ke bina jee kyun nahi paate?'. Saans ki O₂ se CO₂ ki taraf jaate teer par kata nishaan; CO₂ ka teer glucose ke carbon se. NADH aur FADH₂ se electron nikalte, carrier se carrier aage, aakhir mein O₂ + H⁺ se paani ki boond 'H₂O'. Aakhir mein teen kaam ke teen dabbe: 1 electron ki kadi, 2 H⁺ bharna, 3 ATP synthase se ATP; ek kone mein O₂ par sawaal ka nishaan jo khula rehta hai.",
+     "outside_book": "Ginti (aath NADH aur do FADH₂ mitochondria mein, do NADH glycolysis mein; ab tak chaar ATP) pichhli headings ki; saans ki O₂ CO₂ nahi, paani banti hai (CO₂ ka carbon glucose se) jod kar galat dharna todi. NADH aur O₂ pichhli headings (glycolysis, Krebs cycle) se jaane-pehchaane hain; chapter map unhe ek baad wali heading ka naya term ginta hai sirf likhne ke dhang (NADH + H⁺ / NADH) ki wajah se, isliye yahan unka chhota arth terms mein diya.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k2",
+     "kind": "explain",
+     "teaches": [
+      "p007-i36",
+      "p007-i37"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab pehla sawaal: electron ka yeh safar hota kahan hai?",
+      "Electron ka yeh safar hota hai mitochondria mein, aur theek-theek kahein toh uski andar wali membrane mein.",
+      "Yaad karo, mitochondria ki do membranes hoti hain: ek bahar wali chikni membrane, aur ek andar wali.",
+      "Andar wali membrane kai jagah andar ki taraf mudi hoti hai. In modon ko cristae kehte hain; inse membrane ki sataha bahut badh jaati hai.",
+      "Is andar wali membrane ke bhi andar gaadha dravya matrix hai, jahan Krebs cycle chalta hai.",
+      "Aur dono membranes ke beech ki patli jagah intermembrane space hai. Is jagah ka naam aaj aap baar-baar sunoge.",
+      "Ab is andar wali membrane ka poora naam suno: inner mitochondrial membrane. Inner yaani andar wali, aur mitochondrial yaani mitochondria ki.",
+      "Socho, Krebs cycle ne matrix mein NADH aur FADH₂ banaye. Theek bagal wali yahi membrane unki energy kholti hai.",
+      "Is membrane mein kai electron carriers ek line mein baithe hain.",
+      "Electron ek carrier se agle carrier par jaata hai, jaise aag bujhaate waqt baalti haath se haath jaati hai.",
+      "Electron ke is raaste ko electron transport system, yaani ETS, kehte hain.",
+      "Naam khud batata hai: transport yaani aage le jaana, aur system yaani poora intezaam.",
+      "Yeh reactions ki ek kadi hai, jisme ek ka nateeja agle ka shuru hai. Aisi kadi ko metabolic pathway kehte hain.",
+      "ETS membrane mein isliye baitha hai, kyunki ise H⁺ ko ek deewar ke paar bhejna hai.",
+      "Toh yaad rakho: ETS inner mitochondrial membrane mein hota hai, matrix mein nahi."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "known",
+      "known",
+      "known",
+      "term",
+      "plain",
+      "plain",
+      "picture",
+      "term",
+      "plain",
+      "plain",
+      "why",
+      "fact"
+     ],
+     "uses": [
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14"
+     ],
+     "terms": [
+      {
+       "term": "inner mitochondrial membrane",
+       "meaning": "mitochondria ki andar wali membrane, jo mud kar cristae banati hai; ETS isi mein hai"
+      },
+      {
+       "term": "electron transport system",
+       "meaning": "carriers ki kadi jisme electron ek carrier se agle carrier tak aage jaata hai"
+      },
+      {
+       "term": "ETS",
+       "meaning": "electron transport system ka chhota naam"
+      },
+      {
+       "term": "intermembrane space",
+       "meaning": "mitochondria ki bahar wali aur andar wali membrane ke beech ki patli jagah"
+      }
+     ],
+     "screen": "Mitochondria ka bada cutaway: bahar ki chikni membrane, andar ki mudi hui membrane (cristae), beech ki patli intermembrane space, aur sabse andar matrix jahan Krebs cycle ka chakkar ghoom raha hai. Andar wali membrane roshan, naam 'inner mitochondrial membrane' (inner = andar wali). Matrix mein bane NADH aur FADH₂ bagal ki membrane ki taraf. Membrane mein ek line mein baithe carriers, electron ek se agle par koodta; kone mein aag bujhaati line mein haath se haath jaati baalti. Naam 'electron transport system (ETS)', 'transport = aage le jaana'. Aakhir mein 'ETS: inner mitochondrial membrane mein, matrix mein nahi'.",
+     "outside_book": "Cristae (andar wali membrane ke mod jo sataha badhate hain) aur baalti ki line ki chhoti misaal teacher ki taraf se.",
+     "prepares": [
+      "p013-i9",
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k3",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab is poore kaam ko ghar ki motor aur chhat ki tanki se samjho.",
+      "Ghar mein neeche ka paani apne-aap chhat ki tanki tak nahi chadhta. Use motor chadhati hai, aur motor bijli se chalti hai.",
+      "Bijli ke taar mein asal mein electron hi behte hain. Toh NADH aur FADH₂ se nikle electron hi hamari bijli hain.",
+      "Electron ke raaste mein teen jagah aisi motor lagi hain; aage hum inhe complex ke naam se pehchanenge.",
+      "Har motor electron ki taakat se H⁺ ko matrix se uthati hai. Phir unhe intermembrane space mein bhar deti hai, jaise paani tanki mein.",
+      "Tanki bhar gayi, toh paani neeche aana chahta hai. Neeche aate paani ke raaste mein ek chakki lagi hai, jo uske zor se ghoomti hai.",
+      "Yeh chakki ATP synthase hai. Intermembrane space ke H⁺ isi se matrix mein lautte hain, aur iske ghoomne se ATP banta hai.",
+      "Ab ek aur baat socho: torch ki battery ka ek sira hata do, toh bulb ka kya hoga?",
+      "Battery ka sira hatate hi bulb turant bujh jaata hai, chahe battery poori bhari ho.",
+      "Bijli tabhi behti hai jab taar ka aakhri sira juda ho.",
+      "Electron ke raaste ka aakhri sira O₂ hai; wahan pahunchkar electron paani mein chale jaate hain.",
+      "Toh tanki wali is misaal mein electron bijli hain, aur teen motor H⁺ dhakelne wale complex. Chhat ki tanki intermembrane space hai, aur chakki ATP synthase.",
+      "Aur O₂ bijli ke taar ka aakhri sira hai, jiske bina NADH kitna bhi bhara ho, bijli nahi behti."
+     ],
+     "roles": [
+      "picture",
+      "picture",
+      "plain",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "ask",
+      "answer",
+      "plain",
+      "picture",
+      "picture",
+      "picture"
+     ],
+     "uses": [
+      "f2",
+      "f33"
+     ],
+     "terms": [],
+     "screen": "Ek ghar ka cutaway: neeche paani ki hauz, ek bijli ke taar par teen motor, chhat par tanki; taar mein chalti chhoti chingariyan (electron); har motor paani ko upar tanki mein bharti; tanki se neeche aata paani ek chakki ghumata. Phir torch: battery ka ek sira hataate hi bulb bujhta. Phir taar ka aakhri sira, us par 'O₂'. Aakhir mein jod ki parchi: bijli = electron, teen motor = complex, chhat ki tanki = intermembrane space, chakki = ATP synthase, taar ka aakhri sira = O₂.",
+     "outside_book": "Ghar ki motor, chhat ki tanki aur torch ki battery ki misaal teacher ki apni.",
+     "prepares": [],
+     "answer": "Bijli = NADH aur FADH₂ ke electron; teen motor = H⁺ dhakelne wale complex I, III aur IV; neeche ka paani = matrix ke H⁺; chhat ki tanki = intermembrane space; tanki se neeche aata paani = matrix mein lautte H⁺; chakki = ATP synthase (H⁺ ke bahav se ghoom kar ATP banata hai); taar ka aakhri sira = O₂ (final acceptor); bhari battery = NADH.",
+     "watch_out": "Electron taar ki tarah lagaataar nahi behte, ek carrier se agle carrier par jaate hain; H⁺ paani nahi, charge wale kan hain, isliye unki dhalaan mein charge ka farq bhi hai; ghar ki motor ko bijli bahar se milti hai, par yahan energy electron ke safar se hi nikalti hai; tanki upar-neeche hai, jabki H⁺ membrane ke aar-paar jaate hain."
+    },
+    {
+     "id": "12.4.2-k4",
+     "kind": "explain",
+     "teaches": [
+      "p008-i1"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab safar ki shuruaat dekho: NADH apne electron sabse pehle kise deta hai?",
+      "NADH apne electron sabse pehle membrane mein baithe ek bade protein-jhund ko deta hai.",
+      "ETS mein aise chaar bade protein-jhund electron aage badhate hain. Har ek ko complex kehte hain, aur inhe I, II, III aur IV number diye gaye hain.",
+      "Yeh pehla jhund complex I hai, aur iska naam NADH dehydrogenase hai.",
+      "Naam todo: de yaani hataana, phir hydrogen, aur aakhir ka -ase yaani enzyme. Matlab NADH se hydrogen hataane wala enzyme.",
+      "Krebs cycle ke dauraan matrix mein bane NADH yahin oxidised hote hain. NADH apne do electron dekar NAD⁺ ban jaata hai.",
+      "Phir complex I yeh electron ubiquinone ko de deta hai, jo inner membrane ke andar hi rehta hai.",
+      "Ubiquinone ek chhota carrier hai, jo membrane ki charbi jaisi parat mein idhar-udhar tairta rehta hai.",
+      "Iska naam bhi samjho: ubi yaani har jagah, kyunki yeh lagbhag har jeev ki koshika mein milta hai.",
+      "Ab FADH₂ ko yaad karo. Krebs cycle mein jab succinate se fumarate banta hai, tab FAD electron lekar FADH₂ banta hai.",
+      "Yeh kaam complex II karta hai, jiska naam succinate dehydrogenase hai, yaani succinate se hydrogen hataane wala enzyme.",
+      "Dekho, yeh wahi enzyme hai jo Krebs cycle mein kaam karta hai. Krebs cycle ka yahi ek enzyme membrane mein dhansa hota hai.",
+      "Toh FADH₂ ke electron, hydrogen ke saath, complex II se hote hue usi ubiquinone par pahunchte hain.",
+      "Electron aur hydrogen ke aise jode, jo kisi molecule ko reduce kar sakein, reducing equivalents kehlate hain.",
+      "Isliye ubiquinone ko reducing equivalents do raaston se milte hain. NADH se complex I ke zariye, aur FADH₂ se complex II ke zariye.",
+      "Ubiquinone ko dono raaston se electron isliye mil paate hain, kyunki woh ek jagah bandha nahi, tairta rehta hai.",
+      "Tanki ki misaal mein socho: complex I pehli motor hai. FADH₂ ka taar is pehli motor ke baad judta hai; iska asar hum thodi der mein ginenge."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "known",
+      "fact",
+      "plain",
+      "fact",
+      "term",
+      "fact",
+      "why",
+      "picture"
+     ],
+     "uses": [
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21"
+     ],
+     "terms": [
+      {
+       "term": "NADH dehydrogenase",
+       "meaning": "complex I: NADH se hydrogen (electron) hataane wala enzyme; de = hataana, -ase = enzyme"
+      },
+      {
+       "term": "ubiquinone",
+       "meaning": "UQ: inner membrane mein tairta chhota carrier jo complex I aur II se electron leta hai; ubi = har jagah"
+      },
+      {
+       "term": "reducing equivalents",
+       "meaning": "hydrogen ke saath aaye electron, jo kisi molecule ko reduce kar sakte hain"
+      }
+     ],
+     "screen": "Inner membrane paas se: matrix ki taraf se NADH aata, membrane mein ek bada protein-jhund 'complex I = NADH dehydrogenase' (de + hydrogen + ase) do electron leta, NADH se NAD⁺ banta. Electron ek chhote tairte carrier 'ubiquinone (UQ)' par; 'ubi = har jagah'. Phir Krebs cycle ka chhota chitra: succinate → fumarate, FAD → FADH₂; membrane mein 'complex II = succinate dehydrogenase'; uske electron bhi usi UQ par. Do teer ek hi UQ par milte, label 'reducing equivalents'. Kone mein tanki: pehli motor ke baad judta FADH₂ ka taar.",
+     "outside_book": "Ubiquinone ke naam ka ubi (ubiquitous, har jagah); ubiquinone membrane mein tairta hai; complex II wahi succinate dehydrogenase jo Krebs cycle ka akela membrane mein dhansa enzyme hai: teacher ki jodi hui baatein.",
+     "prepares": [
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k5",
+     "kind": "explain",
+     "teaches": [
+      "p008-i2",
+      "p008-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Jo molecule electron aur hydrogen le leta hai, woh reduced ho jaata hai, yeh humne abhi dekha.",
+      "Toh electron aur do hydrogen lekar ubiquinone reduced ho jaata hai. Is reduced roop ko ubiquinol kehte hain.",
+      "Chhote mein ubiquinone ko UQ, aur ubiquinol ko UQH₂ likhte hain. H₂ batata hai ki do hydrogen jud gaye.",
+      "Ab ubiquinol apne electron aage de deta hai, aur khud oxidised hokar phir se ubiquinone ban jaata hai.",
+      "Uske electron complex III se hote hue cytochrome c tak jaate hain.",
+      "Complex III ka naam cytochrome bc₁ complex hai.",
+      "Cytochrome naam bhi todo: cyto yaani koshika, aur chrome yaani rang. Yeh rangeen protein hain, jinke iron wale hisse electron pakadte hain.",
+      "Inke aage lage a, b, c jaise akshar bas alag-alag cytochrome ki pehchaan hain.",
+      "Par ek baat ajeeb hai: complex III aur complex IV membrane mein alag-alag baithe hain. Toh electron beech ka faasla kaise paar karta hai?",
+      "Electron beech ka faasla cytochrome c ke saath paar karta hai.",
+      "Dekho, cytochrome c ek chhota protein hai. Yeh inner membrane ki bahari sataha se laga rehta hai, yaani intermembrane space ki taraf.",
+      "Yeh complex III se electron leta hai, aur sataha par chalkar complex IV tak de aata hai.",
+      "Bilkul ek dakiye ki tarah, jo ek ghar se chitthi lekar doosre ghar tak pahunchata hai.",
+      "Jo carrier ek jagah tikta nahi, balki chal-phir kar electron pahunchata hai, use mobile carrier kehte hain.",
+      "Isliye cytochrome c complex III aur IV ke beech electron le jaane wala mobile carrier hai.",
+      "Cytochrome c ko chalna isliye padta hai, kyunki complex III aur IV aapas mein jude nahi hain.",
+      "Yeh ek baar mein sirf ek electron le jaata hai. Isliye do electron ke liye ise do chakkar lagane padte hain.",
+      "Exam ke liye yaad rakho: cytochrome c membrane ke andar nahi, uski bahari sataha par hai. Aur yeh kisi complex ka hissa nahi."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "plain",
+      "fact",
+      "fact",
+      "term",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "picture",
+      "term",
+      "fact",
+      "why",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27"
+     ],
+     "terms": [
+      {
+       "term": "ubiquinol",
+       "meaning": "UQH₂: electron aur do hydrogen lekar reduced hua ubiquinone"
+      },
+      {
+       "term": "cytochrome bc₁ complex",
+       "meaning": "complex III: ubiquinol se electron lekar cytochrome c ko dene wala protein-jhund"
+      },
+      {
+       "term": "mobile carrier",
+       "meaning": "ek jagah na tikkar, chal-phir kar electron pahunchane wala carrier, jaise cytochrome c"
+      }
+     ],
+     "screen": "Inner membrane mein UQ do electron aur do H⁺ lekar UQH₂ (ubiquinol) banta, phir electron dekar wapas UQ; electron membrane ke ek bade jhund 'complex III = cytochrome bc₁ complex' mein. Kone mein naam ke hisse: cyto = koshika, chrome = rang, aur iron wale hisse par baitha electron. Complex III aur complex IV ke beech ka faasla aur '?'. Phir ek chhota protein 'cytochrome c' membrane ki bahari sataha par, intermembrane space ki taraf, ek electron lekar complex IV tak chalta aur laut-ta; kone mein chitthi le jaata dakiya. Label 'mobile carrier'. Do electron ke liye cytochrome c ke do chakkar. Neeche 'cytochrome c: membrane ke andar nahi, bahari sataha par'.",
+     "outside_book": "Cytochrome ke naam ke hisse (cyto = koshika, chrome = rang, iron wala hissa) aur cytochrome c ek baar mein ek electron le jaata hai: teacher ki jodi hui baatein.",
+     "prepares": [
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k6",
+     "kind": "explain",
+     "teaches": [
+      "p008-i4",
+      "p008-i32"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab cytochrome c electron lekar safar ke aakhri complex, complex IV, tak pahunchta hai.",
+      "Complex IV ka naam cytochrome c oxidase hai.",
+      "Naam hi kaam batata hai: yeh cytochrome c ko oxidise karta hai, yaani uska electron le leta hai.",
+      "Dekho, iske andar do cytochrome hain, cytochrome a aur cytochrome a₃. Saath mein do copper centres bhi hain.",
+      "Copper ka chinh Cu hai, isliye in do kendron ko CuA aur CuB kehte hain. A aur B bas pehchaan ke akshar hain.",
+      "Toh electron complex IV mein hi kyun nahi ruk jaate?",
+      "Electron complex IV mein isliye nahi rukte, kyunki yeh unhe aakhir mein O₂ ko de deta hai.",
+      "Dekho, O₂ yahan electron ke saath matrix ke H⁺ bhi le leti hai, aur paani ban jaata hai.",
+      "Ise hum yun likhte hain: ½O₂ + 2H⁺ + 2e⁻ → H₂O.",
+      "Par yahan poore O₂ ki jagah aadha O₂ kyun liya gaya?",
+      "Yahan aadha O₂ isliye liya gaya, kyunki ek O₂ molecule mein do oxygen atom hote hain. Ek paani ke molecule ko ek hi atom chahiye.",
+      "Toh do paani ke molecule banane hon, tab ek poora O₂ lagta hai.",
+      "Yahi saans ki oxygen ka asli kaam hai: ETS ke aakhri sire par electron lekar paani banna."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "plain",
+      "ask",
+      "why",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "link"
+     ],
+     "uses": [
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f44",
+      "f85",
+      "f86",
+      "f87",
+      "f88"
+     ],
+     "terms": [
+      {
+       "term": "cytochrome c oxidase",
+       "meaning": "complex IV: cytochrome c ka electron lekar O₂ ko dene wala enzyme; isme cytochrome a, a₃ aur do copper kendra"
+      },
+      {
+       "term": "½O₂",
+       "meaning": "aadha O₂ molecule, yaani ek oxygen atom, jo ek paani ka molecule banata hai"
+      }
+     ],
+     "screen": "Complex IV paas se: cytochrome c electron dekar laut-ta; andar 'cytochrome a', 'cytochrome a₃' aur do copper kendra 'CuA', 'CuB' (Cu = copper). Sawaal 'electron yahan kyun nahi rukte?'; electron inse hote hue ek O₂ tak; matrix ki taraf se do H⁺ aate; ek oxygen atom, do H⁺ aur do electron milkar paani ki boond. Neeche samikaran '½O₂ + 2H⁺ + 2e⁻ → H₂O', har hissa baari-baari roshan: ½O₂, 2H⁺, teer, H₂O. Phir ek O₂ ke do atom alag hokar do paani ke molecule banate.",
+     "outside_book": "Samikaran mein do electron (2e⁻) bhi likhe, taaki dono taraf charge barabar ho; ½O₂ ka arth teacher ne samjhaya.",
+     "prepares": [
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k7",
+     "kind": "explain",
+     "teaches": [
+      "p008-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab tak humne electron ka poora raasta dekha. Complex I ya II, phir ubiquinone, complex III, cytochrome c, complex IV, aur aakhir mein O₂.",
+      "Par is raaste mein ATP to kahin bana hi nahi. Toh electron ki energy gayi kahan?",
+      "Electron ki energy gayi H⁺ ko ek taraf dhakelne mein.",
+      "Dekho, har carrier tak pahunchte-pahunchte electron thodi-thodi energy chhodta jaata hai.",
+      "Yeh energy ek jhatke mein nahi, chhoti kishton mein nikalti hai. Isliye uska zyada hissa pakda ja sakta hai, aur kam hissa bekar garmi bankar udta hai.",
+      "Complex I, complex III aur complex IV is energy se H⁺ ko matrix se uthakar intermembrane space mein dhakel dete hain.",
+      "Yahi hamari tanki wali motor hai. Jaise bijli se motor paani chadhati hai, waise electron ki energy se teen complex H⁺ bharte hain.",
+      "Dheere-dheere intermembrane space mein H⁺ zyada, aur matrix mein kam ho jaate hain.",
+      "Ab yeh H⁺ wapas matrix mein aana chahte hain. Kyunki ghuli hui cheezein apne-aap zyada wali jagah se kam wali jagah ki taraf jaati hain.",
+      "Par unke lautne ka raasta ek hi hai: ek aur bada protein-jhund, ATP synthase, jise complex V kehte hain.",
+      "H⁺ jab ATP synthase se lautte hain, tab ADP aur inorganic phosphate judkar ATP banta hai.",
+      "Inorganic phosphate yaani bina carbon wala phosphate; ise chhote mein Pᵢ likhte hain.",
+      "Socho, electron ka safar aur ATP ka banna aise bandhe hain ki ek ruke toh doosra bhi ruk jaaye. Isi ko kehte hain ki dono coupled hain.",
+      "Toh complex I se IV tak electron ka safar ATP synthase, yaani complex V, ke saath coupled hai. Isi se ADP aur Pᵢ se ATP banta hai."
+     ],
+     "roles": [
+      "known",
+      "ask",
+      "answer",
+      "plain",
+      "why",
+      "fact",
+      "picture",
+      "plain",
+      "why",
+      "fact",
+      "fact",
+      "plain",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f32",
+      "f33",
+      "f34",
+      "f35"
+     ],
+     "terms": [
+      {
+       "term": "coupled",
+       "meaning": "ek-doosre se aise bandhe hue ki ek ruke toh doosra bhi ruk jaaye"
+      }
+     ],
+     "screen": "Poora raasta ek line mein roshan: complex I ya II → UQ → complex III → cytochrome c → complex IV → O₂. Electron har padaav par thoda neeche utarta, har baar ek chhoti chingari (energy ki kisht), garmi ka dhuaan bahut kam. Complex I, III aur IV par H⁺ matrix se uthkar intermembrane space mein jaate; kone mein tanki: motor paani upar chadhati. Intermembrane space mein H⁺ ki bheed, matrix mein kam. Phir ek aur bada jhund 'ATP synthase (complex V)': H⁺ usse lautte, ADP + Pᵢ judkar ATP. Aakhir mein do jude pahiye ek saath ghoomte, ek rukta toh doosra bhi: 'coupled'.",
+     "outside_book": "Energy ka chhoti kishton mein nikalna, taaki zyada hissa pakda jaaye aur kam garmi bankar ude: exercise ke sawaal ke liye teacher ki jodi hui baat; H⁺ ka dhakelna book ki figure ke teeron se.",
+     "prepares": [
+      "p013-i17",
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k8",
+     "kind": "figure",
+     "teaches": [
+      "p008-i8"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, ab is figure mein ek-ek hissa par chalte hue poora ETS ek saath dekhte hain.",
+      "Beech mein khadi patti inner mitochondrial membrane hai; uske ek taraf inter-membrane space hai, aur doosri taraf matrix.",
+      "Matrix ki taraf se NADH + H⁺ aata hai, aur complex I ko 2e⁻ deta hai.",
+      "Yahan e⁻ yaani electron, aur 2e⁻ yaani do electron.",
+      "Electron dekar yeh NAD⁺ ban jaata hai, aur matrix mein lautkar phir Krebs cycle ke kaam aata hai.",
+      "Ab complex I ke andar dekho: electron pehle FMN par jaate hain, phir Fe-S par.",
+      "FMN ek chhota carrier hai, jo riboflavin, yaani vitamin B2, se banta hai.",
+      "Aur Fe-S yaani iron aur sulphur ke chhote kendra: Fe iron ka chinh hai, aur S sulphur ka.",
+      "Inse hote hue electron UQ par pahunchte hain, aur UQ hydrogen lekar UQH₂ ban jaata hai.",
+      "Ab complex II dekho: yahan succinate se fumarate banta hai. Electron FAD aur Fe-S se hote hue usi UQ tak aate hain.",
+      "Phir UQH₂ apne electron complex III ko deta hai. Iske andar Cyt b, Fe-S aur Cyt c₁ hain; Cyt yaani cytochrome.",
+      "Yahan do Cyt c dikh rahe hain. Yeh ek hi cytochrome c ki do jagah hain, jo complex III se IV tak aata-jaata hai.",
+      "Complex IV ke andar electron CuA, Cyt a, Cyt a₃ aur CuB se hote hue O₂ tak jaate hain. Wahin matrix ki taraf paani banta hai.",
+      "Ab H⁺ ke teer dekho: complex I par 4H⁺, complex III par 4H⁺, aur complex IV par 2H⁺. Yeh sab matrix se inter-membrane space ki taraf jaate hain.",
+      "Par complex II par H⁺ ka koi teer kyun nahi hai?",
+      "Complex II par H⁺ ka teer isliye nahi hai, kyunki complex II H⁺ nahi dhakelta. Woh bas electron UQ tak pahunchata hai.",
+      "Neeche ATP synthase hai: uska F₀ hissa membrane mein dhansa hai. Aur F₁ sir matrix ki taraf nikla hai.",
+      "H⁺ ka lautne wala teer F₀ se guzarta hai, aur F₁ ke paas ADP + Pᵢ se ATP banta hai.",
+      "Sabse neeche ka lamba teer membrane ke aar-paar electrochemical gradient dikhata hai.",
+      "Inter-membrane space ki taraf + ke nishaan hain, aur matrix ki taraf − ke. Yaani inter-membrane space ki taraf positive charge zyada hai.",
+      "Gradient yaani dhalaan; electro yaani charge ka farq, aur chemical yaani H⁺ ki ginti ka farq.",
+      "Yeh dono farq milkar H⁺ ko inter-membrane space se matrix ki taraf dhakelte hain. Isliye H⁺ ATP synthase se andar lautte hain."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "why"
+     ],
+     "uses": [
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f49",
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f55",
+      "f56",
+      "f57"
+     ],
+     "terms": [],
+     "screen": "BIE ka apna ETS ka chitra, ek-ek hissa baari-baari roshan: beech mein khadi inner mitochondrial membrane, ek taraf inter-membrane space, doosri taraf matrix. Matrix se NADH + H⁺ aata, complex I ko 2e⁻ deta, NAD⁺ bankar laut-ta; complex I ke andar FMN phir Fe-S; electron UQ par, UQ se UQH₂. Neeche complex II: succinate → fumarate, FAD aur Fe-S se electron UQ tak. UQH₂ se complex III (Cyt b, Fe-S, Cyt c₁); bahari sataha par Cyt c do jagah, III se IV tak aata-jaata. Complex IV mein CuA, Cyt a, Cyt a₃, CuB, aur matrix ki taraf paani. Phir H⁺ ke teer gine jaate: complex I par 4H⁺, III par 4H⁺, IV par 2H⁺, complex II par koi teer nahi. Neeche ATP synthase: membrane mein F₀, matrix ki taraf F₁; H⁺ F₀ se laut-te, F₁ par ADP + Pᵢ → ATP. Sabse neeche aar-paar ka lamba teer 'electrochemical gradient': ek taraf + ke nishaan, doosri taraf −.",
+     "outside_book": "FMN riboflavin (vitamin B2) se banta hai; NAD⁺ matrix mein laut kar Krebs cycle mein phir kaam aata hai: teacher ki jodi hui baatein.",
+     "prepares": [
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k9",
+     "kind": "explain",
+     "teaches": [
+      "p008-i39",
+      "p008-i40"
+     ],
+     "recalls": [],
+     "says": [
+      "Yaad karo, chloroplast mein bhi thylakoid membrane ke aar-paar H⁺ ki dhalaan banti thi. Usi se ATP banta tha.",
+      "Wahan yeh dhalaan roshni ki energy se banti thi.",
+      "Isliye wahan ATP banne ko photophosphorylation kehte hain. Photo yaani roshni, aur phosphorylation yaani ADP par phosphate jodna.",
+      "Par mitochondria tak to roshni pahunchti hi nahi. Toh yahan H⁺ ki dhalaan kis energy se banti hai?",
+      "Mitochondria mein H⁺ ki dhalaan banti hai oxidation-reduction ki energy se.",
+      "Socho, NADH oxidised hota hai, aur carriers ek ke baad ek reduced aur oxidised hote hain. Aakhir mein O₂ reduced hokar paani banti hai.",
+      "Is lene-dene mein jo energy nikalti hai, wahi H⁺ ko dhakelti hai; isliye dhalaan banti hai.",
+      "Isi wajah se respiration mein ATP banne ko oxidative phosphorylation kehte hain: oxidation ki energy se phosphorylation.",
+      "Toh dono jagah ATP H⁺ ki dhalaan, yaani proton gradient, se hi banta hai. Farq sirf dhalaan banane wali energy ka hai.",
+      "Photophosphorylation mein yeh energy roshni deti hai, aur oxidative phosphorylation mein oxidation-reduction. Exam ke liye yahi farq yaad rakho."
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "plain",
+      "why",
+      "term",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f58",
+      "f59",
+      "f60",
+      "f61",
+      "f4"
+     ],
+     "terms": [
+      {
+       "term": "photophosphorylation",
+       "meaning": "roshni ki energy se bani H⁺ ki dhalaan se ATP banana (chloroplast mein)"
+      },
+      {
+       "term": "oxidative phosphorylation",
+       "meaning": "oxidation-reduction ki energy se bani H⁺ ki dhalaan se ATP banana (mitochondria mein)"
+      }
+     ],
+     "screen": "Do membrane aamne-saamne. Ek taraf chloroplast ki thylakoid membrane: upar suraj ki roshni, H⁺ ki dhalaan, ATP synthase se ATP; label 'photophosphorylation (photo = roshni)'. Doosri taraf mitochondria ki inner membrane, roshni ke teer par kata nishaan; NADH se electron, carriers par lene-dene ki chingariyan, H⁺ ki dhalaan, ATP synthase se ATP; label 'oxidative phosphorylation (oxidation ki energy)'. Neeche tulna ki do khaane: dhalaan banane wali energy: roshni | oxidation-reduction; ATP banane ka tareeka dono mein ek.",
+     "outside_book": "",
+     "prepares": [
+      "p013-i16"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k10",
+     "kind": "explain",
+     "teaches": [
+      "p008-i41",
+      "p009-i1",
+      "p009-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Photosynthesis ke chapter mein humne Peter Mitchell ka chemiosmotic hypothesis padha tha.",
+      "Hypothesis yaani ek sujhaya gaya vichaar, jise baad mein prayog sach ya galat saabit karte hain.",
+      "Chemi yaani rasayanik kaam, yahan ATP banana. Aur osmotic yaani kisi cheez ka membrane ke aar-paar jaana, yahan H⁺ ka, paani ka nahi.",
+      "Class 9 ka osmosis paani ka bahna tha; yahan membrane paar karne wale H⁺ hain.",
+      "Mitchell ne 1961 mein yeh vichaar mitochondria aur chloroplast, dono ke liye diya tha. Iske liye unhe 1978 mein Nobel puraskaar mila.",
+      "Isi vichaar ke hisaab se, ETS mein nikli energy se ATP synthase, yaani complex V, ATP banata hai.",
+      "Synthase yaani banane wala enzyme; toh ATP synthase yaani ATP banane wala enzyme.",
+      "Ab dekho, is complex ke do bade hisse hain, F₁ aur F₀.",
+      "F₁ matrix ki taraf nikla hua gol sir hai. Head yaani sir, isliye ise F₁ headpiece kehte hain.",
+      "Yeh membrane ke andar dhansa nahi, bas uski sataha se juda hai, jaise chhat se latka hua bulb.",
+      "Aise protein-jhund ko peripheral membrane protein complex kehte hain; peripheral yaani kinare wala.",
+      "ADP aur inorganic phosphate se ATP banane ki jagah isi F₁ mein hai.",
+      "F₀ isse ulta hai: yeh membrane ke aar-paar poora dhansa hua hissa hai.",
+      "Membrane mein poore dhanse protein-jhund ko integral membrane protein complex kehte hain; integral yaani poori tarah andar juda hua.",
+      "F₀ ek nali, yaani channel, banata hai, jisse protons inner membrane paar karte hain.",
+      "Ek baareek baat yaad rakho: F₀ ko F-o padhte hain, zero nahi. Yeh o oligomycin naam ke ek rasayan se aaya hai, jo isi hisse ko rokta hai.",
+      "Par F₀ ki nali mein H⁺ ka bahna F₁ tak pahunchta kaise hai?",
+      "H⁺ ka bahna F₁ tak ek ghoomne ke zariye pahunchta hai.",
+      "H⁺ ke guzarte hi F₀ ka ek chhalla ghoomta hai, aur yeh ghoomna F₁ ki shakal badal kar ATP banwata hai.",
+      "F₁ mein ATP banane wali khaas jagah ko catalytic site kehte hain; catalytic yaani reaction ko tez karne wala.",
+      "Toh protons ka channel se guzarna F₁ ki catalytic site par ATP banne ke saath coupled hai.",
+      "Yahi hamari tanki ki chakki hai. Tanki ka girta paani chakki ghumata hai, aur yahan lautte H⁺ F₀ ko ghuma kar F₁ se ATP banwate hain."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "plain",
+      "plain",
+      "fact",
+      "plain",
+      "fact",
+      "plain",
+      "picture",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "term",
+      "fact",
+      "picture"
+     ],
+     "uses": [
+      "f62",
+      "f63",
+      "f64",
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71",
+      "f72",
+      "f73",
+      "f74",
+      "f75",
+      "f76"
+     ],
+     "terms": [
+      {
+       "term": "ATP synthase",
+       "meaning": "complex V: ATP banane wala enzyme; synthase = banane wala enzyme"
+      },
+      {
+       "term": "F₁ headpiece",
+       "meaning": "ATP synthase ka matrix ki taraf nikla gol sir, jisme ATP banta hai"
+      },
+      {
+       "term": "peripheral membrane protein complex",
+       "meaning": "membrane ki sataha se juda, andar na dhansa protein-jhund (jaise F₁)"
+      },
+      {
+       "term": "integral membrane protein complex",
+       "meaning": "membrane ke aar-paar dhansa protein-jhund (jaise F₀), jo H⁺ ki nali banata hai"
+      },
+      {
+       "term": "catalytic site",
+       "meaning": "enzyme ki woh jagah jahan reaction hoti hai; F₁ mein ADP + Pᵢ se ATP yahin banta hai"
+      }
+     ],
+     "screen": "Photosynthesis ka chhota yaad-chitra (thylakoid, H⁺, ATP synthase) aur Peter Mitchell ka naam card '1961 vichaar, 1978 Nobel'; naam ke hisse alag chamakte: chemi = rasayanik kaam (ATP), osmotic = membrane ke paar H⁺; paani ki boond par kata nishaan 'paani wala osmosis nahi'. Phir ATP synthase paas se: membrane mein aar-paar dhansa F₀ (nali, label 'integral membrane protein complex'), matrix ki taraf latka gol sir F₁ (label 'F₁ headpiece', 'peripheral membrane protein complex'); kone mein chhat se latka bulb. Chhota label 'F₀ = F-o (oligomycin)'. Sawaal 'H⁺ ka bahna F₁ tak kaise?'; H⁺ F₀ ki nali se guzarte, F₀ ka chhalla ghoomta, ghoomna F₁ tak; F₁ mein ek chamakti jagah 'catalytic site' jahan ADP + Pᵢ → ATP. Kone mein tanki ki chakki ghoomti.",
+     "outside_book": "Mitchell ka 1961 ka vichaar aur 1978 ka Nobel; F₀ ka o oligomycin se (jo F₀ ko rokta hai); H⁺ ke guzarne se F₀ ka chhalla ghoomta hai aur ghoomna F₁ ki shakal badal kar ATP banwata hai (Boyer aur Walker, Nobel 1997): teacher ki jodi hui baatein.",
+     "prepares": [
+      "p013-i16"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k11",
+     "kind": "figure",
+     "teaches": [
+      "p009-i3",
+      "p009-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, ab is figure mein ATP synthase ko paas se, ek-ek hissa dekhte hain.",
+      "Yahan bhi wahi membrane khadi hai. Uske ek taraf outer side hai, jo intermembrane space wali taraf hai, aur doosri taraf Matrix.",
+      "Patti ke andar F₀ ka hissa hai, aur matrix mein latka gol sir F₁ hai.",
+      "Outer side se ek teer F₀ ke andar se hokar matrix ki taraf jaata hai. Uske saath 4H⁺ hai, yaani chaar H⁺.",
+      "F₁ ke neeche ADP aur Pi andar aate hain, aur upar ATP nikalta hai. Pi yaani inorganic phosphate.",
+      "Matlab har ek ATP ke liye chaar H⁺ intermembrane space se F₀ hote hue matrix mein utarte hain.",
+      "Ab socho, kya in chaar H⁺ ko F₀ se dhakel kar guzaarna padta hai?",
+      "Nahi, in chaar H⁺ ko dhakelna nahi padta. Yeh dhalaan ke saath, yaani electrochemical proton gradient ke neeche ki taraf, khud utarte hain.",
+      "Ulta, isi utarne ki energy se ATP banta hai, jaise neeche girta paani chakki ghumata hai.",
+      "Yaad karo, photosynthesis mein bhi ATP banane wala sir, CF₁, stroma ki taraf tha, jahan H⁺ kam the.",
+      "Dono jagah ATP banane wala sir usi taraf hai jahan H⁺ utar kar pahunchte hain. Mitochondria mein yeh matrix hai, aur chloroplast mein stroma."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "known",
+      "plain"
+     ],
+     "uses": [
+      "f77",
+      "f78",
+      "f14",
+      "f79",
+      "f80",
+      "f81",
+      "f82",
+      "f83",
+      "f84"
+     ],
+     "terms": [
+      {
+       "term": "electrochemical proton gradient",
+       "meaning": "H⁺ ki dhalaan jo do farq se bani hai: charge ka farq (electro) aur H⁺ ki ginti ka farq (chemical)"
+      }
+     ],
+     "screen": "BIE ka apna ATP synthase ka chitra, hissa-dar-hissa roshan: beech mein khadi inner mitochondrial membrane; ek taraf 'outer side' (intermembrane space wali), doosri taraf 'Matrix'. Membrane mein F₀, matrix mein latka gol sir F₁. Outer side se teer F₀ ke andar se matrix ki taraf, us par '4H⁺' aur chaar chhote H⁺ gine jaate. F₁ ke neeche ADP aur Pi andar, upar ATP bahar. Sawaal 'kya H⁺ ko dhakelna padta hai?' aur phir ek dhalaan par apne-aap utarte chaar H⁺, label 'electrochemical proton gradient'; kone mein girta paani chakki ghumata. Aakhir mein bagal mein chhota chloroplast ka chitra: CF₁ stroma ki taraf, aur dono mein sir H⁺ ke utarne wali taraf.",
+     "outside_book": "Chloroplast ke CF₁ se tulna (dono jagah ATP banane wala sir us taraf jahan H⁺ utar kar pahunchte hain): teacher ki jodi hui baat.",
+     "prepares": [
+      "p013-i16"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.2-k12",
+     "kind": "example",
+     "teaches": [
+      "p008-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek ginti karte hain, jo exam mein bhi aati hai aur poori baat ko pakka bhi karti hai.",
+      "Ek molecule se kitne ATP banenge, yeh is par tika hai ki electron kisne diya: NADH ne ya FADH₂ ne.",
+      "Electron dene wale molecule ko electron donor kehte hain. Donor yaani dene wala, jaise khoon dene wala blood donor.",
+      "Yaad karo, NADH ke electron complex I se chalte hain. Toh H⁺ dhakelne wale teeno complex, I, III aur IV, kaam karte hain.",
+      "Isliye ek NADH par 4 + 4 + 2 = 10 H⁺ intermembrane space mein pahunchte hain.",
+      "Aur abhi humne dekha ki har ATP ke liye 4 H⁺ ko F₀ se lautna padta hai.",
+      "Ab FADH₂ ko dekho: uske electron complex II se seedhe UQ par aate hain.",
+      "Ruko, pehle khud socho: FADH₂ se NADH ke mukable kam ATP kyun banna chahiye?",
+      "Aapne socha hoga ki FADH₂ ke electron complex I ko chhod dete hain; bilkul sahi.",
+      "Complex II H⁺ nahi dhakelta. Isliye FADH₂ par sirf complex III ke 4 aur complex IV ke 2, yaani 4 + 2 = 6 H⁺ jaate hain.",
+      "Tanki ki zubaan mein, FADH₂ ka taar pehli motor ke baad judta hai. Toh do hi motor chalti hain, aur tanki mein kam paani chadhta hai.",
+      "Isi wajah se NADH ke oxidation se zyada ATP milte hain. Exam ke liye yaad rakho: ek NADH se 3 ATP, aur ek FADH₂ se 2 ATP.",
+      "Yeh 3 aur 2 puraani, poori ginti wali sankhya hain.",
+      "Ab H⁺ se khud gin kar dekho: 10 ÷ 4 = 2.5, aur 6 ÷ 4 = 1.5.",
+      "Aaj ke vaigyanik naap bhi lagbhag yahi batate hain. Ek NADH se kareeb 2.5 ATP banta hai, aur ek FADH₂ se kareeb 1.5 ATP.",
+      "Toh baat wahi hai: NADH, FADH₂ se zyada ATP deta hai. Kyunki uske electron ek H⁺ dhakelne wala complex zyada paar karte hain."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "term",
+      "known",
+      "fact",
+      "known",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "picture",
+      "fact",
+      "plain",
+      "plain",
+      "fact",
+      "why"
+     ],
+     "uses": [
+      "f36",
+      "f37",
+      "f38",
+      "f39"
+     ],
+     "terms": [
+      {
+       "term": "electron donor",
+       "meaning": "electron dene wala molecule, yahan NADH ya FADH₂; donor = dene wala"
+      }
+     ],
+     "screen": "Ginti ka board. Upar NADH ka raasta: complex I → III → IV, har complex ke paas H⁺ ke moti gine jaate 4 + 4 + 2 = 10; ATP synthase par 4 H⁺ = 1 ATP. Phir FADH₂ ka raasta: complex II (koi H⁺ nahi) → III → IV: 4 + 2 = 6. Sawaal 'FADH₂ se kam ATP kyun?' ke saath bada '?' aur chhoti ghadi (teen second ruk). Kone mein tanki: FADH₂ ka taar pehli motor ke baad, do hi motor chalti, tanki mein kam paani. Neeche do khaane: 'Exam: NADH = 3 ATP, FADH₂ = 2 ATP' aur 'H⁺ se ginti: 10 ÷ 4 = 2.5, 6 ÷ 4 = 1.5 (aaj ka naap)'.",
+     "outside_book": "H⁺ ki ginti se NADH par 2.5 aur FADH₂ par 1.5 ATP; aaj ke naap (P/O ratio; Hinkle, Biochim. Biophys. Acta 1706, 2005) bhi lagbhag yahi dete hain; 3 aur 2 puraane poore maan hain, jo exam mein likhe jaate hain (S-14). Ginti mein 10 aur 6 H⁺ chitra ke teeron se, aur har ATP ke 4 H⁺ is heading ki baat se.",
+     "prepares": [],
+     "answer": "NADH ke electron teeno H⁺ dhakelne wale complex (I, III, IV) se guzarte hain: 10 H⁺; FADH₂ ke electron complex II se aakar complex I chhod dete hain: 6 H⁺; isliye FADH₂ se kam ATP. Exam: 3 aur 2; H⁺ ki ginti aur aaj ka naap: lagbhag 2.5 aur 1.5.",
+     "watch_out": "Galat: FADH₂ bhi complex I se guzarta hai, ya complex II bhi H⁺ dhakelta hai. Sahi: FADH₂ ke electron complex II se seedhe UQ par aate hain, aur complex II koi H⁺ nahi dhakelta."
+    },
+    {
+     "id": "12.4.2-k13",
+     "kind": "checkpoint",
+     "teaches": [
+      "p008-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab shuru wale sawaal ki taraf lautte hain, yaani oxygen par.",
+      "Aerobic respiration oxygen ke hone par hi hota hai. Par oxygen ka kaam sirf aakhri kadam, yaani terminal stage, par hai: complex IV ke paas.",
+      "Ek clue lo: complex IV apne electron O₂ ko na de paaye, toh woh unhe pakde baitha rahega.",
+      "Ruko, pehle khud socho: agar aakhri sire par O₂ na ho, toh complex I par kya asar padega?",
+      "Aapne socha hoga ki complex I bhi ruk jaayega; bilkul sahi.",
+      "Complex IV bhara rahega, toh cytochrome c apna electron aage nahi de paayega, aur bhara hi rahega.",
+      "Phir complex III, ubiquinone, aur aakhir mein complex I bhi bhar jaayenge; poori kadi jam ho jaayegi.",
+      "Aur NADH ko electron dene ki jagah nahi milegi. Toh NAD⁺ wapas nahi banega, aur Krebs cycle bhi ruk jaayega.",
+      "Aksar log sochte hain ki jo cheez sirf aakhri kadam mein lagti hai, uske bina bas aakhri kadam rukega. Par asal mein poori kadi ruk jaati hai.",
+      "Tanki wali misaal mein dekho: taar ka aakhri sira hata do. Teeno motor ek saath band, tanki khaali, aur chakki bhi ruk jaati hai.",
+      "Isliye oxygen ka hona bahut zaroori hai: woh system se hydrogen hata kar poore kaam ko chalaati rehti hai.",
+      "Electron aur H⁺ milkar hydrogen hi hain, aur aakhir mein inhe O₂ leti hai. Isliye O₂ ko final hydrogen acceptor kehte hain; final yaani aakhri, acceptor yaani lene wala.",
+      "O₂ asal mein electron leti hai, isliye ise final electron acceptor bhi kehte hain. Exam mein dono naam aate hain.",
+      "Paudhon mein bhi yahi hota hai, aapne dekha hoga. Gamle mein hamesha paani bhara rahe, toh mitti ki hawa nikal jaati hai, aur jadon ko O₂ bahut kam milti hai.",
+      "Tab jadein zyadatar glycolysis aur fermentation se thoda-sa ATP bana paati hain. Dheere-dheere woh kamzor hokar galne lagti hain."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "why",
+      "galat",
+      "picture",
+      "fact",
+      "term",
+      "plain",
+      "fact",
+      "plain"
+     ],
+     "uses": [
+      "f40",
+      "f41",
+      "f42",
+      "f43",
+      "f44"
+     ],
+     "terms": [
+      {
+       "term": "final hydrogen acceptor",
+       "meaning": "aakhir mein hydrogen (electron aur H⁺) lekar paani banane wala, yahan O₂; ise final electron acceptor bhi kehte hain"
+      }
+     ],
+     "screen": "Poori kadi ek line mein; complex IV par label 'terminal stage'. Clue: complex IV ke paas O₂ ki jagah khaali, electron wahin ruke. Sawaal ka dabba 'O₂ na ho toh complex I par kya asar?' aur chhoti ghadi (teen second ruk). Phir peeche ki taraf ek-ek karke carriers bhar kar jam hote dikhte: cytochrome c, complex III, UQ, complex I; NADH ke paas NAD⁺ nahi banta, Krebs cycle ka chakkar ruk jaata. Kone mein tanki: taar ka aakhri sira hata, teeno motor band, tanki khaali, chakki ruki. Phir O₂ aata: electron aur H⁺ lekar paani, kadi phir chal padti; label 'final hydrogen acceptor = final electron acceptor'. Aakhir mein paani se bhara gamla: mitti ke hawa ke chhed paani se bhare, jadon tak O₂ ke bulbule nahi pahunchte, jadein kamzor.",
+     "outside_book": "O₂ ke bina peeche tak kadi ka jam hona, NAD⁺ ka na banna aur Krebs cycle ka rukna; paani bhare gamle mein jadon ka fermentation par tikna aur galna; final electron acceptor naam (S-14: book ka final hydrogen acceptor bhi rakha): teacher ki jodi hui baatein.",
+     "prepares": [
+      "p013-i11"
+     ],
+     "answer": "O₂ na ho toh complex IV electron aage nahi de pata aur bhara reh jaata hai; phir cytochrome c, complex III, ubiquinone aur complex I ek ke baad ek bhare reh jaate hain; NADH oxidise nahi hota, NAD⁺ nahi banta, H⁺ ka dhakelna aur ATP banna ruk jaata hai, aur Krebs cycle bhi ruk jaata hai. Isliye O₂ sirf aakhir mein hokar bhi poore process ko chalati hai.",
+     "watch_out": "Galat: O₂ sirf aakhri kadam mein lagti hai, toh uske bina bas aakhri kadam rukega. Sahi: electron aage na jaa sakein toh poori kadi peeche tak jam jaati hai; O₂ hydrogen hata kar hi kadi ko chalta rakhti hai."
+    },
+    {
+     "id": "12.4.2-k14",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab poora safar ek saath dohra lo.",
+      "Krebs cycle ke NADH apne electron complex I ko dete hain. FADH₂ ke electron complex II ke zariye ubiquinone tak pahunchte hain.",
+      "Ubiquinol se electron complex III, phir cytochrome c, phir complex IV tak jaate hain. Aakhir mein O₂ unhe lekar paani banti hai.",
+      "Raaste mein complex I, III aur IV, H⁺ ko matrix se intermembrane space mein bhar dete hain.",
+      "Yeh H⁺ F₀ se matrix mein lautte hain, aur F₁ par ADP aur Pᵢ se ATP banta hai.",
+      "Oxidation-reduction ki energy se ATP banne ka yeh poora kaam oxidative phosphorylation hai. Yeh inner mitochondrial membrane par hota hai.",
+      "Ab shuru wala sawaal phir se: oxygen sirf aakhir mein kaam aati hai. Toh uske bina hum aur paudhe jee kyun nahi paate?",
+      "Oxygen ke bina hum aur paudhe isliye jee nahi paate, kyunki O₂ hi poori kadi ko chalta rakhti hai.",
+      "Uske bina ETS ruk jaata hai, H⁺ nahi bharte, aur zyadatar ATP banna band ho jaata hai.",
+      "Bilkul tanki wali motor ki tarah: taar ka aakhri sira juda ho, tabhi motor chalti hai.",
+      "Ab hum jaante hain ki ek NADH aur ek FADH₂ se kitne ATP bante hain.",
+      "Toh ek poore glucose se, glycolysis se lekar ETS tak, kul milakar kitne ATP bante honge?",
+      "Ek poore glucose se kul kitne ATP bante hain, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "picture",
+      "plain",
+      "ask",
+      "link"
+     ],
+     "uses": [
+      "f2",
+      "f11",
+      "f32",
+      "f61"
+     ],
+     "terms": [],
+     "screen": "Poora ETS ek baar mein, kadam-dar-kadam roshan: NADH → complex I; FADH₂ → complex II → UQ; UQH₂ → complex III → cytochrome c → complex IV → O₂ + H⁺ → paani; complex I, III, IV par H⁺ intermembrane space mein; H⁺ F₀ se laut-te, F₁ par ADP + Pᵢ → ATP; neeche label 'oxidative phosphorylation, inner mitochondrial membrane'. Phir shuru ka sawaal laut kar aata: O₂ hata kar poori kadi rukti, O₂ lagate hi phir chalti; kone mein tanki: taar juda, motor chalti, tanki bharti. Aakhir mein ek glucose ke saamne ATP ki khaali ginti aur sawaal ka nishaan, jo khula rehta hai.",
+     "outside_book": "",
+     "prepares": [
+      "p013-i9",
+      "p013-i11"
+     ],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": "Ek poore glucose se kul kitne ATP bante hain, yeh aage hum dekhenge."
+  }
+ ]
+}
